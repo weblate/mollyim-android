@@ -34,6 +34,11 @@ object ScreenLockController {
 
   @JvmStatic
   var lockScreenAtStart: Boolean = false
+    set(value) {
+      field = value
+      // Drop any pending grace deadline so it cannot later undo this request. startScreenLock() sets a new one.
+      graceTimeElapsed = 0
+    }
 
   @JvmStatic
   fun blankScreen() = setAllViewsWithContentHidden(true)
