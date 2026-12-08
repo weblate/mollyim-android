@@ -16,7 +16,7 @@ API 35 CI runs the toggle check, a standalone SQLCipher busy-checkpoint fixture,
 - Beta: the control is off by default in Settings → Collie → Hardening, and the choice survives restart.
 - Enabled Beta: exercise local deletion, disappearing-message expiry, delete-for-everyone, and conversation/bulk deletion. Include a second message that must survive and remain searchable.
 - Hold a reader open during cleanup. Verify unsuccessful truncation leaves cleanup pending, then release the reader and verify a later attempt succeeds. Repeat with an app restart while work is pending and with a second deletion arriving during cleanup.
-- Verify logically deleted records and search hits are absent, checkpoint results are checked, and the WAL is truncated under quiet conditions. Do not equate absence from the UI or from an ordinary query with absence of residual pages.
+- Verify deleted message content and search hits are absent (allowing the tombstone row with `DELETED_BY` set and `BODY` cleared for delete-for-everyone), checkpoint results are checked, and the WAL is truncated under quiet conditions (after acknowledgment, the WAL may hold only the single anonymous metadata frame from `collie_schema_meta_deleted_cleanup` with no message data). Do not equate absence from the UI or from an ordinary query with absence of residual pages.
 - Record cleanup latency and UI responsiveness during normal use and a bulk deletion. Do not run checkpointing on the UI thread.
 
 No physical secure-erasure claim follows from these checks.

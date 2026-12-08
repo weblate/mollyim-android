@@ -1496,6 +1496,10 @@ class ThreadTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
 
       drafts.clearDrafts(selectedConversations)
 
+      if (databaseHelper.deleteSanitizer.isEnabled()) {
+        databaseHelper.deleteSanitizer.markPending(db)
+      }
+
       synchronized(threadIdCache) {
         for (recipientId in recipientIds) {
           threadIdCache.remove(recipientId)

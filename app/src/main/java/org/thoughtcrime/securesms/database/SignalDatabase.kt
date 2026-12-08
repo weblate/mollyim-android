@@ -37,6 +37,7 @@ open class SignalDatabase(private val context: Application, databaseSecret: Data
   SignalDatabaseOpenHelper {
 
   val isPrimaryDatabase: Boolean = name == DATABASE_NAME
+  val deleteSanitizer: CollieDeleteSanitizer = CollieDeleteSanitizer(writableDatabaseProvider = { signalWritableDatabase })
 
   val messageTable: MessageTable = MessageTable(context, this)
   val attachmentTable: AttachmentTable = AttachmentTable(context, this, attachmentSecret)
@@ -243,6 +244,11 @@ open class SignalDatabase(private val context: Application, databaseSecret: Data
 
   override val sqlCipherDatabase: net.zetetic.database.sqlcipher.SQLiteDatabase
     get() = super.writableDatabase
+
+  override fun close() {
+    deleteSanitizer.close()
+    super.close()
+  }
 
   open fun markCurrent(db: net.zetetic.database.sqlcipher.SQLiteDatabase) {
     db.version = SignalDatabaseMigrations.DATABASE_VERSION
