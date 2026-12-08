@@ -76,6 +76,7 @@ import org.thoughtcrime.securesms.crypto.InvalidPassphraseException;
 import org.thoughtcrime.securesms.crypto.MasterSecretUtil;
 import org.thoughtcrime.securesms.crypto.UnrecoverableKeyException;
 import org.thoughtcrime.securesms.database.LogDatabase;
+import org.thoughtcrime.securesms.database.CollieDeleteSanitizer;
 import org.thoughtcrime.securesms.database.SignalDatabase;
 import org.thoughtcrime.securesms.dependencies.AppDependencies;
 import org.thoughtcrime.securesms.events.PushServiceEvent;
@@ -322,6 +323,7 @@ public class ApplicationContext extends Application implements AppForegroundObse
 
     if (!KeyCachingService.isLocked()) {
       onStartUnlock();
+      CollieDeleteSanitizer.resumeIfEnabled();
     }
   }
 
@@ -405,6 +407,7 @@ public class ApplicationContext extends Application implements AppForegroundObse
     }
 
     SignalExecutors.BOUNDED.execute(() -> {
+      CollieDeleteSanitizer.resumeIfEnabled();
       UnifiedPushReceiver.applyPendingEndpoint(this);
       UnifiedPushReceiver.resumeScopedRegistration(this);
       UnifiedPushHealthAlarmListener.schedule(this);

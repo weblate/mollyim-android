@@ -114,6 +114,12 @@ about = "The Hardening section of Collie settings"
 edition = "stable"
 flag = "hardeningSettings"
 
+[layers.deleted-message-cleanup]
+kind = "feature"
+about = "Prompt local database cleanup after message deletion"
+edition = "beta"
+flag = "deletedMessageCleanup"
+
 [layers.recovery-pin-guard]
 kind = "feature"
 about = "Current-PIN and phone authentication for recovery changes"

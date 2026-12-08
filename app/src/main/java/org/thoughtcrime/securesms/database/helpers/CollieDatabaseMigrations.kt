@@ -13,6 +13,7 @@ import org.signal.core.database.SqlUtil
 import org.signal.core.database.withinTransaction
 import org.signal.core.util.logging.Log
 import org.signal.core.util.readToSingleIntOrNull
+import org.thoughtcrime.securesms.database.CollieDeleteSanitizer
 import org.thoughtcrime.securesms.database.MessageTable
 import org.thoughtcrime.securesms.database.SQLiteDatabase as SignalSqliteDatabase
 
@@ -35,7 +36,7 @@ object CollieDatabaseMigrations {
   private const val LEGACY_DOWNGRADE_MIN_VERSION = 334
   private const val LEGACY_DOWNGRADE_MAX_VERSION = 335
 
-  const val DATABASE_VERSION = 2
+  const val DATABASE_VERSION = 3
 
   private const val CREATE_META_TABLE = """
     CREATE TABLE IF NOT EXISTS $META_TABLE_NAME (
@@ -50,12 +51,14 @@ object CollieDatabaseMigrations {
 
   private val collieMigrations: List<Pair<Int, Migration>> = listOf(
     1 to C001_AddMessageSourceProvenance,
-    2 to C002_AddLocalEventExpiry
+    2 to C002_AddLocalEventExpiry,
+    3 to C003_AddDeletedMessageCleanupState
   )
 
   @JvmStatic
   fun onCreate(db: SignalSqliteDatabase) {
     db.execSQL(CREATE_META_TABLE)
+    CollieDeleteSanitizer.createTable(db)
     writeVersion(db, DATABASE_VERSION)
   }
 
@@ -230,6 +233,12 @@ object CollieDatabaseMigrations {
       db.execSQL(
         "CREATE INDEX IF NOT EXISTS ${MessageTable.INDEX_LOCAL_EVENT_EXPIRY} ON ${MessageTable.TABLE_NAME} (${MessageTable.LOCAL_EVENT_EXPIRES_AT}) WHERE ${MessageTable.LOCAL_EVENT_EXPIRES_AT} > 0"
       )
+    }
+  }
+
+  private object C003_AddDeletedMessageCleanupState : Migration {
+    override fun migrate(context: Application, db: SignalSqliteDatabase) {
+      CollieDeleteSanitizer.createTable(db)
     }
   }
 }

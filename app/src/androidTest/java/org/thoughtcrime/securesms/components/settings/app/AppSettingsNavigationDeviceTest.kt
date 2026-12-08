@@ -69,6 +69,7 @@ import org.thoughtcrime.securesms.testing.SignalActivityRule
 import org.thoughtcrime.securesms.util.SignalE164Util
 import androidx.test.espresso.Espresso.pressBack
 import androidx.test.espresso.Espresso.pressBackUnconditionally
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
@@ -295,6 +296,59 @@ class AppSettingsNavigationDeviceTest {
       awaitNode(AccountSettingsTestTags.ROW_LINKED_DEVICES)
       compose.onNodeWithTag(AccountSettingsTestTags.ROW_LINKED_DEVICES).performClick()
       captureLegacyDestination(R.id.linkDeviceFragment, "linked-devices")
+    }
+  }
+
+  @Test
+  fun deletedMessageCleanupIsBetaOnlyAndPersists() {
+    val context = harness.context
+    val settings = SignalStore.settings
+    val original = settings.deletedMessageCleanupEnabled
+    val tag = CollieSettingsTestTags.ROW_DELETED_MESSAGE_CLEANUP
+
+    fun openHardening() {
+      awaitNode(AppSettingsTestTags.SCROLLER)
+      compose.onNodeWithTag(AppSettingsTestTags.SCROLLER).performScrollToNode(hasTestTag(AppSettingsTestTags.ROW_COLLIE))
+      compose.onNodeWithTag(AppSettingsTestTags.ROW_COLLIE).performClick()
+      awaitNode(CollieSettingsTestTags.SCROLLER)
+      compose.onNodeWithTag(CollieSettingsTestTags.SCROLLER).performScrollToNode(hasTestTag(CollieSettingsTestTags.SECTION_HARDENING))
+    }
+
+    fun cleanupSwitch(): SemanticsNodeInteraction {
+      compose.onNodeWithTag(CollieSettingsTestTags.SCROLLER).performScrollToNode(hasTestTag(tag))
+      return compose.onNode(isToggleable() and hasAnyAncestor(hasTestTag(tag)), useUnmergedTree = true)
+    }
+
+    try {
+      settings.deletedMessageCleanupEnabled = !CollieFlags.deletedMessageCleanup
+      ActivityScenario.launch<AppSettingsNavigationActivity>(AppSettingsActivity.home(context)).use { scenario ->
+        openHardening()
+        withScreenSecurityTemporarilyDisabled(scenario) {
+          if (CollieFlags.deletedMessageCleanup) {
+            cleanupSwitch().assertIsOff()
+            captureScreenshot(scenario, "trailblazer-deleted-message-cleanup-off")
+            compose.onNodeWithTag(tag).performClick()
+            cleanupSwitch().assertIsOn()
+            assertTrue(settings.deletedMessageCleanupEnabled)
+            captureScreenshot(scenario, "trailblazer-deleted-message-cleanup-on")
+          } else {
+            compose.onNodeWithTag(tag).assertDoesNotExist()
+            captureScreenshot(scenario, "stable-hardening-no-deleted-message-cleanup")
+          }
+        }
+      }
+
+      if (CollieFlags.deletedMessageCleanup) {
+        ActivityScenario.launch<AppSettingsNavigationActivity>(AppSettingsActivity.home(context)).use {
+          openHardening()
+          cleanupSwitch().assertIsOn()
+          compose.onNodeWithTag(tag).performClick()
+          cleanupSwitch().assertIsOff()
+          assertFalse(settings.deletedMessageCleanupEnabled)
+        }
+      }
+    } finally {
+      settings.deletedMessageCleanupEnabled = original
     }
   }
 

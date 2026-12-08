@@ -83,6 +83,10 @@ object CollieFlags {
   val usbLock: Boolean
     get() = BuildConfig.TRAILBLAZER_BETA
 
+  /** Gates prompt cleanup of deleted-message data in TrailBlazer Beta. */
+  val deletedMessageCleanup: Boolean
+    get() = BuildConfig.TRAILBLAZER_BETA
+
   /** Gates selective media categories when creating local backups in TrailBlazer Beta. */
   val backupMediaSelection: Boolean
     get() = BuildConfig.TRAILBLAZER_BETA
