@@ -1,0 +1,20 @@
+# Deleted-message cleanup (TrailBlazer Beta)
+
+## Scope
+
+SQLite can retain older encrypted page versions in its write-ahead log (WAL) after a message is no longer visible. This opt-in hardening is intended to shorten that window in Collie's live, local database files. It does not erase older backups, attachments as a separate storage layer, copies held by another device, or storage blocks outside SQLite's control.
+
+Keep WAL and SQLCipher enabled. A normal checkpoint can leave old frames in the WAL; a successful truncating checkpoint is the relevant check. Search index cleanup is separate: an empty WAL alone does not establish that the full-text index has dropped deleted terms.
+
+## Release verification
+
+Use disposable accounts and synthetic messages only. Test matching app and instrumentation builds from the same commit.
+
+- Stable: the control is absent and new cleanup work is not scheduled.
+- Beta: the control is off by default in Settings → Collie → Hardening, and the choice survives restart.
+- Enabled Beta: exercise local deletion, disappearing-message expiry, delete-for-everyone, and conversation/bulk deletion. Include a second message that must survive and remain searchable.
+- Hold a reader open during cleanup. Verify unsuccessful truncation leaves cleanup pending, then release the reader and verify a later attempt succeeds. Repeat with an app restart while work is pending and with a second deletion arriving during cleanup.
+- Verify logically deleted records and search hits are absent, checkpoint results are checked, and the WAL is truncated under quiet conditions. Do not equate absence from the UI or from an ordinary query with absence of residual pages.
+- Record cleanup latency and UI responsiveness during normal use and a bulk deletion. Do not run checkpointing on the UI thread.
+
+No physical secure-erasure claim follows from these checks.
