@@ -10,7 +10,7 @@ Keep WAL and SQLCipher enabled. A normal checkpoint can leave old frames in the 
 
 Use disposable accounts and synthetic messages only. Test matching app and instrumentation builds from the same commit.
 
-API 35 CI runs the toggle check, a standalone SQLCipher busy-checkpoint fixture, and an offline test that inserts, searches, and deletes synthetic messages through Collie’s actual database. The live test checks Stable gating, one generation per synced batch, asynchronous completion on Beta, and preservation of a surviving searchable message. Process death and the remaining deletion paths below still need separate acceptance.
+API 35 CI runs the toggle check, a standalone SQLCipher busy-checkpoint fixture, and an offline test that inserts, searches, and deletes synthetic messages through Collie’s actual database. The live test checks Stable gating, one generation per synced batch, asynchronous completion on Beta, and preservation of a surviving searchable message. The separate Beta emulator restart test force-stops an offline, disposable app with a committed bulk deletion and a pending generation, then checks the normal cold-start resume, all 151 surviving messages, the attachment bytes, reactions, full-text consistency, and database integrity. Interrupting checkpoint acknowledgment, realistic in-place upgrade, and the remaining deletion paths still need separate acceptance.
 
 - Stable: the control is absent and new cleanup work is not scheduled.
 - Beta: the control is off by default in Settings → Collie → Hardening, and the choice survives restart.
