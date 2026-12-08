@@ -30,6 +30,7 @@ NAVIGATION_CLASS = 'org.thoughtcrime.securesms.components.settings.app.AppSettin
 PHONE_NAVIGATION_METHODS = [
     'settingsHomeOpensAppearanceAndBackMatchesLayout',
     'navigationOpensNotificationsStorageAndLinkedDevices',
+    'deletedMessageCleanupIsBetaOnlyAndPersists',
 ]
 TABLET_NAVIGATION_METHOD = 'splitPaneHomeSelectionFollowsSectionChange'
 

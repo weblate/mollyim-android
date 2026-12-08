@@ -1,0 +1,118 @@
+/*
+ * Copyright 2026 Collie contributors
+ * SPDX-License-Identifier: AGPL-3.0-only
+ */
+
+package org.thoughtcrime.securesms.database
+
+import android.os.SystemClock
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.thoughtcrime.securesms.flags.CollieFlags
+import org.thoughtcrime.securesms.keyvalue.SignalStore
+import org.thoughtcrime.securesms.mms.IncomingMessage
+import org.thoughtcrime.securesms.recipients.Recipient
+import org.thoughtcrime.securesms.service.KeyCachingService
+import org.thoughtcrime.securesms.testing.SignalActivityRule
+import java.util.UUID
+
+@RunWith(AndroidJUnit4::class)
+class DeletedMessageCleanupIntegrationTest {
+
+  @get:Rule
+  val harness = SignalActivityRule(othersCount = 1, networkEnabled = false)
+
+  @Test
+  fun localAndSyncedDeletesUseOneMarkerPerBatchAndKeepLiveSearchResults() {
+    val author = harness.others.single()
+    val threadId = SignalDatabase.threads.getOrCreateThreadIdFor(Recipient.resolved(author))
+    val db = SignalDatabase.writableDatabase
+    val timestamp = System.currentTimeMillis() - 10
+    val suffix = UUID.randomUUID().toString().replace("-", "")
+    val local = "localdelete$suffix"
+    val syncedA = "syncadelete$suffix"
+    val syncedB = "syncbdelete$suffix"
+    val survivor = "keepmessage$suffix"
+    val inserted = mutableListOf<Long>()
+
+    fun insert(body: String, offset: Long): Long {
+      val time = timestamp + offset
+      return SignalDatabase.messages.insertMessageInbox(
+        IncomingMessage(
+          type = MessageType.NORMAL,
+          from = author,
+          sentTimeMillis = time,
+          serverTimeMillis = time,
+          receivedTimeMillis = time,
+          body = body
+        ),
+        threadId
+      ).get().messageId.also { inserted += it }
+    }
+
+    val previous = SignalStore.settings.deletedMessageCleanupEnabled
+    try {
+      assertFalse("The synthetic account must be unlocked", KeyCachingService.isLocked())
+      assertNull(CollieDeleteSanitizer.pendingGeneration(db))
+      val localId = insert(local, 0)
+      val syncAId = insert(syncedA, 1)
+      val syncBId = insert(syncedB, 2)
+      val survivorId = insert(survivor, 3)
+      assertEquals(listOf(localId), search(db, local))
+      assertEquals(listOf(syncAId), search(db, syncedA))
+      assertEquals(listOf(syncBId), search(db, syncedB))
+      assertEquals(listOf(survivorId), search(db, survivor))
+
+      // Set the stored preference even in Stable to verify the runtime edition gate.
+      SignalStore.settings.deletedMessageCleanupEnabled = true
+      SignalDatabase.runInTransaction {
+        SignalDatabase.messages.deleteMessage(localId)
+        val localGeneration = CollieDeleteSanitizer.pendingGeneration(db)
+        assertEquals(CollieFlags.deletedMessageCleanup, localGeneration != null)
+
+        val unhandled = SignalDatabase.messages.deleteMessages(
+          listOf(MessageTable.SyncMessageId(author, timestamp + 1), MessageTable.SyncMessageId(author, timestamp + 2))
+        )
+        assertTrue(unhandled.isEmpty())
+        assertEquals(localGeneration?.plus(1), CollieDeleteSanitizer.pendingGeneration(db))
+      }
+
+      if (CollieFlags.deletedMessageCleanup) {
+        // Only the real post-commit worker can acknowledge the generation.
+        val deadline = SystemClock.elapsedRealtime() + 40_000
+        while (CollieDeleteSanitizer.pendingGeneration(db) != null && SystemClock.elapsedRealtime() < deadline) {
+          SystemClock.sleep(100)
+        }
+        assertNull("Cleanup did not acknowledge the committed deletes", CollieDeleteSanitizer.pendingGeneration(db))
+      }
+      for ((id, token) in listOf(localId to local, syncAId to syncedA, syncBId to syncedB)) {
+        assertFalse(rowExists(db, id))
+        assertTrue(search(db, token).isEmpty())
+      }
+      assertTrue(rowExists(db, survivorId))
+      assertEquals(listOf(survivorId), search(db, survivor))
+    } finally {
+      SignalStore.settings.deletedMessageCleanupEnabled = false
+      CollieDeleteSanitizer.onPreferenceChanged(false)
+      inserted.filter { rowExists(db, it) }.forEach { SignalDatabase.messages.deleteMessage(it) }
+      SignalStore.settings.deletedMessageCleanupEnabled = previous
+      CollieDeleteSanitizer.onPreferenceChanged(previous)
+    }
+  }
+
+  private fun rowExists(db: SQLiteDatabase, id: Long): Boolean =
+    db.query("SELECT _id FROM message WHERE _id = ?", arrayOf(id)).use { it.moveToFirst() }
+
+  private fun search(db: SQLiteDatabase, term: String): List<Long> =
+    db.query("SELECT rowid FROM message_fts WHERE message_fts MATCH ?", arrayOf(term)).use { cursor ->
+      buildList {
+        while (cursor.moveToNext()) add(cursor.getLong(0))
+      }
+    }
+}
