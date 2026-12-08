@@ -1,0 +1,92 @@
+name: Deleted-message database upgrade
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - app/src/main/java/org/thoughtcrime/securesms/database/CollieDeleteSanitizer.kt
+      - app/src/main/java/org/thoughtcrime/securesms/database/helpers/CollieDatabaseMigrations.kt
+      - app/src/androidTest/java/org/thoughtcrime/securesms/database/DeletedMessageCleanupUpgradeDeviceTest.kt
+      - tooling/ci/run_deleted_message_upgrade.sh
+      - .github/workflows/deleted-message-upgrade.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: deleted-message-upgrade-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  upgrade:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    name: Populated Beta 335 in-place upgrade on API 35
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      # trailblazer-v8.37.3-2-beta1, last published before the Collie ledger split.
+      BASELINE_SHA: 3efb6aff632491995b72e9f29fda1b81367909b4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/disk-cleanup
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.BASELINE_SHA }}
+          path: published-beta
+          persist-credentials: false
+      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6 # v6.4.0
+        with:
+          cache-read-only: true
+      - name: Build both Beta variants with the same disposable debug signer
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C published-beta rev-parse HEAD)" = "$BASELINE_SHA"
+          mkdir -p build/deleted-message-upgrade
+          printf 'baseline=%s\ncandidate=%s\n' "$BASELINE_SHA" "$GITHUB_SHA" > build/deleted-message-upgrade/source.txt
+          overlay=app/src/androidTest/java/org/thoughtcrime/securesms/database/DeletedMessageCleanupUpgradeDeviceTest.kt
+          cp "$overlay" "published-beta/$overlay"
+          test -z "$(git -C published-beta diff --name-only)"
+          test "$(git -C published-beta status --short --untracked-files=all)" = "?? $overlay"
+          sha256sum "$overlay" "published-beta/$overlay" > build/deleted-message-upgrade/test-source-sha256.txt
+          build_beta() {
+            cp tooling/gradle.properties.docker "$HOME/.gradle/gradle.properties"
+            ./gradlew --no-daemon --console=plain -PcollieBetaInstrumentation=true :app:assembleProdWebsiteBeta :app:assembleProdWebsiteBetaAndroidTest
+          }
+          (cd published-beta && build_beta)
+          cp published-beta/app/build/outputs/apk/prodWebsite/beta/app-prod-website-beta.apk build/deleted-message-upgrade/baseline.apk
+          cp published-beta/app/build/outputs/apk/androidTest/prodWebsite/beta/app-prod-website-beta-androidTest.apk build/deleted-message-upgrade/baseline-test.apk
+          # Reclaim the baseline build space before building the candidate.
+          rm -rf -- "$GITHUB_WORKSPACE/published-beta"
+          build_beta
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run the real database upgrade
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7_pro
+          ram-size: 2048M
+          cores: 2
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -feature -HardwareDecoder -no-snapshot -noaudio -no-boot-anim -camera-back none
+          script: bash tooling/ci/run_deleted_message_upgrade.sh build/deleted-message-upgrade/baseline.apk build/deleted-message-upgrade/baseline-test.apk app/build/outputs/apk/prodWebsite/beta/app-prod-website-beta.apk app/build/outputs/apk/androidTest/prodWebsite/beta/app-prod-website-beta-androidTest.apk
+      - name: Preserve upgrade evidence
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: deleted-message-upgrade-api35-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/deleted-message-upgrade/*.txt
+            build/deleted-message-upgrade/*.log
+          if-no-files-found: warn
+          retention-days: 14

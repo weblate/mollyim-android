@@ -14,6 +14,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.mms.IncomingMessage
@@ -105,6 +106,65 @@ class DeletedMessageCleanupIntegrationTest {
       CollieDeleteSanitizer.onPreferenceChanged(previous)
     }
   }
+
+  @Test
+  fun remoteDeleteAndExpiryPreserveUntouchedMessages() {
+    val author = harness.others.single()
+    val db = SignalDatabase.writableDatabase
+    val recipient = Recipient.resolved(author)
+    val threadId = SignalDatabase.threads.getOrCreateThreadIdFor(recipient)
+    val expiration = AppDependencies.expiringMessageManager
+    val timestamp = System.currentTimeMillis() - 10_000
+    val suffix = UUID.randomUUID().toString().replace("-", "")
+    val remoteBody = "remotedelete$suffix"
+    val expiryBody = "expiringmessage$suffix"
+    val keepBody = "untouchedmessage$suffix"
+    val ids = mutableListOf<Long>()
+    val previous = SignalStore.settings.deletedMessageCleanupEnabled
+
+    fun insert(body: String, offset: Long, expiresIn: Long = 0): Long =
+      MmsHelper.insert(recipient, body, timestamp + offset, expiresIn = expiresIn, threadId = threadId)
+        .also { ids += it }
+
+    try {
+      assertNull(CollieDeleteSanitizer.pendingGeneration(db))
+      val before = generation(db)
+      val remote = insert(remoteBody, 0)
+      val expires = insert(expiryBody, 1, expiresIn = 1_000)
+      val keep = insert(keepBody, 2)
+      assertEquals(listOf(remote), search(db, remoteBody))
+      assertEquals(listOf(expires), search(db, expiryBody))
+      SignalStore.settings.deletedMessageCleanupEnabled = true
+
+      SignalDatabase.messages.markAsRemoteDelete(SignalDatabase.messages.getMessageRecord(remote), harness.self.id)
+      assertTrue(rowExists(db, remote))
+      assertTrue(search(db, remoteBody).isEmpty())
+
+      SignalDatabase.messages.markExpireStarted(expires, timestamp)
+      expiration.scheduleDeletion(expires, true, timestamp, 1_000)
+      val deadline = SystemClock.elapsedRealtime() + 40_000
+      while ((rowExists(db, expires) || CollieDeleteSanitizer.pendingGeneration(db) != null) && SystemClock.elapsedRealtime() < deadline) {
+        SystemClock.sleep(100)
+      }
+      assertFalse("The expiration manager did not delete the fixture message", rowExists(db, expires))
+      assertNull(CollieDeleteSanitizer.pendingGeneration(db))
+      assertEquals(before + if (CollieFlags.deletedMessageCleanup) 2L else 0L, generation(db))
+      assertTrue(search(db, expiryBody).isEmpty())
+      assertEquals(listOf(keep), search(db, keepBody))
+      assertEquals(keepBody, SignalDatabase.messages.getMessageRecord(keep).body)
+    } finally {
+      SignalStore.settings.deletedMessageCleanupEnabled = false
+      CollieDeleteSanitizer.onPreferenceChanged(false)
+      ids.filter { rowExists(db, it) }.forEach { SignalDatabase.messages.deleteMessage(it) }
+      SignalStore.settings.deletedMessageCleanupEnabled = previous
+      CollieDeleteSanitizer.onPreferenceChanged(previous)
+    }
+  }
+
+  private fun generation(db: SQLiteDatabase): Long =
+    db.query("SELECT generation FROM ${CollieDeleteSanitizer.TABLE_NAME} WHERE id=1").use {
+      if (it.moveToFirst()) it.getLong(0) else 0
+    }
 
   private fun rowExists(db: SQLiteDatabase, id: Long): Boolean =
     db.query("SELECT _id FROM message WHERE _id = ?", arrayOf(id)).use { it.moveToFirst() }
