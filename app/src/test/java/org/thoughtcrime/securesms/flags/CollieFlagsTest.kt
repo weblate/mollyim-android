@@ -33,7 +33,6 @@ class CollieFlagsTest {
   @Test
   fun `all unpromoted Collie features are gated by TRAILBLAZER_BETA`() {
     val betaFlags = listOf(
-      CollieFlags.previewIndependentSharedLinks,
       CollieFlags.groupAdmission,
       CollieFlags.attachmentRemoval,
       CollieFlags.barkupRemoteBackup,
