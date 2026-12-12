@@ -60,7 +60,6 @@ class CollieFlagsTest {
       CollieFlags.customMessageRetention,
       CollieFlags.customAppearanceColor,
       CollieFlags.disableSwipeToArchive,
-      CollieFlags.maskSettingsPhoneNumber,
       CollieFlags.confirmPhoneNumberExposure
     )
 
