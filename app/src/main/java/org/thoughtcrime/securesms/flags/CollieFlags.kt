@@ -134,9 +134,9 @@ object CollieFlags {
   val maskSettingsPhoneNumber: Boolean
     get() = true
 
-  /** Gates 5-second confirmation prompts before exposing phone number in TrailBlazer Beta. */
+  /** Asks for confirmation, with a 5-second delay, before exposing the phone number. */
   val confirmPhoneNumberExposure: Boolean
-    get() = BuildConfig.TRAILBLAZER_BETA
+    get() = true
 
   /** Gates inline search filter chips, date presets, per-field clear, and date-range validation in TrailBlazer Beta. */
   val searchFilterChips: Boolean
