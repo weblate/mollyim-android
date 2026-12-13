@@ -215,7 +215,7 @@ edition = "stable"
 [layers.shared-links]
 kind = "feature"
 about = "Shared links in media overview with or without stored previews"
-edition = "beta"
+edition = "stable"
 flag = "previewIndependentSharedLinks"
 
 [layers.webview]

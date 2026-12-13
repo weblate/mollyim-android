@@ -13,8 +13,9 @@ object CollieFlags {
   val userTheming: Boolean
     get() = true
 
+  /** Lists message links in shared media with or without a stored link preview. */
   val previewIndependentSharedLinks: Boolean
-    get() = BuildConfig.TRAILBLAZER_BETA
+    get() = true
 
   val appUpdatesInCollieSettings: Boolean
     get() = true

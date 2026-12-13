@@ -364,7 +364,7 @@ class MediaOverviewRepository(
     val link = record.linkPreview
 
     val kind = when {
-      record.linkPreviewJson != null -> MediaOverviewItem.Kind.LINK
+      record.linkPreviewJson != null || attachment == null -> MediaOverviewItem.Kind.LINK
       slide == null -> MediaOverviewItem.Kind.DOCUMENT
       slide.hasAudio() -> MediaOverviewItem.Kind.AUDIO
       slide.hasVideo() -> MediaOverviewItem.Kind.VIDEO
@@ -396,7 +396,7 @@ class MediaOverviewRepository(
       threadName = thread.getDisplayName(context),
       isThreadGroup = thread.isGroup,
       isNoteToSelf = sender.isSelf && thread.isSelf,
-      linkUrl = link?.url,
+      linkUrl = link?.url ?: record.linkUrl,
       linkTitle = link?.title,
       archiveHint = if (showArchiveHint && (kind == MediaOverviewItem.Kind.AUDIO || kind == MediaOverviewItem.Kind.DOCUMENT)) attachment?.toArchiveHint() else null,
       canRemoveAttachment = MediaActions.canOfferAttachmentRemoval(record)
