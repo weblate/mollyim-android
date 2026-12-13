@@ -370,7 +370,8 @@ jobs:
       - name: Combine and verify all unit test results
         env:
           SHARD_RESULT: ${{ needs.unit-test-shards.result }}
-          MODULES_SHADOW: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == '0cwa/collieim-android' && !github.event.pull_request.draft && (github.event.action != 'edited' || github.event.changes.base.ref.from) }}
+          # After a base change the last operand is the old branch name, so convert it for the shell.
+          MODULES_SHADOW: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == '0cwa/collieim-android' && !github.event.pull_request.draft && (github.event.action != 'edited' || github.event.changes.base.ref.from) && 'true' || 'false' }}
           CI_TEST_POLICY: .github/ci-required-tests.json
         run: |
           for shard in app-0 app-1 modules; do
