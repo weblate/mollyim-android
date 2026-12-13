@@ -601,7 +601,7 @@ flag = "maskSettingsPhoneNumber"
 [layers.confirm-phone-number-exposure]
 kind = "feature"
 about = "Delayed confirmation dialogs before exposing phone number in privacy settings"
-edition = "beta"
+edition = "stable"
 flag = "confirmPhoneNumberExposure"
 
 [layers.search-filter-chips]

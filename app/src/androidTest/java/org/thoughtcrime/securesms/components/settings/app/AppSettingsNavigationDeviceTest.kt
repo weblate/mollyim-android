@@ -512,7 +512,6 @@ class AppSettingsNavigationDeviceTest {
 
   @Test
   fun phoneNumberExposureChangesRequireConfirmationAndCaptureApi35Evidence() {
-    assumeTrue("Requires TrailBlazer Beta confirmPhoneNumberExposure", CollieFlags.confirmPhoneNumberExposure)
     var sharing = false
     var discoverable = false
     mockkObject(PhoneNumberPrivacySettingsRepository)
