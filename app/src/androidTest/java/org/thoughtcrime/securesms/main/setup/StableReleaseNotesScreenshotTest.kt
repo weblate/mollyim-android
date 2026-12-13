@@ -54,11 +54,11 @@ class StableReleaseNotesScreenshotTest {
   private val context: Context get() = instrumentation.targetContext
 
   @Test
-  fun stableHotfixShowsSettingsFixAndRoundSync() {
-    val release = context.assets.open("${ProjectLog.ASSET_DIR}/${ProjectLog.RELEASES_DIR}/stable/8.37.3-2.txt")
+  fun preparedStableReleaseShowsItsHighlights() {
+    val release = context.assets.open("${ProjectLog.ASSET_DIR}/${ProjectLog.RELEASES_DIR}/stable/8.39.2-1.txt")
       .bufferedReader().use { it.readText() }
-    val notes = ProjectLog.notes(listOf(release), emptyList(), "8.37.3-2", prepared = true)
-    assertEquals(CollieReleaseNotes.STABLE_8_37_3_2, notes.current.highlightsId)
+    val notes = ProjectLog.notes(listOf(release), emptyList(), "8.39.2-1", prepared = true)
+    assertEquals(CollieReleaseNotes.STABLE_8_39_2_1, notes.current.highlightsId)
 
     compose.setContent {
       SignalTheme {
@@ -75,9 +75,9 @@ class StableReleaseNotesScreenshotTest {
       }
     }
 
-    compose.onNodeWithText(context.getString(R.string.CollieWhatsNew__settings_crash_fix_title)).assertIsDisplayed()
-    compose.onNodeWithText(context.getString(R.string.CollieWhatsNew__round_sync_title)).assertIsDisplayed()
-    saveScreenshot("stable-hotfix-whats-new")
+    compose.onNodeWithText(context.getString(R.string.CollieWhatsNew__number_privacy_title)).assertIsDisplayed()
+    compose.onNodeWithText(context.getString(R.string.CollieWhatsNew__palettes_title)).assertIsDisplayed()
+    saveScreenshot("stable-prepared-whats-new")
   }
 
   @Test

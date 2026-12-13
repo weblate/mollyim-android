@@ -25,7 +25,7 @@ HOST_METHODS = {
 DEVICE_CLASS = 'org.thoughtcrime.securesms.components.settings.app.AppSettingsNavigationDeviceTest'
 RELEASE_NOTES_CLASS = 'org.thoughtcrime.securesms.main.setup.StableReleaseNotesScreenshotTest'
 RELEASE_NOTES_METHODS = {
-    'stableHotfixShowsSettingsFixAndRoundSync',
+    'preparedStableReleaseShowsItsHighlights',
     'stableReleaseActionOpensWhatsNewHighlightsAndCapturesBothScreens',
 }
 DEVICE_METHODS = {
@@ -40,7 +40,7 @@ SCREENSHOTS = {
     'settings-home.png', 'appearance-settings.png', 'settings-support.png', 'account-settings.png',
     'stable-collie-settings.png', 'stable-project-log.png', 'stable-media-menu.png',
     'stable-release-action.png', 'stable-whats-new-highlights.png',
-    'stable-hotfix-whats-new.png',
+    'stable-prepared-whats-new.png',
     'notifications-settings.png', 'data-and-storage.png', 'linked-devices.png',
 }
 ANDROID = '{http://schemas.android.com/apk/res/android}'

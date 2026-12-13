@@ -25,7 +25,7 @@
         "org.thoughtcrime.securesms.mediapreview.MediaThemeRuntimeTest"
       ],
       "methods": {
-        "org.thoughtcrime.securesms.main.setup.StableReleaseNotesScreenshotTest": ["stableReleaseActionOpensWhatsNewHighlightsAndCapturesBothScreens", "stableHotfixShowsSettingsFixAndRoundSync"],
+        "org.thoughtcrime.securesms.main.setup.StableReleaseNotesScreenshotTest": ["stableReleaseActionOpensWhatsNewHighlightsAndCapturesBothScreens", "preparedStableReleaseShowsItsHighlights"],
         "org.thoughtcrime.securesms.wallpaper.crop.PhotoWallpaperAutomaticColorTest": ["photoColorReachesThePickerPreviewAndReadableOutgoingBubbles"],
         "org.thoughtcrime.securesms.apkupdate.CollieUpdateSettingsTest": ["androidVerifiesThePinnedRepositorySigner", "updateSettingsShowTheReleaseAndOpenOnlyTheOfficialPage"],
         "org.thoughtcrime.securesms.components.settings.app.StoriesSettingsNavigationTest": ["storiesFollowsChatsAndOpensFromSettingsHome"],

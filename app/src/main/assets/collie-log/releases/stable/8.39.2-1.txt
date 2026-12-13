@@ -1,0 +1,68 @@
+version: 8.39.2-1
+date: 2026-12-13
+tag: v8.39.2-1
+highlights: stable-8.39.2-1
+
+topic: push
+pr: 361
+Collie checks encrypted UnifiedPush about once an hour to catch outages sooner.
+
+topic: push
+pr: 358
+Type or paste a MollySocket setup link instead of scanning its QR code.
+
+topic: notifications
+pr: 345
+Silence reactions separately with their own Android notification channel.
+
+topic: backups
+pr: 374
+Viewing a protected backup recovery key asks you to unlock once instead of twice.
+
+topic: privacy
+pr: 451
+Debug logs are saved on your phone instead of being uploaded.
+
+topic: privacy
+pr: 354
+Settings hides your phone number until you tap it.
+
+topic: privacy
+pr: 347
+Privacy settings ask you to confirm before everyone can see your phone number or find you by it.
+
+topic: security
+pr: 413
+On Android 15 and later, the key behind your passphrase works only while your phone is unlocked.
+
+topic: security
+pr: 362
+Lock Collie after the screen turns off, after it sits unused, or both, each with its own timeout.
+
+topic: settings
+pr: 474
+The Links tab in shared media lists links that have no preview.
+
+topic: settings
+pr: 443
+Message Details shows which of the sender’s devices sent a message.
+
+topic: look
+pr: 452
+Automatic chat bubble colors follow your palette when a chat has no wallpaper.
+
+topic: look
+pr: 350
+Choose a color palette or Pure black in Appearance.
+
+topic: look
+pr: 344
+The message box uses your chat text size.
+
+topic: fixes
+pr: 463
+Calls end properly when you hang up while they are still connecting.
+
+topic: signal
+pr: 467
+Updated to Signal 8.39.2, with favorite stickers.
