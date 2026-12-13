@@ -8,6 +8,7 @@ package org.thoughtcrime.securesms.components.settings.app.backups.local
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import androidx.documentfile.provider.DocumentFile
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
@@ -100,6 +101,34 @@ class LocalBackupsViewModel : ViewModel(), BackupKeyCredentialManagerHandler {
     SignalStore.backup.newLocalBackupsDirectory = uri.toString()
   }
 
+  /**
+   * Moves the backup location to [uri] while backups stay on. Existing backups are not moved. Keeps the current folder
+   * when Collie can't write to [uri], because losing access to the backup folder turns backups off.
+   */
+  suspend fun changeBackupDirectory(context: Context, uri: Uri): BackupFolderChangeResult = withContext(Dispatchers.IO) {
+    if (uri.toString() == SignalStore.backup.newLocalBackupsDirectory) {
+      return@withContext BackupFolderChangeResult.UNCHANGED
+    }
+
+    val flags = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+    try {
+      context.contentResolver.takePersistableUriPermission(uri, flags)
+    } catch (e: SecurityException) {
+      Log.w(TAG, "Unable to keep access to the new backup folder", e)
+      return@withContext BackupFolderChangeResult.FAILED
+    }
+
+    val folder = DocumentFile.fromTreeUri(context, uri)
+    if (folder == null || !folder.exists() || !folder.canRead() || !folder.canWrite()) {
+      Log.w(TAG, "Unable to write to the new backup folder")
+      context.contentResolver.releasePersistableUriPermission(uri, flags)
+      return@withContext BackupFolderChangeResult.FAILED
+    }
+
+    SignalStore.backup.newLocalBackupsDirectory = uri.toString()
+    BackupFolderChangeResult.CHANGED
+  }
+
   fun refreshSettingsState() {
     val context = AppDependencies.application
     val roundSyncSummary = RoundSyncBackupSettings.summary(context)
@@ -184,6 +213,8 @@ class LocalBackupsViewModel : ViewModel(), BackupKeyCredentialManagerHandler {
     LocalBackupJob.enqueueArchive(false)
   }
 }
+
+enum class BackupFolderChangeResult { CHANGED, UNCHANGED, FAILED }
 
 private fun getDisplayName(context: Context, directoryUri: String?): String? {
   if (directoryUri == null) {

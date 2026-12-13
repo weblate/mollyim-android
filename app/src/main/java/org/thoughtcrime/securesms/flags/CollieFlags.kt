@@ -87,6 +87,10 @@ object CollieFlags {
   val backupMediaSelection: Boolean
     get() = BuildConfig.TRAILBLAZER_BETA
 
+  /** Gates changing the on-device backup folder while backups stay on in TrailBlazer Beta. */
+  val backupFolderChange: Boolean
+    get() = BuildConfig.TRAILBLAZER_BETA
+
   /** Gates toggling audio focus requests during voice-note recording in TrailBlazer Beta. */
   val voiceNoteAudioFocus: Boolean
     get() = BuildConfig.TRAILBLAZER_BETA

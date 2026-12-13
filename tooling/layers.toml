@@ -580,6 +580,12 @@ about = "Selective media categories when creating local backups"
 edition = "beta"
 flag = "backupMediaSelection"
 
+[layers.backup-folder-change]
+kind = "feature"
+about = "Change the on-device backup folder while backups stay on"
+edition = "beta"
+flag = "backupFolderChange"
+
 [layers.custom-message-retention]
 kind = "feature"
 about = "Custom day-count message retention duration"

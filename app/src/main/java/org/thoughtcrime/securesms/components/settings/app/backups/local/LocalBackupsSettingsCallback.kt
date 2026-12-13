@@ -38,6 +38,7 @@ sealed interface LocalBackupsSettingsCallback {
   fun onViewBackupKeyClick()
   fun onLearnMoreClick()
   fun onLaunchBackupLocationPickerClick()
+  fun onChangeBackupFolderClick()
   fun onTurnOffAndDeleteConfirmed()
   fun onViewOptimizeStorageSettingClick()
 
@@ -51,6 +52,7 @@ sealed interface LocalBackupsSettingsCallback {
     override fun onViewBackupKeyClick() = Unit
     override fun onLearnMoreClick() = Unit
     override fun onLaunchBackupLocationPickerClick() = Unit
+    override fun onChangeBackupFolderClick() = Unit
     override fun onTurnOffAndDeleteConfirmed() = Unit
     override fun onViewOptimizeStorageSettingClick() = Unit
   }
@@ -59,6 +61,7 @@ sealed interface LocalBackupsSettingsCallback {
 class DefaultLocalBackupsSettingsCallback(
   private val activity: FragmentActivity,
   private val chooseBackupLocationLauncher: ActivityResultLauncher<Uri?>,
+  private val changeBackupFolderLauncher: ActivityResultLauncher<Uri?>,
   private val viewModel: LocalBackupsViewModel,
   private val parentEventEmitter: (AppSettingsNavigationEvent) -> Unit
 ) : LocalBackupsSettingsCallback {
@@ -74,9 +77,18 @@ class DefaultLocalBackupsSettingsCallback(
   }
 
   override fun onLaunchBackupLocationPickerClick() {
+    Log.d(TAG, "Starting choose backup location dialog")
+    launchFolderPicker(chooseBackupLocationLauncher, SignalStore.settings.latestSignalBackupDirectory)
+  }
+
+  override fun onChangeBackupFolderClick() {
+    Log.d(TAG, "Starting change backup folder dialog")
+    launchFolderPicker(changeBackupFolderLauncher, SignalStore.backup.newLocalBackupsDirectory?.let(Uri::parse))
+  }
+
+  private fun launchFolderPicker(launcher: ActivityResultLauncher<Uri?>, initialFolder: Uri?) {
     try {
-      Log.d(TAG, "Starting choose backup location dialog")
-      chooseBackupLocationLauncher.launch(SignalStore.settings.latestSignalBackupDirectory)
+      launcher.launch(initialFolder)
     } catch (_: ActivityNotFoundException) {
       Toast.makeText(activity, R.string.BackupDialog_no_file_picker_available, Toast.LENGTH_LONG).show()
     }
