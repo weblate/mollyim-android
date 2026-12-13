@@ -55,6 +55,9 @@ The releases retain Signal's messaging and calling features and Molly's addition
 - Proxy and Tor support.
 - WebSocket and [UnifiedPush](#free-and-open-source) notifications as alternatives to Google's push service, with encrypted push for linked Android devices.
 - Opt-in controls that require your current PIN to change recovery PIN settings and phone authentication to access or rotate your backup recovery key.
+- Color palettes, Pure black, and outgoing bubble colors that follow your palette or photo wallpaper.
+- Your phone number hidden on the Settings screen until you tap it, and a confirmation in Privacy settings before everyone can see or find it.
+- A Links tab that lists a chat's shared links even when previews are off.
 - A setup checklist, delivery alerts, and an offline release history under **Settings → Collie** and **Settings → Help**.
 
 > [!CAUTION]
@@ -64,8 +67,9 @@ The releases retain Signal's messaging and calling features and Molly's addition
 
 Try these features in [Collie TrailBlazer](https://github.com/0cwa/collieim-android/releases/tag/trailblazer-v8.37.3-1-beta1).
 
-- Choose an appearance palette or Pure black, and let photo wallpapers set your outgoing bubble color.
-- Find shared links in a chat's Links tab even when previews are off, and remove selected local attachments while keeping their messages.
+- Translate incoming messages offline with Collieglot.
+- Sort chats into tabs with your own rules, and filter messages that contain words you choose.
+- Remove selected local attachments while keeping their messages.
 - Choose whose group additions Collie accepts automatically.
 
 ## Free and open source
