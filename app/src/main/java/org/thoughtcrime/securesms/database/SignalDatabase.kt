@@ -88,7 +88,7 @@ open class SignalDatabase(private val context: Application, databaseSecret: Data
 
   @VisibleForTesting
   internal fun configureCollieDatabase(db: SignalSQLiteDatabase) {
-    CollieDatabaseMigrations.recoverLegacyBetaDatabaseOnConfigure(context, db)
+    CollieDatabaseMigrations.recoverLegacyBetaDatabase(context, db)
   }
 
   override fun onOpen(db: net.zetetic.database.sqlcipher.SQLiteDatabase) {

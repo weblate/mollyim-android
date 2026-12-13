@@ -31,7 +31,7 @@ object CollieDatabaseMigrations {
   private const val META_VERSION_COLUMN = "schema_version"
   private const val META_SINGLETON_ID = 1
 
-  const val LEGACY_DOWNGRADE_TARGET_VERSION = 333
+  private const val LEGACY_DOWNGRADE_TARGET_VERSION = 333
   private const val LEGACY_DOWNGRADE_MIN_VERSION = 334
   private const val LEGACY_DOWNGRADE_MAX_VERSION = 335
 
@@ -125,10 +125,9 @@ object CollieDatabaseMigrations {
 
   /**
    * Checks whether [db] carries the Collie schema columns expected for pre-alignment build [version]
-   * (`334..335`). Used both by [SignalDatabase.onConfigure] and V1 backup restore normalization.
+   * (`334..335`).
    */
-  @JvmStatic
-  fun hasLegacyBetaSchema(db: SupportSQLiteDatabase, version: Int): Boolean {
+  private fun hasLegacyBetaSchema(db: SupportSQLiteDatabase, version: Int): Boolean {
     if (!isLegacyBetaDatabaseVersion(version) || !SqlUtil.tableExists(db, MessageTable.TABLE_NAME)) {
       return false
     }
@@ -157,7 +156,8 @@ object CollieDatabaseMigrations {
   }
 
   /**
-   * Runs inside [SignalDatabase.onConfigure] before SQLCipher reads `PRAGMA user_version`.
+   * Runs inside [SignalDatabase.onConfigure] before SQLCipher reads `PRAGMA user_version`, and at the end of a
+   * V1 backup restore.
    *
    * Keep this Beta 1 recovery path until TrailBlazer Beta 1 is no longer supported so direct upgrades
    * from Beta 1 (`334..335`) to aligned `333` or any future upstream Signal release (`334+`) normalize
@@ -165,7 +165,7 @@ object CollieDatabaseMigrations {
    * Signal migrations.
    */
   @JvmStatic
-  fun recoverLegacyBetaDatabaseOnConfigure(context: Application, db: SignalSqliteDatabase): Boolean {
+  fun recoverLegacyBetaDatabase(context: Application, db: SignalSqliteDatabase): Boolean {
     if (db.isReadOnly) {
       return false
     }

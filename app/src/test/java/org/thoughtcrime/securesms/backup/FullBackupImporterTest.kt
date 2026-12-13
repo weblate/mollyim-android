@@ -1,6 +1,7 @@
 package org.thoughtcrime.securesms.backup
 
 import android.app.Application
+import android.content.ContentValues
 import androidx.test.core.app.ApplicationProvider
 import io.mockk.every
 import io.mockk.justRun
@@ -341,7 +342,8 @@ class FullBackupImporterTest {
           )
 
           assertEquals(333, backing.version)
-          assertFalse(SqlUtil.tableExists(backing, CollieDatabaseMigrations.META_TABLE_NAME))
+          // Without this marker, a later start can mistake a partly upgraded database for an unrepaired Beta 1 one.
+          assertEquals(CollieDatabaseMigrations.DATABASE_VERSION, CollieDatabaseMigrations.getAppliedVersion(backing))
           backing.query("SELECT _id, body, source_kind, source_device_id, local_event_expires_at FROM message").use { cursor ->
             assertTrue(cursor.moveToFirst())
             assertEquals(1L, cursor.getLong(0))
@@ -467,6 +469,8 @@ class FullBackupImporterTest {
       every { beginTransaction() } answers { backing.beginTransaction() }
       every { endTransaction() } answers { backing.endTransaction() }
       every { setTransactionSuccessful() } answers { backing.setTransactionSuccessful() }
+      every { inTransaction() } answers { backing.inTransaction() }
+      every { insertWithOnConflict(any(), any(), any(), any()) } answers { backing.insert(firstArg(), arg(3), thirdArg<ContentValues>()) }
       every { version } answers { backing.version }
       every { version = any() } answers { backing.version = firstArg() }
       every { execSQL(any<String>()) } answers { backing.execSQL(firstArg<String>()) }
@@ -475,6 +479,7 @@ class FullBackupImporterTest {
       every { query(any<String>(), any<Array<out Any?>>()) } answers { backing.query(firstArg<String>(), secondArg<Array<out Any?>>()) }
       every { rawQuery(any<String>(), isNull()) } answers { backing.query(firstArg<String>()) }
       every { rawQuery(any<String>(), any<Array<out Any?>>()) } answers { backing.query(firstArg<String>(), secondArg<Array<out Any?>>()) }
+      every { rawQuery(any<String>(), *anyVararg()) } answers { backing.query(firstArg<String>(), secondArg<Array<out Any?>>()) }
       every { update(any(), any(), any(), any(), any()) } answers {
         backing.update(firstArg(), secondArg(), thirdArg(), arg(3), arg(4))
       }
