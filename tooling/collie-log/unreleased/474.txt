@@ -1,0 +1,3 @@
+topic: settings
+pr: 474
+The Links tab in shared media lists links that have no preview.

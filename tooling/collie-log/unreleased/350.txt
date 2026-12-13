@@ -1,0 +1,3 @@
+topic: look
+pr: 350
+Choose a color palette or Pure black in Appearance.

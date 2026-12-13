@@ -1,0 +1,3 @@
+topic: privacy
+pr: 354
+Settings hides your phone number until you tap it.
