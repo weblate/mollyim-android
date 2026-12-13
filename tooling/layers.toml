@@ -595,7 +595,7 @@ flag = "customAppearanceColor"
 [layers.mask-settings-phone-number]
 kind = "feature"
 about = "Mask user phone number on Settings home until revealed"
-edition = "beta"
+edition = "stable"
 flag = "maskSettingsPhoneNumber"
 
 [layers.confirm-phone-number-exposure]

@@ -130,9 +130,9 @@ object CollieFlags {
   val disableSwipeToArchive: Boolean
     get() = BuildConfig.TRAILBLAZER_BETA
 
-  /** Gates masking the user's phone number on Settings home until revealed in TrailBlazer Beta. */
+  /** Masks the user's phone number on Settings home until revealed. */
   val maskSettingsPhoneNumber: Boolean
-    get() = BuildConfig.TRAILBLAZER_BETA
+    get() = true
 
   /** Gates 5-second confirmation prompts before exposing phone number in TrailBlazer Beta. */
   val confirmPhoneNumberExposure: Boolean

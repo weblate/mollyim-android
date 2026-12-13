@@ -492,7 +492,6 @@ class AppSettingsNavigationDeviceTest {
 
   @Test
   fun settingsProfilePhoneNumberCanBeRevealedAndHidden() {
-    assumeTrue("Requires TrailBlazer Beta maskSettingsPhoneNumber", CollieFlags.maskSettingsPhoneNumber)
     val number = SignalE164Util.prettyPrint(harness.self.e164.get())
     ActivityScenario.launch<AppSettingsNavigationActivity>(AppSettingsActivity.home(harness.context)).use { scenario ->
       awaitNode(AppSettingsTestTags.BUTTON_PHONE_VISIBILITY)
