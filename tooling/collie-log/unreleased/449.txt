@@ -1,0 +1,3 @@
+topic: settings
+pr: 449
+Keep messages for an exact number of days.

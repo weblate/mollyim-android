@@ -1,0 +1,3 @@
+topic: settings
+pr: 355
+Share several saved photos or files at once.

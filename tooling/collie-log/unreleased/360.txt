@@ -1,0 +1,3 @@
+topic: settings
+pr: 360
+Pick chat media and avatars with Android’s own file picker.

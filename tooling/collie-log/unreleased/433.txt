@@ -1,0 +1,3 @@
+topic: look
+pr: 433
+Pick any color for Collie’s theme, or use your system color for chat bubbles.

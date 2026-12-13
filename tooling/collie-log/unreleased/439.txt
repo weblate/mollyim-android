@@ -1,0 +1,3 @@
+topic: settings
+pr: 439
+Group related chats into a hub and open them from one place.

@@ -1,0 +1,3 @@
+topic: settings
+pr: 438
+Sort chats into tabs with your own rules, and collect the rest in an Other tab.

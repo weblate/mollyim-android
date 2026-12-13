@@ -1,0 +1,3 @@
+topic: settings
+pr: 446
+Pause and resume a voice note while you record it.

@@ -1,0 +1,3 @@
+topic: settings
+pr: 366
+Choose which way to swipe to reply, or turn off swipe to archive.

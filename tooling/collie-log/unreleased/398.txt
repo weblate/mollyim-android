@@ -1,0 +1,3 @@
+topic: security
+pr: 398
+Lock Collie when a USB connection is made.
