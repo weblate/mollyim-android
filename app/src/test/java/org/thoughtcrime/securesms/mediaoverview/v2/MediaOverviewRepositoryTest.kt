@@ -26,19 +26,28 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.signal.core.models.database.AttachmentId
+import org.signal.core.models.recipients.RecipientId
 import org.signal.core.util.logging.Log
 import org.signal.mediaoverview.MediaOverviewItem
 import org.thoughtcrime.securesms.database.AttachmentTable
+import org.thoughtcrime.securesms.database.MediaTable
 import org.thoughtcrime.securesms.database.MessageTable
 import org.thoughtcrime.securesms.database.SignalDatabase
 import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.jobs.MultiDeviceDeleteSyncJob
+import org.thoughtcrime.securesms.keyvalue.SignalStore
+import org.thoughtcrime.securesms.recipients.Recipient
 import org.thoughtcrime.securesms.testing.CoroutineDispatcherRule
 import org.thoughtcrime.securesms.testutil.SystemOutLogger
 import org.thoughtcrime.securesms.util.AttachmentUtil
+import org.thoughtcrime.securesms.util.DateUtils
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class MediaOverviewRepositoryTest {
+
+  companion object {
+    private val RECIPIENT_ID = RecipientId.from(1)
+  }
 
   private val testDispatcher = UnconfinedTestDispatcher()
 
@@ -153,5 +162,47 @@ class MediaOverviewRepositoryTest {
     verify(exactly = 0) { attachments.removeAttachmentLocally(any()) }
     verify(exactly = 0) { AttachmentUtil.deleteAttachments(any(), any()) }
     verify(exactly = 0) { MultiDeviceDeleteSyncJob.enqueueMessageDeletes(any()) }
+  }
+
+  @Test
+  fun `a link without a stored preview opens the address from the message`() = runTest(testDispatcher) {
+    val item = toItem(linkRecord(linkUrl = "https://signal.org/body-only"))
+
+    assertThat(item.kind).isEqualTo(MediaOverviewItem.Kind.LINK)
+    assertThat(item.linkUrl).isEqualTo("https://signal.org/body-only")
+  }
+
+  @Test
+  fun `a link with a stored preview keeps the preview address and title`() = runTest(testDispatcher) {
+    val preview = """[{"url":"https://signal.org","title":"Signal","description":"","date":0,"attachmentId":null}]"""
+
+    val item = toItem(linkRecord(linkUrl = "https://signal.org", linkPreviewJson = preview))
+
+    assertThat(item.kind).isEqualTo(MediaOverviewItem.Kind.LINK)
+    assertThat(item.linkUrl).isEqualTo("https://signal.org")
+    assertThat(item.linkTitle).isEqualTo("Signal")
+  }
+
+  private suspend fun toItem(record: MediaTable.MediaRecord): MediaOverviewItem {
+    mockkObject(SignalStore)
+    every { SignalStore.internal } returns mockk { every { showArchiveStateHint } returns false }
+    mockkStatic(DateUtils::class)
+    every { DateUtils.formatDateWithoutDayOfWeek(any(), any()) } returns ""
+
+    return repository.toItems(listOf(record), mapOf(RECIPIENT_ID to mockk<Recipient>(relaxed = true))).single()
+  }
+
+  private fun linkRecord(linkUrl: String, linkPreviewJson: String? = null): MediaTable.MediaRecord {
+    return MediaTable.MediaRecord(
+      attachment = null,
+      recipientId = RECIPIENT_ID,
+      threadRecipientId = RECIPIENT_ID,
+      threadId = 1,
+      messageId = 1,
+      date = 0,
+      isOutgoing = false,
+      linkPreviewJson = linkPreviewJson,
+      linkUrl = linkUrl
+    )
   }
 }
