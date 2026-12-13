@@ -17,6 +17,7 @@ import androidx.sqlite.db.SupportSQLiteProgram
 import androidx.sqlite.db.SupportSQLiteQuery
 import androidx.sqlite.db.SupportSQLiteStatement
 import org.sqlite.SQLiteException
+import java.io.File
 import java.sql.Connection
 import java.sql.DriverManager
 import java.sql.PreparedStatement
@@ -39,6 +40,13 @@ class JdbcSqliteDatabase private constructor(private val connection: Connection)
     fun createInMemory(): JdbcSqliteDatabase {
       Class.forName("org.sqlite.JDBC")
       val connection = DriverManager.getConnection("jdbc:sqlite::memory:")
+      connection.autoCommit = true
+      return JdbcSqliteDatabase(connection)
+    }
+
+    fun openFile(file: File): JdbcSqliteDatabase {
+      Class.forName("org.sqlite.JDBC")
+      val connection = DriverManager.getConnection("jdbc:sqlite:${file.absolutePath}")
       connection.autoCommit = true
       return JdbcSqliteDatabase(connection)
     }
