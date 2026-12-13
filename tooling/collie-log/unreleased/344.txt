@@ -1,3 +1,0 @@
-topic: look
-pr: 344
-The message box uses your chat text size.

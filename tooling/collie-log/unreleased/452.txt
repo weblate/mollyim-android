@@ -1,3 +1,0 @@
-topic: look
-pr: 452
-Automatic chat bubble colors follow your palette when a chat has no wallpaper.

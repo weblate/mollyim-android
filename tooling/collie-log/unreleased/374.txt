@@ -1,3 +1,0 @@
-topic: backups
-pr: 374
-Viewing a protected backup recovery key asks you to unlock once instead of twice.
