@@ -1,3 +1,3 @@
 topic: privacy
 pr: 347
-Confirm before everyone can see your phone number or find you by it.
+Privacy settings ask you to confirm before everyone can see your phone number or find you by it.

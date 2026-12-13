@@ -120,9 +120,9 @@
 
     <!-- Stable 8.39.2-1 highlights -->
     <string name="CollieWhatsNew__number_privacy_title">Keep your phone number to yourself</string>
-    <string name="CollieWhatsNew__number_privacy_body">Settings hides your number until you tap it. Collie also asks you to confirm before everyone can see your number or find you by it.</string>
+    <string name="CollieWhatsNew__number_privacy_body">Settings hides your number until you tap it, and asks you to confirm before you let everyone see it or find you by it.</string>
     <string name="CollieWhatsNew__palettes_title">Choose Collie’s colors</string>
-    <string name="CollieWhatsNew__palettes_body">Pick a color palette or Pure black in Appearance. Chat bubbles set to Automatic follow your palette.</string>
+    <string name="CollieWhatsNew__palettes_body">Pick a color palette or Pure black in Appearance. Chat bubbles set to Automatic follow your palette when a chat has no wallpaper.</string>
     <string name="CollieWhatsNew__shared_links_title">Find every shared link</string>
     <string name="CollieWhatsNew__shared_links_body">The Links tab in a chat’s shared media now lists links that have no preview.</string>
     <string name="CollieWhatsNew__local_debug_logs_title">Debug logs stay on your phone</string>
