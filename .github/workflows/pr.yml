@@ -188,6 +188,8 @@ jobs:
         with:
           cache-read-only: ${{ matrix.shard == 'app-1' || github.ref != 'refs/heads/main' }}
           cache-cleanup: ${{ matrix.shard == 'app-1' && 'on-success' || 'always' }}
+          # Compiled app code has its own cache below.
+          gradle-home-cache-excludes: caches/build-cache-1
       - run: cp tooling/gradle.properties.docker "$HOME/.gradle/gradle.properties"
       - name: Restore Robolectric android-all jars
         id: robolectric-cache
@@ -198,6 +200,14 @@ jobs:
       - name: Fetch missing Robolectric android-all jars
         timeout-minutes: 20
         run: bash tooling/ci/prefetch-robolectric-jars.sh
+      # main always compiles everything itself and saves the result. Pull requests start from that and compile only what they change.
+      - name: Reuse the code main already compiled
+        if: ${{ matrix.shard != 'modules' && github.event_name == 'pull_request' }}
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ~/.gradle/caches/build-cache-1
+          key: app-tests-compiled-${{ github.event.pull_request.base.sha }}
+          restore-keys: app-tests-compiled-
       - name: Run unit test shard
         if: ${{ matrix.shard != 'modules' || github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != '0cwa/collieim-android' || github.event.pull_request.draft || (github.event.action == 'edited' && !github.event.changes.base.ref.from) }}
         env:
@@ -205,6 +215,10 @@ jobs:
           JAVA_TOOL_OPTIONS: -Drobolectric.dependency.repo.url=https://maven-central.storage-download.googleapis.com/maven2
           PROFILE_GRADLE: ${{ github.repository == '0cwa/collieim-android' && github.event_name == 'push' && github.ref == 'refs/heads/main' && (matrix.shard == 'app-0' || matrix.shard == 'app-1') && 'true' || 'false' }}
         run: |
+          # Two test processes and a smaller build heap fit in a runner's 16 GB. --rerun: never take a test result from the cache.
+          app_tests=(-PcollieHostJniDir=build/host-tests/resources -PcollieAppTestShard="${SHARD#app-}" -PcollieAppTestForks=2 --build-cache
+            '-Dorg.gradle.jvmargs=-Xmx7g -Xms256m -XX:MaxMetaspaceSize=1g -XX:ReservedCodeCacheSize=512m -XX:+UseParallelGC'
+            :app:testProdWebsiteDebugUnitTest --rerun)
           if [ "$SHARD" = modules ]; then
             ./gradlew --no-daemon --continue -PcollieHostJniDir=build/host-tests/resources \
               testDebugUnitTest :lib:collie-core:test :core:util-jvm:test :lib:libsignal-service:test \
@@ -212,17 +226,21 @@ jobs:
           elif [ "$PROFILE_GRADLE" = true ]; then
             started_epoch=$(date -u +%s)
             rc=0
-            ./gradlew --no-daemon --continue --profile -PcollieHostJniDir=build/host-tests/resources \
-              -PcollieAppTestShard="${SHARD#app-}" :app:testProdWebsiteDebugUnitTest || rc=$?
+            ./gradlew --no-daemon --continue --profile "${app_tests[@]}" || rc=$?
             finished_epoch=$(date -u +%s)
             printf '{"started_epoch":%s,"finished_epoch":%s,"duration_seconds":%s,"exit_code":%s}\n' \
               "$started_epoch" "$finished_epoch" "$((finished_epoch - started_epoch))" "$rc" \
               > "$RUNNER_TEMP/gradle-profile-timing.json" || true
             exit "$rc"
           else
-            ./gradlew --no-daemon --continue -PcollieHostJniDir=build/host-tests/resources \
-              -PcollieAppTestShard="${SHARD#app-}" :app:testProdWebsiteDebugUnitTest
+            ./gradlew --no-daemon --continue "${app_tests[@]}"
           fi
+      - name: Save the compiled code for pull requests
+        if: ${{ matrix.shard == 'app-0' && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ~/.gradle/caches/build-cache-1
+          key: app-tests-compiled-${{ github.sha }}
       - name: Save Robolectric android-all jars
         if: ${{ github.ref == 'refs/heads/main' && matrix.shard == 'app-0' && steps.robolectric-cache.outputs.cache-hit != 'true' }}
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
