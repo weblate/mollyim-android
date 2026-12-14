@@ -54,6 +54,11 @@
     },
     {
       "task": "app:testProdWebsiteDebugUnitTest",
+      "class": "org.thoughtcrime.securesms.backup.DatabaseOpenCrashSafetyTest",
+      "min_executed": 4
+    },
+    {
+      "task": "app:testProdWebsiteDebugUnitTest",
       "class": "org.thoughtcrime.securesms.backup.MollyBackupPreferencesTest",
       "min_executed": 12
     },
