@@ -56,7 +56,7 @@ The releases retain Signal's messaging and calling features and Molly's addition
 - WebSocket and [UnifiedPush](#free-and-open-source) notifications as alternatives to Google's push service, with encrypted push for linked Android devices.
 - Opt-in controls that require your current PIN to change recovery PIN settings and phone authentication to access or rotate your backup recovery key.
 - Color palettes, Pure black, and outgoing bubble colors that follow your palette or photo wallpaper.
-- Your phone number hidden on the Settings screen until you tap it, and a confirmation in Privacy settings before everyone can see or find it.
+- Your phone number hidden on the Settings screen until you tap it, and a confirmation when you change Privacy settings so that everyone can see or find it.
 - A Links tab that lists a chat's shared links even when previews are off.
 - A setup checklist, delivery alerts, and an offline release history under **Settings → Collie** and **Settings → Help**.
 
