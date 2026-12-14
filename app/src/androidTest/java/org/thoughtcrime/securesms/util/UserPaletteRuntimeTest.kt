@@ -15,6 +15,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
@@ -41,6 +42,7 @@ import org.thoughtcrime.securesms.components.settings.app.AppSettingsActivity
 import org.thoughtcrime.securesms.components.settings.app.AppSettingsNavigationActivity
 import org.thoughtcrime.securesms.keyvalue.SettingsValues
 import org.thoughtcrime.securesms.keyvalue.SignalStore
+import org.thoughtcrime.securesms.mediaoverview.v2.MediaOverviewActivity
 import org.thoughtcrime.securesms.testing.DisableAnimationsRule
 import org.thoughtcrime.securesms.testing.SignalActivityRule
 import java.io.File
@@ -181,6 +183,32 @@ class UserPaletteRuntimeTest {
     }
   }
 
+  @Test
+  fun reviewStorageShowsThePilotAndReturnsToCollie() {
+    for (theme in listOf(SettingsValues.Theme.LIGHT, SettingsValues.Theme.DARK)) {
+      val dark = theme == SettingsValues.Theme.DARK
+      val nightMode = if (dark) Configuration.UI_MODE_NIGHT_YES else Configuration.UI_MODE_NIGHT_NO
+      val name = theme.name.lowercase()
+      instrumentation.runOnMainSync {
+        SignalStore.settings.setTheme(theme, false)
+        SignalStore.settings.setColorPalette(PILOT)
+        DynamicTheme.setDefaultDayNightMode(context)
+      }
+
+      ActivityScenario.launch<MediaOverviewActivity>(MediaOverviewActivity.forAll(context)).use { scenario ->
+        assertScreenshot("pilot-$name-review-storage", pilot.colorScheme(dark).surface.toArgb())
+        val storage = awaitResumed<MediaOverviewActivity>(PILOT, nightMode)
+
+        scenario.moveToState(Lifecycle.State.STARTED)
+        instrumentation.runOnMainSync { SignalStore.settings.setColorPalette(ThemePalettes.COLLIE) }
+        scenario.moveToState(Lifecycle.State.RESUMED)
+
+        awaitResumed<MediaOverviewActivity>(null, nightMode, previous = storage)
+        assertScreenshot("collie-$name-review-storage", Color.parseColor(if (dark) "#24130D" else "#FFF8F0"))
+      }
+    }
+  }
+
   private fun assertPilotRoundTrip(theme: SettingsValues.Theme) {
     val dark = theme == SettingsValues.Theme.DARK
     val nightMode = if (dark) Configuration.UI_MODE_NIGHT_YES else Configuration.UI_MODE_NIGHT_NO
@@ -248,7 +276,7 @@ class UserPaletteRuntimeTest {
 
     var best = 0
     val deadline = System.currentTimeMillis() + 15_000
-    while (System.currentTimeMillis() < deadline) {
+    while (true) {
       instrumentation.waitForIdleSync()
       instrumentation.uiAutomation.waitForIdle(300, 5_000)
       val bitmap = checkNotNull(instrumentation.uiAutomation.takeScreenshot()) { "Could not capture $name" }
@@ -266,12 +294,16 @@ class UserPaletteRuntimeTest {
           File(output, "$name.png").outputStream().use { assertTrue(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)) }
           return
         }
+        if (System.currentTimeMillis() >= deadline) {
+          // Keep the last frame so the failure can be seen.
+          File(output, "$name-failed.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+          throw AssertionError("$name never rendered the expected surface ${Integer.toHexString(surface)}; best $best% of sampled pixels")
+        }
       } finally {
         bitmap.recycle()
       }
       Thread.sleep(250)
     }
-    throw AssertionError("$name never rendered the expected surface ${Integer.toHexString(surface)}; best $best% of sampled pixels")
   }
 
   private fun paletteMarker(activity: Activity): String? {

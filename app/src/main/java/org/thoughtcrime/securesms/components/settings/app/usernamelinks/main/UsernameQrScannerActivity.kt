@@ -50,6 +50,7 @@ import org.signal.core.util.getParcelableExtraCompat
 import org.signal.core.util.permissions.PermissionCompat
 import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.recipients.Recipient
+import org.thoughtcrime.securesms.util.DynamicNoActionBarTheme
 import org.signal.mediasend.R as MediaSendR
 
 /**
@@ -62,6 +63,7 @@ class UsernameQrScannerActivity : AppCompatActivity() {
     private const val KEY_RECIPIENT_ID = "recipient_id"
   }
 
+  private val theme = DynamicNoActionBarTheme()
   private val viewModel: UsernameQrScannerViewModel by viewModels()
 
   @SuppressLint("MissingSuperCall")
@@ -70,6 +72,7 @@ class UsernameQrScannerActivity : AppCompatActivity() {
   }
 
   override fun onCreate(savedInstanceState: Bundle?) {
+    theme.onCreate(this)
     enableEdgeToEdge()
     super.onCreate(savedInstanceState)
 
@@ -140,6 +143,11 @@ class UsernameQrScannerActivity : AppCompatActivity() {
       .withPermanentDenialDialog(getString(MediaSendR.string.CameraXFragment_signal_needs_camera_access_scan_qr_code), null, MediaSendR.string.CameraXFragment_allow_access_camera, MediaSendR.string.CameraXFragment_to_scan_qr_codes, supportFragmentManager)
       .onAnyDenied { Toast.makeText(this, MediaSendR.string.CameraXFragment_signal_needs_camera_access_scan_qr_code, Toast.LENGTH_LONG).show() }
       .execute()
+  }
+
+  override fun onResume() {
+    super.onResume()
+    theme.onResume(this)
   }
 
   class Contract : ActivityResultContract<Unit, RecipientId?>() {

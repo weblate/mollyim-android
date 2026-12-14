@@ -27,7 +27,10 @@ import org.thoughtcrime.securesms.flags.CollieFlags;
 import org.thoughtcrime.securesms.keyvalue.SettingsValues.Theme;
 import org.signal.core.util.ConfigurationUtil;
 
+import java.util.Collections;
 import java.util.Objects;
+import java.util.Set;
+import java.util.WeakHashMap;
 
 public class DynamicTheme {
 
@@ -42,6 +45,9 @@ public class DynamicTheme {
     /** Keeps the Collie roles. */
     NONE
   }
+
+  /** Activities that were given a theme here. Main thread only. */
+  private static final Set<Activity> themedActivities = Collections.newSetFromMap(new WeakHashMap<>());
 
   private static int                globalNightModeConfiguration;
   private static @Nullable Identity globalIdentity;
@@ -64,7 +70,13 @@ public class DynamicTheme {
     return PalettePolicy.FOLLOW_ACTIVITY;
   }
 
+  static boolean isApplied(@NonNull Activity activity) {
+    return themedActivities.contains(activity);
+  }
+
   public void onCreate(@NonNull Activity activity) {
+    themedActivities.add(activity);
+
     int      previousGlobalConfiguration = globalNightModeConfiguration;
     Identity previousGlobalIdentity      = globalIdentity;
 

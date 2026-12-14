@@ -32,6 +32,7 @@ import org.thoughtcrime.securesms.recipients.Recipient;
 import org.thoughtcrime.securesms.registration.ui.RegistrationIntents;
 import org.thoughtcrime.securesms.service.KeyCachingService;
 import org.thoughtcrime.securesms.util.AppStartup;
+import org.thoughtcrime.securesms.util.DefaultActivityTheme;
 
 public abstract class PassphraseRequiredActivity extends PassphraseActivity implements MasterSecretListener {
   private static final String TAG = Log.tag(PassphraseRequiredActivity.class);
@@ -54,12 +55,14 @@ public abstract class PassphraseRequiredActivity extends PassphraseActivity impl
   private static final int STATE_CLOCK_SKEW          = 13;
   private static final int STATE_RESUME_REGISTRATION = 14;
 
-  private BroadcastReceiver clearKeyReceiver;
+  private BroadcastReceiver              clearKeyReceiver;
+  private @Nullable DefaultActivityTheme defaultTheme;
 
   @Override
   protected final void onCreate(Bundle savedInstanceState) {
     AppStartup.getInstance().onCriticalRenderEventStart();
     onPreCreate();
+    defaultTheme = DefaultActivityTheme.applyIfUnset(this);
 
     final boolean locked = KeyCachingService.isLocked();
     routeApplicationState(locked);
@@ -73,6 +76,14 @@ public abstract class PassphraseRequiredActivity extends PassphraseActivity impl
     }
 
     AppStartup.getInstance().onCriticalRenderEventEnd();
+  }
+
+  @Override
+  protected void onResume() {
+    super.onResume();
+    if (defaultTheme != null) {
+      defaultTheme.onResume(this);
+    }
   }
 
   protected void onPreCreate() {}

@@ -41,6 +41,7 @@ import org.signal.core.ui.permissions.Permissions
 import org.signal.core.util.permissions.PermissionCompat
 import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.components.settings.app.usernamelinks.main.QrImageSelectionActivity
+import org.thoughtcrime.securesms.util.DynamicNoActionBarTheme
 import org.thoughtcrime.securesms.util.DynamicTheme
 import org.signal.mediasend.R as MediaSendR
 
@@ -50,6 +51,7 @@ import org.signal.mediasend.R as MediaSendR
  */
 class MollySocketQrScannerActivity : AppCompatActivity() {
 
+  private val theme = DynamicNoActionBarTheme()
   private val viewModel: MollySocketQrScannerViewModel by viewModels()
 
   @SuppressLint("MissingSuperCall")
@@ -58,6 +60,7 @@ class MollySocketQrScannerActivity : AppCompatActivity() {
   }
 
   override fun onCreate(savedInstanceState: Bundle?) {
+    theme.onCreate(this)
     super.onCreate(savedInstanceState)
 
     val galleryLauncher = registerForActivityResult(QrImageSelectionActivity.Contract()) { uri ->
@@ -136,6 +139,11 @@ class MollySocketQrScannerActivity : AppCompatActivity() {
       )
       .onAnyDenied { Toast.makeText(this, MediaSendR.string.CameraXFragment_signal_needs_camera_access_scan_qr_code, Toast.LENGTH_LONG).show() }
       .execute()
+  }
+
+  override fun onResume() {
+    super.onResume()
+    theme.onResume(this)
   }
 
   class Contract : ActivityResultContract<Unit, String?>() {
