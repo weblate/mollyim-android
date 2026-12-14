@@ -54,12 +54,7 @@ public final class UnlockedDeviceRequiredKeyInstrumentationTest {
                  ", keyguardLocked=" + keyguard.isKeyguardLocked() +
                  ", deviceLocked=" + keyguard.isDeviceLocked());
 
-      Throwable lockedFailure = null;
-      try {
-        hmac(restrictedKey);
-      } catch (Throwable failure) {
-        lockedFailure = failure;
-      }
+      Throwable lockedFailure = waitForKeyState(restrictedKey, true);
       assertTrue("Restricted HMAC unexpectedly worked while locked", lockedFailure != null);
       Log.i(TAG, "LOCKED_KEY_FAILURE: " + causeChain(lockedFailure));
       assertTrue("Expected Android to report a locked-device denial, got " + lockedFailure,
@@ -71,6 +66,7 @@ public final class UnlockedDeviceRequiredKeyInstrumentationTest {
       Log.i(TAG, "LOCKED_DEVICE_DENIAL_CONFIRMED");
       Log.i(TAG, "WAITING_FOR_DEVICE_UNLOCK");
       waitForLockState(keyguard, false);
+      waitForKeyState(restrictedKey, false);
 
       assertArrayEquals(beforeLock, hmac(restrictedKey));
       assertArrayEquals(genericBeforeLock, hmac(genericKey));
@@ -113,6 +109,23 @@ public final class UnlockedDeviceRequiredKeyInstrumentationTest {
     }
 
     return false;
+  }
+
+  /** Android reports the new lock state just before it tells the key store. Returns the last failure, or null if the key works. */
+  private static Throwable waitForKeyState(SecretKey key, boolean denied) throws InterruptedException {
+    long deadline = System.currentTimeMillis() + 5_000;
+    while (true) {
+      Throwable failure = null;
+      try {
+        hmac(key);
+      } catch (Throwable t) {
+        failure = t;
+      }
+      if ((failure != null) == denied || System.currentTimeMillis() >= deadline) {
+        return failure;
+      }
+      Thread.sleep(50);
+    }
   }
 
   private static void waitForLockState(KeyguardManager keyguard, boolean locked) throws InterruptedException {
