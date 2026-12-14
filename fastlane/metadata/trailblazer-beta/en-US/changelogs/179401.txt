@@ -1,0 +1,9 @@
+New to test since the last Beta:
+
+- Sort chats into tabs and group hubs, and hide messages by text.
+- Pause voice notes, or record with a Bluetooth headset.
+- Make stickers from your own images and share several files at once.
+- Lock Collie when USB connects, and choose media for backups you start.
+- Find a date fast in long chats and turn translation off in one tap.
+
+Based on Signal 8.39.2. Please don't go back to an older Beta afterwards.
