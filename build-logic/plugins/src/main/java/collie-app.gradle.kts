@@ -32,6 +32,7 @@ val buildTimestamp = providers.gradleProperty("collieBuildTimestamp")
 val buildRevision = providers.gradleProperty("collieBuildRevision")
 
 val testShard = providers.gradleProperty("collieAppTestShard")
+val testForks = providers.gradleProperty("collieAppTestForks")
 val isolatedPushTests = providers.gradleProperty("isolatedPushTests").isPresent
 val imoTests = providers.gradleProperty("imoTests").isPresent
 val collieReleasePrepared = providers.gradleProperty("collieReleasePrepared").map { it.toBoolean() }.orElse(false)
@@ -145,10 +146,11 @@ pluginManager.withPlugin("com.android.application") {
   }
   }
 
-  // Unit tests run in two CI shards with a bounded heap.
+  // Unit tests run in two CI shards with a bounded heap. CI also runs several test processes per shard.
   extensions.configure<ApplicationExtension> {
     testOptions.unitTests.all { task ->
       task.maxHeapSize = "1g"
+      testForks.orNull?.toInt()?.let { task.maxParallelForks = it }
       testShard.orNull?.toInt()?.let { shard ->
         require(shard in 0..1)
         task.include { element ->
