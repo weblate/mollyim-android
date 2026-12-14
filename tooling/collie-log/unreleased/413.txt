@@ -1,0 +1,3 @@
+topic: security
+pr: 413
+On Android 15 and later, the key behind your passphrase works only while your phone is unlocked.

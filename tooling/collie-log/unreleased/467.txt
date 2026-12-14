@@ -1,0 +1,3 @@
+topic: signal
+pr: 467
+Updated to Signal 8.39.2, with favorite stickers.

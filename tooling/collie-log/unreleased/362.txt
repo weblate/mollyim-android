@@ -1,0 +1,3 @@
+topic: security
+pr: 362
+Lock Collie after the screen turns off, after it sits unused, or both, each with its own timeout.
