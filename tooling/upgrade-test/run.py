@@ -128,14 +128,15 @@ def main():
         for name in (PROBE, package):
             adb('uninstall', name, check=False)
         try:
-            # A freshly started emulator still has to announce its boot, and 8.33.2 crashes on that while it is locked.
-            while float(adb('shell', 'cat', '/proc/uptime').split()[0]) < 300 and not re.search(r'COMPLETION_LATENCY.*action:android\.intent\.action\.BOOT_COMPLETED', adb('logcat', '-d')):
-                time.sleep(5)
-            # The log line above appears when the first app gets the broadcast, and an app installed while the
-            # rest are still being reached can get it too. Wait until every queue has finished.
             adb('shell', 'am', 'wait-for-broadcast-idle', timeout=600)
             adb('install', '-g', work / 'old.apk')
             adb('install', probe_apk)
+            # Android 15 sends BOOT_COMPLETED to a newly installed or force-stopped app the first time it starts.
+            # 8.33.2 crashes on that while it is locked (later releases defer it), so let that happen before the
+            # seed rather than during it. Restarting without a force stop does not send it again.
+            adb('shell', 'monkey', '-p', package, '-c', 'android.intent.category.LAUNCHER', '1')
+            time.sleep(5)
+            adb('shell', 'am', 'wait-for-broadcast-idle', timeout=600)
             probe('seed')
             adb('shell', 'am', 'force-stop', package)
             adb('install', '-r', '-g', work / 'new.apk')
