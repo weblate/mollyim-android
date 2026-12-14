@@ -14,17 +14,19 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.documentfile.provider.DocumentFile
 import androidx.test.core.app.ApplicationProvider
 import assertk.assertThat
 import assertk.assertions.isEqualTo
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkObject
-import io.mockk.mockkStatic
 import io.mockk.unmockkAll
 import io.mockk.verify
+import io.mockk.verifyOrder
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.joinAll
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Before
@@ -37,12 +39,15 @@ import org.signal.core.models.AccountEntropyPool
 import org.signal.core.ui.CoreUiDependenciesRule
 import org.signal.core.ui.compose.theme.SignalTheme
 import org.thoughtcrime.securesms.R
+import org.thoughtcrime.securesms.backup.v2.local.ArchiveFileSystem
 import org.thoughtcrime.securesms.components.settings.app.collie.BackupKeyAuthentication
 import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.keyvalue.BackupValues
 import org.thoughtcrime.securesms.keyvalue.protos.LocalBackupCreationProgress
 import org.thoughtcrime.securesms.testutil.MockAppDependenciesRule
 import org.thoughtcrime.securesms.testutil.MockSignalStoreRule
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = Application::class)
@@ -69,11 +74,6 @@ class BackupFolderChangeTest {
 
   private val resolver = mockk<ContentResolver>(relaxed = true)
   private val context = mockk<Context> { every { contentResolver } returns resolver }
-  private val newFolder = mockk<DocumentFile> {
-    every { exists() } returns true
-    every { canRead() } returns true
-    every { canWrite() } returns true
-  }
 
   @Before
   fun setUp() {
@@ -82,8 +82,8 @@ class BackupFolderChangeTest {
     every { signalStore.backup.newLocalBackupsEnabledFlow } returns emptyFlow()
     every { signalStore.backup.newLocalBackupsDirectoryFlow } returns emptyFlow()
     every { signalStore.backup.newLocalBackupsLastBackupTimeFlow } returns emptyFlow()
-    mockkStatic(DocumentFile::class)
-    every { DocumentFile.fromTreeUri(any(), NEW_FOLDER) } returns newFolder
+    mockkObject(ArchiveFileSystem)
+    every { ArchiveFileSystem.fromUri(any(), any()) } returns mockk()
   }
 
   @After
@@ -102,7 +102,7 @@ class BackupFolderChangeTest {
 
   @Test
   fun `a folder that can't be written to leaves the current folder in place`() {
-    every { newFolder.canWrite() } returns false
+    every { ArchiveFileSystem.fromUri(any(), NEW_FOLDER) } returns null
 
     assertThat(change(NEW_FOLDER)).isEqualTo(BackupFolderChangeResult.FAILED)
 
@@ -117,6 +117,27 @@ class BackupFolderChangeTest {
     assertThat(change(NEW_FOLDER)).isEqualTo(BackupFolderChangeResult.FAILED)
 
     verify(exactly = 0) { signalStore.backup.newLocalBackupsDirectory = any() }
+  }
+
+  @Test
+  fun `the folder picked last wins when an earlier one is slow to open`() = runBlocking {
+    val slowFolder = Uri.parse("content://documents/tree/cloud%3ASlow")
+    val slowFolderOpened = CountDownLatch(1)
+    every { ArchiveFileSystem.fromUri(any(), slowFolder) } answers {
+      slowFolderOpened.await(5, TimeUnit.SECONDS)
+      mockk()
+    }
+    val viewModel = LocalBackupsViewModel()
+
+    val changes = listOf(slowFolder, NEW_FOLDER).map { launch { viewModel.changeBackupDirectory(context, it) } }
+    delay(200)
+    slowFolderOpened.countDown()
+    changes.joinAll()
+
+    verifyOrder {
+      signalStore.backup.newLocalBackupsDirectory = slowFolder.toString()
+      signalStore.backup.newLocalBackupsDirectory = NEW_FOLDER.toString()
+    }
   }
 
   @Test
