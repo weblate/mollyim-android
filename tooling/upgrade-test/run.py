@@ -131,6 +131,9 @@ def main():
             # A freshly started emulator still has to announce its boot, and 8.33.2 crashes on that while it is locked.
             while float(adb('shell', 'cat', '/proc/uptime').split()[0]) < 300 and not re.search(r'COMPLETION_LATENCY.*action:android\.intent\.action\.BOOT_COMPLETED', adb('logcat', '-d')):
                 time.sleep(5)
+            # The log line above appears when the first app gets the broadcast, and an app installed while the
+            # rest are still being reached can get it too. Wait until every queue has finished.
+            adb('shell', 'am', 'wait-for-broadcast-idle', timeout=600)
             adb('install', '-g', work / 'old.apk')
             adb('install', probe_apk)
             probe('seed')
