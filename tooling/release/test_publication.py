@@ -334,15 +334,43 @@ class PublicationTests(unittest.TestCase):
             self.publish()
         self.assertFalse(self.github.writes)
 
-    def test_draft_rejects_even_identical_alias_copies_and_a_valid_beta_companion(self):
+    def test_draft_rejects_even_identical_alias_copies(self):
         for name in ("collie-foss.apk", "molly-continued.apk", "molly-foss-continued.apk",
-                     "molly-minimal.apk", p.BETA_NAME):
+                     "molly-minimal.apk", "trailblazer-beta.apk"):
             with self.subTest(name=name):
-                extra = self.github.add_asset(20, name, self.beta_apk() if name == p.BETA_NAME else apk())
+                extra = self.github.add_asset(20, name, self.beta_apk() if name == "trailblazer-beta.apk" else apk())
                 with self.assertRaisesRegex(p.Failure, "Unexpected release asset set"):
                     self.publish()
                 self.github.rows[20]["assets"].remove(extra)
         self.assertFalse(self.github.writes)
+
+    def test_beta_companion_is_recorded_and_survives_promotion(self):
+        self.github.add_asset(20, p.BETA_NAME, self.beta_apk())
+        self.publish()
+        expected = self.inspect("promote")
+        record = expected["publication"]
+        self.assertEqual({asset["name"] for asset in expected["assets"]},
+                         {p.APK_NAME, p.BETA_NAME, p.RECORD_NAME, p.MANIFEST_NAME})
+        self.assertEqual(record["beta_apk"]["name"], p.BETA_NAME)
+        self.assertEqual([asset["name"] for asset in record["apks"]], [p.APK_NAME])
+        result = self.helper.promote(expected, self.rebuilt(), RUN)
+        self.assertEqual(result["status"], "FULL_RELEASE_PUBLISHED")
+        self.assertEqual(result["identity"]["assets"], expected["assets"])
+
+    def test_wrong_beta_companion_never_reaches_writes(self):
+        for changes in ({"certificate": p.CERTIFICATE}, {"debuggable": True}, {"package": "im.example"}):
+            with self.subTest(changes=changes):
+                extra = self.github.add_asset(20, p.BETA_NAME, self.beta_apk(**changes))
+                with self.assertRaisesRegex(p.Failure, "collie-beta.apk"):
+                    self.publish()
+                self.github.rows[20]["assets"].remove(extra)
+        self.assertFalse(self.github.writes)
+
+    def test_beta_companion_added_after_publication_is_rejected(self):
+        self.publish()
+        self.github.add_asset(20, p.BETA_NAME, self.beta_apk())
+        with self.assertRaisesRegex(p.Failure, "Publication record differs"):
+            self.inspect("promote")
 
     def beta_apk(self, **changes):
         return apk(**{"package": p.BETA_PACKAGE, "certificate": p.BETA_CERTIFICATE,

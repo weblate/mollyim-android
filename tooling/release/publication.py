@@ -26,7 +26,7 @@ LEGACY_APK_NAMES = {APK_NAME, "collie-foss.apk", "molly-continued.apk",
                     "molly-foss-continued.apk", "molly-minimal.apk"}
 RECORD_NAME = "publication.json"
 MANIFEST_NAME = "release.json"
-# Historical Stable releases could carry a TrailBlazer Beta companion.
+# A Stable release may also carry the TrailBlazer Beta APK published alongside it.
 BETA_NAME = "collie-beta.apk"
 BETA_PACKAGE = "im.collie.app.trailblazer"
 BETA_CERTIFICATE = "a515c03498bce8852b835544910b09ccc11a3abbed23e826e9c62c002680fe98"
@@ -135,7 +135,7 @@ def validate_record(snapshot):
     require(record.get("source_branch", "main") == "main", "Publication record must use the main source branch")
     names = {asset["name"] for asset in snapshot["assets"]}
     if names - {BETA_NAME, MANIFEST_NAME} != LEGACY_APK_NAMES | {RECORD_NAME}:
-        require(names - {MANIFEST_NAME} == {APK_NAME, RECORD_NAME},
+        require(names - {BETA_NAME, MANIFEST_NAME} == {APK_NAME, RECORD_NAME},
                 "Expected only the canonical APK or the complete historical APK set")
         require(snapshot["release"]["draft"] or MANIFEST_NAME in names,
                 "Published canonical-only release is missing release.json")
@@ -347,11 +347,12 @@ class Publication:
         identity = self.tag_identity(tag)
         assets = self.asset_list(state["id"])
         names = {asset["name"] for asset in assets}
-        allowed = {APK_NAME, RECORD_NAME, MANIFEST_NAME}
+        allowed = {APK_NAME, BETA_NAME, RECORD_NAME, MANIFEST_NAME}
         if not state["draft"] and identity["version_code"] <= LAST_LEGACY_VERSION_CODE:
-            allowed |= LEGACY_APK_NAMES | {BETA_NAME}
+            allowed |= LEGACY_APK_NAMES
         require(APK_NAME in names and names <= allowed,
-                "Unexpected release asset set; new releases use collie.apk, publication.json and release.json")
+                "Unexpected release asset set; new releases use collie.apk, an optional collie-beta.apk, "
+                "publication.json and release.json")
         canonical = next(asset for asset in assets if asset["name"] == APK_NAME)
         actual = self.inspected_apk(canonical)
         require(actual == {"package": PACKAGE, "version_name": identity["version_name"],
