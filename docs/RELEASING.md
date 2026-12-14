@@ -13,7 +13,7 @@ this publication path.
 
 1. **Prepare.** Merge a PR that sets `releaseVersionName` and `releaseVersionCode` in `gradle.properties` and adds `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` (plain ASCII, at most 500 bytes) and `docs/release-notes/<version>.md` in this repository. The exact source commit must pass `tooling/ci/verify_release_readiness.py` on `main`, the only Stable source branch. Both publication workflows run on `main`.
 2. **Build, sign, upload.** On the maintainer machine run the release helper, `release/release.sh v<version> [--build-on local|github]`. It builds `origin/main` with `tooling/reproducible-builds/build-release.sh` (here, or on GitHub via `build-release.yml`), signs `collie.apk` with the APK key, tags with the publication key (`.github/release-signers`), uploads the APK to a draft release and starts `release.yml` on main.
-3. **Prerelease.** `release.yml` verifies the approved SSH-signed annotated tag, source version, production APK identity and certificate, exact-commit CI, and a byte-for-byte match between the draft APK and that approved CI build plus its signing records. It reads `docs/release-notes/<version>.md` from the exact commit the signed tag points to. The draft contains one APK asset, `collie.apk`. The workflow uploads `publication.json` and the schema-1 `release.json` manifest before publishing the prerelease without changing Latest. It never replaces an existing asset or demotes a full release on retry.
+3. **Prerelease.** `release.yml` verifies the approved SSH-signed annotated tag, source version, production APK identity and certificate, exact-commit CI, and a byte-for-byte match between the draft APK and that approved CI build plus its signing records. It reads `docs/release-notes/<version>.md` from the exact commit the signed tag points to. The draft contains `collie.apk` and, when a TrailBlazer Beta ships alongside, its signed APK as `collie-beta.apk` (`release.sh --beta-apk`). No other APK is accepted. The workflow uploads `publication.json` and the schema-1 `release.json` manifest before publishing the prerelease without changing Latest. It never replaces an existing asset or demotes a full release on retry.
 4. **Full release.** An independent rebuild must match the published APK first:
    - built locally: `gh workflow run promote.yml --ref main -f tag=v<version>` verifies the publication record, rebuilds its exact source commit on GitHub, compares APK payloads with `apkdiff.py`, and rechecks the signed tag and every asset identity before explicitly making that same release full and Latest. Passing `-f reuse_ci_artifact=true` opts into reusing the exact-commit `main` CI `Unsigned production build` artifact instead of running a second GitHub build: it rechecks exact-source CI and the bound artifact ID, verifies the downloaded source commit, Git tree, and APK hash, runs `verify-apk-match.sh`, and completes the same `publication.py promote` checks. For a read-only trial against an already-published release without mutation permissions, use `release.yml` with `-f verify_only=true`;
    - built on GitHub: use the maintainer's independent local verification procedure, `release/verify-local.sh v<version>`. `promote.yml` refuses this build origin because a second GitHub build is not independent. The public workflow does not enforce or attest to the private verifier's implementation. Local builds use the machine's pinned JDK, SDK and NDK (`BUILD_MODE=host` in `build-release.sh`).
@@ -32,9 +32,10 @@ name and signed tag object, source commit, package, version name and code, APK
 certificate, declared build origin (`local` or `github`), and the ID, name, size
 and SHA256 of `collie.apk`. Already-published releases through `v8.36.3-3`
 can have records of all five identical Stable APKs. Verification still checks
-those aliases for identical bytes and checks any `collie-beta.apk` companion
-recorded as `beta_apk` against the Beta package and signer. TrailBlazer Beta
-uses a separate release tag, package and feed. The build-origin declaration
+those aliases for identical bytes. Any `collie-beta.apk` companion is checked
+against the Beta package and signer and recorded as `beta_apk`; it does not
+enter the Stable feed. TrailBlazer Beta also has its own release tag, package
+and feed. The build-origin declaration
 selects the independent verification route. Promotion binds the downloaded
 record's own asset identity as well. Release notes cannot override it.
 
