@@ -71,6 +71,7 @@ class UserPaletteRuntimeTest {
   private lateinit var previousTheme: SettingsValues.Theme
   private var previousDynamicColors = false
   private var previousPalette: String? = null
+  private var previousPureBlack = false
   private var previousScreenSecurity = true
   private var previousBiometricLock = false
   private var previousAutoLock = false
@@ -82,6 +83,7 @@ class UserPaletteRuntimeTest {
     previousTheme = SignalStore.settings.theme
     previousDynamicColors = SignalStore.settings.isDynamicColorsEnabled
     previousPalette = ThemePalettes.storedId(context)
+    previousPureBlack = SignalStore.settings.isPureBlackEnabled
     previousScreenSecurity = SignalStore.settings.isScreenSecurityEnabled
     previousBiometricLock = PlainTextKeyValueStore.biometricScreenLockEnabled
     previousAutoLock = ScreenLockController.autoLock
@@ -93,6 +95,8 @@ class UserPaletteRuntimeTest {
     PlainTextKeyValueStore.biometricScreenLockEnabled = false
     ScreenLockController.enableAutoLock(false)
     ScreenLockController.lockScreenAtStart = false
+    // The expected surfaces are the normal ones, not Pure black.
+    SignalStore.settings.isPureBlackEnabled = false
   }
 
   @After
@@ -101,6 +105,7 @@ class UserPaletteRuntimeTest {
       ActivityLifecycleMonitorRegistry.getInstance().getActivitiesInStage(Stage.RESUMED).toList().forEach(Activity::finish)
       SignalStore.settings.setTheme(previousTheme, previousDynamicColors)
       ThemePalettes.setStoredId(context, previousPalette)
+      SignalStore.settings.isPureBlackEnabled = previousPureBlack
       SignalStore.settings.isScreenSecurityEnabled = previousScreenSecurity
       PlainTextKeyValueStore.biometricScreenLockEnabled = previousBiometricLock
       ScreenLockController.enableAutoLock(previousAutoLock)
