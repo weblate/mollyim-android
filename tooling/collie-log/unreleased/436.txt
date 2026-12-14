@@ -1,3 +1,0 @@
-topic: settings
-pr: 436
-While a chat is being translated, a banner lets you turn translation off in one tap.

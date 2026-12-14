@@ -1,0 +1,75 @@
+version: 8.39.2-1-beta1
+date: 2026-12-13
+tag: trailblazer-v8.39.2-1-beta1
+
+topic: backups
+pr: 351
+Choose which kinds of media to include when you start an on-device backup yourself.
+
+topic: privacy
+pr: 353
+Hide messages that contain words you choose until you tap to read them.
+
+topic: privacy
+pr: 236
+Start calling on demand in Hardening to reduce background activity; calls may take longer to connect.
+
+topic: security
+pr: 398
+Lock Collie when a USB connection is made.
+
+topic: settings
+pr: 449
+Keep messages for an exact number of days.
+
+topic: settings
+pr: 447
+Drag through long conversations by date.
+
+topic: settings
+pr: 446
+Pause and resume a voice note while you record it.
+
+topic: settings
+pr: 439
+Group related chats into a hub and open them from one place.
+
+topic: settings
+pr: 438
+Sort chats into tabs with your own rules, and collect the rest in an Other tab.
+
+topic: settings
+pr: 436
+While a chat is being translated, a banner lets you turn translation off in one tap.
+
+topic: settings
+pr: 377
+Make a sticker pack from your own images.
+
+topic: settings
+pr: 369
+Record voice notes with a connected Bluetooth headset microphone.
+
+topic: settings
+pr: 366
+Choose which way to swipe to reply, or turn off swipe to archive.
+
+topic: settings
+pr: 360
+Pick chat media and avatars with Android’s own file picker.
+
+topic: settings
+pr: 359
+Clear timer notices and group history entries automatically.
+
+topic: settings
+pr: 356
+Generate a random nickname when you set a username.
+
+topic: settings
+pr: 355
+Share several saved photos or files at once.
+
+topic: look
+pr: 433
+Pick any color for Collie’s theme, or use your system color for chat bubbles.

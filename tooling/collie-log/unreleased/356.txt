@@ -1,3 +1,0 @@
-topic: settings
-pr: 356
-Generate a random nickname when you set a username.

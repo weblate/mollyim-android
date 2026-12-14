@@ -1,3 +1,0 @@
-topic: backups
-pr: 351
-Choose which kinds of media to include when you start an on-device backup yourself.

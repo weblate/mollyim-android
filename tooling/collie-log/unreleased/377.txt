@@ -1,3 +1,0 @@
-topic: settings
-pr: 377
-Make a sticker pack from your own images.

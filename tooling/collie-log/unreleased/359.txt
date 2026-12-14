@@ -1,3 +1,0 @@
-topic: settings
-pr: 359
-Clear timer notices and group history entries automatically.

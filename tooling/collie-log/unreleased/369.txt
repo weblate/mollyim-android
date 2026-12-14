@@ -1,3 +1,0 @@
-topic: settings
-pr: 369
-Record voice notes with a connected Bluetooth headset microphone.
