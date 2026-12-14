@@ -1,6 +1,8 @@
 package org.thoughtcrime.securesms.dependencies
 
 import android.app.Application
+import android.content.Context
+import androidx.test.core.app.ApplicationProvider
 import io.mockk.every
 import io.mockk.mockkStatic
 import io.mockk.unmockkStatic
@@ -13,6 +15,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.signal.storage.keyvalue.PlainTextKeyValueStore
 import org.thoughtcrime.securesms.ScreenLockController
 import org.thoughtcrime.securesms.keyvalue.SettingsValues
 import org.thoughtcrime.securesms.service.KeyCachingService
@@ -26,6 +29,9 @@ class MollyScreenSecurityTest {
 
   @Before
   fun setUp() {
+    val context = ApplicationProvider.getApplicationContext<Application>()
+    PlainTextKeyValueStore.init(context.getSharedPreferences("screen-security-test", Context.MODE_PRIVATE), 0)
+    PlainTextKeyValueStore.passphraseLockEnabled = false
     mockkStatic(KeyCachingService::class)
     every { KeyCachingService.isLocked() } returns false
     every { signalStore.settings.isScreenSecurityEnabled } returns false

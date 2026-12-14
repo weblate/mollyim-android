@@ -11,6 +11,7 @@ import android.view.inspector.WindowInspector
 import org.signal.core.util.ServiceUtil
 import org.signal.core.util.concurrent.SignalExecutors
 import org.signal.core.util.logging.Log
+import org.signal.storage.keyvalue.PlainTextKeyValueStore
 import org.thoughtcrime.securesms.biometric.BiometricDialogFragment
 import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.thoughtcrime.securesms.keyvalue.SignalStore
@@ -41,8 +42,16 @@ object ScreenLockController {
   fun unBlankScreen() = setAllViewsWithContentHidden(false)
 
   /**
-   * Whether biometric auto-lock must force FLAG_SECURE on activity and dialog windows. Before API 33 this protects
-   * recents. On API 33+, BaseActivity blocks recents with setRecentsScreenshotEnabled(), so auto-lock does not force
+   * Whether the recent apps screen must not show the app. Android keeps showing the last picture of the app there after
+   * it locks, so this holds for as long as either lock is turned on, not only while the app is locked.
+   */
+  @JvmStatic
+  val hideFromRecents: Boolean
+    get() = autoLock || PlainTextKeyValueStore.passphraseLockEnabled
+
+  /**
+   * Whether an app lock must force FLAG_SECURE on activity and dialog windows. Before API 33 this protects
+   * recents. On API 33+, BaseActivity blocks recents with setRecentsScreenshotEnabled(), so the lock does not force
    * FLAG_SECURE and in-app screenshots follow the user's screen security setting.
    *
    * FLAG_SECURE cannot be applied only in onPause() due to a gesture navigation bug that leaks recents content before
@@ -50,7 +59,7 @@ object ScreenLockController {
    */
   @JvmStatic
   val alwaysSetSecureFlagOnResume: Boolean
-    get() = autoLock && Build.VERSION.SDK_INT < 33
+    get() = hideFromRecents && Build.VERSION.SDK_INT < 33
 
   @JvmStatic
   fun shouldLockScreenAtStart(): Boolean {
