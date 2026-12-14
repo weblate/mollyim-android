@@ -268,7 +268,7 @@ public class FullBackupImporter extends FullBackupBase {
     return version.version;
   }
 
-  private static void finalizeImportedVersion(@NonNull SupportSQLiteDatabase db,
+  private static void finalizeImportedVersion(@NonNull SQLiteDatabase db,
                                               int targetDbVersion,
                                               @Nullable Integer importedHeaderVersion,
                                               boolean sawCollieSchemaMeta)
@@ -278,20 +278,15 @@ public class FullBackupImporter extends FullBackupBase {
       return;
     }
 
-    if (CollieDatabaseMigrations.isLegacyBetaDatabaseVersion(importedHeaderVersion)
-        && !sawCollieSchemaMeta
-        && CollieDatabaseMigrations.hasLegacyBetaSchema(db, importedHeaderVersion))
-    {
-      Log.w(TAG, "Normalizing legacy Beta backup version " + importedHeaderVersion + " to aligned Signal version " + CollieDatabaseMigrations.LEGACY_DOWNGRADE_TARGET_VERSION);
-      db.setVersion(CollieDatabaseMigrations.LEGACY_DOWNGRADE_TARGET_VERSION);
-      return;
-    }
+    db.setVersion(importedHeaderVersion);
 
-    if (importedHeaderVersion > targetDbVersion) {
+    // Finish the repair inside the restore's transaction, so a later start can't run it again on a partly upgraded database.
+    boolean recovered = !sawCollieSchemaMeta &&
+                        CollieDatabaseMigrations.recoverLegacyBetaDatabase(AppDependencies.getApplication(), new org.thoughtcrime.securesms.database.SQLiteDatabase(db));
+
+    if (!recovered && importedHeaderVersion > targetDbVersion) {
       throw new DatabaseDowngradeException(targetDbVersion, importedHeaderVersion);
     }
-
-    db.setVersion(importedHeaderVersion);
   }
 
   private static boolean isCollieSchemaMetaStatement(@NonNull SqlStatement statement) {
