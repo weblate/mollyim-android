@@ -1,6 +1,10 @@
 package org.thoughtcrime.securesms.jobs
 
 import android.app.Application
+import io.mockk.every
+import io.mockk.mockkStatic
+import io.mockk.unmockkStatic
+import io.mockk.verify
 import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
@@ -13,6 +17,7 @@ import org.signal.protos.resumableuploads.ResumableUpload
 import org.thoughtcrime.securesms.jobmanager.Job
 import org.thoughtcrime.securesms.jobs.protos.AttachmentUploadJobData
 import org.thoughtcrime.securesms.jobs.protos.UploadAttachmentToArchiveJobData
+import org.thoughtcrime.securesms.util.MediaMetadataRetrieverUtil
 import java.io.ByteArrayInputStream
 import java.io.IOException
 
@@ -35,6 +40,21 @@ class AttachmentUploadSnapshotTest {
     assertTrue(snapshots.valid(identity))
     snapshots.delete(identity)
     assertFalse(snapshots.valid(identity))
+  }
+
+  @Test fun unreadableVideoHasNoPlaceholderInsteadOfFailingTheUpload() {
+    mockkStatic(MediaMetadataRetrieverUtil::class)
+    try {
+      every { MediaMetadataRetrieverUtil.setDataSource(any(), any()) } throws IOException("setDataSourceCallback failed")
+      val snapshots = snapshots()
+      // Replies quote a video with a JPEG preview that keeps the video's content type.
+      val preview = "jpeg preview".toByteArray()
+      val identity = snapshots.create(preview.size.toLong(), "source", byteArrayOf(1)) { ByteArrayInputStream(preview) }
+      assertNull(snapshots.visualHash(identity, "video/mp4"))
+      verify { MediaMetadataRetrieverUtil.setDataSource(any(), any()) }
+    } finally {
+      unmockkStatic(MediaMetadataRetrieverUtil::class)
+    }
   }
 
   @Test fun changedAndMissingFilesCannotResume() {
