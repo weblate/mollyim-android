@@ -48,6 +48,7 @@ class CollieFlagsTest {
       CollieFlags.eventRetention,
       CollieFlags.usbLock,
       CollieFlags.backupMediaSelection,
+      CollieFlags.backupFolderChange,
       CollieFlags.voiceNoteAudioFocus,
       CollieFlags.externalChatGallery,
       CollieFlags.shareSelectedStorageMedia,

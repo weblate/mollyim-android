@@ -193,7 +193,8 @@ internal fun LocalBackupsSettingsScreen(
           item {
             Rows.TextRow(
               text = stringResource(id = R.string.BackupsPreferenceFragment__backup_folder),
-              label = state.folderDisplayName
+              label = state.folderDisplayName,
+              onClick = if (CollieFlags.backupFolderChange && !isCreating) callback::onChangeBackupFolderClick else null
             )
           }
         }

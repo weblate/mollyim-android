@@ -9,6 +9,7 @@ import android.annotation.SuppressLint
 import android.net.Uri
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -92,11 +93,13 @@ fun LocalBackupsEntry(
       when (key) {
         LocalBackupsNavKey.SETTINGS -> NavEntry(key) {
           val chooseBackupLocationLauncher = rememberChooseBackupLocationLauncher(backstack, viewModel)
+          val changeBackupFolderLauncher = rememberChangeBackupFolderLauncher(snackbarHostState, viewModel)
           val state by viewModel.settingsState.collectAsStateWithLifecycle()
-          val callback: LocalBackupsSettingsCallback = remember(activity, chooseBackupLocationLauncher, viewModel, parentEventEmitter) {
+          val callback: LocalBackupsSettingsCallback = remember(activity, chooseBackupLocationLauncher, changeBackupFolderLauncher, viewModel, parentEventEmitter) {
             DefaultLocalBackupsSettingsCallback(
               activity = activity,
               chooseBackupLocationLauncher = chooseBackupLocationLauncher,
+              changeBackupFolderLauncher = changeBackupFolderLauncher,
               viewModel = viewModel,
               parentEventEmitter = parentEventEmitter
             )
@@ -202,6 +205,32 @@ private fun rememberChooseBackupLocationLauncher(backStack: NavBackStack<NavKey>
     if (uri != null) {
       backStack.add(LocalBackupsNavKey.YOUR_RECOVERY_KEY)
       Toast.makeText(context, context.getString(R.string.OnDeviceBackupsFragment__directory_selected, StorageUtil.getDisplayPath(context, uri)), Toast.LENGTH_SHORT).show()
+    }
+  }
+}
+
+/** Changes the folder of backups that are already on, so it keeps the recovery key and skips the setup flow. */
+@Composable
+private fun rememberChangeBackupFolderLauncher(snackbarHostState: SnackbarHostState, viewModel: LocalBackupsViewModel): ActivityResultLauncher<Uri?> {
+  val context = LocalContext.current
+  val scope = rememberCoroutineScope()
+  val changed = stringResource(R.string.BackupFolderChange__changed)
+  val changedWithRoundSync = stringResource(R.string.BackupFolderChange__changed_round_sync)
+  val failed = stringResource(R.string.BackupFolderChange__failed)
+
+  return Launchers.rememberOpenDocumentTreeLauncher { uri ->
+    if (uri != null) {
+      scope.launch {
+        val message = when (viewModel.changeBackupDirectory(context, uri)) {
+          BackupFolderChangeResult.CHANGED -> if (SignalStore.molly.roundSyncEnabled) changedWithRoundSync else changed
+          BackupFolderChangeResult.FAILED -> failed
+          BackupFolderChangeResult.UNCHANGED -> null
+        }
+
+        if (message != null) {
+          snackbarHostState.showSnackbar(message = message, duration = SnackbarDuration.Long)
+        }
+      }
     }
   }
 }
