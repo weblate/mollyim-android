@@ -1,3 +1,0 @@
-topic: fixes
-pr: 463
-Calls end properly when you hang up while they are still connecting.

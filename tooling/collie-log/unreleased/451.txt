@@ -1,3 +1,0 @@
-topic: privacy
-pr: 451
-Debug logs are saved on your phone instead of being uploaded.

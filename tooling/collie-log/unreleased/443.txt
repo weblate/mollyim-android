@@ -1,3 +1,0 @@
-topic: settings
-pr: 443
-Message Details shows which of the sender’s devices sent a message.

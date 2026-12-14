@@ -1,3 +1,0 @@
-topic: notifications
-pr: 345
-Silence reactions separately with their own Android notification channel.

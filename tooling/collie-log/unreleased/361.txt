@@ -1,3 +1,0 @@
-topic: push
-pr: 361
-Collie checks encrypted UnifiedPush about once an hour to catch outages sooner.

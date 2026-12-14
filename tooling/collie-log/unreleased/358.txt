@@ -1,3 +1,0 @@
-topic: push
-pr: 358
-Type or paste a MollySocket setup link instead of scanning its QR code.
