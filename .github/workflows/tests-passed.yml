@@ -1,0 +1,40 @@
+name: Tests passed
+# Reports the "Tests passed" status that a pull request needs before it can merge.
+# GitHub counts a skipped job as passed, and "Unit tests" is skipped on drafts and after a title edit, so requiring that
+# job would let failing code through. This posts nothing then, which keeps the merge blocked. It always runs main's copy.
+on:
+  workflow_run:
+    workflows: [PR checks]
+    types: [completed]
+permissions:
+  actions: read
+  contents: read
+  statuses: write
+jobs:
+  report:
+    if: github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ github.event.workflow_run.id }}
+          ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+          COMMIT: ${{ github.event.workflow_run.head_sha }}
+          URL: ${{ github.event.workflow_run.html_url }}
+        run: |
+          set -euo pipefail
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/attempts/$ATTEMPT/jobs?per_page=100" --jq '.jobs[] | [.name, .conclusion] | @tsv' > jobs
+          result() { awk -F'\t' -v name="$1" '$1 == name { print $2; exit }' jobs; }
+          docs_only() {
+            gh api "repos/$GITHUB_REPOSITORY/compare/main...$COMMIT" --jq '.files[] | .filename, (.previous_filename // empty)' > files
+            # GitHub lists at most 300 files.
+            [ -s files ] && [ "$(wc -l < files)" -lt 300 ] && ! grep -qvE '^(docs/.*|[^/]+\.md)$' files
+          }
+          if [ "$(result 'Detect build input changes')" = skipped ]; then echo "A draft or a title edit: nothing was tested"; exit 0; fi
+          tests=$(result 'Unit tests')
+          if [ "$tests" = success ]; then state=success text='All unit tests passed'
+          elif [ "$tests" = skipped ] && docs_only; then state=success text='Only documentation changed'
+          else state=failure text="Unit tests: ${tests:-did not run}"; fi
+          echo "$state: $text"
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$COMMIT" -f context='Tests passed' -f state="$state" -f description="$text" -f target_url="$URL"

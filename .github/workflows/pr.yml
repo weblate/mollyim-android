@@ -18,6 +18,7 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       build_changed: ${{ steps.detect.outputs.build_changed }}
+      docs_only: ${{ steps.detect.outputs.docs_only }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: github.event_name == 'pull_request'
@@ -29,7 +30,7 @@ jobs:
         shell: bash
         run: |
           if [[ "$GITHUB_EVENT_NAME" != pull_request ]]; then
-            echo 'build_changed=true' >> "$GITHUB_OUTPUT"
+            printf '%s\n' build_changed=true docs_only=false >> "$GITHUB_OUTPUT"
             exit 0
           fi
           # Use the base parent of the checked-out merge commit with its depth-2 history.
@@ -45,6 +46,13 @@ jobs:
             echo 'build_changed=true' >> "$GITHUB_OUTPUT"
           else
             echo 'build_changed=false' >> "$GITHUB_OUTPUT"
+          fi
+          # tests-passed.yml checks this again with the same pattern.
+          other=$(git diff --no-renames --name-only HEAD^1 HEAD | grep -vE '^(docs/.*|[^/]+\.md)$' || true)
+          if [[ -n "$other" ]]; then
+            echo 'docs_only=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'docs_only=true' >> "$GITHUB_OUTPUT"
           fi
 
   layer-trailers:
@@ -136,6 +144,7 @@ jobs:
   unit-test-shards:
     name: Unit tests (${{ matrix.shard }})
     needs: changes
+    if: needs.changes.outputs.docs_only != 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -347,7 +356,8 @@ jobs:
 
   modules-pr-producer:
     name: Modules shard producer
-    if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == '0cwa/collieim-android' && !github.event.pull_request.draft && (github.event.action != 'edited' || github.event.changes.base.ref.from) }}
+    needs: changes
+    if: ${{ needs.changes.outputs.docs_only != 'true' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == '0cwa/collieim-android' && !github.event.pull_request.draft && (github.event.action != 'edited' || github.event.changes.base.ref.from) }}
     permissions:
       contents: read
       id-token: write
@@ -356,7 +366,7 @@ jobs:
 
   unit-tests:
     name: Unit tests
-    if: ${{ !cancelled() && needs.changes.result != 'skipped' }}
+    if: ${{ !cancelled() && needs.changes.result != 'skipped' && needs.changes.outputs.docs_only != 'true' }}
     needs: [changes, unit-test-shards, modules-pr-producer]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -491,12 +501,17 @@ jobs:
       - name: Require successful tests and the expected production build result
         env:
           BUILD_CHANGED: ${{ needs.changes.outputs.build_changed }}
+          DOCS_ONLY: ${{ needs.changes.outputs.docs_only }}
           CHANGES_RESULT: ${{ needs.changes.result }}
           UNIT_TESTS_RESULT: ${{ needs.unit-tests.result }}
           PRODUCTION_BUILD_RESULT: ${{ needs.production-build.result }}
         run: |
           test "$CHANGES_RESULT" = success
-          test "$UNIT_TESTS_RESULT" = success
+          if [[ "$GITHUB_EVENT_NAME" == pull_request && "$DOCS_ONLY" == true ]]; then
+            test "$UNIT_TESTS_RESULT" = skipped
+          else
+            test "$UNIT_TESTS_RESULT" = success
+          fi
           if [[ "$GITHUB_EVENT_NAME" == pull_request && "$BUILD_CHANGED" == false ]]; then
             test "$PRODUCTION_BUILD_RESULT" = skipped
           else

@@ -248,7 +248,7 @@ class BuildInputGateTest(unittest.TestCase):
 
             for event in ("push", "workflow_dispatch"):
                 with self.subTest(event=event):
-                    self.assertEqual(detect(event, ""), "build_changed=true\n")
+                    self.assertEqual(detect(event, ""), "build_changed=true\ndocs_only=false\n")
 
             git("init", "-q", "-b", "main")
             git("commit", "--allow-empty", "-qm", "base")
@@ -263,8 +263,10 @@ class BuildInputGateTest(unittest.TestCase):
                 ("app/src/prodWebsiteBeta/kotlin/Example.kt", "true"),
                 ("app/src/release/java/org/thoughtcrime/securesms/Example.kt", "true"),
                 ("lib/example/src/release/assets/branding/config.json", "true"),
-                ("docs/contributing.md", "false"), ("app/src/main/Example.kt", "false"),
+                ("docs/contributing.md", "false"), ("docs/site/index.html", "false"),
+                ("app/src/main/assets/README.md", "false"), ("app/src/main/Example.kt", "false"),
             ):
+                docs_only = "true" if path in ("docs/contributing.md", "docs/site/index.html") else "false"
                 with self.subTest(path=path):
                     git("reset", "--hard", "-q", base)
                     file = root / path
@@ -272,7 +274,15 @@ class BuildInputGateTest(unittest.TestCase):
                     file.touch()
                     git("add", "--", path)
                     git("commit", "-qm", "change build input")
-                    self.assertEqual(detect("pull_request", base), f"build_changed={build_changed}\n")
+                    self.assertEqual(detect("pull_request", base), f"build_changed={build_changed}\ndocs_only={docs_only}\n")
+
+            # A long file list must not look like documentation.
+            git("reset", "--hard", "-q", base)
+            for number in range(5000):
+                (root / f"a-source-file-with-a-long-name-{number}.kt").touch()
+            git("add", "--all")
+            git("commit", "-qm", "change many files")
+            self.assertEqual(detect("pull_request", base), "build_changed=false\ndocs_only=false\n")
 
             git("reset", "--hard", "-q", base)
             git("switch", "-qc", "pr")
@@ -284,7 +294,7 @@ class BuildInputGateTest(unittest.TestCase):
             git("add", "gradle.properties")
             git("commit", "-qm", "change build input on main")
             git("merge", "-q", "--no-ff", "-m", "synthetic PR merge", "pr")
-            self.assertEqual(detect("pull_request", base), "build_changed=false\n")
+            self.assertEqual(detect("pull_request", base), "build_changed=false\ndocs_only=true\n")
 
 
 if __name__ == "__main__":
