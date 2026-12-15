@@ -1,3 +1,0 @@
-topic: security
-pr: 490
-With a passphrase turned on, recent apps shows a blank preview of Collie instead of your chats.

@@ -1,3 +1,0 @@
-topic: look
-pr: 491
-Your chosen palette applies on every screen, including Review storage, New call and Create group.
