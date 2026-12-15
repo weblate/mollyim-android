@@ -1,0 +1,15 @@
+version: 8.39.2-2
+date: 2026-12-15
+tag: v8.39.2-2
+
+topic: security
+pr: 490
+With a passphrase turned on, recent apps shows a blank preview of Collie instead of your chats.
+
+topic: look
+pr: 491
+Your chosen palette applies on every screen, including Review storage, New call and Create group.
+
+topic: fixes
+pr: 492
+Replies to videos and GIFs send again, and other photos and videos in that chat no longer get stuck behind them.
