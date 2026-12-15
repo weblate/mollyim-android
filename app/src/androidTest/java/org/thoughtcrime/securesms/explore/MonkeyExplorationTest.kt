@@ -213,11 +213,13 @@ class MonkeyExplorationTest {
     const val EVENTS_PER_ROUND = 400
 
     /**
-     * monkey refuses weights that don't add up to 100. Mostly taps, some swipes, pinches and the back key. No system keys
-     * or other apps. No rotation: on the hosted emulator's software graphics, rebuilding the chat list after a rotation
-     * can take longer than Android's 5 second limit, which would report a frozen screen every night.
+     * monkey refuses weights that don't add up to 100. Mostly taps, some swipes and the back key. No system keys or other
+     * apps. No rotation: on the hosted emulator's software graphics, rebuilding the chat list after a rotation can take
+     * longer than Android's 5 second limit, which would report a frozen screen every night. No pinches: Android 15's input
+     * dispatcher aborts the whole system on some of monkey's two-finger events ("Split motion event has mismatching
+     * downTime").
      */
-    const val EVENT_MIX = "--throttle 150 --pct-touch 70 --pct-motion 15 --pct-majornav 12 --pct-pinchzoom 3 --pct-rotation 0 " +
+    const val EVENT_MIX = "--throttle 150 --pct-touch 73 --pct-motion 15 --pct-majornav 12 --pct-pinchzoom 0 --pct-rotation 0 " +
       "--pct-nav 0 --pct-syskeys 0 --pct-appswitch 0 --pct-trackball 0 --pct-flip 0 --pct-anyevent 0 --pct-permission 0"
     val WORDS = "collie herds the sheep across a green hill while rain falls and the farmer whistles https://example.org 🐕 ok yes no".split(" ")
   }
