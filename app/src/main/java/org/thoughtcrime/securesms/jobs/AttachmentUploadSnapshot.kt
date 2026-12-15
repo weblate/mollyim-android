@@ -11,6 +11,7 @@ import org.thoughtcrime.securesms.util.MediaMetadataRetrieverUtil
 import org.thoughtcrime.securesms.util.MediaUtil
 import org.thoughtcrime.securesms.video.EncryptedMediaDataSource
 import org.signal.core.util.Base64
+import org.signal.core.util.logging.Log
 import org.signal.core.util.crypto.AttachmentSecret
 import org.signal.core.util.crypto.ModernDecryptingPartInputStream
 import org.signal.core.util.crypto.ModernEncryptingPartOutputStream
@@ -112,6 +113,17 @@ internal class AttachmentUploadSnapshot(private val directory: File, private val
     if (!MediaUtil.isVideoType(contentType)) return null
     val path = file(identity.id)
     if (Files.isSymbolicLink(path.toPath())) throw IOException("Invalid upload snapshot")
+    // The hash is only a placeholder, so failing to make one must not stop the upload. A quoted video always
+    // fails here: it is stored as a JPEG preview that keeps the video's content type.
+    return try {
+      videoHash(path)
+    } catch (e: Exception) {
+      Log.w(TAG, "Could not read a video frame. Uploading without a placeholder.", e)
+      null
+    }
+  }
+
+  private fun videoHash(path: File): String? {
     val data = EncryptedMediaDataSource.createForDiskBlob(secret, path)
     val retriever = MediaMetadataRetriever()
     try {
@@ -144,6 +156,7 @@ internal class AttachmentUploadSnapshot(private val directory: File, private val
   }
 
   companion object {
+    private val TAG = Log.tag(AttachmentUploadSnapshot::class)
     private const val PREFIX = "attachment-upload-"
     private val TEMP = Regex("[0-9]+\\.tmp")
     private val ID = Regex("[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}")
