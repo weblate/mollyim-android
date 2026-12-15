@@ -134,7 +134,8 @@ object CollieCriteriaJson {
       val parsedMode = if (mode == null) ApproximateMode.INTERSECTS else ApproximateMode.fromWire(mode)
       if (parsedMode != null) return CriteriaValue.Area(lat, lng, radius, parsedMode)
     }
-    if ((obj.containsKey("min") || obj.containsKey("max")) && obj.keys.all { it == "min" || it == "max" }) {
+    // Only numbers make a range. Anything else is kept verbatim, so saving it doesn't change what it means.
+    if (obj.isNotEmpty() && obj.keys.all { (it == "min" || it == "max") && obj.double(it) != null }) {
       return CriteriaValue.Range(obj.double("min"), obj.double("max"))
     }
     return CriteriaValue.Unknown(obj.toString())
