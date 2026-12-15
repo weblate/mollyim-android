@@ -67,7 +67,7 @@ public abstract class BaseActivity extends AppCompatActivity {
         }
       }
     }, true);
-    blockRecentAppsScreenshot(ScreenLockController.getAutoLock());
+    updateRecentAppsScreenshot();
     AppStartup.getInstance().onCriticalRenderEventEnd();
   }
 
@@ -89,6 +89,7 @@ public abstract class BaseActivity extends AppCompatActivity {
   @Override
   protected void onResume() {
     super.onResume();
+    updateRecentAppsScreenshot();
     WindowUtil.initializeScreenshotSecurity(this, getWindow());
   }
 
@@ -141,9 +142,10 @@ public abstract class BaseActivity extends AppCompatActivity {
     return true;
   }
 
-  public void blockRecentAppsScreenshot(boolean block) {
+  /** Call this again when an app lock is turned on or off while the activity is open. */
+  public void updateRecentAppsScreenshot() {
     if (Build.VERSION.SDK_INT >= 33) {
-      setRecentsScreenshotEnabled(!block);
+      setRecentsScreenshotEnabled(!ScreenLockController.getHideFromRecents());
     }
   }
 

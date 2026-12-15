@@ -87,7 +87,7 @@ fun PrivacySettingsEntry(
     when (action) {
       is PrivacySettingsAction.LaunchPassphraseDialog -> fragmentActivity?.let { launchPassphraseDialog(it, action.mode, viewModel) }
       PrivacySettingsAction.EnableBiometricScreenLock -> enableBiometricScreenLock(fragmentActivity, biometricEnrollment, viewModel)
-      is PrivacySettingsAction.ApplyBiometricScreenLock -> applyBiometricScreenLock(activity, action.enabled)
+      is PrivacySettingsAction.ApplyBiometricScreenLock -> applyAppLockChange(activity)
       PrivacySettingsAction.OpenIncognitoKeyboardLearnMore -> CommunicationActions.openBrowserLink(context, incognitoLearnMore)
       is PrivacySettingsAction.ApplyScreenSecurity -> applyScreenSecurity(activity, action.enabled)
       PrivacySettingsAction.StartNetworkConnectionCheck -> networkSettingsController.startConnectionCheck(
@@ -125,6 +125,7 @@ private fun launchPassphraseDialog(
     } else {
       viewModel.completePassphraseLockChange(mode == PassphraseDialogMode.ENABLE)
       (activity as PassphraseActivity).setMasterSecret(masterSecret)
+      applyAppLockChange(activity)
       ConversationUtil.refreshRecipientShortcuts()
     }
   }
@@ -182,8 +183,8 @@ private fun authenticateBiometricScreenLock(activity: FragmentActivity, viewMode
   )
 }
 
-private fun applyBiometricScreenLock(activity: Activity?, enabled: Boolean) {
-  (activity as? BaseActivity)?.blockRecentAppsScreenshot(enabled)
+private fun applyAppLockChange(activity: Activity?) {
+  (activity as? BaseActivity)?.updateRecentAppsScreenshot()
   activity?.let { WindowUtil.initializeScreenshotSecurity(it, it.window) }
 }
 
