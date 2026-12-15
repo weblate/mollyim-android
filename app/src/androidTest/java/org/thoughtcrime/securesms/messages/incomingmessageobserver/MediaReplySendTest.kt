@@ -115,11 +115,11 @@ class MediaReplySendTest {
   fun oneToOneTextReply() = assertSent(reply(rule.peers[0].recipientId(), media = null))
 
   @Test
-  fun oneToOneImageReply() = assertSent(reply(rule.peers[0].recipientId(), media = IMAGE))
+  fun oneToOneImageReply() = assertSent(reply(rule.peers[0].recipientId(), media = IMAGE), IMAGE)
 
   // A quoted video is stored as a JPEG preview that keeps the video's content type.
   @Test
-  fun oneToOneVideoReply() = assertSent(reply(rule.peers[0].recipientId(), media = VIDEO))
+  fun oneToOneVideoReply() = assertSent(reply(rule.peers[0].recipientId(), media = VIDEO), VIDEO)
 
   @Test
   fun repliesWithLinkedDevice() {
@@ -130,9 +130,9 @@ class MediaReplySendTest {
       for (chat in listOf(rule.peers[0].recipientId(), group)) {
         for (timer in listOf(0L, 1.days.inWholeMilliseconds)) {
           expiresIn = timer
-          assertSent(reply(chat, media = null))
-          assertSent(reply(chat, media = IMAGE))
-          assertSent(reply(chat, media = VIDEO))
+          assertSent(reply(chat, media = null), null)
+          assertSent(reply(chat, media = IMAGE), IMAGE)
+          assertSent(reply(chat, media = VIDEO), VIDEO)
         }
       }
     } finally {
@@ -145,8 +145,8 @@ class MediaReplySendTest {
   fun secondReplyToTheSameImage() {
     val peer = rule.peers[0].recipientId()
     val original = receive(peer, media = IMAGE)
-    assertSent(reply(peer, original))
-    assertSent(reply(peer, original))
+    assertSent(reply(peer, original), IMAGE)
+    assertSent(reply(peer, original), IMAGE)
   }
 
   @Test
@@ -158,10 +158,20 @@ class MediaReplySendTest {
   @Test
   fun oneToOneImageReplyWithTimer() {
     expiresIn = 1.days.inWholeMilliseconds
-    assertSent(reply(rule.peers[0].recipientId(), media = IMAGE))
+    assertSent(reply(rule.peers[0].recipientId(), media = IMAGE), IMAGE)
   }
 
   private fun reply(chat: RecipientId, media: String?): Long = reply(chat, receive(chat, media))
+
+  /** Also checks that the quoted media's preview was stored and uploaded, so "sent" can't come from skipping it. */
+  private fun assertSent(messageId: Long, media: String?) {
+    assertSent(messageId)
+    if (media == null) return
+    val quote = SignalDatabase.attachments.getAttachmentsForMessage(messageId).filter { it.quote }
+    assertTrue("Quote preview of $media missing: $quote", quote.size == 1 && quote[0].contentType == media)
+    assertTrue("Quote preview of $media has no data", quote[0].hasData)
+    assertTrue("Quote preview of $media was not uploaded", !quote[0].remoteLocation.isNullOrEmpty())
+  }
 
   private fun receive(chat: RecipientId, media: String?): MessageRecord {
     val from = rule.peers[0].recipientId()
