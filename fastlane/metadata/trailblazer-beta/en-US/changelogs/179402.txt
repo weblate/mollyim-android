@@ -1,0 +1,12 @@
+New to test since the last Beta:
+
+- Change the backup folder without turning backups off.
+
+Also fixed:
+
+- Replies to videos and GIFs send again.
+- Your chosen colors apply on every screen.
+- With a passphrase on, recent apps no longer shows your chats.
+- Smart tab ranges with a bad bound no longer match extra chats.
+
+Based on Signal 8.39.2.

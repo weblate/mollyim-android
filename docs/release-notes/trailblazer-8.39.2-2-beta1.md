@@ -9,6 +9,7 @@ TrailBlazer Beta has everything in Collie 8.39.2-2, plus features that need test
 - Replies to videos and GIFs send again, and other photos and videos in that chat no longer get stuck behind them.
 - Your chosen palette or color applies on every screen.
 - With a passphrase on, recent apps no longer shows your chats.
+- A smart tab rule whose range has a bound that isn't a number, for example one saved by another app, no longer matches more chats than it says.
 
 ## Updating TrailBlazer
 
