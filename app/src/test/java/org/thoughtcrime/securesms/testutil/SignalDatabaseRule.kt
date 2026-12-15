@@ -43,7 +43,7 @@ class SignalDatabaseRule : ExternalResource() {
 
     signalDatabase = inMemorySignalDatabase()
 
-    if (!isMockKMock(SignalDatabase)) {
+    if (!isMockKMock(SignalDatabase, regular = false, objectMock = true)) {
       mockkObject(SignalDatabase)
     } else {
       clearMocks(SignalDatabase)
@@ -69,7 +69,7 @@ class SignalDatabaseRule : ExternalResource() {
   }
 
   override fun after() {
-    if (isMockKMock(SignalDatabase)) {
+    if (isMockKMock(SignalDatabase, regular = false, objectMock = true)) {
       clearMocks(SignalDatabase)
     }
     signalDatabase.close()
@@ -106,6 +106,10 @@ class SignalDatabaseRule : ExternalResource() {
         SearchTable.CREATE_TABLE.forEach { signalDatabase.signalWritableDatabase.execSQL(it) }
         SearchTable.CREATE_TRIGGERS.forEach { signalDatabase.signalWritableDatabase.execSQL(it) }
         db.backupTo(file)
+        file.setReadOnly()
+      } catch (t: Throwable) {
+        file.delete()
+        throw t
       } finally {
         signalDatabase.close()
       }

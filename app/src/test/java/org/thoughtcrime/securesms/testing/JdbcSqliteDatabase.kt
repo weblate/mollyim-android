@@ -16,6 +16,8 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 import androidx.sqlite.db.SupportSQLiteProgram
 import androidx.sqlite.db.SupportSQLiteQuery
 import androidx.sqlite.db.SupportSQLiteStatement
+import org.sqlite.SQLiteConnection
+import org.sqlite.SQLiteErrorCode
 import org.sqlite.SQLiteException
 import java.io.File
 import java.sql.Connection
@@ -53,13 +55,28 @@ class JdbcSqliteDatabase private constructor(private val connection: Connection)
 
     fun createInMemoryFromTemplate(templateFile: File): JdbcSqliteDatabase {
       val db = createInMemory()
-      db.connection.createStatement().use { it.executeUpdate("restore from ${templateFile.absolutePath}") }
-      return db
+      try {
+        val rc = db.connection.unwrap(SQLiteConnection::class.java)
+          .database
+          .restore("main", templateFile.absolutePath, null)
+        check(rc == SQLiteErrorCode.SQLITE_OK.code) {
+          "SQLite restore from ${templateFile.absolutePath} failed with code $rc"
+        }
+        return db
+      } catch (t: Throwable) {
+        db.close()
+        throw t
+      }
     }
   }
 
   fun backupTo(targetFile: File) {
-    connection.createStatement().use { it.executeUpdate("backup to ${targetFile.absolutePath}") }
+    val rc = connection.unwrap(SQLiteConnection::class.java)
+      .database
+      .backup("main", targetFile.absolutePath, null)
+    check(rc == SQLiteErrorCode.SQLITE_OK.code) {
+      "SQLite backup to ${targetFile.absolutePath} failed with code $rc"
+    }
   }
 
   // region Transaction Management

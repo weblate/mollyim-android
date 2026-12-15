@@ -137,7 +137,7 @@ class MockSignalStoreRule(private val relaxed: Set<KClass<*>> = emptySet()) : Ex
     val groupAdmission = GroupAdmissionValues(localStore)
     collieChatFolders = CollieChatFolderValues(localStore)
 
-    if (!isMockKMock(SignalStore)) {
+    if (!isMockKMock(SignalStore, regular = false, objectMock = true)) {
       mockkObject(SignalStore)
     } else {
       clearMocks(SignalStore)
@@ -167,7 +167,7 @@ class MockSignalStoreRule(private val relaxed: Set<KClass<*>> = emptySet()) : Ex
   }
 
   override fun after() {
-    if (isMockKMock(SignalStore)) {
+    if (isMockKMock(SignalStore, regular = false, objectMock = true)) {
       clearMocks(SignalStore)
     }
     callPermissionDirectory.deleteRecursively()

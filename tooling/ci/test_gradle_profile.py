@@ -110,12 +110,14 @@ class PrWorkflowGradleProfileTests(unittest.TestCase):
             args = args_log.read_text(encoding="utf-8")
             self.assertIn("--profile", args)
             self.assertIn("--build-cache", args)
+            self.assertIn("-PcollieAppTestShards=4", args)
             self.assertEqual(json.loads((runner_temp / "gradle-profile-timing.json").read_text())["exit_code"], 0)
 
-            failed = run_shard("app-1", "true", fake_exit=1)
+            failed = run_shard("app-3", "true", fake_exit=1)
             self.assertEqual(failed.returncode, 1)
             args = args_log.read_text(encoding="utf-8")
-            self.assertIn("-PcollieAppTestShard=1", args)
+            self.assertIn("-PcollieAppTestShard=3", args)
+            self.assertIn("-PcollieAppTestShards=4", args)
             self.assertNotIn("--build-cache", args)
             self.assertEqual(json.loads((runner_temp / "gradle-profile-timing.json").read_text())["exit_code"], 1)
 

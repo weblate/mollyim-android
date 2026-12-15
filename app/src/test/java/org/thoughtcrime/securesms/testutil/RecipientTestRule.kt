@@ -60,11 +60,14 @@ class RecipientTestRule : TestRule {
 
   private val extras = object : ExternalResource() {
     override fun before() {
-      mockkStatic(AppDependencies::class)
-      clearStaticMockk(AppDependencies::class)
+      if (!isMockKMock(AppDependencies::class, regular = false, staticMock = true)) {
+        mockkStatic(AppDependencies::class)
+      } else {
+        clearStaticMockk(AppDependencies::class)
+      }
       every { AppDependencies.recipientCache } returns LiveRecipientCache(Runnable::run)
 
-      if (!isMockKMock(RemoteConfig)) {
+      if (!isMockKMock(RemoteConfig, regular = false, objectMock = true)) {
         mockkObject(RemoteConfig)
       } else {
         clearMocks(RemoteConfig)
@@ -89,10 +92,12 @@ class RecipientTestRule : TestRule {
     }
 
     override fun after() {
-      if (isMockKMock(RemoteConfig)) {
+      if (isMockKMock(RemoteConfig, regular = false, objectMock = true)) {
         clearMocks(RemoteConfig)
       }
-      clearStaticMockk(AppDependencies::class)
+      if (isMockKMock(AppDependencies::class, regular = false, staticMock = true)) {
+        clearStaticMockk(AppDependencies::class)
+      }
     }
   }
 

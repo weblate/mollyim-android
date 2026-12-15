@@ -9,6 +9,8 @@ import android.app.Application
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.test.core.app.ApplicationProvider
+import io.mockk.isMockKMock
+import io.mockk.unmockkObject
 import org.junit.rules.ExternalResource
 import org.junit.rules.RuleChain
 import org.junit.rules.TestRule
@@ -34,6 +36,9 @@ class SignalStoreRule : TestRule {
     private lateinit var preferences: SharedPreferences
 
     override fun before() {
+      if (isMockKMock(SignalStore, regular = false, objectMock = true)) {
+        unmockkObject(SignalStore)
+      }
       val application = ApplicationProvider.getApplicationContext<Application>()
       preferences = application.getSharedPreferences("signal-store-test", Context.MODE_PRIVATE)
       preferences.edit().clear().commit()
