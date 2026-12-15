@@ -8,5 +8,6 @@ Also fixed:
 - Your chosen colors apply on every screen.
 - With a passphrase on, recent apps no longer shows your chats.
 - Smart tab ranges with a bad bound no longer match extra chats.
+- Saving a group member label no longer crashes on a server error.
 
 Based on Signal 8.39.2.
