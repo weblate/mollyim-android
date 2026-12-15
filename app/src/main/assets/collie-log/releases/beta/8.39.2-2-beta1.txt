@@ -7,5 +7,9 @@ pr: 480
 Change the backup folder without turning backups off.
 
 topic: fixes
+pr: 497
+Saving your member label in a group no longer crashes Collie when the server answers with an error.
+
+topic: fixes
 pr: 494
 Smart tab rules with a range bound that is not a number no longer match more chats than they say.
