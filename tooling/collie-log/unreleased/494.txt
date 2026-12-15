@@ -1,3 +1,0 @@
-topic: fixes
-pr: 494
-Smart tab rules with a range bound that is not a number no longer match more chats than they say.
