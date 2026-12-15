@@ -89,7 +89,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        checks: [Updates and passphrases, Stable screens, Beta screens]
+        checks: [Updates and passphrases, Stable screens, Beta screens, Exploration]
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions:
@@ -138,6 +138,9 @@ jobs:
               echo "check python3 tooling/upgrade-test/passphrase.py --app $(app debug) --test $(tests debug-test) --output-dir build/nightly/passphrase" >> run.sh ;;
             Stable*) debug; screens stable debug debug-test ;;
             Beta*) fetch "$GITHUB_RUN_ID" nightly-beta beta; screens beta beta beta ;;
+            # 25 minutes of monkey on Stable. Each night tries new events; a failure names its seed.
+            Exploration) debug
+              echo "check python3 tooling/explore/monkey.py --app $(app debug) --test $(tests debug-test) --minutes 25 --seed $GITHUB_RUN_ID --output-dir build/nightly/exploration" >> run.sh ;;
           esac
           echo 'exit $status' >> run.sh
           cat run.sh
@@ -167,9 +170,50 @@ jobs:
           retention-days: 14
           if-no-files-found: ignore
 
+  properties:
+    name: Property tests with new seeds
+    needs: find
+    if: needs.find.outputs.commit != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 100
+          persist-credentials: false
+      - name: Switch to that build's commit, which must be on main
+        env:
+          COMMIT: ${{ needs.find.outputs.commit }}
+        run: |
+          git merge-base --is-ancestor "$COMMIT" HEAD
+          git checkout --detach "$COMMIT"
+      - uses: ./.github/actions/disk-cleanup
+      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6 # v6.4.0
+        with:
+          cache-read-only: true
+      - run: cp tooling/gradle.properties.docker "$HOME/.gradle/gradle.properties"
+      # PR checks use 300 fixed cases per property. Here each night picks new ones and runs more. A failure names its
+      # seed: rerun locally with COLLIE_PROPERTY_SEED=<seed>.
+      - env:
+          COLLIE_PROPERTY_BASE: ${{ github.run_id }}
+          COLLIE_PROPERTY_RUNS: 5000
+        run: ./gradlew --no-daemon :app:testProdWebsiteDebugUnitTest --tests '*PropertyTest'
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nightly-properties-${{ github.run_id }}-${{ github.run_attempt }}
+          path: app/build/test-results/testProdWebsiteDebugUnitTest
+          retention-days: 14
+          if-no-files-found: ignore
+
   report:
     name: Keep one issue for a failing night
-    needs: [find, beta, device]
+    needs: [find, beta, device, properties]
     if: ${{ !cancelled() && github.event_name == 'schedule' && github.repository == '0cwa/collieim-android' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -180,8 +224,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           COMMIT: ${{ needs.find.outputs.commit }}
-          FAILED: ${{ needs.find.result == 'failure' || needs.beta.result == 'failure' || needs.device.result == 'failure' }}
-          PASSED: ${{ needs.beta.result == 'success' && needs.device.result == 'success' }}
+          FAILED: ${{ needs.find.result == 'failure' || needs.beta.result == 'failure' || needs.device.result == 'failure' || needs.properties.result == 'failure' }}
+          PASSED: ${{ needs.beta.result == 'success' && needs.device.result == 'success' && needs.properties.result == 'success' }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -euo pipefail
