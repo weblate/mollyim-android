@@ -2,6 +2,8 @@ package org.thoughtcrime.securesms.messages
 
 import android.app.Application
 import io.mockk.Runs
+import io.mockk.clearMocks
+import io.mockk.clearStaticMockk
 import io.mockk.every
 import io.mockk.just
 import io.mockk.mockk
@@ -12,8 +14,10 @@ import io.mockk.unmockkStatic
 import io.mockk.verify
 import okio.ByteString
 import org.junit.After
+import org.junit.AfterClass
 import org.junit.Assert.assertNotNull
 import org.junit.Before
+import org.junit.BeforeClass
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -57,14 +61,30 @@ class CallMessageAdmissionTest {
   private val envelope = Envelope(clientTimestamp = 1_000, serverTimestamp = 1_000)
   private val metadata = EnvelopeMetadata(ServiceId.ACI.from(UUID(0, 9)), null, 2, true, null, policy.accountId, 1)
 
+  companion object {
+    @BeforeClass
+    @JvmStatic
+    fun setUpStaticMocks() {
+      mockkStatic(AppDependencies::class, RecipientUtil::class, GroupCallAdmission::class, ProfileKeySendJob::class)
+      mockkObject(CallPolicyRejector, GroupCallAdmission)
+    }
+
+    @AfterClass
+    @JvmStatic
+    fun tearDownStaticMocks() {
+      unmockkObject(CallPolicyRejector, GroupCallAdmission)
+      unmockkStatic(AppDependencies::class, RecipientUtil::class, GroupCallAdmission::class, ProfileKeySendJob::class)
+    }
+  }
+
   @Before
   fun setUp() {
     Log.initialize(SystemOutLogger())
     policy.setUp()
     sender = policy.recipient(9)
     CallPermissions.setOverride(sender, CallPermission.BLOCK)
-    mockkStatic(AppDependencies::class, RecipientUtil::class, GroupCallAdmission::class, ProfileKeySendJob::class)
-    mockkObject(CallPolicyRejector, GroupCallAdmission)
+    clearStaticMockk(AppDependencies::class, RecipientUtil::class, GroupCallAdmission::class, ProfileKeySendJob::class)
+    clearMocks(CallPolicyRejector, GroupCallAdmission)
     callManager = mockk(relaxed = true)
     every { AppDependencies.signalCallManager } returns callManager
     every { RecipientUtil.shareProfileIfFirstSecureMessage(any()) } just Runs
@@ -77,8 +97,8 @@ class CallMessageAdmissionTest {
 
   @After
   fun tearDown() {
-    unmockkObject(CallPolicyRejector, GroupCallAdmission)
-    unmockkStatic(AppDependencies::class, RecipientUtil::class, GroupCallAdmission::class, ProfileKeySendJob::class)
+    clearMocks(CallPolicyRejector, GroupCallAdmission)
+    clearStaticMockk(AppDependencies::class, RecipientUtil::class, GroupCallAdmission::class, ProfileKeySendJob::class)
     policy.tearDown()
   }
 

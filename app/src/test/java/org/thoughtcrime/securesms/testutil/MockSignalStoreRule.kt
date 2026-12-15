@@ -5,10 +5,11 @@
 
 package org.thoughtcrime.securesms.testutil
 
+import io.mockk.clearMocks
 import io.mockk.every
+import io.mockk.isMockKMock
 import io.mockk.mockk
 import io.mockk.mockkObject
-import io.mockk.unmockkObject
 import org.junit.rules.ExternalResource
 import org.signal.remoteconfig.RemoteConfig
 import org.signal.storage.keyvalue.EmojiValues
@@ -136,7 +137,11 @@ class MockSignalStoreRule(private val relaxed: Set<KClass<*>> = emptySet()) : Ex
     val groupAdmission = GroupAdmissionValues(localStore)
     collieChatFolders = CollieChatFolderValues(localStore)
 
-    mockkObject(SignalStore)
+    if (!isMockKMock(SignalStore)) {
+      mockkObject(SignalStore)
+    } else {
+      clearMocks(SignalStore)
+    }
     RemoteConfig.initDependencies(AppRemoteConfigDependencies)
     every { SignalStore.account } returns account
     every { SignalStore.phoneNumberPrivacy } returns phoneNumberPrivacy
@@ -162,7 +167,9 @@ class MockSignalStoreRule(private val relaxed: Set<KClass<*>> = emptySet()) : Ex
   }
 
   override fun after() {
-    unmockkObject(SignalStore)
+    if (isMockKMock(SignalStore)) {
+      clearMocks(SignalStore)
+    }
     callPermissionDirectory.deleteRecursively()
   }
 }

@@ -2,17 +2,20 @@ package org.thoughtcrime.securesms.database.model
 
 import android.app.Application
 import androidx.test.core.app.ApplicationProvider
+import io.mockk.clearMocks
+import io.mockk.clearStaticMockk
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkObject
 import io.mockk.mockkStatic
 import io.mockk.unmockkObject
 import io.mockk.unmockkStatic
-import org.junit.After
+import org.junit.AfterClass
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
+import org.junit.BeforeClass
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -55,23 +58,18 @@ class GroupsV2UpdateMessageProducerTest {
 
   @Before
   fun setup() {
-    mockkStatic(RecipientIds::class)
+    clearStaticMockk(RecipientIds::class)
+    clearMocks(Recipient.Companion)
+
     val aliceId = RecipientId.from(1)
     val bobId = RecipientId.from(2)
     every { RecipientIds.from(alice) } returns aliceId
     every { RecipientIds.from(bob) } returns bobId
 
-    mockkObject(Recipient.Companion)
     val aliceRecipient = recipientWithName(aliceId, "Alice")
     val bobRecipient = recipientWithName(bobId, "Bob")
     every { resolved(aliceId) } returns aliceRecipient
     every { resolved(bobId) } returns bobRecipient
-  }
-
-  @After
-  fun tearDown() {
-    unmockkObject(Recipient.Companion)
-    unmockkStatic(RecipientIds::class)
   }
 
   @Test
@@ -1638,6 +1636,20 @@ class GroupsV2UpdateMessageProducerTest {
   }
 
   companion object {
+    @BeforeClass
+    @JvmStatic
+    fun setUpMocks() {
+      mockkStatic(RecipientIds::class)
+      mockkObject(Recipient.Companion)
+    }
+
+    @AfterClass
+    @JvmStatic
+    fun tearDownMocks() {
+      unmockkObject(Recipient.Companion)
+      unmockkStatic(RecipientIds::class)
+    }
+
     private fun recipientWithName(id: RecipientId, name: String): Recipient {
       return mockk<Recipient> {
         every { this@mockk.id } returns id

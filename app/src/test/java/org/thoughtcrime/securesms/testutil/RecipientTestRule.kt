@@ -5,11 +5,12 @@
 
 package org.thoughtcrime.securesms.testutil
 
+import io.mockk.clearMocks
+import io.mockk.clearStaticMockk
 import io.mockk.every
+import io.mockk.isMockKMock
 import io.mockk.mockkObject
 import io.mockk.mockkStatic
-import io.mockk.unmockkObject
-import io.mockk.unmockkStatic
 import org.junit.rules.ExternalResource
 import org.junit.rules.RuleChain
 import org.junit.rules.TestRule
@@ -60,9 +61,14 @@ class RecipientTestRule : TestRule {
   private val extras = object : ExternalResource() {
     override fun before() {
       mockkStatic(AppDependencies::class)
+      clearStaticMockk(AppDependencies::class)
       every { AppDependencies.recipientCache } returns LiveRecipientCache(Runnable::run)
 
-      mockkObject(RemoteConfig)
+      if (!isMockKMock(RemoteConfig)) {
+        mockkObject(RemoteConfig)
+      } else {
+        clearMocks(RemoteConfig)
+      }
       every { RemoteConfig.profilesV2 } returns false
 
       every { signalStore.account.aci } returns selfAci
@@ -83,8 +89,10 @@ class RecipientTestRule : TestRule {
     }
 
     override fun after() {
-      unmockkObject(RemoteConfig)
-      unmockkStatic(AppDependencies::class)
+      if (isMockKMock(RemoteConfig)) {
+        clearMocks(RemoteConfig)
+      }
+      clearStaticMockk(AppDependencies::class)
     }
   }
 

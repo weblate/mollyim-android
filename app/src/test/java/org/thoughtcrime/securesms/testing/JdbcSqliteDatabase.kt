@@ -50,6 +50,16 @@ class JdbcSqliteDatabase private constructor(private val connection: Connection)
       connection.autoCommit = true
       return JdbcSqliteDatabase(connection)
     }
+
+    fun createInMemoryFromTemplate(templateFile: File): JdbcSqliteDatabase {
+      val db = createInMemory()
+      db.connection.createStatement().use { it.executeUpdate("restore from ${templateFile.absolutePath}") }
+      return db
+    }
+  }
+
+  fun backupTo(targetFile: File) {
+    connection.createStatement().use { it.executeUpdate("backup to ${targetFile.absolutePath}") }
   }
 
   // region Transaction Management

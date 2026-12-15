@@ -2,6 +2,8 @@ package org.thoughtcrime.securesms.util
 
 import android.content.Context
 import io.mockk.Runs
+import io.mockk.clearMocks
+import io.mockk.clearStaticMockk
 import io.mockk.every
 import io.mockk.just
 import io.mockk.mockk
@@ -9,10 +11,11 @@ import io.mockk.mockkObject
 import io.mockk.mockkStatic
 import io.mockk.unmockkAll
 import io.mockk.verify
-import org.junit.After
+import org.junit.AfterClass
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
+import org.junit.BeforeClass
 import org.junit.Test
 import org.signal.core.models.database.AttachmentId
 import org.signal.core.util.mebiBytes
@@ -42,24 +45,40 @@ class AttachmentUtilTest {
   private val toRecipient = mockk<Recipient>(relaxed = true)
   private val messageRecord = mockk<MessageRecord>(relaxed = true)
 
+  companion object {
+    @BeforeClass
+    @JvmStatic
+    fun setUpMocks() {
+      mockkStatic(GroupAdmission::class)
+      mockkObject(SignalDatabase.Companion)
+      mockkStatic(NotInCallConstraint::class)
+      mockkStatic(NetworkUtil::class)
+      mockkObject(SignalStore)
+      mockkObject(RemoteConfig)
+      mockkStatic(RemoteConfig::class)
+      mockkObject(MultiDeviceDeleteSyncJob.Companion)
+    }
+
+    @AfterClass
+    @JvmStatic
+    fun tearDownMocks() {
+      unmockkAll()
+    }
+  }
+
   @Before
   fun setUp() {
-    mockkStatic(GroupAdmission::class)
+    clearStaticMockk(GroupAdmission::class, NotInCallConstraint::class, NetworkUtil::class, RemoteConfig::class)
+    clearMocks(SignalDatabase.Companion, SignalStore, RemoteConfig, MultiDeviceDeleteSyncJob.Companion)
+
     every { GroupAdmission.isHeld(any<Recipient>()) } returns false
 
-    mockkObject(SignalDatabase.Companion)
     every { SignalDatabase.instance } returns mockk {
       every { messageTable } returns this@AttachmentUtilTest.messageTable
       every { threadTable } returns this@AttachmentUtilTest.threadTable
       every { attachmentTable } returns this@AttachmentUtilTest.attachmentTable
     }
 
-    mockkStatic(NotInCallConstraint::class)
-    mockkStatic(NetworkUtil::class)
-    mockkObject(SignalStore)
-    mockkObject(RemoteConfig)
-    mockkStatic(RemoteConfig::class)
-    mockkObject(MultiDeviceDeleteSyncJob.Companion)
     every { MultiDeviceDeleteSyncJob.enqueueAttachmentDelete(any(), any()) } just Runs
 
     every { NotInCallConstraint.isNotInConnectedCall() } returns true
@@ -79,11 +98,6 @@ class AttachmentUtilTest {
     every { threadTable.getRecipientForThreadId(any()) } returns toRecipient
     every { toRecipient.isGroup } returns false
     every { fromRecipient.isSystemContact } returns true
-  }
-
-  @After
-  fun tearDown() {
-    unmockkAll()
   }
 
   // --- isAutoDownloadPermitted ---
