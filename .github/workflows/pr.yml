@@ -18,6 +18,7 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       build_changed: ${{ steps.detect.outputs.build_changed }}
+      docs_only: ${{ steps.detect.outputs.docs_only }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: github.event_name == 'pull_request'
@@ -29,7 +30,7 @@ jobs:
         shell: bash
         run: |
           if [[ "$GITHUB_EVENT_NAME" != pull_request ]]; then
-            echo 'build_changed=true' >> "$GITHUB_OUTPUT"
+            printf '%s\n' build_changed=true docs_only=false >> "$GITHUB_OUTPUT"
             exit 0
           fi
           # Use the base parent of the checked-out merge commit with its depth-2 history.
@@ -45,6 +46,16 @@ jobs:
             echo 'build_changed=true' >> "$GITHUB_OUTPUT"
           else
             echo 'build_changed=false' >> "$GITHUB_OUTPUT"
+          fi
+          # tests-passed.yml checks this again with the same pattern and 300-file cap.
+          all_changed=$(mktemp)
+          trap 'rm -f "$all_changed"' EXIT
+          git -c core.quotePath=false diff --no-renames --name-only HEAD^1 HEAD > "$all_changed"
+          changed_count=$(wc -l < "$all_changed")
+          if (( changed_count > 0 && changed_count < 300 )) && ! grep -qvE '^(docs/.*|[^/]+\.md)$' "$all_changed"; then
+            echo 'docs_only=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'docs_only=false' >> "$GITHUB_OUTPUT"
           fi
 
   layer-trailers:
@@ -136,6 +147,7 @@ jobs:
   unit-test-shards:
     name: Unit tests (${{ matrix.shard }})
     needs: changes
+    if: needs.changes.outputs.docs_only != 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -188,6 +200,8 @@ jobs:
         with:
           cache-read-only: ${{ matrix.shard == 'app-1' || github.ref != 'refs/heads/main' }}
           cache-cleanup: ${{ matrix.shard == 'app-1' && 'on-success' || 'always' }}
+          # Compiled app code has its own cache below.
+          gradle-home-cache-excludes: caches/build-cache-1
       - run: cp tooling/gradle.properties.docker "$HOME/.gradle/gradle.properties"
       - name: Restore Robolectric android-all jars
         id: robolectric-cache
@@ -198,6 +212,14 @@ jobs:
       - name: Fetch missing Robolectric android-all jars
         timeout-minutes: 20
         run: bash tooling/ci/prefetch-robolectric-jars.sh
+      # main always compiles everything itself and saves the result. Pull requests start from that and compile only what they change.
+      - name: Reuse the code main already compiled
+        if: ${{ matrix.shard != 'modules' && github.event_name == 'pull_request' }}
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ~/.gradle/caches/build-cache-1
+          key: app-tests-compiled-${{ github.event.pull_request.base.sha }}
+          restore-keys: app-tests-compiled-
       - name: Run unit test shard
         if: ${{ matrix.shard != 'modules' || github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != '0cwa/collieim-android' || github.event.pull_request.draft || (github.event.action == 'edited' && !github.event.changes.base.ref.from) }}
         env:
@@ -205,6 +227,18 @@ jobs:
           JAVA_TOOL_OPTIONS: -Drobolectric.dependency.repo.url=https://maven-central.storage-download.googleapis.com/maven2
           PROFILE_GRADLE: ${{ github.repository == '0cwa/collieim-android' && github.event_name == 'push' && github.ref == 'refs/heads/main' && (matrix.shard == 'app-0' || matrix.shard == 'app-1') && 'true' || 'false' }}
         run: |
+          # Two test processes and a smaller build heap fit in a runner's 16 GB; 2 GiB metaspace avoids in-process Kotlin GC thrashing.
+          # Only pull requests and main's cache-writer shard (app-0) use --build-cache; non-PR runs clear any pre-existing build cache first.
+          if [ "$GITHUB_EVENT_NAME" != pull_request ]; then
+            rm -rf "$HOME/.gradle/caches/build-cache-1"
+          fi
+          cache_args=()
+          if [ "$GITHUB_EVENT_NAME" = pull_request ] || { [ "$GITHUB_EVENT_NAME" = push ] && [ "$GITHUB_REF" = refs/heads/main ] && [ "$SHARD" = app-0 ]; }; then
+            cache_args=(--build-cache)
+          fi
+          app_tests=(-PcollieHostJniDir=build/host-tests/resources -PcollieAppTestShard="${SHARD#app-}" -PcollieAppTestForks=2 "${cache_args[@]}"
+            '-Dorg.gradle.jvmargs=-Xmx7g -Xms256m -XX:MaxMetaspaceSize=2g -XX:ReservedCodeCacheSize=512m -XX:+UseParallelGC'
+            :app:testProdWebsiteDebugUnitTest --rerun)
           if [ "$SHARD" = modules ]; then
             ./gradlew --no-daemon --continue -PcollieHostJniDir=build/host-tests/resources \
               testDebugUnitTest :lib:collie-core:test :core:util-jvm:test :lib:libsignal-service:test \
@@ -212,17 +246,21 @@ jobs:
           elif [ "$PROFILE_GRADLE" = true ]; then
             started_epoch=$(date -u +%s)
             rc=0
-            ./gradlew --no-daemon --continue --profile -PcollieHostJniDir=build/host-tests/resources \
-              -PcollieAppTestShard="${SHARD#app-}" :app:testProdWebsiteDebugUnitTest || rc=$?
+            ./gradlew --no-daemon --continue --profile "${app_tests[@]}" || rc=$?
             finished_epoch=$(date -u +%s)
             printf '{"started_epoch":%s,"finished_epoch":%s,"duration_seconds":%s,"exit_code":%s}\n' \
               "$started_epoch" "$finished_epoch" "$((finished_epoch - started_epoch))" "$rc" \
               > "$RUNNER_TEMP/gradle-profile-timing.json" || true
             exit "$rc"
           else
-            ./gradlew --no-daemon --continue -PcollieHostJniDir=build/host-tests/resources \
-              -PcollieAppTestShard="${SHARD#app-}" :app:testProdWebsiteDebugUnitTest
+            ./gradlew --no-daemon --continue "${app_tests[@]}"
           fi
+      - name: Save the compiled code for pull requests
+        if: ${{ matrix.shard == 'app-0' && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ~/.gradle/caches/build-cache-1
+          key: app-tests-compiled-${{ github.sha }}
       - name: Save Robolectric android-all jars
         if: ${{ github.ref == 'refs/heads/main' && matrix.shard == 'app-0' && steps.robolectric-cache.outputs.cache-hit != 'true' }}
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
@@ -329,7 +367,8 @@ jobs:
 
   modules-pr-producer:
     name: Modules shard producer
-    if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == '0cwa/collieim-android' && !github.event.pull_request.draft && (github.event.action != 'edited' || github.event.changes.base.ref.from) }}
+    needs: changes
+    if: ${{ needs.changes.outputs.docs_only != 'true' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == '0cwa/collieim-android' && !github.event.pull_request.draft && (github.event.action != 'edited' || github.event.changes.base.ref.from) }}
     permissions:
       contents: read
       id-token: write
@@ -338,7 +377,7 @@ jobs:
 
   unit-tests:
     name: Unit tests
-    if: ${{ !cancelled() && needs.changes.result != 'skipped' }}
+    if: ${{ !cancelled() && needs.changes.result != 'skipped' && needs.changes.outputs.docs_only != 'true' }}
     needs: [changes, unit-test-shards, modules-pr-producer]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -473,12 +512,17 @@ jobs:
       - name: Require successful tests and the expected production build result
         env:
           BUILD_CHANGED: ${{ needs.changes.outputs.build_changed }}
+          DOCS_ONLY: ${{ needs.changes.outputs.docs_only }}
           CHANGES_RESULT: ${{ needs.changes.result }}
           UNIT_TESTS_RESULT: ${{ needs.unit-tests.result }}
           PRODUCTION_BUILD_RESULT: ${{ needs.production-build.result }}
         run: |
           test "$CHANGES_RESULT" = success
-          test "$UNIT_TESTS_RESULT" = success
+          if [[ "$GITHUB_EVENT_NAME" == pull_request && "$DOCS_ONLY" == true ]]; then
+            test "$UNIT_TESTS_RESULT" = skipped
+          else
+            test "$UNIT_TESTS_RESULT" = success
+          fi
           if [[ "$GITHUB_EVENT_NAME" == pull_request && "$BUILD_CHANGED" == false ]]; then
             test "$PRODUCTION_BUILD_RESULT" = skipped
           else
