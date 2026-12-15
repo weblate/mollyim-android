@@ -65,7 +65,7 @@ The releases retain Signal's messaging and calling features and Molly's addition
 
 ### TrailBlazer Beta
 
-Try these features in [Collie TrailBlazer](https://github.com/0cwa/collieim-android/releases/tag/trailblazer-v8.39.2-1-beta1).
+Try these features in [Collie TrailBlazer](https://github.com/0cwa/collieim-android/releases/tag/trailblazer-v8.39.2-2-beta1).
 
 - Translate incoming messages offline with Collieglot.
 - Sort chats into tabs with your own rules, and filter messages that contain words you choose.
