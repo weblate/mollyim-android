@@ -1,0 +1,3 @@
+topic: fixes
+pr: 497
+Saving your member label in a group no longer crashes Collie when the server answers with an error.
