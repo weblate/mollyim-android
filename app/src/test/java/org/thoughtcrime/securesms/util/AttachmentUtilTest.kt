@@ -9,7 +9,8 @@ import io.mockk.just
 import io.mockk.mockk
 import io.mockk.mockkObject
 import io.mockk.mockkStatic
-import io.mockk.unmockkAll
+import io.mockk.unmockkObject
+import io.mockk.unmockkStatic
 import io.mockk.verify
 import org.junit.AfterClass
 import org.junit.Assert.assertFalse
@@ -62,7 +63,8 @@ class AttachmentUtilTest {
     @AfterClass
     @JvmStatic
     fun tearDownMocks() {
-      unmockkAll()
+      unmockkObject(SignalDatabase.Companion, SignalStore, RemoteConfig, MultiDeviceDeleteSyncJob.Companion)
+      unmockkStatic(GroupAdmission::class, NotInCallConstraint::class, NetworkUtil::class, RemoteConfig::class)
     }
   }
 

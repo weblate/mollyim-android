@@ -6,11 +6,10 @@
 package org.thoughtcrime.securesms.testutil
 
 import androidx.test.core.app.ApplicationProvider
-import io.mockk.clearMocks
 import io.mockk.every
-import io.mockk.isMockKMock
 import io.mockk.mockk
 import io.mockk.mockkObject
+import io.mockk.unmockkObject
 import org.junit.rules.ExternalResource
 import org.signal.core.util.PartAuthorityUris
 import org.thoughtcrime.securesms.BuildConfig
@@ -43,11 +42,7 @@ class SignalDatabaseRule : ExternalResource() {
 
     signalDatabase = inMemorySignalDatabase()
 
-    if (!isMockKMock(SignalDatabase, regular = false, objectMock = true)) {
-      mockkObject(SignalDatabase)
-    } else {
-      clearMocks(SignalDatabase)
-    }
+    mockkObject(SignalDatabase)
     every { SignalDatabase.instance } returns signalDatabase
     every { SignalDatabase.inTransaction } answers { signalDatabase.signalWritableDatabase.inTransaction() }
     every { SignalDatabase.rawDatabase } returns rawDatabaseDelegatingTransactionsToTestDatabase()
@@ -69,9 +64,7 @@ class SignalDatabaseRule : ExternalResource() {
   }
 
   override fun after() {
-    if (isMockKMock(SignalDatabase, regular = false, objectMock = true)) {
-      clearMocks(SignalDatabase)
-    }
+    unmockkObject(SignalDatabase)
     signalDatabase.close()
     RecipientIds.clearCache()
     DatabaseTable.clearTableReferencesForTests()

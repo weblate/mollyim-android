@@ -5,12 +5,11 @@
 
 package org.thoughtcrime.securesms.testutil
 
-import io.mockk.clearMocks
-import io.mockk.clearStaticMockk
 import io.mockk.every
-import io.mockk.isMockKMock
 import io.mockk.mockkObject
 import io.mockk.mockkStatic
+import io.mockk.unmockkObject
+import io.mockk.unmockkStatic
 import org.junit.rules.ExternalResource
 import org.junit.rules.RuleChain
 import org.junit.rules.TestRule
@@ -60,18 +59,10 @@ class RecipientTestRule : TestRule {
 
   private val extras = object : ExternalResource() {
     override fun before() {
-      if (!isMockKMock(AppDependencies::class, regular = false, staticMock = true)) {
-        mockkStatic(AppDependencies::class)
-      } else {
-        clearStaticMockk(AppDependencies::class)
-      }
+      mockkStatic(AppDependencies::class)
       every { AppDependencies.recipientCache } returns LiveRecipientCache(Runnable::run)
 
-      if (!isMockKMock(RemoteConfig, regular = false, objectMock = true)) {
-        mockkObject(RemoteConfig)
-      } else {
-        clearMocks(RemoteConfig)
-      }
+      mockkObject(RemoteConfig)
       every { RemoteConfig.profilesV2 } returns false
 
       every { signalStore.account.aci } returns selfAci
@@ -92,12 +83,8 @@ class RecipientTestRule : TestRule {
     }
 
     override fun after() {
-      if (isMockKMock(RemoteConfig, regular = false, objectMock = true)) {
-        clearMocks(RemoteConfig)
-      }
-      if (isMockKMock(AppDependencies::class, regular = false, staticMock = true)) {
-        clearStaticMockk(AppDependencies::class)
-      }
+      unmockkObject(RemoteConfig)
+      unmockkStatic(AppDependencies::class)
     }
   }
 
