@@ -146,7 +146,8 @@ class MemberLabelViewModel(
           }
         }
 
-        is NetworkResult.StatusCodeError<*> -> throw result.exception
+        // An error status from the server, such as 429 or 500, is a failed save like a network error, not a crash.
+        is NetworkResult.StatusCodeError<*> -> internalUiState.update { it.copy(saveState = SaveState.NetworkError) }
       }
     }
   }

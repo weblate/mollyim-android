@@ -22,6 +22,7 @@ import org.junit.Test
 import org.signal.core.models.recipients.RecipientId
 import org.signal.core.util.groups.GroupInsufficientRightsException
 import org.signal.network.NetworkResult
+import org.signal.network.exceptions.NonSuccessfulResponseCodeException
 import org.thoughtcrime.securesms.conversation.colors.NameColor
 import org.thoughtcrime.securesms.groups.GroupId
 import org.thoughtcrime.securesms.groups.memberlabel.MemberLabelUiState.SaveState
@@ -344,6 +345,18 @@ class MemberLabelViewModelTest {
     viewModel.save()
 
     assertEquals(SaveState.Success, viewModel.uiState.value.saveState)
+  }
+
+  @Test
+  fun `save sets saveState to NetworkError instead of crashing when the server answers with an error status`() = runTest(testDispatcher) {
+    coEvery { memberLabelRepo.getLabel(groupId, any<Recipient>()) } returns MemberLabel(emoji = null, text = "Original")
+    coEvery { memberLabelRepo.setLabel(any(), any()) } returns NetworkResult.StatusCodeError(NonSuccessfulResponseCodeException(500))
+
+    val viewModel = createViewModel()
+    viewModel.onLabelTextChanged("New Label")
+    viewModel.save()
+
+    assertEquals(SaveState.NetworkError, viewModel.uiState.value.saveState)
   }
 
   @Test
