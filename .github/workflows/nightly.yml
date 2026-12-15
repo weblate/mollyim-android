@@ -1,0 +1,195 @@
+name: Nightly
+# Slow checks that should not hold up a pull request. Only the Beta APK is built here; main's own runs keep the rest.
+on:
+  schedule:
+    - cron: '41 2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nightly
+jobs:
+  find:
+    name: Find the newest passing build of main
+    if: github.repository == '0cwa/collieim-android'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      commit: ${{ steps.find.outputs.commit }}
+      checks_run: ${{ steps.find.outputs.checks_run }}
+      apk_run: ${{ steps.find.outputs.apk_run }}
+    steps:
+      - id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          runs() { gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/$1/runs" -f branch=main -f event=push -f status=success -F per_page=30 --jq '.workflow_runs[] | [.head_sha, .id, .updated_at] | @tsv'; }
+          runs debug-apk.yml > apk-runs
+          while IFS=$'\t' read -r commit checks_run finished; do
+            apk_run=$(awk -F'\t' -v commit="$commit" '$1 == commit { print $2; exit }' apk-runs)
+            if [ -z "$apk_run" ]; then continue; fi
+            if [ "$EVENT" = schedule ] && [ "$(date -d "$finished" +%s)" -lt "$(date -d '25 hours ago' +%s)" ]; then
+              echo "Nothing new on main since the last night" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            echo "Testing $commit" >> "$GITHUB_STEP_SUMMARY"
+            printf '%s\n' "commit=$commit" "checks_run=$checks_run" "apk_run=$apk_run" >> "$GITHUB_OUTPUT"
+            exit 0
+          done < <(runs pr.yml)
+          echo "No commit on main has passed both PR checks and Debug APK" >&2
+          exit 1
+
+  beta:
+    name: Build TrailBlazer Beta
+    needs: find
+    if: needs.find.outputs.commit != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 100
+          persist-credentials: false
+      - name: Switch to that build's commit, which must be on main
+        env:
+          COMMIT: ${{ needs.find.outputs.commit }}
+        run: |
+          git merge-base --is-ancestor "$COMMIT" HEAD
+          git checkout --detach "$COMMIT"
+      - uses: ./.github/actions/disk-cleanup
+      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6 # v6.4.0
+        with:
+          cache-read-only: true
+      - run: cp tooling/gradle.properties.docker "$HOME/.gradle/gradle.properties"
+      - run: ./gradlew --no-daemon -PcollieBetaInstrumentation=true :app:assembleProdWebsiteBeta :app:assembleProdWebsiteBetaAndroidTest
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nightly-beta
+          path: |
+            app/build/outputs/apk/prodWebsite/beta/*.apk
+            app/build/outputs/apk/androidTest/prodWebsite/beta/*.apk
+          retention-days: 3
+          if-no-files-found: error
+
+  device:
+    name: ${{ matrix.checks }} on API 35
+    needs: [find, beta]
+    # Stable is still worth testing when the Beta build fails.
+    if: ${{ !cancelled() && needs.find.outputs.commit != '' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        checks: [Updates and passphrases, Stable screens, Beta screens]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Download the new APKs and the published ones
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECKS: ${{ matrix.checks }}
+          COMMIT: ${{ needs.find.outputs.commit }}
+          CHECKS_RUN: ${{ needs.find.outputs.checks_run }}
+          APK_RUN: ${{ needs.find.outputs.apk_run }}
+        run: |
+          set -euo pipefail
+          mkdir apks
+          fetch() { gh run download "$1" -R "$GITHUB_REPOSITORY" -n "$2" -D "apks/$3"; }
+          debug() { fetch "$APK_RUN" "collie-debug-$COMMIT" debug; fetch "$APK_RUN" "ui-smoke-stable-test-$COMMIT" debug-test; }
+          app() { find "apks/$1" -name '*.apk' -not -name '*androidTest*' -print -quit; }
+          tests() { find "apks/$1" -name '*androidTest.apk' -print -quit; }
+          echo 'status=0; check() { echo "::group::$*"; "$@" || { status=1; echo "::error::Failed: $*"; }; echo "::endgroup::"; }' > run.sh
+          # The emulator shows a black video frame about once in 50 runs, so a screen failure must happen twice.
+          echo 'screens() { "$@" --output-dir build/nightly/screens-1 || check "$@" --output-dir build/nightly/screens-2; }' >> run.sh
+          # The newest release is the usual update. The oldest covers people who skipped every one since.
+          updates() {
+            gh release list -R "$GITHUB_REPOSITORY" --limit 200 --exclude-drafts --json tagName,isPrerelease --jq "[.[] | select($1) | .tagName] | .[0], .[-1]" > tags
+            while read -r tag; do
+              gh release download "$tag" -R "$GITHUB_REPOSITORY" -p "$2" -O "apks/$tag.apk"
+              echo "check python3 tooling/upgrade-test/run.py --old apks/$tag.apk --new $(app "$3") --output-dir build/nightly/$tag"
+            done < <(sort -u tags) >> run.sh
+          }
+          screens() { echo "screens python3 tooling/ci/run_ui_smoke.py --edition $1 --app-apk $(app "$2") --test-apk $(tests "$3") --recover-pixel-launcher-anr" >> run.sh; }
+          case "$CHECKS" in
+            Updates*)
+              fetch "$CHECKS_RUN" "production-build-$CHECKS_RUN" stable
+              updates '(.tagName | startswith("v")) and (.isPrerelease | not)' collie.apk stable
+              if fetch "$GITHUB_RUN_ID" nightly-beta beta; then updates '.tagName | startswith("trailblazer-v")' trailblazer-beta.apk beta; fi
+              debug
+              echo "check python3 tooling/upgrade-test/passphrase.py --app $(app debug) --test $(tests debug-test) --output-dir build/nightly/passphrase" >> run.sh ;;
+            Stable*) debug; screens stable debug debug-test ;;
+            Beta*) fetch "$GITHUB_RUN_ID" nightly-beta beta; screens beta beta beta ;;
+          esac
+          echo 'exit $status' >> run.sh
+          cat run.sh
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run the checks
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7_pro
+          ram-size: 2048M
+          cores: 2
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -feature -HardwareDecoder -no-snapshot -noaudio -no-boot-anim -camera-back none
+          script: bash run.sh
+      - name: Keep the logs of a failure
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nightly-logs-${{ strategy.job-index }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/nightly
+          retention-days: 14
+          if-no-files-found: ignore
+
+  report:
+    name: Keep one issue for a failing night
+    needs: [find, beta, device]
+    if: ${{ !cancelled() && github.event_name == 'schedule' && github.repository == '0cwa/collieim-android' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          COMMIT: ${{ needs.find.outputs.commit }}
+          FAILED: ${{ needs.find.result == 'failure' || needs.beta.result == 'failure' || needs.device.result == 'failure' }}
+          PASSED: ${{ needs.beta.result == 'success' && needs.device.result == 'success' }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          title='Nightly checks are failing'
+          issue=$(gh issue list --state open --author 'github-actions[bot]' --search "in:title \"$title\"" --json number --jq '.[0].number // empty')
+          if [ "$FAILED" = true ]; then
+            text="The nightly checks failed on ${COMMIT:-main}: $RUN"$'\n\n'"A failed upgrade or passphrase check can mean lost messages or a lock-out, so find the cause before the next release."
+            if [ -n "$issue" ]; then gh issue comment "$issue" --body "$text"; else gh issue create --title "$title" --body "$text"; fi
+          elif [ "$PASSED" = true ] && [ -n "$issue" ]; then
+            gh issue close "$issue" --comment "Passing again on $COMMIT: $RUN"
+          fi

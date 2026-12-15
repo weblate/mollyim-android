@@ -18,6 +18,10 @@ this publication path.
    - built locally: `gh workflow run promote.yml --ref main -f tag=v<version>` verifies the publication record, rebuilds its exact source commit on GitHub, compares APK payloads with `apkdiff.py`, and rechecks the signed tag and every asset identity before explicitly making that same release full and Latest. Passing `-f reuse_ci_artifact=true` opts into reusing the exact-commit `main` CI `Unsigned production build` artifact instead of running a second GitHub build: it rechecks exact-source CI and the bound artifact ID, verifies the downloaded source commit, Git tree, and APK hash, runs `verify-apk-match.sh`, and completes the same `publication.py promote` checks. For a read-only trial against an already-published release without mutation permissions, use `release.yml` with `-f verify_only=true`;
    - built on GitHub: use the maintainer's independent local verification procedure, `release/verify-local.sh v<version>`. `promote.yml` refuses this build origin because a second GitHub build is not independent. The public workflow does not enforce or attest to the private verifier's implementation. Local builds use the machine's pinned JDK, SDK and NDK (`BUILD_MODE=host` in `build-release.sh`).
 
+Before publishing a Stable or Beta APK, run `python3 tooling/upgrade-test/run.py --old <published APK> --new <signed APK>`
+on a headless API 35 emulator. It updates the published app to the new one and checks that the passphrase still works
+and no message is lost. It takes about a minute. `nightly.yml` does the same each night with `main`'s own builds.
+
 The CI verifier accepts only the owning repository's PR checks workflow on a
 push or manual run, and requires successful Unit tests, Unsigned production
 build and Security readiness jobs for the same SHA and attempt.

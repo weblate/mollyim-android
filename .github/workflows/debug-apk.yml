@@ -141,7 +141,7 @@ jobs:
 
   ui-smoke-stable-api35:
     needs: debug-apk
-    if: ${{ ! (github.event_name == 'pull_request' && github.event.pull_request.draft) && (needs.debug-apk.outputs.ui_smoke_changed == 'true' || (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch') }}
+    if: ${{ !cancelled() && needs.debug-apk.result == 'success' && (needs.debug-apk.outputs.ui_smoke_changed == 'true' || github.event_name == 'workflow_dispatch') }}
     name: Stable UI smoke on API 35
     runs-on: ubuntu-24.04
     timeout-minutes: 90
@@ -203,7 +203,7 @@ jobs:
 
   ui-smoke-beta-build:
     needs: debug-apk
-    if: ${{ needs.debug-apk.outputs.ui_smoke_changed == 'true' || (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch' }}
+    if: ${{ !cancelled() && needs.debug-apk.result == 'success' && (needs.debug-apk.outputs.ui_smoke_changed == 'true' || github.event_name == 'workflow_dispatch') }}
     name: Build TrailBlazer Beta UI smoke APKs
     runs-on: ubuntu-24.04
     steps:
@@ -249,7 +249,7 @@ jobs:
 
   ui-smoke-beta-api35:
     needs: [debug-apk, ui-smoke-beta-build]
-    if: ${{ !cancelled() && needs.debug-apk.result == 'success' && needs.ui-smoke-beta-build.result == 'success' && (needs.debug-apk.outputs.ui_smoke_changed == 'true' || (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch') }}
+    if: ${{ !cancelled() && needs.debug-apk.result == 'success' && needs.ui-smoke-beta-build.result == 'success' && (needs.debug-apk.outputs.ui_smoke_changed == 'true' || github.event_name == 'workflow_dispatch') }}
     name: TrailBlazer Beta UI smoke on API 35
     runs-on: ubuntu-24.04
     timeout-minutes: 90
