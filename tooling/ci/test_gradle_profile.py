@@ -18,7 +18,7 @@ TRUSTED_MAIN_APP_GATE = (
     "github.repository == '0cwa/collieim-android' && "
     "github.event_name == 'push' && "
     "github.ref == 'refs/heads/main' && "
-    "(matrix.shard == 'app-0' || matrix.shard == 'app-1')"
+    "startsWith(matrix.shard, 'app-')"
 )
 
 
@@ -43,14 +43,14 @@ class PrWorkflowGradleProfileTests(unittest.TestCase):
         matrix = re.search(r"(?m)^\s+shard: (\$\{\{.*\}\})$", self.workflow)
         self.assertIsNotNone(matrix)
         routing = matrix.group(1)
-        self.assertIn("fromJSON('[\"app-0\",\"app-1\",\"modules\"]')", routing)
+        self.assertIn("fromJSON('[\"app-0\",\"app-1\",\"app-2\",\"app-3\",\"modules\"]')", routing)
         self.assertIn("github.event_name == 'pull_request'", routing)
         self.assertIn("github.event.pull_request.head.repo.full_name == '0cwa/collieim-android'", routing)
         self.assertIn("!github.event.pull_request.draft", routing)
         self.assertIn("github.event.action != 'edited' || github.event.changes.base.ref.from", routing)
-        self.assertIn("fromJSON('[\"app-0\",\"app-1\"]')", routing)
-        self.assertIn("cache-read-only: ${{ matrix.shard == 'app-1' || github.ref != 'refs/heads/main' }}", self.workflow)
-        self.assertIn("cache-cleanup: ${{ matrix.shard == 'app-1' && 'on-success' || 'always' }}", self.workflow)
+        self.assertIn("fromJSON('[\"app-0\",\"app-1\",\"app-2\",\"app-3\"]')", routing)
+        self.assertIn("cache-read-only: ${{ matrix.shard != 'app-0' && matrix.shard != 'modules' || github.ref != 'refs/heads/main' }}", self.workflow)
+        self.assertIn("cache-cleanup: ${{ (matrix.shard == 'app-0' || matrix.shard == 'modules') && 'always' || 'on-success' }}", self.workflow)
         self.assertIn(f"PROFILE_GRADLE: ${{{{ {TRUSTED_MAIN_APP_GATE} && 'true' || 'false' }}}}", self.workflow)
         self.assertEqual(self.workflow.count(f"if: ${{{{ !cancelled() && {TRUSTED_MAIN_APP_GATE} }}}}"), 2)
         self.assertIn("name: gradle-profile-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}", self.workflow)

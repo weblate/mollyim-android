@@ -151,7 +151,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == '0cwa/collieim-android' && !github.event.pull_request.draft && (github.event.action != 'edited' || github.event.changes.base.ref.from)) && fromJSON('["app-0","app-1"]') || fromJSON('["app-0","app-1","modules"]') }}
+        shard: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == '0cwa/collieim-android' && !github.event.pull_request.draft && (github.event.action != 'edited' || github.event.changes.base.ref.from)) && fromJSON('["app-0","app-1","app-2","app-3"]') || fromJSON('["app-0","app-1","app-2","app-3","modules"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -198,8 +198,8 @@ jobs:
           java-version: 21
       - uses: gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6 # v6.4.0
         with:
-          cache-read-only: ${{ matrix.shard == 'app-1' || github.ref != 'refs/heads/main' }}
-          cache-cleanup: ${{ matrix.shard == 'app-1' && 'on-success' || 'always' }}
+          cache-read-only: ${{ matrix.shard != 'app-0' && matrix.shard != 'modules' || github.ref != 'refs/heads/main' }}
+          cache-cleanup: ${{ (matrix.shard == 'app-0' || matrix.shard == 'modules') && 'always' || 'on-success' }}
           # Compiled app code has its own cache below.
           gradle-home-cache-excludes: caches/build-cache-1
       - run: cp tooling/gradle.properties.docker "$HOME/.gradle/gradle.properties"
@@ -225,7 +225,7 @@ jobs:
         env:
           SHARD: ${{ matrix.shard }}
           JAVA_TOOL_OPTIONS: -Drobolectric.dependency.repo.url=https://maven-central.storage-download.googleapis.com/maven2
-          PROFILE_GRADLE: ${{ github.repository == '0cwa/collieim-android' && github.event_name == 'push' && github.ref == 'refs/heads/main' && (matrix.shard == 'app-0' || matrix.shard == 'app-1') && 'true' || 'false' }}
+          PROFILE_GRADLE: ${{ github.repository == '0cwa/collieim-android' && github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(matrix.shard, 'app-') && 'true' || 'false' }}
         run: |
           # Two test processes and a smaller build heap fit in a runner's 16 GB; 2 GiB metaspace avoids in-process Kotlin GC thrashing.
           # Only pull requests and main's cache-writer shard (app-0) use --build-cache; non-PR runs clear any pre-existing build cache first.
@@ -236,7 +236,7 @@ jobs:
           if [ "$GITHUB_EVENT_NAME" = pull_request ] || { [ "$GITHUB_EVENT_NAME" = push ] && [ "$GITHUB_REF" = refs/heads/main ] && [ "$SHARD" = app-0 ]; }; then
             cache_args=(--build-cache)
           fi
-          app_tests=(-PcollieHostJniDir=build/host-tests/resources -PcollieAppTestShard="${SHARD#app-}" -PcollieAppTestForks=2 "${cache_args[@]}"
+          app_tests=(-PcollieHostJniDir=build/host-tests/resources -PcollieAppTestShard="${SHARD#app-}" -PcollieAppTestShards=4 -PcollieAppTestForks=2 "${cache_args[@]}"
             '-Dorg.gradle.jvmargs=-Xmx7g -Xms256m -XX:MaxMetaspaceSize=2g -XX:ReservedCodeCacheSize=512m -XX:+UseParallelGC'
             :app:testProdWebsiteDebugUnitTest --rerun)
           if [ "$SHARD" = modules ]; then
@@ -287,15 +287,15 @@ jobs:
           path: ${{ runner.temp }}/results.tar
           if-no-files-found: error
       - name: Collect Gradle profile diagnostics
-        if: ${{ !cancelled() && github.repository == '0cwa/collieim-android' && github.event_name == 'push' && github.ref == 'refs/heads/main' && (matrix.shard == 'app-0' || matrix.shard == 'app-1') }}
+        if: ${{ !cancelled() && github.repository == '0cwa/collieim-android' && github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(matrix.shard, 'app-') }}
         continue-on-error: true
         env:
           SHARD: ${{ matrix.shard }}
           HOST_JNI_CACHE_HIT: ${{ steps.host-jni-cache.outputs.cache-hit }}
           ROBOLECTRIC_CACHE_HIT: ${{ steps.robolectric-cache.outputs.cache-hit }}
           ROBOLECTRIC_CACHE_MATCHED_KEY: ${{ steps.robolectric-cache.outputs.cache-matched-key }}
-          GRADLE_CACHE_READ_ONLY: ${{ matrix.shard == 'app-1' || github.ref != 'refs/heads/main' }}
-          GRADLE_CACHE_CLEANUP: ${{ matrix.shard == 'app-1' && 'on-success' || 'always' }}
+          GRADLE_CACHE_READ_ONLY: ${{ matrix.shard != 'app-0' && matrix.shard != 'modules' || github.ref != 'refs/heads/main' }}
+          GRADLE_CACHE_CLEANUP: ${{ (matrix.shard == 'app-0' || matrix.shard == 'modules') && 'always' || 'on-success' }}
         run: |
           python3 - <<'PY'
           import json, os, shutil, subprocess
@@ -356,7 +356,7 @@ jobs:
           (out / "context.json").write_text(json.dumps(context, indent=2, sort_keys=True) + "\n", encoding="utf-8")
           PY
       - name: Keep Gradle profile diagnostics
-        if: ${{ !cancelled() && github.repository == '0cwa/collieim-android' && github.event_name == 'push' && github.ref == 'refs/heads/main' && (matrix.shard == 'app-0' || matrix.shard == 'app-1') }}
+        if: ${{ !cancelled() && github.repository == '0cwa/collieim-android' && github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(matrix.shard, 'app-') }}
         continue-on-error: true
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -413,7 +413,7 @@ jobs:
           MODULES_SHADOW: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == '0cwa/collieim-android' && !github.event.pull_request.draft && (github.event.action != 'edited' || github.event.changes.base.ref.from) && 'true' || 'false' }}
           CI_TEST_POLICY: .github/ci-required-tests.json
         run: |
-          for shard in app-0 app-1 modules; do
+          for shard in app-0 app-1 app-2 app-3 modules; do
             if [ "$shard" != modules ] || [ "$MODULES_SHADOW" != true ]; then
               mkdir -p "build/shards/$shard"
               tar -xf "build/shard-artifacts/unit-test-shard-$shard-${{ github.run_id }}/results.tar" -C "build/shards/$shard"
@@ -427,12 +427,13 @@ jobs:
           cp "$CI_TEST_POLICY" build/ci/ci-required-tests.json
           git rev-parse HEAD > build/ci/source-commit.txt
           git rev-parse HEAD^{tree} > build/ci/source-tree.txt
-          for shard in app-0 app-1 modules; do
+          for shard in app-0 app-1 app-2 app-3 modules; do
             cmp "build/shards/$shard/build/ci/source-commit.txt" build/ci/source-commit.txt
             cmp "build/shards/$shard/build/ci/source-tree.txt" build/ci/source-tree.txt
           done
           python3 .github/scripts/check-unit-test-results.py --policy "$CI_TEST_POLICY" \
             --shard-root build/shards/app-0 --shard-root build/shards/app-1 \
+            --shard-root build/shards/app-2 --shard-root build/shards/app-3 \
             --shard-root build/shards/modules --json-output build/ci/unit-test-results.json
           test "$SHARD_RESULT" = success
           if [ "$MODULES_SHADOW" = true ]; then
