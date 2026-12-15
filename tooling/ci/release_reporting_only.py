@@ -10,7 +10,7 @@ RUN = b"        run: |\n"
 PROFILE_CONDITION = (
     b"        if: ${{ !cancelled() && github.repository == '0cwa/collieim-android' && "
     b"github.event_name == 'push' && github.ref == 'refs/heads/main' && "
-    b"(matrix.shard == 'app-0' || matrix.shard == 'app-1') }}\n"
+    b"startsWith(matrix.shard, 'app-') }}\n"
 )
 
 

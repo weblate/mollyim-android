@@ -32,6 +32,7 @@ val buildTimestamp = providers.gradleProperty("collieBuildTimestamp")
 val buildRevision = providers.gradleProperty("collieBuildRevision")
 
 val testShard = providers.gradleProperty("collieAppTestShard")
+val testShards = providers.gradleProperty("collieAppTestShards")
 val testForks = providers.gradleProperty("collieAppTestForks")
 val isolatedPushTests = providers.gradleProperty("isolatedPushTests").isPresent
 val imoTests = providers.gradleProperty("imoTests").isPresent
@@ -146,7 +147,7 @@ pluginManager.withPlugin("com.android.application") {
   }
   }
 
-  // Unit tests run in two CI shards with a bounded heap. CI also runs several test processes per shard.
+  // Unit tests run in CI shards with a bounded heap. CI also runs several test processes per shard.
   extensions.configure<ApplicationExtension> {
     testOptions.unitTests.all { task ->
       task.maxHeapSize = "1g"
@@ -156,11 +157,14 @@ pluginManager.withPlugin("com.android.application") {
         task.maxParallelForks = forks
       }
       testShard.orNull?.toInt()?.let { shard ->
-        require(shard in 0..1)
+        val shardCount = testShards.orNull?.toInt() ?: 2
+        require(shardCount >= 1)
+        require(shard in 0 until shardCount)
         task.inputs.property("collieAppTestShard", shard)
+        task.inputs.property("collieAppTestShards", shardCount)
         task.include { element ->
           val className = element.relativePath.pathString.substringBefore('$').removeSuffix(".class")
-          element.isDirectory || Math.floorMod(className.hashCode(), 2) == shard
+          element.isDirectory || Math.floorMod(className.hashCode(), shardCount) == shard
         }
       }
     }
