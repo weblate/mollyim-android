@@ -1,0 +1,3 @@
+topic: fixes
+pr: 492
+Replies to videos and GIFs send again, and other photos and videos in that chat no longer get stuck behind them.
