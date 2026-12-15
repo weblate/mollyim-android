@@ -98,7 +98,12 @@ class SignalDatabaseRule : ExternalResource() {
 
     private fun createSchemaTemplate(): File {
       val db = JdbcSqliteDatabase.createInMemory()
-      val signalDatabase = TestSignalDatabase(ApplicationProvider.getApplicationContext(), db, db)
+      val signalDatabase = TestSignalDatabase(
+        context = ApplicationProvider.getApplicationContext(),
+        supportReadableDatabase = db,
+        supportWritableDatabase = db,
+        name = "signal-schema-template.db"
+      )
       val file = Files.createTempFile("collie-test-db-template-", ".db").toFile()
       file.deleteOnExit()
       try {
