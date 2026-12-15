@@ -150,9 +150,14 @@ pluginManager.withPlugin("com.android.application") {
   extensions.configure<ApplicationExtension> {
     testOptions.unitTests.all { task ->
       task.maxHeapSize = "1g"
-      testForks.orNull?.toInt()?.let { task.maxParallelForks = it }
+      task.outputs.doNotCacheIf("Unit test results must never be reused from cache") { true }
+      testForks.orNull?.toInt()?.let { forks ->
+        require(forks >= 1)
+        task.maxParallelForks = forks
+      }
       testShard.orNull?.toInt()?.let { shard ->
         require(shard in 0..1)
+        task.inputs.property("collieAppTestShard", shard)
         task.include { element ->
           val className = element.relativePath.pathString.substringBefore('$').removeSuffix(".class")
           element.isDirectory || Math.floorMod(className.hashCode(), 2) == shard

@@ -9,10 +9,18 @@ on:
 permissions:
   actions: read
   contents: read
+  pull-requests: read
   statuses: write
+concurrency:
+  group: tests-passed-${{ github.event.workflow_run.head_sha }}
+  cancel-in-progress: false
 jobs:
   report:
-    if: github.event.workflow_run.event == 'pull_request'
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.path == '.github/workflows/pr.yml' &&
+      github.event.workflow_run.repository.full_name == github.repository &&
+      github.event.workflow_run.conclusion != 'cancelled'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -22,19 +30,98 @@ jobs:
           ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
           COMMIT: ${{ github.event.workflow_run.head_sha }}
           URL: ${{ github.event.workflow_run.html_url }}
+          RUN_PRS: ${{ toJSON(github.event.workflow_run.pull_requests) }}
         run: |
           set -euo pipefail
-          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/attempts/$ATTEMPT/jobs?per_page=100" --jq '.jobs[] | [.name, .conclusion] | @tsv' > jobs
-          result() { awk -F'\t' -v name="$1" '$1 == name { print $2; exit }' jobs; }
-          docs_only() {
-            gh api "repos/$GITHUB_REPOSITORY/compare/main...$COMMIT" --jq '.files[] | .filename, (.previous_filename // empty)' > files
-            # GitHub lists at most 300 files.
-            [ -s files ] && [ "$(wc -l < files)" -lt 300 ] && ! grep -qvE '^(docs/.*|[^/]+\.md)$' files
+
+          # Only stamp commits when this run is for an open, non-draft PR targeting main.
+          open_prs=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100")
+          ready_main_prs=$(jq -r --arg sha "$COMMIT" \
+            '[.[][] | select(.head.sha == $sha and .base.ref == "main" and (.draft | not))] | length' <<< "$open_prs")
+          if [ "$ready_main_prs" -eq 0 ]; then
+            echo "No open non-draft PR targeting main at $COMMIT: skipping"
+            exit 0
+          fi
+          run_pr_count=$(jq -r 'length' <<< "$RUN_PRS")
+          if [ "$run_pr_count" -gt 0 ]; then
+            run_targets_main=$(jq -r '[.[] | select(.base.ref == "main")] | length' <<< "$RUN_PRS")
+            if [ "$run_targets_main" -eq 0 ]; then
+              echo "Triggering workflow run targeted a non-main branch: skipping"
+              exit 0
+            fi
+          else
+            # Fork PRs omit workflow_run.pull_requests; fail closed if any open non-main PR shares this SHA.
+            non_main_prs=$(jq -r --arg sha "$COMMIT" \
+              '[.[][] | select(.head.sha == $sha and .base.ref != "main")] | length' <<< "$open_prs")
+            if [ "$non_main_prs" -gt 0 ]; then
+              echo "Fork PR at $COMMIT also has an open non-main PR: skipping"
+              exit 0
+            fi
+          fi
+
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/attempts/$ATTEMPT/jobs?per_page=100" \
+            | jq '[.[].jobs[]]' > jobs.json
+
+          job_state() {
+            jq -r --arg name "$1" '
+              [ .[] | select(.name == $name) ] as $m
+              | if ($m | length) == 0 then "missing"
+                elif ($m | length) > 1 then "duplicate"
+                elif $m[0].status != "completed" then "incomplete"
+                else ($m[0].conclusion // "unknown")
+                end
+            ' jobs.json
           }
-          if [ "$(result 'Detect build input changes')" = skipped ]; then echo "A draft or a title edit: nothing was tested"; exit 0; fi
-          tests=$(result 'Unit tests')
-          if [ "$tests" = success ]; then state=success text='All unit tests passed'
-          elif [ "$tests" = skipped ] && docs_only; then state=success text='Only documentation changed'
-          else state=failure text="Unit tests: ${tests:-did not run}"; fi
+
+          changes=$(job_state 'Detect build input changes')
+          if [ "$changes" = skipped ]; then
+            echo "A draft or a title edit: nothing was tested"
+            exit 0
+          fi
+
+          # Never let a delayed older run overwrite a newer substantive main-targeting run on the same SHA.
+          newer_runs=$(gh api --paginate --slurp \
+            "repos/$GITHUB_REPOSITORY/actions/workflows/pr.yml/runs?head_sha=$COMMIT&event=pull_request&per_page=100" \
+            | jq -r --argjson run "$RUN" --argjson attempt "$ATTEMPT" '
+              [ .[].workflow_runs[]
+                | select(.path == ".github/workflows/pr.yml" and .conclusion != "cancelled")
+                | select((.pull_requests | length) == 0 or any(.pull_requests[]; .base.ref == "main"))
+                | select(.id > $run or (.id == $run and .run_attempt > $attempt))
+                | "\(.id) \(.run_attempt)" ]
+              | .[]
+            ')
+          while read -r newer_id newer_attempt; do
+            [ -n "$newer_id" ] || continue
+            newer_changes=$(gh api --paginate --slurp \
+              "repos/$GITHUB_REPOSITORY/actions/runs/$newer_id/attempts/$newer_attempt/jobs?per_page=100" \
+              | jq -r '[.[].jobs[] | select(.name == "Detect build input changes")] | if length == 1 then (.[0].conclusion // "pending") else "missing" end')
+            if [ "$newer_changes" != skipped ]; then
+              echo "Superseded by newer PR checks run $newer_id (attempt $newer_attempt): skipping"
+              exit 0
+            fi
+          done <<< "$newer_runs"
+
+          docs_only() {
+            gh api "repos/$GITHUB_REPOSITORY/compare/refs/heads/main...$COMMIT" | jq -e '
+              (.files | length) > 0 and (.files | length) < 300 and
+              all(.files[];
+                (.filename | test("^(docs/.*|[^/]+\\.md)$")) and
+                (.previous_filename == null or (.previous_filename | test("^(docs/.*|[^/]+\\.md)$")))
+              )
+            ' > /dev/null
+          }
+
+          tests=$(job_state 'Unit tests')
+          readiness=$(job_state 'Security readiness')
+          if [ "$changes" != success ]; then
+            state=failure text="Detect build input changes: $changes"
+          elif [ "$tests" = success ] && [ "$readiness" = success ]; then
+            state=success text='All unit tests passed'
+          elif [ "$tests" = skipped ] && [ "$readiness" = success ] && docs_only; then
+            state=success text='Only documentation changed'
+          else
+            state=failure text="Unit tests: $tests; Security readiness: $readiness"
+          fi
           echo "$state: $text"
-          gh api "repos/$GITHUB_REPOSITORY/statuses/$COMMIT" -f context='Tests passed' -f state="$state" -f description="$text" -f target_url="$URL"
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$COMMIT" \
+            -f context='Tests passed' -f state="$state" -f description="$text" -f target_url="$URL"

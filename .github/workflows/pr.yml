@@ -47,12 +47,15 @@ jobs:
           else
             echo 'build_changed=false' >> "$GITHUB_OUTPUT"
           fi
-          # tests-passed.yml checks this again with the same pattern.
-          other=$(git diff --no-renames --name-only HEAD^1 HEAD | grep -vE '^(docs/.*|[^/]+\.md)$' || true)
-          if [[ -n "$other" ]]; then
-            echo 'docs_only=false' >> "$GITHUB_OUTPUT"
-          else
+          # tests-passed.yml checks this again with the same pattern and 300-file cap.
+          all_changed=$(mktemp)
+          trap 'rm -f "$all_changed"' EXIT
+          git -c core.quotePath=false diff --no-renames --name-only HEAD^1 HEAD > "$all_changed"
+          changed_count=$(wc -l < "$all_changed")
+          if (( changed_count > 0 && changed_count < 300 )) && ! grep -qvE '^(docs/.*|[^/]+\.md)$' "$all_changed"; then
             echo 'docs_only=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'docs_only=false' >> "$GITHUB_OUTPUT"
           fi
 
   layer-trailers:
@@ -224,9 +227,17 @@ jobs:
           JAVA_TOOL_OPTIONS: -Drobolectric.dependency.repo.url=https://maven-central.storage-download.googleapis.com/maven2
           PROFILE_GRADLE: ${{ github.repository == '0cwa/collieim-android' && github.event_name == 'push' && github.ref == 'refs/heads/main' && (matrix.shard == 'app-0' || matrix.shard == 'app-1') && 'true' || 'false' }}
         run: |
-          # Two test processes and a smaller build heap fit in a runner's 16 GB. --rerun: never take a test result from the cache.
-          app_tests=(-PcollieHostJniDir=build/host-tests/resources -PcollieAppTestShard="${SHARD#app-}" -PcollieAppTestForks=2 --build-cache
-            '-Dorg.gradle.jvmargs=-Xmx7g -Xms256m -XX:MaxMetaspaceSize=1g -XX:ReservedCodeCacheSize=512m -XX:+UseParallelGC'
+          # Two test processes and a smaller build heap fit in a runner's 16 GB; 2 GiB metaspace avoids in-process Kotlin GC thrashing.
+          # Only pull requests and main's cache-writer shard (app-0) use --build-cache; non-PR runs clear any pre-existing build cache first.
+          if [ "$GITHUB_EVENT_NAME" != pull_request ]; then
+            rm -rf "$HOME/.gradle/caches/build-cache-1"
+          fi
+          cache_args=()
+          if [ "$GITHUB_EVENT_NAME" = pull_request ] || { [ "$GITHUB_EVENT_NAME" = push ] && [ "$GITHUB_REF" = refs/heads/main ] && [ "$SHARD" = app-0 ]; }; then
+            cache_args=(--build-cache)
+          fi
+          app_tests=(-PcollieHostJniDir=build/host-tests/resources -PcollieAppTestShard="${SHARD#app-}" -PcollieAppTestForks=2 "${cache_args[@]}"
+            '-Dorg.gradle.jvmargs=-Xmx7g -Xms256m -XX:MaxMetaspaceSize=2g -XX:ReservedCodeCacheSize=512m -XX:+UseParallelGC'
             :app:testProdWebsiteDebugUnitTest --rerun)
           if [ "$SHARD" = modules ]; then
             ./gradlew --no-daemon --continue -PcollieHostJniDir=build/host-tests/resources \

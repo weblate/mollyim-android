@@ -264,9 +264,10 @@ class BuildInputGateTest(unittest.TestCase):
                 ("app/src/release/java/org/thoughtcrime/securesms/Example.kt", "true"),
                 ("lib/example/src/release/assets/branding/config.json", "true"),
                 ("docs/contributing.md", "false"), ("docs/site/index.html", "false"),
+                ("docs/café.md", "false"),
                 ("app/src/main/assets/README.md", "false"), ("app/src/main/Example.kt", "false"),
             ):
-                docs_only = "true" if path in ("docs/contributing.md", "docs/site/index.html") else "false"
+                docs_only = "true" if path in ("docs/contributing.md", "docs/site/index.html", "docs/café.md") else "false"
                 with self.subTest(path=path):
                     git("reset", "--hard", "-q", base)
                     file = root / path
@@ -275,6 +276,21 @@ class BuildInputGateTest(unittest.TestCase):
                     git("add", "--", path)
                     git("commit", "-qm", "change build input")
                     self.assertEqual(detect("pull_request", base), f"build_changed={build_changed}\ndocs_only={docs_only}\n")
+
+            # Empty diffs must not look like documentation.
+            git("reset", "--hard", "-q", base)
+            git("commit", "--allow-empty", "-qm", "empty commit")
+            self.assertEqual(detect("pull_request", base), "build_changed=false\ndocs_only=false\n")
+
+            # 300+ documentation files exceed GitHub's compare API limit, so run tests instead of skipping.
+            git("reset", "--hard", "-q", base)
+            docs_dir = root / "docs" / "bulk"
+            docs_dir.mkdir(parents=True, exist_ok=True)
+            for number in range(300):
+                (docs_dir / f"doc-{number}.md").touch()
+            git("add", "--all")
+            git("commit", "-qm", "change 300 docs")
+            self.assertEqual(detect("pull_request", base), "build_changed=false\ndocs_only=false\n")
 
             # A long file list must not look like documentation.
             git("reset", "--hard", "-q", base)
