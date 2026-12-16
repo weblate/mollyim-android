@@ -147,7 +147,7 @@ object CollieFlags {
   val searchFilterChips: Boolean
     get() = BuildConfig.TRAILBLAZER_BETA
 
-  /** Gates saving expanded profile and group photos to device storage in TrailBlazer Beta. */
+  /** Enables saving expanded profile and group photos to device storage in both Collie editions. */
   val saveProfilePhotos: Boolean
-    get() = BuildConfig.TRAILBLAZER_BETA
+    get() = true
 }
