@@ -239,4 +239,26 @@ object LockedPushState {
   fun discardPending(context: Context): Boolean {
     return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().remove(PENDING).commit()
   }
+
+  /** Whether locked-state preferences retain any relay or pairing-scoped metadata. */
+  internal fun hasLocalPairingState(context: Context): Boolean {
+    val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+    return prefs.getBoolean(ENCRYPTED, false) ||
+      prefs.contains(PROTECTED_PAIRING_INSTANCE) ||
+      prefs.contains(PAIRING_CONFIRMATION)
+  }
+
+  /** Clears all locked-state relay, pairing, and pending endpoint metadata during a local reset. */
+  internal fun clearForLocalReset(context: Context): Boolean =
+    context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+      .putBoolean(ENCRYPTED, false)
+      .remove(PENDING)
+      .remove(REGISTRATION_ID)
+      .remove(REGISTRATION_DISTRIBUTOR)
+      .remove(REGISTRATION_READY)
+      .remove(PROTECTED_PAIRING_INSTANCE)
+      .remove(PROTECTED_PAIRING_DISTRIBUTOR)
+      .remove(PAIRING_CONFIRMATION)
+      .remove(PUSH_ARRIVED)
+      .commit()
 }

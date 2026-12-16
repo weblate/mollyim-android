@@ -31,4 +31,5 @@ data class UnifiedPushSettingsState(
   val pairingOrigin: String? = null,
   val encryptedEnrollment: Boolean = false,
   val awaitingPushConfirmation: Boolean = false,
+  val canResetLinkedRelayLocally: Boolean = false,
 )

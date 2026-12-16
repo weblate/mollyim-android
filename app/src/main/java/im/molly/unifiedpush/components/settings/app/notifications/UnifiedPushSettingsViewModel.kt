@@ -13,6 +13,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import im.molly.unifiedpush.control.ControlReset
 import im.molly.unifiedpush.control.ReceiverControlState
+import im.molly.unifiedpush.enrollment.PairingRegistrationGate
 import im.molly.unifiedpush.enrollment.PairingV1
 import im.molly.unifiedpush.enrollment.PairingTransport
 import im.molly.unifiedpush.enrollment.RelayDisclosure
@@ -20,6 +21,7 @@ import im.molly.unifiedpush.health.PushHealth
 import im.molly.unifiedpush.lifecycle.UnifiedPushLifecycle
 import im.molly.unifiedpush.lifecycle.UnifiedPushAccountTransition
 import im.molly.unifiedpush.model.MollySocket
+import im.molly.unifiedpush.receiver.LockedPushState
 import im.molly.unifiedpush.UnifiedPushDistributor
 import org.signal.core.util.Util.writeTextToClipboard
 import kotlinx.coroutines.Dispatchers
@@ -51,6 +53,7 @@ class UnifiedPushSettingsViewModel(private val application: Application) : ViewM
     private set
   private var handledInitialPairingOffer: String? = null
   private var distributorForNextPairing: String? = null
+  private var resetInProgress = false
   internal data class PendingPairingConsent(
     val scan: PairingTransport.Scan,
     val disclosure: RelayDisclosure.Snapshot,
@@ -112,7 +115,7 @@ class UnifiedPushSettingsViewModel(private val application: Application) : ViewM
     approvedOrigin: String?,
     replaceApproved: Boolean,
   ) {
-    if (pairingBusy) return
+    if (pairingBusy || resetInProgress) return
     pairingResult.value = PairingUi.Working
     refresh()
     viewModelScope.launch {
@@ -282,41 +285,60 @@ class UnifiedPushSettingsViewModel(private val application: Application) : ViewM
       )
     }
 
-    val mollySocketUrl = SignalStore.unifiedpush.mollySocketUrl
+    val values = SignalStore.unifiedpush
+    val mollySocketUrl = values.mollySocketUrl
 
-    val controlRead = SignalStore.unifiedpush.controlStateRead.stateOrNull
-    val pairing = SignalStore.unifiedpush.pairingEndpointBinding
-    val receiverJson = SignalStore.unifiedpush.v4ReceiverState
+    val controlRead = values.controlStateRead.stateOrNull
+    val pairing = values.pairingEndpointBinding
+    val receiverJson = values.v4ReceiverState
     val receiver = ReceiverControlState.parse(receiverJson)
-    val pendingReceiver = ReceiverControlState.parse(SignalStore.unifiedpush.v4PendingReceiverState)
+    val pendingReceiverJson = values.v4PendingReceiverState
+    val pendingReceiver = ReceiverControlState.parse(pendingReceiverJson)
     val matchingConfirmedV4 = pairing != null && receiver?.confirmed == true && receiver.importId == pairing.importId &&
       receiver.instance == pairing.instance && receiver.accountId == pairing.accountId && pairing.deviceId == SignalStore.account.deviceId
     val awaitingV3 = pairing != null && !matchingConfirmedV4 &&
       (controlRead == null || controlRead.activeInstance != pairing.instance || pairing.importId != null && controlRead.activeImportId != pairing.importId)
     val awaitingV4 = pendingReceiver != null && pairing?.importId == pendingReceiver.importId ||
       receiver != null && (!receiver.confirmed || receiver.pendingEpoch != null)
+    val canResetLinkedRelayLocally = SignalStore.account.isLinkedDevice && (
+      receiverJson != null ||
+        pendingReceiverJson != null ||
+        pairing != null ||
+        PairingRegistrationGate.isPairingInstance(values.endpointInstance ?: "") ||
+        mollySocketUrl != null ||
+        values.airGapped ||
+        values.hasCorruptControlState ||
+        controlRead?.let { it.key != null || it.highestEpoch > 0 || it.pendingIntentCount > 0 || it.update != null } == true ||
+        values.health.fallback ||
+        values.health.failures > 0 ||
+        values.health.lastResult != null ||
+        values.enabled ||
+        values.registrationFailed ||
+        LockedPushState.hasLocalPairingState(application)
+      )
     UnifiedPushSettingsState(
-      airGapped = SignalStore.unifiedpush.airGapped,
-      device = SignalStore.unifiedpush.device?.takeUnless(SignalStore.unifiedpush::isProvisioningPending),
+      airGapped = values.airGapped,
+      device = values.device?.takeUnless(values::isProvisioningPending),
       aci = SignalStore.account.aci?.toString(),
-      registrationStatus = SignalStore.unifiedpush.registrationStatus,
-      registrationFailed = SignalStore.unifiedpush.registrationFailed,
+      registrationStatus = values.registrationStatus,
+      registrationFailed = values.registrationFailed,
       distributors = distributors,
       selected = selected,
       selectedNotAck = !ack,
-      endpoint = SignalStore.unifiedpush.endpoint,
+      endpoint = values.endpoint,
       mollySocketUrl = mollySocketUrl,
       pairingHost = pairing?.hostLabel ?: receiver?.hostLabel,
       pairingOrigin = pairing?.endpointOrigin ?: receiver?.target?.endpoint?.let(PairingV1::canonicalOrigin),
       encryptedEnrollment = pairing != null || controlRead?.key != null || receiverJson != null,
       awaitingPushConfirmation = awaitingV3 || awaitingV4,
-      pushFallback = SignalStore.unifiedpush.health.fallback,
-      pushTestResult = PushHealth.Hop.fromCode(SignalStore.unifiedpush.health.lastResult),
-      pushTestResultAt = SignalStore.unifiedpush.health.lastResultAt,
+      canResetLinkedRelayLocally = canResetLinkedRelayLocally,
+      pushFallback = values.health.fallback,
+      pushTestResult = PushHealth.Hop.fromCode(values.health.lastResult),
+      pushTestResultAt = values.health.lastResultAt,
       // Only for as long as the job can run: it ends within the timeout, and a missing verdict must not leave "testing" up.
-      pushTestRunning = pushTestStartedAt > 0 && SignalStore.unifiedpush.health.lastResultAt * 1000 < pushTestStartedAt &&
+      pushTestRunning = pushTestStartedAt > 0 && values.health.lastResultAt * 1000 < pushTestStartedAt &&
         System.currentTimeMillis() - pushTestStartedAt < UnifiedPushHealthJob.timeoutMs + TEST_GRACE_MS,
-      controlStateCorrupt = SignalStore.unifiedpush.hasCorruptControlState,
+      controlStateCorrupt = values.hasCorruptControlState,
       relayDisclosure = RelayDisclosure.capture(application),
     )
   }
@@ -422,6 +444,36 @@ class UnifiedPushSettingsViewModel(private val application: Application) : ViewM
       Toast.makeText(application, R.string.UnifiedPushSettingsFragment__control_state_reset_failed, Toast.LENGTH_LONG).show()
     }
     refresh()
+  }
+
+  /** Clears stale local v4 receiver and relay state on a linked device so a fresh `add_receiver` QR can pair cleanly. */
+  internal fun resetLinkedRelayState() {
+    if (pairingBusy || resetInProgress || KeyCachingService.isLocked() || !SignalStore.account.isLinkedDevice) return
+    resetInProgress = true
+    distributorForNextPairing = null
+    pendingPairingConsent = null
+    pushTestStartedAt = 0L
+    consumePairingResult()
+    viewModelScope.launch {
+      try {
+        val cleared = withContext(Dispatchers.IO) {
+          if (KeyCachingService.isLocked() || !SignalStore.account.isLinkedDevice) {
+            false
+          } else {
+            pairingCoordinator.clear()
+            ControlReset.resetLinkedV4ReceiverLocally(application)
+          }
+        }
+        if (cleared) {
+          Toast.makeText(application, R.string.UnifiedPushSettingsFragment__remove_relay_access_linked_done, Toast.LENGTH_LONG).show()
+        }
+      } catch (_: KeyValuePersistenceException) {
+        Toast.makeText(application, R.string.UnifiedPushSettingsFragment__remove_relay_access_linked_failed, Toast.LENGTH_LONG).show()
+      } finally {
+        resetInProgress = false
+        refresh()
+      }
+    }
   }
 
   class Factory(private val application: Application) : ViewModelProvider.Factory {

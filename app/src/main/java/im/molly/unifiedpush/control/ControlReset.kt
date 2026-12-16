@@ -1,8 +1,25 @@
 package im.molly.unifiedpush.control
 
 import android.content.Context
+import im.molly.unifiedpush.UnifiedPushNotificationBuilder
+import im.molly.unifiedpush.enrollment.PairingDistributorRegistration
+import im.molly.unifiedpush.enrollment.PairingRegistrationGate
+import im.molly.unifiedpush.lifecycle.UnifiedPushAccountTransition
+import im.molly.unifiedpush.lifecycle.UnifiedPushLifecycle
 import im.molly.unifiedpush.receiver.LockedPushState
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
+import org.signal.core.util.eventbus.EventBus
+import org.thoughtcrime.securesms.ApplicationContext
+import org.thoughtcrime.securesms.dependencies.AppDependencies
+import org.thoughtcrime.securesms.events.PushServiceEvent
+import org.thoughtcrime.securesms.jobs.UnifiedPushControlJob
+import org.thoughtcrime.securesms.keyvalue.SettingsValues.ForceWebsocketMode
+import org.thoughtcrime.securesms.keyvalue.SettingsValues.NotificationDeliveryMethod
 import org.thoughtcrime.securesms.keyvalue.SignalStore
+import org.thoughtcrime.securesms.main.setup.SetupStatusRepository
+import org.thoughtcrime.securesms.service.KeyCachingService
+import org.unifiedpush.android.connector.UnifiedPush
 
 object ControlReset {
   /**
@@ -35,6 +52,109 @@ object ControlReset {
   fun recoverCorrupt(context: Context): Boolean {
     val cleared = SignalStore.unifiedpush.clearCorruptControlAfterServerRemoval()
     if (cleared) LockedPushState.setEncryptedEnrollment(context, false)
+    return cleared
+  }
+
+  /**
+   * Clears stale local v4 receiver, pairing, control, locked-push, and health-warning state on a linked device
+   * so it can re-pair with a fresh `add_receiver` QR. Revoking the bridge itself remains a primary-phone action,
+   * and encrypted-push replay history is always preserved.
+   */
+  suspend fun resetLinkedV4ReceiverLocally(context: Context): Boolean {
+    val allowed = synchronized(UnifiedPushLifecycle.monitor) {
+      !KeyCachingService.isLocked() && SignalStore.account.isLinkedDevice
+    }
+    if (!allowed) return false
+
+    val cleared = withContext(NonCancellable) {
+      UnifiedPushAccountTransition.withTransition(
+        readyAfter = { UnifiedPushAccountTransition.hasCoherentRegisteredContext() && !KeyCachingService.isLocked() },
+      ) {
+        synchronized(UnifiedPushLifecycle.monitor) {
+          if (KeyCachingService.isLocked() || !SignalStore.account.isLinkedDevice) {
+            return@synchronized false
+          }
+          val values = SignalStore.unifiedpush
+          val activeGate = PairingRegistrationGate.current()
+          val savedConfirmation = LockedPushState.peekPairingConfirmation(context)
+          val binding = values.pairingEndpointBinding
+          val currentEndpointInstance = values.endpointInstance
+          val protectedInstance = LockedPushState.protectedPairingInstance(context)
+          val protectedDistributor = LockedPushState.protectedPairingDistributor(context)
+          val savedDistributor = UnifiedPush.getSavedDistributor(context)
+          val switchDeliveryToWebSocket =
+            SignalStore.settings.preferredNotificationMethod == NotificationDeliveryMethod.UNIFIEDPUSH
+
+          val instancesToUnregister = linkedSetOf<Pair<String, String>>()
+          if (binding != null) {
+            instancesToUnregister += binding.distributorId to binding.instance
+          } else if (currentEndpointInstance != null && savedDistributor != null &&
+            (PairingRegistrationGate.isPairingInstance(currentEndpointInstance) || values.v4ReceiverState != null)
+          ) {
+            instancesToUnregister += savedDistributor to currentEndpointInstance
+          }
+          if (savedDistributor != null) {
+            ReceiverControlState.parse(values.v4ReceiverState)?.instance
+              ?.takeIf(PairingRegistrationGate::isPairingInstance)
+              ?.let { instancesToUnregister += savedDistributor to it }
+            ReceiverControlState.parse(values.v4PendingReceiverState)?.instance
+              ?.takeIf(PairingRegistrationGate::isPairingInstance)
+              ?.let { instancesToUnregister += savedDistributor to it }
+          }
+          if (protectedInstance != null && protectedDistributor != null) {
+            instancesToUnregister += protectedDistributor to protectedInstance
+          }
+          if (savedConfirmation != null) {
+            instancesToUnregister += savedConfirmation.distributor to savedConfirmation.instance
+          }
+
+          if (activeGate != null) {
+            PairingRegistrationGate.cancel(activeGate.binding.instance)
+            PairingDistributorRegistration.discard(context, activeGate.binding)
+            instancesToUnregister.remove(activeGate.binding.distributorId to activeGate.binding.instance)
+          }
+
+          values.clearLocalV4RelayState(switchDeliveryToWebSocket = switchDeliveryToWebSocket)
+
+          if (switchDeliveryToWebSocket &&
+            SignalStore.settings.preferredNotificationMethod == NotificationDeliveryMethod.UNIFIEDPUSH
+          ) {
+            SignalStore.settings.preferredNotificationMethod = NotificationDeliveryMethod.WEBSOCKET
+          }
+          if (SignalStore.settings.forceWebsocketMode == ForceWebsocketMode.ENABLED_AUTOMATICALLY) {
+            SignalStore.settings.forceWebsocketMode = ForceWebsocketMode.DISABLED_AUTOMATICALLY
+          }
+
+          LockedPushState.clearForLocalReset(context)
+
+          for ((distributor, instance) in instancesToUnregister) {
+            val currentSaved = UnifiedPush.getSavedDistributor(context)
+            if (currentSaved == distributor) {
+              runCatching { UnifiedPush.unregisterApp(context, instance) }
+            } else {
+              runCatching {
+                UnifiedPush.unregisterApp(PairingDistributorRegistration.BroadcastContext(context, distributor), instance)
+              }
+            }
+          }
+          if (savedDistributor != null && UnifiedPush.getSavedDistributor(context) == null) {
+            runCatching { UnifiedPush.saveDistributor(context, savedDistributor) }
+          }
+          true
+        }
+      }
+    }
+
+    if (cleared) {
+      if (AppDependencies.isInitialized) {
+        AppDependencies.jobManager.cancelAllInQueue(UnifiedPushControlJob.KEY)
+        runCatching { UnifiedPushNotificationBuilder(context).clearAlerts(clearRegistrationFailure = true) }
+        (context.applicationContext as? ApplicationContext)?.updatePushNotificationServices()
+        AppDependencies.resetNetwork(true)
+        SetupStatusRepository.refresh()
+      }
+      EventBus.default.post(PushServiceEvent)
+    }
     return cleared
   }
 }

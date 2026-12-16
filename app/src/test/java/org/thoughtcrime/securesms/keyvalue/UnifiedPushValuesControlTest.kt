@@ -474,4 +474,104 @@ class UnifiedPushValuesControlTest {
     assertFalse(values.isMollySocketDevice(device.deviceId))
     assertNull(UnifiedPushValues(KeyValueStore(storage, Executor { it.run() })).device)
   }
+
+  @Test
+  fun `clearLocalV4RelayState atomically clears local v4 binding, health, and control state while preserving replay`() {
+    val storage = Counting(SnapshotKeyValuePersistentStorage(KeyValueDataSet()))
+    val store = KeyValueStore(storage, Executor { it.run() })
+    val values = UnifiedPushValues(store)
+    val confirmed = ReceiverControlState(
+      receiverId = "33333333-3333-4333-8333-333333333333",
+      importId = "44444444-4444-4444-8444-444444444444",
+      accountId = account,
+      bridgeDeviceId = 2,
+      instance = "pairing-v1-stale",
+      hostLabel = "Stale bridge",
+      controlKey = key,
+      epoch = 3,
+      target = target,
+      confirmed = true,
+    )
+    val pending = confirmed.copy(
+      receiverId = "66666666-6666-4666-8666-666666666666",
+      importId = "77777777-7777-4777-8777-777777777777",
+      confirmed = false,
+      epoch = 1,
+    )
+    val binding = UnifiedPushValues.PairingEndpointBinding(
+      instance = confirmed.instance,
+      distributorId = "org.example.distributor",
+      vapidPublicKey = "v".repeat(87),
+      providerOrigin = "https://push.example.invalid",
+      endpointOrigin = "https://push.example.invalid",
+      sessionId = "session-stale",
+      expiresAt = 1_900_000_000L,
+      accountId = account,
+      deviceId = 2,
+      hostLabel = "Stale bridge",
+      importId = confirmed.importId,
+    )
+    val replay = EncryptedPush.ReplayState(
+      System.currentTimeMillis() / 1000,
+      listOf(EncryptedPush.ReplayState.Seen("88888888-8888-4888-8888-888888888888", System.currentTimeMillis() / 1000 + 300)),
+    ).serialize()
+    values.mutateControlWithReceiverAndReplay(
+      replay = replay,
+      receiverState = confirmed.serialize(),
+      clearPendingV4ReceiverState = true,
+      pairingEndpointRegistration = UnifiedPushValues.PairingEndpointRegistration(
+        target.endpoint, target.p256dh, target.auth, binding,
+      ),
+    )
+    values.commitV4ReceiverAttempt(pending.serialize(), replay)
+    values.health.failures = 2
+    values.health.fallback = true
+    values.health.lastResult = "colliesocket_or_provider"
+    values.health.lastResultAt = 1_700_000_000L
+    values.health.lastMissAt = 1_700_000_100L
+    values.healthNextCheckAt = 1_700_003_600L
+    values.registrationFailed = true
+    values.registrationRetryScheduled = true
+    values.statusCode = "revoked"
+    values.lastReceivedTime = 1_700_000_000L
+
+    val writesBefore = storage.writes
+    values.clearLocalV4RelayState(switchDeliveryToWebSocket = true)
+
+    assertEquals("local reset should commit in one durable write", writesBefore + 1, storage.writes)
+    assertNull(values.v4ReceiverState)
+    assertNull(values.v4PendingReceiverState)
+    assertNull(values.pairingEndpointBinding)
+    assertNull(values.endpoint)
+    assertNull(values.endpointP256dh)
+    assertNull(values.endpointAuth)
+    assertNull(values.endpointInstance)
+    assertFalse(values.enabled)
+    assertFalse(values.airGapped)
+    assertNull(values.mollySocketUrl)
+    assertNull(values.vapidPublicKey)
+    assertEquals(0, values.health.failures)
+    assertFalse(values.health.fallback)
+    assertNull(values.health.lastResult)
+    assertEquals(0L, values.health.lastResultAt)
+    assertEquals(0L, values.health.lastMissAt)
+    assertEquals(0L, values.healthNextCheckAt)
+    assertFalse(values.registrationFailed)
+    assertFalse(values.registrationRetryScheduled)
+    assertNull(values.statusCode)
+    assertEquals(0L, values.lastReceivedTime)
+    assertEquals(ControlState(), values.controlState)
+    assertEquals(replay, values.replayState)
+    assertEquals("WEBSOCKET", store.getString("molly.notificationMethod", null))
+
+    // A fresh v4 attempt can immediately persist after the reset without replay errors.
+    val fresh = pending.copy(
+      receiverId = "99999999-9999-4999-8999-999999999999",
+      importId = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee",
+      instance = "pairing-v1-fresh",
+    )
+    values.commitV4ReceiverAttempt(fresh.serialize(), replay)
+    assertEquals(fresh.serialize(), values.v4PendingReceiverState)
+    assertEquals(replay, values.replayState)
+  }
 }
