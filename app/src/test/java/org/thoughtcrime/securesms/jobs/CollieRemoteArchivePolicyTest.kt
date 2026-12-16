@@ -9,9 +9,13 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.thoughtcrime.securesms.backup.v2.barkup.BarkupHttpException
+import org.thoughtcrime.securesms.backup.v2.barkup.BarkupInactive
+import org.thoughtcrime.securesms.backup.v2.barkup.BarkupPruneResult
 import org.thoughtcrime.securesms.backup.v2.drainBackupQueues
 import org.thoughtcrime.securesms.components.settings.app.backups.local.LocalBackupsSettingsState
 import org.thoughtcrime.securesms.jobmanager.Job
+import java.io.IOException
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
@@ -339,5 +343,33 @@ class CollieRemoteArchivePolicyTest {
     assertTrue(gate.endBarrier(secondBarrier) != null)
     assertEquals(null, gate.endBarrier(secondBarrier))
     assertTrue(gate.currentEpoch() != null)
+  }
+
+  @Test
+  fun postFinalizePruneHandlesSuccessConflictAndTransientErrorsNonFatally() {
+    assertEquals(
+      CollieRemoteArchiveJob.PruneOutcome.Pruned(12_345L),
+      CollieRemoteArchiveJob.pruneAfterFinalize { BarkupPruneResult.Pruned(12_345L) }
+    )
+    assertEquals(
+      CollieRemoteArchiveJob.PruneOutcome.Conflict,
+      CollieRemoteArchiveJob.pruneAfterFinalize { BarkupPruneResult.Conflict }
+    )
+    assertEquals(
+      CollieRemoteArchiveJob.PruneOutcome.Inactive,
+      CollieRemoteArchiveJob.pruneAfterFinalize { throw BarkupInactive() }
+    )
+    assertEquals(
+      CollieRemoteArchiveJob.PruneOutcome.Failed(503),
+      CollieRemoteArchiveJob.pruneAfterFinalize { throw BarkupHttpException(503) }
+    )
+    assertEquals(
+      CollieRemoteArchiveJob.PruneOutcome.Failed(401),
+      CollieRemoteArchiveJob.pruneAfterFinalize { throw BarkupHttpException(401) }
+    )
+    assertEquals(
+      CollieRemoteArchiveJob.PruneOutcome.Failed(null),
+      CollieRemoteArchiveJob.pruneAfterFinalize { throw IOException("connection reset") }
+    )
   }
 }
