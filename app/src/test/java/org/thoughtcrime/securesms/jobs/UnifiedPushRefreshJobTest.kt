@@ -1046,6 +1046,7 @@ class UnifiedPushRefreshJobTest {
   private fun savedEndpoint() = PushEndpoint(
     "https://push.example.invalid/endpoint",
     PublicKeySet("SYNTHETIC-P256DH", "SYNTHETIC-AUTH"),
+    false,
   )
 
   private fun awaitEndpointCallbacks(pending: AtomicReference<LockedPushState.Endpoint?>) {

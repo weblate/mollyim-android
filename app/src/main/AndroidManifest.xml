@@ -1603,6 +1603,10 @@
             </intent-filter>
         </receiver>
 
+        <receiver
+            android:name="org.unifiedpush.android.connector.internal.MessagingReceiverImpl"
+            tools:node="remove" />
+
         <!-- ======================================= -->
         <!-- Providers                               -->
         <!-- ======================================= -->

@@ -103,7 +103,7 @@ class UnifiedPushDefaultDistributorLinkActivity : AppCompatActivity() {
   }
 
   class LinkSession : ViewModel() {
-    // Connector 3.0.10 generates its request code when the helper is constructed.
+    // Connector 3.3.6 generates its request code when the helper is constructed.
     // Keep that helper for this outstanding result through configuration changes only.
     internal var helper: LinkActivityHelper? = null
 

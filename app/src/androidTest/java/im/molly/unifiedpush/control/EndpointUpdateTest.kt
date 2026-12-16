@@ -10,6 +10,7 @@ import android.content.Intent
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.fasterxml.jackson.databind.ObjectMapper
+import im.molly.unifiedpush.UnifiedPushConnectorTestStore
 import im.molly.unifiedpush.enrollment.EnrollmentExporter
 import im.molly.unifiedpush.control.ControlState
 import im.molly.unifiedpush.control.EndpointReconciler
@@ -113,13 +114,7 @@ class EndpointUpdateTest {
   }
 
   private fun registerConnector(): Pair<ByteArray, ByteArray> {
-    val keys = DefaultKeyManager(context)
-    keys.generate("default")
-    val set = keys.getPublicKeySet("default")!!
-    check(context.getSharedPreferences("unifiedpush.connector", Context.MODE_PRIVATE).edit()
-      .putStringSet("unifiedpush.instances", setOf("default"))
-      .putString("default/unifiedpush.connector", token)
-      .commit())
+    val set = UnifiedPushConnectorTestStore.registerSyntheticInstance(context, "default", token)
     values.device = MollySocketDevice(deviceId = 2, password = "SYNTHETIC-NOT-A-SIGNAL-CREDENTIAL")
     values.endpoint = args.getString("ep_endpoint")
     values.endpointInstance = "default"

@@ -138,7 +138,7 @@ class UnifiedPushRecoveryDistributorLinkActivityTest {
     every { UnifiedPush.getDistributors(any()) } returns listOf(context.packageName)
     every { UnifiedPush.saveDistributor(any(), any()) } answers {
       val tombstone = LockedPushState.Endpoint(null, null, null, "default")
-      val endpoint = PushEndpoint("https://push.example.invalid/new", PublicKeySet("p", "a"))
+      val endpoint = PushEndpoint("https://push.example.invalid/new", PublicKeySet("p", "a"), false)
       assertEquals(tombstone, pending)
       UnifiedPushReceiver().onNewEndpoint(context, endpoint, "default")
       assertEquals(tombstone, pending)

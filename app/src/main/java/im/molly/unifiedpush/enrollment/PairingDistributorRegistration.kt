@@ -1,9 +1,13 @@
 package im.molly.unifiedpush.enrollment
 
+import android.content.ContentValues
 import android.content.Context
 import android.content.ContextWrapper
 import android.content.Intent
+import android.database.sqlite.SQLiteDatabase
+import android.database.sqlite.SQLiteException
 import android.os.Bundle
+import im.molly.unifiedpush.UnifiedPushDistributor
 import org.unifiedpush.android.connector.UnifiedPush
 
 /** The connector stores one selected distributor but generates a separate token for each instance. */
@@ -20,7 +24,16 @@ internal object PairingDistributorRegistration {
   fun discard(context: Context, binding: PairingRegistrationGate.Binding) {
     val selected = UnifiedPush.getSavedDistributor(context)
     if (selected == binding.previousDistributorId || selected == binding.distributorId) {
+      val snapshot = UnifiedPushDistributor.savedDistributorSnapshotWithAck(context)
       unregister(context, binding.distributorId, binding.instance)
+      if (snapshot?.packageName == binding.previousDistributorId &&
+        UnifiedPushDistributor.savedDistributorSnapshot(context) == null) {
+        if (snapshot.ack) {
+          publishSelectedDistributor(context, binding.previousDistributorId)
+        } else {
+          UnifiedPush.saveDistributor(context, binding.previousDistributorId)
+        }
+      }
     }
   }
 
@@ -49,12 +62,54 @@ internal object PairingDistributorRegistration {
     return true
   }
 
-  // Connector 3.0.10's saveDistributor clears the acknowledgment on an owner change. Publish the
-  // owner and its already-acknowledged endpoint in one preferences edit.
+  // Connector 3.3.6's saveDistributor clears acknowledgment and cascades-deletes tokens bound to
+  // the previous distributor. Publish the promoted owner as acknowledged and rebind existing tokens
+  // in one atomic SQLite transaction before unregistering the old route, falling back to legacy
+  // preferences only if the connector database has not been created yet.
   private fun publishSelectedDistributor(context: Context, distributorId: String): Boolean {
-    return context.getSharedPreferences("unifiedpush.connector", Context.MODE_PRIVATE).edit()
-      .putString("unifiedpush.distributor", distributorId)
-      .putBoolean("unifiedpush.distributor_ack", true)
+    val dbFile = context.getDatabasePath(CONNECTOR_DB)
+    if (dbFile.exists()) {
+      val updated = try {
+        SQLiteDatabase.openDatabase(dbFile.path, null, SQLiteDatabase.OPEN_READWRITE).use { db ->
+          db.setForeignKeyConstraintsEnabled(true)
+          db.beginTransaction()
+          try {
+            val values = ContentValues().apply {
+              putNull(FIELD_FALLBACK_FROM)
+              put(FIELD_ACK, 1)
+              put(FIELD_DATE_INSERTION, System.currentTimeMillis())
+            }
+            val updatedRows = db.update(TABLE_DISTRIBUTORS, values, "$FIELD_DISTRIBUTOR = ?", arrayOf(distributorId))
+            if (updatedRows == 0) {
+              values.put(FIELD_DISTRIBUTOR, distributorId)
+              db.insertOrThrow(TABLE_DISTRIBUTORS, null, values)
+            }
+            db.update(
+              TABLE_TOKENS,
+              ContentValues().apply { put(FIELD_DISTRIBUTOR, distributorId) },
+              "$FIELD_DISTRIBUTOR != ?",
+              arrayOf(distributorId),
+            )
+            db.delete(TABLE_DISTRIBUTORS, "$FIELD_DISTRIBUTOR != ?", arrayOf(distributorId))
+            db.setTransactionSuccessful()
+            true
+          } finally {
+            db.endTransaction()
+          }
+        }
+      } catch (_: SQLiteException) {
+        false
+      }
+      if (!updated) return false
+      context.getSharedPreferences(CONNECTOR_PREFERENCES, Context.MODE_PRIVATE).edit()
+        .remove(CONNECTOR_DISTRIBUTOR)
+        .remove(CONNECTOR_DISTRIBUTOR_ACK)
+        .commit()
+      return true
+    }
+    return context.getSharedPreferences(CONNECTOR_PREFERENCES, Context.MODE_PRIVATE).edit()
+      .putString(CONNECTOR_DISTRIBUTOR, distributorId)
+      .putBoolean(CONNECTOR_DISTRIBUTOR_ACK, true)
       .commit()
   }
 
@@ -67,6 +122,8 @@ internal object PairingDistributorRegistration {
     ContextWrapper(if (context is BroadcastContext) context.baseContext else context) {
     private val routesRegistration = distributor != null
     var acknowledge = true
+    var unregisteredDistributor: String? = null
+    var unregisteredDistributorAck: Boolean = false
 
     override fun sendBroadcast(intent: Intent) {
       if (acknowledge || intent.action != ACK_ACTION) super.sendBroadcast(route(intent))
@@ -87,4 +144,14 @@ internal object PairingDistributorRegistration {
   }
 
   private const val ACK_ACTION = "org.unifiedpush.android.distributor.MESSAGE_ACK"
+  private const val CONNECTOR_DB = "unifiedpush-connector"
+  private const val TABLE_DISTRIBUTORS = "distributors"
+  private const val TABLE_TOKENS = "tokens"
+  private const val FIELD_DISTRIBUTOR = "distributor"
+  private const val FIELD_FALLBACK_FROM = "fallback_from"
+  private const val FIELD_ACK = "ack"
+  private const val FIELD_DATE_INSERTION = "date_insertion"
+  private const val CONNECTOR_PREFERENCES = "unifiedpush.connector"
+  private const val CONNECTOR_DISTRIBUTOR = "unifiedpush.distributor"
+  private const val CONNECTOR_DISTRIBUTOR_ACK = "unifiedpush.distributor_ack"
 }

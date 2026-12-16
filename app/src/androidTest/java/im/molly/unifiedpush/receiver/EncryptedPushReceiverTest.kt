@@ -9,6 +9,7 @@ import android.content.Context
 import android.content.Intent
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import im.molly.unifiedpush.UnifiedPushConnectorTestStore
 import im.molly.unifiedpush.enrollment.EnrollmentExporter
 import im.molly.unifiedpush.enrollment.ExportMode
 import im.molly.unifiedpush.components.settings.app.notifications.updateMollySocket
@@ -28,7 +29,6 @@ import org.thoughtcrime.securesms.ApplicationContext
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.service.KeyCachingService
 import org.thoughtcrime.securesms.testing.SignalActivityRule
-import org.unifiedpush.android.connector.keys.DefaultKeyManager
 import java.io.File
 import java.util.Base64
 import java.util.UUID
@@ -57,15 +57,9 @@ class EncryptedPushReceiverTest {
 
   /** Registers the connector instance exactly as the connector stores it, with a fresh Keystore-held keypair. */
   private fun registerConnector() {
-    val keys = DefaultKeyManager(context)
-    keys.generate("default")
-    val set = keys.getPublicKeySet("default")!!
+    val set = UnifiedPushConnectorTestStore.registerSyntheticInstance(context, "default", token)
     pub = b64(set.pubKey)
     auth = b64(set.auth)
-    check(context.getSharedPreferences("unifiedpush.connector", Context.MODE_PRIVATE).edit()
-      .putStringSet("unifiedpush.instances", setOf("default"))
-      .putString("default/unifiedpush.connector", token)
-      .commit())
     values.device = MollySocketDevice(deviceId = 2, password = "SYNTHETIC-NOT-A-SIGNAL-CREDENTIAL")
     values.endpoint = endpointUrl
     values.endpointInstance = "default"

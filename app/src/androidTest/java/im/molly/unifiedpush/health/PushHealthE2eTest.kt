@@ -10,6 +10,7 @@ import android.content.Intent
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.fasterxml.jackson.databind.ObjectMapper
+import im.molly.unifiedpush.UnifiedPushConnectorTestStore
 import im.molly.unifiedpush.components.settings.app.notifications.UnifiedPushSettingsViewModel
 import im.molly.unifiedpush.enrollment.EnrollmentExporter
 import im.molly.unifiedpush.model.MollySocketDevice
@@ -41,7 +42,6 @@ import org.thoughtcrime.securesms.testing.SignalActivityRule
 import org.thoughtcrime.securesms.testing.endpoints.EndpointResponse
 import org.thoughtcrime.securesms.testing.endpoints.MockEndpoints
 import org.thoughtcrime.securesms.testing.endpoints.put
-import org.unifiedpush.android.connector.keys.DefaultKeyManager
 import org.whispersystems.signalservice.api.crypto.SignalSessionBuilder
 import java.io.File
 import java.util.Base64
@@ -82,13 +82,7 @@ class PushHealthE2eTest {
   }
 
   private fun registerConnector() {
-    val keys = DefaultKeyManager(context)
-    keys.generate("default")
-    val set = keys.getPublicKeySet("default")!!
-    check(context.getSharedPreferences("unifiedpush.connector", Context.MODE_PRIVATE).edit()
-      .putStringSet("unifiedpush.instances", setOf("default"))
-      .putString("default/unifiedpush.connector", token)
-      .commit())
+    val set = UnifiedPushConnectorTestStore.registerSyntheticInstance(context, "default", token)
     values.device = MollySocketDevice(deviceId = 2, password = "SYNTHETIC-NOT-A-SIGNAL-CREDENTIAL")
     values.endpoint = args.getString("ep_endpoint")
     values.endpointInstance = "default"
