@@ -621,3 +621,9 @@ kind = "feature"
 about = "Save expanded profile and group photos to device storage"
 edition = "stable"
 flag = "saveProfilePhotos"
+
+[layers.howl-debug-logs]
+kind = "feature"
+about = "Opt-in encrypted debug log upload to a Collie Howl drop box"
+edition = "beta"
+flag = "howlEncryptedDebugLogs"

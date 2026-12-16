@@ -150,4 +150,8 @@ object CollieFlags {
   /** Enables saving expanded profile and group photos to device storage in both Collie editions. */
   val saveProfilePhotos: Boolean
     get() = true
+
+  /** Gates opt-in encrypted debug-log upload to a configured Collie Howl drop box in TrailBlazer Beta. */
+  val howlEncryptedDebugLogs: Boolean
+    get() = BuildConfig.TRAILBLAZER_BETA
 }

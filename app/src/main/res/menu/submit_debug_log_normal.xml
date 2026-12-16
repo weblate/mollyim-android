@@ -19,4 +19,11 @@
       android:visible="false"
       app:showAsAction="never" />
 
+  <item
+      android:id="@+id/menu_upload_howl"
+      android:icon="@drawable/symbol_lock_24"
+      android:title="@string/CollieHowlDebugLog__upload_action"
+      android:visible="false"
+      app:showAsAction="never" />
+
 </menu>

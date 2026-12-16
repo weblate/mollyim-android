@@ -59,7 +59,9 @@ class CollieFlagsTest {
       CollieFlags.configurableReplySwipe,
       CollieFlags.customMessageRetention,
       CollieFlags.customAppearanceColor,
-      CollieFlags.disableSwipeToArchive
+      CollieFlags.disableSwipeToArchive,
+      CollieFlags.searchFilterChips,
+      CollieFlags.howlEncryptedDebugLogs
     )
 
     betaFlags.forEach { flag ->

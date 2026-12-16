@@ -17,6 +17,11 @@ import org.signal.remoteconfig.RemoteConfig;
 import org.thoughtcrime.securesms.R;
 import org.thoughtcrime.securesms.database.LogDatabase;
 import org.thoughtcrime.securesms.dependencies.AppDependencies;
+import org.thoughtcrime.securesms.flags.CollieFlags;
+import org.thoughtcrime.securesms.logsubmit.howl.HowlDropBoxConfig;
+import org.thoughtcrime.securesms.logsubmit.howl.HowlUploadError;
+import org.thoughtcrime.securesms.logsubmit.howl.HowlUploadReceipt;
+import org.thoughtcrime.securesms.logsubmit.howl.HowlUploadUi;
 import org.thoughtcrime.securesms.service.KeyCachingService;
 import org.thoughtcrime.securesms.util.SingleLiveEvent;
 
@@ -40,18 +45,23 @@ public class SubmitDebugLogViewModel extends ViewModel {
 
   private final SubmitDebugLogRepository        repo;
   private final MutableLiveData<Mode>           mode;
-  private final MutableLiveData<SavedDebugLog>  savedLog;
-  private final MutableLiveData<Integer>        errorMessageRes;
-  private final SingleLiveEvent<SavedDebugLog>  shareLogEvent;
-  private final SingleLiveEvent<Long>           slowPrefixWarning;
-  private final AtomicBoolean                   exportInFlight;
-  private final Object                          modeLock = new Object();
-  private final long                            firstViewTime;
-  private final BooleanSupplier                 isLockedSupplier;
-  private final BooleanSupplier                 showSlowDebugLogWarningSupplier;
-  private final Supplier<LogDatabase>           logDatabaseSupplier;
-  private final Runnable                        flushLogs;
-  private final LongSupplier                    clock;
+  private final MutableLiveData<SavedDebugLog>      savedLog;
+  private final MutableLiveData<HowlUploadReceipt>  howlReceipt;
+  private final MutableLiveData<Integer>            errorMessageRes;
+  private final SingleLiveEvent<SavedDebugLog>      shareLogEvent;
+  private final SingleLiveEvent<Long>               slowPrefixWarning;
+  private final AtomicBoolean                       exportInFlight;
+  private final Object                              modeLock = new Object();
+  private final long                                firstViewTime;
+  private final BooleanSupplier                     isLockedSupplier;
+  private final BooleanSupplier                     showSlowDebugLogWarningSupplier;
+  private final Supplier<LogDatabase>               logDatabaseSupplier;
+  private final Runnable                            flushLogs;
+  private final LongSupplier                        clock;
+  private final BooleanSupplier                     howlEnabledSupplier;
+  private volatile @Nullable HowlDropBoxConfig      lastHowlConfig;
+  private @Nullable Runnable                        activeHowlUploadCancel;
+  private boolean                                   cleared;
 
   private SubmitDebugLogViewModel() {
     this(new SubmitDebugLogRepository());
@@ -64,7 +74,21 @@ public class SubmitDebugLogViewModel extends ViewModel {
          RemoteConfig::showSlowDebugLogWarning,
          () -> LogDatabase.getInstance(AppDependencies.getApplication()),
          Log::blockUntilAllWritesFinished,
-         System::currentTimeMillis);
+         System::currentTimeMillis,
+         CollieFlags.INSTANCE::getHowlEncryptedDebugLogs);
+  }
+
+  @VisibleForTesting
+  SubmitDebugLogViewModel(@NonNull SubmitDebugLogRepository repo,
+                          @NonNull BooleanSupplier howlEnabledSupplier)
+  {
+    this(repo,
+         KeyCachingService::isLocked,
+         RemoteConfig::showSlowDebugLogWarning,
+         () -> LogDatabase.getInstance(AppDependencies.getApplication()),
+         Log::blockUntilAllWritesFinished,
+         System::currentTimeMillis,
+         howlEnabledSupplier);
   }
 
   @VisibleForTesting
@@ -75,9 +99,28 @@ public class SubmitDebugLogViewModel extends ViewModel {
                           @NonNull Runnable flushLogs,
                           @NonNull LongSupplier clock)
   {
+    this(repo,
+         isLockedSupplier,
+         showSlowDebugLogWarningSupplier,
+         logDatabaseSupplier,
+         flushLogs,
+         clock,
+         CollieFlags.INSTANCE::getHowlEncryptedDebugLogs);
+  }
+
+  @VisibleForTesting
+  SubmitDebugLogViewModel(@NonNull SubmitDebugLogRepository repo,
+                          @NonNull BooleanSupplier isLockedSupplier,
+                          @NonNull BooleanSupplier showSlowDebugLogWarningSupplier,
+                          @NonNull Supplier<LogDatabase> logDatabaseSupplier,
+                          @NonNull Runnable flushLogs,
+                          @NonNull LongSupplier clock,
+                          @NonNull BooleanSupplier howlEnabledSupplier)
+  {
     this.repo                            = repo;
     this.mode                            = new MutableLiveData<>();
     this.savedLog                        = new MutableLiveData<>();
+    this.howlReceipt                     = new MutableLiveData<>();
     this.errorMessageRes                 = new MutableLiveData<>();
     this.shareLogEvent                   = new SingleLiveEvent<>();
     this.slowPrefixWarning               = new SingleLiveEvent<>();
@@ -88,6 +131,7 @@ public class SubmitDebugLogViewModel extends ViewModel {
     this.logDatabaseSupplier             = logDatabaseSupplier;
     this.flushLogs                       = flushLogs;
     this.clock                           = clock;
+    this.howlEnabledSupplier             = howlEnabledSupplier;
   }
 
   private void postNonExportMode(@NonNull Mode newMode) {
@@ -224,6 +268,14 @@ public class SubmitDebugLogViewModel extends ViewModel {
     return savedLog;
   }
 
+  @NonNull LiveData<HowlUploadReceipt> getHowlReceipt() {
+    return howlReceipt;
+  }
+
+  @Nullable HowlDropBoxConfig getLastHowlConfig() {
+    return lastHowlConfig;
+  }
+
   @NonNull LiveData<Integer> getErrorMessageRes() {
     return errorMessageRes;
   }
@@ -308,6 +360,73 @@ public class SubmitDebugLogViewModel extends ViewModel {
         errorMessageRes.postValue(R.string.CollieDebugLog__error_share);
       }
     });
+  }
+
+  void onHowlUploadRequested(@NonNull HowlDropBoxConfig config) {
+    if (!howlEnabledSupplier.getAsBoolean() || isLockedSupplier.getAsBoolean()) {
+      return;
+    }
+
+    synchronized (modeLock) {
+      if (cleared || !exportInFlight.compareAndSet(false, true)) {
+        return;
+      }
+
+      lastHowlConfig = config;
+      errorMessageRes.postValue(null);
+      mode.postValue(Mode.EXPORTING);
+    }
+
+    final boolean[] completed = new boolean[] { false };
+    Runnable cancelHandle = repo.uploadEncryptedLogToHowl(config, firstViewTime, result -> {
+      boolean isCleared;
+      synchronized (modeLock) {
+        completed[0] = true;
+        activeHowlUploadCancel = null;
+        exportInFlight.set(false);
+        isCleared = cleared;
+        if (!isCleared) {
+          mode.postValue(Mode.NORMAL);
+        }
+      }
+      if (isCleared) {
+        return;
+      }
+      if (result.isSuccess() && result.receipt != null) {
+        howlReceipt.postValue(result.receipt);
+      } else if (result.error != HowlUploadError.CANCELLED) {
+        errorMessageRes.postValue(HowlUploadUi.errorMessageRes(result.error));
+      }
+    });
+
+    boolean shouldCancelImmediately = false;
+    synchronized (modeLock) {
+      if (!completed[0]) {
+        if (cleared) {
+          shouldCancelImmediately = true;
+        } else {
+          activeHowlUploadCancel = cancelHandle;
+        }
+      }
+    }
+    if (shouldCancelImmediately && cancelHandle != null) {
+      cancelHandle.run();
+    }
+  }
+
+  @Override
+  @VisibleForTesting
+  protected void onCleared() {
+    Runnable cancelHandle;
+    synchronized (modeLock) {
+      cleared = true;
+      cancelHandle = activeHowlUploadCancel;
+      activeHowlUploadCancel = null;
+    }
+    if (cancelHandle != null) {
+      cancelHandle.run();
+    }
+    super.onCleared();
   }
 
   void onInlineError(@StringRes int messageRes) {

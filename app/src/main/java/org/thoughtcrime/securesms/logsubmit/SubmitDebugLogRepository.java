@@ -14,8 +14,19 @@ import org.signal.core.util.concurrent.SignalExecutors;
 import org.signal.core.util.logging.Log;
 import org.signal.core.util.logging.Scrubber;
 import org.signal.remoteconfig.RemoteConfig;
+import org.thoughtcrime.securesms.BuildConfig;
 import org.thoughtcrime.securesms.database.LogDatabase;
 import org.thoughtcrime.securesms.dependencies.AppDependencies;
+import org.thoughtcrime.securesms.flags.CollieFlags;
+import org.thoughtcrime.securesms.logsubmit.howl.HowlDebugLogClient;
+import org.thoughtcrime.securesms.logsubmit.howl.HowlDebugLogContract;
+import org.thoughtcrime.securesms.logsubmit.howl.HowlDebugLogSealer;
+import org.thoughtcrime.securesms.logsubmit.howl.HowlDropBoxConfig;
+import org.thoughtcrime.securesms.logsubmit.howl.HowlUploadError;
+import org.thoughtcrime.securesms.logsubmit.howl.HowlUploadException;
+import org.thoughtcrime.securesms.logsubmit.howl.HowlUploadReceipt;
+import org.thoughtcrime.securesms.logsubmit.howl.HowlUploadResult;
+import org.thoughtcrime.securesms.net.Networking;
 import org.thoughtcrime.securesms.service.KeyCachingService;
 import org.thoughtcrime.securesms.util.FileProviderUtil;
 
@@ -24,15 +35,20 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InterruptedIOException;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
+import java.security.SecureRandom;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Future;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.BiFunction;
+import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 import java.util.regex.Pattern;
@@ -100,6 +116,10 @@ public class SubmitDebugLogRepository {
   private final Supplier<List<LogLine>>           prefixLinesSupplier;
   private final DatabaseLinesWriter               databaseLinesWriter;
   private final BiFunction<Context, File, Uri>    shareUriProvider;
+  private final Supplier<HowlDebugLogClient>      howlClientSupplier;
+  private final BooleanSupplier                   howlEnabledSupplier;
+  private final BooleanSupplier                   isLockedSupplier;
+  private final boolean                           allowLoopbackHttp;
 
   @FunctionalInterface
   @VisibleForTesting
@@ -108,12 +128,16 @@ public class SubmitDebugLogRepository {
   }
 
   public SubmitDebugLogRepository() {
-    this.context             = AppDependencies.getApplication();
-    this.executor            = SignalExecutors.SERIAL;
-    this.exportExecutor      = SignalExecutors.UNBOUNDED;
-    this.prefixLinesSupplier = this::getPrefixLogLinesInternal;
-    this.databaseLinesWriter = this::writeDatabaseLinesDefault;
-    this.shareUriProvider    = FileProviderUtil::getUriFor;
+    this(AppDependencies.getApplication(),
+         SignalExecutors.SERIAL,
+         SignalExecutors.UNBOUNDED,
+         null,
+         null,
+         FileProviderUtil::getUriFor,
+         () -> new HowlDebugLogClient(HowlDebugLogContract.MAX_UPLOAD_BYTES, BuildConfig.DEBUG),
+         CollieFlags.INSTANCE::getHowlEncryptedDebugLogs,
+         KeyCachingService::isLocked,
+         BuildConfig.DEBUG);
   }
 
   @VisibleForTesting
@@ -124,12 +148,62 @@ public class SubmitDebugLogRepository {
                            @Nullable DatabaseLinesWriter databaseLinesWriter,
                            @NonNull BiFunction<Context, File, Uri> shareUriProvider)
   {
+    this(context,
+         executor,
+         exportExecutor,
+         prefixLinesSupplier,
+         databaseLinesWriter,
+         shareUriProvider,
+         () -> new HowlDebugLogClient(HowlDebugLogContract.MAX_UPLOAD_BYTES, BuildConfig.DEBUG),
+         CollieFlags.INSTANCE::getHowlEncryptedDebugLogs,
+         KeyCachingService::isLocked,
+         BuildConfig.DEBUG);
+  }
+
+  @VisibleForTesting
+  SubmitDebugLogRepository(@NonNull Application context,
+                           @NonNull ExecutorService executor,
+                           @NonNull ExecutorService exportExecutor,
+                           @NonNull Supplier<List<LogLine>> prefixLinesSupplier,
+                           @Nullable DatabaseLinesWriter databaseLinesWriter,
+                           @NonNull BiFunction<Context, File, Uri> shareUriProvider,
+                           @NonNull Supplier<HowlDebugLogClient> howlClientSupplier,
+                           @NonNull BooleanSupplier howlEnabledSupplier)
+  {
+    this(context,
+         executor,
+         exportExecutor,
+         prefixLinesSupplier,
+         databaseLinesWriter,
+         shareUriProvider,
+         howlClientSupplier,
+         howlEnabledSupplier,
+         KeyCachingService::isLocked,
+         BuildConfig.DEBUG);
+  }
+
+  @VisibleForTesting
+  SubmitDebugLogRepository(@NonNull Application context,
+                           @NonNull ExecutorService executor,
+                           @NonNull ExecutorService exportExecutor,
+                           @Nullable Supplier<List<LogLine>> prefixLinesSupplier,
+                           @Nullable DatabaseLinesWriter databaseLinesWriter,
+                           @NonNull BiFunction<Context, File, Uri> shareUriProvider,
+                           @NonNull Supplier<HowlDebugLogClient> howlClientSupplier,
+                           @NonNull BooleanSupplier howlEnabledSupplier,
+                           @NonNull BooleanSupplier isLockedSupplier,
+                           boolean allowLoopbackHttp)
+  {
     this.context             = context;
     this.executor            = executor;
     this.exportExecutor      = exportExecutor;
-    this.prefixLinesSupplier = prefixLinesSupplier;
+    this.prefixLinesSupplier = prefixLinesSupplier != null ? prefixLinesSupplier : this::getPrefixLogLinesInternal;
     this.databaseLinesWriter = databaseLinesWriter != null ? databaseLinesWriter : this::writeDatabaseLinesDefault;
     this.shareUriProvider    = shareUriProvider;
+    this.howlClientSupplier  = howlClientSupplier;
+    this.howlEnabledSupplier = howlEnabledSupplier;
+    this.isLockedSupplier    = isLockedSupplier;
+    this.allowLoopbackHttp   = allowLoopbackHttp;
   }
 
   public void getPrefixLogLines(@NonNull Consumer<List<LogLine>> callback) {
@@ -195,6 +269,173 @@ public class SubmitDebugLogRepository {
     }
   }
 
+  public @NonNull Runnable uploadEncryptedLogToHowl(@NonNull HowlDropBoxConfig config,
+                                                    long untilTime,
+                                                    @NonNull Consumer<HowlUploadResult> callback)
+  {
+    final AtomicBoolean                       cancelled         = new AtomicBoolean(false);
+    final AtomicBoolean                       started           = new AtomicBoolean(false);
+    final AtomicBoolean                       callbackDelivered = new AtomicBoolean(false);
+    final AtomicReference<HowlDebugLogClient> activeClient      = new AtomicReference<>();
+    final AtomicReference<Future<?>>          taskFuture        = new AtomicReference<>();
+
+    try {
+      Future<?> future = exportExecutor.submit(() -> {
+        if (!started.compareAndSet(false, true)) {
+          return;
+        }
+        HowlUploadResult result = HowlUploadResult.failure(HowlUploadError.SEALING_ERROR);
+        try {
+          result = uploadEncryptedLogToHowlSync(config, untilTime, cancelled::get, activeClient);
+        } catch (Throwable t) {
+          if (cancelled.get() || Thread.currentThread().isInterrupted()) {
+            result = HowlUploadResult.failure(HowlUploadError.CANCELLED);
+          } else {
+            Log.w(TAG, "Unexpected failure during Howl encrypted debug log upload.", t);
+            result = HowlUploadResult.failure(HowlUploadError.SEALING_ERROR);
+          }
+          if (t instanceof Error) {
+            if (callbackDelivered.compareAndSet(false, true)) {
+              callback.accept(result);
+            }
+            throw (Error) t;
+          }
+        } finally {
+          // Clear any interrupt flag left by Future.cancel(true) before returning the worker thread to its pool.
+          Thread.interrupted();
+          if (callbackDelivered.compareAndSet(false, true)) {
+            callback.accept(result);
+          }
+        }
+      });
+      taskFuture.set(future);
+      if (cancelled.get()) {
+        future.cancel(true);
+      }
+    } catch (RuntimeException e) {
+      Log.w(TAG, "Failed to schedule Howl encrypted debug log upload.", e);
+      if (callbackDelivered.compareAndSet(false, true)) {
+        callback.accept(HowlUploadResult.failure(HowlUploadError.SEALING_ERROR));
+      }
+      return () -> {};
+    }
+
+    return () -> {
+      cancelled.set(true);
+      HowlDebugLogClient client = activeClient.get();
+      if (client != null) {
+        client.cancel();
+      }
+      Future<?> future = taskFuture.get();
+      if (future != null) {
+        future.cancel(true);
+      }
+      if (started.compareAndSet(false, true) && callbackDelivered.compareAndSet(false, true)) {
+        callback.accept(HowlUploadResult.failure(HowlUploadError.CANCELLED));
+      }
+    };
+  }
+
+  @WorkerThread
+  public @NonNull HowlUploadResult uploadEncryptedLogToHowlSync(@NonNull HowlDropBoxConfig config,
+                                                                long untilTime)
+  {
+    return uploadEncryptedLogToHowlSync(config, untilTime, () -> false, null);
+  }
+
+  @WorkerThread
+  private @NonNull HowlUploadResult uploadEncryptedLogToHowlSync(@NonNull HowlDropBoxConfig config,
+                                                                 long untilTime,
+                                                                 @NonNull BooleanSupplier isCancelled,
+                                                                 @Nullable AtomicReference<HowlDebugLogClient> activeClient)
+  {
+    if (!howlEnabledSupplier.getAsBoolean() || isLockedSupplier.getAsBoolean()) {
+      return HowlUploadResult.failure(HowlUploadError.FEATURE_DISABLED);
+    }
+
+    if (isCancelled.getAsBoolean() || Thread.currentThread().isInterrupted()) {
+      return HowlUploadResult.failure(HowlUploadError.CANCELLED);
+    }
+
+    final HowlDropBoxConfig validatedConfig;
+    try {
+      validatedConfig = HowlDebugLogContract.validateConfig(
+          config.endpointUrl.toString(),
+          config.recipient,
+          config.keyId,
+          allowLoopbackHttp
+      );
+    } catch (HowlUploadException e) {
+      Log.w(TAG, "Invalid Howl debug log upload configuration.", e);
+      return HowlUploadResult.failure(e.getError(), e.getHttpStatus());
+    } catch (IllegalArgumentException e) {
+      Log.w(TAG, "Invalid Howl debug log upload configuration.", e);
+      return HowlUploadResult.failure(HowlUploadError.INVALID_CONFIG);
+    }
+
+    if (!Networking.isEnabled() || Networking.getProxy() == Networking.getDUMMY_PROXY()) {
+      Log.w(TAG, "Refusing Howl debug log seal/upload because Collie networking is disabled or proxy is unavailable.");
+      return HowlUploadResult.failure(HowlUploadError.NETWORK_ERROR);
+    }
+
+    final byte[] ciphertext;
+    try {
+      ciphertext = HowlDebugLogSealer.compressAndSeal(
+          validatedConfig.recipient,
+          HowlDebugLogContract.MAX_UPLOAD_BYTES,
+          new SecureRandom(),
+          () -> isCancelled.getAsBoolean() || Thread.currentThread().isInterrupted(),
+          outputStream -> writePlainTextLog(outputStream, untilTime, isCancelled)
+      );
+    } catch (HowlUploadException e) {
+      Log.w(TAG, "Failed to seal encrypted debug log for Howl: " + e.getError(), e);
+      return HowlUploadResult.failure(e.getError(), e.getHttpStatus());
+    } catch (IllegalArgumentException e) {
+      Log.w(TAG, "Invalid Howl debug log recipient configuration.", e);
+      return HowlUploadResult.failure(HowlUploadError.INVALID_CONFIG);
+    } catch (IOException | RuntimeException e) {
+      if (isCancelled.getAsBoolean() || Thread.currentThread().isInterrupted()) {
+        return HowlUploadResult.failure(HowlUploadError.CANCELLED);
+      }
+      Log.w(TAG, "Failed to read or seal debug log for Howl.", e);
+      return HowlUploadResult.failure(HowlUploadError.SEALING_ERROR);
+    }
+
+    if (isCancelled.getAsBoolean() || Thread.currentThread().isInterrupted()) {
+      return HowlUploadResult.failure(HowlUploadError.CANCELLED);
+    }
+    if (isLockedSupplier.getAsBoolean()) {
+      return HowlUploadResult.failure(HowlUploadError.FEATURE_DISABLED);
+    }
+
+    final HowlDebugLogClient client = howlClientSupplier.get();
+    if (activeClient != null) {
+      activeClient.set(client);
+    }
+    try {
+      if (isCancelled.getAsBoolean() || Thread.currentThread().isInterrupted()) {
+        client.cancel();
+        return HowlUploadResult.failure(HowlUploadError.CANCELLED);
+      }
+      HowlUploadReceipt receipt = client.upload(validatedConfig, ciphertext);
+      return HowlUploadResult.success(receipt);
+    } catch (HowlUploadException e) {
+      Log.w(TAG, "Failed to upload encrypted debug log to Howl: " + e.getError(), e);
+      return HowlUploadResult.failure(e.getError(), e.getHttpStatus());
+    } catch (RuntimeException e) {
+      if (isCancelled.getAsBoolean() || Thread.currentThread().isInterrupted()) {
+        return HowlUploadResult.failure(HowlUploadError.CANCELLED);
+      }
+      Log.w(TAG, "Unexpected failure uploading encrypted debug log to Howl.", e);
+      return HowlUploadResult.failure(HowlUploadError.NETWORK_ERROR);
+    } finally {
+      if (activeClient != null) {
+        activeClient.compareAndSet(client, null);
+      }
+      client.close();
+    }
+  }
+
   @WorkerThread
   private @Nullable OutputStream openWritableOutputStream(@NonNull Uri destinationUri) throws IOException {
     try {
@@ -206,13 +447,30 @@ public class SubmitDebugLogRepository {
 
   @WorkerThread
   private long writePlainTextLog(@NonNull OutputStream outputStream, long untilTime) throws IOException {
+    return writePlainTextLog(outputStream, untilTime, () -> false);
+  }
+
+  @WorkerThread
+  private long writePlainTextLog(@NonNull OutputStream outputStream,
+                                 long untilTime,
+                                 @NonNull BooleanSupplier isCancelled) throws IOException
+  {
+    if (isCancelled.getAsBoolean() || Thread.currentThread().isInterrupted()) {
+      throw new InterruptedIOException("Debug log export cancelled");
+    }
     BufferedOutputStream bufferedStream = new BufferedOutputStream(outputStream, 16 * 1024);
     StringBuilder        prefixLines    = linesToStringBuilder(prefixLinesSupplier.get());
+    if (isCancelled.getAsBoolean() || Thread.currentThread().isInterrupted()) {
+      throw new InterruptedIOException("Debug log export cancelled");
+    }
     byte[]               prefixBytes    = prefixLines.toString().getBytes(StandardCharsets.UTF_8);
 
     bufferedStream.write(prefixBytes);
     long writtenBytes = prefixBytes.length;
     writtenBytes += databaseLinesWriter.writeLines(bufferedStream, untilTime);
+    if (isCancelled.getAsBoolean() || Thread.currentThread().isInterrupted()) {
+      throw new InterruptedIOException("Debug log export cancelled");
+    }
     bufferedStream.flush();
     return writtenBytes;
   }
@@ -231,6 +489,9 @@ public class SubmitDebugLogRepository {
       logDatabase.logs().trimToSize();
       try (LogDatabase.LogTable.Reader reader = logDatabase.logs().getAllBeforeTime(untilTime)) {
         while (reader.hasNext()) {
+          if (Thread.currentThread().isInterrupted()) {
+            throw new InterruptedIOException("Debug log export cancelled");
+          }
           byte[] lineBytes = reader.next().getBytes(StandardCharsets.UTF_8);
           outputStream.write(lineBytes);
           outputStream.write(NEWLINE_BYTES);
