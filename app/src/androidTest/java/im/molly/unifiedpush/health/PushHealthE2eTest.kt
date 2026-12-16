@@ -42,7 +42,6 @@ import org.thoughtcrime.securesms.testing.SignalActivityRule
 import org.thoughtcrime.securesms.testing.endpoints.EndpointResponse
 import org.thoughtcrime.securesms.testing.endpoints.MockEndpoints
 import org.thoughtcrime.securesms.testing.endpoints.put
-import org.unifiedpush.android.connector.keys.DefaultKeyManager
 import org.whispersystems.signalservice.api.crypto.SignalSessionBuilder
 import java.io.File
 import java.util.Base64

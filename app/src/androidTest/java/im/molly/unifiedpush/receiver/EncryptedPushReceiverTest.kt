@@ -29,7 +29,6 @@ import org.thoughtcrime.securesms.ApplicationContext
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.service.KeyCachingService
 import org.thoughtcrime.securesms.testing.SignalActivityRule
-import org.unifiedpush.android.connector.keys.DefaultKeyManager
 import java.io.File
 import java.util.Base64
 import java.util.UUID

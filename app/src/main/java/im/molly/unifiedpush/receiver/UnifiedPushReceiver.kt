@@ -335,19 +335,22 @@ class UnifiedPushReceiver : MessagingReceiver() {
           broadcastContext.unregisteredDistributor = snapshot.packageName
           broadcastContext.unregisteredDistributorAck = snapshot.ack
         }
-        stripNewDistributor(intent)
+        stripNewDistributor(intent) ?: return
       }
       "org.unifiedpush.android.connector.TEMP_UNAVAILABLE" -> {
         // Prevent silent fallback distributor registration without user consent.
-        stripNewDistributor(intent)
+        stripNewDistributor(intent) ?: return
       }
       else -> intent
     }
     super.onReceive(broadcastContext, sanitized)
   }
 
-  private fun stripNewDistributor(intent: Intent): Intent =
+  private fun stripNewDistributor(intent: Intent): Intent? = runCatching {
     if (intent.hasExtra("newDistributor")) Intent(intent).apply { removeExtra("newDistributor") } else intent
+  }.onFailure {
+    Log.w(TAG, "Ignoring malformed UnifiedPush broadcast.")
+  }.getOrNull()
 
   private fun savedDistributorForUnregistered(context: Context): String? =
     UnifiedPush.getSavedDistributor(context) ?: (context as? PairingDistributorRegistration.BroadcastContext)?.unregisteredDistributor
@@ -769,6 +772,7 @@ class UnifiedPushReceiver : MessagingReceiver() {
         } else {
           if (!PairingRegistrationGate.allowsLockedCallback(instance, protected)) return
           LockedPushState.savePending(context, LockedPushState.Endpoint(null, null, null, instance))
+          clearDeadPendingRegistrationAfterUnregisteredLocked(context)
           if (UnifiedPushLifecycle.isReadyLocked()) UnifiedPushLifecycle.invalidateLocked()
         }
       }
@@ -829,6 +833,7 @@ class UnifiedPushReceiver : MessagingReceiver() {
         return@synchronized false
       }
       LockedPushState.savePending(context, LockedPushState.Endpoint(null, null, null, instance))
+      clearDeadPendingRegistrationAfterUnregisteredLocked(context)
       if (UnifiedPushLifecycle.isReadyLocked()) UnifiedPushLifecycle.invalidateLocked()
       !appLocked && (UnifiedPushLifecycle.isReadyLocked() || UnifiedPushLifecycle.hasPendingEndpointInvalidationLocked())
     }
@@ -849,6 +854,16 @@ class UnifiedPushReceiver : MessagingReceiver() {
           }
         }
       }
+    }
+  }
+
+  private fun clearDeadPendingRegistrationAfterUnregisteredLocked(context: Context) {
+    check(Thread.holdsLock(UnifiedPushLifecycle.monitor))
+    val selection = LockedPushState.pendingRegistration(context) ?: return
+    if (UnifiedPushDistributor.savedDistributorSnapshot(context) == null &&
+      selection.id !in activeSelections &&
+      savedDistributorSnapshotForUnregistered(context) == selection.distributor) {
+      LockedPushState.clearRegistrationIfCurrent(context, selection.id)
     }
   }
 

@@ -1,15 +1,20 @@
 package im.molly.unifiedpush
 
 import android.app.Application
+import android.content.ContentValues
 import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.content.pm.ResolveInfo
 import android.database.sqlite.SQLiteDatabase
+import android.os.BadParcelableException
 import androidx.test.core.app.ApplicationProvider
+import im.molly.unifiedpush.control.ControlState
+import im.molly.unifiedpush.enrollment.ControlKeyId
 import im.molly.unifiedpush.enrollment.PairingDistributorRegistration
 import im.molly.unifiedpush.enrollment.PairingRegistrationGate
 import im.molly.unifiedpush.enrollment.PairingV1
 import im.molly.unifiedpush.lifecycle.UnifiedPushLifecycle
+import im.molly.unifiedpush.model.MollySocketDevice
 import im.molly.unifiedpush.receiver.LockedPushState
 import im.molly.unifiedpush.receiver.UnifiedPushReceiver
 import io.mockk.every
@@ -36,21 +41,29 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.signal.core.models.ServiceId
 import org.signal.core.util.logging.Log
+import org.signal.storage.keyvalue.KeyValueDataSet
+import org.signal.storage.keyvalue.KeyValueStore
+import org.signal.storage.keyvalue.MockKeyValuePersistentStorage
+import org.thoughtcrime.securesms.keyvalue.SettingsValues
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.keyvalue.UnifiedPushValues
 import org.thoughtcrime.securesms.service.KeyCachingService
 import org.thoughtcrime.securesms.testutil.MockAppDependenciesRule
+import org.thoughtcrime.securesms.testutil.MockSignalStoreRule
 import org.thoughtcrime.securesms.testutil.SystemOutLogger
 import org.unifiedpush.android.connector.UnifiedPush
 import org.unifiedpush.android.connector.data.PublicKeySet
 import org.unifiedpush.android.connector.data.PushEndpoint
 import org.unifiedpush.android.connector.keys.DefaultKeyManager
+import java.util.concurrent.atomic.AtomicReference
 
 @RunWith(RobolectricTestRunner::class)
 @Config(manifest = Config.NONE, application = Application::class, sdk = [28])
 class UnifiedPushConnector336Test {
   @get:Rule val dependencies = MockAppDependenciesRule()
+  @get:Rule val signalStore = MockSignalStoreRule()
 
   private val context: Application get() = ApplicationProvider.getApplicationContext()
 
@@ -218,7 +231,7 @@ class UnifiedPushConnector336Test {
     val savedPending = mutableListOf<LockedPushState.Endpoint>()
     val values = mockk<UnifiedPushValues>(relaxed = true)
     mockkStatic(KeyCachingService::class, LockedPushState::class)
-    mockkObject(LockedPushState, SignalStore)
+    mockkObject(LockedPushState)
     try {
       every { SignalStore.unifiedpush } returns values
       every { values.pairingEndpointBinding } returns null
@@ -251,7 +264,7 @@ class UnifiedPushConnector336Test {
       assertNull("connector 3.3.6 deletes the last distributor before onUnregistered", UnifiedPush.getSavedDistributor(context))
       assertEquals(listOf(LockedPushState.Endpoint(null, null, null, "default")), savedPending)
     } finally {
-      unmockkObject(LockedPushState, SignalStore)
+      unmockkObject(LockedPushState)
       unmockkStatic(KeyCachingService::class, LockedPushState::class)
     }
   }
@@ -331,7 +344,7 @@ class UnifiedPushConnector336Test {
   @Test
   fun `temporary fallback endpoint is ignored by UnifiedPushReceiver`() {
     val values = mockk<UnifiedPushValues>(relaxed = true)
-    mockkObject(SignalStore, LockedPushState)
+    mockkObject(LockedPushState)
     mockkStatic(KeyCachingService::class, LockedPushState::class)
     try {
       every { KeyCachingService.isLocked() } returns true
@@ -345,7 +358,268 @@ class UnifiedPushConnector336Test {
       verify(exactly = 0) { values.setEndpointRegistration(any(), any(), any(), any()) }
     } finally {
       unmockkStatic(KeyCachingService::class, LockedPushState::class)
-      unmockkObject(SignalStore, LockedPushState)
+      unmockkObject(LockedPushState)
+    }
+  }
+
+  @Test
+  fun `unregistered tombstone admitted with pending registration commits cleanly in connector 3 3 6`() {
+    val distributor = "org.example.distributor"
+    registerDistributorReceiver(distributor)
+    val values = UnifiedPushValues(KeyValueStore(MockKeyValuePersistentStorage.withDataSet(KeyValueDataSet())))
+    configureFakeAccount(values)
+    values.setEndpointRegistration("https://push.example.invalid/live", "pub", "auth", "default")
+
+    UnifiedPush.saveDistributor(context, distributor)
+    UnifiedPush.register(context, "default")
+    val token = shadowOf(context).broadcastIntents
+      .last { it.action == "org.unifiedpush.android.distributor.REGISTER" }
+      .getStringExtra("token")!!
+
+    val pending = AtomicReference<LockedPushState.Endpoint?>()
+    val registration = AtomicReference<LockedPushState.PendingRegistration?>()
+    mockkStatic(KeyCachingService::class, LockedPushState::class)
+    mockkObject(LockedPushState)
+    try {
+      stubPendingAndSelection(pending, registration)
+      every { KeyCachingService.isLocked() } returns true
+
+      // Acknowledge the distributor first.
+      UnifiedPushReceiver().onReceive(
+        context,
+        Intent("org.unifiedpush.android.connector.NEW_ENDPOINT")
+          .putExtra("token", token)
+          .putExtra("endpoint", "https://push.example.invalid/live"),
+      )
+      assertEquals(distributor, UnifiedPush.getAckDistributor(context))
+      pending.set(null)
+
+      // Active pendingRegistration matches the distributor when UNREGISTERED arrives.
+      registration.set(LockedPushState.PendingRegistration("sel-1", distributor, ready = true))
+      UnifiedPushReceiver().onReceive(
+        context,
+        Intent("org.unifiedpush.android.connector.UNREGISTERED").putExtra("token", token),
+      )
+
+      assertNull(UnifiedPush.getSavedDistributor(context))
+      assertEquals(LockedPushState.Endpoint(null, null, null, "default"), pending.get())
+      assertNull("dead pending registration must be cleared after last-distributor removal", registration.get())
+
+      every { KeyCachingService.isLocked() } returns false
+      val committed = UnifiedPushReceiver.commitPendingEndpoint(context)
+      assertNotNull("tombstone must commit instead of being discarded", committed?.value)
+      assertEquals("default", committed?.value?.unregisteredInstance)
+      assertNull(values.endpoint)
+      assertNull(values.endpointInstance)
+      assertNull(pending.get())
+    } finally {
+      unmockkObject(LockedPushState)
+      unmockkStatic(KeyCachingService::class, LockedPushState::class)
+    }
+  }
+
+  @Test
+  fun `unregistered tombstone for confirmed pairing route with pending registration commits cleanly`() {
+    val distributor = "org.example.distributor"
+    val accountId = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+    val fixtureKey = "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8"
+    registerDistributorReceiver(distributor)
+    val values = UnifiedPushValues(KeyValueStore(MockKeyValuePersistentStorage.withDataSet(KeyValueDataSet())))
+    configureFakeAccount(values, accountId)
+    val binding = UnifiedPushValues.PairingEndpointBinding(
+      instance = "pair-1",
+      distributorId = distributor,
+      vapidPublicKey = "B" + "A".repeat(86),
+      providerOrigin = "https://push.example.test",
+      endpointOrigin = "https://push.example.test",
+      sessionId = "session-1",
+      expiresAt = Long.MAX_VALUE,
+      accountId = accountId,
+      deviceId = 1,
+      hostLabel = "Bridge",
+    )
+    values.setPairingEndpointRegistration("https://push.example.test/live", "pub", "auth", binding)
+    values.mutateControl {
+      ControlState(
+        key = fixtureKey,
+        activeKeyId = ControlKeyId.derive(fixtureKey, accountId, 2, "pair-1"),
+        activeImportId = "22222222-2222-4222-8222-222222222222",
+        activeImportSeq = 1,
+        activeAccountId = accountId,
+        activeDeviceId = 2,
+        activeInstance = "pair-1",
+        activeEpoch = 1,
+        highestEpoch = 1,
+        importSequence = 1,
+      )
+    }
+
+    UnifiedPush.saveDistributor(context, distributor)
+    UnifiedPush.register(context, "pair-1")
+    val token = shadowOf(context).broadcastIntents
+      .last { it.action == "org.unifiedpush.android.distributor.REGISTER" }
+      .getStringExtra("token")!!
+
+    val pending = AtomicReference<LockedPushState.Endpoint?>()
+    val registration = AtomicReference<LockedPushState.PendingRegistration?>()
+    mockkStatic(KeyCachingService::class, LockedPushState::class)
+    mockkObject(LockedPushState)
+    try {
+      stubPendingAndSelection(pending, registration)
+      every { KeyCachingService.isLocked() } returns true
+      UnifiedPushReceiver().onReceive(
+        context,
+        Intent("org.unifiedpush.android.connector.NEW_ENDPOINT")
+          .putExtra("token", token)
+          .putExtra("endpoint", "https://push.example.test/live"),
+      )
+      assertEquals(distributor, UnifiedPush.getAckDistributor(context))
+      pending.set(null)
+
+      every { KeyCachingService.isLocked() } returns false
+      registration.set(LockedPushState.PendingRegistration("sel-pair", distributor, ready = true))
+      UnifiedPushLifecycle.resetForTests(initiallyReady = false)
+      UnifiedPushReceiver().onReceive(
+        context,
+        Intent("org.unifiedpush.android.connector.UNREGISTERED").putExtra("token", token),
+      )
+
+      assertNull(UnifiedPush.getSavedDistributor(context))
+      assertEquals(LockedPushState.Endpoint(null, null, null, "pair-1"), pending.get())
+      assertNull("dead pending registration must be cleared for confirmed pairing route", registration.get())
+
+      UnifiedPushLifecycle.resetForTests(initiallyReady = true)
+      val committed = UnifiedPushReceiver.commitPendingEndpoint(context)
+      assertNotNull("confirmed pairing tombstone must commit instead of being discarded", committed?.value)
+      assertEquals("pair-1", committed?.value?.unregisteredInstance)
+      assertNull(values.endpoint)
+      assertNull(values.pairingEndpointBinding)
+      assertNull(pending.get())
+    } finally {
+      unmockkObject(LockedPushState)
+      unmockkStatic(KeyCachingService::class, LockedPushState::class)
+    }
+  }
+
+  @Test
+  fun `discard preserves unacknowledged and acknowledged previous distributor when no prior registration exists`() {
+    val previousDistributor = "org.example.previous"
+    val candidateDistributor = "org.example.candidate"
+    registerDistributorReceiver(previousDistributor)
+    registerDistributorReceiver(candidateDistributor)
+
+    fun binding(instance: String) = PairingRegistrationGate.Binding(
+      instance = instance,
+      distributorId = candidateDistributor,
+      vapidPublicKey = "B" + "A".repeat(86),
+      providerOrigin = "https://push.example.invalid",
+      sessionId = "session-$instance",
+      expiresAt = System.currentTimeMillis() / 1000 + 600,
+      accountId = "account-aci",
+      deviceId = 1,
+      lifecycleGeneration = UnifiedPushLifecycle.currentGeneration(),
+      previousEndpoint = null,
+      previousP256dh = null,
+      previousAuth = null,
+      previousInstance = "default",
+      hostLabel = "Bridge",
+      previousDistributorId = previousDistributor,
+      disclosure = null,
+    )
+
+    // Case 1: unacknowledged previous distributor with no existing registration.
+    UnifiedPush.saveDistributor(context, previousDistributor)
+    assertEquals(previousDistributor, UnifiedPush.getSavedDistributor(context))
+    assertNull(UnifiedPush.getAckDistributor(context))
+
+    val unackBinding = binding("pair-unack")
+    PairingDistributorRegistration.register(context, unackBinding)
+    PairingDistributorRegistration.discard(context, unackBinding)
+
+    assertEquals(previousDistributor, UnifiedPush.getSavedDistributor(context))
+    assertNull(UnifiedPush.getAckDistributor(context))
+
+    // Case 2: acknowledged previous distributor with no existing registration.
+    SQLiteDatabase.openDatabase(context.getDatabasePath("unifiedpush-connector").path, null, SQLiteDatabase.OPEN_READWRITE).use { db ->
+      db.update(
+        "distributors",
+        ContentValues().apply { put("ack", 1) },
+        "distributor = ?",
+        arrayOf(previousDistributor),
+      )
+    }
+    assertEquals(previousDistributor, UnifiedPush.getAckDistributor(context))
+
+    val ackBinding = binding("pair-ack")
+    PairingDistributorRegistration.register(context, ackBinding)
+    PairingDistributorRegistration.discard(context, ackBinding)
+
+    assertEquals(previousDistributor, UnifiedPush.getSavedDistributor(context))
+    assertEquals(previousDistributor, UnifiedPush.getAckDistributor(context))
+  }
+
+  @Test
+  fun `malformed unregistered and temp unavailable broadcasts return early without crashing`() {
+    val original = "org.example.original"
+    registerDistributorReceiver(original)
+    UnifiedPush.saveDistributor(context, original)
+    UnifiedPush.register(context, "default")
+    shadowOf(context).clearBroadcastIntents()
+
+    val malformedUnregistered = object : Intent("org.unifiedpush.android.connector.UNREGISTERED") {
+      override fun hasExtra(name: String?): Boolean = throw BadParcelableException("malformed")
+    }
+    val malformedTempUnavailable = object : Intent("org.unifiedpush.android.connector.TEMP_UNAVAILABLE") {
+      override fun hasExtra(name: String?): Boolean = throw BadParcelableException("malformed")
+    }
+
+    val receiver = UnifiedPushReceiver()
+    receiver.onReceive(context, malformedUnregistered)
+    receiver.onReceive(context, malformedTempUnavailable)
+
+    assertEquals(original, UnifiedPush.getSavedDistributor(context))
+    assertTrue(
+      "malformed broadcasts must not trigger fallback registration",
+      shadowOf(context).broadcastIntents.none { it.action == "org.unifiedpush.android.distributor.REGISTER" },
+    )
+  }
+
+  private fun configureFakeAccount(
+    values: UnifiedPushValues,
+    accountId: String = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+  ) {
+    val aci = mockk<ServiceId.ACI>()
+    every { aci.toString() } returns accountId
+    every { SignalStore.unifiedpush } returns values
+    every { SignalStore.account.aci } returns aci
+    every { SignalStore.account.isRegistered } returns true
+    every { SignalStore.account.isLinkedDevice } returns false
+    every { SignalStore.account.isUnauthorizedReceived } returns false
+    every { SignalStore.account.hasAciIdentityKey() } returns true
+    every { SignalStore.account.servicePassword } returns "SYNTHETIC-SERVICE-PASSWORD"
+    every { SignalStore.account.deviceId } returns 1
+    every { SignalStore.settings.preferredNotificationMethod } returns SettingsValues.NotificationDeliveryMethod.UNIFIEDPUSH
+    values.device = MollySocketDevice(2, "SYNTHETIC-NOT-A-SIGNAL-CREDENTIAL")
+  }
+
+  private fun stubPendingAndSelection(
+    pending: AtomicReference<LockedPushState.Endpoint?>,
+    registration: AtomicReference<LockedPushState.PendingRegistration?>,
+  ) {
+    every { LockedPushState.protectedPairingInstance(any()) } returns null
+    every { LockedPushState.setProtectedPairingRoute(any(), any(), any()) } just runs
+    every { LockedPushState.savePending(any(), any()) } answers { pending.set(secondArg()) }
+    every { LockedPushState.peekPending(any()) } answers { pending.get() }
+    every { LockedPushState.clearPending(any()) } answers { pending.set(null) }
+    every { LockedPushState.discardPending(any()) } answers { pending.set(null); true }
+    every { LockedPushState.pendingRegistration(any()) } answers { registration.get() }
+    every { LockedPushState.clearRegistrationIfCurrent(any(), any()) } answers {
+      if (registration.get()?.id == secondArg<String>()) {
+        registration.set(null)
+        true
+      } else {
+        false
+      }
     }
   }
 

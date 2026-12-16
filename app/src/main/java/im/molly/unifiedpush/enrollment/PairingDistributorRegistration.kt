@@ -7,6 +7,7 @@ import android.content.Intent
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteException
 import android.os.Bundle
+import im.molly.unifiedpush.UnifiedPushDistributor
 import org.unifiedpush.android.connector.UnifiedPush
 
 /** The connector stores one selected distributor but generates a separate token for each instance. */
@@ -23,7 +24,16 @@ internal object PairingDistributorRegistration {
   fun discard(context: Context, binding: PairingRegistrationGate.Binding) {
     val selected = UnifiedPush.getSavedDistributor(context)
     if (selected == binding.previousDistributorId || selected == binding.distributorId) {
+      val snapshot = UnifiedPushDistributor.savedDistributorSnapshotWithAck(context)
       unregister(context, binding.distributorId, binding.instance)
+      if (snapshot?.packageName == binding.previousDistributorId &&
+        UnifiedPushDistributor.savedDistributorSnapshot(context) == null) {
+        if (snapshot.ack) {
+          publishSelectedDistributor(context, binding.previousDistributorId)
+        } else {
+          UnifiedPush.saveDistributor(context, binding.previousDistributorId)
+        }
+      }
     }
   }
 

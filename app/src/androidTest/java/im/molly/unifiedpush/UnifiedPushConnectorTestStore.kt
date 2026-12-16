@@ -3,6 +3,7 @@ package im.molly.unifiedpush
 import android.content.ContentValues
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
+import androidx.test.platform.app.InstrumentationRegistry
 import org.unifiedpush.android.connector.UnifiedPush
 import org.unifiedpush.android.connector.data.PublicKeySet
 import org.unifiedpush.android.connector.keys.DefaultKeyManager
@@ -17,8 +18,11 @@ internal object UnifiedPushConnectorTestStore {
     context: Context,
     instance: String,
     token: String,
-    distributor: String = context.packageName,
+    distributor: String = InstrumentationRegistry.getInstrumentation().context.packageName,
   ): PublicKeySet {
+    check(distributor in UnifiedPush.getDistributors(context)) {
+      "Synthetic distributor $distributor must be discoverable via UnifiedPush.getDistributors"
+    }
     // Force SQLiteOpenHelper to create the connector 3.3.6 schema before inserting rows or generating keys.
     val keys = DefaultKeyManager(context)
     keys.exists(instance)
@@ -52,7 +56,6 @@ internal object UnifiedPushConnectorTestStore {
   }
 
   fun readPrimaryDistributor(context: Context): SavedDistributor? {
-    UnifiedPush.getSavedDistributor(context)
     val dbFile = context.getDatabasePath(DB_NAME)
     if (!dbFile.exists()) return null
     return SQLiteDatabase.openDatabase(dbFile.path, null, SQLiteDatabase.OPEN_READONLY).use { db ->
@@ -63,7 +66,7 @@ internal object UnifiedPushConnectorTestStore {
   }
 
   fun setPrimaryDistributor(context: Context, saved: SavedDistributor?) {
-    UnifiedPush.getSavedDistributor(context)
+    DefaultKeyManager(context).exists("probe")
     val dbFile = context.getDatabasePath(DB_NAME)
     SQLiteDatabase.openDatabase(dbFile.path, null, SQLiteDatabase.OPEN_READWRITE).use { db ->
       db.setForeignKeyConstraintsEnabled(true)
