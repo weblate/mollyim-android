@@ -15,6 +15,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -22,9 +23,16 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.fragment.app.FragmentActivity
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import org.signal.appsettings.editprofile.AvatarPreviewEvent
 import org.signal.appsettings.editprofile.AvatarPreviewScreen
 import org.signal.core.ui.compose.theme.SignalTheme
+import org.thoughtcrime.securesms.contacts.avatars.ProfileContactPhoto
+import org.thoughtcrime.securesms.flags.CollieFlags
+import org.thoughtcrime.securesms.profiles.AvatarHelper
+import org.thoughtcrime.securesms.profiles.AvatarPhotoSaver
 import org.thoughtcrime.securesms.recipients.Recipient
 import org.thoughtcrime.securesms.recipients.rememberRecipientField
 
@@ -41,9 +49,15 @@ fun AvatarPreviewOverlay(
   onDismiss: () -> Unit
 ) {
   val context = LocalContext.current
-  val window = LocalActivity.current?.window
+  val activity = LocalActivity.current
+  val window = activity?.window
   val self = remember { Recipient.self() }
   val title by rememberRecipientField(self) { getDisplayName(context) }
+  val avatarFileDetails by rememberRecipientField(self) { profileAvatarFileDetails }
+  val hasSelfPhoto by produceState(initialValue = avatarFileDetails.hasFile(), avatarFileDetails) {
+    value = withContext(Dispatchers.Default) { AvatarHelper.hasAvatar(context, self.id) }
+  }
+  val canSave = CollieFlags.saveProfilePhotos && hasSelfPhoto && activity is FragmentActivity
   var toolbarVisible by rememberSaveable { mutableStateOf(true) }
 
   BackHandler(enabled = animatedVisibilityScope.transition.targetState == EnterExitState.Visible, onBack = onDismiss)
@@ -78,11 +92,17 @@ fun AvatarPreviewOverlay(
     AvatarPreviewScreen(
       title = title,
       toolbarVisible = toolbarVisible,
+      canSave = canSave,
       onEvent = { event ->
         when (event) {
           AvatarPreviewEvent.NavigateBackClicked,
           AvatarPreviewEvent.AvatarDraggedAway -> onDismiss()
           AvatarPreviewEvent.AvatarClicked -> toolbarVisible = !toolbarVisible
+          AvatarPreviewEvent.SaveClicked -> {
+            (activity as? FragmentActivity)?.let { hostActivity ->
+              AvatarPhotoSaver.saveFromActivity(hostActivity, ProfileContactPhoto(Recipient.self()))
+            }
+          }
         }
       },
       avatar = { modifier ->

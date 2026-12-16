@@ -146,4 +146,8 @@ object CollieFlags {
   /** Gates inline search filter chips, date presets, per-field clear, and date-range validation in TrailBlazer Beta. */
   val searchFilterChips: Boolean
     get() = BuildConfig.TRAILBLAZER_BETA
+
+  /** Gates saving expanded profile and group photos to device storage in TrailBlazer Beta. */
+  val saveProfilePhotos: Boolean
+    get() = BuildConfig.TRAILBLAZER_BETA
 }

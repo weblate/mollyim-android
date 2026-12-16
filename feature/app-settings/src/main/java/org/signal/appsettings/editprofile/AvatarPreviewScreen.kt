@@ -52,6 +52,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.min
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+import org.signal.appsettings.R
 import org.signal.core.ui.compose.DayNightPreviews
 import org.signal.core.ui.compose.SignalIcons
 import org.signal.core.ui.compose.SignalPreviewWrapper
@@ -70,6 +71,7 @@ object AvatarPreviewTestTags {
   const val AVATAR = "avatar"
   const val TITLE = "title"
   const val BUTTON_BACK = "button-back"
+  const val BUTTON_SAVE = "button-save"
 }
 
 /**
@@ -87,6 +89,7 @@ fun AvatarPreviewScreen(
   toolbarVisible: Boolean,
   onEvent: (AvatarPreviewEvent) -> Unit,
   modifier: Modifier = Modifier,
+  canSave: Boolean = false,
   avatar: @Composable (Modifier) -> Unit = {}
 ) {
   val dismissState = rememberDragToDismissState()
@@ -173,10 +176,24 @@ fun AvatarPreviewScreen(
             )
           }
         },
+        actions = {
+          if (canSave) {
+            IconButton(
+              onClick = { onEvent(AvatarPreviewEvent.SaveClicked) },
+              modifier = Modifier.testTag(AvatarPreviewTestTags.BUTTON_SAVE)
+            ) {
+              Icon(
+                imageVector = SignalIcons.Save.imageVector,
+                contentDescription = stringResource(R.string.AvatarPreviewScreen__save_photo)
+              )
+            }
+          }
+        },
         colors = TopAppBarDefaults.topAppBarColors(
           containerColor = ToolbarScrim,
           titleContentColor = Color.White,
-          navigationIconContentColor = Color.White
+          navigationIconContentColor = Color.White,
+          actionIconContentColor = Color.White
         )
       )
     }
