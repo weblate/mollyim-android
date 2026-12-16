@@ -515,6 +515,16 @@ class UnifiedPushValuesControlTest {
       System.currentTimeMillis() / 1000,
       listOf(EncryptedPush.ReplayState.Seen("88888888-8888-4888-8888-888888888888", System.currentTimeMillis() / 1000 + 300)),
     ).serialize()
+    values.mutateControl(replay = replay) {
+      ControlState(
+        key = key,
+        activeEpoch = 3,
+        highestEpoch = 4,
+        importSequence = 2,
+        serverTarget = target,
+        intents = listOf(intent(sequence = 2)),
+      )
+    }
     values.mutateControlWithReceiverAndReplay(
       replay = replay,
       receiverState = confirmed.serialize(),
@@ -523,6 +533,9 @@ class UnifiedPushValuesControlTest {
         target.endpoint, target.p256dh, target.auth, binding,
       ),
     )
+    assertEquals(key, values.controlState.key)
+    assertEquals(3L, values.controlState.activeEpoch)
+    assertEquals(1, values.controlState.pendingIntentCount)
     values.commitV4ReceiverAttempt(pending.serialize(), replay)
     values.health.failures = 2
     values.health.fallback = true
@@ -573,5 +586,35 @@ class UnifiedPushValuesControlTest {
     values.commitV4ReceiverAttempt(fresh.serialize(), replay)
     assertEquals(fresh.serialize(), values.v4PendingReceiverState)
     assertEquals(replay, values.replayState)
+  }
+
+  @Test
+  fun `clearLocalV4RelayState clears corrupt control state and legacy epoch keys while preserving replay`() {
+    val replay = EncryptedPush.ReplayState(
+      System.currentTimeMillis() / 1000,
+      listOf(EncryptedPush.ReplayState.Seen("88888888-8888-4888-8888-888888888888", System.currentTimeMillis() / 1000 + 300)),
+    ).serialize()
+    val initial = KeyValueDataSet().apply {
+      putString("up.control.state", "{corrupt-control-state")
+      putLong("up.enrollment.epoch", 5L)
+      putLong("up.enrollment.pendingEpoch", 6L)
+      putString("up.enrollment.replay", replay)
+    }
+    val storage = Counting(SnapshotKeyValuePersistentStorage(initial))
+    val store = KeyValueStore(storage, Executor { it.run() })
+    val values = UnifiedPushValues(store)
+    assertTrue(values.hasCorruptControlState)
+
+    val writesBefore = storage.writes
+    values.clearLocalV4RelayState(switchDeliveryToWebSocket = true)
+
+    assertEquals("corrupt local reset should commit in one durable write", writesBefore + 1, storage.writes)
+    assertFalse(values.hasCorruptControlState)
+    assertTrue(values.controlStateRead is ControlStateRead.Current)
+    assertEquals(ControlState(), values.controlState)
+    assertEquals(replay, values.replayState)
+    assertFalse(store.containsKey("up.enrollment.epoch"))
+    assertFalse(store.containsKey("up.enrollment.pendingEpoch"))
+    assertEquals("WEBSOCKET", store.getString("molly.notificationMethod", null))
   }
 }

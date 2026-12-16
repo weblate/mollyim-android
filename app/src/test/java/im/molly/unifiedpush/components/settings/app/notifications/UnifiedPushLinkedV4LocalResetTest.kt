@@ -1,6 +1,8 @@
 package im.molly.unifiedpush.components.settings.app.notifications
 
 import android.app.Application
+import android.content.Context
+import android.content.ContextWrapper
 import android.os.Looper
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
@@ -18,6 +20,7 @@ import im.molly.unifiedpush.health.PushHealth
 import im.molly.unifiedpush.lifecycle.UnifiedPushLifecycle
 import im.molly.unifiedpush.receiver.EncryptedPush
 import im.molly.unifiedpush.receiver.LockedPushState
+import im.molly.unifiedpush.receiver.UnifiedPushReceiver
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkObject
@@ -25,12 +28,16 @@ import io.mockk.mockkStatic
 import io.mockk.unmockkObject
 import io.mockk.unmockkStatic
 import io.mockk.verify
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -46,16 +53,25 @@ import org.robolectric.shadows.ShadowToast
 import org.signal.core.models.ServiceId
 import org.signal.core.util.logging.Log
 import org.signal.storage.keyvalue.KeyValueDataSet
+import org.signal.storage.keyvalue.KeyValuePersistenceException
 import org.signal.storage.keyvalue.KeyValuePersistentStorage
 import org.signal.storage.keyvalue.KeyValueStore
+import org.thoughtcrime.securesms.ApplicationContext
 import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.dependencies.AppDependencies
+import org.thoughtcrime.securesms.jobmanager.Job
+import org.thoughtcrime.securesms.jobmanager.JobManager
+import org.thoughtcrime.securesms.jobmanager.JsonJobData
+import org.thoughtcrime.securesms.jobs.UnifiedPushControlJob
+import org.thoughtcrime.securesms.jobs.UnifiedPushHealthJob
 import org.thoughtcrime.securesms.keyvalue.AccountValues
 import org.thoughtcrime.securesms.keyvalue.SettingsValues
 import org.thoughtcrime.securesms.keyvalue.SettingsValues.ForceWebsocketMode
 import org.thoughtcrime.securesms.keyvalue.SettingsValues.NotificationDeliveryMethod
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.keyvalue.UnifiedPushValues
+import org.thoughtcrime.securesms.main.setup.SetupStatusRepository
+import org.thoughtcrime.securesms.messages.IncomingMessageObserver
 import org.thoughtcrime.securesms.service.KeyCachingService
 import org.thoughtcrime.securesms.testutil.MockSignalStoreRule
 import org.thoughtcrime.securesms.testutil.SnapshotKeyValuePersistentStorage
@@ -358,7 +374,7 @@ class UnifiedPushLinkedV4LocalResetTest {
       ShadowToast.getTextOfLatestToast().toString(),
     )
 
-    // Re-seed and verify a persistence failure reports the error toast while keeping recovery retryable.
+    // Re-seed and verify a persistence failure reports the error toast while keeping lifecycle and recovery retryable.
     seedStaleLinkedV4State()
     awaitRefresh(viewModel, { it.canResetLinkedRelayLocally && it.encryptedEnrollment }) {
       viewModel.refresh()
@@ -370,10 +386,170 @@ class UnifiedPushLinkedV4LocalResetTest {
     }
     shadowOf(Looper.getMainLooper()).idle()
     assertTrue(requireNotNull(viewModel.state.value).canResetLinkedRelayLocally)
+    assertTrue("lifecycle must stay ready after persistence failure", UnifiedPushLifecycle.isReady())
+    assertFalse("self-set transition marker must be cleared after persistence failure", values.hasIncompleteAccountTransition)
+    assertNotNull("QR pairing disclosure must remain available after persistence failure", RelayDisclosure.capture(application))
     assertEquals(
       application.getString(R.string.UnifiedPushSettingsFragment__remove_relay_access_linked_failed),
       ShadowToast.getTextOfLatestToast().toString(),
     )
+
+    // Retrying reset after the write failure must complete cleanly and keep lifecycle/QR pairing ready.
+    ShadowToast.reset()
+    awaitRefresh(viewModel, { !it.canResetLinkedRelayLocally }) {
+      viewModel.resetLinkedRelayState()
+    }
+    shadowOf(Looper.getMainLooper()).idle()
+    assertFalse(requireNotNull(viewModel.state.value).canResetLinkedRelayLocally)
+    assertTrue(UnifiedPushLifecycle.isReady())
+    assertFalse(values.hasIncompleteAccountTransition)
+    assertNotNull(RelayDisclosure.capture(application))
+    assertEquals(
+      application.getString(R.string.UnifiedPushSettingsFragment__remove_relay_access_linked_done),
+      ShadowToast.getTextOfLatestToast().toString(),
+    )
+  }
+
+  @Test
+  fun `persistence failure keeps active pairing gate intact and preserves inherited transition marker`() = runBlocking {
+    seedStaleLinkedV4State()
+    val pendingGateOffer = addReceiverOffer("11111111-1111-4111-8111-111111111111", oldOrigin)
+    val gateBinding = requireNotNull(
+      PairingRegistrationGate.begin(
+        distributorId = distributorId,
+        offer = pendingGateOffer,
+        accountId = accountId,
+        deviceId = 2,
+        lifecycleGeneration = UnifiedPushLifecycle.currentGeneration(),
+        previousEndpoint = oldEndpoint,
+        previousP256dh = fixtureP256dh,
+        previousAuth = fixtureAuth,
+        previousInstance = "pairing-v1-stale",
+        previousDistributorId = distributorId,
+      ) {},
+    )
+
+    storage.failAfterWriteNumber = 2
+    assertThrows(KeyValuePersistenceException::class.java) {
+      runBlocking { ControlReset.resetLinkedV4ReceiverLocally(application) }
+    }
+    assertEquals("active pairing gate must not be cancelled when durable clear fails", gateBinding.instance, PairingRegistrationGate.current()?.binding?.instance)
+    assertTrue(UnifiedPushLifecycle.isReady())
+    assertFalse(values.hasIncompleteAccountTransition)
+    verify(exactly = 0) { UnifiedPush.unregisterApp(any(), gateBinding.instance) }
+
+    // Pre-existing inherited incomplete transition marker must stay preserved across failure.
+    values.setIncompleteAccountTransition(true)
+    storage.failAfterWriteNumber = 2
+    assertThrows(KeyValuePersistenceException::class.java) {
+      runBlocking { ControlReset.resetLinkedV4ReceiverLocally(application) }
+    }
+    assertTrue("inherited incomplete transition marker must be preserved", values.hasIncompleteAccountTransition)
+    assertFalse("lifecycle must stay not-ready when an inherited marker was preserved", UnifiedPushLifecycle.isReady())
+  }
+
+  @Test
+  fun `local reset unregisters legacy default instance when no pairing binding exists`() = runBlocking {
+    values.setEndpointRegistration(oldEndpoint, fixtureP256dh, fixtureAuth, null)
+    values.enabled = true
+
+    assertTrue(ControlReset.resetLinkedV4ReceiverLocally(application))
+    assertNull(values.endpoint)
+    assertNull(values.endpointInstance)
+    verify { UnifiedPush.unregisterApp(any(), "default") }
+    assertEquals("saved distributor should be restored after default unregister", distributorId, savedDistributor)
+  }
+
+  @Test
+  fun `post-reset cleanup cancels control and health jobs, resets network, and updates push services on main thread`() {
+    seedStaleLinkedV4State()
+    val jobManager = mockk<JobManager>(relaxed = true)
+    val observer = mockk<IncomingMessageObserver>(relaxed = true)
+    val appContext = mockk<ApplicationContext>(relaxed = true)
+    var updatedOnMainThread = false
+    every { appContext.updatePushNotificationServices() } answers {
+      updatedOnMainThread = Looper.myLooper() == Looper.getMainLooper()
+    }
+    val wrappedContext = object : ContextWrapper(application) {
+      override fun getApplicationContext(): Context = appContext
+    }
+    every { AppDependencies.isInitialized } returns true
+    every { AppDependencies.jobManager } returns jobManager
+    every { AppDependencies.incomingMessageObserver } returns observer
+    every { AppDependencies.resetNetwork(any()) } returns Unit
+    every { UnifiedPush.getDistributors(any()) } returns listOf(distributorId)
+    every { UnifiedPush.getSavedDistributor(any()) } answers { savedDistributor }
+    every { UnifiedPush.getAckDistributor(any()) } answers { ackDistributor }
+    every { UnifiedPush.saveDistributor(any(), any()) } answers { savedDistributor = secondArg() }
+
+    mockkObject(SetupStatusRepository, UnifiedPushReceiver.Companion)
+    try {
+      every { SetupStatusRepository.refresh() } returns Unit
+      every { UnifiedPushReceiver.applyPendingEndpoint(any()) } returns Unit
+
+      val done = CountDownLatch(1)
+      var cleared = false
+      var failure: Throwable? = null
+      val job = CoroutineScope(Dispatchers.IO).launch {
+        try {
+          cleared = ControlReset.resetLinkedV4ReceiverLocally(wrappedContext)
+        } catch (t: Throwable) {
+          failure = t
+        } finally {
+          done.countDown()
+        }
+      }
+      val deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(5)
+      while (done.count > 0 && System.nanoTime() < deadline) {
+        shadowOf(Looper.getMainLooper()).idle()
+        done.await(20, TimeUnit.MILLISECONDS)
+      }
+      job.cancel()
+
+      assertNull("unexpected reset failure: $failure", failure)
+      assertEquals(0L, done.count)
+      assertTrue(cleared)
+      verify { jobManager.cancelAllInQueue(UnifiedPushControlJob.KEY) }
+      verify { jobManager.cancelAllInQueue(UnifiedPushHealthJob.KEY) }
+      verify { AppDependencies.resetNetwork(true) }
+      verify { appContext.updatePushNotificationServices() }
+      assertTrue("updatePushNotificationServices() must be dispatched on the main thread", updatedOnMainThread)
+    } finally {
+      unmockkObject(SetupStatusRepository, UnifiedPushReceiver.Companion)
+    }
+  }
+
+  @Test
+  fun `legacy health job does not pollute health state after linked-device local reset`() = runBlocking {
+    seedStaleLinkedV4State()
+    assertTrue(ControlReset.resetLinkedV4ReceiverLocally(application))
+
+    val previousDistributorActive = UnifiedPushHealthJob.distributorActive
+    UnifiedPushHealthJob.distributorActive = { false }
+    try {
+      for (manual in listOf(false, true)) {
+        UnifiedPushHealthJob.Factory().create(
+          Job.Parameters.Builder().build(),
+          JsonJobData.Builder().putBoolean("manual", manual).putBoolean("v4_only", false).serialize(),
+        ).onRun()
+      }
+      assertEquals(0, values.health.failures)
+      assertFalse(values.health.fallback)
+      assertNull(values.health.lastResult)
+      assertEquals(0L, values.health.lastResultAt)
+
+      // Even if a primary device has switched away from UnifiedPush, legacy health probe must not record DISTRIBUTOR.
+      every { signalStore.account.isLinkedDevice } returns false
+      deliveryMethod = NotificationDeliveryMethod.WEBSOCKET
+      UnifiedPushHealthJob.Factory().create(
+        Job.Parameters.Builder().build(),
+        JsonJobData.Builder().putBoolean("manual", true).putBoolean("v4_only", false).serialize(),
+      ).onRun()
+      assertEquals(0, values.health.failures)
+      assertNull(values.health.lastResult)
+    } finally {
+      UnifiedPushHealthJob.distributorActive = previousDistributorActive
+    }
   }
 
   @Test

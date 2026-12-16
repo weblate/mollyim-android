@@ -20,6 +20,7 @@ import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.thoughtcrime.securesms.jobmanager.Job
 import org.thoughtcrime.securesms.jobmanager.JsonJobData
 import org.thoughtcrime.securesms.jobmanager.impl.NetworkConstraint
+import org.thoughtcrime.securesms.keyvalue.SettingsValues.NotificationDeliveryMethod
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import java.util.concurrent.TimeUnit
 
@@ -72,6 +73,11 @@ class UnifiedPushHealthJob private constructor(
   private fun runPing() {
     val v4Applicable = runV4PingIfCurrent()
     if (!PushHealth.shouldUseLegacyProbe(v4Only, v4Applicable)) return
+    if (SignalStore.account.isLinkedDevice ||
+      SignalStore.settings.preferredNotificationMethod != NotificationDeliveryMethod.UNIFIEDPUSH
+    ) {
+      return
+    }
     val values = SignalStore.unifiedpush
     val store = UnifiedPushControlStore(values)
     val state = try {
@@ -252,7 +258,7 @@ class UnifiedPushHealthJob private constructor(
         live.accountId != observed.accountId || live.instance != observed.instance || !live.confirmed ||
         account.accountId != observed.accountId || account.instance != observed.instance || !targetStillMatches() ||
         (values.endpointInstance ?: "default") != live.instance ||
-        SignalStore.settings.preferredNotificationMethod != org.thoughtcrime.securesms.keyvalue.SettingsValues.NotificationDeliveryMethod.UNIFIEDPUSH ||
+        SignalStore.settings.preferredNotificationMethod != NotificationDeliveryMethod.UNIFIEDPUSH ||
         pairing != null && (pairing.importId != live.importId || pairing.accountId != live.accountId ||
           pairing.instance != live.instance || pairing.deviceId != account.localDeviceId)) return
       if (attempted == null) {
@@ -283,7 +289,7 @@ class UnifiedPushHealthJob private constructor(
             currentAccount.accountId != observed.accountId || currentAccount.instance != observed.instance ||
             !targetStillMatches() || (values.endpointInstance ?: "default") != current.instance ||
             currentPairing != expectedPairing ||
-            SignalStore.settings.preferredNotificationMethod != org.thoughtcrime.securesms.keyvalue.SettingsValues.NotificationDeliveryMethod.UNIFIEDPUSH ||
+            SignalStore.settings.preferredNotificationMethod != NotificationDeliveryMethod.UNIFIEDPUSH ||
             !values.enabled || expectedPairing != null && (expectedPairing.importId != current.importId ||
               expectedPairing.accountId != current.accountId || expectedPairing.instance != current.instance ||
               expectedPairing.deviceId != currentAccount.localDeviceId)) return@synchronized false
