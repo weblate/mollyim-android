@@ -1,3 +1,0 @@
-topic: fixes
-pr: 497
-Saving a group member label now shows an error message instead of crashing on server errors such as 429 or 500.
