@@ -9,12 +9,14 @@ import androidx.test.core.app.ApplicationProvider
 import io.mockk.every
 import io.mockk.mockk
 import org.junit.After
+import org.junit.AfterClass
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Before
+import org.junit.BeforeClass
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -44,6 +46,21 @@ import java.util.concurrent.TimeUnit
 @RunWith(RobolectricTestRunner::class)
 @Config(manifest = Config.NONE, application = Application::class, sdk = [35], instrumentedPackages = ["org.signal.ringrtc"])
 class CallStartLifecycleTest {
+  companion object {
+    @JvmStatic
+    @BeforeClass
+    fun setUpClass() {
+      Log.initialize(EmptyLogger())
+      CallPermissionTestEnvironment.installClassMocks()
+    }
+
+    @JvmStatic
+    @AfterClass
+    fun tearDownClass() {
+      CallPermissionTestEnvironment.uninstallClassMocks()
+    }
+  }
+
   private val policy = CallPermissionTestEnvironment()
   private lateinit var manager: SignalCallManager
   private lateinit var queue: ControlledExecutor
@@ -56,8 +73,7 @@ class CallStartLifecycleTest {
 
   @Before
   fun setUp() {
-    Log.initialize(EmptyLogger())
-    policy.setUp()
+    policy.setUp(classScopedMocks = true)
     val self = policy.recipient(1)
     every { Recipient.self() } returns self
     val values = SignalStore.callPermissions
@@ -101,7 +117,7 @@ class CallStartLifecycleTest {
       try {
         if (::queue.isInitialized) queue.shutdownNow()
       } finally {
-        policy.tearDown()
+        policy.tearDown(classScopedMocks = true)
       }
     }
   }

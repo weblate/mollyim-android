@@ -41,7 +41,7 @@ import org.whispersystems.signalservice.internal.push.SyncMessage
 @Config(manifest = Config.NONE, application = Application::class)
 class MessageSourceProvenanceAcquisitionTest {
 
-  @get:Rule val recipients = RecipientTestRule()
+  @get:Rule val recipients = RecipientTestRule(mockSignalStoreCompanion = true)
 
   @Test
   fun receivedTextStoresCipherMetadataDeviceId() {

@@ -17,6 +17,8 @@ import assertk.assertions.isNotNull
 import assertk.assertions.isNull
 import assertk.assertions.isTrue
 import io.mockk.CapturingSlot
+import io.mockk.clearMocks
+import io.mockk.clearStaticMockk
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
@@ -26,11 +28,13 @@ import io.mockk.mockkObject
 import io.mockk.mockkStatic
 import io.mockk.runs
 import io.mockk.slot
-import io.mockk.unmockkAll
+import io.mockk.unmockkObject
+import io.mockk.unmockkStatic
 import io.mockk.verify
 import okio.ByteString.Companion.toByteString
-import org.junit.After
+import org.junit.AfterClass
 import org.junit.Before
+import org.junit.BeforeClass
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -99,6 +103,44 @@ import kotlin.time.Duration.Companion.seconds
 @Config(manifest = Config.NONE, application = Application::class)
 class IndividualSendJobV2Test {
 
+  companion object {
+    @JvmStatic
+    @BeforeClass
+    fun setUpClass() {
+      mockkObject(
+        SignalDatabase.Companion,
+        Recipient.Companion,
+        RemoteConfig,
+        PushSendJob.Companion,
+        ConversationShortcutRankingUpdateJob.Companion
+      )
+      mockkStatic("org.thoughtcrime.securesms.util.SignalServiceTransformExtensionsKt")
+      mockkStatic(
+        RecipientUtil::class,
+        SealedSenderAccessUtil::class,
+        ProofRequiredExceptionHandler::class
+      )
+    }
+
+    @JvmStatic
+    @AfterClass
+    fun tearDownClass() {
+      unmockkStatic(
+        RecipientUtil::class,
+        SealedSenderAccessUtil::class,
+        ProofRequiredExceptionHandler::class
+      )
+      unmockkStatic("org.thoughtcrime.securesms.util.SignalServiceTransformExtensionsKt")
+      unmockkObject(
+        SignalDatabase.Companion,
+        Recipient.Companion,
+        RemoteConfig,
+        PushSendJob.Companion,
+        ConversationShortcutRankingUpdateJob.Companion
+      )
+    }
+  }
+
   @get:Rule
   val signalStore = MockSignalStoreRule()
 
@@ -134,6 +176,20 @@ class IndividualSendJobV2Test {
 
   @Before
   fun setUp() {
+    clearMocks(
+      SignalDatabase.Companion,
+      Recipient.Companion,
+      RemoteConfig,
+      PushSendJob.Companion,
+      ConversationShortcutRankingUpdateJob.Companion
+    )
+    clearStaticMockk(OutgoingMessage::toDataMessage)
+    clearStaticMockk(
+      RecipientUtil::class,
+      SealedSenderAccessUtil::class,
+      ProofRequiredExceptionHandler::class
+    )
+
     misc = mockk(relaxUnitFun = true)
     every { misc.isClientDeprecated } returns false
     every { SignalStore.misc } returns misc
@@ -155,7 +211,6 @@ class IndividualSendJobV2Test {
     attachments = mockk(relaxed = true)
     pendingPniSignatureMessages = mockk(relaxed = true)
 
-    mockkObject(SignalDatabase.Companion)
     every { SignalDatabase.messages } returns messages
     every { SignalDatabase.messageLog } returns messageLog
     every { SignalDatabase.threads } returns threads
@@ -191,38 +246,24 @@ class IndividualSendJobV2Test {
     every { threads.getRecipientForThreadId(threadId) } returns recipient
 
     dataMessage = DataMessage(timestamp = sentTime)
-    mockkStatic("org.thoughtcrime.securesms.util.SignalServiceTransformExtensionsKt")
     every { outgoingMessage.toDataMessage() } returns dataMessage.right()
 
-    mockkObject(Recipient.Companion)
     every { Recipient.self() } returns self
 
-    mockkStatic(RecipientUtil::class)
     every { RecipientUtil.shareProfileIfFirstSecureMessage(any()) } just runs
 
-    mockkStatic(SealedSenderAccessUtil::class)
     every { SealedSenderAccessUtil.getSealedSenderAccessFor(any<Recipient>()) } returns mockk(relaxed = true)
     every { SealedSenderAccessUtil.getSealedSenderCertificate() } returns mockk(relaxed = true)
 
-    mockkObject(RemoteConfig)
     every { RemoteConfig.defaultMaxBackoff } returns 60_000L
 
-    mockkObject(PushSendJob.Companion)
     every { PushSendJob.markAttachmentsUploaded(any<Long>(), any<OutgoingMessage>()) } just runs
     every { PushSendJob.notifyMediaMessageDeliveryFailed(any(), any<Long>()) } just runs
 
-    mockkObject(ConversationShortcutRankingUpdateJob.Companion)
     every { ConversationShortcutRankingUpdateJob.enqueueForOutgoingIfNecessary(any()) } just runs
-
-    mockkStatic(ProofRequiredExceptionHandler::class)
 
     messageService = AppDependencies.messageService
     expiringMessageManager = AppDependencies.expiringMessageManager
-  }
-
-  @After
-  fun tearDown() {
-    unmockkAll()
   }
 
   // region — Pre-send guards

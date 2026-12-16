@@ -5,6 +5,8 @@
 
 package org.thoughtcrime.securesms.components.settings.app.subscription
 
+import io.mockk.clearMocks
+import io.mockk.clearStaticMockk
 import io.mockk.every
 import io.mockk.just
 import io.mockk.mockk
@@ -44,7 +46,10 @@ import kotlin.time.Duration.Companion.seconds
 /**
  * Common setup between different tests that rely on donations infrastructure.
  */
-class InAppPaymentsTestRule : ExternalResource() {
+class InAppPaymentsTestRule(
+  private val classScopedMocks: Boolean = false,
+  private val stubSignalStore: Boolean = true
+) : ExternalResource() {
 
   private var nextId = 1L
   private val inAppPaymentCache = mutableMapOf<InAppPaymentTable.InAppPaymentId, InAppPaymentTable.InAppPayment>()
@@ -56,14 +61,23 @@ class InAppPaymentsTestRule : ExternalResource() {
   }
 
   override fun before() {
-    mockkStatic(RemoteConfig::class)
+    if (classScopedMocks) {
+      clearStaticMockk(RemoteConfig::class, InAppPaymentsRepository::class)
+      clearMocks(InAppPaymentsRepository, SignalDatabase.Companion)
+      if (stubSignalStore) {
+        clearMocks(SignalStore.Companion)
+      }
+    } else {
+      mockkStatic(RemoteConfig::class, InAppPaymentsRepository::class)
+      mockkObject(InAppPaymentsRepository, SignalDatabase.Companion)
+      if (stubSignalStore) {
+        mockkObject(SignalStore.Companion)
+      }
+    }
     every { RemoteConfig.init() } just runs
 
-    mockkStatic(InAppPaymentsRepository::class)
-    mockkObject(InAppPaymentsRepository)
     every { InAppPaymentsRepository.scheduleSyncForAccountRecordChange() } returns Unit
 
-    mockkObject(SignalDatabase.Companion)
     every { SignalDatabase.Companion.donationReceipts } returns mockk {
       every { SignalDatabase.Companion.donationReceipts.addReceipt(any()) } returns Unit
     }
@@ -97,18 +111,24 @@ class InAppPaymentsTestRule : ExternalResource() {
       }
     }
 
-    mockkObject(SignalStore.Companion)
-    every { SignalStore.Companion.inAppPayments } returns mockk {
-      every { setLastEndOfPeriod(any()) } returns Unit
-    }
-    every { SignalStore.Companion.backup } returns mockk {
-      every { hasBackupAlreadyRedeemedError = any() } returns Unit
+    if (stubSignalStore) {
+      every { SignalStore.Companion.inAppPayments } returns mockk {
+        every { setLastEndOfPeriod(any()) } returns Unit
+      }
+      every { SignalStore.Companion.backup } returns mockk {
+        every { hasBackupAlreadyRedeemedError = any() } returns Unit
+      }
     }
   }
 
   override fun after() {
-    unmockkStatic(RemoteConfig::class, InAppPaymentsRepository::class)
-    unmockkObject(SignalDatabase.Companion, SignalStore.Companion)
+    if (!classScopedMocks) {
+      if (stubSignalStore) {
+        unmockkObject(SignalStore.Companion)
+      }
+      unmockkObject(InAppPaymentsRepository, SignalDatabase.Companion)
+      unmockkStatic(RemoteConfig::class, InAppPaymentsRepository::class)
+    }
   }
 
   /**
@@ -181,6 +201,22 @@ class InAppPaymentsTestRule : ExternalResource() {
   }
 
   companion object {
+    fun installClassMocks(mockSignalStore: Boolean = true) {
+      mockkStatic(RemoteConfig::class, InAppPaymentsRepository::class)
+      mockkObject(InAppPaymentsRepository, SignalDatabase.Companion)
+      if (mockSignalStore) {
+        mockkObject(SignalStore.Companion)
+      }
+    }
+
+    fun uninstallClassMocks(mockSignalStore: Boolean = true) {
+      if (mockSignalStore) {
+        unmockkObject(SignalStore.Companion)
+      }
+      unmockkObject(InAppPaymentsRepository, SignalDatabase.Companion)
+      unmockkStatic(RemoteConfig::class, InAppPaymentsRepository::class)
+    }
+
     fun mockLocalSubscriberAccess(initialSubscriber: InAppPaymentSubscriberRecord? = null): AtomicReference<InAppPaymentSubscriberRecord?> {
       val ref = AtomicReference(initialSubscriber)
       every { InAppPaymentsRepository.getSubscriber(any()) } answers { ref.get() }

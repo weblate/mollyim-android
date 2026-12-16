@@ -9,6 +9,7 @@ import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkObject
 import io.mockk.unmockkObject
+import io.mockk.verify
 import org.junit.rules.ExternalResource
 import org.signal.remoteconfig.RemoteConfig
 import org.signal.storage.keyvalue.EmojiValues
@@ -48,7 +49,10 @@ import kotlin.reflect.KClass
  * when value is not part of the input state under test but called within the under test code.
  */
 @Suppress("MemberVisibilityCanBePrivate")
-class MockSignalStoreRule(private val relaxed: Set<KClass<*>> = emptySet()) : ExternalResource() {
+class MockSignalStoreRule(
+  private val relaxed: Set<KClass<*>> = emptySet(),
+  private val mockCompanion: Boolean = true
+) : ExternalResource() {
 
   lateinit var account: AccountValues
     private set
@@ -112,6 +116,32 @@ class MockSignalStoreRule(private val relaxed: Set<KClass<*>> = emptySet()) : Ex
   lateinit var collieChatFolders: CollieChatFolderValues
     private set
 
+  private var backingStore: SignalStore? = null
+
+  fun stubUnifiedPush(values: org.thoughtcrime.securesms.keyvalue.UnifiedPushValues) {
+    if (mockCompanion) {
+      every { SignalStore.unifiedpush } returns values
+    } else {
+      every { checkNotNull(backingStore).unifiedPushValues } returns values
+    }
+  }
+
+  fun stubUnifiedPush(provider: () -> org.thoughtcrime.securesms.keyvalue.UnifiedPushValues) {
+    if (mockCompanion) {
+      every { SignalStore.unifiedpush } answers { provider() }
+    } else {
+      every { checkNotNull(backingStore).unifiedPushValues } answers { provider() }
+    }
+  }
+
+  fun verifyUnifiedPushNotAccessed() {
+    if (mockCompanion) {
+      verify(exactly = 0) { SignalStore.unifiedpush }
+    } else {
+      verify(exactly = 0) { checkNotNull(backingStore).unifiedPushValues }
+    }
+  }
+
   override fun before() {
     account = mockk(relaxed = relaxed.contains(AccountValues::class), relaxUnitFun = true)
     phoneNumberPrivacy = mockk(relaxed = relaxed.contains(PhoneNumberPrivacyValues::class), relaxUnitFun = true)
@@ -136,33 +166,64 @@ class MockSignalStoreRule(private val relaxed: Set<KClass<*>> = emptySet()) : Ex
     val groupAdmission = GroupAdmissionValues(localStore)
     collieChatFolders = CollieChatFolderValues(localStore)
 
-    mockkObject(SignalStore)
     RemoteConfig.initDependencies(AppRemoteConfigDependencies)
-    every { SignalStore.account } returns account
-    every { SignalStore.phoneNumberPrivacy } returns phoneNumberPrivacy
-    every { SignalStore.registration } returns registration
-    every { SignalStore.svr } returns svr
-    every { SignalStore.emoji } returns emoji
-    every { SignalStore.inAppPayments } returns inAppPayments
-    every { SignalStore.backup } returns backup
-    every { SignalStore.settings } returns settings
-    every { SignalStore.releaseChannel } returns releaseChannel
-    every { SignalStore.storageService } returns storageService
-    every { SignalStore.internal } returns internal
-    every { SignalStore.misc } returns misc
-    every { SignalStore.story } returns story
-    every { SignalStore.uiHints } returns uiHints
-    every { SignalStore.payments } returns payments
-    every { SignalStore.notificationProfile } returns notificationProfile
-    every { SignalStore.remoteConfig } returns remoteConfig
-    every { SignalStore.isInitialized } returns true
-    every { SignalStore.callPermissions } returns callPermissions
-    every { SignalStore.groupAdmission } returns groupAdmission
-    every { SignalStore.collieChatFolders } returns collieChatFolders
+    if (mockCompanion) {
+      mockkObject(SignalStore)
+      every { SignalStore.account } returns account
+      every { SignalStore.phoneNumberPrivacy } returns phoneNumberPrivacy
+      every { SignalStore.registration } returns registration
+      every { SignalStore.svr } returns svr
+      every { SignalStore.emoji } returns emoji
+      every { SignalStore.inAppPayments } returns inAppPayments
+      every { SignalStore.backup } returns backup
+      every { SignalStore.settings } returns settings
+      every { SignalStore.releaseChannel } returns releaseChannel
+      every { SignalStore.storageService } returns storageService
+      every { SignalStore.internal } returns internal
+      every { SignalStore.misc } returns misc
+      every { SignalStore.story } returns story
+      every { SignalStore.uiHints } returns uiHints
+      every { SignalStore.payments } returns payments
+      every { SignalStore.notificationProfile } returns notificationProfile
+      every { SignalStore.remoteConfig } returns remoteConfig
+      every { SignalStore.isInitialized } returns true
+      every { SignalStore.callPermissions } returns callPermissions
+      every { SignalStore.groupAdmission } returns groupAdmission
+      every { SignalStore.collieChatFolders } returns collieChatFolders
+    } else {
+      val backing = mockk<SignalStore>(relaxed = false)
+      every { backing.accountValues } returns account
+      every { backing.phoneNumberPrivacyValues } returns phoneNumberPrivacy
+      every { backing.registrationValues } returns registration
+      every { backing.svrValues } returns svr
+      every { backing.emojiValues } returns emoji
+      every { backing.inAppPaymentValues } returns inAppPayments
+      every { backing.backupValues } returns backup
+      every { backing.settingsValues } returns settings
+      every { backing.releaseChannelValues } returns releaseChannel
+      every { backing.storageServiceValues } returns storageService
+      every { backing.internalValues } returns internal
+      every { backing.miscValues } returns misc
+      every { backing.storyValues } returns story
+      every { backing.uiHintValues } returns uiHints
+      every { backing.paymentsValues } returns payments
+      every { backing.notificationProfileValues } returns notificationProfile
+      every { backing.remoteConfigValues } returns remoteConfig
+      every { backing.callPermissionValues } returns callPermissions
+      every { backing.groupAdmissionValues } returns groupAdmission
+      every { backing.collieChatFolderValues } returns collieChatFolders
+      backingStore = backing
+      SignalStore.testInject(backing)
+    }
   }
 
   override fun after() {
-    unmockkObject(SignalStore)
+    if (mockCompanion) {
+      unmockkObject(SignalStore)
+    } else {
+      SignalStore.testInject(null)
+      backingStore = null
+    }
     callPermissionDirectory.deleteRecursively()
   }
 }

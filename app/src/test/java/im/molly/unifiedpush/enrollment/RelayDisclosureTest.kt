@@ -7,6 +7,8 @@ import im.molly.unifiedpush.lifecycle.UnifiedPushAccountTransition
 import im.molly.unifiedpush.lifecycle.UnifiedPushLifecycle
 import im.molly.unifiedpush.model.MollySocket
 import im.molly.unifiedpush.model.MollySocketDevice
+import io.mockk.clearMocks
+import io.mockk.clearStaticMockk
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkObject
@@ -28,12 +30,14 @@ import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.After
+import org.junit.AfterClass
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
+import org.junit.BeforeClass
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -62,7 +66,24 @@ import org.unifiedpush.android.connector.UnifiedPush
 @Config(manifest = Config.NONE, application = Application::class, sdk = [35])
 @OptIn(ExperimentalCoroutinesApi::class)
 class RelayDisclosureTest {
-  @get:Rule val signalStore = MockSignalStoreRule()
+  companion object {
+    @JvmStatic
+    @BeforeClass
+    fun setUpClass() {
+      Log.initialize(SystemOutLogger())
+      mockkObject(AppDependencies)
+      mockkStatic(AppDependencies::class, KeyCachingService::class, UnifiedPush::class)
+    }
+
+    @JvmStatic
+    @AfterClass
+    fun tearDownClass() {
+      unmockkStatic(AppDependencies::class, KeyCachingService::class, UnifiedPush::class)
+      unmockkObject(AppDependencies)
+    }
+  }
+
+  @get:Rule val signalStore = MockSignalStoreRule(mockCompanion = false)
 
   private val application: Application get() = ApplicationProvider.getApplicationContext()
   private val values = spyk(UnifiedPushValues(KeyValueStore(MockKeyValuePersistentStorage.withDataSet(KeyValueDataSet()))))
@@ -77,17 +98,16 @@ class RelayDisclosureTest {
   private val proposed = MollySocket.WebServer("fixture-vapid", "https://new-relay.example.invalid")
 
   @Before fun setUp() {
-    Log.initialize(SystemOutLogger())
     UnifiedPushLifecycle.resetForTests()
-    mockkObject(AppDependencies)
-    mockkStatic(AppDependencies::class, KeyCachingService::class, UnifiedPush::class)
+    clearMocks(AppDependencies)
+    clearStaticMockk(AppDependencies::class, KeyCachingService::class, UnifiedPush::class)
     every { AppDependencies.application } returns application
     every { AppDependencies.isInitialized } returns false
     every { KeyCachingService.isLocked() } answers { locked }
     every { UnifiedPush.getSavedDistributor(any()) } answers { distributor }
     every { UnifiedPush.getDistributors(any()) } returns emptyList()
     every { UnifiedPush.getAckDistributor(any()) } returns null
-    every { SignalStore.unifiedpush } returns values
+    signalStore.stubUnifiedPush(values)
     val aci = mockk<ServiceId.ACI>()
     every { aci.toString() } answers { accountId }
     every { signalStore.account.aci } returns aci
@@ -111,8 +131,6 @@ class RelayDisclosureTest {
 
   @After fun tearDown() {
     EnrollmentExporter.removeFiles(application)
-    unmockkStatic(AppDependencies::class, KeyCachingService::class, UnifiedPush::class)
-    unmockkObject(AppDependencies)
   }
 
   @Test fun `missing consent performs no local disclosure`() {

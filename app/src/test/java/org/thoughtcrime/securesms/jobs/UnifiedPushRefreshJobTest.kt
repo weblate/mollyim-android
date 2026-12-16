@@ -27,9 +27,11 @@ import im.molly.unifiedpush.lifecycle.UnifiedPushLifecycle
 import im.molly.unifiedpush.lifecycle.UnifiedPushAccountTransition
 import im.molly.unifiedpush.receiver.LockedPushState
 import im.molly.unifiedpush.receiver.UnifiedPushReceiver
+import io.mockk.clearMocks
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
+import io.mockk.isMockKMock
 import io.mockk.mockk
 import io.mockk.mockkConstructor
 import io.mockk.mockkObject
@@ -48,6 +50,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.After
+import org.junit.AfterClass
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -55,6 +58,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Before
+import org.junit.BeforeClass
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -96,8 +100,23 @@ import java.util.concurrent.atomic.AtomicReference
 @Config(manifest = Config.NONE, application = Application::class)
 class UnifiedPushRefreshJobTest {
 
+  companion object {
+    @JvmStatic
+    @BeforeClass
+    fun setUpClass() {
+      Log.initialize(SystemOutLogger())
+      mockkObject(LinkDeviceRepository)
+    }
+
+    @JvmStatic
+    @AfterClass
+    fun tearDownClass() {
+      unmockkObject(LinkDeviceRepository)
+    }
+  }
+
   @get:Rule
-  val signalStore = MockSignalStoreRule()
+  val signalStore = MockSignalStoreRule(mockCompanion = false)
 
   private val unifiedPush = mockk<UnifiedPushValues>(relaxUnitFun = true)
   private val device = MollySocketDevice(deviceId = 4, password = "retained-relay-credential")
@@ -457,11 +476,10 @@ class UnifiedPushRefreshJobTest {
 
   @Before
   fun setUp() {
-    Log.initialize(SystemOutLogger())
     UnifiedPushLifecycle.resetForTests()
-    mockkObject(LinkDeviceRepository)
+    clearMocks(LinkDeviceRepository)
 
-    every { SignalStore.unifiedpush } returns unifiedPush
+    signalStore.stubUnifiedPush(unifiedPush)
     every { signalStore.account.isRegistered } returns true
     every { signalStore.account.isLinkedDevice } returns false
     val aci = mockk<ServiceId.ACI>()
@@ -507,10 +525,19 @@ class UnifiedPushRefreshJobTest {
 
   @After
   fun tearDown() {
-    unmockkObject(LinkDeviceRepository)
-    unmockkObject(MollySocketRepository, UnifiedPushDistributor, AppDependencies, LockedPushState, EndpointReconciler)
-    unmockkStatic(AppDependencies::class, KeyCachingService::class, NotificationChannels::class, LockedPushState::class, EndpointReconciler::class, UnifiedPushDistributor::class)
-    unmockkConstructor(UnifiedPushNotificationBuilder::class)
+    for (obj in listOf<Any>(MollySocketRepository, UnifiedPushDistributor, AppDependencies, LockedPushState, EndpointReconciler)) {
+      if (isMockKMock(obj, regular = false, objectMock = true)) {
+        unmockkObject(obj)
+      }
+    }
+    for (cls in listOf(AppDependencies::class, KeyCachingService::class, NotificationChannels::class, LockedPushState::class, EndpointReconciler::class, UnifiedPushDistributor::class)) {
+      if (isMockKMock(cls, regular = false, staticMock = true)) {
+        unmockkStatic(cls)
+      }
+    }
+    if (isMockKMock(UnifiedPushNotificationBuilder::class, regular = false, constructorMock = true)) {
+      unmockkConstructor(UnifiedPushNotificationBuilder::class)
+    }
   }
 
   @Test
@@ -1495,7 +1522,7 @@ class UnifiedPushRefreshJobTest {
     val transitionRan = AtomicBoolean()
     every { MollySocketRepository.createDevice(any()) } returns created
     every { MollySocketRepository.removeDevice(created) } answers {
-      every { SignalStore.unifiedpush } answers {
+      signalStore.stubUnifiedPush {
         val cleanupHasInvalidated = !Thread.holdsLock(UnifiedPushLifecycle.monitor) &&
           synchronized(UnifiedPushLifecycle.monitor) { UnifiedPushLifecycle.hasPendingInvalidationLocked() }
         if (cleanupHasInvalidated && transitionRan.compareAndSet(false, true)) {
@@ -1641,7 +1668,7 @@ class UnifiedPushRefreshJobTest {
       val update = ControlUpdate(5, "https://push.example.invalid/old", "p", "a", ByteArray(ControlFrame.HEADER_SIZE), 1)
       it.copy(key = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", activeEpoch = 4, highestEpoch = 5, importSequence = 7, update = update)
     }
-    every { SignalStore.unifiedpush } returns restarted
+    signalStore.stubUnifiedPush(restarted)
     UnifiedPushAccountTransition.initializeFromSignalStore()
     assertNull(UnifiedPushAccountTransition.acquireLease())
 
@@ -1664,7 +1691,7 @@ class UnifiedPushRefreshJobTest {
     store.values.setRelayCleanup(cleanup, pending = true)
     store.values.setIncompleteAccountTransition(true)
     val restarted = store.rebuilt()
-    every { SignalStore.unifiedpush } returns restarted
+    signalStore.stubUnifiedPush(restarted)
     UnifiedPushAccountTransition.initializeFromSignalStore()
 
     assertNull(runRefresh())
@@ -1701,7 +1728,7 @@ class UnifiedPushRefreshJobTest {
     assertFalse(removed)
 
     val restarted = store.rebuilt()
-    every { SignalStore.unifiedpush } returns restarted
+    signalStore.stubUnifiedPush(restarted)
     UnifiedPushAccountTransition.initializeFromSignalStore()
     assertNull(UnifiedPushAccountTransition.acquireLease())
 
@@ -1755,7 +1782,7 @@ class UnifiedPushRefreshJobTest {
     assertTrue(runRefresh() is IOException)
 
     val restarted = store.rebuilt()
-    every { SignalStore.unifiedpush } returns restarted
+    signalStore.stubUnifiedPush(restarted)
     UnifiedPushAccountTransition.initializeFromSignalStore()
     assertNull(UnifiedPushAccountTransition.acquireLease())
 
@@ -1806,7 +1833,7 @@ class UnifiedPushRefreshJobTest {
 
     val restarted = store.rebuilt()
     restarted.enabled = false
-    every { SignalStore.unifiedpush } returns restarted
+    signalStore.stubUnifiedPush(restarted)
     UnifiedPushAccountTransition.initializeFromSignalStore()
     assertNull(UnifiedPushAccountTransition.acquireLease())
     every { MollySocketRepository.getDeviceStatus(created) } returns LinkStatus.LINKED
@@ -1832,7 +1859,7 @@ class UnifiedPushRefreshJobTest {
       putString("mollysocket.cleanup.password", device.password)
     }, emptyList())
     val restarted = store.rebuilt()
-    every { SignalStore.unifiedpush } returns restarted
+    signalStore.stubUnifiedPush(restarted)
     UnifiedPushAccountTransition.initializeFromSignalStore()
     assertNull(UnifiedPushAccountTransition.acquireLease())
 
@@ -1859,7 +1886,7 @@ class UnifiedPushRefreshJobTest {
     values.mollySocketUrl = "https://molly.example.invalid"
     values.vapidPublicKey = "SYNTHETIC-VAPID"
     values.setEndpointRegistration("https://push.example.invalid/endpoint", "SYNTHETIC-P256DH", "SYNTHETIC-AUTH", "fixture-instance")
-    every { SignalStore.unifiedpush } returns values
+    signalStore.stubUnifiedPush(values)
 
     mockkObject(MollySocketRepository, UnifiedPushDistributor, AppDependencies)
     mockkStatic(AppDependencies::class)

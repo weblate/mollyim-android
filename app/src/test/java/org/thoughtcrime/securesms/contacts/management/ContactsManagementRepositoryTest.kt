@@ -102,7 +102,7 @@ import java.util.UUID
 class ContactsManagementRepositoryTest {
 
   @get:Rule
-  val recipients = RecipientTestRule()
+  val recipients = RecipientTestRule(mockSignalStoreCompanion = true)
 
   private val context: Application = ApplicationProvider.getApplicationContext()
   private val repository = ContactsManagementRepository(context)

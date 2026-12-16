@@ -15,17 +15,20 @@ import androidx.appcompat.app.AlertDialog
 import im.molly.unifiedpush.lifecycle.UnifiedPushLifecycle
 import im.molly.unifiedpush.receiver.LockedPushState
 import im.molly.unifiedpush.receiver.UnifiedPushReceiver
+import io.mockk.clearMocks
+import io.mockk.clearStaticMockk
 import io.mockk.every
 import io.mockk.mockkObject
 import io.mockk.mockkStatic
 import io.mockk.unmockkObject
 import io.mockk.unmockkStatic
 import io.mockk.verify
-import org.junit.After
+import org.junit.AfterClass
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
+import org.junit.BeforeClass
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
@@ -43,6 +46,23 @@ import org.unifiedpush.android.connector.data.PublicKeySet
 @RunWith(RobolectricTestRunner::class)
 @Config(manifest = Config.NONE, application = Application::class, sdk = [28])
 class UnifiedPushRecoveryDistributorLinkActivityTest {
+  companion object {
+    @JvmStatic
+    @BeforeClass
+    fun setUpClass() {
+      Log.initialize(SystemOutLogger())
+      mockkStatic(UnifiedPush::class, KeyCachingService::class)
+      mockkObject(LockedPushState, UnifiedPushDistributor)
+    }
+
+    @JvmStatic
+    @AfterClass
+    fun tearDownClass() {
+      unmockkObject(LockedPushState, UnifiedPushDistributor)
+      unmockkStatic(UnifiedPush::class, KeyCachingService::class)
+    }
+  }
+
   private val context: Context get() = ApplicationProvider.getApplicationContext()
   private var saved: String? = null
   private var pending: LockedPushState.Endpoint? = null
@@ -50,9 +70,8 @@ class UnifiedPushRecoveryDistributorLinkActivityTest {
   private var registration: LockedPushState.PendingRegistration? = null
 
   @Before fun setup() {
-    Log.initialize(SystemOutLogger())
-    mockkStatic(UnifiedPush::class, KeyCachingService::class)
-    mockkObject(LockedPushState, UnifiedPushDistributor)
+    clearStaticMockk(UnifiedPush::class, KeyCachingService::class)
+    clearMocks(LockedPushState, UnifiedPushDistributor)
     UnifiedPushLifecycle.resetForTests()
     saved = "org.example.old"
     pending = null
@@ -70,11 +89,6 @@ class UnifiedPushRecoveryDistributorLinkActivityTest {
     }
     every { LockedPushState.pendingRegistration(any()) } answers { registration }
     every { LockedPushState.markRegistrationReady(any(), any()) } returns true
-  }
-
-  @After fun cleanup() {
-    unmockkObject(LockedPushState, UnifiedPushDistributor)
-    unmockkStatic(UnifiedPush::class, KeyCachingService::class)
   }
 
   @Test fun `zero providers finish without prompting or selecting`() {
