@@ -31,6 +31,7 @@ import org.thoughtcrime.securesms.database.SignalDatabase
 import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.keyvalue.SignalStore
+import org.thoughtcrime.securesms.preferences.widgets.PassphraseLockTriggerPreference
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -415,11 +416,20 @@ class ArchiveImportExportTests {
     SignalStore.settings.screenLockTimeout = 123L
     SignalStore.settings.passphraseTimeoutEnabled = true
     SignalStore.settings.passphraseTimeout = 456
+    val localPassphraseTriggers = setOf("timeout", "screen_off")
+    SignalStore.molly.passphraseLockTimeout = 789L
+    SignalStore.molly.passphraseLockTrigger = PassphraseLockTriggerPreference(localPassphraseTriggers)
+    SignalStore.molly.appInactivityLockEnabled = true
+    SignalStore.molly.appInactivityLockTimeout = 654L
     val importResult = import(inputFileBytes)
     assertTrue(importResult is ImportResult.Success)
     val success = importResult as ImportResult.Success
     if (!SignalStore.settings.screenLockEnabled || SignalStore.settings.screenLockTimeout != 123L ||
-      !SignalStore.settings.passphraseTimeoutEnabled || SignalStore.settings.passphraseTimeout != 456
+      !SignalStore.settings.passphraseTimeoutEnabled || SignalStore.settings.passphraseTimeout != 456 ||
+      SignalStore.molly.passphraseLockTimeout != 789L ||
+      SignalStore.molly.passphraseLockTrigger.triggers != localPassphraseTriggers ||
+      !SignalStore.molly.appInactivityLockEnabled ||
+      SignalStore.molly.appInactivityLockTimeout != 654L
     ) {
       return TestResult.Failure(filename, "Import changed the device-local lock configuration")
     }
