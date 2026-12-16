@@ -20,6 +20,7 @@ class AvatarPreviewLayoutTest : SignalLayoutStressTest() {
     AvatarPreviewScreen(
       title = "Maximiliana-Josephine Wolfeschlegelsteinhausen",
       toolbarVisible = true,
+      canSave = true,
       onEvent = {},
       avatar = { modifier -> Box(modifier = modifier.background(Color.Gray)) }
     )

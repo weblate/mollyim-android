@@ -18,4 +18,7 @@ sealed interface AvatarPreviewEvent {
 
   /** The user tapped the avatar, which shows or hides the toolbar. */
   data object AvatarClicked : AvatarPreviewEvent
+
+  /** The user tapped the save icon in the toolbar. */
+  data object SaveClicked : AvatarPreviewEvent
 }

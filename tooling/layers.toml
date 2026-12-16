@@ -615,3 +615,9 @@ kind = "feature"
 about = "Inline search filter chips, date presets, per-field clear, and date-range validation"
 edition = "beta"
 flag = "searchFilterChips"
+
+[layers.save-profile-photos]
+kind = "feature"
+about = "Save expanded profile and group photos to device storage"
+edition = "beta"
+flag = "saveProfilePhotos"

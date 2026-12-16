@@ -39,9 +39,19 @@ class AvatarPreviewScreenTest {
 
   private val events = mutableListOf<AvatarPreviewEvent>()
 
-  private fun setContent(toolbarVisible: Boolean = true, avatar: @Composable (Modifier) -> Unit = {}) {
+  private fun setContent(
+    toolbarVisible: Boolean = true,
+    canSave: Boolean = false,
+    avatar: @Composable (Modifier) -> Unit = {}
+  ) {
     composeTestRule.setContent {
-      AvatarPreviewScreen(title = "Peter Parker", toolbarVisible = toolbarVisible, onEvent = { events += it }, avatar = avatar)
+      AvatarPreviewScreen(
+        title = "Peter Parker",
+        toolbarVisible = toolbarVisible,
+        canSave = canSave,
+        onEvent = { events += it },
+        avatar = avatar
+      )
     }
   }
 
@@ -65,6 +75,23 @@ class AvatarPreviewScreenTest {
     composeTestRule.onNodeWithTag(AvatarPreviewTestTags.BUTTON_BACK).performClick()
 
     assertThat(events).containsExactly(AvatarPreviewEvent.NavigateBackClicked)
+  }
+
+  @Test
+  fun `the save button is hidden when saving is unavailable`() {
+    setContent(canSave = false)
+
+    composeTestRule.onNodeWithTag(AvatarPreviewTestTags.BUTTON_SAVE).assertDoesNotExist()
+  }
+
+  @Test
+  fun `the save button emits save clicked when available`() {
+    setContent(canSave = true)
+
+    composeTestRule.onNodeWithTag(AvatarPreviewTestTags.BUTTON_SAVE).assertIsDisplayed()
+    composeTestRule.onNodeWithTag(AvatarPreviewTestTags.BUTTON_SAVE).performClick()
+
+    assertThat(events).containsExactly(AvatarPreviewEvent.SaveClicked)
   }
 
   @Test
