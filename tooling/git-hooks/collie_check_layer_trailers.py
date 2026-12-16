@@ -29,6 +29,10 @@ UPSTREAM_REF = re.compile(r"[A-Za-z0-9][A-Za-z0-9._/-]*")
 FULL_SHA = re.compile(r"[0-9a-f]{40}")
 # The pre-push hook may skip only the network identity check, for offline work.
 OFFLINE = "COLLIE_UPSTREAM_OFFLINE"
+SIGNAL_MIGRATIONS_PATH = (
+    "app/src/main/java/org/thoughtcrime/securesms/database/helpers/SignalDatabaseMigrations.kt"
+)
+SIGNAL_MIGRATION_CHANGE = re.compile(r"\b(?:DATABASE_VERSION|signalMigrations)\b|^\s*[+-]\s*\d+\s+to\s+")
 
 
 def git(*args, **kwargs):
@@ -258,6 +262,47 @@ def landed_on_main(base, main_ref):
     return set(git("rev-list", main_ref, f"^{base}").splitlines())
 
 
+def check_commit_guardrails(commit, label, layer):
+    """Enforce deterministic repo-root and SignalDatabaseMigrations guardrails on non-upstream commits."""
+    ok = True
+    added = [
+        path for path in git(
+            "diff-tree", "--no-commit-id", "--name-only", "--diff-filter=A", "-r", "--root", commit
+        ).splitlines()
+        if path
+    ]
+    for path in added:
+        if "/" not in path:
+            print(
+                f"{label}: adds top-level file {path!r} at the repository root; "
+                "place new files under docs/, tooling/, or .github/.",
+                file=sys.stderr,
+            )
+            ok = False
+    if layer != "upgrade":
+        touched = git(
+            "diff-tree", "--no-commit-id", "--name-only", "-r", "--root", commit, "--", SIGNAL_MIGRATIONS_PATH
+        ).strip()
+        if touched:
+            patch = git(
+                "diff-tree", "-p", "-U0", "--no-commit-id", "--root", commit, "--", SIGNAL_MIGRATIONS_PATH
+            )
+            changed_lines = [
+                line for line in patch.splitlines()
+                if (line.startswith("+") or line.startswith("-"))
+                and not line.startswith("+++")
+                and not line.startswith("---")
+            ]
+            if any(SIGNAL_MIGRATION_CHANGE.search(line) for line in changed_lines):
+                print(
+                    f"{label}: modifies SignalDatabaseMigrations (DATABASE_VERSION or signalMigrations) "
+                    "outside a verified upstream merge; put Collie schema changes in CollieDatabaseMigrations.",
+                    file=sys.stderr,
+                )
+                ok = False
+    return ok
+
+
 def check_range(base, head, *, upstream=None, main_ref="refs/remotes/origin/main"):
     base, head = resolve_commit(base), resolve_commit(head)
     catalog = catalog_at(head)
@@ -303,7 +348,10 @@ def check_range(base, head, *, upstream=None, main_ref="refs/remotes/origin/main
     for commit in commits:
         message = git("show", "-s", "--format=%B", commit)
         label = git("show", "-s", "--format=%h %s", commit).strip()
-        if check_layer(message, label, catalog) is None:
+        layer = check_layer(message, label, catalog)
+        if layer is None:
+            valid = False
+        elif not check_commit_guardrails(commit, label, layer):
             valid = False
     if valid:
         print(f"Layer trailers: checked {len(commits)} non-merge commits"
