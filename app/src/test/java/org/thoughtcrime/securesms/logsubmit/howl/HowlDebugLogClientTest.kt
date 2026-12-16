@@ -5,29 +5,65 @@
 package org.thoughtcrime.securesms.logsubmit.howl
 
 import com.fasterxml.jackson.databind.ObjectMapper
+import okhttp3.ConnectionSpec
+import okhttp3.EventListener
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Protocol
 import okhttp3.Request
 import okhttp3.Response
+import okhttp3.ResponseBody
 import okhttp3.ResponseBody.Companion.toResponseBody
 import okio.Buffer
+import okio.BufferedSource
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Test
+import org.thoughtcrime.securesms.backup.v2.barkup.BarkupDns
+import org.thoughtcrime.securesms.backup.v2.barkup.BarkupNetworkPolicy
+import org.thoughtcrime.securesms.backup.v2.barkup.BarkupSocketFactory
 import org.thoughtcrime.securesms.net.Networking
 import org.thoughtcrime.securesms.net.SocksProxy
 import java.io.File
+import java.io.IOException
 import java.security.MessageDigest
+import java.time.Instant
+import java.time.ZoneOffset
+import java.util.Locale
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
+import java.util.concurrent.atomic.AtomicReference
+import kotlin.concurrent.thread
 
 class HowlDebugLogClientTest {
 
   private val mapper = ObjectMapper()
   private val sampleRecipient = AgeBech32.encodeRecipient(ByteArray(32) { (it + 5).toByte() })
+
+  private var previousNetworkEnabled = false
+  private var previousSocksProxy: SocksProxy? = null
+
+  @Before
+  fun setUpNetwork() {
+    previousNetworkEnabled = Networking.isEnabled
+    previousSocksProxy = Networking.socksProxy
+    Networking.isEnabled = true
+    Networking.socksProxy = null
+  }
+
+  @After
+  fun restoreNetwork() {
+    Networking.isEnabled = previousNetworkEnabled
+    Networking.socksProxy = previousSocksProxy
+  }
 
   @Test
   fun `pinned collie-howl debug-log v1 contract manifest and hashes match exactly`() {
@@ -119,6 +155,16 @@ class HowlDebugLogClientTest {
     )
     assertEquals(sampleRecipient, configDefaultKeyId.keyId)
 
+    // Uppercase age1 recipient must be rejected.
+    val uppercaseErr = assertThrows(HowlUploadException::class.java) {
+      HowlDebugLogContract.validateConfig(
+        endpointUrl = "https://howl.example",
+        recipient = sampleRecipient.uppercase(Locale.US),
+        keyId = null
+      )
+    }
+    assertEquals(HowlUploadError.INVALID_CONFIG, uppercaseErr.error)
+
     for (bad in listOf("", " ", "bad key", "bad/key", "a".repeat(65), "key\nnext", "key:1")) {
       val err = assertThrows("Expected key ID rejection for $bad", HowlUploadException::class.java) {
         HowlDebugLogContract.validateKeyId(bad)
@@ -128,14 +174,126 @@ class HowlDebugLogClientTest {
   }
 
   @Test
-  fun `production transport uses Collie Networking proxy policy and disables redirects and retries`() {
-    val http = HowlDebugLogClient.newHttpClient()
-    assertFalse(http.followRedirects)
-    assertFalse(http.followSslRedirects)
-    assertFalse(http.retryOnConnectionFailure)
-    assertSame(Networking.socketFactory, http.socketFactory)
-    assertSame(Networking.proxySelectorForSocks, http.proxySelector)
-    assertSame(Networking.dns, http.dns)
+  fun `production transport uses BarkupNetworkPolicy proxy policy, enforces MODERN_TLS, and disables redirects and retries`() {
+    val http = HowlDebugLogClient.newHttpClient(allowLoopbackHttp = false)
+    try {
+      assertFalse(http.followRedirects)
+      assertFalse(http.followSslRedirects)
+      assertFalse(http.retryOnConnectionFailure)
+      assertTrue(http.socketFactory is BarkupSocketFactory)
+      assertSame(Networking.proxySelectorForSocks, http.proxySelector)
+      assertTrue(http.dns is BarkupDns)
+      assertEquals(listOf(ConnectionSpec.MODERN_TLS), http.connectionSpecs)
+    } finally {
+      (http.dns as? BarkupDns)?.cancel()
+      http.connectionPool.evictAll()
+      http.dispatcher.executorService.shutdown()
+    }
+  }
+
+  @Test
+  fun `client rejects http loopback config when allowLoopbackHttp is false without touching network`() {
+    val calls = AtomicInteger(0)
+    val countingHttp = OkHttpClient.Builder()
+      .addInterceptor {
+        calls.incrementAndGet()
+        throw AssertionError("HTTP transport must not be invoked for http://127.0.0.1 when allowLoopbackHttp=false")
+      }
+      .build()
+
+    val loopbackConfig = HowlDebugLogContract.validateConfig(
+      endpointUrl = "http://127.0.0.1:8080",
+      recipient = sampleRecipient,
+      keyId = "k1",
+      allowLoopbackHttp = true
+    )
+    val dummyAge = "age-encryption.org/v1\n-> X25519 stub\n".toByteArray()
+
+    val err = assertThrows(HowlUploadException::class.java) {
+      HowlDebugLogClient(countingHttp, allowLoopbackHttp = false).upload(loopbackConfig, dummyAge)
+    }
+    assertEquals(HowlUploadError.INVALID_CONFIG, err.error)
+    assertEquals(0, calls.get())
+  }
+
+  @Test
+  fun `policy transition cancels buffered response and in-flight upload`() {
+    val transitioned = AtomicBoolean(false)
+    val bodyText = """{"id":"collie-log-1234567890abcdefghij","expires_at":1798765432}"""
+    val mockHttp = OkHttpClient.Builder().addInterceptor { chain ->
+      val buffered = Buffer().writeUtf8(bodyText)
+      val body = object : ResponseBody() {
+        override fun contentType() = "application/json".toMediaType()
+        override fun contentLength(): Long = buffered.size
+        override fun source(): BufferedSource {
+          if (transitioned.compareAndSet(false, true)) {
+            BarkupNetworkPolicy.transition(Runnable {})
+          }
+          return buffered
+        }
+      }
+      Response.Builder()
+        .request(chain.request())
+        .protocol(Protocol.HTTP_1_1)
+        .code(201)
+        .message("Created")
+        .body(body)
+        .build()
+    }.build()
+
+    val config = HowlDebugLogContract.validateConfig("https://howl.example", sampleRecipient, "k1")
+    val body = "age-encryption.org/v1\n-> X25519 stub\n".toByteArray()
+    val err = assertThrows(HowlUploadException::class.java) {
+      HowlDebugLogClient(mockHttp).upload(config, body)
+    }
+    assertTrue(transitioned.get())
+    assertEquals(HowlUploadError.NETWORK_ERROR, err.error)
+  }
+
+  @Test
+  fun `cancel aborts an active OkHttp upload call with CANCELLED`() {
+    val entered = CountDownLatch(1)
+    val release = CountDownLatch(1)
+    val callCanceled = CountDownLatch(1)
+    val activeCall = AtomicReference<okhttp3.Call>()
+    val mockHttp = OkHttpClient.Builder()
+      .eventListener(object : EventListener() {
+        override fun canceled(call: okhttp3.Call) {
+          callCanceled.countDown()
+        }
+      })
+      .addInterceptor { chain ->
+        activeCall.set(chain.call())
+        entered.countDown()
+        release.await(10, TimeUnit.SECONDS)
+        throw IOException("canceled")
+      }
+      .build()
+
+    val client = HowlDebugLogClient(mockHttp)
+    val config = HowlDebugLogContract.validateConfig("https://howl.example", sampleRecipient, "k1")
+    val body = "age-encryption.org/v1\n-> X25519 stub\n".toByteArray()
+    val failure = AtomicReference<HowlUploadException>()
+    val worker = thread {
+      try {
+        client.upload(config, body)
+      } catch (e: HowlUploadException) {
+        failure.set(e)
+      }
+    }
+
+    try {
+      assertTrue(entered.await(10, TimeUnit.SECONDS))
+      client.cancel()
+      assertTrue(callCanceled.await(10, TimeUnit.SECONDS))
+      assertTrue(activeCall.get().isCanceled())
+      release.countDown()
+      worker.join(10_000)
+      assertEquals(HowlUploadError.CANCELLED, failure.get()?.error)
+    } finally {
+      release.countDown()
+      worker.join(10_000)
+    }
   }
 
   @Test
@@ -282,7 +440,7 @@ class HowlDebugLogClientTest {
   }
 
   @Test
-  fun `receipt JSON parser rejects malformed, duplicate-key, unsafe-id, and non-positive-expiry payloads`() {
+  fun `receipt JSON parser rejects malformed, duplicate-key, unsafe-id, and out-of-range-expiry payloads`() {
     val valid = HowlDebugLogContract.parseReceiptJson(
       """{"id":"collie-log-0123456789abcdefghij","expires_at":1800000000}""",
       ciphertextBytes = 1024L,
@@ -290,6 +448,19 @@ class HowlDebugLogClientTest {
     )
     assertEquals("collie-log-0123456789abcdefghij", valid.id)
     assertEquals(1800000000L, valid.expiresAtSeconds)
+
+    // Upper bound 9999-12-31T23:59:59Z is accepted and formats safely without throwing.
+    val maxValid = HowlDebugLogContract.parseReceiptJson(
+      """{"id":"collie-log-0123456789abcdefghij","expires_at":${HowlDebugLogContract.MAX_RECEIPT_EXPIRES_AT_SECONDS}}""",
+      ciphertextBytes = 1024L,
+      endpointHost = "howl.example"
+    )
+    assertEquals(253_402_300_799L, maxValid.expiresAtSeconds)
+    assertEquals("9999-12-31 23:59", HowlUploadUi.formatExpiryLocal(maxValid.expiresAtSeconds, ZoneOffset.UTC))
+    assertEquals(
+      "ID: collie-log-0123456789abcdefghij\nExpires: 9999-12-31T23:59:59Z",
+      HowlUploadUi.formatReceiptForClipboard(maxValid)
+    )
 
     val invalidReceipts = listOf(
       "",
@@ -302,6 +473,9 @@ class HowlDebugLogClientTest {
       """{"id":"collie-log-UPPERCASE","expires_at":1800000000}""",
       """{"id":"collie-log-0123456789abcdefghij","expires_at":0}""",
       """{"id":"collie-log-0123456789abcdefghij","expires_at":-5}""",
+      """{"id":"collie-log-0123456789abcdefghij","expires_at":${HowlDebugLogContract.MAX_RECEIPT_EXPIRES_AT_SECONDS + 1L}}""",
+      """{"id":"collie-log-0123456789abcdefghij","expires_at":${Instant.MAX.epochSecond}}""",
+      """{"id":"collie-log-0123456789abcdefghij","expires_at":${Long.MAX_VALUE}}""",
       """{"id":"collie-log-0123456789abcdefghij","expires_at":"1800000000"}""",
       """{"id":"collie-log-0123456789abcdefghij","id":"collie-log-bbbbbbbbbbbbbbbbbbbb","expires_at":1800000000}""",
       """{"id":"collie-log-0123456789abcdefghij","expires_at":1800000000} trailing"""
@@ -312,6 +486,7 @@ class HowlDebugLogClientTest {
         HowlDebugLogContract.parseReceiptJson(raw, 512L, "howl.example")
       }
       assertEquals(HowlUploadError.INVALID_RECEIPT, err.error)
+      assertNull("parseReceiptJson must not attach raw parser exception as cause", err.cause)
     }
   }
 

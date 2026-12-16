@@ -44,7 +44,9 @@ enum class HowlUploadError {
   INVALID_REQUEST,
   NETWORK_ERROR,
   HTTP_ERROR,
-  INVALID_RECEIPT
+  INVALID_RECEIPT,
+  SEALING_ERROR,
+  CANCELLED
 }
 
 /**
@@ -91,6 +93,8 @@ object HowlDebugLogContract {
   const val HEADER_KEY_ID = "X-Howl-Key-Id"
   const val LOGS_PATH_SUFFIX = "/v1/logs"
   const val MAX_RECEIPT_RESPONSE_BYTES = 16 * 1024L
+  const val MIN_RECEIPT_EXPIRES_AT_SECONDS = 1L
+  const val MAX_RECEIPT_EXPIRES_AT_SECONDS = 253_402_300_799L // 9999-12-31T23:59:59Z
 
   private val KEY_ID_REGEX = Regex("^[A-Za-z0-9_-]{1,64}$")
   private val RECEIPT_ID_REGEX = Regex("^collie-log-[a-z0-9-]{1,117}$")
@@ -208,8 +212,8 @@ object HowlDebugLogContract {
   ): HowlUploadReceipt {
     val node = try {
       JSON_MAPPER.readTree(rawJson)
-    } catch (e: IOException) {
-      throw HowlUploadException(HowlUploadError.INVALID_RECEIPT, message = "Malformed Howl receipt JSON", cause = e)
+    } catch (_: IOException) {
+      throw HowlUploadException(HowlUploadError.INVALID_RECEIPT, message = "Malformed Howl receipt JSON")
     }
 
     if (node == null || !node.isObject) {
@@ -227,8 +231,8 @@ object HowlDebugLogContract {
       throw HowlUploadException(HowlUploadError.INVALID_RECEIPT, message = "Missing or invalid Howl receipt expires_at")
     }
     val expiresAt = expiresNode.asLong()
-    if (expiresAt <= 0L) {
-      throw HowlUploadException(HowlUploadError.INVALID_RECEIPT, message = "Non-positive Howl receipt expires_at")
+    if (expiresAt !in MIN_RECEIPT_EXPIRES_AT_SECONDS..MAX_RECEIPT_EXPIRES_AT_SECONDS) {
+      throw HowlUploadException(HowlUploadError.INVALID_RECEIPT, message = "Out-of-range Howl receipt expires_at")
     }
 
     return HowlUploadReceipt(

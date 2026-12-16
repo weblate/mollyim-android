@@ -22,6 +22,7 @@ import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
+import androidx.appcompat.app.AlertDialog;
 import androidx.core.app.ActivityCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -44,6 +45,7 @@ import org.thoughtcrime.securesms.components.SearchView;
 import org.thoughtcrime.securesms.flags.CollieFlags;
 import org.thoughtcrime.securesms.logsubmit.howl.HowlUploadReceipt;
 import org.thoughtcrime.securesms.logsubmit.howl.HowlUploadUi;
+import org.thoughtcrime.securesms.service.KeyCachingService;
 import org.thoughtcrime.securesms.util.DynamicTheme;
 import org.thoughtcrime.securesms.util.FileProviderUtil;
 
@@ -119,7 +121,8 @@ public class SubmitDebugLogActivity extends BaseActivity {
   private boolean isError;
   private boolean isViewOnly;
 
-  private @Nullable String   pendingSaveFileName;
+  private @Nullable AlertDialog activeHowlDialog;
+  private @Nullable String      pendingSaveFileName;
   private @Nullable Runnable copyResetRunnable;
   private @Nullable Runnable howlCopyIdResetRunnable;
   private @Nullable Runnable howlCopyDetailsResetRunnable;
@@ -402,18 +405,29 @@ public class SubmitDebugLogActivity extends BaseActivity {
   }
 
   private void onHowlUploadClicked() {
-    if (!isHowlUploadAvailable()) {
+    if (!isHowlUploadAvailable() || isFinishing() || isDestroyed()) {
+      return;
+    }
+    if (activeHowlDialog != null && activeHowlDialog.isShowing()) {
       return;
     }
     viewModel.clearError();
-    HowlUploadUi.showUploadDialog(this, viewModel.getLastHowlConfig(), config -> {
+    AlertDialog dialog = HowlUploadUi.showUploadDialog(this, viewModel.getLastHowlConfig(), config -> {
       viewModel.onHowlUploadRequested(config);
       return kotlin.Unit.INSTANCE;
     });
+    if (dialog != null) {
+      activeHowlDialog = dialog;
+      dialog.setOnDismissListener(d -> {
+        if (activeHowlDialog == dialog) {
+          activeHowlDialog = null;
+        }
+      });
+    }
   }
 
   private boolean isHowlUploadAvailable() {
-    return CollieFlags.INSTANCE.getHowlEncryptedDebugLogs() && !isViewOnly;
+    return CollieFlags.INSTANCE.getHowlEncryptedDebugLogs() && !isViewOnly && !KeyCachingService.isLocked();
   }
 
   private void onShareSavedLog(@NonNull SavedDebugLog savedLog) {
@@ -664,13 +678,15 @@ public class SubmitDebugLogActivity extends BaseActivity {
         logWebView.setAlpha(0.25f);
         break;
       case NORMAL:
+        boolean howlAvailable = isHowlUploadAvailable();
         if (supportMenuItem != null) supportMenuItem.setVisible(true);
         if (searchMenuItem != null) searchMenuItem.setVisible(true);
-        if (uploadHowlMenuItem != null) uploadHowlMenuItem.setVisible(isHowlUploadAvailable());
+        if (uploadHowlMenuItem != null) uploadHowlMenuItem.setVisible(howlAvailable);
         progressCard.setVisibility(View.GONE);
         saveButton.setEnabled(true);
         shareButton.setEnabled(true);
-        howlUploadButton.setEnabled(isHowlUploadAvailable());
+        howlUploadButton.setVisibility(howlAvailable ? View.VISIBLE : View.GONE);
+        howlUploadButton.setEnabled(howlAvailable);
         logWebView.setAlpha(1f);
         break;
       case EXPORTING:
@@ -732,6 +748,13 @@ public class SubmitDebugLogActivity extends BaseActivity {
 
   @Override
   protected void onDestroy() {
+    if (activeHowlDialog != null) {
+      activeHowlDialog.setOnDismissListener(null);
+      if (activeHowlDialog.isShowing()) {
+        activeHowlDialog.dismiss();
+      }
+      activeHowlDialog = null;
+    }
     cancelCopyResetRunnable();
     disposables.dispose();
     super.onDestroy();

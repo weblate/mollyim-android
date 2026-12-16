@@ -9,6 +9,7 @@ import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.io.OutputStream
 import java.security.SecureRandom
+import java.util.function.BooleanSupplier
 import java.util.zip.GZIPInputStream
 import java.util.zip.GZIPOutputStream
 
@@ -34,36 +35,55 @@ object HowlDebugLogSealer {
     recipientBech32: String,
     maxUploadBytes: Int = HowlDebugLogContract.MAX_UPLOAD_BYTES,
     random: SecureRandom = SecureRandom(),
+    isCancelled: BooleanSupplier = BooleanSupplier { false },
     writePlainText: PlainTextLogWriter
   ): ByteArray {
     require(maxUploadBytes > 0) { "maxUploadBytes must be positive" }
     AgeX25519.validateRecipient(recipientBech32)
 
-    val gzippedBuffer = BoundedByteArrayOutputStream(maxUploadBytes)
-    GZIPOutputStream(gzippedBuffer).use { gzip ->
-      writePlainText.writeTo(gzip)
-      gzip.finish()
-    }
-    val gzippedBytes = gzippedBuffer.toByteArray()
+    val cancelCheck: () -> Boolean = { isCancelled.asBoolean || Thread.currentThread().isInterrupted() }
+    val gzippedBuffer = BoundedByteArrayOutputStream(maxUploadBytes, cancelCheck)
+    var gzippedBytes: ByteArray? = null
+    return try {
+      if (cancelCheck()) {
+        throw HowlUploadException(
+          error = HowlUploadError.CANCELLED,
+          message = "Howl debug log sealing was cancelled"
+        )
+      }
+      GZIPOutputStream(gzippedBuffer).use { gzip ->
+        writePlainText.writeTo(gzip)
+        gzip.finish()
+      }
+      gzippedBytes = gzippedBuffer.toByteArray()
+      gzippedBuffer.clear()
 
-    return AgeX25519.seal(
-      recipientBech32 = recipientBech32,
-      plaintext = gzippedBytes,
-      maxCiphertextBytes = maxUploadBytes.toLong(),
-      random = random
-    )
+      AgeX25519.seal(
+        recipientBech32 = recipientBech32,
+        plaintext = gzippedBytes,
+        maxCiphertextBytes = maxUploadBytes.toLong(),
+        random = random,
+        isCancelled = cancelCheck
+      )
+    } finally {
+      gzippedBuffer.clear()
+      gzippedBytes?.fill(0)
+    }
   }
 
   /**
    * Decrypts and gunzips a Howl ciphertext bundle using an age v1 identity (`AGE-SECRET-KEY-1...`).
    * Used for local round-trip verification in tests.
    */
-  @JvmStatic
   @Throws(IOException::class)
-  fun decryptAndDecompress(identityBech32: String, ciphertext: ByteArray): ByteArray {
+  internal fun decryptAndDecompress(identityBech32: String, ciphertext: ByteArray): ByteArray {
     val gzipped = AgeX25519.decrypt(identityBech32, ciphertext)
-    GZIPInputStream(ByteArrayInputStream(gzipped)).use { gunzip ->
-      return gunzip.readBytes()
+    return try {
+      GZIPInputStream(ByteArrayInputStream(gzipped)).use { gunzip ->
+        gunzip.readBytes()
+      }
+    } finally {
+      gzipped.fill(0)
     }
   }
 
@@ -73,9 +93,11 @@ object HowlDebugLogSealer {
   }
 
   private class BoundedByteArrayOutputStream(
-    private val maxBytes: Int
+    private val maxBytes: Int,
+    private val isCancelled: () -> Boolean
   ) : ByteArrayOutputStream() {
     override fun write(b: Int) {
+      checkNotCancelled()
       if (count + 1 > maxBytes) {
         throw HowlUploadException(
           error = HowlUploadError.PAYLOAD_TOO_LARGE,
@@ -89,6 +111,7 @@ object HowlDebugLogSealer {
       if (len < 0 || off < 0 || off + len > b.size) {
         throw IndexOutOfBoundsException()
       }
+      checkNotCancelled()
       if (count.toLong() + len.toLong() > maxBytes.toLong()) {
         throw HowlUploadException(
           error = HowlUploadError.PAYLOAD_TOO_LARGE,
@@ -96,6 +119,20 @@ object HowlDebugLogSealer {
         )
       }
       super.write(b, off, len)
+    }
+
+    fun clear() {
+      buf.fill(0)
+      reset()
+    }
+
+    private fun checkNotCancelled() {
+      if (isCancelled()) {
+        throw HowlUploadException(
+          error = HowlUploadError.CANCELLED,
+          message = "Howl debug log sealing was cancelled"
+        )
+      }
     }
   }
 }

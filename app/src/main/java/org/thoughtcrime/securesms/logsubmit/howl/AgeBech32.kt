@@ -26,6 +26,9 @@ internal object AgeBech32 {
   private val GENERATORS = intArrayOf(0x3b6a57b2, 0x26508e6d, 0x1ea119fa, 0x3d4233dd, 0x2a1462b3)
 
   fun decodeRecipient(recipient: String): ByteArray {
+    if (recipient.any { it in 'A'..'Z' }) {
+      throw IllegalArgumentException("Age recipient must be lowercase")
+    }
     val key = decode(recipient, RECIPIENT_HRP)
     if (key.size != KEY_LENGTH_BYTES) {
       throw IllegalArgumentException("Invalid age recipient key length")

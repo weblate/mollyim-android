@@ -65,9 +65,9 @@ object HowlUploadUi {
 
     dialog.setOnShowListener {
       dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
-        val rawUrl = endpointInput.text?.toString().orEmpty().trim(' ')
-        val rawRecipient = recipientInput.text?.toString().orEmpty().trim(' ')
-        val rawKeyId = keyIdInput.text?.toString().orEmpty().trim(' ')
+        val rawUrl = endpointInput.text?.toString().orEmpty().trim()
+        val rawRecipient = recipientInput.text?.toString().orEmpty().trim()
+        val rawKeyId = keyIdInput.text?.toString().orEmpty().trim()
         try {
           val validated = HowlDebugLogContract.validateConfig(
             endpointUrl = rawUrl,
@@ -102,6 +102,8 @@ object HowlUploadUi {
     HowlUploadError.INVALID_REQUEST,
     HowlUploadError.HTTP_ERROR,
     HowlUploadError.INVALID_RECEIPT,
+    HowlUploadError.SEALING_ERROR,
+    HowlUploadError.CANCELLED,
     null -> R.string.CollieHowlDebugLog__error_upload
   }
 

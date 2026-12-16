@@ -4,6 +4,7 @@
  */
 package org.thoughtcrime.securesms.logsubmit.howl
 
+import org.signal.libsignal.protocol.InvalidKeyException as LibSignalInvalidKeyException
 import org.signal.libsignal.protocol.ecc.ECKeyPair
 import org.signal.libsignal.protocol.ecc.ECPrivateKey
 import org.signal.libsignal.protocol.ecc.ECPublicKey
@@ -74,11 +75,13 @@ object AgeX25519 {
    */
   @JvmStatic
   @JvmOverloads
+  @Throws(IOException::class)
   fun seal(
     recipientBech32: String,
     plaintext: ByteArray,
     maxCiphertextBytes: Long = HowlDebugLogContract.MAX_UPLOAD_BYTES.toLong(),
-    random: SecureRandom = SecureRandom()
+    random: SecureRandom = SecureRandom(),
+    isCancelled: () -> Boolean = { false }
   ): ByteArray {
     val out = ByteArrayOutputStream()
     sealStream(
@@ -86,7 +89,8 @@ object AgeX25519 {
       input = ByteArrayInputStream(plaintext),
       output = out,
       maxCiphertextBytes = maxCiphertextBytes,
-      random = random
+      random = random,
+      isCancelled = isCancelled
     )
     return out.toByteArray()
   }
@@ -97,22 +101,28 @@ object AgeX25519 {
    */
   @JvmStatic
   @JvmOverloads
+  @Throws(IOException::class)
   fun sealStream(
     recipientBech32: String,
     input: InputStream,
     output: OutputStream,
     maxCiphertextBytes: Long = HowlDebugLogContract.MAX_UPLOAD_BYTES.toLong(),
-    random: SecureRandom = SecureRandom()
+    random: SecureRandom = SecureRandom(),
+    isCancelled: () -> Boolean = { false }
   ): Long {
     require(maxCiphertextBytes > 0L) { "maxCiphertextBytes must be positive" }
     val recipientPublicKey = validateRecipient(recipientBech32)
-    val ephemeralPair = ECKeyPair.generate()
-    val ephemeralPublicKey = extractRawPublicKey(ephemeralPair.publicKey)
-    val sharedSecret = computeSharedSecret(ephemeralPair.privateKey, recipientPublicKey)
-    val fileKey = ByteArray(FILE_KEY_BYTES).also(random::nextBytes)
-    val payloadNonce = ByteArray(STREAM_NONCE_BYTES).also(random::nextBytes)
+    var sharedSecret: ByteArray? = null
+    val fileKey = ByteArray(FILE_KEY_BYTES)
+    val payloadNonce = ByteArray(STREAM_NONCE_BYTES)
 
     return try {
+      val ephemeralPair = ECKeyPair.generate()
+      val ephemeralPublicKey = extractRawPublicKey(ephemeralPair.publicKey)
+      sharedSecret = computeSharedSecret(ephemeralPair.privateKey, recipientPublicKey)
+      random.nextBytes(fileKey)
+      random.nextBytes(payloadNonce)
+
       sealStreamWithMaterial(
         recipientPublicKey = recipientPublicKey,
         ephemeralPublicKey = ephemeralPublicKey,
@@ -121,11 +131,17 @@ object AgeX25519 {
         payloadNonce = payloadNonce,
         input = input,
         output = output,
-        maxCiphertextBytes = maxCiphertextBytes
+        maxCiphertextBytes = maxCiphertextBytes,
+        isCancelled = isCancelled
       )
+    } catch (e: GeneralSecurityException) {
+      throw IOException("Age X25519 sealing failed", e)
+    } catch (e: LibSignalInvalidKeyException) {
+      throw IOException("Age X25519 key agreement failed", e)
     } finally {
-      sharedSecret.fill(0)
+      sharedSecret?.fill(0)
       fileKey.fill(0)
+      payloadNonce.fill(0)
     }
   }
 
@@ -133,6 +149,7 @@ object AgeX25519 {
    * Deterministic test seam that supplies the ephemeral X25519 keypair, file key, and STREAM nonce
    * while exercising the exact production header, MAC, KDF, and STREAM AEAD framing.
    */
+  @Throws(IOException::class)
   internal fun sealDeterministicForTest(
     recipientBech32: String,
     ephemeralSecretKey: ByteArray,
@@ -146,25 +163,36 @@ object AgeX25519 {
     require(payloadNonce.size == STREAM_NONCE_BYTES) { "payloadNonce must be 16 bytes" }
 
     val recipientPublicKey = validateRecipient(recipientBech32)
-    val ephemeralPrivate = ECPrivateKey(ephemeralSecretKey)
-    val ephemeralPublicKey = computeSharedSecret(ephemeralPrivate, X25519_BASEPOINT)
-    val sharedSecret = computeSharedSecret(ephemeralPrivate, recipientPublicKey)
-
+    var sharedSecret: ByteArray? = null
+    val fileKeyCopy = fileKey.copyOf()
+    val payloadNonceCopy = payloadNonce.copyOf()
     val out = ByteArrayOutputStream()
+
     return try {
+      val ephemeralPrivate = ECPrivateKey(ephemeralSecretKey)
+      val ephemeralPublicKey = computeSharedSecret(ephemeralPrivate, X25519_BASEPOINT)
+      sharedSecret = computeSharedSecret(ephemeralPrivate, recipientPublicKey)
+
       sealStreamWithMaterial(
         recipientPublicKey = recipientPublicKey,
         ephemeralPublicKey = ephemeralPublicKey,
         sharedSecret = sharedSecret,
-        fileKey = fileKey.copyOf(),
-        payloadNonce = payloadNonce.copyOf(),
+        fileKey = fileKeyCopy,
+        payloadNonce = payloadNonceCopy,
         input = ByteArrayInputStream(plaintext),
         output = out,
-        maxCiphertextBytes = maxCiphertextBytes
+        maxCiphertextBytes = maxCiphertextBytes,
+        isCancelled = { false }
       )
       out.toByteArray()
+    } catch (e: GeneralSecurityException) {
+      throw IOException("Age X25519 sealing failed", e)
+    } catch (e: LibSignalInvalidKeyException) {
+      throw IOException("Age X25519 key agreement failed", e)
     } finally {
-      sharedSecret.fill(0)
+      sharedSecret?.fill(0)
+      fileKeyCopy.fill(0)
+      payloadNonceCopy.fill(0)
     }
   }
 
@@ -172,51 +200,55 @@ object AgeX25519 {
    * Decrypts a standard age v1 X25519 [ciphertext] using the Bech32 [identityBech32]
    * (`AGE-SECRET-KEY-1...`), verifying header MAC and all STREAM chunk authentication tags.
    */
-  @JvmStatic
-  fun decrypt(identityBech32: String, ciphertext: ByteArray): ByteArray {
+  @Throws(IOException::class)
+  internal fun decrypt(identityBech32: String, ciphertext: ByteArray): ByteArray {
     val secretKeyRaw = AgeBech32.decodeIdentity(identityBech32)
-    val identityPrivate = ECPrivateKey(secretKeyRaw)
-    val recipientPublicKey = computeSharedSecret(identityPrivate, X25519_BASEPOINT)
-    requireValidX25519PublicKey(recipientPublicKey)
-
-    val parsedHeader = parseHeader(ciphertext)
-    var fileKey: ByteArray? = null
-    for (stanza in parsedHeader.x25519Stanzas) {
-      val ephemeralPublicKey = stanza.ephemeralPublicKey
-      if (!isValidX25519PublicKey(ephemeralPublicKey)) continue
-      val sharedSecret = try {
-        computeSharedSecret(identityPrivate, ephemeralPublicKey)
-      } catch (_: Exception) {
-        continue
-      }
-      val wrapKey = deriveWrapKey(sharedSecret, ephemeralPublicKey, recipientPublicKey)
-      try {
-        val candidate = chacha20Poly1305Open(
-          key = wrapKey,
-          nonce = ByteArray(AEAD_NONCE_BYTES),
-          ciphertextWithTag = stanza.wrappedFileKey
-        )
-        if (candidate.size == FILE_KEY_BYTES) {
-          fileKey = candidate
-          break
-        }
-      } catch (_: GeneralSecurityException) {
-        // Stanza is not for this identity.
-      } finally {
-        sharedSecret.fill(0)
-        wrapKey.fill(0)
-      }
-    }
-
-    val unwrappedFileKey = fileKey ?: throw IOException("No matching X25519 recipient stanza")
-    val macKey = hkdfSha256(
-      ikm = unwrappedFileKey,
-      salt = ByteArray(0),
-      info = HEADER_MAC_INFO.toByteArray(StandardCharsets.US_ASCII),
-      length = KEY_BYTES
-    )
+    var unwrappedFileKey: ByteArray? = null
+    var macKey: ByteArray? = null
     var payloadKey: ByteArray? = null
+
     return try {
+      val identityPrivate = ECPrivateKey(secretKeyRaw)
+      val recipientPublicKey = computeSharedSecret(identityPrivate, X25519_BASEPOINT)
+      requireValidX25519PublicKey(recipientPublicKey)
+
+      val parsedHeader = parseHeader(ciphertext)
+      var fileKey: ByteArray? = null
+      for (stanza in parsedHeader.x25519Stanzas) {
+        val ephemeralPublicKey = stanza.ephemeralPublicKey
+        if (!isValidX25519PublicKey(ephemeralPublicKey)) continue
+        val sharedSecret = try {
+          computeSharedSecret(identityPrivate, ephemeralPublicKey)
+        } catch (_: Exception) {
+          continue
+        }
+        val wrapKey = deriveWrapKey(sharedSecret, ephemeralPublicKey, recipientPublicKey)
+        try {
+          val candidate = chacha20Poly1305Open(
+            key = wrapKey,
+            nonce = ByteArray(AEAD_NONCE_BYTES),
+            ciphertextWithTag = stanza.wrappedFileKey
+          )
+          if (candidate.size == FILE_KEY_BYTES) {
+            fileKey = candidate
+            break
+          }
+        } catch (_: GeneralSecurityException) {
+          // Stanza is not for this identity.
+        } finally {
+          sharedSecret.fill(0)
+          wrapKey.fill(0)
+        }
+      }
+
+      unwrappedFileKey = fileKey ?: throw IOException("No matching X25519 recipient stanza")
+      macKey = hkdfSha256(
+        ikm = unwrappedFileKey,
+        salt = ByteArray(0),
+        info = HEADER_MAC_INFO.toByteArray(StandardCharsets.US_ASCII),
+        length = KEY_BYTES
+      )
+
       val expectedMac = hmacSha256(macKey, parsedHeader.headerWithoutMac)
       if (!MessageDigest.isEqual(expectedMac, parsedHeader.headerMac)) {
         throw IOException("Invalid age header MAC")
@@ -279,9 +311,14 @@ object AgeX25519 {
         throw IOException("Missing final age STREAM chunk")
       }
       plaintext.toByteArray()
+    } catch (e: GeneralSecurityException) {
+      throw IOException("Age X25519 decryption failed", e)
+    } catch (e: LibSignalInvalidKeyException) {
+      throw IOException("Age X25519 key agreement failed", e)
     } finally {
-      unwrappedFileKey.fill(0)
-      macKey.fill(0)
+      secretKeyRaw.fill(0)
+      unwrappedFileKey?.fill(0)
+      macKey?.fill(0)
       payloadKey?.fill(0)
     }
   }
@@ -294,7 +331,8 @@ object AgeX25519 {
     payloadNonce: ByteArray,
     input: InputStream,
     output: OutputStream,
-    maxCiphertextBytes: Long
+    maxCiphertextBytes: Long,
+    isCancelled: () -> Boolean
   ): Long {
     val wrapKey = deriveWrapKey(sharedSecret, ephemeralPublicKey, recipientPublicKey)
     val macKey = hkdfSha256(
@@ -309,8 +347,20 @@ object AgeX25519 {
       info = PAYLOAD_KEY_INFO.toByteArray(StandardCharsets.US_ASCII),
       length = KEY_BYTES
     )
+    val buffer = ByteArray(CHUNK_SIZE)
 
     try {
+      fun checkNotCancelled() {
+        if (isCancelled() || Thread.currentThread().isInterrupted()) {
+          throw HowlUploadException(
+            error = HowlUploadError.CANCELLED,
+            message = "Howl debug log sealing was cancelled"
+          )
+        }
+      }
+
+      checkNotCancelled()
+
       val wrappedFileKey = chacha20Poly1305Seal(
         key = wrapKey,
         nonce = ByteArray(AEAD_NONCE_BYTES),
@@ -346,11 +396,11 @@ object AgeX25519 {
       writeChecked(payloadNonce)
 
       // 1-byte lookahead guarantees exact STREAM final-flag signaling without trailing empty chunks.
-      val buffer = ByteArray(CHUNK_SIZE)
       var pendingByte = input.read()
       var chunkIndex = 0L
 
       if (pendingByte == -1) {
+        checkNotCancelled()
         val emptyFinal = chacha20Poly1305Seal(
           key = payloadKey,
           nonce = streamNonce(0L, isFinal = true),
@@ -363,6 +413,7 @@ object AgeX25519 {
       }
 
       while (true) {
+        checkNotCancelled()
         buffer[0] = pendingByte.toByte()
         var filled = 1
         while (filled < CHUNK_SIZE) {
@@ -389,6 +440,7 @@ object AgeX25519 {
 
       return totalWritten
     } finally {
+      buffer.fill(0)
       wrapKey.fill(0)
       macKey.fill(0)
       payloadKey.fill(0)
@@ -536,8 +588,12 @@ object AgeX25519 {
     val serializedPeer = ByteArray(KEY_BYTES + 1)
     serializedPeer[0] = CURVE25519_PREFIX
     System.arraycopy(peerPublicKeyRaw, 0, serializedPeer, 1, KEY_BYTES)
-    val peerKey = ECPublicKey(serializedPeer, 0, serializedPeer.size)
-    val shared = privateKey.calculateAgreement(peerKey)
+    val shared = try {
+      val peerKey = ECPublicKey(serializedPeer, 0, serializedPeer.size)
+      privateKey.calculateAgreement(peerKey)
+    } catch (e: LibSignalInvalidKeyException) {
+      throw IOException("X25519 key agreement failed", e)
+    }
     if (shared.size != KEY_BYTES || isAllZero(shared)) {
       shared.fill(0)
       throw IOException("X25519 key agreement produced an invalid all-zero shared secret")
@@ -578,12 +634,16 @@ object AgeX25519 {
     offset: Int,
     length: Int
   ): ByteArray {
-    val cipher = Cipher.getInstance("ChaCha20-Poly1305")
-    cipher.init(Cipher.ENCRYPT_MODE, SecretKeySpec(key, "ChaCha20"), IvParameterSpec(nonce))
-    return if (length == 0) {
-      cipher.doFinal()
-    } else {
-      cipher.doFinal(plaintext, offset, length)
+    return try {
+      val cipher = Cipher.getInstance("ChaCha20-Poly1305")
+      cipher.init(Cipher.ENCRYPT_MODE, SecretKeySpec(key, "ChaCha20"), IvParameterSpec(nonce))
+      if (length == 0) {
+        cipher.doFinal()
+      } else {
+        cipher.doFinal(plaintext, offset, length)
+      }
+    } catch (e: GeneralSecurityException) {
+      throw IOException("ChaCha20-Poly1305 encryption failed", e)
     }
   }
 
@@ -599,9 +659,9 @@ object AgeX25519 {
 
   private fun hkdfSha256(ikm: ByteArray, salt: ByteArray, info: ByteArray, length: Int): ByteArray {
     val prk = hmacSha256(if (salt.isEmpty()) ByteArray(32) else salt, ikm)
+    var previous = ByteArray(0)
     try {
       val out = ByteArray(length)
-      var previous = ByteArray(0)
       var offset = 0
       var counter = 1
       while (offset < length) {
@@ -610,22 +670,31 @@ object AgeX25519 {
         mac.update(previous)
         mac.update(info)
         mac.update(counter.toByte())
-        previous = mac.doFinal()
+        val next = mac.doFinal()
+        previous.fill(0)
+        previous = next
         val copyLen = minOf(previous.size, length - offset)
         System.arraycopy(previous, 0, out, offset, copyLen)
         offset += copyLen
         counter++
       }
       return out
+    } catch (e: GeneralSecurityException) {
+      throw IOException("HKDF-SHA256 derivation failed", e)
     } finally {
       prk.fill(0)
+      previous.fill(0)
     }
   }
 
   private fun hmacSha256(key: ByteArray, data: ByteArray): ByteArray {
-    val mac = Mac.getInstance("HmacSHA256")
-    mac.init(SecretKeySpec(key, "HmacSHA256"))
-    return mac.doFinal(data)
+    return try {
+      val mac = Mac.getInstance("HmacSHA256")
+      mac.init(SecretKeySpec(key, "HmacSHA256"))
+      mac.doFinal(data)
+    } catch (e: GeneralSecurityException) {
+      throw IOException("HMAC-SHA256 computation failed", e)
+    }
   }
 
   private fun isValidX25519PublicKey(raw: ByteArray): Boolean {

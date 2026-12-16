@@ -57,7 +57,10 @@ class HowlAgeCryptoTest {
     assertEquals(74, identity.length)
     assertArrayEquals(rawKey, AgeBech32.decodeIdentity(identity))
 
-    // Reject mixed case, wrong HRP, bad checksum, wrong length, invalid characters.
+    // Reject uppercase, mixed case, wrong HRP, bad checksum, wrong length, invalid characters.
+    assertThrows(IllegalArgumentException::class.java) {
+      AgeBech32.decodeRecipient(recipient.uppercase(java.util.Locale.US))
+    }
     assertThrows(IllegalArgumentException::class.java) {
       AgeBech32.decodeRecipient("Age1" + recipient.substring(4))
     }

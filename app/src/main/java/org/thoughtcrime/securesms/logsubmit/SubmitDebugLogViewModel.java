@@ -19,6 +19,7 @@ import org.thoughtcrime.securesms.database.LogDatabase;
 import org.thoughtcrime.securesms.dependencies.AppDependencies;
 import org.thoughtcrime.securesms.flags.CollieFlags;
 import org.thoughtcrime.securesms.logsubmit.howl.HowlDropBoxConfig;
+import org.thoughtcrime.securesms.logsubmit.howl.HowlUploadError;
 import org.thoughtcrime.securesms.logsubmit.howl.HowlUploadReceipt;
 import org.thoughtcrime.securesms.logsubmit.howl.HowlUploadUi;
 import org.thoughtcrime.securesms.service.KeyCachingService;
@@ -58,7 +59,9 @@ public class SubmitDebugLogViewModel extends ViewModel {
   private final Runnable                            flushLogs;
   private final LongSupplier                        clock;
   private final BooleanSupplier                     howlEnabledSupplier;
-  private @Nullable HowlDropBoxConfig               lastHowlConfig;
+  private volatile @Nullable HowlDropBoxConfig      lastHowlConfig;
+  private @Nullable Runnable                        activeHowlUploadCancel;
+  private boolean                                   cleared;
 
   private SubmitDebugLogViewModel() {
     this(new SubmitDebugLogRepository());
@@ -360,32 +363,70 @@ public class SubmitDebugLogViewModel extends ViewModel {
   }
 
   void onHowlUploadRequested(@NonNull HowlDropBoxConfig config) {
-    if (!howlEnabledSupplier.getAsBoolean()) {
+    if (!howlEnabledSupplier.getAsBoolean() || isLockedSupplier.getAsBoolean()) {
       return;
     }
 
-    lastHowlConfig = config;
-
     synchronized (modeLock) {
-      if (!exportInFlight.compareAndSet(false, true)) {
+      if (cleared || !exportInFlight.compareAndSet(false, true)) {
         return;
       }
 
+      lastHowlConfig = config;
       errorMessageRes.postValue(null);
       mode.postValue(Mode.EXPORTING);
     }
 
-    repo.uploadEncryptedLogToHowl(config, firstViewTime, result -> {
+    final boolean[] completed = new boolean[] { false };
+    Runnable cancelHandle = repo.uploadEncryptedLogToHowl(config, firstViewTime, result -> {
+      boolean isCleared;
       synchronized (modeLock) {
+        completed[0] = true;
+        activeHowlUploadCancel = null;
         exportInFlight.set(false);
-        mode.postValue(Mode.NORMAL);
+        isCleared = cleared;
+        if (!isCleared) {
+          mode.postValue(Mode.NORMAL);
+        }
+      }
+      if (isCleared) {
+        return;
       }
       if (result.isSuccess() && result.receipt != null) {
         howlReceipt.postValue(result.receipt);
-      } else {
+      } else if (result.error != HowlUploadError.CANCELLED) {
         errorMessageRes.postValue(HowlUploadUi.errorMessageRes(result.error));
       }
     });
+
+    boolean shouldCancelImmediately = false;
+    synchronized (modeLock) {
+      if (!completed[0]) {
+        if (cleared) {
+          shouldCancelImmediately = true;
+        } else {
+          activeHowlUploadCancel = cancelHandle;
+        }
+      }
+    }
+    if (shouldCancelImmediately && cancelHandle != null) {
+      cancelHandle.run();
+    }
+  }
+
+  @Override
+  @VisibleForTesting
+  protected void onCleared() {
+    Runnable cancelHandle;
+    synchronized (modeLock) {
+      cleared = true;
+      cancelHandle = activeHowlUploadCancel;
+      activeHowlUploadCancel = null;
+    }
+    if (cancelHandle != null) {
+      cancelHandle.run();
+    }
+    super.onCleared();
   }
 
   void onInlineError(@StringRes int messageRes) {
