@@ -76,7 +76,7 @@ class RemoteBackupsSettingsViewModel : ViewModel() {
       canBackUpUsingCellular = SignalStore.backup.backupWithCellular,
       canRestoreUsingCellular = SignalStore.backup.restoreWithCellular,
       internalUser = RemoteConfig.internalUser,
-      includeDebuglog = SignalStore.internal.includeDebuglogInBackup.takeIf { RemoteConfig.internalUser },
+      includeDebuglog = null,
       backupCreationError = SignalStore.backup.backupCreationError,
       lastMessageCutoffTime = SignalStore.backup.lastUsedMessageCutoffTime,
       isLinkedDevice = SignalStore.account.isLinkedDevice
@@ -324,9 +324,9 @@ class RemoteBackupsSettingsViewModel : ViewModel() {
     ArchiveUploadProgress.cancel()
   }
 
-  fun setIncludeDebuglog(includeDebuglog: Boolean) {
-    SignalStore.internal.includeDebuglogInBackup = includeDebuglog
-    _state.update { it.copy(includeDebuglog = includeDebuglog) }
+  fun setIncludeDebuglog(@Suppress("UNUSED_PARAMETER") includeDebuglog: Boolean) {
+    SignalStore.internal.includeDebuglogInBackup = false
+    _state.update { it.copy(includeDebuglog = null) }
   }
 
   private fun refreshBackupMediaSizeState() {
