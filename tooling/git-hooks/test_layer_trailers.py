@@ -526,6 +526,28 @@ class UpstreamMergeTests(RepositoryTest):
         self.assertNotEqual(rejected.returncode, 0)
         self.assertIn("needs a Layer of kind 'upstream'", rejected.stderr)
 
+    def test_rejects_new_top_level_file_at_repo_root(self):
+        (self.repo / "STRAY.md").write_text("stray\n", encoding="utf-8")
+        self.git("add", "STRAY.md")
+        self.git("commit", "-m", "Add stray root file\n\nLayer: website")
+        self.assert_rejected("adds top-level file 'STRAY.md' at the repository root")
+
+    def test_rejects_signal_database_version_bump_outside_upgrade(self):
+        migrations = (
+            self.repo / "app/src/main/java/org/thoughtcrime/securesms/database/helpers/SignalDatabaseMigrations.kt"
+        )
+        migrations.parent.mkdir(parents=True, exist_ok=True)
+        migrations.write_text("object SignalDatabaseMigrations {\n  const val DATABASE_VERSION = 341\n}\n", encoding="utf-8")
+        self.git("add", str(migrations.relative_to(self.repo)))
+        self.git("commit", "-m", "Seed migrations\n\nLayer: upgrade")
+        self.base = self.git("rev-parse", "HEAD").stdout.strip()
+        self.git("update-ref", "refs/remotes/origin/main", self.base)
+
+        migrations.write_text("object SignalDatabaseMigrations {\n  const val DATABASE_VERSION = 342\n}\n", encoding="utf-8")
+        self.git("add", str(migrations.relative_to(self.repo)))
+        self.git("commit", "-m", "Bump Signal DB version\n\nLayer: relay")
+        self.assert_rejected("modifies SignalDatabaseMigrations (DATABASE_VERSION or signalMigrations)")
+
 
 if __name__ == "__main__":
     unittest.main()

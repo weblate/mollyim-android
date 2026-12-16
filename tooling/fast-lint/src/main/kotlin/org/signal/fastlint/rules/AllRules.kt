@@ -11,5 +11,6 @@ val ALL_RULES: List<Rule> = listOf(
   AlertDialogRule,
   DatabaseReferenceRule,
   StringResourceEscapingRule,
-  AndroidTestMethodNameRule
+  AndroidTestMethodNameRule,
+  CollieAdhocEditionRule
 )
