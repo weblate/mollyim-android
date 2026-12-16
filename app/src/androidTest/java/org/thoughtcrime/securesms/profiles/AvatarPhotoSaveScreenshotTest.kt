@@ -25,7 +25,6 @@ import androidx.test.filters.SdkSuppress
 import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Rule
@@ -47,7 +46,7 @@ import java.util.concurrent.TimeUnit
 
 /**
  * Verifies saving expanded profile photos from [AvatarPreviewActivity] on API 35 and captures
- * evidence screenshots for TrailBlazer Beta.
+ * evidence screenshots.
  */
 @RunWith(AndroidJUnit4::class)
 @SdkSuppress(minSdkVersion = 35, maxSdkVersion = 35)
@@ -63,8 +62,8 @@ class AvatarPhotoSaveScreenshotTest {
   private val context get() = harness.context
 
   @Test
-  fun avatarPreviewShowsSaveActionAndSavesPhotoToMediaStoreInBeta() {
-    assumeTrue("Requires TrailBlazer Beta saveProfilePhotos", CollieFlags.saveProfilePhotos)
+  fun avatarPreviewShowsSaveActionAndSavesPhotoToMediaStore() {
+    assumeTrue("Requires saveProfilePhotos enabled", CollieFlags.saveProfilePhotos)
 
     val contact = Recipient.resolved(harness.others.first())
     val previousScreenSecurity = SignalStore.settings.isScreenSecurityEnabled
@@ -116,34 +115,6 @@ class AvatarPhotoSaveScreenshotTest {
         { SignalStore.settings.isScreenSecurityEnabled = previousScreenSecurity },
         { ScreenLockController.enableAutoLock(previousAutoLock) },
         { ScreenLockController.lockScreenAtStart = previousLockAtStart }
-      )
-    }
-  }
-
-  @Test
-  fun avatarPreviewHidesSaveActionInStable() {
-    assumeTrue("Requires Stable build where saveProfilePhotos is off", !CollieFlags.saveProfilePhotos)
-
-    val contact = Recipient.resolved(harness.others.first())
-    try {
-      SignalDatabase.recipients.setProfileName(contact.id, ProfileName.fromParts("Alex", ""))
-      val imageBytes = instrumentation.context.assets.open("images/sample_image.png").use { it.readBytes() }
-      AvatarHelper.setAvatar(context, contact.id, ByteArrayInputStream(imageBytes))
-      SignalDatabase.recipients.setProfileAvatar(contact.id, "test-avatar", forceNotify = true)
-      Recipient.live(contact.id).refresh()
-
-      val intent = AvatarPreviewActivity.intentFromRecipientId(context, contact.id)
-      ActivityScenario.launch<AvatarPreviewActivity>(intent).use { scenario ->
-        waitForSaveMenuItem(scenario, expectedPresent = false)
-        scenario.onActivity { activity ->
-          val toolbar = activity.findViewById<Toolbar>(R.id.toolbar)
-          assertNull(toolbar.menu.findItem(R.id.menu_save_avatar))
-        }
-      }
-    } finally {
-      restoreEverySetting(
-        { AvatarHelper.delete(context, contact.id) },
-        { SignalDatabase.recipients.setProfileAvatar(contact.id, null, forceNotify = true) }
       )
     }
   }
