@@ -110,7 +110,11 @@ class PrWorkflowGradleProfileTests(unittest.TestCase):
             args = args_log.read_text(encoding="utf-8")
             self.assertIn("--profile", args)
             self.assertIn("--build-cache", args)
+            self.assertIn("--parallel", args)
+            self.assertIn("--max-workers=2", args)
             self.assertIn("-PcollieAppTestShards=4", args)
+            self.assertIn("-PcollieAppTestForks=2", args)
+            self.assertIn("-PcollieAppTestMaxHeap=1536m", args)
             self.assertEqual(json.loads((runner_temp / "gradle-profile-timing.json").read_text())["exit_code"], 0)
 
             failed = run_shard("app-3", "true", fake_exit=1)
@@ -118,6 +122,7 @@ class PrWorkflowGradleProfileTests(unittest.TestCase):
             args = args_log.read_text(encoding="utf-8")
             self.assertIn("-PcollieAppTestShard=3", args)
             self.assertIn("-PcollieAppTestShards=4", args)
+            self.assertIn("--parallel", args)
             self.assertNotIn("--build-cache", args)
             self.assertEqual(json.loads((runner_temp / "gradle-profile-timing.json").read_text())["exit_code"], 1)
 
@@ -128,11 +133,19 @@ class PrWorkflowGradleProfileTests(unittest.TestCase):
             args = args_log.read_text(encoding="utf-8")
             self.assertNotIn("--profile", args)
             self.assertIn("--build-cache", args)
+            self.assertIn("--parallel", args)
+            self.assertIn("--max-workers=2", args)
             self.assertFalse((runner_temp / "gradle-profile-timing.json").exists())
 
+            build_cache.mkdir(parents=True, exist_ok=True)
             modules = run_shard("modules", "true", fake_exit=0)
             self.assertEqual(modules.returncode, 0)
-            self.assertNotIn("--profile", args_log.read_text(encoding="utf-8"))
+            self.assertFalse(build_cache.exists())
+            args = args_log.read_text(encoding="utf-8")
+            self.assertNotIn("--profile", args)
+            self.assertIn("--parallel", args)
+            self.assertIn("--max-workers=2", args)
+            self.assertIn("--build-cache", args)
 
     def test_collect_diagnostics_copies_native_profile_and_compact_context(self):
         script = extract_step_script(self.workflow, "Collect Gradle profile diagnostics")
