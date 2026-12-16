@@ -11,20 +11,25 @@ import assertk.assertions.isFalse
 import assertk.assertions.isNotNull
 import assertk.assertions.isTrue
 import assertk.fail
+import io.mockk.clearMocks
+import io.mockk.clearStaticMockk
 import io.mockk.every
+import io.mockk.isMockKMock
 import io.mockk.justRun
 import io.mockk.mockk
 import io.mockk.mockkObject
 import io.mockk.mockkStatic
 import io.mockk.spyk
 import io.mockk.slot
-import io.mockk.unmockkAll
+import io.mockk.unmockkObject
 import io.mockk.unmockkStatic
 import io.mockk.verify
 import io.mockk.verifyOrder
 import net.zetetic.database.sqlcipher.SQLiteTransactionListener
 import org.junit.After
+import org.junit.AfterClass
 import org.junit.Before
+import org.junit.BeforeClass
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -120,6 +125,22 @@ class GroupsV2StateProcessorTest {
     private val otherAci: ACI = ACI.from(UUID.randomUUID())
     private val selfAndOthers: List<DecryptedMember> = listOf(member(selfAci), member(otherAci))
     private val others: List<DecryptedMember> = listOf(member(otherAci))
+
+    @JvmStatic
+    @BeforeClass
+    fun setUpClass() {
+      Log.initialize(SystemOutLogger())
+      SignalProtocolLoggerProvider.setProvider(CustomSignalProtocolLogger())
+      mockkObject(SignalStore, SignalDatabase, ProfileAndMessageHelper)
+      mockkStatic(AppDependencies::class)
+    }
+
+    @JvmStatic
+    @AfterClass
+    fun tearDownClass() {
+      unmockkStatic(AppDependencies::class)
+      unmockkObject(SignalStore, SignalDatabase, ProfileAndMessageHelper)
+    }
   }
 
   @get:Rule
@@ -138,11 +159,9 @@ class GroupsV2StateProcessorTest {
 
   @Before
   fun setUp() {
-    mockkObject(SignalStore)
+    clearMocks(SignalStore, SignalDatabase, ProfileAndMessageHelper)
+    clearStaticMockk(AppDependencies::class)
     every { SignalStore.internal.gv2IgnoreP2PChanges } returns false
-
-    Log.initialize(SystemOutLogger())
-    SignalProtocolLoggerProvider.setProvider(CustomSignalProtocolLogger())
 
     groupTable = mockk()
     recipientTable = mockk()
@@ -153,19 +172,16 @@ class GroupsV2StateProcessorTest {
     profileAndMessageHelper = spyk(ProfileAndMessageHelper(serviceIds.aci, masterKey, groupId))
     jobManager = mockk()
 
-    mockkStatic(AppDependencies::class)
     every { AppDependencies.jobManager } returns jobManager
     every { AppDependencies.signalServiceAccountManager.getGroupsV2Api() } returns groupsV2API
     every { AppDependencies.groupsV2Authorization } returns groupsV2Authorization
     every { AppDependencies.groupsV2Operations } returns groupsV2Operations
 
-    mockkObject(SignalDatabase)
     every { SignalDatabase.groups } returns groupTable
     every { SignalDatabase.recipients } returns recipientTable
     every { SignalDatabase.threads } returns threadTable
     every { SignalDatabase.runPostSuccessfulTransaction(any(), any(), any()) } answers { secondArg<Runnable>().run() }
 
-    mockkObject(ProfileAndMessageHelper)
     every { ProfileAndMessageHelper.create(any(), any(), any()) } returns profileAndMessageHelper
 
     every { recipientTable.isProfileSharing(groupId) } answers { false }
@@ -177,7 +193,14 @@ class GroupsV2StateProcessorTest {
 
   @After
   fun tearDown() {
-    unmockkAll()
+    for (cls in listOf(GroupAdmission::class, SignalStore::class, Recipient::class, DecryptedGroupUtil::class, StorageSyncHelper::class)) {
+      if (isMockKMock(cls, regular = false, staticMock = true)) {
+        unmockkStatic(cls)
+      }
+    }
+    if (isMockKMock(Recipient, regular = false, objectMock = true)) {
+      unmockkObject(Recipient)
+    }
   }
 
   private fun given(init: GroupStateTestData.() -> Unit) {

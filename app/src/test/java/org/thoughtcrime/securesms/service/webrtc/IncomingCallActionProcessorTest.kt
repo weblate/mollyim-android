@@ -12,14 +12,17 @@ import assertk.assertions.isFalse
 import assertk.assertions.isNull
 import assertk.assertions.isSameInstanceAs
 import assertk.assertions.isTrue
+import io.mockk.clearMocks
+import io.mockk.clearStaticMockk
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkObject
 import io.mockk.mockkStatic
-import io.mockk.unmockkAll
+import io.mockk.unmockkObject
+import io.mockk.unmockkStatic
 import io.mockk.verify
 import io.mockk.verifyOrder
-import org.junit.After
+import org.junit.AfterClass
 import org.junit.Before
 import org.junit.BeforeClass
 import org.junit.Rule
@@ -64,11 +67,20 @@ class IncomingCallActionProcessorTest {
     @BeforeClass
     fun setUpClass() {
       Log.initialize(SystemOutLogger())
+      mockkObject(Recipient.Companion, SignalDatabase.Companion, AppDependencies)
+      mockkStatic(DoNotDisturbUtil::class)
+    }
+
+    @JvmStatic
+    @AfterClass
+    fun tearDownClass() {
+      unmockkStatic(DoNotDisturbUtil::class)
+      unmockkObject(Recipient.Companion, SignalDatabase.Companion, AppDependencies)
     }
   }
 
   @get:Rule
-  val signalStore = MockSignalStoreRule(relaxed = setOf(SettingsValues::class))
+  val signalStore = MockSignalStoreRule(relaxed = setOf(SettingsValues::class), mockCompanion = false)
 
   private val callManager: CallManager = mockk(relaxed = true)
   private val webRtcInteractor: WebRtcInteractor = mockk(relaxed = true)
@@ -79,23 +91,18 @@ class IncomingCallActionProcessorTest {
 
   @Before
   fun setUp() {
+    clearMocks(Recipient.Companion, SignalDatabase.Companion, AppDependencies)
+    clearStaticMockk(DoNotDisturbUtil::class)
+
     every { webRtcInteractor.callManager } returns callManager
     every { webRtcInteractor.startWebRtcCallActivityIfPossible() } returns true
     every { router.cameraState } returns CameraState(CameraState.Direction.FRONT, 2)
 
-    mockkObject(Recipient.Companion)
     every { Recipient.resolved(any()) } returns mockk(relaxed = true)
 
-    mockkObject(SignalDatabase.Companion)
     every { SignalDatabase.calls } returns mockk(relaxed = true)
 
-    mockkStatic(DoNotDisturbUtil::class)
     every { DoNotDisturbUtil.shouldDisturbUserWithCall(any(), any()) } returns true
-  }
-
-  @After
-  fun tearDown() {
-    unmockkAll()
   }
 
   @Test
@@ -490,7 +497,6 @@ class IncomingCallActionProcessorTest {
 
   @Test
   fun `Given an accepted call still connecting, when I handleLocalHangup, then I expect the call to be hung up without a reject`() {
-    mockkObject(AppDependencies)
     every { AppDependencies.signalServiceAccountManager } returns mockk(relaxed = true)
     every { AppDependencies.signalServiceMessageSender } returns mockk(relaxed = true)
     val state = incomingRingingCall(accepted = true)
@@ -506,7 +512,6 @@ class IncomingCallActionProcessorTest {
 
   @Test
   fun `Given an accepted telecom call, when I handleLocalHangup, then I expect telecom to be told the hangup was local`() {
-    mockkObject(AppDependencies)
     every { AppDependencies.signalServiceAccountManager } returns mockk(relaxed = true)
     every { AppDependencies.signalServiceMessageSender } returns mockk(relaxed = true)
     val state = incomingRingingCall(accepted = true, usesTelecom = true)
@@ -563,7 +568,6 @@ class IncomingCallActionProcessorTest {
 
   @Test
   fun `Given a call accepted and hung up before ringing, when it starts ringing, then I expect it to be hung up without a reject`() {
-    mockkObject(AppDependencies)
     every { AppDependencies.signalServiceAccountManager } returns mockk(relaxed = true)
     every { AppDependencies.signalServiceMessageSender } returns mockk(relaxed = true)
     val state = incomingRingingCall(accepted = true, usesTelecom = true, localRinging = false, denyPending = true)

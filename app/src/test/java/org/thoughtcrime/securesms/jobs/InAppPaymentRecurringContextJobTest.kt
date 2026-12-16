@@ -7,14 +7,20 @@ import assertk.assertions.isEqualTo
 import assertk.assertions.isNotNull
 import assertk.assertions.isNull
 import assertk.assertions.isTrue
+import io.mockk.clearMocks
+import io.mockk.clearStaticMockk
 import io.mockk.every
+import io.mockk.isMockKMock
 import io.mockk.mockk
 import io.mockk.mockkObject
 import io.mockk.mockkStatic
-import io.mockk.unmockkAll
+import io.mockk.unmockkObject
+import io.mockk.unmockkStatic
 import io.mockk.verify
 import org.junit.After
+import org.junit.AfterClass
 import org.junit.Before
+import org.junit.BeforeClass
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -51,20 +57,40 @@ import kotlin.time.Duration.Companion.milliseconds
 @Config(manifest = Config.NONE, application = Application::class)
 class InAppPaymentRecurringContextJobTest {
 
+  companion object {
+    @JvmStatic
+    @BeforeClass
+    fun setUpClass() {
+      Log.initialize(SystemOutLogger())
+      InAppPaymentsTestRule.installClassMocks(mockSignalStore = false)
+      mockkObject(Recipient)
+      mockkStatic(StorageSyncHelper::class)
+    }
+
+    @JvmStatic
+    @AfterClass
+    fun tearDownClass() {
+      unmockkStatic(StorageSyncHelper::class)
+      unmockkObject(Recipient)
+      InAppPaymentsTestRule.uninstallClassMocks(mockSignalStore = false)
+    }
+  }
+
   @get:Rule
-  val mockSignalStore = MockSignalStoreRule()
+  val mockSignalStore = MockSignalStoreRule(mockCompanion = false)
 
   @get:Rule
   val appDependencies = MockAppDependenciesRule()
 
   @get:Rule
-  val inAppPaymentsTestRule = InAppPaymentsTestRule()
+  val inAppPaymentsTestRule = InAppPaymentsTestRule(classScopedMocks = true, stubSignalStore = false)
 
   lateinit var recipientTable: RecipientTable
 
   @Before
   fun setUp() {
-    Log.initialize(SystemOutLogger())
+    clearMocks(Recipient)
+    clearStaticMockk(StorageSyncHelper::class)
 
     every { mockSignalStore.account.isRegistered } returns true
     every { mockSignalStore.account.isLinkedDevice } returns false
@@ -73,13 +99,10 @@ class InAppPaymentRecurringContextJobTest {
     recipientTable = mockk(relaxed = true)
     every { SignalDatabase.recipients } returns recipientTable
 
-    mockkObject(Recipient)
     every { Recipient.self() } returns Recipient()
 
-    mockkStatic(StorageSyncHelper::class)
     every { StorageSyncHelper.scheduleSyncForDataChange() } returns Unit
 
-    mockkObject(InAppPaymentsRepository)
     every { InAppPaymentsRepository.generateRequestCredential() } returns mockk {
       every { serialize() } returns byteArrayOf()
       every { request } returns mockk()
@@ -100,7 +123,9 @@ class InAppPaymentRecurringContextJobTest {
 
   @After
   fun tearDown() {
-    unmockkAll()
+    if (isMockKMock(BackupRepository, regular = false, objectMock = true)) {
+      unmockkObject(BackupRepository)
+    }
   }
 
   @Test

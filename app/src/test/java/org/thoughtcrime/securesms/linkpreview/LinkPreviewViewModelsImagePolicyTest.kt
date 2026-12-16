@@ -10,20 +10,25 @@ import android.os.Looper
 import androidx.lifecycle.Observer
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModelStore
+import io.mockk.clearMocks
+import io.mockk.clearStaticMockk
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkObject
 import io.mockk.mockkStatic
-import io.mockk.unmockkAll
+import io.mockk.unmockkObject
+import io.mockk.unmockkStatic
 import io.mockk.verify
 import io.reactivex.rxjava3.core.Single
 import io.reactivex.rxjava3.subjects.SingleSubject
 import org.junit.After
+import org.junit.AfterClass
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Before
+import org.junit.BeforeClass
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -47,6 +52,20 @@ class LinkPreviewViewModelsImagePolicyTest {
   companion object {
     private const val WEB_URL = "https://news.collie.im/article"
     private const val STICKER_URL = "https://signal.art/addstickers/#pack_id=aabb&pack_key=ccdd"
+
+    @JvmStatic
+    @BeforeClass
+    fun setUpClass() {
+      mockkObject(SignalStore)
+      mockkStatic(SignalStore::class)
+    }
+
+    @JvmStatic
+    @AfterClass
+    fun tearDownClass() {
+      unmockkStatic(SignalStore::class)
+      unmockkObject(SignalStore)
+    }
   }
 
   @get:Rule val rx = RxPluginsRule()
@@ -61,8 +80,8 @@ class LinkPreviewViewModelsImagePolicyTest {
 
   @Before
   fun setUp() {
-    mockkObject(SignalStore)
-    mockkStatic(SignalStore::class)
+    clearMocks(SignalStore)
+    clearStaticMockk(SignalStore::class)
     every { SignalStore.settings } returns settings
     every { settings.isLinkPreviewsEnabled } returns true
     every { settings.isWebLinkPreviewImagesEnabled } answers { includeImages }
@@ -74,7 +93,6 @@ class LinkPreviewViewModelsImagePolicyTest {
     removeObservers.forEach { it() }
     viewModels.clear()
     rx.defaultScheduler.triggerActions()
-    unmockkAll()
   }
 
   @Test

@@ -46,7 +46,7 @@ import org.whispersystems.signalservice.internal.push.SyncMessage
 class SyncMessageProcessorTest_viewOnce {
 
   @get:Rule
-  val recipients = RecipientTestRule()
+  val recipients = RecipientTestRule(mockSignalStoreCompanion = true)
 
   private lateinit var destinationId: RecipientId
 

@@ -2,6 +2,8 @@ package org.thoughtcrime.securesms.jobs
 
 import android.app.Application
 import androidx.test.core.app.ApplicationProvider
+import io.mockk.clearMocks
+import io.mockk.clearStaticMockk
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkObject
@@ -13,11 +15,13 @@ import io.mockk.verify
 import okio.ByteString
 import okio.ByteString.Companion.toByteString
 import org.junit.After
+import org.junit.AfterClass
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
 import org.junit.Before
+import org.junit.BeforeClass
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -49,6 +53,25 @@ import org.whispersystems.signalservice.api.crypto.protos.EnvelopeMetadata as En
 @RunWith(RobolectricTestRunner::class)
 @Config(manifest = Config.NONE, application = Application::class, sdk = [35])
 class PushProcessMessageJobCallPermissionTest {
+  companion object {
+    @JvmStatic
+    @BeforeClass
+    fun setUpClass() {
+      Log.initialize(SystemOutLogger())
+      CallPermissionTestEnvironment.installClassMocks()
+      mockkStatic(AppDependencies::class, MessageContentProcessor::class, RecipientIds::class)
+      mockkObject(MessageContentProcessor.Companion, RecipientIds)
+    }
+
+    @JvmStatic
+    @AfterClass
+    fun tearDownClass() {
+      unmockkObject(MessageContentProcessor.Companion, RecipientIds)
+      unmockkStatic(AppDependencies::class, MessageContentProcessor::class, RecipientIds::class)
+      CallPermissionTestEnvironment.uninstallClassMocks()
+    }
+  }
+
   private val policy = CallPermissionTestEnvironment()
   private val processor: MessageContentProcessor = mockk(relaxed = true)
   private val envelope = Envelope(clientTimestamp = 1_000, serverTimestamp = 1_000)
@@ -57,10 +80,9 @@ class PushProcessMessageJobCallPermissionTest {
 
   @Before
   fun setUp() {
-    Log.initialize(SystemOutLogger())
-    policy.setUp()
-    mockkStatic(AppDependencies::class, MessageContentProcessor::class, RecipientIds::class)
-    mockkObject(MessageContentProcessor.Companion, RecipientIds)
+    policy.setUp(classScopedMocks = true)
+    clearStaticMockk(AppDependencies::class, MessageContentProcessor::class, RecipientIds::class)
+    clearMocks(MessageContentProcessor.Companion, RecipientIds)
     every { MessageContentProcessor.create(any()) } returns processor
     every { AppDependencies.jobManager } returns mockk { every { isQueueEmpty(any()) } returns false }
     every { RecipientIds.from(any<ServiceId>()) } returns RecipientId.from(7)
@@ -68,9 +90,7 @@ class PushProcessMessageJobCallPermissionTest {
 
   @After
   fun tearDown() {
-    unmockkObject(MessageContentProcessor.Companion, RecipientIds)
-    unmockkStatic(AppDependencies::class, MessageContentProcessor::class, RecipientIds::class)
-    policy.tearDown()
+    policy.tearDown(classScopedMocks = true)
   }
 
   @Test

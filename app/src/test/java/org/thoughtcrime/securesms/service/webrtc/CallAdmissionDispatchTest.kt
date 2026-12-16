@@ -3,17 +3,20 @@ package org.thoughtcrime.securesms.service.webrtc
 import android.app.Application
 import androidx.test.core.app.ApplicationProvider
 import io.mockk.every
+import io.mockk.isMockKMock
 import io.mockk.mockk
 import io.mockk.mockkStatic
 import io.mockk.unmockkStatic
 import io.mockk.verify
 import org.junit.After
+import org.junit.AfterClass
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
+import org.junit.BeforeClass
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -57,6 +60,21 @@ import java.util.concurrent.TimeUnit
 @RunWith(RobolectricTestRunner::class)
 @Config(manifest = Config.NONE, application = Application::class, instrumentedPackages = ["org.signal.ringrtc"])
 class CallAdmissionDispatchTest {
+  companion object {
+    @JvmStatic
+    @BeforeClass
+    fun setUpClass() {
+      Log.initialize(SystemOutLogger())
+      CallPermissionTestEnvironment.installClassMocks()
+    }
+
+    @JvmStatic
+    @AfterClass
+    fun tearDownClass() {
+      CallPermissionTestEnvironment.uninstallClassMocks()
+    }
+  }
+
   private val policy = CallPermissionTestEnvironment()
   private lateinit var queue: ControlledExecutor
   private lateinit var manager: SignalCallManager
@@ -66,8 +84,7 @@ class CallAdmissionDispatchTest {
 
   @Before
   fun setUp() {
-    Log.initialize(SystemOutLogger())
-    policy.setUp()
+    policy.setUp(classScopedMocks = true)
     queue = ControlledExecutor()
     manager = SignalCallManager(ApplicationProvider.getApplicationContext(), native, queue)
     ReflectionHelpers.setField(manager, "needsToSetSelfUuid", false)
@@ -75,8 +92,10 @@ class CallAdmissionDispatchTest {
 
   @After
   fun tearDown() {
-    unmockkStatic(GroupManager::class)
-    policy.tearDown()
+    if (isMockKMock(GroupManager::class, regular = false, staticMock = true)) {
+      unmockkStatic(GroupManager::class)
+    }
+    policy.tearDown(classScopedMocks = true)
     queue.shutdownNow()
   }
 

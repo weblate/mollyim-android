@@ -35,7 +35,7 @@ import org.thoughtcrime.securesms.testutil.SnapshotKeyValuePersistentStorage
 @RunWith(RobolectricTestRunner::class)
 @Config(manifest = Config.NONE, application = Application::class)
 class SmartChatTabsCriteriaBridgeTest {
-  @get:Rule val recipients = RecipientTestRule()
+  @get:Rule val recipients = RecipientTestRule(mockSignalStoreCompanion = true)
 
   @Before
   fun setUp() {

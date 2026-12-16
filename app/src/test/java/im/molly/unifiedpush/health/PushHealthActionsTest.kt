@@ -44,7 +44,7 @@ import java.util.concurrent.Executor
 @Config(manifest = Config.NONE, application = Application::class, sdk = [28])
 class PushHealthActionsTest {
   @get:Rule val dependencies = MockAppDependenciesRule()
-  @get:Rule val signalStore = MockSignalStoreRule()
+  @get:Rule val signalStore = MockSignalStoreRule(mockCompanion = false)
 
   private val values = spyk(UnifiedPushValues(KeyValueStore(MockKeyValuePersistentStorage.withDataSet(KeyValueDataSet()))))
   private var mode = ForceWebsocketMode.DISABLED_AUTOMATICALLY
@@ -58,7 +58,7 @@ class PushHealthActionsTest {
   @Before
   fun setUp() {
     Log.initialize(SystemOutLogger())
-    every { SignalStore.unifiedpush } returns values
+    signalStore.stubUnifiedPush(values)
     every { SignalStore.account.isLinkedDevice } returns false
     every { SignalStore.settings.preferredNotificationMethod } returns NotificationDeliveryMethod.UNIFIEDPUSH
     every { SignalStore.settings.forceWebsocketMode } answers { mode }

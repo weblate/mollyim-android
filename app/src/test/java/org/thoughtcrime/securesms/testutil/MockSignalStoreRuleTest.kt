@@ -85,3 +85,19 @@ class MockSignalStoreRuleTest {
     RemoteConfig.initialized = false
   }
 }
+
+@RunWith(RobolectricTestRunner::class)
+@Config(application = Application::class, manifest = Config.NONE)
+class InjectedMockSignalStoreRuleTest {
+  @get:Rule
+  val store = MockSignalStoreRule(mockCompanion = false)
+
+  @Test
+  fun `injected store mode provides values without mocking SignalStore companion`() {
+    assertTrue(SignalStore.isInitialized)
+    assertSame(store.account, SignalStore.account)
+    assertSame(store.remoteConfig, SignalStore.remoteConfig)
+    assertSame(store.callPermissions, SignalStore.callPermissions)
+    assertSame(store.collieChatFolders, SignalStore.collieChatFolders)
+  }
+}

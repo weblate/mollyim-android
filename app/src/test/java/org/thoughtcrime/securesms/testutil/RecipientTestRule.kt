@@ -45,9 +45,12 @@ import kotlin.random.Random
  * Test rule for unit tests that need to insert recipients and groups into the database. Handles
  * the various database, dependencies, and store setup/teardown. Self is created by default.
  */
-class RecipientTestRule : TestRule {
+class RecipientTestRule(mockSignalStoreCompanion: Boolean = false) : TestRule {
 
-  val signalStore = MockSignalStoreRule(relaxed = setOf(SettingsValues::class, ReleaseChannelValues::class, NotificationProfileValues::class))
+  val signalStore = MockSignalStoreRule(
+    relaxed = setOf(SettingsValues::class, ReleaseChannelValues::class, NotificationProfileValues::class),
+    mockCompanion = mockSignalStoreCompanion
+  )
   val signalDatabase = SignalDatabaseRule()
   val appDependencies = MockAppDependenciesRule()
 

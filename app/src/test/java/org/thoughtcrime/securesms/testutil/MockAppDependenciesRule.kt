@@ -24,21 +24,25 @@ import kotlin.reflect.full.memberProperties
  */
 class MockAppDependenciesRule : ExternalResource() {
 
-  private val skipList = setOf(
-    "application",
-    "databaseObserver",
-    "groupsV2Authorization",
-    "isInitialized",
-    "networkProxyState",
-    "okHttpClient",
-    "signalOkHttpClient",
-    "webSocketObserver"
-  )
+  companion object {
+    private val skipList = setOf(
+      "application",
+      "databaseObserver",
+      "groupsV2Authorization",
+      "isInitialized",
+      "networkProxyState",
+      "okHttpClient",
+      "signalOkHttpClient",
+      "webSocketObserver"
+    )
 
-  private val properties = AppDependencies::class
-    .memberProperties
-    .filter { it.visibility == KVisibility.PUBLIC }
-    .filterNot { skipList.contains(it.name) }
+    private val properties by lazy {
+      AppDependencies::class
+        .memberProperties
+        .filter { it.visibility == KVisibility.PUBLIC }
+        .filterNot { skipList.contains(it.name) }
+    }
+  }
 
   override fun before() {
     ApplicationInstance.setForTests(ApplicationProvider.getApplicationContext())
@@ -46,18 +50,20 @@ class MockAppDependenciesRule : ExternalResource() {
 
     if (!AppDependencies.isInitialized) {
       AppDependencies.init(MockApplicationDependencyProvider())
+      // Materialize lazy properties once while ApplicationInstance is set and outside MockK verify/every blocks.
+      properties.forEach { it.get(AppDependencies) }
     }
   }
 
   override fun after() {
-    properties
-      .forEach { property ->
-        val dependency = property.get(AppDependencies)
-        // Other rules can replace a dependency with a real instance, such as a recipient cache.
-        if (dependency != null && isMockKMock(dependency)) {
-          clearMocks(dependency)
-        }
-      }
+    val mocksToClear = properties.mapNotNull { property ->
+      val dependency = property.get(AppDependencies)
+      // Other rules can replace a dependency with a real instance, such as a recipient cache.
+      if (dependency != null && isMockKMock(dependency)) dependency else null
+    }
+    if (mocksToClear.isNotEmpty()) {
+      clearMocks(mocksToClear.first(), *mocksToClear.drop(1).toTypedArray())
+    }
     ApplicationInstance.clearForTests()
   }
 }
