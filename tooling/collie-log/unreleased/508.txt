@@ -1,0 +1,3 @@
+topic: push
+pr: 508
+Updated the UnifiedPush connector to 3.3.6 and improved local encrypted push relay reset on linked devices.
