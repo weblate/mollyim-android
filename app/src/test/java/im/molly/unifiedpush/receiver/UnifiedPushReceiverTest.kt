@@ -175,6 +175,7 @@ class UnifiedPushReceiverTest {
     val endpoint = mockk<PushEndpoint>()
     every { endpoint.url } returns "https://example.org/push"
     every { endpoint.pubKeySet } returns null
+    every { endpoint.temporary } returns false
     every { values.endpoint } returns endpoint.url
     receiver.onRegistrationFailed(context, FailedReason.NETWORK, "instance")
     receiver.onNewEndpoint(context, endpoint, "instance")
@@ -195,7 +196,7 @@ class UnifiedPushReceiverTest {
     every { values.endpoint } returns null
     every { values.endpoint = any() } returns Unit
     every { values.airGapped } returns false
-    val endpoint = PushEndpoint("https://example.org/push", PublicKeySet("pub-key", "auth-secret"))
+    val endpoint = PushEndpoint("https://example.org/push", PublicKeySet("pub-key", "auth-secret"), false)
 
     receiver.onNewEndpoint(context, endpoint, "default")
 
@@ -208,7 +209,7 @@ class UnifiedPushReceiverTest {
     fakeAccount()
     values.device = null
     mockPendingEndpointStorage()
-    val endpoint = PushEndpoint("https://push.example.invalid/first", null)
+    val endpoint = PushEndpoint("https://push.example.invalid/first", null, false)
 
     UnifiedPushReceiver().onNewEndpoint(context, endpoint, "default")
 
@@ -231,7 +232,7 @@ class UnifiedPushReceiverTest {
     failed = true
     retryScheduled = true
     mockPendingEndpointStorage()
-    val endpoint = PushEndpoint("https://push.example.invalid/new", null)
+    val endpoint = PushEndpoint("https://push.example.invalid/new", null, false)
 
     UnifiedPushReceiver().onNewEndpoint(context, endpoint, "default")
 
@@ -252,7 +253,7 @@ class UnifiedPushReceiverTest {
     val lease = checkNotNull(UnifiedPushAccountTransition.acquireLease())
 
     try {
-      UnifiedPushReceiver().onNewEndpoint(context, PushEndpoint(values.endpoint!!, PublicKeySet("public-key", "auth-key")), "default")
+      UnifiedPushReceiver().onNewEndpoint(context, PushEndpoint(values.endpoint!!, PublicKeySet("public-key", "auth-key"), false), "default")
 
       assertTrue(UnifiedPushLifecycle.isCurrentGeneration(lease.generation))
       assertNotNull(UnifiedPushAccountTransition.acquireFetchLease(UnifiedPushAccountTransition.fetchAuthorization(lease))?.also { it.close() })
@@ -271,7 +272,7 @@ class UnifiedPushReceiverTest {
     val lease = checkNotNull(UnifiedPushAccountTransition.acquireLease())
 
     try {
-      UnifiedPushReceiver().onNewEndpoint(context, PushEndpoint(values.endpoint!!, null), "default")
+      UnifiedPushReceiver().onNewEndpoint(context, PushEndpoint(values.endpoint!!, null, false), "default")
 
       assertTrue(UnifiedPushLifecycle.isCurrentGeneration(lease.generation))
       assertEquals("default", values.endpointInstance)
@@ -291,7 +292,7 @@ class UnifiedPushReceiverTest {
     val lease = checkNotNull(UnifiedPushAccountTransition.acquireLease())
 
     try {
-      UnifiedPushReceiver().onNewEndpoint(context, PushEndpoint(endpoint.url!!, PublicKeySet(endpoint.p256dh!!, endpoint.auth!!)), endpoint.instance)
+      UnifiedPushReceiver().onNewEndpoint(context, PushEndpoint(endpoint.url!!, PublicKeySet(endpoint.p256dh!!, endpoint.auth!!), false), endpoint.instance)
 
       assertFalse("pending work must not be bypassed just because the stored tuple matches", UnifiedPushLifecycle.isCurrentGeneration(lease.generation))
       assertEquals("the latest callback replaces the pending tuple", endpoint, pending.get())
@@ -336,7 +337,7 @@ class UnifiedPushReceiverTest {
 
     val committed = checkNotNull(UnifiedPushReceiver.commitPendingEndpoint(context))
     UnifiedPushReceiver.publishPendingEndpointEffects(context, committed)
-    UnifiedPushReceiver().onNewEndpoint(context, PushEndpoint(url, PublicKeySet(fixtureP256dh, "rotated-auth")), "default")
+    UnifiedPushReceiver().onNewEndpoint(context, PushEndpoint(url, PublicKeySet(fixtureP256dh, "rotated-auth"), false), "default")
 
     assertEquals(0L, values.lastReceivedTime)
     assertEquals("rotated-auth", values.endpointAuth)
@@ -417,7 +418,7 @@ class UnifiedPushReceiverTest {
     val lease = checkNotNull(UnifiedPushAccountTransition.acquireLease())
 
     try {
-      UnifiedPushReceiver().onNewEndpoint(context, PushEndpoint(endpoint.url!!, PublicKeySet(endpoint.p256dh!!, endpoint.auth!!)), endpoint.instance)
+      UnifiedPushReceiver().onNewEndpoint(context, PushEndpoint(endpoint.url!!, PublicKeySet(endpoint.p256dh!!, endpoint.auth!!), false), endpoint.instance)
 
       assertFalse(UnifiedPushLifecycle.isCurrentGeneration(lease.generation))
       assertNull(UnifiedPushAccountTransition.acquireFetchLease(UnifiedPushAccountTransition.fetchAuthorization(lease)))
@@ -589,7 +590,7 @@ class UnifiedPushReceiverTest {
       UnifiedPushReceiver().onMessage(context, urgent(), "default")
       verify(exactly = 0) { PushFetchHandler.handleReceivedNotification(any(), any(), any()) }
 
-      val endpoint = PushEndpoint("https://example.org/new", PublicKeySet("new-pub", "new-auth"))
+      val endpoint = PushEndpoint("https://example.org/new", PublicKeySet("new-pub", "new-auth"), false)
       UnifiedPushReceiver().onNewEndpoint(context, endpoint, "default")
       UnifiedPushReceiver().onUnregistered(context, "default")
       assertEquals("https://example.org/old", values.endpoint)
@@ -688,7 +689,7 @@ class UnifiedPushReceiverTest {
     try {
       UnifiedPushReceiver().onNewEndpoint(
         context,
-        PushEndpoint("https://push.example.invalid/stale", PublicKeySet(fixtureP256dh, fixtureAuth)),
+        PushEndpoint("https://push.example.invalid/stale", PublicKeySet(fixtureP256dh, fixtureAuth), false),
         "default",
       )
       assertEquals(tombstone, pending.get())
@@ -709,7 +710,7 @@ class UnifiedPushReceiverTest {
     try {
       UnifiedPushReceiver().onNewEndpoint(
         context,
-        PushEndpoint("https://push.example.invalid/latest", PublicKeySet(fixtureP256dh, fixtureAuth)),
+        PushEndpoint("https://push.example.invalid/latest", PublicKeySet(fixtureP256dh, fixtureAuth), false),
         "default",
       )
       assertEquals(
@@ -833,6 +834,7 @@ class UnifiedPushReceiverTest {
     val endpoint = mockk<PushEndpoint>()
     every { endpoint.url } returns "https://example.org/push"
     every { endpoint.pubKeySet } returns null
+    every { endpoint.temporary } returns false
     every { values.endpoint } returns endpoint.url
 
     receiver.onRegistrationFailed(context, FailedReason.NETWORK, "instance")
@@ -2701,7 +2703,7 @@ class UnifiedPushReceiverTest {
   fun `endpoint received while locked is not applied to the stored values`() {
     every { KeyCachingService.isLocked() } returns true
     clearMocks(values, answers = false, recordedCalls = true)
-    UnifiedPushReceiver().onNewEndpoint(context, PushEndpoint("https://example.org/push", PublicKeySet("pub", "auth")), "default")
+    UnifiedPushReceiver().onNewEndpoint(context, PushEndpoint("https://example.org/push", PublicKeySet("pub", "auth"), false), "default")
     verify(exactly = 0) { SignalStore.unifiedpush }
   }
 
@@ -2713,7 +2715,7 @@ class UnifiedPushReceiverTest {
 
     UnifiedPushReceiver().onNewEndpoint(
       context,
-      PushEndpoint("https://push.example.invalid/stale", PublicKeySet("stale-public", "stale-auth")),
+      PushEndpoint("https://push.example.invalid/stale", PublicKeySet("stale-public", "stale-auth"), false),
       "default",
     )
 
@@ -2841,7 +2843,7 @@ class UnifiedPushReceiverTest {
     mockPendingEndpointStorage()
     values.endpoint = "https://push.example.invalid/old"
     enrollment(active = 3, pending = 0, key = fixtureKey, state = { it.copy(highestEpoch = 3, serverTarget = oldTarget) }) {
-      UnifiedPushReceiver().onNewEndpoint(context, PushEndpoint("https://push.example.invalid/new", PublicKeySet(fixtureP256dh, fixtureAuth)), "default")
+      UnifiedPushReceiver().onNewEndpoint(context, PushEndpoint("https://push.example.invalid/new", PublicKeySet(fixtureP256dh, fixtureAuth), false), "default")
       awaitLifecycleReady()
 
       awaitCondition("endpoint reconciliation should build its update",) { values.controlState.update != null }
@@ -2859,7 +2861,7 @@ class UnifiedPushReceiverTest {
     fakeAccount()
     mockPendingEndpointStorage()
     values.endpoint = "https://push.example.invalid/old"
-    val endpoint = PushEndpoint("https://push.example.invalid/new", PublicKeySet(fixtureP256dh, fixtureAuth))
+    val endpoint = PushEndpoint("https://push.example.invalid/new", PublicKeySet(fixtureP256dh, fixtureAuth), false)
     enrollment(active = 3, pending = 0, key = null) {
       UnifiedPushReceiver().onNewEndpoint(context, endpoint, "default")
       awaitLifecycleReady()

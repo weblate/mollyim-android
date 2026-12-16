@@ -1,6 +1,8 @@
 package im.molly.unifiedpush
 
 import android.content.Context
+import android.database.sqlite.SQLiteDatabase
+import android.database.sqlite.SQLiteException
 import im.molly.unifiedpush.enrollment.PairingRegistrationGate
 import im.molly.unifiedpush.lifecycle.UnifiedPushLifecycle
 import im.molly.unifiedpush.receiver.LockedPushState
@@ -10,9 +12,16 @@ import org.unifiedpush.android.connector.UnifiedPush
 import org.thoughtcrime.securesms.service.KeyCachingService
 
 object UnifiedPushDistributor {
+  private const val CONNECTOR_DB = "unifiedpush-connector"
+  private const val TABLE_DISTRIBUTORS = "distributors"
+  private const val FIELD_DISTRIBUTOR = "distributor"
+  private const val FIELD_ACK = "ack"
+  private const val FIELD_DATE_INSERTION = "date_insertion"
   private const val CONNECTOR_PREFERENCES = "unifiedpush.connector"
   private const val CONNECTOR_DISTRIBUTOR = "unifiedpush.distributor"
   private const val CONNECTOR_ACK = "unifiedpush.distributor_ack"
+
+  internal data class DistributorSnapshot(val packageName: String, val ack: Boolean)
 
   @JvmStatic
   fun registerApp(vapid: String?) {
@@ -74,7 +83,42 @@ object UnifiedPushDistributor {
 
   /** Read-only view of the pinned connector's saved package; its public getter may remove a stale package. */
   internal fun savedDistributorSnapshot(context: Context): String? =
-    context.getSharedPreferences(CONNECTOR_PREFERENCES, Context.MODE_PRIVATE).getString(CONNECTOR_DISTRIBUTOR, null)
+    savedDistributorSnapshotWithAck(context)?.packageName
+
+  /** Read-only view of the connector's active distributor and ack bit across 3.3.6 SQLite DB and legacy prefs. */
+  internal fun savedDistributorSnapshotWithAck(context: Context): DistributorSnapshot? {
+    readDistributorSnapshotsFromDb(context).firstOrNull()?.let { return it }
+    val preferences = context.getSharedPreferences(CONNECTOR_PREFERENCES, Context.MODE_PRIVATE)
+    val saved = preferences.getString(CONNECTOR_DISTRIBUTOR, null) ?: return null
+    return DistributorSnapshot(saved, preferences.getBoolean(CONNECTOR_ACK, false))
+  }
+
+  private fun readDistributorSnapshotsFromDb(context: Context): List<DistributorSnapshot> {
+    val dbFile = context.getDatabasePath(CONNECTOR_DB)
+    if (!dbFile.exists()) return emptyList()
+    return try {
+      SQLiteDatabase.openDatabase(dbFile.path, null, SQLiteDatabase.OPEN_READONLY).use { db ->
+        db.query(
+          TABLE_DISTRIBUTORS,
+          arrayOf(FIELD_DISTRIBUTOR, FIELD_ACK),
+          null,
+          null,
+          null,
+          null,
+          "$FIELD_DATE_INSERTION DESC",
+        ).use { cursor ->
+          buildList {
+            while (cursor.moveToNext()) {
+              val packageName = cursor.getString(0) ?: continue
+              add(DistributorSnapshot(packageName, cursor.getInt(1) != 0))
+            }
+          }
+        }
+      }
+    } catch (_: SQLiteException) {
+      emptyList()
+    }
+  }
 
   internal fun canSelectForRecovery(context: Context, distributor: String): Boolean = synchronized(UnifiedPushLifecycle.monitor) {
     val pendingPairing = PairingRegistrationGate.current()?.binding
@@ -94,13 +138,20 @@ object UnifiedPushDistributor {
 
   internal fun checkIfActiveWithoutChangingDistributor(): Boolean {
     val context = AppDependencies.application
+    val installed = UnifiedPush.getDistributors(context).toSet()
+    val fromDb = readDistributorSnapshotsFromDb(context)
+    if (fromDb.isNotEmpty()) {
+      // Mirrors UnifiedPush.getAckDistributor without mutating the connector DB or broadcasting
+      // local unregistration when the saved provider is missing.
+      return fromDb.firstOrNull { it.packageName in installed }?.ack == true
+    }
     val preferences = context.getSharedPreferences(CONNECTOR_PREFERENCES, Context.MODE_PRIVATE)
     val saved = preferences.getString(CONNECTOR_DISTRIBUTOR, null) ?: return false
     if (!preferences.getBoolean(CONNECTOR_ACK, false)) return false
     // getAckDistributor broadcasts local unregistration when the saved provider is missing. The
     // receiver removes the connector's saved distributor after that broadcast, so first inspect
     // the installed set without invoking the side-effecting getter during recovery.
-    return saved in UnifiedPush.getDistributors(context)
+    return saved in installed
   }
 
   /** A default instance can never replace or unregister a pairing-scoped connector route. */

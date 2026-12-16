@@ -192,17 +192,16 @@ class RelayDisclosureUiTest {
     val sub = fixture["subscription"]
     val previousDeviceId = SignalStore.account.deviceId
     val distributor = instrumentation.context.packageName
-    val connector = context.getSharedPreferences("unifiedpush.connector", Context.MODE_PRIVATE)
-    val savedKey = "unifiedpush.distributor"
-    val ackKey = "unifiedpush.distributor_ack"
-    val previousDistributor = connector.getString(savedKey, null)
-    val previousAck = connector.getBoolean(ackKey, false).takeIf { connector.contains(ackKey) }
+    val previousDistributor = im.molly.unifiedpush.UnifiedPushConnectorTestStore.readPrimaryDistributor(context)
     SignalStore.account.deviceId = 3
     val instance = sub["instance"].asText()
     val endpoint = sub["endpoint"].asText()
     try {
       check(distributor in org.unifiedpush.android.connector.UnifiedPush.getDistributors(context))
-      check(connector.edit().putString(savedKey, distributor).putBoolean(ackKey, true).commit())
+      im.molly.unifiedpush.UnifiedPushConnectorTestStore.setPrimaryDistributor(
+        context,
+        im.molly.unifiedpush.UnifiedPushConnectorTestStore.SavedDistributor(distributor, ack = true),
+      )
       values.v4ReceiverState = ReceiverControlState(
         receiverId = fixture["receiver_id"].asText(), importId = fixture["request_id"].asText(),
         accountId = SignalStore.account.aci.toString(), bridgeDeviceId = 2, instance = instance,
@@ -233,9 +232,7 @@ class RelayDisclosureUiTest {
     } finally {
       values.v4ReceiverState = null
       SignalStore.account.deviceId = previousDeviceId
-      check(connector.edit().putString(savedKey, previousDistributor).apply {
-        if (previousAck == null) remove(ackKey) else putBoolean(ackKey, previousAck)
-      }.commit())
+      im.molly.unifiedpush.UnifiedPushConnectorTestStore.setPrimaryDistributor(context, previousDistributor)
     }
   }
 
@@ -460,19 +457,16 @@ class RelayDisclosureUiTest {
 
   private fun withFixtureDistributor(block: () -> Unit) {
     val distributor = instrumentation.context.packageName
-    val connector = context.getSharedPreferences("unifiedpush.connector", Context.MODE_PRIVATE)
-    val savedKey = "unifiedpush.distributor"
-    val ackKey = "unifiedpush.distributor_ack"
-    val previousDistributor = connector.getString(savedKey, null)
-    val previousAck = connector.getBoolean(ackKey, false).takeIf { connector.contains(ackKey) }
+    val previousDistributor = im.molly.unifiedpush.UnifiedPushConnectorTestStore.readPrimaryDistributor(context)
     check(distributor in org.unifiedpush.android.connector.UnifiedPush.getDistributors(context))
-    check(connector.edit().putString(savedKey, distributor).putBoolean(ackKey, true).commit())
+    im.molly.unifiedpush.UnifiedPushConnectorTestStore.setPrimaryDistributor(
+      context,
+      im.molly.unifiedpush.UnifiedPushConnectorTestStore.SavedDistributor(distributor, ack = true),
+    )
     try {
       block()
     } finally {
-      check(connector.edit().putString(savedKey, previousDistributor).apply {
-        if (previousAck == null) remove(ackKey) else putBoolean(ackKey, previousAck)
-      }.commit())
+      im.molly.unifiedpush.UnifiedPushConnectorTestStore.setPrimaryDistributor(context, previousDistributor)
     }
   }
 
