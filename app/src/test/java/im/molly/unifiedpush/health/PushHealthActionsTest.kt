@@ -59,6 +59,7 @@ class PushHealthActionsTest {
   fun setUp() {
     Log.initialize(SystemOutLogger())
     every { SignalStore.unifiedpush } returns values
+    every { SignalStore.account.isLinkedDevice } returns false
     every { SignalStore.settings.preferredNotificationMethod } returns NotificationDeliveryMethod.UNIFIEDPUSH
     every { SignalStore.settings.forceWebsocketMode } answers { mode }
     every { SignalStore.settings.forceWebsocketMode = any() } answers { mode = firstArg() }

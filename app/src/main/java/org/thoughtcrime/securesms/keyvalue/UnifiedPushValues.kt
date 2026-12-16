@@ -522,6 +522,63 @@ class UnifiedPushValues(store: KeyValueStore) : SignalStoreValues(store) {
     }
   }
 
+  /**
+   * Durably clears local v4 receiver, pairing endpoint, control, and push-health state on a linked device
+   * while preserving replay protection history.
+   */
+  fun clearLocalV4RelayState(switchDeliveryToWebSocket: Boolean = false) {
+    synchronized(UnifiedPushLifecycle.monitor) {
+      synchronized(controlLock) {
+        val write = store.beginWrite()
+          .remove(UNIFIEDPUSH_V4_RECEIVER_STATE)
+          .remove(UNIFIEDPUSH_V4_PENDING_RECEIVER_STATE)
+          .putBoolean(UNIFIEDPUSH_ENABLED, false)
+          .putString(UNIFIEDPUSH_ENDPOINT, null)
+          .putString(UNIFIEDPUSH_ENDPOINT_P256DH, null)
+          .putString(UNIFIEDPUSH_ENDPOINT_AUTH, null)
+          .putString(UNIFIEDPUSH_ENDPOINT_INSTANCE, null)
+          .remove(UNIFIEDPUSH_PAIRING_INSTANCE)
+          .remove(UNIFIEDPUSH_PAIRING_DISTRIBUTOR)
+          .remove(UNIFIEDPUSH_PAIRING_VAPID)
+          .remove(UNIFIEDPUSH_PAIRING_ORIGIN)
+          .remove(UNIFIEDPUSH_PAIRING_ENDPOINT_ORIGIN)
+          .remove(UNIFIEDPUSH_PAIRING_SESSION)
+          .remove(UNIFIEDPUSH_PAIRING_EXPIRY)
+          .remove(UNIFIEDPUSH_PAIRING_ACCOUNT)
+          .remove(UNIFIEDPUSH_PAIRING_DEVICE)
+          .remove(UNIFIEDPUSH_PAIRING_HOST_LABEL)
+          .remove(UNIFIEDPUSH_PAIRING_IMPORT_ID)
+          .putBoolean(MOLLYSOCKET_AIR_GAPPED, false)
+          .putString(MOLLYSOCKET_URL, null)
+          .putString(MOLLYSOCKET_VAPID, null)
+          .putBoolean(MOLLYSOCKET_VAPID_SYNCED, true)
+          .putInteger(MOLLYSOCKET_STATUS, RegistrationStatus.UNKNOWN.value)
+          .putInteger(UNIFIEDPUSH_HEALTH_FAILURES, 0)
+          .putBoolean(UNIFIEDPUSH_HEALTH_FALLBACK, false)
+          .putString(UNIFIEDPUSH_HEALTH_RESULT, null)
+          .putLong(UNIFIEDPUSH_HEALTH_RESULT_AT, 0)
+          .putLong(UNIFIEDPUSH_HEALTH_MISS_AT, 0)
+          .putLong(UNIFIEDPUSH_HEALTH_NEXT_CHECK_AT, 0)
+          .putString(UNIFIEDPUSH_STATUS_CODE, null)
+          .putBoolean(UNIFIEDPUSH_REGISTRATION_FAILED, false)
+          .putBoolean(UNIFIEDPUSH_RETRY_SCHEDULED, false)
+          .putLong(UNIFIEDPUSH_LAST_RECEIVED_TIME, 0)
+
+        if (controlStateRead !is ControlStateRead.Absent) {
+          write.putString(UNIFIEDPUSH_CONTROL_STATE, ControlState().serialize())
+            .remove(UNIFIEDPUSH_ENROLLMENT_EPOCH)
+            .remove(UNIFIEDPUSH_PENDING_EPOCH)
+        }
+
+        if (switchDeliveryToWebSocket) {
+          SettingsValues.writeNotificationDeliveryMethod(write, SettingsValues.NotificationDeliveryMethod.WEBSOCKET)
+        }
+
+        write.commitAndWaitForPersistence()
+      }
+    }
+  }
+
   /** Clears provider-specific keys/epochs when the server changes without lowering the registration import counter. */
   fun clearControlForServerChange(): Boolean = synchronized(UnifiedPushLifecycle.monitor) {
     synchronized(controlLock) {

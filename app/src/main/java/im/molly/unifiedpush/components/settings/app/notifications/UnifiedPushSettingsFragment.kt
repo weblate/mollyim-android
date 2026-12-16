@@ -1,5 +1,6 @@
 package im.molly.unifiedpush.components.settings.app.notifications
 
+import android.content.Context
 import android.net.Uri
 import android.os.Bundle
 import android.view.MenuItem
@@ -271,12 +272,12 @@ class UnifiedPushSettingsFragment : DSLSettingsFragment(
       .show()
   }
 
-  private fun showRemoveRelayAccessDialog() {
-    MaterialAlertDialogBuilder(requireContext())
-      .setTitle(R.string.UnifiedPushSettingsFragment__remove_relay_access_title)
-      .setMessage(R.string.UnifiedPushSettingsFragment__remove_relay_access_message)
-      .setPositiveButton(android.R.string.ok, null)
-      .show()
+  private fun showRemoveRelayAccessDialog(state: UnifiedPushSettingsState) {
+    buildRemoveRelayAccessDialog(
+      context = requireContext(),
+      canResetLinkedRelayLocally = state.canResetLinkedRelayLocally,
+      onConfirmLinkedReset = { viewModel.resetLinkedRelayState() },
+    ).show()
   }
 
   private fun onPushServiceEvent(event: PushServiceEvent) {
@@ -300,8 +301,8 @@ class UnifiedPushSettingsFragment : DSLSettingsFragment(
     if (state.controlStateCorrupt) {
       actions += R.string.UnifiedPushSettingsFragment__control_state_recovery to { showControlStateRecoveryDialog() }
     }
-    if (viewModel.hasExistingBridgeSetup() || state.encryptedEnrollment) {
-      actions += R.string.UnifiedPushSettingsFragment__remove_relay_access_title to { showRemoveRelayAccessDialog() }
+    if (viewModel.hasExistingBridgeSetup() || state.encryptedEnrollment || state.canResetLinkedRelayLocally) {
+      actions += R.string.UnifiedPushSettingsFragment__remove_relay_access_title to { showRemoveRelayAccessDialog(state) }
     }
     if (actions.isEmpty()) return
     MaterialAlertDialogBuilder(requireContext())
@@ -412,4 +413,26 @@ class UnifiedPushSettingsFragment : DSLSettingsFragment(
     state.airGapped -> R.string.PairingV1__waiting_for_relay
     else -> R.string.UnifiedPushSettingsFragment__status_summary_pending
   }
+}
+
+internal fun buildRemoveRelayAccessDialog(
+  context: Context,
+  canResetLinkedRelayLocally: Boolean,
+  onConfirmLinkedReset: () -> Unit,
+): AlertDialog {
+  val builder = MaterialAlertDialogBuilder(context)
+    .setTitle(R.string.UnifiedPushSettingsFragment__remove_relay_access_title)
+  if (canResetLinkedRelayLocally) {
+    builder
+      .setMessage(R.string.UnifiedPushSettingsFragment__remove_relay_access_linked_message)
+      .setPositiveButton(R.string.UnifiedPushSettingsFragment__remove_relay_access_linked_confirm) { _, _ ->
+        onConfirmLinkedReset()
+      }
+      .setNegativeButton(android.R.string.cancel, null)
+  } else {
+    builder
+      .setMessage(R.string.UnifiedPushSettingsFragment__remove_relay_access_message)
+      .setPositiveButton(android.R.string.ok, null)
+  }
+  return builder.create()
 }
