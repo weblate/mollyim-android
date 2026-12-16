@@ -17,6 +17,7 @@ import org.thoughtcrime.securesms.backup.v2.barkup.BarkupClient
 import org.thoughtcrime.securesms.backup.v2.barkup.BarkupHttpException
 import org.thoughtcrime.securesms.backup.v2.barkup.BarkupInactive
 import org.thoughtcrime.securesms.backup.v2.barkup.BarkupMissingMedia
+import org.thoughtcrime.securesms.backup.v2.barkup.BarkupPruneResult
 import org.thoughtcrime.securesms.backup.v2.local.BackupMediaSelection
 import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.thoughtcrime.securesms.flags.CollieFlags
@@ -279,11 +280,39 @@ class CollieRemoteArchiveJob private constructor(
       }
     }
 
+    internal fun pruneAfterFinalize(prune: () -> BarkupPruneResult): PruneOutcome {
+      return try {
+        when (val result = prune()) {
+          is BarkupPruneResult.Pruned -> {
+            Log.i(TAG, "Barkup pruned ${result.removedBytes} unreferenced bytes")
+            PruneOutcome.Pruned(result.removedBytes)
+          }
+          BarkupPruneResult.Conflict -> {
+            Log.i(TAG, "Barkup prune skipped while another upload or snapshot stage is active")
+            PruneOutcome.Conflict
+          }
+        }
+      } catch (_: BarkupInactive) {
+        PruneOutcome.Inactive
+      } catch (error: IOException) {
+        val status = (error as? BarkupHttpException)?.status
+        Log.w(TAG, if (status != null) "Barkup prune failed with HTTP $status after snapshot finalization" else "Barkup prune failed after snapshot finalization")
+        PruneOutcome.Failed(status)
+      }
+    }
+
     private fun archive(manual: Boolean): BarkupArchive {
       val path = if (manual) "barkup-manual" else "barkup"
       return BarkupArchive(File(AppDependencies.application.noBackupFilesDir, path))
     }
 
+  }
+
+  internal sealed interface PruneOutcome {
+    data class Pruned(val removedBytes: Long) : PruneOutcome
+    data object Conflict : PruneOutcome
+    data object Inactive : PruneOutcome
+    data class Failed(val status: Int?) : PruneOutcome
   }
 
   private fun scope(enrollment: CollieBarkupValues.Enrollment): String {
@@ -358,6 +387,7 @@ class CollieRemoteArchiveJob private constructor(
           archive.clear()
         }
         SignalStore.collieBarkup.setStatus(enrollment, CollieBarkupValues.Status.READY, completedAt)
+        pruneAfterFinalize { client.pruneFiles() }
       } else {
         enqueue(enrollment.id, true, queueEpoch)
       }

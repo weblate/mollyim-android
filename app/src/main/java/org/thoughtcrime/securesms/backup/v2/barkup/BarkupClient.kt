@@ -23,17 +23,26 @@ import okhttp3.RequestBody.Companion.asRequestBody
 import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.Response
 import okio.BufferedSink
+import okio.BufferedSource
 import okio.HashingSink
 import okio.blackholeSink
 import okio.buffer
 import okio.source
 import org.signal.network.util.JsonUtil
 import org.thoughtcrime.securesms.net.Networking
+import java.io.EOFException
 import java.io.File
+import java.io.FileOutputStream
 import java.io.IOException
+import java.io.OutputStream
 import java.io.RandomAccessFile
+import java.nio.file.AtomicMoveNotSupportedException
+import java.nio.file.Files
+import java.nio.file.LinkOption
+import java.nio.file.StandardCopyOption
 import java.time.Instant
 import java.time.format.DateTimeParseException
+import java.util.UUID
 import java.util.concurrent.TimeUnit
 
 internal class BarkupOffer private constructor(val api: HttpUrl, val token: String) {
@@ -61,13 +70,17 @@ internal class BarkupOffer private constructor(val api: HttpUrl, val token: Stri
 
 internal class BarkupCredentials(val deviceId: String, val token: String)
 
+internal val BARKUP_MEDIA_SHARD = Regex("[a-f0-9]{2}")
 internal val BARKUP_MEDIA_NAME = Regex("[a-f0-9]{64}")
 internal val BARKUP_TIMESTAMP = Regex("[0-9]{4}(-[0-9]{2}){5}")
+private val SNAPSHOT_MEMBERS = setOf("metadata", "main", "files")
+private val CONTENT_RANGE_BYTES = Regex("^bytes ([0-9]+)-([0-9]+)/([0-9]+)$")
+private val CONTENT_RANGE_UNSATISFIED = Regex("^bytes \\*/([0-9]+)$")
 private val BARKUP_UPLOAD_ID = Regex("[A-Za-z0-9]{16}")
 private val BARKUP_DEVICE_ID = Regex("[A-Za-z0-9]{12}")
 private val BARKUP_EXPIRY = Regex("[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z")
 private val BARKUP_LABEL = Regex("[A-Za-z0-9 _.\\-]{1,64}")
-private val BEARER_TOKEN = Regex("[A-Za-z0-9._~+/-]{1,512}={0,2}")
+internal val BEARER_TOKEN = Regex("[A-Za-z0-9._~+/-]{1,512}={0,2}")
 private val BARKUP_JSON = ObjectMapper()
   .enable(JsonParser.Feature.STRICT_DUPLICATE_DETECTION)
   .enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS)
@@ -103,7 +116,8 @@ internal class BarkupClient(
   private val api: HttpUrl,
   private val token: String? = null,
   private val http: OkHttpClient = newHttpClient(),
-  private val checkActive: () -> Unit = {}
+  private val checkActive: () -> Unit = {},
+  private val downloadChunkBytes: Long = DEFAULT_DOWNLOAD_CHUNK_BYTES
 ) {
   private val networkGeneration = BarkupNetworkPolicy.register(http).let { registered ->
     (http.dns as? BarkupDns)?.generation ?: registered
@@ -117,6 +131,8 @@ internal class BarkupClient(
     private const val MAX_CHUNK = 32 * 1024 * 1024
     private const val SEND_CHUNK = 4 * 1024 * 1024
     private const val MAX_CONTROL_RESPONSE = 16 * 1024 * 1024L
+    internal const val DEFAULT_DOWNLOAD_CHUNK_BYTES = 4L * 1024 * 1024
+    internal const val DEFAULT_MAX_DOWNLOAD_BYTES = 4L * 1024 * 1024 * 1024
 
     internal fun newHttpClient(): OkHttpClient {
       val dns = BarkupDns.create()
@@ -139,6 +155,7 @@ internal class BarkupClient(
   init {
     require(api.isHttps && api.query == null && api.fragment == null && api.username.isEmpty() && api.password.isEmpty())
     require(token == null || BEARER_TOKEN.matches(token))
+    require(downloadChunkBytes > 0L) { "Invalid Barkup download chunk size" }
   }
 
   fun redeem(offer: BarkupOffer): BarkupCredentials {
@@ -223,6 +240,104 @@ internal class BarkupClient(
     } else if (!matchesSnapshot(timestamp, members)) {
       throw IOException("Barkup snapshot does not match the staged archive")
     }
+  }
+
+  fun pruneFiles(): BarkupPruneResult = execute("POST", listOf("files", "prune"), EMPTY_BODY) { response ->
+    if (response.code == 409) return@execute BarkupPruneResult.Conflict
+    response.expect(200)
+    val node = response.json()
+    if (!node.isObject || node.fieldNames().asSequence().toSet() != setOf("removed_bytes")) {
+      throw IOException("Invalid Barkup prune response")
+    }
+    val removedBytes = node.long("removed_bytes")
+    if (removedBytes < 0L) throw IOException("Invalid Barkup prune byte count")
+    BarkupPruneResult.Pruned(removedBytes)
+  }
+
+  fun downloadSnapshotMember(
+    timestamp: String,
+    member: String,
+    sink: OutputStream,
+    range: BarkupByteRange? = null,
+    maxBytes: Long = DEFAULT_MAX_DOWNLOAD_BYTES
+  ): BarkupDownloadResult {
+    validateSnapshotMember(timestamp, member)
+    return download(listOf("snapshots", timestamp, member), sink, range, maxBytes)
+  }
+
+  fun downloadSnapshotMemberToFile(
+    timestamp: String,
+    member: String,
+    destination: File,
+    resume: Boolean = true,
+    maxBytes: Long = DEFAULT_MAX_DOWNLOAD_BYTES,
+    checkCapacity: (Long) -> Unit = {}
+  ): Long {
+    validateSnapshotMember(timestamp, member)
+    return downloadToFile(listOf("snapshots", timestamp, member), destination, resume, maxBytes, checkCapacity)
+  }
+
+  fun downloadMedia(
+    name: String,
+    sink: OutputStream,
+    range: BarkupByteRange? = null,
+    maxBytes: Long = DEFAULT_MAX_DOWNLOAD_BYTES
+  ): BarkupDownloadResult {
+    require(BARKUP_MEDIA_NAME.matches(name)) { "Invalid Barkup media name" }
+    return downloadMedia(name.take(2), name, sink, range, maxBytes)
+  }
+
+  fun downloadMedia(
+    shard: String,
+    name: String,
+    sink: OutputStream,
+    range: BarkupByteRange? = null,
+    maxBytes: Long = DEFAULT_MAX_DOWNLOAD_BYTES
+  ): BarkupDownloadResult {
+    validateMediaSegments(shard, name)
+    return download(listOf("files", shard, name), sink, range, maxBytes)
+  }
+
+  fun downloadMediaChunked(
+    name: String,
+    sink: OutputStream,
+    maxBytes: Long = DEFAULT_MAX_DOWNLOAD_BYTES
+  ): Long {
+    require(BARKUP_MEDIA_NAME.matches(name)) { "Invalid Barkup media name" }
+    return downloadMediaChunked(name.take(2), name, sink, maxBytes)
+  }
+
+  fun downloadMediaChunked(
+    shard: String,
+    name: String,
+    sink: OutputStream,
+    maxBytes: Long = DEFAULT_MAX_DOWNLOAD_BYTES
+  ): Long {
+    validateMediaSegments(shard, name)
+    return downloadChunked(listOf("files", shard, name), sink, maxBytes)
+  }
+
+  fun downloadMediaToFile(
+    name: String,
+    destination: File,
+    resume: Boolean = true,
+    maxBytes: Long = DEFAULT_MAX_DOWNLOAD_BYTES,
+    checkCapacity: (Long) -> Unit = {}
+  ): Long {
+    require(BARKUP_MEDIA_NAME.matches(name)) { "Invalid Barkup media name" }
+    return downloadMediaToFile(name.take(2), name, destination, resume, maxBytes, checkCapacity)
+  }
+
+  fun downloadMediaToFile(
+    shard: String,
+    name: String,
+    destination: File,
+    resume: Boolean = true,
+    maxBytes: Long = DEFAULT_MAX_DOWNLOAD_BYTES,
+    checkCapacity: (Long) -> Unit = {}
+  ): Long {
+    validateMediaSegments(shard, name)
+    return downloadToFile(listOf("files", shard, name), destination, resume, maxBytes, checkCapacity)
   }
 
   @Synchronized
@@ -315,18 +430,470 @@ internal class BarkupClient(
     size == length && body.source().exhausted() && actual.hash == expected.hash
   }
 
+  private fun validateSnapshotMember(timestamp: String, member: String) {
+    require(BARKUP_TIMESTAMP.matches(timestamp)) { "Invalid Barkup snapshot timestamp" }
+    require(member in SNAPSHOT_MEMBERS) { "Invalid Barkup snapshot member" }
+  }
+
+  private fun validateMediaSegments(shard: String, name: String) {
+    require(BARKUP_MEDIA_SHARD.matches(shard)) { "Invalid Barkup media shard" }
+    require(BARKUP_MEDIA_NAME.matches(name)) { "Invalid Barkup media name" }
+    require(name.startsWith(shard)) { "Barkup media shard does not match media name" }
+  }
+
+  private fun download(
+    segments: List<String>,
+    sink: OutputStream,
+    range: BarkupByteRange?,
+    maxBytes: Long
+  ): BarkupDownloadResult {
+    require(maxBytes >= 0L) { "Invalid Barkup maxBytes" }
+    if (range != null && range.start > maxBytes) {
+      throw IOException("Barkup download exceeds size limit")
+    }
+    return execute("GET", segments, range = range) { response ->
+      if (range != null) {
+        when (response.code) {
+          206 -> {
+            val rangeInfo = response.parseContentRange(range)
+            if (rangeInfo.total > maxBytes) {
+              throw IOException("Barkup download exceeds size limit")
+            }
+            val contentLength = response.strictContentLength()
+            val expectedChunk = rangeInfo.end - rangeInfo.start + 1
+            if (contentLength != expectedChunk) {
+              throw IOException("Barkup Content-Length does not match Content-Range")
+            }
+            if (expectedChunk > maxBytes) {
+              throw IOException("Barkup download exceeds size limit")
+            }
+            val body = response.body ?: throw IOException("Missing Barkup data")
+            streamExact(body.source(), expectedChunk, maxBytes) { bytes, count -> sink.write(bytes, 0, count) }
+            sink.flush()
+            BarkupDownloadResult(
+              bytesWritten = expectedChunk,
+              totalLength = rangeInfo.total,
+              rangeStart = rangeInfo.start,
+              partial = true
+            )
+          }
+          200 -> {
+            if (range.start != 0L || range.endInclusive != null) {
+              throw IOException("Barkup server ignored requested byte range")
+            }
+            val contentLength = response.strictContentLength()
+            if (contentLength > maxBytes) {
+              throw IOException("Barkup download exceeds size limit")
+            }
+            val body = response.body ?: throw IOException("Missing Barkup data")
+            streamExact(body.source(), contentLength, maxBytes) { bytes, count -> sink.write(bytes, 0, count) }
+            sink.flush()
+            BarkupDownloadResult(
+              bytesWritten = contentLength,
+              totalLength = contentLength,
+              rangeStart = 0L,
+              partial = false
+            )
+          }
+          else -> {
+            response.expect(206)
+            error("Unreachable")
+          }
+        }
+      } else {
+        response.expect(200)
+        val contentLength = response.strictContentLength()
+        if (contentLength > maxBytes) {
+          throw IOException("Barkup download exceeds size limit")
+        }
+        val body = response.body ?: throw IOException("Missing Barkup data")
+        streamExact(body.source(), contentLength, maxBytes) { bytes, count -> sink.write(bytes, 0, count) }
+        sink.flush()
+        BarkupDownloadResult(
+          bytesWritten = contentLength,
+          totalLength = contentLength,
+          rangeStart = 0L,
+          partial = false
+        )
+      }
+    }
+  }
+
+  private fun downloadChunked(
+    segments: List<String>,
+    sink: OutputStream,
+    maxBytes: Long
+  ): Long {
+    require(maxBytes >= 0L) { "Invalid Barkup maxBytes" }
+    var offset = 0L
+    var expectedTotal: Long? = null
+
+    while (true) {
+      val range = nextChunkRange(offset, expectedTotal, maxBytes)
+      val finished = execute("GET", segments, range = range) { response ->
+        when (response.code) {
+          206 -> {
+            val rangeInfo = response.parseContentRange(range)
+            if (rangeInfo.total > maxBytes) {
+              throw IOException("Barkup download exceeds size limit")
+            }
+            val previousTotal = expectedTotal
+            if (previousTotal != null && rangeInfo.total != previousTotal) {
+              throw IOException("Barkup Content-Range total changed during download")
+            }
+            expectedTotal = rangeInfo.total
+            val contentLength = response.strictContentLength()
+            val expectedChunk = rangeInfo.end - rangeInfo.start + 1
+            if (contentLength != expectedChunk) {
+              throw IOException("Barkup Content-Length does not match Content-Range")
+            }
+            if (expectedChunk > maxBytes - offset) {
+              throw IOException("Barkup download exceeds size limit")
+            }
+            val body = response.body ?: throw IOException("Missing Barkup data")
+            streamExact(body.source(), expectedChunk, maxBytes - offset) { bytes, count ->
+              sink.write(bytes, 0, count)
+            }
+            offset = rangeInfo.end + 1
+            offset == rangeInfo.total
+          }
+          200 -> {
+            if (offset != 0L || expectedTotal != null) {
+              throw IOException("Barkup server ignored byte range during chunked download")
+            }
+            val contentLength = response.strictContentLength()
+            if (contentLength > maxBytes) {
+              throw IOException("Barkup download exceeds size limit")
+            }
+            val body = response.body ?: throw IOException("Missing Barkup data")
+            streamExact(body.source(), contentLength, maxBytes) { bytes, count ->
+              sink.write(bytes, 0, count)
+            }
+            offset = contentLength
+            expectedTotal = contentLength
+            true
+          }
+          416 -> {
+            val total = response.unsatisfiedRangeTotal()
+            if (total > maxBytes) {
+              throw IOException("Barkup download exceeds size limit")
+            }
+            if (offset == 0L && expectedTotal == null && total == 0L) {
+              expectedTotal = 0L
+              true
+            } else {
+              throw IOException("Invalid Barkup 416 response during chunked download")
+            }
+          }
+          else -> {
+            response.expect(206)
+            error("Unreachable")
+          }
+        }
+      }
+      if (finished) break
+    }
+    sink.flush()
+    return offset
+  }
+
+  private fun downloadToFile(
+    segments: List<String>,
+    destination: File,
+    resume: Boolean,
+    maxBytes: Long,
+    checkCapacity: (Long) -> Unit
+  ): Long {
+    require(maxBytes >= 0L) { "Invalid Barkup maxBytes" }
+    val destPath = destination.toPath()
+    if (Files.isSymbolicLink(destPath)) {
+      throw IOException("Barkup download destination must not be a symbolic link")
+    }
+    val parent = destination.parentFile
+    if (parent != null) {
+      val parentPath = parent.toPath()
+      if (Files.isSymbolicLink(parentPath)) {
+        throw IOException("Barkup download directory must not be a symbolic link")
+      }
+      if (!Files.exists(parentPath, LinkOption.NOFOLLOW_LINKS)) {
+        if (!parent.mkdirs() && !Files.isDirectory(parentPath, LinkOption.NOFOLLOW_LINKS)) {
+          throw IOException("Unable to create Barkup download directory")
+        }
+      } else if (!Files.isDirectory(parentPath, LinkOption.NOFOLLOW_LINKS)) {
+        throw IOException("Barkup download parent is not a directory")
+      }
+    }
+
+    val existingLength = if (resume && Files.exists(destPath, LinkOption.NOFOLLOW_LINKS)) {
+      if (!Files.isRegularFile(destPath, LinkOption.NOFOLLOW_LINKS)) {
+        throw IOException("Barkup download destination is not a regular file")
+      }
+      val length = destination.length()
+      if (length > maxBytes) {
+        Files.deleteIfExists(destPath)
+        throw IOException("Barkup partial download exceeds size limit")
+      }
+      length
+    } else {
+      0L
+    }
+
+    val workingFile = if (resume) {
+      destination
+    } else {
+      File(parent ?: File("."), ".${destination.name}.${UUID.randomUUID()}.tmp")
+    }
+
+    var offset = existingLength
+    var expectedTotal: Long? = null
+    var capacityChecked = false
+
+    try {
+      while (true) {
+        val range = nextChunkRange(offset, expectedTotal, maxBytes)
+        val finished = execute("GET", segments, range = range) { response ->
+          when (response.code) {
+            416 -> {
+              val total = response.unsatisfiedRangeTotal()
+              if (total > maxBytes) {
+                throw IOException("Barkup download exceeds size limit")
+              }
+              if (expectedTotal != null) {
+                if (total < offset) {
+                  Files.deleteIfExists(workingFile.toPath())
+                }
+                throw IOException("Unexpected Barkup 416 during chunked download")
+              }
+              when {
+                total == offset -> {
+                  if (offset == 0L) {
+                    writeEmptyFileAtomically(workingFile)
+                  } else {
+                    val workingPath = workingFile.toPath()
+                    if (Files.isSymbolicLink(workingPath) ||
+                      !Files.isRegularFile(workingPath, LinkOption.NOFOLLOW_LINKS) ||
+                      workingFile.length() != total
+                    ) {
+                      throw IOException("Barkup completed file length mismatch")
+                    }
+                  }
+                  expectedTotal = total
+                  true
+                }
+                total < offset -> {
+                  Files.deleteIfExists(workingFile.toPath())
+                  throw BarkupHttpException(416)
+                }
+                else -> {
+                  throw IOException("Invalid Barkup 416 response for in-bounds range")
+                }
+              }
+            }
+            206 -> {
+              val rangeInfo = response.parseContentRange(range)
+              if (rangeInfo.total > maxBytes) {
+                throw IOException("Barkup download exceeds size limit")
+              }
+              val previousTotal = expectedTotal
+              if (previousTotal != null && rangeInfo.total != previousTotal) {
+                throw IOException("Barkup Content-Range total changed during download")
+              }
+              val contentLength = response.strictContentLength()
+              val expectedChunk = rangeInfo.end - rangeInfo.start + 1
+              if (contentLength != expectedChunk) {
+                throw IOException("Barkup Content-Length does not match Content-Range")
+              }
+              if (expectedChunk > maxBytes - offset) {
+                throw IOException("Barkup download exceeds size limit")
+              }
+              if (!capacityChecked) {
+                checkCapacity(rangeInfo.total - offset)
+                capacityChecked = true
+              }
+              expectedTotal = rangeInfo.total
+              val body = response.body ?: throw IOException("Missing Barkup data")
+              val workingPath = workingFile.toPath()
+              if (Files.isSymbolicLink(workingPath)) {
+                throw IOException("Barkup download target must not be a symbolic link")
+              }
+              if (offset > 0L && !Files.isRegularFile(workingPath, LinkOption.NOFOLLOW_LINKS)) {
+                throw IOException("Barkup partial download file is missing")
+              }
+              RandomAccessFile(workingFile, "rw").use { output ->
+                val currentLength = output.length()
+                if (currentLength != offset) {
+                  throw IOException("Barkup partial download length mismatch")
+                }
+                output.seek(offset)
+                streamExact(body.source(), expectedChunk, maxBytes - offset) { bytes, count ->
+                  output.write(bytes, 0, count)
+                }
+                output.fd.sync()
+                val expectedEnd = rangeInfo.end + 1
+                if (output.length() != expectedEnd) {
+                  throw IOException("Barkup resumed download length mismatch")
+                }
+              }
+              offset = rangeInfo.end + 1
+              offset == rangeInfo.total
+            }
+            200 -> {
+              if (expectedTotal != null) {
+                throw IOException("Barkup server ignored byte range during chunked download")
+              }
+              val contentLength = response.strictContentLength()
+              if (contentLength > maxBytes) {
+                throw IOException("Barkup download exceeds size limit")
+              }
+              if (!capacityChecked) {
+                checkCapacity(contentLength)
+                capacityChecked = true
+              }
+              val body = response.body ?: throw IOException("Missing Barkup data")
+              val temp = File(workingFile.parentFile ?: File("."), ".${workingFile.name}.${UUID.randomUUID()}.tmp")
+              try {
+                if (Files.isSymbolicLink(temp.toPath())) {
+                  throw IOException("Barkup temporary file must not be a symbolic link")
+                }
+                FileOutputStream(temp, false).use { output ->
+                  streamExact(body.source(), contentLength, maxBytes) { bytes, count ->
+                    output.write(bytes, 0, count)
+                  }
+                  output.fd.sync()
+                }
+                if (temp.length() != contentLength) {
+                  throw IOException("Barkup download length mismatch")
+                }
+                replaceFileAtomically(temp, workingFile)
+              } finally {
+                runCatching { Files.deleteIfExists(temp.toPath()) }
+              }
+              offset = contentLength
+              expectedTotal = contentLength
+              true
+            }
+            else -> {
+              response.expect(206)
+              error("Unreachable")
+            }
+          }
+        }
+        if (finished) break
+      }
+
+      val finalTotal = expectedTotal ?: offset
+      if (workingFile.length() != finalTotal) {
+        throw IOException("Barkup download length mismatch")
+      }
+      if (workingFile != destination) {
+        replaceFileAtomically(workingFile, destination)
+      }
+      return finalTotal
+    } finally {
+      if (workingFile != destination) {
+        runCatching { Files.deleteIfExists(workingFile.toPath()) }
+      }
+    }
+  }
+
+  private fun nextChunkRange(offset: Long, expectedTotal: Long?, maxBytes: Long): BarkupByteRange {
+    if (offset > maxBytes) {
+      throw IOException("Barkup download exceeds size limit")
+    }
+    if (offset == maxBytes) {
+      return BarkupByteRange(offset, offset)
+    }
+    val maxEnd = if (expectedTotal != null) minOf(expectedTotal - 1, maxBytes - 1) else maxBytes - 1
+    val chunkEnd = if (offset > Long.MAX_VALUE - (downloadChunkBytes - 1)) {
+      maxEnd
+    } else {
+      minOf(offset + downloadChunkBytes - 1, maxEnd)
+    }
+    return BarkupByteRange(offset, chunkEnd)
+  }
+
+  private fun writeEmptyFileAtomically(target: File) {
+    val temp = File(target.parentFile ?: File("."), ".${target.name}.${UUID.randomUUID()}.tmp")
+    try {
+      if (Files.isSymbolicLink(temp.toPath())) {
+        throw IOException("Barkup temporary file must not be a symbolic link")
+      }
+      FileOutputStream(temp, false).use { output ->
+        output.fd.sync()
+      }
+      replaceFileAtomically(temp, target)
+    } finally {
+      runCatching { Files.deleteIfExists(temp.toPath()) }
+    }
+  }
+
+  private fun replaceFileAtomically(source: File, target: File) {
+    val targetPath = target.toPath()
+    if (Files.isSymbolicLink(targetPath)) {
+      throw IOException("Barkup download target must not be a symbolic link")
+    }
+    try {
+      Files.move(source.toPath(), targetPath, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE)
+    } catch (_: AtomicMoveNotSupportedException) {
+      Files.move(source.toPath(), targetPath, StandardCopyOption.REPLACE_EXISTING)
+    }
+  }
+
+  private fun streamExact(source: BufferedSource, expectedBytes: Long, maxBytes: Long, write: (ByteArray, Int) -> Unit) {
+    if (expectedBytes > maxBytes) throw IOException("Barkup download exceeds size limit")
+    val buffer = ByteArray(64 * 1024)
+    var remaining = expectedBytes
+    var totalRead = 0L
+    while (remaining > 0L) {
+      checkActive()
+      BarkupNetworkPolicy.checkGeneration(networkGeneration)
+      val toRead = minOf(remaining, buffer.size.toLong()).toInt()
+      val read = source.read(buffer, 0, toRead)
+      if (read == -1) throw EOFException("Truncated Barkup download")
+      if (read == 0) throw IOException("Barkup download made no progress")
+      totalRead += read
+      if (totalRead > maxBytes) throw IOException("Barkup download exceeds size limit")
+      write(buffer, read)
+      remaining -= read
+    }
+    if (!source.exhausted()) throw IOException("Unexpected trailing Barkup download bytes")
+  }
+
   private fun <T> execute(method: String, path: String, body: RequestBody? = null, offset: Long? = null, read: (Response) -> T): T {
+    return execute(method, path.split('/'), body, offset, null, read)
+  }
+
+  private fun <T> execute(
+    method: String,
+    segments: List<String>,
+    body: RequestBody? = null,
+    offset: Long? = null,
+    range: BarkupByteRange? = null,
+    read: (Response) -> T
+  ): T {
     checkActive()
-    val url = api.newBuilder().addPathSegments(path).build()
+    val url = api.newBuilder().apply {
+      segments.forEach { segment ->
+        require(segment.isNotEmpty() && segment != "." && segment != "..") { "Invalid Barkup path segment" }
+        addPathSegment(segment)
+      }
+    }.build()
     val builder = Request.Builder().url(url).method(method, body).header("Accept-Encoding", "identity")
     token?.let { builder.header("Authorization", "Bearer $it") }
     offset?.let { builder.header("Upload-Offset", it.toString()) }
+    range?.let { builder.header("Range", it.headerValue()) }
     val call = synchronized(this) {
       if (canceled) throw IOException("Barkup client canceled")
       BarkupNetworkPolicy.newCall(http, networkGeneration, builder.build()).also { activeCalls.add(it) }
     }
     try {
-      val result = call.execute().use(read)
+      val result = call.execute().use { response ->
+        if (response.priorResponse != null) {
+          throw IOException("Unexpected Barkup redirect")
+        }
+        response.requireIdentityEncoding()
+        read(response)
+      }
       synchronized(this) {
         if (canceled) throw IOException("Barkup client canceled")
         BarkupNetworkPolicy.complete(call, networkGeneration)
@@ -354,9 +921,55 @@ internal class BarkupClient(
 
   private fun Response.uploadOffset(): Long = header("Upload-Offset")?.toLongOrNull() ?: throw IOException("Missing Barkup upload offset")
 
+  private fun Response.requireIdentityEncoding() {
+    val values = headers("Content-Encoding")
+    for (header in values) {
+      val tokens = header.split(',')
+      if (tokens.isEmpty() || tokens.any { !it.trim().equals("identity", ignoreCase = true) }) {
+        throw IOException("Unsupported Barkup Content-Encoding")
+      }
+    }
+  }
+
+  private fun Response.strictContentLength(): Long {
+    val contentLengthHeaders = headers("Content-Length")
+    if (contentLengthHeaders.size > 1) throw IOException("Duplicate Barkup Content-Length")
+    val contentLength = body?.contentLength() ?: -1L
+    if (contentLength < 0L) throw IOException("Missing Barkup Content-Length")
+    return contentLength
+  }
+
+  private fun Response.singleContentRange(): String {
+    val values = headers("Content-Range")
+    if (values.isEmpty()) throw IOException("Missing Barkup Content-Range")
+    if (values.size != 1) throw IOException("Duplicate Barkup Content-Range")
+    return values.single()
+  }
+
+  private fun Response.parseContentRange(requested: BarkupByteRange): ContentRange {
+    val value = singleContentRange()
+    val match = CONTENT_RANGE_BYTES.matchEntire(value) ?: throw IOException("Invalid Barkup Content-Range")
+    val start = match.groupValues[1].toLongOrNull() ?: throw IOException("Invalid Barkup Content-Range")
+    val end = match.groupValues[2].toLongOrNull() ?: throw IOException("Invalid Barkup Content-Range")
+    val total = match.groupValues[3].toLongOrNull() ?: throw IOException("Invalid Barkup Content-Range")
+    if (start < 0L || start > end || end >= total) throw IOException("Invalid Barkup Content-Range bounds")
+    if (start != requested.start) throw IOException("Unexpected Barkup Content-Range start")
+    val expectedEnd = if (requested.endInclusive != null) minOf(requested.endInclusive, total - 1) else total - 1
+    if (end != expectedEnd) throw IOException("Unexpected Barkup Content-Range end")
+    return ContentRange(start, end, total)
+  }
+
+  private fun Response.unsatisfiedRangeTotal(): Long {
+    val value = singleContentRange()
+    val match = CONTENT_RANGE_UNSATISFIED.matchEntire(value) ?: throw IOException("Invalid Barkup Content-Range")
+    return match.groupValues[1].toLongOrNull() ?: throw IOException("Invalid Barkup Content-Range")
+  }
+
   private fun Response.expect(vararg statuses: Int) {
     if (code !in statuses) throw BarkupHttpException(code)
   }
+
+  private data class ContentRange(val start: Long, val end: Long, val total: Long)
 
   private class FileChunk(private val file: File, private val offset: Long, private val length: Long) : RequestBody() {
     override fun contentType() = BINARY
@@ -379,6 +992,27 @@ internal class BarkupClient(
 }
 
 internal class BarkupHttpException(val status: Int) : IOException("Barkup HTTP $status")
+
+internal sealed interface BarkupPruneResult {
+  data class Pruned(val removedBytes: Long) : BarkupPruneResult
+  data object Conflict : BarkupPruneResult
+}
+
+internal data class BarkupByteRange(val start: Long, val endInclusive: Long? = null) {
+  init {
+    require(start >= 0L) { "Invalid Barkup range start" }
+    require(endInclusive == null || endInclusive >= start) { "Invalid Barkup range end" }
+  }
+
+  fun headerValue(): String = if (endInclusive != null) "bytes=$start-$endInclusive" else "bytes=$start-"
+}
+
+internal data class BarkupDownloadResult(
+  val bytesWritten: Long,
+  val totalLength: Long,
+  val rangeStart: Long,
+  val partial: Boolean
+)
 
 internal interface BarkupUploadSession {
   fun read(): String?

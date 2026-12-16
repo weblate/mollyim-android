@@ -3,15 +3,46 @@
  */
 package org.thoughtcrime.securesms.jobs
 
+import android.app.Application
+import im.molly.app.base.ApplicationInstance
+import io.mockk.Runs
+import io.mockk.every
+import io.mockk.just
+import io.mockk.mockk
+import io.mockk.mockkConstructor
+import io.mockk.mockkObject
+import io.mockk.mockkStatic
+import io.mockk.unmockkConstructor
+import io.mockk.unmockkObject
+import io.mockk.unmockkStatic
+import io.mockk.verify
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.signal.core.models.AccountEntropyPool
+import org.signal.core.models.ServiceId
+import org.signal.core.models.backup.MessageBackupKey
+import org.thoughtcrime.securesms.backup.v2.barkup.BarkupArchive
+import org.thoughtcrime.securesms.backup.v2.barkup.BarkupClient
+import org.thoughtcrime.securesms.backup.v2.barkup.BarkupHttpException
+import org.thoughtcrime.securesms.backup.v2.barkup.BarkupInactive
+import org.thoughtcrime.securesms.backup.v2.barkup.BarkupPruneResult
+import org.thoughtcrime.securesms.backup.v2.barkup.barkupApi
 import org.thoughtcrime.securesms.backup.v2.drainBackupQueues
 import org.thoughtcrime.securesms.components.settings.app.backups.local.LocalBackupsSettingsState
+import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.jobmanager.Job
+import org.thoughtcrime.securesms.keyvalue.AccountValues
+import org.thoughtcrime.securesms.keyvalue.BackupValues
+import org.thoughtcrime.securesms.keyvalue.CollieBarkupValues
+import org.thoughtcrime.securesms.keyvalue.SignalStore
+import org.thoughtcrime.securesms.service.KeyCachingService
+import java.io.IOException
+import java.nio.file.Files
+import java.util.UUID
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
@@ -339,5 +370,114 @@ class CollieRemoteArchivePolicyTest {
     assertTrue(gate.endBarrier(secondBarrier) != null)
     assertEquals(null, gate.endBarrier(secondBarrier))
     assertTrue(gate.currentEpoch() != null)
+  }
+
+  @Test
+  fun postFinalizePruneHandlesSuccessConflictAndTransientErrorsNonFatally() {
+    assertEquals(
+      CollieRemoteArchiveJob.PruneOutcome.Pruned(12_345L),
+      CollieRemoteArchiveJob.pruneAfterFinalize { BarkupPruneResult.Pruned(12_345L) }
+    )
+    assertEquals(
+      CollieRemoteArchiveJob.PruneOutcome.Conflict,
+      CollieRemoteArchiveJob.pruneAfterFinalize { BarkupPruneResult.Conflict }
+    )
+    assertEquals(
+      CollieRemoteArchiveJob.PruneOutcome.Inactive,
+      CollieRemoteArchiveJob.pruneAfterFinalize { throw BarkupInactive() }
+    )
+    assertEquals(
+      CollieRemoteArchiveJob.PruneOutcome.Failed(503),
+      CollieRemoteArchiveJob.pruneAfterFinalize { throw BarkupHttpException(503) }
+    )
+    assertEquals(
+      CollieRemoteArchiveJob.PruneOutcome.Failed(401),
+      CollieRemoteArchiveJob.pruneAfterFinalize { throw BarkupHttpException(401) }
+    )
+    assertEquals(
+      CollieRemoteArchiveJob.PruneOutcome.Failed(null),
+      CollieRemoteArchiveJob.pruneAfterFinalize { throw IOException("connection reset") }
+    )
+  }
+
+  @Test
+  fun transferJobRunKeepsSuccessWhenPruneFilesFails() {
+    val aci = ServiceId.ACI.from(UUID.randomUUID())
+    val accountKey = "$aci:1"
+    val enrollment = CollieBarkupValues.Enrollment("enroll-prune", accountKey, barkupApi("https://backup.example"), "tok-prune")
+    val aep = AccountEntropyPool.generate()
+    val noBackupDir = Files.createTempDirectory("barkup-job-run-test").toFile()
+
+    val accountValues = mockk<AccountValues>(relaxed = true) {
+      every { isRegistered } returns true
+      every { isUnauthorizedReceived } returns false
+      every { this@mockk.aci } returns aci
+      every { requireAci() } returns aci
+      every { deviceId } returns 1
+      every { accountEntropyPoolOrNull } returns aep
+    }
+    val backupValues = mockk<BackupValues>(relaxed = true) {
+      every { messageBackupKey } returns MessageBackupKey(ByteArray(32) { 7 })
+    }
+    val collieBarkupValues = mockk<CollieBarkupValues>(relaxed = true) {
+      every { enrollment(accountKey) } returns enrollment
+    }
+    val app = mockk<Application>(relaxed = true) {
+      every { noBackupFilesDir } returns noBackupDir
+    }
+
+    val previousApp = ApplicationInstance.getOrNull()
+    ApplicationInstance.setForTests(app)
+    mockkObject(CollieFlags)
+    mockkObject(SignalStore)
+    mockkStatic(KeyCachingService::class)
+    mockkConstructor(BarkupArchive::class)
+    mockkConstructor(BarkupClient::class)
+    try {
+      every { CollieFlags.barkupRemoteBackup } returns true
+      every { SignalStore.isInitialized } returns true
+      every { SignalStore.account } returns accountValues
+      every { SignalStore.backup } returns backupValues
+      every { SignalStore.collieBarkup } returns collieBarkupValues
+      every { KeyCachingService.isLocked() } returns false
+      every { anyConstructed<BarkupArchive>().hasPending(any()) } returns true
+      every { anyConstructed<BarkupArchive>().publish(any(), any(), any()) } just Runs
+      every { anyConstructed<BarkupArchive>().clear() } just Runs
+
+      val parameters = Job.Parameters.Builder().setQueue(CollieRemoteArchiveJob.TRANSFER_QUEUE).build()
+      val serialized = "T${enrollment.id}".toByteArray(Charsets.US_ASCII)
+
+      // 503 from pruneFiles() must not turn a finalized backup into retry/failure.
+      every { anyConstructed<BarkupClient>().pruneFiles() } throws BarkupHttpException(503)
+      val result503 = CollieRemoteArchiveJob.Factory().create(parameters, serialized).run()
+      assertTrue(result503.isSuccess)
+
+      // Connection IOException from pruneFiles() must also keep Result.success().
+      every { anyConstructed<BarkupClient>().pruneFiles() } throws IOException("connection reset")
+      val resultIo = CollieRemoteArchiveJob.Factory().create(parameters, serialized).run()
+      assertTrue(resultIo.isSuccess)
+
+      // 409 Conflict from pruneFiles() must also keep Result.success().
+      every { anyConstructed<BarkupClient>().pruneFiles() } returns BarkupPruneResult.Conflict
+      val resultConflict = CollieRemoteArchiveJob.Factory().create(parameters, serialized).run()
+      assertTrue(resultConflict.isSuccess)
+
+      verify(exactly = 3) { anyConstructed<BarkupArchive>().publish(any(), any(), any()) }
+      verify(exactly = 3) { anyConstructed<BarkupArchive>().clear() }
+      verify(exactly = 3) { collieBarkupValues.setStatus(enrollment, CollieBarkupValues.Status.READY, any()) }
+      verify(exactly = 3) { anyConstructed<BarkupClient>().pruneFiles() }
+    } finally {
+      unmockkConstructor(BarkupClient::class)
+      unmockkConstructor(BarkupArchive::class)
+      unmockkStatic(KeyCachingService::class)
+      unmockkObject(SignalStore)
+      unmockkObject(CollieFlags)
+      if (previousApp != null) {
+        ApplicationInstance.setForTests(previousApp)
+      } else {
+        ApplicationInstance.clearForTests()
+      }
+      noBackupDir.deleteRecursively()
+    }
   }
 }

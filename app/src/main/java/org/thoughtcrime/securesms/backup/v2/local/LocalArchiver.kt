@@ -50,7 +50,7 @@ typealias RestoreResult = org.signal.core.util.Result<LocalArchiver.RestoreSucce
 object LocalArchiver {
 
   private val TAG = Log.tag(LocalArchiver::class)
-  private const val VERSION = 1
+  internal const val VERSION = 1
 
   private const val MAX_CREATE_FAILURES = 10
 
