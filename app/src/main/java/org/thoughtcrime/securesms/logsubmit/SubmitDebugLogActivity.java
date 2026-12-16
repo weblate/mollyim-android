@@ -41,6 +41,9 @@ import org.thoughtcrime.securesms.R;
 import org.thoughtcrime.securesms.components.ConversationSearchBottomBar;
 import org.thoughtcrime.securesms.components.ProgressCard;
 import org.thoughtcrime.securesms.components.SearchView;
+import org.thoughtcrime.securesms.flags.CollieFlags;
+import org.thoughtcrime.securesms.logsubmit.howl.HowlUploadReceipt;
+import org.thoughtcrime.securesms.logsubmit.howl.HowlUploadUi;
 import org.thoughtcrime.securesms.util.DynamicTheme;
 import org.thoughtcrime.securesms.util.FileProviderUtil;
 
@@ -66,6 +69,7 @@ public class SubmitDebugLogActivity extends BaseActivity {
   private View                        infoBanner;
   private View                        infoDivider;
   private MaterialButton              supportLinkButton;
+  private MaterialButton              howlUploadButton;
   private View                        errorBanner;
   private TextView                    errorText;
   private MaterialButton              errorDismissButton;
@@ -75,6 +79,11 @@ public class SubmitDebugLogActivity extends BaseActivity {
   private MaterialButton              savedOpenButton;
   private MaterialButton              savedCopyButton;
   private MaterialButton              savedSupportLinkButton;
+  private View                        howlReceiptCard;
+  private TextView                    howlReceiptId;
+  private TextView                    howlReceiptSubtitle;
+  private MaterialButton              howlCopyIdButton;
+  private MaterialButton              howlCopyDetailsButton;
   private View                        actionBar;
   private MaterialButton              saveButton;
   private MaterialButton              shareButton;
@@ -85,6 +94,7 @@ public class SubmitDebugLogActivity extends BaseActivity {
 
   private MenuItem searchMenuItem;
   private MenuItem supportMenuItem;
+  private MenuItem uploadHowlMenuItem;
 
   private ImageButton filterButton;
   private ImageButton caseSensitiveButton;
@@ -111,6 +121,8 @@ public class SubmitDebugLogActivity extends BaseActivity {
 
   private @Nullable String   pendingSaveFileName;
   private @Nullable Runnable copyResetRunnable;
+  private @Nullable Runnable howlCopyIdResetRunnable;
+  private @Nullable Runnable howlCopyDetailsResetRunnable;
   private boolean            attemptedFreshShareFallback;
 
   private final Handler             mainHandler  = new Handler(Looper.getMainLooper());
@@ -177,8 +189,9 @@ public class SubmitDebugLogActivity extends BaseActivity {
   public boolean onCreateOptionsMenu(Menu menu) {
     getMenuInflater().inflate(R.menu.submit_debug_log_normal, menu);
 
-    this.searchMenuItem  = menu.findItem(R.id.menu_search);
-    this.supportMenuItem = menu.findItem(R.id.menu_open_support);
+    this.searchMenuItem     = menu.findItem(R.id.menu_search);
+    this.supportMenuItem    = menu.findItem(R.id.menu_open_support);
+    this.uploadHowlMenuItem = menu.findItem(R.id.menu_upload_howl);
 
     this.searchNav           = findViewById(R.id.debug_log_search_nav);
     this.filterButton        = findViewById(R.id.debug_log_filter);
@@ -357,6 +370,9 @@ public class SubmitDebugLogActivity extends BaseActivity {
     } else if (item.getItemId() == R.id.menu_open_support) {
       onOpenSupportClicked();
       return true;
+    } else if (item.getItemId() == R.id.menu_upload_howl) {
+      onHowlUploadClicked();
+      return true;
     }
 
     return false;
@@ -383,6 +399,21 @@ public class SubmitDebugLogActivity extends BaseActivity {
     if (!CollieDebugLogSupport.openCollieSupport(this)) {
       viewModel.onInlineError(R.string.CollieDebugLog__error_no_browser);
     }
+  }
+
+  private void onHowlUploadClicked() {
+    if (!isHowlUploadAvailable()) {
+      return;
+    }
+    viewModel.clearError();
+    HowlUploadUi.showUploadDialog(this, viewModel.getLastHowlConfig(), config -> {
+      viewModel.onHowlUploadRequested(config);
+      return kotlin.Unit.INSTANCE;
+    });
+  }
+
+  private boolean isHowlUploadAvailable() {
+    return CollieFlags.INSTANCE.getHowlEncryptedDebugLogs() && !isViewOnly;
   }
 
   private void onShareSavedLog(@NonNull SavedDebugLog savedLog) {
@@ -438,6 +469,58 @@ public class SubmitDebugLogActivity extends BaseActivity {
       mainHandler.removeCallbacks(copyResetRunnable);
       copyResetRunnable = null;
     }
+    if (howlCopyIdResetRunnable != null) {
+      mainHandler.removeCallbacks(howlCopyIdResetRunnable);
+      howlCopyIdResetRunnable = null;
+    }
+    if (howlCopyDetailsResetRunnable != null) {
+      mainHandler.removeCallbacks(howlCopyDetailsResetRunnable);
+      howlCopyDetailsResetRunnable = null;
+    }
+  }
+
+  private void onCopyHowlReceiptId(@NonNull HowlUploadReceipt receipt) {
+    viewModel.clearError();
+    ClipData clipData = ClipData.newPlainText(
+        getString(R.string.CollieHowlDebugLog__clipboard_id_label),
+        receipt.id
+    );
+    ServiceUtil.getClipboardManager(this).setPrimaryClip(clipData);
+
+    if (howlCopyIdResetRunnable != null) {
+      mainHandler.removeCallbacks(howlCopyIdResetRunnable);
+    }
+    howlCopyIdButton.setText(R.string.CollieDebugLog__copied);
+    howlCopyIdButton.setIconResource(org.signal.core.ui.R.drawable.symbol_check_24);
+
+    howlCopyIdResetRunnable = () -> {
+      howlCopyIdButton.setText(R.string.CollieHowlDebugLog__copy_id);
+      howlCopyIdButton.setIconResource(org.signal.core.ui.R.drawable.symbol_copy_android_24);
+      howlCopyIdResetRunnable = null;
+    };
+    mainHandler.postDelayed(howlCopyIdResetRunnable, COPY_FEEDBACK_DURATION_MS);
+  }
+
+  private void onCopyHowlReceiptDetails(@NonNull HowlUploadReceipt receipt) {
+    viewModel.clearError();
+    ClipData clipData = ClipData.newPlainText(
+        getString(R.string.CollieHowlDebugLog__clipboard_details_label),
+        HowlUploadUi.formatReceiptForClipboard(receipt)
+    );
+    ServiceUtil.getClipboardManager(this).setPrimaryClip(clipData);
+
+    if (howlCopyDetailsResetRunnable != null) {
+      mainHandler.removeCallbacks(howlCopyDetailsResetRunnable);
+    }
+    howlCopyDetailsButton.setText(R.string.CollieDebugLog__copied);
+    howlCopyDetailsButton.setIconResource(org.signal.core.ui.R.drawable.symbol_check_24);
+
+    howlCopyDetailsResetRunnable = () -> {
+      howlCopyDetailsButton.setText(R.string.CollieHowlDebugLog__copy_receipt);
+      howlCopyDetailsButton.setIconResource(org.signal.core.ui.R.drawable.symbol_copy_android_24);
+      howlCopyDetailsResetRunnable = null;
+    };
+    mainHandler.postDelayed(howlCopyDetailsResetRunnable, COPY_FEEDBACK_DURATION_MS);
   }
 
   @Override
@@ -461,6 +544,7 @@ public class SubmitDebugLogActivity extends BaseActivity {
     this.infoBanner             = findViewById(R.id.debug_log_info_banner);
     this.infoDivider            = findViewById(R.id.debug_log_info_divider);
     this.supportLinkButton      = findViewById(R.id.debug_log_support_link);
+    this.howlUploadButton       = findViewById(R.id.debug_log_howl_upload_button);
     this.errorBanner            = findViewById(R.id.debug_log_error_banner);
     this.errorText              = findViewById(R.id.debug_log_error_text);
     this.errorDismissButton     = findViewById(R.id.debug_log_error_dismiss);
@@ -470,6 +554,11 @@ public class SubmitDebugLogActivity extends BaseActivity {
     this.savedOpenButton        = findViewById(R.id.debug_log_saved_open_button);
     this.savedCopyButton        = findViewById(R.id.debug_log_saved_copy_button);
     this.savedSupportLinkButton = findViewById(R.id.debug_log_saved_support_link);
+    this.howlReceiptCard        = findViewById(R.id.debug_log_howl_receipt_card);
+    this.howlReceiptId          = findViewById(R.id.debug_log_howl_receipt_id);
+    this.howlReceiptSubtitle    = findViewById(R.id.debug_log_howl_receipt_subtitle);
+    this.howlCopyIdButton       = findViewById(R.id.debug_log_howl_copy_id_button);
+    this.howlCopyDetailsButton  = findViewById(R.id.debug_log_howl_copy_details_button);
     this.actionBar              = findViewById(R.id.debug_log_action_bar);
     this.saveButton             = findViewById(R.id.debug_log_save_button);
     this.shareButton            = findViewById(R.id.debug_log_share_button);
@@ -500,6 +589,12 @@ public class SubmitDebugLogActivity extends BaseActivity {
 
     supportLinkButton.setOnClickListener(v -> onOpenSupportClicked());
     savedSupportLinkButton.setOnClickListener(v -> onOpenSupportClicked());
+    if (isHowlUploadAvailable()) {
+      howlUploadButton.setVisibility(View.VISIBLE);
+      howlUploadButton.setOnClickListener(v -> onHowlUploadClicked());
+    } else {
+      howlUploadButton.setVisibility(View.GONE);
+    }
     errorDismissButton.setOnClickListener(v -> viewModel.clearError());
 
     scrollToTopButton.setOnClickListener(v -> DebugLogsViewer.scrollToTop(logWebView));
@@ -511,6 +606,7 @@ public class SubmitDebugLogActivity extends BaseActivity {
   private void initViewModel() {
     viewModel.getMode().observe(this, this::presentMode);
     viewModel.getSavedLog().observe(this, this::presentSavedLog);
+    viewModel.getHowlReceipt().observe(this, this::presentHowlReceipt);
     viewModel.getErrorMessageRes().observe(this, this::presentError);
     viewModel.getShareLogEvent().observe(this, this::onShareSavedLog);
     viewModel.getSlowPrefixWarning().observe(this, this::presentSlowPrefixWarning);
@@ -560,25 +656,31 @@ public class SubmitDebugLogActivity extends BaseActivity {
         if (searchNav != null) searchNav.setVisibility(View.GONE);
         if (supportMenuItem != null) supportMenuItem.setVisible(false);
         if (searchMenuItem != null) searchMenuItem.setVisible(false);
+        if (uploadHowlMenuItem != null) uploadHowlMenuItem.setVisible(false);
         progressCard.setVisibility(View.VISIBLE);
         saveButton.setEnabled(false);
         shareButton.setEnabled(false);
+        howlUploadButton.setEnabled(false);
         logWebView.setAlpha(0.25f);
         break;
       case NORMAL:
         if (supportMenuItem != null) supportMenuItem.setVisible(true);
         if (searchMenuItem != null) searchMenuItem.setVisible(true);
+        if (uploadHowlMenuItem != null) uploadHowlMenuItem.setVisible(isHowlUploadAvailable());
         progressCard.setVisibility(View.GONE);
         saveButton.setEnabled(true);
         shareButton.setEnabled(true);
+        howlUploadButton.setEnabled(isHowlUploadAvailable());
         logWebView.setAlpha(1f);
         break;
       case EXPORTING:
         if (supportMenuItem != null) supportMenuItem.setVisible(false);
         if (searchMenuItem != null) searchMenuItem.setVisible(false);
+        if (uploadHowlMenuItem != null) uploadHowlMenuItem.setVisible(false);
         progressCard.setVisibility(View.VISIBLE);
         saveButton.setEnabled(false);
         shareButton.setEnabled(false);
+        howlUploadButton.setEnabled(false);
         logWebView.setAlpha(1f);
         break;
     }
@@ -601,6 +703,21 @@ public class SubmitDebugLogActivity extends BaseActivity {
     savedCopyButton.setOnClickListener(v -> onCopySavedName(savedLog));
     supportLinkButton.setVisibility(View.GONE);
     savedCard.setVisibility(View.VISIBLE);
+  }
+
+  private void presentHowlReceipt(@Nullable HowlUploadReceipt receipt) {
+    if (receipt == null || !CollieFlags.INSTANCE.getHowlEncryptedDebugLogs()) {
+      howlReceiptCard.setVisibility(View.GONE);
+      return;
+    }
+
+    String formattedExpiry = HowlUploadUi.formatExpiryLocal(receipt.expiresAtSeconds);
+    String formattedSize   = Formatter.formatShortFileSize(this, receipt.ciphertextBytes);
+    howlReceiptId.setText(receipt.id);
+    howlReceiptSubtitle.setText(getString(R.string.CollieHowlDebugLog__receipt_subtitle, formattedExpiry, formattedSize));
+    howlCopyIdButton.setOnClickListener(v -> onCopyHowlReceiptId(receipt));
+    howlCopyDetailsButton.setOnClickListener(v -> onCopyHowlReceiptDetails(receipt));
+    howlReceiptCard.setVisibility(View.VISIBLE);
   }
 
   private void presentError(@Nullable Integer errorRes) {

@@ -1,0 +1,5 @@
+# Debug log drop contract v1
+
+`POST /v1/logs` accepts binary age v1 ciphertext, at most 5 MiB by default (configurable with `--max-upload` or `HOWL_MAX_UPLOAD` in bytes), with `X-Howl-Key-Id`: 1–64 ASCII letters, digits, underscores or hyphens. The server parses age framing and requires an X25519-labelled recipient stanza and a minimum payload length. It cannot authenticate ciphertext, verify the X25519 stanza or recipient key, or verify gzip and plaintext without a private key. The key ID is syntax-checked only and is not stored or used to select keys. Clients must coordinate recipient labels and rotation as described in [client integration](../../../docs/CLIENT-INTEGRATION.md).
+
+Success is `201` JSON `{ "id": "collie-log-…", "expires_at": unix_seconds }`. Public retrieval is not provided. Admin retrieval/deletion use `GET|DELETE /v1/admin/logs/{id}` with `Authorization: Bearer <token>`. Health is `GET /healthz`. Expiry is enforced on reads and through periodic cleanup; rate limits are per-process and reset on restart.

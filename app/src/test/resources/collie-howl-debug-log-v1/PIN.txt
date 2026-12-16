@@ -1,0 +1,3 @@
+source_repository: 0cwa/collie-howl
+contract_version: debug-log/v1
+source_revision: f9572b40eb0cfa9ff02825ca07858baa4b900f52

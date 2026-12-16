@@ -14,8 +14,18 @@ import org.signal.core.util.concurrent.SignalExecutors;
 import org.signal.core.util.logging.Log;
 import org.signal.core.util.logging.Scrubber;
 import org.signal.remoteconfig.RemoteConfig;
+import org.thoughtcrime.securesms.BuildConfig;
 import org.thoughtcrime.securesms.database.LogDatabase;
 import org.thoughtcrime.securesms.dependencies.AppDependencies;
+import org.thoughtcrime.securesms.flags.CollieFlags;
+import org.thoughtcrime.securesms.logsubmit.howl.HowlDebugLogClient;
+import org.thoughtcrime.securesms.logsubmit.howl.HowlDebugLogContract;
+import org.thoughtcrime.securesms.logsubmit.howl.HowlDebugLogSealer;
+import org.thoughtcrime.securesms.logsubmit.howl.HowlDropBoxConfig;
+import org.thoughtcrime.securesms.logsubmit.howl.HowlUploadError;
+import org.thoughtcrime.securesms.logsubmit.howl.HowlUploadException;
+import org.thoughtcrime.securesms.logsubmit.howl.HowlUploadReceipt;
+import org.thoughtcrime.securesms.logsubmit.howl.HowlUploadResult;
 import org.thoughtcrime.securesms.service.KeyCachingService;
 import org.thoughtcrime.securesms.util.FileProviderUtil;
 
@@ -33,6 +43,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Future;
 import java.util.function.BiFunction;
+import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 import java.util.regex.Pattern;
@@ -100,6 +111,8 @@ public class SubmitDebugLogRepository {
   private final Supplier<List<LogLine>>           prefixLinesSupplier;
   private final DatabaseLinesWriter               databaseLinesWriter;
   private final BiFunction<Context, File, Uri>    shareUriProvider;
+  private final Supplier<HowlDebugLogClient>      howlClientSupplier;
+  private final BooleanSupplier                   howlEnabledSupplier;
 
   @FunctionalInterface
   @VisibleForTesting
@@ -114,6 +127,12 @@ public class SubmitDebugLogRepository {
     this.prefixLinesSupplier = this::getPrefixLogLinesInternal;
     this.databaseLinesWriter = this::writeDatabaseLinesDefault;
     this.shareUriProvider    = FileProviderUtil::getUriFor;
+    this.howlClientSupplier  = () -> new HowlDebugLogClient(
+        HowlDebugLogClient.newHttpClient(),
+        HowlDebugLogContract.MAX_UPLOAD_BYTES,
+        BuildConfig.DEBUG
+    );
+    this.howlEnabledSupplier = CollieFlags.INSTANCE::getHowlEncryptedDebugLogs;
   }
 
   @VisibleForTesting
@@ -124,12 +143,38 @@ public class SubmitDebugLogRepository {
                            @Nullable DatabaseLinesWriter databaseLinesWriter,
                            @NonNull BiFunction<Context, File, Uri> shareUriProvider)
   {
+    this(context,
+         executor,
+         exportExecutor,
+         prefixLinesSupplier,
+         databaseLinesWriter,
+         shareUriProvider,
+         () -> new HowlDebugLogClient(
+             HowlDebugLogClient.newHttpClient(),
+             HowlDebugLogContract.MAX_UPLOAD_BYTES,
+             BuildConfig.DEBUG
+         ),
+         CollieFlags.INSTANCE::getHowlEncryptedDebugLogs);
+  }
+
+  @VisibleForTesting
+  SubmitDebugLogRepository(@NonNull Application context,
+                           @NonNull ExecutorService executor,
+                           @NonNull ExecutorService exportExecutor,
+                           @NonNull Supplier<List<LogLine>> prefixLinesSupplier,
+                           @Nullable DatabaseLinesWriter databaseLinesWriter,
+                           @NonNull BiFunction<Context, File, Uri> shareUriProvider,
+                           @NonNull Supplier<HowlDebugLogClient> howlClientSupplier,
+                           @NonNull BooleanSupplier howlEnabledSupplier)
+  {
     this.context             = context;
     this.executor            = executor;
     this.exportExecutor      = exportExecutor;
     this.prefixLinesSupplier = prefixLinesSupplier;
     this.databaseLinesWriter = databaseLinesWriter != null ? databaseLinesWriter : this::writeDatabaseLinesDefault;
     this.shareUriProvider    = shareUriProvider;
+    this.howlClientSupplier  = howlClientSupplier;
+    this.howlEnabledSupplier = howlEnabledSupplier;
   }
 
   public void getPrefixLogLines(@NonNull Consumer<List<LogLine>> callback) {
@@ -192,6 +237,41 @@ public class SubmitDebugLogRepository {
       Log.w(TAG, "Failed to export debug log for sharing.", e);
       deleteQuietly(tempFile);
       return Optional.empty();
+    }
+  }
+
+  public void uploadEncryptedLogToHowl(@NonNull HowlDropBoxConfig config,
+                                       long untilTime,
+                                       @NonNull Consumer<HowlUploadResult> callback)
+  {
+    exportExecutor.execute(() -> callback.accept(uploadEncryptedLogToHowlSync(config, untilTime)));
+  }
+
+  @WorkerThread
+  public @NonNull HowlUploadResult uploadEncryptedLogToHowlSync(@NonNull HowlDropBoxConfig config,
+                                                                long untilTime)
+  {
+    if (!howlEnabledSupplier.getAsBoolean()) {
+      return HowlUploadResult.failure(HowlUploadError.FEATURE_DISABLED);
+    }
+
+    try {
+      byte[] ciphertext = HowlDebugLogSealer.compressAndSeal(
+          config.recipient,
+          HowlDebugLogContract.MAX_UPLOAD_BYTES,
+          outputStream -> writePlainTextLog(outputStream, untilTime)
+      );
+      HowlUploadReceipt receipt = howlClientSupplier.get().upload(config, ciphertext);
+      return HowlUploadResult.success(receipt);
+    } catch (HowlUploadException e) {
+      Log.w(TAG, "Failed to upload encrypted debug log to Howl: " + e.getError(), e);
+      return HowlUploadResult.failure(e.getError(), e.getHttpStatus());
+    } catch (IllegalArgumentException e) {
+      Log.w(TAG, "Invalid Howl debug log upload configuration.", e);
+      return HowlUploadResult.failure(HowlUploadError.INVALID_CONFIG);
+    } catch (IOException | RuntimeException e) {
+      Log.w(TAG, "Failed to seal or upload encrypted debug log.", e);
+      return HowlUploadResult.failure(HowlUploadError.NETWORK_ERROR);
     }
   }
 

@@ -1,0 +1,11 @@
+{
+  "manifest_version": 1,
+  "contract_version": "debug-log/v1",
+  "source_repository": "0cwa/collie-howl",
+  "source_revision": "f9572b40eb0cfa9ff02825ca07858baa4b900f52",
+  "files": [
+    { "path": "README.md", "sha256": "d0c4a5faecfc154c1d4aa2257da7fc8b0c5ca1a2d6bf5112e2c9988e0def5fa1" },
+    { "path": "CLIENT-INTEGRATION.md", "sha256": "1aa08ab5f6607e6a32b640c0fcbeadbab09343f710e3a1b42a1942b27660b6ac" },
+    { "path": "conformance-v1.md", "sha256": "6e59af1d0bc08f828bcf482c6a6cbeba5c84a5506522e96158dc231fbe81e4a4" }
+  ]
+}

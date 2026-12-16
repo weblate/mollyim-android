@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieHowlDebugLog__upload_action">Encrypted upload</string>
+    <string name="CollieHowlDebugLog__dialog_title">Encrypted debug log upload</string>
+    <string name="CollieHowlDebugLog__dialog_message">Your scrubbed debug log is gzip-compressed and encrypted on this device with age v1 (X25519) before uploading to a configured Collie Howl drop box (5 MiB max).</string>
+    <string name="CollieHowlDebugLog__endpoint_hint">Drop-box URL (HTTPS)</string>
+    <string name="CollieHowlDebugLog__recipient_hint">Age recipient public key (age1…)</string>
+    <string name="CollieHowlDebugLog__key_id_hint">Key ID (optional; defaults to recipient)</string>
+    <string name="CollieHowlDebugLog__upload_confirm">Encrypt &amp; upload</string>
+
+    <string name="CollieHowlDebugLog__receipt_title">Encrypted debug log uploaded</string>
+    <string name="CollieHowlDebugLog__receipt_subtitle">Expires %1$s · %2$s</string>
+    <string name="CollieHowlDebugLog__copy_id">Copy ID</string>
+    <string name="CollieHowlDebugLog__copy_receipt">Copy details</string>
+    <string name="CollieHowlDebugLog__clipboard_id_label">Howl debug log receipt ID</string>
+    <string name="CollieHowlDebugLog__clipboard_details_label">Howl debug log receipt</string>
+
+    <string name="CollieHowlDebugLog__error_invalid_config">Enter a valid HTTPS drop-box URL, age1… recipient public key, and key ID.</string>
+    <string name="CollieHowlDebugLog__error_too_large">Encrypted debug log exceeds the 5 MiB upload limit. Save or share it locally instead.</string>
+    <string name="CollieHowlDebugLog__error_redirect">Upload rejected because the drop-box URL returned an HTTP redirect.</string>
+    <string name="CollieHowlDebugLog__error_rate_limited">Drop box rate-limited this upload. Please wait and try again.</string>
+    <string name="CollieHowlDebugLog__error_quota">Drop box storage quota is full. Save or share the debug log locally instead.</string>
+    <string name="CollieHowlDebugLog__error_network">Couldn\'t reach the drop box using Collie\'s network settings. Please try again.</string>
+    <string name="CollieHowlDebugLog__error_upload">Encrypted debug log upload failed. Please check the drop-box details and try again.</string>
+</resources>
