@@ -335,6 +335,14 @@ device_export = false
 match_keys = ["mollysocket.*", "up.*"]
 reason = "Device-bound relay credentials, push endpoints, encryption keys, epochs, and replay protection state"
 
+[settings."unifiedpush.locked_state"]
+layer = "unifiedpush"
+storage = "shared_prefs"
+v2_backup = false
+device_export = false
+match_keys = ["collie_locked_push"]
+reason = "Push state readable while the app is locked: pending endpoints sealed with an Android Keystore key, pairing confirmations, and enrollment flags; bound to this install's Keystore and relay enrollment"
+
 [settings."collie.setup"]
 layer = "setup"
 storage = "signal_store"

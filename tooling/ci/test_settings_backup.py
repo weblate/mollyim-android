@@ -38,6 +38,21 @@ class CheckSettingsBackupTests(unittest.TestCase):
             )
             self.assertEqual(checker.main(["--repo-root", str(root)]), 1)
 
+    def test_prefs_file_named_by_any_constant_is_discovered(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source_dir = root / "app/src/main/java/im/molly/unifiedpush/receiver"
+            source_dir.mkdir(parents=True)
+            (source_dir / "Sample.kt").write_text(
+                'private const val PREFS = "collie_sample_state"\n'
+                'private const val TAG_ID = "collie_not_a_prefs_file"\n'
+                'fun read(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)\n',
+                encoding="utf-8",
+            )
+            keys = [key for key, _ in checker.discover_codebase_keys(root)]
+            self.assertIn("collie_sample_state", keys)
+            self.assertNotIn("collie_not_a_prefs_file", keys)
+
     def test_missing_reason_when_excluded_fails(self):
         manifest = {
             "settings": {

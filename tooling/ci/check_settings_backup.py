@@ -75,6 +75,12 @@ COLLIE_PREFS_NAME_RE = re.compile(
 PREFS_CONST_RE = re.compile(
     r'const\s+val\s+PREFERENCES\s*=\s*"((?:collie_[a-z0-9_]+|inline_translation))"'
 )
+# getSharedPreferences(SOME_CONST, ...) where SOME_CONST is declared in the same file,
+# e.g. `private const val PREFS = "collie_locked_push"`.
+PREFS_NAME_IDENT_RE = re.compile(r'getSharedPreferences\(\s*([A-Za-z_][A-Za-z0-9_]*)\s*[,)]')
+COLLIE_STRING_CONST_RE = re.compile(
+    r'(?:const\s+val|static\s+final\s+String)\s+([A-Za-z_][A-Za-z0-9_]*)\s*=\s*"((?:collie_[a-z0-9_]+|inline_translation))"'
+)
 
 
 def load_toml(path: Path) -> dict:
@@ -180,6 +186,11 @@ def discover_codebase_keys(repo_root: Path) -> list[tuple[str, str]]:
                         found.setdefault(key + "*", rel_path)
                     else:
                         found.setdefault(key, rel_path)
+            prefs_idents = set(PREFS_NAME_IDENT_RE.findall(text))
+            if prefs_idents:
+                for ident, value in COLLIE_STRING_CONST_RE.findall(text):
+                    if ident in prefs_idents:
+                        found.setdefault(value, rel_path)
     return sorted(found.items())
 
 
