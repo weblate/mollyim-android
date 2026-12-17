@@ -9,6 +9,9 @@ import org.thoughtcrime.securesms.BuildConfig
 
 /** Build-variant flags for Collie-only features. */
 object CollieFlags {
+  val settingsBackup: Boolean
+    get() = BuildConfig.TRAILBLAZER_BETA
+
   /** Enables Material You and user-selected app appearance choices in both Collie editions. */
   val userTheming: Boolean
     get() = true

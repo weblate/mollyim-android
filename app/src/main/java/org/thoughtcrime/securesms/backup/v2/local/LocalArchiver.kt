@@ -25,6 +25,7 @@ import org.signal.core.util.readFully
 import org.signal.core.util.toJson
 import org.signal.libsignal.crypto.Aes256Ctr32
 import org.thoughtcrime.securesms.backup.LocalExportProgress
+import org.thoughtcrime.securesms.backup.settings.SettingsBackup
 import org.thoughtcrime.securesms.backup.v2.BackupRepository
 import org.thoughtcrime.securesms.backup.v2.ImportResult
 import org.thoughtcrime.securesms.backup.v2.withEncryptedBackupSnapshot
@@ -140,6 +141,7 @@ object LocalArchiver {
       return ArchiveResult.failure(ArchiveFailure.Cancelled)
     }
 
+    SettingsBackup.write(AppDependencies.application, snapshotFileSystem)
     return if (createFailures.isNotEmpty() || readWriteFailures.isNotEmpty()) {
       ArchiveResult.success(ArchiveSuccess.PartialSuccess(createFailures, readWriteFailures))
     } else {
@@ -292,6 +294,7 @@ object LocalArchiver {
         Log.w(TAG, "Local backup import failed")
         return RestoreResult.failure(RestoreFailure.ImportFailed)
       }
+      SettingsBackup.restore(AppDependencies.application, snapshotFileSystem, messageBackupKey.value, backupId.value)
     } finally {
       metadataStream?.close()
     }

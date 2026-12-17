@@ -130,6 +130,16 @@ public class KeyCachingService extends Service {
     }
   }
 
+  /** Reconcile an alarm even if the screen went off while the import was running. */
+  @MainThread
+  public static void onScreenOffSettingsChanged() {
+    KeyCachingService service = activeService;
+    if (service != null && !isLocked() && (service.foregroundPromotionFailed || !service.isDeviceInteractive())) {
+      service.cancelTimeout();
+      service.startTimeoutIfAppropriate();
+    }
+  }
+
   @MainThread
   static void onUsbModesConnected(Context context, int risingModes) {
     if (!isLocked() && PlainTextKeyValueStore.getPassphraseLockEnabled() &&

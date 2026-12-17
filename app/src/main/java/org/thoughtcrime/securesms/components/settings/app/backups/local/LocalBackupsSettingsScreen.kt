@@ -54,7 +54,8 @@ import org.signal.core.ui.compose.DayNightPreviews as DayNightPreview
 internal fun LocalBackupsSettingsScreen(
   state: LocalBackupsSettingsState,
   callback: LocalBackupsSettingsCallback,
-  snackbarHostState: SnackbarHostState = remember { SnackbarHostState() }
+  snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
+  openSettingsBackup: (SettingsBackupRoute) -> Unit = {}
 ) {
   val context = LocalContext.current
   var showMediaSelection by rememberSaveable { mutableStateOf(false) }
@@ -100,6 +101,8 @@ internal fun LocalBackupsSettingsScreen(
     }
   }
 
+  val restore = if (CollieFlags.settingsBackup) rememberSettingsRestore() else null
+
   Scaffolds.Settings(
     title = stringResource(id = R.string.RemoteBackupsSettingsFragment__on_device_backups),
     navigationIcon = ImageVector.vectorResource(CoreUiR.drawable.symbol_arrow_start_24),
@@ -111,6 +114,10 @@ internal fun LocalBackupsSettingsScreen(
     LazyColumn(
       modifier = Modifier.padding(paddingValues)
     ) {
+      if (restore != null) {
+        item { SettingsRestoreCard(restore, openSettingsBackup) }
+      }
+
       if (!state.backupsEnabled) {
         item {
           Rows.TextRow(
@@ -245,6 +252,13 @@ internal fun LocalBackupsSettingsScreen(
               callback.onViewBackupKeyClick()
             }
           }
+        }
+      }
+
+      if (CollieFlags.settingsBackup) {
+        item {
+          Dividers.Default()
+          SettingsBackupRows(state.backupsEnabled, openSettingsBackup)
         }
       }
 
