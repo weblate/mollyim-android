@@ -31,9 +31,9 @@ import org.signal.glide.decryptableuri.DecryptableUri
 import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.conversation.v2.items.V2ConversationItemUtils.isThumbnailAtBottomOfBubble
 import org.thoughtcrime.securesms.database.model.MmsMessageRecord
-import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.glide.isolated.IsolatedThumbnailDecoder
 import org.thoughtcrime.securesms.glide.isolated.IsolatedThumbnailModel
+import org.thoughtcrime.securesms.glide.isolated.ThumbnailPixelContract
 import org.thoughtcrime.securesms.mms.Slide
 import org.thoughtcrime.securesms.service.KeyCachingService
 
@@ -117,7 +117,7 @@ class V2ConversationItemThumbnail @JvmOverloads constructor(
 
     val thumbnail = slideDeck.thumbnailSlides.first()
     val fastPreflightId = slideDeck.thumbnailSlides.first().fastPreflightId
-    val isolatedEnabled = CollieFlags.isolatedImageThumbnails
+    val isolatedEnabled = IsolatedThumbnailDecoder.isEnabled()
     val lockGeneration = KeyCachingService.getLockGeneration()
 
     if (isolatedEnabled && KeyCachingService.isLocked()) {
@@ -190,7 +190,7 @@ class V2ConversationItemThumbnail @JvmOverloads constructor(
       }
 
       val decryptableUri = DecryptableUri(thumbnailUri, videoTrimStartTimeUs, thumbnail.contentType)
-      val useIsolatedDecoder = isolatedEnabled && (thumbnail.contentType == "image/jpeg" || thumbnail.contentType == "image/png")
+      val useIsolatedDecoder = isolatedEnabled && ThumbnailPixelContract.isSupportedAdvertisedType(thumbnail.contentType)
 
       val request = if (useIsolatedDecoder) {
         IsolatedThumbnailDecoder.prewarm(context)

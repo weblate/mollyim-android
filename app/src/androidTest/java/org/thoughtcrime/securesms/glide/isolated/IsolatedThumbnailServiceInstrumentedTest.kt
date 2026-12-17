@@ -52,6 +52,13 @@ class IsolatedThumbnailServiceInstrumentedTest {
     assertEquals(32, height)
     assertEquals(expectedColor, pixels[(height / 2) * width + (width / 2)])
 
+    // 1b. Valid WebP decodes cleanly via auto-detect (null advertisedContentType, as used by avatars/InputStreamFactory).
+    val encodedWebp = encodeSolidWebp(40, 24, 0xff1060c0.toInt())
+    val (wWidth, wHeight, wPixels) = decodeViaService(context, encodedWebp, 100, 100, null, "test_webp_1b")
+    assertEquals(40, wWidth)
+    assertEquals(24, wHeight)
+    assertEquals(0xff1060c0.toInt(), wPixels[(wHeight / 2) * wWidth + (wWidth / 2)])
+
     // 2. PNG bytes advertised as JPEG fail closed.
     try {
       decodeViaService(context, encodedPng, 100, 100, "image/jpeg", "test_mismatch_2")
@@ -88,7 +95,7 @@ class IsolatedThumbnailServiceInstrumentedTest {
     bytes: ByteArray,
     maxWidth: Int,
     maxHeight: Int,
-    mimeType: String,
+    mimeType: String?,
     instanceName: String
   ): Triple<Int, Int, IntArray> {
     val connection = TestConnection()
@@ -109,7 +116,7 @@ class IsolatedThumbnailServiceInstrumentedTest {
     bytes: ByteArray,
     maxWidth: Int,
     maxHeight: Int,
-    mimeType: String
+    mimeType: String?
   ): Triple<Int, Int, IntArray> {
     val inputPipe = ParcelFileDescriptor.createPipe()
     val outputPipe = ParcelFileDescriptor.createPipe()
@@ -163,6 +170,25 @@ class IsolatedThumbnailServiceInstrumentedTest {
       bitmap.eraseColor(color)
       ByteArrayOutputStream().use { out ->
         check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, out))
+        out.toByteArray()
+      }
+    } finally {
+      bitmap.recycle()
+    }
+  }
+
+  private fun encodeSolidWebp(width: Int, height: Int, color: Int): ByteArray {
+    val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+    return try {
+      bitmap.eraseColor(color)
+      ByteArrayOutputStream().use { out ->
+        val format = if (Build.VERSION.SDK_INT >= 30) {
+          Bitmap.CompressFormat.WEBP_LOSSLESS
+        } else {
+          @Suppress("DEPRECATION")
+          Bitmap.CompressFormat.WEBP
+        }
+        check(bitmap.compress(format, 100, out))
         out.toByteArray()
       }
     } finally {

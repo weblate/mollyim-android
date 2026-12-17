@@ -26,10 +26,35 @@ class ThumbnailPixelContractTest {
     assertFalse(ThumbnailPixelContract.isValid(10, -1, 40, 40, "image/png", 100, 100))
     assertFalse(ThumbnailPixelContract.isValid(10, 10, 44, 400, "image/png", 100, 100))
     assertFalse(ThumbnailPixelContract.isValid(10, 10, 40, 404, "image/png", 100, 100))
-    assertFalse(ThumbnailPixelContract.isValid(10, 10, 40, 400, "image/webp", 100, 100))
+    assertFalse(ThumbnailPixelContract.isValid(10, 10, 40, 400, "image/svg+xml", 100, 100))
     assertFalse(ThumbnailPixelContract.isValid(1024, 1024, 4096, 4_194_304, "image/png", 1024, 1024))
     assertFalse(ThumbnailPixelContract.isValid(101, 100, 404, 40_400, "image/jpeg", 100, 100))
     assertFalse(ThumbnailPixelContract.isValid(10, 10, 40, 400, "image/png", 2049, 100))
+  }
+
+  @Test
+  fun detectsBroadStillImageFormatsAndSupportsUntypedPipeMode() {
+    val webp = "RIFF\u0010\u0000\u0000\u0000WEBPVP8 ".toByteArray(Charsets.ISO_8859_1)
+    val gif = "GIF89a;".toByteArray(Charsets.ISO_8859_1)
+    val bmp = ByteArray(14).apply { this[0] = 'B'.code.toByte(); this[1] = 'M'.code.toByte() }
+
+    assertEquals("image/webp", ThumbnailEncodingContract.detectMimeType(webp))
+    assertEquals("image/gif", ThumbnailEncodingContract.detectMimeType(gif))
+    assertEquals("image/bmp", ThumbnailEncodingContract.detectMimeType(bmp))
+    assertTrue(ThumbnailEncodingContract.hasSignature(webp, null))
+    assertTrue(ThumbnailEncodingContract.isComplete(webp, "image/webp"))
+    assertTrue(ThumbnailPixelContract.isSupportedAdvertisedType("image/webp"))
+    assertFalse(ThumbnailPixelContract.isSupportedAdvertisedType("image/gif"))
+
+    val out = ByteArrayOutputStream()
+    ThumbnailPipeProtocol.writeOkHeader(out, 32, 32, 128, 4096, "image/webp")
+    val header = ThumbnailPipeProtocol.readValidatedHeader(
+      input = ByteArrayInputStream(out.toByteArray()),
+      expectedMimeType = null,
+      requestedWidth = 100,
+      requestedHeight = 100
+    )
+    assertEquals("image/webp", header.mimeType)
   }
 
   @Test

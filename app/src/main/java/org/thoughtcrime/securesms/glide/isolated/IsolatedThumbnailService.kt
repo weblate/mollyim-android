@@ -100,14 +100,20 @@ class IsolatedThumbnailService : Service() {
     var decoded: Bitmap? = null
     var resultBitmap: Bitmap? = null
     try {
-      require(ThumbnailEncodingContract.hasSignature(encoded, advertisedContentType)) { "Image type does not match metadata" }
-      require(ThumbnailEncodingContract.isComplete(encoded, advertisedContentType)) { "Truncated image content" }
+      val detectedMime = ThumbnailEncodingContract.detectMimeType(encoded)
+        ?: throw IllegalArgumentException("Unsupported image signature")
+      if (advertisedContentType != null) {
+        val expectedMime = ThumbnailEncodingContract.normalizeMimeType(advertisedContentType)
+          ?: throw IllegalArgumentException("Unsupported advertised content type")
+        require(detectedMime == expectedMime) { "Image type does not match metadata" }
+      }
+      require(ThumbnailEncodingContract.isComplete(encoded, detectedMime)) { "Truncated image content" }
       require(!ImageSizeLimit.exceedsLimit(encoded, fullResolution = false)) { "Image exceeds working memory limit" }
 
       val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
       BitmapFactory.decodeByteArray(encoded, 0, encoded.size, bounds)
-      val actualMimeType = bounds.outMimeType
-      require(actualMimeType != null && actualMimeType == advertisedContentType) { "Unexpected decoder image type" }
+      val actualMimeType = ThumbnailEncodingContract.normalizeMimeType(bounds.outMimeType)
+      require(actualMimeType != null && actualMimeType == detectedMime) { "Unexpected decoder image type" }
       require(bounds.outWidth > 0 && bounds.outHeight > 0) { "Invalid image dimensions" }
       require(bounds.outWidth.toLong() * bounds.outHeight.toLong() <= MAX_SOURCE_PIXELS) { "Image dimensions exceed limit" }
 
@@ -196,11 +202,16 @@ class IsolatedThumbnailService : Service() {
   }
 
   private fun readOrientationIfPresent(encoded: ByteArray, mimeType: String): Int {
+    if (mimeType == "image/gif" || mimeType == "image/bmp") {
+      return ExifInterface.ORIENTATION_NORMAL
+    }
     if (mimeType == "image/png" && !ThumbnailEncodingContract.pngHasExifChunk(encoded)) {
       return ExifInterface.ORIENTATION_NORMAL
     }
-    return ExifInterface(ByteArrayInputStream(encoded))
-      .getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)
+    return runCatching {
+      ExifInterface(ByteArrayInputStream(encoded))
+        .getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)
+    }.getOrDefault(ExifInterface.ORIENTATION_NORMAL)
   }
 
   private fun readBounded(input: ParcelFileDescriptor): ByteArray {

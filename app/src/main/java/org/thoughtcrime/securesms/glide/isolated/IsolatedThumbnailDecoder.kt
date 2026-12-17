@@ -17,6 +17,7 @@ import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.isolated.IsolatedRequestRegistry
 import org.thoughtcrime.securesms.isolated.IsolatedWorkerPool
+import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.mms.PartAuthority
 import org.thoughtcrime.securesms.mms.PartUriParser
 import org.thoughtcrime.securesms.service.KeyCachingService
@@ -84,7 +85,7 @@ class IsolatedThumbnailDecoder(private val context: Context) {
           context = context.applicationContext,
           serviceClass = IsolatedThumbnailService::class.java,
           asInterface = { binder -> IIsolatedThumbnailDecoder.Stub.asInterface(binder) },
-          isEnabled = { CollieFlags.isolatedImageThumbnails },
+          isEnabled = { isEnabled() },
           isVaultLocked = { KeyCachingService.isLocked() },
           currentLockGeneration = { KeyCachingService.getLockGeneration() }
         ).also { workerPool = it }
@@ -92,8 +93,21 @@ class IsolatedThumbnailDecoder(private val context: Context) {
     }
 
     @JvmStatic
+    fun isEnabled(): Boolean = CollieFlags.isolatedImageThumbnails && SignalStore.settings.isolateMediaDecodingEnabled
+
+    @JvmStatic
+    fun onPreferenceChanged(context: Context, enabled: Boolean) {
+      if (enabled && isEnabled()) {
+        prewarm(context)
+      } else {
+        sessionCache.invalidateAll()
+        workerPool?.discardSpare()
+      }
+    }
+
+    @JvmStatic
     fun prewarm(context: Context) {
-      if (!CollieFlags.isolatedImageThumbnails || KeyCachingService.isLocked()) return
+      if (!isEnabled() || KeyCachingService.isLocked()) return
       val pool = getOrCreatePool(context)
       pool.setForeground(true)
       pool.prewarm()
@@ -142,8 +156,8 @@ class IsolatedThumbnailDecoder(private val context: Context) {
     isCancelled: () -> Boolean,
     registerCancelHook: ((() -> Unit) -> Unit)? = null
   ): Bitmap {
-    if (!CollieFlags.isolatedImageThumbnails) {
-      throw IOException("Isolated thumbnail decoder is disabled")
+    if (!isEnabled()) {
+      throw IOException("Isolated media decoding is disabled")
     }
     if (isCancelled() || KeyCachingService.isLocked() || model.lockGeneration != KeyCachingService.getLockGeneration()) {
       throw IOException("Thumbnail request rejected: vault locked or cancelled")
@@ -155,13 +169,79 @@ class IsolatedThumbnailDecoder(private val context: Context) {
     }
 
     val cacheKey = resolveCacheKey(model)
+    return decodeInternal(
+      streamProvider = { openAttachmentStream(uri) },
+      maxWidth = model.maxWidth,
+      maxHeight = model.maxHeight,
+      expectedMimeType = model.source.contentType,
+      lockGeneration = model.lockGeneration,
+      cacheKey = cacheKey,
+      isCancelled = isCancelled,
+      registerCancelHook = registerCancelHook
+    )
+  }
+
+  /**
+   * Decodes any host-opened image [InputStream] (avatars, link previews, stickers, media views)
+   * through a single-use isolated worker without host-side image parsing.
+   */
+  @Throws(IOException::class)
+  fun decodeStream(
+    streamProvider: () -> InputStream,
+    requestedWidth: Int,
+    requestedHeight: Int,
+    expectedMimeType: String? = null,
+    lockGeneration: Long = KeyCachingService.getLockGeneration(),
+    isCancelled: () -> Boolean = { false },
+    registerCancelHook: ((() -> Unit) -> Unit)? = null
+  ): Bitmap {
+    if (!isEnabled()) {
+      throw IOException("Isolated media decoding is disabled")
+    }
+    val clampedWidth = if (requestedWidth in 1..ThumbnailPixelContract.MAX_TARGET_DIMENSION) {
+      requestedWidth
+    } else {
+      ThumbnailPixelContract.MAX_TARGET_DIMENSION
+    }
+    val clampedHeight = if (requestedHeight in 1..ThumbnailPixelContract.MAX_TARGET_DIMENSION) {
+      requestedHeight
+    } else {
+      ThumbnailPixelContract.MAX_TARGET_DIMENSION
+    }
+    return decodeInternal(
+      streamProvider = streamProvider,
+      maxWidth = clampedWidth,
+      maxHeight = clampedHeight,
+      expectedMimeType = expectedMimeType,
+      lockGeneration = lockGeneration,
+      cacheKey = null,
+      isCancelled = isCancelled,
+      registerCancelHook = registerCancelHook
+    )
+  }
+
+  @Throws(IOException::class)
+  private fun decodeInternal(
+    streamProvider: () -> InputStream,
+    maxWidth: Int,
+    maxHeight: Int,
+    expectedMimeType: String?,
+    lockGeneration: Long,
+    cacheKey: IsolatedThumbnailCache.CacheKey?,
+    isCancelled: () -> Boolean,
+    registerCancelHook: ((() -> Unit) -> Unit)?
+  ): Bitmap {
+    if (isCancelled() || KeyCachingService.isLocked() || lockGeneration != KeyCachingService.getLockGeneration()) {
+      throw IOException("Thumbnail request rejected: vault locked or cancelled")
+    }
+
     if (cacheKey != null) {
       if (sessionCache.isTerminalFailure(cacheKey)) {
         throw ThumbnailPipeProtocol.TerminalDecodeRejectionException("Isolated thumbnail previously rejected")
       }
       val cached = sessionCache.get(cacheKey)
       if (cached != null) {
-        if (isCancelled() || KeyCachingService.isLocked() || model.lockGeneration != KeyCachingService.getLockGeneration()) {
+        if (isCancelled() || KeyCachingService.isLocked() || lockGeneration != KeyCachingService.getLockGeneration()) {
           cached.pixels.fill(0)
           throw IOException("Thumbnail request cancelled during cache lookup")
         }
@@ -180,7 +260,7 @@ class IsolatedThumbnailDecoder(private val context: Context) {
     var readFuture: Future<DecodedFrame>? = null
 
     try {
-      val registered = registry.register(model.lockGeneration, isCancelled)
+      val registered = registry.register(lockGeneration, isCancelled)
       handle = registered
       registerCancelHook?.invoke { registered.cancel() }
       val workerPool = getOrCreatePool(context)
@@ -214,7 +294,7 @@ class IsolatedThumbnailDecoder(private val context: Context) {
       inputFuture = inputExecutor.submit {
         try {
           if (registered.isCancelled()) throw IOException("Thumbnail request cancelled")
-          val stream = openAttachmentStream(uri)
+          val stream = streamProvider()
           inputStreamRef.set(stream)
           if (registered.isCancelled()) {
             stream.close()
@@ -255,9 +335,9 @@ class IsolatedThumbnailDecoder(private val context: Context) {
         lease.serviceOrThrow().decode(
           inPipe[0],
           outPipe[1],
-          model.maxWidth,
-          model.maxHeight,
-          model.source.contentType
+          maxWidth,
+          maxHeight,
+          expectedMimeType
         )
       } catch (e: Exception) {
         throw IOException("Failed to dispatch isolated thumbnail decode", e)
@@ -268,7 +348,7 @@ class IsolatedThumbnailDecoder(private val context: Context) {
       }
 
       readFuture = readerExecutor.submit<DecodedFrame> {
-        readValidatedFrame(outPipe[0], model, registered)
+        readValidatedFrame(outPipe[0], expectedMimeType, maxWidth, maxHeight, registered)
       }
 
       val remainingReadMs = decodeDeadline - SystemClock.elapsedRealtime()
@@ -314,7 +394,7 @@ class IsolatedThumbnailDecoder(private val context: Context) {
         throw IOException("Unable to supply thumbnail bytes", cause)
       }
 
-      if (registered.isCancelled() || KeyCachingService.isLocked() || model.lockGeneration != KeyCachingService.getLockGeneration()) {
+      if (registered.isCancelled() || KeyCachingService.isLocked() || lockGeneration != KeyCachingService.getLockGeneration()) {
         frame.pixels.fill(0)
         throw IOException("Vault locked or request cancelled before delivery")
       }
@@ -390,16 +470,18 @@ class IsolatedThumbnailDecoder(private val context: Context) {
 
   private fun readValidatedFrame(
     outputReadEnd: ParcelFileDescriptor,
-    model: IsolatedThumbnailModel,
+    expectedMimeType: String?,
+    maxWidth: Int,
+    maxHeight: Int,
     handle: IsolatedRequestRegistry.RequestHandle
   ): DecodedFrame {
     val buffered = BufferedInputStream(ParcelFileDescriptor.AutoCloseInputStream(outputReadEnd), 32 * 1024)
     buffered.use { stream ->
       val header = ThumbnailPipeProtocol.readValidatedHeader(
         input = stream,
-        expectedMimeType = model.source.contentType,
-        requestedWidth = model.maxWidth,
-        requestedHeight = model.maxHeight
+        expectedMimeType = expectedMimeType,
+        requestedWidth = maxWidth,
+        requestedHeight = maxHeight
       )
       val data = DataInputStream(stream)
       val pixels = IntArray(Math.multiplyExact(header.width, header.height))

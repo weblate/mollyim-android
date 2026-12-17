@@ -51,6 +51,7 @@ class IsolatedConversationThumbnailInstrumentedTest {
   val harness = SignalActivityRule(othersCount = 1)
 
   private var previousV2Media: Boolean? = null
+  private var previousIsolateMedia: Boolean? = null
   private val previousUnderTest = RemoteConfig.underTest
   private val previousInstrumentation = Environment.IS_INSTRUMENTATION
 
@@ -61,12 +62,15 @@ class IsolatedConversationThumbnailInstrumentedTest {
     Environment.IS_INSTRUMENTATION = false
     check(RemoteConfig.internalUser) { "V2 media renderer requires an internal debug build" }
     previousV2Media = SignalStore.internal.useConversationItemV2Media
+    previousIsolateMedia = SignalStore.settings.isolateMediaDecodingEnabled
     SignalStore.internal.useConversationItemV2Media = true
+    SignalStore.settings.isolateMediaDecodingEnabled = true
   }
 
   @After
   fun restoreMediaRenderer() {
     previousV2Media?.let { SignalStore.internal.useConversationItemV2Media = it }
+    previousIsolateMedia?.let { SignalStore.settings.isolateMediaDecodingEnabled = it }
     Environment.IS_INSTRUMENTATION = previousInstrumentation
     RemoteConfig.underTest = previousUnderTest
     IsolatedThumbnailDecoder.invalidateCache()

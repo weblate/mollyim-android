@@ -53,6 +53,7 @@ import org.thoughtcrime.securesms.glide.cache.WebpSanByteBufferDecoder;
 import org.thoughtcrime.securesms.glide.cache.WebpSanDecoder;
 import org.thoughtcrime.securesms.flags.CollieFlags;
 import org.thoughtcrime.securesms.glide.cache.WebpSanStreamFactoryDecoder;
+import org.thoughtcrime.securesms.glide.isolated.IsolatedContactPhotoBitmapLoader;
 import org.thoughtcrime.securesms.glide.isolated.IsolatedThumbnailModel;
 import org.thoughtcrime.securesms.glide.isolated.IsolatedThumbnailModelLoader;
 import org.thoughtcrime.securesms.mms.RegisterGlideComponents;
@@ -126,6 +127,9 @@ public class SignalGlideComponents implements RegisterGlideComponents {
 
     registry.append(StoryTextPostModel.class, StoryTextPostModel.class, UnitModelLoader.Factory.getInstance());
     registry.append(ConversationShortcutPhoto.class, Bitmap.class, new ConversationShortcutPhoto.Loader.Factory(context));
+    if (CollieFlags.INSTANCE.getIsolatedImageThumbnails()) {
+      registry.prepend(ContactPhoto.class, Bitmap.class, new IsolatedContactPhotoBitmapLoader.Factory(context));
+    }
     registry.append(ContactPhoto.class, InputStream.class, new ContactPhotoLoader.Factory(context));
     registry.append(InputStreamFactory.class, InputStreamFactory.class, UnitModelLoader.Factory.getInstance());
     registry.append(DecryptableUri.class, InputStreamFactory.class, new DecryptableUriStreamLoader.Factory(context));

@@ -38,6 +38,7 @@ import org.thoughtcrime.securesms.conversation.translation.rememberCollieglotCho
 import org.thoughtcrime.securesms.conversation.v2.data.ConversationTextFilters
 import org.thoughtcrime.securesms.database.CollieDeleteSanitizer
 import org.thoughtcrime.securesms.flags.CollieFlags
+import org.thoughtcrime.securesms.glide.isolated.IsolatedThumbnailDecoder
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.pin.RecoveryPinGuard
 
@@ -51,6 +52,7 @@ fun CollieSettingsEntry(parentEventEmitter: (AppSettingsNavigationEvent) -> Unit
   var swipeToArchive by remember { mutableStateOf(SignalStore.settings.swipeToArchive) }
   var recoveryPinGuardEnabled by remember { mutableStateOf(SignalStore.pin.recoveryPinGuardEnabled) }
   var deletedMessageCleanupEnabled by remember { mutableStateOf(CollieFlags.deletedMessageCleanup && SignalStore.settings.deletedMessageCleanupEnabled) }
+  var isolateMediaDecodingEnabled by remember { mutableStateOf(CollieFlags.isolatedImageThumbnails && SignalStore.settings.isolateMediaDecodingEnabled) }
   var protectBackupKey by remember { mutableStateOf(BackupKeyAuthentication.isEnabled(context)) }
   var keepMusicPlayingWhileRecording by remember { mutableStateOf(SignalStore.voiceNoteRecording.keepMusicPlayingWhileRecording) }
   val authenticate = rememberBackupKeyPhoneAuthentication(stringResource(R.string.RemoteBackupsSettingsFragment__unlock_to_view_backup_key))
@@ -116,6 +118,15 @@ fun CollieSettingsEntry(parentEventEmitter: (AppSettingsNavigationEvent) -> Unit
         SignalStore.settings.deletedMessageCleanupEnabled = enabled
         deletedMessageCleanupEnabled = enabled
         CollieDeleteSanitizer.onPreferenceChanged(enabled)
+      }
+    },
+    showIsolateMediaDecoding = CollieFlags.isolatedImageThumbnails,
+    isolateMediaDecodingEnabled = isolateMediaDecodingEnabled,
+    onIsolateMediaDecodingChanged = { enabled ->
+      if (CollieFlags.isolatedImageThumbnails) {
+        SignalStore.settings.isolateMediaDecodingEnabled = enabled
+        isolateMediaDecodingEnabled = enabled
+        IsolatedThumbnailDecoder.onPreferenceChanged(context, enabled)
       }
     },
     onTextFiltersClick = if (CollieFlags.textFilters) ({ editingTextFilters = true }) else null,
