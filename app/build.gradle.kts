@@ -14,9 +14,8 @@ plugins {
   id("collie-app")
 }
 
-val canonicalVersionCode = 1794
-val canonicalVersionName = "8.39.2"
-
+val canonicalVersionCode = 1797
+val canonicalVersionName = "8.39.5"
 val currentHotfixVersion = 0
 val maxHotfixVersions = 100
 val mollyRevision = 1
