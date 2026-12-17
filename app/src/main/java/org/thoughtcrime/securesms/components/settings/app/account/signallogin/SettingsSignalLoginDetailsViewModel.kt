@@ -20,6 +20,8 @@ import org.signal.appsettings.routes.navigateBack
 import org.signal.appsettings.routes.navigateTo
 import org.signal.core.ui.compose.EventDrivenViewModel
 import org.signal.core.util.logging.Log
+import org.signal.passwordmanager.CredentialManagerError
+import org.signal.passwordmanager.CredentialManagerResult
 import org.signal.signallogin.viewdetails.SignalLoginViewDetailsScreenEvents
 import org.signal.signallogin.viewdetails.SignalLoginViewDetailsState
 
@@ -57,11 +59,14 @@ class SettingsSignalLoginDetailsViewModel(
   )
   private val _resetRecoveryKeyState = MutableStateFlow(ResetRecoveryKeyState(areBackupsEnabled = repository.areBackupsEnabled()))
   private val _snackbar = MutableStateFlow<SettingsSignalLoginDetailsSnackbar>(SettingsSignalLoginDetailsSnackbar.None)
+  private val _passwordManagerSaveError = MutableStateFlow<CredentialManagerError?>(null)
   private val _actions = Channel<SignalLoginViewDetailsAction>(Channel.BUFFERED)
+  private var didRetryPasswordManagerSave = false
 
   val state: StateFlow<SignalLoginViewDetailsState> = _state.asStateFlow()
   val resetRecoveryKeyState: StateFlow<ResetRecoveryKeyState> = _resetRecoveryKeyState.asStateFlow()
   val snackbar: StateFlow<SettingsSignalLoginDetailsSnackbar> = _snackbar.asStateFlow()
+  val passwordManagerSaveError: StateFlow<CredentialManagerError?> = _passwordManagerSaveError.asStateFlow()
   val actions: Flow<SignalLoginViewDetailsAction> = _actions.receiveAsFlow()
 
   init {
@@ -114,6 +119,14 @@ class SettingsSignalLoginDetailsViewModel(
       SettingsSignalLoginDetailsEvent.SnackbarDismissed -> {
         _snackbar.value = SettingsSignalLoginDetailsSnackbar.None
       }
+
+      is SettingsSignalLoginDetailsEvent.SaveToPasswordManagerCompleted -> {
+        handleSaveToPasswordManagerCompleted(event.result)
+      }
+
+      SettingsSignalLoginDetailsEvent.PasswordManagerSaveErrorDismissed -> {
+        _passwordManagerSaveError.value = null
+      }
     }
   }
 
@@ -130,6 +143,7 @@ class SettingsSignalLoginDetailsViewModel(
         }
       }
       SignalLoginViewDetailsScreenEvents.SaveToPasswordManagerConfirmed -> {
+        didRetryPasswordManagerSave = false
         _state.update { it.copy(showSaveToPasswordManagerConfirmation = false) }
         _actions.send(SignalLoginViewDetailsAction.LaunchSaveToPasswordManager)
       }
@@ -181,6 +195,45 @@ class SettingsSignalLoginDetailsViewModel(
       }
       SignalLoginViewDetailsScreenEvents.DoNotShareWarningDismissed -> {
         _state.update { it.copy(doNotShareWarningAction = null) }
+      }
+    }
+  }
+
+  private suspend fun handleSaveToPasswordManagerCompleted(result: CredentialManagerResult) {
+    when (result) {
+      is CredentialManagerResult.Success -> {
+        didRetryPasswordManagerSave = false
+        Log.d(TAG, "Successfully saved login credentials to password manager.")
+      }
+      is CredentialManagerResult.UserCanceled -> {
+        didRetryPasswordManagerSave = false
+        Log.d(TAG, "User canceled saving login credentials to password manager.")
+      }
+      is CredentialManagerResult.Interrupted -> {
+        if (didRetryPasswordManagerSave) {
+          didRetryPasswordManagerSave = false
+          Log.w(TAG, "Interrupted again while saving login credentials to password manager.", result.exception)
+          _snackbar.value = SettingsSignalLoginDetailsSnackbar.PasswordManagerSaveFailed
+        } else {
+          didRetryPasswordManagerSave = true
+          Log.i(TAG, "Retrying password manager save after interruption.", result.exception)
+          _actions.send(SignalLoginViewDetailsAction.LaunchSaveToPasswordManager)
+        }
+      }
+      is CredentialManagerError.MissingCredentialManager -> {
+        didRetryPasswordManagerSave = false
+        Log.w(TAG, "No password manager configured for saving login credentials.", result.exception)
+        _passwordManagerSaveError.value = result
+      }
+      is CredentialManagerError.SavePromptDisabled -> {
+        didRetryPasswordManagerSave = false
+        Log.w(TAG, "Password manager save prompt disabled for login credentials.", result.exception)
+        _passwordManagerSaveError.value = result
+      }
+      is CredentialManagerError.Unexpected -> {
+        didRetryPasswordManagerSave = false
+        Log.w(TAG, "Unexpected error saving login credentials to password manager.", result.exception)
+        _snackbar.value = SettingsSignalLoginDetailsSnackbar.PasswordManagerSaveFailed
       }
     }
   }

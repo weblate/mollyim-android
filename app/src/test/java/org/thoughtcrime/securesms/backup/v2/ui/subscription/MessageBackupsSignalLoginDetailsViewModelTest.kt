@@ -28,6 +28,8 @@ import org.junit.Before
 import org.junit.Test
 import org.signal.core.models.AccountEntropyPool
 import org.signal.core.models.ServiceId.ACI
+import org.signal.passwordmanager.CredentialManagerError
+import org.signal.passwordmanager.CredentialManagerResult
 import org.signal.signallogin.viewdetails.SignalLoginViewDetailsScreenEvents
 import org.signal.signallogin.viewdetails.SignalLoginViewDetailsState
 import org.thoughtcrime.securesms.components.settings.app.account.signallogin.SignalLoginViewDetailsAction
@@ -229,6 +231,44 @@ class MessageBackupsSignalLoginDetailsViewModelTest {
     viewModel.onEvent(SignalLoginViewDetailsScreenEvents.ResetRecoveryKeyClicked)
 
     assertThat(actions).isEmpty()
+  }
+
+  @Test
+  fun `onSaveToPasswordManagerCompleted with missing manager sets dialog error and clears on dismiss`() = runTest(testDispatcher) {
+    val viewModel = MessageBackupsSignalLoginDetailsViewModel(repository)
+    val error = CredentialManagerError.MissingCredentialManager(IllegalStateException("no provider"))
+
+    viewModel.onSaveToPasswordManagerCompleted(error)
+    assertThat(viewModel.passwordManagerSaveError.value).isEqualTo(error)
+
+    viewModel.onSaveToPasswordManagerErrorDismissed()
+    assertThat(viewModel.passwordManagerSaveError.value).isNull()
+  }
+
+  @Test
+  fun `onSaveToPasswordManagerCompleted retries once on interruption then emits failure`() = runTest(testDispatcher) {
+    val viewModel = MessageBackupsSignalLoginDetailsViewModel(repository)
+    val actions = collectActions(viewModel)
+
+    val interrupted = CredentialManagerResult.Interrupted(IllegalStateException("interrupted"))
+    viewModel.onSaveToPasswordManagerCompleted(interrupted)
+    viewModel.onSaveToPasswordManagerCompleted(interrupted)
+
+    assertThat(actions).containsExactly(
+      SignalLoginViewDetailsAction.LaunchSaveToPasswordManager,
+      SignalLoginViewDetailsAction.ShowPasswordManagerSaveFailed
+    )
+  }
+
+  @Test
+  fun `onSaveToPasswordManagerCompleted with unexpected error emits failure`() = runTest(testDispatcher) {
+    val viewModel = MessageBackupsSignalLoginDetailsViewModel(repository)
+    val actions = collectActions(viewModel)
+
+    viewModel.onSaveToPasswordManagerCompleted(CredentialManagerError.Unexpected(IllegalStateException("boom")))
+
+    assertThat(actions).containsExactly(SignalLoginViewDetailsAction.ShowPasswordManagerSaveFailed)
+    assertThat(viewModel.passwordManagerSaveError.value).isNull()
   }
 
   private fun TestScope.collectActions(viewModel: MessageBackupsSignalLoginDetailsViewModel): List<SignalLoginViewDetailsAction> {

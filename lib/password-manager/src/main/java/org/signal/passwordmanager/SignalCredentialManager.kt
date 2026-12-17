@@ -126,7 +126,10 @@ object SignalCredentialManager {
    * Credential Manager UI can be shown.
    */
   suspend fun getCredential(@UiContext activityContext: Context, id: String? = null): UsernamePasswordCredential? = try {
-    val result = CredentialManager.create(activityContext).getCredential(activityContext, GetCredentialRequest(listOf(GetPasswordOption())))
+    val result = CredentialManager.create(activityContext).getCredential(
+      activityContext,
+      GetCredentialRequest(listOf(GetPasswordOption(allowedUserIds = setOfNotNull(id))))
+    )
     val credential = result.credential
     if (credential is PasswordCredential && (id == null || credential.id == id)) {
       UsernamePasswordCredential(username = credential.id, password = credential.password)

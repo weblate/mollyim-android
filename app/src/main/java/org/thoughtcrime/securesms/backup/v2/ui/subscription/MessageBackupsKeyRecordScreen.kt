@@ -586,7 +586,7 @@ private fun CreateNewKeyButton(
 }
 
 @Composable
-private fun BackupKeySaveErrorDialog(
+internal fun BackupKeySaveErrorDialog(
   error: BackupKeySaveState.Error,
   showPasswordManagerSettingsButton: Boolean,
   onGoToPasswordManagerSettingsClick: () -> Unit = {},

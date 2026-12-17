@@ -18,4 +18,7 @@ sealed interface SettingsSignalLoginDetailsSnackbar {
 
   /** Saving the login as a PDF didn't work, for the reason [messageRes] gives. */
   data class SaveAsPdfFailed(@StringRes val messageRes: Int) : SettingsSignalLoginDetailsSnackbar
+
+  /** Saving the login to the password manager failed unexpectedly. */
+  data object PasswordManagerSaveFailed : SettingsSignalLoginDetailsSnackbar
 }

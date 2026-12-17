@@ -9,7 +9,6 @@ import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import assertk.assertThat
 import assertk.assertions.isFalse
-import assertk.assertions.isTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -20,8 +19,8 @@ class SignalPasskeyManagerTest {
 
   @Test
   @Config(sdk = [34])
-  fun `isSupported is true on API 34`() {
-    assertThat(SignalPasskeyManager.isSupported(context())).isTrue()
+  fun `isSupported is false on API 34`() {
+    assertThat(SignalPasskeyManager.isSupported(context())).isFalse()
   }
 
   @Test

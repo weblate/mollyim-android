@@ -6,6 +6,7 @@
 package org.thoughtcrime.securesms.components.settings.app.account.signallogin
 
 import androidx.annotation.StringRes
+import org.signal.passwordmanager.CredentialManagerResult
 import org.signal.signallogin.viewdetails.SignalLoginViewDetailsScreenEvents
 
 /**
@@ -34,4 +35,10 @@ sealed interface SettingsSignalLoginDetailsEvent {
 
   /** The snackbar finished showing. */
   data object SnackbarDismissed : SettingsSignalLoginDetailsEvent
+
+  /** The password manager save attempt finished with [result]. */
+  data class SaveToPasswordManagerCompleted(val result: CredentialManagerResult) : SettingsSignalLoginDetailsEvent
+
+  /** The user dismissed the password manager save error dialog. */
+  data object PasswordManagerSaveErrorDismissed : SettingsSignalLoginDetailsEvent
 }
