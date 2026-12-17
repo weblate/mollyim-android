@@ -16,6 +16,7 @@ import org.junit.Test
 import org.junit.runner.Description
 import org.junit.runner.RunWith
 import org.junit.runners.model.Statement
+import org.thoughtcrime.securesms.database.helpers.SignalDatabaseMigrations
 import org.thoughtcrime.securesms.database.model.MessageId
 import org.thoughtcrime.securesms.database.model.ReactionRecord
 import org.thoughtcrime.securesms.dependencies.AppDependencies
@@ -99,7 +100,7 @@ class DeletedMessageCleanupUpgradeDeviceTest {
     val ids = state.getJSONArray("ids").let { array -> List(array.length()) { array.getLong(it) } }
     assertEquals(82, ids.size)
     val db = SignalDatabase.writableDatabase
-    assertEquals("333", scalar(db, "PRAGMA user_version"))
+    assertEquals(SignalDatabaseMigrations.DATABASE_VERSION.toString(), scalar(db, "PRAGMA user_version"))
     assertEquals("3", scalar(db, "SELECT schema_version FROM collie_schema_meta WHERE id=1"))
     assertEquals("0", scalar(db, "SELECT count(*) FROM collie_schema_meta_deleted_cleanup"))
     assertEquals(state.getJSONArray("inventory").toString(), inventory(db, ids).toString())
@@ -107,7 +108,7 @@ class DeletedMessageCleanupUpgradeDeviceTest {
     assertEquals("ok", scalar(db, "PRAGMA integrity_check"))
     checkSearch(db, ids)
     db.execSQL("INSERT INTO message_fts(message_fts,rank) VALUES('integrity-check',1)")
-    android.util.Log.i("CollieWalUpgradeTest", "335-to-333+3 preserved 82 messages, attachment bytes, reactions and search")
+    android.util.Log.i("CollieWalUpgradeTest", "335 upgrade preserved 82 messages, attachment bytes, reactions and search")
   }
 
   private fun assumeUpgradeRunner() = assumeTrue(InstrumentationRegistry.getArguments().getString("collieWalUpgrade") == "true")
