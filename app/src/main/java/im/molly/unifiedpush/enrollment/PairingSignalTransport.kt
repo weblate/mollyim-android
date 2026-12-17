@@ -30,8 +30,8 @@ internal object PairingSignalTransport {
   /** pairing/v1's limit on the outer sealed request JSON. */
   const val MAX_REQUEST_BYTES = 11_264
 
-  /** The pinned limit on the complete `add_receiver` frame. */
-  const val MAX_FRAME_BYTES = 11_282
+  /** The pinned limit on the complete `add_receiver` frame: the 19-byte prefix plus the largest request. */
+  const val MAX_FRAME_BYTES = 11_283
 
   /** The Signal operations this transport uses. The default sends through the app's Signal connection. */
   interface Network {
@@ -87,6 +87,7 @@ internal object PairingSignalTransport {
         address != null && scan.offer.intent == "pair_bridge" && !scan.signalBridgeSubmit && scan.bridgeDeviceId == null -> {
           if (!PairingTransport.isSignalProvisioningAddress(address)) return PairingTransport.Result.Offline
           val request = requestBytes(requestJson) ?: return PairingTransport.Result.Offline
+          // The address alphabet is A–Z a–z 0–9 - _ =, so this percent-encodes only `=` (as %3D).
           val status = network.putProvisioningMessage("/v1/provisioning/${address.urlEncode()}", Base64.encodeWithPadding(request))
           if (status == 200 || status == 204) PairingTransport.Result.AwaitingPush else PairingTransport.Result.Offline
         }

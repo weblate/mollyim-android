@@ -19,7 +19,8 @@ class PairingSignalTransportTest {
   private val receiverOfferJson = ObjectMapper().readTree(offerJson).deepCopy<ObjectNode>().put("intent", "add_receiver").toString()
   private val now = 1_799_999_999L
   private val accountId = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
-  private val address = "0f1e2d3c-4b5a-4968-8778-695a4b3c2d1e"
+  // The example address in colliesocket's Signal pairing transport interface.
+  private val address = "q-_9Zz0aB1cD2eF3gH4iJw=="
   private val request = """{"pairing_version":1,"ciphertext":"sealed"}"""
 
   private val bridgeScan = PairingTransport.parse(
@@ -61,14 +62,15 @@ class PairingSignalTransportTest {
 
   @Test
   fun `frame enforces both the request limit and the total frame limit`() {
-    val largestFrame = PairingSignalTransport.MAX_FRAME_BYTES - PairingSignalTransport.FRAME_PREFIX.size
-    assertEquals(PairingSignalTransport.MAX_FRAME_BYTES, PairingSignalTransport.frame("x".repeat(largestFrame))?.size)
-    assertNull(PairingSignalTransport.frame("x".repeat(largestFrame + 1)))
-    assertNull(PairingSignalTransport.frame("x".repeat(PairingSignalTransport.MAX_REQUEST_BYTES)))
-    assertNull(PairingSignalTransport.frame("x".repeat(PairingSignalTransport.MAX_REQUEST_BYTES + 1)))
+    assertEquals(11_264, PairingSignalTransport.MAX_REQUEST_BYTES)
+    assertEquals(11_283, PairingSignalTransport.MAX_FRAME_BYTES)
+    // The largest pairing/v1 request fits: 19 prefix bytes plus 11,264 request bytes.
+    assertEquals(11_283, PairingSignalTransport.frame("x".repeat(11_264))?.size)
+    assertNull(PairingSignalTransport.frame("x".repeat(11_265)))
     assertNull(PairingSignalTransport.frame(""))
     // A multi-byte character counts by its UTF-8 bytes.
-    assertNull(PairingSignalTransport.frame("é".repeat(largestFrame / 2 + 1)))
+    assertEquals(11_283, PairingSignalTransport.frame("é".repeat(5_632))?.size)
+    assertNull(PairingSignalTransport.frame("é".repeat(5_632) + "x"))
   }
 
   @Test
@@ -77,15 +79,22 @@ class PairingSignalTransportTest {
       val network = FakeNetwork(status = status)
       assertEquals(PairingTransport.Result.AwaitingPush, PairingSignalTransport.deliver(bridgeScan, request, accountId, 1, network))
       val (path, body) = network.puts.single()
-      assertEquals("/v1/provisioning/$address", path)
+      // Only `=` needs percent-encoding in the address alphabet.
+      assertEquals("/v1/provisioning/q-_9Zz0aB1cD2eF3gH4iJw%3D%3D", path)
       assertArrayEquals(request.toByteArray(Charsets.UTF_8), Base64.getDecoder().decode(body))
+      // Standard padded base64, as Signal decodes the provisioning message body.
+      assertEquals(Base64.getEncoder().encodeToString(request.toByteArray(Charsets.UTF_8)), body)
       assertTrue(network.sends.isEmpty())
     }
-    val signalForm = "+/8AAQIDBAUGBwgJCgsMDQ=="
-    val scan = bridgeScan.copy(signalProvisioningAddress = signalForm)
-    val network = FakeNetwork()
-    assertEquals(PairingTransport.Result.AwaitingPush, PairingSignalTransport.deliver(scan, request, accountId, 1, network))
-    assertEquals("/v1/provisioning/%2B%2F8AAQIDBAUGBwgJCgsMDQ%3D%3D", network.puts.single().first)
+    for (other in listOf("0f1e2d3c-4b5a-4968-8778-695a4b3c2d1e", "a", "Z".repeat(64))) {
+      val network = FakeNetwork()
+      assertEquals(PairingTransport.Result.AwaitingPush, PairingSignalTransport.deliver(bridgeScan.copy(signalProvisioningAddress = other), request, accountId, 1, network))
+      assertEquals("/v1/provisioning/$other", network.puts.single().first)
+    }
+    val largest = FakeNetwork()
+    val largestRequest = "x".repeat(PairingSignalTransport.MAX_REQUEST_BYTES)
+    assertEquals(PairingTransport.Result.AwaitingPush, PairingSignalTransport.deliver(bridgeScan, largestRequest, accountId, 1, largest))
+    assertEquals(largestRequest, String(Base64.getDecoder().decode(largest.puts.single().second), Charsets.UTF_8))
   }
 
   @Test
@@ -99,9 +108,11 @@ class PairingSignalTransportTest {
     val oversized = FakeNetwork()
     assertEquals(PairingTransport.Result.Offline, PairingSignalTransport.deliver(bridgeScan, "x".repeat(PairingSignalTransport.MAX_REQUEST_BYTES + 1), accountId, 1, oversized))
     assertTrue(oversized.puts.isEmpty())
-    val unsafe = FakeNetwork()
-    assertEquals(PairingTransport.Result.Offline, PairingSignalTransport.deliver(bridgeScan.copy(signalProvisioningAddress = "../messages"), request, accountId, 1, unsafe))
-    assertTrue(unsafe.puts.isEmpty())
+    for (unsafeAddress in listOf("../messages", "", "+/8AAQIDBAUGBwgJCgsMDQ==", "a%3D", "a b", "a.b", "Z".repeat(65))) {
+      val unsafe = FakeNetwork()
+      assertEquals(unsafeAddress, PairingTransport.Result.Offline, PairingSignalTransport.deliver(bridgeScan.copy(signalProvisioningAddress = unsafeAddress), request, accountId, 1, unsafe))
+      assertTrue(unsafe.puts.isEmpty())
+    }
   }
 
   @Test
@@ -113,6 +124,10 @@ class PairingSignalTransportTest {
     assertEquals(3 to 2, devices)
     assertArrayEquals(PairingSignalTransport.FRAME_PREFIX + request.toByteArray(Charsets.UTF_8), frame)
     assertTrue(network.puts.isEmpty())
+
+    val largest = FakeNetwork()
+    assertEquals(PairingTransport.Result.AwaitingPush, PairingSignalTransport.deliver(receiverScan, "x".repeat(PairingSignalTransport.MAX_REQUEST_BYTES), accountId, 3, largest))
+    assertEquals(PairingSignalTransport.MAX_FRAME_BYTES, largest.sends.single().third.size)
   }
 
   @Test
@@ -130,7 +145,7 @@ class PairingSignalTransportTest {
     refused(receiverScan.copy(bridgeDeviceId = 1))
     refused(receiverScan.copy(bridgeDeviceId = null))
     refused(receiverScan, account = "not-an-account")
-    refused(receiverScan, json = "x".repeat(PairingSignalTransport.MAX_FRAME_BYTES))
+    refused(receiverScan, json = "x".repeat(PairingSignalTransport.MAX_REQUEST_BYTES + 1))
     refused(receiverScan.copy(signalBridgeSubmit = false))
     refused(receiverScan.copy(signalProvisioningAddress = address))
   }

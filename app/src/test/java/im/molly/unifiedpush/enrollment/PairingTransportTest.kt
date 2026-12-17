@@ -75,8 +75,9 @@ class PairingTransportTest {
     val withUrl = PairingTransport.parse(wrapper.replace("\"offer\":", "\"submit_url\":\"https://relay.example/submit\",\"offer\":"), now)
     assertEquals("https://relay.example/submit", withUrl.submitUrl.toString())
     assertEquals(address, withUrl.signalProvisioningAddress)
-    // Signal's own 16-byte base64 provisioning address passes through unchanged.
-    for (signalForm in listOf("AAECAwQFBgcICQoLDA0ODw==", "AAECAwQFBgcICQoLDA0ODw", "-_8AAQIDBAUGBwgJCgsMDQ==", "+/8AAQIDBAUGBwgJCgsMDQ==")) {
+    // Signal's opaque address passes through unchanged: 1–64 characters from A–Z a–z 0–9 - _ =.
+    for (signalForm in listOf("q-_9Zz0aB1cD2eF3gH4iJw==", "AAECAwQFBgcICQoLDA0ODw", "-_8AAQIDBAUGBwgJCgsMDQ==", "a", "=", "Z".repeat(64),
+      address.uppercase(), "0f1e2d3c4b5a49688778695a4b3c2d1e")) {
       assertEquals(signalForm, PairingTransport.parse(wrapper.replace(address, signalForm), now).signalProvisioningAddress)
     }
     assertEquals("session_expired", assertThrows(EnrollmentFile.Invalid::class.java) { PairingTransport.parse(wrapper, now + 1) }.code)
@@ -88,14 +89,15 @@ class PairingTransportTest {
       wrapper.replace("\"$address\"", "null"),
       wrapper.replace("\"$address\"", "7"),
       wrapper.replace(address, ""),
-      wrapper.replace(address, address.uppercase()),
       wrapper.replace(address, "$address/../../v1/messages"),
-      wrapper.replace(address, "0f1e2d3c4b5a49688778695a4b3c2d1e"),
-      wrapper.replace(address, "AAECAwQFBgcICQoLDA0ODx=="),
-      wrapper.replace(address, "AAECAwQFBgcICQoLDA0O"),
-      wrapper.replace(address, "+/8AAQIDBAUGBwgJCgsMDQ"),
+      wrapper.replace(address, "Z".repeat(65)),
+      wrapper.replace(address, "+/8AAQIDBAUGBwgJCgsMDQ=="),
       wrapper.replace(address, "-/8AAQIDBAUGBwgJCgsMDQ=="),
       wrapper.replace(address, "AAECAwQFBgcICQoLDA0ODw%3D%3D"),
+      wrapper.replace(address, "a b"),
+      wrapper.replace(address, "a.b"),
+      wrapper.replace(address, "a\\nb"),
+      wrapper.replace(address, "\\u00e9"),
       wrapper.replace("\"offer\":", "\"signal_bridge_submit\":true,\"offer\":"),
       wrapper.replace("\"offer\":", "\"signal_bridge_submit\":false,\"offer\":"),
       wrapper.replace("\"offer\":", "\"bridge_device_id\":2,\"offer\":"),

@@ -28,9 +28,8 @@ import java.util.concurrent.TimeUnit
 /** Optional QR transport. Only the original pairing envelopes cross this connection. */
 internal object PairingTransport {
   private const val MAX_QR_BYTES = 4096
-  private val PROVISIONING_UUID = Regex("[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
-  private val PROVISIONING_BASE64 = Regex("[A-Za-z0-9+/]{22}==")
-  private val PROVISIONING_BASE64URL = Regex("[A-Za-z0-9_-]{22}(==)?")
+  /** colliesocket's Signal pairing transport interface v1: 1–64 characters from `A–Z a–z 0–9 - _ =`. */
+  private val PROVISIONING_ADDRESS = Regex("[A-Za-z0-9_=-]{1,64}")
   private const val MAX_RESPONSE_BYTES = 2048L
   private const val TIMEOUT_MS = 15_000
   private val mapper = ObjectMapper(JsonFactory().enable(JsonParser.Feature.STRICT_DUPLICATE_DETECTION))
@@ -130,18 +129,11 @@ internal object PairingTransport {
   }
 
   /**
-   * The provisioning socket address Signal assigned to the relay. It is used only as one URL-encoded path
-   * segment. Accepts a canonical lowercase UUID, as the pairing spec writes it, and Signal's 16-byte
-   * base64 provisioning address form, so the relay can pass Signal's value through unchanged.
+   * The provisioning socket address Signal assigned to the relay, passed through unchanged. Despite the
+   * QR member's name it is an opaque token, today 16 bytes of padded base64url. It is used only as one
+   * percent-encoded URL path segment, and this alphabet cannot leave that segment.
    */
-  internal fun isSignalProvisioningAddress(value: String): Boolean =
-    PROVISIONING_UUID.matches(value) || (PROVISIONING_BASE64.matches(value) || PROVISIONING_BASE64URL.matches(value)) &&
-      runCatching {
-        val body = value.removeSuffix("==")
-        val decoded = if ('+' in body || '/' in body) java.util.Base64.getDecoder().decode("$body==") else java.util.Base64.getUrlDecoder().decode(body)
-        // Reject nonzero unused bits so each address has a single spelling.
-        decoded.size == 16 && java.util.Base64.getUrlEncoder().withoutPadding().encodeToString(decoded) == body.replace('+', '-').replace('/', '_')
-      }.getOrDefault(false)
+  internal fun isSignalProvisioningAddress(value: String): Boolean = PROVISIONING_ADDRESS.matches(value)
 
   private fun parseOffer(json: String, root: JsonNode, nowSeconds: Long): PairingV1.Offer {
     try {
