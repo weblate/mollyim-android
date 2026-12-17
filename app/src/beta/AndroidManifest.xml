@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <service
+            android:name="org.thoughtcrime.securesms.glide.isolated.IsolatedThumbnailService"
+            android:exported="false"
+            android:isolatedProcess="true"
+            android:useAppZygote="true"
+            android:process=":isolatedThumbnail" />
+    </application>
+
     <queries>
         <package android:name="${collieglotProviderPackage}" />
     </queries>

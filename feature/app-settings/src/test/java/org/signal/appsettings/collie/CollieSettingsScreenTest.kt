@@ -355,6 +355,31 @@ class CollieSettingsScreenTest {
   }
 
   @Test
+  fun `isolate media decoding is shown only when the feature is enabled`() {
+    var showIsolateMediaDecoding by mutableStateOf(false)
+    var isolateMediaDecodingEnabled by mutableStateOf(false)
+    composeTestRule.setContent {
+      CollieSettingsScreen(
+        state = LabsSettingsState(),
+        onEvent = {},
+        showHardening = true,
+        showIsolateMediaDecoding = showIsolateMediaDecoding,
+        isolateMediaDecodingEnabled = isolateMediaDecodingEnabled,
+        onIsolateMediaDecodingChanged = { isolateMediaDecodingEnabled = it }
+      )
+    }
+
+    val tag = CollieSettingsTestTags.ROW_ISOLATE_MEDIA_DECODING
+    scrollTo(CollieSettingsTestTags.SECTION_HARDENING)
+    composeTestRule.onNodeWithTag(tag).assertDoesNotExist()
+    composeTestRule.runOnIdle { showIsolateMediaDecoding = true }
+    scrollTo(tag)
+    switchIn(tag).assertIsOff()
+    composeTestRule.onNodeWithTag(tag).performSemanticsAction(SemanticsActions.OnClick)
+    switchIn(tag).assertIsOn()
+  }
+
+  @Test
   fun `USB lock row opens its settings from Hardening`() {
     var opened = false
     composeTestRule.setContent {

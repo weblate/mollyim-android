@@ -154,6 +154,9 @@ import org.thoughtcrime.securesms.util.BatterySnapshotTracker;
 import org.thoughtcrime.securesms.util.DynamicTheme;
 import org.thoughtcrime.securesms.util.Environment;
 import org.thoughtcrime.securesms.util.FileUtils;
+import org.thoughtcrime.securesms.flags.CollieFlags;
+import org.thoughtcrime.securesms.glide.isolated.IsolatedThumbnailDecoder;
+import org.thoughtcrime.securesms.isolated.IsolatedProcessStartup;
 import org.thoughtcrime.securesms.util.ProcessExitReasonTracker;
 import org.thoughtcrime.securesms.util.SignalLocalMetrics;
 import org.thoughtcrime.securesms.util.SignalUncaughtExceptionHandler;
@@ -197,13 +200,18 @@ public class ApplicationContext extends Application implements AppForegroundObse
 
   public ApplicationContext() {
     super();
-    ApplicationInstance.set(this);
   }
 
   private volatile boolean isAppInitialized;
+  private boolean isIsolatedWorkerProcess;
 
   @Override
   public void onCreate() {
+    if (isIsolatedWorkerProcess) {
+      super.onCreate();
+      return;
+    }
+
     PartAuthorityUris.init(BuildConfig.APPLICATION_ID);
     initializeLogging(true);
     Log.i(TAG, "onCreate()");
@@ -320,6 +328,9 @@ public class ApplicationContext extends Application implements AppForegroundObse
   @Override
   public void onForeground() {
     Log.i(TAG, "App is now visible. Battery: " + DeviceProperties.getBatteryLevel(this) + "% (charging: " + DeviceProperties.isCharging(this) + ")");
+    if (CollieFlags.INSTANCE.getIsolatedImageThumbnails()) {
+      IsolatedThumbnailDecoder.onAppForegrounded();
+    }
 
     if (!KeyCachingService.isLocked()) {
       onStartUnlock();
@@ -377,6 +388,9 @@ public class ApplicationContext extends Application implements AppForegroundObse
   @Override
   public void onBackground() {
     Log.i(TAG, "App is no longer visible.");
+    if (CollieFlags.INSTANCE.getIsolatedImageThumbnails()) {
+      IsolatedThumbnailDecoder.onAppBackgrounded();
+    }
     ScreenLockController.onAppBackgrounded(this);
     if (!KeyCachingService.isLocked()) {
       onStopUnlock();
@@ -917,19 +931,38 @@ public class ApplicationContext extends Application implements AppForegroundObse
   }
 
   @Override
+  public void onTrimMemory(int level) {
+    super.onTrimMemory(level);
+    boolean shouldTrim = level >= TRIM_MEMORY_UI_HIDDEN ||
+      level == TRIM_MEMORY_RUNNING_LOW ||
+      level == TRIM_MEMORY_RUNNING_CRITICAL;
+    if (!isIsolatedWorkerProcess && CollieFlags.INSTANCE.getIsolatedImageThumbnails() && shouldTrim) {
+      IsolatedThumbnailDecoder.onTrimMemory();
+    }
+  }
+
+  @Override
   protected void attachBaseContext(Context base) {
+    isIsolatedWorkerProcess = IsolatedProcessStartup.isIsolatedProcess(base);
+    super.attachBaseContext(base);
+    if (isIsolatedWorkerProcess) {
+      return;
+    }
+
+    ApplicationInstance.set(this);
     PlainTextKeyValueStore.init(org.thoughtcrime.securesms.util.SecurePreferenceManager.getSecurePreferences(base), BuildConfig.VERSION_CODE);
     // MOLLY: Never create a replacement database secret for an install that already has an encrypted database.
     DatabaseSecretProvider.setExistingDatabaseCheck(context -> {
       return SignalDatabase.databaseFileExists(context) || org.signal.storage.keyvalue.KeyValueDatabase.exists(context);
     });
     AppLocale.initialize(base, BuildConfig.LANGUAGES, PlainTextKeyValueStore::getLanguage);
-    super.attachBaseContext(base);
   }
 
   @Override
   public void onConfigurationChanged(@NonNull Configuration newConfig) {
-    AppLocale.onConfigurationChanged(this, newConfig);
+    if (!isIsolatedWorkerProcess) {
+      AppLocale.onConfigurationChanged(this, newConfig);
+    }
     super.onConfigurationChanged(newConfig);
   }
 

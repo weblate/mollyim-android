@@ -46,6 +46,7 @@ object CollieSettingsTestTags {
   const val ROW_GROUP_PRIVACY = "collie-group-privacy"
   const val ROW_CALLS = "collie-calls"
   const val ROW_DELETED_MESSAGE_CLEANUP = "collie-deleted-message-cleanup"
+  const val ROW_ISOLATE_MEDIA_DECODING = "collie-isolate-media-decoding"
   const val ROW_USB_LOCK = "collie-usb-lock"
   const val SECTION_HARDENING = "collie-hardening-section"
   const val SECTION_LABS = "collie-labs-section"
@@ -92,7 +93,10 @@ fun CollieSettingsScreen(
   showBluetoothVoiceNoteInput: Boolean = false,
   showDeletedMessageCleanup: Boolean = false,
   deletedMessageCleanupEnabled: Boolean = false,
-  onDeletedMessageCleanupChanged: (Boolean) -> Unit = {}
+  onDeletedMessageCleanupChanged: (Boolean) -> Unit = {},
+  showIsolateMediaDecoding: Boolean = false,
+  isolateMediaDecodingEnabled: Boolean = false,
+  onIsolateMediaDecodingChanged: (Boolean) -> Unit = {}
 ) {
   Scaffolds.Settings(
     title = stringResource(R.string.CollieSettings__title),
@@ -292,6 +296,18 @@ fun CollieSettingsScreen(
             text = stringResource(R.string.CollieSettings__hardening),
             modifier = Modifier.testTag(CollieSettingsTestTags.SECTION_HARDENING)
           )
+        }
+
+        if (showIsolateMediaDecoding) {
+          item {
+            Rows.ToggleRow(
+              checked = isolateMediaDecodingEnabled,
+              text = stringResource(R.string.CollieSettings__isolate_media_decoding),
+              label = stringResource(R.string.CollieSettings__isolate_media_decoding_description),
+              onCheckChanged = onIsolateMediaDecodingChanged,
+              modifier = Modifier.testTag(CollieSettingsTestTags.ROW_ISOLATE_MEDIA_DECODING)
+            )
+          }
         }
 
         if (showDeletedMessageCleanup) {

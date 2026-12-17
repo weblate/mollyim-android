@@ -3249,6 +3249,9 @@ class AttachmentTable(
       if (updateCount > 0) uploadOwnerToken(checkNotNull(readUploadCandidate(db, attachmentId))) else null
       }
       published = updated != null
+      if (published && org.thoughtcrime.securesms.flags.CollieFlags.isolatedImageThumbnails) {
+        org.thoughtcrime.securesms.glide.isolated.IsolatedThumbnailDecoder.invalidateCache()
+      }
       return updated
     } finally {
       if (!published) newDataFileInfo.file.delete()
@@ -3733,6 +3736,9 @@ class AttachmentTable(
     if (contentTypes.any { MediaUtil.isImageOrVideoType(it) }) {
       Glide.get(context).clearDiskCache()
       ThreadUtil.runOnMain { Glide.get(context).clearMemory() }
+      if (org.thoughtcrime.securesms.flags.CollieFlags.isolatedImageThumbnails) {
+        org.thoughtcrime.securesms.glide.isolated.IsolatedThumbnailDecoder.invalidateCache()
+      }
     }
     return unlinked
   }
