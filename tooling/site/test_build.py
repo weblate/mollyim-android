@@ -446,5 +446,33 @@ class DonationTest(unittest.TestCase):
                 self.build_with(donation, '<p>x</p>')
 
 
+class AssetLinksTest(unittest.TestCase):
+    def test_assetlinks_published_and_matches_update_profiles(self):
+        profiles = json.loads(
+            (build.ROOT / 'app/src/test/resources/apkupdate/update-profiles.json').read_text(encoding='utf-8')
+        )['profiles']
+        expected = {
+            profile['package']: ':'.join(
+                profile['apk_certificate'].upper()[i:i + 2] for i in range(0, len(profile['apk_certificate']), 2)
+            )
+            for profile in profiles.values()
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory) / 'out'
+            build.build(out, 'v1.2', '0cwa/collieim-android', [])
+            assetlinks_path = out / '.well-known/assetlinks.json'
+            self.assertTrue(assetlinks_path.is_file())
+            statements = json.loads(assetlinks_path.read_text(encoding='utf-8'))
+
+        actual = {}
+        for statement in statements:
+            self.assertIn('delegate_permission/common.get_login_creds', statement['relation'])
+            target = statement['target']
+            self.assertEqual('android_app', target['namespace'])
+            self.assertEqual(1, len(target['sha256_cert_fingerprints']))
+            actual[target['package_name']] = target['sha256_cert_fingerprints'][0]
+        self.assertEqual(expected, actual)
+
+
 if __name__ == '__main__':
     unittest.main()
