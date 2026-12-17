@@ -2052,6 +2052,10 @@ class ThreadTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
             unreadMentionCount = 0,
             messageExtras = null
           )
+
+          if (notifyListeners) {
+            notifyConversationListListeners()
+          }
         }
         return@withinTransaction shouldDelete
       }

@@ -39,6 +39,30 @@ class CollieDeleteSanitizerTest {
   }
 
   @Test
+  fun wrappersOfOneDatabaseShareOneMarkerPerCommit() {
+    val db = TestSignalSQLiteDatabase(JdbcSqliteDatabase.createInMemory())
+    CollieDeleteSanitizer.createTable(db)
+    db.deferPostTransactionTasks = true
+    // The app returns a new wrapper on every database access.
+    val otherWrapper = spyk(db)
+    val sanitizer = CollieDeleteSanitizer(
+      writableDatabaseProvider = { db },
+      purgeSearchIndex = { true },
+      rewriteStalePreviews = {},
+      isEnabledProvider = { true },
+      isLockedProvider = { true },
+      executor = RecordingScheduledExecutor()
+    )
+
+    db.withinTransaction {
+      sanitizer.markPending(db)
+      sanitizer.markPending(otherWrapper)
+    }
+
+    assertThat(CollieDeleteSanitizer.pendingGeneration(db)).isEqualTo(1L)
+  }
+
+  @Test
   fun eachSanitizerCleansOnlyItsOwningDatabase() {
     val primaryReal = openTestDb()
     val secondaryReal = openTestDb()

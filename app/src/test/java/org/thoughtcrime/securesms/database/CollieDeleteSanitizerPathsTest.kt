@@ -18,12 +18,16 @@ import assertk.assertions.isNotNull
 import assertk.assertions.isNull
 import assertk.assertions.messageContains
 import io.mockk.Runs
+import io.mockk.clearMocks
 import io.mockk.every
 import io.mockk.just
+import io.mockk.mockk
 import io.mockk.mockkObject
 import io.mockk.mockkStatic
+import io.mockk.spyk
 import io.mockk.unmockkObject
 import io.mockk.unmockkStatic
+import io.mockk.verify
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -301,10 +305,43 @@ class CollieDeleteSanitizerPathsTest {
       .messageContains("thread update failed")
     db.execSQL("DROP TRIGGER fail_snippet")
     assertThat(snippet(threadId)).isEqualTo("deleted text")
+    val databaseObserver = AppDependencies.databaseObserver
+    clearMocks(databaseObserver)
 
     runCleanupPass()
 
     assertThat(snippet(threadId)).isNull()
+    verify(exactly = 1) { databaseObserver.notifyConversationListListeners() }
+  }
+
+  @Test
+  fun `deletes made while restoring a backup record cleanup once the restore commits`() {
+    val author = recipients.createRecipient("Author Person")
+    val threadId = SignalDatabase.threads.getOrCreateThreadIdFor(author, false)
+    val expired = insert(IncomingMessage(type = MessageType.NORMAL, from = author, body = "expired", sentTimeMillis = 100, serverTimeMillis = 100, receivedTimeMillis = 100, expiresIn = 1_000), threadId)
+    SignalDatabase.messages.markExpireStarted(expired, 1_000)
+    val abandoned = incoming(author, threadId, "abandoned", 200)
+    db.execSQL("UPDATE ${MessageTable.TABLE_NAME} SET ${MessageTable.THREAD_ID} = ${threadId + 1} WHERE ${MessageTable.ID} = $abandoned")
+
+    // The app restores inside a transaction begun on the raw database, which has no commit listener for post-commit tasks.
+    val testDatabase = recipients.signalDatabase.signalDatabase
+    val restoreDatabase = mockk<net.zetetic.database.sqlcipher.SQLiteDatabase>(relaxed = true) {
+      every { beginTransaction() } answers { testDatabase.supportWritableDatabase.beginTransaction() }
+      every { setTransactionSuccessful() } answers { testDatabase.supportWritableDatabase.setTransactionSuccessful() }
+      every { endTransaction() } answers { testDatabase.supportWritableDatabase.endTransaction() }
+    }
+    val restoring = spyk(testDatabase) {
+      every { onUpgrade(any(), any(), any()) } just Runs
+      every { markCurrent(any()) } just Runs
+      every { rawWritableDatabase } returns restoreDatabase
+    }
+    every { SignalDatabase.instance } returns restoring
+
+    SignalDatabase.runPostBackupRestoreTasks(restoreDatabase)
+
+    assertThat(messageExists(expired)).isFalse()
+    assertThat(messageExists(abandoned)).isFalse()
+    assertThat(CollieDeleteSanitizer.pendingGeneration(db)).isEqualTo(1L)
   }
 
   private fun incoming(from: RecipientId, threadId: Long, body: String, time: Long): Long {

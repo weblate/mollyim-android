@@ -72,18 +72,24 @@ class DeletedMessageCleanupIntegrationTest {
 
       // Set the stored preference even in Stable to verify the runtime edition gate.
       SignalStore.settings.deletedMessageCleanupEnabled = true
+      // Read the raw generation: the cleanup worker may acknowledge a marker before it is checked here.
+      val before = generation(db)
+      val marks = if (CollieFlags.deletedMessageCleanup) 1L else 0L
+
       SignalDatabase.runInTransaction {
         SignalDatabase.messages.deleteMessage(localId)
-        val localGeneration = CollieDeleteSanitizer.pendingGeneration(db)
-        assertEquals(CollieFlags.deletedMessageCleanup, localGeneration != null)
-
-        val unhandled = SignalDatabase.messages.deleteMessages(
-          listOf(MessageTable.SyncMessageId(author, timestamp + 1), MessageTable.SyncMessageId(author, timestamp + 2))
-        )
-        assertTrue(unhandled.isEmpty())
-        // One marker for the batch of deletes, one for the thread rewrite that follows it.
-        assertEquals(localGeneration?.plus(2), CollieDeleteSanitizer.pendingGeneration(db))
+        // Nothing is recorded while the delete is uncommitted.
+        assertEquals(before, generation(db))
       }
+      // The delete and its thread rewrite shared that commit, so they share one marker.
+      assertEquals(before + marks, generation(db))
+
+      val unhandled = SignalDatabase.messages.deleteMessages(
+        listOf(MessageTable.SyncMessageId(author, timestamp + 1), MessageTable.SyncMessageId(author, timestamp + 2))
+      )
+      assertTrue(unhandled.isEmpty())
+      // One marker for the batch of deletes, one for the thread rewrite that follows it.
+      assertEquals(before + marks * 3, generation(db))
 
       if (CollieFlags.deletedMessageCleanup) {
         // Only the real post-commit worker can acknowledge the generation.

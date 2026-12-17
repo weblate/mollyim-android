@@ -79,10 +79,11 @@ class CollieDeleteSanitizer(
    */
   internal fun markPending(db: SQLiteDatabase) {
     if (closed) return
-    // Once per database and commit. Pending tasks are shared by every database on this thread.
-    db.runPostSuccessfulTransaction("$TABLE_NAME:${System.identityHashCode(db)}") {
+    // Once per database and commit. Pending tasks are shared by every database on this thread, and every access to a
+    // database returns a new wrapper, so the key is this sanitizer. A task can outlive its connection, as after a restore.
+    db.runPostSuccessfulTransaction("$TABLE_NAME:${System.identityHashCode(this)}") {
       try {
-        recordPending(db)
+        recordPending(writableDatabaseProvider())
         resume()
       } catch (e: android.database.SQLException) {
         Log.w(TAG, "Could not record post-delete database cleanup", e)

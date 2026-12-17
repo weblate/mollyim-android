@@ -363,6 +363,10 @@ open class SignalDatabase(private val context: Application, databaseSecret: Data
           database.setForeignKeyConstraintsEnabled(true)
         }
 
+        // The restore transaction is a raw one, so cleanup queued by the deletes above has no commit listener to run it.
+        // Record it here, now that the restore has committed.
+        instance!!.deleteSanitizer.markPendingIfEnabled(instance!!.signalWritableDatabase)
+
         instance!!.rawWritableDatabase.close()
         triggerDatabaseAccess()
       }
