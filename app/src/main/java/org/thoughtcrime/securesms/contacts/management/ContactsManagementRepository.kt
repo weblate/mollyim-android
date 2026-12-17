@@ -185,7 +185,7 @@ class ContactsManagementRepository(context: Context) {
       }
 
       // The batched deletes marked cleanup before these rewrites, so mark again to cover the old rows.
-      SignalDatabase.instance?.deleteSanitizer?.markPendingInTransaction(db)
+      SignalDatabase.instance?.deleteSanitizer?.markPendingIfEnabled(db)
     }
     stopwatch.split("recipient")
     stopwatch.stop(TAG)

@@ -1934,6 +1934,7 @@ class ThreadTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
 
   /**
    * Finishes preview rewrites that a delete did not live to run: any preview built from a message that no longer exists.
+   * Only rewrites or clears the preview. A chat left empty keeps its remaining rows and drafts.
    */
   fun rewritePreviewsOfDeletedMessages() {
     readableDatabase
@@ -1942,7 +1943,16 @@ class ThreadTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
       .where("$SNIPPET_MESSAGE_ID > 0 AND $SNIPPET_MESSAGE_ID NOT IN (SELECT ${MessageTable.ID} FROM ${MessageTable.TABLE_NAME})")
       .run()
       .readToList { cursor -> cursor.requireLong(ID) }
-      .forEach { update(it, unarchive = false, syncThreadDelete = false) }
+      .forEach {
+        update(
+          threadId = it,
+          unarchive = false,
+          allowDeletion = false,
+          notifyListeners = true,
+          syncThreadDelete = false,
+          clearSnippetIfEmpty = true
+        )
+      }
   }
 
   /**
@@ -1976,7 +1986,14 @@ class ThreadTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
     stopwatch?.split("thread-update")
   }
 
-  private fun update(threadId: Long, unarchive: Boolean, allowDeletion: Boolean, notifyListeners: Boolean, syncThreadDelete: Boolean): Boolean {
+  private fun update(
+    threadId: Long,
+    unarchive: Boolean,
+    allowDeletion: Boolean,
+    notifyListeners: Boolean,
+    syncThreadDelete: Boolean,
+    clearSnippetIfEmpty: Boolean = false
+  ): Boolean {
     if (threadId == -1L) {
       Log.d(TAG, "Skipping update for threadId -1")
       return false
@@ -1987,7 +2004,7 @@ class ThreadTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
 
       val isPinned by lazy { getPinnedThreadIds().contains(threadId) }
       val shouldDelete by lazy { allowDeletion && !isPinned && !messages.containsStories(threadId) }
-      val clearSnippetWhenEmpty by lazy { isPinned || allowDeletion }
+      val clearSnippetWhenEmpty by lazy { clearSnippetIfEmpty || isPinned || allowDeletion }
 
       if (!meaningfulMessages) {
         if (shouldDelete) {

@@ -25,7 +25,7 @@ import java.util.concurrent.TimeUnit
  * Each [SignalDatabase] owns its own sanitizer so secondary or isolated account databases
  * checkpoint their own WAL and cancel scheduled work when closed.
  *
- * The generation is persisted with the deletion. The asynchronous checkpoint cannot acknowledge
+ * The generation is persisted right after the deletion commits. The asynchronous checkpoint cannot acknowledge
  * a newer commit made after its generation was read. The marker contains no message identifiers.
  * FTS5 secure deletion is applied at the point where a message leaves the live index. It only removes the newest index entry,
  * and every message update leaves an older one behind, so each cleanup pass also merges the search index to drop those.
@@ -60,7 +60,7 @@ class CollieDeleteSanitizer(
 
   /**
    * Protect a mutation whose default path does not already request FTS5 secure deletion.
-   * For delete paths that already do, call [markPending] inside that existing transaction instead.
+   * For delete paths that already do, call [markPending] from inside that existing transaction instead.
    */
   internal fun deleteWithIndexProtection(db: SQLiteDatabase, enabled: Boolean, delete: () -> Int): Int {
     if (!enabled) return delete()
@@ -72,22 +72,26 @@ class CollieDeleteSanitizer(
   }
 
   /**
-   * Records that a delete needs cleanup, in the caller's transaction. Never fails that delete: attachment files may already be
-   * unlinked, so rolling back would restore messages without their files. SQLite undoes only the failed statement.
+   * Records that a delete needs cleanup. Never fails that delete: attachment files may already be unlinked, so rolling back
+   * would restore messages without their files. A full disk or an I/O error rolls back the whole transaction, not only the
+   * failed statement, so inside a transaction the write waits for the commit and then runs on its own.
+   * A process that dies between the two leaves this delete without a marker.
    */
   internal fun markPending(db: SQLiteDatabase) {
     if (closed) return
-    try {
-      recordPending(db)
-    } catch (e: android.database.SQLException) {
-      Log.w(TAG, "Could not record post-delete database cleanup", e)
-      return
+    // Once per database and commit. Pending tasks are shared by every database on this thread.
+    db.runPostSuccessfulTransaction("$TABLE_NAME:${System.identityHashCode(db)}") {
+      try {
+        recordPending(db)
+        resume()
+      } catch (e: android.database.SQLException) {
+        Log.w(TAG, "Could not record post-delete database cleanup", e)
+      }
     }
-    db.runPostSuccessfulTransaction(TABLE_NAME) { resume() }
   }
 
   /**
-   * Runs [rewrite] of rows derived from deleted messages, such as thread snippets, and records cleanup in the same commit.
+   * Runs [rewrite] of rows derived from deleted messages, such as thread snippets, and records cleanup once that commits.
    * The message delete must not share this commit unless it already did: attachment files are unlinked as rows are removed,
    * so a failed rewrite must not be able to bring those rows back.
    */
@@ -100,9 +104,8 @@ class CollieDeleteSanitizer(
     }
   }
 
-  internal fun markPendingInTransaction(db: SQLiteDatabase) {
-    if (closed || !isEnabled()) return
-    db.withinTransaction { markPending(it) }
+  internal fun markPendingIfEnabled(db: SQLiteDatabase) {
+    if (isEnabled()) markPending(db)
   }
 
   fun setPreferenceEnabled(enabled: Boolean) {
@@ -216,7 +219,6 @@ class CollieDeleteSanitizer(
     }
 
     internal fun recordPending(db: SupportSQLiteDatabase) {
-      check(db.inTransaction())
       db.execSQL(
         """
         INSERT INTO $TABLE_NAME (id, generation, cleaned_generation) VALUES (1, 1, 0)

@@ -10,6 +10,7 @@ import androidx.core.content.contentValuesOf
 import androidx.test.core.app.ApplicationProvider
 import assertk.assertFailure
 import assertk.assertThat
+import assertk.assertions.containsExactly
 import assertk.assertions.isEqualTo
 import assertk.assertions.isFalse
 import assertk.assertions.isGreaterThan
@@ -42,7 +43,9 @@ import org.thoughtcrime.securesms.jobmanager.Job
 import org.thoughtcrime.securesms.jobs.ContactDeleteJob
 import org.thoughtcrime.securesms.mms.IncomingMessage
 import org.signal.core.models.recipients.RecipientId
+import org.thoughtcrime.securesms.recipients.Recipient
 import org.thoughtcrime.securesms.service.KeyCachingService
+import org.thoughtcrime.securesms.testing.TestSignalSQLiteDatabase
 import org.thoughtcrime.securesms.testutil.RecipientTestRule
 import java.io.File
 
@@ -70,6 +73,8 @@ class CollieDeleteSanitizerPathsTest {
     every { AppDependencies.jobManager.cancelAllInQueue(any()) } just Runs
 
     CollieDeleteSanitizer.createTable(db)
+    // Cleanup is recorded after the delete commits, so post-commit tasks must not run inside the transaction here.
+    (db as TestSignalSQLiteDatabase).deferPostTransactionTasks = true
   }
 
   @After
@@ -235,6 +240,40 @@ class CollieDeleteSanitizerPathsTest {
   }
 
   @Test
+  fun `cleanup is recorded only after the delete transaction commits`() {
+    val author = recipients.createRecipient("Author Person")
+    val threadId = SignalDatabase.threads.getOrCreateThreadIdFor(author, false)
+    val single = incoming(author, threadId, "single", 100)
+    incoming(author, threadId, "stays", 200)
+
+    db.withinTransaction {
+      SignalDatabase.messages.deleteMessage(single)
+      assertThat(generation()).isEqualTo(0L)
+    }
+
+    assertThat(generation()).isEqualTo(1L)
+  }
+
+  @Test
+  fun `finishing an interrupted preview rewrite never deletes the chat or its draft`() {
+    val member = recipients.createRecipient("Member Person")
+    val group = recipients.createGroup(member)
+    val threadId = SignalDatabase.threads.getOrCreateThreadIdFor(group.recipientId, true)
+    // A profile change is a row that survives but does not count as a meaningful message.
+    SignalDatabase.messages.insertProfileNameChangeMessages(Recipient.resolved(member), "New Name", "Old Name")
+    val last = insert(IncomingMessage(type = MessageType.NORMAL, from = member, groupId = group.groupId, body = "deleted text", sentTimeMillis = 100, serverTimeMillis = 100, receivedTimeMillis = 100), threadId)
+    SignalDatabase.drafts.replaceDrafts(threadId, listOf(DraftTable.Draft(DraftTable.Draft.TEXT, "unsent draft")))
+    SignalDatabase.messages.deleteMessage(last, threadId, notify = false, updateThread = false)
+    assertThat(snippet(threadId)).isEqualTo("deleted text")
+
+    runCleanupPass()
+
+    assertThat(snippet(threadId)).isNull()
+    assertThat(messageCount(threadId)).isEqualTo(1)
+    assertThat(SignalDatabase.drafts.getDrafts(threadId).map { it.value }).containsExactly("unsent draft")
+  }
+
+  @Test
   fun `the pass after a restart rewrites a preview that the delete did not get to`() {
     val author = recipients.createRecipient("Author Person")
     val threadId = SignalDatabase.threads.getOrCreateThreadIdFor(author, false)
@@ -303,12 +342,13 @@ class CollieDeleteSanitizerPathsTest {
     )
   }
 
+  /** Aborts the whole transaction, as a full disk or an I/O error does, not only the failed statement. */
   private fun failMarkerWrites() {
     db.execSQL(
       """
       CREATE TEMP TRIGGER fail_mark BEFORE INSERT ON ${CollieDeleteSanitizer.TABLE_NAME}
       BEGIN
-        SELECT RAISE(ABORT, 'marker write failed');
+        SELECT RAISE(ROLLBACK, 'marker write failed');
       END
       """.trimIndent()
     )
@@ -322,6 +362,13 @@ class CollieDeleteSanitizerPathsTest {
 
   private fun messageExists(id: Long): Boolean {
     return db.query("SELECT 1 FROM ${MessageTable.TABLE_NAME} WHERE ${MessageTable.ID} = $id").use { it.moveToFirst() }
+  }
+
+  private fun messageCount(threadId: Long): Int {
+    return db.query("SELECT COUNT(*) FROM ${MessageTable.TABLE_NAME} WHERE ${MessageTable.THREAD_ID} = $threadId").use {
+      it.moveToFirst()
+      it.getInt(0)
+    }
   }
 
   private fun generation(): Long {

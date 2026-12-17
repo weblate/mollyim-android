@@ -14,7 +14,6 @@ import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
@@ -105,8 +104,7 @@ class DeletedMessageCleanupRestartDeviceTest {
     val started = SystemClock.elapsedRealtime()
     SignalDatabase.runInTransaction {
       assertEquals(1051, SignalDatabase.messages.deleteMessagesInThread(listOf(targetThread)))
-      assertNotNull(CollieDeleteSanitizer.pendingGeneration(db))
-      // Prevent the post-commit callback from starting the worker before the host force-stop.
+      // The marker is written after this commits. Prevent the post-commit callback from starting the worker before the host force-stop.
       SignalStore.settings.deletedMessageCleanupEnabled = false
     }
     val deleteMs = SystemClock.elapsedRealtime() - started
