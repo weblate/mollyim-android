@@ -212,7 +212,7 @@ class UnifiedPushSettingsFragment : DSLSettingsFragment(
       origin != null -> getString(R.string.PairingV1__distributor_server, origin)
       else -> getString(R.string.PairingV1__distributor_server_unknown)
     }
-    val submission = scan.submitUrl?.let {
+    val submission = if (scan.hasSignalRoute) getString(R.string.PairingV1__signal_submission) else scan.submitUrl?.let {
       val submitOrigin = it.newBuilder().encodedPath("/").query(null).build().toString().removeSuffix("/")
       getString(R.string.PairingV1__submission_destination, submitOrigin)
     } ?: getString(R.string.PairingV1__manual_submission)

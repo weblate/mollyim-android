@@ -3,6 +3,7 @@
   <string name="PairingV1__consent_title">Pair with “%1$s”?</string>
   <string name="PairingV1__consent_message">%1$s\nDistributor: %2$s\n%3$s\n\nThis gives the relay linked-device access to your Signal account. Only pair with a relay you trust.</string>
   <string name="PairingV1__submission_destination">Send to %1$s</string>
+  <string name="PairingV1__signal_submission">Sent encrypted through Signal</string>
   <string name="PairingV1__manual_submission">This QR requires sharing the pairing request with your computer.</string>
   <string name="PairingV1__consent_confirm">Pair</string>
   <string name="PairingV1__add_receiver_consent_title">Add this device to “%1$s”?</string>
