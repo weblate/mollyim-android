@@ -890,7 +890,7 @@ class InlineTranslationDeviceTest {
       ).click()
 
       val ready = device.wait(Until.findObject(direction), 5_000L) ?: run {
-        checkNotNull(device.wait(Until.findObject(By.text(context.getString(R.string.InlineTranslation__set_up))), 10_000L)) {
+        checkNotNull(device.wait(Until.findObject(By.text(context.getString(R.string.InlineTranslation__authorize_action))), 10_000L)) {
           "The approved provider could not be opened for pairing"
         }.click()
         val allowAccess = By.pkg(CollieglotIdentity.PACKAGE).text(Pattern.compile("Allow access", Pattern.CASE_INSENSITIVE))
