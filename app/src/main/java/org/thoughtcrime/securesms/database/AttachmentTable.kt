@@ -18,6 +18,7 @@ package org.thoughtcrime.securesms.database
 
 import android.content.ContentValues
 import android.content.Context
+import org.thoughtcrime.securesms.account.AccountStorage
 import android.database.Cursor
 import android.media.MediaDataSource
 import androidx.annotation.VisibleForTesting
@@ -191,7 +192,6 @@ class AttachmentTable(
     const val QUOTE_TARGET_CONTENT_TYPE = "quote_target_content_type"
     const val METADATA_ID = "metadata_id"
 
-    private const val DIRECTORY = "parts"
 
     const val TRANSFER_PROGRESS_DONE = 0
     const val TRANSFER_PROGRESS_STARTED = 1
@@ -348,7 +348,7 @@ class AttachmentTable(
     @JvmStatic
     @Throws(IOException::class)
     fun newDataFile(context: Context): File {
-      val partsDirectory = context.getDir(DIRECTORY, Context.MODE_PRIVATE)
+      val partsDirectory = AccountStorage.legacy(context).attachmentDirectory()
       return PartFileProtector.protect { File.createTempFile("part", ".mms", partsDirectory) }
     }
   }
@@ -2248,7 +2248,7 @@ class AttachmentTable(
   }
 
   fun deleteAbandonedAttachmentFiles(): Int {
-    val diskFiles = context.getDir(DIRECTORY, Context.MODE_PRIVATE).listFiles() ?: return 0
+    val diskFiles = AccountStorage.legacy(context).attachmentDirectory().listFiles() ?: return 0
 
     val filesOnDisk: Set<String> = diskFiles
       .filter { file: File -> !PartFileProtector.isProtected(file) }
@@ -2316,7 +2316,7 @@ class AttachmentTable(
     SignalDatabase.attachmentMetadata.cleanup()
     PhotoWallpaperColors.onAllAttachmentsDeleted()
 
-    FileUtils.deleteDirectoryContents(context.getDir(DIRECTORY, Context.MODE_PRIVATE))
+    FileUtils.deleteDirectoryContents(AccountStorage.legacy(context).attachmentDirectory())
 
     AppDependencies.databaseObserver.notifyAttachmentDeletedObservers()
   }
@@ -3797,7 +3797,7 @@ class AttachmentTable(
 
   @Throws(IOException::class)
   private fun newTransferFile(): File {
-    val partsDirectory = context.getDir(DIRECTORY, Context.MODE_PRIVATE)
+    val partsDirectory = AccountStorage.legacy(context).attachmentDirectory()
     return PartFileProtector.protect {
       File.createTempFile("transfer", ".mms", partsDirectory)
     }
