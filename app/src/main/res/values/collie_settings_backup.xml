@@ -135,4 +135,8 @@
     <string name="SettingsBackup__hours">%1$s hours</string>
     <string name="SettingsBackup__more">Show full value</string>
     <string name="SettingsBackup__less">Show less</string>
+    <string name="SettingsBackup__select_all">Select all</string>
+    <string name="SettingsBackup__keep_all">Keep all</string>
+    <string name="SettingsBackup__expand">Expand category</string>
+    <string name="SettingsBackup__collapse">Collapse category</string>
 </resources>
