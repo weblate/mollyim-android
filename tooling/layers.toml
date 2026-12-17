@@ -639,3 +639,9 @@ kind = "feature"
 about = "Opt-in encrypted debug log upload to a Collie Howl drop box"
 edition = "beta"
 flag = "howlEncryptedDebugLogs"
+
+[layers.isolated-image-thumbnails]
+kind = "feature"
+about = "Process-isolated decoding for V2 conversation image thumbnails"
+edition = "beta"
+flag = "isolatedImageThumbnails"

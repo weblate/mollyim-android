@@ -19,14 +19,23 @@ import android.widget.ImageView
 import androidx.appcompat.widget.AppCompatImageView
 import androidx.core.graphics.withTranslation
 import androidx.core.view.updateLayoutParams
+import com.bumptech.glide.load.DataSource
+import com.bumptech.glide.load.engine.DiskCacheStrategy
+import com.bumptech.glide.load.engine.GlideException
+import com.bumptech.glide.request.RequestListener
 import com.bumptech.glide.request.target.CustomViewTarget
+import com.bumptech.glide.request.target.Target
 import com.bumptech.glide.request.transition.Transition
 import org.signal.core.util.dp
 import org.signal.glide.decryptableuri.DecryptableUri
 import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.conversation.v2.items.V2ConversationItemUtils.isThumbnailAtBottomOfBubble
 import org.thoughtcrime.securesms.database.model.MmsMessageRecord
+import org.thoughtcrime.securesms.glide.isolated.IsolatedThumbnailDecoder
+import org.thoughtcrime.securesms.glide.isolated.IsolatedThumbnailModel
+import org.thoughtcrime.securesms.glide.isolated.ThumbnailPixelContract
 import org.thoughtcrime.securesms.mms.Slide
+import org.thoughtcrime.securesms.service.KeyCachingService
 
 /**
  * ImageView subclass that adds support for a foreground drawable and
@@ -58,6 +67,7 @@ class V2ConversationItemThumbnail @JvmOverloads constructor(
 
   private var thumbnailSlide: Slide? = null
   private var fastPreflightId: String? = null
+  private var presentedLockGeneration: Long = Long.MIN_VALUE
 
   private var placeholderTarget: PlaceholderTarget? = null
   private var thumbnailSize = UNSET_SIZE
@@ -107,13 +117,27 @@ class V2ConversationItemThumbnail @JvmOverloads constructor(
 
     val thumbnail = slideDeck.thumbnailSlides.first()
     val fastPreflightId = slideDeck.thumbnailSlides.first().fastPreflightId
+    val isolatedEnabled = IsolatedThumbnailDecoder.isEnabled()
+    val lockGeneration = KeyCachingService.getLockGeneration()
 
-    if (thumbnail == thumbnailSlide && fastPreflightId == this.fastPreflightId) {
+    if (isolatedEnabled && KeyCachingService.isLocked()) {
+      thumbnailSlide = null
+      this.fastPreflightId = null
+      presentedLockGeneration = Long.MIN_VALUE
+      conversationContext.requestManager.clear(this)
+      if (placeholderTarget != null) {
+        conversationContext.requestManager.clear(placeholderTarget)
+      }
+      return
+    }
+
+    if (thumbnail == thumbnailSlide && fastPreflightId == this.fastPreflightId && (!isolatedEnabled || presentedLockGeneration == lockGeneration)) {
       return
     }
 
     thumbnailSlide = thumbnail
     this.fastPreflightId = fastPreflightId
+    presentedLockGeneration = lockGeneration
 
     conversationContext.requestManager.clear(this)
 
@@ -165,9 +189,32 @@ class V2ConversationItemThumbnail @JvmOverloads constructor(
         0L
       }
 
-      conversationContext
-        .requestManager
-        .load(DecryptableUri(thumbnailUri, videoTrimStartTimeUs, thumbnail.contentType))
+      val decryptableUri = DecryptableUri(thumbnailUri, videoTrimStartTimeUs, thumbnail.contentType)
+      val useIsolatedDecoder = isolatedEnabled && ThumbnailPixelContract.isSupportedAdvertisedType(thumbnail.contentType)
+
+      val request = if (useIsolatedDecoder) {
+        IsolatedThumbnailDecoder.prewarm(context)
+        conversationContext
+          .requestManager
+          .load(
+            IsolatedThumbnailModel(
+              source = decryptableUri,
+              maxWidth = thumbnailSize.width,
+              maxHeight = thumbnailSize.height,
+              lockGeneration = lockGeneration,
+              allowCache = !mediaMessage.isViewOnce
+            )
+          )
+          .diskCacheStrategy(DiskCacheStrategy.NONE)
+          .skipMemoryCache(true)
+          .addListener(ThumbnailDeliveryGuard(lockGeneration))
+      } else {
+        conversationContext
+          .requestManager
+          .load(decryptableUri)
+      }
+
+      request
         .centerInside()
         .dontAnimate()
         .override(thumbnailSize.width, thumbnailSize.height)
@@ -241,6 +288,18 @@ class V2ConversationItemThumbnail @JvmOverloads constructor(
 
   private fun isThumbnailMetricsSatisfied(maxWidth: Int, maxHeight: Int): Boolean {
     return thumbnailSize.width in 1..maxWidth && thumbnailSize.height in 1..maxHeight
+  }
+
+  private class ThumbnailDeliveryGuard(private val lockGeneration: Long) : RequestListener<Drawable> {
+    override fun onLoadFailed(e: GlideException?, model: Any?, target: Target<Drawable>?, isFirstResource: Boolean): Boolean = false
+
+    override fun onResourceReady(
+      resource: Drawable?,
+      model: Any?,
+      target: Target<Drawable>?,
+      dataSource: DataSource?,
+      isFirstResource: Boolean
+    ): Boolean = KeyCachingService.isLocked() || lockGeneration != KeyCachingService.getLockGeneration()
   }
 
   private class PlaceholderTarget(view: ImageView) : CustomViewTarget<ImageView, Drawable>(view) {

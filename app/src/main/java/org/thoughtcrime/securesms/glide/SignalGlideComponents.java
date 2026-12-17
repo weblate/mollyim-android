@@ -51,7 +51,13 @@ import org.thoughtcrime.securesms.glide.cache.StreamBitmapDecoder;
 import org.thoughtcrime.securesms.glide.cache.StreamFactoryGifDecoder;
 import org.thoughtcrime.securesms.glide.cache.WebpSanByteBufferDecoder;
 import org.thoughtcrime.securesms.glide.cache.WebpSanDecoder;
+import org.thoughtcrime.securesms.flags.CollieFlags;
 import org.thoughtcrime.securesms.glide.cache.WebpSanStreamFactoryDecoder;
+import org.thoughtcrime.securesms.glide.isolated.IsolatedByteArrayImageLoader;
+import org.thoughtcrime.securesms.glide.isolated.IsolatedByteArrayImageModel;
+import org.thoughtcrime.securesms.glide.isolated.IsolatedContactPhotoBitmapLoader;
+import org.thoughtcrime.securesms.glide.isolated.IsolatedThumbnailModel;
+import org.thoughtcrime.securesms.glide.isolated.IsolatedThumbnailModelLoader;
 import org.thoughtcrime.securesms.mms.RegisterGlideComponents;
 import org.thoughtcrime.securesms.mms.SignalGlideModule;
 import org.thoughtcrime.securesms.stickers.StickerRemoteUri;
@@ -76,12 +82,12 @@ public class SignalGlideComponents implements RegisterGlideComponents {
 
     registry.prepend(File.class, File.class, UnitModelLoader.Factory.getInstance());
 
-    WebpSanStreamFactoryDecoder<Bitmap>        webpSanStreamFactoryDecoder        = new WebpSanStreamFactoryDecoder<>();
-    OversizedImageStreamFactoryDecoder<Bitmap> oversizedImageStreamFactoryDecoder = new OversizedImageStreamFactoryDecoder<>();
+    WebpSanStreamFactoryDecoder<Bitmap>        webpSanStreamFactoryDecoder        = new WebpSanStreamFactoryDecoder<>(false);
+    OversizedImageStreamFactoryDecoder<Bitmap> oversizedImageStreamFactoryDecoder = new OversizedImageStreamFactoryDecoder<>(false);
     registry.prepend(InputStream.class, Bitmap.class, new WebpSanDecoder<>());
     registry.prepend(InputStream.class, Bitmap.class, new OversizedImageDecoder<>());
-    registry.prepend(InputStreamFactory.class, Bitmap.class, webpSanStreamFactoryDecoder);
-    registry.prepend(InputStreamFactory.class, Bitmap.class, oversizedImageStreamFactoryDecoder);
+    registry.prepend(InputStreamFactory.class, Bitmap.class, new WebpSanStreamFactoryDecoder<>(true));
+    registry.prepend(InputStreamFactory.class, Bitmap.class, new OversizedImageStreamFactoryDecoder<>(true));
 
     // Need to use these bucket labels to not break GIF loading
     registry.prepend(Registry.BUCKET_BITMAP_DRAWABLE, InputStream.class, BitmapDrawable.class, new WebpSanDecoder<>());
@@ -123,9 +129,16 @@ public class SignalGlideComponents implements RegisterGlideComponents {
 
     registry.append(StoryTextPostModel.class, StoryTextPostModel.class, UnitModelLoader.Factory.getInstance());
     registry.append(ConversationShortcutPhoto.class, Bitmap.class, new ConversationShortcutPhoto.Loader.Factory(context));
+    if (CollieFlags.INSTANCE.getIsolatedImageThumbnails()) {
+      registry.prepend(ContactPhoto.class, Bitmap.class, new IsolatedContactPhotoBitmapLoader.Factory(context));
+      registry.prepend(IsolatedByteArrayImageModel.class, Bitmap.class, new IsolatedByteArrayImageLoader.Factory(context));
+    }
     registry.append(ContactPhoto.class, InputStream.class, new ContactPhotoLoader.Factory(context));
     registry.append(InputStreamFactory.class, InputStreamFactory.class, UnitModelLoader.Factory.getInstance());
     registry.append(DecryptableUri.class, InputStreamFactory.class, new DecryptableUriStreamLoader.Factory(context));
+    if (CollieFlags.INSTANCE.getIsolatedImageThumbnails()) {
+      registry.append(IsolatedThumbnailModel.class, Bitmap.class, new IsolatedThumbnailModelLoader.Factory(context));
+    }
     registry.append(InputStreamFactory.class, Bitmap.class, new InputStreamFactoryBitmapDecoder(context, glide, registry));
     registry.append(ChunkedImageUrl.class, InputStream.class, new ChunkedImageUrlLoader.Factory());
     registry.append(StickerRemoteUri.class, InputStream.class, new StickerRemoteUriLoader.Factory());

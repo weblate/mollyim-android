@@ -159,6 +159,10 @@ object CollieFlags {
   val howlEncryptedDebugLogs: Boolean
     get() = BuildConfig.TRAILBLAZER_BETA
 
+  /** Gates process-isolated decoding for V2 conversation image thumbnails in TrailBlazer Beta. */
+  val isolatedImageThumbnails: Boolean
+    get() = BuildConfig.TRAILBLAZER_BETA
+
   /**
    * Gates creating or switching to a second account in TrailBlazer Beta. The account-storage groundwork behind it
    * keeps the existing single account's storage unchanged and needs no gate of its own.

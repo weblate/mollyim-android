@@ -18,6 +18,7 @@ import com.bumptech.glide.request.target.Target;
 import org.signal.core.util.ByteSize;
 import org.signal.core.util.bitmaps.BitmapDecodingException;
 import org.signal.core.util.logging.Log;
+import org.thoughtcrime.securesms.glide.cache.InputStreamFactoryBitmapDecoder;
 
 import java.io.ByteArrayOutputStream;
 import java.util.List;
@@ -104,6 +105,7 @@ public final class ImageCompressionUtil {
                              .asBitmap()
                              .addListener(bitmapRequestListener)
                              .load(glideModel)
+                             .set(InputStreamFactoryBitmapDecoder.BYPASS_ISOLATED_DECODING, true)
                              .skipMemoryCache(true)
                              .diskCacheStrategy(DiskCacheStrategy.NONE)
                              .centerInside()
