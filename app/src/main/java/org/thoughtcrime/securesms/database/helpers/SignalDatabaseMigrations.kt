@@ -7,6 +7,9 @@ import org.signal.core.database.areForeignKeyConstraintsEnabled
 import org.signal.core.util.logging.Log
 import org.thoughtcrime.securesms.database.SignalDatabase
 import org.thoughtcrime.securesms.database.helpers.migration.SignalDatabaseMigration
+import org.thoughtcrime.securesms.database.helpers.migration.LegacyMigrationDependencies
+import org.thoughtcrime.securesms.database.helpers.migration.MigrationDependencies
+import org.thoughtcrime.securesms.database.helpers.migration.StorageMigration
 import org.thoughtcrime.securesms.database.helpers.migration.V149_LegacyMigrations
 import org.thoughtcrime.securesms.database.helpers.migration.V150_UrgentMslFlagMigration
 import org.thoughtcrime.securesms.database.helpers.migration.V151_MyStoryMigration
@@ -409,7 +412,8 @@ object SignalDatabaseMigrations {
   )
 
   @JvmStatic
-  fun migrate(context: Application, db: SignalSqliteDatabase, oldVersion: Int, newVersion: Int) {
+  @JvmOverloads
+  fun migrate(context: Application, db: SignalSqliteDatabase, oldVersion: Int, newVersion: Int, dependencies: MigrationDependencies = LegacyMigrationDependencies) {
     val initialForeignKeyState = db.areForeignKeyConstraintsEnabled()
 
     // Merge migrations by version, with `signalMigrations` first
@@ -453,7 +457,11 @@ object SignalDatabaseMigrations {
       db.beginTransaction()
       try {
         migrationList.forEach { migration ->
-          migration.migrate(context, db, oldVersion, newVersion)
+          if (migration is StorageMigration) {
+            migration.migrate(context, db, oldVersion, newVersion, dependencies)
+          } else {
+            migration.migrate(context, db, oldVersion, newVersion)
+          }
         }
         db.version = version
         db.setTransactionSuccessful()
