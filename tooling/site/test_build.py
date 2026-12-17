@@ -473,6 +473,10 @@ class AssetLinksTest(unittest.TestCase):
             actual[target['package_name']] = target['sha256_cert_fingerprints'][0]
         self.assertEqual(expected, actual)
 
+    def test_pages_workflow_preserves_well_known_directory(self):
+        workflow = (build.ROOT / '.github/workflows/site.yml').read_text(encoding='utf-8')
+        self.assertIn('include-hidden-files: true', workflow)
+
 
 if __name__ == '__main__':
     unittest.main()
