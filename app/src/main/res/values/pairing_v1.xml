@@ -12,6 +12,7 @@
   <string name="PairingV1__distributor_server">Using your distributor’s server (%1$s)</string>
   <string name="PairingV1__distributor_server_unknown">Using your distributor’s server</string>
   <string name="PairingV1__unsupported_add_receiver">Linked-device pairing is unavailable in this build. Generate a bridge QR code on your computer.</string>
+  <string name="PairingV1__linked_device_requires_add_receiver">This is a linked device. Pair your primary phone first, then scan an “Add linked device” QR code.</string>
   <string name="PairingV1__invalid_offer">This QR code is invalid. Generate a new one on your computer.</string>
   <string name="PairingV1__invalid_submit_url">This QR code has an unsafe submission address. Generate a new one on your computer.</string>
   <string name="PairingV1__offer_changed">The pairing offer changed. Scan it again.</string>

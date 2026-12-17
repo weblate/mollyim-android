@@ -139,6 +139,7 @@ class UnifiedPushSettingsFragment : DSLSettingsFragment(
     } catch (e: EnrollmentFile.Invalid) {
       showPairingError(when (e.code) {
         "unsupported_intent" -> R.string.PairingV1__unsupported_add_receiver
+        "linked_device_requires_add_receiver" -> R.string.PairingV1__linked_device_requires_add_receiver
         "session_expired" -> R.string.PairingV1__offer_expired
         "invalid_submit_url" -> R.string.PairingV1__invalid_submit_url
         else -> R.string.PairingV1__invalid_offer

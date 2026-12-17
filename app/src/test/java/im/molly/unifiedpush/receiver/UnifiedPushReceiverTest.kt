@@ -914,8 +914,12 @@ class UnifiedPushReceiverTest {
 
     val validOffer = PairingTransport.parse(offerJson, now).offer
     assertEquals("pair_bridge", validOffer.intent)
-    org.junit.Assert.assertThrows(EnrollmentFile.Invalid::class.java) { coordinator.parseScan(offerJson, now) }
-    assertTrue(coordinator.evaluateOffer(validOffer) is PairingV1Coordinator.OfferPlan.Failed)
+    val scanError = org.junit.Assert.assertThrows(EnrollmentFile.Invalid::class.java) { coordinator.parseScan(offerJson, now) }
+    assertEquals("linked_device_requires_add_receiver", scanError.code)
+    assertEquals(
+      PairingV1Coordinator.OfferPlan.Failed(context.getString(R.string.PairingV1__linked_device_requires_add_receiver)),
+      coordinator.evaluateOffer(validOffer),
+    )
     assertNull(values.device)
     assertNull(PairingRegistrationGate.current())
   }
