@@ -7,9 +7,10 @@ package org.thoughtcrime.securesms.backup.v2.barkup
 import android.app.Application
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
+import com.sun.net.httpserver.Headers
+import com.sun.net.httpserver.HttpContext
 import com.sun.net.httpserver.HttpExchange
-import com.sun.net.httpserver.HttpsConfigurator
-import com.sun.net.httpserver.HttpsServer
+import com.sun.net.httpserver.HttpPrincipal
 import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockkObject
@@ -75,24 +76,35 @@ import org.whispersystems.signalservice.api.crypto.AttachmentCipherInputStream
 import org.whispersystems.signalservice.api.crypto.AttachmentCipherInputStream.IntegrityCheck
 import org.whispersystems.signalservice.api.crypto.AttachmentCipherOutputStream
 import org.whispersystems.signalservice.internal.crypto.PaddingInputStream
+import java.io.BufferedInputStream
+import java.io.BufferedOutputStream
 import java.io.ByteArrayOutputStream
 import java.io.Closeable
 import java.io.EOFException
 import java.io.File
 import java.io.IOException
+import java.io.InputStream
+import java.io.OutputStream
 import java.math.BigInteger
+import java.net.InetAddress
 import java.net.InetSocketAddress
 import java.net.ProtocolException
+import java.net.ServerSocket
+import java.net.Socket
+import java.net.URI
 import java.nio.file.Files
 import java.nio.file.LinkOption
 import java.security.KeyPairGenerator
 import java.security.KeyStore
 import java.time.Instant
+import java.util.Collections
 import java.util.Date
 import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
+import java.util.concurrent.ThreadFactory
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
@@ -102,8 +114,10 @@ import javax.crypto.spec.IvParameterSpec
 import javax.crypto.spec.SecretKeySpec
 import javax.net.ssl.KeyManagerFactory
 import javax.net.ssl.SSLContext
+import javax.net.ssl.SSLSocket
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
+import kotlin.concurrent.thread
 
 @RunWith(RobolectricTestRunner::class)
 @Config(manifest = Config.NONE, application = Application::class)
@@ -1664,13 +1678,12 @@ class BarkupRestoreAndPruneTest {
     fun writeTo(exchange: HttpExchange) {
       headers.forEach { (k, v) -> exchange.responseHeaders.add(k, v) }
       if (body.isEmpty()) {
-        exchange.responseHeaders.set("Content-Length", "0")
         exchange.sendResponseHeaders(status, -1)
       } else {
         exchange.sendResponseHeaders(status, body.size.toLong())
         exchange.responseBody.write(body)
+        exchange.responseBody.close()
       }
-      exchange.responseBody.close()
     }
   }
 
@@ -1680,34 +1693,314 @@ class BarkupRestoreAndPruneTest {
   ) : Closeable {
     private val failure = AtomicReference<Throwable?>()
     private val requests = AtomicInteger(0)
-
-    private val server = HttpsServer.create(InetSocketAddress("127.0.0.1", 0), 0).apply {
-      httpsConfigurator = HttpsConfigurator(tls.serverContext)
-      createContext("/") { exchange ->
-        requests.incrementAndGet()
-        try {
-          handler(exchange)
-        } catch (drop: SimulatedServerDropException) {
-          throw drop
-        } catch (t: Throwable) {
-          failure.compareAndSet(null, t)
-          runCatching {
-            exchange.sendResponseHeaders(500, -1)
-            exchange.close()
-          }
-          throw t
+    private val closed = AtomicBoolean(false)
+    private val openSockets = Collections.newSetFromMap(ConcurrentHashMap<Socket, Boolean>())
+    private val workerIds = AtomicInteger(0)
+    private val workers = Executors.newCachedThreadPool(
+      ThreadFactory { runnable ->
+        Thread(runnable, "MockBarkupServer-worker-${workerIds.incrementAndGet()}").apply {
+          isDaemon = true
         }
       }
-      start()
+    )
+    private val serverSocket = ServerSocket(0, 16, InetAddress.getByName("127.0.0.1"))
+    private val acceptThread = thread(isDaemon = true, name = "MockBarkupServer-accept") {
+      while (!closed.get()) {
+        val rawSocket = try {
+          serverSocket.accept()
+        } catch (_: IOException) {
+          break
+        }
+        if (closed.get()) {
+          runCatching { rawSocket.close() }
+          break
+        }
+        val socket = try {
+          (tls.serverContext.socketFactory.createSocket(rawSocket, "127.0.0.1", rawSocket.port, true) as SSLSocket).apply {
+            useClientMode = false
+          }
+        } catch (t: Throwable) {
+          runCatching { rawSocket.close() }
+          if (!closed.get()) failure.compareAndSet(null, t)
+          continue
+        }
+        openSockets.add(socket)
+        try {
+          workers.execute {
+            try {
+              handleConnection(socket, handler)
+            } finally {
+              openSockets.remove(socket)
+              runCatching { socket.close() }
+            }
+          }
+        } catch (t: Throwable) {
+          openSockets.remove(socket)
+          runCatching { socket.close() }
+          if (!closed.get()) failure.compareAndSet(null, t)
+        }
+      }
     }
 
-    val api = barkupApi("https://127.0.0.1:${server.address.port}")
+    val api = barkupApi("https://127.0.0.1:${serverSocket.localPort}")
     val requestCount: Int
       get() = requests.get()
 
+    private fun handleConnection(socket: SSLSocket, handler: (HttpExchange) -> Unit) {
+      val input = BufferedInputStream(socket.inputStream)
+      val output = BufferedOutputStream(socket.outputStream)
+      while (!closed.get() && !socket.isClosed) {
+        val requestLine = readHttpLine(input) ?: return
+        if (requestLine.isEmpty()) continue
+        val parts = requestLine.split(' ')
+        if (parts.size != 3) return
+        val method = parts[0]
+        val uri = URI(parts[1])
+        val protocol = parts[2]
+        val reqHeaders = Headers()
+        while (true) {
+          val headerLine = readHttpLine(input) ?: return
+          if (headerLine.isEmpty()) break
+          val colon = headerLine.indexOf(':')
+          if (colon > 0) {
+            reqHeaders.add(headerLine.substring(0, colon).trim(), headerLine.substring(colon + 1).trim())
+          }
+        }
+        val contentLength = reqHeaders.getFirst("Content-Length")?.toLongOrNull() ?: 0L
+        val reqBody = BoundedInputStream(input, contentLength)
+        val exchange = LoopbackHttpExchange(socket, method, uri, protocol, reqHeaders, reqBody, output)
+        requests.incrementAndGet()
+        try {
+          handler(exchange)
+        } catch (_: SimulatedServerDropException) {
+          return
+        } catch (t: Throwable) {
+          if (!closed.get()) {
+            failure.compareAndSet(null, t)
+          }
+          runCatching {
+            if (!exchange.headersSent) {
+              exchange.sendResponseHeaders(500, -1)
+            }
+            exchange.close()
+          }
+          return
+        }
+        val cleanupFailure = runCatching {
+          if (!exchange.headersSent) {
+            exchange.sendResponseHeaders(500, -1)
+          }
+          exchange.finishResponse()
+          reqBody.drain()
+        }.exceptionOrNull()
+        if (cleanupFailure != null) {
+          if (cleanupFailure !is IOException && !closed.get()) {
+            failure.compareAndSet(null, cleanupFailure)
+          }
+          return
+        }
+        val reqConn = reqHeaders.getFirst("Connection")
+        val respConn = exchange.responseHeaders.getFirst("Connection")
+        if (reqConn.equals("close", ignoreCase = true) || respConn.equals("close", ignoreCase = true) || exchange.closedByHandler) {
+          return
+        }
+      }
+    }
+
     override fun close() {
-      server.stop(0)
+      closed.set(true)
+      runCatching { serverSocket.close() }
+      try {
+        acceptThread.join(2000)
+      } finally {
+        for (socket in openSockets) {
+          runCatching { socket.close() }
+        }
+        workers.shutdownNow()
+        workers.awaitTermination(2, TimeUnit.SECONDS)
+      }
       failure.get()?.let { throw AssertionError("MockBarkupServer handler failed", it) }
+    }
+
+    private class LoopbackHttpExchange(
+      private val socket: SSLSocket,
+      private val method: String,
+      private val uri: URI,
+      private val protocol: String,
+      private val reqHeaders: Headers,
+      private val reqBody: InputStream,
+      private val rawOutput: BufferedOutputStream
+    ) : HttpExchange() {
+      private val respHeaders = Headers()
+      private val attributes = HashMap<String, Any>()
+      private var bodyStream: OutputStream? = null
+      private var code = -1
+      var headersSent = false
+        private set
+      var closedByHandler = false
+        private set
+
+      override fun getRequestHeaders(): Headers = reqHeaders
+      override fun getResponseHeaders(): Headers = respHeaders
+      override fun getRequestURI(): URI = uri
+      override fun getRequestMethod(): String = method
+      override fun getHttpContext(): HttpContext? = null
+      override fun getRequestBody(): InputStream = reqBody
+      override fun getResponseBody(): OutputStream = bodyStream ?: NoOpOutputStream
+      override fun getRemoteAddress(): InetSocketAddress = socket.remoteSocketAddress as InetSocketAddress
+      override fun getLocalAddress(): InetSocketAddress = socket.localSocketAddress as InetSocketAddress
+      override fun getResponseCode(): Int = code
+      override fun getProtocol(): String = protocol
+      override fun getAttribute(name: String): Any? = attributes[name]
+      override fun setAttribute(name: String, value: Any?) {
+        if (value == null) attributes.remove(name) else attributes[name] = value
+      }
+      override fun setStreams(i: InputStream?, o: OutputStream?) = Unit
+      override fun getPrincipal(): HttpPrincipal? = null
+
+      override fun sendResponseHeaders(rCode: Int, responseLength: Long) {
+        if (headersSent) throw IOException("headers already sent")
+        headersSent = true
+        code = rCode
+        val noBody = rCode in 100..199 || rCode == 204 || rCode == 304 || method == "HEAD" || responseLength == -1L
+        val chunked = !noBody && responseLength == 0L
+        if (responseLength == -1L && rCode !in 100..199 && rCode != 204 && rCode != 304 && method != "HEAD" && !respHeaders.containsKey("Content-Length")) {
+          respHeaders.set("Content-Length", "0")
+        } else if (chunked) {
+          respHeaders.remove("Content-Length")
+          respHeaders.set("Transfer-Encoding", "chunked")
+        } else if (responseLength > 0L) {
+          respHeaders.set("Content-Length", responseLength.toString())
+        }
+        val sb = StringBuilder()
+        sb.append("HTTP/1.1 ").append(rCode).append(' ').append(reasonPhrase(rCode)).append("\r\n")
+        for ((key, values) in respHeaders.entries) {
+          for (value in values) {
+            sb.append(key).append(": ").append(value).append("\r\n")
+          }
+        }
+        sb.append("\r\n")
+        rawOutput.write(sb.toString().toByteArray(Charsets.ISO_8859_1))
+        rawOutput.flush()
+        bodyStream = when {
+          noBody -> NoOpOutputStream
+          chunked -> ChunkedOutputStream(rawOutput)
+          else -> FixedOutputStream(rawOutput)
+        }
+      }
+
+      fun finishResponse() {
+        bodyStream?.close()
+      }
+
+      override fun close() {
+        closedByHandler = true
+        runCatching { finishResponse() }
+      }
+    }
+
+    private class BoundedInputStream(
+      private val delegate: InputStream,
+      private var remaining: Long
+    ) : InputStream() {
+      override fun read(): Int {
+        if (remaining <= 0L) return -1
+        val b = delegate.read()
+        if (b != -1) remaining--
+        return b
+      }
+
+      override fun read(b: ByteArray, off: Int, len: Int): Int {
+        if (remaining <= 0L) return -1
+        val toRead = minOf(len.toLong(), remaining).toInt()
+        val n = delegate.read(b, off, toRead)
+        if (n > 0) remaining -= n
+        return n
+      }
+
+      fun drain() {
+        val buf = ByteArray(1024)
+        while (remaining > 0L) {
+          if (read(buf, 0, buf.size) == -1) break
+        }
+      }
+    }
+
+    private class FixedOutputStream(private val out: OutputStream) : OutputStream() {
+      private var closed = false
+      override fun write(b: Int) = out.write(b)
+      override fun write(b: ByteArray, off: Int, len: Int) = out.write(b, off, len)
+      override fun flush() = out.flush()
+      override fun close() {
+        if (!closed) {
+          closed = true
+          out.flush()
+        }
+      }
+    }
+
+    private class ChunkedOutputStream(private val out: OutputStream) : OutputStream() {
+      private var closed = false
+      override fun write(b: Int) = write(byteArrayOf(b.toByte()), 0, 1)
+      override fun write(b: ByteArray, off: Int, len: Int) {
+        if (len <= 0) return
+        out.write("${len.toString(16)}\r\n".toByteArray(Charsets.ISO_8859_1))
+        out.write(b, off, len)
+        out.write("\r\n".toByteArray(Charsets.ISO_8859_1))
+      }
+
+      override fun flush() = out.flush()
+      override fun close() {
+        if (!closed) {
+          closed = true
+          out.write("0\r\n\r\n".toByteArray(Charsets.ISO_8859_1))
+          out.flush()
+        }
+      }
+    }
+
+    private object NoOpOutputStream : OutputStream() {
+      override fun write(b: Int) = Unit
+      override fun write(b: ByteArray, off: Int, len: Int) = Unit
+    }
+
+    companion object {
+      private fun readHttpLine(input: InputStream): String? {
+        val out = ByteArrayOutputStream()
+        while (true) {
+          val b = try {
+            input.read()
+          } catch (_: IOException) {
+            return null
+          }
+          if (b == -1) {
+            return null
+          }
+          if (b == '\n'.code) {
+            val raw = out.toByteArray()
+            val len = if (raw.isNotEmpty() && raw[raw.size - 1] == '\r'.code.toByte()) raw.size - 1 else raw.size
+            return String(raw, 0, len, Charsets.ISO_8859_1)
+          }
+          out.write(b)
+        }
+      }
+
+      private fun reasonPhrase(code: Int): String = when (code) {
+        200 -> "OK"
+        201 -> "Created"
+        204 -> "No Content"
+        206 -> "Partial Content"
+        302 -> "Found"
+        307 -> "Temporary Redirect"
+        401 -> "Unauthorized"
+        403 -> "Forbidden"
+        404 -> "Not Found"
+        409 -> "Conflict"
+        416 -> "Range Not Satisfiable"
+        500 -> "Internal Server Error"
+        503 -> "Service Unavailable"
+        else -> "Status"
+      }
     }
   }
 
