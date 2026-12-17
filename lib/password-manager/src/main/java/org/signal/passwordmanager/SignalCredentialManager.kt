@@ -25,6 +25,7 @@ import androidx.credentials.exceptions.CreateCredentialNoCreateOptionException
 import androidx.credentials.exceptions.CreateCredentialProviderConfigurationException
 import androidx.credentials.exceptions.CreateCredentialUnknownException
 import androidx.credentials.exceptions.GetCredentialException
+import kotlinx.coroutines.CancellationException
 import org.signal.core.util.censor
 import org.signal.core.util.logging.Log
 
@@ -87,6 +88,8 @@ object SignalCredentialManager {
         )
       )
     CredentialManagerResult.Success
+  } catch (e: CancellationException) {
+    throw e
   } catch (e: Exception) {
     when (e) {
       is CreateCredentialCancellationException -> CredentialManagerResult.UserCanceled
