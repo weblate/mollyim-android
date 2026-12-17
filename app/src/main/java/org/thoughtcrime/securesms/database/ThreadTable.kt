@@ -1933,6 +1933,19 @@ class ThreadTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
   }
 
   /**
+   * Finishes preview rewrites that a delete did not live to run: any preview built from a message that no longer exists.
+   */
+  fun rewritePreviewsOfDeletedMessages() {
+    readableDatabase
+      .select(ID)
+      .from(TABLE_NAME)
+      .where("$SNIPPET_MESSAGE_ID > 0 AND $SNIPPET_MESSAGE_ID NOT IN (SELECT ${MessageTable.ID} FROM ${MessageTable.TABLE_NAME})")
+      .run()
+      .readToList { cursor -> cursor.requireLong(ID) }
+      .forEach { update(it, unarchive = false, syncThreadDelete = false) }
+  }
+
+  /**
    * Updates the thread with the receipt status of the message provided, but only if that message is the most recent meaningful message.
    * The idea here is that if it _is_ the most meaningful message, we can set the new status. If it's not, there's no need to update
    * the thread at all.

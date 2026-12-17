@@ -56,6 +56,7 @@ class CollieDeleteSanitizerTest {
     val primary = CollieDeleteSanitizer(
       writableDatabaseProvider = { primaryDb },
       purgeSearchIndex = { true },
+      rewriteStalePreviews = {},
       isEnabledProvider = { true },
       isLockedProvider = { false },
       executor = executor
@@ -63,6 +64,7 @@ class CollieDeleteSanitizerTest {
     val secondary = CollieDeleteSanitizer(
       writableDatabaseProvider = { secondaryDb },
       purgeSearchIndex = { true },
+      rewriteStalePreviews = {},
       isEnabledProvider = { true },
       isLockedProvider = { false },
       executor = executor
@@ -89,6 +91,7 @@ class CollieDeleteSanitizerTest {
         throw IllegalStateException("database already closed")
       },
       purgeSearchIndex = { true },
+      rewriteStalePreviews = {},
       isEnabledProvider = { true },
       isLockedProvider = { false },
       executor = executor
@@ -126,6 +129,7 @@ class CollieDeleteSanitizerTest {
     val sanitizer = CollieDeleteSanitizer(
       writableDatabaseProvider = { db },
       purgeSearchIndex = { true },
+      rewriteStalePreviews = {},
       isEnabledProvider = { true },
       isLockedProvider = { false },
       executor = executor
@@ -149,6 +153,7 @@ class CollieDeleteSanitizerTest {
         throw IllegalStateException("pool closed during eviction")
       },
       purgeSearchIndex = { true },
+      rewriteStalePreviews = {},
       isEnabledProvider = { true },
       isLockedProvider = { false },
       executor = executor
@@ -178,6 +183,7 @@ class CollieDeleteSanitizerTest {
         merges++
         mergeFinishes
       },
+      rewriteStalePreviews = {},
       isEnabledProvider = { true },
       isLockedProvider = { false },
       executor = executor,

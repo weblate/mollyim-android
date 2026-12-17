@@ -39,7 +39,8 @@ open class SignalDatabase(private val context: Application, databaseSecret: Data
   val isPrimaryDatabase: Boolean = name == DATABASE_NAME
   val deleteSanitizer: CollieDeleteSanitizer = CollieDeleteSanitizer(
     writableDatabaseProvider = { signalWritableDatabase },
-    purgeSearchIndex = { searchTable.optimizeIndex(30_000) }
+    purgeSearchIndex = { searchTable.optimizeIndex(30_000) },
+    rewriteStalePreviews = { threadTable.rewritePreviewsOfDeletedMessages() }
   )
 
   val messageTable: MessageTable = MessageTable(context, this)

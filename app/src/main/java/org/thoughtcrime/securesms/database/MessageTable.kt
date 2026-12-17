@@ -5011,7 +5011,7 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
               val messageId = it.requireLong(ID)
               val threadId = it.requireLong(THREAD_ID)
 
-              // Mark before the first attachment file is unlinked, so this write cannot roll back a delete whose files are gone.
+              // deleteMessage skips its own mark here, so mark the batch once.
               if (sanitize && threads.isEmpty()) {
                 deleteSanitizer.markPending(writableDatabase)
               }

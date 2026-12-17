@@ -29,11 +29,14 @@ import java.util.concurrent.TimeUnit
  * a newer commit made after its generation was read. The marker contains no message identifiers.
  * FTS5 secure deletion is applied at the point where a message leaves the live index. It only removes the newest index entry,
  * and every message update leaves an older one behind, so each cleanup pass also merges the search index to drop those.
+ * Thread previews are rewritten after the delete commits, so each pass also redoes any rewrite that the process did not live to finish.
  */
 class CollieDeleteSanitizer(
   private val writableDatabaseProvider: () -> SQLiteDatabase,
   /** Merges the search index. Returns false if it ran out of time and needs another pass. */
   private val purgeSearchIndex: () -> Boolean,
+  /** Rewrites thread previews that still show a deleted message. */
+  private val rewriteStalePreviews: () -> Unit,
   private val isEnabledProvider: () -> Boolean = {
     CollieFlags.deletedMessageCleanup && SignalStore.settings.deletedMessageCleanupEnabled
   },
@@ -68,9 +71,18 @@ class CollieDeleteSanitizer(
     }
   }
 
+  /**
+   * Records that a delete needs cleanup, in the caller's transaction. Never fails that delete: attachment files may already be
+   * unlinked, so rolling back would restore messages without their files. SQLite undoes only the failed statement.
+   */
   internal fun markPending(db: SQLiteDatabase) {
     if (closed) return
-    recordPending(db)
+    try {
+      recordPending(db)
+    } catch (e: android.database.SQLException) {
+      Log.w(TAG, "Could not record post-delete database cleanup", e)
+      return
+    }
     db.runPostSuccessfulTransaction(TABLE_NAME) { resume() }
   }
 
@@ -154,6 +166,8 @@ class CollieDeleteSanitizer(
         return
       }
       lastPurgeMillis = elapsedMillis()
+      // After reading the generation and before acknowledging it, so no acknowledged delete can still show in a preview.
+      rewriteStalePreviews()
       val purged = purgeSearchIndex()
 
       if (!canRun()) return

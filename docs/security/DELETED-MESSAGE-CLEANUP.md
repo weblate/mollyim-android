@@ -6,7 +6,9 @@ SQLite can retain older encrypted page versions in its write-ahead log (WAL) aft
 
 Keep WAL and SQLCipher enabled. A normal checkpoint can leave old frames in the WAL; a successful truncating checkpoint is the relevant check. Search index cleanup is separate: an empty WAL alone does not establish that the full-text index has dropped deleted terms. FTS5 secure deletion removes only the newest index entry for a message, and every message update leaves an older one behind. Each cleanup pass therefore merges the whole index before the checkpoint, in short transactions, and at most once every 20 seconds. A merge that runs out of time, or a failed checkpoint, leaves the pass pending.
 
-Attachment files are unlinked as their rows are removed, so cleanup does not move thread updates into a transaction that unlinks them: a failed update there would bring back messages whose files are gone. Thread previews are rewritten in a later transaction that records cleanup again.
+Attachment files are unlinked as their rows are removed, so cleanup does not move thread updates into a transaction that unlinks them: a failed update there would bring back messages whose files are gone. Thread previews are rewritten in a later transaction that records cleanup again. If the process dies in between, the next pass rewrites every preview built from a message that no longer exists before it acknowledges the delete.
+
+Recording cleanup never fails a delete. If the marker cannot be written, the delete still commits, a warning is logged, and nothing schedules a pass for that delete.
 
 ## Release verification
 

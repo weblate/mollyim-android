@@ -14,6 +14,7 @@ import assertk.assertions.isEqualTo
 import assertk.assertions.isFalse
 import assertk.assertions.isGreaterThan
 import assertk.assertions.isNotNull
+import assertk.assertions.isNull
 import assertk.assertions.messageContains
 import io.mockk.Runs
 import io.mockk.every
@@ -31,6 +32,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.signal.core.database.withinTransaction
 import org.thoughtcrime.securesms.contacts.management.ContactsManagementRepository
 import org.thoughtcrime.securesms.database.model.ParentStoryId
 import org.thoughtcrime.securesms.database.model.StoryType
@@ -180,9 +182,7 @@ class CollieDeleteSanitizerPathsTest {
     assertThat(indexBlocksContaining("zqxexpiredterm")).isGreaterThan(0)
     assertThat(indexBlocksContaining("zqxremoteterm")).isGreaterThan(0)
 
-    every { KeyCachingService.isLocked() } returns false
-    SignalDatabase.instance!!.deleteSanitizer.cleanPending()
-    SignalDatabase.instance!!.deleteSanitizer.close()
+    runCleanupPass()
 
     assertThat(indexBlocksContaining("zqxexpiredterm")).isEqualTo(0)
     assertThat(indexBlocksContaining("zqxremoteterm")).isEqualTo(0)
@@ -213,26 +213,59 @@ class CollieDeleteSanitizerPathsTest {
   }
 
   @Test
-  fun `a pinned chat keeps its old snippet if cleanup cannot be recorded with the rewrite`() {
+  fun `failing to record cleanup never rolls back a delete whose files are gone`() {
+    val author = recipients.createRecipient("Author Person")
+    val threadId = SignalDatabase.threads.getOrCreateThreadIdFor(author, false)
+    val single = incoming(author, threadId, "single", 100)
+    val nested = incoming(author, threadId, "nested", 200)
+    incoming(author, threadId, "stays", 300)
+    val singleFile = attachFile(single)
+    val nestedFile = attachFile(nested)
+    failMarkerWrites()
+
+    SignalDatabase.messages.deleteMessage(single)
+    // Scheduled and delete-for-everyone paths call this inside their own transaction, which then holds the thread rewrite too.
+    db.withinTransaction { SignalDatabase.messages.deleteMessage(nested) }
+
+    assertThat(singleFile.exists()).isFalse()
+    assertThat(nestedFile.exists()).isFalse()
+    assertThat(messageExists(single)).isFalse()
+    assertThat(messageExists(nested)).isFalse()
+    assertThat(snippet(threadId)).isEqualTo("stays")
+  }
+
+  @Test
+  fun `the pass after a restart rewrites a preview that the delete did not get to`() {
+    val author = recipients.createRecipient("Author Person")
+    val threadId = SignalDatabase.threads.getOrCreateThreadIdFor(author, false)
+    incoming(author, threadId, "stays", 100)
+    val newest = incoming(author, threadId, "deleted text", 200)
+
+    // The process dies after the delete commits, before the preview is rewritten.
+    SignalDatabase.messages.deleteMessage(newest, threadId, notify = false, updateThread = false)
+    assertThat(snippet(threadId)).isEqualTo("deleted text")
+
+    runCleanupPass()
+
+    assertThat(snippet(threadId)).isEqualTo("stays")
+  }
+
+  @Test
+  fun `the pass after a restart clears the preview of a pinned chat trimmed empty`() {
     val target = recipients.createRecipient("Target Person")
     val threadId = SignalDatabase.threads.getOrCreateThreadIdFor(target, false)
-    incoming(target, threadId, "old snippet", 100)
+    incoming(target, threadId, "deleted text", 100)
     SignalDatabase.threads.pinConversations(listOf(threadId))
-    // Fail the marker write that follows the rewrite, standing in for a process death between the two.
-    db.execSQL(
-      """
-      CREATE TEMP TRIGGER fail_mark BEFORE UPDATE ON ${CollieDeleteSanitizer.TABLE_NAME}
-      WHEN (SELECT COALESCE(${ThreadTable.SNIPPET}, '') FROM ${ThreadTable.TABLE_NAME} WHERE ${ThreadTable.ID} = $threadId) != 'old snippet'
-      BEGIN
-        SELECT RAISE(ABORT, 'marker write failed');
-      END
-      """.trimIndent()
-    )
-
+    // The delete batches commit, then the rewrite never happens.
+    failSnippetWrites()
     assertFailure { SignalDatabase.threads.trimThread(threadId = threadId, syncThreadTrimDeletes = false, trimBeforeDate = Long.MAX_VALUE) }
-      .messageContains("marker write failed")
+      .messageContains("thread update failed")
+    db.execSQL("DROP TRIGGER fail_snippet")
+    assertThat(snippet(threadId)).isEqualTo("deleted text")
 
-    assertThat(snippet(threadId)).isEqualTo("old snippet")
+    runCleanupPass()
+
+    assertThat(snippet(threadId)).isNull()
   }
 
   private fun incoming(from: RecipientId, threadId: Long, body: String, time: Long): Long {
@@ -268,6 +301,23 @@ class CollieDeleteSanitizerPathsTest {
       END
       """.trimIndent()
     )
+  }
+
+  private fun failMarkerWrites() {
+    db.execSQL(
+      """
+      CREATE TEMP TRIGGER fail_mark BEFORE INSERT ON ${CollieDeleteSanitizer.TABLE_NAME}
+      BEGIN
+        SELECT RAISE(ABORT, 'marker write failed');
+      END
+      """.trimIndent()
+    )
+  }
+
+  private fun runCleanupPass() {
+    every { KeyCachingService.isLocked() } returns false
+    SignalDatabase.instance!!.deleteSanitizer.cleanPending()
+    SignalDatabase.instance!!.deleteSanitizer.close()
   }
 
   private fun messageExists(id: Long): Boolean {
