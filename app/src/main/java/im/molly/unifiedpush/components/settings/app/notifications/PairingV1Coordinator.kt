@@ -271,7 +271,7 @@ internal class PairingV1Coordinator(private val context: Context) {
     val scan = PairingTransport.parse(json, nowSeconds)
     synchronized(UnifiedPushLifecycle.monitor) {
       if (SignalStore.account.isLinkedDevice && scan.offer.intent != "add_receiver") {
-        throw EnrollmentFile.Invalid("invalid_offer")
+        throw EnrollmentFile.Invalid("linked_device_requires_add_receiver")
       }
     }
     return scan
@@ -309,7 +309,7 @@ internal class PairingV1Coordinator(private val context: Context) {
   /** Chooses the safe first-use path without starting a registration. */
   fun evaluateOffer(offer: PairingV1.Offer, selectedDistributor: String? = null): OfferPlan = synchronized(UnifiedPushLifecycle.monitor) {
     if (SignalStore.account.isLinkedDevice && offer.intent != "add_receiver") {
-      return@synchronized OfferPlan.Failed(context.getString(R.string.PairingV1__request_failed))
+      return@synchronized OfferPlan.Failed(context.getString(R.string.PairingV1__linked_device_requires_add_receiver))
     }
     if (System.currentTimeMillis() / 1000 >= offer.expiresAt) {
       return@synchronized OfferPlan.Failed(context.getString(R.string.PairingV1__offer_expired))
@@ -457,7 +457,7 @@ internal class PairingV1Coordinator(private val context: Context) {
     bridgeDeviceId: Int? = null,
   ): SealResult {
     if (offer.intent != "add_receiver" && synchronized(UnifiedPushLifecycle.monitor) { SignalStore.account.isLinkedDevice }) {
-      return SealResult.Failed(context.getString(R.string.PairingV1__request_failed))
+      return SealResult.Failed(context.getString(R.string.PairingV1__linked_device_requires_add_receiver))
     }
     if (System.currentTimeMillis() / 1000 >= offer.expiresAt) return SealResult.Failed(context.getString(R.string.PairingV1__offer_expired))
     if (offer != consented.offer) return SealResult.Failed(context.getString(R.string.PairingV1__offer_changed))
