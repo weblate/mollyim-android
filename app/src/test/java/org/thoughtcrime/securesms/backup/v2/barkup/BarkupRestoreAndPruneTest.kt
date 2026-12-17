@@ -1725,13 +1725,19 @@ class BarkupRestoreAndPruneTest {
           continue
         }
         openSockets.add(socket)
-        workers.execute {
-          try {
-            handleConnection(socket, handler)
-          } finally {
-            openSockets.remove(socket)
-            runCatching { socket.close() }
+        try {
+          workers.execute {
+            try {
+              handleConnection(socket, handler)
+            } finally {
+              openSockets.remove(socket)
+              runCatching { socket.close() }
+            }
           }
+        } catch (t: Throwable) {
+          openSockets.remove(socket)
+          runCatching { socket.close() }
+          if (!closed.get()) failure.compareAndSet(null, t)
         }
       }
     }
@@ -1804,10 +1810,15 @@ class BarkupRestoreAndPruneTest {
     override fun close() {
       closed.set(true)
       runCatching { serverSocket.close() }
-      acceptThread.join(2000)
-      openSockets.toList().forEach { runCatching { it.close() } }
-      workers.shutdownNow()
-      workers.awaitTermination(2, TimeUnit.SECONDS)
+      try {
+        acceptThread.join(2000)
+      } finally {
+        for (socket in openSockets) {
+          runCatching { socket.close() }
+        }
+        workers.shutdownNow()
+        workers.awaitTermination(2, TimeUnit.SECONDS)
+      }
       failure.get()?.let { throw AssertionError("MockBarkupServer handler failed", it) }
     }
 
