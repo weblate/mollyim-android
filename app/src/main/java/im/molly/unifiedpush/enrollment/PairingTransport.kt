@@ -28,6 +28,9 @@ import java.util.concurrent.TimeUnit
 /** Optional QR transport. Only the original pairing envelopes cross this connection. */
 internal object PairingTransport {
   private const val MAX_QR_BYTES = 4096
+  private val PROVISIONING_UUID = Regex("[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
+  private val PROVISIONING_BASE64 = Regex("[A-Za-z0-9+/]{22}==")
+  private val PROVISIONING_BASE64URL = Regex("[A-Za-z0-9_-]{22}(==)?")
   private const val MAX_RESPONSE_BYTES = 2048L
   private const val TIMEOUT_MS = 15_000
   private val mapper = ObjectMapper(JsonFactory().enable(JsonParser.Feature.STRICT_DUPLICATE_DETECTION))
@@ -40,7 +43,18 @@ internal object PairingTransport {
     .callTimeout(TIMEOUT_MS.toLong(), TimeUnit.MILLISECONDS)
     .build()
 
-  data class Scan(val offer: PairingV1.Offer, val submitUrl: HttpUrl?, val bridgeDeviceId: Int? = null) {
+  /**
+   * [signalProvisioningAddress] (transport 2, `pair_bridge` only) and [signalBridgeSubmit] (transport 2,
+   * `add_receiver` only) select delivery over Signal; see [PairingSignalTransport].
+   */
+  data class Scan(
+    val offer: PairingV1.Offer,
+    val submitUrl: HttpUrl?,
+    val bridgeDeviceId: Int? = null,
+    val signalProvisioningAddress: String? = null,
+    val signalBridgeSubmit: Boolean = false,
+  ) {
+    val hasSignalRoute: Boolean get() = signalProvisioningAddress != null || signalBridgeSubmit
     override fun toString() = "PairingTransport.Scan(offer=$offer)"
   }
 
@@ -64,18 +78,70 @@ internal object PairingTransport {
       return Scan(offer, null)
     }
     val version = root["collie_pairing_transport"]
+    if (!version.isIntegralNumber || !version.canConvertToInt()) invalid("invalid_offer")
+    return when (version.intValue()) {
+      1 -> parseTransportV1(root, offerTime)
+      2 -> parseTransportV2(root, offerTime)
+      else -> invalid("invalid_offer")
+    }
+  }
+
+  private fun parseTransportV1(root: JsonNode, offerTime: Long): Scan {
     val url = root["submit_url"]
     val offer = root["offer"]
     val allowed = setOf("collie_pairing_transport", "submit_url", "bridge_device_id", "offer")
     val device = root["bridge_device_id"]
     if (root.fieldNames().asSequence().any { it !in allowed } ||
-      !version.isIntegralNumber || !version.canConvertToInt() || version.intValue() != 1 ||
       offer?.isObject != true || url?.let { !it.isTextual } == true ||
       device?.let { !it.isIntegralNumber || !it.canConvertToInt() || it.intValue() < 2 } == true) invalid("invalid_offer")
     val parsed = parseOffer(offer.toString(), offer, offerTime)
     if (parsed.intent == "add_receiver" && device?.isIntegralNumber != true) invalid("invalid_offer")
     return Scan(parsed, url?.takeIf { it.isTextual }?.textValue()?.let(::parseSubmitUrl), device?.intValue())
   }
+
+  /**
+   * Signal-native transport. Exactly one route per intent: `pair_bridge` carries only
+   * `signal_provisioning_uuid` (and an optional secondary `submit_url`); `add_receiver` carries only
+   * `bridge_device_id` with `signal_bridge_submit: true`. Any other combination is rejected.
+   */
+  private fun parseTransportV2(root: JsonNode, offerTime: Long): Scan {
+    val allowed = setOf("collie_pairing_transport", "signal_provisioning_uuid", "submit_url", "bridge_device_id", "signal_bridge_submit", "offer")
+    val offer = root["offer"]
+    val address = root["signal_provisioning_uuid"]
+    val url = root["submit_url"]
+    val device = root["bridge_device_id"]
+    val bridgeSubmit = root["signal_bridge_submit"]
+    if (root.fieldNames().asSequence().any { it !in allowed } || offer?.isObject != true) invalid("invalid_offer")
+    val parsed = parseOffer(offer.toString(), offer, offerTime)
+    return when (parsed.intent) {
+      "pair_bridge" -> {
+        if (device != null || bridgeSubmit != null || address?.isTextual != true || url?.let { !it.isTextual } == true) invalid("invalid_offer")
+        val provisioningAddress = address.textValue()
+        if (!isSignalProvisioningAddress(provisioningAddress)) invalid("invalid_offer")
+        Scan(parsed, url?.textValue()?.let(::parseSubmitUrl), signalProvisioningAddress = provisioningAddress)
+      }
+      "add_receiver" -> {
+        if (address != null || url != null || bridgeSubmit?.isBoolean != true || !bridgeSubmit.booleanValue() ||
+          device?.isIntegralNumber != true || !device.canConvertToInt() || device.intValue() < 2) invalid("invalid_offer")
+        Scan(parsed, null, bridgeDeviceId = device.intValue(), signalBridgeSubmit = true)
+      }
+      else -> invalid("invalid_offer")
+    }
+  }
+
+  /**
+   * The provisioning socket address Signal assigned to the relay. It is used only as one URL-encoded path
+   * segment. Accepts a canonical lowercase UUID, as the pairing spec writes it, and Signal's 16-byte
+   * base64 provisioning address form, so the relay can pass Signal's value through unchanged.
+   */
+  internal fun isSignalProvisioningAddress(value: String): Boolean =
+    PROVISIONING_UUID.matches(value) || (PROVISIONING_BASE64.matches(value) || PROVISIONING_BASE64URL.matches(value)) &&
+      runCatching {
+        val body = value.removeSuffix("==")
+        val decoded = if ('+' in body || '/' in body) java.util.Base64.getDecoder().decode("$body==") else java.util.Base64.getUrlDecoder().decode(body)
+        // Reject nonzero unused bits so each address has a single spelling.
+        decoded.size == 16 && java.util.Base64.getUrlEncoder().withoutPadding().encodeToString(decoded) == body.replace('+', '-').replace('/', '_')
+      }.getOrDefault(false)
 
   private fun parseOffer(json: String, root: JsonNode, nowSeconds: Long): PairingV1.Offer {
     try {
