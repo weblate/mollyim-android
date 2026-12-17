@@ -163,7 +163,8 @@ internal object ThumbnailEncodingContract {
 internal object ThumbnailPipeProtocol {
   private const val MAGIC = 0x43495431 // "CIT1"
   private const val STATUS_OK = 0
-  private const val STATUS_ERROR = 1
+  private const val STATUS_REJECTED = 1
+  private const val STATUS_INTERNAL_ERROR = 2
   private const val MIME_JPEG = 1
   private const val MIME_PNG = 2
   private const val MIME_WEBP = 3
@@ -205,10 +206,10 @@ internal object ThumbnailPipeProtocol {
   }
 
   @Throws(IOException::class)
-  fun writeError(output: OutputStream) {
+  fun writeError(output: OutputStream, terminalRejection: Boolean = true) {
     val data = DataOutputStream(output)
     data.writeInt(MAGIC)
-    data.writeByte(STATUS_ERROR)
+    data.writeByte(if (terminalRejection) STATUS_REJECTED else STATUS_INTERNAL_ERROR)
     data.flush()
   }
 
@@ -245,8 +246,14 @@ internal object ThumbnailPipeProtocol {
       throw IOException("Isolated thumbnail worker returned invalid frame magic")
     }
     val status = data.readUnsignedByte()
+    if (status == STATUS_REJECTED) {
+      throw TerminalDecodeRejectionException("Isolated thumbnail worker rejected invalid image")
+    }
+    if (status == STATUS_INTERNAL_ERROR) {
+      throw IOException("Isolated thumbnail worker encountered a transient error")
+    }
     if (status != STATUS_OK) {
-      throw TerminalDecodeRejectionException("Isolated thumbnail worker rejected or failed to decode image")
+      throw IOException("Isolated thumbnail worker returned unknown status: $status")
     }
     val width = data.readInt()
     val height = data.readInt()

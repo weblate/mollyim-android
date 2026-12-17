@@ -65,8 +65,14 @@ class InputStreamFactoryBitmapDecoder(
       )
       return BitmapResource.obtain(bitmap, pool) as Resource<Bitmap?>?
     }
-    if (!bypass && CollieFlags.isolatedImageThumbnails && source.create().use { ImageSizeLimit.exceedsLimit(it) }) {
-      throw GlideException("Image is too large to decode")
+    if (!bypass && CollieFlags.isolatedImageThumbnails) {
+      if (source.create().use { ImageSizeLimit.exceedsLimit(it) }) {
+        throw GlideException("Image is too large to decode")
+      }
+      val isWebp = source.create().buffered().use { WebpSanitizerCheck.isWebp(it) }
+      if (isWebp && source.create().buffered().use { !WebpSanitizerCheck.isSanitized(it) }) {
+        throw GlideException("WebP image failed sanitization")
+      }
     }
     return downsampler.decode(source, width, height, options)
   }

@@ -53,6 +53,8 @@ import org.thoughtcrime.securesms.glide.cache.WebpSanByteBufferDecoder;
 import org.thoughtcrime.securesms.glide.cache.WebpSanDecoder;
 import org.thoughtcrime.securesms.flags.CollieFlags;
 import org.thoughtcrime.securesms.glide.cache.WebpSanStreamFactoryDecoder;
+import org.thoughtcrime.securesms.glide.isolated.IsolatedByteArrayImageLoader;
+import org.thoughtcrime.securesms.glide.isolated.IsolatedByteArrayImageModel;
 import org.thoughtcrime.securesms.glide.isolated.IsolatedContactPhotoBitmapLoader;
 import org.thoughtcrime.securesms.glide.isolated.IsolatedThumbnailModel;
 import org.thoughtcrime.securesms.glide.isolated.IsolatedThumbnailModelLoader;
@@ -80,11 +82,11 @@ public class SignalGlideComponents implements RegisterGlideComponents {
 
     registry.prepend(File.class, File.class, UnitModelLoader.Factory.getInstance());
 
-    WebpSanStreamFactoryDecoder<Bitmap>        webpSanStreamFactoryDecoder        = new WebpSanStreamFactoryDecoder<>();
+    WebpSanStreamFactoryDecoder<Bitmap>        webpSanStreamFactoryDecoder        = new WebpSanStreamFactoryDecoder<>(false);
     OversizedImageStreamFactoryDecoder<Bitmap> oversizedImageStreamFactoryDecoder = new OversizedImageStreamFactoryDecoder<>(false);
     registry.prepend(InputStream.class, Bitmap.class, new WebpSanDecoder<>());
     registry.prepend(InputStream.class, Bitmap.class, new OversizedImageDecoder<>());
-    registry.prepend(InputStreamFactory.class, Bitmap.class, webpSanStreamFactoryDecoder);
+    registry.prepend(InputStreamFactory.class, Bitmap.class, new WebpSanStreamFactoryDecoder<>(true));
     registry.prepend(InputStreamFactory.class, Bitmap.class, new OversizedImageStreamFactoryDecoder<>(true));
 
     // Need to use these bucket labels to not break GIF loading
@@ -129,6 +131,7 @@ public class SignalGlideComponents implements RegisterGlideComponents {
     registry.append(ConversationShortcutPhoto.class, Bitmap.class, new ConversationShortcutPhoto.Loader.Factory(context));
     if (CollieFlags.INSTANCE.getIsolatedImageThumbnails()) {
       registry.prepend(ContactPhoto.class, Bitmap.class, new IsolatedContactPhotoBitmapLoader.Factory(context));
+      registry.prepend(IsolatedByteArrayImageModel.class, Bitmap.class, new IsolatedByteArrayImageLoader.Factory(context));
     }
     registry.append(ContactPhoto.class, InputStream.class, new ContactPhotoLoader.Factory(context));
     registry.append(InputStreamFactory.class, InputStreamFactory.class, UnitModelLoader.Factory.getInstance());

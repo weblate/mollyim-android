@@ -185,6 +185,7 @@ class IsolatedThumbnailDecoder(private val context: Context) {
       expectedMimeType = model.source.contentType,
       lockGeneration = model.lockGeneration,
       cacheKey = cacheKey,
+      revalidateCacheKey = if (cacheKey != null) ({ resolveCacheKey(model) }) else null,
       isCancelled = isCancelled,
       registerCancelHook = registerCancelHook
     )
@@ -237,6 +238,7 @@ class IsolatedThumbnailDecoder(private val context: Context) {
     expectedMimeType: String?,
     lockGeneration: Long,
     cacheKey: IsolatedThumbnailCache.CacheKey?,
+    revalidateCacheKey: (() -> IsolatedThumbnailCache.CacheKey?)? = null,
     isCancelled: () -> Boolean,
     registerCancelHook: ((() -> Unit) -> Unit)?
   ): Bitmap {
@@ -411,6 +413,10 @@ class IsolatedThumbnailDecoder(private val context: Context) {
       }
 
       if (cacheKey != null) {
+        if (revalidateCacheKey != null && revalidateCacheKey() != cacheKey) {
+          frame.pixels.fill(0)
+          throw IOException("Attachment changed or deleted during thumbnail decode")
+        }
         sessionCache.put(cacheKey, frame.width, frame.height, frame.pixels, cacheEpoch)
       }
 

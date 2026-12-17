@@ -62,11 +62,12 @@ class IsolatedThumbnailService : Service() {
         val safeInput = input ?: throw IllegalArgumentException("Missing input descriptor")
         val safeOutput = output ?: throw IllegalArgumentException("Missing output descriptor")
         decodeAndWrite(safeInput, safeOutput, maxWidth, maxHeight, advertisedContentType)
-      } catch (_: Throwable) {
+      } catch (e: Throwable) {
+        val terminalRejection = e is IllegalArgumentException
         if (output != null) {
           runCatching {
             ParcelFileDescriptor.AutoCloseOutputStream(output).use { out ->
-              ThumbnailPipeProtocol.writeError(out)
+              ThumbnailPipeProtocol.writeError(out, terminalRejection = terminalRejection)
             }
           }
         }

@@ -213,6 +213,8 @@ class IsolatedWorkerPool<T : Any>(
   ) {
     val previous = synchronized(poolLock) { lastLegacyLease } ?: return
     if (previous.isProcessDead()) return
+    val currentThread = Thread.currentThread()
+    handle.addCancelHook { currentThread.interrupt() }
     val remainingMs = deadlineElapsedMs - SystemClock.elapsedRealtime()
     if (remainingMs <= 0L) {
       throw IOException("Timed out waiting for previous isolated worker to exit")
@@ -220,7 +222,9 @@ class IsolatedWorkerPool<T : Any>(
     val exited = try {
       previous.awaitProcessDeath(remainingMs)
     } catch (e: InterruptedException) {
-      Thread.currentThread().interrupt()
+      if (!handle.isCancelled()) {
+        Thread.currentThread().interrupt()
+      }
       throw IOException("Interrupted waiting for previous isolated worker to exit", e)
     }
     if (!exited || handle.isCancelled()) {
@@ -236,10 +240,16 @@ class IsolatedWorkerPool<T : Any>(
       instanceName = instanceName,
       asInterface = asInterface,
       onUnexpectedDeath = { deadLease ->
-        synchronized(poolLock) {
+        val detachedSpare = synchronized(poolLock) {
           if (spare === deadLease) {
             spare = null
+            true
+          } else {
+            false
           }
+        }
+        if (detachedSpare) {
+          deadLease.retire()
         }
       }
     )
@@ -311,13 +321,19 @@ class IsolatedWorkerPool<T : Any>(
       }
 
       override fun onServiceDisconnected(name: ComponentName) {
-        processDead.countDown()
+        val binder = rawBinder
+        if (binder == null || !binder.isBinderAlive) {
+          processDead.countDown()
+        }
         connected.completeExceptionally(IOException("Isolated worker disconnected"))
         onUnexpectedDeath(this@WorkerLease)
       }
 
       override fun onBindingDied(name: ComponentName) {
-        processDead.countDown()
+        val binder = rawBinder
+        if (binder == null || !binder.isBinderAlive) {
+          processDead.countDown()
+        }
         connected.completeExceptionally(IOException("Isolated worker binding died"))
         onUnexpectedDeath(this@WorkerLease)
       }
