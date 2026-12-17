@@ -44,6 +44,7 @@ object CollieSettingsTestTags {
   const val SECTION_PRIVACY = "collie-privacy-section"
   const val ROW_GROUP_PRIVACY = "collie-group-privacy"
   const val ROW_CALLS = "collie-calls"
+  const val ROW_DELETED_MESSAGE_CLEANUP = "collie-deleted-message-cleanup"
   const val ROW_USB_LOCK = "collie-usb-lock"
   const val SECTION_HARDENING = "collie-hardening-section"
   const val SECTION_LABS = "collie-labs-section"
@@ -85,7 +86,10 @@ fun CollieSettingsScreen(
   onUsbLockClicked: () -> Unit = {},
   onTextFiltersClick: (() -> Unit)? = null,
   textFiltersActiveCount: Int = 0,
-  showBluetoothVoiceNoteInput: Boolean = false
+  showBluetoothVoiceNoteInput: Boolean = false,
+  showDeletedMessageCleanup: Boolean = false,
+  deletedMessageCleanupEnabled: Boolean = false,
+  onDeletedMessageCleanupChanged: (Boolean) -> Unit = {}
 ) {
   Scaffolds.Settings(
     title = stringResource(R.string.CollieSettings__title),
@@ -256,6 +260,18 @@ fun CollieSettingsScreen(
             text = stringResource(R.string.CollieSettings__hardening),
             modifier = Modifier.testTag(CollieSettingsTestTags.SECTION_HARDENING)
           )
+        }
+
+        if (showDeletedMessageCleanup) {
+          item {
+            Rows.ToggleRow(
+              checked = deletedMessageCleanupEnabled,
+              text = stringResource(R.string.CollieSettings__deleted_message_cleanup),
+              label = stringResource(R.string.CollieSettings__deleted_message_cleanup_description),
+              onCheckChanged = onDeletedMessageCleanupChanged,
+              modifier = Modifier.testTag(CollieSettingsTestTags.ROW_DELETED_MESSAGE_CLEANUP)
+            )
+          }
         }
 
         if (showUsbLock) {

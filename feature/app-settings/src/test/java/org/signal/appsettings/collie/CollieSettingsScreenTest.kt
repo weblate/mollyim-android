@@ -329,6 +329,31 @@ class CollieSettingsScreenTest {
   }
 
   @Test
+  fun `deleted message cleanup is shown only when the feature is enabled`() {
+    var showDeletedMessageCleanup by mutableStateOf(false)
+    var deletedMessageCleanupEnabled by mutableStateOf(false)
+    composeTestRule.setContent {
+      CollieSettingsScreen(
+        state = LabsSettingsState(),
+        onEvent = {},
+        showHardening = true,
+        showDeletedMessageCleanup = showDeletedMessageCleanup,
+        deletedMessageCleanupEnabled = deletedMessageCleanupEnabled,
+        onDeletedMessageCleanupChanged = { deletedMessageCleanupEnabled = it }
+      )
+    }
+
+    val tag = CollieSettingsTestTags.ROW_DELETED_MESSAGE_CLEANUP
+    scrollTo(CollieSettingsTestTags.SECTION_HARDENING)
+    composeTestRule.onNodeWithTag(tag).assertDoesNotExist()
+    composeTestRule.runOnIdle { showDeletedMessageCleanup = true }
+    scrollTo(tag)
+    switchIn(tag).assertIsOff()
+    composeTestRule.onNodeWithTag(tag).performSemanticsAction(SemanticsActions.OnClick)
+    switchIn(tag).assertIsOn()
+  }
+
+  @Test
   fun `USB lock row opens its settings from Hardening`() {
     var opened = false
     composeTestRule.setContent {

@@ -24,15 +24,32 @@ class TestSignalSQLiteDatabase(private val database: SupportSQLiteDatabase) : Si
     throw UnsupportedOperationException()
   }
 
+  /**
+   * Set to hold post-transaction tasks until the outer transaction commits, and drop them if it rolls back, as the app's database does.
+   * Off by default: tasks run at once.
+   */
+  var deferPostTransactionTasks = false
+  private val deferredTasks = LinkedHashMap<Any, Runnable>()
+  private var transactionSuccessful = false
+
   override fun beginTransaction() {
+    transactionSuccessful = false
     database.beginTransaction()
   }
 
   override fun endTransaction() {
+    val successful = transactionSuccessful
+    transactionSuccessful = false
     database.endTransaction()
+    if (!database.inTransaction()) {
+      val tasks = deferredTasks.values.toList()
+      deferredTasks.clear()
+      if (successful) tasks.forEach { it.run() }
+    }
   }
 
   override fun setTransactionSuccessful() {
+    transactionSuccessful = true
     database.setTransactionSuccessful()
   }
 
@@ -192,11 +209,19 @@ class TestSignalSQLiteDatabase(private val database: SupportSQLiteDatabase) : Si
   }
 
   override fun runPostSuccessfulTransaction(task: Runnable) {
-    task.run()
+    deferOrRun(task, task)
   }
 
   override fun runPostSuccessfulTransaction(dedupeKey: String, task: Runnable) {
-    task.run()
+    deferOrRun(dedupeKey, task)
+  }
+
+  private fun deferOrRun(key: Any, task: Runnable) {
+    if (deferPostTransactionTasks && database.inTransaction()) {
+      deferredTasks.getOrPut(key) { task }
+    } else {
+      task.run()
+    }
   }
 
   override val isDbLockedByCurrentThread: Boolean
@@ -247,6 +272,7 @@ class TestSignalSQLiteDatabase(private val database: SupportSQLiteDatabase) : Si
       every { bindBlob(any(), any()) } answers { statement.bindBlob(firstArg(), secondArg()) }
       every { clearBindings() } answers { statement.clearBindings() }
       every { executeUpdateDelete() } answers { statement.executeUpdateDelete() }
+      every { execute() } answers { statement.execute() }
       every { close() } answers { statement.close() }
     }
   }

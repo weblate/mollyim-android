@@ -33,6 +33,7 @@ import org.signal.core.util.requireIntOrNull
 import org.signal.core.util.requireLong
 import org.signal.core.util.requireString
 import org.signal.storage.database.DatabaseSecret
+import org.thoughtcrime.securesms.database.CollieDeleteSanitizer
 import org.thoughtcrime.securesms.database.MessageTable
 import org.thoughtcrime.securesms.database.SQLiteDatabase
 import org.thoughtcrime.securesms.database.SignalDatabase
@@ -90,7 +91,7 @@ class CollieDatabaseMigrationsTest {
   @Test
   fun signalDatabaseVersionStaysAlignedWithUpstream341() {
     assertThat(SignalDatabaseMigrations.DATABASE_VERSION).isEqualTo(341)
-    assertThat(CollieDatabaseMigrations.DATABASE_VERSION).isEqualTo(2)
+    assertThat(CollieDatabaseMigrations.DATABASE_VERSION).isEqualTo(3)
   }
 
   @Test
@@ -105,6 +106,75 @@ class CollieDatabaseMigrationsTest {
       MessageTable.LOCAL_EVENT_EXPIRES_AT
     )
     assertThat(hasLocalEventExpiryIndex(db)).isTrue()
+  }
+
+  @Test
+  fun collieVersionTwoUpgradesCleanupMetadataWithoutChangingSignalVersion() {
+    val db = freshDatabaseRule.writeableDatabase
+    db.version = 333
+    insertMessage(db)
+    db.execSQL("DROP TABLE ${CollieDeleteSanitizer.TABLE_NAME}")
+    db.execSQL("UPDATE ${CollieDatabaseMigrations.META_TABLE_NAME} SET schema_version = 2")
+
+    createSignalDatabaseHelper().ensureCollieSchemaOnOpen(db)
+
+    assertThat(db.version).isEqualTo(333)
+    assertThat(CollieDatabaseMigrations.getAppliedVersion(db)).isEqualTo(3)
+    assertThat(SqlUtil.tableExists(db, CollieDeleteSanitizer.TABLE_NAME)).isTrue()
+    assertThat(CollieDeleteSanitizer.pendingGeneration(db)).isNull()
+    db.query("SELECT body FROM message WHERE _id = 30").use {
+      check(it.moveToFirst())
+      assertThat(it.getString(0)).isEqualTo("existing-message")
+    }
+  }
+
+  @Test
+  fun cleanupMarkerRollsBackWithMessageDelete() {
+    val db = freshDatabaseRule.writeableDatabase
+    insertMessage(db)
+    val delete = "DELETE FROM message WHERE _id = 30"
+    val count = "SELECT count(*) FROM message WHERE _id = 30"
+
+    assertThat(CollieDeleteSanitizer.pendingGeneration(db)).isNull()
+    db.beginTransaction()
+    try {
+      db.execSQL(delete)
+      CollieDeleteSanitizer.recordPending(db)
+      assertThat(CollieDeleteSanitizer.pendingGeneration(db)).isEqualTo(1L)
+    } finally {
+      db.endTransaction()
+    }
+    assertThat(CollieDeleteSanitizer.pendingGeneration(db)).isNull()
+    db.query(count).use {
+      check(it.moveToFirst())
+      assertThat(it.getInt(0)).isEqualTo(1)
+    }
+
+    db.withinTransaction {
+      it.execSQL(delete)
+      CollieDeleteSanitizer.recordPending(it)
+    }
+    assertThat(CollieDeleteSanitizer.pendingGeneration(db)).isEqualTo(1L)
+    db.query(count).use {
+      check(it.moveToFirst())
+      assertThat(it.getInt(0)).isEqualTo(0)
+    }
+  }
+
+  @Test
+  fun cleanupOfOlderGenerationCannotAcknowledgeAConcurrentDelete() {
+    val db = freshDatabaseRule.writeableDatabase
+    db.withinTransaction(CollieDeleteSanitizer::recordPending)
+    val captured = checkNotNull(CollieDeleteSanitizer.pendingGeneration(db))
+    db.withinTransaction(CollieDeleteSanitizer::recordPending)
+
+    CollieDeleteSanitizer.acknowledge(db, captured)
+    assertThat(CollieDeleteSanitizer.pendingGeneration(db)).isEqualTo(captured + 1)
+
+    CollieDeleteSanitizer.acknowledge(db, captured + 1)
+    assertThat(CollieDeleteSanitizer.pendingGeneration(db)).isNull()
+    db.withinTransaction(CollieDeleteSanitizer::recordPending)
+    assertThat(CollieDeleteSanitizer.pendingGeneration(db)).isEqualTo(captured + 2)
   }
 
   @Test
