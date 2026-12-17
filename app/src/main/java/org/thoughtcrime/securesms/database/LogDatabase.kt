@@ -56,7 +56,7 @@ class LogDatabase private constructor(
     null,
     DATABASE_VERSION,
     0,
-    SqlCipherDeletingErrorHandler(DATABASE_NAME),
+    SqlCipherDeletingErrorHandler(application, DATABASE_NAME),
     SqlCipherDatabaseHook(),
     true
   ),
@@ -66,7 +66,7 @@ class LogDatabase private constructor(
     private val TAG = Log.tag(LogDatabase::class.java)
 
     private const val DATABASE_VERSION = 5
-    private const val DATABASE_NAME = "signal-logs.db"
+    internal const val DATABASE_NAME = "signal-logs.db"
 
     @SuppressLint("StaticFieldLeak") // We hold an Application context, not a view context
     @Volatile

@@ -25,6 +25,12 @@ kind = "feature"
 about = "Persist authenticated message source devices in local history"
 edition = "stable"
 
+[layers.account-storage]
+kind = "feature"
+about = "Per-account storage ownership, the groundwork for multiple accounts; the flag gates creating a second account"
+edition = "beta"
+flag = "multipleAccounts"
+
 [layers.selected-message-translation]
 kind = "feature"
 about = "Translation through a verified external provider"

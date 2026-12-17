@@ -158,4 +158,11 @@ object CollieFlags {
   /** Gates opt-in encrypted debug-log upload to a configured Collie Howl drop box in TrailBlazer Beta. */
   val howlEncryptedDebugLogs: Boolean
     get() = BuildConfig.TRAILBLAZER_BETA
+
+  /**
+   * Gates creating or switching to a second account in TrailBlazer Beta. The account-storage groundwork behind it
+   * keeps the existing single account's storage unchanged and needs no gate of its own.
+   */
+  val multipleAccounts: Boolean
+    get() = BuildConfig.TRAILBLAZER_BETA
 }

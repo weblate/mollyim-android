@@ -919,10 +919,6 @@ public class ApplicationContext extends Application implements AppForegroundObse
   @Override
   protected void attachBaseContext(Context base) {
     PlainTextKeyValueStore.init(org.thoughtcrime.securesms.util.SecurePreferenceManager.getSecurePreferences(base), BuildConfig.VERSION_CODE);
-    // MOLLY: Never create a replacement database secret for an install that already has an encrypted database.
-    DatabaseSecretProvider.setExistingDatabaseCheck(context -> {
-      return SignalDatabase.databaseFileExists(context) || org.signal.storage.keyvalue.KeyValueDatabase.exists(context);
-    });
     AppLocale.initialize(base, BuildConfig.LANGUAGES, PlainTextKeyValueStore::getLanguage);
     super.attachBaseContext(base);
   }

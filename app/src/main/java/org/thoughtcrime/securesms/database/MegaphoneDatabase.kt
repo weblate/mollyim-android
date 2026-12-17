@@ -39,7 +39,7 @@ open class MegaphoneDatabase(
   null,
   DATABASE_VERSION,
   0,
-  SqlCipherErrorHandler(application, DATABASE_NAME),
+  SqlCipherErrorHandler(application, DATABASE_NAME, databaseSecret),
   SqlCipherDatabaseHook(),
   true
 ),
@@ -49,7 +49,7 @@ open class MegaphoneDatabase(
     private val TAG = Log.tag(MegaphoneDatabase::class.java)
 
     private const val DATABASE_VERSION = 2
-    private const val DATABASE_NAME = "signal-megaphone.db"
+    internal const val DATABASE_NAME = "signal-megaphone.db"
 
     private const val TABLE_NAME = "megaphone"
     private const val ID = "_id"

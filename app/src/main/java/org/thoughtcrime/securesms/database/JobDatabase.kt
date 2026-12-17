@@ -48,7 +48,7 @@ class JobDatabase(
   null,
   DATABASE_VERSION,
   0,
-  SqlCipherDeletingErrorHandler(DATABASE_NAME),
+  SqlCipherDeletingErrorHandler(application, DATABASE_NAME),
   SqlCipherDatabaseHook(),
   true
 ),
@@ -528,7 +528,7 @@ class JobDatabase(
   companion object {
     private val TAG = Log.tag(JobDatabase::class.java)
     private const val DATABASE_VERSION = 6
-    private const val DATABASE_NAME = "signal-jobmanager.db"
+    internal const val DATABASE_NAME = "signal-jobmanager.db"
 
     @SuppressLint("StaticFieldLeak")
     @Volatile
