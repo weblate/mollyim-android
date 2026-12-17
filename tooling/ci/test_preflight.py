@@ -40,6 +40,8 @@ class PreflightTests(unittest.TestCase):
             elif "check_beta_gating.py" in command[1]:
                 check = "beta_gating"
                 self.assertEqual(command[2:], ["--base", expected_base, "--head", "HEAD"])
+            elif "check_settings_backup.py" in command[1]:
+                check = "settings_backup"
             elif "check_translation_aidl.py" in command[1]:
                 check = "aidl"
             else:

@@ -1,0 +1,98 @@
+"""Unit tests for tooling/ci/check_settings_backup.py."""
+
+import importlib.util
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+SCRIPT = Path(__file__).with_name("check_settings_backup.py")
+SPEC = importlib.util.spec_from_file_location("check_settings_backup", SCRIPT)
+checker = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(checker)
+
+
+class CheckSettingsBackupTests(unittest.TestCase):
+    def test_repo_manifest_passes(self):
+        self.assertEqual(checker.main([]), 0)
+
+    def test_unregistered_collie_key_fails(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "tooling").mkdir(parents=True)
+            (root / "app/src/main/java/org/thoughtcrime/securesms/keyvalue").mkdir(parents=True)
+            (root / "tooling/layers.toml").write_text('[layers.settings]\nkind = "feature"\n', encoding="utf-8")
+            (root / "tooling/settings-backup.toml").write_text(
+                '[settings."collie.known"]\n'
+                'layer = "settings"\n'
+                'storage = "signal_store"\n'
+                'v2_backup = true\n'
+                'device_export = true\n'
+                'category = "chats_and_ui"\n'
+                'keying = "global"\n'
+                'runtime_effect = "none"\n',
+                encoding="utf-8",
+            )
+            (root / "app/src/main/java/org/thoughtcrime/securesms/keyvalue/Sample.kt").write_text(
+                'const val NEW_KEY = "collie.brand_new_setting"\n',
+                encoding="utf-8",
+            )
+            self.assertEqual(checker.main(["--repo-root", str(root)]), 1)
+
+    def test_missing_reason_when_excluded_fails(self):
+        manifest = {
+            "settings": {
+                "collie.local_only": {
+                    "layer": "settings",
+                    "storage": "signal_store",
+                    "v2_backup": False,
+                    "device_export": True,
+                    "category": "lock_and_hardening",
+                    "keying": "global",
+                    "runtime_effect": "none",
+                }
+            }
+        }
+        layers = {"layers": {"settings": {"kind": "feature"}}}
+        errors, _ = checker.validate_manifest(manifest, layers)
+        self.assertTrue(any("reason is required" in e for e in errors))
+
+    def test_unknown_layer_fails(self):
+        manifest = {
+            "settings": {
+                "collie.foo": {
+                    "layer": "nonexistent-layer",
+                    "storage": "signal_store",
+                    "v2_backup": True,
+                    "device_export": True,
+                    "category": "chats_and_ui",
+                    "keying": "global",
+                    "runtime_effect": "none",
+                }
+            }
+        }
+        layers = {"layers": {"settings": {"kind": "feature"}}}
+        errors, _ = checker.validate_manifest(manifest, layers)
+        self.assertTrue(any("unknown or missing layer" in e for e in errors))
+
+    def test_v2_without_device_export_fails(self):
+        manifest = {
+            "settings": {
+                "collie.foo": {
+                    "layer": "settings",
+                    "storage": "signal_store",
+                    "v2_backup": True,
+                    "device_export": False,
+                    "category": "chats_and_ui",
+                    "keying": "global",
+                    "runtime_effect": "none",
+                    "reason": "test",
+                }
+            }
+        }
+        layers = {"layers": {"settings": {"kind": "feature"}}}
+        errors, _ = checker.validate_manifest(manifest, layers)
+        self.assertTrue(any("v2_backup = true requires device_export = true" in e for e in errors))
+
+
+if __name__ == "__main__":
+    unittest.main()

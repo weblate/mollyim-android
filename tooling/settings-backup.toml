@@ -1,0 +1,359 @@
+# Single-source-of-truth manifest for Collie persisted settings and backup coverage.
+#
+# Checked by `tooling/ci/check_settings_backup.py` (invoked via `tooling/ci/preflight.py`).
+# Every Collie-owned persisted setting, preference file, or CollieDatabaseMigrations column
+# must be registered here with an explicit backup classification:
+#
+#   v2_backup = true,  device_export = true   -> Portable (auto-included in V2 collie-settings sidecar; optional in standalone export)
+#   v2_backup = false, device_export = true   -> Device-specific (excluded from V2 by default; selectable in standalone export)
+#   v2_backup = false, device_export = false  -> Never exported (secrets, credentials, anchors, OS URIs, ephemera)
+#
+# Required fields:
+#   layer           Entry in tooling/layers.toml
+#   storage         "signal_store" | "shared_prefs" | "device_protected_prefs" | "plaintext_store" | "database"
+#   v2_backup       bool
+#   device_export   bool
+#   reason          Required whenever v2_backup = false or device_export = false
+#
+# Required when v2_backup = true or device_export = true:
+#   category        UI grouping for settings export / restore summary
+#   keying          "global" | "recipient_stable" | "group_id" | "chat_folder_uuid"
+#   runtime_effect  Subsystem reconciled by CollieSettingsApplier after restore (or "none")
+#
+# Optional:
+#   match_keys      Code key literals or trailing-`*` prefixes covered by this entry (defaults to the table key)
+
+# =============================================================================
+# Portable (Tier A): auto-included in V2 backup sidecar + optional standalone
+# =============================================================================
+
+[settings."collie_appearance.pref_theme_palette"]
+layer = "user-theming"
+storage = "device_protected_prefs"
+v2_backup = true
+device_export = true
+category = "appearance"
+keying = "global"
+runtime_effect = "theme"
+match_keys = ["collie_appearance", "pref_theme_palette"]
+
+[settings."collie_appearance.pref_pure_black"]
+layer = "user-theming"
+storage = "device_protected_prefs"
+v2_backup = true
+device_export = true
+category = "appearance"
+keying = "global"
+runtime_effect = "theme"
+match_keys = ["pref_pure_black"]
+
+[settings."collie.chat_colors.system"]
+layer = "system-chat-color"
+storage = "signal_store"
+v2_backup = true
+device_export = true
+category = "appearance"
+keying = "recipient_stable"
+runtime_effect = "chat_colors"
+
+[settings."settings.web_link_preview_images"]
+layer = "web-link-preview-images"
+storage = "signal_store"
+v2_backup = true
+device_export = true
+category = "chats_and_ui"
+keying = "global"
+runtime_effect = "none"
+
+[settings."pref_block_unknown"]
+layer = "security"
+storage = "signal_store"
+v2_backup = true
+device_export = true
+category = "privacy"
+keying = "global"
+runtime_effect = "none"
+
+[settings."pin.recovery_pin_guard_enabled"]
+layer = "recovery-pin-guard"
+storage = "signal_store"
+v2_backup = true
+device_export = true
+category = "privacy"
+keying = "global"
+runtime_effect = "none"
+
+[settings."pref_backup_interval"]
+layer = "backup"
+storage = "signal_store"
+v2_backup = true
+device_export = true
+category = "backup_schedule"
+keying = "global"
+runtime_effect = "backup_schedule"
+
+[settings."pref_backup_max_files"]
+layer = "backup"
+storage = "signal_store"
+v2_backup = true
+device_export = true
+category = "backup_schedule"
+keying = "global"
+runtime_effect = "none"
+
+[settings."settings.swipeToReplyTowardStart"]
+layer = "swipe-to-reply"
+storage = "signal_store"
+v2_backup = true
+device_export = true
+category = "chats_and_ui"
+keying = "global"
+runtime_effect = "none"
+
+[settings."collie.settings.swipeToArchive"]
+layer = "conversation-list-archive-gesture"
+storage = "signal_store"
+v2_backup = true
+device_export = true
+category = "chats_and_ui"
+keying = "global"
+runtime_effect = "none"
+
+[settings."settings.storage.expire_timer_notices"]
+layer = "event-retention"
+storage = "signal_store"
+v2_backup = true
+device_export = true
+category = "privacy"
+keying = "global"
+runtime_effect = "none"
+
+[settings."voice_note_recording.keep_music_playing"]
+layer = "voice-note-recording-focus"
+storage = "signal_store"
+v2_backup = true
+device_export = true
+category = "voice_notes"
+keying = "global"
+runtime_effect = "none"
+
+[settings."settings.text_filters"]
+layer = "text-filters"
+storage = "signal_store"
+v2_backup = true
+device_export = true
+category = "text_filters"
+keying = "recipient_stable"
+runtime_effect = "none"
+match_keys = ["settings.text_filters", "settings.text_filters.*"]
+
+[settings."collie.chat_folders.overlay.v1"]
+layer = "smart-chat-tabs"
+storage = "signal_store"
+v2_backup = true
+device_export = true
+category = "smart_chat_tabs"
+keying = "chat_folder_uuid"
+runtime_effect = "folder_tabs"
+
+[settings."misc.group_hubs"]
+layer = "group-hubs"
+storage = "signal_store"
+v2_backup = true
+device_export = true
+category = "group_hubs"
+keying = "group_id"
+runtime_effect = "group_hubs"
+
+[settings."collie.group_admission.v1"]
+layer = "group-admission-policy"
+storage = "signal_store"
+v2_backup = true
+device_export = true
+category = "group_admission"
+keying = "group_id"
+runtime_effect = "group_admission"
+
+# =============================================================================
+# Device-Specific (Tier B): excluded from V2 by default; selectable in export
+# =============================================================================
+
+[settings."collie.passphrase.inactivity"]
+layer = "passphrase"
+storage = "signal_store"
+v2_backup = false
+device_export = true
+category = "lock_and_hardening"
+keying = "global"
+runtime_effect = "lock_controller"
+match_keys = ["collie.passphrase.inactivity.enabled", "collie.passphrase.inactivity.seconds"]
+reason = "Device-local lock policy; depends on passphrase lock being enabled on the target phone"
+
+[settings."collie.passphrase.usb_modes"]
+layer = "usb-lock"
+storage = "signal_store"
+v2_backup = false
+device_export = true
+category = "lock_and_hardening"
+keying = "global"
+runtime_effect = "usb_lock_receiver"
+reason = "Depends on physical USB usage and passphrase lock on this device"
+
+[settings."pref_passphrase_lock_policy"]
+layer = "passphrase"
+storage = "signal_store"
+v2_backup = false
+device_export = true
+category = "lock_and_hardening"
+keying = "global"
+runtime_effect = "lock_controller"
+match_keys = ["pref_passphrase_lock_timeout", "pref_passphrase_lock_trigger"]
+reason = "Device-local passphrase lock timeout and triggers; never exports passphrase secret"
+
+[settings."pref_biometric_and_lock_notifications"]
+layer = "passphrase"
+storage = "plaintext_store"
+v2_backup = false
+device_export = true
+category = "lock_and_hardening"
+keying = "global"
+runtime_effect = "lock_controller"
+match_keys = ["pref_biometric_screen_lock", "pref_passphrase_lock_notifications"]
+reason = "Depends on target device biometric hardware and lockscreen configuration"
+
+[settings."collie_backup_key_authentication"]
+layer = "backup-security"
+storage = "shared_prefs"
+v2_backup = false
+device_export = true
+category = "lock_and_hardening"
+keying = "global"
+runtime_effect = "lock_controller"
+reason = "Requires OS device screen lock on the target phone"
+
+[settings."collie.local_call_permissions"]
+layer = "call-safety"
+storage = "signal_store"
+v2_backup = false
+device_export = true
+category = "call_safety"
+keying = "recipient_stable"
+runtime_effect = "call_permissions"
+match_keys = ["collie.local_call_permissions.*"]
+reason = "Installation-local call safety policy per docs/CALL-PERMISSIONS.md; anchor file is never exported"
+
+[settings."network.proxy_and_delivery"]
+layer = "network-settings"
+storage = "signal_store"
+v2_backup = false
+device_export = true
+category = "network_and_push"
+keying = "global"
+runtime_effect = "proxy"
+match_keys = ["pref_proxy_type", "pref_proxy_socks_host", "pref_proxy_socks_port", "proxy.enabled", "proxy.host", "proxy.port", "molly.notificationMethod"]
+reason = "Depends on proxy apps and push/GMS availability on the target phone; applying blindly can break connectivity"
+
+[settings."settings.keep_messages_custom_days"]
+layer = "custom-message-retention"
+storage = "signal_store"
+v2_backup = false
+device_export = true
+category = "retention_and_storage"
+keying = "global"
+runtime_effect = "none"
+reason = "Auto-applying a short retention limit on an older backup restore could unexpectedly prune restored messages"
+
+[settings."pref_backup_round_sync_enabled"]
+layer = "backup-round-sync"
+storage = "signal_store"
+v2_backup = false
+device_export = true
+category = "retention_and_storage"
+keying = "global"
+runtime_effect = "none"
+reason = "Depends on Round Sync being installed and paired with a device-local task ID"
+
+[settings."pref_log_and_apk_updates"]
+layer = "app-updates"
+storage = "signal_store"
+v2_backup = false
+device_export = true
+category = "device_and_app"
+keying = "global"
+runtime_effect = "app_updates"
+match_keys = ["pref_log_enabled", "pref_update_apk_enabled", "pref_update_apk_include_beta"]
+reason = "Depends on install distribution channel and per-device logging preference"
+
+[settings."labs.bluetooth_voice_note_input"]
+layer = "voice-note-recording"
+storage = "signal_store"
+v2_backup = false
+device_export = true
+category = "device_and_app"
+keying = "global"
+runtime_effect = "none"
+reason = "Bluetooth microphone behavior varies by phone and headset hardware"
+
+[settings."settings.storage.expire_timer_notices.per_chat"]
+layer = "event-retention"
+storage = "signal_store"
+v2_backup = false
+device_export = true
+category = "per_chat_overrides"
+keying = "recipient_stable"
+runtime_effect = "none"
+match_keys = ["settings.storage.expire_timer_notices.*"]
+reason = "Per-chat event retention overrides stay off V2 backups per docs/agents/backups.md"
+
+[settings."inline_translation"]
+layer = "selected-message-translation"
+storage = "shared_prefs"
+v2_backup = false
+device_export = true
+category = "per_chat_overrides"
+keying = "recipient_stable"
+runtime_effect = "none"
+reason = "Bound to the verified external translation provider being installed on the target device"
+
+# =============================================================================
+# Never Exported (Tier C): secrets, credentials, anchors, OS URIs, ephemera
+# =============================================================================
+
+[settings."collie.barkup"]
+layer = "barkup-remote-backup"
+storage = "signal_store"
+v2_backup = false
+device_export = false
+match_keys = ["collie.barkup.*"]
+reason = "Device-bound Barkup enrollment credentials, device ID, and sync status; must be re-paired per device"
+
+[settings."unifiedpush.state"]
+layer = "unifiedpush"
+storage = "signal_store"
+v2_backup = false
+device_export = false
+match_keys = ["mollysocket.*", "up.*"]
+reason = "Device-bound relay credentials, push endpoints, encryption keys, epochs, and replay protection state"
+
+[settings."collie.setup"]
+layer = "setup"
+storage = "signal_store"
+v2_backup = false
+device_export = false
+match_keys = ["collie.setup.*", "collie.whats_new.*"]
+reason = "Per-install setup checklist dismissals, snoozed banners, and release-notes read state"
+
+[settings."pref_backup_round_sync_task_id"]
+layer = "backup-round-sync"
+storage = "signal_store"
+v2_backup = false
+device_export = false
+reason = "External Round Sync task ID bound to one Android installation"
+
+[settings."collie.database.provenance_and_expiry"]
+layer = "message-source-provenance"
+storage = "database"
+v2_backup = false
+device_export = false
+match_keys = ["collie_schema_meta", "source_kind", "source_device_id", "local_event_expires_at"]
+reason = "Device-local schema metadata, message source provenance, and local event expiry deadlines per docs/agents/backups.md"

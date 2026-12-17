@@ -422,6 +422,7 @@ def main(argv=None):
                                       "range", base, "HEAD"]),
         run_check("Beta gating", [sys.executable, "tooling/ci/check_beta_gating.py",
                                     "--base", base, "--head", "HEAD"]),
+        run_check("Settings backup manifest", [sys.executable, "tooling/ci/check_settings_backup.py"]),
         run_check("Fastlane metadata", [sys.executable, "tooling/fastlane/check_metadata.py"]),
     ]
 
