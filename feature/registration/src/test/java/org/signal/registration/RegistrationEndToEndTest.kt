@@ -2299,6 +2299,7 @@ class RegistrationEndToEndTest {
     val login = signalLoginFor(reregistration = false, requiredWebAuthn = true)
 
     mockkObject(SignalPasskeyManager)
+    every { SignalPasskeyManager.isSupported(any()) } returns true
     coEvery { SignalPasskeyManager.getPasskeyAssertion(any(), any(), any(), any(), any()) } returns PasskeyAssertionResult.Success(assertionJson)
 
     var registrationComplete = false
