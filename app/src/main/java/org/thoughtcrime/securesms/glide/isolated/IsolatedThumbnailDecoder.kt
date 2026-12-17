@@ -42,6 +42,7 @@ import java.util.concurrent.atomic.AtomicReference
  */
 class IsolatedThumbnailDecoder(private val context: Context) {
   companion object {
+    // Deliberate worker memory-exhaustion bound (CWE-400); no host-side fallback.
     private const val MAX_INPUT_BYTES = 12L * 1024 * 1024
     private const val SLOT_WAIT_TIMEOUT_MS = 2_000L
     private const val BIND_TIMEOUT_MS = 5_000L
