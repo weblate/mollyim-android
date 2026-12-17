@@ -525,9 +525,11 @@ class ThreadTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
         Log.i(TAG, "Trimming deleted $deletes messages thread: $threadId")
         messages.fixPotentialDanglingCollapsibleEvent(threadId)
         setLastScrolled(threadId, 0)
-        val threadDeleted = update(threadId = threadId, unarchive = false, syncThreadDelete = syncThreadTrimDeletes)
-        // The delete batches marked cleanup before the snippet was rewritten, so mark again to cover the old snippet.
-        databaseHelper.deleteSanitizer.markPendingInTransaction(writableDatabase)
+        // The delete batches marked cleanup before this rewrite, so mark again in the same commit to cover the old snippet.
+        val sanitizer = databaseHelper.deleteSanitizer
+        val threadDeleted = sanitizer.rewriteWithCleanup(writableDatabase, sanitizer.isEnabled()) {
+          update(threadId = threadId, unarchive = false, syncThreadDelete = syncThreadTrimDeletes)
+        }
         notifyConversationListeners(threadId)
         SignalDatabase.calls.updateCallEventDeletionTimestamps()
 

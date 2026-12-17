@@ -4227,17 +4227,17 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
     messageIds: Set<Long>,
     collectionOperator: SqlUtil.CollectionOperator
   ): Int {
-    val db = writableDatabase
     var rowsDeleted = 0
-    val threadIds: Set<Long> = db.withinTransaction {
-      val affectedThreads = db.withFtsSecureDelete(SearchTable.FTS_TABLE_NAME) {
+    val sanitize = shouldSanitizeDeletedMessages()
+    val threadIds: Set<Long> = writableDatabase.withFtsSecureDelete(SearchTable.FTS_TABLE_NAME) {
+      val affectedThreads = writableDatabase.withinTransaction {
         SqlUtil.buildCollectionQuery(
           column = ID,
           values = messageIds,
           prefix = "$IS_CALL_TYPE_CLAUSE AND ",
           collectionOperator = collectionOperator
         ).map { query ->
-          val threadSet = db.select(THREAD_ID)
+          val threadSet = writableDatabase.select(THREAD_ID)
             .from(TABLE_NAME)
             .where(query.where, query.whereArgs)
             .run()
@@ -4245,7 +4245,7 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
               cursor.requireLong(THREAD_ID)
             }
 
-          val rows = db
+          val rows = writableDatabase
             .delete(TABLE_NAME)
             .where(query.where, query.whereArgs)
             .run()
@@ -4259,19 +4259,21 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
         }.flatten().toSet()
       }
 
-      affectedThreads.forEach {
+      if (sanitize && rowsDeleted > 0) {
+        deleteSanitizer.markPending(writableDatabase)
+      }
+
+      affectedThreads
+    }
+
+    deleteSanitizer.rewriteWithCleanup(writableDatabase, sanitize && rowsDeleted > 0) {
+      threadIds.forEach {
         threads.update(
           threadId = it,
           unarchive = false,
           allowDeletion = true
         )
       }
-
-      if (rowsDeleted > 0 && shouldSanitizeDeletedMessages()) {
-        deleteSanitizer.markPending(db)
-      }
-
-      affectedThreads
     }
 
     notifyConversationListeners(threadIds)
@@ -4367,37 +4369,35 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
 
     // A caller that owns the secure-delete transaction marks the whole batch.
     val protect = !skipSecureDelete && shouldSanitizeDeletedMessages()
-    val db = writableDatabase
-    var deleted = 0
     val deletionOperation = {
-      deleted = db
+      val db = writableDatabase
+      val deleted = db
         .delete(TABLE_NAME)
         .where("$ID = ?", messageId)
         .run()
-    }
-
-    var threadDeleted = false
-    db.withinTransaction {
-      if (skipSecureDelete) {
-        deletionOperation()
-      } else {
-        db.withFtsSecureDelete(SearchTable.FTS_TABLE_NAME) {
-          deletionOperation()
-        }
-      }
-
-      calls.updateCallEventDeletionTimestamps()
-      threads.setLastScrolled(threadId, 0)
-
-      threadDeleted = if (updateThread) {
-        threads.update(threadId, unarchive = false, syncThreadDelete = false)
-      } else {
-        false
-      }
 
       if (protect && deleted > 0) {
         deleteSanitizer.markPending(db)
       }
+    }
+
+    if (skipSecureDelete) {
+      deletionOperation()
+    } else {
+      writableDatabase.withFtsSecureDelete(SearchTable.FTS_TABLE_NAME) {
+        deletionOperation()
+      }
+    }
+
+    calls.updateCallEventDeletionTimestamps()
+    threads.setLastScrolled(threadId, 0)
+
+    val threadDeleted = if (updateThread) {
+      deleteSanitizer.rewriteWithCleanup(writableDatabase, protect) {
+        threads.update(threadId, unarchive = false, syncThreadDelete = false)
+      }
+    } else {
+      false
     }
 
     if (notify) {
@@ -4997,53 +4997,41 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
   fun deleteMessages(messagesToDelete: List<SyncMessageId>): List<SyncMessageId> {
     val threads = mutableSetOf<Long>()
     val unhandled = mutableListOf<SyncMessageId>()
+    val sanitize = shouldSanitizeDeletedMessages()
 
-    val db = writableDatabase
-    db.withinTransaction {
-      db.withFtsSecureDelete(SearchTable.FTS_TABLE_NAME) {
-        for (message in messagesToDelete) {
-          readableDatabase
-            .select(ID, THREAD_ID)
-            .from(TABLE_NAME)
-            .where("$DATE_SENT = ? AND $FROM_RECIPIENT_ID = ?", message.timetamp, message.recipientId)
-            .run()
-            .use {
-              if (it.moveToFirst()) {
-                val messageId = it.requireLong(ID)
-                val threadId = it.requireLong(THREAD_ID)
+    writableDatabase.withFtsSecureDelete(SearchTable.FTS_TABLE_NAME) {
+      for (message in messagesToDelete) {
+        readableDatabase
+          .select(ID, THREAD_ID)
+          .from(TABLE_NAME)
+          .where("$DATE_SENT = ? AND $FROM_RECIPIENT_ID = ?", message.timetamp, message.recipientId)
+          .run()
+          .use {
+            if (it.moveToFirst()) {
+              val messageId = it.requireLong(ID)
+              val threadId = it.requireLong(THREAD_ID)
 
-                deleteMessage(
-                  messageId = messageId,
-                  threadId = threadId,
-                  notify = false,
-                  updateThread = false,
-                  skipSecureDelete = true
-                )
-                threads += threadId
-              } else {
-                unhandled += message
+              // Mark before the first attachment file is unlinked, so this write cannot roll back a delete whose files are gone.
+              if (sanitize && threads.isEmpty()) {
+                deleteSanitizer.markPending(writableDatabase)
               }
+
+              deleteMessage(
+                messageId = messageId,
+                threadId = threadId,
+                notify = false,
+                updateThread = false,
+                skipSecureDelete = true
+              )
+              threads += threadId
+            } else {
+              unhandled += message
             }
-        }
-      }
-
-      if (threads.isNotEmpty()) {
-        threads.forEach { threadId ->
-          databaseHelper.threadTable.update(threadId, unarchive = false)
-        }
-        if (shouldSanitizeDeletedMessages()) {
-          deleteSanitizer.markPending(db)
-        }
+          }
       }
     }
 
-    threads.forEach { threadId ->
-      notifyConversationListeners(threadId)
-    }
-    notifyConversationListListeners()
-    notifyStickerListeners()
-    notifyStickerPackListeners()
-    OptimizeMessageSearchIndexJob.enqueue()
+    flushBulkDeleteNotifications(threads)
 
     return unhandled
   }
@@ -5052,14 +5040,9 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
    * Helper to notify various database observers after doing deletions via [deleteMessage] with notifying disabled.
    */
   fun flushBulkDeleteNotifications(touchedThreadIds: Set<Long>) {
-    if (touchedThreadIds.isNotEmpty()) {
-      writableDatabase.withinTransaction { db ->
-        touchedThreadIds.forEach { threadId ->
-          databaseHelper.threadTable.update(threadId, unarchive = false)
-        }
-        if (shouldSanitizeDeletedMessages()) {
-          deleteSanitizer.markPending(db)
-        }
+    deleteSanitizer.rewriteWithCleanup(writableDatabase, touchedThreadIds.isNotEmpty() && shouldSanitizeDeletedMessages()) {
+      touchedThreadIds.forEach { threadId ->
+        databaseHelper.threadTable.update(threadId, unarchive = false)
       }
     }
 

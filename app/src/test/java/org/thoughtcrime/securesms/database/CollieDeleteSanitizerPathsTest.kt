@@ -6,10 +6,15 @@
 package org.thoughtcrime.securesms.database
 
 import android.app.Application
+import androidx.core.content.contentValuesOf
 import androidx.test.core.app.ApplicationProvider
+import assertk.assertFailure
 import assertk.assertThat
 import assertk.assertions.isEqualTo
+import assertk.assertions.isFalse
 import assertk.assertions.isGreaterThan
+import assertk.assertions.isNotNull
+import assertk.assertions.messageContains
 import io.mockk.Runs
 import io.mockk.every
 import io.mockk.just
@@ -34,8 +39,10 @@ import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.jobmanager.Job
 import org.thoughtcrime.securesms.jobs.ContactDeleteJob
 import org.thoughtcrime.securesms.mms.IncomingMessage
+import org.signal.core.models.recipients.RecipientId
 import org.thoughtcrime.securesms.service.KeyCachingService
 import org.thoughtcrime.securesms.testutil.RecipientTestRule
+import java.io.File
 
 @RunWith(RobolectricTestRunner::class)
 @Config(manifest = Config.NONE, application = Application::class)
@@ -58,6 +65,7 @@ class CollieDeleteSanitizerPathsTest {
     mockkStatic(KeyCachingService::class)
     every { KeyCachingService.isLocked() } returns true
     every { AppDependencies.jobManager.add(capture(addedJobs)) } just Runs
+    every { AppDependencies.jobManager.cancelAllInQueue(any()) } just Runs
 
     CollieDeleteSanitizer.createTable(db)
   }
@@ -114,6 +122,176 @@ class CollieDeleteSanitizerPathsTest {
     SignalDatabase.messages.deleteStoriesForRecipient(group.recipientId)
 
     assertThat(indexBlocksContaining("zqxreplyterm")).isEqualTo(0)
+  }
+
+  @Test
+  fun `a failed thread rewrite cannot bring back messages whose files are gone`() {
+    for (enabled in listOf(false, true)) {
+      every { recipients.signalStore.settings.deletedMessageCleanupEnabled } returns enabled
+      val author = recipients.createRecipient("Author Person $enabled")
+      val threadId = SignalDatabase.threads.getOrCreateThreadIdFor(author, false)
+      val single = incoming(author, threadId, "single", 100)
+      val synced = incoming(author, threadId, "synced", 200)
+      incoming(author, threadId, "stays", 300)
+      val singleFile = attachFile(single)
+      val syncedFile = attachFile(synced)
+      failSnippetWrites()
+
+      assertFailure { SignalDatabase.messages.deleteMessage(single) }.messageContains("thread update failed")
+      assertFailure { SignalDatabase.messages.deleteMessages(listOf(MessageTable.SyncMessageId(author, 200))) }.messageContains("thread update failed")
+
+      assertThat(singleFile.exists()).isFalse()
+      assertThat(syncedFile.exists()).isFalse()
+      assertThat(messageExists(single)).isFalse()
+      assertThat(messageExists(synced)).isFalse()
+      db.execSQL("DROP TRIGGER fail_snippet")
+    }
+  }
+
+  @Test
+  fun `each delete and each thread rewrite records cleanup in its own commit`() {
+    val author = recipients.createRecipient("Author Person")
+    val threadId = SignalDatabase.threads.getOrCreateThreadIdFor(author, false)
+    val single = incoming(author, threadId, "single", 100)
+    incoming(author, threadId, "synced one", 200)
+    incoming(author, threadId, "synced two", 300)
+    incoming(author, threadId, "stays", 400)
+
+    SignalDatabase.messages.deleteMessage(single)
+    assertThat(generation()).isEqualTo(2L)
+
+    SignalDatabase.messages.deleteMessages(listOf(MessageTable.SyncMessageId(author, 200), MessageTable.SyncMessageId(author, 300)))
+    assertThat(generation()).isEqualTo(4L)
+  }
+
+  @Test
+  fun `cleanup removes index entries superseded by earlier message updates`() {
+    val author = recipients.createRecipient("Author Person")
+    val threadId = SignalDatabase.threads.getOrCreateThreadIdFor(author, false)
+    incoming(author, threadId, "stays zqxkeptterm", 100)
+    val expired = incoming(author, threadId, "zqxexpiredterm", 200)
+    val remote = incoming(author, threadId, "zqxremoteterm", 300)
+    // Status and expiry bookkeeping reindexes the row and leaves the previous index entry behind.
+    SignalDatabase.messages.markExpireStarted(expired, 1_000)
+    SignalDatabase.messages.markExpireStarted(remote, 1_000)
+
+    SignalDatabase.messages.deleteMessage(expired)
+    SignalDatabase.messages.markAsRemoteDelete(SignalDatabase.messages.getMessageRecord(remote), recipients.self)
+    assertThat(indexBlocksContaining("zqxexpiredterm")).isGreaterThan(0)
+    assertThat(indexBlocksContaining("zqxremoteterm")).isGreaterThan(0)
+
+    every { KeyCachingService.isLocked() } returns false
+    SignalDatabase.instance!!.deleteSanitizer.cleanPending()
+    SignalDatabase.instance!!.deleteSanitizer.close()
+
+    assertThat(indexBlocksContaining("zqxexpiredterm")).isEqualTo(0)
+    assertThat(indexBlocksContaining("zqxremoteterm")).isEqualTo(0)
+    assertThat(searchHits("zqxkeptterm")).isEqualTo(1)
+    db.execSQL("INSERT INTO ${SearchTable.FTS_TABLE_NAME}(${SearchTable.FTS_TABLE_NAME}, rank) VALUES('integrity-check', 1)")
+  }
+
+  @Test
+  fun `deleting call history by timestamp records cleanup`() {
+    val peer = recipients.createRecipient("Peer Person")
+    insertCall(peer, callId = 1, timestamp = 100)
+
+    SignalDatabase.calls.deleteNonAdHocCallEventsOnOrBefore(100)
+
+    assertThat(CollieDeleteSanitizer.pendingGeneration(db)).isNotNull()
+  }
+
+  @Test
+  fun `deleting all call history records cleanup with the delete and with the thread rewrite`() {
+    val peer = recipients.createRecipient("Peer Person")
+    insertCall(peer, callId = 1, timestamp = 100)
+    val threadId = SignalDatabase.threads.getThreadIdFor(peer)!!
+    incoming(peer, threadId, "stays", 50)
+
+    SignalDatabase.calls.deleteAllNonAdHocCallEventsExcept(emptySet(), missedOnly = false)
+
+    assertThat(generation()).isEqualTo(2L)
+  }
+
+  @Test
+  fun `a pinned chat keeps its old snippet if cleanup cannot be recorded with the rewrite`() {
+    val target = recipients.createRecipient("Target Person")
+    val threadId = SignalDatabase.threads.getOrCreateThreadIdFor(target, false)
+    incoming(target, threadId, "old snippet", 100)
+    SignalDatabase.threads.pinConversations(listOf(threadId))
+    // Fail the marker write that follows the rewrite, standing in for a process death between the two.
+    db.execSQL(
+      """
+      CREATE TEMP TRIGGER fail_mark BEFORE UPDATE ON ${CollieDeleteSanitizer.TABLE_NAME}
+      WHEN (SELECT COALESCE(${ThreadTable.SNIPPET}, '') FROM ${ThreadTable.TABLE_NAME} WHERE ${ThreadTable.ID} = $threadId) != 'old snippet'
+      BEGIN
+        SELECT RAISE(ABORT, 'marker write failed');
+      END
+      """.trimIndent()
+    )
+
+    assertFailure { SignalDatabase.threads.trimThread(threadId = threadId, syncThreadTrimDeletes = false, trimBeforeDate = Long.MAX_VALUE) }
+      .messageContains("marker write failed")
+
+    assertThat(snippet(threadId)).isEqualTo("old snippet")
+  }
+
+  private fun incoming(from: RecipientId, threadId: Long, body: String, time: Long): Long {
+    return insert(IncomingMessage(type = MessageType.NORMAL, from = from, body = body, sentTimeMillis = time, serverTimeMillis = time, receivedTimeMillis = time), threadId)
+  }
+
+  private fun insertCall(peer: RecipientId, callId: Long, timestamp: Long) {
+    SignalDatabase.calls.insertOneToOneCall(callId, timestamp, peer, CallTable.Type.AUDIO_CALL, CallTable.Direction.INCOMING, CallTable.Event.ACCEPTED)
+  }
+
+  private fun attachFile(messageId: Long): File {
+    val file = File.createTempFile("attachment", ".mms").apply { deleteOnExit() }
+    db.insert(
+      AttachmentTable.TABLE_NAME,
+      null,
+      contentValuesOf(
+        AttachmentTable.MESSAGE_ID to messageId,
+        AttachmentTable.TRANSFER_STATE to AttachmentTable.TRANSFER_PROGRESS_DONE,
+        // Not an image or video, which would have the delete clear Glide's cache on this thread.
+        AttachmentTable.CONTENT_TYPE to "application/pdf",
+        AttachmentTable.DATA_FILE to file.absolutePath
+      )
+    )
+    return file
+  }
+
+  private fun failSnippetWrites() {
+    db.execSQL(
+      """
+      CREATE TEMP TRIGGER fail_snippet BEFORE UPDATE OF ${ThreadTable.SNIPPET} ON ${ThreadTable.TABLE_NAME}
+      BEGIN
+        SELECT RAISE(ABORT, 'thread update failed');
+      END
+      """.trimIndent()
+    )
+  }
+
+  private fun messageExists(id: Long): Boolean {
+    return db.query("SELECT 1 FROM ${MessageTable.TABLE_NAME} WHERE ${MessageTable.ID} = $id").use { it.moveToFirst() }
+  }
+
+  private fun generation(): Long {
+    return db.query("SELECT generation FROM ${CollieDeleteSanitizer.TABLE_NAME}").use {
+      if (it.moveToFirst()) it.getLong(0) else 0
+    }
+  }
+
+  private fun snippet(threadId: Long): String? {
+    return db.query("SELECT ${ThreadTable.SNIPPET} FROM ${ThreadTable.TABLE_NAME} WHERE ${ThreadTable.ID} = $threadId").use {
+      check(it.moveToFirst())
+      it.getString(0)
+    }
+  }
+
+  private fun searchHits(term: String): Int {
+    return db.query("SELECT COUNT(*) FROM ${SearchTable.FTS_TABLE_NAME} WHERE ${SearchTable.FTS_TABLE_NAME} MATCH '$term'").use {
+      it.moveToFirst()
+      it.getInt(0)
+    }
   }
 
   private fun insert(message: IncomingMessage, threadId: Long): Long {

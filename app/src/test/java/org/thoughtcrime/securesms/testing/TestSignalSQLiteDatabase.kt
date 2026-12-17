@@ -247,6 +247,7 @@ class TestSignalSQLiteDatabase(private val database: SupportSQLiteDatabase) : Si
       every { bindBlob(any(), any()) } answers { statement.bindBlob(firstArg(), secondArg()) }
       every { clearBindings() } answers { statement.clearBindings() }
       every { executeUpdateDelete() } answers { statement.executeUpdateDelete() }
+      every { execute() } answers { statement.execute() }
       every { close() } answers { statement.close() }
     }
   }

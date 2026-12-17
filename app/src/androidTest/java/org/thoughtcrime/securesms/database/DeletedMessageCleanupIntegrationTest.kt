@@ -30,7 +30,7 @@ class DeletedMessageCleanupIntegrationTest {
   val harness = SignalActivityRule(othersCount = 1, networkEnabled = false)
 
   @Test
-  fun localAndSyncedDeletesUseOneMarkerPerBatchAndKeepLiveSearchResults() {
+  fun localAndSyncedDeletesMarkEachCommitAndKeepLiveSearchResults() {
     val author = harness.others.single()
     val threadId = SignalDatabase.threads.getOrCreateThreadIdFor(Recipient.resolved(author))
     val db = SignalDatabase.writableDatabase
@@ -81,7 +81,8 @@ class DeletedMessageCleanupIntegrationTest {
           listOf(MessageTable.SyncMessageId(author, timestamp + 1), MessageTable.SyncMessageId(author, timestamp + 2))
         )
         assertTrue(unhandled.isEmpty())
-        assertEquals(localGeneration?.plus(1), CollieDeleteSanitizer.pendingGeneration(db))
+        // One marker for the batch of deletes, one for the thread rewrite that follows it.
+        assertEquals(localGeneration?.plus(2), CollieDeleteSanitizer.pendingGeneration(db))
       }
 
       if (CollieFlags.deletedMessageCleanup) {
@@ -148,7 +149,8 @@ class DeletedMessageCleanupIntegrationTest {
       }
       assertFalse("The expiration manager did not delete the fixture message", rowExists(db, expires))
       assertNull(CollieDeleteSanitizer.pendingGeneration(db))
-      assertEquals(before + if (CollieFlags.deletedMessageCleanup) 2L else 0L, generation(db))
+      // The remote delete marks once. Expiry marks the delete and then the thread rewrite.
+      assertEquals(before + if (CollieFlags.deletedMessageCleanup) 3L else 0L, generation(db))
       assertTrue(search(db, expiryBody).isEmpty())
       assertEquals(listOf(keep), search(db, keepBody))
       assertEquals(keepBody, SignalDatabase.messages.getMessageRecord(keep).body)

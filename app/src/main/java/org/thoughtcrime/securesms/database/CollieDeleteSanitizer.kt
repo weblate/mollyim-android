@@ -5,6 +5,7 @@
 
 package org.thoughtcrime.securesms.database
 
+import android.os.SystemClock
 import androidx.sqlite.db.SupportSQLiteDatabase
 import org.signal.core.database.withFtsSecureDelete
 import org.signal.core.database.withinTransaction
@@ -26,15 +27,19 @@ import java.util.concurrent.TimeUnit
  *
  * The generation is persisted with the deletion. The asynchronous checkpoint cannot acknowledge
  * a newer commit made after its generation was read. The marker contains no message identifiers.
- * FTS5 secure deletion is applied separately, at the point where a message leaves the live index.
+ * FTS5 secure deletion is applied at the point where a message leaves the live index. It only removes the newest index entry,
+ * and every message update leaves an older one behind, so each cleanup pass also merges the search index to drop those.
  */
 class CollieDeleteSanitizer(
   private val writableDatabaseProvider: () -> SQLiteDatabase,
+  /** Merges the search index. Returns false if it ran out of time and needs another pass. */
+  private val purgeSearchIndex: () -> Boolean,
   private val isEnabledProvider: () -> Boolean = {
     CollieFlags.deletedMessageCleanup && SignalStore.settings.deletedMessageCleanupEnabled
   },
   private val isLockedProvider: () -> Boolean = { KeyCachingService.isLocked() },
-  private val executor: ScheduledExecutorService = sharedExecutor
+  private val executor: ScheduledExecutorService = sharedExecutor,
+  private val elapsedMillis: () -> Long = { SystemClock.elapsedRealtime() }
 ) : Closeable {
 
   @Volatile
@@ -42,6 +47,9 @@ class CollieDeleteSanitizer(
   private val lock = Any()
   private var scheduled: ScheduledFuture<*>? = null
   private var scheduleToken: Long = 0
+
+  /** When the last search index merge started. Only used on the cleanup thread. */
+  private var lastPurgeMillis: Long? = null
 
   internal fun isEnabled(): Boolean {
     return !closed && isEnabledProvider()
@@ -64,6 +72,20 @@ class CollieDeleteSanitizer(
     if (closed) return
     recordPending(db)
     db.runPostSuccessfulTransaction(TABLE_NAME) { resume() }
+  }
+
+  /**
+   * Runs [rewrite] of rows derived from deleted messages, such as thread snippets, and records cleanup in the same commit.
+   * The message delete must not share this commit unless it already did: attachment files are unlinked as rows are removed,
+   * so a failed rewrite must not be able to bring those rows back.
+   */
+  internal fun <T> rewriteWithCleanup(db: SQLiteDatabase, enabled: Boolean, rewrite: () -> T): T {
+    if (!enabled) return rewrite()
+    return db.withinTransaction {
+      val result = rewrite()
+      markPending(it)
+      result
+    }
   }
 
   internal fun markPendingInTransaction(db: SQLiteDatabase) {
@@ -124,7 +146,18 @@ class CollieDeleteSanitizer(
       val db = writableDatabaseProvider()
       val generation = pendingGeneration(db) ?: return
       if (!canRun()) return
-      if (truncateWal(db)) {
+
+      // Merging rewrites the whole search index, so limit how often a steady stream of deletes can cause it.
+      val wait = lastPurgeMillis?.let { it + MIN_PURGE_INTERVAL_MILLIS - elapsedMillis() } ?: 0
+      if (wait > 0) {
+        schedule(TimeUnit.MILLISECONDS.toSeconds(wait) + 1)
+        return
+      }
+      lastPurgeMillis = elapsedMillis()
+      val purged = purgeSearchIndex()
+
+      if (!canRun()) return
+      if (truncateWal(db) && purged) {
         acknowledge(db, generation)
         pendingGeneration(db) != null
       } else {
@@ -147,6 +180,7 @@ class CollieDeleteSanitizer(
     internal const val TABLE_NAME = "collie_schema_meta_deleted_cleanup"
     private const val BATCH_DELAY_SECONDS = 1L
     private const val RETRY_DELAY_SECONDS = 30L
+    private const val MIN_PURGE_INTERVAL_MILLIS = 20_000L
     private val TAG = Log.tag(CollieDeleteSanitizer::class.java)
 
     private val sharedExecutor: ScheduledExecutorService by lazy {

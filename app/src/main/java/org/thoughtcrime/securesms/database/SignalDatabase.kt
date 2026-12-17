@@ -37,7 +37,10 @@ open class SignalDatabase(private val context: Application, databaseSecret: Data
   SignalDatabaseOpenHelper {
 
   val isPrimaryDatabase: Boolean = name == DATABASE_NAME
-  val deleteSanitizer: CollieDeleteSanitizer = CollieDeleteSanitizer(writableDatabaseProvider = { signalWritableDatabase })
+  val deleteSanitizer: CollieDeleteSanitizer = CollieDeleteSanitizer(
+    writableDatabaseProvider = { signalWritableDatabase },
+    purgeSearchIndex = { searchTable.optimizeIndex(30_000) }
+  )
 
   val messageTable: MessageTable = MessageTable(context, this)
   val attachmentTable: AttachmentTable = AttachmentTable(context, this, attachmentSecret)

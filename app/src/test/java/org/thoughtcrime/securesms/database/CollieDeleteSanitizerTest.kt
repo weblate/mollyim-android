@@ -55,12 +55,14 @@ class CollieDeleteSanitizerTest {
 
     val primary = CollieDeleteSanitizer(
       writableDatabaseProvider = { primaryDb },
+      purgeSearchIndex = { true },
       isEnabledProvider = { true },
       isLockedProvider = { false },
       executor = executor
     )
     val secondary = CollieDeleteSanitizer(
       writableDatabaseProvider = { secondaryDb },
+      purgeSearchIndex = { true },
       isEnabledProvider = { true },
       isLockedProvider = { false },
       executor = executor
@@ -86,6 +88,7 @@ class CollieDeleteSanitizerTest {
         dbAccessCount++
         throw IllegalStateException("database already closed")
       },
+      purgeSearchIndex = { true },
       isEnabledProvider = { true },
       isLockedProvider = { false },
       executor = executor
@@ -122,6 +125,7 @@ class CollieDeleteSanitizerTest {
 
     val sanitizer = CollieDeleteSanitizer(
       writableDatabaseProvider = { db },
+      purgeSearchIndex = { true },
       isEnabledProvider = { true },
       isLockedProvider = { false },
       executor = executor
@@ -144,6 +148,7 @@ class CollieDeleteSanitizerTest {
         sanitizer.close()
         throw IllegalStateException("pool closed during eviction")
       },
+      purgeSearchIndex = { true },
       isEnabledProvider = { true },
       isLockedProvider = { false },
       executor = executor
@@ -152,6 +157,46 @@ class CollieDeleteSanitizerTest {
     sanitizer.cleanPending()
 
     assertThat(executor.tasks.size).isEqualTo(0)
+  }
+
+  @Test
+  fun searchIndexMergesAreRateLimitedAndMustFinishBeforeAcknowledging() {
+    val realDb = openTestDb()
+    val db = spyk(realDb)
+    val executor = RecordingScheduledExecutor()
+    var now = 100_000L
+    var merges = 0
+    var mergeFinishes = false
+
+    every { db.query("PRAGMA main.wal_checkpoint(TRUNCATE)") } answers {
+      MatrixCursor(arrayOf("busy", "log", "checkpointed")).apply { addRow(arrayOf(0, 0, 0)) }
+    }
+
+    val sanitizer = CollieDeleteSanitizer(
+      writableDatabaseProvider = { db },
+      purgeSearchIndex = {
+        merges++
+        mergeFinishes
+      },
+      isEnabledProvider = { true },
+      isLockedProvider = { false },
+      executor = executor,
+      elapsedMillis = { now }
+    )
+
+    realDb.withinTransaction { CollieDeleteSanitizer.recordPending(it) }
+    sanitizer.cleanPending()
+    assertThat(CollieDeleteSanitizer.pendingGeneration(realDb)).isEqualTo(1L)
+
+    mergeFinishes = true
+    executor.tasks.single().runnable.run()
+    assertThat(merges).isEqualTo(1)
+    assertThat(executor.tasks.last().delaySeconds).isEqualTo(21L)
+
+    now += 20_000
+    executor.tasks.last().runnable.run()
+    assertThat(merges).isEqualTo(2)
+    assertThat(CollieDeleteSanitizer.pendingGeneration(realDb)).isNull()
   }
 
   private class RecordingScheduledExecutor : ScheduledExecutorService by mockk(relaxed = true) {
