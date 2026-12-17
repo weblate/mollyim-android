@@ -1005,6 +1005,7 @@ internal class PairingV1Coordinator(private val context: Context) {
   /** Submits over the scan's Signal route first, then its secondary `submit_url`, then falls back offline. */
   fun submit(session: Session, scan: PairingTransport.Scan): PairingTransport.Result {
     if (scan.offer != session.offer) return PairingTransport.Result.Stale
+    if (scan.signalBridgeSubmit && scan.bridgeDeviceId != session.importDeviceId) return PairingTransport.Result.Stale
     val ready = synchronized(this) {
       val current = activeSession === session && System.currentTimeMillis() / 1000 < session.deadlineSeconds && sessionStillCurrent(session)
       if (current && (scan.submitUrl != null || scan.hasSignalRoute)) requestDispatched = true
