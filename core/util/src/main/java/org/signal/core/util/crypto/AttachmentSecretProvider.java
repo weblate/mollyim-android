@@ -11,6 +11,8 @@ import android.content.Context;
 import androidx.annotation.NonNull;
 
 import java.security.SecureRandom;
+import java.util.IdentityHashMap;
+import java.util.Map;
 
 /**
  * A provider that is responsible for creating or retrieving the AttachmentSecret model.
@@ -20,55 +22,90 @@ import java.security.SecureRandom;
  */
 public class AttachmentSecretProvider {
 
-  private static AttachmentSecretProvider provider;
+  private static final Map<AttachmentSecretStore, AttachmentSecretProvider> PROVIDERS = new IdentityHashMap<>();
 
-  public static synchronized AttachmentSecretProvider getInstance(@NonNull Context context,@NonNull AttachmentSecretStore secretStore) {
-    if (provider == null) provider = new AttachmentSecretProvider(context.getApplicationContext(), secretStore);
-    return provider;
+  public static AttachmentSecretProvider getInstance(@NonNull Context context, @NonNull AttachmentSecretStore secretStore) {
+    if (secretStore instanceof ProviderOwner) {
+      return ((ProviderOwner) secretStore).getAttachmentSecretProvider(context);
+    }
+    synchronized (PROVIDERS) {
+      AttachmentSecretProvider provider = PROVIDERS.get(secretStore);
+      if (provider == null) {
+        Context appContext = context.getApplicationContext();
+        provider = new AttachmentSecretProvider(appContext != null ? appContext : context, secretStore, KEYSTORE_SEALER);
+        PROVIDERS.put(secretStore, provider);
+      }
+      return provider;
+    }
   }
+
+  public interface ProviderOwner {
+    AttachmentSecretProvider getAttachmentSecretProvider(@NonNull Context context);
+  }
+
+  public interface Sealer {
+    String seal(byte[] secret);
+    byte[] unseal(String secret);
+  }
+
+  public static final Sealer KEYSTORE_SEALER = new Sealer() {
+    public String seal(byte[] secret) { return KeyStoreHelper.seal(secret).serialize(); }
+    public byte[] unseal(String secret) { return KeyStoreHelper.unseal(KeyStoreHelper.SealedData.fromString(secret)); }
+  };
 
   private final Context               context;
   private final AttachmentSecretStore secretStore;
 
   private AttachmentSecret attachmentSecret;
+  private final Sealer sealer;
+  private boolean pendingEncryptedCommit;
+  private boolean pendingLegacyClear;
 
-  private AttachmentSecretProvider(@NonNull Context context, @NonNull AttachmentSecretStore secretStore) {
-    this.context     = context.getApplicationContext();
+  public AttachmentSecretProvider(@NonNull Context context, @NonNull AttachmentSecretStore secretStore, @NonNull Sealer sealer) {
+    this.context = context;
     this.secretStore = secretStore;
+    this.sealer = sealer;
   }
 
   /**
    * Because we need this store when we initialize the database, we have a separate method here to allow the app to pass in the concrete [AttachmentSecretStore]
    * so that we don't need to reply on [CoreUtilDependencies] which isn't initialized at the time.
    */
-  public synchronized AttachmentSecret getOrCreateAttachmentSecret() {
-    if (attachmentSecret != null) return attachmentSecret;
+  public AttachmentSecret getOrCreateAttachmentSecret() {
+    synchronized (secretStore) {
+      if (attachmentSecret != null) return attachmentSecret;
 
-    String unencryptedSecret = secretStore.getAttachmentUnencryptedSecret(context);
-    String encryptedSecret   = secretStore.getAttachmentEncryptedSecret(context);
+      String unencryptedSecret = secretStore.getAttachmentUnencryptedSecret(context);
+      String encryptedSecret   = secretStore.getAttachmentEncryptedSecret(context);
 
-    if      (unencryptedSecret != null) attachmentSecret = getUnencryptedAttachmentSecret(context, unencryptedSecret);
-    else if (encryptedSecret != null)   attachmentSecret = getEncryptedAttachmentSecret(encryptedSecret);
-    else                                attachmentSecret = createAndStoreAttachmentSecret(context);
+      if      (unencryptedSecret != null) attachmentSecret = getUnencryptedAttachmentSecret(context, unencryptedSecret);
+      else if (encryptedSecret != null)   attachmentSecret = getEncryptedAttachmentSecret(encryptedSecret);
+      else                                attachmentSecret = createAndStoreAttachmentSecret(context);
 
-    return attachmentSecret;
+      return attachmentSecret;
+    }
   }
 
   private AttachmentSecret getUnencryptedAttachmentSecret(@NonNull Context context, @NonNull String unencryptedSecret)
   {
     AttachmentSecret attachmentSecret = AttachmentSecret.fromString(unencryptedSecret);
 
-    KeyStoreHelper.SealedData encryptedSecret = KeyStoreHelper.seal(attachmentSecret.serialize().getBytes());
-
-    secretStore.setAttachmentEncryptedSecret(context, encryptedSecret.serialize());
+    writeEncryptedSecret(sealer.seal(attachmentSecret.serialize().getBytes()));
+    pendingLegacyClear = true;
     secretStore.setAttachmentUnencryptedSecret(context, null);
+    pendingLegacyClear = false;
 
     return attachmentSecret;
   }
 
   private AttachmentSecret getEncryptedAttachmentSecret(@NonNull String serializedEncryptedSecret) {
-    KeyStoreHelper.SealedData encryptedSecret = KeyStoreHelper.SealedData.fromString(serializedEncryptedSecret);
-    return AttachmentSecret.fromString(new String(KeyStoreHelper.unseal(encryptedSecret)));
+    AttachmentSecret secret = AttachmentSecret.fromString(new String(sealer.unseal(serializedEncryptedSecret)));
+    if (pendingEncryptedCommit) writeEncryptedSecret(serializedEncryptedSecret);
+    if (pendingLegacyClear) {
+      secretStore.setAttachmentUnencryptedSecret(context, null);
+      pendingLegacyClear = false;
+    }
+    return secret;
   }
 
   private AttachmentSecret createAndStoreAttachmentSecret(@NonNull Context context) {
@@ -83,7 +120,12 @@ public class AttachmentSecretProvider {
   }
 
   private void storeAttachmentSecret(@NonNull Context context, @NonNull AttachmentSecret attachmentSecret) {
-    KeyStoreHelper.SealedData encryptedSecret = KeyStoreHelper.seal(attachmentSecret.serialize().getBytes());
-    secretStore.setAttachmentEncryptedSecret(context, encryptedSecret.serialize());
+    writeEncryptedSecret(sealer.seal(attachmentSecret.serialize().getBytes()));
+  }
+
+  private void writeEncryptedSecret(@NonNull String secret) {
+    pendingEncryptedCommit = true;
+    secretStore.setAttachmentEncryptedSecret(context, secret);
+    pendingEncryptedCommit = false;
   }
 }

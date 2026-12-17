@@ -7,11 +7,15 @@ package org.thoughtcrime.securesms.crypto
 
 import android.content.Context
 import org.signal.core.util.crypto.AttachmentSecretStore
+import org.signal.core.util.crypto.AttachmentSecretProvider
+import org.thoughtcrime.securesms.account.AccountStorage
 import org.signal.storage.keyvalue.KeyValueDatabase
 import org.thoughtcrime.securesms.database.SignalDatabase
 import org.signal.storage.keyvalue.PlainTextKeyValueStore
 
-object AppAttachmentSecretStore : AttachmentSecretStore {
+object AppAttachmentSecretStore : AttachmentSecretStore, AttachmentSecretProvider.ProviderOwner {
+  override fun getAttachmentSecretProvider(context: Context): AttachmentSecretProvider = AccountStorage.getLegacyAttachmentSecretProvider(context)
+
   override fun getAttachmentUnencryptedSecret(context: Context): String? {
     return PlainTextKeyValueStore.attachmentLegacyUnencryptedSecret ?: failIfProtectedDatabaseExistsWithoutAnySecret(context)
   }
