@@ -3,7 +3,9 @@ import contextlib
 import importlib.util
 import io
 import json
+import os
 from pathlib import Path
+import subprocess
 import tempfile
 import struct
 import unittest
@@ -261,6 +263,28 @@ class RunnerTests(unittest.TestCase):
                         runner.execute(args)
             self.assertEqual((output / 'exit-code.txt').read_text(), '1\n')
             self.assertIn('pm clear exited 1', json.loads((output / 'summary.json').read_text())[0]['error'])
+
+
+class FocusedAnrRecoveryTests(unittest.TestCase):
+    def test_clears_only_the_focused_google_app_anr(self):
+        for focused, stopped in (
+            ('com.google.android.apps.nexuslauncher', True),
+            ('com.google.android.googlesdksetup', True),
+            ('im.collie.app', False),
+        ):
+            with self.subTest(focused=focused), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                adb = root / 'adb'
+                adb.write_text('#!/bin/sh\n'
+                               'echo "$*" >> "$ADB_CALLS"\n'
+                               'echo "  mCurrentFocus=Window{1 u0 Application Not Responding: $ANR_PACKAGE}"\n')
+                adb.chmod(0o755)
+                env = dict(os.environ, PATH=f'{root}{os.pathsep}{os.environ["PATH"]}',
+                           ADB_CALLS=str(root / 'calls'), ANR_PACKAGE=focused)
+                subprocess.run(['bash', str(HERE / 'recover-pixel-launcher-anr.sh'), str(root / 'focus.txt')],
+                               env=env, check=True)
+                force_stops = [line for line in (root / 'calls').read_text().splitlines() if 'force-stop' in line]
+                self.assertEqual(force_stops, [f'shell am force-stop {focused}'] if stopped else [])
 
 
 class ValidatorTests(unittest.TestCase):

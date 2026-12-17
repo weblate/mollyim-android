@@ -46,8 +46,12 @@ import kotlinx.coroutines.launch
 import org.signal.core.ui.compose.AllNightPreviews
 import org.signal.core.ui.compose.KeepScreenOnEffect
 import org.signal.core.ui.compose.Previews
+import org.signal.core.util.logging.Log
+import java.util.concurrent.ExecutionException
 import kotlin.time.Duration.Companion.milliseconds
 import androidx.camera.core.Preview as CameraPreview
+
+private const val TAG = "CameraScreen"
 
 /**
  * A camera screen that handles core camera functionality, such as:
@@ -101,7 +105,13 @@ fun CameraScreen(
 
   // Bind once; a screen rotation rebuilds just the preview (below), not the whole camera.
   LaunchedEffect(lifecycleOwner, state.lensFacing) {
-    val cameraProvider = ProcessCameraProvider.getInstance(context).get()
+    val cameraProvider = try {
+      ProcessCameraProvider.getInstance(context).get()
+    } catch (e: ExecutionException) {
+      // The device reports no usable camera: leave the viewfinder empty instead of crashing.
+      Log.w(TAG, "Camera unavailable", e)
+      return@LaunchedEffect
+    }
 
     val surfaceProvider = CameraPreview.SurfaceProvider { request ->
       surfaceRequest = request

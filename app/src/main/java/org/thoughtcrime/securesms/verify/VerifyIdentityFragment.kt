@@ -76,8 +76,6 @@ class VerifyIdentityFragment : Fragment(R.layout.fragment_container), ScanListen
     )
   }
 
-  private val scanFragment = VerifyScanFragment()
-
   override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
     childFragmentManager.beginTransaction()
       .replace(R.id.fragment_container, displayFragment)
@@ -110,7 +108,8 @@ class VerifyIdentityFragment : Fragment(R.layout.fragment_container), ScanListen
       .onAllGranted {
         childFragmentManager.beginTransaction()
           .setCustomAnimations(R.anim.slide_from_top, R.anim.slide_to_bottom, R.anim.slide_from_bottom, R.anim.slide_to_top)
-          .replace(R.id.fragment_container, scanFragment)
+          // A new instance each time: the previous one may still be on its way out, which resets its container.
+          .replace(R.id.fragment_container, VerifyScanFragment())
           .addToBackStack(null)
           .commitAllowingStateLoss()
       }
