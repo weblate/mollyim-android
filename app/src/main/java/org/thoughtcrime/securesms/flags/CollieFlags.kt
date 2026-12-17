@@ -161,4 +161,8 @@ object CollieFlags {
   /** Gates opt-in encrypted debug-log upload to a configured Collie Howl drop box in TrailBlazer Beta. */
   val howlEncryptedDebugLogs: Boolean
     get() = BuildConfig.TRAILBLAZER_BETA
+
+  /** Gates process-isolated decoding for V2 conversation image thumbnails in TrailBlazer Beta. */
+  val isolatedImageThumbnails: Boolean
+    get() = BuildConfig.TRAILBLAZER_BETA
 }
