@@ -6,8 +6,6 @@
 package org.signal.passwordmanager
 
 import android.content.Context
-import android.os.Build
-import androidx.annotation.ChecksSdkIntAtLeast
 import androidx.annotation.UiContext
 import androidx.credentials.CreatePublicKeyCredentialRequest
 import androidx.credentials.CreatePublicKeyCredentialResponse
@@ -72,13 +70,12 @@ object SignalPasskeyManager {
   private val random = SecureRandom()
 
   /**
-   * Molly uses the platform's passkey providers, available from API 34. It does not bundle the Play Services
-   * credential bridge used on older Android versions. A capable device may still need its provider configured.
+   * Collie cannot complete Signal WebAuthn ceremonies because Signal's relying party (`login.signal.org`) and
+   * Signal Server only authorize official Signal package IDs and signing certificates.
    */
-  @ChecksSdkIntAtLeast(api = 34)
   fun isSupported(context: Context): Boolean {
-    // MOLLY: core-gms implements no Credential Manager transport, so below API 34 is unsupported.
-    return Build.VERSION.SDK_INT >= 34
+    // COLLIE: Signal's WebAuthn RP and server reject non-Signal package IDs and signing keys.
+    return false
   }
 
   /**

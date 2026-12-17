@@ -14,6 +14,8 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import org.signal.core.ui.compose.EventDrivenViewModel
 import org.signal.core.util.logging.Log
+import org.signal.passwordmanager.CredentialManagerError
+import org.signal.passwordmanager.CredentialManagerResult
 import org.signal.signallogin.viewdetails.SignalLoginViewDetailsScreen
 import org.signal.signallogin.viewdetails.SignalLoginViewDetailsScreenEvents
 import org.signal.signallogin.viewdetails.SignalLoginViewDetailsState
@@ -42,9 +44,12 @@ class MessageBackupsSignalLoginDetailsViewModel(
       isGooglePasswordManagerDefault = isGooglePasswordManagerDefault
     )
   )
+  private val _passwordManagerSaveError = MutableStateFlow<CredentialManagerError?>(null)
   private val _actions = Channel<SignalLoginViewDetailsAction>(Channel.BUFFERED)
+  private var didRetryPasswordManagerSave = false
 
   val state: StateFlow<SignalLoginViewDetailsState> = _state.asStateFlow()
+  val passwordManagerSaveError: StateFlow<CredentialManagerError?> = _passwordManagerSaveError.asStateFlow()
   val actions: Flow<SignalLoginViewDetailsAction> = _actions.receiveAsFlow()
 
   override suspend fun processEvent(event: SignalLoginViewDetailsScreenEvents) {
@@ -60,6 +65,7 @@ class MessageBackupsSignalLoginDetailsViewModel(
         }
       }
       SignalLoginViewDetailsScreenEvents.SaveToPasswordManagerConfirmed -> {
+        didRetryPasswordManagerSave = false
         _state.update { it.copy(showSaveToPasswordManagerConfirmation = false) }
         _actions.send(SignalLoginViewDetailsAction.LaunchSaveToPasswordManager)
       }
@@ -104,5 +110,48 @@ class MessageBackupsSignalLoginDetailsViewModel(
         _state.update { it.copy(doNotShareWarningAction = null) }
       }
     }
+  }
+
+  fun onSaveToPasswordManagerCompleted(result: CredentialManagerResult) {
+    when (result) {
+      is CredentialManagerResult.Success -> {
+        didRetryPasswordManagerSave = false
+        Log.d(TAG, "Successfully saved login credentials to password manager.")
+      }
+      is CredentialManagerResult.UserCanceled -> {
+        didRetryPasswordManagerSave = false
+        Log.d(TAG, "User canceled saving login credentials to password manager.")
+      }
+      is CredentialManagerResult.Interrupted -> {
+        if (didRetryPasswordManagerSave) {
+          didRetryPasswordManagerSave = false
+          Log.w(TAG, "Interrupted again while saving login credentials to password manager.", result.exception)
+          _actions.trySend(SignalLoginViewDetailsAction.ShowPasswordManagerSaveFailed)
+        } else {
+          didRetryPasswordManagerSave = true
+          Log.i(TAG, "Retrying password manager save after interruption.", result.exception)
+          _actions.trySend(SignalLoginViewDetailsAction.LaunchSaveToPasswordManager)
+        }
+      }
+      is CredentialManagerError.MissingCredentialManager -> {
+        didRetryPasswordManagerSave = false
+        Log.w(TAG, "No password manager configured for saving login credentials.", result.exception)
+        _passwordManagerSaveError.value = result
+      }
+      is CredentialManagerError.SavePromptDisabled -> {
+        didRetryPasswordManagerSave = false
+        Log.w(TAG, "Password manager save prompt disabled for login credentials.", result.exception)
+        _passwordManagerSaveError.value = result
+      }
+      is CredentialManagerError.Unexpected -> {
+        didRetryPasswordManagerSave = false
+        Log.w(TAG, "Unexpected error saving login credentials to password manager.", result.exception)
+        _actions.trySend(SignalLoginViewDetailsAction.ShowPasswordManagerSaveFailed)
+      }
+    }
+  }
+
+  fun onSaveToPasswordManagerErrorDismissed() {
+    _passwordManagerSaveError.value = null
   }
 }

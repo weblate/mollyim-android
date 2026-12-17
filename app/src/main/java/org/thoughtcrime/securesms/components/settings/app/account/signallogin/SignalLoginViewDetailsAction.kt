@@ -24,6 +24,9 @@ sealed interface SignalLoginViewDetailsAction {
   /** Tell the user that there is no password manager on the device to save the login into. */
   data object ShowNoPasswordManagerAvailable : SignalLoginViewDetailsAction
 
+  /** Tell the user that saving the login to the password manager failed unexpectedly. */
+  data object ShowPasswordManagerSaveFailed : SignalLoginViewDetailsAction
+
   /** Launch the system document picker so the user can choose where to save the login PDF. */
   data object LaunchSaveAsPdf : SignalLoginViewDetailsAction
 

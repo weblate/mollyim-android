@@ -25,6 +25,7 @@ import androidx.credentials.exceptions.CreateCredentialNoCreateOptionException
 import androidx.credentials.exceptions.CreateCredentialProviderConfigurationException
 import androidx.credentials.exceptions.CreateCredentialUnknownException
 import androidx.credentials.exceptions.GetCredentialException
+import kotlinx.coroutines.CancellationException
 import org.signal.core.util.censor
 import org.signal.core.util.logging.Log
 
@@ -87,6 +88,8 @@ object SignalCredentialManager {
         )
       )
     CredentialManagerResult.Success
+  } catch (e: CancellationException) {
+    throw e
   } catch (e: Exception) {
     when (e) {
       is CreateCredentialCancellationException -> CredentialManagerResult.UserCanceled
@@ -126,7 +129,10 @@ object SignalCredentialManager {
    * Credential Manager UI can be shown.
    */
   suspend fun getCredential(@UiContext activityContext: Context, id: String? = null): UsernamePasswordCredential? = try {
-    val result = CredentialManager.create(activityContext).getCredential(activityContext, GetCredentialRequest(listOf(GetPasswordOption())))
+    val result = CredentialManager.create(activityContext).getCredential(
+      activityContext,
+      GetCredentialRequest(listOf(GetPasswordOption(allowedUserIds = setOfNotNull(id))))
+    )
     val credential = result.credential
     if (credential is PasswordCredential && (id == null || credential.id == id)) {
       UsernamePasswordCredential(username = credential.id, password = credential.password)

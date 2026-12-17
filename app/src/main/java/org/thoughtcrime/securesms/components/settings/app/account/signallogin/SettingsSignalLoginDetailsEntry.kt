@@ -26,10 +26,12 @@ import org.signal.passwordmanager.SignalCredentialManager
 import org.signal.signallogin.pdf.SignalLoginPdfRenderer
 import org.signal.signallogin.viewdetails.SignalLoginViewDetailsScreen
 import org.thoughtcrime.securesms.R
+import org.thoughtcrime.securesms.backup.v2.ui.subscription.BackupKeySaveErrorDialog
 import org.thoughtcrime.securesms.backup.v2.ui.subscription.DownloadMediaDialog
 import org.thoughtcrime.securesms.backup.v2.ui.subscription.KeyLimitExceededDialog
 import org.thoughtcrime.securesms.components.TemporaryScreenshotSecurity
 import org.thoughtcrime.securesms.components.settings.app.backups.remote.BackupKeyRotated
+import org.thoughtcrime.securesms.components.settings.app.backups.remote.BackupKeySaveState
 import org.thoughtcrime.securesms.components.settings.app.collie.BackupKeyAuthenticationGate
 import org.thoughtcrime.securesms.util.CommunicationActions
 import org.signal.signallogin.R as SignalLoginR
@@ -70,6 +72,7 @@ private fun SettingsSignalLoginDetailsContent(viewModel: SettingsSignalLoginDeta
   val state by viewModel.state.collectAsStateWithLifecycle()
   val resetRecoveryKeyState by viewModel.resetRecoveryKeyState.collectAsStateWithLifecycle()
   val snackbar by viewModel.snackbar.collectAsStateWithLifecycle()
+  val passwordManagerSaveError by viewModel.passwordManagerSaveError.collectAsStateWithLifecycle()
 
   val savePdfLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")) { uri ->
     if (uri != null) {
@@ -86,17 +89,19 @@ private fun SettingsSignalLoginDetailsContent(viewModel: SettingsSignalLoginDeta
   CollectActions(viewModel.actions) { action ->
     when (action) {
       SignalLoginViewDetailsAction.LaunchSaveToPasswordManager -> scope.launch {
-        SignalCredentialManager.saveCredential(
+        val result = SignalCredentialManager.saveCredential(
           activityContext = activity,
           username = viewModel.state.value.accountKey,
           password = viewModel.state.value.recoveryKey
         )
+        viewModel.onEvent(SettingsSignalLoginDetailsEvent.SaveToPasswordManagerCompleted(result))
       }
       SignalLoginViewDetailsAction.LaunchSaveAsPdf -> savePdfLauncher.launch(SignalLoginPdfRenderer.suggestedFileName(context))
       SignalLoginViewDetailsAction.OpenDoNotShareLearnMoreArticle -> CommunicationActions.openBrowserLink(context, supportUrl)
       is SignalLoginViewDetailsAction.CopyTextToClipboard -> Util.copyToClipboardSensitive(context, action.text)
       SignalLoginViewDetailsAction.NavigateBack,
-      SignalLoginViewDetailsAction.ShowNoPasswordManagerAvailable -> error("Handled by the view model, never sent as an action: $action")
+      SignalLoginViewDetailsAction.ShowNoPasswordManagerAvailable,
+      SignalLoginViewDetailsAction.ShowPasswordManagerSaveFailed -> error("Handled by the view model, never sent as an action: $action")
     }
   }
 
@@ -136,6 +141,19 @@ private fun SettingsSignalLoginDetailsContent(viewModel: SettingsSignalLoginDeta
       )
     }
   }
+
+  passwordManagerSaveError?.let { error ->
+    val passwordManagerSettingsIntent = SignalCredentialManager.getSettingsIntent(context)
+    BackupKeySaveErrorDialog(
+      error = BackupKeySaveState.Error(error),
+      showPasswordManagerSettingsButton = passwordManagerSettingsIntent != null,
+      onGoToPasswordManagerSettingsClick = {
+        viewModel.onEvent(SettingsSignalLoginDetailsEvent.PasswordManagerSaveErrorDismissed)
+        passwordManagerSettingsIntent?.let { context.startActivity(it) }
+      },
+      onDismiss = { viewModel.onEvent(SettingsSignalLoginDetailsEvent.PasswordManagerSaveErrorDismissed) }
+    )
+  }
 }
 
 @Composable
@@ -144,5 +162,6 @@ private fun SettingsSignalLoginDetailsSnackbar.message(): String? {
     SettingsSignalLoginDetailsSnackbar.None -> null
     SettingsSignalLoginDetailsSnackbar.NoPasswordManagerAvailable -> stringResource(SignalLoginR.string.SignalLoginViewDetailsScreen__no_password_manager_available)
     is SettingsSignalLoginDetailsSnackbar.SaveAsPdfFailed -> stringResource(messageRes)
+    SettingsSignalLoginDetailsSnackbar.PasswordManagerSaveFailed -> stringResource(R.string.MessageBackupsKeyRecordScreen__cant_save_to_password_manager_title)
   }
 }

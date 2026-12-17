@@ -129,6 +129,9 @@
         <meta-data
             android:name="android.telephony.PROPERTY_SATELLITE_DATA_OPTIMIZED"
             android:value="${applicationId}" />
+        <meta-data
+            android:name="asset_statements"
+            android:resource="@string/collie_asset_statements" />
 
         <!-- ======================================= -->
         <!-- Activities                              -->

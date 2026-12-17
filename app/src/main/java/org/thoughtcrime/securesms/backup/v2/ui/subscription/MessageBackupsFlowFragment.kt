@@ -283,6 +283,7 @@ class MessageBackupsFlowFragment : ComposeFragment(), BackupPaymentErrorHandler.
       composable(route = MessageBackupsStage.Route.SIGNAL_LOGIN_VIEW_DETAILS.name) {
         BackupKeyAuthenticationGate(onAuthorizationChanged = { recoveryKeyExportAuthorized = it }) {
           val signalLoginState by signalLoginDetailsViewModel.state.collectAsStateWithLifecycle()
+          val passwordManagerSaveError by signalLoginDetailsViewModel.passwordManagerSaveError.collectAsStateWithLifecycle()
 
           CollectActions(signalLoginDetailsViewModel.actions) { action -> handleSignalLoginViewDetailsAction(action) }
 
@@ -290,6 +291,19 @@ class MessageBackupsFlowFragment : ComposeFragment(), BackupPaymentErrorHandler.
             state = signalLoginState,
             onEvent = signalLoginDetailsViewModel::onEvent
           )
+
+          passwordManagerSaveError?.let { error ->
+            val passwordManagerSettingsIntent = SignalCredentialManager.getSettingsIntent(requireContext())
+            BackupKeySaveErrorDialog(
+              error = org.thoughtcrime.securesms.components.settings.app.backups.remote.BackupKeySaveState.Error(error),
+              showPasswordManagerSettingsButton = passwordManagerSettingsIntent != null,
+              onGoToPasswordManagerSettingsClick = {
+                signalLoginDetailsViewModel.onSaveToPasswordManagerErrorDismissed()
+                passwordManagerSettingsIntent?.let { requireContext().startActivity(it) }
+              },
+              onDismiss = signalLoginDetailsViewModel::onSaveToPasswordManagerErrorDismissed
+            )
+          }
         }
       }
 
@@ -362,16 +376,21 @@ class MessageBackupsFlowFragment : ComposeFragment(), BackupPaymentErrorHandler.
       SignalLoginViewDetailsAction.NavigateBack -> viewModel.goToPreviousStage()
       SignalLoginViewDetailsAction.LaunchSaveToPasswordManager -> {
         lifecycleScope.launch {
-          SignalCredentialManager.saveCredential(
+          val result = SignalCredentialManager.saveCredential(
             activityContext = requireActivity(),
             username = signalLoginDetailsViewModel.state.value.accountKey,
             password = signalLoginDetailsViewModel.state.value.recoveryKey
           )
+          signalLoginDetailsViewModel.onSaveToPasswordManagerCompleted(result)
         }
       }
 
       SignalLoginViewDetailsAction.ShowNoPasswordManagerAvailable -> {
         Toast.makeText(requireContext(), SignalLoginR.string.SignalLoginViewDetailsScreen__no_password_manager_available, Toast.LENGTH_LONG).show()
+      }
+
+      SignalLoginViewDetailsAction.ShowPasswordManagerSaveFailed -> {
+        Toast.makeText(requireContext(), R.string.MessageBackupsKeyRecordScreen__cant_save_to_password_manager_title, Toast.LENGTH_LONG).show()
       }
 
       SignalLoginViewDetailsAction.LaunchSaveAsPdf -> savePdfLauncher.launch(SignalLoginPdfRenderer.suggestedFileName(requireContext()))
