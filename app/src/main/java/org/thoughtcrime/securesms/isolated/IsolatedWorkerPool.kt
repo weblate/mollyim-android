@@ -55,11 +55,13 @@ class IsolatedWorkerPool<T : Any>(
   private val activeLeases = HashSet<WorkerLease<T>>()
   private var lastLegacyLease: WorkerLease<T>? = null
   private var foregroundAllowed: Boolean = true
+  private var spareEpoch: Long = 0L
 
   fun setForeground(foreground: Boolean) {
     val oldSpare = synchronized(poolLock) {
       foregroundAllowed = foreground
       if (!foreground) {
+        spareEpoch++
         val s = spare
         spare = null
         s
@@ -76,13 +78,17 @@ class IsolatedWorkerPool<T : Any>(
   fun prewarm() {
     if (Build.VERSION.SDK_INT < 29) return
     if (!isEnabled() || isVaultLocked()) return
+    val expectedEpoch = synchronized(poolLock) {
+      if (!foregroundAllowed) return
+      spareEpoch
+    }
     bindExecutor.execute {
       if (!isEnabled() || isVaultLocked()) return@execute
       val generation = currentLockGeneration()
       if (isVaultLocked()) return@execute
 
       synchronized(poolLock) {
-        if (!foregroundAllowed) return@execute
+        if (!foregroundAllowed || spareEpoch != expectedEpoch) return@execute
         val currentSpare = spare
         if (currentSpare != null) {
           if (currentSpare.lockGeneration == generation && !currentSpare.isDeadOrFailed()) {
@@ -182,6 +188,7 @@ class IsolatedWorkerPool<T : Any>(
    */
   fun discardSpare() {
     val oldSpare = synchronized(poolLock) {
+      spareEpoch++
       val s = spare
       spare = null
       s
@@ -194,6 +201,7 @@ class IsolatedWorkerPool<T : Any>(
    */
   fun revokeAll() {
     val toRetire = synchronized(poolLock) {
+      spareEpoch++
       val list = ArrayList<WorkerLease<T>>(activeLeases.size + 1)
       spare?.let { list.add(it) }
       spare = null
@@ -213,10 +221,16 @@ class IsolatedWorkerPool<T : Any>(
   ) {
     val previous = synchronized(poolLock) { lastLegacyLease } ?: return
     if (previous.isProcessDead()) return
+    val waiting = AtomicBoolean(true)
     val currentThread = Thread.currentThread()
-    handle.addCancelHook { currentThread.interrupt() }
+    handle.addCancelHook {
+      if (waiting.get()) {
+        currentThread.interrupt()
+      }
+    }
     val remainingMs = deadlineElapsedMs - SystemClock.elapsedRealtime()
     if (remainingMs <= 0L) {
+      waiting.set(false)
       throw IOException("Timed out waiting for previous isolated worker to exit")
     }
     val exited = try {
@@ -226,6 +240,8 @@ class IsolatedWorkerPool<T : Any>(
         Thread.currentThread().interrupt()
       }
       throw IOException("Interrupted waiting for previous isolated worker to exit", e)
+    } finally {
+      waiting.set(false)
     }
     if (!exited || handle.isCancelled()) {
       throw IOException("Previous isolated worker did not exit cleanly")
