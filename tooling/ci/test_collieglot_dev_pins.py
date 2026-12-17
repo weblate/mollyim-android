@@ -2,10 +2,12 @@
 # Copyright 2026 Collie contributors
 # SPDX-License-Identifier: AGPL-3.0-only
 import hashlib
+import os
 from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import collieglot_dev_pins as pins
@@ -53,6 +55,32 @@ class CollieglotDevPinsTest(unittest.TestCase):
                 f'-PcollieglotDevApkSha256={expected_apk}',
             ],
         )
+
+    def test_find_apksigner_resolves_relative_explicit_path(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            tool = root / 'apksigner'
+            tool.write_text('#!/bin/sh\n', encoding='utf-8')
+            old_cwd = Path.cwd()
+            try:
+                os.chdir(root)
+                resolved = pins.find_apksigner('./apksigner', root=root)
+            finally:
+                os.chdir(old_cwd)
+            self.assertEqual(resolved, tool.resolve())
+            self.assertTrue(resolved.is_absolute())
+
+    def test_find_apksigner_reads_sdk_from_local_properties(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            sdk = root / 'custom-sdk'
+            tool = sdk / 'build-tools' / '36.0.0' / 'apksigner'
+            tool.parent.mkdir(parents=True)
+            tool.write_text('#!/bin/sh\n', encoding='utf-8')
+            (root / 'local.properties').write_text(f'sdk.dir={sdk}\n', encoding='utf-8')
+            with mock.patch.dict(os.environ, {}, clear=True), mock.patch('shutil.which', return_value=None):
+                resolved = pins.find_apksigner(root=root)
+            self.assertEqual(resolved, tool.resolve())
 
 
 if __name__ == '__main__':

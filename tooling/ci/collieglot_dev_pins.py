@@ -51,24 +51,40 @@ def parse_single_signer_sha256(apksigner_output: str) -> str:
     return digest
 
 
-def find_apksigner(explicit: str | None = None) -> Path:
+def read_local_properties_sdk(root: Path = ROOT) -> Path | None:
+    local_props = root / 'local.properties'
+    if not local_props.is_file():
+        return None
+    for line in local_props.read_text(encoding='utf-8', errors='replace').splitlines():
+        if line.startswith('sdk.dir='):
+            value = line.split('=', 1)[1].strip()
+            if value:
+                return Path(value).expanduser()
+    return None
+
+
+def find_apksigner(explicit: str | None = None, root: Path = ROOT) -> Path:
     if explicit:
-        path = Path(explicit)
+        path = Path(explicit).expanduser().resolve()
         if path.is_file():
             return path
         raise FileNotFoundError(f'apksigner not found at {path}')
 
     on_path = shutil.which('apksigner')
     if on_path:
-        return Path(on_path)
+        return Path(on_path).resolve()
 
     sdk_candidates = []
     for env_var in ('ANDROID_HOME', 'ANDROID_SDK_ROOT'):
         if os.environ.get(env_var):
-            sdk_candidates.append(Path(os.environ[env_var]))
+            sdk_candidates.append(Path(os.environ[env_var]).expanduser())
+    local_sdk = read_local_properties_sdk(root)
+    if local_sdk is not None:
+        sdk_candidates.append(local_sdk)
     sdk_candidates.extend([
         Path.home() / 'Android/Sdk',
         Path('/var/home') / os.environ.get('USER', '') / 'Android/Sdk',
+        Path.home() / '.local/share/android/sdk',
         Path.home() / '.var/app/com.t3tools.t3code/data/t3code/android/sdk/current',
     ])
 
@@ -80,7 +96,7 @@ def find_apksigner(explicit: str | None = None) -> Path:
         for version_dir in versions:
             candidate = version_dir / 'apksigner'
             if candidate.is_file():
-                return candidate
+                return candidate.resolve()
 
     raise FileNotFoundError(
         'apksigner not found on PATH or under ANDROID_HOME/build-tools'
