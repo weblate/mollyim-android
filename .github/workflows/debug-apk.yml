@@ -298,7 +298,7 @@ jobs:
           disable-animations: true
           # Match the Stable smoke emulator's guest video decoding.
           emulator-options: -no-window -gpu swiftshader_indirect -feature -HardwareDecoder -no-snapshot -noaudio -no-boot-anim -camera-back none
-          script: python3 tooling/ci/run_ui_smoke.py --edition beta --output-dir build/ui-smoke --recover-pixel-launcher-anr
+          script: python3 tooling/ci/run_ui_smoke.py --edition beta --output-dir build/ui-smoke --recover-pixel-launcher-anr && bash tooling/ci/run_deleted_message_restart.sh
       - name: Require passing Beta tests and matching APKs
         if: always() && !cancelled()
         env:

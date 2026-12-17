@@ -1893,10 +1893,12 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
 
   @VisibleForTesting
   fun deleteGroupStoryReplies(parentStoryId: Long) {
-    writableDatabase
-      .delete(TABLE_NAME)
-      .where("$PARENT_STORY_ID = ?", parentStoryId)
-      .run()
+    val db = writableDatabase
+    deleteSanitizer.deleteWithIndexProtection(db, shouldSanitizeDeletedMessages()) {
+      db.delete(TABLE_NAME)
+        .where("$PARENT_STORY_ID = ?", parentStoryId)
+        .run()
+    }
   }
 
   fun deleteUnarchivedStoriesOlderThan(timestamp: Long, hasSeenReleaseChannelStories: Boolean): Int {
@@ -1920,14 +1922,18 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
       val directReplyClause = buildSingleCollectionQuery(PARENT_STORY_ID, storyIds)
       val quotedReplyClause = buildSingleCollectionQuery(PARENT_STORY_ID, storyIds.map { -it })
 
-      db.delete("$TABLE_NAME INDEXED BY $INDEX_PARENT_STORY_ID")
-        .where(directReplyClause.where, directReplyClause.whereArgs)
-        .run()
+      deleteSanitizer.deleteWithIndexProtection(db, shouldSanitizeDeletedMessages()) {
+        val deletedReplies = db.delete("$TABLE_NAME INDEXED BY $INDEX_PARENT_STORY_ID")
+          .where(directReplyClause.where, directReplyClause.whereArgs)
+          .run()
 
-      db.update("$TABLE_NAME INDEXED BY $INDEX_PARENT_STORY_ID")
-        .values(QUOTE_MISSING to 1, QUOTE_BODY to "")
-        .where(quotedReplyClause.where, quotedReplyClause.whereArgs)
-        .run()
+        val clearedQuotes = db.update("$TABLE_NAME INDEXED BY $INDEX_PARENT_STORY_ID")
+          .values(QUOTE_MISSING to 1, QUOTE_BODY to "")
+          .where(quotedReplyClause.where, quotedReplyClause.whereArgs)
+          .run()
+
+        deletedReplies + clearedQuotes
+      }
 
       db.select(ID)
         .from("$TABLE_NAME INDEXED BY $INDEX_PARENT_STORY_ID")
@@ -2026,14 +2032,18 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
       val directReplyClause = buildSingleCollectionQuery(PARENT_STORY_ID, storyIds)
       val quotedReplyClause = buildSingleCollectionQuery(PARENT_STORY_ID, storyIds.map { -it })
 
-      db.delete("$TABLE_NAME INDEXED BY $INDEX_PARENT_STORY_ID")
-        .where(directReplyClause.where, directReplyClause.whereArgs)
-        .run()
+      deleteSanitizer.deleteWithIndexProtection(db, shouldSanitizeDeletedMessages()) {
+        val deletedReplies = db.delete("$TABLE_NAME INDEXED BY $INDEX_PARENT_STORY_ID")
+          .where(directReplyClause.where, directReplyClause.whereArgs)
+          .run()
 
-      db.update("$TABLE_NAME INDEXED BY $INDEX_PARENT_STORY_ID")
-        .values(QUOTE_MISSING to 1, QUOTE_BODY to "")
-        .where(quotedReplyClause.where, quotedReplyClause.whereArgs)
-        .run()
+        val clearedQuotes = db.update("$TABLE_NAME INDEXED BY $INDEX_PARENT_STORY_ID")
+          .values(QUOTE_MISSING to 1, QUOTE_BODY to "")
+          .where(quotedReplyClause.where, quotedReplyClause.whereArgs)
+          .run()
+
+        deletedReplies + clearedQuotes
+      }
 
       db.select(ID)
         .from("$TABLE_NAME INDEXED BY $INDEX_PARENT_STORY_ID")
@@ -2626,7 +2636,7 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
     var deletedAttachments = false
     writableDatabase.withFtsSecureDelete(SearchTable.FTS_TABLE_NAME) {
       writableDatabase.withinTransaction { db ->
-        db.update(TABLE_NAME)
+        val updated = db.update(TABLE_NAME)
           .values(
             DELETED_BY to deletedBy.toLong(),
             BODY to null,
@@ -2656,6 +2666,10 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
         val threadId = getThreadIdForMessage(messageId)
         threads.update(threadId, false)
         notifyConversationListeners(threadId)
+
+        if (updated > 0 && shouldSanitizeDeletedMessages()) {
+          deleteSanitizer.markPending(db)
+        }
       }
     }
 
@@ -3034,23 +3048,24 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
    */
   fun trimEntriesForExpiredMessages() {
     val now = System.currentTimeMillis()
-    val messageDeleteCount = if (CollieFlags.eventRetention) {
-      writableDatabase
-        .delete(TABLE_NAME)
-        .where(
-          "($EXPIRE_STARTED > 0 AND $EXPIRES_IN > 0 AND ($EXPIRE_STARTED + $EXPIRES_IN) <= ?) OR ($LOCAL_EVENT_EXPIRES_AT > 0 AND $LOCAL_EVENT_EXPIRES_AT <= ? AND $LOCAL_EVENT_EXPIRY_ELIGIBLE_TYPE)",
-          now,
-          now
-        )
-        .run()
-    } else {
-      writableDatabase
-        .delete(TABLE_NAME)
-        .where(
-          "$EXPIRE_STARTED > 0 AND $EXPIRES_IN > 0 AND ($EXPIRE_STARTED + $EXPIRES_IN) <= ?",
-          now
-        )
-        .run()
+    val db = writableDatabase
+    val messageDeleteCount = deleteSanitizer.deleteWithIndexProtection(db, shouldSanitizeDeletedMessages()) {
+      if (CollieFlags.eventRetention) {
+        db.delete(TABLE_NAME)
+          .where(
+            "($EXPIRE_STARTED > 0 AND $EXPIRES_IN > 0 AND ($EXPIRE_STARTED + $EXPIRES_IN) <= ?) OR ($LOCAL_EVENT_EXPIRES_AT > 0 AND $LOCAL_EVENT_EXPIRES_AT <= ? AND $LOCAL_EVENT_EXPIRY_ELIGIBLE_TYPE)",
+            now,
+            now
+          )
+          .run()
+      } else {
+        db.delete(TABLE_NAME)
+          .where(
+            "$EXPIRE_STARTED > 0 AND $EXPIRES_IN > 0 AND ($EXPIRE_STARTED + $EXPIRES_IN) <= ?",
+            now
+          )
+          .run()
+      }
     }
 
     Log.d(TAG, "Deleted $messageDeleteCount expired messages after backup.")
@@ -4213,8 +4228,9 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
     collectionOperator: SqlUtil.CollectionOperator
   ): Int {
     var rowsDeleted = 0
+    val sanitize = shouldSanitizeDeletedMessages()
     val threadIds: Set<Long> = writableDatabase.withFtsSecureDelete(SearchTable.FTS_TABLE_NAME) {
-      writableDatabase.withinTransaction {
+      val affectedThreads = writableDatabase.withinTransaction {
         SqlUtil.buildCollectionQuery(
           column = ID,
           values = messageIds,
@@ -4242,14 +4258,22 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
           threadSet
         }.flatten().toSet()
       }
+
+      if (sanitize && rowsDeleted > 0) {
+        deleteSanitizer.markPending(writableDatabase)
+      }
+
+      affectedThreads
     }
 
-    threadIds.forEach {
-      threads.update(
-        threadId = it,
-        unarchive = false,
-        allowDeletion = true
-      )
+    deleteSanitizer.rewriteWithCleanup(writableDatabase, sanitize && rowsDeleted > 0) {
+      threadIds.forEach {
+        threads.update(
+          threadId = it,
+          unarchive = false,
+          allowDeletion = true
+        )
+      }
     }
 
     notifyConversationListeners(threadIds)
@@ -4280,6 +4304,13 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
         .where("$PINNED_AT > 0 AND $PINNED_AT <= ? AND $THREAD_ID = ?", oldestPin, threadId)
         .run()
     }
+  }
+
+  private val deleteSanitizer: CollieDeleteSanitizer
+    get() = databaseHelper.deleteSanitizer
+
+  private fun shouldSanitizeDeletedMessages(): Boolean {
+    return deleteSanitizer.isEnabled()
   }
 
   fun deleteMessage(messageId: Long): Boolean {
@@ -4336,11 +4367,18 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
     disassociatePinnedMessage(messageId)
     reassignCollapsedHead(messageId)
 
+    // A caller that owns the secure-delete transaction marks the whole batch.
+    val protect = !skipSecureDelete && shouldSanitizeDeletedMessages()
     val deletionOperation = {
-      writableDatabase
+      val db = writableDatabase
+      val deleted = db
         .delete(TABLE_NAME)
         .where("$ID = ?", messageId)
         .run()
+
+      if (protect && deleted > 0) {
+        deleteSanitizer.markPending(db)
+      }
     }
 
     if (skipSecureDelete) {
@@ -4355,7 +4393,9 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
     threads.setLastScrolled(threadId, 0)
 
     val threadDeleted = if (updateThread) {
-      threads.update(threadId, unarchive = false, syncThreadDelete = false)
+      deleteSanitizer.rewriteWithCleanup(writableDatabase, protect) {
+        threads.update(threadId, unarchive = false, syncThreadDelete = false)
+      }
     } else {
       false
     }
@@ -4654,6 +4694,7 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
 
   fun deleteMessagesInThread(threadIds: Collection<Long>, extraWhere: String = ""): Int {
     var totalDeletedCount = 0
+    val protect = shouldSanitizeDeletedMessages()
 
     val threadsWithPossibleDeletes = threadIds.filter { threadId ->
       readableDatabase
@@ -4707,19 +4748,21 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
             .where("${MentionTable.TABLE_NAME}.${MentionTable.MESSAGE_ID} IN ($batchSelect)")
             .run()
 
-          // Null self-referential FK links so DELETE doesn't trigger CASCADE checks
-          db.update(TABLE_NAME)
-            .values(LATEST_REVISION_ID to null, ORIGINAL_MESSAGE_ID to null)
-            .where("$LATEST_REVISION_ID IN ($batchSelect) OR $ORIGINAL_MESSAGE_ID IN ($batchSelect)")
-            .run()
+          deleteSanitizer.deleteWithIndexProtection(db, protect) {
+            // Null self-referential FK links so DELETE doesn't trigger CASCADE checks
+            db.update(TABLE_NAME)
+              .values(LATEST_REVISION_ID to null, ORIGINAL_MESSAGE_ID to null)
+              .where("$LATEST_REVISION_ID IN ($batchSelect) OR $ORIGINAL_MESSAGE_ID IN ($batchSelect)")
+              .run()
 
-          SignalTrace.beginSection("deleteMessages")
-          val count = db.delete(TABLE_NAME)
-            .where("$ID IN ($batchSelect)")
-            .run()
-          SignalTrace.endSection()
+            SignalTrace.beginSection("deleteMessages")
+            val count = db.delete(TABLE_NAME)
+              .where("$ID IN ($batchSelect)")
+              .run()
+            SignalTrace.endSection()
 
-          count
+            count
+          }
         }
 
         totalDeletedCount += deletedCount
@@ -4910,10 +4953,12 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
       "$THREAD_ID = $threadId AND (SELECT ${ThreadTable.TABLE_NAME}.${ThreadTable.ACTIVE} FROM ${ThreadTable.TABLE_NAME} WHERE ${ThreadTable.TABLE_NAME}.${ThreadTable.ID} = $threadId) != 1"
     }
 
-    val deletes = writableDatabase
-      .delete(TABLE_NAME)
-      .where(where)
-      .run()
+    val db = writableDatabase
+    val deletes = deleteSanitizer.deleteWithIndexProtection(db, shouldSanitizeDeletedMessages()) {
+      db.delete(TABLE_NAME)
+        .where(where)
+        .run()
+    }
 
     if (deletes > 0) {
       Log.i(TAG, "Deleted $deletes abandoned messages")
@@ -4952,6 +4997,7 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
   fun deleteMessages(messagesToDelete: List<SyncMessageId>): List<SyncMessageId> {
     val threads = mutableSetOf<Long>()
     val unhandled = mutableListOf<SyncMessageId>()
+    val sanitize = shouldSanitizeDeletedMessages()
 
     writableDatabase.withFtsSecureDelete(SearchTable.FTS_TABLE_NAME) {
       for (message in messagesToDelete) {
@@ -4964,6 +5010,11 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
             if (it.moveToFirst()) {
               val messageId = it.requireLong(ID)
               val threadId = it.requireLong(THREAD_ID)
+
+              // deleteMessage skips its own mark here, so mark the batch once.
+              if (sanitize && threads.isEmpty()) {
+                deleteSanitizer.markPending(writableDatabase)
+              }
 
               deleteMessage(
                 messageId = messageId,
@@ -4989,8 +5040,13 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
    * Helper to notify various database observers after doing deletions via [deleteMessage] with notifying disabled.
    */
   fun flushBulkDeleteNotifications(touchedThreadIds: Set<Long>) {
+    deleteSanitizer.rewriteWithCleanup(writableDatabase, touchedThreadIds.isNotEmpty() && shouldSanitizeDeletedMessages()) {
+      touchedThreadIds.forEach { threadId ->
+        databaseHelper.threadTable.update(threadId, unarchive = false)
+      }
+    }
+
     touchedThreadIds.forEach { threadId ->
-      SignalDatabase.threads.update(threadId, unarchive = false)
       notifyConversationListeners(threadId)
     }
 
@@ -5015,7 +5071,18 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
     attachments.deleteAllAttachments()
     groupReceipts.deleteAllRows()
     mentions.deleteAllMentions()
-    writableDatabase.deleteAll(TABLE_NAME)
+    val db = writableDatabase
+    if (shouldSanitizeDeletedMessages()) {
+      db.withinTransaction {
+        val deleted = it.deleteAll(TABLE_NAME)
+        if (deleted > 0) {
+          it.execSQL("INSERT INTO ${SearchTable.FTS_TABLE_NAME}(${SearchTable.FTS_TABLE_NAME}) VALUES('rebuild')")
+          deleteSanitizer.markPending(it)
+        }
+      }
+    } else {
+      db.deleteAll(TABLE_NAME)
+    }
     calls.updateCallEventDeletionTimestamps()
 
     OptimizeMessageSearchIndexJob.enqueue()
@@ -6741,10 +6808,12 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
    * Quotes of them and messages they deleted as an admin are kept, so that a deleted contact is still shown as their author.
    */
   override fun onDeletedRecipient(recipientId: RecipientId) {
-    val deleted = writableDatabase
-      .delete(TABLE_NAME)
-      .where("$FROM_RECIPIENT_ID = ? OR $TO_RECIPIENT_ID = ?", recipientId, recipientId)
-      .run()
+    val db = writableDatabase
+    val deleted = deleteSanitizer.deleteWithIndexProtection(db, shouldSanitizeDeletedMessages()) {
+      db.delete(TABLE_NAME)
+        .where("$FROM_RECIPIENT_ID = ? OR $TO_RECIPIENT_ID = ?", recipientId, recipientId)
+        .run()
+    }
 
     Log.d(TAG, "Deleted recipient: $deleted")
   }

@@ -6,6 +6,8 @@
     <string name="CollieSettings__swipe_to_archive">Swipe to archive</string>
     <string name="CollieSettings__swipe_to_archive_description">Swipe a chat in the chat list to move it to Archived chats.</string>
     <string name="CollieSettings__hardening">Hardening</string>
+    <string name="CollieSettings__deleted_message_cleanup">Clean up deleted message data</string>
+    <string name="CollieSettings__deleted_message_cleanup_description">Clean up this device’s chat database sooner after messages are deleted or expire. This does not guarantee erasure or remove copies from existing backups or other devices.</string>
     <string name="UsbLockSettings__title">USB lock</string>
     <string name="UsbLockSettings__summary">Choose which USB connections lock Collie.</string>
     <string name="UsbLockSettings__description">Select the events that should lock Collie when they start. Leave every option unchecked to turn USB lock off. Android may report several of these events for one cable, and support varies by device.</string>
