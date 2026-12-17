@@ -9,6 +9,8 @@ import org.signal.libsignal.protocol.state.SignedPreKeyRecord;
 import org.signal.libsignal.protocol.state.SignedPreKeyStore;
 import org.thoughtcrime.securesms.crypto.ReentrantSessionLock;
 import org.thoughtcrime.securesms.database.SignalDatabase;
+import org.thoughtcrime.securesms.database.OneTimePreKeyTable;
+import org.thoughtcrime.securesms.database.SignedPreKeyTable;
 import org.whispersystems.signalservice.api.SignalServicePreKeyStore;
 import org.whispersystems.signalservice.api.SignalSessionLock;
 import org.signal.core.models.ServiceId;
@@ -23,14 +25,30 @@ public class TextSecurePreKeyStore implements SignalServicePreKeyStore, SignedPr
   @NonNull
   private final ServiceId accountId;
 
+  private final SignalDatabase owner;
+
   public TextSecurePreKeyStore(@NonNull ServiceId accountId) {
+    this(accountId, null);
+  }
+
+  // A bound store alone does not establish ownership of the surrounding protocol transaction.
+  TextSecurePreKeyStore(@NonNull ServiceId accountId, SignalDatabase owner) {
     this.accountId = accountId;
+    this.owner = owner;
+  }
+
+  private OneTimePreKeyTable oneTimePreKeys() {
+    return owner == null ? SignalDatabase.oneTimePreKeys() : owner.getPreKeyDatabase();
+  }
+
+  private SignedPreKeyTable signedPreKeys() {
+    return owner == null ? SignalDatabase.signedPreKeys() : owner.getSignedPreKeyTable();
   }
 
   @Override
   public PreKeyRecord loadPreKey(int preKeyId) throws InvalidKeyIdException {
     try (SignalSessionLock.Lock unused = ReentrantSessionLock.INSTANCE.acquire()) {
-      PreKeyRecord preKeyRecord = SignalDatabase.oneTimePreKeys().get(accountId, preKeyId);
+      PreKeyRecord preKeyRecord = oneTimePreKeys().get(accountId, preKeyId);
 
       if (preKeyRecord == null) throw new InvalidKeyIdException("No such key: " + preKeyId);
       else                      return preKeyRecord;
@@ -40,7 +58,7 @@ public class TextSecurePreKeyStore implements SignalServicePreKeyStore, SignedPr
   @Override
   public SignedPreKeyRecord loadSignedPreKey(int signedPreKeyId) throws InvalidKeyIdException {
     try (SignalSessionLock.Lock unused = ReentrantSessionLock.INSTANCE.acquire()) {
-      SignedPreKeyRecord signedPreKeyRecord = SignalDatabase.signedPreKeys().get(accountId, signedPreKeyId);
+      SignedPreKeyRecord signedPreKeyRecord = signedPreKeys().get(accountId, signedPreKeyId);
 
       if (signedPreKeyRecord == null) throw new InvalidKeyIdException("No such signed prekey: " + signedPreKeyId);
       else                            return signedPreKeyRecord;
@@ -50,51 +68,51 @@ public class TextSecurePreKeyStore implements SignalServicePreKeyStore, SignedPr
   @Override
   public List<SignedPreKeyRecord> loadSignedPreKeys() {
     try (SignalSessionLock.Lock unused = ReentrantSessionLock.INSTANCE.acquire()) {
-      return SignalDatabase.signedPreKeys().getAll(accountId);
+      return signedPreKeys().getAll(accountId);
     }
   }
 
   @Override
   public void storePreKey(int preKeyId, PreKeyRecord record) {
     try (SignalSessionLock.Lock unused = ReentrantSessionLock.INSTANCE.acquire()) {
-      SignalDatabase.oneTimePreKeys().insert(accountId, preKeyId, record);
+      oneTimePreKeys().insert(accountId, preKeyId, record);
     }
   }
 
   @Override
   public void storeSignedPreKey(int signedPreKeyId, SignedPreKeyRecord record) {
     try (SignalSessionLock.Lock unused = ReentrantSessionLock.INSTANCE.acquire()) {
-      SignalDatabase.signedPreKeys().insert(accountId, signedPreKeyId, record);
+      signedPreKeys().insert(accountId, signedPreKeyId, record);
     }
   }
 
   @Override
   public boolean containsPreKey(int preKeyId) {
-    return SignalDatabase.oneTimePreKeys().get(accountId, preKeyId) != null;
+    return oneTimePreKeys().get(accountId, preKeyId) != null;
   }
 
   @Override
   public boolean containsSignedPreKey(int signedPreKeyId) {
-    return SignalDatabase.signedPreKeys().get(accountId, signedPreKeyId) != null;
+    return signedPreKeys().get(accountId, signedPreKeyId) != null;
   }
 
   @Override
   public void removePreKey(int preKeyId) {
-    SignalDatabase.oneTimePreKeys().delete(accountId, preKeyId);
+    oneTimePreKeys().delete(accountId, preKeyId);
   }
 
   @Override
   public void removeSignedPreKey(int signedPreKeyId) {
-    SignalDatabase.signedPreKeys().delete(accountId, signedPreKeyId);
+    signedPreKeys().delete(accountId, signedPreKeyId);
   }
 
   @Override
   public void markAllOneTimeEcPreKeysStaleIfNecessary(long staleTime) {
-    SignalDatabase.oneTimePreKeys().markAllStaleIfNecessary(accountId, staleTime);
+    oneTimePreKeys().markAllStaleIfNecessary(accountId, staleTime);
   }
 
   @Override
   public void deleteAllStaleOneTimeEcPreKeys(long threshold, int minCount) {
-    SignalDatabase.oneTimePreKeys().deleteAllStaleBefore(accountId, threshold, minCount);
+    oneTimePreKeys().deleteAllStaleBefore(accountId, threshold, minCount);
   }
 }

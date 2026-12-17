@@ -5,6 +5,7 @@ import org.signal.libsignal.protocol.NoSessionException
 import org.signal.libsignal.protocol.SignalProtocolAddress
 import org.signal.libsignal.protocol.state.SessionRecord
 import org.thoughtcrime.securesms.database.SignalDatabase
+import org.thoughtcrime.securesms.database.SessionTable
 import org.whispersystems.signalservice.api.SignalServiceAccountDataStore
 import org.whispersystems.signalservice.api.SignalServiceSessionStore
 import kotlin.jvm.Throws
@@ -12,7 +13,13 @@ import kotlin.jvm.Throws
 /**
  * An in-memory session store that is intended to be used temporarily while decrypting messages.
  */
-class BufferedSessionStore(private val selfServiceId: ServiceId) : SignalServiceSessionStore {
+class BufferedSessionStore private constructor(
+  private val selfServiceId: ServiceId,
+  private val sessions: () -> SessionTable
+) : SignalServiceSessionStore {
+
+  constructor(selfServiceId: ServiceId) : this(selfServiceId, { SignalDatabase.sessions })
+  constructor(selfServiceId: ServiceId, sessions: SessionTable) : this(selfServiceId, { sessions })
 
   private val store: MutableMap<SignalProtocolAddress, SessionRecord> = HashMap()
 
@@ -24,7 +31,7 @@ class BufferedSessionStore(private val selfServiceId: ServiceId) : SignalService
 
   override fun loadSession(address: SignalProtocolAddress): SessionRecord {
     val session: SessionRecord = store[address]
-      ?: SignalDatabase.sessions.load(selfServiceId, address)
+      ?: sessions().load(selfServiceId, address)
       ?: SessionRecord()
 
     store[address] = session
@@ -34,7 +41,7 @@ class BufferedSessionStore(private val selfServiceId: ServiceId) : SignalService
 
   @Throws(NoSessionException::class)
   override fun loadExistingSessions(addresses: MutableList<SignalProtocolAddress>): List<SessionRecord> {
-    val found: MutableList<SessionRecord?> = ArrayList(addresses.size)
+    val found: MutableList<SessionRecord?> = MutableList(addresses.size) { null }
     val needsDatabaseLookup: MutableList<Pair<Int, SignalProtocolAddress>> = mutableListOf()
 
     addresses.forEachIndexed { index, address ->
@@ -48,7 +55,7 @@ class BufferedSessionStore(private val selfServiceId: ServiceId) : SignalService
     }
 
     if (needsDatabaseLookup.isNotEmpty()) {
-      val databaseRecords: List<SessionRecord?> = SignalDatabase.sessions.load(selfServiceId, needsDatabaseLookup.map { (_, address) -> address })
+      val databaseRecords: List<SessionRecord?> = sessions().load(selfServiceId, needsDatabaseLookup.map { (_, address) -> address })
       needsDatabaseLookup.forEachIndexed { databaseLookupIndex, (addressIndex, _) ->
         found[addressIndex] = databaseRecords[databaseLookupIndex]
       }
@@ -72,7 +79,7 @@ class BufferedSessionStore(private val selfServiceId: ServiceId) : SignalService
     return if (store.containsKey(address)) {
       true
     } else {
-      val fromDatabase: SessionRecord? = SignalDatabase.sessions.load(selfServiceId, address)
+      val fromDatabase: SessionRecord? = sessions().load(selfServiceId, address)
 
       if (fromDatabase != null) {
         store[address] = fromDatabase
