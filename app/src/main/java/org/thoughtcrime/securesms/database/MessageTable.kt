@@ -2032,14 +2032,18 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
       val directReplyClause = buildSingleCollectionQuery(PARENT_STORY_ID, storyIds)
       val quotedReplyClause = buildSingleCollectionQuery(PARENT_STORY_ID, storyIds.map { -it })
 
-      db.delete("$TABLE_NAME INDEXED BY $INDEX_PARENT_STORY_ID")
-        .where(directReplyClause.where, directReplyClause.whereArgs)
-        .run()
+      deleteSanitizer.deleteWithIndexProtection(db, shouldSanitizeDeletedMessages()) {
+        val deletedReplies = db.delete("$TABLE_NAME INDEXED BY $INDEX_PARENT_STORY_ID")
+          .where(directReplyClause.where, directReplyClause.whereArgs)
+          .run()
 
-      db.update("$TABLE_NAME INDEXED BY $INDEX_PARENT_STORY_ID")
-        .values(QUOTE_MISSING to 1, QUOTE_BODY to "")
-        .where(quotedReplyClause.where, quotedReplyClause.whereArgs)
-        .run()
+        val clearedQuotes = db.update("$TABLE_NAME INDEXED BY $INDEX_PARENT_STORY_ID")
+          .values(QUOTE_MISSING to 1, QUOTE_BODY to "")
+          .where(quotedReplyClause.where, quotedReplyClause.whereArgs)
+          .run()
+
+        deletedReplies + clearedQuotes
+      }
 
       db.select(ID)
         .from("$TABLE_NAME INDEXED BY $INDEX_PARENT_STORY_ID")

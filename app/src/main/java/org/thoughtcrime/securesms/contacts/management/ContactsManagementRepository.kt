@@ -175,7 +175,7 @@ class ContactsManagementRepository(context: Context) {
     SignalDatabase.drafts.scrubMentions(identifiers)
     stopwatch.split("serialized-drafts")
 
-    SignalDatabase.writableDatabase.withinTransaction {
+    SignalDatabase.writableDatabase.withinTransaction { db ->
       SignalDatabase.threads.deleteThread(recipientId)
       val snippetThreadIds = SignalDatabase.threads.scrubSnippetsReferencing(recipientId)
       SignalDatabase.recipients.remapToDeletedContact(recipientId)
@@ -183,6 +183,9 @@ class ContactsManagementRepository(context: Context) {
       for (threadId in affectedThreadIds + scrubbedThreadIds + snippetThreadIds) {
         SignalDatabase.threads.update(threadId, unarchive = false, allowDeletion = false, syncThreadDelete = false)
       }
+
+      // The batched deletes marked cleanup before these rewrites, so mark again to cover the old rows.
+      SignalDatabase.instance?.deleteSanitizer?.markPendingInTransaction(db)
     }
     stopwatch.split("recipient")
     stopwatch.stop(TAG)
