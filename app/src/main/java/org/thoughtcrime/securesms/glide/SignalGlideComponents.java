@@ -81,11 +81,11 @@ public class SignalGlideComponents implements RegisterGlideComponents {
     registry.prepend(File.class, File.class, UnitModelLoader.Factory.getInstance());
 
     WebpSanStreamFactoryDecoder<Bitmap>        webpSanStreamFactoryDecoder        = new WebpSanStreamFactoryDecoder<>();
-    OversizedImageStreamFactoryDecoder<Bitmap> oversizedImageStreamFactoryDecoder = new OversizedImageStreamFactoryDecoder<>();
+    OversizedImageStreamFactoryDecoder<Bitmap> oversizedImageStreamFactoryDecoder = new OversizedImageStreamFactoryDecoder<>(false);
     registry.prepend(InputStream.class, Bitmap.class, new WebpSanDecoder<>());
     registry.prepend(InputStream.class, Bitmap.class, new OversizedImageDecoder<>());
     registry.prepend(InputStreamFactory.class, Bitmap.class, webpSanStreamFactoryDecoder);
-    registry.prepend(InputStreamFactory.class, Bitmap.class, oversizedImageStreamFactoryDecoder);
+    registry.prepend(InputStreamFactory.class, Bitmap.class, new OversizedImageStreamFactoryDecoder<>(true));
 
     // Need to use these bucket labels to not break GIF loading
     registry.prepend(Registry.BUCKET_BITMAP_DRAWABLE, InputStream.class, BitmapDrawable.class, new WebpSanDecoder<>());

@@ -88,4 +88,29 @@ class IsolatedThumbnailCacheTest {
     assertNotNull(cache.get(k3))
     assertEquals(32, cache.sizeBytes())
   }
+
+  @Test
+  fun dropsStaleEpochWritesAfterInvalidateAll() {
+    val cache = IsolatedThumbnailCache(
+      maxBytes = 1024,
+      isVaultLocked = { false },
+      currentLockGeneration = { 1L }
+    )
+
+    val k1 = IsolatedThumbnailCache.CacheKey(1L, "u1", 0L, "image/png", "r1", 2, 2)
+    val k2 = IsolatedThumbnailCache.CacheKey(1L, "u2", 0L, "image/png", "r2", 2, 2)
+    val staleEpoch = cache.currentEpoch()
+
+    cache.invalidateAll()
+
+    cache.put(k1, 2, 2, IntArray(4) { 9 }, expectedEpoch = staleEpoch)
+    cache.recordTerminalFailure(k2, expectedEpoch = staleEpoch)
+    assertNull(cache.get(k1))
+    assertEquals(false, cache.isTerminalFailure(k2))
+    assertEquals(0, cache.sizeBytes())
+
+    val freshEpoch = cache.currentEpoch()
+    cache.put(k1, 2, 2, IntArray(4) { 7 }, expectedEpoch = freshEpoch)
+    assertNotNull(cache.get(k1))
+  }
 }

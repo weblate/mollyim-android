@@ -54,6 +54,9 @@ internal class IsolatedThumbnailCache(
   private val entries = LinkedHashMap<CacheKey, Entry>(32, 0.75f, true)
   private val terminalFailures = LinkedHashMap<CacheKey, Boolean>(32, 0.75f, true)
   private var currentBytes = 0
+  private var cacheEpoch = 0L
+
+  fun currentEpoch(): Long = synchronized(lock) { cacheEpoch }
 
   fun get(key: CacheKey): CopiedFrame? {
     synchronized(lock) {
@@ -76,10 +79,13 @@ internal class IsolatedThumbnailCache(
     }
   }
 
-  fun recordTerminalFailure(key: CacheKey) {
+  fun recordTerminalFailure(key: CacheKey, expectedEpoch: Long? = null) {
     synchronized(lock) {
       if (isVaultLocked() || key.lockGeneration != currentLockGeneration()) {
         clearLocked()
+        return
+      }
+      if (expectedEpoch != null && expectedEpoch != cacheEpoch) {
         return
       }
       terminalFailures[key] = true
@@ -90,7 +96,7 @@ internal class IsolatedThumbnailCache(
     }
   }
 
-  fun put(key: CacheKey, width: Int, height: Int, pixels: IntArray) {
+  fun put(key: CacheKey, width: Int, height: Int, pixels: IntArray, expectedEpoch: Long? = null) {
     val sizeBytes = pixels.size * 4
     if (sizeBytes <= 0 || sizeBytes > maxBytes) return
     val entry = Entry(width, height, pixels.clone())
@@ -98,6 +104,10 @@ internal class IsolatedThumbnailCache(
       if (isVaultLocked() || key.lockGeneration != currentLockGeneration()) {
         entry.clear()
         clearLocked()
+        return
+      }
+      if (expectedEpoch != null && expectedEpoch != cacheEpoch) {
+        entry.clear()
         return
       }
       terminalFailures.remove(key)
@@ -130,6 +140,7 @@ internal class IsolatedThumbnailCache(
   }
 
   private fun clearLocked() {
+    cacheEpoch++
     for (entry in entries.values) {
       entry.clear()
     }

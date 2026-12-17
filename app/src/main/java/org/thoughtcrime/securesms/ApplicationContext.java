@@ -328,6 +328,9 @@ public class ApplicationContext extends Application implements AppForegroundObse
   @Override
   public void onForeground() {
     Log.i(TAG, "App is now visible. Battery: " + DeviceProperties.getBatteryLevel(this) + "% (charging: " + DeviceProperties.isCharging(this) + ")");
+    if (CollieFlags.INSTANCE.getIsolatedImageThumbnails()) {
+      IsolatedThumbnailDecoder.onAppForegrounded();
+    }
 
     if (!KeyCachingService.isLocked()) {
       onStartUnlock();
@@ -930,7 +933,10 @@ public class ApplicationContext extends Application implements AppForegroundObse
   @Override
   public void onTrimMemory(int level) {
     super.onTrimMemory(level);
-    if (!isIsolatedWorkerProcess && CollieFlags.INSTANCE.getIsolatedImageThumbnails() && level >= TRIM_MEMORY_UI_HIDDEN) {
+    boolean shouldTrim = level >= TRIM_MEMORY_UI_HIDDEN ||
+      level == TRIM_MEMORY_RUNNING_LOW ||
+      level == TRIM_MEMORY_RUNNING_CRITICAL;
+    if (!isIsolatedWorkerProcess && CollieFlags.INSTANCE.getIsolatedImageThumbnails() && shouldTrim) {
       IsolatedThumbnailDecoder.onTrimMemory();
     }
   }

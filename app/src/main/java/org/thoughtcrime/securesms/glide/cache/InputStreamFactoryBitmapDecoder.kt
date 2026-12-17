@@ -12,11 +12,14 @@ import com.bumptech.glide.Registry
 import com.bumptech.glide.load.Option
 import com.bumptech.glide.load.Options
 import com.bumptech.glide.load.ResourceDecoder
+import com.bumptech.glide.load.engine.GlideException
 import com.bumptech.glide.load.engine.Resource
 import com.bumptech.glide.load.engine.bitmap_recycle.BitmapPool
 import com.bumptech.glide.load.resource.bitmap.BitmapResource
+import org.signal.core.util.bitmaps.ImageSizeLimit
 import org.signal.glide.common.io.InputStreamFactory
 import org.signal.glide.load.resource.bitmap.Downsampler
+import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.glide.isolated.IsolatedThumbnailDecoder
 
 /**
@@ -61,6 +64,9 @@ class InputStreamFactoryBitmapDecoder(
         requestedHeight = height
       )
       return BitmapResource.obtain(bitmap, pool) as Resource<Bitmap?>?
+    }
+    if (!bypass && CollieFlags.isolatedImageThumbnails && source.create().use { ImageSizeLimit.exceedsLimit(it) }) {
+      throw GlideException("Image is too large to decode")
     }
     return downsampler.decode(source, width, height, options)
   }

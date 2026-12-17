@@ -62,6 +62,7 @@ class IsolatedThumbnailDecoder(private val context: Context) {
 
     private val poolLock = Any()
     @Volatile private var workerPool: IsolatedWorkerPool<IIsolatedThumbnailDecoder>? = null
+    @Volatile private var appForeground = true
 
     private val decodeExecutor = concurrentExecutor("thumbnail-decode", maxConcurrentWorkers * 2)
     private val inputExecutor = concurrentExecutor("thumbnail-input", maxConcurrentWorkers)
@@ -88,7 +89,10 @@ class IsolatedThumbnailDecoder(private val context: Context) {
           isEnabled = { isEnabled() },
           isVaultLocked = { KeyCachingService.isLocked() },
           currentLockGeneration = { KeyCachingService.getLockGeneration() }
-        ).also { workerPool = it }
+        ).also {
+          it.setForeground(appForeground)
+          workerPool = it
+        }
       }
     }
 
@@ -107,10 +111,8 @@ class IsolatedThumbnailDecoder(private val context: Context) {
 
     @JvmStatic
     fun prewarm(context: Context) {
-      if (!isEnabled() || KeyCachingService.isLocked()) return
-      val pool = getOrCreatePool(context)
-      pool.setForeground(true)
-      pool.prewarm()
+      if (!isEnabled() || KeyCachingService.isLocked() || !appForeground) return
+      getOrCreatePool(context).prewarm()
     }
 
     @JvmStatic
@@ -122,12 +124,18 @@ class IsolatedThumbnailDecoder(private val context: Context) {
 
     @JvmStatic
     fun onAppBackgrounded() {
-      workerPool?.setForeground(false)
+      synchronized(poolLock) {
+        appForeground = false
+        workerPool?.setForeground(false)
+      }
     }
 
     @JvmStatic
     fun onAppForegrounded() {
-      workerPool?.setForeground(true)
+      synchronized(poolLock) {
+        appForeground = true
+        workerPool?.setForeground(true)
+      }
     }
 
     @JvmStatic
@@ -234,6 +242,8 @@ class IsolatedThumbnailDecoder(private val context: Context) {
     if (isCancelled() || KeyCachingService.isLocked() || lockGeneration != KeyCachingService.getLockGeneration()) {
       throw IOException("Thumbnail request rejected: vault locked or cancelled")
     }
+
+    val cacheEpoch = sessionCache.currentEpoch()
 
     if (cacheKey != null) {
       if (sessionCache.isTerminalFailure(cacheKey)) {
@@ -368,7 +378,7 @@ class IsolatedThumbnailDecoder(private val context: Context) {
       } catch (e: ExecutionException) {
         val cause = inputFailure.get() ?: e.cause ?: e
         if (cause is ThumbnailPipeProtocol.TerminalDecodeRejectionException && cacheKey != null) {
-          sessionCache.recordTerminalFailure(cacheKey)
+          sessionCache.recordTerminalFailure(cacheKey, cacheEpoch)
         }
         if (cause is IOException) throw cause
         throw IOException("Isolated thumbnail decode failed", cause)
@@ -388,7 +398,7 @@ class IsolatedThumbnailDecoder(private val context: Context) {
         frame.pixels.fill(0)
         val cause = e.cause ?: e
         if (cause is ThumbnailPipeProtocol.TerminalDecodeRejectionException && cacheKey != null) {
-          sessionCache.recordTerminalFailure(cacheKey)
+          sessionCache.recordTerminalFailure(cacheKey, cacheEpoch)
         }
         if (cause is IOException) throw cause
         throw IOException("Unable to supply thumbnail bytes", cause)
@@ -400,7 +410,7 @@ class IsolatedThumbnailDecoder(private val context: Context) {
       }
 
       if (cacheKey != null) {
-        sessionCache.put(cacheKey, frame.width, frame.height, frame.pixels)
+        sessionCache.put(cacheKey, frame.width, frame.height, frame.pixels, cacheEpoch)
       }
 
       return createBitmapFromPixels(frame.width, frame.height, frame.pixels)
