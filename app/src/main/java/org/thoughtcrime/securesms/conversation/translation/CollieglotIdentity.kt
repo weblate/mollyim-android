@@ -20,9 +20,29 @@ import java.security.MessageDigest
 
 internal data class VerifiedTranslationService(val component: ComponentName, val uid: Int)
 
+internal enum class CollieglotInstallState {
+  NOT_INSTALLED,
+  UNAPPROVED_VERSION,
+  VERIFIED
+}
+
 /** Approval is for one reviewed monolithic APK and its current signer. */
 internal class CollieglotIdentity(context: Context) {
   private val packageManager = context.packageManager
+
+  @WorkerThread
+  fun installState(): CollieglotInstallState {
+    if (!configured || Build.VERSION.SDK_INT < 28) return CollieglotInstallState.NOT_INSTALLED
+    if (verifiedPackage() != null) return CollieglotInstallState.VERIFIED
+    return try {
+      packageManager.getPackageInfo(PACKAGE, 0)
+      CollieglotInstallState.UNAPPROVED_VERSION
+    } catch (_: PackageManager.NameNotFoundException) {
+      CollieglotInstallState.NOT_INSTALLED
+    } catch (_: RuntimeException) {
+      CollieglotInstallState.NOT_INSTALLED
+    }
+  }
 
   @WorkerThread
   fun service(): VerifiedTranslationService? {

@@ -5,16 +5,23 @@
 
 package org.thoughtcrime.securesms.components.settings.app.collie
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.signal.appsettings.collie.CollieSettingsScreen
 import org.signal.appsettings.routes.AppSettingsNavigationEvent
 import org.signal.appsettings.routes.AppSettingsRoute
@@ -23,6 +30,11 @@ import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.components.settings.TextFiltersDialog
 import org.thoughtcrime.securesms.components.settings.app.AppSettingsRepository
 import org.thoughtcrime.securesms.components.settings.app.labs.LabsSettingsViewModel
+import org.thoughtcrime.securesms.conversation.translation.CollieglotIdentity
+import org.thoughtcrime.securesms.conversation.translation.CollieglotSetupDialog
+import org.thoughtcrime.securesms.conversation.translation.binderCall
+import org.thoughtcrime.securesms.conversation.translation.collieglotStatusLabel
+import org.thoughtcrime.securesms.conversation.translation.rememberCollieglotChoices
 import org.thoughtcrime.securesms.conversation.v2.data.ConversationTextFilters
 import org.thoughtcrime.securesms.database.CollieDeleteSanitizer
 import org.thoughtcrime.securesms.flags.CollieFlags
@@ -57,6 +69,32 @@ fun CollieSettingsEntry(parentEventEmitter: (AppSettingsNavigationEvent) -> Unit
     )
   }
 
+  val showOfflineTranslation = CollieFlags.inlineTranslation && CollieglotIdentity.configured
+  var showCollieglotDialog by rememberSaveable { mutableStateOf(false) }
+  var collieglotRefresh by remember { mutableIntStateOf(0) }
+  val collieglotIdentity = remember(context) { CollieglotIdentity(context) }
+  val collieglotChoices = if (showOfflineTranslation) rememberCollieglotChoices(collieglotIdentity, collieglotRefresh) else null
+  val collieglotStatus = if (showOfflineTranslation) collieglotStatusLabel(collieglotChoices) else null
+  val collieglotScope = rememberCoroutineScope()
+  val collieglotOnboarding = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { collieglotRefresh++ }
+  if (showOfflineTranslation && showCollieglotDialog) {
+    CollieglotSetupDialog(
+      choices = collieglotChoices,
+      onLaunchOnboarding = {
+        collieglotScope.launch {
+          val intent = withContext(Dispatchers.IO) { collieglotIdentity.onboardingIntent() }
+          if (intent != null) {
+            binderCall { collieglotOnboarding.launch(intent) }
+          } else {
+            collieglotRefresh++
+          }
+        }
+      },
+      onRetry = { collieglotRefresh++ },
+      onDismiss = { showCollieglotDialog = false }
+    )
+  }
+
   CollieSettingsScreen(
     state = state,
     onEvent = viewModel::onEvent,
@@ -82,6 +120,8 @@ fun CollieSettingsEntry(parentEventEmitter: (AppSettingsNavigationEvent) -> Unit
     },
     onTextFiltersClick = if (CollieFlags.textFilters) ({ editingTextFilters = true }) else null,
     textFiltersActiveCount = if (CollieFlags.textFilters) ConversationTextFilters.ruleCount(globalTextFilters) else 0,
+    offlineTranslationStatus = collieglotStatus,
+    onOfflineTranslationClick = if (showOfflineTranslation) ({ showCollieglotDialog = true }) else null,
     onAppUpdatesClick = { parentEventEmitter.navigateTo(AppSettingsRoute.AppUpdates) },
     showSwipeToArchive = CollieFlags.disableSwipeToArchive,
     swipeToArchive = swipeToArchive,

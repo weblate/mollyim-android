@@ -40,6 +40,7 @@ object CollieSettingsTestTags {
   const val ROW_SWIPE_TO_REPLY = "collie-swipe-to-reply"
   const val ROW_SWIPE_TO_ARCHIVE = "collie-swipe-to-archive"
   const val ROW_TEXT_FILTERS = "collie-text-filters"
+  const val ROW_OFFLINE_TRANSLATION = "collie-offline-translation"
   const val ROW_VOICE_NOTE_AUDIO_FOCUS = "collie-voice-note-audio-focus"
   const val SECTION_PRIVACY = "collie-privacy-section"
   const val ROW_GROUP_PRIVACY = "collie-group-privacy"
@@ -86,6 +87,8 @@ fun CollieSettingsScreen(
   onUsbLockClicked: () -> Unit = {},
   onTextFiltersClick: (() -> Unit)? = null,
   textFiltersActiveCount: Int = 0,
+  offlineTranslationStatus: String? = null,
+  onOfflineTranslationClick: (() -> Unit)? = null,
   showBluetoothVoiceNoteInput: Boolean = false,
   showDeletedMessageCleanup: Boolean = false,
   deletedMessageCleanupEnabled: Boolean = false,
@@ -99,7 +102,11 @@ fun CollieSettingsScreen(
     modifier = modifier,
     expandableTitle = true
   ) { contentPadding ->
-    val showChats = showSwipeToReplyDirection || showSwipeToArchive || onTextFiltersClick != null || showVoiceNoteAudioFocus
+    val showChats = showSwipeToReplyDirection ||
+      showSwipeToArchive ||
+      onTextFiltersClick != null ||
+      onOfflineTranslationClick != null ||
+      showVoiceNoteAudioFocus
     val showPrivacy = showGroupPrivacy || showCalls
 
     AppSettingsLazyColumn(
@@ -192,6 +199,31 @@ fun CollieSettingsScreen(
               },
               onClick = onTextFiltersClick,
               modifier = Modifier.testTag(CollieSettingsTestTags.ROW_TEXT_FILTERS)
+            )
+          }
+        }
+
+        if (onOfflineTranslationClick != null) {
+          item {
+            Rows.TextRow(
+              text = {
+                TextAndLabel(
+                  text = stringResource(R.string.CollieSettings__offline_translation),
+                  label = stringResource(R.string.CollieSettings__offline_translation_summary)
+                )
+              },
+              trailingIcon = offlineTranslationStatus?.let { status ->
+                {
+                  Text(
+                    text = status,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(start = 16.dp)
+                  )
+                }
+              },
+              onClick = onOfflineTranslationClick,
+              modifier = Modifier.testTag(CollieSettingsTestTags.ROW_OFFLINE_TRANSLATION)
             )
           }
         }
