@@ -376,14 +376,40 @@ device_export = false
 match_keys = ["collie_locked_push"]
 reason = "Push state readable while the app is locked: pending endpoints sealed with an Android Keystore key, pairing confirmations, and enrollment flags; bound to this install's Keystore and relay enrollment"
 
-[settings."collie.setup"]
+[settings."collie.whats_new"]
 layer = "setup"
 storage = "signal_store"
 owner = "installation"
 v2_backup = false
 device_export = false
-match_keys = ["collie.setup.*", "collie.whats_new.*"]
-reason = "Per-install setup checklist dismissals, snoozed banners, and release-notes read state"
+match_keys = ["collie.whats_new.*"]
+reason = "Release notes read on this phone; one app version, whichever account is open"
+
+[settings."collie.setup.hidden_items"]
+layer = "setup"
+storage = "signal_store"
+owner = "account"
+v2_backup = false
+device_export = false
+reason = "Unfinished setup items hidden on this phone. One list mixes phone items with backups, so sharing it could hide that another account has no backups"
+
+[settings."collie.setup.banner_snoozed_until"]
+layer = "setup"
+storage = "signal_store"
+owner = "installation"
+v2_backup = false
+device_export = false
+match_keys = ["collie.setup.banner_snoozed_until.*"]
+reason = "Snoozed banners about this phone: notifications, push app and background limits"
+
+# Narrower than the prefix above: each account has its own push registration.
+[settings."collie.setup.banner_snoozed_until.PUSH_FAILING"]
+layer = "setup"
+storage = "signal_store"
+owner = "account"
+v2_backup = false
+device_export = false
+reason = "Snoozed banner about one account's push registration on this phone"
 
 [settings."pref_backup_round_sync_task_id"]
 layer = "backup-round-sync"
