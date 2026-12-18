@@ -58,7 +58,7 @@ class WorkflowContractTests(unittest.TestCase):
                     self.assertIsInstance(permissions, dict)
                     self.assertLessEqual(set(permissions.values()), {"read", "none"})
 
-    def test_only_direct_beta_dispatch_opts_into_strict_preparation(self):
+    def test_only_direct_dispatch_of_main_opts_into_strict_preparation(self):
         build = self.workflow["jobs"]["build"]
         environments = [scope.get("env", {}) for scope in (self.workflow, build, *build["steps"])]
         expressions = [env[STRICT_PREP] for env in environments if STRICT_PREP in env]
@@ -67,7 +67,6 @@ class WorkflowContractTests(unittest.TestCase):
             ("github.event_name", "'workflow_dispatch'"),
             ("github.repository", "'0cwa/collieim-android'"),
             ("github.ref", "'refs/heads/main'"),
-            ("inputs.edition", "'beta'"),
             ("inputs.ref", "github.sha"),
             # A reusable workflow can inherit workflow_dispatch from its caller.
             ("github.workflow_ref", "job.workflow_ref"),
@@ -82,6 +81,35 @@ class WorkflowContractTests(unittest.TestCase):
                 # predicate order can change without weakening the gate.
                 self.assertCountEqual([frozenset(pair) for pair in comparisons],
                                       [frozenset(pair) for pair in gates])
+
+    def test_main_builds_exactly_the_edition_a_merge_releases(self):
+        jobs = read_workflow("pr.yml")["jobs"]
+        beta = jobs["beta-release-build"]
+        self.assertEqual(beta["env"], {"COLLIE_BUILD_EDITION": "beta", STRICT_PREP: "1"})
+        self.assertEqual(beta["if"], "${{ needs.changes.outputs.beta_release == 'true' }}")
+        detect = next(step for step in jobs["changes"]["steps"] if step.get("id") == "beta")
+        self.assertEqual(detect["if"], "github.event_name == 'push' && github.ref == 'refs/heads/main'")
+
+        script = jobs["security-readiness"]["steps"][0]["run"]
+        # event, build changed, TrailBlazer release, Stable build, TrailBlazer build, passes
+        for event, changed, release, stable, trailblazer, passes in (
+            ("push", "true", "true", "skipped", "success", True),
+            ("push", "true", "true", "skipped", "failure", False),
+            ("push", "true", "true", "skipped", "skipped", False),
+            ("push", "true", "false", "success", "skipped", True),
+            ("push", "true", "false", "skipped", "skipped", False),
+            ("push", "true", "false", "failure", "skipped", False),
+            ("pull_request", "false", "", "skipped", "skipped", True),
+            ("pull_request", "true", "", "success", "skipped", True),
+            ("pull_request", "true", "", "skipped", "skipped", False),
+        ):
+            with self.subTest(event=event, release=release, stable=stable, trailblazer=trailblazer):
+                result = subprocess.run(["bash", "-e", "-c", script], capture_output=True, env={
+                    "GITHUB_EVENT_NAME": event, "BUILD_CHANGED": changed, "DOCS_ONLY": "false",
+                    "CHANGES_RESULT": "success", "UNIT_TESTS_RESULT": "success", "BETA_RELEASE": release,
+                    "PRODUCTION_BUILD_RESULT": stable, "BETA_RELEASE_BUILD_RESULT": trailblazer,
+                })
+                self.assertEqual(result.returncode == 0, passes, result.stderr)
 
     def test_reusable_release_build_defaults_to_stable(self):
         self.assertEqual(self.workflow["on"]["workflow_call"]["inputs"]["edition"]["default"], "stable")

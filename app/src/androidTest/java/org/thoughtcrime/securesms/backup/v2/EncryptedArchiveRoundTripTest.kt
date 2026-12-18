@@ -44,6 +44,7 @@ class EncryptedArchiveRoundTripTest {
     const val TAG = "EncryptedRoundTrip"
     const val MINIMUM_BACKUP_BYTES = 64 * 1024
     const val COPIES = 250
+    const val MAX_PADDING_DRAWS = 8
     const val PERIODIC_FLUSH_THRESHOLD = 8 * 1024
     const val LARGEST_COUNT = 3
     const val SPREAD_COUNT = 8
@@ -141,7 +142,9 @@ class EncryptedArchiveRoundTripTest {
     val sizes = mutableListOf<Int>()
     var largestBackup = ByteArray(0)
 
-    repeat(4) {
+    // libsignal draws the padding size, so two writes can land on the same size by chance. Keep writing until two
+    // sizes differ; MAX_PADDING_DRAWS bounds the run if padding were not randomized at all.
+    while (sizes.distinct().size < 2 && sizes.size < MAX_PADDING_DRAWS) {
       val out = ByteArrayOutputStream()
       EncryptedBackupWriter.createForLocalOrLinking(SignalStore.backup.messageBackupKey, SELF_ACI, out, append = { out.write(it) }).use { writer ->
         writer.write(header)

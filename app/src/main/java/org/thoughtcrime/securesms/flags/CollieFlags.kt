@@ -9,6 +9,9 @@ import org.thoughtcrime.securesms.BuildConfig
 
 /** Build-variant flags for Collie-only features. */
 object CollieFlags {
+  val settingsBackup: Boolean
+    get() = BuildConfig.TRAILBLAZER_BETA
+
   /** Enables Material You and user-selected app appearance choices in both Collie editions. */
   val userTheming: Boolean
     get() = true
@@ -115,9 +118,9 @@ object CollieFlags {
   val externalAvatarPicker: Boolean
     get() = BuildConfig.TRAILBLAZER_BETA
 
-  /** Gates pause/resume during locked voice-note recording in TrailBlazer Beta. */
+  /** Gates pause/resume during locked voice-note recording. */
   val voiceNoteRecordingPause: Boolean
-    get() = BuildConfig.TRAILBLAZER_BETA
+    get() = true
 
   /** Gates Group Hubs organization and screens in TrailBlazer Beta. */
   val groupHubs: Boolean
@@ -147,9 +150,9 @@ object CollieFlags {
   val confirmPhoneNumberExposure: Boolean
     get() = true
 
-  /** Gates inline search filter chips, date presets, per-field clear, and date-range validation in TrailBlazer Beta. */
+  /** Gates inline search filter chips, date presets, per-field clear, and date-range validation. */
   val searchFilterChips: Boolean
-    get() = BuildConfig.TRAILBLAZER_BETA
+    get() = true
 
   /** Enables saving expanded profile and group photos to device storage in both Collie editions. */
   val saveProfilePhotos: Boolean

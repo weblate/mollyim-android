@@ -764,9 +764,30 @@ def pr_markdown(report):
              "- Affected security domains: " + (", ".join(f"{k} ({v})" for k, v in sorted(domains.items())) or "none identified") + ".", ""]
     if hotspots:
         lines.append("Repeated hotspots: " + ", ".join(inline_code(p) for p in hotspots[:12]) + ".")
+    lines += busy_upstream_lines(base, head)
     if string_edits:
         lines.append("Localized strings: " + ", ".join(inline_code(p) for p in string_edits[:12]) + ".")
     return "\n".join(lines).rstrip() + "\n"
+
+
+def busy_upstream_lines(base, head):
+    """Summarize busy upstream files with the same rules the required PR check enforces."""
+    try:
+        import check_upstream_hotspots as busy
+        busy.REPO_DIR = REPO
+        release, rows = busy.busy_file_edits(base, head)
+    except (ImportError, OSError, subprocess.CalledProcessError):
+        return ["", "Busy upstream files: unavailable."]
+    if release is None:
+        return []
+    over = [row for row in rows if row[1] > busy.DEFAULT_MAX_HUNKS]
+    lines = ["", f"Busy upstream files edited ({busy.DEFAULT_MIN_COMMITS}+ Signal commits in the "
+             f"{busy.DEFAULT_DAYS} days before {inline_code(release)}): **{len(rows)}**; "
+             f"over the {busy.DEFAULT_MAX_HUNKS}-hunk budget: **{len(over)}**."]
+    if over:
+        lines.append("Over budget: " + ", ".join(
+            f"{inline_code(path)} ({hunks} hunks, {commits} Signal commits)" for path, hunks, commits in over[:12]) + ".")
+    return lines
 
 
 def upstream_delta_stats(base, head, exact_paths, attr_source=None):

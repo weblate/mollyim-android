@@ -9,6 +9,7 @@ import androidx.documentfile.provider.DocumentFile
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import kotlinx.coroutines.runBlocking
+import net.zetetic.database.sqlcipher.SQLiteDatabase
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -26,6 +27,7 @@ import org.signal.core.util.Result
 import org.signal.core.util.Stopwatch
 import org.signal.core.util.androidx.DocumentFileInfo
 import org.signal.libsignal.zkgroup.profiles.ProfileKey
+import org.signal.storage.keyvalue.KeyValueDatabase
 import org.thoughtcrime.securesms.attachments.DatabaseAttachment
 import org.thoughtcrime.securesms.attachments.PointerAttachment
 import org.thoughtcrime.securesms.backup.v2.barkup.BarkupArchive
@@ -49,6 +51,8 @@ import org.whispersystems.signalservice.api.messages.SignalServiceAttachmentRemo
 import java.io.File
 import java.nio.file.Files
 import java.util.Optional
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 
 @RunWith(AndroidJUnit4::class)
@@ -175,6 +179,86 @@ class SelectiveLocalBackupTest {
       assertTrue(SignalDatabase.attachments.getAttachmentsForMessage(viewOnce.id).isEmpty())
     } finally {
       directory.deleteRecursively()
+    }
+  }
+
+  @Test
+  fun changesLeftInTheLogByABlockedCheckpointAreBackedUp() = runBlocking {
+    val recipient = harness.others.single()
+    val messages = SignalDatabase.rawDatabase
+    val settings = KeyValueDatabase.getInstance(harness.application).writableDatabase
+    val sentAt = System.currentTimeMillis() - 2
+    seedSelectiveBackupMessage(recipient, sentAt, "Before the reader", emptyList())
+    SignalStore.settings.isLinkPreviewsEnabled = true
+    SignalStore.blockUntilAllWritesFinished()
+
+    val directory = Files.createTempDirectory(harness.context.cacheDir.toPath(), "blocked-checkpoint").toFile()
+    try {
+      val archive = withOpenReaders(messages, settings) {
+        seedSelectiveBackupMessage(recipient, sentAt + 1, "Only in the log", emptyList())
+        SignalStore.settings.isLinkPreviewsEnabled = false
+        SignalStore.blockUntilAllWritesFinished()
+        assertCheckpointBlocked(messages)
+        assertCheckpointBlocked(settings)
+        exportLocal(directory, BackupMediaSelection.ALL)
+      }
+
+      // Change the live data again, so that only a real restore can bring back the backed-up state.
+      seedSelectiveBackupMessage(recipient, sentAt + 2, "After the backup", emptyList())
+      SignalStore.settings.isLinkPreviewsEnabled = true
+
+      val restore = LocalArchiver.import(archive.snapshot, selfData(), SignalStore.backup.messageBackupKey) { it() }
+      assertTrue("V2 restore failed: $restore", restore is Result.Success)
+      assertEquals("Before the reader", SignalDatabase.messages.getMessagesBySentTimestamp(sentAt).single().body)
+      assertEquals("Only in the log", SignalDatabase.messages.getMessagesBySentTimestamp(sentAt + 1).single().body)
+      assertTrue(SignalDatabase.messages.getMessagesBySentTimestamp(sentAt + 2).isEmpty())
+      assertFalse(SignalStore.settings.isLinkPreviewsEnabled)
+    } finally {
+      directory.deleteRecursively()
+    }
+  }
+
+  /** Runs [block] while another thread holds a read transaction on each database, which stops checkpoints from finishing. */
+  private fun <T> withOpenReaders(vararg databases: SQLiteDatabase, block: () -> T): T {
+    val executor = Executors.newSingleThreadExecutor()
+    val release = CountDownLatch(1)
+    val ready = CountDownLatch(1)
+    // An idle pool lends its only write connection to a reader, which would then block every write. Holding that connection
+    // until the readers have started makes the pool open a separate one for them.
+    val writing = databases.onEach { it.beginTransaction() }.toMutableList()
+    val readers = executor.submit {
+      val open = mutableListOf<SQLiteDatabase>()
+      try {
+        databases.forEach { database ->
+          database.beginTransactionReadOnly()
+          open += database
+          database.query("SELECT COUNT(*) FROM sqlite_master").use { it.moveToFirst() }
+        }
+        ready.countDown()
+        release.await()
+      } finally {
+        open.forEach { it.endTransaction() }
+      }
+    }
+    try {
+      assertTrue("The readers did not start", ready.await(30, TimeUnit.SECONDS))
+      writing.forEach { it.endTransaction() }
+      writing.clear()
+      return block()
+    } finally {
+      writing.forEach { it.endTransaction() }
+      release.countDown()
+      executor.shutdown()
+      readers.get(30, TimeUnit.SECONDS)
+    }
+  }
+
+  private fun assertCheckpointBlocked(database: SQLiteDatabase) {
+    database.query("PRAGMA wal_checkpoint(TRUNCATE)").use { cursor ->
+      assertTrue(cursor.moveToFirst())
+      val (busy, logged, moved) = List(3) { cursor.getInt(it) }
+      assertEquals("The checkpoint was not blocked", 1, busy)
+      assertTrue("No change was left in the log: $moved of $logged pages moved", moved < logged)
     }
   }
 

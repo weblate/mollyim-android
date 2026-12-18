@@ -16,6 +16,7 @@ object CollieReleaseNotes {
   const val STABLE_8_36_3_3 = "stable-8.36.3-3"
   const val STABLE_8_37_3_2 = "stable-8.37.3-2"
   const val STABLE_8_39_2_1 = "stable-8.39.2-1"
+  const val STABLE_8_39_5_1 = "stable-8.39.5-1"
 
   data class Highlight(@StringRes val title: Int, @StringRes val body: Int, val titleIncludesSignalVersion: Boolean = false)
 
@@ -89,12 +90,24 @@ object CollieReleaseNotes {
     )
   )
 
+  private val stable83951 = Edition(
+    id = STABLE_8_39_5_1,
+    highlights = listOf(
+      Highlight(R.string.CollieWhatsNew__search_chips_title, R.string.CollieWhatsNew__search_chips_body),
+      Highlight(R.string.CollieWhatsNew__voice_note_pause_title, R.string.CollieWhatsNew__voice_note_pause_body),
+      Highlight(R.string.CollieWhatsNew__save_photos_title, R.string.CollieWhatsNew__save_photos_body),
+      Highlight(R.string.CollieWhatsNew__signal_pairing_title, R.string.CollieWhatsNew__signal_pairing_body),
+      Highlight(R.string.CollieWhatsNew__signal_title, R.string.CollieWhatsNew__signal_body, titleIncludesSignalVersion = true)
+    )
+  )
+
   /** Missing or unknown editions never fall back to another release's highlights. */
   fun edition(id: String?): Edition? = when (id) {
     SETUP_AND_PUSH_HEALTH -> setupAndPushHealth
     STABLE_8_36_3_3 -> stable83633
     STABLE_8_37_3_2 -> stable83732
     STABLE_8_39_2_1 -> stable83921
+    STABLE_8_39_5_1 -> stable83951
     else -> null
   }
 }

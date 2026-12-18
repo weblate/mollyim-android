@@ -10,6 +10,8 @@
       "app_apk": "app/build/outputs/apk/prodWebsite/debug/app-prod-website-debug.apk",
       "test_apk": "app/build/outputs/apk/androidTest/prodWebsite/debug/app-prod-website-debug-androidTest.apk",
       "classes": [
+        "org.thoughtcrime.securesms.search.SearchFilterChipsDeviceTest",
+        "org.thoughtcrime.securesms.conversation.v2.VoiceNoteRecordingPauseInstrumentationTest",
         "org.thoughtcrime.securesms.main.setup.StableReleaseNotesScreenshotTest",
         "org.thoughtcrime.securesms.wallpaper.crop.PhotoWallpaperAutomaticColorTest",
         "org.thoughtcrime.securesms.apkupdate.CollieUpdateSettingsTest",
@@ -27,6 +29,8 @@
         "org.thoughtcrime.securesms.mediapreview.MediaThemeRuntimeTest"
       ],
       "methods": {
+        "org.thoughtcrime.securesms.search.SearchFilterChipsDeviceTest": ["searchFiltersRespectEditionGateAndValidateDates", "pickingAnAuthorWithoutADateRangeAppliesTheAuthorFilter"],
+        "org.thoughtcrime.securesms.conversation.v2.VoiceNoteRecordingPauseInstrumentationTest": ["lockedRecordingCanPauseResumeAndSend", "sendingWhilePausedStoresAPlayableVoiceNote", "cancelingWhilePausedDoesNotSaveOrSendARecording"],
         "org.thoughtcrime.securesms.main.setup.StableReleaseNotesScreenshotTest": ["stableReleaseActionOpensWhatsNewHighlightsAndCapturesBothScreens", "preparedStableReleaseShowsItsHighlights"],
         "org.thoughtcrime.securesms.wallpaper.crop.PhotoWallpaperAutomaticColorTest": ["photoColorReachesThePickerPreviewAndReadableOutgoingBubbles"],
         "org.thoughtcrime.securesms.apkupdate.CollieUpdateSettingsTest": ["androidVerifiesThePinnedRepositorySigner", "updateSettingsShowTheReleaseAndOpenOnlyTheOfficialPage"],
@@ -57,6 +61,7 @@
         }
       ],
       "instrumentation_args": {
+        "org.thoughtcrime.securesms.conversation.v2.VoiceNoteRecordingPauseInstrumentationTest": {"voiceNotePauseProof": "true"},
         "org.thoughtcrime.securesms.apkupdate.CollieUpdateSettingsTest": {"collieTestStopLauncher": "true"}
       }
     },

@@ -559,6 +559,20 @@ internal class BarkupRestoreRepository(
         val stagedComplete = fetchSnapshotMediaLocked(session, client, stagedWithoutMedia, activeCheck)
 
         coroutineContext.ensureActive()
+        if (CollieFlags.settingsBackup) {
+          val settings = requireContainedInStaging(File(stagedComplete.snapshotDir, SnapshotFileSystem.SETTINGS_NAME))
+          Files.deleteIfExists(settings.toPath())
+          try {
+            Files.newOutputStream(settings.toPath(), java.nio.file.StandardOpenOption.CREATE_NEW).use { output ->
+              client.downloadSnapshotMember(targetTimestamp, SnapshotFileSystem.SETTINGS_NAME, output, maxBytes = 9L * 1024 * 1024)
+            }
+          } catch (error: IOException) {
+            coroutineContext.ensureActive()
+            // An absent member is normal. An incomplete one triggers the non-fatal restore warning.
+            if (error is BarkupHttpException && error.status in setOf(400, 404, 405, 422)) Files.deleteIfExists(settings.toPath())
+          }
+          activeCheck()
+        }
         promoteActiveToHandoffLocked(stagedComplete)
       } catch (error: IOException) {
         coroutineContext.ensureActive()

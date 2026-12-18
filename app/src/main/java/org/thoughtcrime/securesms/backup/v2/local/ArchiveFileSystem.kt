@@ -381,6 +381,8 @@ class ArchiveFileSystem private constructor(private val context: Context, root: 
  */
 class SnapshotFileSystem(private val context: Context, private val snapshotDirectoryName: String, val workingSnapshotDirectoryName: String, private val root: DocumentFile) {
   companion object {
+    const val SETTINGS_NAME = "collie-settings"
+    private const val COMPANION_NAME = "device.collie-settings"
     const val MAIN_NAME = "main"
     const val METADATA_NAME = "metadata"
     const val FILES_NAME = "files"
@@ -397,6 +399,22 @@ class SnapshotFileSystem(private val context: Context, private val snapshotDirec
    * Creates an unnamed snapshot file system for use in importing.
    */
   constructor(context: Context, root: DocumentFile) : this(context, "", "", root)
+
+  internal fun writeSettings(data: ByteArray, companion: Boolean) {
+    val name = if (companion) COMPANION_NAME else SETTINGS_NAME
+    // RawDocumentFile appends .bin for application/octet-stream. Preserve the exact wire name.
+    val file = root.createFile("application/vnd.collie.settings", name) ?: throw IOException("Could not create settings file")
+    if (file.name != name) throw IOException("Unexpected settings filename")
+    val stream = file.outputStream(context) ?: throw IOException("Could not open settings file")
+    stream.use { it.write(data) }
+  }
+
+  internal fun settingsInputStream(): InputStream? {
+    val file = root.findFile(SETTINGS_NAME) ?: return null
+    return file.inputStream(context) ?: throw IOException("Could not open settings file")
+  }
+
+  internal fun settingsCompanionUri(): Uri? = root.findFile(COMPANION_NAME)?.uri
 
   fun mainOutputStream(): OutputStream? {
     return root.newFile(MAIN_NAME)?.outputStream(context)

@@ -160,12 +160,6 @@ CANONICAL_REMOTE = re.compile(
     re.IGNORECASE,
 )
 
-RECURRING_HOTSPOTS = {
-    "ApplicationContext.java", "AndroidManifest.xml", "app/build.gradle.kts",
-    "AppSettingsActivity.kt", "AttachmentTable.kt", "MediaTable.kt",
-    "ContactsSyncAdapter.java", "IncomingMessageObserver.kt", "LinkPreviewUtil.java",
-}
-
 SIGNAL_DATABASE_MIGRATIONS_PATH = (
     "app/src/main/java/org/thoughtcrime/securesms/database/helpers/SignalDatabaseMigrations.kt"
 )
@@ -190,23 +184,36 @@ def report_soft_fork_advisories(base):
         print(f"Soft-fork advisory unavailable: {result.stderr.strip()}")
         return
     changed_path = ""
-    hotspot_hunks = {}
     inline_strings = []
     for line in result.stdout.splitlines():
         if line.startswith("diff --git "):
             changed_path = ""
         elif line.startswith("+++ b/"):
             changed_path = line[6:]
-        elif line.startswith("@@") and Path(changed_path).name in RECURRING_HOTSPOTS:
-            hotspot_hunks[changed_path] = hotspot_hunks.get(changed_path, 0) + 1
         elif (line.startswith("+") and not line.startswith("+++")
               and re.fullmatch(r"app/src/main/res/values[^/]*/strings\.xml", changed_path)):
             inline_strings.append(changed_path)
     for path in sorted(set(inline_strings)):
         print(f"WARN: inline addition in upstream strings file {path}; consider isolated Collie strings.")
-    for path, count in sorted(hotspot_hunks.items()):
-        if count > 1:
-            print(f"WARN: {path} has {count} diff hunks; review for scattered upstream changes.")
+    report_busy_upstream_files(base)
+
+
+def report_busy_upstream_files(base):
+    """Preview CI's busy-upstream-file budget. The pull request description can carry the
+    reasons CI accepts, so locally this only warns."""
+    result = subprocess.run(
+        [sys.executable, "tooling/ci/check_upstream_hotspots.py", "--base", base, "--head", "HEAD"],
+        text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+    )
+    for line in (result.stdout or "").splitlines():
+        if line.startswith("PASS: "):
+            continue
+        if line.startswith("FAIL: "):
+            line = ("WARN: " + line[len("FAIL: "):] + " over budget; CI fails unless the pull request "
+                    "description gives a Hotspot reason line for each file listed above.")
+        print(line)
+    if result.returncode not in (0, 1):
+        print(f"Busy upstream file advisory unavailable: {(result.stderr or '').strip()}")
 
 
 def _git_stdout(*args, input_text=None):
@@ -422,6 +429,7 @@ def main(argv=None):
                                       "range", base, "HEAD"]),
         run_check("Beta gating", [sys.executable, "tooling/ci/check_beta_gating.py",
                                     "--base", base, "--head", "HEAD"]),
+        run_check("Settings backup manifest", [sys.executable, "tooling/ci/check_settings_backup.py"]),
         run_check("Fastlane metadata", [sys.executable, "tooling/fastlane/check_metadata.py"]),
     ]
 
