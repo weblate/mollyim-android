@@ -49,28 +49,11 @@ object StableRecipientKeys {
   /** The key this device would export for the recipient [identity] names, or null if no row matches. */
   internal fun canonical(identity: String): String? = resolve(identity)?.let(::key)
 
-  /**
-   * Re-key per-chat entries to the identity this device exports, so preview, the stale-value check and
-   * apply all compare one key per recipient. Aliases with one value merge; conflicting aliases are
-   * dropped, independent of file order. Returns the entries and the number dropped.
-   */
-  internal fun canonicalize(imported: Map<String, String>, canonical: (String) -> String? = ::canonical): Pair<Map<String, String>, Int> {
-    val grouped = imported.entries.groupBy { (key, _) ->
-      val slash = key.indexOf('/')
-      val identity = if (slash < 0) null else key.substring(slash + 1)
-      if (identity != null && recipientIdentity.containsMatchIn(identity)) {
-        canonical(identity)?.let { key.substring(0, slash + 1) + it } ?: key
-      } else {
-        key
-      }
-    }
-    var dropped = 0
-    val result = mutableMapOf<String, String>()
-    for ((key, entries) in grouped) {
-      val values = entries.mapTo(mutableSetOf()) { it.value }
-      if (values.size == 1) result[key] = values.single() else dropped += entries.size
-    }
-    return result to dropped
+  /** Spell a per-chat settings [key] the way this device exports it. Other keys are returned unchanged. */
+  internal fun canonicalKey(key: String, canonical: (String) -> String? = ::canonical): String {
+    val identity = key.substringAfter('/', "")
+    if (!recipientIdentity.containsMatchIn(identity)) return key
+    return canonical(identity)?.let { "${key.substringBefore('/')}/$it" } ?: key
   }
 
   internal fun group(key: String): GroupId? {

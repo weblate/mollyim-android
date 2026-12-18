@@ -85,16 +85,18 @@ object GroupAdmission {
       val memberships = groups.associate { it.toString() to currentMembership(it) }
       val policy = settings?.copy(allowedPeople = settings.allowedPeople.filterTo(mutableSetOf(), ::canRestoreAllowedPerson))
       // Same baseline as setMode: accepted groups stay admitted when an imported policy turns review on.
-      val before = SignalStore.groupAdmission.read(accountId).settings.mode
-      val baseline = if (policy != null && before == GroupAdmissionMode.SIGNAL_DEFAULT && policy.mode != GroupAdmissionMode.SIGNAL_DEFAULT) {
+      val before = SignalStore.groupAdmission.read(accountId)
+      val baseline = if (policy != null && before.settings.mode == GroupAdmissionMode.SIGNAL_DEFAULT && policy.mode != GroupAdmissionMode.SIGNAL_DEFAULT) {
         existingAdmissions()
       } else {
         emptyMap()
       }
-      SignalStore.groupAdmission.update(accountId) { state ->
+      val after = SignalStore.groupAdmission.update(accountId) { state ->
         state.withRestoredHolds(policy, memberships, baseline)
       }
-      memberships.keys.forEach(::notifyGroupChanged)
+      // A policy can also hold groups the import did not select. Refresh any conversation already open on one.
+      val affected = if (policy != null) SignalDatabase.groups.getAllGroupV2Ids().map { it.toString() } else emptyList()
+      (memberships.keys + affected.filter { before.isHeld(it) != after.isHeld(it) }).forEach(::notifyGroupChanged)
       AppDependencies.databaseObserver.notifyConversationListListeners()
     }
   }
@@ -402,7 +404,8 @@ object GroupAdmission {
 
 /**
  * Leaving Signal default holds groups that relied on it and admits [baseline], the accepted groups
- * captured before the change, unless they are already held or mid-write.
+ * captured before the change, unless they are already held or mid-write. A group that stays admitted
+ * under the same membership keeps its generation, so messages already queued for it still send.
  */
 internal fun AdmissionAccountState.withMode(mode: GroupAdmissionMode, baseline: Map<String, AdmissionRecord>): AdmissionAccountState {
   val records = records.toMutableMap()
@@ -411,7 +414,15 @@ internal fun AdmissionAccountState.withMode(mode: GroupAdmissionMode, baseline: 
       if (record.status == AdmissionStatus.SIGNAL_DEFAULT) record.copy(status = AdmissionStatus.HELD, generation = UUID.randomUUID().toString()) else record
     }
     baseline.forEach { (group, record) ->
-      if (this.records[group]?.status != AdmissionStatus.HELD && this.records[group]?.pendingWrite == null) records[group] = record
+      val prior = this.records[group]
+      if (prior?.status == AdmissionStatus.HELD || prior?.pendingWrite != null) return@forEach
+      records[group] = if (prior == null || prior.membership.episode != record.membership.episode) {
+        record
+      } else if (prior.status == AdmissionStatus.SIGNAL_DEFAULT) {
+        prior.copy(status = AdmissionStatus.EXISTING_GROUP)
+      } else {
+        prior
+      }
     }
   }
   return copy(settings = settings.copy(mode = mode), records = records)

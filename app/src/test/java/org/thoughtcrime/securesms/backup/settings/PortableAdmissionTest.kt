@@ -19,6 +19,7 @@ import org.thoughtcrime.securesms.groups.v2.admission.ConsentKind
 import org.thoughtcrime.securesms.groups.v2.admission.GroupAdmissionMode
 import org.thoughtcrime.securesms.groups.v2.admission.GroupAdmissionSettings
 import org.thoughtcrime.securesms.groups.v2.admission.MembershipKind
+import org.thoughtcrime.securesms.groups.v2.admission.withMode
 import org.thoughtcrime.securesms.groups.v2.admission.withRestoredHolds
 
 class PortableAdmissionTest {
@@ -66,5 +67,24 @@ class PortableAdmissionTest {
     assertFalse(restored.isHeld("accepted"))
     assertTrue(restored.isHeld("relied"))
     assertTrue(restored.isHeld("unknown"))
+  }
+
+  @Test
+  fun `a group that stays admitted keeps its generation unless its membership changed`() {
+    val consent = AdmissionRecord(membership, AdmissionStatus.LOCAL_CONSENT, "consent")
+    val signalDefault = AdmissionRecord(membership, AdmissionStatus.SIGNAL_DEFAULT, "default")
+    val rejoined = AdmissionMembership(MembershipKind.FULL, "member:9", 9, 9)
+    val state = AdmissionAccountState(
+      account = "account",
+      records = mapOf("consent" to consent, "default" to signalDefault, "rejoined" to consent)
+    )
+    val baseline = mapOf("consent" to membership, "default" to membership, "rejoined" to rejoined)
+      .mapValues { (_, current) -> AdmissionRecord(current, AdmissionStatus.EXISTING_GROUP, "new") }
+
+    val records = state.withMode(GroupAdmissionMode.ASK_EVERY_TIME, baseline).records
+
+    assertEquals(consent, records["consent"])
+    assertEquals(signalDefault.copy(status = AdmissionStatus.EXISTING_GROUP), records["default"])
+    assertEquals(baseline["rejoined"], records["rejoined"])
   }
 }

@@ -10,6 +10,7 @@ import org.signal.core.util.Base64
 import org.thoughtcrime.securesms.backup.v2.local.SnapshotFileSystem
 import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.keyvalue.SignalStore
+import java.security.GeneralSecurityException
 
 internal object SettingsBackup {
   private fun prefs(context: Context) = context.getSharedPreferences("collie_settings_backup_local", Context.MODE_PRIVATE)
@@ -29,7 +30,7 @@ internal object SettingsBackup {
   fun companionUri(context: Context): Uri? = prefs(context).getString("companion", null)?.let(Uri::parse)
 
   fun dismissSummary(context: Context) {
-    prefs(context).edit().remove("summary").remove("companion").remove("companion_backup_id").apply()
+    prefs(context).edit().remove("summary").remove("companion").apply()
   }
 
   private fun capture(context: Context, selected: Set<String>): Map<String, String> {
@@ -51,13 +52,16 @@ internal object SettingsBackup {
   }
 
   /**
-   * A restored companion is bound to the backup's ID, which differs from this device's derived ID when the
-   * backup came from another ACI. Use the saved ID only for the companion found at restore.
+   * A companion is bound to its backup's ID, which differs from this device's derived ID when the restored
+   * backup came from another ACI. The saved ID outlives the restore notice, so the file can be picked later.
    */
-  private fun companionBackupId(context: Context, uri: Uri): ByteArray? {
-    val prefs = prefs(context)
-    if (prefs.getString("companion", null) != uri.toString()) return null
-    return prefs.getString("companion_backup_id", null)?.let { Base64.decode(it) }
+  private fun openCompanion(context: Context, encrypted: ByteArray): ByteArray {
+    return try {
+      recovery(encrypted, companion = true, encrypt = false)
+    } catch (e: GeneralSecurityException) {
+      val restoredId = prefs(context).getString("companion_backup_id", null) ?: throw e
+      recovery(encrypted, companion = true, encrypt = false, backupId = Base64.decode(restoredId))
+    }
   }
 
   fun sidecar(context: Context): ByteArray {
@@ -83,7 +87,7 @@ internal object SettingsBackup {
     secondaryAccount: Boolean = false
   ) {
     if (!CollieFlags.settingsBackup) return
-    val editor = prefs(context).edit().remove("summary").remove("companion").remove("companion_backup_id")
+    val editor = prefs(context).edit().remove("summary").remove("companion")
     val notes = mutableListOf<String>()
     try {
       val data = snapshot.settingsInputStream()?.use { SettingsCipher.readBounded(it) }
@@ -128,23 +132,23 @@ internal object SettingsBackup {
     check(CollieFlags.settingsBackup)
     require(uri.scheme == "content")
     val encrypted = requireNotNull(context.contentResolver.openInputStream(uri)).use { SettingsCipher.readBounded(it) }
-    val bytes = if (passphrase.isEmpty()) recovery(encrypted, companion = true, encrypt = false, companionBackupId(context, uri)) else SettingsCipher.passphrase(encrypted, passphrase, false)
+    val bytes = if (passphrase.isEmpty()) openCompanion(context, encrypted) else SettingsCipher.passphrase(encrypted, passphrase, false)
     return diff(context, bytes, portableOnly = false)
   }
 
   private fun diff(context: Context, bytes: ByteArray, portableOnly: Boolean): SettingsPreview {
-    val (imported, conflicts) = StableRecipientKeys.canonicalize(CollieSettingsSnapshot.decode(bytes))
+    val imported = CollieSettingsSnapshot.decode(bytes)
     val provider = DeviceChatSettings.ProviderCheck(context)
-    val preview = SettingsDiff.preview(
+    return SettingsDiff.preview(
       imported,
       portableOnly,
+      canonicalKey = { StableRecipientKeys.canonicalKey(it) },
       current = { capture(context, it) },
       validate = { key, value, portable ->
         if (portable) PortableSettings.validate(context, key, value) else DeviceSettings.validate(context, key, value, provider)
       },
       warning = { key, current, value -> DeviceSettings.warning(context, key, current, value) }
     )
-    return preview.copy(skipped = preview.skipped + conflicts)
   }
 
   fun apply(context: Context, preview: SettingsPreview, selected: Set<String>): SettingsResult {
