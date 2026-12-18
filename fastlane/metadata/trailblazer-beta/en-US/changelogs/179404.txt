@@ -1,0 +1,1 @@
+- Include Collie settings in V2 backups or export selected settings as a standalone encrypted file.
