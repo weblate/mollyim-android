@@ -707,7 +707,7 @@ object BackupRepository {
       existingDbFile.parentFile?.deleteAllFilesWithPrefix(baseName)
 
       try {
-        existingDbFile.copyTo(targetFile, overwrite = true)
+        existingDbFile.copyDatabaseTo(targetFile)
       } catch (e: IOException) {
         // TODO [backup] Gracefully handle this error
         throw IllegalStateException("Failed to copy database file!", e)
@@ -741,7 +741,7 @@ object BackupRepository {
       existingDbFile.parentFile?.deleteAllFilesWithPrefix(baseName)
 
       try {
-        existingDbFile.copyTo(targetFile, overwrite = true)
+        existingDbFile.copyDatabaseTo(targetFile)
       } catch (e: IOException) {
         // TODO [backup] Gracefully handle this error
         throw IllegalStateException("Failed to copy database file!", e)
