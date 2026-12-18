@@ -638,6 +638,9 @@ class BarkupRestoreAndPruneTest {
         "Expected network policy abort or canceled socket, got '$message'",
         message.contains("Barkup network policy changed", ignoreCase = true) ||
           message.contains("Socket closed", ignoreCase = true) ||
+          // The same closed socket can also be reported as "Socket is closed", depending on which TLS
+          // provider earlier tests in this JVM installed.
+          message.contains("Socket is closed", ignoreCase = true) ||
           message.contains("Canceled", ignoreCase = true)
       )
       assertFalse(dest.exists())

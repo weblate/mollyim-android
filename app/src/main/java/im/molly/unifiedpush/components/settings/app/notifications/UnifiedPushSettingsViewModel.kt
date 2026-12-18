@@ -201,10 +201,10 @@ class UnifiedPushSettingsViewModel(private val application: Application) : ViewM
         return@withContext PairingUi.Error(sealed.message)
       }
       val session = (sealed as PairingV1Coordinator.SealResult.Ready).session
-      when (val submitted = pairingCoordinator.submit(session, scan.submitUrl)) {
+      when (val submitted = pairingCoordinator.submit(session, scan)) {
         PairingTransport.Result.Accepted -> PairingUi.Paired(offer.hostLabel)
         PairingTransport.Result.AwaitingPush -> PairingUi.AwaitingPush
-        PairingTransport.Result.Offline -> PairingUi.Offline(session.id, scan.submitUrl != null)
+        PairingTransport.Result.Offline -> PairingUi.Offline(session.id, scan.submitUrl != null || scan.hasSignalRoute)
         else -> {
           pairingCoordinator.cancelOfferAttempt(offer.sessionId)
           pairingError(when (submitted) {

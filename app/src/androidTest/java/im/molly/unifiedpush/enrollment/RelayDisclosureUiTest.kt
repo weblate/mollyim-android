@@ -185,6 +185,77 @@ class RelayDisclosureUiTest {
   }
 
   @Test
+  fun signalAddReceiverConsentSaysTheRequestGoesThroughSignal() {
+    val previousDeviceId = SignalStore.account.deviceId
+    SignalStore.account.deviceId = 3
+    try {
+      withSettings { scenario ->
+        val offer = ObjectMapper().readTree(
+          fixture("colliesocket-pairing-v1/fixtures/sealed-vectors.json"),
+        )[0]["offer"].deepCopy<com.fasterxml.jackson.databind.node.ObjectNode>().put("intent", "add_receiver")
+          .put("expires_at", System.currentTimeMillis() / 1000 + 600)
+        val wrapper = """{"collie_pairing_transport":2,"bridge_device_id":2,"signal_bridge_submit":true,"offer":$offer}"""
+        scenario.onActivity { activity ->
+          val host = activity.supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment
+          (host.childFragmentManager.primaryNavigationFragment as UnifiedPushSettingsFragment).showPairingConsentFixtureForTest(wrapper)
+        }
+        val expectedMessage = "Push server: https://push.example.test\nDistributor: Test distributor\nSent encrypted through Signal\n\nAdds this device to your existing notification relay without linking another Signal device."
+        onView(withText("Add this device to “Collie Lab”?")).inRoot(isDialog()).check(matches(isDisplayed()))
+        onView(withId(android.R.id.message)).inRoot(isDialog()).check(matches(withText(expectedMessage)))
+        onView(withText(R.string.PairingV1__add_receiver_consent_confirm)).inRoot(isDialog()).check(matches(isDisplayed()))
+        screenshot("10-signal-add-receiver-consent")
+        onView(withText(android.R.string.cancel)).inRoot(isDialog()).perform(click())
+      }
+    } finally {
+      SignalStore.account.deviceId = previousDeviceId
+    }
+  }
+
+  @Test
+  fun signalBridgeScanSaysTheRequestGoesThroughSignal() = withFixtureDistributor {
+    withSettings {
+      val offer = ObjectMapper().readTree(fixture("colliesocket-pairing-v1/fixtures/sealed-vectors.json"))[0]["offer"]
+        .deepCopy<com.fasterxml.jackson.databind.node.ObjectNode>()
+        .put("intent", "pair_bridge")
+        .put("expires_at", System.currentTimeMillis() / 1000 + 600)
+        .put("provider_origin", "https://push.example.invalid")
+      val wrapper = """{"collie_pairing_transport":2,"signal_provisioning_uuid":"q-_9Zz0aB1cD2eF3gH4iJw==","offer":$offer}"""
+      returnQrResult(wrapper) { clickSetting(R.string.PairingV1__notification_relay) }
+      onView(withText("Replace push setup with “Collie Lab”?")).check(matches(isDisplayed()))
+      onView(withId(android.R.id.message))
+        .check(matches(withText(containsString("\nSent encrypted through Signal\n"))))
+        .check(matches(withText(not(containsString("Send to")))))
+        .check(matches(withText(not(containsString("q-_9Zz0aB1cD2eF3gH4iJw")))))
+      screenshot("11-signal-bridge-consent")
+      cancelDialog()
+      assertAuthorizationUnchanged()
+    }
+  }
+
+  @Test
+  fun signalBridgeScanWithSubmitUrlDisclosesTheFallbackOrigin() = withFixtureDistributor {
+    withSettings {
+      val offer = ObjectMapper().readTree(fixture("colliesocket-pairing-v1/fixtures/sealed-vectors.json"))[0]["offer"]
+        .deepCopy<com.fasterxml.jackson.databind.node.ObjectNode>()
+        .put("intent", "pair_bridge")
+        .put("expires_at", System.currentTimeMillis() / 1000 + 600)
+        .put("provider_origin", "https://push.example.invalid")
+      val wrapper = """{"collie_pairing_transport":2,"signal_provisioning_uuid":"q-_9Zz0aB1cD2eF3gH4iJw==",""" +
+        """"submit_url":"https://relay.example.invalid:9443/pairing/v1/submit?token=secret","offer":$offer}"""
+      returnQrResult(wrapper) { clickSetting(R.string.PairingV1__notification_relay) }
+      onView(withText("Replace push setup with “Collie Lab”?")).check(matches(isDisplayed()))
+      onView(withId(android.R.id.message))
+        .check(matches(withText(containsString("\nSent encrypted through Signal, or to https://relay.example.invalid:9443 if Signal fails\n"))))
+        .check(matches(withText(not(containsString("/pairing/v1/submit")))))
+        .check(matches(withText(not(containsString("token=secret")))))
+        .check(matches(withText(not(containsString("q-_9Zz0aB1cD2eF3gH4iJw")))))
+      screenshot("12-signal-bridge-fallback-consent")
+      cancelDialog()
+      assertAuthorizationUnchanged()
+    }
+  }
+
+  @Test
   fun confirmedV4ReceiverAppearsInLinkedRelaySettings() {
     val fixture = ObjectMapper().readTree(
       fixture("colliesocket-encrypted-push-v4/fixtures/receiver.json"),

@@ -212,10 +212,13 @@ class UnifiedPushSettingsFragment : DSLSettingsFragment(
       origin != null -> getString(R.string.PairingV1__distributor_server, origin)
       else -> getString(R.string.PairingV1__distributor_server_unknown)
     }
-    val submission = scan.submitUrl?.let {
-      val submitOrigin = it.newBuilder().encodedPath("/").query(null).build().toString().removeSuffix("/")
-      getString(R.string.PairingV1__submission_destination, submitOrigin)
-    } ?: getString(R.string.PairingV1__manual_submission)
+    val submitOrigin = scan.submitUrl?.newBuilder()?.encodedPath("/")?.query(null)?.build()?.toString()?.removeSuffix("/")
+    val submission = when {
+      scan.hasSignalRoute && submitOrigin != null -> getString(R.string.PairingV1__signal_submission_with_fallback, submitOrigin)
+      scan.hasSignalRoute -> getString(R.string.PairingV1__signal_submission)
+      submitOrigin != null -> getString(R.string.PairingV1__submission_destination, submitOrigin)
+      else -> getString(R.string.PairingV1__manual_submission)
+    }
     val isReceiver = offer.intent == "add_receiver"
     val replacing = !isReceiver && viewModel.hasExistingBridgeSetup()
     val title = when {
