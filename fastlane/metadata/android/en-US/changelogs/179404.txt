@@ -1,1 +1,0 @@
-TrailBlazer Beta adds encrypted settings backup and customizable settings export. Pair with compatible Collie Pack hosts over Signal.
