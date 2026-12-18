@@ -27,12 +27,19 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ActivityScenario
+import androidx.test.espresso.Espresso.onView
+import androidx.test.espresso.action.ViewActions.click
+import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
+import androidx.test.espresso.matcher.ViewMatchers.withId
+import androidx.test.espresso.matcher.ViewMatchers.withText
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
 import androidx.test.runner.lifecycle.Stage
+import org.hamcrest.Matchers.allOf
 import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -45,6 +52,8 @@ import org.thoughtcrime.securesms.database.SignalDatabase
 import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.mms.IncomingMessage
+import org.thoughtcrime.securesms.profiles.ProfileName
+import org.thoughtcrime.securesms.recipients.Recipient
 import org.thoughtcrime.securesms.testing.DisableAnimationsRule
 import org.thoughtcrime.securesms.testing.SignalActivityRule
 import java.io.ByteArrayOutputStream
@@ -200,6 +209,60 @@ class SearchFilterChipsDeviceTest {
           }
           compose.onNodeWithTag(SearchFilterTestTags.CHIP_DATE).assertIsNotSelected()
         }
+      }
+    } finally {
+      if (seededThreadId > 0) {
+        SignalDatabase.threads.deleteConversations(setOf(seededThreadId), syncThreadDeletes = false)
+      }
+      SignalStore.labs.betterSearch = previousBetterSearch
+      SignalStore.settings.isScreenSecurityEnabled = previousScreenSecurity
+    }
+  }
+
+  /** Regression test for #546: picking an author with no date range set crashed the app. */
+  @Test
+  fun pickingAnAuthorWithoutADateRangeAppliesTheAuthorFilter() {
+    assumeTrue(CollieFlags.searchFilterChips)
+    val previousBetterSearch = SignalStore.labs.betterSearch
+    val previousScreenSecurity = SignalStore.settings.isScreenSecurityEnabled
+    val seededThreadId = seedConversation()
+    // The rule names its contacts the same way for every test, so an earlier test leaves a second "Buddy #0" in the picker.
+    val author = harness.others.single()
+    SignalDatabase.recipients.setProfileName(author, ProfileName.fromParts("Avery", "Author"))
+    val authorName = Recipient.live(author).refresh().get().getDisplayName(context)
+
+    SignalStore.labs.betterSearch = true
+    SignalStore.settings.isScreenSecurityEnabled = false
+
+    try {
+      ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+        clearFlagSecure(scenario)
+
+        val searchButtonDesc = context.getString(R.string.conversation_list_search_description)
+        compose.waitUntil(15_000) {
+          compose.onAllNodes(hasContentDescription(searchButtonDesc)).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
+        }
+        compose.onNodeWithContentDescription(searchButtonDesc).performClick()
+        compose.waitUntil(15_000) {
+          compose.onAllNodesWithTag(SearchFilterTestTags.CHIP_FROM).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
+        }
+        compose.onNodeWithTag(SearchFilterTestTags.CHIP_FROM).performClick()
+
+        val authorRow = allOf(withId(R.id.name), withText(authorName), isDisplayed())
+        compose.waitUntil(15_000) {
+          waitForResumedActivity() is SingleContactSelectionActivity && runCatching { onView(authorRow).check { _, missing -> missing?.let { throw it } } }.isSuccess
+        }
+        saveScreenshot("07-author-picker")
+        onView(authorRow).perform(click())
+
+        val activeLabel = context.getString(R.string.CollieSearch__from_chip_active, authorName)
+        compose.waitUntil(15_000) {
+          compose.onAllNodesWithText(activeLabel).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
+        }
+        compose.onNodeWithTag(SearchFilterTestTags.CHIP_FROM).assertIsSelected()
+        compose.onNodeWithTag(SearchFilterTestTags.CHIP_DATE).assertIsNotSelected()
+        hideKeyboard(scenario)
+        saveScreenshot("08-author-filter-active")
       }
     } finally {
       if (seededThreadId > 0) {

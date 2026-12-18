@@ -322,8 +322,8 @@ public class ConversationListFragment extends MainFragment implements Conversati
             );
           } else if (pickedAuthor != null) {
             applySearchFilter(new SearchFilter(
-                startDate != -1 ? startDate : activeSearchFilter.getStartDate(),
-                endDate != -1 ? endDate : activeSearchFilter.getEndDate(),
+                startDate != -1 ? startDate : null,
+                endDate != -1 ? endDate : null,
                 pickedAuthor
             ));
           }
