@@ -13,8 +13,8 @@ A warning or a retry is not a pass to ignore. Add the test below and open an iss
 
 | Test | Symptom | Cause | Status |
 |---|---|---|---|
-| `BarkupRestoreAndPruneTest` "BarkupNetworkPolicy transition mid-download aborts transfer cleanly" | "Socket is closed" vs "Socket closed" wording assertion fails | The test's TLS used the JVM's default provider, which depends on whether an earlier test in the same JVM installed Conscrypt | Fixed: TLS pinned to the JDK provider, and the test checks the abort outcome instead of the error text |
-| `EncryptedArchiveRoundTripTest.aBackupPastTheMinimumSizeGetsRandomPaddingAndStillValidates` (device test) | "padding was not randomized" | libsignal draws the padding size, so a few writes can land on the same size by chance | Fixed: keeps writing until two sizes differ, at most 8 times |
+| `BarkupRestoreAndPruneTest` "BarkupNetworkPolicy transition mid-download aborts transfer cleanly" | "Socket is closed" vs "Socket closed" wording assertion fails | The test's TLS used the JVM's default provider, which depends on whether an earlier test in the same JVM installed Conscrypt | Fixed in #533: TLS pinned to the JDK provider, and the test checks the abort outcome instead of the error text |
+| `EncryptedArchiveRoundTripTest.aBackupPastTheMinimumSizeGetsRandomPaddingAndStillValidates` (device test) | "padding was not randomized" | libsignal draws the padding size, so a few writes can land on the same size by chance | Fixed in #534: keeps writing until two sizes differ, at most 8 times |
 | Hosted emulator, any device test | `could not connect to TCP port 5554`, boot timeout, "invalid color buffer", or most classes failing at once | GitHub-hosted emulator, not the change | Retried once automatically |
 
 ## Writing tests that do not flake
