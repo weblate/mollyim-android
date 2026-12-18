@@ -60,13 +60,16 @@ class TrustedWorkflowRoutingTest(unittest.TestCase):
             result = subprocess.run(['bash', '-c', command], cwd=repo, env=env, capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(output.read_text().strip(), 'required=true')
-            env['PR_BASE_SHA'] = head
-            result = subprocess.run(['bash', '-c', command], cwd=repo, env=env, capture_output=True, text=True)
-            self.assertNotEqual(result.returncode, 0)
-            env['PR_BASE_SHA'] = base
-            env['PR_HEAD_SHA'] = base
-            result = subprocess.run(['bash', '-c', command], cwd=repo, env=env, capture_output=True, text=True)
-            self.assertNotEqual(result.returncode, 0)
+            # A merge that does not match the event (the base branch moved, or bad refs) never runs either
+            # side's router: every Android job runs instead.
+            for bad_base, bad_head in ((head, head), (base, base)):
+                output.unlink()
+                env['PR_BASE_SHA'], env['PR_HEAD_SHA'] = bad_base, bad_head
+                result = subprocess.run(['bash', '-c', command], cwd=repo, env=env, capture_output=True, text=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(output.read_text().strip(), 'required=true')
+                self.assertIn('every Android job runs', result.stdout)
+            env['PR_BASE_SHA'], env['PR_HEAD_SHA'] = base, head
             router.unlink()
             git('checkout', '-q', '--orphan', 'no-router')
             git('rm', '-q', '-rf', '--ignore-unmatch', '.')
