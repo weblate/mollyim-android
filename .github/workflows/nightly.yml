@@ -29,10 +29,13 @@ jobs:
         run: |
           set -euo pipefail
           runs() { gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/$1/runs" -f branch=main -f event=push -f status=success -F per_page=30 --jq '.workflow_runs[] | [.head_sha, .id, .updated_at] | @tsv'; }
+          has() { [ "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$1/artifacts?name=$2" --jq '[.artifacts[] | select(.expired | not)] | length')" -gt 0 ]; }
           runs debug-apk.yml > apk-runs
           while IFS=$'\t' read -r commit checks_run finished; do
             apk_run=$(awk -F'\t' -v commit="$commit" '$1 == commit { print $2; exit }' apk-runs)
             if [ -z "$apk_run" ]; then continue; fi
+            # A TrailBlazer release has no Stable build, and a release that only adds notes has no debug build.
+            has "$checks_run" "production-build-$checks_run" && has "$apk_run" "collie-debug-$commit" || continue
             if [ "$EVENT" = schedule ] && [ "$(date -d "$finished" +%s)" -lt "$(date -d '25 hours ago' +%s)" ]; then
               echo "Nothing new on main since the last night" >> "$GITHUB_STEP_SUMMARY"
               exit 0
