@@ -29,6 +29,7 @@ import org.bouncycastle.asn1.x509.GeneralNames
 import org.bouncycastle.cert.jcajce.JcaX509CertificateConverter
 import org.bouncycastle.cert.jcajce.JcaX509v3CertificateBuilder
 import org.bouncycastle.operator.jcajce.JcaContentSignerBuilder
+import org.conscrypt.Conscrypt
 import org.junit.After
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
@@ -2011,7 +2012,7 @@ class BarkupRestoreAndPruneTest {
     }
 
     companion object {
-      private const val TLS_PROVIDER = "SunJSSE"
+      private val TLS_PROVIDER = Conscrypt.newProvider()
 
       fun create(): LoopbackTls {
         val keyPair = KeyPairGenerator.getInstance("RSA").apply { initialize(2048) }.generateKeyPair()
@@ -2038,9 +2039,10 @@ class BarkupRestoreAndPruneTest {
           load(null, null)
           setKeyEntry("server", keyPair.private, password, arrayOf(cert))
         }
-        // Pin the JDK's own TLS provider. Other tests in the same JVM can install Conscrypt process-wide, and the
-        // default provider would then depend on which tests ran first in this fork.
-        val kmf = KeyManagerFactory.getInstance("SunX509", TLS_PROVIDER).apply {
+        // Use a private Conscrypt instance, as the app does. Robolectric tests that start the app install Conscrypt
+        // process-wide, after which the JDK's own TLS fails to initialise, so the default provider would depend on
+        // which tests ran first in this fork.
+        val kmf = KeyManagerFactory.getInstance(KeyManagerFactory.getDefaultAlgorithm()).apply {
           init(serverStore, password)
         }
         val trustStore = KeyStore.getInstance(KeyStore.getDefaultType()).apply {
