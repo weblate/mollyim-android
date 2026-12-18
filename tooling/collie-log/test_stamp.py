@@ -34,7 +34,7 @@ class StampTests(unittest.TestCase):
         (self.root / "tooling/gradle.properties.docker").write_text("ordinary=builder\n")
         build = self.root / "app/build.gradle.kts"
         build.parent.mkdir(parents=True)
-        build.write_text('val basePackageId = "im.collie.app"\n')
+        build.write_text('val basePackageId = "im.collie.app"\nval canonicalVersionCode = 1782\nval canonicalVersionName = "8.36.3"\n')
         build = self.root / "build-logic/plugins/src/main/java/collie-app.gradle.kts"
         build.parent.mkdir(parents=True)
         build.write_text('applicationIdSuffix = ".trailblazer"\n'
@@ -71,6 +71,19 @@ class StampTests(unittest.TestCase):
     def snapshot(self):
         return {str(path.relative_to(self.root)): path.read_bytes()
                 for path in self.root.rglob("*") if path.is_file() and ".git" not in path.relative_to(self.root).parts}
+
+    def test_version_from_an_older_signal_is_refused_before_anything_is_written(self):
+        self.pending("7.txt", "topic: push\npr: 7\nPush setup uses the picker.\n")
+        build = self.root / "app/build.gradle.kts"
+        build.write_text(build.read_text().replace("8.36.3", "8.36.5").replace("1782", "1784"))
+        self.commit()
+        before = self.snapshot()
+        for edition in ("stable", "beta"):
+            with self.subTest(edition=edition):
+                result = self.stamp(edition=edition)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("8.36.5-<revision>", result.stderr)
+                self.assertEqual(self.snapshot(), before)
 
     def test_named_and_numbered_changes_feed_one_beta_record_and_changelog(self):
         self.pending("theme-everywhere.txt", "topic: look\nTheme changes appear immediately.\n")

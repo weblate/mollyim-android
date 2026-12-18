@@ -195,6 +195,7 @@ def install_preparation(provenance, header, version, code, edition):
     provenance["check_history"]()
     provenance["check_clean_checkout"]()
     provenance["check_product_package"](edition)
+    provenance["check_signal_version"](version, code)
     git = provenance["git"]
     source = git("rev-parse", "--verify", "HEAD^{commit}")
     timestamp = git("show", "-s", "--format=%ct", source)
