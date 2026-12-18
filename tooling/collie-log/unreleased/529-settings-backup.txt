@@ -1,7 +1,3 @@
-version: 8.39.2-3-beta1
-date: 2026-12-18
-tag: trailblazer-v8.39.2-3-beta1
-
 topic: backups
 pr: 529
 Include Collie settings in V2 backups or export selected settings as a standalone encrypted file.
