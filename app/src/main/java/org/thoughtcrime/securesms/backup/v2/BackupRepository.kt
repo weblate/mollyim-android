@@ -710,7 +710,7 @@ object BackupRepository {
         existingDbFile.copyDatabaseTo(targetFile)
       } catch (e: IOException) {
         // TODO [backup] Gracefully handle this error
-        throw IllegalStateException("Failed to copy database file!", e)
+        throw IOException("Failed to copy database file! ${e.message}", e)
       }
 
       SignalDatabase(
@@ -744,7 +744,7 @@ object BackupRepository {
         existingDbFile.copyDatabaseTo(targetFile)
       } catch (e: IOException) {
         // TODO [backup] Gracefully handle this error
-        throw IllegalStateException("Failed to copy database file!", e)
+        throw IOException("Failed to copy database file! ${e.message}", e)
       }
 
       val db = KeyValueDatabase.createWithName(context, "$baseName.db")
