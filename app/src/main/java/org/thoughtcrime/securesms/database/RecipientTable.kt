@@ -548,9 +548,10 @@ open class RecipientTable(context: Context, databaseHelper: SignalDatabase) : Da
     val e164 = e164?.let { SignalE164Util.formatAsE164(it) }
     require(aci != null || pni != null || e164 != null) { "E164 was improperly formatted!" }
 
+    val db = writableDatabase
     lateinit var result: ProcessPnpTupleResult
 
-    databaseHelper.withTransaction { db ->
+    db.withinTransaction {
       result = processPnpTuple(e164 = e164, pni = pni, aci = aci, pniVerified = pniVerified, changeSelf = changeSelf)
 
       if (result.operations.isNotEmpty() || result.requiredInsert) {

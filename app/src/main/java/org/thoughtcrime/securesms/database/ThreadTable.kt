@@ -23,6 +23,7 @@ import org.signal.core.models.recipients.RecipientId
 import org.signal.core.util.CursorUtil
 import org.signal.core.util.JsonUtils
 import org.signal.core.util.JsonUtils.SaneJSONObject
+import org.signal.core.util.LRUCache
 import org.signal.core.util.Stopwatch
 import org.signal.core.util.concurrent.SignalExecutors
 import org.signal.core.util.logging.Log
@@ -135,6 +136,7 @@ class ThreadTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
     const val LAST_UNREAD_REMINDER = "last_unread_reminder"
     const val PENDING_MESSAGE_DELETE_BEFORE = "pending_message_delete_before"
 
+    const val MAX_CACHE_SIZE = 1000
 
     @JvmField
     val CREATE_TABLE = """
@@ -214,6 +216,8 @@ class ThreadTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
     const val NO_TRIM_BEFORE_DATE_SET: Long = 0
     const val NO_TRIM_MESSAGE_COUNT_SET = Int.MAX_VALUE
   }
+
+  private val threadIdCache = LRUCache<RecipientId, Long>(MAX_CACHE_SIZE)
 
   private fun createThreadForRecipient(recipientId: RecipientId, group: Boolean, distributionType: Int): Long {
     if (recipientId.isUnknown) {
@@ -1500,6 +1504,12 @@ class ThreadTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
         databaseHelper.deleteSanitizer.markPending(db)
       }
 
+      synchronized(threadIdCache) {
+        for (recipientId in recipientIds) {
+          threadIdCache.remove(recipientId)
+        }
+      }
+
       unpinned
     }
 
@@ -1543,6 +1553,9 @@ class ThreadTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
       drafts.clearAllDrafts()
       db.deactivateThreads()
       SignalDatabase.calls.deleteAllCalls()
+      synchronized(threadIdCache) {
+        threadIdCache.clear()
+      }
       unpinned
     }
 
@@ -1628,16 +1641,30 @@ class ThreadTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
   }
 
   fun getThreadIdFor(recipientId: RecipientId): Long? {
-    // Read through this helper on every lookup: transaction-local mappings must never
-    // escape into a cache after rollback, or race with a concurrent invalidation.
-    return readableDatabase
-      .select(ID)
-      .from(TABLE_NAME)
-      .where("$RECIPIENT_ID = ?", recipientId)
-      .run()
-      .use { cursor ->
-        if (cursor.moveToFirst()) cursor.requireLong(ID) else null
+    var threadId: Long? = synchronized(threadIdCache) {
+      threadIdCache[recipientId]
+    }
+    if (threadId == null) {
+      threadId = readableDatabase
+        .select(ID)
+        .from(TABLE_NAME)
+        .where("$RECIPIENT_ID = ?", recipientId)
+        .run()
+        .use { cursor ->
+          if (cursor.moveToFirst()) {
+            cursor.requireLong(ID)
+          } else {
+            null
+          }
+        }
+      // A mapping read inside a transaction could be rolled back, so only cache committed reads.
+      if (threadId != null && !readableDatabase.inTransaction()) {
+        synchronized(threadIdCache) {
+          threadIdCache[recipientId] = threadId
+        }
       }
+    }
+    return threadId
   }
 
   fun getRecipientIdForThreadId(threadId: Long): RecipientId? {
@@ -1974,7 +2001,7 @@ class ThreadTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
       return false
     }
 
-    return databaseHelper.withTransaction { db ->
+    return writableDatabase.withinTransaction { db ->
       val meaningfulMessages = messages.hasMeaningfulMessage(threadId)
 
       val isPinned by lazy { getPinnedThreadIds().contains(threadId) }
@@ -1985,9 +2012,9 @@ class ThreadTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
         if (shouldDelete) {
           Log.d(TAG, "Deleting thread $threadId because it has no meaningful messages.")
           deleteConversation(threadId, syncThreadDelete = syncThreadDelete)
-          return@withTransaction true
+          return@withinTransaction true
         } else if (!clearSnippetWhenEmpty) {
-          return@withTransaction false
+          return@withinTransaction false
         }
       }
 
@@ -2032,11 +2059,11 @@ class ThreadTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
             notifyConversationListListeners()
           }
         }
-        return@withTransaction shouldDelete
+        return@withinTransaction shouldDelete
       }
 
       if (hasMoreRecentDraft(threadId, record.timestamp)) {
-        return@withTransaction false
+        return@withinTransaction false
       }
 
       val threadBody: ThreadBody = ThreadBodyUtil.getFormattedBodyFor(context, record)
@@ -2066,7 +2093,7 @@ class ThreadTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
       if (notifyListeners) {
         AppDependencies.databaseObserver.notifyConversationListListeners(db)
       }
-      return@withTransaction false
+      return@withinTransaction false
     }
   }
 
@@ -2131,6 +2158,9 @@ class ThreadTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
         .values(RECIPIENT_ID to primaryRecipientId.serialize())
         .where("$ID = ?", secondaryThreadId)
         .run()
+      synchronized(threadIdCache) {
+        threadIdCache.remove(secondaryRecipientId)
+      }
       MergeResult(threadId = secondaryThreadId, previousThreadId = -1, neededMerge = false)
     } else if (primaryThreadId == null && secondaryThreadId == null) {
       Log.w(TAG, "[merge] No thread for either.")
@@ -2150,6 +2180,9 @@ class ThreadTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
         .where("$ID = ?", secondaryThreadId)
         .run()
 
+      synchronized(threadIdCache) {
+        threadIdCache.remove(secondaryRecipientId)
+      }
 
       val primaryExpiresIn = getExpiresIn(primaryThreadId)
       val secondaryExpiresIn = getExpiresIn(secondaryThreadId)
@@ -2477,8 +2510,9 @@ class ThreadTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
     )
   }
 
-  // Retained for existing restore and initialization callers; lookups are no longer cached.
-  fun clearCache() = Unit
+  fun clearCache() {
+    threadIdCache.clear()
+  }
 
   private fun createQuery(where: String, orderBy: String, offset: Long, limit: Long): String {
     val projection = COMBINED_THREAD_RECIPIENT_GROUP_PROJECTION.joinToString(separator = ",")
@@ -2545,6 +2579,10 @@ class ThreadTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
       .delete(TABLE_NAME)
       .where("$RECIPIENT_ID = ?", recipientId)
       .run()
+
+    synchronized(threadIdCache) {
+      threadIdCache.remove(recipientId)
+    }
 
     for (table in threadIdDatabaseTables) {
       table.onDeletedGroupThread(threadId)

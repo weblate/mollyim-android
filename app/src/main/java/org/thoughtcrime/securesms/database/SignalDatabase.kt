@@ -395,7 +395,9 @@ open class SignalDatabase @JvmOverloads constructor(private val context: Applica
 
     @JvmStatic
     fun <T> runInTransaction(block: (SignalSQLiteDatabase) -> T): T {
-      return instance!!.withTransaction(block)
+      return instance!!.signalWritableDatabase.withinTransaction {
+        block(it)
+      }
     }
 
     /**
@@ -406,7 +408,7 @@ open class SignalDatabase @JvmOverloads constructor(private val context: Applica
     fun tryRunInTransaction(block: (SignalSQLiteDatabase) -> Unit): Boolean {
       var committed = false
 
-      instance!!.withTransaction {
+      instance!!.signalWritableDatabase.withinTransaction {
         block(it)
         it.runPostSuccessfulTransaction { committed = true }
       }
