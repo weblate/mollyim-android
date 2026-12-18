@@ -31,6 +31,11 @@ class CollieFlagsTest {
   }
 
   @Test
+  fun `search filter chips are enabled in both editions`() {
+    assertThat(CollieFlags.searchFilterChips).isTrue()
+  }
+
+  @Test
   fun `all unpromoted Collie features are gated by TRAILBLAZER_BETA`() {
     val betaFlags = listOf(
       CollieFlags.groupAdmission,
@@ -61,7 +66,6 @@ class CollieFlagsTest {
       CollieFlags.customMessageRetention,
       CollieFlags.customAppearanceColor,
       CollieFlags.disableSwipeToArchive,
-      CollieFlags.searchFilterChips,
       CollieFlags.howlEncryptedDebugLogs
     )
 
