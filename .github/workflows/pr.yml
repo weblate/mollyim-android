@@ -90,6 +90,15 @@ jobs:
           else
             python3 tooling/ci/check_beta_gating.py --base "$BASE" --head HEAD
           fi
+      - name: Enforce settings backup manifest
+        run: |
+          BASE="refs/remotes/origin/$GITHUB_BASE_REF"
+          if git cat-file -e "$BASE:tooling/ci/check_settings_backup.py" 2>/dev/null; then
+            git show "$BASE:tooling/ci/check_settings_backup.py" > "$RUNNER_TEMP/check_settings_backup.py"
+            python3 "$RUNNER_TEMP/check_settings_backup.py" --repo-root "$GITHUB_WORKSPACE"
+          else
+            python3 tooling/ci/check_settings_backup.py
+          fi
       - name: Keep edits to busy upstream files small
         env:
           # Passed as data: the checker only searches it for "Hotspot reason:" lines.

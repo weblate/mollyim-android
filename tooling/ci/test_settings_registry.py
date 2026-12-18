@@ -12,13 +12,11 @@ SOURCE = ROOT / "app/src/main/java/org/thoughtcrime/securesms/backup/settings/Co
 
 class SettingsRegistryTest(unittest.TestCase):
     def test_only_classified_keys_can_be_exported(self):
-        if not MANIFEST.exists() and "COLLIE_SETTINGS_MANIFEST" not in os.environ:
-            self.skipTest("Settings classification manifest has not landed yet")
         entries = tomllib.loads(MANIFEST.read_text())["settings"]
         expected = {
-            key: (entry["category"], entry["v2_backup"])
+            key: (entry["category"], entry["v2_backup"], entry["owner"])
             for key, entry in entries.items() if entry["device_export"]
         }
-        rows = re.findall(r'"([^"]+)" to SettingScope\("([^"]+)", (true|false),', SOURCE.read_text())
+        rows = re.findall(r'"([^"]+)" to SettingScope\("([^"]+)", (true|false), "[^"]+", SettingOwner\.(\w+)\)', SOURCE.read_text())
         self.assertEqual(len(expected), len(rows))
-        self.assertEqual(expected, {key: (category, portable == "true") for key, category, portable in rows})
+        self.assertEqual(expected, {key: (category, portable == "true", owner.lower()) for key, category, portable, owner in rows})

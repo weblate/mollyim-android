@@ -15,7 +15,7 @@ This file is for autonomous agents. Human contributors should follow [CONTRIBUTI
 - Keep upstream changes mergeable: use small hooks and isolated resources, and track deliberate removals; see `docs/SOFT-FORK-ARCHITECTURE.md`.
 - Security reviews should record provenance, trust domains, seams, and falsification evidence; see `docs/security/REVIEW-METHODOLOGY.md`.
 - Add nothing to the repo root; put new files under `docs/`, `tooling/` or `.github/`.
-- Collie creates new on-device backups in V2 only. For backup, restore, or phone transfer changes, read [the backup agent rules](docs/agents/backups.md).
+- Collie creates new on-device backups in V2 only. For backup, restore, phone transfer changes, or when adding a new persisted Collie setting, read [the backup agent rules](docs/agents/backups.md).
 - Releases: `docs/RELEASING.md`. Build and publish the APK first. Tooling changes go in separate PRs and never delay a release.
 - For changes to screens, navigation, UI behavior, or user-facing feature flows, capture relevant screenshots from the actual running app on an API 35 emulator before merging. Show before and after and affected states when useful to explain the change; choose evidence appropriate to the change, without requiring a fixed matrix. Upload or link those screenshots in the PR description so reviewers can inspect them; do not commit screenshots, logs, or acceptance transcripts to the repo. Screen security (FLAG_SECURE) blanks screenshots: turn it off for the capture and restore it afterward. Use relevant tests or runtime evidence for changes without a UI effect.
 - Website UI changes also require browser screenshots at affected viewport widths, embedded in the PR description before handoff or merge.
