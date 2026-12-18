@@ -6,7 +6,13 @@ Collie tracks Signal and Molly while keeping a small set of product, release, an
 
 When changing a recurring upstream monolith, aim for a one to three line hook: a narrow call, guard, or provider choice at an existing boundary. Keep new behavior in a Collie-owned class or module and make the upstream call site delegate to it. Avoid copy-and-paste forks, broad rewrites, and unrelated formatting in the same change. If a small hook cannot express the behavior, document why and isolate the larger seam.
 
-Recurring hotspots include `ApplicationContext.java`, `AndroidManifest.xml`, `app/build.gradle.kts`, `AppSettingsActivity.kt`, `AttachmentTable.kt`, `MediaTable.kt`, `ContactsSyncAdapter.java`, `IncomingMessageObserver.kt`, and `LinkPreviewUtil.java`. A multi-hunk change in one of these files deserves an explicit review of each hunk and its upstream context. Preflight reports this as a nonblocking advisory.
+A busy upstream file is one Signal changed in six or more commits during the 180 days before the latest Signal release merged into `main`. `tooling/ci/check_upstream_hotspots.py` builds that list from Git history, so it follows Signal instead of a fixed list. The required `Layer trailers` check fails a pull request that adds more than three diff hunks to a busy file, unless the pull request description explains each such file on its own line:
+
+```
+Hotspot reason: app/src/main/java/org/thoughtcrime/securesms/database/ThreadTable.kt: why a short hook cannot do this
+```
+
+Before adding a reason, drop hunks that only rename or reformat Signal's code, and move logic into a Collie-owned file behind a short hook. Generated files and pull requests that merge an upstream release are exempt. Preflight shows the same result as a warning, and the fork footprint comment lists the busy files a pull request edits.
 
 ## Isolate product data
 
