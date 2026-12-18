@@ -19,12 +19,31 @@ jobs:
     outputs:
       build_changed: ${{ steps.detect.outputs.build_changed }}
       docs_only: ${{ steps.detect.outputs.docs_only }}
+      beta_release: ${{ steps.beta.outputs.release }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' || github.event_name == 'push'
         with:
           fetch-depth: 2
           persist-credentials: false
+      # Its merge to main is what TrailBlazer releases, so main builds that APK instead of Stable.
+      - name: Detect a TrailBlazer release
+        id: beta
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          if git diff --quiet HEAD^1 HEAD -- app/src/main/assets/collie-log/releases/beta; then
+            echo 'release=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # The check follows the stamp back to its source commit, just before it.
+          git fetch --quiet --deepen=20 origin "$GITHUB_SHA"
+          release=$(python3 tooling/reproducible-builds/verify-release-prep.py --edition beta --build-state) || release=false
+          if [[ "$release" != true ]]; then
+            release=false
+            echo '::warning::This adds TrailBlazer release notes but is not a finished TrailBlazer stamp, so it cannot be released.'
+          fi
+          echo "release=$release" >> "$GITHUB_OUTPUT"
       - name: Compare the PR merge commit with its base
         id: detect
         shell: bash
@@ -502,7 +521,7 @@ jobs:
   production-build:
     name: Unsigned production build
     needs: changes
-    if: ${{ needs.changes.outputs.build_changed == 'true' }}
+    if: ${{ needs.changes.outputs.build_changed == 'true' && needs.changes.outputs.beta_release != 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -523,6 +542,39 @@ jobs:
         with:
           name: production-build-${{ github.run_id }}
           path: ${{ runner.temp }}/production-build
+          retention-days: 14
+          if-no-files-found: error
+
+  # release-beta.sh signs this APK, so a TrailBlazer release needs no build of its own.
+  beta-release-build:
+    name: TrailBlazer release build
+    needs: changes
+    if: ${{ needs.changes.outputs.beta_release == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      COLLIE_BUILD_EDITION: beta
+      COLLIE_REQUIRE_RELEASE_PREP: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/disk-cleanup
+      - name: Build the exact release with the release recipe
+        run: |
+          out="$RUNNER_TEMP/beta-release-build"
+          tooling/reproducible-builds/build-release.sh "$out"
+          cd "$out"
+          mv -- *.apk trailblazer-beta.apk
+          sha256sum trailblazer-beta.apk > SHA256SUMS
+          git -C "$GITHUB_WORKSPACE" rev-parse HEAD > source-commit.txt
+          git -C "$GITHUB_WORKSPACE" rev-parse 'HEAD^{tree}' > source-tree.txt
+      - name: Retain the unsigned APK and source identity
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: beta-release-build-${{ github.run_id }}
+          path: ${{ runner.temp }}/beta-release-build
           retention-days: 14
           if-no-files-found: error
 
@@ -552,7 +604,7 @@ jobs:
   security-readiness:
     name: Security readiness
     if: ${{ !cancelled() && needs.changes.result != 'skipped' }}
-    needs: [changes, unit-tests, production-build]
+    needs: [changes, unit-tests, production-build, beta-release-build]
     runs-on: ubuntu-24.04
     steps:
       - name: Require successful tests and the expected production build result
@@ -562,6 +614,8 @@ jobs:
           CHANGES_RESULT: ${{ needs.changes.result }}
           UNIT_TESTS_RESULT: ${{ needs.unit-tests.result }}
           PRODUCTION_BUILD_RESULT: ${{ needs.production-build.result }}
+          BETA_RELEASE: ${{ needs.changes.outputs.beta_release }}
+          BETA_RELEASE_BUILD_RESULT: ${{ needs.beta-release-build.result }}
         run: |
           test "$CHANGES_RESULT" = success
           if [[ "$GITHUB_EVENT_NAME" == pull_request && "$DOCS_ONLY" == true ]]; then
@@ -569,7 +623,12 @@ jobs:
           else
             test "$UNIT_TESTS_RESULT" = success
           fi
-          if [[ "$GITHUB_EVENT_NAME" == pull_request && "$BUILD_CHANGED" == false ]]; then
+          if [[ "$BETA_RELEASE" == true ]]; then
+            test "$BETA_RELEASE_BUILD_RESULT" = success
+          else
+            test "$BETA_RELEASE_BUILD_RESULT" = skipped
+          fi
+          if [[ "$BETA_RELEASE" == true || ( "$GITHUB_EVENT_NAME" == pull_request && "$BUILD_CHANGED" == false ) ]]; then
             test "$PRODUCTION_BUILD_RESULT" = skipped
           else
             test "$BUILD_CHANGED" = true

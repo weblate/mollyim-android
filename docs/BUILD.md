@@ -13,6 +13,8 @@ native inputs recorded in `build-inputs`.
 
 ## Beta release preparation
 
+When a Beta preparation merges to `main`, "PR checks" builds that TrailBlazer APK (`beta-release-build-<run ID>`) instead of the Stable one. Sign that build once the run passes. Dispatching `Build unsigned release APK` is only needed if that build is unavailable.
+
 Prepare a Beta source commit on a review branch with a version code above the last Beta hold. For example, from a clean source commit after the release notes are ready:
 
 ```sh

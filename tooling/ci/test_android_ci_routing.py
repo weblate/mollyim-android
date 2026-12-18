@@ -15,6 +15,43 @@ class AndroidCiRoutingTest(unittest.TestCase):
         self.assertTrue(requires_android_build([]))
 
 
+class MainCacheBuildTest(unittest.TestCase):
+    def route(self, changes):
+        import os
+        from pathlib import Path
+        import subprocess
+        import sys
+        import tempfile
+        router = Path(__file__).with_name('android_ci_routing.py').resolve()
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory)
+            def commit(files):
+                for name, text in files.items():
+                    (repo / name).parent.mkdir(parents=True, exist_ok=True)
+                    (repo / name).write_text(text)
+                for command in (['add', '-A'], ['-c', 'user.name=T', '-c', 'user.email=t@example.invalid',
+                                                '-c', 'commit.gpgsign=false', 'commit', '-qm', 'x']):
+                    subprocess.run(['git', *command], cwd=repo, check=True)
+            subprocess.run(['git', 'init', '-q'], cwd=repo, check=True)
+            commit({'gradle.properties': 'org.gradle.jvmargs=-Xmx4g\nbetaReleaseVersionName=1\nbetaReleaseVersionCode=1\n'})
+            commit(changes)
+            return subprocess.run([sys.executable, str(router), '--release-files'], cwd=repo, check=True,
+                                  capture_output=True, text=True, env=dict(os.environ)).stdout.strip()
+
+    NOTES = {'app/src/main/assets/collie-log/releases/beta/2.txt': 'note', 'docs/a.md': 'a',
+             'fastlane/metadata/trailblazer-beta/en-US/changelogs/2.txt': 'note'}
+    VERSION = 'org.gradle.jvmargs=-Xmx4g\nbetaReleaseVersionName=2\nbetaReleaseVersionCode=2\n'
+
+    def test_notes_and_version_numbers_need_no_cache_build(self):
+        self.assertEqual(self.route({**self.NOTES, 'gradle.properties': self.VERSION}), 'required=false')
+
+    def test_code_or_another_property_still_builds(self):
+        for extra in ({'app/src/main/java/A.kt': 'class A'}, {'app/src/test/java/A.kt': 'class A'},
+                      {'gradle.properties': self.VERSION.replace('-Xmx4g', '-Xmx8g')}):
+            with self.subTest(extra=extra):
+                self.assertEqual(self.route({**self.NOTES, 'gradle.properties': self.VERSION, **extra}), 'required=true')
+
+
 class TrustedWorkflowRoutingTest(unittest.TestCase):
     def test_merge_uses_base_router_and_rejects_bad_refs(self):
         import os

@@ -2,7 +2,8 @@ name: Debug APK (optional)
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
-  # Pull requests only read the Gradle cache. This run on main writes the one Debug APK needs.
+  # Pull requests only read the Gradle cache. This run on main writes the one Debug APK needs,
+  # except when only release notes, version numbers or docs changed.
   push:
     branches: [main]
   workflow_dispatch:
@@ -13,16 +14,20 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   route:
-    if: github.event_name == 'pull_request' && !github.event.pull_request.draft
+    if: github.event_name == 'push' || github.event_name == 'pull_request' && !github.event.pull_request.draft
     runs-on: ubuntu-24.04
     outputs:
-      required: ${{ steps.route.outputs.required }}
+      required: ${{ steps.route.outputs.required || steps.route-main.outputs.required }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 2
           persist-credentials: false
+      - id: route-main
+        if: github.event_name == 'push'
+        run: python3 tooling/ci/android_ci_routing.py --release-files >> "$GITHUB_OUTPUT"
       - id: route
+        if: github.event_name == 'pull_request'
         env:
           PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
@@ -43,7 +48,7 @@ jobs:
   debug-apk:
     name: Debug APK
     needs: route
-    if: ${{ always() && !(github.event_name == 'pull_request' && github.event.pull_request.draft) && (github.event_name != 'pull_request' || needs.route.result != 'success' || needs.route.outputs.required != 'false') }}
+    if: ${{ always() && !(github.event_name == 'pull_request' && github.event.pull_request.draft) && (needs.route.result != 'success' || needs.route.outputs.required != 'false') }}
     runs-on: ubuntu-24.04
     outputs:
       relay_changed: ${{ steps.relay.outputs.changed }}
