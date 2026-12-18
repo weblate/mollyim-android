@@ -5,6 +5,7 @@
 package org.thoughtcrime.securesms.backup.settings
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -18,6 +19,7 @@ import org.thoughtcrime.securesms.groups.v2.admission.ConsentKind
 import org.thoughtcrime.securesms.groups.v2.admission.GroupAdmissionMode
 import org.thoughtcrime.securesms.groups.v2.admission.GroupAdmissionSettings
 import org.thoughtcrime.securesms.groups.v2.admission.MembershipKind
+import org.thoughtcrime.securesms.groups.v2.admission.withMode
 import org.thoughtcrime.securesms.groups.v2.admission.withRestoredHolds
 
 class PortableAdmissionTest {
@@ -48,5 +50,41 @@ class PortableAdmissionTest {
     val restored = state.withRestoredHolds(policy, mapOf("new" to membership))
     assertTrue(restored.isHeld("new"))
     assertTrue(restored.intents.isEmpty())
+  }
+
+  @Test
+  fun `a restrictive imported policy keeps accepted groups admitted like a normal mode change`() {
+    val signalDefault = AdmissionAccountState(
+      account = "account",
+      records = mapOf("relied" to AdmissionRecord(membership, AdmissionStatus.SIGNAL_DEFAULT, "relied"))
+    )
+    val accepted = AdmissionRecord(membership, AdmissionStatus.EXISTING_GROUP, "baseline")
+    val policy = GroupAdmissionSettings(GroupAdmissionMode.DEVICE_CONTACTS)
+
+    val restored = signalDefault.withRestoredHolds(policy, emptyMap(), mapOf("accepted" to accepted))
+
+    assertEquals(policy, restored.settings)
+    assertFalse(restored.isHeld("accepted"))
+    assertTrue(restored.isHeld("relied"))
+    assertTrue(restored.isHeld("unknown"))
+  }
+
+  @Test
+  fun `a group that stays admitted keeps its generation unless its membership changed`() {
+    val consent = AdmissionRecord(membership, AdmissionStatus.LOCAL_CONSENT, "consent")
+    val signalDefault = AdmissionRecord(membership, AdmissionStatus.SIGNAL_DEFAULT, "default")
+    val rejoined = AdmissionMembership(MembershipKind.FULL, "member:9", 9, 9)
+    val state = AdmissionAccountState(
+      account = "account",
+      records = mapOf("consent" to consent, "default" to signalDefault, "rejoined" to consent)
+    )
+    val baseline = mapOf("consent" to membership, "default" to membership, "rejoined" to rejoined)
+      .mapValues { (_, current) -> AdmissionRecord(current, AdmissionStatus.EXISTING_GROUP, "new") }
+
+    val records = state.withMode(GroupAdmissionMode.ASK_EVERY_TIME, baseline).records
+
+    assertEquals(consent, records["consent"])
+    assertEquals(signalDefault.copy(status = AdmissionStatus.EXISTING_GROUP), records["default"])
+    assertEquals(baseline["rejoined"], records["rejoined"])
   }
 }

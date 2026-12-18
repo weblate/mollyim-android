@@ -74,13 +74,16 @@ internal object DeviceCallSettings {
         // Resolve under the same writer lock as recipient merges. Do not let two aliases
         // for the same recipient turn a BLOCK into an ALLOW by file order.
         val overrides = mutableMapOf<String, CallPermission>()
+        val requested = mutableMapOf<String, String>()
         for ((key, value) in changes) {
           when (key) {
             ON_DEMAND -> continue
             DISABLED, DIRECT, GROUP -> Unit
             else -> {
               val local = resolveOverride(key.removePrefix(PREFIX)) ?: continue
-              check(overrides.put(local, CallPermission.valueOf(value)) == null)
+              // Preview merges aliases, but a recipient merge before commit can still join two keys.
+              overrides.merge(local, CallPermission.valueOf(value)) { a, b -> if (a == b) a else CallPermission.BLOCK }
+              requested[key] = local
             }
           }
           applied += key
@@ -93,6 +96,8 @@ internal object DeviceCallSettings {
             overrides
           )
         }
+        // A choice that lost to BLOCK did not take effect, so it counts as skipped.
+        applied.removeAll { key -> requested[key]?.let { overrides.getValue(it).name != changes.getValue(key) } == true }
       }
     }
     changes[ON_DEMAND]?.let {

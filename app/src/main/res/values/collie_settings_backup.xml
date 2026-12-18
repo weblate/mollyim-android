@@ -66,6 +66,7 @@
     <string name="SettingsBackup__connection">Check connection</string>
     <string name="SettingsBackup__notifications">Check notification delivery</string>
     <string name="SettingsBackup__done">Done</string>
+    <string name="SettingsBackup__reenter_passphrase">Collie was closed while you chose where to save. Enter your passphrase again to finish saving the file.</string>
     <string name="SettingsBackup__export_error">Couldn’t save the file. Check the destination and try again.</string>
     <string name="SettingsBackup__open_error">Couldn’t unlock the file. Check the passphrase or recovery key and try again.</string>
     <string name="SettingsBackup__apply_error">Couldn’t finish the import. Reopen the file to review your current settings.</string>

@@ -135,14 +135,17 @@ object PortableSettings {
         FILTERS -> if (identity == null) {
           SignalStore.settings.globalTextFilters = value
         } else {
-          val id = StableRecipientKeys.resolve(identity) ?: continue
-          SignalStore.settings.setChatTextFilters(id.toLong(), value)
+          // Resolve and write under the writer lock that recipient merges take.
+          SignalDatabase.runInTransaction {
+            StableRecipientKeys.resolve(identity)?.also { SignalStore.settings.setChatTextFilters(it.toLong(), value) }
+          } ?: continue
         }
         SYSTEM_COLOR -> if (identity == null) {
           SignalStore.chatColors.chatColors = ChatColors.system()
         } else {
-          val id = StableRecipientKeys.resolve(identity) ?: continue
-          SignalDatabase.recipients.setColor(id, ChatColors.system())
+          SignalDatabase.runInTransaction {
+            StableRecipientKeys.resolve(identity)?.also { SignalDatabase.recipients.setColor(it, ChatColors.system()) }
+          } ?: continue
         }
         PortableFolders.KEY -> PortableFolders.apply(identity, value)
         PortableGroups.HUB -> PortableGroups.applyHub(requireNotNull(identity), value)

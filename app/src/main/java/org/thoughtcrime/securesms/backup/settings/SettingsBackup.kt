@@ -6,9 +6,11 @@ package org.thoughtcrime.securesms.backup.settings
 
 import android.content.Context
 import android.net.Uri
+import org.signal.core.util.Base64
 import org.thoughtcrime.securesms.backup.v2.local.SnapshotFileSystem
 import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.keyvalue.SignalStore
+import java.security.GeneralSecurityException
 
 internal object SettingsBackup {
   private fun prefs(context: Context) = context.getSharedPreferences("collie_settings_backup_local", Context.MODE_PRIVATE)
@@ -44,9 +46,22 @@ internal object SettingsBackup {
     return result
   }
 
-  private fun recovery(bytes: ByteArray, companion: Boolean, encrypt: Boolean): ByteArray {
+  private fun recovery(bytes: ByteArray, companion: Boolean, encrypt: Boolean, backupId: ByteArray? = null): ByteArray {
     val key = SignalStore.backup.messageBackupKey
-    return SettingsCipher.recovery(bytes, key.value, key.deriveBackupId(SignalStore.account.requireAci()).value, companion, encrypt)
+    return SettingsCipher.recovery(bytes, key.value, backupId ?: key.deriveBackupId(SignalStore.account.requireAci()).value, companion, encrypt)
+  }
+
+  /**
+   * A companion is bound to its backup's ID, which differs from this device's derived ID when the restored
+   * backup came from another ACI. The saved ID outlives the restore notice, so the file can be picked later.
+   */
+  private fun openCompanion(context: Context, encrypted: ByteArray): ByteArray {
+    return try {
+      recovery(encrypted, companion = true, encrypt = false)
+    } catch (e: GeneralSecurityException) {
+      val restoredId = prefs(context).getString("companion_backup_id", null) ?: throw e
+      recovery(encrypted, companion = true, encrypt = false, backupId = Base64.decode(restoredId))
+    }
   }
 
   fun sidecar(context: Context): ByteArray {
@@ -96,6 +111,7 @@ internal object SettingsBackup {
     try {
       snapshot.settingsCompanionUri()?.let {
         editor.putString("companion", it.toString())
+        editor.putString("companion_backup_id", Base64.encodeWithPadding(backupId))
         notes += "Device-specific settings backup found"
       }
     } catch (_: Exception) {
@@ -116,18 +132,20 @@ internal object SettingsBackup {
     check(CollieFlags.settingsBackup)
     require(uri.scheme == "content")
     val encrypted = requireNotNull(context.contentResolver.openInputStream(uri)).use { SettingsCipher.readBounded(it) }
-    val bytes = if (passphrase.isEmpty()) recovery(encrypted, companion = true, encrypt = false) else SettingsCipher.passphrase(encrypted, passphrase, false)
+    val bytes = if (passphrase.isEmpty()) openCompanion(context, encrypted) else SettingsCipher.passphrase(encrypted, passphrase, false)
     return diff(context, bytes, portableOnly = false)
   }
 
   private fun diff(context: Context, bytes: ByteArray, portableOnly: Boolean): SettingsPreview {
     val imported = CollieSettingsSnapshot.decode(bytes)
+    val provider = DeviceChatSettings.ProviderCheck(context)
     return SettingsDiff.preview(
       imported,
       portableOnly,
+      canonicalKey = { StableRecipientKeys.canonicalKey(it) },
       current = { capture(context, it) },
       validate = { key, value, portable ->
-        if (portable) PortableSettings.validate(context, key, value) else DeviceSettings.validate(context, key, value)
+        if (portable) PortableSettings.validate(context, key, value) else DeviceSettings.validate(context, key, value, provider)
       },
       warning = { key, current, value -> DeviceSettings.warning(context, key, current, value) }
     )
