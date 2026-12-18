@@ -146,6 +146,21 @@ class StampTests(unittest.TestCase):
                 result = self.stamp("--no-note", "41=never reached a release", edition=edition)
                 self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_promotion_recorded_on_a_merge_inside_the_pr_is_refused_too(self):
+        self.release_then_merge("stable", 41, "Add chips")
+        self.git("reset", "-q", "--hard", "HEAD^1")
+        main = self.git("branch", "--show-current")
+        self.git("switch", "-qc", "side")
+        self.git("-c", "commit.gpgsign=false", "commit", "-q", "--allow-empty", "-m", "Other work")
+        self.git("switch", "-q", "topic")
+        self.git("-c", "commit.gpgsign=false", "merge", "-q", "--no-ff", "side", "-m", "Merge side", "-m", "Promote: chips")
+        self.git("switch", "-q", main)
+        self.git("-c", "commit.gpgsign=false", "merge", "-q", "--no-ff", "topic",
+                 "-m", "Merge pull request #41 from fixture/topic", "-m", "Filter chips")
+        result = self.stamp(edition="stable")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("#41 Filter chips (chips)", result.stderr)
+
     def test_promotion_with_an_entry_is_accepted(self):
         self.release_then_merge("stable", 41, "Promote chips\n\nPromote: chips")
         self.pending("41.txt", "topic: settings\npr: 41\nFilter chips are here.\n")

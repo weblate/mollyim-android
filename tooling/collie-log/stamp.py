@@ -212,7 +212,8 @@ def unlisted_changes(git, edition, items, no_note):
         match = MERGED_PR.match(subject)
         pr = match and (match[1] or match[2])
         # Git's own trailer parser drops Layer when a blank line separates it from the next trailer.
-        messages = git("log", "--no-merges", "--format=%B", f"{commit}^1..{commit}")
+        # Merge commits inside the PR count too, as they do for check_beta_gating.py.
+        messages = git("log", "--format=%B", f"{commit}^1..{commit}")
         names = {name for key, name in TRAILER.findall(messages)
                  if key == ("Promote" if edition == "stable" else "Layer")}
         if edition == "beta":
