@@ -8,6 +8,7 @@ import android.content.Intent
 import android.graphics.Bitmap
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasStateDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -112,7 +113,12 @@ class SetupDeclineDeviceTest {
     openChats()
     awaitText(R.string.CollieStatus__backups_failing_long)
     awaitText(R.string.CollieSetup__backups_failing)
+    compose.onNode(hasText(text(R.string.CollieSetup__backups_title)) and hasStateDescription(text(R.string.CollieSetup__failing_description))).assertIsDisplayed()
     screenshot("7-backups-failing")
+
+    openSetup(R.string.CollieMenu__finish_setup)
+    awaitText(R.string.CollieSetup__skipped_section)
+    screenshot("8-setup-backups-failing")
   }
 
   private val context get() = harness.context

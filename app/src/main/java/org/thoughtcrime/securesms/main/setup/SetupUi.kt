@@ -32,9 +32,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -47,7 +49,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.max
 import im.molly.unifiedpush.health.PushHealth
 import org.signal.core.ui.compose.SignalIcons
-import org.signal.core.ui.compose.theme.SignalTheme
 import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.banner.ui.compose.Action
 import org.thoughtcrime.securesms.banner.ui.compose.DefaultBanner
@@ -113,11 +114,11 @@ fun statusLineCandidates(statusLine: StatusLine): List<String> = when (statusLin
   }
 }
 
-/** Problems that stop messages arriving are red, failing backups are milder; news and setup use the theme's accent. */
+/** Anything broken is red; news and setup use the theme's accent. */
 @Composable
 private fun statusLineColor(statusLine: StatusLine): Color = when {
   statusLine is StatusLine.Issue && statusLine.problem != Problem.RELEASE_ACTION -> MaterialTheme.colorScheme.error
-  statusLine == StatusLine.BackupsFailing -> SignalTheme.colors.colorOnWarning
+  statusLine == StatusLine.BackupsFailing -> MaterialTheme.colorScheme.error
   else -> MaterialTheme.colorScheme.primary
 }
 
@@ -225,12 +226,13 @@ fun SetupProgress(settled: Int, total: Int, modifier: Modifier = Modifier) {
   }
 }
 
-/** Rows left to do come first, so the list reads as a to-do list rather than a report. */
+/** Broken rows, then rows left to do, come first, so the list reads as a to-do list rather than a report. */
 fun SetupState.orderedRows(): List<SetupRow> = rows.sortedBy {
   when (it.status) {
-    ItemStatus.TODO -> 0
-    ItemStatus.SKIPPED -> 1
-    ItemStatus.DONE -> 2
+    ItemStatus.FAILING -> 0
+    ItemStatus.TODO -> 1
+    ItemStatus.SKIPPED -> 2
+    ItemStatus.DONE -> 3
   }
 }
 
@@ -245,7 +247,7 @@ fun SetupChecklist(
 ) {
   Column(modifier = modifier.fillMaxWidth()) {
     rows.forEachIndexed { index, row ->
-      if (onSkip != null && row.status != ItemStatus.TODO && row.status != rows.getOrNull(index - 1)?.status) {
+      if (onSkip != null && (row.status == ItemStatus.SKIPPED || row.status == ItemStatus.DONE) && row.status != rows.getOrNull(index - 1)?.status) {
         SectionHeader(row.status, horizontalPadding)
       }
       SetupItemRow(
@@ -282,6 +284,7 @@ private fun SetupItemRow(
   val stateText = stringResource(
     when (row.status) {
       ItemStatus.DONE -> R.string.CollieSetup__done_description
+      ItemStatus.FAILING -> R.string.CollieSetup__failing_description
       ItemStatus.TODO -> R.string.CollieSetup__todo_description
       ItemStatus.SKIPPED -> R.string.CollieSetup__skipped_description
     }
@@ -311,7 +314,7 @@ private fun SetupItemRow(
           Text(
             text = description,
             style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            color = if (row.status == ItemStatus.FAILING) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
           )
         }
       }
@@ -357,6 +360,12 @@ private fun StatusMark(status: ItemStatus) {
         modifier = Modifier.size(16.dp)
       )
     }
+    ItemStatus.FAILING -> Icon(
+      imageVector = ImageVector.vectorResource(R.drawable.symbol_error_triangle_fill_24),
+      contentDescription = null,
+      tint = MaterialTheme.colorScheme.error,
+      modifier = Modifier.size(24.dp)
+    )
     ItemStatus.SKIPPED -> Icon(
       imageVector = SignalIcons.MinusCircle.imageVector,
       contentDescription = null,
@@ -386,7 +395,7 @@ private fun descriptionOf(row: SetupRow, details: SetupStatusRepository.Details)
   val done = row.status == ItemStatus.DONE
   return when (row.item) {
     SetupItem.NOTIFICATIONS -> when (row.status) {
-      ItemStatus.DONE -> null
+      ItemStatus.DONE, ItemStatus.FAILING -> null
       ItemStatus.TODO -> stringResource(R.string.CollieSetup__notifications_todo)
       ItemStatus.SKIPPED -> stringResource(R.string.CollieSetup__notifications_skipped)
     }
@@ -402,7 +411,7 @@ private fun descriptionOf(row: SetupRow, details: SetupStatusRepository.Details)
       Delivery.WEBSOCKET -> stringResource(if (done) R.string.CollieSetup__delivery_websocket else R.string.CollieSetup__delivery_websocket_todo)
     }
     SetupItem.BATTERY -> when (row.status) {
-      ItemStatus.DONE -> null
+      ItemStatus.DONE, ItemStatus.FAILING -> null
       ItemStatus.TODO -> stringResource(R.string.CollieSetup__battery_todo)
       ItemStatus.SKIPPED -> stringResource(R.string.CollieSetup__battery_skipped)
     }
@@ -414,7 +423,8 @@ private fun descriptionOf(row: SetupRow, details: SetupStatusRepository.Details)
       else -> null
     }
     SetupItem.BACKUPS -> when (row.status) {
-      ItemStatus.DONE -> if (details.backupsFailing) stringResource(R.string.CollieSetup__backups_failing) else null
+      ItemStatus.DONE -> null
+      ItemStatus.FAILING -> stringResource(R.string.CollieSetup__backups_failing)
       ItemStatus.TODO -> stringResource(R.string.CollieSetup__backups_todo)
       ItemStatus.SKIPPED -> stringResource(R.string.CollieSetup__backups_skipped)
     }

@@ -46,8 +46,7 @@ object SetupStatusRepository {
     val pushTestResult: PushHealth.Hop? = null,
     val pushTestAtSeconds: Long = 0,
     val lastUpdateCheckMs: Long = 0,
-    val availableUpdateName: String? = null,
-    val backupsFailing: Boolean = false
+    val availableUpdateName: String? = null
   )
 
   data class Snapshot(
@@ -164,8 +163,7 @@ object SetupStatusRepository {
       pushTestResult = PushHealth.Hop.fromCode(health.lastResult),
       pushTestAtSeconds = health.lastResultAt,
       lastUpdateCheckMs = SignalStore.apkUpdate.lastSuccessfulCheck,
-      availableUpdateName = SignalStore.apkUpdate.availableVersionName.takeIf { SignalStore.apkUpdate.availableVersionCode > BuildConfig.VERSION_CODE },
-      backupsFailing = inputs.backupsFailing
+      availableUpdateName = SignalStore.apkUpdate.availableVersionName.takeIf { SignalStore.apkUpdate.availableVersionCode > BuildConfig.VERSION_CODE }
     )
     val banner = state.problem?.takeIf { it == Problem.RELEASE_ACTION || values.bannerSnoozedUntil(it) <= nowMs }
 
@@ -175,7 +173,7 @@ object SetupStatusRepository {
   /** Turning an item on ends an earlier "no", so losing it again later prompts once more. */
   private fun forgetSettledChoices(state: SetupState) {
     val values = SignalStore.collieSetup
-    state.rows.filter { it.status == ItemStatus.DONE }.forEach { row ->
+    state.rows.filter { it.isOn }.forEach { row ->
       if (values.choice(row.item) != SetupChoice.NONE) values.setChoice(row.item, SetupChoice.NONE)
       if (row.item == SetupItem.BATTERY && SignalStore.uiHints.hasPromptedOptimizeDoze()) SignalStore.uiHints.setHasPromptedOptimizeDoze(false)
     }

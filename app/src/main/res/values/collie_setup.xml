@@ -60,6 +60,7 @@
     <string name="CollieSetup__whats_new">What’s new</string>
     <string name="CollieSetup__support">Support Collie</string>
     <string name="CollieSetup__done_description">Done</string>
+    <string name="CollieSetup__failing_description">Needs attention</string>
     <string name="CollieSetup__todo_description">Not done yet</string>
     <string name="CollieSetup__skipped_description">Skipped</string>
 

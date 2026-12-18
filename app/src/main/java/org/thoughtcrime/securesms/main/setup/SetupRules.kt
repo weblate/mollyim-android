@@ -29,13 +29,19 @@ enum class SetupChoice {
 
 enum class ItemStatus {
   DONE,
+
+  /** Turned on, but it stopped working. Neither done nor left to set up. */
+  FAILING,
   TODO,
 
   /** The person said no, here or in the old battery reminder. Never counted as left. */
   SKIPPED
 }
 
-data class SetupRow(val item: SetupItem, val status: ItemStatus)
+data class SetupRow(val item: SetupItem, val status: ItemStatus) {
+  /** Working or not, the person turned it on. */
+  val isOn: Boolean get() = status == ItemStatus.DONE || status == ItemStatus.FAILING
+}
 
 /** How new messages wake the app. [GOOGLE] only exists in builds that ship Firebase. */
 enum class Delivery {
@@ -117,7 +123,7 @@ data class SetupState(
   val hasSkipped: Boolean get() = rows.any { it.status == ItemStatus.SKIPPED }
 
   /** Items that need nothing more: done, or declined. */
-  val settledCount: Int get() = rows.count { it.status != ItemStatus.TODO }
+  val settledCount: Int get() = rows.count { it.status == ItemStatus.DONE || it.status == ItemStatus.SKIPPED }
 }
 
 object SetupRules {
@@ -147,7 +153,7 @@ object SetupRules {
     if (inputs.updateChecksSupported) {
       add(SetupRow(SetupItem.UPDATE_CHECKS, optional(SetupItem.UPDATE_CHECKS, inputs.updateChecksEnabled, inputs)))
     }
-    add(SetupRow(SetupItem.BACKUPS, optional(SetupItem.BACKUPS, inputs.backupsEnabled, inputs)))
+    add(SetupRow(SetupItem.BACKUPS, if (inputs.backupsFailing) ItemStatus.FAILING else optional(SetupItem.BACKUPS, inputs.backupsEnabled, inputs)))
   }
 
   fun problem(inputs: SetupInputs): Problem? = when {

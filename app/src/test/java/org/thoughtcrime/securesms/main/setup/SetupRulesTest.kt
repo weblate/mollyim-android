@@ -177,4 +177,14 @@ class SetupRulesTest {
     assertNull(SetupRules.evaluate(failing).problem)
     assertEquals(StatusLine.Issue(Problem.NOTIFICATIONS_OFF), SetupRules.evaluate(failing.copy(notificationsEnabled = false)).statusLine)
   }
+
+  @Test
+  fun `failing backups are neither done nor left to set up`() {
+    val state = SetupRules.evaluate(ready.copy(backupsFailing = true))
+
+    assertEquals(ItemStatus.FAILING, state.rows.single { it.item == SetupItem.BACKUPS }.status)
+    assertEquals(state.rows.size - 1, state.settledCount)
+    assertTrue(state.remaining.isEmpty())
+    assertEquals(SetupItem.BACKUPS, state.orderedRows().first().item)
+  }
 }
