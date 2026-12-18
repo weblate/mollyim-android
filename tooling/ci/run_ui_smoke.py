@@ -115,21 +115,25 @@ def manifest_xml(apk, output):
     output.write_text(result.stdout)
 
 
-def retain_download_screenshots(output, serial=None):
-    listing = run(['adb', 'shell', 'find', '/sdcard/Download', '-type', 'f', '-name', '*.png'],
+def retain_download_screenshots(output, serial=None, *, source='/sdcard/Download', required=()):
+    listing = run(['adb', 'shell', 'find', source, '-type', 'f', '-name', '*.png'],
                   serial=serial, timeout=60, check=False)
     if listing.returncode != 0:
         raise ValueError(f'could not list device screenshots: {listing.stdout}')
     paths = sorted(set(line.strip() for line in (listing.stdout or '').splitlines() if line.strip()))
     if len(paths) > 20:
         raise ValueError('device has more than 20 downloadable screenshots')
+    prefix = source + '/'
+    missing = {prefix + name for name in required}.difference(paths)
+    if missing:
+        raise ValueError(f'missing device screenshots: {sorted(missing)}')
     destination = output / 'screenshots'
     sizes = {}
     total = 0
     try:
         for path in paths:
-            relative = PurePosixPath(path.removeprefix('/sdcard/Download/'))
-            if not path.startswith('/sdcard/Download/') or '..' in relative.parts or relative.is_absolute():
+            relative = PurePosixPath(path.removeprefix(prefix))
+            if not path.startswith(prefix) or '..' in relative.parts or relative.is_absolute():
                 raise ValueError('device returned an unsafe screenshot path')
             remote_stat = "stat -c '%s' -- " + shlex.quote(path)
             size = run(['adb', 'shell', remote_stat], serial=serial, timeout=30).stdout.strip()
@@ -140,7 +144,7 @@ def retain_download_screenshots(output, serial=None):
             if total > 20 * 1024 * 1024:
                 raise ValueError('device screenshots exceed the 20 MiB evidence limit')
         for path, remote_size in sizes.items():
-            relative = PurePosixPath(path.removeprefix('/sdcard/Download/'))
+            relative = PurePosixPath(path.removeprefix(prefix))
             target = destination.joinpath(*relative.parts)
             target.parent.mkdir(parents=True, exist_ok=True)
             part = target.with_name(target.name + '.part')
@@ -306,6 +310,13 @@ def execute(args):
                 raise ValueError(f'expected test methods {expected_tests}; observed {passing_tests}')
             if result.returncode != 0:
                 raise ValueError(f'adb exited {result.returncode}')
+            if instrumentation_args.get('voiceNotePauseProof') == 'true':
+                # The next class clears the app sandbox, including external app files.
+                proof_dir = f'/sdcard/Android/data/{edition["application_id"]}/files/voice-note-pause-proof'
+                retain_download_screenshots(
+                    output / 'voice-note-pause-proof', args.serial, source=proof_dir,
+                    required=('01-recording-active-locked.png', '02-recording-paused-badge.png'),
+                )
             elapsed = round(time.monotonic() - started, 3)
             summary.append({'class': classname, 'passed': len(passing_tests), 'tests': passing_tests, 'seconds': elapsed})
             print(f'PASS {classname}: {len(passing_tests)} tests in {elapsed:.3f}s')

@@ -1,3 +1,5 @@
 - Updated the UnifiedPush connector to 3.3.6 and improved local encrypted push relay reset on linked devices.
 - Tap any profile or group photo to expand it, then tap the save icon in the top bar to save it to your phone.
 - Saving a group member label now shows an error message instead of crashing on server errors such as 429 or 500.
+Pair with compatible Collie Pack hosts over Signal.
+Use search filter chips and pause or resume locked voice notes.
