@@ -1,0 +1,158 @@
+"""Exercise the busy-upstream-file budget against small real Git histories."""
+
+import importlib.util
+import io
+import os
+from pathlib import Path
+import subprocess
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+
+SCRIPT = Path(__file__).with_name("check_upstream_hotspots.py")
+SPEC = importlib.util.spec_from_file_location("check_upstream_hotspots", SCRIPT)
+hotspots = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(hotspots)
+
+BUSY = "app/src/main/java/Busy.kt"
+QUIET = "app/src/main/java/Quiet.kt"
+GENERATED = "gradle/verification-metadata.xml"
+
+
+class BusyUpstreamFileTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = TemporaryDirectory()
+        self.repo = Path(self.tmp.name)
+        self.env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@example.invalid",
+                        GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@example.invalid",
+                        GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
+        self.git("init", "-q", "-b", "main")
+        lines = "\n".join(f"line {i}" for i in range(40)) + "\n"
+        for path in (BUSY, QUIET, GENERATED):
+            self.write(path, lines)
+        self.commit("Signal base", "2025-01-01T00:00:00+00:00")
+        # Signal edits Busy.kt and the generated file in three commits inside the window.
+        for day in (10, 11, 12):
+            self.write(BUSY, self.read(BUSY) + f"signal {day}\n")
+            self.write(GENERATED, self.read(GENERATED) + f"signal {day}\n")
+            self.commit(f"Signal change {day}", f"2026-06-{day}T00:00:00+00:00")
+        self.signal = self.git("rev-parse", "HEAD").strip()
+        self.git("checkout", "-q", "--orphan", "fork")
+        self.git("rm", "-rq", "--cached", ".")
+        self.git("clean", "-qfdx")
+        self.write("README.md", "fork\n")
+        self.commit("Fork root", "2026-06-13T00:00:00+00:00")
+        self.git("merge", "-q", "--allow-unrelated-histories", "--no-ff", self.signal,
+                 "-m", "Merge Signal v1.0\n\nLayer: upgrade\nUpstream: signalapp/Signal-Android v1.0",
+                 env_date="2026-06-14T00:00:00+00:00")
+        self.base = self.git("rev-parse", "HEAD").strip()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def git(self, *args, env_date=None):
+        env = dict(self.env)
+        if env_date:
+            env.update(GIT_AUTHOR_DATE=env_date, GIT_COMMITTER_DATE=env_date)
+        return subprocess.run(["git", *args], cwd=self.repo, env=env, check=True,
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True).stdout
+
+    def write(self, path, text):
+        target = self.repo / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(text)
+
+    def read(self, path):
+        return (self.repo / path).read_text()
+
+    def commit(self, message, date):
+        self.git("add", "-A")
+        self.git("commit", "-qm", message, env_date=date)
+
+    def edit_lines(self, path, line_numbers):
+        lines = self.read(path).splitlines(keepends=True)
+        for number in line_numbers:
+            lines[number] = f"collie {number}\n"
+        self.write(path, "".join(lines))
+
+    def run_check(self, reasons="", max_hunks=2, min_commits=3):
+        out = io.StringIO()
+        cwd = os.getcwd()
+        os.chdir(self.repo)
+        try:
+            with patch.dict(os.environ, {"GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1"}):
+                ok = hotspots.check(self.base, "HEAD", reasons, days=180, min_commits=min_commits,
+                                    max_hunks=max_hunks, out=out)
+        finally:
+            os.chdir(cwd)
+        return ok, out.getvalue()
+
+    def test_scattered_edits_to_busy_file_fail_and_name_the_file(self):
+        self.edit_lines(BUSY, [2, 10, 20])
+        self.commit("Scatter edits", "2026-06-15T00:00:00+00:00")
+        ok, output = self.run_check()
+        self.assertFalse(ok, output)
+        self.assertIn(f"{BUSY}: 3 hunks, 3 Signal commits (over budget)", output)
+        self.assertIn(f"Hotspot reason: {BUSY}:", output)
+        self.assertIn("FAIL: Busy upstream files", output)
+
+    def test_edits_within_budget_quiet_files_and_generated_files_pass(self):
+        self.edit_lines(BUSY, [2, 10])
+        self.edit_lines(QUIET, [1, 8, 16, 24, 32])
+        self.edit_lines(GENERATED, [1, 8, 16, 24, 32])
+        self.commit("Small hook", "2026-06-15T00:00:00+00:00")
+        ok, output = self.run_check()
+        self.assertTrue(ok, output)
+        self.assertNotIn(QUIET, output)
+        self.assertNotIn(GENERATED, output)
+
+    def test_reason_in_description_accepts_full_path_or_file_name(self):
+        self.edit_lines(BUSY, [2, 10, 20])
+        self.commit("Scatter edits", "2026-06-15T00:00:00+00:00")
+        for reasons in (f"Hotspot reason: {BUSY}: owner lookup must reach every query here",
+                        "- Hotspot reason: `Busy.kt` \u2014 owner lookup must reach every query here"):
+            ok, output = self.run_check(reasons)
+            self.assertTrue(ok, output)
+            self.assertIn("over budget, reason given", output)
+
+    def test_short_reason_is_not_accepted(self):
+        self.edit_lines(BUSY, [2, 10, 20])
+        self.commit("Scatter edits", "2026-06-15T00:00:00+00:00")
+        ok, output = self.run_check(f"Hotspot reason: {BUSY}: needed")
+        self.assertFalse(ok, output)
+
+    def test_window_is_anchored_to_the_signal_release_not_the_clock(self):
+        self.edit_lines(BUSY, [2, 10, 20])
+        self.commit("Scatter edits", "2026-06-15T00:00:00+00:00")
+        out = io.StringIO()
+        cwd = os.getcwd()
+        os.chdir(self.repo)
+        try:
+            ok = hotspots.check(self.base, "HEAD", "", days=1, min_commits=3, max_hunks=2, out=out)
+        finally:
+            os.chdir(cwd)
+        # A one-day window before the release holds only two of the three Signal changes.
+        self.assertTrue(ok, out.getvalue())
+
+    def test_range_that_merges_an_upstream_release_is_skipped(self):
+        self.git("checkout", "-q", "-b", "next-signal", self.signal)
+        self.edit_lines(BUSY, [2, 10, 20, 30])
+        self.commit("Signal change 13", "2026-06-16T00:00:00+00:00")
+        upstream = self.git("rev-parse", "HEAD").strip()
+        self.git("checkout", "-q", "fork")
+        self.git("merge", "-q", "--no-ff", upstream, "-m",
+                 "Merge Signal v1.1\n\nLayer: upgrade\nUpstream: signalapp/Signal-Android v1.1",
+                 env_date="2026-06-17T00:00:00+00:00")
+        ok, output = self.run_check()
+        self.assertTrue(ok, output)
+        self.assertIn("SKIP: this range merges an upstream release", output)
+
+    def test_parse_reasons_requires_path_and_explanation(self):
+        reasons = hotspots.parse_reasons(
+            "Intro\nHotspot reason: a/B.kt: this needs every call site changed\nHotspot reason: C.kt\n")
+        self.assertEqual(reasons, {"a/B.kt": "this needs every call site changed"})
+
+
+if __name__ == "__main__":
+    unittest.main()

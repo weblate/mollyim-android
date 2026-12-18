@@ -147,6 +147,37 @@ class PrWorkflowGradleProfileTests(unittest.TestCase):
             self.assertIn("--max-workers=2", args)
             self.assertIn("--build-cache", args)
 
+    def test_run_unit_test_shard_passes_only_when_the_failed_classes_pass_on_retry(self):
+        script = extract_step_script(self.workflow, "Run unit test shard")
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "home").mkdir()
+            (root / "runner-temp").mkdir()
+            gradlew = root / "gradlew"
+            gradlew.write_text("#!/usr/bin/env bash\nexit 3\n", encoding="utf-8")
+            gradlew.chmod(gradlew.stat().st_mode | stat.S_IXUSR)
+            retry = root / "tooling/ci/retry_failed_unit_tests.py"
+            retry.parent.mkdir(parents=True)
+            calls = root / "retry-calls.txt"
+            for profile in ("true", "false"):
+                for retry_exit, expected in ((0, 0), (1, 3)):
+                    retry.write_text(
+                        f"import sys\nopen({str(calls)!r}, 'a').write(' '.join(sys.argv[1:]) + '\\n')\nsys.exit({retry_exit})\n",
+                        encoding="utf-8",
+                    )
+                    result = subprocess.run(
+                        ["bash", "-eo", "pipefail", "-c", script],
+                        cwd=root, text=True, capture_output=True,
+                        env={**os.environ, "HOME": str(root / "home"), "GITHUB_EVENT_NAME": "pull_request",
+                             "GITHUB_REF": "refs/pull/1/merge", "SHARD": "app-1", "PROFILE_GRADLE": profile,
+                             "RUNNER_TEMP": str(root / "runner-temp")},
+                    )
+                    self.assertEqual(result.returncode, expected, (profile, retry_exit, result.stderr))
+            invocations = calls.read_text(encoding="utf-8").splitlines()
+            self.assertEqual(len(invocations), 4)
+            self.assertTrue(all(line.startswith("-- ./gradlew --no-daemon --continue ") for line in invocations))
+            self.assertTrue(all("--profile" not in line for line in invocations))
+
     def test_collect_diagnostics_copies_native_profile_and_compact_context(self):
         script = extract_step_script(self.workflow, "Collect Gradle profile diagnostics")
         with TemporaryDirectory() as directory:
