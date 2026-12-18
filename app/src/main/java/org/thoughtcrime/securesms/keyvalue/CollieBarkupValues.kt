@@ -15,7 +15,7 @@ import java.io.IOException
 import java.util.UUID
 
 /** Local opt-in and device credentials live in Signal's encrypted store and never leave it in a backup. */
-class CollieBarkupValues(store: KeyValueStore) : SignalStoreValues(store) {
+class CollieBarkupValues(store: KeyValueStore, private val nowMs: () -> Long = System::currentTimeMillis) : SignalStoreValues(store) {
   private companion object {
     const val ENROLLMENT = "collie.barkup.enrollment"
     const val STATUS = "collie.barkup.status"
@@ -77,14 +77,14 @@ class CollieBarkupValues(store: KeyValueStore) : SignalStoreValues(store) {
   }
 
   @Synchronized
-  internal fun setStatus(enrollment: Enrollment, status: Status, completedAt: Long? = null, nowMs: Long = System.currentTimeMillis()) {
+  internal fun setStatus(enrollment: Enrollment, status: Status, completedAt: Long? = null) {
     if (enrollment(enrollment.account)?.id != enrollment.id) return
     val write = store.beginWrite().putInteger(STATUS, status.ordinal)
     // Retries report WORKING again and again; keep the time the first of them began.
     if (status != Status.WORKING) {
       write.remove(WORKING_SINCE)
     } else if (getLong(WORKING_SINCE, 0) == 0L) {
-      write.putLong(WORKING_SINCE, nowMs)
+      write.putLong(WORKING_SINCE, nowMs())
     }
     if (completedAt != null) write.putLong(LAST_SUCCESS, maxOf(completedAt, getLong(LAST_SUCCESS, 0)))
     write.apply()

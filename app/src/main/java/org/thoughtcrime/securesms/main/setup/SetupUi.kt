@@ -414,7 +414,7 @@ private fun descriptionOf(row: SetupRow, details: SetupStatusRepository.Details)
       else -> null
     }
     SetupItem.BACKUPS -> when (row.status) {
-      ItemStatus.DONE -> null
+      ItemStatus.DONE -> if (details.backupsFailing) stringResource(R.string.CollieSetup__backups_failing) else null
       ItemStatus.TODO -> stringResource(R.string.CollieSetup__backups_todo)
       ItemStatus.SKIPPED -> stringResource(R.string.CollieSetup__backups_skipped)
     }

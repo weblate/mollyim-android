@@ -25,6 +25,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.thoughtcrime.securesms.MainActivity
 import org.thoughtcrime.securesms.R
+import org.thoughtcrime.securesms.keyvalue.SettingsValues
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.notifications.NotificationChannels
 import org.thoughtcrime.securesms.testing.SignalActivityRule
@@ -92,6 +93,8 @@ class SetupDeclineDeviceTest {
 
   @Test
   fun setupStaysInTheMenuWhenEverythingIsSkipped() {
+    // Staying connected is settled once it is picked on purpose, so nothing is left to do.
+    SignalStore.settings.preferredNotificationMethod = SettingsValues.NotificationDeliveryMethod.WEBSOCKET
     SetupItem.entries.filter { it.canDecline }.forEach { SignalStore.collieSetup.setChoice(it, SetupChoice.DECLINED) }
     openChats()
     openSetup(R.string.CollieMenu__setup)
@@ -107,6 +110,7 @@ class SetupDeclineDeviceTest {
     SignalStore.backup.newLocalBackupsLastBackupFailed = true
     openChats()
     awaitText(R.string.CollieStatus__backups_failing_long)
+    awaitText(R.string.CollieSetup__backups_failing)
     screenshot("7-backups-failing")
   }
 

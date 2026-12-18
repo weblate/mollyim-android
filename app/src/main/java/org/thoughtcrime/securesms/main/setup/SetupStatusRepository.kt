@@ -46,7 +46,8 @@ object SetupStatusRepository {
     val pushTestResult: PushHealth.Hop? = null,
     val pushTestAtSeconds: Long = 0,
     val lastUpdateCheckMs: Long = 0,
-    val availableUpdateName: String? = null
+    val availableUpdateName: String? = null,
+    val backupsFailing: Boolean = false
   )
 
   data class Snapshot(
@@ -163,7 +164,8 @@ object SetupStatusRepository {
       pushTestResult = PushHealth.Hop.fromCode(health.lastResult),
       pushTestAtSeconds = health.lastResultAt,
       lastUpdateCheckMs = SignalStore.apkUpdate.lastSuccessfulCheck,
-      availableUpdateName = SignalStore.apkUpdate.availableVersionName.takeIf { SignalStore.apkUpdate.availableVersionCode > BuildConfig.VERSION_CODE }
+      availableUpdateName = SignalStore.apkUpdate.availableVersionName.takeIf { SignalStore.apkUpdate.availableVersionCode > BuildConfig.VERSION_CODE },
+      backupsFailing = inputs.backupsFailing
     )
     val banner = state.problem?.takeIf { it == Problem.RELEASE_ACTION || values.bannerSnoozedUntil(it) <= nowMs }
 

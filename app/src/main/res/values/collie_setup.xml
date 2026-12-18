@@ -88,6 +88,7 @@
 
     <string name="CollieSetup__backups_title">Backups</string>
     <string name="CollieSetup__backups_todo">Keep an encrypted copy on this phone.</string>
+    <string name="CollieSetup__backups_failing">On, but not working</string>
     <string name="CollieSetup__backups_skipped">Off. If you lose this phone, you lose your chats.</string>
 
     <string name="CollieSetup__empty_title">Before your first chat</string>
