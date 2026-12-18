@@ -191,7 +191,7 @@ jobs:
           disable-animations: true
           # Decode video in the guest to avoid invalid color buffers from the host decoder.
           emulator-options: -no-window -gpu swiftshader_indirect -feature -HardwareDecoder -no-snapshot -noaudio -no-boot-anim -camera-back none
-          script: touch "$RUNNER_TEMP/device-script-started" && python3 tooling/ci/run_ui_smoke.py --edition stable --output-dir build/ui-smoke --recover-pixel-launcher-anr
+          script: touch "$RUNNER_TEMP/device-script-started" && python3 tooling/ci/run_ui_smoke.py --edition stable --output-dir build/ui-smoke --recover-pixel-launcher-anr --retain-screenshots
       - name: Decide whether to retry on a fresh emulator
         id: device_retry_check
         if: steps.device.outcome == 'failure'
@@ -210,7 +210,7 @@ jobs:
           disable-animations: true
           # Decode video in the guest to avoid invalid color buffers from the host decoder.
           emulator-options: -no-window -gpu swiftshader_indirect -feature -HardwareDecoder -no-snapshot -noaudio -no-boot-anim -camera-back none
-          script: touch "$RUNNER_TEMP/device-script-started" && python3 tooling/ci/run_ui_smoke.py --edition stable --output-dir build/ui-smoke --recover-pixel-launcher-anr
+          script: touch "$RUNNER_TEMP/device-script-started" && python3 tooling/ci/run_ui_smoke.py --edition stable --output-dir build/ui-smoke --recover-pixel-launcher-anr --retain-screenshots
       - name: Require passing Stable tests and matching APKs
         if: always() && !cancelled()
         env:
