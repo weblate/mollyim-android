@@ -36,6 +36,7 @@ import org.thoughtcrime.securesms.ScreenLockController
 import org.thoughtcrime.securesms.audio.AudioWaveFormGenerator
 import org.thoughtcrime.securesms.components.MicrophoneRecorderView
 import org.thoughtcrime.securesms.conversation.ConversationIntents
+import org.thoughtcrime.securesms.conversationlist.ConversationListFragment
 import org.thoughtcrime.securesms.database.DraftTable
 import org.thoughtcrime.securesms.database.SignalDatabase
 import org.thoughtcrime.securesms.flags.CollieFlags
@@ -368,7 +369,7 @@ class VoiceNoteRecordingPauseInstrumentationTest {
 /** Waits for the conversation composer, then drags the microphone past the lock target. */
 internal fun startAndLockVoiceNoteRecording(requireStableTarget: Boolean = false, onActivity: ((MainActivity) -> Unit) -> Unit): Long {
   val instrumentation = InstrumentationRegistry.getInstrumentation()
-  val deadline = SystemClock.elapsedRealtime() + TimeUnit.SECONDS.toMillis(10)
+  val deadline = SystemClock.elapsedRealtime() + TimeUnit.SECONDS.toMillis(30)
   var target: VoiceNoteLockGesture? = null
   var composerState = "not yet inspected"
   var previousTarget: VoiceNoteLockGesture? = null
@@ -386,7 +387,7 @@ internal fun startAndLockVoiceNoteRecording(requireStableTarget: Boolean = false
         val y = location[1] + microphone.height / 2f
         val lockY = y + microphone.resources.getDimensionPixelSize(R.dimen.recording_voice_lock_target) - microphone.height
         val visibleBounds = Rect()
-        if (!requireStableTarget || (activity.hasWindowFocus() && microphone.isAttachedToWindow && microphone.isEnabled &&
+        if (!requireStableTarget || (activity.hasWindowFocus() && !isChatListClosing(activity) && microphone.isAttachedToWindow && microphone.isEnabled &&
             microphone.getLocalVisibleRect(visibleBounds) && visibleBounds.contains(microphone.width / 2, microphone.height / 2))
         ) {
           currentTarget = VoiceNoteLockGesture(x, y, lockY)
@@ -421,11 +422,15 @@ internal fun startAndLockVoiceNoteRecording(requireStableTarget: Boolean = false
   return recordingStarted
 }
 
+/** On a phone the chat list stays attached until the chat has finished opening. Until then it can take the press. */
+private fun isChatListClosing(activity: MainActivity): Boolean =
+  activity.supportFragmentManager.fragments.any { it is ConversationListFragment && it.view?.width == activity.window.decorView.width }
+
 private fun microphoneState(activity: MainActivity, microphone: View?, recorder: MicrophoneRecorderView?): String {
   val audioMode = activity.getSystemService(AudioManager::class.java)?.mode
   return "activity=${activity.localClassName}, windowFocus=${activity.hasWindowFocus()}, audioMode=$audioMode, " +
     "micAttached=${microphone?.isAttachedToWindow}, micShown=${microphone?.isShown}, micEnabled=${microphone?.isEnabled}, " +
-    "micLaidOut=${microphone?.isLaidOut}, recording=${recorder?.isRecording}, locked=${recorder?.isRecordingLocked}"
+    "micLaidOut=${microphone?.isLaidOut}, chatListClosing=${isChatListClosing(activity)}, recording=${recorder?.isRecording}, locked=${recorder?.isRecordingLocked}"
 }
 
 private data class VoiceNoteLockGesture(val x: Float, val y: Float, val lockY: Float)
