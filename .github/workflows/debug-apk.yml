@@ -173,6 +173,8 @@ jobs:
           sudo udevadm trigger --name-match=kvm
       - name: Run Stable UI smoke on API 35
         id: device
+        # A hosted emulator that never boots or goes bad gets one retry below.
+        continue-on-error: true
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: 35
@@ -184,12 +186,31 @@ jobs:
           disable-animations: true
           # Decode video in the guest to avoid invalid color buffers from the host decoder.
           emulator-options: -no-window -gpu swiftshader_indirect -feature -HardwareDecoder -no-snapshot -noaudio -no-boot-anim -camera-back none
-          script: python3 tooling/ci/run_ui_smoke.py --edition stable --output-dir build/ui-smoke --recover-pixel-launcher-anr
+          script: touch "$RUNNER_TEMP/device-script-started" && python3 tooling/ci/run_ui_smoke.py --edition stable --output-dir build/ui-smoke --recover-pixel-launcher-anr
+      - name: Decide whether to retry on a fresh emulator
+        id: device_retry_check
+        if: steps.device.outcome == 'failure'
+        run: python3 tooling/ci/classify_device_failure.py --started-marker "$RUNNER_TEMP/device-script-started" --summary build/ui-smoke/summary.json --evidence build/ui-smoke
+      - name: Run Stable UI smoke on API 35 (retry on a fresh emulator)
+        id: device_retry
+        if: steps.device_retry_check.outputs.retry == 'true'
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7_pro
+          ram-size: 2048M
+          cores: 2
+          disable-animations: true
+          # Decode video in the guest to avoid invalid color buffers from the host decoder.
+          emulator-options: -no-window -gpu swiftshader_indirect -feature -HardwareDecoder -no-snapshot -noaudio -no-boot-anim -camera-back none
+          script: touch "$RUNNER_TEMP/device-script-started" && python3 tooling/ci/run_ui_smoke.py --edition stable --output-dir build/ui-smoke --recover-pixel-launcher-anr
       - name: Require passing Stable tests and matching APKs
         if: always() && !cancelled()
         env:
           EXPECTED_SHA: ${{ github.sha }}
-          DEVICE_OUTCOME: ${{ steps.device.outcome }}
+          DEVICE_OUTCOME: ${{ steps.device_retry.outcome == 'skipped' && steps.device.outcome || steps.device_retry.outcome }}
           BUILD_OUTCOME: success
         run: python3 .github/scripts/check-ui-smoke-results.py --edition stable
       - name: Preserve Stable UI smoke evidence
@@ -197,7 +218,9 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ui-smoke-stable-api35-${{ github.run_id }}-${{ github.run_attempt }}
-          path: build/ui-smoke
+          path: |
+            build/ui-smoke
+            build/ui-smoke-attempt-1
           retention-days: 14
           if-no-files-found: error
 
@@ -287,6 +310,8 @@ jobs:
           sudo udevadm trigger --name-match=kvm
       - name: Run Beta UI smoke on API 35
         id: device
+        # A hosted emulator that never boots or goes bad gets one retry below.
+        continue-on-error: true
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: 35
@@ -298,12 +323,31 @@ jobs:
           disable-animations: true
           # Match the Stable smoke emulator's guest video decoding.
           emulator-options: -no-window -gpu swiftshader_indirect -feature -HardwareDecoder -no-snapshot -noaudio -no-boot-anim -camera-back none
-          script: python3 tooling/ci/run_ui_smoke.py --edition beta --output-dir build/ui-smoke --recover-pixel-launcher-anr && bash tooling/ci/run_deleted_message_restart.sh
+          script: touch "$RUNNER_TEMP/device-script-started" && python3 tooling/ci/run_ui_smoke.py --edition beta --output-dir build/ui-smoke --recover-pixel-launcher-anr && bash tooling/ci/run_deleted_message_restart.sh
+      - name: Decide whether to retry on a fresh emulator
+        id: device_retry_check
+        if: steps.device.outcome == 'failure'
+        run: python3 tooling/ci/classify_device_failure.py --started-marker "$RUNNER_TEMP/device-script-started" --summary build/ui-smoke/summary.json --evidence build/ui-smoke
+      - name: Run Beta UI smoke on API 35 (retry on a fresh emulator)
+        id: device_retry
+        if: steps.device_retry_check.outputs.retry == 'true'
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7_pro
+          ram-size: 2048M
+          cores: 2
+          disable-animations: true
+          # Match the Stable smoke emulator's guest video decoding.
+          emulator-options: -no-window -gpu swiftshader_indirect -feature -HardwareDecoder -no-snapshot -noaudio -no-boot-anim -camera-back none
+          script: touch "$RUNNER_TEMP/device-script-started" && python3 tooling/ci/run_ui_smoke.py --edition beta --output-dir build/ui-smoke --recover-pixel-launcher-anr && bash tooling/ci/run_deleted_message_restart.sh
       - name: Require passing Beta tests and matching APKs
         if: always() && !cancelled()
         env:
           EXPECTED_SHA: ${{ github.sha }}
-          DEVICE_OUTCOME: ${{ steps.device.outcome }}
+          DEVICE_OUTCOME: ${{ steps.device_retry.outcome == 'skipped' && steps.device.outcome || steps.device_retry.outcome }}
           BUILD_OUTCOME: ${{ steps.build.outcome }}
         run: python3 .github/scripts/check-ui-smoke-results.py --edition beta
       - name: Preserve Beta UI smoke evidence
@@ -311,7 +355,9 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ui-smoke-beta-api35-${{ github.run_id }}-${{ github.run_attempt }}
-          path: build/ui-smoke
+          path: |
+            build/ui-smoke
+            build/ui-smoke-attempt-1
           retention-days: 14
           if-no-files-found: error
 
@@ -571,6 +617,8 @@ jobs:
           SH
       - name: Run selected UnifiedPush screens on API 35
         id: device
+        # A hosted emulator that never boots or goes bad gets one retry below.
+        continue-on-error: true
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: 35
@@ -581,20 +629,40 @@ jobs:
           cores: 2
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
-          script: bash "$RUNNER_TEMP/run-relay-disclosure-api35.sh"
+          script: touch "$RUNNER_TEMP/device-script-started" && bash "$RUNNER_TEMP/run-relay-disclosure-api35.sh"
+      - name: Decide whether to retry on a fresh emulator
+        id: device_retry_check
+        if: steps.device.outcome == 'failure'
+        run: python3 tooling/ci/classify_device_failure.py --started-marker "$RUNNER_TEMP/device-script-started" --evidence build/relay-disclosure
+      - name: Run selected UnifiedPush screens on API 35 (retry on a fresh emulator)
+        id: device_retry
+        if: steps.device_retry_check.outputs.retry == 'true'
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7_pro
+          ram-size: 2048M
+          cores: 2
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+          script: touch "$RUNNER_TEMP/device-script-started" && bash "$RUNNER_TEMP/run-relay-disclosure-api35.sh"
       - name: Require both selected tests, matching APKs, and screenshots
         if: always() && !cancelled()
         env:
           EXPECTED_SHA: ${{ github.sha }}
           BUILD_OUTCOME: ${{ steps.build.outcome }}
-          DEVICE_OUTCOME: ${{ steps.device.outcome }}
+          DEVICE_OUTCOME: ${{ steps.device_retry.outcome == 'skipped' && steps.device.outcome || steps.device_retry.outcome }}
         run: python3 .github/scripts/check-relay-disclosure-results.py
       - name: Keep synthetic linked-device screenshots
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: relay-disclosure-api35-${{ github.event.pull_request.head.sha }}
-          path: build/relay-disclosure
+          path: |
+            build/relay-disclosure
+            build/relay-disclosure-attempt-1
           retention-days: 14
           if-no-files-found: error
 
