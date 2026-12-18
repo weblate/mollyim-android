@@ -15,6 +15,8 @@ import com.bumptech.glide.load.model.ModelLoader;
 import com.bumptech.glide.load.model.ModelLoaderFactory;
 import com.bumptech.glide.load.model.MultiModelLoaderFactory;
 
+import org.thoughtcrime.securesms.glide.isolated.IsolatedThumbnailDecoder;
+
 import java.io.InputStream;
 
 public class ContactPhotoLoader implements ModelLoader<ContactPhoto, InputStream> {
@@ -32,7 +34,7 @@ public class ContactPhotoLoader implements ModelLoader<ContactPhoto, InputStream
 
   @Override
   public boolean handles(@NonNull ContactPhoto contactPhoto) {
-    return true;
+    return !IsolatedThumbnailDecoder.isEnabled();
   }
 
   public static class Factory implements ModelLoaderFactory<ContactPhoto, InputStream> {

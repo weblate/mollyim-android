@@ -12,6 +12,8 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -22,10 +24,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.rememberNavBackStack
+import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import kotlinx.coroutines.launch
 import org.signal.appsettings.routes.AppSettingsNavigationEvent
@@ -34,6 +38,7 @@ import org.signal.appsettings.routes.navigateBack
 import org.signal.core.ui.compose.Dialogs
 import org.signal.core.ui.compose.Launchers
 import org.signal.core.ui.compose.requireFragmentActivity
+import org.signal.core.ui.compose.split.LocalIsDetailPaneRoot
 import org.signal.core.ui.navigation.ResultEffect
 import org.signal.core.ui.util.StorageUtil
 import org.thoughtcrime.securesms.R
@@ -44,6 +49,7 @@ import org.thoughtcrime.securesms.backup.v2.ui.subscription.MessageBackupsKeyRec
 import org.thoughtcrime.securesms.backup.v2.ui.subscription.MessageBackupsKeyVerifyScreen
 import org.thoughtcrime.securesms.components.settings.app.collie.BackupKeyAuthenticationGate
 import org.thoughtcrime.securesms.components.settings.app.backups.remote.BackupKeyRotated
+import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.util.Environment
 import kotlin.time.Duration.Companion.milliseconds
@@ -89,6 +95,7 @@ fun LocalBackupsEntry(
 
   NavDisplay(
     backStack = backstack,
+    entryDecorators = listOf(rememberSaveableStateHolderNavEntryDecorator(), rememberViewModelStoreNavEntryDecorator()),
     entryProvider = { key ->
       when (key) {
         LocalBackupsNavKey.SETTINGS -> NavEntry(key) {
@@ -113,8 +120,19 @@ fun LocalBackupsEntry(
           LocalBackupsSettingsScreen(
             state = state,
             callback = callback,
-            snackbarHostState = snackbarHostState
+            snackbarHostState = snackbarHostState,
+            openSettingsBackup = { if (CollieFlags.settingsBackup) backstack.add(it) }
           )
+        }
+
+        is SettingsBackupRoute -> NavEntry(key) {
+          if (CollieFlags.settingsBackup) {
+            CompositionLocalProvider(LocalIsDetailPaneRoot provides false) {
+              SettingsBackupEntry(key, navigateBack)
+            }
+          } else {
+            LaunchedEffect(Unit) { navigateBack() }
+          }
         }
 
         LocalBackupsNavKey.IMPROVEMENTS -> NavEntry(key) {

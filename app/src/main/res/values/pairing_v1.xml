@@ -3,6 +3,8 @@
   <string name="PairingV1__consent_title">Pair with “%1$s”?</string>
   <string name="PairingV1__consent_message">%1$s\nDistributor: %2$s\n%3$s\n\nThis gives the relay linked-device access to your Signal account. Only pair with a relay you trust.</string>
   <string name="PairingV1__submission_destination">Send to %1$s</string>
+  <string name="PairingV1__signal_submission">Sent encrypted through Signal</string>
+  <string name="PairingV1__signal_submission_with_fallback">Sent encrypted through Signal, or to %1$s if Signal fails</string>
   <string name="PairingV1__manual_submission">This QR requires sharing the pairing request with your computer.</string>
   <string name="PairingV1__consent_confirm">Pair</string>
   <string name="PairingV1__add_receiver_consent_title">Add this device to “%1$s”?</string>
@@ -12,6 +14,7 @@
   <string name="PairingV1__distributor_server">Using your distributor’s server (%1$s)</string>
   <string name="PairingV1__distributor_server_unknown">Using your distributor’s server</string>
   <string name="PairingV1__unsupported_add_receiver">Linked-device pairing is unavailable in this build. Generate a bridge QR code on your computer.</string>
+  <string name="PairingV1__linked_device_requires_add_receiver">This is a linked device. Pair your primary phone first, then scan an “Add linked device” QR code.</string>
   <string name="PairingV1__invalid_offer">This QR code is invalid. Generate a new one on your computer.</string>
   <string name="PairingV1__invalid_submit_url">This QR code has an unsafe submission address. Generate a new one on your computer.</string>
   <string name="PairingV1__offer_changed">The pairing offer changed. Scan it again.</string>

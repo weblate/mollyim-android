@@ -43,6 +43,9 @@ import org.thoughtcrime.securesms.conversation.colors.AvatarColor;
 import org.thoughtcrime.securesms.conversation.colors.AvatarGradientColors;
 import org.thoughtcrime.securesms.conversation.colors.ChatColors;
 import org.thoughtcrime.securesms.conversation.v2.data.AvatarDownloadStateCache;
+import org.thoughtcrime.securesms.glide.isolated.IsolatedByteArrayImageModel;
+import org.thoughtcrime.securesms.glide.isolated.IsolatedThumbnailDecoder;
+import org.thoughtcrime.securesms.service.KeyCachingService;
 import org.thoughtcrime.securesms.jobs.RetrieveProfileAvatarJob;
 import org.thoughtcrime.securesms.profiles.AvatarHelper;
 import org.thoughtcrime.securesms.recipients.Recipient;
@@ -216,11 +219,13 @@ public final class AvatarImageView extends AppCompatImageView {
 
         if (photo.contactPhoto != null && hasAvatar && !shouldBlur) {
           List<Transformation<Bitmap>> transforms = Collections.singletonList(new CircleCrop());
+          boolean isolateAvatar = IsolatedThumbnailDecoder.isEnabled();
 
           RequestBuilder<Drawable> request = requestManager.load(photo.contactPhoto)
                                                            .fallback(fallback)
                                                            .error(fallback)
-                                                           .diskCacheStrategy(DiskCacheStrategy.ALL)
+                                                           .diskCacheStrategy(isolateAvatar ? DiskCacheStrategy.NONE : DiskCacheStrategy.ALL)
+                                                           .skipMemoryCache(isolateAvatar)
                                                            .downsample(DownsampleStrategy.CENTER_INSIDE)
                                                            .transform(new MultiTransformation<>(transforms))
                                                            .addListener(redownloadRequestListener);
@@ -279,13 +284,18 @@ public final class AvatarImageView extends AppCompatImageView {
   public void setImageBytesForGroup(@Nullable byte[] avatarBytes, @NonNull AvatarColor color)
   {
     Drawable fallback = new FallbackAvatarDrawable(getContext(), new FallbackAvatar.Resource.Group(color)).circleCrop();
+    boolean isolateAvatar = IsolatedThumbnailDecoder.isEnabled();
+    Object model = (isolateAvatar && avatarBytes != null)
+        ? new IsolatedByteArrayImageModel(avatarBytes, KeyCachingService.getLockGeneration())
+        : avatarBytes;
 
     Glide.with(this)
-         .load(avatarBytes)
+         .load(model)
          .dontAnimate()
          .fallback(fallback)
          .error(fallback)
-         .diskCacheStrategy(DiskCacheStrategy.ALL)
+         .diskCacheStrategy(isolateAvatar ? DiskCacheStrategy.NONE : DiskCacheStrategy.ALL)
+         .skipMemoryCache(isolateAvatar)
          .circleCrop()
          .into(this);
   }

@@ -5,6 +5,7 @@ import contextlib
 import io
 import json
 import os
+import subprocess
 from pathlib import Path
 import tempfile
 import unittest
@@ -358,9 +359,23 @@ class ForkFootprintTests(unittest.TestCase):
     def test_pr_markdown_reports_full_shas(self):
         report = {"base": "base-full-sha", "head": "head-full-sha", "upgrade_merges": [],
                   "upgrade_conflict_recurrence": [], "drift_intersection": [], "feature_collisions": []}
-        with patch.object(fp, "upstream_merges", return_value=[]), patch.object(fp, "paths_between", return_value=[]):
+        with patch.object(fp, "upstream_merges", return_value=[]), patch.object(fp, "paths_between", return_value=[]), \
+                patch.object(fp, "busy_upstream_lines", return_value=[]):
             body = fp.pr_markdown(report)
         self.assertIn("Base: `base-full-sha` · Head: `head-full-sha`", body)
+
+    def test_busy_upstream_lines_use_the_required_check_rules(self):
+        import check_upstream_hotspots as busy
+        rows = [("app/Thread.kt", 24, 14), ("app/Small.kt", 1, 20)]
+        with patch.object(busy, "busy_file_edits", return_value=("v8.39.5", rows)) as edits:
+            lines = fp.busy_upstream_lines("base-sha", "head-sha")
+        edits.assert_called_once_with("base-sha", "head-sha")
+        text = "\n".join(lines)
+        self.assertIn("in the 180 days before `v8.39.5`): **2**; over the 3-hunk budget: **1**.", text)
+        self.assertIn("`app/Thread.kt` (24 hunks, 14 Signal commits)", text)
+        self.assertNotIn("Small.kt", text)
+        with patch.object(busy, "busy_file_edits", side_effect=subprocess.CalledProcessError(128, "git")):
+            self.assertEqual(fp.busy_upstream_lines("base-sha", "head-sha"), ["", "Busy upstream files: unavailable."])
 
     def test_pr_upstream_counts_only_exact_paths_from_numstat_and_hunk_metadata(self):
         with patch.object(fp, "diff_numstat", return_value={"node": (2, 1), "node/child.kt": (90, 0)}), \

@@ -71,6 +71,26 @@ object CallPermissions {
     mutate { if (context == CallContext.DIRECT) it.copy(directDefault = permission) else it.copy(groupDefault = permission) }
   }
 
+  /** Apply the confirmed selection in a single anchored write, without an intermediate permissive policy.
+   * The caller resolves overrides under the recipient database writer, as in [setOverride].
+   */
+  internal fun applyImportedSettings(
+    disabled: Boolean?,
+    direct: CallPermission?,
+    group: CallPermission?,
+    overrides: Map<String, CallPermission>
+  ) {
+    check(CollieFlags.callSafety && state() != null)
+    mutate { policy ->
+      policy.copy(
+        allCallingDisabled = disabled ?: policy.allCallingDisabled,
+        directDefault = direct ?: policy.directDefault,
+        groupDefault = group ?: policy.groupDefault,
+        overrides = policy.overrides + overrides
+      )
+    }
+  }
+
   @JvmStatic
   fun getOverride(recipient: Recipient): CallPermission {
     if (!CollieFlags.callSafety) return CallPermission.INHERIT

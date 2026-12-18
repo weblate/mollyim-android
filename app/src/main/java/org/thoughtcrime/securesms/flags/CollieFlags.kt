@@ -9,6 +9,9 @@ import org.thoughtcrime.securesms.BuildConfig
 
 /** Build-variant flags for Collie-only features. */
 object CollieFlags {
+  val settingsBackup: Boolean
+    get() = BuildConfig.TRAILBLAZER_BETA
+
   /** Enables Material You and user-selected app appearance choices in both Collie editions. */
   val userTheming: Boolean
     get() = true
@@ -83,6 +86,10 @@ object CollieFlags {
   val usbLock: Boolean
     get() = BuildConfig.TRAILBLAZER_BETA
 
+  /** Gates prompt cleanup of deleted-message data in TrailBlazer Beta. */
+  val deletedMessageCleanup: Boolean
+    get() = BuildConfig.TRAILBLAZER_BETA
+
   /** Gates selective media categories when creating local backups in TrailBlazer Beta. */
   val backupMediaSelection: Boolean
     get() = BuildConfig.TRAILBLAZER_BETA
@@ -153,5 +160,9 @@ object CollieFlags {
 
   /** Gates opt-in encrypted debug-log upload to a configured Collie Howl drop box in TrailBlazer Beta. */
   val howlEncryptedDebugLogs: Boolean
+    get() = BuildConfig.TRAILBLAZER_BETA
+
+  /** Gates process-isolated decoding for V2 conversation image thumbnails in TrailBlazer Beta. */
+  val isolatedImageThumbnails: Boolean
     get() = BuildConfig.TRAILBLAZER_BETA
 }

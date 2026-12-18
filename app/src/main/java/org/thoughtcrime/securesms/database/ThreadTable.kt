@@ -525,7 +525,11 @@ class ThreadTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
         Log.i(TAG, "Trimming deleted $deletes messages thread: $threadId")
         messages.fixPotentialDanglingCollapsibleEvent(threadId)
         setLastScrolled(threadId, 0)
-        val threadDeleted = update(threadId = threadId, unarchive = false, syncThreadDelete = syncThreadTrimDeletes)
+        // The delete batches marked cleanup before this rewrite, so mark again in the same commit to cover the old snippet.
+        val sanitizer = databaseHelper.deleteSanitizer
+        val threadDeleted = sanitizer.rewriteWithCleanup(writableDatabase, sanitizer.isEnabled()) {
+          update(threadId = threadId, unarchive = false, syncThreadDelete = syncThreadTrimDeletes)
+        }
         notifyConversationListeners(threadId)
         SignalDatabase.calls.updateCallEventDeletionTimestamps()
 
@@ -1496,6 +1500,10 @@ class ThreadTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
 
       drafts.clearDrafts(selectedConversations)
 
+      if (databaseHelper.deleteSanitizer.isEnabled()) {
+        databaseHelper.deleteSanitizer.markPending(db)
+      }
+
       synchronized(threadIdCache) {
         for (recipientId in recipientIds) {
           threadIdCache.remove(recipientId)
@@ -1925,6 +1933,29 @@ class ThreadTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
   }
 
   /**
+   * Finishes preview rewrites that a delete did not live to run: any preview built from a message that no longer exists.
+   * Only rewrites or clears the preview. A chat left empty keeps its remaining rows and drafts.
+   */
+  fun rewritePreviewsOfDeletedMessages() {
+    readableDatabase
+      .select(ID)
+      .from(TABLE_NAME)
+      .where("$SNIPPET_MESSAGE_ID > 0 AND $SNIPPET_MESSAGE_ID NOT IN (SELECT ${MessageTable.ID} FROM ${MessageTable.TABLE_NAME})")
+      .run()
+      .readToList { cursor -> cursor.requireLong(ID) }
+      .forEach {
+        update(
+          threadId = it,
+          unarchive = false,
+          allowDeletion = false,
+          notifyListeners = true,
+          syncThreadDelete = false,
+          clearSnippetIfEmpty = true
+        )
+      }
+  }
+
+  /**
    * Updates the thread with the receipt status of the message provided, but only if that message is the most recent meaningful message.
    * The idea here is that if it _is_ the most meaningful message, we can set the new status. If it's not, there's no need to update
    * the thread at all.
@@ -1955,7 +1986,14 @@ class ThreadTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
     stopwatch?.split("thread-update")
   }
 
-  private fun update(threadId: Long, unarchive: Boolean, allowDeletion: Boolean, notifyListeners: Boolean, syncThreadDelete: Boolean): Boolean {
+  private fun update(
+    threadId: Long,
+    unarchive: Boolean,
+    allowDeletion: Boolean,
+    notifyListeners: Boolean,
+    syncThreadDelete: Boolean,
+    clearSnippetIfEmpty: Boolean = false
+  ): Boolean {
     if (threadId == -1L) {
       Log.d(TAG, "Skipping update for threadId -1")
       return false
@@ -1966,7 +2004,7 @@ class ThreadTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
 
       val isPinned by lazy { getPinnedThreadIds().contains(threadId) }
       val shouldDelete by lazy { allowDeletion && !isPinned && !messages.containsStories(threadId) }
-      val clearSnippetWhenEmpty by lazy { isPinned || allowDeletion }
+      val clearSnippetWhenEmpty by lazy { clearSnippetIfEmpty || isPinned || allowDeletion }
 
       if (!meaningfulMessages) {
         if (shouldDelete) {
@@ -2014,6 +2052,10 @@ class ThreadTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
             unreadMentionCount = 0,
             messageExtras = null
           )
+
+          if (notifyListeners) {
+            notifyConversationListListeners()
+          }
         }
         return@withinTransaction shouldDelete
       }

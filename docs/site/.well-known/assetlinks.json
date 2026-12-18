@@ -1,0 +1,26 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "im.collie.app",
+      "sha256_cert_fingerprints": [
+        "F8:CC:0C:0C:05:2E:56:35:C2:6F:CD:29:3C:2B:0A:F3:E8:7D:61:FF:7F:2D:F3:60:2A:9A:F6:E9:1F:73:C8:26"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "im.collie.app.trailblazer",
+      "sha256_cert_fingerprints": [
+        "A5:15:C0:34:98:BC:E8:85:2B:83:55:44:91:0B:09:CC:C1:1A:3A:BB:ED:23:E8:26:E9:C6:2C:00:26:80:FE:98"
+      ]
+    }
+  }
+]

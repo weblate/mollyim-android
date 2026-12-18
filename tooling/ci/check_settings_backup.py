@@ -19,7 +19,10 @@ VALID_STORAGE = {
     "device_protected_prefs",
     "plaintext_store",
     "database",
+    "no_backup_files",
 }
+
+VALID_OWNERS = {"account", "installation"}
 
 VALID_CATEGORIES = {
     "appearance",
@@ -68,7 +71,8 @@ KEY_SCAN_ROOTS = (
     "lib/storage/src/main/java",
 )
 
-COLLIE_KEY_LITERAL_RE = re.compile(r'"(collie\.[a-z0-9_.-]+)"')
+# startsWith("collie.x.") reads keys defined elsewhere, so it is not a key definition.
+COLLIE_KEY_LITERAL_RE = re.compile(r'(?<!startsWith\()"(collie\.[a-z0-9_.-]+)"')
 COLLIE_PREFS_NAME_RE = re.compile(
     r'getSharedPreferences\(\s*"((?:collie_[a-z0-9_]+|inline_translation))"'
 )
@@ -116,6 +120,10 @@ def validate_manifest(manifest: dict, layers: dict) -> tuple[list[str], list[str
         if storage not in VALID_STORAGE:
             errors.append(f"settings.{setting_id}: invalid storage {storage!r} (expected one of {sorted(VALID_STORAGE)})")
 
+        owner = entry.get("owner")
+        if owner not in VALID_OWNERS:
+            errors.append(f"settings.{setting_id}: invalid or missing owner {owner!r} (expected one of {sorted(VALID_OWNERS)})")
+
         v2_backup = entry.get("v2_backup")
         device_export = entry.get("device_export")
         if not isinstance(v2_backup, bool):
@@ -153,9 +161,11 @@ def validate_manifest(manifest: dict, layers: dict) -> tuple[list[str], list[str
                     )
 
         match_keys = entry.get("match_keys")
+        # The table key is the exported name, so it is covered even when the stored keys differ.
+        patterns.append(setting_id)
         if match_keys is None:
-            patterns.append(setting_id)
-        elif isinstance(match_keys, list) and match_keys and all(isinstance(k, str) and k for k in match_keys):
+            continue
+        if isinstance(match_keys, list) and match_keys and all(isinstance(k, str) and k for k in match_keys):
             patterns.extend(match_keys)
         else:
             errors.append(f"settings.{setting_id}: match_keys must be a non-empty list of strings")
@@ -205,7 +215,7 @@ def check_codebase_coverage(repo_root: Path, patterns: list[str]) -> list[str]:
         if not covered:
             errors.append(
                 f"Unregistered Collie setting key {key!r} in {rel_path}: "
-                "add it to tooling/settings-backup.toml with its layer, storage, v2_backup, and device_export classification."
+                "add it to tooling/settings-backup.toml with its layer, storage, owner, v2_backup, and device_export classification."
             )
     return errors
 

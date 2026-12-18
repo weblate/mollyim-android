@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="SettingsImport__prune">Messages older than %1$s days will be pruned on the next trim.</string>
+    <string name="SettingsImport__direct">Traffic will connect directly without a proxy.</string>
+    <string name="SettingsImport__orbot">Traffic will immediately route through Orbot. Verify it is running.</string>
+    <string name="SettingsImport__socks">Traffic will immediately route through %1$s:%2$s. Verify your proxy is running.</string>
+    <string name="SettingsImport__delivery">Notification delivery will switch to %1$s. Check your connection after importing.</string>
+    <string name="SettingsImport__round_sync">Backups will trigger this phone’s Round Sync task.</string>
+    <string name="SettingsImport__round_sync_setup">Install Round Sync and select a local task to start syncing.</string>
+    <string name="SettingsImport__wipe_logs">Existing debug logs will be deleted.</string>
+    <string name="SettingsImport__backup_auth">The backup key will no longer require phone authentication.</string>
+    <string name="SettingsImport__biometrics">Biometric screen lock will be turned off.</string>
+    <string name="SettingsImport__dormant">This policy will stay dormant until you enable passphrase lock on this phone.</string>
+    <string name="SettingsImport__translation">Translation will share chat text with the verified translation provider on this phone.</string>
+    <string name="SettingsImport__on_demand">Changes when the calling engine starts.</string>
+    <string name="SettingsImport__enable_calls">Re-enables calling on this device. Confirm that you want to lift the calling restriction.</string>
+    <string name="SettingsImport__allow_calls">Allows incoming calls and ends any active call. Confirm that you want to grant this permission.</string>
+    <string name="SettingsImport__end_call">Changing call permissions ends any active call.</string>
+</resources>

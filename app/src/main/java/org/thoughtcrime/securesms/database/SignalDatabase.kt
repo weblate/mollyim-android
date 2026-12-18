@@ -37,6 +37,11 @@ open class SignalDatabase(private val context: Application, databaseSecret: Data
   SignalDatabaseOpenHelper {
 
   val isPrimaryDatabase: Boolean = name == DATABASE_NAME
+  val deleteSanitizer: CollieDeleteSanitizer = CollieDeleteSanitizer(
+    writableDatabaseProvider = { signalWritableDatabase },
+    purgeSearchIndex = { searchTable.optimizeIndex(30_000) },
+    rewriteStalePreviews = { threadTable.rewritePreviewsOfDeletedMessages() }
+  )
 
   val messageTable: MessageTable = MessageTable(context, this)
   val attachmentTable: AttachmentTable = AttachmentTable(context, this, attachmentSecret)
@@ -244,6 +249,11 @@ open class SignalDatabase(private val context: Application, databaseSecret: Data
   override val sqlCipherDatabase: net.zetetic.database.sqlcipher.SQLiteDatabase
     get() = super.writableDatabase
 
+  override fun close() {
+    deleteSanitizer.close()
+    super.close()
+  }
+
   open fun markCurrent(db: net.zetetic.database.sqlcipher.SQLiteDatabase) {
     db.version = SignalDatabaseMigrations.DATABASE_VERSION
   }
@@ -352,6 +362,10 @@ open class SignalDatabase(private val context: Application, databaseSecret: Data
           database.endTransaction()
           database.setForeignKeyConstraintsEnabled(true)
         }
+
+        // The restore transaction is a raw one, so cleanup queued by the deletes above has no commit listener to run it.
+        // Record it here, now that the restore has committed.
+        instance!!.deleteSanitizer.markPendingIfEnabled(instance!!.signalWritableDatabase)
 
         instance!!.rawWritableDatabase.close()
         triggerDatabaseAccess()

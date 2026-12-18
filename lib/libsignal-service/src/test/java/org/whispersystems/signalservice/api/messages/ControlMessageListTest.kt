@@ -69,4 +69,21 @@ class ControlMessageListTest {
     assertEquals(before.type, after.type)
     assertEquals(5151, after.destinationRegistrationId)
   }
+
+  @Test
+  fun `every device except the sender and CollieSocket gets an ordinary entry, the primary included`() {
+    // Sent from a linked device: the primary has no session yet and is still listed.
+    assertEquals(setOf(1, 4), ControlMessageList.otherDevices(listOf(3, 4, 2), emptyList(), localDeviceId = 3, controlDeviceId = 2))
+    // Sent from the primary.
+    assertEquals(setOf(3), ControlMessageList.otherDevices(listOf(3, 2), emptyList(), localDeviceId = 1, controlDeviceId = 2))
+    assertEquals(emptySet<Int>(), ControlMessageList.otherDevices(emptyList(), emptyList(), localDeviceId = 1, controlDeviceId = 2))
+  }
+
+  @Test
+  fun `a device a 410 reported stale is rebuilt from a refetched bundle instead of waiting for a 409`() {
+    // Device 4's session was archived after the 410, so it no longer counts as having a session.
+    assertEquals(setOf(1, 4), ControlMessageList.otherDevices(listOf(2), listOf(4), localDeviceId = 3, controlDeviceId = 2))
+    // A stale sender or CollieSocket device is never given an ordinary entry; CollieSocket rereads its own ID.
+    assertEquals(setOf(1), ControlMessageList.otherDevices(listOf(2), listOf(2, 3), localDeviceId = 3, controlDeviceId = 2))
+  }
 }

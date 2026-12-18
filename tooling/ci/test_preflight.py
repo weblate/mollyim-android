@@ -44,6 +44,9 @@ class PreflightTests(unittest.TestCase):
                 check = "settings_backup"
             elif "check_translation_aidl.py" in command[1]:
                 check = "aidl"
+            elif "check_upstream_hotspots.py" in command[1]:
+                check = "hotspots"
+                self.assertEqual(command[2:], ["--base", expected_base, "--head", "HEAD"])
             else:
                 check = "metadata"
             return subprocess.CompletedProcess(command, outcomes.get(check, 0), outcomes.get(f"{check}_output", ""), "")
@@ -64,13 +67,16 @@ class PreflightTests(unittest.TestCase):
         diff = (
             "diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml\n"
             "+++ b/app/src/main/res/values/strings.xml\n@@ -10,0 +11 @@\n+  <string name=\"example\">Inline</string>\n"
-            "diff --git a/app/src/main/java/ApplicationContext.java b/app/src/main/java/ApplicationContext.java\n"
-            "+++ b/app/src/main/java/ApplicationContext.java\n@@ -10 +10 @@\n-a\n+b\n@@ -30 +30 @@\n-c\n+d\n"
         )
-        result, output = self.invoke({"diff": diff})
+        hotspot_output = (
+            "  app/src/main/java/ApplicationContext.java: 5 hunks, 20 Signal commits (over budget)\n"
+            "FAIL: Busy upstream files\n"
+        )
+        result, output = self.invoke({"diff": diff, "hotspots": 1, "hotspots_output": hotspot_output})
         self.assertEqual(result, 0)
         self.assertIn("WARN: inline addition in upstream strings file", output)
-        self.assertIn("ApplicationContext.java has 2 diff hunks", output)
+        self.assertIn("ApplicationContext.java: 5 hunks, 20 Signal commits (over budget)", output)
+        self.assertIn("WARN: Busy upstream files over budget", output)
         registered = sum(line.startswith(("PASS: ", "FAIL: ")) for line in output.splitlines())
         self.assertIn(f"Preflight PASSED ({registered}/{registered} checks)", output)
 

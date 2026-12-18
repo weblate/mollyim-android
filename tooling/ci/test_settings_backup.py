@@ -25,6 +25,7 @@ class CheckSettingsBackupTests(unittest.TestCase):
                 '[settings."collie.known"]\n'
                 'layer = "settings"\n'
                 'storage = "signal_store"\n'
+                'owner = "account"\n'
                 'v2_backup = true\n'
                 'device_export = true\n'
                 'category = "chats_and_ui"\n'
@@ -59,6 +60,7 @@ class CheckSettingsBackupTests(unittest.TestCase):
                 "collie.local_only": {
                     "layer": "settings",
                     "storage": "signal_store",
+                    "owner": "account",
                     "v2_backup": False,
                     "device_export": True,
                     "category": "lock_and_hardening",
@@ -71,12 +73,52 @@ class CheckSettingsBackupTests(unittest.TestCase):
         errors, _ = checker.validate_manifest(manifest, layers)
         self.assertTrue(any("reason is required" in e for e in errors))
 
+    def test_missing_or_unknown_owner_fails(self):
+        entry = {
+            "layer": "settings",
+            "storage": "signal_store",
+            "v2_backup": False,
+            "device_export": False,
+            "reason": "test",
+        }
+        layers = {"layers": {"settings": {"kind": "feature"}}}
+        for owner in (None, "device"):
+            errors, _ = checker.validate_manifest({"settings": {"collie.foo": entry | {"owner": owner}}}, layers)
+            self.assertTrue(any("invalid or missing owner" in e for e in errors))
+        errors, _ = checker.validate_manifest({"settings": {"collie.foo": entry | {"owner": "installation"}}}, layers)
+        self.assertEqual(errors, [])
+
+    def test_table_key_stays_covered_next_to_match_keys(self):
+        entry = {
+            "layer": "settings",
+            "storage": "signal_store",
+            "owner": "account",
+            "v2_backup": False,
+            "device_export": False,
+            "reason": "test",
+            "match_keys": ["collie.foo.enabled"],
+        }
+        _, patterns = checker.validate_manifest({"settings": {"collie.foo": entry}}, {"layers": {"settings": {}}})
+        self.assertEqual(patterns, ["collie.foo", "collie.foo.enabled"])
+
+    def test_prefix_checks_are_not_key_definitions(self):
+        with TemporaryDirectory() as tmp:
+            source_dir = Path(tmp) / "app/src/main/java"
+            source_dir.mkdir(parents=True)
+            (source_dir / "Sample.kt").write_text(
+                'val locked = key.startsWith("collie.read.")\n'
+                'const val PREFIX = "collie.defined."\n',
+                encoding="utf-8",
+            )
+            self.assertEqual([key for key, _ in checker.discover_codebase_keys(Path(tmp))], ["collie.defined.*"])
+
     def test_unknown_layer_fails(self):
         manifest = {
             "settings": {
                 "collie.foo": {
                     "layer": "nonexistent-layer",
                     "storage": "signal_store",
+                    "owner": "account",
                     "v2_backup": True,
                     "device_export": True,
                     "category": "chats_and_ui",
@@ -95,6 +137,7 @@ class CheckSettingsBackupTests(unittest.TestCase):
                 "collie.foo": {
                     "layer": "settings",
                     "storage": "signal_store",
+                    "owner": "account",
                     "v2_backup": True,
                     "device_export": False,
                     "category": "chats_and_ui",

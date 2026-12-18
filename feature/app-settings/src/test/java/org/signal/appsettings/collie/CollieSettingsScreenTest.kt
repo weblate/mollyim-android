@@ -108,6 +108,7 @@ class CollieSettingsScreenTest {
     composeTestRule.onNodeWithTag(CollieSettingsTestTags.ROW_SWIPE_TO_REPLY).assertDoesNotExist()
     composeTestRule.onNodeWithTag(CollieSettingsTestTags.ROW_SWIPE_TO_ARCHIVE).assertDoesNotExist()
     composeTestRule.onNodeWithTag(CollieSettingsTestTags.ROW_TEXT_FILTERS).assertDoesNotExist()
+    composeTestRule.onNodeWithTag(CollieSettingsTestTags.ROW_OFFLINE_TRANSLATION).assertDoesNotExist()
     composeTestRule.onNodeWithTag(CollieSettingsTestTags.ROW_CALLS).assertDoesNotExist()
     composeTestRule.onNodeWithTag(CollieSettingsTestTags.ROW_USB_LOCK).assertDoesNotExist()
     composeTestRule.onNodeWithTag(CollieSettingsTestTags.ROW_VOICE_NOTE_AUDIO_FOCUS).assertDoesNotExist()
@@ -326,6 +327,56 @@ class CollieSettingsScreenTest {
     composeTestRule.onNodeWithTag(backup).performSemanticsAction(SemanticsActions.OnClick)
     switchIn(backup).assertIsOn()
     assertThat(backupChanges).containsExactly(false)
+  }
+
+  @Test
+  fun `deleted message cleanup is shown only when the feature is enabled`() {
+    var showDeletedMessageCleanup by mutableStateOf(false)
+    var deletedMessageCleanupEnabled by mutableStateOf(false)
+    composeTestRule.setContent {
+      CollieSettingsScreen(
+        state = LabsSettingsState(),
+        onEvent = {},
+        showHardening = true,
+        showDeletedMessageCleanup = showDeletedMessageCleanup,
+        deletedMessageCleanupEnabled = deletedMessageCleanupEnabled,
+        onDeletedMessageCleanupChanged = { deletedMessageCleanupEnabled = it }
+      )
+    }
+
+    val tag = CollieSettingsTestTags.ROW_DELETED_MESSAGE_CLEANUP
+    scrollTo(CollieSettingsTestTags.SECTION_HARDENING)
+    composeTestRule.onNodeWithTag(tag).assertDoesNotExist()
+    composeTestRule.runOnIdle { showDeletedMessageCleanup = true }
+    scrollTo(tag)
+    switchIn(tag).assertIsOff()
+    composeTestRule.onNodeWithTag(tag).performSemanticsAction(SemanticsActions.OnClick)
+    switchIn(tag).assertIsOn()
+  }
+
+  @Test
+  fun `isolate media decoding is shown only when the feature is enabled`() {
+    var showIsolateMediaDecoding by mutableStateOf(false)
+    var isolateMediaDecodingEnabled by mutableStateOf(false)
+    composeTestRule.setContent {
+      CollieSettingsScreen(
+        state = LabsSettingsState(),
+        onEvent = {},
+        showHardening = true,
+        showIsolateMediaDecoding = showIsolateMediaDecoding,
+        isolateMediaDecodingEnabled = isolateMediaDecodingEnabled,
+        onIsolateMediaDecodingChanged = { isolateMediaDecodingEnabled = it }
+      )
+    }
+
+    val tag = CollieSettingsTestTags.ROW_ISOLATE_MEDIA_DECODING
+    scrollTo(CollieSettingsTestTags.SECTION_HARDENING)
+    composeTestRule.onNodeWithTag(tag).assertDoesNotExist()
+    composeTestRule.runOnIdle { showIsolateMediaDecoding = true }
+    scrollTo(tag)
+    switchIn(tag).assertIsOff()
+    composeTestRule.onNodeWithTag(tag).performSemanticsAction(SemanticsActions.OnClick)
+    switchIn(tag).assertIsOn()
   }
 
   @Test
@@ -637,6 +688,26 @@ class CollieSettingsScreenTest {
       composeTestRule.onNodeWithTag(LabsSettingsTestTags.ROW_INCOGNITO).assertDoesNotExist()
       composeTestRule.onNodeWithTag(LabsSettingsTestTags.ROW_IMPROVED_MESSAGE_DELETION).assertDoesNotExist()
     }
+  }
+
+  @Test
+  fun `Offline translation row appears in Chats section with live status and handles clicks`() {
+    var clicked = false
+    composeTestRule.setContent {
+      CollieSettingsScreen(
+        state = LabsSettingsState(),
+        onEvent = { events += it },
+        offlineTranslationStatus = "Needs access",
+        onOfflineTranslationClick = { clicked = true }
+      )
+    }
+
+    scrollTo(CollieSettingsTestTags.ROW_OFFLINE_TRANSLATION)
+    composeTestRule.onNodeWithTag(CollieSettingsTestTags.SECTION_CHATS).assertIsDisplayed()
+    composeTestRule.onNodeWithText("Offline translation").assertIsDisplayed()
+    composeTestRule.onNodeWithText("Needs access").assertIsDisplayed()
+    composeTestRule.onNodeWithTag(CollieSettingsTestTags.ROW_OFFLINE_TRANSLATION).performClick()
+    assertThat(clicked).isTrue()
   }
 
   private fun switchIn(rowTag: String) = composeTestRule.onNode(isToggleable() and hasAnyAncestor(hasTestTag(rowTag)))

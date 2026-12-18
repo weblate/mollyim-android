@@ -2223,18 +2223,19 @@ public class SignalServiceMessageSender {
       throw new IOException("Not a linked CollieSocket device");
     }
 
+    // Devices a 410 reported stale. Their sessions are archived, so the rebuild refetches their bundles.
+    Set<Integer> staleDevices = new HashSet<>();
+
     for (int i = 0; i < RETRY_COUNT; i++) {
       try {
         ensureSession(control);
 
         int registrationId = new SignalSessionCipher(sessionLock, new SessionCipher(aciStore, localProtocolAddress, control)).getRemoteRegistrationId();
 
-        Set<Integer> others = getSubDeviceSessions(localAddress).stream()
-                                                                .filter(id -> aciStore.containsSession(new SignalProtocolAddress(localAddress.getIdentifier(), id)))
-                                                                .collect(Collectors.toSet());
-        others.add(SignalServiceAddress.DEFAULT_DEVICE_ID);
-        others.remove(localDeviceId);
-        others.remove(controlDeviceId);
+        List<Integer> withSession = getSubDeviceSessions(localAddress).stream()
+                                                                      .filter(id -> aciStore.containsSession(new SignalProtocolAddress(localAddress.getIdentifier(), id)))
+                                                                      .collect(Collectors.toList());
+        Set<Integer> others = ControlMessageList.otherDevices(withSession, staleDevices, localDeviceId, controlDeviceId);
 
         OutgoingPushMessageList messages = ControlMessageList.build(localAddress.getIdentifier(),
                                                                     timestamp,
@@ -2277,9 +2278,11 @@ public class SignalServiceMessageSender {
         } catch (InvalidPreKeyException e) {
           throw new IOException(e);
         }
+        staleDevices.removeAll(mde.getMismatchedDevices().getExtraDevices());
       } catch (StaleDevicesException ste) {
         Log.w(TAG, "[sendControlMessage] Handling stale devices.");
         handleStaleDevices(localAddress, ste.getStaleDevices());
+        staleDevices.addAll(ste.getStaleDevices().getStaleDevices());
       }
     }
 

@@ -47,6 +47,7 @@ class CollieFlagsTest {
       CollieFlags.stillStickerPackImport,
       CollieFlags.eventRetention,
       CollieFlags.usbLock,
+      CollieFlags.deletedMessageCleanup,
       CollieFlags.backupMediaSelection,
       CollieFlags.backupFolderChange,
       CollieFlags.voiceNoteAudioFocus,

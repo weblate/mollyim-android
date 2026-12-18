@@ -122,7 +122,7 @@ internal data class InlineTranslationCapabilities(
       )
     }
 
-    private fun validTag(tag: String): Boolean =
+    internal fun validTag(tag: String): Boolean =
       tag.length in 2..35 &&
         languageTag.matches(tag) &&
         tag.substringBefore('-') !in setOf("iw", "in", "ji", "und") &&

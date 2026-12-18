@@ -68,6 +68,16 @@ class SettingsValuesMigrationTest {
   }
 
   @Test
+  fun `deleted message cleanup defaults off and is not included in backups`() {
+    val values = createValues()
+    assertFalse(values.deletedMessageCleanupEnabled)
+
+    values.deletedMessageCleanupEnabled = true
+    assertTrue(values.deletedMessageCleanupEnabled)
+    assertFalse(values.keysToIncludeInBackup.contains("collie.settings.deletedMessageCleanupEnabled"))
+  }
+
+  @Test
   fun `explicit privacy preferences retain their values during migration`() {
     legacyPreferences().edit()
       .putBoolean("pref_screen_security", false)

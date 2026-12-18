@@ -93,6 +93,8 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
     private const val SENT_MEDIA_QUALITY = "settings.sentMediaQuality"
     private const val CENSORSHIP_CIRCUMVENTION_ENABLED = "settings.censorshipCircumventionEnabled"
     private const val KEEP_MUTED_CHATS_ARCHIVED = "settings.keepMutedChatsArchived"
+    private const val DELETED_MESSAGE_CLEANUP_ENABLED = "collie.settings.deletedMessageCleanupEnabled"
+    private const val ISOLATE_MEDIA_DECODING_ENABLED = "collie.settings.isolateMediaDecodingEnabled"
     private const val SWIPE_TO_ARCHIVE = "collie.settings.swipeToArchive"
     private const val USE_COMPACT_NAVIGATION_BAR = "settings.useCompactNavigationBar"
     private const val SWIPE_TO_REPLY_TOWARD_START = "settings.swipeToReplyTowardStart"
@@ -544,6 +546,12 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
   }
 
   var keepMutedChatsArchived: Boolean by booleanValue(KEEP_MUTED_CHATS_ARCHIVED, false)
+
+  /** Local to this installation; intentionally not exported in backups. */
+  var deletedMessageCleanupEnabled: Boolean by booleanValue(DELETED_MESSAGE_CLEANUP_ENABLED, false)
+
+  /** Local to this installation; intentionally not exported in backups. */
+  var isolateMediaDecodingEnabled: Boolean by booleanValue(ISOLATE_MEDIA_DECODING_ENABLED, false)
 
   var swipeToArchive: Boolean by booleanValue(SWIPE_TO_ARCHIVE, true)
 

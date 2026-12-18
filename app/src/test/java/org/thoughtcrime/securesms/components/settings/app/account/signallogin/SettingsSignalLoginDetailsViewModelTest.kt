@@ -32,6 +32,8 @@ import org.signal.appsettings.routes.AppSettingsNavigationEvent
 import org.signal.appsettings.routes.AppSettingsRoute
 import org.signal.core.models.AccountEntropyPool
 import org.signal.core.models.ServiceId.ACI
+import org.signal.passwordmanager.CredentialManagerError
+import org.signal.passwordmanager.CredentialManagerResult
 import org.signal.signallogin.viewdetails.SignalLoginViewDetailsScreenEvents
 import org.signal.signallogin.viewdetails.SignalLoginViewDetailsState
 import java.util.UUID
@@ -355,5 +357,43 @@ class SettingsSignalLoginDetailsViewModelTest {
     viewModel.onEvent(SettingsSignalLoginDetailsEvent.Screen(SignalLoginViewDetailsScreenEvents.ResetRecoveryKeyClicked))
 
     assertThat(viewModel.resetRecoveryKeyState.value.dialog).isEqualTo(ResetRecoveryKeyState.Dialog.NONE)
+  }
+
+  @Test
+  fun `SaveToPasswordManagerCompleted with missing manager sets dialog error and clears on dismiss`() = runTest(testDispatcher) {
+    val viewModel = SettingsSignalLoginDetailsViewModel(parentEventEmitter = { parentEvents += it }, repository = repository)
+    val error = CredentialManagerError.MissingCredentialManager(IllegalStateException("no provider"))
+
+    viewModel.onEvent(SettingsSignalLoginDetailsEvent.SaveToPasswordManagerCompleted(error))
+    assertThat(viewModel.passwordManagerSaveError.value).isEqualTo(error)
+
+    viewModel.onEvent(SettingsSignalLoginDetailsEvent.PasswordManagerSaveErrorDismissed)
+    assertThat(viewModel.passwordManagerSaveError.value).isNull()
+  }
+
+  @Test
+  fun `SaveToPasswordManagerCompleted retries once on interruption then shows snackbar`() = runTest(testDispatcher) {
+    val viewModel = SettingsSignalLoginDetailsViewModel(parentEventEmitter = { parentEvents += it }, repository = repository)
+    val actions = mutableListOf<SignalLoginViewDetailsAction>()
+    backgroundScope.launch { viewModel.actions.toList(actions) }
+
+    val interrupted = CredentialManagerResult.Interrupted(IllegalStateException("interrupted"))
+    viewModel.onEvent(SettingsSignalLoginDetailsEvent.SaveToPasswordManagerCompleted(interrupted))
+    assertThat(actions).containsExactly(SignalLoginViewDetailsAction.LaunchSaveToPasswordManager)
+    assertThat(viewModel.snackbar.value).isEqualTo(SettingsSignalLoginDetailsSnackbar.None)
+
+    viewModel.onEvent(SettingsSignalLoginDetailsEvent.SaveToPasswordManagerCompleted(interrupted))
+    assertThat(actions).containsExactly(SignalLoginViewDetailsAction.LaunchSaveToPasswordManager)
+    assertThat(viewModel.snackbar.value).isEqualTo(SettingsSignalLoginDetailsSnackbar.PasswordManagerSaveFailed)
+  }
+
+  @Test
+  fun `SaveToPasswordManagerCompleted with unexpected error shows snackbar`() = runTest(testDispatcher) {
+    val viewModel = SettingsSignalLoginDetailsViewModel(parentEventEmitter = { parentEvents += it }, repository = repository)
+
+    viewModel.onEvent(SettingsSignalLoginDetailsEvent.SaveToPasswordManagerCompleted(CredentialManagerError.Unexpected(IllegalStateException("boom"))))
+
+    assertThat(viewModel.snackbar.value).isEqualTo(SettingsSignalLoginDetailsSnackbar.PasswordManagerSaveFailed)
+    assertThat(viewModel.passwordManagerSaveError.value).isNull()
   }
 }

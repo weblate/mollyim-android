@@ -66,6 +66,8 @@ import org.signal.core.util.Hex
 import org.thoughtcrime.securesms.BuildConfig
 import org.thoughtcrime.securesms.MainActivity
 import org.thoughtcrime.securesms.R
+import org.thoughtcrime.securesms.components.settings.app.AppSettingsActivity
+import org.thoughtcrime.securesms.components.settings.app.AppSettingsNavigationActivity
 import org.thoughtcrime.securesms.components.settings.conversation.ConversationSettingsActivity
 import org.thoughtcrime.securesms.conversation.ConversationIntents
 import org.thoughtcrime.securesms.conversation.v2.ConversationAdapterV2
@@ -77,6 +79,8 @@ import org.thoughtcrime.securesms.recipients.Recipient
 import org.thoughtcrime.securesms.testing.SignalActivityRule
 import org.thoughtcrime.securesms.testing.actions.scrollToDescendant
 import java.security.MessageDigest
+import java.io.File
+import java.io.FileOutputStream
 import java.util.Locale
 import java.util.UUID
 import java.util.concurrent.CountDownLatch
@@ -872,6 +876,138 @@ class InlineTranslationDeviceTest {
     }
   }
 
+  @Test
+  fun collieSettingsAndChatPickerClarifyAuthorizationFlow() {
+    assumeTrue("Run against the explicitly pinned development artifacts", CollieglotIdentity.configured)
+    assertTrue("Install the approved Collieglot APK first", CollieglotIdentity(harness.context).service() != null)
+    val context = harness.context
+    val instrumentation = InstrumentationRegistry.getInstrumentation()
+    val device = UiDevice.getInstance(instrumentation)
+    val capture = InstrumentationRegistry.getArguments().getString("collieglotCapture") == "true"
+    val previousScreenSecurity = SignalStore.settings.isScreenSecurityEnabled
+
+    fun saveScreenshot(fileName: String) {
+      if (!capture) return
+      instrumentation.waitForIdleSync()
+      SystemClock.sleep(400)
+      val bitmap = instrumentation.uiAutomation.takeScreenshot()
+      try {
+        val outDir = requireNotNull(context.getExternalFilesDir(null))
+        FileOutputStream(File(outDir, fileName)).use { out ->
+          check(bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, out))
+        }
+      } finally {
+        bitmap.recycle()
+      }
+    }
+
+    fun revokeIfGranted() {
+      val launch = requireNotNull(context.packageManager.getLaunchIntentForPackage(CollieglotIdentity.PACKAGE))
+      context.startActivity(launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+      fun providerButton(label: String) = By.pkg(CollieglotIdentity.PACKAGE).text(Pattern.compile(label, Pattern.CASE_INSENSITIVE))
+      device.wait(Until.findObject(providerButton("Translation app access")), 10_000L)?.click()
+      device.wait(Until.findObject(providerButton("Revoke access")), 5_000L)?.click()
+      device.waitForIdle()
+    }
+
+    fun scrollToText(text: String): UiObject2 {
+      val selector = By.pkg(context.packageName).text(text)
+      device.wait(Until.hasObject(By.pkg(context.packageName)), 10_000L)
+      device.wait(Until.findObject(selector), 3_000L)?.let { return it }
+      repeat(12) {
+        device.findObject(selector)?.let { return it }
+        val scroller = device.findObject(By.pkg(context.packageName).scrollable(true))
+          ?: device.findObject(By.scrollable(true))
+          ?: return@repeat
+        val moved = try {
+          scroller.scroll(Direction.DOWN, 0.6f)
+        } catch (_: androidx.test.uiautomator.StaleObjectException) {
+          true
+        }
+        device.waitForIdle()
+        if (!moved) return@repeat
+      }
+      return checkNotNull(device.wait(Until.findObject(selector), 5_000L)) { "Could not find \"$text\"" }
+    }
+
+    try {
+      if (capture) instrumentation.runOnMainSync { SignalStore.settings.isScreenSecurityEnabled = false }
+      revokeIfGranted()
+
+      ActivityScenario.launch<AppSettingsNavigationActivity>(AppSettingsActivity.home(context)).use {
+        scrollToText("Collie").click()
+        val offlineRow = scrollToText("Offline translation")
+        val needsAccess = context.getString(R.string.InlineTranslation__status_needs_access)
+        device.wait(Until.hasObject(By.textContains(needsAccess)), 2_000L)
+        saveScreenshot("collie_settings_needs_access.png")
+
+        offlineRow.click()
+        assertTrue(
+          "Collieglot setup dialog should explain permission is needed",
+          device.wait(Until.hasObject(By.text(context.getString(R.string.InlineTranslation__auth_needed_title))), 10_000L)
+        )
+        assertTrue(
+          "Collieglot setup dialog should expose Authorize in Collieglot",
+          device.hasObject(By.text(context.getString(R.string.InlineTranslation__authorize_action)))
+        )
+        saveScreenshot("collie_settings_auth_dialog.png")
+      }
+
+      val recipient = harness.others.single()
+      val convIntent = ConversationSettingsActivity.forRecipient(context, Recipient.resolved(recipient))
+      ActivityScenario.launch<ConversationSettingsActivity>(convIntent).use {
+        findConversationSetting(
+          device = device,
+          context = context,
+          title = context.getString(R.string.InlineTranslation__title)
+        ).click()
+
+        assertTrue(
+          "Per-chat picker should show permission needed before authorization",
+          device.wait(Until.hasObject(By.text(context.getString(R.string.InlineTranslation__auth_needed_title))), 10_000L)
+        )
+        val authorizeButton = checkNotNull(
+          device.wait(Until.findObject(By.text(context.getString(R.string.InlineTranslation__authorize_action))), 5_000L)
+        )
+        saveScreenshot("chat_picker_needs_access.png")
+
+        authorizeButton.click()
+        val allowAccess = By.pkg(CollieglotIdentity.PACKAGE).text(Pattern.compile("Allow access", Pattern.CASE_INSENSITIVE))
+        checkNotNull(device.wait(Until.findObject(allowAccess), 15_000L)) {
+          "Collieglot did not show Allow access prompt"
+        }.click()
+
+        val authorized = device.wait(
+          Until.hasObject(By.text(context.getString(R.string.InlineTranslation__off))),
+          15_000L
+        ) || device.wait(
+          Until.hasObject(By.text(context.getString(R.string.InlineTranslation__no_packs_title))),
+          5_000L
+        )
+        assertTrue("Per-chat picker did not refresh into authorized state after Allow access", authorized)
+        saveScreenshot("chat_picker_after_authorize.png")
+      }
+
+      ActivityScenario.launch<AppSettingsNavigationActivity>(AppSettingsActivity.home(context)).use {
+        scrollToText("Collie").click()
+        val offlineRow = scrollToText("Offline translation")
+        device.wait(Until.hasObject(By.textContains(context.getString(R.string.InlineTranslation__status_ready))), 2_000L)
+        saveScreenshot("collie_settings_after_authorize.png")
+        offlineRow.click()
+        val setupAuthorized = device.wait(
+          Until.hasObject(By.text(context.getString(R.string.InlineTranslation__setup_ready_title))),
+          10_000L
+        ) || device.wait(
+          Until.hasObject(By.text(context.getString(R.string.InlineTranslation__no_packs_title))),
+          5_000L
+        )
+        assertTrue("Settings -> Collie setup dialog should reflect authorized state after Allow access", setupAuthorized)
+      }
+    } finally {
+      if (capture) instrumentation.runOnMainSync { SignalStore.settings.isScreenSecurityEnabled = previousScreenSecurity }
+    }
+  }
+
   private fun enableDirectionThroughSettings(from: RecipientId, pair: TranslationDirection) {
     val context = harness.context
     val intent = ConversationSettingsActivity.forRecipient(context, Recipient.resolved(from))
@@ -890,7 +1026,7 @@ class InlineTranslationDeviceTest {
       ).click()
 
       val ready = device.wait(Until.findObject(direction), 5_000L) ?: run {
-        checkNotNull(device.wait(Until.findObject(By.text(context.getString(R.string.InlineTranslation__set_up))), 10_000L)) {
+        checkNotNull(device.wait(Until.findObject(By.text(context.getString(R.string.InlineTranslation__authorize_action))), 10_000L)) {
           "The approved provider could not be opened for pairing"
         }.click()
         val allowAccess = By.pkg(CollieglotIdentity.PACKAGE).text(Pattern.compile("Allow access", Pattern.CASE_INSENSITIVE))

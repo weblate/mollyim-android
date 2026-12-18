@@ -43,6 +43,8 @@ import org.signal.locale.AppLocale;
 import org.signal.storage.keyvalue.PlainTextKeyValueStore;
 import org.thoughtcrime.securesms.BuildConfig;
 import org.thoughtcrime.securesms.DummyActivity;
+import org.thoughtcrime.securesms.flags.CollieFlags;
+import org.thoughtcrime.securesms.glide.isolated.IsolatedThumbnailDecoder;
 import org.thoughtcrime.securesms.MainActivity;
 import org.thoughtcrime.securesms.R;
 import org.thoughtcrime.securesms.crypto.MasterSecret;
@@ -92,6 +94,11 @@ public class KeyCachingService extends Service {
   private static MasterSecret masterSecret;
 
   private static volatile boolean locking;
+  private static final java.util.concurrent.atomic.AtomicLong lockGeneration = new java.util.concurrent.atomic.AtomicLong(0L);
+
+  public static long getLockGeneration() {
+    return lockGeneration.get();
+  }
 
   public KeyCachingService() {}
 
@@ -127,6 +134,16 @@ public class KeyCachingService extends Service {
   public static void onInactivitySettingsChanged() {
     if (activeService != null) {
       activeService.refreshInactivityTimeout();
+    }
+  }
+
+  /** Reconcile an alarm even if the screen went off while the import was running. */
+  @MainThread
+  public static void onScreenOffSettingsChanged() {
+    KeyCachingService service = activeService;
+    if (service != null && !isLocked() && (service.foregroundPromotionFailed || !service.isDeviceInteractive())) {
+      service.cancelTimeout();
+      service.startTimeoutIfAppropriate();
     }
   }
 
@@ -240,6 +257,10 @@ public class KeyCachingService extends Service {
       activeService.inactivityHandler.removeCallbacks(activeService.inactivityExpiration);
     }
     KeyCachingService.locking = true;
+    lockGeneration.incrementAndGet();
+    if (CollieFlags.INSTANCE.getIsolatedImageThumbnails()) {
+      IsolatedThumbnailDecoder.onVaultLocked();
+    }
 
     Log.i(TAG, "Broadcasting " + CLEAR_KEY_EVENT);
 
