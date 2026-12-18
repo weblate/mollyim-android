@@ -29,7 +29,7 @@
         "org.thoughtcrime.securesms.mediapreview.MediaThemeRuntimeTest"
       ],
       "methods": {
-        "org.thoughtcrime.securesms.search.SearchFilterChipsDeviceTest": ["searchFiltersRespectEditionGateAndValidateDates"],
+        "org.thoughtcrime.securesms.search.SearchFilterChipsDeviceTest": ["searchFiltersRespectEditionGateAndValidateDates", "pickingAnAuthorWithoutADateRangeAppliesTheAuthorFilter"],
         "org.thoughtcrime.securesms.conversation.v2.VoiceNoteRecordingPauseInstrumentationTest": ["lockedRecordingCanPauseResumeAndSend", "sendingWhilePausedStoresAPlayableVoiceNote", "cancelingWhilePausedDoesNotSaveOrSendARecording"],
         "org.thoughtcrime.securesms.main.setup.StableReleaseNotesScreenshotTest": ["stableReleaseActionOpensWhatsNewHighlightsAndCapturesBothScreens", "preparedStableReleaseShowsItsHighlights"],
         "org.thoughtcrime.securesms.wallpaper.crop.PhotoWallpaperAutomaticColorTest": ["photoColorReachesThePickerPreviewAndReadableOutgoingBubbles"],
