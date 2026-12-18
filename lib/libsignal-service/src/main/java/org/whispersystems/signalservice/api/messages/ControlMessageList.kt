@@ -17,6 +17,20 @@ object ControlMessageList {
   /** `DOUBLE_RATCHET`, named `CIPHERTEXT` in older definitions. CollieSocket never reads it. */
   const val DOUBLE_RATCHET_TYPE = 1
 
+  private const val PRIMARY_DEVICE_ID = 1
+
+  /**
+   * The devices that get an ordinary entry: the primary, every device in [devicesWithSession] and every device a
+   * 410 reported stale ([staleDevices]), except the sender and CollieSocket. A stale device's session was
+   * archived, so its entry is built from a freshly fetched pre-key bundle instead of being left for a later 409.
+   */
+  @JvmStatic
+  fun otherDevices(devicesWithSession: Collection<Int>, staleDevices: Collection<Int>, localDeviceId: Int, controlDeviceId: Int): MutableSet<Int> =
+    (devicesWithSession + staleDevices + PRIMARY_DEVICE_ID).toSortedSet().apply {
+      remove(localDeviceId)
+      remove(controlDeviceId)
+    }
+
   @JvmStatic
   fun build(
     destination: String,

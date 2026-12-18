@@ -13,6 +13,7 @@ import im.molly.unifiedpush.enrollment.EnrollmentExporter
 import im.molly.unifiedpush.enrollment.EnrollmentFile
 import im.molly.unifiedpush.enrollment.ExportMode
 import im.molly.unifiedpush.enrollment.PairingV1
+import im.molly.unifiedpush.enrollment.PairingSignalTransport
 import im.molly.unifiedpush.enrollment.PairingTransport
 import okhttp3.HttpUrl
 import im.molly.unifiedpush.enrollment.PairingRegistrationGate
@@ -997,19 +998,28 @@ internal class PairingV1Coordinator(private val context: Context) {
     }
   }
 
-  fun submit(session: Session, submitUrl: HttpUrl?): PairingTransport.Result {
+  /** Submits over [submitUrl] only, or returns the offline fallback without one. */
+  fun submit(session: Session, submitUrl: HttpUrl?): PairingTransport.Result =
+    submit(session, PairingTransport.Scan(session.offer, submitUrl))
+
+  /** Submits over the scan's Signal route first, then its secondary `submit_url`, then falls back offline. */
+  fun submit(session: Session, scan: PairingTransport.Scan): PairingTransport.Result {
+    if (scan.offer != session.offer) return PairingTransport.Result.Stale
+    if (scan.signalBridgeSubmit && scan.bridgeDeviceId != session.importDeviceId) return PairingTransport.Result.Stale
     val ready = synchronized(this) {
       val current = activeSession === session && System.currentTimeMillis() / 1000 < session.deadlineSeconds && sessionStillCurrent(session)
-      if (current && submitUrl != null) requestDispatched = true
+      if (current && (scan.submitUrl != null || scan.hasSignalRoute)) requestDispatched = true
       current
     }
     if (!ready) return PairingTransport.Result.Stale
-    var receipt: PairingTransport.Result = PairingTransport.Result.InvalidResponse
-    val submitted = PairingTransport.submit(submitUrl, session.requestJson) {
-      receipt = acceptReceipt(session.id, it)
-      receipt != PairingTransport.Result.InvalidResponse
+    return PairingSignalTransport.deliverWithFallback(scan, session.requestJson, session.accountId, session.deviceId) { submitUrl ->
+      var receipt: PairingTransport.Result = PairingTransport.Result.InvalidResponse
+      val submitted = PairingTransport.submit(submitUrl, session.requestJson) {
+        receipt = acceptReceipt(session.id, it)
+        receipt != PairingTransport.Result.InvalidResponse
+      }
+      if (submitted == PairingTransport.Result.Accepted) receipt else submitted
     }
-    return if (submitted == PairingTransport.Result.Accepted) receipt else submitted
   }
 
   @Synchronized
