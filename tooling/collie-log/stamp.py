@@ -4,8 +4,11 @@
 Usage (see docs/PROJECT-LOG.md):
 
     python3 tooling/collie-log/stamp.py <version> --edition stable|beta \
-        --version-code <code> --date YYYY-MM-DD [--highlights <content-id>] [--tag <tag>]
+        --version-code <code> --date YYYY-MM-DD [--highlights <content-id>] [--tag <tag>] \
+        [--no-note <pr>=<reason>]
 
+Every promotion to Stable, and every app change to a Beta-only feature for TrailBlazer, merged since the
+product's last release needs an entry with its PR number, or a --no-note reason.
 The complete record consumes tooling/collie-log/unreleased/*.txt. The selected product's
 Fastlane changelog is a 500-byte ASCII draft; trim that draft before committing preparation.
 """
@@ -21,6 +24,7 @@ import runpy
 import subprocess
 import sys
 import tempfile
+import tomllib
 
 ROOT = Path(__file__).resolve().parents[2]
 PENDING = Path("tooling/collie-log/unreleased")
@@ -34,6 +38,10 @@ FIELD = re.compile(r"^([a-z]+):\s*(.*)$")
 IDENTIFIER = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*\Z")
 FRAGMENT = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*\.txt\Z")
 VERSION = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9]+)?(?:-(?:alpha|beta|rc)[0-9]+)?\Z")
+TRAILER = re.compile(r"^(Layer|Promote):[ \t]*([a-z0-9-]+)[ \t]*$", re.MULTILINE)
+MERGED_PR = re.compile(r"Merge pull request #([0-9]+) |.*\(#([0-9]+)\)$")
+# A file that ends up in the app, not a test.
+SHIPPED = re.compile(r"(?:^|/)src/(?!test|androidTest)", re.MULTILINE)
 HEADER_KEYS = {"version", "date", "highlights", "tag"}
 ENTRY_KEYS = {"topic", "pr"}
 KEYS = HEADER_KEYS | ENTRY_KEYS
@@ -177,7 +185,53 @@ def current_records(version, edition):
     return matches
 
 
-def prepare(version, code, date, edition, *, highlights=None, tag=None):
+def previous_release(git, edition):
+    """The newest tagged release of this product in the source history, or None before the first one."""
+    records = sorted((RELEASES / edition).glob("*.txt"))
+    versions = {parse(path.read_text(encoding="utf-8"), release=True)[0].get("version") for path in records}
+    tags = git("tag", "--merged", "HEAD", "--sort=-creatordate").splitlines()
+    tag = next((tag for tag in tags if tag.removeprefix(TAG_PREFIX[edition]) in versions
+                and tag.startswith(TAG_PREFIX[edition])), None)
+    if versions and tag is None:
+        raise ValueError(f"no tag found for an earlier {edition} release; run git fetch --tags")
+    return tag
+
+
+def unlisted_changes(git, edition, items, no_note):
+    """Stop when a change this product's users get has no entry; list the other merges for review."""
+    base = previous_release(git, edition)
+    if base is None:
+        return
+    layers = tomllib.loads(Path("tooling/layers.toml").read_text(encoding="utf-8"))["layers"]
+    for path in (RELEASES / edition).glob("*.txt"):
+        items = items + parse(path.read_text(encoding="utf-8"), release=True)[1]
+    listed = {fields.get("pr") for fields, _ in items}
+    missing, others = [], []
+    for commit in git("rev-list", "--first-parent", f"refs/tags/{base}..HEAD").splitlines():
+        subject = git("show", "-s", "--format=%s", commit)
+        match = MERGED_PR.match(subject)
+        pr = match and (match[1] or match[2])
+        # Git's own trailer parser drops Layer when a blank line separates it from the next trailer.
+        # Merge commits inside the PR count too, as they do for check_beta_gating.py.
+        messages = git("log", "--format=%B", f"{commit}^1..{commit}")
+        names = {name for key, name in TRAILER.findall(messages)
+                 if key == ("Promote" if edition == "stable" else "Layer")}
+        if edition == "beta":
+            names = {name for name in names if layers.get(name, {}).get("edition") == "beta"
+                     and SHIPPED.search(git("diff", "--name-only", f"{commit}^1", commit))}
+        if pr in listed or pr in no_note:
+            continue
+        title = f"#{pr} " + git("show", "-s", "--format=%b", commit).split("\n")[0] if match and match[1] else subject
+        (missing if names else others).append(title + (f" ({', '.join(sorted(names))})" if names else ""))
+    if others:
+        print(f"Merged since {base} without an entry; check that nobody would miss them:")
+        print("".join(f"  {title}\n" for title in others), end="")
+    if missing:
+        raise ValueError(f"these changes since {base} need an entry with their PR number, or --no-note <pr>=<reason>:\n  "
+                         + "\n  ".join(missing))
+
+
+def prepare(version, code, date, edition, *, highlights=None, tag=None, no_note=()):
     """Validate the entire plan first, then write only its metadata and consume its fragments."""
     header = release_metadata(version, date, edition, highlights=highlights, tag=tag)
     if not 0 < code <= 2_100_000_000:
@@ -187,14 +241,15 @@ def prepare(version, code, date, edition, *, highlights=None, tag=None):
     git_dir = Path(provenance["git"]("rev-parse", "--absolute-git-dir"))
     with (git_dir / "collie-release-prep.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        install_preparation(provenance, header, version, code, edition)
+        install_preparation(provenance, header, version, code, edition, no_note)
 
 
-def install_preparation(provenance, header, version, code, edition):
+def install_preparation(provenance, header, version, code, edition, no_note):
     _, other_properties = provenance["configuration"](edition)
     provenance["check_history"]()
     provenance["check_clean_checkout"]()
     provenance["check_product_package"](edition)
+    provenance["check_signal_version"](version, code)
     git = provenance["git"]
     source = git("rev-parse", "--verify", "HEAD^{commit}")
     timestamp = git("show", "-s", "--format=%ct", source)
@@ -223,6 +278,7 @@ def install_preparation(provenance, header, version, code, edition):
             items.extend(parse(path.read_text(encoding="utf-8"))[1])
         except ValueError as error:
             raise ValueError(f"{path}: {error}") from error
+    unlisted_changes(git, edition, items, no_note)
     items.sort(key=sort_key)
     record = render(header, items)
     short_notes = changelog(items)
@@ -293,6 +349,13 @@ def install_preparation(provenance, header, version, code, edition):
     print(f"Wrote {target} and {draft}; review the Fastlane draft before committing.")
 
 
+def exemption(value):
+    match = re.fullmatch(r"#?([1-9][0-9]*)=(.*\S.*)", value)
+    if not match:
+        raise argparse.ArgumentTypeError("expected PR=REASON")
+    return match.groups()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("version")
@@ -301,11 +364,13 @@ def main():
     parser.add_argument("--date", required=True)
     parser.add_argument("--highlights")
     parser.add_argument("--tag")
+    parser.add_argument("--no-note", type=exemption, action="append", default=[], metavar="PR=REASON",
+                        help="a merged PR that needs no entry, and why; may be repeated")
     args = parser.parse_args()
     os.chdir(ROOT)
     try:
         prepare(args.version, args.version_code, args.date, args.edition,
-                highlights=args.highlights, tag=args.tag)
+                highlights=args.highlights, tag=args.tag, no_note=dict(args.no_note))
     except (ValueError, OSError, UnicodeError, subprocess.CalledProcessError) as error:
         print(f"Release preparation failed: {error}", file=sys.stderr)
         for note in getattr(error, "__notes__", ()):

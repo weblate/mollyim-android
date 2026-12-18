@@ -11,8 +11,8 @@
 #                                    ~/.cache/collie-build/gradle). Dependencies are seeded
 #                                    read-only from ~/.gradle/caches, so nothing is re-downloaded.
 #        COLLIE_BUILD_EDITION=stable|beta   stable (default), or the TrailBlazer Beta package.
-#        COLLIE_REQUIRE_RELEASE_PREP=1      require release preparation; used for direct Beta
-#                                    dispatches and optional local Stable preparation checks.
+#        COLLIE_REQUIRE_RELEASE_PREP=1      require release preparation; used for direct
+#                                    dispatches of main and for local release builds.
 set -euo pipefail
 export GIT_NO_REPLACE_OBJECTS=1
 

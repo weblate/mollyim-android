@@ -11,8 +11,8 @@ import unittest
 SCRIPT = Path(__file__).with_name("verify-release-prep.py").resolve()
 RECIPE = Path(__file__).with_name("build-release.sh").resolve()
 STAMP = Path(__file__).resolve().parents[1] / "collie-log/stamp.py"
-VERSION = "8.35.2-1-rc1"
-CODE = "177801"
+VERSION = "8.36.3-1-rc1"
+CODE = "178201"
 
 
 class ReleasePreparationTests(unittest.TestCase):
@@ -36,6 +36,7 @@ class ReleasePreparationTests(unittest.TestCase):
         build_file.parent.mkdir(parents=True)
         build_file.write_text(
             'val basePackageId = "im.collie.app"\n'
+            'val canonicalVersionCode = 1782\nval canonicalVersionName = "8.36.3"\n'
             )
         build_file = self.root / "build-logic/plugins/src/main/java/collie-app.gradle.kts"
         build_file.parent.mkdir(parents=True)
@@ -61,7 +62,7 @@ class ReleasePreparationTests(unittest.TestCase):
                 add_record=True, add_changelog=True):
         source = source or self.source
         timestamp = timestamp or self.timestamp
-        version, code = (VERSION, CODE) if edition == "stable" else ("8.36.3-3-beta1", "178301")
+        version, code = (VERSION, CODE) if edition == "stable" else ("8.36.3-3-beta1", "178206")
         name_key, code_key = (("releaseVersionName", "releaseVersionCode") if edition == "stable"
                               else ("betaReleaseVersionName", "betaReleaseVersionCode"))
         data = (f"ordinary=retained\ncollieBuildRevision={source}\ncollieBuildTimestamp={timestamp}\n"
@@ -87,7 +88,7 @@ class ReleasePreparationTests(unittest.TestCase):
         return subprocess.run([sys.executable, str(SCRIPT), *args], cwd=self.root, text=True, capture_output=True)
 
     def prepare_beta(self, *, include_code=True, include_record=True, include_changelog=True):
-        version, code = "8.36.3-3-beta1", "178301"
+        version, code = "8.36.3-3-beta1", "178206"
         # Preserve the Stable pair as an unchanged tracked baseline while preparing Beta.
         path = self.root / "gradle.properties"
         with path.open("a") as stream:
@@ -121,6 +122,53 @@ class ReleasePreparationTests(unittest.TestCase):
         self.commit("later development")
         return before
 
+    def update_signal(self, name, code):
+        path = self.root / "app/build.gradle.kts"
+        path.write_text(path.read_text().replace('"8.36.3"', f'"{name}"').replace("1782", code))
+        self.git("add", "-A")
+        self.commit("merge Signal")
+        self.source = self.git("rev-parse", "HEAD")
+        self.timestamp = self.git("show", "-s", "--format=%ct", self.source)
+
+    def test_release_named_after_an_older_signal_version_is_not_prepared(self):
+        for edition in ("stable", "beta"):
+            with self.subTest(edition=edition):
+                self.git("reset", "-q", "--hard", self.source)
+                self.update_signal("8.36.5", "1784")
+                self.prepare(edition=edition)
+                result = self.check("--edition", edition, "--build-state")
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("must start with the Signal version it contains: 8.36.5-<revision>", result.stderr)
+                self.git("reset", "-q", "--hard", "HEAD~2")
+                self.source = self.git("rev-parse", "HEAD")
+
+    def test_release_code_from_an_older_signal_version_is_not_prepared(self):
+        self.update_signal("8.36.3", "1784")
+        self.prepare()
+        result = self.check("--build-state")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("must be at least 178401", result.stderr)
+
+    def test_release_code_may_skip_ahead_of_signal(self):
+        build = self.root / "app/build.gradle.kts"
+        build.write_text(build.read_text().replace("1782", "1781"))
+        self.git("add", "-A")
+        self.commit("older Signal code")
+        self.source = self.git("rev-parse", "HEAD")
+        self.timestamp = self.git("show", "-s", "--format=%ct", self.source)
+        self.prepare()
+        result = self.check("--build-state")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.strip(), "true")
+
+    def test_signal_merge_after_a_release_stays_a_development_build(self):
+        self.prepare()
+        base = self.git("rev-parse", "HEAD")
+        self.update_signal("8.36.5", "1784")
+        result = self.check("--development-base", base, "--build-state")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.strip(), "false")
+
     def test_development_after_preparation_fails_without_a_base(self):
         self.prepare()
         self.develop()
@@ -146,7 +194,7 @@ class ReleasePreparationTests(unittest.TestCase):
     def test_changed_release_properties_are_checked_as_preparation(self):
         self.prepare()
         base = self.develop()
-        data = (self.root / "gradle.properties").read_text().replace("177801", "177802")
+        data = (self.root / "gradle.properties").read_text().replace("178201", "178202")
         (self.root / "gradle.properties").write_text(data)
         self.git("add", "-A")
         self.commit("bump without a new source")
@@ -275,7 +323,7 @@ class ReleasePreparationTests(unittest.TestCase):
 
     def test_tracked_system_property_alias_cannot_hide_release(self):
         with (self.root / "gradle.properties").open("a") as stream:
-            stream.write("systemProp.org.gradle.project.releaseVersionName=8.35.2-1-rc1\n")
+            stream.write("systemProp.org.gradle.project.releaseVersionName=8.36.3-1-rc1\n")
         self.git("add", "gradle.properties")
         self.commit("tracked alias")
         self.assertNotEqual(self.check().returncode, 0)
@@ -328,7 +376,7 @@ class ReleasePreparationTests(unittest.TestCase):
 
     def test_environment_cannot_turn_a_development_checkout_into_a_release(self):
         result = subprocess.run([sys.executable, str(SCRIPT)], cwd=self.root, text=True, capture_output=True,
-                                env={**os.environ, "ORG_GRADLE_PROJECT_releaseVersionName": "8.35.2-1-rc1"})
+                                env={**os.environ, "ORG_GRADLE_PROJECT_releaseVersionName": "8.36.3-1-rc1"})
         self.assertNotEqual(result.returncode, 0)
 
     def test_shallow_release_history_fails_until_source_is_fetched(self):
@@ -541,14 +589,14 @@ printf fixture > app/build/outputs/apk/prodWebsite/release/fixture.apk
         self.assertNotEqual(self.check().returncode, 0)
 
     def test_unapproved_changelog_name_is_rejected(self):
-        path = self.root / "fastlane/metadata/android/en-US/changelogs/177802.txt"
+        path = self.root / "fastlane/metadata/android/en-US/changelogs/178202.txt"
         path.parent.mkdir(parents=True)
         path.write_text("wrong version\n")
         self.prepare()
         self.assertNotEqual(self.check().returncode, 0)
 
     def test_nonascii_or_oversized_changelog_is_rejected(self):
-        path = self.root / "fastlane/metadata/android/en-US/changelogs/177801.txt"
+        path = self.root / "fastlane/metadata/android/en-US/changelogs/178201.txt"
         path.parent.mkdir(parents=True)
         path.write_bytes(b"a" * 501)
         self.prepare()
@@ -560,7 +608,7 @@ printf fixture > app/build/outputs/apk/prodWebsite/release/fixture.apk
         self.assertNotEqual(self.check().returncode, 0)
 
     def test_symlinked_release_note_is_rejected(self):
-        path = self.root / "app/src/main/assets/collie-log/releases/stable/8.35.2-1-rc1.txt"
+        path = self.root / "app/src/main/assets/collie-log/releases/stable/8.36.3-1-rc1.txt"
         path.parent.mkdir(parents=True)
         path.symlink_to("/etc/passwd")
         self.prepare()
@@ -575,7 +623,7 @@ printf fixture > app/build/outputs/apk/prodWebsite/release/fixture.apk
         self.prepare(include_code=False)
         self.assertNotEqual(self.check().returncode, 0)
         self.git("reset", "--hard", self.source)
-        self.prepare(extra="releaseVersionCode=177802\n")
+        self.prepare(extra="releaseVersionCode=178202\n")
         self.assertNotEqual(self.check().returncode, 0)
 
     def test_allowed_log_and_matching_changelog_are_accepted(self):
@@ -587,9 +635,9 @@ printf fixture > app/build/outputs/apk/prodWebsite/release/fixture.apk
         self.source = self.git("rev-parse", "HEAD")
         self.timestamp = self.git("show", "-s", "--format=%ct", self.source)
         pending.unlink()
-        path = self.root / "app/src/main/assets/collie-log/releases/stable/8.35.2-1-rc1.txt"
+        path = self.root / "app/src/main/assets/collie-log/releases/stable/8.36.3-1-rc1.txt"
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text("version: 8.35.2-1-rc1\ndate: 2026-11-24\n\nold\n")
+        path.write_text("version: 8.36.3-1-rc1\ndate: 2026-11-24\n\nold\n")
         self.prepare()
         result = self.check()
         self.assertEqual(result.returncode, 0, result.stderr)
