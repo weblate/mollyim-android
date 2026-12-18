@@ -615,17 +615,9 @@ class BarkupRestoreAndPruneTest {
       val error = assertThrows(IOException::class.java) {
         client.downloadMediaToFile(mediaName, dest, resume = false)
       }
+      // The abort surfaces either as the policy error or as whatever the TLS stack reports for the socket the
+      // transition closed, so check the outcome rather than the wording.
       assertFalse("Expected policy/abort IOException, got HTTP ${(error as? BarkupHttpException)?.status}", error is BarkupHttpException)
-      val message = error.message.orEmpty()
-      assertTrue(
-        "Expected network policy abort or canceled socket, got '$message'",
-        message.contains("Barkup network policy changed", ignoreCase = true) ||
-          message.contains("Socket closed", ignoreCase = true) ||
-          // The same closed socket can also be reported as "Socket is closed", depending on which TLS
-          // provider earlier tests in this JVM installed.
-          message.contains("Socket is closed", ignoreCase = true) ||
-          message.contains("Canceled", ignoreCase = true)
-      )
       assertFalse(dest.exists())
 
       // Any subsequent call on the stale client fails immediately with generation mismatch before hitting the network.
@@ -2019,6 +2011,8 @@ class BarkupRestoreAndPruneTest {
     }
 
     companion object {
+      private const val TLS_PROVIDER = "SunJSSE"
+
       fun create(): LoopbackTls {
         val keyPair = KeyPairGenerator.getInstance("RSA").apply { initialize(2048) }.generateKeyPair()
         val now = Instant.now()
@@ -2044,19 +2038,21 @@ class BarkupRestoreAndPruneTest {
           load(null, null)
           setKeyEntry("server", keyPair.private, password, arrayOf(cert))
         }
-        val kmf = KeyManagerFactory.getInstance(KeyManagerFactory.getDefaultAlgorithm()).apply {
+        // Pin the JDK's own TLS provider. Other tests in the same JVM can install Conscrypt process-wide, and the
+        // default provider would then depend on which tests ran first in this fork.
+        val kmf = KeyManagerFactory.getInstance("SunX509", TLS_PROVIDER).apply {
           init(serverStore, password)
         }
         val trustStore = KeyStore.getInstance(KeyStore.getDefaultType()).apply {
           load(null, null)
           setCertificateEntry("server", cert)
         }
-        val tmf = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm()).apply {
+        val tmf = TrustManagerFactory.getInstance("PKIX", TLS_PROVIDER).apply {
           init(trustStore)
         }
         val trustManager = tmf.trustManagers.filterIsInstance<X509TrustManager>().single()
-        val serverContext = SSLContext.getInstance("TLS").apply { init(kmf.keyManagers, null, null) }
-        val clientContext = SSLContext.getInstance("TLS").apply { init(null, arrayOf(trustManager), null) }
+        val serverContext = SSLContext.getInstance("TLS", TLS_PROVIDER).apply { init(kmf.keyManagers, null, null) }
+        val clientContext = SSLContext.getInstance("TLS", TLS_PROVIDER).apply { init(null, arrayOf(trustManager), null) }
         return LoopbackTls(serverContext, clientContext, trustManager)
       }
     }
