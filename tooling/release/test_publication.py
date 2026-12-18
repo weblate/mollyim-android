@@ -812,6 +812,30 @@ class SignedTagTests(unittest.TestCase):
                 else:
                     notes.unlink()
 
+    @unittest.skipUnless(shutil.which("bash"), "Bash required")
+    def test_publication_requires_a_prepared_stable_commit(self):
+        workflow = (ROOT / ".github/workflows/release.yml").read_text()
+        publish = workflow.split("  verify:", 1)[0]
+        name = "      - name: Require a prepared Stable release\n"
+        self.assertLess(publish.index(name), publish.index("publication.py publish"))
+        script = dedent(publish.split(name, 1)[1].split("\n      - ", 1)[0].split("        run: |\n", 1)[1])
+        commit = self.git(self.source, "rev-parse", "HEAD")
+        (self.root / "server").mkdir()
+        (self.root / "server/repo").symlink_to(self.source)
+        checker = self.root / "workspace/tooling/reproducible-builds/verify-release-prep.py"
+        checker.parent.mkdir(parents=True)
+        for body, accepted in (("print('true')", True), ("print('false')", False), ("raise SystemExit(1)", False)):
+            with self.subTest(body=body):
+                checker.write_text(body + "\n")
+                shutil.rmtree(self.root / "release-source", ignore_errors=True)
+                result = subprocess.run(["bash", "-e", "-c", script], cwd=self.root, text=True, capture_output=True, env={
+                    **os.environ, "SOURCE_COMMIT": commit, "RUNNER_TEMP": str(self.root),
+                    "GITHUB_SERVER_URL": str(self.root / "server"), "GITHUB_REPOSITORY": "repo",
+                    "GITHUB_WORKSPACE": str(self.root / "workspace"),
+                })
+                self.assertEqual(result.returncode == 0, accepted, result.stdout + result.stderr)
+                self.assertEqual("is not a prepared Stable release" in result.stdout, not accepted)
+
     def test_lightweight_and_unsigned_annotated_tags_are_rejected(self):
         for annotated in (False, True):
             self.git(self.source, "tag", "-d", TAG)
