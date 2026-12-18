@@ -63,7 +63,7 @@ jobs:
       - uses: ./.github/actions/disk-cleanup
       - name: Build the candidate
         env:
-          COLLIE_REQUIRE_RELEASE_PREP: ${{ github.event_name == 'workflow_dispatch' && inputs.edition == 'beta' && github.repository == '0cwa/collieim-android' && github.ref == 'refs/heads/main' && inputs.ref == github.sha && github.workflow_ref == job.workflow_ref && '1' || '0' }}
+          COLLIE_REQUIRE_RELEASE_PREP: ${{ github.event_name == 'workflow_dispatch' && github.repository == '0cwa/collieim-android' && github.ref == 'refs/heads/main' && inputs.ref == github.sha && github.workflow_ref == job.workflow_ref && '1' || '0' }}
         run: tooling/reproducible-builds/build-release.sh "$RUNNER_TEMP/out"
       - name: Prepare Beta artifact identity
         if: ${{ matrix.edition == 'beta' }}

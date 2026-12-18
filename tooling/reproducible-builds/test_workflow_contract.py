@@ -58,7 +58,7 @@ class WorkflowContractTests(unittest.TestCase):
                     self.assertIsInstance(permissions, dict)
                     self.assertLessEqual(set(permissions.values()), {"read", "none"})
 
-    def test_only_direct_beta_dispatch_opts_into_strict_preparation(self):
+    def test_only_direct_dispatch_of_main_opts_into_strict_preparation(self):
         build = self.workflow["jobs"]["build"]
         environments = [scope.get("env", {}) for scope in (self.workflow, build, *build["steps"])]
         expressions = [env[STRICT_PREP] for env in environments if STRICT_PREP in env]
@@ -67,7 +67,6 @@ class WorkflowContractTests(unittest.TestCase):
             ("github.event_name", "'workflow_dispatch'"),
             ("github.repository", "'0cwa/collieim-android'"),
             ("github.ref", "'refs/heads/main'"),
-            ("inputs.edition", "'beta'"),
             ("inputs.ref", "github.sha"),
             # A reusable workflow can inherit workflow_dispatch from its caller.
             ("github.workflow_ref", "job.workflow_ref"),

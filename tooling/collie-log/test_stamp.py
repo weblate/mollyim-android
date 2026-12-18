@@ -112,6 +112,65 @@ class StampTests(unittest.TestCase):
         self.assertEqual(checked.returncode, 0, checked.stderr)
         self.assertEqual(checked.stdout, "true\n")
 
+    def release_then_merge(self, edition, number, message, changed="app/src/main/Chips.kt"):
+        """Tag an earlier release of the product, then merge one PR on top of it."""
+        layers = self.root / "tooling/layers.toml"
+        layers.write_text('[layers.chips]\nedition = "beta"\n[layers.push]\nedition = "stable"\n')
+        record = self.root / f"app/src/main/assets/collie-log/releases/{edition}/8.36.3-1-beta1.txt"
+        record.parent.mkdir(parents=True)
+        record.write_text("version: 8.36.3-1-beta1\ndate: 2026-11-20\n")
+        self.commit()
+        self.git("tag", {"stable": "v", "beta": "trailblazer-v"}[edition] + "8.36.3-1-beta1")
+        main = self.git("branch", "--show-current")
+        self.git("switch", "-qc", "topic")
+        path = self.root / changed
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("changed\n")
+        self.git("add", "-A")
+        self.git("-c", "commit.gpgsign=false", "commit", "-q", "-m", message)
+        self.git("switch", "-q", main)
+        self.git("-c", "commit.gpgsign=false", "merge", "-q", "--no-ff", "topic",
+                 "-m", f"Merge pull request #{number} from fixture/topic", "-m", "Filter chips")
+
+    def test_promotion_or_beta_change_without_an_entry_is_refused(self):
+        for edition, message in (("stable", "Promote chips\n\nLayer: chips\n\nPromote: chips"),
+                                 ("beta", "Fix chips\n\nLayer: chips\n\nCo-Authored-By: A <a@example.invalid>")):
+            with self.subTest(edition=edition):
+                self.setUp()
+                self.release_then_merge(edition, 41, message)
+                before = self.snapshot()
+                result = self.stamp(edition=edition)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("#41 Filter chips (chips)", result.stderr)
+                self.assertEqual(self.snapshot(), before)
+                result = self.stamp("--no-note", "41=never reached a release", edition=edition)
+                self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_promotion_with_an_entry_is_accepted(self):
+        self.release_then_merge("stable", 41, "Promote chips\n\nPromote: chips")
+        self.pending("41.txt", "topic: settings\npr: 41\nFilter chips are here.\n")
+        self.commit()
+        result = self.stamp(edition="stable")
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_other_merges_are_listed_but_do_not_stop_the_stamp(self):
+        self.release_then_merge("beta", 42, "Fix push\n\nLayer: push")
+        result = self.stamp()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("#42 Filter chips", result.stdout)
+
+    def test_beta_change_that_only_touches_tests_needs_no_entry(self):
+        self.release_then_merge("beta", 43, "Fix chips test\n\nLayer: chips", "app/src/testPlayProd/ChipsTest.kt")
+        result = self.stamp()
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_missing_release_tags_are_reported(self):
+        self.release_then_merge("beta", 42, "Fix push")
+        self.git("tag", "-d", "trailblazer-v8.36.3-1-beta1")
+        result = self.stamp()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("git fetch --tags", result.stderr)
+
     def test_empty_maintenance_release_and_draft_are_valid(self):
         result = self.stamp(edition="stable")
         self.assertEqual(result.returncode, 0, result.stderr)
