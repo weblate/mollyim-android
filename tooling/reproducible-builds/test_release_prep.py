@@ -147,7 +147,19 @@ class ReleasePreparationTests(unittest.TestCase):
         self.prepare()
         result = self.check("--build-state")
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn("must be 178401 to 178499", result.stderr)
+        self.assertIn("must be at least 178401", result.stderr)
+
+    def test_release_code_may_skip_ahead_of_signal(self):
+        build = self.root / "app/build.gradle.kts"
+        build.write_text(build.read_text().replace("1782", "1781"))
+        self.git("add", "-A")
+        self.commit("older Signal code")
+        self.source = self.git("rev-parse", "HEAD")
+        self.timestamp = self.git("show", "-s", "--format=%ct", self.source)
+        self.prepare()
+        result = self.check("--build-state")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.strip(), "true")
 
     def test_signal_merge_after_a_release_stays_a_development_build(self):
         self.prepare()

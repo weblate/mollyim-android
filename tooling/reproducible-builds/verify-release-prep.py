@@ -148,7 +148,10 @@ def check_product_package(edition):
 
 
 def check_signal_version(version, code):
-    """A release is named and numbered after the Signal version it contains, e.g. 8.39.5-1 and 179701."""
+    """A release is named after the Signal version it contains, e.g. 8.39.5-1, and its code is not from an older one.
+
+    The code may be higher: Android only accepts a rising code, so a product can have to skip ahead of Signal's.
+    """
     source = Path("app/build.gradle.kts").read_text(encoding="utf-8")
     lines = kotlin_configuration_lines(source)
     names = [match[1] for line in lines if (match := re.fullmatch(r'val canonicalVersionName = "([0-9.]+)"', line))]
@@ -157,8 +160,8 @@ def check_signal_version(version, code):
         raise Invalid("Signal version is missing from the Android build configuration")
     if not re.match(re.escape(names[0]) + r"-[0-9]+(?:-|\Z)", version):
         raise Invalid(f"release version {version} must start with the Signal version it contains: {names[0]}-<revision>")
-    if int(code) // 100 != codes[0] or int(code) % 100 == 0:
-        raise Invalid(f"release version code {code} must be {codes[0]}01 to {codes[0]}99 for Signal {names[0]}")
+    if int(code) <= codes[0] * 100:
+        raise Invalid(f"release version code {code} must be at least {codes[0]}01 for Signal {names[0]}")
 
 
 def selected_edition(edition=None):
