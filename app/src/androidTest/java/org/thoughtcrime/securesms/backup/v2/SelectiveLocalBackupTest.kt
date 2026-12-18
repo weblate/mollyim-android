@@ -223,6 +223,9 @@ class SelectiveLocalBackupTest {
     val executor = Executors.newSingleThreadExecutor()
     val release = CountDownLatch(1)
     val ready = CountDownLatch(1)
+    // An idle pool lends its only write connection to a reader, which would then block every write. Holding that connection
+    // until the readers have started makes the pool open a separate one for them.
+    val writing = databases.onEach { it.beginTransaction() }.toMutableList()
     val readers = executor.submit {
       val open = mutableListOf<SQLiteDatabase>()
       try {
@@ -239,8 +242,11 @@ class SelectiveLocalBackupTest {
     }
     try {
       assertTrue("The readers did not start", ready.await(30, TimeUnit.SECONDS))
+      writing.forEach { it.endTransaction() }
+      writing.clear()
       return block()
     } finally {
+      writing.forEach { it.endTransaction() }
       release.countDown()
       executor.shutdown()
       readers.get(30, TimeUnit.SECONDS)
