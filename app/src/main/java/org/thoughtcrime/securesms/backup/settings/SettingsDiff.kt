@@ -13,6 +13,7 @@ internal object SettingsDiff {
   fun preview(
     imported: Map<String, String>,
     portableOnly: Boolean,
+    canonicalKey: (String) -> String = { it },
     current: (Set<String>) -> Map<String, String>,
     validate: (String, String, Boolean) -> String?,
     warning: (String, String?, String) -> String?
@@ -24,13 +25,21 @@ internal object SettingsDiff {
     }
     val live = current(allowed.mapTo(mutableSetOf()) { it.second.category })
     var skipped = imported.size - allowed.size
-    val changes = allowed.mapNotNull { (key, scope) ->
-      val raw = imported.getValue(key)
-      val value = validate(key, raw, scope.portable)
+    // Two spellings of one recipient share a key. Validate first, so an invalid entry cannot veto a valid one.
+    val candidates = mutableMapOf<String, MutableList<String>>()
+    for ((importedKey, scope) in allowed) {
+      val key = canonicalKey(importedKey)
+      val value = validate(key, imported.getValue(importedKey), scope.portable)
+      if (value == null) skipped++ else candidates.getOrPut(key) { mutableListOf() } += value
+    }
+    val changes = candidates.mapNotNull { (key, values) ->
+      val value = values.distinct().singleOrNull()
       if (value == null) {
-        skipped++
+        // Valid entries that disagree: do not let file order choose.
+        skipped += values.size
         return@mapNotNull null
       }
+      val scope = checkNotNull(CollieSettingsSnapshot.scope(key))
       if (!portableOnly && live[key] == value) return@mapNotNull null
       val impact = if (scope.portable) null else warning(key, live[key], value)
       SettingsChange(key, scope.category, live[key], value, impact)

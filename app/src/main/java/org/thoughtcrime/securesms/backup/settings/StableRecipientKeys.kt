@@ -44,6 +44,18 @@ object StableRecipientKeys {
     }
   }
 
+  private val recipientIdentity = Regex("^(aci|pni|e164|group):")
+
+  /** The key this device would export for the recipient [identity] names, or null if no row matches. */
+  internal fun canonical(identity: String): String? = resolve(identity)?.let(::key)
+
+  /** Spell a per-chat settings [key] the way this device exports it. Other keys are returned unchanged. */
+  internal fun canonicalKey(key: String, canonical: (String) -> String? = ::canonical): String {
+    val identity = key.substringAfter('/', "")
+    if (!recipientIdentity.containsMatchIn(identity)) return key
+    return canonical(identity)?.let { "${key.substringBefore('/')}/$it" } ?: key
+  }
+
   internal fun group(key: String): GroupId? {
     if (!key.startsWith("group:") || key.length > 106) return null
     val id = key.removePrefix("group:")
