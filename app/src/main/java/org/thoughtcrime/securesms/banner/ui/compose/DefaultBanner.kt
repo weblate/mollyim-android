@@ -10,6 +10,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
@@ -51,6 +52,7 @@ fun DefaultBanner(
   body: String,
   importance: Importance = Importance.NORMAL,
   onDismissListener: (() -> Unit)? = null,
+  dismissLabel: Int = R.string.DefaultBanner__cancel,
   onHideListener: (() -> Unit)? = null,
   actions: List<Action> = emptyList(),
   showProgress: Boolean = false,
@@ -147,7 +149,7 @@ fun DefaultBanner(
               ) {
                 Icon(
                   imageVector = SignalIcons.X.imageVector,
-                  contentDescription = stringResource(id = R.string.DefaultBanner__cancel),
+                  contentDescription = stringResource(id = dismissLabel),
                   tint = when (importance) {
                     Importance.NORMAL -> MaterialTheme.colorScheme.onSurfaceVariant
                     Importance.ERROR -> MaterialTheme.colorScheme.onSurface
@@ -157,7 +159,7 @@ fun DefaultBanner(
             }
           }
         }
-        Row(
+        FlowRow(
           horizontalArrangement = Arrangement.End,
           modifier = Modifier
             .fillMaxWidth()

@@ -334,7 +334,7 @@ class MainActivity :
         if (CollieFlags.setupChecklist) {
           repeatOnLifecycle(Lifecycle.State.STARTED) {
             SetupStatusRepository.snapshot.collect { snapshot ->
-              toolbarViewModel.setSetupStatus(snapshot.state.statusLine, snapshot.state.remaining.isNotEmpty())
+              toolbarViewModel.setSetupStatus(snapshot.state)
             }
           }
         }

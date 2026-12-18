@@ -46,4 +46,17 @@ class BarkupEnrollmentTest {
     assertNull(values.enrollment("account:2"))
     assertEquals("backup.example", values.summary("account:1")?.host)
   }
+
+  @Test
+  fun `retries keep the time the attempt began, and any result ends it`() {
+    assertTrue(values.enable(values.beginPairing("account:1"), api, credentials) { "account:1" })
+    val enrollment = values.enrollment("account:1")!!
+
+    values.setStatus(enrollment, CollieBarkupValues.Status.WORKING, nowMs = 100)
+    values.setStatus(enrollment, CollieBarkupValues.Status.WORKING, nowMs = 200)
+    assertEquals(100L, values.summary("account:1")?.workingSince)
+
+    values.setStatus(enrollment, CollieBarkupValues.Status.FAILED, nowMs = 300)
+    assertEquals(0L, values.summary("account:1")?.workingSince)
+  }
 }

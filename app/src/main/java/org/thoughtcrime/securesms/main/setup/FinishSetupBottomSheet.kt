@@ -62,6 +62,7 @@ class FinishSetupBottomSheet : ComposeBottomSheetDialogFragment() {
     FinishSetupSheetContent(
       snapshot = snapshot,
       onItemClick = { SetupActions.openItem(requireActivity(), it) },
+      onSkip = { SetupStatusRepository.decline(it) },
       onFixProblem = { SetupActions.fixProblem(requireActivity(), it) },
       onWhatsNew = { SetupActions.showWhatsNew(requireActivity()) },
       onSupport = { SetupActions.openSupport(requireActivity()) },
@@ -74,9 +75,10 @@ class FinishSetupBottomSheet : ComposeBottomSheetDialogFragment() {
 }
 
 @Composable
-private fun FinishSetupSheetContent(
+internal fun FinishSetupSheetContent(
   snapshot: SetupStatusRepository.Snapshot,
   onItemClick: (SetupItem) -> Unit,
+  onSkip: (SetupItem) -> Unit,
   onFixProblem: (Problem) -> Unit,
   onWhatsNew: () -> Unit,
   onSupport: () -> Unit,
@@ -101,15 +103,17 @@ private fun FinishSetupSheetContent(
     ) {
       Row(verticalAlignment = Alignment.Bottom, modifier = Modifier.fillMaxWidth()) {
         Text(
-          text = stringResource(R.string.CollieSetup__title),
+          text = stringResource(if (state.remaining.isEmpty()) R.string.CollieSetup__title_settled else R.string.CollieSetup__title),
           style = MaterialTheme.typography.titleLarge,
           modifier = Modifier.weight(1f)
         )
-        Text(
-          text = stringResource(R.string.CollieSetup__progress, state.settledCount, state.rows.size),
-          style = MaterialTheme.typography.bodyMedium,
-          color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
+        if (state.remaining.isNotEmpty()) {
+          Text(
+            text = stringResource(R.string.CollieSetup__left, state.remaining.size),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+          )
+        }
       }
       SetupProgress(settled = state.settledCount, total = state.rows.size)
     }
@@ -120,11 +124,12 @@ private fun FinishSetupSheetContent(
         problem = problem,
         onFix = { onFixProblem(problem) },
         onDismiss = null,
+        onDecline = problem.declinableItem?.let { item -> { onSkip(item) } },
         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)
       )
     }
 
-    SetupChecklist(rows = state.orderedRows(), details = snapshot.details, onItemClick = onItemClick)
+    SetupChecklist(rows = state.orderedRows(), details = snapshot.details, onItemClick = onItemClick, onSkip = onSkip)
 
     Spacer(modifier = Modifier.height(8.dp))
 

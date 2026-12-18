@@ -20,6 +20,7 @@ class CollieBarkupValues(store: KeyValueStore) : SignalStoreValues(store) {
     const val ENROLLMENT = "collie.barkup.enrollment"
     const val STATUS = "collie.barkup.status"
     const val LAST_SUCCESS = "collie.barkup.last_success"
+    const val WORKING_SINCE = "collie.barkup.working_since"
   }
 
   override fun onFirstEverAppLaunch() = Unit
@@ -33,7 +34,7 @@ class CollieBarkupValues(store: KeyValueStore) : SignalStoreValues(store) {
 
   internal class PairingAttempt(val account: String, val generation: Long)
 
-  internal data class Summary(val enrollmentId: String, val host: String, val status: Status, val lastSuccess: Long)
+  internal data class Summary(val enrollmentId: String, val host: String, val status: Status, val lastSuccess: Long, val workingSince: Long)
 
   @Synchronized
   internal fun enrollment(account: String): Enrollment? {
@@ -63,6 +64,7 @@ class CollieBarkupValues(store: KeyValueStore) : SignalStoreValues(store) {
       .putString(ENROLLMENT, record)
       .remove(STATUS)
       .remove(LAST_SUCCESS)
+      .remove(WORKING_SINCE)
       .commitAndWaitForPersistence()
     return true
   }
@@ -71,13 +73,19 @@ class CollieBarkupValues(store: KeyValueStore) : SignalStoreValues(store) {
   internal fun summary(account: String): Summary? {
     val enrollment = enrollment(account) ?: return null
     val status = Status.entries.getOrElse(getInteger(STATUS, 0)) { Status.READY }
-    return Summary(enrollment.id, enrollment.api.host, status, getLong(LAST_SUCCESS, 0))
+    return Summary(enrollment.id, enrollment.api.host, status, getLong(LAST_SUCCESS, 0), getLong(WORKING_SINCE, 0))
   }
 
   @Synchronized
-  internal fun setStatus(enrollment: Enrollment, status: Status, completedAt: Long? = null) {
+  internal fun setStatus(enrollment: Enrollment, status: Status, completedAt: Long? = null, nowMs: Long = System.currentTimeMillis()) {
     if (enrollment(enrollment.account)?.id != enrollment.id) return
     val write = store.beginWrite().putInteger(STATUS, status.ordinal)
+    // Retries report WORKING again and again; keep the time the first of them began.
+    if (status != Status.WORKING) {
+      write.remove(WORKING_SINCE)
+    } else if (getLong(WORKING_SINCE, 0) == 0L) {
+      write.putLong(WORKING_SINCE, nowMs)
+    }
     if (completedAt != null) write.putLong(LAST_SUCCESS, maxOf(completedAt, getLong(LAST_SUCCESS, 0)))
     write.apply()
   }
@@ -91,7 +99,7 @@ class CollieBarkupValues(store: KeyValueStore) : SignalStoreValues(store) {
     } catch (_: IOException) {
       null
     }
-    store.beginWrite().remove(ENROLLMENT).remove(STATUS).remove(LAST_SUCCESS).commitAndWaitForPersistence()
+    store.beginWrite().remove(ENROLLMENT).remove(STATUS).remove(LAST_SUCCESS).remove(WORKING_SINCE).commitAndWaitForPersistence()
     enrollmentId?.let(onRevoked)
   }
 }

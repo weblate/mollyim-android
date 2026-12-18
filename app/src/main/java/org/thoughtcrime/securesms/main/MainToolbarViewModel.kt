@@ -28,7 +28,7 @@ import org.thoughtcrime.securesms.calls.log.CallLogFilter
 import org.thoughtcrime.securesms.conversationlist.model.ConversationFilter
 import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.grouphub.GroupHubStore
-import org.thoughtcrime.securesms.main.setup.StatusLine
+import org.thoughtcrime.securesms.main.setup.SetupState
 import org.signal.storage.keyvalue.PlainTextKeyValueStore
 import org.thoughtcrime.securesms.recipients.Recipient
 import org.thoughtcrime.securesms.search.SearchFilter
@@ -57,8 +57,8 @@ class MainToolbarViewModel : ViewModel() {
     }
   }
 
-  fun setSetupStatus(statusLine: StatusLine, hasSetupItems: Boolean) {
-    internalStateFlow.update { it.copy(statusLine = statusLine, hasSetupItems = hasSetupItems) }
+  fun setSetupStatus(setup: SetupState) {
+    internalStateFlow.update { it.copy(statusLine = setup.statusLine, hasSetupItems = setup.remaining.isNotEmpty(), hasSkippedSetupItems = setup.hasSkipped) }
   }
 
   fun refresh() {

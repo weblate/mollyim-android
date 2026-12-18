@@ -10,14 +10,28 @@ enum class SetupItem {
   DELIVERY,
   BATTERY,
   UPDATE_CHECKS,
-  BACKUPS
+  BACKUPS;
+
+  /** Delivery always has a method in use, so there is nothing to decline. */
+  val canDecline: Boolean get() = this != DELIVERY
+}
+
+/** What the person said about an item that is not set up. Stored by position: add new values at the end. */
+enum class SetupChoice {
+  NONE,
+
+  /** "Hide for now": still left to do, but no longer asked for. */
+  HIDDEN,
+
+  /** "Don't remind me" or "Skip": this is how they want it. */
+  DECLINED
 }
 
 enum class ItemStatus {
   DONE,
   TODO,
 
-  /** The person said no somewhere else (for example the old battery reminder). Never counted as left. */
+  /** The person said no, here or in the old battery reminder. Never counted as left. */
   SKIPPED
 }
 
@@ -39,13 +53,24 @@ enum class Problem {
   PUSH_APP_MISSING,
   MESSAGES_DELAYED,
   PUSH_FAILING,
-  RELEASE_ACTION
+  RELEASE_ACTION;
+
+  /** The item "Don't remind me" settles, or null for a fault that the person did not choose. */
+  val declinableItem: SetupItem?
+    get() = when (this) {
+      NOTIFICATIONS_OFF -> SetupItem.NOTIFICATIONS
+      MESSAGES_DELAYED -> SetupItem.BATTERY
+      PUSH_APP_MISSING, PUSH_FAILING, RELEASE_ACTION -> null
+    }
 }
 
 /** The line under "Collie" in the Chats toolbar. */
 sealed interface StatusLine {
   data object None : StatusLine
   data class Issue(val problem: Problem) : StatusLine
+
+  /** A backup the person turned on stopped working. Messages still arrive, so it gets no banner. */
+  data object BackupsFailing : StatusLine
   data object Updated : StatusLine
   data class Setup(val remaining: Int) : StatusLine
 }
@@ -70,8 +95,10 @@ data class SetupInputs(
   val updateChecksSupported: Boolean = false,
   val updateChecksEnabled: Boolean = false,
   val backupsEnabled: Boolean = false,
-  /** The items that were left when the person chose "Hide for now". */
-  val hiddenItems: Set<SetupItem> = emptySet(),
+  /** See [BackupHealth.isFailing]. */
+  val backupsFailing: Boolean = false,
+  /** What the person said about each item. Items they said nothing about are absent. */
+  val choices: Map<SetupItem, SetupChoice> = emptyMap(),
   /** The bundled release notes have not been opened and the update is recent. */
   val showUpdated: Boolean = false,
   /** The bundled release notes carry an action the person has not taken or dismissed. */
@@ -87,7 +114,9 @@ data class SetupState(
 ) {
   val remaining: List<SetupItem> get() = rows.filter { it.status == ItemStatus.TODO }.map { it.item }
 
-  /** Items that need nothing more: done, or declined elsewhere. */
+  val hasSkipped: Boolean get() = rows.any { it.status == ItemStatus.SKIPPED }
+
+  /** Items that need nothing more: done, or declined. */
   val settledCount: Int get() = rows.count { it.status != ItemStatus.TODO }
 }
 
@@ -97,10 +126,11 @@ object SetupRules {
     val rows = rows(inputs)
     val problem = problem(inputs)
     val todo = rows.filter { it.status == ItemStatus.TODO }.map { it.item }
-    val visible = todo.count { it !in inputs.hiddenItems }
+    val visible = todo.count { inputs.choices[it] != SetupChoice.HIDDEN }
 
     val statusLine = when {
       problem != null -> StatusLine.Issue(problem)
+      inputs.backupsFailing -> StatusLine.BackupsFailing
       inputs.showUpdated -> StatusLine.Updated
       visible > 0 -> StatusLine.Setup(todo.size)
       else -> StatusLine.None
@@ -109,21 +139,22 @@ object SetupRules {
   }
 
   fun rows(inputs: SetupInputs): List<SetupRow> = buildList {
-    add(SetupRow(SetupItem.NOTIFICATIONS, if (inputs.notificationsEnabled) ItemStatus.DONE else ItemStatus.TODO))
+    add(SetupRow(SetupItem.NOTIFICATIONS, optional(SetupItem.NOTIFICATIONS, inputs.notificationsEnabled, inputs)))
     add(SetupRow(SetupItem.DELIVERY, delivery(inputs)))
     if (usesOwnConnection(inputs)) {
       add(SetupRow(SetupItem.BATTERY, battery(inputs)))
     }
     if (inputs.updateChecksSupported) {
-      add(SetupRow(SetupItem.UPDATE_CHECKS, if (inputs.updateChecksEnabled) ItemStatus.DONE else ItemStatus.TODO))
+      add(SetupRow(SetupItem.UPDATE_CHECKS, optional(SetupItem.UPDATE_CHECKS, inputs.updateChecksEnabled, inputs)))
     }
-    add(SetupRow(SetupItem.BACKUPS, if (inputs.backupsEnabled) ItemStatus.DONE else ItemStatus.TODO))
+    add(SetupRow(SetupItem.BACKUPS, optional(SetupItem.BACKUPS, inputs.backupsEnabled, inputs)))
   }
 
   fun problem(inputs: SetupInputs): Problem? = when {
-    !inputs.notificationsEnabled -> Problem.NOTIFICATIONS_OFF
+    !inputs.notificationsEnabled && !declined(SetupItem.NOTIFICATIONS, inputs) -> Problem.NOTIFICATIONS_OFF
     inputs.delivery == Delivery.UNIFIEDPUSH && inputs.distributorMissing -> Problem.PUSH_APP_MISSING
-    inputs.messagesDelayed && !inputs.batteryUnrestricted -> Problem.MESSAGES_DELAYED
+    // Dismissing the old battery reminder does not count here: it never said messages would be late.
+    inputs.messagesDelayed && !inputs.batteryUnrestricted && !declined(SetupItem.BATTERY, inputs) -> Problem.MESSAGES_DELAYED
     inputs.delivery == Delivery.UNIFIEDPUSH && inputs.pushFallback -> Problem.PUSH_FAILING
     inputs.releaseActionPending -> Problem.RELEASE_ACTION
     else -> null
@@ -141,9 +172,16 @@ object SetupRules {
     Delivery.WEBSOCKET -> if (inputs.deliveryChosen || inputs.batteryUnrestricted) ItemStatus.DONE else ItemStatus.TODO
   }
 
-  private fun battery(inputs: SetupInputs): ItemStatus = when {
-    inputs.batteryUnrestricted -> ItemStatus.DONE
-    inputs.batteryPromptDismissed -> ItemStatus.SKIPPED
+  private fun battery(inputs: SetupInputs): ItemStatus {
+    val status = optional(SetupItem.BATTERY, inputs.batteryUnrestricted, inputs)
+    return if (status == ItemStatus.TODO && inputs.batteryPromptDismissed) ItemStatus.SKIPPED else status
+  }
+
+  private fun optional(item: SetupItem, done: Boolean, inputs: SetupInputs): ItemStatus = when {
+    done -> ItemStatus.DONE
+    declined(item, inputs) -> ItemStatus.SKIPPED
     else -> ItemStatus.TODO
   }
+
+  private fun declined(item: SetupItem, inputs: SetupInputs): Boolean = inputs.choices[item] == SetupChoice.DECLINED
 }

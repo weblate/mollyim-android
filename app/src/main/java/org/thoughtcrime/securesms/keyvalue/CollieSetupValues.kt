@@ -12,6 +12,7 @@ import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.thoughtcrime.securesms.main.setup.CollieReleaseNotes
 import org.thoughtcrime.securesms.main.setup.Problem
 import org.thoughtcrime.securesms.main.setup.ProjectLogRepository
+import org.thoughtcrime.securesms.main.setup.SetupChoice
 import org.thoughtcrime.securesms.main.setup.SetupItem
 
 /**
@@ -21,7 +22,9 @@ import org.thoughtcrime.securesms.main.setup.SetupItem
 class CollieSetupValues(store: KeyValueStore) : SignalStoreValues(store) {
 
   companion object {
+    /** Read only: the list "Hide for now" wrote before each item had its own [CHOICE_PREFIX] key. */
     private const val HIDDEN_ITEMS = "collie.setup.hidden_items"
+    private const val CHOICE_PREFIX = "collie.setup.choice."
     private const val NOTES_SEEN_ID = "collie.whats_new.seen_id"
     private const val NOTES_PENDING_ID = "collie.whats_new.pending_id"
     private const val NOTES_PENDING_SINCE = "collie.whats_new.pending_since"
@@ -38,14 +41,19 @@ class CollieSetupValues(store: KeyValueStore) : SignalStoreValues(store) {
 
   override val keysToIncludeInBackup: List<String> = emptyList()
 
-  /** The items left when the person chose "Hide for now". A new item reaching the list shows the prompts again. */
-  var hiddenItems: Set<SetupItem>
-    get() = getString(HIDDEN_ITEMS, "")
-      .orEmpty()
-      .split(',')
-      .mapNotNull { name -> SetupItem.entries.firstOrNull { it.name == name } }
-      .toSet()
-    set(value) = putString(HIDDEN_ITEMS, value.sortedBy { it.ordinal }.joinToString(",") { it.name })
+  /** What the person last said about [item]. Each item has its own key, because backups belong to an account and the rest to the phone. */
+  fun choice(item: SetupItem): SetupChoice {
+    val stored = getInteger(CHOICE_PREFIX + item.name, -1)
+    if (stored >= 0) return SetupChoice.entries.getOrElse(stored) { SetupChoice.NONE }
+    val hiddenBefore = getString(HIDDEN_ITEMS, "").orEmpty().split(',')
+    return if (item.name in hiddenBefore) SetupChoice.HIDDEN else SetupChoice.NONE
+  }
+
+  fun setChoice(item: SetupItem, choice: SetupChoice) {
+    putInteger(CHOICE_PREFIX + item.name, choice.ordinal)
+  }
+
+  fun isDeclined(item: SetupItem): Boolean = choice(item) == SetupChoice.DECLINED
 
   /** The ID of the release notes the person last opened. */
   var notesSeenId: String? by stringValue(NOTES_SEEN_ID, null)
