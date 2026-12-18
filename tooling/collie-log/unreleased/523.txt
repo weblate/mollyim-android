@@ -1,3 +1,0 @@
-topic: security
-pr: 523
-Collie shows an error when it can’t save your login details to a password manager.

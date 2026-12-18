@@ -1,3 +1,0 @@
-topic: security
-pr: 420
-Collie asks you to unlock again right after you lock it yourself, even within the grace period.

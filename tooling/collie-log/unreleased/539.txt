@@ -1,3 +1,0 @@
-topic: look
-pr: 539
-The TrailBlazer icon fills its whole shape.

@@ -1,0 +1,43 @@
+version: 8.39.5-1-beta1
+date: 2026-12-18
+tag: trailblazer-v8.39.5-1-beta1
+
+topic: push
+pr: 530
+Pair your push relay over Signal, without putting your phone on the same local network.
+
+topic: backups
+pr: 514
+Restore from your own Barkup server, and remove old media from it after a backup.
+
+topic: privacy
+pr: 512
+Choose to send an encrypted debug log to a Collie Howl drop box you set up.
+
+topic: privacy
+pr: 430
+Turn on deleted message cleanup in Hardening to clear leftover search data sooner.
+
+topic: security
+pr: 524
+Turn on isolated media decoding in Hardening to open images in a separate process.
+
+topic: security
+pr: 523
+Collie shows an error when it can’t save your login details to a password manager.
+
+topic: security
+pr: 420
+Collie asks you to unlock again right after you lock it yourself, even within the grace period.
+
+topic: settings
+pr: 519
+Settings shows whether Collieglot translation is ready and lets you authorize it.
+
+topic: look
+pr: 539
+The TrailBlazer icon fills its whole shape.
+
+topic: signal
+pr: 518
+Based on Signal 8.39.5.

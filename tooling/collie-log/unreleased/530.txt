@@ -1,3 +1,0 @@
-topic: push
-pr: 530
-Pair your push relay over Signal, without putting your phone on the same local network.

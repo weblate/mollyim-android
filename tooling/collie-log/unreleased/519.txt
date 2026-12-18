@@ -1,3 +1,0 @@
-topic: settings
-pr: 519
-Settings shows whether Collieglot translation is ready and lets you authorize it.

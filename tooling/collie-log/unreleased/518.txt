@@ -1,3 +1,0 @@
-topic: signal
-pr: 518
-Based on Signal 8.39.5.

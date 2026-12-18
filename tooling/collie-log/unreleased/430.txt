@@ -1,3 +1,0 @@
-topic: privacy
-pr: 430
-Turn on deleted message cleanup in Hardening to clear leftover search data sooner.

@@ -1,3 +1,0 @@
-topic: security
-pr: 524
-Turn on isolated media decoding in Hardening to open images in a separate process.

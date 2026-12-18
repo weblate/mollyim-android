@@ -1,0 +1,5 @@
+- Pair your push relay over Signal, without putting your phone on the same local network.
+- Restore from your own Barkup server, and remove old media from it after a backup.
+- Choose to send an encrypted debug log to a Collie Howl drop box you set up.
+- Turn on deleted message cleanup in Hardening to clear leftover search data sooner.
+- Turn on isolated media decoding in Hardening to open images in a separate process.
