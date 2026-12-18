@@ -1,14 +1,19 @@
+version: 8.39.5-1
+date: 2026-12-18
+tag: v8.39.5-1
+highlights: stable-8.39.5-1
+
 topic: push
 pr: 530
 Pair your push relay over Signal, without putting your phone on the same local network.
 
 topic: security
-pr: 420
-Collie asks you to unlock again right after you lock it yourself, even within the grace period.
-
-topic: security
 pr: 523
 Collie shows an error when it can’t save your login details to a password manager.
+
+topic: security
+pr: 420
+Collie asks you to unlock again right after you lock it yourself, even within the grace period.
 
 topic: settings
 pr: 536

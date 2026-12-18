@@ -1,0 +1,5 @@
+- Pair your push relay over Signal, without putting your phone on the same local network.
+- Collie shows an error when it can't save your login details to a password manager.
+- Collie asks you to unlock again right after you lock it yourself, even within the grace period.
+- Search filter chips let you pick date presets and clear one filter without starting over.
+- Pause a locked voice-note recording and continue the same voice note when you're ready.
