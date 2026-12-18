@@ -1,0 +1,3 @@
+topic: privacy
+pr: 512
+Choose to send an encrypted debug log to a Collie Howl drop box you set up.
