@@ -88,7 +88,8 @@ class SetupDeclineDeviceTest {
     awaitText(R.string.CollieProblem__hidden_for_3_days)
     screenshot("5-not-now")
     awaitGone(R.string.CollieProblem__dont_remind_me)
-    compose.onNodeWithText(text(R.string.CollieStatus__notifications_off_long)).assertIsDisplayed()
+    // Large text leaves room only for the shorter wording.
+    compose.onNode(hasText(text(R.string.CollieStatus__notifications_off_long)) or hasText(text(R.string.CollieStatus__notifications_off_short))).assertIsDisplayed()
   }
 
   @Test
