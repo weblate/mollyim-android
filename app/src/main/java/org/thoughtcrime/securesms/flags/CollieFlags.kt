@@ -118,9 +118,9 @@ object CollieFlags {
   val externalAvatarPicker: Boolean
     get() = BuildConfig.TRAILBLAZER_BETA
 
-  /** Gates pause/resume during locked voice-note recording in TrailBlazer Beta. */
+  /** Gates pause/resume during locked voice-note recording. */
   val voiceNoteRecordingPause: Boolean
-    get() = BuildConfig.TRAILBLAZER_BETA
+    get() = true
 
   /** Gates Group Hubs organization and screens in TrailBlazer Beta. */
   val groupHubs: Boolean

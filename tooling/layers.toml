@@ -547,7 +547,7 @@ flag = "bluetoothVoiceNoteInput"
 [layers.voice-note-recording-pause]
 kind = "feature"
 about = "Pause and resume voice note recordings"
-edition = "beta"
+edition = "stable"
 flag = "voiceNoteRecordingPause"
 
 [layers.group-hubs]
