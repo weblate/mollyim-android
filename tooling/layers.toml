@@ -625,7 +625,7 @@ flag = "confirmPhoneNumberExposure"
 [layers.search-filter-chips]
 kind = "feature"
 about = "Inline search filter chips, date presets, per-field clear, and date-range validation"
-edition = "beta"
+edition = "stable"
 flag = "searchFilterChips"
 
 [layers.save-profile-photos]
