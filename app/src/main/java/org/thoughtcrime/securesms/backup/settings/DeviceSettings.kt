@@ -96,7 +96,7 @@ object DeviceSettings {
   }
 
   @WorkerThread
-  fun validate(context: Context, key: String, value: String): String? {
+  internal fun validate(context: Context, key: String, value: String, provider: DeviceChatSettings.ProviderCheck = DeviceChatSettings.ProviderCheck(context)): String? {
     val enabled = value.toBooleanStrictOrNull()
     return when (key) {
       INACTIVITY, SCREEN_OFF, NOTIFICATIONS, ROUND_SYNC, LOGGING -> enabled?.toString()
@@ -118,7 +118,7 @@ object DeviceSettings {
       }?.toString()
       else -> when {
         key.startsWith(DeviceCallSettings.PREFIX) -> DeviceCallSettings.validate(key, value)
-        key.startsWith("${DeviceChatSettings.TIMER}/") || key.startsWith("${DeviceChatSettings.TRANSLATION}/") -> DeviceChatSettings.validate(context, key, value)
+        key.startsWith("${DeviceChatSettings.TIMER}/") || key.startsWith("${DeviceChatSettings.TRANSLATION}/") -> DeviceChatSettings.validate(key, value, provider)
         else -> null
       }
     }
@@ -150,7 +150,9 @@ object DeviceSettings {
   /** Revalidate at commit time, including local hardware, provider and recipient availability. */
   @WorkerThread
   fun apply(context: Context, changes: Map<String, String>): Set<String> {
-    val selected = changes.mapNotNull { (key, value) -> validate(context, key, value)?.let { key to it } }.toMap()
+    // A fresh provider check for this commit, shared by every entry in it.
+    val provider = DeviceChatSettings.ProviderCheck(context)
+    val selected = changes.mapNotNull { (key, value) -> validate(context, key, value, provider)?.let { key to it } }.toMap()
     val applied = DeviceCallSettings.apply(selected.filterKeys { it.startsWith(DeviceCallSettings.PREFIX) }).toMutableSet()
     val molly = SignalStore.molly
     for ((key, value) in selected) {

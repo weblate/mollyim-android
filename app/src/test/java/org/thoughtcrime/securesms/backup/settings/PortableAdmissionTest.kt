@@ -5,6 +5,7 @@
 package org.thoughtcrime.securesms.backup.settings
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -48,5 +49,22 @@ class PortableAdmissionTest {
     val restored = state.withRestoredHolds(policy, mapOf("new" to membership))
     assertTrue(restored.isHeld("new"))
     assertTrue(restored.intents.isEmpty())
+  }
+
+  @Test
+  fun `a restrictive imported policy keeps accepted groups admitted like a normal mode change`() {
+    val signalDefault = AdmissionAccountState(
+      account = "account",
+      records = mapOf("relied" to AdmissionRecord(membership, AdmissionStatus.SIGNAL_DEFAULT, "relied"))
+    )
+    val accepted = AdmissionRecord(membership, AdmissionStatus.EXISTING_GROUP, "baseline")
+    val policy = GroupAdmissionSettings(GroupAdmissionMode.DEVICE_CONTACTS)
+
+    val restored = signalDefault.withRestoredHolds(policy, emptyMap(), mapOf("accepted" to accepted))
+
+    assertEquals(policy, restored.settings)
+    assertFalse(restored.isHeld("accepted"))
+    assertTrue(restored.isHeld("relied"))
+    assertTrue(restored.isHeld("unknown"))
   }
 }

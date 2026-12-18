@@ -84,8 +84,15 @@ object GroupAdmission {
       check(account() == accountId)
       val memberships = groups.associate { it.toString() to currentMembership(it) }
       val policy = settings?.copy(allowedPeople = settings.allowedPeople.filterTo(mutableSetOf(), ::canRestoreAllowedPerson))
+      // Same baseline as setMode: accepted groups stay admitted when an imported policy turns review on.
+      val before = SignalStore.groupAdmission.read(accountId).settings.mode
+      val baseline = if (policy != null && before == GroupAdmissionMode.SIGNAL_DEFAULT && policy.mode != GroupAdmissionMode.SIGNAL_DEFAULT) {
+        existingAdmissions()
+      } else {
+        emptyMap()
+      }
       SignalStore.groupAdmission.update(accountId) { state ->
-        state.withRestoredHolds(policy, memberships)
+        state.withRestoredHolds(policy, memberships, baseline)
       }
       memberships.keys.forEach(::notifyGroupChanged)
       AppDependencies.databaseObserver.notifyConversationListListeners()
@@ -113,18 +120,7 @@ object GroupAdmission {
       } else {
         emptyMap()
       }
-      SignalStore.groupAdmission.update(account) { state ->
-        val records = state.records.toMutableMap()
-        if (state.settings.mode == GroupAdmissionMode.SIGNAL_DEFAULT && mode != GroupAdmissionMode.SIGNAL_DEFAULT) {
-          records.replaceAll { _, record ->
-            if (record.status == AdmissionStatus.SIGNAL_DEFAULT) record.copy(status = AdmissionStatus.HELD, generation = UUID.randomUUID().toString()) else record
-          }
-          baseline.forEach { (group, record) ->
-            if (state.records[group]?.status != AdmissionStatus.HELD && state.records[group]?.pendingWrite == null) records[group] = record
-          }
-        }
-        state.copy(settings = state.settings.copy(mode = mode), records = records)
-      }
+      SignalStore.groupAdmission.update(account) { state -> state.withMode(mode, baseline) }
     }
   }
 
@@ -404,16 +400,35 @@ object GroupAdmission {
   }
 }
 
+/**
+ * Leaving Signal default holds groups that relied on it and admits [baseline], the accepted groups
+ * captured before the change, unless they are already held or mid-write.
+ */
+internal fun AdmissionAccountState.withMode(mode: GroupAdmissionMode, baseline: Map<String, AdmissionRecord>): AdmissionAccountState {
+  val records = records.toMutableMap()
+  if (settings.mode == GroupAdmissionMode.SIGNAL_DEFAULT && mode != GroupAdmissionMode.SIGNAL_DEFAULT) {
+    records.replaceAll { _, record ->
+      if (record.status == AdmissionStatus.SIGNAL_DEFAULT) record.copy(status = AdmissionStatus.HELD, generation = UUID.randomUUID().toString()) else record
+    }
+    baseline.forEach { (group, record) ->
+      if (this.records[group]?.status != AdmissionStatus.HELD && this.records[group]?.pendingWrite == null) records[group] = record
+    }
+  }
+  return copy(settings = settings.copy(mode = mode), records = records)
+}
+
+/** An imported policy takes the normal mode transition first. Selected groups are then held, never granted. */
 internal fun AdmissionAccountState.withRestoredHolds(
   policy: GroupAdmissionSettings?,
-  memberships: Map<String, AdmissionMembership>
+  memberships: Map<String, AdmissionMembership>,
+  baseline: Map<String, AdmissionRecord> = emptyMap()
 ): AdmissionAccountState {
   val holds = memberships.mapValues { (_, membership) ->
     AdmissionRecord(membership, AdmissionStatus.HELD, UUID.randomUUID().toString())
   }
-  return copy(
-    settings = policy ?: settings,
-    records = records + holds,
+  val base = if (policy != null) withMode(policy.mode, baseline).copy(settings = policy) else this
+  return base.copy(
+    records = base.records + holds,
     intents = if (policy != null) emptyMap() else intents - holds.keys
   )
 }

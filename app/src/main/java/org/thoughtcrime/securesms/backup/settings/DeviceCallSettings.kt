@@ -80,7 +80,8 @@ internal object DeviceCallSettings {
             DISABLED, DIRECT, GROUP -> Unit
             else -> {
               val local = resolveOverride(key.removePrefix(PREFIX)) ?: continue
-              check(overrides.put(local, CallPermission.valueOf(value)) == null)
+              // Preview merges aliases, but a recipient merge before commit can still join two keys.
+              overrides.merge(local, CallPermission.valueOf(value)) { a, b -> if (a == b) a else CallPermission.BLOCK }
             }
           }
           applied += key

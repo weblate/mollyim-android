@@ -6,6 +6,7 @@ package org.thoughtcrime.securesms.backup.settings
 
 import android.content.Context
 import android.net.Uri
+import org.signal.core.util.Base64
 import org.thoughtcrime.securesms.backup.v2.local.SnapshotFileSystem
 import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.keyvalue.SignalStore
@@ -28,7 +29,7 @@ internal object SettingsBackup {
   fun companionUri(context: Context): Uri? = prefs(context).getString("companion", null)?.let(Uri::parse)
 
   fun dismissSummary(context: Context) {
-    prefs(context).edit().remove("summary").remove("companion").apply()
+    prefs(context).edit().remove("summary").remove("companion").remove("companion_backup_id").apply()
   }
 
   private fun capture(context: Context, selected: Set<String>): Map<String, String> {
@@ -44,9 +45,19 @@ internal object SettingsBackup {
     return result
   }
 
-  private fun recovery(bytes: ByteArray, companion: Boolean, encrypt: Boolean): ByteArray {
+  private fun recovery(bytes: ByteArray, companion: Boolean, encrypt: Boolean, backupId: ByteArray? = null): ByteArray {
     val key = SignalStore.backup.messageBackupKey
-    return SettingsCipher.recovery(bytes, key.value, key.deriveBackupId(SignalStore.account.requireAci()).value, companion, encrypt)
+    return SettingsCipher.recovery(bytes, key.value, backupId ?: key.deriveBackupId(SignalStore.account.requireAci()).value, companion, encrypt)
+  }
+
+  /**
+   * A restored companion is bound to the backup's ID, which differs from this device's derived ID when the
+   * backup came from another ACI. Use the saved ID only for the companion found at restore.
+   */
+  private fun companionBackupId(context: Context, uri: Uri): ByteArray? {
+    val prefs = prefs(context)
+    if (prefs.getString("companion", null) != uri.toString()) return null
+    return prefs.getString("companion_backup_id", null)?.let { Base64.decode(it) }
   }
 
   fun sidecar(context: Context): ByteArray {
@@ -72,7 +83,7 @@ internal object SettingsBackup {
     secondaryAccount: Boolean = false
   ) {
     if (!CollieFlags.settingsBackup) return
-    val editor = prefs(context).edit().remove("summary").remove("companion")
+    val editor = prefs(context).edit().remove("summary").remove("companion").remove("companion_backup_id")
     val notes = mutableListOf<String>()
     try {
       val data = snapshot.settingsInputStream()?.use { SettingsCipher.readBounded(it) }
@@ -96,6 +107,7 @@ internal object SettingsBackup {
     try {
       snapshot.settingsCompanionUri()?.let {
         editor.putString("companion", it.toString())
+        editor.putString("companion_backup_id", Base64.encodeWithPadding(backupId))
         notes += "Device-specific settings backup found"
       }
     } catch (_: Exception) {
@@ -116,21 +128,23 @@ internal object SettingsBackup {
     check(CollieFlags.settingsBackup)
     require(uri.scheme == "content")
     val encrypted = requireNotNull(context.contentResolver.openInputStream(uri)).use { SettingsCipher.readBounded(it) }
-    val bytes = if (passphrase.isEmpty()) recovery(encrypted, companion = true, encrypt = false) else SettingsCipher.passphrase(encrypted, passphrase, false)
+    val bytes = if (passphrase.isEmpty()) recovery(encrypted, companion = true, encrypt = false, companionBackupId(context, uri)) else SettingsCipher.passphrase(encrypted, passphrase, false)
     return diff(context, bytes, portableOnly = false)
   }
 
   private fun diff(context: Context, bytes: ByteArray, portableOnly: Boolean): SettingsPreview {
-    val imported = CollieSettingsSnapshot.decode(bytes)
-    return SettingsDiff.preview(
+    val (imported, conflicts) = StableRecipientKeys.canonicalize(CollieSettingsSnapshot.decode(bytes))
+    val provider = DeviceChatSettings.ProviderCheck(context)
+    val preview = SettingsDiff.preview(
       imported,
       portableOnly,
       current = { capture(context, it) },
       validate = { key, value, portable ->
-        if (portable) PortableSettings.validate(context, key, value) else DeviceSettings.validate(context, key, value)
+        if (portable) PortableSettings.validate(context, key, value) else DeviceSettings.validate(context, key, value, provider)
       },
       warning = { key, current, value -> DeviceSettings.warning(context, key, current, value) }
     )
+    return preview.copy(skipped = preview.skipped + conflicts)
   }
 
   fun apply(context: Context, preview: SettingsPreview, selected: Set<String>): SettingsResult {

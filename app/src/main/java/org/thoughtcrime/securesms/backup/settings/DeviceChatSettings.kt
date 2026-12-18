@@ -66,10 +66,18 @@ internal object DeviceChatSettings {
     }
   }
 
-  fun validate(context: Context, key: String, value: String): String? {
+  /**
+   * Verifying the provider hashes its whole APK. Create one per preview or commit batch, so each batch
+   * checks once and a commit never reuses the preview's result.
+   */
+  class ProviderCheck(private val context: Context) {
+    val approved: Boolean by lazy { CollieglotIdentity(context).service() != null }
+  }
+
+  fun validate(key: String, value: String, provider: ProviderCheck): String? {
     val normalized = when (key.substringBefore('/')) {
       TIMER -> value.toBooleanStrictOrNull()?.takeIf { CollieFlags.eventRetention }?.toString()
-      TRANSLATION -> DeviceTranslation.parse(value)?.takeIf { CollieglotIdentity(context).service() != null }?.encode()
+      TRANSLATION -> DeviceTranslation.parse(value)?.takeIf { provider.approved }?.encode()
       else -> null
     }
     return normalized?.takeIf { StableRecipientKeys.resolve(key.substringAfter('/')) != null }

@@ -36,7 +36,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -51,6 +54,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.signal.appsettings.asCollieSettingTitle
@@ -301,8 +305,14 @@ internal fun WorkingScreen() {
 @Composable
 internal fun HeldGroupsScreen(onBack: () -> Unit) {
   val context = LocalContext.current
-  val groups by produceState<List<Pair<String, android.content.Intent>>?>(null) {
-    value = withContext(Dispatchers.IO) { heldGroups(context) }
+  // Reload on each resume: approving a group from its conversation releases it while this screen is stopped.
+  var resumes by remember { mutableIntStateOf(0) }
+  LifecycleResumeEffect(Unit) {
+    resumes++
+    onPauseOrDispose {}
+  }
+  val groups by produceState<List<Pair<String, android.content.Intent>>?>(null, resumes) {
+    if (resumes > 0) value = withContext(Dispatchers.IO) { heldGroups(context) }
   }
   BackupScreen(R.string.SettingsBackup__held, onBack) {
     item { BackupHint(stringResource(R.string.SettingsBackup__held_body)) }

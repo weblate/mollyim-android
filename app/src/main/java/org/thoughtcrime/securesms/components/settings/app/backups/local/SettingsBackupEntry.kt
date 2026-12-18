@@ -17,7 +17,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.NavKey
@@ -31,20 +33,32 @@ import org.thoughtcrime.securesms.backup.settings.SettingsResult
 
 internal enum class SettingsBackupRoute : NavKey { EXPORT, IMPORT, AUTOMATIC, COMPANION, GROUPS }
 
-/** Scoped to one navigation entry. Neither passphrases nor decrypted settings enter saved instance state. */
-internal class SettingsBackupViewModel(private val context: Context, route: SettingsBackupRoute) : ViewModel() {
+/**
+ * Scoped to one navigation entry. Neither passphrases nor decrypted settings enter saved instance state.
+ * Only the chosen export categories and a picked destination do, so an export survives process death
+ * while the file picker is open. The passphrase is then asked for again.
+ */
+internal class SettingsBackupViewModel(
+  private val context: Context,
+  route: SettingsBackupRoute,
+  private val saved: SavedStateHandle
+) : ViewModel() {
   val automatic = route == SettingsBackupRoute.AUTOMATIC
   private val deviceCategories = SettingsBackup.categories.filterValues { !it }.keys
   val initial = if (automatic) SettingsBackup.automatic(context).intersect(deviceCategories) else deviceCategories
-  var categories by mutableStateOf(initial)
-  var protecting by mutableStateOf(false)
+  var categories by mutableStateOf(
+    saved.get<ArrayList<String>>(EXPORT_CATEGORIES)?.filterTo(mutableSetOf()) { it in SettingsBackup.categories }?.takeIf { it.isNotEmpty() } ?: initial
+  )
+  var pendingExport by mutableStateOf(saved.get<Uri>(PENDING_EXPORT))
+    private set
+  var protecting by mutableStateOf(pendingExport != null)
   var passphrase by mutableStateOf("")
   var repeat by mutableStateOf("")
   var useKey by mutableStateOf(false)
   var file by mutableStateOf<Uri?>(null)
   var busy by mutableStateOf(false)
     private set
-  var error by mutableStateOf<Int?>(null)
+  var error by mutableStateOf<Int?>(if (pendingExport != null) R.string.SettingsBackup__reenter_passphrase else null)
   var exported by mutableStateOf(false)
     private set
   var preview by mutableStateOf<SettingsSelection?>(null)
@@ -68,11 +82,35 @@ internal class SettingsBackupViewModel(private val context: Context, route: Sett
     }
   }
 
+  fun startProtecting() {
+    saved[EXPORT_CATEGORIES] = ArrayList(categories)
+    protecting = true
+  }
+
+  fun stopProtecting() {
+    saved.remove<ArrayList<String>>(EXPORT_CATEGORIES)
+    saved.remove<Uri>(PENDING_EXPORT)
+    pendingExport = null
+    protecting = false
+    error = null
+    clearPassphrase()
+  }
+
   fun export(uri: Uri) {
-    if (!protecting || passphrase.length < 12 || passphrase.isBlank() || passphrase != repeat) return
+    if (!protecting || passphrase.length < 12 || passphrase.isBlank() || passphrase != repeat) {
+      // A destination delivered after process death arrives without the passphrase. Keep it and ask again.
+      saved[PENDING_EXPORT] = uri
+      pendingExport = uri
+      protecting = true
+      error = R.string.SettingsBackup__reenter_passphrase
+      return
+    }
     val secret = passphrase.toCharArray()
     val selection = categories
     clearPassphrase()
+    // Keep the saved categories: a failed export can be retried through the picker again.
+    saved.remove<Uri>(PENDING_EXPORT)
+    pendingExport = null
     runOperation(R.string.SettingsBackup__export_error, secret) {
       withContext(Dispatchers.IO) { SettingsBackup.export(context, uri, selection, secret) }
       exported = true
@@ -119,12 +157,17 @@ internal class SettingsBackupViewModel(private val context: Context, route: Sett
       }
     }
   }
+
+  private companion object {
+    const val EXPORT_CATEGORIES = "export_categories"
+    const val PENDING_EXPORT = "pending_export"
+  }
 }
 
 @Composable
 internal fun SettingsBackupEntry(route: SettingsBackupRoute, onBack: () -> Unit) {
   val context = LocalContext.current
-  val model = viewModel { SettingsBackupViewModel(context.applicationContext, route) }
+  val model = viewModel { SettingsBackupViewModel(context.applicationContext, route, createSavedStateHandle()) }
   val create = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
     if (uri != null) model.export(uri)
   }
@@ -169,13 +212,12 @@ internal fun SettingsBackupEntry(route: SettingsBackupRoute, onBack: () -> Unit)
       }
     }
     model.protecting -> {
-      val previous = {
-        model.protecting = false
-        model.error = null
-        model.clearPassphrase()
-      }
+      val previous = model::stopProtecting
       BackHandler(onBack = previous)
-      PassphraseScreen(model, previous) { launchPicker { create.launch("Collie.collie-settings") } }
+      PassphraseScreen(model, previous) {
+        val pending = model.pendingExport
+        if (pending != null) model.export(pending) else launchPicker { create.launch("Collie.collie-settings") }
+      }
     }
     else -> CategoryScreen(
       automatic = model.automatic,
@@ -185,7 +227,7 @@ internal fun SettingsBackupEntry(route: SettingsBackupRoute, onBack: () -> Unit)
       onSelection = { model.categories = it },
       error = model.error,
       onBack = onBack,
-      onContinue = { if (model.automatic) model.saveAutomatic() else model.protecting = true }
+      onContinue = { if (model.automatic) model.saveAutomatic() else model.startProtecting() }
     )
   }
 }
