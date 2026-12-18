@@ -74,6 +74,24 @@ object GroupAdmission {
   private fun currentPerson(aci: ACI): Recipient? =
     SignalDatabase.recipients.getByAci(aci).orNull()?.let { Recipient.resolved(it).fresh() }?.takeIf { it.aci.orNull() == aci }
 
+  internal fun canRestoreAllowedPerson(aci: String): Boolean =
+    currentPerson(ACI.parseOrThrow(aci))?.let(::selectableAci) == aci
+
+  /** Restored consent is never authority for a local membership. Commit all selected holds together. */
+  @WorkerThread
+  internal fun restoreHeld(accountId: String, settings: GroupAdmissionSettings?, groups: List<GroupId.V2>) {
+    GroupsV2ProcessingLock.acquireAllGroupsProcessingLock(5.seconds).use {
+      check(account() == accountId)
+      val memberships = groups.associate { it.toString() to currentMembership(it) }
+      val policy = settings?.copy(allowedPeople = settings.allowedPeople.filterTo(mutableSetOf(), ::canRestoreAllowedPerson))
+      SignalStore.groupAdmission.update(accountId) { state ->
+        state.withRestoredHolds(policy, memberships)
+      }
+      memberships.keys.forEach(::notifyGroupChanged)
+      AppDependencies.databaseObserver.notifyConversationListListeners()
+    }
+  }
+
   @JvmStatic
   fun getSettings(): GroupAdmissionSettings {
     val account = account() ?: return GroupAdmissionSettings()
@@ -384,4 +402,18 @@ object GroupAdmission {
       }
     }.toMap()
   }
+}
+
+internal fun AdmissionAccountState.withRestoredHolds(
+  policy: GroupAdmissionSettings?,
+  memberships: Map<String, AdmissionMembership>
+): AdmissionAccountState {
+  val holds = memberships.mapValues { (_, membership) ->
+    AdmissionRecord(membership, AdmissionStatus.HELD, UUID.randomUUID().toString())
+  }
+  return copy(
+    settings = policy ?: settings,
+    records = records + holds,
+    intents = if (policy != null) emptyMap() else intents - holds.keys
+  )
 }

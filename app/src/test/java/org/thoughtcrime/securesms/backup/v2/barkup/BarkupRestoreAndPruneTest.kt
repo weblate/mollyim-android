@@ -216,6 +216,23 @@ class BarkupRestoreAndPruneTest {
   }
 
   @Test
+  fun `Barkup allows only the portable settings member and enforces the download bound`() {
+    val timestamp = "2026-11-27-12-34-56"
+    val bytes = "CSET".toByteArray()
+    MockBarkupServer(tls) { exchange ->
+      assertEquals("/v1/snapshots/$timestamp/collie-settings", exchange.requestURI.rawPath)
+      MockResponse(200, bytes).writeTo(exchange)
+    }.use { server ->
+      val client = BarkupClient(server.api, "tok-restore", tls.httpClient())
+      val output = ByteArrayOutputStream()
+      client.downloadSnapshotMember(timestamp, "collie-settings", output, maxBytes = 4)
+      assertArrayEquals(bytes, output.toByteArray())
+      assertThrows(IOException::class.java) { client.downloadSnapshotMember(timestamp, "collie-settings", output, maxBytes = 3) }
+      assertThrows(IllegalArgumentException::class.java) { client.downloadSnapshotMember(timestamp, "device.collie-settings", output) }
+    }
+  }
+
+  @Test
   fun `downloadSnapshotMember and downloadMedia support full 200 OK and 206 Partial Content ranges`() {
     val ts = "2026-11-27-12-34-56"
     val mediaName = "0123456789abcdef".repeat(4)

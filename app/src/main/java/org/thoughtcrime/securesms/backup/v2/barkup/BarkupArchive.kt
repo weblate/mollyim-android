@@ -9,12 +9,15 @@ import org.signal.archive.local.ArchivedFilesWriter
 import org.signal.archive.local.proto.FilesFrame
 import org.signal.core.models.backup.MediaName
 import org.signal.core.util.StreamUtil
+import org.thoughtcrime.securesms.backup.settings.SettingsBackup
 import org.thoughtcrime.securesms.backup.v2.BackupRepository
 import org.thoughtcrime.securesms.backup.v2.local.BackupMediaSelection
 import org.thoughtcrime.securesms.backup.v2.local.LocalArchiver
 import org.thoughtcrime.securesms.backup.v2.local.LocalArchiver.cipherLength
 import org.thoughtcrime.securesms.backup.v2.local.SnapshotFileSystem
 import org.thoughtcrime.securesms.database.SignalDatabase
+import org.thoughtcrime.securesms.dependencies.AppDependencies
+import org.thoughtcrime.securesms.flags.CollieFlags
 import org.whispersystems.signalservice.api.crypto.AttachmentCipherOutputStream
 import org.whispersystems.signalservice.internal.crypto.PaddingInputStream
 import java.io.File
@@ -85,7 +88,8 @@ internal class BarkupArchive(private val root: File, private val clock: Clock = 
       SignalDatabase.attachmentMetadata.insertNewKeysForExistingAttachments()
     }
 
-    prepare(scope, enrollmentId, remote, checkActive, LocalArchiver.encodeMetadata()) { main, sink ->
+    val settings = if (CollieFlags.settingsBackup) SettingsBackup.sidecar(AppDependencies.application) else null
+    prepare(scope, enrollmentId, remote, checkActive, LocalArchiver.encodeMetadata(), settings) { main, sink ->
       BackupRepository.exportForLocalBackup(
         main,
         localBackupProgressEmitter = null,
@@ -118,6 +122,7 @@ internal class BarkupArchive(private val root: File, private val clock: Clock = 
     remote: Map<String, Long>,
     checkActive: () -> Unit,
     metadata: ByteArray,
+    settings: ByteArray? = null,
     exportMain: (OutputStream, MediaSink) -> Unit
   ) {
     if (hasPending(scope)) return
@@ -129,6 +134,7 @@ internal class BarkupArchive(private val root: File, private val clock: Clock = 
       durableWrite(File(preparing, "owner")) { it.write(enrollmentId.toByteArray(Charsets.US_ASCII)) }
       durableWrite(File(preparing, MEMBERS[0])) { it.write(metadata) }
 
+      if (settings != null) durableWrite(File(preparing, SnapshotFileSystem.SETTINGS_NAME)) { it.write(settings) }
       val sink = MediaSink(media)
       durableWrite(File(preparing, MEMBERS[1])) { exportMain(KeepOpen(it), sink) }
       sink.checkFailure()
@@ -154,7 +160,10 @@ internal class BarkupArchive(private val root: File, private val clock: Clock = 
     val timestamp = timestamp()
     val attempt = File(pending, "remote-$timestamp")
     val claimed = File(attempt, "claimed")
-    val members = MEMBERS.associateWith { File(pending, it) }
+    val members = MEMBERS.associateWith { File(pending, it) }.toMutableMap()
+    val settings = File(pending, SnapshotFileSystem.SETTINGS_NAME)
+    val unsupported = File(attempt, "settings.unsupported")
+    if (CollieFlags.settingsBackup && settings.isFile && !unsupported.isFile) members[settings.name] = settings
 
     try {
       if (members.values.all(File::isFile) && client.matchesSnapshot(timestamp, members)) return
@@ -190,10 +199,18 @@ internal class BarkupArchive(private val root: File, private val clock: Clock = 
         }
         if (!temporaryManifest.renameTo(manifest)) throw IOException("Unable to commit the Barkup manifest")
       }
-      for ((member, file) in members) {
+      for ((member, file) in members.toMap()) {
         val done = File(attempt, "$member.done")
         if (!done.isFile) {
-          client.uploadMember(timestamp, member, file, FileSession(File(attempt, "$member.session")))
+          try {
+            client.uploadMember(timestamp, member, file, FileSession(File(attempt, "$member.session")))
+          } catch (error: BarkupHttpException) {
+            // Older servers only route the three mandatory Signal members.
+            if (member != SnapshotFileSystem.SETTINGS_NAME || error.status !in setOf(400, 404, 405, 422)) throw error
+            mark(unsupported)
+            members.remove(member)
+            continue
+          }
           mark(done)
         }
       }

@@ -189,6 +189,22 @@ class KeyCachingServiceTest {
   }
 
   @Test
+  fun `import replaces the existing screen off alarm and disarms it when disabled`() {
+    withInactivityLock { context ->
+      val alarms = shadowOf(context.getSystemService(AlarmManager::class.java))
+      context.sendBroadcast(Intent(Intent.ACTION_SCREEN_OFF))
+      idle(0)
+      assertNotNull(alarms.peekNextScheduledAlarm())
+      every { molly.passphraseLockTimeout } returns 15L
+      KeyCachingService.onScreenOffSettingsChanged()
+      assertEquals(SystemClock.elapsedRealtime() + 15_000L, requireNotNull(alarms.peekNextScheduledAlarm()).triggerAtTime)
+      every { molly.passphraseLockTrigger } returns PassphraseLockTriggerPreference(emptySet())
+      KeyCachingService.onScreenOffSettingsChanged()
+      assertNull(alarms.peekNextScheduledAlarm())
+    }
+  }
+
+  @Test
   fun `screen off and keyguard suspend inactivity until the device is unlocked`() {
     withInactivityLock { context ->
       every { molly.passphraseLockTrigger } returns PassphraseLockTriggerPreference(emptySet())

@@ -73,7 +73,8 @@ internal class BarkupCredentials(val deviceId: String, val token: String)
 internal val BARKUP_MEDIA_SHARD = Regex("[a-f0-9]{2}")
 internal val BARKUP_MEDIA_NAME = Regex("[a-f0-9]{64}")
 internal val BARKUP_TIMESTAMP = Regex("[0-9]{4}(-[0-9]{2}){5}")
-private val SNAPSHOT_MEMBERS = setOf("metadata", "main", "files")
+private val REQUIRED_MEMBERS = setOf("metadata", "main", "files")
+private val SNAPSHOT_MEMBERS = REQUIRED_MEMBERS + "collie-settings"
 private val CONTENT_RANGE_BYTES = Regex("^bytes ([0-9]+)-([0-9]+)/([0-9]+)$")
 private val CONTENT_RANGE_UNSATISFIED = Regex("^bytes \\*/([0-9]+)$")
 private val BARKUP_UPLOAD_ID = Regex("[A-Za-z0-9]{16}")
@@ -221,7 +222,7 @@ internal class BarkupClient(
   }
 
   fun uploadMember(timestamp: String, member: String, file: File, session: BarkupUploadSession) {
-    require(BARKUP_TIMESTAMP.matches(timestamp) && member in setOf("metadata", "main", "files"))
+    require(BARKUP_TIMESTAMP.matches(timestamp) && member in SNAPSHOT_MEMBERS)
     if (file.length() <= SEND_CHUNK) {
       execute("PUT", "snapshots/$timestamp/$member", file.asRequestBody(BINARY)) { it.expect(204) }
     } else {
@@ -348,7 +349,7 @@ internal class BarkupClient(
   }
 
   fun matchesSnapshot(timestamp: String, members: Map<String, File>): Boolean {
-    require(BARKUP_TIMESTAMP.matches(timestamp) && members.keys == setOf("metadata", "main", "files"))
+    require(BARKUP_TIMESTAMP.matches(timestamp) && (members.keys == REQUIRED_MEMBERS || members.keys == SNAPSHOT_MEMBERS))
     return timestamp in snapshots() && members.all { (member, file) -> sameBytes("snapshots/$timestamp/$member", file) }
   }
 

@@ -178,6 +178,12 @@ about = "The in-app updater and its per-product checks"
 edition = "stable"
 flag = "appUpdatesInCollieSettings"
 
+[layers.settings-backup]
+kind = "feature"
+about = "Encrypted Collie settings in V2 backups and standalone exports"
+edition = "beta"
+flag = "settingsBackup"
+
 [layers.backup]
 kind = "feature"
 about = "Backup and restore"
