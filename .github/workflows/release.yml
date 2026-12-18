@@ -70,6 +70,19 @@ jobs:
             --source-branch "$SOURCE_BRANCH" \
             --scratch "$RUNNER_TEMP/release-assets" --build-tools "$bt" \
             --output "$RUNNER_TEMP/release-evidence/before.json" --github-output "$GITHUB_OUTPUT"
+      - name: Require a prepared Stable release
+        # Without a verified preparation the app calls itself a development build and hides its release notes.
+        env:
+          SOURCE_COMMIT: ${{ steps.identity.outputs.source_commit }}
+        run: |
+          git clone --quiet --filter=blob:none --no-checkout "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$RUNNER_TEMP/release-source"
+          cd "$RUNNER_TEMP/release-source"
+          git checkout --quiet --detach "$SOURCE_COMMIT"
+          prepared=$(env -u GH_TOKEN python3 "$GITHUB_WORKSPACE/tooling/reproducible-builds/verify-release-prep.py" --edition stable --build-state) || prepared=false
+          if [[ "$prepared" != true ]]; then
+            echo "::error::$SOURCE_COMMIT is not a prepared Stable release. Stamp Stable on the latest main and tag that commit."
+            exit 1
+          fi
       - name: Exact tag commit passed tests and the production build
         env:
           SOURCE_COMMIT: ${{ steps.identity.outputs.source_commit }}

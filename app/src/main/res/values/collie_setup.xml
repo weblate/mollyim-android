@@ -130,6 +130,16 @@
     <string name="CollieWhatsNew__calls_and_push_title">More reliable calls and push</string>
     <string name="CollieWhatsNew__calls_and_push_body">Calls end properly after a quick hangup, and Collie checks encrypted UnifiedPush about once an hour.</string>
 
+    <!-- Stable 8.39.5-1 highlights -->
+    <string name="CollieWhatsNew__search_chips_title">Find messages with search filter chips</string>
+    <string name="CollieWhatsNew__search_chips_body">Pick date presets and clear individual filters without starting over.</string>
+    <string name="CollieWhatsNew__voice_note_pause_title">Pause and resume voice notes</string>
+    <string name="CollieWhatsNew__voice_note_pause_body">Pause a locked recording and continue the same voice note when you’re ready.</string>
+    <string name="CollieWhatsNew__save_photos_title">Save profile and group photos</string>
+    <string name="CollieWhatsNew__save_photos_body">Tap a profile or group photo to expand it, then tap the save icon to save it to your phone.</string>
+    <string name="CollieWhatsNew__signal_pairing_title">Pair your push relay over Signal</string>
+    <string name="CollieWhatsNew__signal_pairing_body">Pair with Collie Pack 0.3.0 without putting your phone on the same local network.</string>
+
     <!-- Stable APK naming notice -->
     <string name="CollieReleaseAction__stable_apk_title">Update your Stable download source</string>
     <string name="CollieReleaseAction__stable_apk_body">This is the final Stable release with legacy duplicate names (collie-foss.apk and molly-*.apk). Starting with the next release, use collie.apk. In Obtainium, match ^collie\\.apk$; or get updates in App updates or from F-Droid.</string>

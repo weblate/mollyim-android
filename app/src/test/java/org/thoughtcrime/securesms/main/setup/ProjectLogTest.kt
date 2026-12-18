@@ -163,6 +163,9 @@ class ProjectLogTest {
       val versions = files.map { ProjectLog.parse(it.readText()).fields.getValue("version") }
       assertEquals(versions.size, versions.toSet().size)
       assertEquals(files.map { it.name }.sorted(), versions.map { "$it.txt" }.sorted())
+      files.mapNotNull { ProjectLog.parse(it.readText()).fields["highlights"] }.forEach { id ->
+        assertTrue("No highlights edition for $id", CollieReleaseNotes.edition(id) != null)
+      }
     }
     val pending = File(root, ProjectLog.UNRELEASED_DIR).listFiles().orEmpty()
     assertEquals(emptyList<String>(), pending.flatMap { ProjectLog.problems(it.name, it.readText(), isRelease = false) })
