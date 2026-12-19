@@ -130,7 +130,7 @@ class DeletedMessageCleanupIntegrationTest {
     val previous = SignalStore.settings.deletedMessageCleanupEnabled
 
     fun insert(body: String, offset: Long, expiresIn: Long = 0): Long =
-      MmsHelper.insert(recipient, body, timestamp + offset, expiresIn = expiresIn, threadId = threadId)
+      MessageTestHelper.insert(recipient, body, timestamp + offset, expiresIn = expiresIn, threadId = threadId)
         .also { ids += it }
 
     try {

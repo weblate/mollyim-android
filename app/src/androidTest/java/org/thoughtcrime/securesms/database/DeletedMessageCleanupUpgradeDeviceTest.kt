@@ -54,7 +54,7 @@ class DeletedMessageCleanupUpgradeDeviceTest {
         val recipient = Recipient.resolved(contact)
         val thread = SignalDatabase.threads.getOrCreateThreadIdFor(recipient)
         repeat(40) { offset ->
-          ids += MmsHelper.insert(recipient, "collieupgradefixture body-$index-$offset", now + index * 100 + offset, threadId = thread)
+          ids += MessageTestHelper.insert(recipient, "collieupgradefixture body-$index-$offset", now + index * 100 + offset, threadId = thread)
         }
         val payload = "attachment for upgrade fixture $index".toByteArray()
         val uri = AppDependencies.blobs.forData(payload).withMimeType("text/plain").createForSingleSessionInMemory()
@@ -66,7 +66,7 @@ class DeletedMessageCleanupUpgradeDeviceTest {
           size = payload.size.toLong(),
           fileName = "upgrade-$index.txt"
         )
-        val id = MmsHelper.insert(
+        val id = MessageTestHelper.insert(
           OutgoingMessage(
             threadRecipient = recipient,
             sentTimeMillis = now + index * 100 + 50,
