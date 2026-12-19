@@ -11,7 +11,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import im.molly.unifiedpush.control.ControlReset
 import im.molly.unifiedpush.control.EndpointUpdates
 import im.molly.unifiedpush.enrollment.EnrollmentExporter
-import im.molly.unifiedpush.enrollment.ExportMode
+import im.molly.unifiedpush.enrollment.createPairingEnrollment
 import im.molly.unifiedpush.lifecycle.UnifiedPushAccountTransition
 import im.molly.unifiedpush.lifecycle.UnifiedPushLifecycle
 import im.molly.unifiedpush.model.MollySocketDevice
@@ -123,21 +123,16 @@ class NtfyV3PhysicalChainTest {
         values.endpoint != null && values.endpointP256dh != null && values.endpointAuth != null
     }
 
-    val exported = EnrollmentExporter.exportWithEpoch(
-      context = context,
-      serverEpoch = null,
-      mode = ExportMode.NEW_INTENT,
+    lateinit var enrollment: String
+    val exported = createPairingEnrollment(
       isDistributorActive = { UnifiedPush.getAckDistributor(context) == distributor },
-    )
-    val enrollment = File(context.getExternalFilesDir(null), EnrollmentExporter.FILE_NAME)
-    assertTrue("synthetic enrollment was not exported", enrollment.isFile && enrollment.length() > 0)
+    ) { enrollment = it }
     val protectedExport = file(EnrollmentExporter.FILE_NAME)
-    enrollment.copyTo(protectedExport, overwrite = true)
+    protectedExport.writeText(enrollment)
     protectedExport.setReadable(false, false)
     protectedExport.setReadable(true, true)
     protectedExport.setWritable(false, false)
     protectedExport.setWritable(true, true)
-    enrollment.delete()
 
     val setupState = values.controlState
     val pendingIntent = setupState.intents.firstOrNull { it.requestId == exported.requestId }

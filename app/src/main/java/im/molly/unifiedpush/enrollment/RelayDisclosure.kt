@@ -215,16 +215,11 @@ object RelayDisclosure {
   }
 
   /** Match the exporter's static Class → instance → lifecycle order before checking or publishing anything. */
-  fun <T> exportIfCurrent(snapshot: Snapshot?, mode: ExportMode, requestId: String?, action: () -> T): T =
+  fun <T> exportIfCurrent(snapshot: Snapshot?, action: () -> T): T =
     synchronized(EnrollmentExporter::class.java) {
       synchronized(EnrollmentExporter) {
         synchronized(UnifiedPushLifecycle.monitor) {
           if (snapshot == null || !matchesLocked(snapshot, requireReadyGeneration = true)) throw EnrollmentFile.Invalid("disclosure_changed")
-          if (mode == ExportMode.RERENDER) {
-            val saved = snapshot.intents.firstOrNull { it.requestId == requestId && it.eligible }
-            val current = SignalStore.unifiedpush.controlStateRead.stateOrNull?.intents?.firstOrNull { it.requestId == requestId }
-            if (saved == null || saved != current || saved.accountId != snapshot.account.accountId) throw EnrollmentFile.Invalid("disclosure_changed")
-          }
           action()
         }
       }

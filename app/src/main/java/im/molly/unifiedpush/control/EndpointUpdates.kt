@@ -88,16 +88,6 @@ object EndpointUpdates {
     return checkNotNull(created)
   }
 
-  /** Explicitly forgets one stored candidate after the UI warns that an old file may still exist. */
-  fun forgetIntent(store: ControlStore, requestId: String): Boolean {
-    var removed = false
-    store.mutate { old ->
-      val next = old.intents.filterNot { if (it.requestId == requestId) { removed = true; true } else false }
-      if (removed) old.copy(intents = next) else old
-    }
-    return removed
-  }
-
   /** Explicitly forgets a migrated unconfirmed legacy export after a user warning. */
   fun forgetLegacyPending(store: ControlStore): Boolean {
     var removed = false
