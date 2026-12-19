@@ -24,7 +24,8 @@ def restore(archive, manifest, output):
     verify(archive, ARCHIVE_SHA256)
     # Only the pinned manifest supplies output paths. Never extract archive links.
     remaining = {PREFIX + item["path"]: item for item in json.loads(manifest.read_bytes())["files"]}
-    with tarfile.open(archive, "r|xz") as bundle:
+    # The approval header and payload are separate XZ streams. Streaming tar mode stops after the first.
+    with tarfile.open(archive, "r:xz") as bundle:
         for member in bundle:
             item = remaining.pop(member.name.removeprefix("./"), None)
             if item is None:
