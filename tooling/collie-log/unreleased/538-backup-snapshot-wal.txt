@@ -1,0 +1,3 @@
+topic: backups
+pr: 538
+Improved on-device backup snapshots so recent database changes are captured reliably.
