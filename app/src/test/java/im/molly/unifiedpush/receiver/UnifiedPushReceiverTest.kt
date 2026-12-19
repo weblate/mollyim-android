@@ -86,7 +86,7 @@ import im.molly.unifiedpush.enrollment.ControlKeyId
 import im.molly.unifiedpush.enrollment.EnrollmentExporter
 import im.molly.unifiedpush.enrollment.ReceiverEnrollmentV4
 import im.molly.unifiedpush.enrollment.EnrollmentFile
-import im.molly.unifiedpush.enrollment.ExportMode
+import im.molly.unifiedpush.enrollment.pairingEnrollment
 import im.molly.unifiedpush.enrollment.PairingDistributorRegistration
 import im.molly.unifiedpush.enrollment.PairingRegistrationGate
 import im.molly.unifiedpush.enrollment.PairingTransport
@@ -1842,7 +1842,7 @@ class UnifiedPushReceiverTest {
       every { org.thoughtcrime.securesms.ApplicationContext.getInstance(context) } returns application
       val target = Target(newEndpoint, fixtureP256dh, fixtureAuth)
       val intent = EnrollmentExporter.exportForPairing(
-        context, { true }, target = target, instance = instance,
+        { true }, target = target, instance = instance,
       ) { _, _, _ -> }
       val scope = checkNotNull(RelayDisclosure.capture(context))
       val confirmation = AtomicReference<LockedPushState.PairingConfirmation?>(LockedPushState.PairingConfirmation(
@@ -2305,7 +2305,7 @@ class UnifiedPushReceiverTest {
       org.junit.Assert.assertEquals(1L, values.controlState.activeEpoch)
       org.junit.Assert.assertNull(values.replayState)
       val exportFailure = runCatching {
-        EnrollmentExporter.exportWithEpoch(context, 1, ExportMode.NEW_INTENT) { true }
+        pairingEnrollment(1)
       }.exceptionOrNull()
 
       org.junit.Assert.assertEquals("state_unavailable (failure=$exportFailure)", "state_unavailable", (exportFailure as? EnrollmentFile.Invalid)?.code)
@@ -2341,43 +2341,29 @@ class UnifiedPushReceiverTest {
       org.junit.Assert.assertTrue(values.controlStateRead is ControlStateRead.Current)
       values.replayState = null
 
-      for (mode in listOf(ExportMode.NEW_INTENT, ExportMode.RECOVERY)) {
-        val failure = runCatching {
-          EnrollmentExporter.exportWithEpochAtTime(
-            context = context,
-            serverEpoch = 0,
-            mode = mode,
-            nowSeconds = highWater - 1,
-            isDistributorActive = { true },
-          )
-        }.exceptionOrNull()
+      val failure = runCatching {
+        pairingEnrollment(0, nowSeconds = highWater - 1)
+      }.exceptionOrNull()
 
-        org.junit.Assert.assertEquals("$mode must refuse a lower-clock bootstrap", "state_unavailable", (failure as? EnrollmentFile.Invalid)?.code)
-        org.junit.Assert.assertEquals(ControlState(), values.controlState)
-        org.junit.Assert.assertNull(values.replayState)
-        val directory = checkNotNull(context.getExternalFilesDir(null))
-        org.junit.Assert.assertFalse(java.io.File(directory, EnrollmentExporter.FILE_NAME).exists())
-        org.junit.Assert.assertFalse(java.io.File(directory, "${EnrollmentExporter.FILE_NAME}.tmp").exists())
-      }
+      org.junit.Assert.assertEquals("state_unavailable", (failure as? EnrollmentFile.Invalid)?.code)
+      org.junit.Assert.assertEquals(ControlState(), values.controlState)
+      org.junit.Assert.assertNull(values.replayState)
+      val directory = checkNotNull(context.getExternalFilesDir(null))
+      org.junit.Assert.assertFalse(java.io.File(directory, EnrollmentExporter.FILE_NAME).exists())
+      org.junit.Assert.assertFalse(java.io.File(directory, "${EnrollmentExporter.FILE_NAME}.tmp").exists())
     }
   }
 
   @Test
   @Config(sdk = [35])
-  fun `rerender refuses missing replay below accepted clock while candidate remains`() {
+  fun `pairing refuses missing replay below accepted clock while candidate remains`() {
     fakeAccount()
     values.endpoint = "https://push.example.invalid/synthetic-endpoint"
     values.endpointP256dh = fixtureP256dh
     values.endpointAuth = fixtureAuth
 
     enrollment(active = 1, pending = 0) {
-      val intent = EnrollmentExporter.exportWithEpochAtTime(
-        context = context,
-        serverEpoch = 1,
-        mode = ExportMode.NEW_INTENT,
-        nowSeconds = System.currentTimeMillis() / 1000,
-        isDistributorActive = { true },
-      )
+      val intent = pairingEnrollment(1)
       val receiver = UnifiedPushReceiver()
       receiver.onMessage(
         context,
@@ -2392,62 +2378,11 @@ class UnifiedPushReceiverTest {
       values.replayState = null
 
       val failure = runCatching {
-        EnrollmentExporter.exportWithEpochAtTime(
-          context = context,
-          serverEpoch = null,
-          mode = ExportMode.RERENDER,
-          requestId = intent.requestId,
-          nowSeconds = highWater - 1,
-          isDistributorActive = { true },
-        )
+        pairingEnrollment(1, nowSeconds = highWater - 1)
       }.exceptionOrNull()
 
       org.junit.Assert.assertEquals("state_unavailable", (failure as? EnrollmentFile.Invalid)?.code)
       org.junit.Assert.assertEquals(before, values.controlState)
-      org.junit.Assert.assertNull(values.replayState)
-      val directory = checkNotNull(context.getExternalFilesDir(null))
-      org.junit.Assert.assertFalse(java.io.File(directory, EnrollmentExporter.FILE_NAME).exists())
-      org.junit.Assert.assertFalse(java.io.File(directory, "${EnrollmentExporter.FILE_NAME}.tmp").exists())
-    }
-  }
-
-  @Test
-  @Config(sdk = [35])
-  fun `recovery refuses missing replay below accepted clock after reset`() {
-    fakeAccount()
-    values.endpoint = "https://push.example.invalid/synthetic-endpoint"
-    values.endpointP256dh = fixtureP256dh
-    values.endpointAuth = fixtureAuth
-
-    enrollment(active = 1, pending = 0) {
-      val receiver = UnifiedPushReceiver()
-      receiver.onMessage(
-        context,
-        PushMessage(wake(id = "44444444-4444-4444-8444-444444444444"), true),
-        "default",
-      )
-      verify(timeout = 3000, exactly = 1) { PushFetchHandler.handleReceivedNotification(any(), true, any()) }
-      val acceptedReplay = EncryptedPush.ReplayState.parse(values.replayState)!!
-      val highWater = acceptedReplay.clockHighWater
-
-      values.clearControl()
-      org.junit.Assert.assertEquals(acceptedReplay.serialize(), values.replayState)
-      values.replayState = null
-      org.junit.Assert.assertTrue(values.controlStateRead is ControlStateRead.Current)
-      val resetState = values.controlState
-
-      val failure = runCatching {
-        EnrollmentExporter.exportWithEpochAtTime(
-          context = context,
-          serverEpoch = 0,
-          mode = ExportMode.RECOVERY,
-          nowSeconds = highWater - 1,
-          isDistributorActive = { true },
-        )
-      }.exceptionOrNull()
-
-      org.junit.Assert.assertEquals("state_unavailable", (failure as? EnrollmentFile.Invalid)?.code)
-      org.junit.Assert.assertEquals(resetState, values.controlState)
       org.junit.Assert.assertNull(values.replayState)
       val directory = checkNotNull(context.getExternalFilesDir(null))
       org.junit.Assert.assertFalse(java.io.File(directory, EnrollmentExporter.FILE_NAME).exists())
