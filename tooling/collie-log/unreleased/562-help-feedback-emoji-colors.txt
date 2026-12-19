@@ -1,0 +1,3 @@
+topic: fixes
+pr: 562
+Help feedback emoji follow the active palette.

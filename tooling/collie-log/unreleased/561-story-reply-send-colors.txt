@@ -1,0 +1,3 @@
+topic: fixes
+pr: 561
+The story reply Send button follows the active palette.
