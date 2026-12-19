@@ -15,8 +15,10 @@ internal class InlineTranslationPreferences(context: Context, recipientId: Recip
   val key = recipientId.serialize()
 
   fun read(): TranslationDirection? {
+    val approved = BuildConfig.COLLIEGLOT_SIGNER_SHA256
+    if (approved.isEmpty()) return null
     val parts = preferences.getString(key, null)?.split('|') ?: return null
-    if (parts.firstOrNull() != BuildConfig.COLLIEGLOT_APK_SHA256) return null
+    if (parts.firstOrNull() != approved) return null
     return when {
       parts.size == 3 -> TranslationDirection(parts[1], parts[2])
       parts.size == 4 && parts[3] == VIA_ENGLISH -> TranslationDirection(parts[1], parts[2], TranslationMode.VIA_ENGLISH)
@@ -26,10 +28,11 @@ internal class InlineTranslationPreferences(context: Context, recipientId: Recip
 
   fun write(direction: TranslationDirection?) {
     val editor = preferences.edit()
-    if (direction == null) {
+    val approved = BuildConfig.COLLIEGLOT_SIGNER_SHA256
+    if (direction == null || approved.isEmpty()) {
       editor.remove(key)
     } else {
-      val direct = "${BuildConfig.COLLIEGLOT_APK_SHA256}|${direction.source}|${direction.target}"
+      val direct = "$approved|${direction.source}|${direction.target}"
       editor.putString(key, if (direction.mode == TranslationMode.VIA_ENGLISH) "$direct|$VIA_ENGLISH" else direct)
     }
     editor.apply()

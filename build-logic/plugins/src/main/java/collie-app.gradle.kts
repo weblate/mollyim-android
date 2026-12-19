@@ -7,7 +7,6 @@
 
 import com.android.build.api.dsl.ApplicationExtension
 import com.android.build.api.variant.ApplicationAndroidComponentsExtension
-import java.util.Properties
 
 // Publication migration gate: remove only with reviewed public native inputs and
 // direct-source acceptance. The legacy operator route is retained in engineering.
@@ -45,29 +44,16 @@ require(!collieReleasePrepared.get() || !betaInstrumentation) {
 }
 
 val collieglotDevSigner = providers.gradleProperty("collieglotDevSignerSha256").getOrElse("")
-val collieglotDevApk = providers.gradleProperty("collieglotDevApkSha256").getOrElse("")
-// Read release approval from the tracked source used by the reproducible builder.
-val trackedProperties = providers.fileContents(rootProject.layout.projectDirectory.file("gradle.properties")).asText
-val collieglotReleaseApk = Properties().apply { load(trackedProperties.get().reader()) }.getProperty("collieglotReleaseApkSha256", "")
-val collieglotReleaseApproved = collieReleasePrepared.get() && collieglotReleaseApk.isNotEmpty()
 val sha256 = Regex("[0-9a-f]{64}")
-if (collieglotDevSigner.isNotEmpty() || collieglotDevApk.isNotEmpty()) {
-  require(betaInstrumentation && sha256.matches(collieglotDevSigner) && sha256.matches(collieglotDevApk)) {
-    "Collieglot development approval requires both lowercase SHA-256 pins and collieBetaInstrumentation=true"
+if (collieglotDevSigner.isNotEmpty()) {
+  require(betaInstrumentation && sha256.matches(collieglotDevSigner)) {
+    "Collieglot development approval requires a lowercase SHA-256 signer pin and collieBetaInstrumentation=true"
   }
-}
-require(collieglotReleaseApk.isEmpty() || sha256.matches(collieglotReleaseApk)) {
-  "Tracked Collieglot release approval requires an exact lowercase APK SHA-256"
 }
 val collieglotPackage = if (betaInstrumentation) "org.collieglot.translator.dev" else "org.collieglot.translator"
 val collieglotSigner = when {
   betaInstrumentation -> collieglotDevSigner
-  collieglotReleaseApproved -> "1bbe9d70013539dfa950f6042169b28c832cad61cd0dc547573cbdfe92c4ce25"
-  else -> ""
-}
-val collieglotApk = when {
-  betaInstrumentation -> collieglotDevApk
-  collieglotReleaseApproved -> collieglotReleaseApk
+  collieReleasePrepared.get() -> "1bbe9d70013539dfa950f6042169b28c832cad61cd0dc547573cbdfe92c4ce25"
   else -> ""
 }
 
@@ -78,7 +64,6 @@ pluginManager.withPlugin("com.android.application") {
     android.defaultConfig.buildConfigField("boolean", "TRAILBLAZER_BETA", "false")
     android.defaultConfig.buildConfigField("String", "COLLIEGLOT_PACKAGE", "\"\"")
     android.defaultConfig.buildConfigField("String", "COLLIEGLOT_SIGNER_SHA256", "\"\"")
-    android.defaultConfig.buildConfigField("String", "COLLIEGLOT_APK_SHA256", "\"\"")
     android.productFlavors.getByName("store").buildConfigField("boolean", "MANAGE_COLLIE_UPDATES", "false")
     android.productFlavors.getByName("website").buildConfigField("boolean", "MANAGE_COLLIE_UPDATES", "true")
     android.buildTypes.getByName("beta").apply {
@@ -100,7 +85,6 @@ pluginManager.withPlugin("com.android.application") {
       manifestPlaceholders["collieglotProviderPackage"] = collieglotPackage
       buildConfigField("String", "COLLIEGLOT_PACKAGE", "\"$collieglotPackage\"")
       buildConfigField("String", "COLLIEGLOT_SIGNER_SHA256", "\"$collieglotSigner\"")
-      buildConfigField("String", "COLLIEGLOT_APK_SHA256", "\"$collieglotApk\"")
     }
     android.defaultConfig.apply {
       versionCode = releaseVersionCode.orNull?.toInt()

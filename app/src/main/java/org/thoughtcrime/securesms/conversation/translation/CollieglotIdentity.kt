@@ -15,7 +15,6 @@ import androidx.annotation.WorkerThread
 import org.signal.core.util.Hex
 import org.thoughtcrime.securesms.BuildConfig
 import org.thoughtcrime.securesms.flags.CollieFlags
-import java.io.File
 import java.security.MessageDigest
 
 internal data class VerifiedTranslationService(val component: ComponentName, val uid: Int)
@@ -26,7 +25,7 @@ internal enum class CollieglotInstallState {
   VERIFIED
 }
 
-/** Approval is for one reviewed monolithic APK and its current signer. */
+/** Approval is for the configured monolithic provider package and its current signer. */
 internal class CollieglotIdentity(context: Context) {
   private val packageManager = context.packageManager
 
@@ -92,16 +91,7 @@ internal class CollieglotIdentity(context: Context) {
         )
       ) return null
 
-      val digest = MessageDigest.getInstance("SHA-256")
-      File(app.sourceDir).inputStream().use { apk ->
-        val buffer = ByteArray(64 * 1024)
-        while (true) {
-          val count = apk.read(buffer)
-          if (count == -1) break
-          digest.update(buffer, 0, count)
-        }
-      }
-      app.takeIf { Hex.toStringCondensed(digest.digest()) == BuildConfig.COLLIEGLOT_APK_SHA256 }
+      app
     }.getOrNull()
   }
 
@@ -110,8 +100,7 @@ internal class CollieglotIdentity(context: Context) {
       get() = Build.VERSION.SDK_INT >= 28 &&
         CollieFlags.inlineTranslation &&
         PACKAGE.isNotEmpty() &&
-        BuildConfig.COLLIEGLOT_SIGNER_SHA256.isNotEmpty() &&
-        BuildConfig.COLLIEGLOT_APK_SHA256.isNotEmpty()
+        BuildConfig.COLLIEGLOT_SIGNER_SHA256.isNotEmpty()
 
     const val PACKAGE = BuildConfig.COLLIEGLOT_PACKAGE
     private val SERVICE = ComponentName(PACKAGE, "dev.davidv.translator.ipc.TranslationProviderService")
