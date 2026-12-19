@@ -582,11 +582,11 @@ class AttachmentTableTest_removeLocally {
     assertEquals(beforeFiles, partFiles())
   }
 
-  private fun message(body: String = "Message text", type: Long = MessageTypes.BASE_INBOX_TYPE): Long = TestSms.insert(
+  private fun message(body: String = "Message text", type: Long = MessageTypes.BASE_INBOX_TYPE): Long = MessageRowTestHelper.insert(
     db = db,
-    sender = sender,
+    from = sender,
     threadId = threadId,
-    encodedBody = body,
+    body = body,
     expiresInMillis = 60_000,
     type = type
   )

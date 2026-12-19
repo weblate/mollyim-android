@@ -71,6 +71,7 @@ import org.thoughtcrime.securesms.events.CallParticipant;
 import org.thoughtcrime.securesms.events.CallStartEvent;
 import org.thoughtcrime.securesms.events.GroupCallPeekEvent;
 import org.thoughtcrime.securesms.events.WebRtcViewModel;
+import org.thoughtcrime.securesms.gcm.FcmFetchManager;
 import org.thoughtcrime.securesms.groups.GroupId;
 import org.thoughtcrime.securesms.groups.GroupManager;
 import org.thoughtcrime.securesms.groups.v2.admission.GroupAdmission;
@@ -133,6 +134,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.BooleanSupplier;
+import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
@@ -158,6 +160,11 @@ public final class SignalCallManager implements CallManager.Observer, GroupCall.
   private static final String TAG = Log.tag(SignalCallManager.class);
 
   public static final int BUSY_TONE_LENGTH = 2000;
+
+  private static final String FCM_HOLD_KEY             = "incoming-call";
+  private static final long   FCM_HOLD_SETUP_TIMEOUT   = TimeUnit.SECONDS.toMillis(30);
+  private static final long   FCM_HOLD_RINGING_TIMEOUT = TimeUnit.MINUTES.toMillis(2);
+  private static final long   FCM_HOLD_OPAQUE_TIMEOUT  = TimeUnit.SECONDS.toMillis(5);
 
   @Nullable private volatile CallManager callManager;
   private final CallRuntime callRuntime;
@@ -330,6 +337,14 @@ public final class SignalCallManager implements CallManager.Observer, GroupCall.
         dispatched.set(true);
         serviceState = action.process(previous, previous.getActionProcessor());
 
+        boolean wasIncoming = previous.getCallInfoState().getCallState() == CALL_INCOMING;
+        boolean isIncoming  = serviceState.getCallInfoState().getCallState() == CALL_INCOMING;
+        if (!wasIncoming && isIncoming) {
+          holdFcmForIncomingCall(FCM_HOLD_RINGING_TIMEOUT);
+        } else if (wasIncoming && !isIncoming) {
+          FcmFetchManager.release(FCM_HOLD_KEY);
+        }
+
         if (serviceState.getCallInfoState().getCallState() == WebRtcViewModel.State.IDLE) dispatchedLocalAttempt = 0;
         if (previous != serviceState) {
           // Retain the original dispatch epoch for native objects. A callback
@@ -371,6 +386,7 @@ public final class SignalCallManager implements CallManager.Observer, GroupCall.
     // This listener belongs to an existing manager; policy changes never obtain
     // AppDependencies.signalCallManager merely to stop calling.
     serviceExecutor.execute(() -> {
+      FcmFetchManager.release(FCM_HOLD_KEY);
       peerGenerations.clear();
       groupCallGeneration = 0;
       groupCallOrigin = null;
@@ -835,7 +851,14 @@ public final class SignalCallManager implements CallManager.Observer, GroupCall.
                             @NonNull WebRtcData.OfferMetadata offerMetadata,
                             @NonNull WebRtcData.ReceivedOfferMetadata receivedOfferMetadata)
   {
-    process(authorization, (s, p) -> p.handleReceivedOffer(s, callMetadata, offerMetadata, receivedOfferMetadata));
+    holdFcmForIncomingCall(FCM_HOLD_SETUP_TIMEOUT);
+    process(authorization, (s, p) -> {
+      WebRtcServiceState result = p.handleReceivedOffer(s, callMetadata, offerMetadata, receivedOfferMetadata);
+      if (result.getCallInfoState().getPeerByCallId(callMetadata.getCallId()) == null) {
+        releaseFcmHoldIfNotRinging(result);
+      }
+      return result;
+    });
   }
 
   public void receivedAnswer(@NonNull CallAuthorization authorization,
@@ -859,6 +882,9 @@ public final class SignalCallManager implements CallManager.Observer, GroupCall.
   }
 
   public void receivedOpaqueMessage(@NonNull CallAuthorization authorization, @NonNull WebRtcData.OpaqueMessageMetadata opaqueMessageMetadata) {
+    if (opaqueMessageMetadata.isUrgent()) {
+      holdFcmForIncomingCall(FCM_HOLD_OPAQUE_TIMEOUT);
+    }
     process(authorization, (s, p) -> p.handleReceivedOpaqueMessage(s, opaqueMessageMetadata));
   }
 
@@ -1388,7 +1414,9 @@ public final class SignalCallManager implements CallManager.Observer, GroupCall.
     Log.i(TAG, "onCallConcluded: call_id: " + remotePeer.getCallId());
     processPeerCallback(remotePeer, (s, p) -> {
       CallPermissions.endCall(remotePeer.getId(), remotePeer.getCallId().longValue());
-      return p.handleCallConcluded(s, remotePeer);
+      WebRtcServiceState result = p.handleCallConcluded(s, remotePeer);
+      releaseFcmHoldIfNotRinging(result);
+      return result;
     });
   }
 
@@ -1654,6 +1682,9 @@ public final class SignalCallManager implements CallManager.Observer, GroupCall.
           group.memberLevel(senderRecipient).isInGroup() &&
           (!group.isAnnouncementGroup() || group.isAdmin(senderRecipient)))
       {
+        if (ringUpdate == CallManager.RingUpdate.REQUESTED) {
+          holdFcmForIncomingCall(FCM_HOLD_SETUP_TIMEOUT);
+        }
         process((s, p) -> {
           GroupRecord currentGroup = SignalDatabase.groups().getGroup(groupId).orElse(null);
           Recipient currentSender = Recipient.resolved(senderRecipient.getId());
@@ -2022,6 +2053,16 @@ public final class SignalCallManager implements CallManager.Observer, GroupCall.
                                                                                         Optional.empty()));
       }
     });
+  }
+
+  private void releaseFcmHoldIfNotRinging(@NonNull WebRtcServiceState state) {
+    if (state.getCallInfoState().getCallState() != CALL_INCOMING) {
+      FcmFetchManager.release(FCM_HOLD_KEY);
+    }
+  }
+
+  private void holdFcmForIncomingCall(long timeoutMs) {
+    FcmFetchManager.hold(FCM_HOLD_KEY, timeoutMs);
   }
 
   private void archiveSessions(@NonNull RecipientId recipientId) {

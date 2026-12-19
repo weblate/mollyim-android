@@ -2509,7 +2509,9 @@ class ThreadTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
   }
 
   fun clearCache() {
-    threadIdCache.clear()
+    synchronized(threadIdCache) {
+      threadIdCache.clear()
+    }
   }
 
   private fun createQuery(where: String, orderBy: String, offset: Long, limit: Long): String {

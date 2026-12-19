@@ -69,6 +69,10 @@ class VitalsViewModel(private val context: Application) : AndroidViewModel(conte
         return@fromCallable State.PROMPT_GENERAL_BATTERY_SAVER_DIALOG
       }
 
+      if (SlowNotificationHeuristics.shouldPromptDataSaver() && SlowNotificationHeuristics.isDataSaverDelayingNotifications()) {
+        return@fromCallable State.PROMPT_DATA_SAVER_DIALOG
+      }
+
       return@fromCallable State.NONE
     }.subscribeOn(Schedulers.io())
   }
@@ -78,5 +82,6 @@ class VitalsViewModel(private val context: Application) : AndroidViewModel(conte
     PROMPT_UNIFIEDPUSH_SELECT_DISTRIBUTOR_DIALOG,
     PROMPT_SPECIFIC_BATTERY_SAVER_DIALOG,
     PROMPT_GENERAL_BATTERY_SAVER_DIALOG,
+    PROMPT_DATA_SAVER_DIALOG,
   }
 }

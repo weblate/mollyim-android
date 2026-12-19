@@ -5,7 +5,6 @@
 
 package org.thoughtcrime.securesms.chatlist
 
-import org.signal.core.models.badges.Badge
 import org.signal.core.models.recipients.RecipientId
 import org.thoughtcrime.securesms.components.settings.app.chats.folders.ChatFolderRecord
 import org.thoughtcrime.securesms.search.SearchFilter
@@ -39,12 +38,6 @@ sealed interface ChatListAction {
 
   /** Ask the user to prove they are not a robot before they can send again. */
   data object ShowRecaptchaSheet : ChatListAction
-
-  /** Tell the user that their monthly donation was cancelled without them asking. */
-  data object ShowDonationCanceledSheet : ChatListAction
-
-  /** Tell the user that a badge from a one-time donation has expired. */
-  data class ShowExpiredBadgeSheet(val badge: Badge) : ChatListAction
 
   /** Take the toolbar out of its search mode. */
   data object CloseToolbarSearch : ChatListAction

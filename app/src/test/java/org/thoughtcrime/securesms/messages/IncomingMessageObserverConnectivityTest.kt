@@ -22,6 +22,7 @@ import org.thoughtcrime.securesms.keyvalue.UnifiedPushValues
 import org.thoughtcrime.securesms.testutil.SystemOutLogger
 import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.thoughtcrime.securesms.jobmanager.JobManager
+import org.signal.remoteconfig.RemoteConfig
 import org.signal.storage.protos.RestoreDecisionState
 import org.thoughtcrime.securesms.keyvalue.SettingsValues
 import org.thoughtcrime.securesms.net.ConnectivityState
@@ -71,11 +72,15 @@ class IncomingMessageObserverConnectivityTest {
     every { auth.stateSnapshot } returns WebSocketConnectionState.DISCONNECTED
     every { auth.hasKeepAliveTokens() } returns false
     every { auth.connect() } answers { connected.countDown() }
-    every { auth.registerKeepAliveToken(any()) } answers { auth.connect() }
+    every { store.misc.isClientDeprecated } returns false
+    every { store.misc.connectionCooldown } returns null
     UnifiedPushLifecycle.resetForTests(initiallyReady = false)
     UnifiedPushLifecycle.initialize(incompleteTransition = false, legacyContextIsCoherent = true)
     mockkStatic(AppDependencies::class, AppForegroundObserver::class, MessageContentProcessor::class)
-    mockkObject(AppForegroundObserver, MessageContentProcessor.Companion)
+    mockkObject(AppForegroundObserver, MessageContentProcessor.Companion, RemoteConfig)
+    every { RemoteConfig.connectionCooldownKilled } returns false
+    every { AppForegroundObserver.isForegrounded() } returns false
+    every { AppDependencies.authWebSocket } returns auth
     every { AppDependencies.signalServiceNetworkAccess } returns mockk(relaxed = true)
     every { AppDependencies.networkManager } returns mockk(relaxed = true)
     every { AppDependencies.libsignalNetwork } returns mockk(relaxed = true)
@@ -103,7 +108,7 @@ class IncomingMessageObserverConnectivityTest {
     if (::observer.isInitialized) observer.terminate()
     UnifiedPushLifecycle.resetForTests(initiallyReady = false)
     unmockkConstructor(InternetConnectivityMonitor::class)
-    unmockkObject(AppForegroundObserver, MessageContentProcessor.Companion)
+    unmockkObject(AppForegroundObserver, MessageContentProcessor.Companion, RemoteConfig)
     unmockkStatic(AppDependencies::class, AppForegroundObserver::class, MessageContentProcessor::class)
   }
 
@@ -156,7 +161,7 @@ class IncomingMessageObserverConnectivityTest {
       update(ConnectivityState.ONLINE)
       observer.updateReceiveLoopToken()
 
-      verify(exactly = 0) { auth.registerKeepAliveToken(any()) }
+      verify(exactly = 0) { auth.registerKeepAliveToken(any(), any()) }
       verify(exactly = 0) { auth.connect() }
       UnifiedPushLifecycle.finishFetchAdmission(admission)
     } finally {
@@ -181,11 +186,10 @@ class IncomingMessageObserverConnectivityTest {
     val registrationEntered = CountDownLatch(1)
     val finishRegistration = CountDownLatch(1)
     val events = java.util.Collections.synchronizedList(mutableListOf<String>())
-    every { auth.registerKeepAliveToken("MessageRetrieval") } answers {
+    every { auth.registerKeepAliveToken("MessageRetrieval", connect = false) } answers {
       registrationEntered.countDown()
       check(finishRegistration.await(5, TimeUnit.SECONDS))
       events += "token-registration-settled"
-      auth.connect()
     }
 
     val executor = Executors.newFixedThreadPool(3)
@@ -234,7 +238,7 @@ class IncomingMessageObserverConnectivityTest {
       transition.get(5, TimeUnit.SECONDS)
       Assert.assertTrue(events.indexOf("token-registration-settled") < events.indexOf("lease-closed"))
       Assert.assertTrue(events.indexOf("lease-closed") < events.indexOf("identity-publication"))
-      verify(exactly = 1) { auth.registerKeepAliveToken("MessageRetrieval") }
+      verify(exactly = 1) { auth.registerKeepAliveToken("MessageRetrieval", connect = false) }
     } finally {
       resumeWaitPredicate.countDown()
       finishRegistration.countDown()
@@ -269,11 +273,10 @@ class IncomingMessageObserverConnectivityTest {
       val finishRegistration = CountDownLatch(1)
       val finishAdmittedCallback = CountDownLatch(1)
       val events = java.util.Collections.synchronizedList(mutableListOf<String>())
-      every { auth.registerKeepAliveToken("MessageRetrieval") } answers {
+      every { auth.registerKeepAliveToken("MessageRetrieval", connect = false) } answers {
         registrationEntered.countDown()
         check(finishRegistration.await(5, TimeUnit.SECONDS))
         events += "token-registration-settled"
-        auth.connect()
       }
 
       val executor = Executors.newFixedThreadPool(3)
@@ -352,7 +355,7 @@ class IncomingMessageObserverConnectivityTest {
       Assert.assertTrue(observer.updateReceiveLoopToken())
       Assert.assertEquals(UnifiedPushLifecycle.FetchAdmissionState.ADMITTED, admission.state)
       lease.close()
-      verify(exactly = 1) { auth.registerKeepAliveToken("MessageRetrieval") }
+      verify(exactly = 1) { auth.registerKeepAliveToken("MessageRetrieval", connect = false) }
 
       val activeDemandRead = CountDownLatch(1)
       val resumeTokenDecision = CountDownLatch(1)
@@ -387,11 +390,11 @@ class IncomingMessageObserverConnectivityTest {
 
         resumeTokenDecision.countDown()
         Assert.assertTrue("a retained demand must keep the observer loop active", laterLoop.get(5, TimeUnit.SECONDS))
-        verify(exactly = 1) { auth.registerKeepAliveToken("MessageRetrieval") }
+        verify(exactly = 1) { auth.registerKeepAliveToken("MessageRetrieval", connect = false) }
         verify(exactly = 0) { auth.removeKeepAliveToken("MessageRetrieval") }
 
         Assert.assertFalse(observer.updateReceiveLoopToken())
-        verify(exactly = 1) { auth.registerKeepAliveToken("MessageRetrieval") }
+        verify(exactly = 1) { auth.registerKeepAliveToken("MessageRetrieval", connect = false) }
         verify(exactly = 1) { auth.connect() }
         verify(exactly = 1) { auth.removeKeepAliveToken("MessageRetrieval") }
       } finally {
@@ -429,7 +432,7 @@ class IncomingMessageObserverConnectivityTest {
 
       Assert.assertEquals(UnifiedPushFetchResult.DRAINED, result.get(8, TimeUnit.SECONDS))
       Assert.assertTrue("observer did not remove its private token after demand cleanup", receiveTokenRemoved.await(5, TimeUnit.SECONDS))
-      verify(atLeast = 1) { auth.registerKeepAliveToken("MessageRetrieval") }
+      verify(atLeast = 1) { auth.registerKeepAliveToken("MessageRetrieval", connect = false) }
       verify(exactly = 0) { auth.registerKeepAliveToken("FcmFetch") }
       verify(exactly = 0) { auth.registerKeepAliveToken("WebsocketStrategy") }
       verify(atLeast = 1) { auth.connect() }
@@ -475,7 +478,7 @@ class IncomingMessageObserverConnectivityTest {
       Assert.assertEquals(UnifiedPushFetchResult.REVOKED, fetch.get(5, TimeUnit.SECONDS))
       transition.get(5, TimeUnit.SECONDS)
       Assert.assertEquals(0L, transitionBody.count)
-      verify(exactly = 0) { auth.registerKeepAliveToken(any()) }
+      verify(exactly = 0) { auth.registerKeepAliveToken(any(), any()) }
       verify(exactly = 0) { auth.connect() }
     } finally {
       executor.shutdownNow()

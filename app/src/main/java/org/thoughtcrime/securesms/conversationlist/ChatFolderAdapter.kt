@@ -2,12 +2,10 @@ package org.thoughtcrime.securesms.conversationlist
 
 import android.animation.ValueAnimator
 import android.content.Context
-import android.content.res.ColorStateList
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.core.animation.doOnEnd
-import androidx.core.content.ContextCompat
 import androidx.core.view.marginStart
 import androidx.core.view.updateLayoutParams
 import androidx.interpolator.view.animation.FastOutSlowInInterpolator
@@ -22,7 +20,6 @@ import org.thoughtcrime.securesms.util.adapter.mapping.MappingAdapter
 import org.thoughtcrime.securesms.util.adapter.mapping.MappingViewHolder
 import org.thoughtcrime.securesms.util.visible
 import kotlin.math.roundToInt
-import org.signal.core.ui.R as CoreUiR
 
 /**
  * RecyclerView adapter for the chat folders displayed on conversation list
@@ -75,17 +72,8 @@ class ChatFolderAdapter(val callbacks: Callbacks) : MappingAdapter() {
         )
         true
       }
-      if (model.isSelected) {
-        itemView.backgroundTintList = if (callbacks.isScrolled()) {
-          ColorStateList.valueOf(ThemeUtil.getThemedColor(itemView.context, MaterialR.attr.colorSurface))
-        } else {
-          ColorStateList.valueOf(ThemeUtil.getThemedColor(itemView.context, MaterialR.attr.colorSurfaceContainer))
-        }
-        name.setTextColor(ThemeUtil.getThemedColor(itemView.context, MaterialR.attr.colorOnSurface))
-      } else {
-        itemView.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(itemView.context, R.color.transparent))
-        name.setTextColor(ThemeUtil.getThemedColor(itemView.context, MaterialR.attr.colorOnSurfaceVariant))
-      }
+      val textColor = if (model.isSelected) MaterialR.attr.colorOnSurface else MaterialR.attr.colorOnSurfaceVariant
+      name.setTextColor(ThemeUtil.getThemedColor(itemView.context, textColor))
     }
 
     /**
@@ -150,6 +138,5 @@ class ChatFolderAdapter(val callbacks: Callbacks) : MappingAdapter() {
     fun onReadAll(chatFolder: ChatFolderRecord)
     fun onFolderSettings()
     fun onEditCatchAll()
-    fun isScrolled(): Boolean
   }
 }
