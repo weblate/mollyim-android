@@ -257,6 +257,16 @@ class ChatListViewModelTest {
   }
 
   @Test
+  fun `long-pressing an already hidden folder does not open its menu`() = runTest(testDispatcher) {
+    folders = listOf(ChatListFolderData(ALL_CHATS, isVisible = false, catchAllName = "Inbox"), ChatListFolderData(FAMILY))
+    val viewModel = ChatListViewModel(isArchived = false, savedStateHandle = savedStateHandle)
+
+    viewModel.onEvent(ChatListEvent.FolderLongClicked(1))
+
+    assertThat(viewModel.state.value.folderMenuId).isNull()
+  }
+
+  @Test
   fun `hiding the selected catch-all closes its menu and selects the first visible folder until clicked again`() = runTest(testDispatcher) {
     val other = ChatListFolderData(ALL_CHATS, catchAllName = "Inbox")
     folders = listOf(other, ChatListFolderData(FAMILY), ChatListFolderData(WORK))

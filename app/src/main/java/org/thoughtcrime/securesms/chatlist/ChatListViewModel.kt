@@ -335,7 +335,9 @@ class ChatListViewModel(
         }
       }
       is ChatListEvent.FolderLongClicked -> {
-        _state.update { it.copy(folderMenuId = event.folderId) }
+        if (folders.any { it.isVisible && it.record.id == event.folderId }) {
+          _state.update { it.copy(folderMenuId = event.folderId) }
+        }
       }
       ChatListEvent.FolderMenuDismissed -> {
         dismissFolderMenu()
