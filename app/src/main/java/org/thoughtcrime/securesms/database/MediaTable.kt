@@ -455,6 +455,15 @@ class MediaTable internal constructor(context: Context?, databaseHelper: SignalD
       "${MessageTable.TABLE_NAME}.${MessageTable.THREAD_ID} = $threadId"
     }
 
+    // Keep the thread index available for a single chat. Across all chats, scan only link candidates.
+    if (allThreads && CollieFlags.previewIndependentSharedLinks) {
+      return linkMediaQuery(
+        filter = "$filter AND ${MessageTable.SHARED_LINK_CANDIDATE}",
+        messages = "${MessageTable.TABLE_NAME} INDEXED BY ${MessageTable.INDEX_SHARED_LINK_DATE}",
+        requireStoredPreviewImage = true
+      )
+    }
+
     val messages = if (CollieFlags.previewIndependentSharedLinks) {
       MessageTable.TABLE_NAME
     } else {
@@ -741,7 +750,8 @@ class MediaTable internal constructor(context: Context?, databaseHelper: SignalD
         ${AttachmentTable.TABLE_NAME}.${AttachmentTable.DISPLAY_ORDER} DESC,
         ${AttachmentTable.TABLE_NAME}.${AttachmentTable.ID} DESC
       """,
-      "${AttachmentTable.DATA_SIZE} DESC, ${AttachmentTable.DISPLAY_ORDER} DESC, ${AttachmentTable.ID} DESC"
+      // Links without attachments tie on all three attachment columns. Keep pages stable across indexes.
+      "${AttachmentTable.DATA_SIZE} DESC, ${AttachmentTable.DISPLAY_ORDER} DESC, ${AttachmentTable.ID} DESC, $MEDIA_MESSAGE_ID ASC"
     );
 
     val orderBy: String = " ORDER BY $order"

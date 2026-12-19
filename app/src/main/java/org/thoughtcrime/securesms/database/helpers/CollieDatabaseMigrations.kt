@@ -36,7 +36,7 @@ object CollieDatabaseMigrations {
   private const val LEGACY_DOWNGRADE_MIN_VERSION = 334
   private const val LEGACY_DOWNGRADE_MAX_VERSION = 335
 
-  const val DATABASE_VERSION = 3
+  const val DATABASE_VERSION = 4
 
   private const val CREATE_META_TABLE = """
     CREATE TABLE IF NOT EXISTS $META_TABLE_NAME (
@@ -52,7 +52,8 @@ object CollieDatabaseMigrations {
   private val collieMigrations: List<Pair<Int, Migration>> = listOf(
     1 to C001_AddMessageSourceProvenance,
     2 to C002_AddLocalEventExpiry,
-    3 to C003_AddDeletedMessageCleanupState
+    3 to C003_AddDeletedMessageCleanupState,
+    4 to C004_IndexSharedLinks
   )
 
   @JvmStatic
@@ -239,6 +240,12 @@ object CollieDatabaseMigrations {
   private object C003_AddDeletedMessageCleanupState : Migration {
     override fun migrate(context: Application, db: SignalSqliteDatabase) {
       CollieDeleteSanitizer.createTable(db)
+    }
+  }
+
+  private object C004_IndexSharedLinks : Migration {
+    override fun migrate(context: Application, db: SignalSqliteDatabase) {
+      db.execSQL(MessageTable.CREATE_SHARED_LINK_INDEX)
     }
   }
 }

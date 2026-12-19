@@ -114,7 +114,8 @@ class DeletedMessageCleanupUpgradeDeviceTest {
     assertEquals(82, ids.size)
     val db = SignalDatabase.writableDatabase
     assertEquals(SignalDatabaseMigrations.DATABASE_VERSION.toString(), scalar(db, "PRAGMA user_version"))
-    assertEquals("3", scalar(db, "SELECT schema_version FROM collie_schema_meta WHERE id=1"))
+    assertEquals("4", scalar(db, "SELECT schema_version FROM collie_schema_meta WHERE id=1"))
+    assertEquals("1", scalar(db, "SELECT count(*) FROM sqlite_schema WHERE name='message_shared_link_date_index'"))
     assertEquals("0", scalar(db, "SELECT count(*) FROM collie_schema_meta_deleted_cleanup"))
     assertEquals(state.getJSONArray("inventory").toString(), inventory(db, ids).toString())
     assertEquals(state.getJSONArray("foreignKeys").toString(), rows(db, "PRAGMA foreign_key_check").toString())

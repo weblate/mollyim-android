@@ -321,7 +321,7 @@ class FullBackupImporterTest {
       version = 335,
       includeCollieMeta = false,
       statements = listOf(
-        "CREATE TABLE message (_id INTEGER PRIMARY KEY, body TEXT, source_kind INTEGER NOT NULL DEFAULT 0, source_device_id INTEGER DEFAULT NULL, local_event_expires_at INTEGER NOT NULL DEFAULT 0)",
+        "CREATE TABLE message (_id INTEGER PRIMARY KEY, body TEXT, date_received INTEGER, thread_id INTEGER, link_previews TEXT, source_kind INTEGER NOT NULL DEFAULT 0, source_device_id INTEGER DEFAULT NULL, local_event_expires_at INTEGER NOT NULL DEFAULT 0)",
         "INSERT INTO message (_id, body, source_kind, source_device_id, local_event_expires_at) VALUES (1, 'from-beta1', 1, 7, 987654321)"
       )
     )
