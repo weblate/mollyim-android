@@ -1,0 +1,23 @@
+version: 8.39.5-3
+date: 2026-12-19
+tag: v8.39.5-3
+
+topic: fixes
+pr: 563
+Fixed a startup crash when there was no active setup reminder.
+
+topic: fixes
+pr: 562
+Help feedback emoji follow the active palette.
+
+topic: fixes
+pr: 561
+The story reply Send button follows the active palette.
+
+topic: fixes
+pr: 560
+The share and forward Send button follows the active appearance palette.
+
+topic: fixes
+pr: 556
+Keep the selected linked device as the deletion target until confirmation.

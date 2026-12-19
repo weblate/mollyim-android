@@ -35,6 +35,7 @@ import java.util.function.Consumer
  * @param forceDisableAddMessage Hide the add message field even if it would normally be available.
  * @param forceSelectionOnly     Force the fragment to only select recipients, never actually performing the send.
  * @param selectSingleRecipient  Only allow the selection of a single recipient.
+ * @param sendButtonColors       Optional chat tint. By default the button follows the appearance palette.
  * @param isWrappedInBottomSheet Whether the fragment is wrapped in a bottom sheet.
  * @param searchHint             The hint to display in the search bar when no query is entered.
  */
@@ -46,7 +47,7 @@ data class MultiselectForwardFragmentArgs @JvmOverloads constructor(
   val forceSelectionOnly: Boolean = false,
   val forceHideToolbar: Boolean = false,
   val selectSingleRecipient: Boolean = false,
-  val sendButtonColors: ViewColorSet = ViewColorSet.PRIMARY,
+  val sendButtonColors: ViewColorSet? = null,
   val storySendRequirements: Stories.MediaTransform.SendRequirements = Stories.MediaTransform.SendRequirements.CAN_NOT_SEND,
   val isSearchEnabled: Boolean = true,
   val isViewOnce: Boolean = false,
@@ -79,7 +80,7 @@ data class MultiselectForwardFragmentArgs @JvmOverloads constructor(
             MultiselectForwardFragmentArgs(
               listOf(multiShareArgs),
               storySendRequirements = Stories.MediaTransform.SendRequirements.CAN_NOT_SEND,
-              sendButtonColors = sendButtonColors ?: ViewColorSet.PRIMARY
+              sendButtonColors = sendButtonColors
             )
           )
         }

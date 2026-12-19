@@ -23,7 +23,6 @@ abstract class OversizedImageResourceDecoder<Data : Any, DecodeType : Any> : Res
    * Returns true here for bad images so that we move to [decode], which will force a failure.
    */
   final override fun handles(source: Data, options: Options): Boolean {
-    if (!shouldCheck(options)) return false
     return try {
       exceedsLimit(source)
     } catch (e: Exception) {
@@ -31,8 +30,6 @@ abstract class OversizedImageResourceDecoder<Data : Any, DecodeType : Any> : Res
       true
     }
   }
-
-  protected open fun shouldCheck(options: Options): Boolean = true
 
   protected abstract fun exceedsLimit(source: Data): Boolean
 

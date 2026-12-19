@@ -1,0 +1,3 @@
+- Upgrading from 8.39.5-1-beta1 resets per-chat Collieglot routes to Off. Select them again after updating.
+- Image loading skips duplicate validation when isolated thumbnails are off.
+- Fixed a startup crash when there was no active setup reminder.
