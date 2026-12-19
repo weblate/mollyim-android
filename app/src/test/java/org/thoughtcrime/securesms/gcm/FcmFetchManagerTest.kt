@@ -42,6 +42,7 @@ import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.thoughtcrime.securesms.jobs.MessageFetchJob
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.keyvalue.UnifiedPushValues
+import org.thoughtcrime.securesms.messages.DrainResult
 import org.thoughtcrime.securesms.messages.WebSocketDrainer
 import org.thoughtcrime.securesms.messages.UnifiedPushFetchResult
 import org.thoughtcrime.securesms.push.SignalServiceNetworkAccess
@@ -106,7 +107,7 @@ class FcmFetchManagerTest {
     lease.close()
     every { WebSocketDrainer.blockUntilUnifiedPushFetchDrainedAndProcessed(authorization, any()) } returns UnifiedPushFetchResult.DRAINED
 
-    assertTrue(FcmFetchManager.retrieveMessages(context, authorization))
+    assertEquals(DrainResult.DRAINED, FcmFetchManager.retrieveMessages(context, authorization))
 
     verify(exactly = 1) { WebSocketDrainer.blockUntilUnifiedPushFetchDrainedAndProcessed(authorization, any()) }
     verify(exactly = 0) { WebSocketDrainer.blockUntilDrainedAndProcessed(any(), any()) }
@@ -114,9 +115,9 @@ class FcmFetchManagerTest {
 
   @Test
   fun `ordinary fetch keeps its existing drainer token path`() {
-    every { WebSocketDrainer.blockUntilDrainedAndProcessed(any(), any()) } returns true
+    every { WebSocketDrainer.blockUntilDrainedAndProcessed(any(), any()) } returns DrainResult.DRAINED
 
-    assertTrue(FcmFetchManager.retrieveMessages(context))
+    assertEquals(DrainResult.DRAINED, FcmFetchManager.retrieveMessages(context))
 
     verify(exactly = 1) { WebSocketDrainer.blockUntilDrainedAndProcessed(any(), "FcmFetch") }
     verify(exactly = 0) { WebSocketDrainer.blockUntilUnifiedPushFetchDrainedAndProcessed(any(), any()) }
@@ -231,7 +232,7 @@ class FcmFetchManagerTest {
     mockkStatic(FcmJobService::class)
     every { FcmJobService.schedule(context, authorization) } returns Unit
 
-    assertEquals(false, FcmFetchManager.retrieveMessages(context, authorization))
+    assertEquals(DrainResult.FAILED, FcmFetchManager.retrieveMessages(context, authorization))
 
     verify(exactly = 1) { FcmJobService.schedule(context, authorization) }
   }
@@ -245,7 +246,7 @@ class FcmFetchManagerTest {
     mockkStatic(FcmJobService::class)
     every { FcmJobService.schedule(context, authorization) } returns Unit
 
-    assertTrue(FcmFetchManager.retrieveMessages(context, authorization))
+    assertEquals(DrainResult.DRAINED, FcmFetchManager.retrieveMessages(context, authorization))
 
     verify(exactly = 0) { FcmJobService.schedule(context, authorization) }
   }
@@ -301,6 +302,13 @@ class FcmFetchManagerTest {
     FcmJobService.schedule(context)
     FcmJobService.schedule(context, previousProcessAuthorization)
 
+    FcmJobService.scheduleAfterConnectionCooldown(context, 5000)
+    assertEquals(3, scheduledJobs.size)
+    every { scheduler.cancel(any()) } answers {
+      scheduledJobs.remove(firstArg<Int>())
+      Unit
+    }
+    FcmJobService.cancelAfterConnectionCooldown(context)
     assertEquals("both independent requests must remain scheduled", setOf(1337, 1338), scheduledJobs.keys)
     val ordinaryJob = scheduledJobs.getValue(1337)
     val unifiedPushJob = scheduledJobs.getValue(1338)
@@ -316,7 +324,7 @@ class FcmFetchManagerTest {
     every { WebSocketDrainer.blockUntilDrainedAndProcessed() } answers {
       drainCalls.incrementAndGet()
       ordinaryDrain.countDown()
-      true
+      DrainResult.DRAINED
     }
 
     val service = Robolectric.buildService(FcmJobService::class.java).create().get()

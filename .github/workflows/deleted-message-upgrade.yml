@@ -7,6 +7,7 @@ on:
       - app/src/main/java/org/thoughtcrime/securesms/database/helpers/CollieDatabaseMigrations.kt
       - app/src/androidTest/java/org/thoughtcrime/securesms/database/DeletedMessageCleanupUpgradeDeviceTest.kt
       - tooling/ci/run_deleted_message_upgrade.sh
+      - tooling/ci/restore_beta335_inputs.py
       - .github/workflows/deleted-message-upgrade.yml
   workflow_dispatch:
 permissions:
@@ -53,11 +54,33 @@ jobs:
           test -z "$(git -C published-beta diff --name-only)"
           test "$(git -C published-beta status --short --untracked-files=all)" = "?? $overlay"
           sha256sum "$overlay" "published-beta/$overlay" > build/deleted-message-upgrade/test-source-sha256.txt
+          # Beta 335 predates the current Maven publication. Recover its exact inputs
+          # from the archived v3 release if the old repository has retired them.
+          baseline_args=()
+          if ! curl --silent --show-error --fail --head --location --output /dev/null \
+              https://repo.collie.im/native-inputs/v3/maven/im/collie/native/libsignal-client/0.108.0-collie.1/libsignal-client-0.108.0-collie.1.pom; then
+            export BETA335_MAVEN="$RUNNER_TEMP/beta335-maven"
+            archive="$RUNNER_TEMP/collie-pages-input.tar"
+            curl --fail --location --retry 3 --output "$archive" \
+              https://github.com/0cwa/collie-release-engineering/releases/download/collie-pages-native-v3-2f3ef2b/collie-pages-input.tar
+            python3 tooling/ci/restore_beta335_inputs.py "$archive" published-beta/build-inputs/native-artifacts.json "$BETA335_MAVEN"
+            rm "$archive"
+            cat > "$RUNNER_TEMP/beta335.gradle" <<'GRADLE'
+          settingsEvaluated { settings ->
+              settings.dependencyResolutionManagement.repositories.withType(org.gradle.api.artifacts.repositories.MavenArtifactRepository).configureEach { repo ->
+                  if (repo.url.toString() == 'https://repo.collie.im/native-inputs/v3/maven/') {
+                      repo.url = new File(System.getenv('BETA335_MAVEN')).toURI()
+                  }
+              }
+          }
+          GRADLE
+            baseline_args=(--init-script "$RUNNER_TEMP/beta335.gradle")
+          fi
           build_beta() {
             cp tooling/gradle.properties.docker "$HOME/.gradle/gradle.properties"
-            ./gradlew --no-daemon --console=plain -PcollieBetaInstrumentation=true :app:assembleProdWebsiteBeta :app:assembleProdWebsiteBetaAndroidTest
+            ./gradlew --no-daemon --console=plain "$@" -PcollieBetaInstrumentation=true :app:assembleProdWebsiteBeta :app:assembleProdWebsiteBetaAndroidTest
           }
-          (cd published-beta && build_beta)
+          (cd published-beta && build_beta "${baseline_args[@]}")
           cp published-beta/app/build/outputs/apk/prodWebsite/beta/app-prod-website-beta.apk build/deleted-message-upgrade/baseline.apk
           cp published-beta/app/build/outputs/apk/androidTest/prodWebsite/beta/app-prod-website-beta-androidTest.apk build/deleted-message-upgrade/baseline-test.apk
           # Reclaim the baseline build space before building the candidate.

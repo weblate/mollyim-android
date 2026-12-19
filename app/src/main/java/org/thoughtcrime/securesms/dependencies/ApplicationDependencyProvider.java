@@ -103,6 +103,7 @@ import org.thoughtcrime.securesms.jobs.TypingSendJob;
 import org.thoughtcrime.securesms.keyvalue.SignalStore;
 import org.thoughtcrime.securesms.megaphone.MegaphoneRepository;
 import org.thoughtcrime.securesms.messages.AppMessageSendDependencies;
+import org.thoughtcrime.securesms.messages.AuthWebSocketGate;
 import org.thoughtcrime.securesms.messages.IncomingMessageObserver;
 import org.thoughtcrime.securesms.net.DeviceTransferBlockingInterceptor;
 import org.thoughtcrime.securesms.net.NetworkManager;
@@ -156,12 +157,14 @@ import org.whispersystems.signalservice.api.services.DonationsService;
 import org.whispersystems.signalservice.api.services.ProfileService;
 import org.whispersystems.signalservice.api.storage.StorageServiceApi;
 import org.whispersystems.signalservice.api.util.CredentialsProvider;
+import org.whispersystems.signalservice.api.websocket.HealthMonitor;
 import org.whispersystems.signalservice.api.websocket.SignalWebSocket;
 import org.whispersystems.signalservice.api.websocket.WebSocketFactory;
 import org.whispersystems.signalservice.api.websocket.WebSocketUnavailableException;
 import org.whispersystems.signalservice.internal.push.PushServiceSocket;
 import org.whispersystems.signalservice.internal.util.BlacklistingTrustManager;
 import org.whispersystems.signalservice.internal.websocket.LibSignalChatConnection;
+import org.whispersystems.signalservice.internal.websocket.WebSocketConnection;
 
 import java.security.KeyManagementException;
 import java.security.NoSuchAlgorithmException;
@@ -386,11 +389,8 @@ public class ApplicationDependencyProvider implements AppDependencies.Provider {
 
   @Override
   public @NonNull Network provideLibsignalNetwork(@NonNull SignalServiceConfiguration config, @NonNull NetworkProxyState proxyState) {
-    Network network = new Network(BuildConfig.LIBSIGNAL_NET_ENV, StandardUserAgentInterceptor.USER_AGENT, RemoteConfig.getLibsignalConfigs(), Network.BuildVariant.PRODUCTION);
-    LibSignalNetworkExtensions.applyConfiguration(network, config);
-
     ProxyConfig proxyConfig = ProxyConfig.resolve(Networking.getProxy(), config, BuildConfig.SIGNAL_URL);
-    LibSignalNetworkExtensions.configureProxy(network, proxyConfig);
+    Network     network     = createLibsignalNetwork(config, proxyConfig);
     proxyState.update(proxyConfig);
 
     return network;
@@ -447,7 +447,7 @@ public class ApplicationDependencyProvider implements AppDependencies.Provider {
     };
 
     SignalWebSocket.AuthenticatedWebSocket webSocket = new SignalWebSocket.AuthenticatedWebSocket(authFactory,
-                                                                                                  () -> !SignalStore.misc().isClientDeprecated() && SignalStore.account().isRegistered() && !SignalStore.account().isUnauthorizedReceived() && !DeviceTransferBlockingInterceptor.getInstance().isBlockingNetwork() && !Environment.IS_INSTRUMENTATION,
+                                                                                                  AuthWebSocketGate::canConnect,
                                                                                                   sleepTimer,
                                                                                                   TimeUnit.SECONDS.toMillis(30));
     // MOLLY: Do not connect from the provider. Whether the websocket is kept open in the foreground is
@@ -482,6 +482,17 @@ public class ApplicationDependencyProvider implements AppDependencies.Provider {
 
     healthMonitor.monitor(webSocket);
     return webSocket;
+  }
+
+  @Override
+  public @NonNull WebSocketConnection provideConnectionTestWebSocket(@NonNull SignalServiceConfiguration uncensoredConfiguration) {
+    Network network = createLibsignalNetwork(uncensoredConfiguration, ProxyConfig.resolve(Networking.getProxy(), uncensoredConfiguration, BuildConfig.SIGNAL_URL));
+
+    return new LibSignalChatConnection("connection-test",
+                                       network,
+                                       null,
+                                       Stories.isFeatureEnabled(),
+                                       new NoOpHealthMonitor());
   }
 
   @Override
@@ -773,6 +784,27 @@ public class ApplicationDependencyProvider implements AppDependencies.Provider {
 
   @Override public @NotNull BlobProvider provideBlobs() {
     return new BlobProvider(context, AppAttachmentSecretStore.INSTANCE);
+  }
+
+  private static @NonNull Network createLibsignalNetwork(@NonNull SignalServiceConfiguration config, @NonNull ProxyConfig proxyConfig) {
+    Network network = new Network(BuildConfig.LIBSIGNAL_NET_ENV, StandardUserAgentInterceptor.USER_AGENT, RemoteConfig.getLibsignalConfigs(), Network.BuildVariant.PRODUCTION);
+    LibSignalNetworkExtensions.applyConfiguration(network, config);
+    LibSignalNetworkExtensions.configureProxy(network, proxyConfig);
+    return network;
+  }
+
+  private static class NoOpHealthMonitor implements HealthMonitor {
+    @Override
+    public void onKeepAliveResponse(long sentTimestamp, boolean isIdentifiedWebSocket) {}
+
+    @Override
+    public void onMessageError(int status, boolean isIdentifiedWebSocket) {}
+
+    @Override
+    public void onReceivedAlerts(@NonNull String[] alerts, boolean isIdentifiedWebSocket) {}
+
+    @Override
+    public void onServerTimestamp(long serverTimestamp, boolean isIdentifiedWebSocket) {}
   }
 
   @VisibleForTesting

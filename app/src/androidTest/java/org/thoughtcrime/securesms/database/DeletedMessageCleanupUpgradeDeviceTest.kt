@@ -42,6 +42,11 @@ class DeletedMessageCleanupUpgradeDeviceTest {
     ).evaluate()
   }
 
+  // The published Beta and the candidate have different message test helpers.
+  private fun insert(message: OutgoingMessage, threadId: Long): Long {
+    return SignalDatabase.messages.insertMessageOutbox(message, threadId, false, GroupReceiptTable.STATUS_UNKNOWN, null).messageId
+  }
+
   private fun seed(registration: SignalActivityRule) {
     val db = SignalDatabase.writableDatabase
     assertFalse(stateFile().exists())
@@ -54,7 +59,15 @@ class DeletedMessageCleanupUpgradeDeviceTest {
         val recipient = Recipient.resolved(contact)
         val thread = SignalDatabase.threads.getOrCreateThreadIdFor(recipient)
         repeat(40) { offset ->
-          ids += MmsHelper.insert(recipient, "collieupgradefixture body-$index-$offset", now + index * 100 + offset, threadId = thread)
+          ids += insert(
+            OutgoingMessage(
+              threadRecipient = recipient,
+              sentTimeMillis = now + index * 100 + offset,
+              body = "collieupgradefixture body-$index-$offset",
+              isSecure = true
+            ),
+            thread
+          )
         }
         val payload = "attachment for upgrade fixture $index".toByteArray()
         val uri = AppDependencies.blobs.forData(payload).withMimeType("text/plain").createForSingleSessionInMemory()
@@ -66,7 +79,7 @@ class DeletedMessageCleanupUpgradeDeviceTest {
           size = payload.size.toLong(),
           fileName = "upgrade-$index.txt"
         )
-        val id = MmsHelper.insert(
+        val id = insert(
           OutgoingMessage(
             threadRecipient = recipient,
             sentTimeMillis = now + index * 100 + 50,

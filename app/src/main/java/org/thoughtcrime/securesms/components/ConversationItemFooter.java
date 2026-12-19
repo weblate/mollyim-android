@@ -6,6 +6,7 @@ import android.content.res.TypedArray;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
+import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.view.View;
 import android.view.ViewGroup;
@@ -249,11 +250,9 @@ public class ConversationItemFooter extends ConstraintLayout {
                                  }
                                });
 
-      ConstraintLayout.LayoutParams params = (ConstraintLayout.LayoutParams) dateView.getLayoutParams();
+      ConstraintLayout.LayoutParams params = (ConstraintLayout.LayoutParams) pinnedView.getLayoutParams();
       params.startToEnd = R.id.footer_audio_playback_speed_toggle;
-      params.constrainedWidth = true;
-      params.horizontalBias = 1f;
-      dateView.setLayoutParams(params);
+      pinnedView.setLayoutParams(params);
   }
 
   private void hidePlaybackSpeedToggle() {
@@ -275,11 +274,14 @@ public class ConversationItemFooter extends ConstraintLayout {
                                  }
                                });
 
-      ConstraintLayout.LayoutParams params = (ConstraintLayout.LayoutParams) dateView.getLayoutParams();
-      params.startToEnd = ConstraintLayout.LayoutParams.UNSET;
-      params.constrainedWidth = false;
-      params.horizontalBias = 0.5f;
-      dateView.setLayoutParams(params);
+      ConstraintLayout.LayoutParams params = (ConstraintLayout.LayoutParams) pinnedView.getLayoutParams();
+      params.startToEnd = R.id.footer_revealed_dot;
+      pinnedView.setLayoutParams(params);
+  }
+
+  private void setDateWrapsLines(boolean wrapsLines) {
+    dateView.setMaxLines(wrapsLines ? Integer.MAX_VALUE : 1);
+    dateView.setEllipsize(wrapsLines ? null : TextUtils.TruncateAt.END);
   }
 
   private @NonNull Rect getPlaybackSpeedToggleTouchDelegateRect() {
@@ -298,6 +300,7 @@ public class ConversationItemFooter extends ConstraintLayout {
 
   private void presentDate(@NonNull MessageRecord messageRecord, @NonNull Locale locale, @NonNull ConversationItemDisplayMode displayMode) {
     dateView.forceLayout();
+    setDateWrapsLines(messageRecord.isFailed());
     if (MessageRecordUtil.isScheduled(messageRecord)) {
       dateView.setText(DateUtils.getOnlyTimeString(getContext(), ((MmsMessageRecord) messageRecord).getScheduledDate()));
     } else if (messageRecord.isMediaPending() && messageRecord.isOutgoing() && !messageRecord.isSent()) {

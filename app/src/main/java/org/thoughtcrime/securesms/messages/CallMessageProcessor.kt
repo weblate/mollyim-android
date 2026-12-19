@@ -73,11 +73,20 @@ object CallMessageProcessor {
 
     if (shape.kind == null) {
       if (metadata.destinationServiceId is ServiceId.PNI) return
-      val admitted = GroupCallAdmission.admit(recipient, metadata, callMessage.opaque!!.data_!!.toByteArray(), ageMillis, callQueueReceipt?.generation) ?: return
+      val opaque = callMessage.opaque!!
+      val admitted = GroupCallAdmission.admit(recipient, metadata, opaque.data_!!.toByteArray(), ageMillis, callQueueReceipt?.generation) ?: return
       CallPermissions.runAuthorized(admitted.authorization) {
         // Use the managed decoder's canonical bytes, so admission and native
         // dispatch agree even for duplicate or otherwise ambiguous wire fields.
-        handleCallOpaqueMessage(envelope, metadata, admitted.opaque, metadata.sourceServiceId, dispatchDeliveredTimestamp, admitted.authorization)
+        handleCallOpaqueMessage(
+          envelope,
+          metadata,
+          admitted.opaque,
+          opaque.urgency == CallMessage.Opaque.Urgency.HANDLE_IMMEDIATELY,
+          metadata.sourceServiceId,
+          dispatchDeliveredTimestamp,
+          admitted.authorization
+        )
       }
       return
     }
@@ -277,7 +286,7 @@ object CallMessageProcessor {
     AppDependencies.signalCallManager.receivedCallBusy(authorization, CallMetadata(remotePeer, metadata.sourceDeviceId))
   }
 
-  private fun handleCallOpaqueMessage(envelope: Envelope, metadata: EnvelopeMetadata, data: ByteArray, senderServiceId: ServiceId, serverDeliveredTimestamp: Long, authorization: CallAuthorization) {
+  private fun handleCallOpaqueMessage(envelope: Envelope, metadata: EnvelopeMetadata, data: ByteArray, urgent: Boolean, senderServiceId: ServiceId, serverDeliveredTimestamp: Long, authorization: CallAuthorization) {
     log(envelope.clientTimestamp!!, "handleCallOpaqueMessage")
 
     val messageAgeMillis = if (envelope.serverTimestamp in 1..serverDeliveredTimestamp) serverDeliveredTimestamp - envelope.serverTimestamp!! else Long.MAX_VALUE
@@ -290,7 +299,8 @@ object CallMessageProcessor {
           senderServiceId.rawUuid,
           data,
           metadata.sourceDeviceId,
-          messageAgeMillis
+          messageAgeMillis,
+          urgent
         )
       )
   }

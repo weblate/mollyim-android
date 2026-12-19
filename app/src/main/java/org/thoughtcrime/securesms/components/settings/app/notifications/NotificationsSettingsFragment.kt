@@ -87,6 +87,7 @@ import org.signal.core.util.logging.Log
 import org.thoughtcrime.securesms.R
 import org.signal.appsettings.R as AppSettingsR
 import org.thoughtcrime.securesms.components.PromptBatterySaverDialogFragment
+import org.thoughtcrime.securesms.components.compose.DataSaverNotificationBottomSheet
 import org.signal.appsettings.routes.AppSettingsRoute
 import org.thoughtcrime.securesms.components.settings.app.routes.AppSettingsRouter
 import org.thoughtcrime.securesms.components.settings.models.Banner
@@ -401,7 +402,11 @@ open class DefaultNotificationsSettingsCallbacks(
   }
 
   override fun onTroubleshootNotificationsClick() {
-    PromptBatterySaverDialogFragment.show(activity.supportFragmentManager)
+    if (viewModel.state.value.messageNotificationsState.troubleshootReason == NotificationsSettingsRepository.TroubleshootReason.DATA_SAVER) {
+      DataSaverNotificationBottomSheet.show(activity.supportFragmentManager)
+    } else {
+      PromptBatterySaverDialogFragment.show(activity.supportFragmentManager)
+    }
   }
 
   override fun launchNotificationPriorityIntent() {
@@ -764,7 +769,7 @@ fun NotificationsSettingsScreen(
         )
       }
 
-      if (deviceState.apiLevel >= 23 && state.messageNotificationsState.troubleshootNotifications) {
+      if (deviceState.apiLevel >= 23 && state.messageNotificationsState.troubleshootReason != null) {
         item {
           Rows.TextRow(
             text = stringResource(AppSettingsR.string.preferences_notifications__troubleshoot),
@@ -1062,7 +1067,7 @@ private fun rememberTestState(): NotificationsSettingsState = remember {
       repeatAlerts = 1,
       messagePrivacy = "",
       priority = 1,
-      troubleshootNotifications = true,
+      troubleshootReason = NotificationsSettingsRepository.TroubleshootReason.BATTERY_OPTIMIZATION,
       reactionNotificationEnabled = true,
       unreadReminderEnabled = true,
       allowCallsWhileMuted = false,

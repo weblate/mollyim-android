@@ -12,6 +12,7 @@ import org.thoughtcrime.securesms.dependencies.AppDependencies;
 import org.thoughtcrime.securesms.jobmanager.Job;
 import org.thoughtcrime.securesms.jobmanager.JsonJobData;
 import org.thoughtcrime.securesms.jobmanager.impl.NetworkConstraint;
+import org.thoughtcrime.securesms.messages.DrainResult;
 import org.thoughtcrime.securesms.messages.WebSocketDrainer;
 import org.thoughtcrime.securesms.messages.UnifiedPushFetchResult;
 import org.thoughtcrime.securesms.notifications.NotificationChannels;
@@ -50,7 +51,11 @@ public final class MessageFetchJob extends BaseJob {
   private final String factoryKey;
 
   public MessageFetchJob() {
-    this(defaultParameters(), null, false, KEY);
+    this(0);
+  }
+
+  public MessageFetchJob(long initialDelayMs) {
+    this(defaultParameters(initialDelayMs, 2));
   }
 
   private MessageFetchJob(Job.Parameters parameters) {
@@ -65,19 +70,20 @@ public final class MessageFetchJob extends BaseJob {
   }
 
   public static MessageFetchJob forUnifiedPush(FetchAuthorization authorization) {
-    return new MessageFetchJob(defaultParameters(), authorization, false, UNIFIED_PUSH_KEY);
+    return new MessageFetchJob(defaultParameters(0, 1), authorization, false, UNIFIED_PUSH_KEY);
   }
 
   public static boolean isUnifiedPushSerializedData(@Nullable byte[] serializedData) {
     return JsonJobData.deserialize(serializedData).getBooleanOrDefault(EXTRA_UP_AUTHORIZED, false);
   }
 
-  private static Job.Parameters defaultParameters() {
+  private static Job.Parameters defaultParameters(long initialDelayMs, int maxInstances) {
     return new Job.Parameters.Builder()
         .addConstraint(NetworkConstraint.KEY)
         .setQueue("__notification_received")
         .setMaxAttempts(3)
-        .setMaxInstancesForFactory(1)
+        .setMaxInstancesForFactory(maxInstances)
+        .setInitialDelay(initialDelayMs)
         .build();
   }
 
@@ -119,13 +125,15 @@ public final class MessageFetchJob extends BaseJob {
       return;
     }
 
-    boolean success;
+    DrainResult result;
     try (ForegroundServiceController controller = ForegroundServiceController.create(context)) {
-      success = controller.awaitResult();
+      result = controller.awaitResult();
     }
 
-    if (success) {
+    if (result == DrainResult.DRAINED) {
       Log.i(TAG, "Successfully pulled messages.");
+    } else if (result == DrainResult.DEFERRED) {
+      Log.i(TAG, "Fetch deferred until the connection cooldown ends.");
     } else {
       throw new PushNetworkException("Failed to pull messages.");
     }
@@ -207,7 +215,7 @@ public final class MessageFetchJob extends BaseJob {
       closeNotificationController();
     }
 
-    public boolean awaitResult() {
+    public DrainResult awaitResult() {
       return awaitResult(WebSocketDrainer::blockUntilDrainedAndProcessed);
     }
 

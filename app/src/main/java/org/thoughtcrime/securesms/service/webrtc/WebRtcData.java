@@ -183,12 +183,14 @@ public class WebRtcData {
     private final byte[] opaque;
     private final int    remoteDeviceId;
     private final CallMessageAge messageAge;
+    private final boolean urgent;
 
     public OpaqueMessageMetadata(@NonNull UUID uuid, @NonNull byte[] opaque, int remoteDeviceId, long messageAgeSeconds) {
-      this(uuid, opaque, remoteDeviceId, CallMessageAge.fromSeconds(messageAgeSeconds, SystemClock::elapsedRealtime));
+      this(uuid, opaque, remoteDeviceId, CallMessageAge.fromSeconds(messageAgeSeconds, SystemClock::elapsedRealtime), false);
     }
 
-    private OpaqueMessageMetadata(@NonNull UUID uuid, @NonNull byte[] opaque, int remoteDeviceId, CallMessageAge messageAge) {
+    private OpaqueMessageMetadata(@NonNull UUID uuid, @NonNull byte[] opaque, int remoteDeviceId, CallMessageAge messageAge, boolean urgent) {
+      this.urgent            = urgent;
       this.uuid              = uuid;
       this.opaque            = opaque;
       this.remoteDeviceId    = remoteDeviceId;
@@ -196,7 +198,11 @@ public class WebRtcData {
     }
 
     public static OpaqueMessageMetadata fromMillis(@NonNull UUID uuid, @NonNull byte[] opaque, int remoteDeviceId, long messageAgeMillis) {
-      return new OpaqueMessageMetadata(uuid, opaque, remoteDeviceId, CallMessageAge.fromMillis(messageAgeMillis, SystemClock::elapsedRealtime));
+      return fromMillis(uuid, opaque, remoteDeviceId, messageAgeMillis, false);
+    }
+
+    public static OpaqueMessageMetadata fromMillis(@NonNull UUID uuid, @NonNull byte[] opaque, int remoteDeviceId, long messageAgeMillis, boolean urgent) {
+      return new OpaqueMessageMetadata(uuid, opaque, remoteDeviceId, CallMessageAge.fromMillis(messageAgeMillis, SystemClock::elapsedRealtime), urgent);
     }
 
     @NonNull UUID getUuid() {
@@ -213,6 +219,10 @@ public class WebRtcData {
 
     long getMessageAgeSeconds() {
       return messageAge.seconds();
+    }
+
+    boolean isUrgent() {
+      return urgent;
     }
   }
 }

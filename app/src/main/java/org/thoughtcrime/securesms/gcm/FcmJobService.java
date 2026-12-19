@@ -12,6 +12,7 @@ import androidx.annotation.RequiresApi;
 
 import org.signal.core.util.concurrent.SignalExecutors;
 import org.signal.core.util.logging.Log;
+import org.thoughtcrime.securesms.messages.DrainResult;
 import org.thoughtcrime.securesms.messages.WebSocketDrainer;
 import org.thoughtcrime.securesms.messages.UnifiedPushFetchResult;
 import org.thoughtcrime.securesms.service.KeyCachingService;
@@ -20,6 +21,8 @@ import im.molly.unifiedpush.lifecycle.UnifiedPushAccountTransition.FetchAuthoriz
 import im.molly.unifiedpush.lifecycle.UnifiedPushLifecycle;
 import org.signal.core.util.AppForegroundObserver;
 import org.signal.core.util.ServiceUtil;
+
+import java.util.concurrent.TimeUnit;
 
 /**
  * Pulls down messages. Used when we fail to pull down messages in {@link FcmReceiveService}.
@@ -39,17 +42,37 @@ public class FcmJobService extends JobService {
   private static final String EXTRA_UP_PUSH_DEVICE = "up_fetch_push_device";
   private static final String EXTRA_UP_INSTANCE = "up_fetch_instance";
 
+  private static final int COOLDOWN_ID = 1339;
+  private static final long COOLDOWN_DEADLINE_SLACK_MS = TimeUnit.MINUTES.toMillis(15);
+
   @RequiresApi(26)
   public static void schedule(@NonNull Context context) {
     schedule(context, null);
   }
 
+  /**
+   * Uses its own job id so it neither replaces nor stops a pending or running {@link #schedule(Context)} job.
+   */
+  @RequiresApi(26)
+  public static void scheduleAfterConnectionCooldown(@NonNull Context context, long delayMs) {
+    schedule(context, COOLDOWN_ID, delayMs, null);
+  }
+
+  @RequiresApi(26)
+  public static void cancelAfterConnectionCooldown(@NonNull Context context) {
+    ServiceUtil.getJobScheduler(context).cancel(COOLDOWN_ID);
+  }
+
   @RequiresApi(26)
   public static void schedule(@NonNull Context context, FetchAuthorization authorization) {
-    int jobId = authorization == null ? ORDINARY_ID : UNIFIED_PUSH_ID;
-    JobInfo.Builder jobInfoBuilder = new JobInfo.Builder(jobId, new ComponentName(context, FcmJobService.class))
+    schedule(context, authorization == null ? ORDINARY_ID : UNIFIED_PUSH_ID, 0, authorization);
+  }
+
+  private static void schedule(@NonNull Context context, int id, long delayMs, FetchAuthorization authorization) {
+    JobInfo.Builder jobInfoBuilder = new JobInfo.Builder(id, new ComponentName(context, FcmJobService.class))
                                                 .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
                                                 .setBackoffCriteria(0, JobInfo.BACKOFF_POLICY_LINEAR)
+                                                .setMinimumLatency(delayMs)
                                                 .setPersisted(true);
 
     if (authorization != null) {
@@ -62,6 +85,9 @@ public class FcmJobService extends JobService {
       extras.putInt(EXTRA_UP_PUSH_DEVICE, authorization.getPushDeviceId());
       extras.putString(EXTRA_UP_INSTANCE, authorization.getInstance());
       jobInfoBuilder.setExtras(extras);
+    }
+    if (delayMs > 0) {
+      jobInfoBuilder.setOverrideDeadline(delayMs + COOLDOWN_DEADLINE_SLACK_MS);
     }
 
     ServiceUtil.getJobScheduler(context).schedule(jobInfoBuilder.build());
@@ -117,14 +143,16 @@ public class FcmJobService extends JobService {
 
     SignalExecutors.UNBOUNDED.execute(() -> {
       if (operationAuthorization == null) {
-        boolean success = WebSocketDrainer.blockUntilDrainedAndProcessed();
-        if (success) {
+        DrainResult result = WebSocketDrainer.blockUntilDrainedAndProcessed();
+        if (result == DrainResult.DRAINED) {
           Log.i(TAG, "Successfully retrieved messages.");
           FcmFetchManager.cancelMayHaveMessagesNotification(this);
+        } else if (result == DrainResult.DEFERRED) {
+          Log.i(TAG, "Fetch deferred until the connection cooldown ends.");
         } else {
           Log.w(TAG, "Failed to retrieve messages. Scheduling a retry.");
         }
-        jobFinished(params, !success);
+        jobFinished(params, result == DrainResult.FAILED);
         return;
       }
 
