@@ -30,6 +30,7 @@ import org.signal.core.ui.compose.EventDrivenViewModel
 import org.signal.core.util.logging.Log
 import org.signal.paging.PagingController
 import org.thoughtcrime.securesms.components.settings.app.chats.folders.ChatFolderRecord
+import org.thoughtcrime.securesms.components.settings.app.chats.folders.CollieChatFolderRulesStore
 import org.thoughtcrime.securesms.conversationlist.CollieChatFolderTabs
 import org.thoughtcrime.securesms.conversationlist.chatfilter.ConversationFilterRequest
 import org.thoughtcrime.securesms.conversationlist.chatfilter.ConversationFilterSource
@@ -91,7 +92,7 @@ class ChatListViewModel(
 
   init {
     savedStateHandle.get<SavedFolders>(SAVED_FOLDERS)?.let { saved ->
-      folders = saved.folders
+      folders = saved.folders.withCriteriaRestored()
       selectedFolderId = saved.selectedFolderId
       filterRequest = saved.filterRequest
       applyFolders()
@@ -519,6 +520,19 @@ class ChatListViewModel(
     folders = ChatListRepository.getFolders()
     applyFolders()
   }
+
+  /**
+   * [ChatFolderRecord.criteria] is marked `@IgnoredOnParcel`, so a process-death restore through
+   * [SavedStateHandle] comes back with a null criteria even though the rule is still stored. The
+   * rules store is the source of truth and is read synchronously, so re-resolve each folder's
+   * criteria here rather than paging or running bulk folder actions against a null rule until the
+   * next [loadFolders] completes. Mirrors [org.thoughtcrime.securesms.database.ChatFolderTables]
+   * re-applying the stored rules when it loads folders from the database.
+   */
+  private fun List<ChatListFolderData>.withCriteriaRestored(): List<ChatListFolderData> =
+    map { folder ->
+      if (folder.record.criteria != null) folder else folder.copy(record = folder.record.copy(criteria = CollieChatFolderRulesStore.criteria(folder.record.chatFolderId)))
+    }
 
   private fun applyFolders() {
     val visible = folders.filter { it.isVisible }
