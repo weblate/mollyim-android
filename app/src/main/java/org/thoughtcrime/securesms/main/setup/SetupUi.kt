@@ -26,15 +26,20 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextStyle
@@ -94,6 +99,7 @@ fun statusLineCandidates(statusLine: StatusLine): List<String> = when (statusLin
     stringResource(R.string.CollieStatus__setup_short),
     stringResource(R.string.CollieStatus__setup_tiny)
   )
+  StatusLine.BackupsFailing -> listOf(stringResource(R.string.CollieStatus__backups_failing_long), stringResource(R.string.CollieStatus__backups_failing_short))
   StatusLine.Updated -> listOf(
     stringResource(R.string.CollieStatus__updated_long),
     stringResource(R.string.CollieStatus__updated_short),
@@ -108,14 +114,12 @@ fun statusLineCandidates(statusLine: StatusLine): List<String> = when (statusLin
   }
 }
 
-/** Problems that stop messages arriving are red; news and setup use the theme's accent. */
+/** Anything broken is red; news and setup use the theme's accent. */
 @Composable
-private fun statusLineColor(statusLine: StatusLine): Color {
-  return if (statusLine is StatusLine.Issue && statusLine.problem != Problem.RELEASE_ACTION) {
-    MaterialTheme.colorScheme.error
-  } else {
-    MaterialTheme.colorScheme.primary
-  }
+private fun statusLineColor(statusLine: StatusLine): Color = when {
+  statusLine is StatusLine.Issue && statusLine.problem != Problem.RELEASE_ACTION -> MaterialTheme.colorScheme.error
+  statusLine == StatusLine.BackupsFailing -> MaterialTheme.colorScheme.error
+  else -> MaterialTheme.colorScheme.primary
 }
 
 /**
@@ -178,6 +182,7 @@ fun ProblemBanner(
   onFix: () -> Unit,
   onDismiss: (() -> Unit)?,
   contentPadding: PaddingValues,
+  onDecline: (() -> Unit)? = null,
   releaseAction: CollieReleaseNotes.Action? = SetupStatusRepository.snapshot.value.releaseNotes?.action
 ) {
   val action = releaseAction
@@ -194,7 +199,11 @@ fun ProblemBanner(
     body = stringResource(body),
     importance = if (problem == Problem.RELEASE_ACTION) Importance.NORMAL else Importance.ERROR,
     onDismissListener = onDismiss,
-    actions = listOf(Action(button, onClick = onFix)),
+    dismissLabel = if (problem == Problem.RELEASE_ACTION) R.string.DefaultBanner__cancel else R.string.CollieProblem__not_now,
+    actions = listOfNotNull(
+      onDecline?.let { Action(R.string.CollieProblem__dont_remind_me, onClick = it) },
+      Action(button, onClick = onFix)
+    ),
     paddingValues = contentPadding
   )
 }
@@ -217,12 +226,13 @@ fun SetupProgress(settled: Int, total: Int, modifier: Modifier = Modifier) {
   }
 }
 
-/** Rows left to do come first, so the list reads as a to-do list rather than a report. */
+/** Broken rows, then rows left to do, come first, so the list reads as a to-do list rather than a report. */
 fun SetupState.orderedRows(): List<SetupRow> = rows.sortedBy {
   when (it.status) {
-    ItemStatus.TODO -> 0
-    ItemStatus.SKIPPED -> 1
-    ItemStatus.DONE -> 2
+    ItemStatus.FAILING -> 0
+    ItemStatus.TODO -> 1
+    ItemStatus.SKIPPED -> 2
+    ItemStatus.DONE -> 3
   }
 }
 
@@ -232,13 +242,35 @@ fun SetupChecklist(
   details: SetupStatusRepository.Details,
   onItemClick: (SetupItem) -> Unit,
   modifier: Modifier = Modifier,
-  horizontalPadding: androidx.compose.ui.unit.Dp = 24.dp
+  horizontalPadding: androidx.compose.ui.unit.Dp = 24.dp,
+  onSkip: ((SetupItem) -> Unit)? = null
 ) {
   Column(modifier = modifier.fillMaxWidth()) {
-    rows.forEach { row ->
-      SetupItemRow(row = row, details = details, onClick = { onItemClick(row.item) }, horizontalPadding = horizontalPadding)
+    rows.forEachIndexed { index, row ->
+      if (onSkip != null && (row.status == ItemStatus.SKIPPED || row.status == ItemStatus.DONE) && row.status != rows.getOrNull(index - 1)?.status) {
+        SectionHeader(row.status, horizontalPadding)
+      }
+      SetupItemRow(
+        row = row,
+        details = details,
+        onClick = { onItemClick(row.item) },
+        horizontalPadding = horizontalPadding,
+        onSkip = onSkip?.takeIf { row.status == ItemStatus.TODO && row.item.canDecline }?.let { skip -> { skip(row.item) } }
+      )
     }
   }
+}
+
+@Composable
+private fun SectionHeader(status: ItemStatus, horizontalPadding: androidx.compose.ui.unit.Dp) {
+  Text(
+    text = stringResource(if (status == ItemStatus.SKIPPED) R.string.CollieSetup__skipped_section else R.string.CollieSetup__done_section),
+    style = MaterialTheme.typography.titleSmall,
+    color = MaterialTheme.colorScheme.onSurfaceVariant,
+    modifier = Modifier
+      .padding(start = horizontalPadding, end = horizontalPadding, top = 16.dp, bottom = 4.dp)
+      .semantics { heading() }
+  )
 }
 
 @Composable
@@ -246,11 +278,13 @@ private fun SetupItemRow(
   row: SetupRow,
   details: SetupStatusRepository.Details,
   onClick: () -> Unit,
-  horizontalPadding: androidx.compose.ui.unit.Dp
+  horizontalPadding: androidx.compose.ui.unit.Dp,
+  onSkip: (() -> Unit)?
 ) {
   val stateText = stringResource(
     when (row.status) {
       ItemStatus.DONE -> R.string.CollieSetup__done_description
+      ItemStatus.FAILING -> R.string.CollieSetup__failing_description
       ItemStatus.TODO -> R.string.CollieSetup__todo_description
       ItemStatus.SKIPPED -> R.string.CollieSetup__skipped_description
     }
@@ -261,35 +295,51 @@ private fun SetupItemRow(
   val firstLine = max(with(LocalDensity.current) { titleStyle.lineHeight.toDp() }, 24.dp)
   val description = descriptionOf(row, details)
 
-  Row(
-    verticalAlignment = Alignment.Top,
-    modifier = Modifier
-      .fillMaxWidth()
-      .clickable(role = Role.Button, onClick = onClick)
-      .semantics(mergeDescendants = true) { stateDescription = stateText }
-      .padding(horizontal = horizontalPadding, vertical = 12.dp)
-  ) {
-    Box(contentAlignment = Alignment.Center, modifier = Modifier.height(firstLine)) {
-      StatusMark(row.status)
-    }
-    Spacer(modifier = Modifier.width(16.dp))
-    Column(modifier = Modifier.weight(1f)) {
-      Text(text = stringResource(titleOf(row.item)), style = titleStyle)
-      if (description != null) {
-        Text(
-          text = description,
-          style = MaterialTheme.typography.bodyMedium,
-          color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
+  Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+    Row(
+      verticalAlignment = Alignment.Top,
+      modifier = Modifier
+        .weight(1f)
+        .clickable(role = Role.Button, onClick = onClick)
+        .semantics(mergeDescendants = true) { stateDescription = stateText }
+        .padding(start = horizontalPadding, end = if (onSkip == null) horizontalPadding else 8.dp, top = 12.dp, bottom = 12.dp)
+    ) {
+      Box(contentAlignment = Alignment.Center, modifier = Modifier.height(firstLine)) {
+        StatusMark(row.status)
+      }
+      Spacer(modifier = Modifier.width(16.dp))
+      Column(modifier = Modifier.weight(1f)) {
+        Text(text = stringResource(titleOf(row.item)), style = titleStyle)
+        if (description != null) {
+          Text(
+            text = description,
+            style = MaterialTheme.typography.bodyMedium,
+            color = if (row.status == ItemStatus.FAILING) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
+          )
+        }
+      }
+      if (onSkip == null) {
+        Spacer(modifier = Modifier.width(8.dp))
+        Box(contentAlignment = Alignment.Center, modifier = Modifier.height(firstLine)) {
+          Icon(
+            imageVector = SignalIcons.ChevronRight.imageVector,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant
+          )
+        }
       }
     }
-    Spacer(modifier = Modifier.width(8.dp))
-    Box(contentAlignment = Alignment.Center, modifier = Modifier.height(firstLine)) {
-      Icon(
-        imageVector = SignalIcons.ChevronRight.imageVector,
-        contentDescription = null,
-        tint = MaterialTheme.colorScheme.onSurfaceVariant
-      )
+    if (onSkip != null) {
+      // A button of its own, so it is not swallowed by the row for screen readers.
+      val skipDescription = stringResource(R.string.CollieSetup__skip_description, stringResource(titleOf(row.item)))
+      TextButton(
+        onClick = onSkip,
+        modifier = Modifier
+          .padding(end = 12.dp)
+          .semantics { contentDescription = skipDescription }
+      ) {
+        Text(text = stringResource(R.string.CollieSetup__skip))
+      }
     }
   }
 }
@@ -310,6 +360,12 @@ private fun StatusMark(status: ItemStatus) {
         modifier = Modifier.size(16.dp)
       )
     }
+    ItemStatus.FAILING -> Icon(
+      imageVector = ImageVector.vectorResource(R.drawable.symbol_error_triangle_fill_24),
+      contentDescription = null,
+      tint = MaterialTheme.colorScheme.error,
+      modifier = Modifier.size(24.dp)
+    )
     ItemStatus.SKIPPED -> Icon(
       imageVector = SignalIcons.MinusCircle.imageVector,
       contentDescription = null,
@@ -338,7 +394,11 @@ private fun titleOf(item: SetupItem): Int = when (item) {
 private fun descriptionOf(row: SetupRow, details: SetupStatusRepository.Details): String? {
   val done = row.status == ItemStatus.DONE
   return when (row.item) {
-    SetupItem.NOTIFICATIONS -> if (done) null else stringResource(R.string.CollieSetup__notifications_todo)
+    SetupItem.NOTIFICATIONS -> when (row.status) {
+      ItemStatus.DONE, ItemStatus.FAILING -> null
+      ItemStatus.TODO -> stringResource(R.string.CollieSetup__notifications_todo)
+      ItemStatus.SKIPPED -> stringResource(R.string.CollieSetup__notifications_skipped)
+    }
     SetupItem.DELIVERY -> when (details.delivery) {
       Delivery.GOOGLE -> stringResource(R.string.CollieSetup__delivery_google)
       Delivery.UNIFIEDPUSH -> when {
@@ -351,17 +411,23 @@ private fun descriptionOf(row: SetupRow, details: SetupStatusRepository.Details)
       Delivery.WEBSOCKET -> stringResource(if (done) R.string.CollieSetup__delivery_websocket else R.string.CollieSetup__delivery_websocket_todo)
     }
     SetupItem.BATTERY -> when (row.status) {
-      ItemStatus.DONE -> null
+      ItemStatus.DONE, ItemStatus.FAILING -> null
       ItemStatus.TODO -> stringResource(R.string.CollieSetup__battery_todo)
       ItemStatus.SKIPPED -> stringResource(R.string.CollieSetup__battery_skipped)
     }
     SetupItem.UPDATE_CHECKS -> when {
       details.availableUpdateName != null -> stringResource(R.string.CollieSetup__updates_available, details.availableUpdateName)
+      row.status == ItemStatus.SKIPPED -> stringResource(R.string.CollieSetup__updates_skipped)
       !done -> stringResource(R.string.CollieSetup__updates_todo)
       details.lastUpdateCheckMs > 0 -> stringResource(R.string.CollieSetup__updates_done_checked, relativeTime(details.lastUpdateCheckMs))
       else -> null
     }
-    SetupItem.BACKUPS -> if (done) null else stringResource(R.string.CollieSetup__backups_todo)
+    SetupItem.BACKUPS -> when (row.status) {
+      ItemStatus.DONE -> null
+      ItemStatus.FAILING -> stringResource(R.string.CollieSetup__backups_failing)
+      ItemStatus.TODO -> stringResource(R.string.CollieSetup__backups_todo)
+      ItemStatus.SKIPPED -> stringResource(R.string.CollieSetup__backups_skipped)
+    }
   }
 }
 

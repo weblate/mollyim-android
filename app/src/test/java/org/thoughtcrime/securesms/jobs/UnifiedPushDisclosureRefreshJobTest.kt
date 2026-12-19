@@ -213,7 +213,7 @@ class UnifiedPushDisclosureRefreshJobTest {
   private fun verifyNoCredentialedWork() {
     verify(exactly = 0) { UnifiedPushDistributor.registerApp(any()) }
     verify(exactly = 0) { MollySocketRepository.getDeviceStatus(any()) }
-    verify(exactly = 0) { MollySocketRepository.createDevice(any()) }
+    verify(exactly = 0) { MollySocketRepository.createDevice(any(), any()) }
     verify(exactly = 0) { MollySocketRepository.removeDevice(any()) }
     verify(exactly = 0) { MollySocketRepository.registerDeviceOnServer(any(), any(), any(), any()) }
   }

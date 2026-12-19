@@ -212,6 +212,7 @@ data class MainToolbarState(
   val actionModeCount: Int = 0,
   val statusLine: StatusLine = StatusLine.None,
   val hasSetupItems: Boolean = false,
+  val hasSkippedSetupItems: Boolean = false,
   val configuredHubsCount: Int = 0
 ) {
   /** The toolbar's colour: the scroll tint's while a list pane is sharing one, which keeps the two in step. */
@@ -641,6 +642,11 @@ private fun ProxyAction(
 
 @Composable
 private fun HeadsUpIndicator(state: MainToolbarState, modifier: Modifier = Modifier) {
+  // The status line already says it on Chats, so the dot would repeat it.
+  if (state.destination == MainListRoute.Chats && state.statusLine == StatusLine.BackupsFailing && !state.hasUnreadPayments) {
+    return
+  }
+
   if (!state.hasUnreadPayments && !state.hasFailedBackups && !state.isOutOfRemoteStorageSpace) {
     return
   }
@@ -849,10 +855,10 @@ internal fun ChatDropdownItems(state: MainToolbarState, callback: MainToolbarCal
     }
   )
 
-  if (CollieFlags.setupChecklist && state.hasSetupItems) {
+  if (CollieFlags.setupChecklist && (state.hasSetupItems || state.hasSkippedSetupItems)) {
     DropdownMenus.Item(
       leadingIconResId = CoreUiR.drawable.symbol_check_circle_24,
-      text = { Text(text = stringResource(R.string.CollieMenu__finish_setup)) },
+      text = { Text(text = stringResource(if (state.hasSetupItems) R.string.CollieMenu__finish_setup else R.string.CollieMenu__setup)) },
       onClick = { callback.onFinishSetupClick(); onOptionSelected() }
     )
   }

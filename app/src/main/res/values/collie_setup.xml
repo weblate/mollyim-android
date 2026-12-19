@@ -15,6 +15,8 @@
     <string name="CollieStatus__messages_delayed_short">Messages delayed</string>
     <string name="CollieStatus__push_failing_long">Push isn’t working</string>
     <string name="CollieStatus__push_failing_short">Push failing</string>
+    <string name="CollieStatus__backups_failing_long">Backups aren’t working</string>
+    <string name="CollieStatus__backups_failing_short">Backup failing</string>
     <string name="CollieStatus__release_action_long">Action needed after update</string>
     <string name="CollieStatus__release_action_short">Action needed</string>
 
@@ -32,19 +34,39 @@
     <string name="CollieProblem__push_failing_body">Collie switched to its own connection so messages still arrive. This uses more battery.</string>
     <string name="CollieProblem__push_failing_action">Check push</string>
 
+    <!-- Button that stops Collie asking about this one thing -->
+    <string name="CollieProblem__dont_remind_me">Don’t remind me</string>
+    <!-- Screen reader label of the X that puts the banner away for 3 days -->
+    <string name="CollieProblem__not_now">Not now</string>
+    <!-- Short messages after the choices above -->
+    <string name="CollieProblem__hidden_for_3_days">Hidden for 3 days</string>
+    <string name="CollieProblem__notifications_declined">Collie won’t remind you about notifications</string>
+    <string name="CollieProblem__battery_declined">Collie won’t remind you about background use</string>
+
     <!-- Finish setup sheet and the checklist on an empty Chats list -->
     <string name="CollieSetup__title">Finish setup</string>
-    <string name="CollieSetup__progress">%1$d of %2$d done</string>
+    <!-- Title once every item is done or skipped -->
+    <string name="CollieSetup__title_settled">Setup</string>
+    <!-- How many items are neither done nor skipped -->
+    <string name="CollieSetup__left">%1$d left</string>
+    <!-- Button on one item: leave it as it is and stop asking -->
+    <string name="CollieSetup__skip">Skip</string>
+    <!-- Screen reader label of that button. The placeholder is the item, such as Backups. -->
+    <string name="CollieSetup__skip_description">Skip %1$s</string>
+    <string name="CollieSetup__skipped_section">Skipped by you</string>
+    <string name="CollieSetup__done_section">Done</string>
     <string name="CollieSetup__hide">Hide for now</string>
     <string name="CollieSetup__hide_hint">Find setup again in the Chats menu.</string>
     <string name="CollieSetup__whats_new">What’s new</string>
     <string name="CollieSetup__support">Support Collie</string>
     <string name="CollieSetup__done_description">Done</string>
+    <string name="CollieSetup__failing_description">Needs attention</string>
     <string name="CollieSetup__todo_description">Not done yet</string>
     <string name="CollieSetup__skipped_description">Skipped</string>
 
     <string name="CollieSetup__notifications_title">Notifications</string>
     <string name="CollieSetup__notifications_todo">Turn them on so you see new messages.</string>
+    <string name="CollieSetup__notifications_skipped">Off. Open Collie to see new messages.</string>
 
     <string name="CollieSetup__delivery_title">How messages reach you</string>
     <string name="CollieSetup__delivery_settings_hint">Tap Delivery service. To use UnifiedPush, choose it and scan your relay’s QR code.</string>
@@ -63,9 +85,12 @@
     <string name="CollieSetup__updates_done_checked">On · checked %1$s</string>
     <string name="CollieSetup__updates_available">Collie %1$s is available</string>
     <string name="CollieSetup__updates_todo">Get told when a new version is out.</string>
+    <string name="CollieSetup__updates_skipped">Off. Collie won’t tell you about new versions.</string>
 
     <string name="CollieSetup__backups_title">Backups</string>
     <string name="CollieSetup__backups_todo">Keep an encrypted copy on this phone.</string>
+    <string name="CollieSetup__backups_failing">On, but not working</string>
+    <string name="CollieSetup__backups_skipped">Off. If you lose this phone, you lose your chats.</string>
 
     <string name="CollieSetup__empty_title">Before your first chat</string>
     <string name="CollieSetup__empty_body">So you don’t miss any messages.</string>
@@ -73,6 +98,8 @@
 
     <!-- Chats overflow menu -->
     <string name="CollieMenu__finish_setup">Finish setup</string>
+    <!-- Shown instead of "Finish setup" when the only items not done are ones the person skipped -->
+    <string name="CollieMenu__setup">Setup</string>
     <string name="CollieMenu__whats_new">What’s new</string>
 
     <!-- What's new screen -->

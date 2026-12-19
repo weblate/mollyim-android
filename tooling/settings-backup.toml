@@ -385,13 +385,31 @@ device_export = false
 match_keys = ["collie.whats_new.*"]
 reason = "Release notes read on this phone; one app version, whichever account is open"
 
+[settings."collie.setup.choice"]
+layer = "setup"
+storage = "signal_store"
+owner = "installation"
+v2_backup = false
+device_export = false
+match_keys = ["collie.setup.choice.*"]
+reason = "Setup items the person hid or asked not to be reminded about: notifications, background use and update checks belong to this phone"
+
+# Narrower than the prefix above: another account may have no backups and needs to hear about it.
+[settings."collie.setup.choice.BACKUPS"]
+layer = "setup"
+storage = "signal_store"
+owner = "account"
+v2_backup = false
+device_export = false
+reason = "Whether one account hid or declined backups on this phone"
+
 [settings."collie.setup.hidden_items"]
 layer = "setup"
 storage = "signal_store"
 owner = "account"
 v2_backup = false
 device_export = false
-reason = "Unfinished setup items hidden on this phone. One list mixes phone items with backups, so sharing it could hide that another account has no backups"
+reason = "Read only, replaced by collie.setup.choice. Setup items hidden on this phone. One list mixed phone items with backups, so sharing it could hide that another account has no backups"
 
 [settings."collie.setup.banner_snoozed_until"]
 layer = "setup"

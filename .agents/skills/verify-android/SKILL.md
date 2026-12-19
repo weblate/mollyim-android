@@ -29,7 +29,7 @@ COLLIE_PROPERTY_SEED=<seed> agent-heavy --mem 8G -- tooling/ci/gradle-local.sh :
   - **TrailBlazer ↔ Collieglot translation tests:** reuse `TrailBlazerTranslation_API35`.
 - Install the app APK and `androidTest` APK from the **same build**; a run that collected 0 tests is a failure.
 - For UI/screen/theme changes, capture API 35 screenshots (turn Screen Security / `FLAG_SECURE` off for capture and restore it afterward) and link them in the PR description (never commit screenshots or logs).
-- Collieglot dev builds (auto-computes both lowercase SHA-256 pins from a reviewed local APK):
+- Collieglot dev builds (auto-computes the lowercase signer SHA-256 pin from a reviewed local APK):
 ```sh
 python3 tooling/ci/collieglot_dev_pins.py --apk /path/to/collieglot-dev.apk
 agent-heavy --mem 8G -- python3 tooling/ci/collieglot_dev_pins.py --apk /path/to/collieglot-dev.apk --exec-gradle -- :app:assembleProdWebsiteBeta :app:assembleProdWebsiteBetaAndroidTest

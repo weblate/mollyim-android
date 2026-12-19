@@ -43,6 +43,7 @@ object SetupActions {
   fun onStatusLineClick(activity: FragmentActivity, statusLine: StatusLine) {
     when (statusLine) {
       is StatusLine.Issue -> if (statusLine.problem == Problem.RELEASE_ACTION) showWhatsNew(activity) else fixProblem(activity, statusLine.problem)
+      StatusLine.BackupsFailing -> openItem(activity, SetupItem.BACKUPS)
       StatusLine.Updated -> showWhatsNew(activity)
       is StatusLine.Setup -> showSetup(activity)
       StatusLine.None -> Unit

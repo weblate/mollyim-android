@@ -87,7 +87,19 @@ object SetupStatusRepository {
 
   /** Hides the setup prompts until an item that is not left now appears. */
   fun hideRemaining() {
-    SignalStore.collieSetup.hiddenItems = internalSnapshot.value.state.remaining.toSet()
+    internalSnapshot.value.state.remaining.forEach { SignalStore.collieSetup.setChoice(it, SetupChoice.HIDDEN) }
+    refresh()
+  }
+
+  /** Stops every reminder about [item] until the person turns it on. Returns what they had said before, for undo. */
+  fun decline(item: SetupItem): SetupChoice {
+    val previous = SignalStore.collieSetup.choice(item)
+    setChoice(item, SetupChoice.DECLINED)
+    return previous
+  }
+
+  fun setChoice(item: SetupItem, choice: SetupChoice) {
+    SignalStore.collieSetup.setChoice(item, choice)
     refresh()
   }
 
@@ -123,6 +135,8 @@ object SetupStatusRepository {
     // Turning message notifications off inside Collie is a choice, not a fault.
     val notificationsEnabled = !SignalStore.settings.isMessageNotificationsEnabled || systemAllowsNotifications
 
+    val backupMethods = BackupHealth.enabledMethods()
+
     val inputs = SetupInputs(
       notificationsEnabled = notificationsEnabled,
       delivery = delivery,
@@ -135,13 +149,15 @@ object SetupStatusRepository {
       messagesDelayed = SlowNotificationHeuristics.isHavingDelayedNotifications(),
       updateChecksSupported = BuildConfig.MANAGE_COLLIE_UPDATES,
       updateChecksEnabled = SignalStore.molly.updateApkEnabled,
-      backupsEnabled = SignalStore.backup.newLocalBackupsEnabled || SignalStore.settings.isBackupEnabled,
-      hiddenItems = values.hiddenItems,
+      backupsEnabled = backupMethods.isNotEmpty() || SignalStore.settings.isBackupEnabled,
+      backupsFailing = BackupHealth.isFailing(backupMethods, nowMs),
+      choices = SetupItem.entries.associateWith { values.choice(it) },
       showUpdated = showUpdated(nowMs, releaseNotes),
       releaseActionPending = releaseNotes?.action != null && values.releaseActionDoneId != releaseNotes.id
     )
 
     val state = SetupRules.evaluate(inputs)
+    forgetSettledChoices(inputs)
     val details = Details(
       delivery = delivery,
       pushTestResult = PushHealth.Hop.fromCode(health.lastResult),
@@ -152,6 +168,27 @@ object SetupStatusRepository {
     val banner = state.problem?.takeIf { it == Problem.RELEASE_ACTION || values.bannerSnoozedUntil(it) <= nowMs }
 
     return Snapshot(state, details, banner, releaseNotes)
+  }
+
+  /** Turning an item on ends an earlier "no", so losing it again later prompts once more. */
+  private fun forgetSettledChoices(inputs: SetupInputs) {
+    val values = SignalStore.collieSetup
+    val enabled = mapOf(
+      SetupItem.NOTIFICATIONS to inputs.notificationsEnabled,
+      SetupItem.BATTERY to inputs.batteryUnrestricted,
+      SetupItem.UPDATE_CHECKS to inputs.updateChecksEnabled,
+      SetupItem.BACKUPS to inputs.backupsEnabled
+    )
+    enabled.forEach { (item, isOn) ->
+      if (!isOn) return@forEach
+      val current = values.choice(item)
+      if (current != SetupChoice.NONE && current == inputs.choices[item]) {
+        values.setChoice(item, SetupChoice.NONE)
+      }
+      if (item == SetupItem.BATTERY && inputs.batteryPromptDismissed && SignalStore.uiHints.hasPromptedOptimizeDoze()) {
+        SignalStore.uiHints.setHasPromptedOptimizeDoze(false)
+      }
+    }
   }
 
   /** Unseen notes are announced for [UPDATED_WINDOW_MS] from the first time this build looked. */

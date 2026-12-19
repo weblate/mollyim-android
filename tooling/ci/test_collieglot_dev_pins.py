@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 # Copyright 2026 Collie contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-import hashlib
 import os
 from pathlib import Path
 import sys
@@ -38,21 +37,13 @@ class CollieglotDevPinsTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             pins.parse_single_signer_sha256('Verified using v2 scheme (APK Signature Scheme v2): true\n')
 
-    def test_compute_apk_sha256_and_format_gradle_flags(self):
-        payload = b'fake-collieglot-apk-bytes'
-        expected_apk = hashlib.sha256(payload).hexdigest()
+    def test_format_gradle_flags(self):
         expected_signer = 'b' * 64
-        with tempfile.TemporaryDirectory() as tmpdir:
-            apk = Path(tmpdir) / 'collieglot.apk'
-            apk.write_bytes(payload)
-            actual_apk = pins.compute_apk_sha256(apk)
-        self.assertEqual(actual_apk, expected_apk)
         self.assertEqual(
-            pins.format_gradle_flags(expected_signer, actual_apk),
+            pins.format_gradle_flags(expected_signer),
             [
                 '-PcollieBetaInstrumentation=true',
                 f'-PcollieglotDevSignerSha256={expected_signer}',
-                f'-PcollieglotDevApkSha256={expected_apk}',
             ],
         )
 
