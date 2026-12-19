@@ -35,8 +35,22 @@ Install matching debug app and test APKs on a disposable API 35 emulator. Run `o
 
 For catalog accounts the broker opens the key-value helper before the messaging helper. The latter uses the incarnation's database path and attachment directories. Its migration dependencies read the already-open key-value database. Catalog accounts have no legacy preference store. Index recovery runs on the affected connection and does not enqueue a job against the process-wide database.
 
-The attachment key is generated separately from the database key. The catalog seals it with a distinct purpose and both record IDs. A key-value-only account can acquire this key on first messaging open. Existing messaging or attachment files without the key stop the open. After leases drain, the broker closes the messaging helper, clears its attachment key bytes, closes the key-value helper and releases the file lock.
+The attachment key is generated separately from the database key. The catalog seals it with a distinct purpose and both record IDs. A key-value-only account can acquire this key on first messaging open. Existing messaging or attachment files without the key stop the open. After leases drain, the broker closes the job and messaging helpers, clears its attachment key bytes, closes the key-value helper and releases the file lock.
 
-The owner exposes message counts, search result IDs and draft operations. The underlying helpers stay within the lease. Delivery, notifications, sending, background jobs and other unconverted table operations still use legacy services. Do not register a catalog database as the process singleton or enable additional accounts.
+The runtime exposes message counts, thread lookup, search result IDs and draft operations. The underlying helpers stay within the lease. Delivery, notifications, sending, background jobs and other unconverted table operations still use legacy services. Do not register a catalog database as the process singleton or enable additional accounts.
 
 Run the process-death check above with a new fixture and `catalogPhase=interruptMessages` to interrupt a delete in the message database instead. Recovery must find both committed messages through search and read both original drafts.
+
+## One runtime per unlock
+
+The catalog chooses the account and incarnation once. The broker publishes one runtime after all helpers and the job cache open successfully. Every consumer of an unlock shares this runtime. Foreground selection never changes where accepted work runs. Drain revokes the handle first, waits for admitted storage calls and then closes the databases. A retained queue adapter or callback cannot use a later unlock, even for the same record.
+
+The durable job identity comes from the database under the incarnation directory. Only an explicit open of that account can recover its jobs. The existing job controller uses the runtime's storage adapter. Its cache is initialized once per open. Each storage call checks the original handle, including retry and completion. Storage predicates and transformations must be synchronous and must not call back into the broker.
+
+The device fixture uses the real controller and individual-send payload format with a local lookup job. Two accounts share job, queue, message and thread IDs. One retries while the other is running. Run both process-death checks above to verify recovery of the distinct attempt counts and account data. A normal reopen also tests revocation of a late completion.
+
+### Before routing real work
+
+Build one controller and its factories, constraints, transport, observers and notification routes together from the same runtime. Do not mix a catalog queue with legacy job factories. IndividualSendJobV2 still resolves the global message database, credentials, upload jobs and completion services. Replacing only the enqueue path would let a job resolve a matching message ID in the wrong account.
+
+The next integration test should drive a single outgoing message through that graph using a local transport, including an incoming receipt and a notification action after switching accounts. Bind callbacks to the original unlock, recheck admission before each external effect and cancel or drain outstanding effects on lock. A storage lease alone does not cover network activity. Test a crash between message commit and enqueue, and reconcile durable pending work before retrying. Keep secondary activation disabled until these paths, legacy migration and independent lock are verified.
