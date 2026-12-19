@@ -7,15 +7,20 @@ package org.thoughtcrime.securesms.database
 
 import android.app.Application
 import androidx.test.core.app.ApplicationProvider
-import org.junit.Assert.assertTrue
+import io.mockk.every
+import io.mockk.mockkStatic
+import io.mockk.unmockkStatic
 import org.junit.Assert.assertEquals
-import org.signal.core.models.recipients.RecipientId
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.signal.core.models.recipients.RecipientId
+import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.thoughtcrime.securesms.testing.JdbcSqliteDatabase
 import org.thoughtcrime.securesms.testing.TestSignalDatabase
+import org.thoughtcrime.securesms.testing.TestSignalSQLiteDatabase
 
 @RunWith(RobolectricTestRunner::class)
 @Config(manifest = Config.NONE, application = Application::class)
@@ -187,6 +192,65 @@ class DatabaseTableTest {
       instanceField.set(null, previous)
       first.close()
       second.close()
+    }
+  }
+
+  @Test
+  fun clearingMissingSnippetNotifiesOnlyAfterOwningTransactionCommits() {
+    val global = createDatabase(SignalDatabase.DATABASE_NAME)
+    val owner = createDatabase(SignalDatabase.DATABASE_NAME)
+    val db = owner.signalWritableDatabase as TestSignalSQLiteDatabase
+    db.deferPostTransactionTasks = true
+    val instanceField = SignalDatabase::class.java.getDeclaredField("instance").apply { isAccessible = true }
+    val previous = instanceField.get(null)
+    val observer = DatabaseObserver()
+    var notifications = 0
+
+    mockkStatic(AppDependencies::class)
+    SignalDatabase.setSignalDatabaseInstanceForTesting(global)
+    try {
+      val application = ApplicationProvider.getApplicationContext<Application>()
+      every { AppDependencies.application } returns application
+      every { AppDependencies.databaseObserver } returns observer
+      observer.registerConversationListObserver { notifications++ }
+      observer.flush()
+
+      db.execSQL(ThreadTable.CREATE_TABLE)
+      db.execSQL(MessageTable.CREATE_TABLE)
+      MessageTable.CREATE_INDEXS.forEach { db.execSQL(it) }
+      db.execSQL("INSERT INTO thread (_id, recipient_id, expires_in, snippet_message_id) VALUES (10, 1, 0, 100)")
+
+      fun snippetMessageId(): Long = db.rawQuery("SELECT snippet_message_id FROM thread WHERE _id = 10", null).use {
+        check(it.moveToFirst())
+        it.getLong(0)
+      }
+
+      fun rewritePreview(commit: Boolean) {
+        db.beginTransaction()
+        try {
+          owner.threadTable.rewritePreviewsOfDeletedMessages()
+          assertEquals(0L, snippetMessageId())
+          observer.flush()
+          assertEquals("Notification before the owning transaction ended", 0, notifications)
+          if (commit) db.setTransactionSuccessful()
+        } finally {
+          db.endTransaction()
+        }
+        observer.flush()
+      }
+
+      rewritePreview(commit = false)
+      assertEquals(100L, snippetMessageId())
+      assertEquals(0, notifications)
+
+      rewritePreview(commit = true)
+      assertEquals(0L, snippetMessageId())
+      assertEquals(1, notifications)
+    } finally {
+      instanceField.set(null, previous)
+      unmockkStatic(AppDependencies::class)
+      owner.close()
+      global.close()
     }
   }
 
