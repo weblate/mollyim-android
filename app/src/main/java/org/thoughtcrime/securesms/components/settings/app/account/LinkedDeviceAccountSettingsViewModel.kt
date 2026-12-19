@@ -54,9 +54,10 @@ class LinkedDeviceAccountSettingsViewModel(
       }
       LinkedDeviceAccountSettingsEvent.DeleteDismissed -> stateEmitter(state.copy(showDeleteConfirmationDialog = false, deletionTarget = null))
       LinkedDeviceAccountSettingsEvent.DeleteConfirmed -> {
+        if (!state.showDeleteConfirmationDialog) return
         val target = state.deletionTarget
         val dismissed = state.copy(showDeleteConfirmationDialog = false, deletionTarget = null)
-        if (!state.showDeleteConfirmationDialog || target == null || target != currentTarget()) {
+        if (target == null || target != currentTarget()) {
           stateEmitter(dismissed.copy(oneTimeEvent = OneTimeEvent.DeleteFailed))
           return
         }
