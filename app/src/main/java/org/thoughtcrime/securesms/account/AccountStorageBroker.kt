@@ -8,6 +8,9 @@ import org.signal.storage.database.DatabaseSecretStore
 import org.signal.storage.keyvalue.KeyValueDataSet
 import org.signal.storage.keyvalue.KeyValueDatabase
 import org.thoughtcrime.securesms.BuildConfig
+import org.thoughtcrime.securesms.database.DraftTable
+import org.thoughtcrime.securesms.database.SearchTable
+import org.thoughtcrime.securesms.database.SignalDatabase
 import java.io.File
 import java.io.RandomAccessFile
 import java.util.UUID
@@ -35,6 +38,7 @@ internal object AccountStorageBroker {
     /** Register each helper as soon as acquired, including during partial initialization. */
     fun <T : AutoCloseable> own(resource: T): T
     fun attach(database: KeyValueDatabase)
+    fun attach(database: SignalDatabase)
   }
 
   private class Entry(val handle: Handle) : Resources {
@@ -42,6 +46,7 @@ internal object AccountStorageBroker {
     val drained = CompletableFuture<Unit>()
     var lifetime: DatabaseSecretLifetime? = null
     var keyValue: KeyValueDatabase? = null
+    var messages: SignalDatabase? = null
     var accepting = true
     var users = 0
     private val acquired = mutableListOf<AutoCloseable>()
@@ -55,6 +60,11 @@ internal object AccountStorageBroker {
     override fun attach(database: KeyValueDatabase) {
       check(keyValue == null)
       keyValue = own(database)
+    }
+
+    override fun attach(database: SignalDatabase) {
+      check(keyValue != null && messages == null)
+      messages = own(database)
     }
 
     fun release() {
@@ -120,6 +130,33 @@ internal object AccountStorageBroker {
     checkNotNull(it.keyValue).writeDataSet(data, removes)
   }
 
+  fun messageCount(handle: Handle, threadId: Long) = lease(handle) {
+    checkNotNull(it.messages).messageTable.getMessageCountForThread(threadId)
+  }
+
+  fun search(handle: Handle, threadId: Long, query: String): List<Long> = lease(handle) {
+    checkNotNull(it.messages).searchTable.queryMessages(query, threadId)?.use { cursor ->
+      val column = cursor.getColumnIndexOrThrow(SearchTable.MESSAGE_ID)
+      buildList {
+        while (cursor.moveToNext()) add(cursor.getLong(column))
+      }
+    }.orEmpty()
+  }
+
+  fun drafts(handle: Handle, threadId: Long) = lease(handle) {
+    checkNotNull(it.messages).draftTable.getDrafts(threadId)
+  }
+
+  fun replaceDrafts(handle: Handle, threadId: Long, drafts: List<DraftTable.Draft>) = lease(handle) {
+    checkNotNull(it.messages).draftTable.replaceDrafts(threadId, drafts)
+  }
+
+  @VisibleForTesting
+  fun withMessagesForTest(handle: Handle, operation: (SignalDatabase) -> Unit) = lease(handle) {
+    check(BuildConfig.DEBUG)
+    operation(checkNotNull(it.messages))
+  }
+
   @VisibleForTesting
   fun withKeyValueForTest(handle: Handle, operation: (KeyValueDatabase) -> Unit) = lease(handle) {
     check(BuildConfig.DEBUG)
@@ -165,6 +202,7 @@ internal object AccountStorageBroker {
 
   private fun release(entry: Entry, quarantine: Boolean = false) {
     entry.release()
+    entry.messages = null
     entry.keyValue = null
     entry.lifetime = null
     if (!quarantine) synchronized(entries) { entries.remove(entry.handle.root) }

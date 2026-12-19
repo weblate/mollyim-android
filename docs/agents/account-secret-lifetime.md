@@ -20,7 +20,7 @@ Drain revokes the handle before waiting for admitted operations. Helpers close i
 
 `AccountCatalog.forApplication` still calls the unconditional secondary-storage guard. Only debug instrumentation uses a separate fixture directory. No production code creates a catalog or migrates legacy preferences.
 
-The append-only catalog in private no-backup storage commits an opaque account UUID, an incarnation UUID and a sealed random database key in one SQLite insert. A published row can exist before its first helper opens. Opening never generates a key. The existing installation Keystore sealer protects the identifiers together with the key. This detects a key copied between rows. It does not provide separate passphrases, rollback protection or conceal the number of records. Do not copy this catalog to another device.
+The append-only catalog in private no-backup storage commits an opaque account UUID, an incarnation UUID and a sealed random database key in one SQLite insert. A published row can exist before its first helper opens. Opening never generates a database key. The existing installation Keystore sealer protects the identifiers together with the key. This detects a key copied between rows. It does not provide separate passphrases, rollback protection or conceal the number of records. Do not copy this catalog to another device.
 
 The stable UUID directory owns the broker lock. Binding rechecks both IDs in the catalog under that lock. The SQLCipher key-value helper and its diagnostic context use only the incarnation subdirectory. Multiple opens share the same epoch. Calling `Owner.drain()` revokes all views of that epoch. Only the lifecycle coordinator should drain. Replacement, deletion, master-secret integration and the other database helpers remain unimplemented.
 
@@ -30,3 +30,13 @@ Install matching debug app and test APKs on a disposable API 35 emulator. Run `o
 
 1. With `catalogPhase=interrupt`, the test commits distinct values for two owners and kills its process during an uncommitted delete. Expect the runner to report a process crash.
 2. With `catalogPhase=recover`, require a passing test in a different process. It checks the interruption marker, opens both records from disk, verifies both committed values and removes the fixture. The crash alone is never a pass.
+
+## Messaging storage
+
+For catalog accounts the broker opens the key-value helper before the messaging helper. The latter uses the incarnation's database path and attachment directories. Its migration dependencies read the already-open key-value database. Catalog accounts have no legacy preference store. Index recovery runs on the affected connection and does not enqueue a job against the process-wide database.
+
+The attachment key is generated separately from the database key. The catalog seals it with a distinct purpose and both record IDs. A key-value-only account can acquire this key on first messaging open. Existing messaging or attachment files without the key stop the open. After leases drain, the broker closes the messaging helper, clears its attachment key bytes, closes the key-value helper and releases the file lock.
+
+The owner exposes message counts, search result IDs and draft operations. The underlying helpers stay within the lease. Delivery, notifications, sending, background jobs and other unconverted table operations still use legacy services. Do not register a catalog database as the process singleton or enable additional accounts.
+
+Run the process-death check above with a new fixture and `catalogPhase=interruptMessages` to interrupt a delete in the message database instead. Recovery must find both committed messages through search and read both original drafts.

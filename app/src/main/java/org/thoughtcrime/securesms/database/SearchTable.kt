@@ -13,6 +13,7 @@ import org.signal.core.database.SqlUtil
 import org.signal.core.database.withinTransaction
 import org.signal.core.util.ThreadUtil
 import org.signal.core.util.logging.Log
+import org.thoughtcrime.securesms.account.AccountDatabaseContext
 import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.thoughtcrime.securesms.dependencies.ApplicationDependencyProvider
 import org.thoughtcrime.securesms.jobs.RebuildMessageSearchIndexJob
@@ -24,6 +25,10 @@ import org.thoughtcrime.securesms.jobs.RebuildMessageSearchIndexJob
 class SearchTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTable(context, databaseHelper) {
   companion object {
     private val TAG = Log.tag(SearchTable::class.java)
+
+    internal fun rebuildOnConnection(db: SupportSQLiteDatabase) {
+      db.execSQL("INSERT INTO $FTS_TABLE_NAME($FTS_TABLE_NAME) VALUES('rebuild')")
+    }
 
     const val FTS_TABLE_NAME = "message_fts"
     const val ID = "rowid"
@@ -322,7 +327,7 @@ class SearchTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
    * Warning: This could be very expensive! (often seconds)
    */
   fun rebuildIndex(db: SQLiteDatabase = writableDatabase.sqlCipherDatabase) {
-    db.execSQL("INSERT INTO $FTS_TABLE_NAME($FTS_TABLE_NAME) VALUES('rebuild')")
+    rebuildOnConnection(db)
   }
 
   /**
@@ -377,14 +382,16 @@ class SearchTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
       Log.w(TAG, "[fullyResetTables] Recreating triggers...")
       CREATE_TRIGGERS.forEach { db.execSQL(it) }
 
-      // There are specific error recovery paths where this is run inside of database initialization, before the job manager is initialized
-      if (!AppDependencies.isInitialized) {
-        AppDependencies.init(ApplicationDependencyProvider(context as Application))
+      if (context is AccountDatabaseContext) {
+        // The global rebuild job opens the legacy database. Finish on this connection instead.
+        rebuildOnConnection(db)
+      } else {
+        // Recovery can run before the legacy job manager is initialized.
+        if (!AppDependencies.isInitialized) {
+          AppDependencies.init(ApplicationDependencyProvider(context as Application))
+        }
+        RebuildMessageSearchIndexJob.enqueue()
       }
-
-      RebuildMessageSearchIndexJob.enqueue()
-
-      Log.w(TAG, "[fullyResetTables] Done. Index will be rebuilt asynchronously)")
 
       if (useTransaction && db.inTransaction()) {
         db.setTransactionSuccessful()

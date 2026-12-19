@@ -18,6 +18,7 @@ package org.thoughtcrime.securesms.database
 
 import android.content.ContentValues
 import android.content.Context
+import org.thoughtcrime.securesms.account.AccountDatabaseContext
 import org.thoughtcrime.securesms.account.AccountStorage
 import android.database.Cursor
 import android.media.MediaDataSource
@@ -4405,7 +4406,9 @@ class AttachmentTable(
       }
     }
 
-    AppDependencies.databaseObserver.notifyAttachmentUpdatedObservers()
+    if (context !is AccountDatabaseContext) {
+      AppDependencies.databaseObserver.notifyAttachmentUpdatedObservers()
+    }
     return attachmentId
   }
 

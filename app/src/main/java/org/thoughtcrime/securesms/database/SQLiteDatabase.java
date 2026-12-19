@@ -51,6 +51,7 @@ public class SQLiteDatabase implements SupportSQLiteDatabase {
   private static final String NAME_LOCK  = "LOCK";
 
   private final net.zetetic.database.sqlcipher.SQLiteDatabase wrapped;
+  private final boolean reportSlowOperations;
 
   // SignalDatabase creates a new wrapper on each access. Share queues between wrappers for
   // the same connection, but never between different connections on the same thread.
@@ -64,7 +65,12 @@ public class SQLiteDatabase implements SupportSQLiteDatabase {
   }
 
   public SQLiteDatabase(net.zetetic.database.sqlcipher.SQLiteDatabase wrapped) {
+    this(wrapped, true);
+  }
+
+  SQLiteDatabase(net.zetetic.database.sqlcipher.SQLiteDatabase wrapped, boolean reportSlowOperations) {
     this.wrapped = wrapped;
+    this.reportSlowOperations = reportSlowOperations;
   }
 
   private void traceLockStart() {
@@ -332,7 +338,7 @@ public class SQLiteDatabase implements SupportSQLiteDatabase {
           }
         });
         long waitMs = (System.nanoTime() - waitStartNs) / 1_000_000L;
-        if (waitMs >= IssueReporter.SLOW_LOCK_LOW_PRIORITY_MS) {
+        if (reportSlowOperations && waitMs >= IssueReporter.SLOW_LOCK_LOW_PRIORITY_MS) {
           Throwable throwable = new Throwable();
           Log.w(TAG, "Slow write-lock acquire: waited " + waitMs + "ms to BEGIN", throwable);
           IssueReporter.noteSlowDatabaseLockAcquire(waitMs, throwable);
@@ -362,7 +368,7 @@ public class SQLiteDatabase implements SupportSQLiteDatabase {
     }
     if (holdStartNs != null) {
       long holdMs = (System.nanoTime() - holdStartNs) / 1_000_000L;
-      if (holdMs >= IssueReporter.SLOW_WRITE_LOW_PRIORITY_MS) {
+      if (reportSlowOperations && holdMs >= IssueReporter.SLOW_WRITE_LOW_PRIORITY_MS) {
         Throwable throwable = new Throwable();
         Log.w(TAG, "Slow transaction: held write lock for " + holdMs + "ms", throwable);
         IssueReporter.noteSlowDatabaseWrite("transaction hold", holdMs, throwable);
@@ -579,7 +585,7 @@ public class SQLiteDatabase implements SupportSQLiteDatabase {
 
     long elapsedMs = (System.nanoTime() - startNs) / 1_000_000L;
 
-    if (elapsedMs >= IssueReporter.SLOW_WRITE_LOW_PRIORITY_MS) {
+    if (reportSlowOperations && elapsedMs >= IssueReporter.SLOW_WRITE_LOW_PRIORITY_MS) {
       Throwable throwable = new Throwable();
       Log.w(TAG, "Slow direct write: " + methodName + " on " + table + " took " + elapsedMs + "ms (query=" + query + ")", throwable);
       IssueReporter.noteSlowDatabaseWrite(query, elapsedMs, throwable);
@@ -589,7 +595,7 @@ public class SQLiteDatabase implements SupportSQLiteDatabase {
   private void warnIfSlowQuery(String methodName, String table, String query, long startNs) {
     long elapsedMs = (System.nanoTime() - startNs) / 1_000_000L;
 
-    if (elapsedMs >= IssueReporter.SLOW_READ_LOW_PRIORITY_MS) {
+    if (reportSlowOperations && elapsedMs >= IssueReporter.SLOW_READ_LOW_PRIORITY_MS) {
       Throwable throwable = new Throwable();
       Log.w(TAG, "Slow query: " + methodName + " on " + table + " took " + elapsedMs + "ms (query=" + query + ")", throwable);
       IssueReporter.noteSlowDatabaseRead(query, elapsedMs, throwable);

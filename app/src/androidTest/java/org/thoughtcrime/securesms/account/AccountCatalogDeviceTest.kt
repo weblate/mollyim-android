@@ -4,12 +4,17 @@ import android.database.sqlite.SQLiteDatabase
 import android.os.Process
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertThrows
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.signal.storage.keyvalue.KeyValueDataSet
+import org.thoughtcrime.securesms.database.DraftTable
+import org.thoughtcrime.securesms.database.SignalDatabase
 import java.io.File
 import java.nio.file.Files
 import java.util.UUID
@@ -64,10 +69,51 @@ class AccountCatalogDeviceTest {
     directory.deleteRecursively()
   }
 
+  @Test fun encryptedAttachmentSurvivesReopenInItsIncarnation() {
+    val record = catalog.create()
+    val parts = File(directory, "${record.id}/${record.incarnation}/parts")
+    val bytes = "account attachment".toByteArray()
+    val owner = catalog.open(record)
+    try {
+      owner.withMessagesForTest { messages ->
+        val table = messages.attachmentTable
+        val id = table.insertWallpaper(bytes.inputStream())
+        val file = File(checkNotNull(table.getDataFilePath(id)))
+        assertEquals(parts.canonicalFile, file.canonicalFile.parentFile)
+        assertFalse(bytes.contentEquals(file.readBytes()))
+      }
+    } finally {
+      owner.drain()
+    }
+
+    val reopened = catalog.open(record)
+    try {
+      reopened.withMessagesForTest { messages ->
+        val table = messages.attachmentTable
+        val id = table.getAllWallpapers().single()
+        assertArrayEquals(bytes, table.getAttachmentStream(id, 0).use { it.readBytes() })
+      }
+    } finally {
+      reopened.drain()
+    }
+    directory.deleteRecursively()
+  }
+
+  @Test fun attachmentKeyLossCannotCreateAReplacement() {
+    val record = catalog.create()
+    catalog.open(record).drain()
+    SQLiteDatabase.openDatabase(File(directory, "catalog.db").path, null, SQLiteDatabase.OPEN_READWRITE).use {
+      it.execSQL("DELETE FROM attachment_keys")
+    }
+    assertThrows(IllegalStateException::class.java) { catalog.open(record) }
+    directory.deleteRecursively()
+  }
+
   @Test fun isolatedValuesSurviveReopen() {
+    val legacy = SignalDatabase.instance
     val phase = arguments.getString("catalogPhase")
     if (phase != null) {
-      require(arguments.containsKey("catalogFixture") && phase in setOf("interrupt", "recover"))
+      require(arguments.containsKey("catalogFixture") && phase in setOf("interrupt", "interruptMessages", "recover"))
     }
     if (phase == "recover") {
       assertNotEquals(Process.myPid(), File(directory, "interrupted").readText().toInt())
@@ -81,11 +127,19 @@ class AccountCatalogDeviceTest {
         try {
           a.writeDataSet(value("first"), emptyList())
           b.writeDataSet(value("second"), emptyList())
-          if (phase == "interrupt") interruptWrite(a)
+          seedMessages(a, first, "first")
+          seedMessages(b, second, "second")
+          a.withMessagesForTest { it.searchTable.fullyResetTables() }
+          assertEquals(listOf(42L), a.search(77, "first"))
+          assertEquals(emptyList<Long>(), a.search(77, "second"))
+          if (phase == "interrupt") a.withKeyValueForTest { interruptWrite(it.writableDatabase, "key_value") }
+          if (phase == "interruptMessages") a.withMessagesForTest { interruptWrite(it.rawWritableDatabase, "message") }
         } finally {
           a.drain()
         }
         assertThrows(IllegalStateException::class.java) { a.getDataSet() }
+        assertThrows(IllegalStateException::class.java) { a.messageCount(77) }
+        assertEquals(1, b.messageCount(77))
         assertEquals("second", b.getDataSet().getString("shared", null))
       } finally {
         b.drain()
@@ -97,26 +151,43 @@ class AccountCatalogDeviceTest {
     records.zip(listOf("first", "second")).forEach { (record, expected) ->
       val owner = reopened.open(record)
       try {
+        assertEquals(1, owner.messageCount(77))
+        assertEquals(listOf(42L), owner.search(77, expected))
+        assertEquals(expected, owner.drafts(77).single().value)
         assertEquals(expected, owner.getDataSet().getString("shared", null))
       } finally {
         owner.drain()
       }
     }
+    assertSame(legacy, SignalDatabase.instance)
     directory.deleteRecursively()
   }
 
-  private fun interruptWrite(owner: AccountCatalog.Owner) {
-    owner.withKeyValueForTest {
-      val database = it.writableDatabase
-      database.beginTransaction()
-      try {
-        database.execSQL("DELETE FROM key_value")
-        File(directory, "interrupted").writeText(Process.myPid().toString())
-        Process.killProcess(Process.myPid())
-        error("Process survived kill")
-      } finally {
-        database.endTransaction()
+  private fun seedMessages(owner: AccountCatalog.Owner, record: AccountCatalog.Record, body: String) {
+    owner.withMessagesForTest { helper ->
+      val expected = File(directory, "${record.id}/${record.incarnation}/${SignalDatabase.DATABASE_NAME}")
+      assertEquals(expected.canonicalFile, File(checkNotNull(helper.rawWritableDatabase.path)).canonicalFile)
+      helper.withTransaction { db ->
+        db.execSQL("INSERT INTO recipient (_id) VALUES (99)")
+        db.execSQL("INSERT INTO thread (_id, recipient_id) VALUES (77, 99)")
+        db.execSQL(
+          "INSERT INTO message (_id, date_sent, date_received, thread_id, from_recipient_id, to_recipient_id, type, body) VALUES (42, 1, 1, 77, 99, 99, 1, ?)",
+          arrayOf(body)
+        )
       }
+    }
+    owner.replaceDrafts(77, listOf(DraftTable.Draft(DraftTable.Draft.TEXT, body)))
+  }
+
+  private fun interruptWrite(database: net.zetetic.database.sqlcipher.SQLiteDatabase, table: String) {
+    database.beginTransaction()
+    try {
+      database.execSQL("DELETE FROM $table")
+      File(directory, "interrupted").writeText(Process.myPid().toString())
+      Process.killProcess(Process.myPid())
+      error("Process survived kill")
+    } finally {
+      database.endTransaction()
     }
   }
 
