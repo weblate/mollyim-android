@@ -13,8 +13,4 @@ interface ControlStore {
 
   /** Initializes replay state in the same state transaction, without replacing an existing replay record. */
   fun mutateWithReplayIfAbsent(replayIfAbsent: String, block: (ControlState) -> ControlState): ControlState
-
-  fun ensureReplayStateIfAbsent(replayIfAbsent: String) {
-    mutateWithReplayIfAbsent(replayIfAbsent) { it }
-  }
 }

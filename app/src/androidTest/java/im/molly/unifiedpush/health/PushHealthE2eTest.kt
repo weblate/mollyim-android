@@ -12,7 +12,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.fasterxml.jackson.databind.ObjectMapper
 import im.molly.unifiedpush.UnifiedPushConnectorTestStore
 import im.molly.unifiedpush.components.settings.app.notifications.UnifiedPushSettingsViewModel
-import im.molly.unifiedpush.enrollment.EnrollmentExporter
+import im.molly.unifiedpush.enrollment.writePairingEnrollmentForHost
 import im.molly.unifiedpush.model.MollySocketDevice
 import im.molly.unifiedpush.receiver.EncryptedPush
 import im.molly.unifiedpush.receiver.LockedPushState
@@ -161,7 +161,7 @@ class PushHealthE2eTest {
 
     // Enrollment proven by a first wake, as in the endpoint update test.
     File(dir, "inject-ids.txt").delete()
-    EnrollmentExporter.exportWithEpoch(context, null, im.molly.unifiedpush.enrollment.ExportMode.NEW_INTENT, isDistributorActive = { true })
+    writePairingEnrollmentForHost(dir)
     File(dir, "ready.txt").writeText("ready")
     waitFor("first wake", 180) { File(dir, "inject-ids.txt").exists() }
     inject(File(dir, "inject-wake.bin").readBytes())

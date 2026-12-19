@@ -10,8 +10,8 @@ import android.content.Intent
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import im.molly.unifiedpush.UnifiedPushConnectorTestStore
-import im.molly.unifiedpush.enrollment.EnrollmentExporter
-import im.molly.unifiedpush.enrollment.ExportMode
+import im.molly.unifiedpush.enrollment.createPairingEnrollment
+import im.molly.unifiedpush.enrollment.writePairingEnrollmentForHost
 import im.molly.unifiedpush.components.settings.app.notifications.updateMollySocket
 import im.molly.unifiedpush.model.MollySocket
 import im.molly.unifiedpush.model.MollySocketDevice
@@ -72,13 +72,6 @@ class EncryptedPushReceiverTest {
     values.lastReceivedTime = 0
     LockedPushState.setEncryptedEnrollment(context, false)
   }
-
-  private fun export(): EnrollmentExporter.Export = EnrollmentExporter.exportWithEpoch(
-    context,
-    null,
-    ExportMode.NEW_INTENT,
-    isDistributorActive = { true },
-  )
 
   private fun identityFor(epoch: Long): Pair<String, String> {
     val state = values.controlState
@@ -148,7 +141,7 @@ class EncryptedPushReceiverTest {
   @Test
   fun injectedPushesAreAcceptedOrRejectedAsTheContractSays() {
     registerConnector()
-    export()
+    createPairingEnrollment()
     // The export alone switches nothing: the server has not proven it imported the file.
     assertEquals(0L, values.enrollmentEpoch)
     assertEquals(1L, values.pendingEnrollmentEpoch)
@@ -205,12 +198,12 @@ class EncryptedPushReceiverTest {
   @Test
   fun anExportNeverImportedKeepsTheActiveEpochAccepted() {
     registerConnector()
-    export()
+    createPairingEnrollment()
     val first = UUID.randomUUID().toString()
     accepted(encrypt(eventJson(id = first)), first)
     assertEquals(1L, values.enrollmentEpoch)
     // Re-export at the server's epoch 1: pending 2, nothing else changes.
-    EnrollmentExporter.exportWithEpoch(context, 1, ExportMode.NEW_INTENT, isDistributorActive = { true })
+    createPairingEnrollment(1)
     assertEquals(1L, values.enrollmentEpoch)
     assertEquals(2L, values.pendingEnrollmentEpoch)
     val second = UUID.randomUUID().toString()
@@ -228,7 +221,7 @@ class EncryptedPushReceiverTest {
   @Test
   fun lockedStateDropsEncryptedPushesAndKeepsNewEndpoints() {
     registerConnector()
-    export()
+    createPairingEnrollment()
     val wakeId = UUID.randomUUID().toString()
     accepted(encrypt(eventJson(id = wakeId)), wakeId)
     values.mutateControl(EncryptedPush.ReplayState(now() - 1, emptyList()).serialize()) { it }
@@ -285,7 +278,7 @@ class EncryptedPushReceiverTest {
     val dir = context.getExternalFilesDir(null)!!
     File(dir, "inject-wake.bin").delete()
     File(dir, "inject-ids.txt").delete()
-    export()
+    writePairingEnrollmentForHost(dir)
     File(dir, "ready.txt").writeText("ready")
     val deadline = System.currentTimeMillis() + 180_000
     while (!File(dir, "inject-ids.txt").exists() && System.currentTimeMillis() < deadline) Thread.sleep(250)
