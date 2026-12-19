@@ -842,7 +842,7 @@ class UnifiedPushRefreshJobTest {
 
     val createEntered = CountDownLatch(1)
     val finishCreate = CountDownLatch(1)
-    every { MollySocketRepository.createDevice(any()) } answers {
+    every { MollySocketRepository.createDevice(any(), any()) } answers {
       createEntered.countDown()
       check(finishCreate.await(5, TimeUnit.SECONDS))
       created
@@ -908,7 +908,7 @@ class UnifiedPushRefreshJobTest {
       .onRun()
 
     assertEquals(RegistrationStatus.PENDING, unifiedPush.registrationStatus)
-    verify(exactly = 0) { MollySocketRepository.createDevice(any()) }
+    verify(exactly = 0) { MollySocketRepository.createDevice(any(), any()) }
     verify(exactly = 0) { MollySocketRepository.registerDeviceOnServer(any(), any(), any(), any()) }
   }
 
@@ -952,7 +952,7 @@ class UnifiedPushRefreshJobTest {
     newRefreshJob().onRun()
 
     assertEquals(RegistrationStatus.REGISTERED, unifiedPush.registrationStatus)
-    verify(exactly = 0) { MollySocketRepository.createDevice(any()) }
+    verify(exactly = 0) { MollySocketRepository.createDevice(any(), any()) }
     verify(exactly = 0) { MollySocketRepository.registerDeviceOnServer(any(), any(), any(), any()) }
   }
 
@@ -971,7 +971,7 @@ class UnifiedPushRefreshJobTest {
     every { UnifiedPushDistributor.checkIfActive() } returns true
     every { AppDependencies.resetNetwork(any()) } returns Unit
     every { MollySocketRepository.getDeviceStatus(device) } returns LinkStatus.NOT_LINKED
-    every { MollySocketRepository.createDevice(any()) } returns created
+    every { MollySocketRepository.createDevice(any(), any()) } returns created
 
     val job = UnifiedPushRefreshJob(testPing = false, fromNewEndpoint = true)
       .apply { setContext(ApplicationProvider.getApplicationContext()) }
@@ -979,7 +979,7 @@ class UnifiedPushRefreshJobTest {
 
     assertEquals(created, storedDevice)
     assertEquals(RegistrationStatus.PENDING, unifiedPush.registrationStatus)
-    verify(exactly = 1) { MollySocketRepository.createDevice(any()) }
+    verify(exactly = 1) { MollySocketRepository.createDevice(any(), any()) }
     verify(exactly = 0) { MollySocketRepository.registerDeviceOnServer(any(), any(), any(), any()) }
   }
 
@@ -990,7 +990,7 @@ class UnifiedPushRefreshJobTest {
     val created = MollySocketDevice(deviceId = 6, password = "new-relay-credential")
     val generation = UnifiedPushLifecycle.currentGeneration()
     storedDevice = null
-    every { MollySocketRepository.createDevice(any()) } answers {
+    every { MollySocketRepository.createDevice(any(), any()) } answers {
       // A distributor can repeat its saved subscription while the HTTP linking request is in flight.
       UnifiedPushReceiver().onNewEndpoint(context, savedEndpoint(), "fixture-instance")
       created
@@ -1005,7 +1005,7 @@ class UnifiedPushRefreshJobTest {
     assertEquals("a repeated subscription must not retire the linking job's generation", generation, UnifiedPushLifecycle.currentGeneration())
     assertEquals(created, storedDevice)
     assertEquals(RegistrationStatus.REGISTERED, storedStatus)
-    verify(exactly = 1) { MollySocketRepository.createDevice(any()) }
+    verify(exactly = 1) { MollySocketRepository.createDevice(any(), any()) }
     verify(exactly = 1) { MollySocketRepository.registerDeviceOnServer(any(), created, "https://push.example.invalid/endpoint", false) }
     verify(exactly = 0) { MollySocketRepository.removeDevice(created) }
   }
@@ -1033,7 +1033,7 @@ class UnifiedPushRefreshJobTest {
     assertEquals(RegistrationStatus.REGISTERED, storedStatus)
     verify(exactly = 1) { anyConstructed<UnifiedPushNotificationBuilder>().setNotificationTest() }
     verify(exactly = 1) { MollySocketRepository.registerDeviceOnServer(any(), device, "https://push.example.invalid/endpoint", true) }
-    verify(exactly = 0) { MollySocketRepository.createDevice(any()) }
+    verify(exactly = 0) { MollySocketRepository.createDevice(any(), any()) }
   }
 
   /** Uses the real receiver and lifecycle, with only network, notification and sealed-storage effects replaced. */
@@ -1174,8 +1174,8 @@ class UnifiedPushRefreshJobTest {
     val created = MollySocketDevice(41, "secret-for-redaction")
     val setupFailure = IOException("setup failed")
     val removalFailure = IOException("unlink failed")
-    every { MollySocketRepository.createDevice(any()) } answers {
-      try { firstArg<(MollySocketDevice) -> Unit>()(created) } catch (e: Exception) { setupFailure.addSuppressed(e) }
+    every { MollySocketRepository.createDevice(any(), any()) } answers {
+      try { secondArg<(MollySocketDevice) -> Unit>()(created) } catch (e: Exception) { setupFailure.addSuppressed(e) }
       throw setupFailure
     }
     every { MollySocketRepository.removeDevice(created) } throws removalFailure
@@ -1202,7 +1202,7 @@ class UnifiedPushRefreshJobTest {
     val created = MollySocketDevice(44, "fresh-secret")
     val entered = CountDownLatch(1)
     val finish = CountDownLatch(1)
-    every { MollySocketRepository.createDevice(any()) } answers {
+    every { MollySocketRepository.createDevice(any(), any()) } answers {
       entered.countDown()
       check(finish.await(5, TimeUnit.SECONDS))
       created
@@ -1220,7 +1220,7 @@ class UnifiedPushRefreshJobTest {
       }
       finish.countDown()
       assertEquals(created, first.get(5, TimeUnit.SECONDS))
-      verify(exactly = 1) { MollySocketRepository.createDevice(any()) }
+      verify(exactly = 1) { MollySocketRepository.createDevice(any(), any()) }
     } finally {
       finish.countDown()
       secondLease.close()
@@ -1233,9 +1233,9 @@ class UnifiedPushRefreshJobTest {
     val store = provisioningStore()
     val created = MollySocketDevice(43, "secret-for-redaction")
     val setupFailure = IOException("setup failed")
-    every { MollySocketRepository.createDevice(any()) } answers {
+    every { MollySocketRepository.createDevice(any(), any()) } answers {
       store.storage.delegate.nextWriteFailure = IllegalStateException("intent write failed")
-      try { firstArg<(MollySocketDevice) -> Unit>()(created) } catch (e: Exception) { setupFailure.addSuppressed(e) }
+      try { secondArg<(MollySocketDevice) -> Unit>()(created) } catch (e: Exception) { setupFailure.addSuppressed(e) }
       throw setupFailure
     }
     every { MollySocketRepository.removeDevice(created) } returns Unit
@@ -1250,8 +1250,8 @@ class UnifiedPushRefreshJobTest {
     val store = provisioningStore()
     val created = MollySocketDevice(42, "secret-for-redaction")
     val setupFailure = IOException("setup failed")
-    every { MollySocketRepository.createDevice(any()) } answers {
-      firstArg<(MollySocketDevice) -> Unit>()(created)
+    every { MollySocketRepository.createDevice(any(), any()) } answers {
+      secondArg<(MollySocketDevice) -> Unit>()(created)
       throw setupFailure
     }
     every { MollySocketRepository.removeDevice(created) } returns Unit
@@ -1267,7 +1267,7 @@ class UnifiedPushRefreshJobTest {
     store.values.vapidKeySynced = false
     assertFalse(store.rebuilt().vapidKeySynced)
     val created = MollySocketDevice(deviceId = 11, password = "fresh-relay-credential")
-    every { MollySocketRepository.createDevice(any()) } returns created
+    every { MollySocketRepository.createDevice(any(), any()) } returns created
     val gate = CountDownLatch(1)
     store.executor.gate = gate
 
@@ -1296,7 +1296,7 @@ class UnifiedPushRefreshJobTest {
   fun `failed backing write removes the fresh device and never reaches the relay`() {
     val store = provisioningStore()
     val created = MollySocketDevice(deviceId = 12, password = "fresh-relay-credential")
-    every { MollySocketRepository.createDevice(any()) } returns created
+    every { MollySocketRepository.createDevice(any(), any()) } returns created
     every { MollySocketRepository.removeDevice(created) } returns Unit
     store.storage.delegate.nextWriteFailure = IllegalStateException("synthetic backing write failure")
 
@@ -1314,7 +1314,7 @@ class UnifiedPushRefreshJobTest {
   fun `rejected backing write removes the fresh device and never reaches the relay`() {
     val store = provisioningStore()
     val created = MollySocketDevice(deviceId = 13, password = "fresh-relay-credential")
-    every { MollySocketRepository.createDevice(any()) } returns created
+    every { MollySocketRepository.createDevice(any(), any()) } returns created
     every { MollySocketRepository.removeDevice(created) } returns Unit
     store.executor.rejectNext = true
 
@@ -1333,7 +1333,7 @@ class UnifiedPushRefreshJobTest {
     val created = MollySocketDevice(deviceId = 14, password = "fresh-relay-credential")
     val writeFailure = IllegalStateException("synthetic backing write failure")
     val removalFailure = IOException("synthetic removal failure")
-    every { MollySocketRepository.createDevice(any()) } returns created
+    every { MollySocketRepository.createDevice(any(), any()) } returns created
     every { MollySocketRepository.removeDevice(created) } throws removalFailure
     store.storage.delegate.nextWriteFailure = writeFailure
 
@@ -1351,7 +1351,7 @@ class UnifiedPushRefreshJobTest {
   fun `acknowledgement failure after the write clears the fresh record only after removal`() {
     val store = provisioningStore()
     val created = MollySocketDevice(deviceId = 15, password = "fresh-relay-credential")
-    every { MollySocketRepository.createDevice(any()) } returns created
+    every { MollySocketRepository.createDevice(any(), any()) } returns created
     every { MollySocketRepository.removeDevice(created) } answers {
       assertEquals("the write took effect even though it was not acknowledged", created, store.rebuilt().device)
       assertTrue("the current process must reject the exact credential during removal", store.values.isProvisioningPending(created))
@@ -1373,7 +1373,7 @@ class UnifiedPushRefreshJobTest {
   fun `failed acknowledgement of guard removal does not unlink an acknowledged credential`() {
     val store = provisioningStore()
     val created = MollySocketDevice(deviceId = 16, password = "fresh-relay-credential")
-    every { MollySocketRepository.createDevice(any()) } returns created
+    every { MollySocketRepository.createDevice(any(), any()) } returns created
     every { MollySocketRepository.getDeviceStatus(created) } returns LinkStatus.LINKED
     store.storage.afterWrite = { dataSet ->
       if (dataSet.containsKey("mollysocket.deviceId")) store.storage.failReadAfterNextWrite = true
@@ -1394,7 +1394,7 @@ class UnifiedPushRefreshJobTest {
   fun `acknowledgement failure with failed removal keeps the written record`() {
     val store = provisioningStore()
     val created = MollySocketDevice(deviceId = 16, password = "fresh-relay-credential")
-    every { MollySocketRepository.createDevice(any()) } returns created
+    every { MollySocketRepository.createDevice(any(), any()) } returns created
     every { MollySocketRepository.removeDevice(created) } throws IOException("synthetic removal failure")
     store.storage.failReadAfterNextWrite = true
 
@@ -1410,7 +1410,7 @@ class UnifiedPushRefreshJobTest {
     val store = provisioningStore()
     val created = MollySocketDevice(deviceId = 17, password = "fresh-relay-credential")
     val replacement = MollySocketDevice(deviceId = 17, password = "replacement-relay-credential")
-    every { MollySocketRepository.createDevice(any()) } returns created
+    every { MollySocketRepository.createDevice(any(), any()) } returns created
     every { MollySocketRepository.removeDevice(created) } answers {
       store.values.device = replacement
       Unit
@@ -1438,7 +1438,7 @@ class UnifiedPushRefreshJobTest {
         transitionDraining.countDown()
       }
     }
-    every { MollySocketRepository.createDevice(any()) } returns created
+    every { MollySocketRepository.createDevice(any(), any()) } returns created
     every { MollySocketRepository.removeDevice(created) } answers {
       assertEquals(created, store.rebuilt().device)
       synchronized(UnifiedPushLifecycle.monitor) {
@@ -1483,7 +1483,7 @@ class UnifiedPushRefreshJobTest {
   fun `compensating cleanup clears the revoked device without clearing another caller's pending invalidation`() {
     val store = provisioningStore()
     val created = MollySocketDevice(deviceId = 19, password = "fresh-relay-credential")
-    every { MollySocketRepository.createDevice(any()) } returns created
+    every { MollySocketRepository.createDevice(any(), any()) } returns created
     every { MollySocketRepository.removeDevice(created) } answers {
       synchronized(UnifiedPushLifecycle.monitor) {
         UnifiedPushLifecycle.invalidateLocked()
@@ -1520,7 +1520,7 @@ class UnifiedPushRefreshJobTest {
     val store = provisioningStore()
     val created = MollySocketDevice(deviceId = 22, password = "fresh-relay-credential")
     val transitionRan = AtomicBoolean()
-    every { MollySocketRepository.createDevice(any()) } returns created
+    every { MollySocketRepository.createDevice(any(), any()) } returns created
     every { MollySocketRepository.removeDevice(created) } answers {
       signalStore.stubUnifiedPush {
         val cleanupHasInvalidated = !Thread.holdsLock(UnifiedPushLifecycle.monitor) &&
@@ -1564,7 +1564,7 @@ class UnifiedPushRefreshJobTest {
         transitionDraining.countDown()
       }
     }
-    every { MollySocketRepository.createDevice(any()) } returns created
+    every { MollySocketRepository.createDevice(any(), any()) } returns created
     every { MollySocketRepository.removeDevice(created) } answers {
       transitionFuture = transitionExecutor.submit {
         try {
@@ -1606,7 +1606,7 @@ class UnifiedPushRefreshJobTest {
     val store = provisioningStore()
     val created = MollySocketDevice(deviceId = 21, password = "fresh-relay-credential")
     val clearWriteFailure = IllegalStateException("synthetic clear backing write failure")
-    every { MollySocketRepository.createDevice(any()) } returns created
+    every { MollySocketRepository.createDevice(any(), any()) } returns created
     every { MollySocketRepository.removeDevice(created) } answers {
       store.storage.beforeWrite = { dataSet ->
         if (dataSet.containsKey("mollysocket.deviceId") && dataSet.getInteger("mollysocket.deviceId", -1) == 0) {
@@ -1642,7 +1642,7 @@ class UnifiedPushRefreshJobTest {
   fun `failed clear acknowledgement surfaces as suppressed alongside the original provisioning error`() {
     val store = provisioningStore()
     val created = MollySocketDevice(deviceId = 22, password = "fresh-relay-credential")
-    every { MollySocketRepository.createDevice(any()) } returns created
+    every { MollySocketRepository.createDevice(any(), any()) } returns created
     every { MollySocketRepository.removeDevice(created) } answers {
       store.storage.beforeWrite = { dataSet ->
         if (dataSet.containsKey("mollysocket.deviceId") && dataSet.getInteger("mollysocket.deviceId", -1) == 0) {
@@ -1821,7 +1821,7 @@ class UnifiedPushRefreshJobTest {
   fun `restart retries a linked relay after compensating removal was ambiguous`() {
     val store = provisioningStore()
     val created = MollySocketDevice(deviceId = 23, password = "fresh-relay-credential")
-    every { MollySocketRepository.createDevice(any()) } returns created
+    every { MollySocketRepository.createDevice(any(), any()) } returns created
     every { MollySocketRepository.removeDevice(created) } answers {
       assertEquals(created, store.rebuilt().pendingRelayCleanup?.device)
       assertEquals(false, store.rebuilt().pendingRelayCleanup?.unlinkConfirmed)

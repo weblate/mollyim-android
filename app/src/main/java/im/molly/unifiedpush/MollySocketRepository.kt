@@ -48,15 +48,22 @@ object MollySocketRepository {
 
   private val MEDIA_TYPE_JSON = "application/json; charset=utf-8".toMediaType()
 
-  private const val DEVICE_NAME = "MollySocket"
+  /**
+   * The server a new linked device is for. Only a pairing offer proves the server is CollieSocket; every other route
+   * (a MollySocket URL, an air-gapped setup, or no server chosen yet) keeps the name a legacy MollySocket expects.
+   */
+  enum class BridgeKind(val deviceName: String) {
+    LEGACY("MollySocket"),
+    COLLIESOCKET("CollieSocket"),
+  }
 
   @Throws(IOException::class, DeviceLimitExceededException::class)
-  fun createDevice(cleanupDevice: (MollySocketDevice) -> Unit): MollySocketDevice {
-    Log.d(TAG, "Creating device for MollySocket")
+  fun createDevice(kind: BridgeKind = BridgeKind.LEGACY, cleanupDevice: (MollySocketDevice) -> Unit): MollySocketDevice {
+    Log.d(TAG, "Creating device for $kind relay")
 
     val password = Util.getSecret(18)
     val device = MollySocketDevice(
-      deviceId = registerNewDevice(password),
+      deviceId = registerNewDevice(password, kind.deviceName),
       password = password,
     )
 
@@ -82,13 +89,13 @@ object MollySocketRepository {
   }
 
   @Throws(IOException::class, DeviceLimitExceededException::class)
-  private fun registerNewDevice(password: String): Int {
+  private fun registerNewDevice(password: String, deviceName: String): Int {
     val fetchResult = AppDependencies.linkDeviceApi.getDeviceVerificationCode()
     val verificationCode = fetchResult.successOrThrow()
 
     val registrationId = KeyHelper.generateRegistrationId(false)
     val encryptedDeviceName = DeviceNameCipher.encryptDeviceName(
-      DEVICE_NAME.toByteArray(), SignalStore.account.aciIdentityKey
+      deviceName.toByteArray(), SignalStore.account.aciIdentityKey
     )
 
     // Numberless accounts have no PNI, and the service omits both its registration ID and its
