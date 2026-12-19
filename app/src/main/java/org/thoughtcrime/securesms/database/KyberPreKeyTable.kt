@@ -134,7 +134,7 @@ class KyberPreKeyTable(context: Context, databaseHelper: SignalDatabase) : Datab
           .where("$ACCOUNT_ID = ? AND $KEY_ID = ? AND $LAST_RESORT = ?", serviceId.toAccountId(), kyberPreKeyId, 0)
           .run()
       } else {
-        SignalDatabase.lastResortKeyTuples.insert(
+        databaseHelper.lastResortKeyTuples.insert(
           kyberPreKeyRowId = lastResortRowId,
           signedKeyId = signedPreKeyId,
           publicKey = baseKey
@@ -152,7 +152,7 @@ class KyberPreKeyTable(context: Context, databaseHelper: SignalDatabase) : Datab
   fun hasUsedLastResortKeySet(serviceId: ServiceId, kyberPreKeyId: Int, signedPreKeyId: Int, baseKey: ECPublicKey): Boolean {
     val lastResortRowId = getLastResortRowId(readableDatabase, serviceId, kyberPreKeyId)
 
-    return lastResortRowId >= 0 && SignalDatabase.lastResortKeyTuples.exists(lastResortRowId, signedPreKeyId, baseKey)
+    return lastResortRowId >= 0 && databaseHelper.lastResortKeyTuples.exists(lastResortRowId, signedPreKeyId, baseKey)
   }
 
   private fun getLastResortRowId(db: SQLiteDatabase, serviceId: ServiceId, kyberPreKeyId: Int): Int {

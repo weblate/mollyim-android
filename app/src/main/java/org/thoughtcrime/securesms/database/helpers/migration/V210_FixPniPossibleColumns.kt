@@ -10,7 +10,6 @@ import org.signal.core.database.SqlUtil
 import org.signal.core.models.ServiceId
 import org.signal.core.util.logging.Log
 import org.signal.core.util.requireString
-import org.signal.storage.keyvalue.KeyValueDatabase
 import org.thoughtcrime.securesms.database.SQLiteDatabase
 
 /**
@@ -22,12 +21,12 @@ import org.thoughtcrime.securesms.database.SQLiteDatabase
  * then become PNP enabled.
  */
 @Suppress("ClassName")
-object V210_FixPniPossibleColumns : SignalDatabaseMigration {
+object V210_FixPniPossibleColumns : StorageMigration {
 
   private val TAG = Log.tag(V210_FixPniPossibleColumns::class.java)
 
-  override fun migrate(context: Application, db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-    val pni = getLocalPni(context)?.toStringWithoutPrefix()
+  override fun migrate(context: Application, db: SQLiteDatabase, oldVersion: Int, newVersion: Int, dependencies: MigrationDependencies) {
+    val pni = getLocalPni(context, dependencies)?.toStringWithoutPrefix()
 
     if (pni == null) {
       Log.i(TAG, "No local PNI, nothing to migrate")
@@ -43,9 +42,9 @@ object V210_FixPniPossibleColumns : SignalDatabaseMigration {
     db.execSQL("UPDATE OR IGNORE signed_prekeys SET account_id = 'PNI:' || account_id WHERE account_id = '$pni'")
   }
 
-  private fun getLocalPni(context: Application): ServiceId.PNI? {
-    if (KeyValueDatabase.exists(context)) {
-      val keyValueDatabase = KeyValueDatabase.getInstance(context).readableDatabase
+  private fun getLocalPni(context: Application, dependencies: MigrationDependencies): ServiceId.PNI? {
+    if (dependencies.keyValueExists(context)) {
+      val keyValueDatabase = dependencies.keyValueDatabase(context)
       keyValueDatabase.query("key_value", arrayOf("value"), "key IN (?, ?)", SqlUtil.buildArgs("account.pni", "account.1.pni"), null, null, null).use { cursor ->
         return if (cursor.moveToFirst()) {
           ServiceId.PNI.parseOrNull(cursor.requireString("value"))

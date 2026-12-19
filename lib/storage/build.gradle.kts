@@ -37,5 +37,6 @@ dependencies {
   implementation(libs.kotlinx.coroutines.core)
 
   testImplementation(testLibs.assertk)
+  testImplementation(testLibs.mockk)
   testImplementation(libs.androidx.sqlite.framework)
 }

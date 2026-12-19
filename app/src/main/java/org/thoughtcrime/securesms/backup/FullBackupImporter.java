@@ -517,6 +517,12 @@ public class FullBackupImporter extends FullBackupBase {
     boolean isDefaultFile = defaultSharedPreferencesFileNames.contains(preference.file_);
     boolean isHistoricalFile = historicalSharedPreferencesFileNames.contains(preference.file_);
 
+    // Restore imports content into the already-open local database, never its encryption key.
+    if ((isDefaultFile || isHistoricalFile) && PlainTextKeyValueStore.isDatabaseSecretKey(preference.key)) {
+      Log.w(TAG, "Skipping database secret in backup preferences");
+      return;
+    }
+
     if (isHistoricalFile && !isDefaultFile && !isRestorableMollyPreference(preference)) {
       Log.i(TAG, "Skipping unsupported historical preference");
       return;

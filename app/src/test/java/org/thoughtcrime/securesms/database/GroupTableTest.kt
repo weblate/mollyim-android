@@ -312,15 +312,15 @@ class GroupTableTest {
       assertTrue("Resolve the recipient mapping inside the group write transaction", db.inTransaction())
       callOriginal()
     }
-    mockkStatic(RemappedRecords::class)
+    val original = SignalDatabase.instance!!.remappedRecordsResolver
+    SignalDatabase.instance!!.remappedRecordsResolver = controlled
     try {
-      every { RemappedRecords.getInstance() } returns controlled
       val groupRecord = groupTable.getGroup(v2Group).get()
       assertEquals(1, trims.get())
       assertEquals(setOf(recipients.self, bob), groupRecord.members.toSet())
       db.query("PRAGMA foreign_key_check").use { assertEquals(0, it.count) }
     } finally {
-      unmockkStatic(RemappedRecords::class)
+      SignalDatabase.instance!!.remappedRecordsResolver = original
     }
   }
 
@@ -337,14 +337,14 @@ class GroupTableTest {
       trims.incrementAndGet()
       SignalDatabase.remappedRecords.trimStaleMappings()
     })
-    mockkStatic(RemappedRecords::class)
+    val original = SignalDatabase.instance!!.remappedRecordsResolver
+    SignalDatabase.instance!!.remappedRecordsResolver = controlled
     try {
-      every { RemappedRecords.getInstance() } returns controlled
       val groupRecord = groupTable.getGroup(v2Group).get()
       assertEquals(1, trims.get())
       assertEquals(setOf(recipients.self, alice), groupRecord.members.toSet())
     } finally {
-      unmockkStatic(RemappedRecords::class)
+      SignalDatabase.instance!!.remappedRecordsResolver = original
     }
   }
 

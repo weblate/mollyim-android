@@ -65,15 +65,16 @@ object AccountDataArchiveProcessor {
     val donationCurrency = signalStore.inAppPaymentValues.getRecurringDonationCurrency()
     val donationSubscriber = db.inAppPaymentSubscriberTable.getByCurrencyCode(donationCurrency.currencyCode)
 
-    val chatColors = SignalStore.chatColors.chatColors
-    val chatWallpaper = SignalStore.wallpaper.currentRawWallpaper
+    val values = AccountDataExportValues(signalStore)
+    val chatColors = values.chatColors
+    val chatWallpaper = values.chatWallpaper
 
     val backupSubscriberRecord = db.inAppPaymentSubscriberTable.getBackupsSubscriber()
 
     val screenLockTimeoutMinutes = signalStore.settingsValues.syncedScreenLockTimeoutMinutes?.toInt()
 
-    val mobileAutoDownload = SignalStore.settings.mobileMediaDownloadAllowed
-    val wifiAutoDownload = SignalStore.settings.wifiMediaDownloadAllowed
+    val mobileAutoDownload = values.mobileMediaDownloadAllowed
+    val wifiAutoDownload = values.wifiMediaDownloadAllowed
 
     val username = selfRecord.username?.takeIf { it.isValidUsername() }
 
@@ -85,7 +86,7 @@ object AccountDataArchiveProcessor {
           familyName = selfRecord.signalProfileName.familyName,
           avatarUrlPath = ProfileAvatarUrl.toLegacyPath(selfRecord.signalProfileAvatar),
           avatarUrl = selfRecord.signalProfileAvatar ?: "",
-          svrPin = SignalStore.svr.pin ?: "",
+          svrPin = values.pin,
           username = username,
           usernameLink = if (username != null && signalStore.accountValues.usernameLink != null) {
             AccountData.UsernameLink(
@@ -98,10 +99,10 @@ object AccountDataArchiveProcessor {
           },
           accountSettings = AccountData.AccountSettings(
             storyViewReceiptsEnabled = signalStore.storyValues.viewedReceiptsEnabled,
-            typingIndicators = SignalStore.settings.isTypingIndicatorsEnabled,
-            readReceipts = SignalStore.settings.isReadReceiptsEnabled,
-            sealedSenderIndicators = SignalStore.settings.isShowUnidentifiedDeliveryIndicatorsEnabled,
-            allowSealedSenderFromAnyone = SignalStore.settings.isUniversalUnidentifiedAccess,
+            typingIndicators = values.isTypingIndicatorsEnabled,
+            readReceipts = values.isReadReceiptsEnabled,
+            sealedSenderIndicators = values.isShowUnidentifiedDeliveryIndicatorsEnabled,
+            allowSealedSenderFromAnyone = values.isUniversalUnidentifiedAccess,
             linkPreviews = signalStore.settingsValues.isLinkPreviewsEnabled,
             notDiscoverableByPhoneNumber = signalStore.phoneNumberPrivacyValues.phoneNumberDiscoverabilityMode == PhoneNumberDiscoverabilityMode.NOT_DISCOVERABLE,
             phoneNumberSharingMode = signalStore.phoneNumberPrivacyValues.phoneNumberSharingMode.toRemotePhoneNumberSharingMode(),
@@ -151,9 +152,9 @@ object AccountDataArchiveProcessor {
           backupsSubscriberData = backupSubscriberRecord?.toIAPSubscriberData(),
           androidSpecificSettings = AccountData.AndroidSpecificSettings(
             useSystemEmoji = signalStore.settingsValues.isPreferSystemEmoji,
-            screenshotSecurity = SignalStore.settings.isScreenSecurityEnabled,
+            screenshotSecurity = values.isScreenSecurityEnabled,
             navigationBarSize = signalStore.settingsValues.useCompactNavigationBar.toRemoteNavigationBarSize()
-          ).takeUnless { Environment.IS_INSTRUMENTATION && SignalStore.backup.importedEmptyAndroidSettings },
+          ).takeUnless { Environment.IS_INSTRUMENTATION && values.importedEmptyAndroidSettings },
           bioText = selfRecord.about ?: "",
           bioEmoji = selfRecord.aboutEmoji ?: ""
         )
@@ -554,4 +555,19 @@ object AccountDataArchiveProcessor {
       SettingsValues.UnreadBadgeType.UNKNOWN_BADGE_TYPE -> AccountData.AccountSettings.UnreadBadgeType.UNREAD_MESSAGES
     }
   }
+}
+
+/** Reads account-frame values from the same store as the rest of the export. */
+internal class AccountDataExportValues(private val store: SignalStore) {
+  val chatColors = store.chatColorsValues.chatColors
+  val chatWallpaper = store.wallpaperValues.currentRawWallpaper
+  val pin = store.svrValues.pin ?: ""
+  val mobileMediaDownloadAllowed = store.settingsValues.mobileMediaDownloadAllowed
+  val wifiMediaDownloadAllowed = store.settingsValues.wifiMediaDownloadAllowed
+  val isTypingIndicatorsEnabled = store.settingsValues.isTypingIndicatorsEnabled
+  val isReadReceiptsEnabled = store.settingsValues.isReadReceiptsEnabled
+  val isShowUnidentifiedDeliveryIndicatorsEnabled = store.settingsValues.isShowUnidentifiedDeliveryIndicatorsEnabled
+  val isUniversalUnidentifiedAccess = store.settingsValues.isUniversalUnidentifiedAccess
+  val isScreenSecurityEnabled = store.settingsValues.isScreenSecurityEnabled
+  val importedEmptyAndroidSettings get() = store.backupValues.importedEmptyAndroidSettings
 }

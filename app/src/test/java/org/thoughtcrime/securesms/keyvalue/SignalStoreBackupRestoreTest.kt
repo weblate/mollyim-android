@@ -10,6 +10,7 @@ import androidx.test.core.app.ApplicationProvider
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
+import org.junit.Assert.assertFalse
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -75,6 +76,32 @@ class SignalStoreBackupRestoreTest {
     assertEquals("all", SignalStore.settings.messageNotificationsPrivacy.toString())
     assertEquals("dark", PlainTextKeyValueStore.theme)
     assertTrue(PlainTextKeyValueStore.isSystemEmojiPreferred)
+  }
+
+  @Test
+  fun `store callbacks use their own account even when the facade points elsewhere`() {
+    val aData = KeyValueDataSet().apply { putBoolean("account.is_registered", true) }
+    val bData = KeyValueDataSet().apply { putBoolean("account.is_registered", false) }
+    val a = SignalStore(context, KeyValueStore(MockKeyValuePersistentStorage.withDataSet(aData), DirectExecutor()))
+    val b = SignalStore(context, KeyValueStore(MockKeyValuePersistentStorage.withDataSet(bData), DirectExecutor()))
+    SignalStore.testInject(a)
+
+    assertTrue(a.accountValues.isPhoneNumberless)
+    assertFalse(b.accountValues.isPhoneNumberless)
+    assertEquals(org.signal.storage.keyvalue.PhoneNumberPrivacyValues.PhoneNumberDiscoverabilityMode.NOT_DISCOVERABLE, a.phoneNumberPrivacyValues.phoneNumberDiscoverabilityMode)
+    assertEquals(org.signal.storage.keyvalue.PhoneNumberPrivacyValues.PhoneNumberDiscoverabilityMode.DISCOVERABLE, b.phoneNumberPrivacyValues.phoneNumberDiscoverabilityMode)
+  }
+
+  @Test
+  fun `snapshot entropy reads do not populate the facade`() {
+    val entropy = "uy38jh2778hjjhj8lk19ga61s672jsj089r023s6a57809bap92j2yh5t326vv7t"
+    val facade = SignalStore(context, KeyValueStore(MockKeyValuePersistentStorage.withDataSet(KeyValueDataSet()), DirectExecutor()))
+    val snapshotData = KeyValueDataSet().apply { putString("account.account_entropy_pool", entropy) }
+    val snapshot = SignalStore(context, KeyValueStore(MockKeyValuePersistentStorage.withDataSet(snapshotData), DirectExecutor()))
+    SignalStore.testInject(facade)
+
+    assertEquals(entropy, snapshot.accountValues.accountEntropyPoolOrNull?.value)
+    assertEquals(null, facade.accountValues.accountEntropyPoolOrNull)
   }
 
   private fun legacyPreferences() = SecurePreferenceManager.getSecurePreferences(context)

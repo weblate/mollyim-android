@@ -307,11 +307,12 @@ class CollieDeleteSanitizerPathsTest {
     assertThat(snippet(threadId)).isEqualTo("deleted text")
     val databaseObserver = AppDependencies.databaseObserver
     clearMocks(databaseObserver)
+    val owningDatabase = db
 
     runCleanupPass()
 
     assertThat(snippet(threadId)).isNull()
-    verify(exactly = 1) { databaseObserver.notifyConversationListListeners() }
+    verify(exactly = 1) { databaseObserver.notifyConversationListListeners(refEq(owningDatabase)) }
   }
 
   @Test

@@ -9,15 +9,14 @@ import android.app.Application
 import org.signal.core.database.SqlUtil
 import org.signal.core.util.logging.Log
 import org.signal.core.util.requireLong
-import org.signal.storage.keyvalue.KeyValueDatabase
 import org.thoughtcrime.securesms.database.SQLiteDatabase
 
-object V298_DoNotBackupReleaseNotes : SignalDatabaseMigration {
+object V298_DoNotBackupReleaseNotes : StorageMigration {
 
   private val TAG = Log.tag(V298_DoNotBackupReleaseNotes::class.java)
 
-  override fun migrate(context: Application, db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-    val releaseNoteRecipientId = getReleaseNoteRecipientId(context) ?: return
+  override fun migrate(context: Application, db: SQLiteDatabase, oldVersion: Int, newVersion: Int, dependencies: MigrationDependencies) {
+    val releaseNoteRecipientId = getReleaseNoteRecipientId(context, dependencies) ?: return
     migrateWithRecipientId(db, releaseNoteRecipientId)
   }
 
@@ -33,9 +32,9 @@ object V298_DoNotBackupReleaseNotes : SignalDatabaseMigration {
     )
   }
 
-  private fun getReleaseNoteRecipientId(context: Application): Long? {
-    return if (KeyValueDatabase.exists(context)) {
-      val keyValueDatabase = KeyValueDatabase.getInstance(context).readableDatabase
+  private fun getReleaseNoteRecipientId(context: Application, dependencies: MigrationDependencies): Long? {
+    return if (dependencies.keyValueExists(context)) {
+      val keyValueDatabase = dependencies.keyValueDatabase(context)
       keyValueDatabase.query("key_value", arrayOf("value"), "key = ?", SqlUtil.buildArgs("releasechannel.recipient_id"), null, null, null).use { cursor ->
         if (cursor.moveToFirst()) {
           cursor.requireLong("value")

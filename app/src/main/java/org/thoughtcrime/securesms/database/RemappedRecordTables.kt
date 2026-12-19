@@ -98,15 +98,17 @@ class RemappedRecordTables internal constructor(context: Context?, databaseHelpe
     return threadMap
   }
 
-  fun trimStaleMappings() {
-    val hasStaleRecipients = hasInvalidEntries(Recipients.TABLE_NAME, RecipientTable.TABLE_NAME)
-    val hasStaleThreads = hasInvalidEntries(Threads.TABLE_NAME, ThreadTable.TABLE_NAME)
+  fun trimStaleMappings() = trimStaleMappings(writableDatabase)
+
+  fun trimStaleMappings(db: SQLiteDatabase) {
+    val hasStaleRecipients = hasInvalidEntries(db, Recipients.TABLE_NAME, RecipientTable.TABLE_NAME)
+    val hasStaleThreads = hasInvalidEntries(db, Threads.TABLE_NAME, ThreadTable.TABLE_NAME)
 
     if (!hasStaleRecipients && !hasStaleThreads) {
       return
     }
 
-    writableDatabase.withinTransaction { db ->
+    db.withinTransaction { db ->
       if (hasStaleRecipients) {
         trimInvalidRecipientEntries(db)
       }
@@ -159,8 +161,8 @@ class RemappedRecordTables internal constructor(context: Context?, databaseHelpe
       .run()
   }
 
-  private fun hasInvalidEntries(table: String, sourceTable: String): Boolean {
-    return readableDatabase
+  private fun hasInvalidEntries(db: SQLiteDatabase, table: String, sourceTable: String): Boolean {
+    return db
       .exists(table)
       .where("$OLD_ID IN (SELECT $ID FROM $sourceTable)")
       .run()

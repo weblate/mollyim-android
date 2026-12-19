@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Keeps the CollieSocket enrollment export (it holds the linked-device password) out of backups. -->
 <full-backup-content>
+    <!-- Reserved for account-local state; never export through Android backup. -->
+    <exclude domain="file" path="collie-account-state/" />
+    <exclude domain="device_file" path="collie-account-state/" />
     <exclude domain="external" path="." />
     <exclude domain="device_sharedpref" path="collie_appearance.xml" />
     <exclude domain="sharedpref" path="inline_translation.xml" />

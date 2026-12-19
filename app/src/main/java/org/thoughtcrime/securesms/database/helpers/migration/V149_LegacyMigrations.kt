@@ -18,7 +18,6 @@ import org.signal.core.util.Stopwatch
 import org.signal.core.util.Util
 import org.signal.core.util.logging.Log
 import org.signal.core.util.requireString
-import org.signal.storage.keyvalue.KeyValueDatabase
 import org.thoughtcrime.securesms.color.MaterialColor
 import org.thoughtcrime.securesms.contacts.avatars.ContactColorsLegacy
 import org.thoughtcrime.securesms.conversation.colors.AvatarColor
@@ -31,7 +30,6 @@ import org.thoughtcrime.securesms.groups.GroupId
 import org.thoughtcrime.securesms.profiles.ProfileName
 import org.thoughtcrime.securesms.storage.StorageSyncHelper
 import org.thoughtcrime.securesms.util.FileUtils
-import org.thoughtcrime.securesms.util.SecurePreferenceManager
 import org.whispersystems.signalservice.api.push.DistributionId
 import java.io.File
 import java.io.IOException
@@ -44,7 +42,7 @@ import java.util.UUID
  * MSL table so can be resent with the correct urgency.
  */
 @Suppress("ClassName")
-object V149_LegacyMigrations : SignalDatabaseMigration {
+object V149_LegacyMigrations : StorageMigration {
 
   private val TAG: String = SignalDatabaseMigrations.TAG
 
@@ -160,7 +158,7 @@ object V149_LegacyMigrations : SignalDatabaseMigration {
   private const val MY_STORY_PRIVACY_MODE = 148
   private const val EXPIRING_PROFILE_CREDENTIALS = 149
 
-  override fun migrate(context: Application, db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
+  override fun migrate(context: Application, db: SQLiteDatabase, oldVersion: Int, newVersion: Int, dependencies: MigrationDependencies) {
     if (oldVersion < REACTIONS_UNREAD_INDEX) {
       throw AssertionError("Unsupported Signal database: version is too old")
     }
@@ -216,9 +214,9 @@ object V149_LegacyMigrations : SignalDatabaseMigration {
     }
 
     if (oldVersion < PROFILE_KEY_TO_DB) {
-      val localNumber = SecurePreferenceManager.getSecurePreferences(context).getString("pref_local_number", null)
+      val localNumber = dependencies.preferences(context).getString("pref_local_number", null)
       if (!TextUtils.isEmpty(localNumber)) {
-        val encodedProfileKey = SecurePreferenceManager.getSecurePreferences(context).getString("pref_profile_key", null)
+        val encodedProfileKey = dependencies.preferences(context).getString("pref_profile_key", null)
         val profileKey = if (encodedProfileKey != null) Base64.decodeOrThrow(encodedProfileKey) else Util.getSecretBytes(32)
         val values = ContentValues(1).apply {
           put("profile_key", Base64.encodeWithPadding(profileKey))
@@ -277,9 +275,9 @@ object V149_LegacyMigrations : SignalDatabaseMigration {
     }
 
     if (oldVersion < PROFILE_DATA_MIGRATION) {
-      val localNumber = SecurePreferenceManager.getSecurePreferences(context).getString("pref_local_number", null)
+      val localNumber = dependencies.preferences(context).getString("pref_local_number", null)
       if (localNumber != null) {
-        val encodedProfileName = SecurePreferenceManager.getSecurePreferences(context).getString("pref_profile_name", null)
+        val encodedProfileName = dependencies.preferences(context).getString("pref_profile_name", null)
         val profileName = ProfileName.fromSerialized(encodedProfileName)
         db.execSQL("UPDATE recipient SET signal_profile_name = ?, profile_family_name = ?, profile_joined_name = ? WHERE phone = ?", arrayOf(profileName.givenName, profileName.familyName, profileName.toString(), localNumber))
       }
@@ -1679,7 +1677,7 @@ object V149_LegacyMigrations : SignalDatabaseMigration {
     }
 
     if (oldVersion < PNI_STORES) {
-      val localAci: ACI? = getLocalAci(context)
+      val localAci: ACI? = getLocalAci(context, dependencies)
 
       // One-Time Prekeys
       db.execSQL(
@@ -2095,9 +2093,9 @@ object V149_LegacyMigrations : SignalDatabaseMigration {
   /**
    * Important: You can't change this method, or you risk breaking existing migrations. If you need to change this, make a new method.
    */
-  private fun getLocalAci(context: Application): ACI? {
-    if (KeyValueDatabase.exists(context)) {
-      val keyValueDatabase = KeyValueDatabase.getInstance(context).readableDatabase
+  private fun getLocalAci(context: Application, dependencies: MigrationDependencies): ACI? {
+    if (dependencies.keyValueExists(context)) {
+      val keyValueDatabase = dependencies.keyValueDatabase(context)
       keyValueDatabase.query("key_value", arrayOf("value"), "key IN (?, ?)", SqlUtil.buildArgs("account.aci", "account.1.aci"), null, null, null).use { cursor ->
         return if (cursor.moveToFirst()) {
           ACI.parseOrNull(cursor.requireString("value"))
@@ -2106,7 +2104,7 @@ object V149_LegacyMigrations : SignalDatabaseMigration {
         }
       }
     } else {
-      return ACI.parseOrNull(SecurePreferenceManager.getSecurePreferences(context).getString("pref_local_uuid", null))
+      return ACI.parseOrNull(dependencies.preferences(context).getString("pref_local_uuid", null))
     }
   }
 }

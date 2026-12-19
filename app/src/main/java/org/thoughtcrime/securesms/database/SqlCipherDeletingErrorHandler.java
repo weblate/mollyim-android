@@ -1,5 +1,6 @@
 package org.thoughtcrime.securesms.database;
 
+import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteException;
 
@@ -11,7 +12,6 @@ import net.zetetic.database.sqlcipher.SQLiteDatabase;
 import org.signal.core.util.CursorUtil;
 import org.signal.core.util.logging.Log;
 import org.signal.storage.database.SqlCipherErrorHandler;
-import org.thoughtcrime.securesms.dependencies.AppDependencies;
 
 /**
  * Prints some diagnostics and then deletes the original so the database can be recreated.
@@ -22,9 +22,11 @@ public final class SqlCipherDeletingErrorHandler implements DatabaseErrorHandler
 
   private static final String TAG = Log.tag(SqlCipherDeletingErrorHandler.class);
 
+  private final Context context;
   private final String databaseName;
 
-  public SqlCipherDeletingErrorHandler(@NonNull String databaseName) {
+  public SqlCipherDeletingErrorHandler(@NonNull Context context, @NonNull String databaseName) {
+    this.context = context;
     this.databaseName = databaseName;
   }
 
@@ -56,7 +58,7 @@ public final class SqlCipherDeletingErrorHandler implements DatabaseErrorHandler
       Log.e(TAG, "Failed to run diagnostics!", t);
     } finally {
       Log.w(TAG, "Deleting database " + databaseName);
-      AppDependencies.getApplication().deleteDatabase(databaseName);
+      context.deleteDatabase(databaseName);
     }
   }
 }

@@ -118,6 +118,96 @@ class RemappedRecordsStorageTest {
     assertEquals(2, trimCalls.get())
   }
 
+  @Test fun `transactional lookup defers cleanup until a committed lookup`() {
+    val db = SignalDatabase.writableDatabase
+    val jobs = mutableListOf<Runnable>()
+    val records = RemappedRecords({ jobs.add(it) }, {})
+    db.beginTransaction()
+    try {
+      db.execSQL("INSERT INTO remapped_threads (old_id, new_id) VALUES (201, 202)")
+      assertEquals(202L, records.getThread(201).get())
+      assertTrue(jobs.isEmpty())
+    } finally {
+      db.endTransaction()
+    }
+    assertFalse(records.getThread(201).isPresent)
+    assertTrue(jobs.isEmpty())
+    db.beginTransaction()
+    try {
+      db.execSQL("INSERT INTO remapped_threads (old_id, new_id) VALUES (201, 202)")
+      assertEquals(202L, records.getThread(201).get())
+      assertTrue(jobs.isEmpty())
+      db.setTransactionSuccessful()
+    } finally {
+      db.endTransaction()
+    }
+    assertEquals(202L, records.getThread(201).get())
+    assertEquals(1, jobs.size)
+  }
+
+  @Test fun `late old generation cannot enqueue duplicate current cleanup`() {
+    val jobs = mutableListOf<Runnable>()
+    val records = RemappedRecords({ jobs.add(it) }, {})
+    val a = Any()
+    val b = Any()
+    records.scheduleTrim(b) { }
+    records.scheduleTrim(a) { }
+    records.scheduleTrim(b) { }
+    assertEquals(2, jobs.size)
+    jobs.forEach { it.run() }
+    records.scheduleTrim(b) { }
+    assertEquals(2, jobs.size)
+  }
+
+  @Test fun `failure of old generation does not clear current cleanup`() {
+    val jobs = mutableListOf<Runnable>()
+    val records = RemappedRecords({ jobs.add(it) }, {})
+    val a = Any()
+    val b = Any()
+    records.scheduleTrim(a) { throw IllegalStateException("closed connection") }
+    records.scheduleTrim(b) { }
+    jobs[0].run()
+    records.scheduleTrim(b) { }
+    assertEquals(2, jobs.size)
+    records.scheduleTrim(a) { }
+    assertEquals(3, jobs.size)
+  }
+
+  @Test fun `late failure cannot clear a newer job for the same generation`() {
+    val jobs = mutableListOf<Runnable>()
+    val records = RemappedRecords({ task ->
+      jobs.add(task)
+      if (jobs.size == 1) throw RejectedExecutionException("accepted then failed")
+    }, {})
+    val generation = Any()
+    records.scheduleTrim(generation) { throw IllegalStateException("old job failed") }
+    records.scheduleTrim(generation) { }
+    jobs[0].run()
+    records.scheduleTrim(generation) { }
+    assertEquals(2, jobs.size)
+  }
+
+  @Test fun `concurrent submissions for one generation schedule one cleanup`() {
+    val scheduled = AtomicInteger()
+    val records = RemappedRecords({ _ -> scheduled.incrementAndGet() }, {})
+    val generation = Any()
+    val start = CountDownLatch(1)
+    val pool = Executors.newFixedThreadPool(2)
+    try {
+      val submissions = List(2) {
+        pool.submit {
+          check(start.await(5, TimeUnit.SECONDS))
+          records.scheduleTrim(generation) { }
+        }
+      }
+      start.countDown()
+      submissions.forEach { it.get(5, TimeUnit.SECONDS) }
+      assertEquals(1, scheduled.get())
+    } finally {
+      pool.shutdownNow()
+    }
+  }
+
   @Test fun `trimmed mappings disappear on the next lookup`() {
     val db = SignalDatabase.writableDatabase
     db.execSQL("INSERT INTO recipient (_id) VALUES (91)")

@@ -8,7 +8,6 @@ import org.signal.storage.keyvalue.ApkUpdateValues
 import org.signal.storage.keyvalue.CertificateValues
 import org.signal.storage.keyvalue.EmojiValues
 import org.signal.storage.keyvalue.ImageEditorValues
-import org.signal.storage.keyvalue.KeyValueDatabase
 import org.signal.storage.keyvalue.KeyValueStore
 import org.signal.storage.keyvalue.LabsValues
 import org.signal.storage.keyvalue.NotificationProfileValues
@@ -24,6 +23,7 @@ import org.signal.storage.keyvalue.StorageServiceValues
 import org.signal.storage.keyvalue.SvrValues
 import org.signal.storage.keyvalue.TooltipValues
 import org.signal.storage.keyvalue.UiHintValues
+import org.thoughtcrime.securesms.account.AccountStorage
 import org.thoughtcrime.securesms.lock.RegistrationLockReminders
 import org.thoughtcrime.securesms.groups.v2.admission.GroupAdmissionValues
 
@@ -35,7 +35,7 @@ class SignalStore(context: Application, private val store: KeyValueStore) {
   val accountValues = AccountValues(store, context)
   val svrValues = SvrValues(
     store = store,
-    deriveMasterKey = { account.accountEntropyPool.deriveMasterKey() }
+    deriveMasterKey = { accountValues.accountEntropyPool.deriveMasterKey() }
   )
   val registrationValues = RegistrationValues(store, context)
   val pinValues = PinValues(store, context, RegistrationLockReminders.INITIAL_INTERVAL)
@@ -48,7 +48,7 @@ class SignalStore(context: Application, private val store: KeyValueStore) {
   val emojiValues = EmojiValues(store)
   val settingsValues = SettingsValues(store, context)
   val certificateValues = CertificateValues(store, context)
-  val phoneNumberPrivacyValues = PhoneNumberPrivacyValues(store) { account.isPhoneNumberless }
+  val phoneNumberPrivacyValues = PhoneNumberPrivacyValues(store) { accountValues.isPhoneNumberless }
   val onboardingValues = OnboardingValues(store)
   val wallpaperValues = WallpaperValues(store)
   val paymentsValues = PaymentsValues(store)
@@ -92,7 +92,7 @@ class SignalStore(context: Application, private val store: KeyValueStore) {
       if (instance == null) {
         synchronized(SignalStore::class.java) {
           if (instance == null) {
-            instance = SignalStore(context, KeyValueStore(KeyValueDatabase.getInstance(context)))
+            instance = AccountStorage.getLegacyOwner(context).signalStore(context)
           }
         }
       }

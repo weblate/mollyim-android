@@ -241,14 +241,14 @@ class GroupTable(context: Context?, databaseHelper: SignalDatabase?) :
       .use { cursor ->
         return if (cursor.moveToFirst()) {
           val groupRecord = getGroup(cursor)
-          if (groupRecord.isPresent && RemappedRecords.getInstance().areAnyRemapped(groupRecord.get().members)) {
+          if (groupRecord.isPresent && databaseHelper.remappedRecordsResolver.areAnyRemapped(groupRecord.get().members)) {
             val groupId = groupRecord.get().id
-            val remaps = RemappedRecords.getInstance().buildRemapDescription(groupRecord.get().members)
+            val remaps = databaseHelper.remappedRecordsResolver.buildRemapDescription(groupRecord.get().members)
             Log.w(TAG, "Found a group with remapped recipients in it's membership list! Updating the list. GroupId: $groupId, Remaps: $remaps", true)
 
             writableDatabase.withinTransaction {
               val oldToNew = groupRecord.get().members
-                .map { it to RemappedRecords.getInstance().getRecipient(it).orElse(null) }
+                .map { it to databaseHelper.remappedRecordsResolver.getRecipient(it).orElse(null) }
                 .filterNot { (old, new) -> new == null || old == new }
 
               oldToNew.forEach { (old, new) -> remapRecipient(old, new) }
@@ -1870,7 +1870,7 @@ class GroupTable(context: Context?, databaseHelper: SignalDatabase?) :
           null
         } else {
           val id = RecipientIds.from(serviceId)
-          val remapped = RemappedRecords.getInstance().getRecipient(id)
+          val remapped = databaseHelper.remappedRecordsResolver.getRecipient(id)
           if (remapped.isPresent) {
             Log.w(TAG, "Saw that $id remapped to $remapped. Using the mapping.")
             remapped.get()
@@ -1887,7 +1887,7 @@ class GroupTable(context: Context?, databaseHelper: SignalDatabase?) :
   private fun getV2GroupMembers(decryptedGroup: DecryptedGroup, shouldRetry: Boolean): Set<RecipientId> {
     val ids: List<RecipientId> = decryptedGroup.members.toAciList().toRecipientIds()
 
-    return if (RemappedRecords.getInstance().areAnyRemapped(ids)) {
+    return if (databaseHelper.remappedRecordsResolver.areAnyRemapped(ids)) {
       if (shouldRetry) {
         Log.w(TAG, "Found remapped records where we shouldn't. Clearing recipient IDs and trying again.")
         RecipientIds.clearCache()
