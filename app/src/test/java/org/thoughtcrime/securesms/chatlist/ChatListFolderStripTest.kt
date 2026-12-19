@@ -9,12 +9,14 @@ import android.app.Application
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
@@ -29,6 +31,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.signal.core.ui.compose.theme.SignalTheme
 import org.signal.emoji.EmojiDependenciesRule
+import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.main.rememberScrollTint
 import org.thoughtcrime.securesms.testutil.MockAppDependenciesRule
 import org.thoughtcrime.securesms.testutil.SignalStoreRule
@@ -78,6 +81,31 @@ class ChatListFolderStripTest {
     composeTestRule.waitForIdle()
 
     assertThat(composeTestRule.onNodeWithTag(ChatListTestTags.folder(0)).getBoundsInRoot().left.value).isCloseTo(before.left.value, delta = 0.5f)
+  }
+
+  @Test
+  fun `catch-all reflects custom name, localized fallback and stock label`() {
+    val context = ApplicationProvider.getApplicationContext<Application>()
+    var name by mutableStateOf<String?>("  Later  ")
+    composeTestRule.setContent {
+      SignalTheme {
+        ChatListFolderStrip(
+          folders = listOf(
+            ChatListFolder(id = 1, name = "", isAllChats = true, isSelected = true, catchAllName = name),
+            ChatListFolder(id = 2, name = "Work", isAllChats = false)
+          ),
+          menuFolderId = null,
+          scrollTint = rememberScrollTint(isScrolled = false),
+          onEvent = {}
+        )
+      }
+    }
+
+    composeTestRule.onNodeWithText("Later").assertIsDisplayed()
+    name = " "
+    composeTestRule.onNodeWithText(context.getString(R.string.CollieSmartTabs__other)).assertIsDisplayed()
+    name = null
+    composeTestRule.onNodeWithText(context.getString(R.string.ChatFoldersFragment__all_chats)).assertIsDisplayed()
   }
 
   private fun setContent(width: Dp) {

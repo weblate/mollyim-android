@@ -5,7 +5,10 @@
 
 package org.thoughtcrime.securesms.database
 
+import org.thoughtcrime.securesms.collie.criteria.CollieCriteriaSpec
 import org.thoughtcrime.securesms.components.settings.app.chats.folders.ChatFolderRecord
+import org.thoughtcrime.securesms.components.settings.app.chats.folders.CollieGroupSizeRule
+import org.thoughtcrime.securesms.flags.CollieFlags
 
 /**
  * The parts of a [ChatFolderRecord] that decide which threads it contains. Thread queries are built from this, so two
@@ -19,7 +22,9 @@ data class ChatFolderQuery(
   val showUnread: Boolean,
   val showMutedChats: Boolean,
   val showIndividualChats: Boolean,
-  val showGroupChats: Boolean
+  val showGroupChats: Boolean,
+  val groupSizeRule: CollieGroupSizeRule? = null,
+  val criteria: CollieCriteriaSpec? = null
 ) {
   companion object {
     fun from(folder: ChatFolderRecord): ChatFolderQuery {
@@ -31,7 +36,9 @@ data class ChatFolderQuery(
         showUnread = folder.showUnread,
         showMutedChats = folder.showMutedChats,
         showIndividualChats = folder.showIndividualChats,
-        showGroupChats = folder.showGroupChats
+        showGroupChats = folder.showGroupChats,
+        groupSizeRule = folder.groupSizeRule.takeIf { CollieFlags.smartChatTabs },
+        criteria = folder.criteria.takeIf { CollieFlags.smartChatTabs && CollieFlags.criteriaRuleBuilder }
       )
     }
   }
