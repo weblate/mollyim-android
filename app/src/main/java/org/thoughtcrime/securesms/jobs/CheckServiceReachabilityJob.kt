@@ -5,6 +5,7 @@ import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.thoughtcrime.securesms.jobmanager.Job
 import org.thoughtcrime.securesms.jobmanager.impl.NetworkConstraint
 import org.thoughtcrime.securesms.keyvalue.SignalStore
+import org.thoughtcrime.securesms.net.DeviceTransferBlockingInterceptor
 import org.whispersystems.signalservice.api.websocket.WebSocketConnectionState
 import java.util.concurrent.TimeUnit
 
@@ -63,12 +64,16 @@ class CheckServiceReachabilityJob private constructor(params: Parameters) : Base
       return
     }
 
-    SignalStore.misc.lastCensorshipServiceReachabilityCheckTime = System.currentTimeMillis()
-
     val connectionTestWebSocket = AppDependencies.newConnectionTestWebSocket()
 
     try {
+      if (DeviceTransferBlockingInterceptor.getInstance().isBlockingNetwork) {
+        Log.i(TAG, "Skipping reachability check during device transfer.")
+        return
+      }
+
       val startTime = System.currentTimeMillis()
+      SignalStore.misc.lastCensorshipServiceReachabilityCheckTime = startTime
 
       val state: WebSocketConnectionState = connectionTestWebSocket.connect()
         .filter { it == WebSocketConnectionState.CONNECTED || it == WebSocketConnectionState.FAILED }
