@@ -1,0 +1,5 @@
+- Fixed a startup crash when there was no active setup reminder.
+- Help feedback emoji follow the active palette.
+- The story reply Send button follows the active palette.
+- The share and forward Send button follows the active appearance palette.
+- Keep the selected linked device as the deletion target until confirmation.
