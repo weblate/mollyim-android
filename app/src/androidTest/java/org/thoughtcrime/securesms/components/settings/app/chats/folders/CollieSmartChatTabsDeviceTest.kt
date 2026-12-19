@@ -8,6 +8,9 @@ package org.thoughtcrime.securesms.components.settings.app.chats.folders
 import android.app.Activity
 import android.view.View
 import android.view.WindowManager
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -22,6 +25,10 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.recyclerview.widget.RecyclerView
 import androidx.test.core.app.ActivityScenario
 import androidx.test.espresso.Espresso.closeSoftKeyboard
@@ -47,11 +54,15 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.signal.core.models.recipients.RecipientId
+import org.signal.core.ui.compose.theme.SignalTheme
 import org.signal.libsignal.zkgroup.groups.GroupMasterKey
 import org.signal.storageservice.storage.protos.groups.Member
 import org.signal.storageservice.storage.protos.groups.local.DecryptedGroup
 import org.thoughtcrime.securesms.MainActivity
 import org.thoughtcrime.securesms.R
+import org.thoughtcrime.securesms.chatlist.ChatListScreen
+import org.thoughtcrime.securesms.chatlist.ChatListTestTags
+import org.thoughtcrime.securesms.chatlist.ChatListViewModel
 import org.thoughtcrime.securesms.collie.criteria.ui.CollieRuleBuilderTestTags
 import org.thoughtcrime.securesms.components.settings.app.AppSettingsActivity
 import org.thoughtcrime.securesms.database.GroupReceiptTable
@@ -136,6 +147,41 @@ class CollieSmartChatTabsDeviceTest {
       val all = context.getString(R.string.ChatFoldersFragment__all_chats)
       awaitTab(all)
       captureCheckpoint("legacy-all")
+    }
+  }
+
+  @Test
+  fun composeCatchAllFallsBackWhenEmptyAndReturnsWithoutStealingSelection() {
+    ChatFoldersRepository.saveCatchAll(CollieCatchAllConfig(mode = CollieCatchAllMode.UNCATEGORIZED, customName = "Later", hideWhenEmpty = true))
+    val folders = SignalDatabase.chatFolders.getCurrentChatFolders()
+    val catchAllTag = ChatListTestTags.folder(folders.single { it.folderType == ChatFolderRecord.FolderType.ALL }.id)
+    val smallTag = ChatListTestTags.folder(folders.single { it.chatFolderId == smallId }.id)
+    ActivityScenario.launch(ComponentActivity::class.java).use { scenario ->
+      scenario.onActivity { activity ->
+        val factory = viewModelFactory { initializer { ChatListViewModel(isArchived = false, savedStateHandle = SavedStateHandle()) } }
+        val model = ViewModelProvider(activity, factory)[ChatListViewModel::class.java]
+        activity.setContent {
+          SignalTheme {
+            ChatListScreen(state = model.state.collectAsState().value, onEvent = model::onEvent)
+          }
+        }
+      }
+
+      awaitNode(catchAllTag)
+      compose.onNodeWithText("Later").assertIsDisplayed()
+      compose.onNodeWithTag(catchAllTag).performClick().assertIsSelected()
+      captureCheckpoint("compose-later")
+
+      SignalDatabase.threads.setArchived(setOf(workThread, nightShiftThread, directThread), true)
+      compose.waitUntil(15_000) { compose.onAllNodesWithTag(catchAllTag).fetchSemanticsNodes().isEmpty() }
+      compose.onNodeWithTag(smallTag).assertIsSelected()
+      captureCheckpoint("compose-hidden")
+
+      extraThread = incoming(harness.others[10])
+      awaitNode(catchAllTag)
+      compose.onNodeWithText("Later").assertIsDisplayed()
+      compose.onNodeWithTag(smallTag).assertIsSelected()
+      captureCheckpoint("compose-returned")
     }
   }
 
