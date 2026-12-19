@@ -103,8 +103,9 @@
         android:padding="8dp"
         android:layout_marginEnd="16dp"
         android:visibility="gone"
-        app:backgroundTint="@color/signal_light_colorPrimary"
+        app:backgroundTint="?attr/colorPrimary"
         app:srcCompat="@drawable/ic_send_24"
+        app:tint="?attr/colorOnPrimary"
         app:layout_constraintBottom_toBottomOf="@+id/bubble"
         app:layout_constraintEnd_toEndOf="parent"/>
 
