@@ -1,0 +1,159 @@
+/* Copyright 2026 Collie contributors. SPDX-License-Identifier: AGPL-3.0-only */
+package org.thoughtcrime.securesms.conversation.transcription
+
+import android.app.Application
+import android.os.ParcelFileDescriptor
+import android.net.Uri
+import androidx.test.core.app.ApplicationProvider
+import io.mockk.*
+import java.io.ByteArrayInputStream
+import java.util.ArrayDeque
+import java.util.concurrent.Executor
+import org.junit.After
+import org.junit.Assert.*
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.thoughtcrime.securesms.modelpacks.ModelDelivery
+
+@RunWith(RobolectricTestRunner::class)
+@Config(manifest = Config.NONE, application = Application::class)
+class ScribeControllerTest {
+  private class ManualExecutor : Executor {
+    val tasks = ArrayDeque<Runnable>()
+    override fun execute(command: Runnable) { tasks.addLast(command) }
+    fun drain() { while (tasks.isNotEmpty()) tasks.removeFirst().run() }
+  }
+
+  private val work = ManualExecutor()
+  private val callbacks = ManualExecutor()
+  private val terminal = ManualExecutor()
+  private val binding = mockk<ScribeBinding>(relaxed = true)
+  private val delivery = mockk<ModelDelivery>(relaxed = true)
+  private lateinit var controller: ScribeController
+  private lateinit var clear: () -> Unit
+
+  @Before fun setup() {
+    mockkObject(TranscriptionSessions)
+    every { TranscriptionSessions.publish(binding, any()) } answers { secondArg<() -> Unit>().invoke(); true }
+    every { TranscriptionSessions.registerClear(binding, any(), any()) } answers { clear = thirdArg(); true }
+    every { TranscriptionSessions.removeClear(any()) } just Runs
+    every { TranscriptionSessions.consume<Boolean>(binding, any()) } answers { secondArg<() -> Boolean?>().invoke() }
+    every { binding.modelState(any()) } returns 1
+    every { binding.isUsable() } returns true
+    val app = ApplicationProvider.getApplicationContext<Application>()
+    controller = ScribeController(app, work, callbacks, { binding }, delivery, terminal)
+    controller.listener.onReady()
+    work.drain()
+    assertEquals(ScribeState.Ready, controller.state.value)
+  }
+
+  @After fun tearDown() { unmockkObject(TranscriptionSessions) }
+
+  private fun source(): VoiceNoteSource = mockk(relaxed = true) {
+    every { mimeType } returns "audio/aac"
+    every { open() } answers { ByteArrayInputStream(byteArrayOf(1)) }
+    every { isCurrent() } returns true
+  }
+
+  @Test fun `completion before submission returns still publishes the result`() {
+    val note = source()
+    every { binding.transcribe(any(), any(), true) } answers { controller.listener.onResultAvailable(9); 9L }
+    every { binding.takeResult(9) } returns "words"
+    controller.transcribe(note)
+    work.drain()
+    terminal.drain()
+    val result = controller.state.value as ScribeState.Result
+    assertSame(note, result.source)
+    assertEquals("words", result.text)
+  }
+
+  @Test fun `lock clears queued segments and results before they can publish`() {
+    val note = source()
+    var acknowledged = false
+    every { binding.transcribe(any(), any(), true) } returns 9L
+    controller.transcribe(note)
+    work.drain()
+    controller.listener.onSegment(9, 0, 100, "private") { acknowledged = true }
+    controller.listener.onResultAvailable(9)
+    clear()
+    controller.listener.onSegment(9, 100, 200, "late") { }
+    controller.listener.onResultAvailable(9)
+    callbacks.drain()
+    terminal.drain()
+    assertEquals(ScribeState.Unavailable, controller.state.value)
+    assertFalse(acknowledged)
+    verify(exactly = 0) { binding.takeResult(any()) }
+  }
+
+  @Test fun `segments are delivered before the terminal result`() {
+    val note = source()
+    var acknowledgements = 0
+    every { binding.transcribe(any(), any(), true) } returns 9L
+    every { binding.takeResult(9) } returns "words"
+    controller.transcribe(note)
+    work.drain()
+    controller.listener.onSegment(9, 0, 100, "words") { acknowledgements++ }
+    callbacks.drain()
+    assertEquals(1, acknowledgements)
+    controller.listener.onResultAvailable(9)
+    terminal.drain()
+    val result = controller.state.value as ScribeState.Result
+    assertEquals(listOf(ScribeSegment(0, 100, "words")), result.segments)
+  }
+
+  @Test fun `cancel before queued submission never opens audio`() {
+    val note = source()
+    controller.transcribe(note)
+    controller.cancel()
+    work.drain()
+    assertEquals(ScribeState.Unavailable, controller.state.value)
+    verify(exactly = 0) { note.open() }
+    verify(exactly = 0) { binding.transcribe(any(), any(), any()) }
+    verify { binding.revoke() }
+  }
+
+  @Test fun `terminal result does not wait for a slow preview consumer`() {
+    val note = source()
+    var acknowledged = false
+    every { binding.transcribe(any(), any(), true) } returns 9L
+    every { binding.takeResult(9) } returns "complete"
+    controller.transcribe(note)
+    work.drain()
+    controller.listener.onSegment(9, 0, 100, "partial") { acknowledged = true }
+    controller.listener.onResultAvailable(9)
+    terminal.drain()
+    assertEquals("complete", (controller.state.value as ScribeState.Result).text)
+    callbacks.drain()
+    assertFalse(acknowledged)
+  }
+
+  @Test fun `network transfer and companion activation expose distinct phases`() {
+    every { binding.modelState(any()) } returns 0
+    controller.listener.onReady()
+    work.drain()
+    every { TranscriptionSessions.registerCancellation(binding, any(), any()) } returns true
+    every { TranscriptionSessions.removeCancellation(any()) } just Runs
+    every { delivery.openVerified(any(), any()) } returns mockk<ParcelFileDescriptor>(relaxed = true)
+    every { binding.installModel(any(), any(), any()) } answers {
+      assertEquals(ScribeInstallPhase.ACTIVATING, (controller.state.value as ScribeState.Installing).phase)
+      1
+    }
+    controller.installNetwork()
+    assertEquals(ScribeInstallPhase.NETWORK, (controller.state.value as ScribeState.Installing).phase)
+    work.drain()
+    assertEquals(ScribeState.Ready, controller.state.value)
+  }
+
+  @Test fun `offline selection is identified as import rather than a pausable network transfer`() {
+    every { binding.modelState(any()) } returns 0
+    controller.listener.onReady()
+    work.drain()
+    controller.installOffline(Uri.parse("content://fixture/asr"), Uri.parse("content://fixture/vad"))
+    assertEquals(ScribeInstallPhase.IMPORT, (controller.state.value as ScribeState.Installing).phase)
+    controller.cancel()
+    work.drain()
+  }
+}

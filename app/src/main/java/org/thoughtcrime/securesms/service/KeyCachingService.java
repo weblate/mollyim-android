@@ -256,6 +256,7 @@ public class KeyCachingService extends Service {
     if (activeService != null) {
       activeService.inactivityHandler.removeCallbacks(activeService.inactivityExpiration);
     }
+    org.thoughtcrime.securesms.conversation.transcription.TranscriptionSessions.cancelAll();
     KeyCachingService.locking = true;
     lockGeneration.incrementAndGet();
     if (CollieFlags.INSTANCE.getIsolatedImageThumbnails()) {

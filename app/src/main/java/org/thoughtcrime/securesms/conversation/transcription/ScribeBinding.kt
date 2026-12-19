@@ -1,0 +1,322 @@
+/*
+ * Copyright 2026 Collie contributors
+ * SPDX-License-Identifier: AGPL-3.0-only
+ */
+package org.thoughtcrime.securesms.conversation.transcription
+
+import android.content.BroadcastReceiver
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.content.ServiceConnection
+import android.os.Binder
+import android.os.Build
+import android.os.IBinder
+import android.os.ParcelFileDescriptor
+import java.io.InputStream
+import org.colliescribe.ipc.v1.ITranscriptionCallback
+import org.colliescribe.ipc.v1.ITranscriptionService
+import org.signal.core.util.concurrent.SignalExecutors
+import java.security.SecureRandom
+import java.util.concurrent.Executor
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicReference
+
+/** A binding is usable only after the companion proves the UID of its callback. */
+internal class ScribeBinding(
+  context: Context,
+  private val identity: ScribeIdentity,
+  private val executor: Executor,
+  private val listener: Listener
+) : AutoCloseable {
+  interface Listener {
+    fun onReady()
+    fun onResultAvailable(sessionId: Long)
+    fun onError(sessionId: Long, code: Int)
+    fun onDisconnected()
+    fun onSegment(sessionId: Long, startMs: Long, endMs: Long, text: String, acknowledge: () -> Unit) {}
+  }
+
+  private val app = context.applicationContext
+  private val closed = AtomicBoolean()
+  private val cleaned = AtomicBoolean()
+  private val ready = AtomicBoolean()
+  private sealed interface Publication { val id: Long }
+  private data class Pending(override val id: Long) : Publication
+  private data class Available(override val id: Long, val text: String) : Publication
+  private val result = AtomicReference<Publication?>(null)
+  private val challenge = SecureRandom().nextLong()
+  private val handshakeReturned = CountDownLatch(1)
+  private val lock = Any()
+  private var bound = false
+  private var receiverRegistered = false
+  @Volatile private var expected: VerifiedScribe? = null
+  @Volatile private var remote: ITranscriptionService? = null
+  @Volatile private var generation = 0L
+  private var remoteBinder: IBinder? = null
+  private val death = IBinder.DeathRecipient { close() }
+  @Volatile private var audio: RevocableAudio? = null
+  private val request = RequestSlot()
+  private var segments = SegmentBounds()
+  private var previews = PreviewGate()
+  private var streamingRequest = false
+  private class Submission { val done = CountDownLatch(1); @Volatile var accepted = false }
+  private var submission: Submission? = null
+  private var teardownUnconfirmed = false
+  private class Cancellation { val done = CountDownLatch(1); @Volatile var success = false }
+  private var cancellation: Cancellation? = null
+
+  private val callback = object : ITranscriptionCallback.Stub() {
+    override fun onReady(value: Long) {
+      val verified = expected ?: return
+      if (closed.get() || Binder.getCallingUid() != verified.uid || value != challenge) return
+      executor.execute {
+        val returned = try { handshakeReturned.await(10, TimeUnit.SECONDS) } catch (_: InterruptedException) { Thread.currentThread().interrupt(); false }
+        if (!returned) { close(); return@execute }
+        val service = remote ?: return@execute
+        if (closed.get() || identity.service() != verified) { close(); return@execute }
+        try {
+          val currentGeneration = generation
+          if (currentGeneration <= 0) { close(); return@execute }
+          service.confirmHandshake(challenge, currentGeneration, this)
+          if (!closed.get() && ready.compareAndSet(false, true)) listener.onReady()
+        } catch (_: Exception) { close() }
+      }
+    }
+
+    override fun onResult(generation: Long, sessionId: Long, transcript: String) {
+      if (Binder.getCallingUid() != expected?.uid || generation != this@ScribeBinding.generation) return
+      if (transcript.length > 256 * 1024) { close(); return }
+      if (!finishAudio(sessionId) || closed.get() || !ready.get()) return
+      val pending = result.get() as? Pending ?: return
+      if (pending.id != sessionId) return
+      var published = false
+      TranscriptionSessions.publish(this@ScribeBinding) { published = result.compareAndSet(pending, Available(sessionId, transcript)) }
+      if (published) listener.onResultAvailable(sessionId)
+    }
+
+    override fun onError(generation: Long, sessionId: Long, error: Int) {
+      if (Binder.getCallingUid() != expected?.uid || generation != this@ScribeBinding.generation) return
+      if (!finishAudio(sessionId, error == 3) || closed.get() || !ready.get()) return
+      val pending = result.get() as? Pending ?: return
+      if (pending.id == sessionId && result.compareAndSet(pending, null)) listener.onError(sessionId, error)
+    }
+
+    override fun onSegment(generation: Long, sessionId: Long, sequence: Long, startMs: Long, endMs: Long, text: String) {
+      if (Binder.getCallingUid() != expected?.uid || generation != this@ScribeBinding.generation) return
+      TranscriptionSessions.publish(this@ScribeBinding) {
+        val accepted = synchronized(lock) {
+          streamingRequest && request.matches(sessionId) && previews.accept(sequence) && segments.accept(startMs, endMs, text)
+        }
+        if (!closed.get() && ready.get() && accepted) {
+          listener.onSegment(sessionId, startMs, endMs, text) { acknowledgeSegment(generation, sessionId, sequence) }
+        }
+      }
+    }
+  }
+
+  private fun acknowledgeSegment(expectedGeneration: Long, sessionId: Long, sequence: Long) {
+    val task = Runnable {
+      val allowed = synchronized(lock) {
+        !closed.get() && ready.get() && generation == expectedGeneration && request.matches(sessionId) && previews.acknowledge(sessionId, sequence)
+      }
+      if (allowed) runCatching { remote?.ackSegment(expectedGeneration, sessionId, sequence, callback) }
+    }
+    try { SignalExecutors.BOUNDED.execute(task) }
+    catch (_: java.util.concurrent.RejectedExecutionException) { Thread(task, "scribe-ack").start() }
+  }
+
+  /** Blocking operations; call off the main thread. A Binder failure is an ambiguous result. */
+  fun modelState(packId: String): Int {
+    check(!closed.get() && ready.get())
+    return requireNotNull(remote).getModelState(generation, packId, callback)
+  }
+
+  fun installModel(packId: String, asr: ParcelFileDescriptor, vad: ParcelFileDescriptor): Int {
+    check(!closed.get() && ready.get())
+    return requireNotNull(remote).installModel(generation, packId, asr, vad, callback)
+  }
+
+  internal fun isUsable(): Boolean = !closed.get() && ready.get()
+
+  /** Returns a pending result only while the vault is unlocked. */
+  fun takeResult(id: Long): String? = TranscriptionSessions.consume(this) {
+    val pending = result.get() as? Available
+    if (pending?.id == id && result.compareAndSet(pending, null)) pending.text else null
+  }
+
+  private fun finishAudio(id: Long, unconfirmed: Boolean = false): Boolean {
+    val transfer = synchronized(lock) {
+      if (audio == null || !request.matches(id)) return false
+      if (unconfirmed) teardownUnconfirmed = true
+      audio.also { it?.revoke(); audio = null; request.clear() }
+    }
+    transfer?.close()
+    return true
+  }
+
+  /** Submit from a background thread. The source is consumed once and owned by this binding. */
+  fun transcribe(input: InputStream, mimeType: String = "audio/aac", streaming: Boolean = false): Long {
+    val service = remote
+    if (closed.get() || !ready.get() || service == null) { input.close(); return 0L }
+    val transfer = revocableAudio(input)
+    val submitted = Submission()
+    val requestId = synchronized(lock) {
+      if (closed.get() || !ready.get() || teardownUnconfirmed || audio != null || result.get() != null || cancellation != null) { transfer.close(); return 0L }
+      val id = request.reserve()
+      if (id == 0L) { transfer.close(); return 0L }
+      audio = transfer
+      segments = SegmentBounds()
+      previews = PreviewGate(id)
+      streamingRequest = streaming
+      result.set(Pending(id))
+      submission = submitted
+      id
+    }
+    var ambiguous = false
+    val id = try {
+      if (streaming) service.transcribeSegments(generation, requestId, transfer.readEnd, mimeType, callback)
+      else service.transcribe(generation, requestId, transfer.readEnd, mimeType, callback)
+    } catch (_: Exception) { ambiguous = true; 0L }
+    submitted.accepted = id == requestId || ambiguous
+    var shouldCancel = false
+    val start = synchronized(lock) {
+      if (ambiguous) teardownUnconfirmed = true
+      if (submission === submitted) submission = null
+      if (id == requestId && !closed.get() && audio === transfer && request.matches(id)) true else {
+        if (audio === transfer) {
+          audio = null
+          request.clear()
+          val pending = result.get()
+          if (pending is Pending && pending.id == requestId) result.compareAndSet(pending, null)
+          shouldCancel = id > 0
+        } else shouldCancel = closed.get() || cancellation != null
+        false
+      }
+    }
+    submitted.done.countDown()
+    if (start) transfer.start() else {
+      if (ambiguous) runCatching { service.cancel(generation, requestId, callback) }
+      else if (id > 0 && shouldCancel) runCatching { service.cancel(generation, id, callback) }
+      transfer.close()
+    }
+    return if (id == requestId) id else 0L
+  }
+
+  private val connection = object : ServiceConnection {
+    override fun onServiceConnected(name: ComponentName, binder: IBinder) {
+      val verified = expected
+      if (closed.get() || verified == null || name != verified.component) { close(); return }
+      val service = ITranscriptionService.Stub.asInterface(binder)
+      try {
+        synchronized(lock) {
+          if (closed.get()) return
+          binder.linkToDeath(death, 0)
+          remoteBinder = binder
+          remote = service
+        }
+        executor.execute {
+          try { if (!closed.get()) generation = service.handshake(challenge, callback) }
+          catch (_: Exception) { close() }
+          finally { handshakeReturned.countDown(); if (closed.get()) runCatching { service.closeHandshake(generation, callback) } }
+        }
+      } catch (_: Exception) { close() }
+    }
+    override fun onServiceDisconnected(name: ComponentName) { close() }
+    override fun onBindingDied(name: ComponentName) { close() }
+    override fun onNullBinding(name: ComponentName) { close() }
+  }
+
+  private val replaced = object : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+      if (intent.data?.schemeSpecificPart == ScribeIdentity.PACKAGE) close()
+    }
+  }
+
+  /** Call off the main thread: this hashes the installed companion APK. */
+  fun bind(): Boolean {
+    if (!TranscriptionSessions.register(this)) return false
+    val verified = identity.service() ?: run { TranscriptionSessions.remove(this); return false }
+    synchronized(lock) {
+      if (closed.get() || bound || receiverRegistered) { TranscriptionSessions.remove(this); return false }
+      expected = verified
+      val filter = IntentFilter(Intent.ACTION_PACKAGE_REPLACED).apply { addDataScheme("package") }
+      try {
+        if (Build.VERSION.SDK_INT >= 33) app.registerReceiver(replaced, filter, Context.RECEIVER_NOT_EXPORTED)
+        else @Suppress("DEPRECATION") app.registerReceiver(replaced, filter)
+        receiverRegistered = true
+        bound = app.bindService(Intent().setComponent(verified.component), connection, Context.BIND_AUTO_CREATE or Context.BIND_IMPORTANT)
+        if (!bound) { app.unregisterReceiver(replaced); receiverRegistered = false; TranscriptionSessions.remove(this) }
+        return bound
+      } catch (_: Exception) {
+        if (receiverRegistered) { app.unregisterReceiver(replaced); receiverRegistered = false }
+        TranscriptionSessions.remove(this)
+        return false
+      }
+    }
+  }
+
+  internal fun revoke() {
+    closed.set(true)
+    ready.set(false)
+    result.set(null)
+    audio?.revoke()
+  }
+
+  /** Call off the main thread. False means termination was not confirmed. */
+  fun cancel(): Boolean {
+    var transfer: RevocableAudio? = null
+    var id = 0L
+    var pending: Submission? = null
+    var owner = false
+    val state: Cancellation
+    synchronized(lock) {
+      val existing = cancellation
+      if (existing != null) state = existing
+      else {
+        result.set(null)
+        if (audio == null && submission == null) return !teardownUnconfirmed
+        audio?.revoke()
+        state = Cancellation()
+        cancellation = state
+        owner = true
+        transfer = audio
+        id = request.clear()
+        pending = submission
+        audio = null
+        submission = null
+      }
+    }
+    if (!owner) {
+      return try { state.done.await(20, TimeUnit.SECONDS) && state.success } catch (_: InterruptedException) { Thread.currentThread().interrupt(); false }
+    }
+    try {
+      transfer?.close()
+      val submitted = try { pending?.done?.await(10, TimeUnit.SECONDS) ?: true } catch (_: InterruptedException) { Thread.currentThread().interrupt(); false }
+      val needsRemote = id > 0 && (pending == null || pending?.accepted == true)
+      state.success = submitted && (!needsRemote || runCatching { requireNotNull(remote).cancel(generation, id, callback) }.isSuccess) && synchronized(lock) { !teardownUnconfirmed }
+      return state.success
+    } finally {
+      state.done.countDown()
+      synchronized(lock) { if (state.success && cancellation === state) cancellation = null }
+    }
+  }
+
+  override fun close() {
+    revoke()
+    if (!cleaned.compareAndSet(false, true)) return
+    TranscriptionSessions.remove(this)
+    cancel()
+    runCatching { remote?.closeHandshake(generation, callback) }
+    synchronized(lock) {
+      if (bound) { app.unbindService(connection); bound = false }
+      if (receiverRegistered) { app.unregisterReceiver(replaced); receiverRegistered = false }
+      runCatching { remoteBinder?.unlinkToDeath(death, 0) }
+      remoteBinder = null
+    }
+    listener.onDisconnected()
+  }
+}
