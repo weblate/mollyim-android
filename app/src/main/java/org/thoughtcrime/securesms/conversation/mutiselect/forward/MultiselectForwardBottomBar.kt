@@ -20,6 +20,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextFieldDefaults
@@ -213,16 +214,17 @@ private fun Send(
   modifier: Modifier = Modifier
 ) {
   val context = LocalContext.current
-  val background = remember(context) { state.sendButtonColors.background.resolve(context) }
-  val foreground = remember(context) { state.sendButtonColors.foreground.resolve(context) }
+  val colors = MaterialTheme.colorScheme
+  val background = state.sendButtonColors?.background?.resolve(context)?.let { Color(it) } ?: colors.primary
+  val foreground = state.sendButtonColors?.foreground?.resolve(context)?.let { Color(it) } ?: colors.onPrimary
 
   IconButtons.IconButton(
     enabled = state.isSendButtonEnabled,
     onClick = { events(MultiselectForwardBottomBarEvent.SendClick) },
     modifier = modifier,
     colors = IconButtons.iconButtonColors(
-      contentColor = Color(foreground),
-      containerColor = Color(background)
+      contentColor = foreground,
+      containerColor = background
     )
   ) {
     Icon(
