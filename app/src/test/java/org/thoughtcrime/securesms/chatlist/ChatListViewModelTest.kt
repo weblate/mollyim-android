@@ -100,6 +100,7 @@ class ChatListViewModelTest {
     coEvery { ChatListRepository.markAllRead() } just Runs
     every { ChatListRepository.getPinnedCount() } returns pinnedCount
     every { ChatListRepository.getPinLimit() } returns 4
+    every { ChatListRepository.isSwipeToArchiveEnabled() } returns true
     every { ChatListRepository.isIncognitoEnabled() } returns false
     every { ChatListRepository.isMultiDevice() } returns false
     coEvery { ChatListRepository.getAllThreads(any(), any(), any()) } returns emptyList()
@@ -955,6 +956,18 @@ class ChatListViewModelTest {
   }
 
   @Test
+  fun `disabling swipe in settings takes effect on resume and ignores stale swipe events`() = runTest(testDispatcher) {
+    val viewModel = loaded(thread(1))
+    assertThat(viewModel.state.value.isSwipeEnabled).isTrue()
+    every { ChatListRepository.isSwipeToArchiveEnabled() } returns false
+    viewModel.onEvent(ChatListEvent.ScreenResumed)
+    assertThat(viewModel.state.value.isSwipeEnabled).isFalse()
+    viewModel.onEvent(ChatListEvent.ThreadSwiped(1))
+    coVerify(exactly = 0) { ChatListRepository.archive(1) }
+    viewModel.onEvent(ChatListEvent.ScreenPaused)
+  }
+
+  @Test
   fun `swiping a chat away archives it and offers to undo, remembering what was pinned`() = runTest(testDispatcher) {
     coEvery { ChatListRepository.archive(1) } returns listOf(1L, 5L)
     val viewModel = loaded(thread(1, isPinned = true))
@@ -976,7 +989,9 @@ class ChatListViewModelTest {
 
   @Test
   fun `swiping a chat away in the archive moves it back to the chat list, which can be undone`() = runTest(testDispatcher) {
+    every { ChatListRepository.isSwipeToArchiveEnabled() } returns false
     val viewModel = ChatListViewModel(isArchived = true, savedStateHandle = savedStateHandle)
+    assertThat(viewModel.state.value.isSwipeEnabled).isTrue()
     val actions = collectActions(viewModel)
     rows.value = listOf(thread(1, isArchived = true))
 
