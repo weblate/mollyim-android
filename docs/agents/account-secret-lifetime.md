@@ -15,3 +15,18 @@ Store setters must synchronously confirm durable persistence or throw. Failed wr
 Concurrent opens of the same canonical directory and incarnation share initialization. Register helpers with `own` immediately as they are acquired. Initialization and callbacks are synchronous. Never call back into the broker or wait on work that does. Secret operations may run concurrently and must finish all work before returning. Each operation gets a temporary copy. Clearing its bytes cannot erase other copies.
 
 Drain revokes the handle before waiting for admitted operations. Helpers close in reverse order before the file lock is released. A helper close failure leaves the entry unavailable and the lock held until process exit. Secret initialization failure also blocks reopening in this process, even after successful cleanup, because preferences may cache an uncommitted key. Never bypass a blocked drain or reuse an old handle. JVM tests cover cooperating processes on the host. Android process death, durable incarnation checks, account-bound database factories and complete shutdown of asynchronous work remain prerequisites for activation. Keep the legacy process-exit lock and the additional-account guard in place.
+
+## Catalog and key-value storage
+
+`AccountCatalog.forApplication` still calls the unconditional secondary-storage guard. Only debug instrumentation uses a separate fixture directory. No production code creates a catalog or migrates legacy preferences.
+
+The append-only catalog in private no-backup storage commits an opaque account UUID, an incarnation UUID and a sealed random database key in one SQLite insert. A published row can exist before its first helper opens. Opening never generates a key. The existing installation Keystore sealer protects the identifiers together with the key. This detects a key copied between rows. It does not provide separate passphrases, rollback protection or conceal the number of records. Do not copy this catalog to another device.
+
+The stable UUID directory owns the broker lock. Binding rechecks both IDs in the catalog under that lock. The SQLCipher key-value helper and its diagnostic context use only the incarnation subdirectory. Multiple opens share the same epoch. Calling `Owner.drain()` revokes all views of that epoch. Only the lifecycle coordinator should drain. Replacement, deletion, master-secret integration and the other database helpers remain unimplemented.
+
+### Process-death check
+
+Install matching debug app and test APKs on a disposable API 35 emulator. Run `org.thoughtcrime.securesms.account.AccountCatalogDeviceTest` normally first. Then run its `isolatedValuesSurviveReopen` method twice with the same fresh UUID in the `catalogFixture` instrumentation argument, without clearing app data between runs.
+
+1. With `catalogPhase=interrupt`, the test commits distinct values for two owners and kills its process during an uncommitted delete. Expect the runner to report a process crash.
+2. With `catalogPhase=recover`, require a passing test in a different process. It checks the interruption marker, opens both records from disk, verifies both committed values and removes the fixture. The crash alone is never a pass.

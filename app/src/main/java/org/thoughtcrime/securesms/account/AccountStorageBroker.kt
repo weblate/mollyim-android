@@ -1,9 +1,13 @@
 package org.thoughtcrime.securesms.account
 
+import androidx.annotation.VisibleForTesting
 import org.signal.storage.database.DatabaseSecret
 import org.signal.storage.database.DatabaseSecretLifetime
 import org.signal.storage.database.DatabaseSecretSealer
 import org.signal.storage.database.DatabaseSecretStore
+import org.signal.storage.keyvalue.KeyValueDataSet
+import org.signal.storage.keyvalue.KeyValueDatabase
+import org.thoughtcrime.securesms.BuildConfig
 import java.io.File
 import java.io.RandomAccessFile
 import java.util.UUID
@@ -30,12 +34,14 @@ internal object AccountStorageBroker {
   interface Resources {
     /** Register each helper as soon as acquired, including during partial initialization. */
     fun <T : AutoCloseable> own(resource: T): T
+    fun attach(database: KeyValueDatabase)
   }
 
   private class Entry(val handle: Handle) : Resources {
     val ready = CompletableFuture<Unit>()
     val drained = CompletableFuture<Unit>()
     var lifetime: DatabaseSecretLifetime? = null
+    var keyValue: KeyValueDatabase? = null
     var accepting = true
     var users = 0
     private val acquired = mutableListOf<AutoCloseable>()
@@ -44,6 +50,11 @@ internal object AccountStorageBroker {
       check(!ready.isDone) { "Resource registration outside initialization" }
       acquired.add(resource)
       return resource
+    }
+
+    override fun attach(database: KeyValueDatabase) {
+      check(keyValue == null)
+      keyValue = own(database)
     }
 
     fun release() {
@@ -98,12 +109,29 @@ internal object AccountStorageBroker {
     entry.handle
   }
 
-  fun <T> withSecret(handle: Handle, operation: (DatabaseSecret) -> T): T = nonRecursive {
+  fun <T> withSecret(handle: Handle, operation: (DatabaseSecret) -> T): T = lease(handle) {
+    check(it.keyValue == null) { "Bound database owners only support typed operations" }
+    borrow(checkNotNull(it.lifetime).getOrCreateDatabaseSecret(), operation)
+  }
+
+  fun read(handle: Handle): KeyValueDataSet = lease(handle) { checkNotNull(it.keyValue).getDataSet() }
+
+  fun write(handle: Handle, data: KeyValueDataSet, removes: Collection<String>) = lease(handle) {
+    checkNotNull(it.keyValue).writeDataSet(data, removes)
+  }
+
+  @VisibleForTesting
+  fun withKeyValueForTest(handle: Handle, operation: (KeyValueDatabase) -> Unit) = lease(handle) {
+    check(BuildConfig.DEBUG)
+    operation(checkNotNull(it.keyValue))
+  }
+
+  private fun <T> lease(handle: Handle, operation: (Entry) -> T): T = nonRecursive {
     val entry = synchronized(entries) {
       active(handle).also { it.users++ }
     }
     try {
-      borrow(checkNotNull(entry.lifetime).getOrCreateDatabaseSecret(), operation)
+      operation(entry)
     } finally {
       val drained = synchronized(entries) { --entry.users == 0 && !entry.accepting }
       if (drained) entry.drained.complete(Unit)
@@ -137,6 +165,7 @@ internal object AccountStorageBroker {
 
   private fun release(entry: Entry, quarantine: Boolean = false) {
     entry.release()
+    entry.keyValue = null
     entry.lifetime = null
     if (!quarantine) synchronized(entries) { entries.remove(entry.handle.root) }
   }
