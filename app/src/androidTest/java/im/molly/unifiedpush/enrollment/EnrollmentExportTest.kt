@@ -142,3 +142,10 @@ internal fun createPairingEnrollment(
     serverEpoch = serverEpoch,
   ) { _, _, enrollment -> onEnrollment(enrollment) }
 }
+
+/** Publishes a synthetic enrollment after its intent is committed, for a host-driven test. */
+internal fun writePairingEnrollmentForHost(directory: File) {
+  lateinit var enrollment: String
+  createPairingEnrollment { enrollment = it }
+  File(directory, EnrollmentExporter.FILE_NAME).writeText(enrollment)
+}

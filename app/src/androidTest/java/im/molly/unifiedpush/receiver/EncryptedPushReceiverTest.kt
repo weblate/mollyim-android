@@ -11,6 +11,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import im.molly.unifiedpush.UnifiedPushConnectorTestStore
 import im.molly.unifiedpush.enrollment.createPairingEnrollment
+import im.molly.unifiedpush.enrollment.writePairingEnrollmentForHost
 import im.molly.unifiedpush.components.settings.app.notifications.updateMollySocket
 import im.molly.unifiedpush.model.MollySocket
 import im.molly.unifiedpush.model.MollySocketDevice
@@ -277,7 +278,7 @@ class EncryptedPushReceiverTest {
     val dir = context.getExternalFilesDir(null)!!
     File(dir, "inject-wake.bin").delete()
     File(dir, "inject-ids.txt").delete()
-    createPairingEnrollment()
+    writePairingEnrollmentForHost(dir)
     File(dir, "ready.txt").writeText("ready")
     val deadline = System.currentTimeMillis() + 180_000
     while (!File(dir, "inject-ids.txt").exists() && System.currentTimeMillis() < deadline) Thread.sleep(250)
