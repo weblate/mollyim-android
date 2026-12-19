@@ -10,7 +10,9 @@ import android.view.View
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -152,7 +154,6 @@ class CollieSmartChatTabsDeviceTest {
 
   @Test
   fun composeCatchAllFallsBackWhenEmptyAndReturnsWithoutStealingSelection() {
-    ChatFoldersRepository.saveCatchAll(CollieCatchAllConfig(mode = CollieCatchAllMode.UNCATEGORIZED, customName = "Later", hideWhenEmpty = true))
     val folders = SignalDatabase.chatFolders.getCurrentChatFolders()
     val catchAllTag = ChatListTestTags.folder(folders.single { it.folderType == ChatFolderRecord.FolderType.ALL }.id)
     val smallTag = ChatListTestTags.folder(folders.single { it.chatFolderId == smallId }.id)
@@ -162,12 +163,15 @@ class CollieSmartChatTabsDeviceTest {
         val model = ViewModelProvider(activity, factory)[ChatListViewModel::class.java]
         activity.setContent {
           SignalTheme {
-            ChatListScreen(state = model.state.collectAsState().value, onEvent = model::onEvent)
+            ChatListScreen(state = model.state.collectAsState().value, onEvent = model::onEvent, modifier = Modifier.systemBarsPadding())
           }
         }
       }
 
       awaitNode(catchAllTag)
+      compose.onNodeWithText(context.getString(R.string.CollieSmartTabs__other)).assertIsDisplayed()
+      ChatFoldersRepository.saveCatchAll(CollieCatchAllConfig(mode = CollieCatchAllMode.UNCATEGORIZED, customName = "Later", hideWhenEmpty = true))
+      compose.waitUntil(15_000) { compose.onAllNodesWithText("Later").fetchSemanticsNodes().isNotEmpty() }
       compose.onNodeWithText("Later").assertIsDisplayed()
       compose.onNodeWithTag(catchAllTag).performClick().assertIsSelected()
       captureCheckpoint("compose-later")
@@ -239,6 +243,8 @@ class CollieSmartChatTabsDeviceTest {
       // A new uncategorized chat brings Other back at the end.
       extraThread = incoming(harness.others[10])
       compose.waitUntil(15_000) { tabNames() == listOf("Small", "Unread", other) }
+      compose.waitUntil(15_000) { selectedTabName() == "Small" }
+      captureCheckpoint("other-returned")
     }
   }
 
