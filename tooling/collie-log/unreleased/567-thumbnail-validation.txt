@@ -1,3 +1,0 @@
-topic: fixes
-pr: 567
-Image loading skips duplicate validation when isolated thumbnails are off.

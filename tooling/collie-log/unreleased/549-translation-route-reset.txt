@@ -1,3 +1,0 @@
-topic: settings
-pr: 549
-Upgrading from 8.39.5-1-beta1 resets per-chat Collieglot routes to Off. Select them again after updating.
