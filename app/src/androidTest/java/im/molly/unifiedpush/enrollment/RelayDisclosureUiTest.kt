@@ -131,8 +131,9 @@ class RelayDisclosureUiTest {
     )
     values.mutateControl { ControlState() }
     values.replayState = EncryptedPush.ReplayState(System.currentTimeMillis() / 1000, emptyList()).serialize()
-    export = EnrollmentExporter.exportWithEpoch(context, null, ExportMode.NEW_INTENT, isDistributorActive = { true }).file
-    exportedBytes = export.readBytes()
+    createPairingEnrollment()
+    exportedBytes = "legacy enrollment fixture".toByteArray()
+    export = File(context.getExternalFilesDir(null), EnrollmentExporter.FILE_NAME).apply { writeBytes(exportedBytes) }
     controlBefore = values.controlState
     assertNotNull("Synthetic registration must be ready for disclosure tests", RelayDisclosure.capture(context))
   }

@@ -12,7 +12,6 @@ import im.molly.unifiedpush.control.EndpointReconciler
 import im.molly.unifiedpush.control.Target
 import im.molly.unifiedpush.enrollment.EnrollmentExporter
 import im.molly.unifiedpush.enrollment.EnrollmentFile
-import im.molly.unifiedpush.enrollment.ExportMode
 import im.molly.unifiedpush.enrollment.PairingV1
 import im.molly.unifiedpush.enrollment.PairingSignalTransport
 import im.molly.unifiedpush.enrollment.PairingTransport
@@ -691,12 +690,11 @@ internal class PairingV1Coordinator(private val context: Context) {
             throw EnrollmentFile.Invalid("disclosure_changed")
           }
         }
-        RelayDisclosure.exportIfCurrent(snapshot, ExportMode.NEW_INTENT, null) {
+        RelayDisclosure.exportIfCurrent(snapshot) {
           if (System.currentTimeMillis() / 1000 >= offer.expiresAt) throw EnrollmentFile.Invalid("offer_expired")
           if (hasLivePendingV4PairingConfirmation(context)) throw EnrollmentFile.Invalid("pending_limit")
           val target = Target(consented.endpoint, consented.p256dh, consented.auth)
           val importedIntent = EnrollmentExporter.exportForPairing(
-          context = context,
           isDistributorActive = { activeBindingStillMatches(consented) },
           target = target,
           instance = consented.instance,

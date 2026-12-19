@@ -9,6 +9,8 @@ import android.content.Context
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.fasterxml.jackson.databind.ObjectMapper
+import im.molly.unifiedpush.control.ImportIntent
+import im.molly.unifiedpush.control.Target
 import im.molly.unifiedpush.model.MollySocketDevice
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -22,9 +24,9 @@ import org.thoughtcrime.securesms.testing.SignalActivityRule
 import java.io.File
 
 /**
- * Runs the real export path against synthetic state (the rule registers a fake self; nothing talks to Signal).
+ * Runs the pairing enrollment path against synthetic state (the rule registers a fake self; nothing talks to Signal).
  * Optional instrumentation arguments `ep_endpoint`, `ep_p256dh`, `ep_auth` seed a provider endpoint whose
- * keys the test harness holds, and the file is left in place so the harness can `adb pull` it.
+ * keys the test harness holds. An explicit `ep_endpoint` also writes the test payload for the harness to pull.
  */
 @RunWith(AndroidJUnit4::class)
 class EnrollmentExportTest {
@@ -35,97 +37,108 @@ class EnrollmentExportTest {
   private val args = InstrumentationRegistry.getArguments()
   private val context: Context = InstrumentationRegistry.getInstrumentation().targetContext
 
-  private fun seed(withKeys: Boolean = true) {
+  private fun seed() {
     SignalStore.unifiedpush.device = MollySocketDevice(deviceId = 2, password = "SYNTHETIC-NOT-A-SIGNAL-CREDENTIAL")
     SignalStore.unifiedpush.endpoint = args.getString("ep_endpoint") ?: "https://push.example.invalid/synthetic-endpoint"
     SignalStore.unifiedpush.endpointInstance = "default"
-    SignalStore.unifiedpush.endpointP256dh = if (withKeys) args.getString("ep_p256dh") ?: "BCVxsr7N_eNgVRqvHtD0zTZsEc6-VV-JvLexhqUzORcxaOzi6-AYWXvTBHm4bjyPjs7Vd8pZGH6SRpkNtoIAiw4" else null
-    SignalStore.unifiedpush.endpointAuth = if (withKeys) args.getString("ep_auth") ?: "BTBZMqHH6r4Tts7J_aSIgg" else null
+    SignalStore.unifiedpush.endpointP256dh = args.getString("ep_p256dh") ?: "BCVxsr7N_eNgVRqvHtD0zTZsEc6-VV-JvLexhqUzORcxaOzi6-AYWXvTBHm4bjyPjs7Vd8pZGH6SRpkNtoIAiw4"
+    SignalStore.unifiedpush.endpointAuth = args.getString("ep_auth") ?: "BTBZMqHH6r4Tts7J_aSIgg"
     SignalStore.unifiedpush.pendingEnrollmentEpoch = 0
   }
 
-  private val active = { true }
-  private val dir get() = context.getExternalFilesDir(null)
-  private fun export(serverEpoch: Long?) = EnrollmentExporter.exportWithEpoch(
-    context,
-    serverEpoch,
-    ExportMode.NEW_INTENT,
-    isDistributorActive = active,
-  )
-  private fun epochOf(file: File) = ObjectMapper().readTree(file.readText())["subscription"]["subscription_epoch"].asInt()
+  private val dir get() = checkNotNull(context.getExternalFilesDir(null))
 
   @Test
-  fun exportWritesTheContractFileToTheAppSpecificExternalDirectory() {
+  fun pairingRendersTheContractPayloadInMemory() {
     seed()
+    EnrollmentExporter.removeFiles(context)
 
-    // Optional argument: the epoch CollieSocket reports for the account (absent: not enrolled).
     val serverEpoch = args.getString("ep_server_epoch")?.toLong()
-    val first = export(serverEpoch)
-    val file = first.file
+    lateinit var enrollment: String
+    val first = createPairingEnrollment(serverEpoch) { enrollment = it }
 
-    assertEquals(File(dir, EnrollmentExporter.FILE_NAME), file)
+    val file = File(dir, EnrollmentExporter.FILE_NAME)
+    assertFalse(file.exists())
     assertFalse(File(dir, EnrollmentExporter.FILE_NAME + ".tmp").exists())
-    val json = ObjectMapper().readTree(file.readText())
+    val json = ObjectMapper().readTree(enrollment)
     assertEquals(3, json["enrollment_version"].asInt())
     assertEquals(first.requestId, json["request_id"].asText())
-    assertTrue(json["import_seq"].asLong() > 0)
+    assertEquals(first.sequence, json["import_seq"].asLong())
     assertEquals(SignalStore.account.aci.toString(), json["account_id"].asText())
     assertEquals(2, json["device_id"].asInt())
     assertEquals((serverEpoch ?: 0) + 1, json["subscription"]["subscription_epoch"].asLong())
     assertEquals(SignalStore.unifiedpush.endpoint, json["subscription"]["endpoint"].asText())
     assertEquals((serverEpoch ?: 0) + 1, SignalStore.unifiedpush.pendingEnrollmentEpoch)
 
-    // A second export replaces the file with a fresh request id.
-    val second = export(serverEpoch)
-    val secondJson = ObjectMapper().readTree(second.file.readText())
-    assertTrue(secondJson["request_id"].asText() != json["request_id"].asText())
+    val second = createPairingEnrollment(serverEpoch) { enrollment = it }
+    val secondJson = ObjectMapper().readTree(enrollment)
+    assertEquals(second.requestId, secondJson["request_id"].asText())
+    assertTrue(second.requestId != first.requestId)
     assertEquals(json["control_key"].asText(), secondJson["control_key"].asText())
     assertTrue(secondJson["import_seq"].asLong() > json["import_seq"].asLong())
+    if (args.getString("ep_endpoint") != null) file.writeText(enrollment)
   }
 
   @Test
   fun enteredServerEpochGivesTheNextEpoch() {
     seed()
-    assertEquals(1, epochOf(export(null).file))
-    assertEquals(2, epochOf(export(1).file))
+    assertEquals(1L, createPairingEnrollment().epoch)
+    assertEquals(2L, createPairingEnrollment(1).epoch)
     assertEquals(2L, SignalStore.unifiedpush.pendingEnrollmentEpoch)
-    assertEquals(8, epochOf(export(7).file))
+    assertEquals(8L, createPairingEnrollment(7).epoch)
   }
 
   @Test
-  fun refusedExportsRemoveTheEarlierFileAndWriteNothing() {
+  fun refusedPairingDoesNotRenderOrAllocateAnIntent() {
     seed()
+    val before = SignalStore.unifiedpush.controlState
+    val replay = SignalStore.unifiedpush.replayState
+    val noPayload: (String) -> Unit = { fail("unexpected enrollment payload") }
 
     fun assertRefused(code: String, block: () -> Unit) {
-      File(dir, EnrollmentExporter.FILE_NAME).writeText("previous export")
-      File(dir, EnrollmentExporter.FILE_NAME + ".tmp").writeText("partial")
       try {
         block()
         fail("expected refusal")
       } catch (e: EnrollmentFile.Invalid) {
         assertEquals(code, e.code)
       }
-      assertFalse(File(dir, EnrollmentExporter.FILE_NAME).exists())
-      assertFalse(File(dir, EnrollmentExporter.FILE_NAME + ".tmp").exists())
+      assertEquals(before, SignalStore.unifiedpush.controlState)
+      assertEquals(replay, SignalStore.unifiedpush.replayState)
     }
 
-    assertRefused("invalid_epoch") { EnrollmentExporter.exportWithEpoch(context, -1, ExportMode.NEW_INTENT, isDistributorActive = active) }
-    assertRefused("invalid_epoch") { EnrollmentExporter.exportWithEpoch(context, 9007199254740991L, ExportMode.NEW_INTENT, isDistributorActive = active) }
-    assertRefused("not_ready") { EnrollmentExporter.exportWithEpoch(context, null, ExportMode.NEW_INTENT, isDistributorActive = { false }) }
-    SignalStore.unifiedpush.endpointAuth = null
-    assertRefused("not_ready") { export(null) }
+    assertRefused("invalid_epoch") { createPairingEnrollment(-1, onEnrollment = noPayload) }
+    assertRefused("invalid_epoch") { createPairingEnrollment(9007199254740991L, onEnrollment = noPayload) }
+    assertRefused("not_ready") { createPairingEnrollment(isDistributorActive = { false }, onEnrollment = noPayload) }
+    SignalStore.unifiedpush.device = null
+    assertRefused("not_ready") { createPairingEnrollment(onEnrollment = noPayload) }
   }
 
   @Test
   fun deleteStaleRemovesAnEarlierExport() {
-    seed()
-    val file = export(null).file
-    assertTrue(file.exists())
+    val file = File(dir, EnrollmentExporter.FILE_NAME).apply { writeText("previous export") }
+    val temporary = File(dir, EnrollmentExporter.FILE_NAME + ".tmp").apply { writeText("partial export") }
 
     EnrollmentExporter.deleteStale(context)
 
-    val deadline = System.currentTimeMillis() + 5000
-    while (file.exists() && System.currentTimeMillis() < deadline) Thread.sleep(50)
     assertFalse(file.exists())
+    assertFalse(temporary.exists())
   }
+}
+
+/** Supplies the seeded registration to the same enrollment path as QR pairing. */
+internal fun createPairingEnrollment(
+  serverEpoch: Long? = null,
+  isDistributorActive: () -> Boolean = { true },
+  onEnrollment: (String) -> Unit = {},
+): ImportIntent {
+  val values = SignalStore.unifiedpush
+  val endpoint = checkNotNull(values.endpoint)
+  val p256dh = checkNotNull(values.endpointP256dh)
+  val auth = checkNotNull(values.endpointAuth)
+  return EnrollmentExporter.exportForPairing(
+    isDistributorActive = isDistributorActive,
+    target = Target(endpoint, p256dh, auth),
+    instance = values.endpointInstance ?: "default",
+    serverEpoch = serverEpoch,
+  ) { _, _, enrollment -> onEnrollment(enrollment) }
 }
