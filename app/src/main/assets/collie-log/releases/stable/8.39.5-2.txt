@@ -11,5 +11,9 @@ pr: 538
 Improved on-device backup snapshots so recent database changes are captured reliably.
 
 topic: fixes
+pr: 551
+New CollieSocket pairings now appear as "CollieSocket" in Linked Devices instead of "MollySocket".
+
+topic: fixes
 pr: 548
 Fixed a crash when filtering message search results by author.

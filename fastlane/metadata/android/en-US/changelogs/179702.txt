@@ -1,3 +1,4 @@
 - Decline an individual setup reminder without hiding the rest, and see a warning when enabled backups stop working.
 - Improved on-device backup snapshots so recent database changes are captured reliably.
+- New CollieSocket pairings now appear as "CollieSocket" in Linked Devices instead of "MollySocket".
 - Fixed a crash when filtering message search results by author.
