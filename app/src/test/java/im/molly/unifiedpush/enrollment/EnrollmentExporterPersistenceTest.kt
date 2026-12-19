@@ -2,10 +2,10 @@ package im.molly.unifiedpush.enrollment
 
 import android.app.Application
 import android.content.Context
-import com.fasterxml.jackson.databind.ObjectMapper
 import im.molly.unifiedpush.model.MollySocketDevice
 import im.molly.unifiedpush.control.ControlState
 import im.molly.unifiedpush.control.ControlStateRead
+import im.molly.unifiedpush.control.ImportIntent
 import im.molly.unifiedpush.control.LegacyPending
 import im.molly.unifiedpush.receiver.EncryptedPush
 import io.mockk.every
@@ -81,37 +81,33 @@ class EnrollmentExporterPersistenceTest {
   }
 
   @Test
-  fun `persisted provisioning guard rejects new recovery and exact saved credentials`() {
-    val original = EnrollmentExporter.exportWithEpoch(context, 4, ExportMode.NEW_INTENT) { true }
+  fun `persisted provisioning guard rejects pairing until acknowledged`() {
+    val original = pairingEnrollment(4)
     val credential = checkNotNull(values.device)
     values.commitProvisionedDevice(credential)
     val restarted = UnifiedPushValues(KeyValueStore(storage, Executor { it.run() }))
     every { SignalStore.unifiedpush } returns restarted
     val control = restarted.controlState
 
-    for (mode in ExportMode.entries) {
-      val requestId = original.requestId.takeIf { mode == ExportMode.RERENDER }
-      val failure = runCatching { EnrollmentExporter.exportWithEpoch(context, 4, mode, requestId) { true } }.exceptionOrNull()
-      assertEquals("not_ready", (failure as? EnrollmentFile.Invalid)?.code)
-      assertFalse(original.file.exists())
-      assertEquals(control, restarted.controlState)
-    }
+    val failure = runCatching { pairingEnrollment(4) }.exceptionOrNull()
+    assertEquals("not_ready", (failure as? EnrollmentFile.Invalid)?.code)
+    assertEquals(control, restarted.controlState)
 
     restarted.acknowledgeProvisionedDevice()
-    val rerendered = EnrollmentExporter.exportWithEpoch(context, null, ExportMode.RERENDER, original.requestId) { true }
-    assertTrue(rerendered.file.exists())
+    val next = pairingEnrollment(4)
+    assertEquals(original.sequence + 1, next.sequence)
+    assertEquals(next, restarted.controlState.intents.single { it.eligible })
   }
 
   @Test
-  fun `new intent is persisted with replay state before publication and survives restart`() {
+  fun `new pairing intent and replay state survive restart`() {
     resetForFirstEnrollment()
-    val export = EnrollmentExporter.exportWithEpoch(context, 4, ExportMode.NEW_INTENT) { true }
+    val export = pairingEnrollment(4)
     val persisted = storage.getDataSet()
 
     assertTrue(storage.lastWriteKeys.containsAll(setOf("up.control.state", "up.enrollment.replay")))
     assertNotNull(persisted.getString("up.control.state", null))
     assertNotNull(persisted.getString("up.enrollment.replay", null))
-    assertTrue(export.file.exists())
 
     val restored = UnifiedPushValues(KeyValueStore(storage, Executor { it.run() }))
     assertEquals(export.requestId, restored.controlState.intents.single().requestId)
@@ -123,10 +119,9 @@ class EnrollmentExporterPersistenceTest {
   fun `pristine first enrollment atomically creates intent and replay state`() {
     resetForFirstEnrollment()
 
-    val export = EnrollmentExporter.exportWithEpoch(context, 0, ExportMode.NEW_INTENT) { true }
+    val export = pairingEnrollment(0)
     val persisted = storage.getDataSet()
 
-    assertTrue(export.file.exists())
     assertTrue(storage.lastWriteKeys.containsAll(setOf("up.control.state", "up.enrollment.replay")))
     assertNotNull(persisted.getString("up.control.state", null))
     assertNotNull(persisted.getString("up.enrollment.replay", null))
@@ -145,7 +140,7 @@ class EnrollmentExporterPersistenceTest {
       values.replayState = null
       val before = values.controlState
       val failure = runCatching {
-        EnrollmentExporter.exportWithEpoch(context, 0, ExportMode.NEW_INTENT) { true }
+        pairingEnrollment(0)
       }.exceptionOrNull()
 
       assertEquals("state_unavailable", (failure as? EnrollmentFile.Invalid)?.code)
@@ -174,7 +169,7 @@ class EnrollmentExporterPersistenceTest {
     assertTrue(values.controlStateRead is ControlStateRead.Legacy)
 
     val failure = runCatching {
-      EnrollmentExporter.exportWithEpoch(context, 0, ExportMode.NEW_INTENT) { true }
+      pairingEnrollment(0)
     }.exceptionOrNull()
 
     assertEquals("state_unavailable", (failure as? EnrollmentFile.Invalid)?.code)
@@ -194,7 +189,7 @@ class EnrollmentExporterPersistenceTest {
     val replayBefore = values.replayState
 
     val failure = runCatching {
-      EnrollmentExporter.exportWithEpoch(context, 4, ExportMode.NEW_INTENT) { true }
+      pairingEnrollment(4)
     }.exceptionOrNull()
 
     assertEquals("state_unavailable", (failure as? EnrollmentFile.Invalid)?.code)
@@ -204,7 +199,7 @@ class EnrollmentExporterPersistenceTest {
   }
 
   @Test
-  fun `startup cleanup finishes before a later export is published`() {
+  fun `startup cleanup removes both legacy enrollment files`() {
     val directory = checkNotNull(context.getExternalFilesDir(null))
     val published = File(directory, EnrollmentExporter.FILE_NAME)
     val temporary = File(directory, "${EnrollmentExporter.FILE_NAME}.tmp")
@@ -215,11 +210,6 @@ class EnrollmentExporterPersistenceTest {
 
     assertFalse(published.exists())
     assertFalse(temporary.exists())
-    resetForFirstEnrollment()
-    val export = EnrollmentExporter.exportWithEpoch(context, 0, ExportMode.NEW_INTENT) { true }
-
-    assertTrue(export.file.exists())
-    assertTrue(export.file.readText().contains(export.requestId))
   }
 
   @Test
@@ -229,7 +219,7 @@ class EnrollmentExporterPersistenceTest {
     storage.nextWriteFailure = IllegalStateException("synthetic database write failure")
 
     val failure = runCatching {
-      EnrollmentExporter.exportWithEpoch(context, 4, ExportMode.NEW_INTENT) { true }
+      pairingEnrollment(4)
     }.exceptionOrNull()
 
     assertNotNull("the failed database result must reach the caller", failure)
@@ -250,7 +240,7 @@ class EnrollmentExporterPersistenceTest {
   }
 
   @Test
-  fun `interrupted wait cannot publish while the control write is queued`() {
+  fun `interrupted pairing cannot return while the control write is queued`() {
     val blockerStarted = CountDownLatch(1)
     val releaseBlocker = CountDownLatch(1)
     val baseSubmissions = executor.submittedCount
@@ -261,11 +251,11 @@ class EnrollmentExporterPersistenceTest {
     assertTrue(blockerStarted.await(5, TimeUnit.SECONDS))
 
     val finished = CountDownLatch(1)
-    val result = AtomicReference<EnrollmentExporter.Export?>()
+    val result = AtomicReference<ImportIntent?>()
     val failure = AtomicReference<Throwable?>()
     val thread = Thread {
       try {
-        result.set(EnrollmentExporter.exportWithEpoch(context, 4, ExportMode.NEW_INTENT) { true })
+        result.set(pairingEnrollment(4))
       } catch (e: Throwable) {
         failure.set(e)
       } finally {
@@ -291,22 +281,18 @@ class EnrollmentExporterPersistenceTest {
     val intent = state.intents.single()
     assertEquals(intent.requestId, UnifiedPushValues(KeyValueStore(storage, Executor { it.run() })).controlState.intents.single().requestId)
     assertNotNull(values.replayState)
-
-    val rerendered = EnrollmentExporter.exportWithEpoch(context, null, ExportMode.RERENDER, intent.requestId) { true }
-    assertEquals(intent.requestId, rerendered.requestId)
-    assertTrue(rerendered.file.exists())
   }
 
   @Test
-  fun `rerender refuses missing replay history without writing or changing the intent`() {
-    val original = EnrollmentExporter.exportWithEpoch(context, 4, ExportMode.NEW_INTENT) { true }
+  fun `pairing refuses missing replay history without writing or changing the previous intent`() {
+    val original = pairingEnrollment(4)
     storage.removePersistedKey("up.enrollment.replay")
     values.store.resetCache()
     assertNull(values.replayState)
     storage.nextWriteFailure = IllegalStateException("synthetic replay initialization failure")
 
     val failure = runCatching {
-      EnrollmentExporter.exportWithEpoch(context, null, ExportMode.RERENDER, original.requestId) { true }
+      pairingEnrollment(4)
     }.exceptionOrNull()
 
     assertEquals("state_unavailable", (failure as? EnrollmentFile.Invalid)?.code)
@@ -317,7 +303,7 @@ class EnrollmentExporterPersistenceTest {
   }
 
   @Test
-  fun `recovery refuses to seed a lost replay clock after explicit control reset`() {
+  fun `pairing refuses to seed a lost replay clock after explicit control reset`() {
     resetForFirstEnrollment()
     values.mutateControl { it.copy(highestEpoch = 1) }
     val highWater = 1_735_689_600L
@@ -333,13 +319,7 @@ class EnrollmentExporterPersistenceTest {
     values.store.resetCache()
 
     val failure = runCatching {
-      EnrollmentExporter.exportWithEpochAtTime(
-        context = context,
-        serverEpoch = 0,
-        mode = ExportMode.RECOVERY,
-        nowSeconds = highWater - 1,
-        isDistributorActive = { true },
-      )
+      pairingEnrollment(0, nowSeconds = highWater - 1)
     }.exceptionOrNull()
 
     assertEquals("state_unavailable", (failure as? EnrollmentFile.Invalid)?.code)
@@ -351,15 +331,9 @@ class EnrollmentExporterPersistenceTest {
   }
 
   @Test
-  fun `rerender cannot initialize missing replay below the accepted clock mark`() {
+  fun `pairing cannot initialize missing replay below the accepted clock mark with a pending intent`() {
     resetForFirstEnrollment()
-    val original = EnrollmentExporter.exportWithEpochAtTime(
-      context = context,
-      serverEpoch = 4,
-      mode = ExportMode.NEW_INTENT,
-      nowSeconds = 100,
-      isDistributorActive = { true },
-    )
+    pairingEnrollment(4, nowSeconds = 100)
     val highWater = 200L
     values.replayState = EncryptedPush.ReplayState(highWater, emptyList()).serialize()
     values.store.blockUntilAllWritesFinished()
@@ -368,14 +342,7 @@ class EnrollmentExporterPersistenceTest {
     values.store.resetCache()
 
     val failure = runCatching {
-      EnrollmentExporter.exportWithEpochAtTime(
-        context = context,
-        serverEpoch = null,
-        mode = ExportMode.RERENDER,
-        requestId = original.requestId,
-        nowSeconds = highWater - 1,
-        isDistributorActive = { true },
-      )
+      pairingEnrollment(4, nowSeconds = highWater - 1)
     }.exceptionOrNull()
 
     assertEquals("state_unavailable", (failure as? EnrollmentFile.Invalid)?.code)

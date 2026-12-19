@@ -11,7 +11,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.fasterxml.jackson.databind.ObjectMapper
 import im.molly.unifiedpush.UnifiedPushConnectorTestStore
-import im.molly.unifiedpush.enrollment.EnrollmentExporter
+import im.molly.unifiedpush.enrollment.writePairingEnrollmentForHost
 import im.molly.unifiedpush.control.ControlState
 import im.molly.unifiedpush.control.EndpointReconciler
 import im.molly.unifiedpush.control.Target
@@ -188,7 +188,7 @@ class EndpointUpdateTest {
 
     // Export and first wake: the enrollment is proven, the control key becomes the active one.
     File(dir, "inject-ids.txt").delete(); File(dir, "inject-ids2.txt").delete(); File(dir, "control-request.json").delete()
-    EnrollmentExporter.exportWithEpoch(context, null, im.molly.unifiedpush.enrollment.ExportMode.NEW_INTENT, isDistributorActive = { true })
+    writePairingEnrollmentForHost(dir)
     assertNotNull(values.controlState.pendingKey)
     assertNull(values.controlKey)
     File(dir, "ready.txt").writeText("ready")
