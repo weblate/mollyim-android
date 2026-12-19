@@ -1,3 +1,0 @@
-topic: fixes
-pr: 560
-The share and forward Send button follows the active appearance palette.

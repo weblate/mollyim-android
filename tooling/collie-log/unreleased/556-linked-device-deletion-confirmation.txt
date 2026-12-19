@@ -1,3 +1,0 @@
-topic: fixes
-pr: 556
-Keep the selected linked device as the deletion target until confirmation.

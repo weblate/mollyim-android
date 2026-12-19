@@ -1,3 +1,0 @@
-topic: fixes
-pr: 563
-Fixed a startup crash when there was no active setup reminder.
