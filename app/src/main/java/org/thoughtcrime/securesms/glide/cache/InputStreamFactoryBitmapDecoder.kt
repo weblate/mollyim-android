@@ -12,14 +12,11 @@ import com.bumptech.glide.Registry
 import com.bumptech.glide.load.Option
 import com.bumptech.glide.load.Options
 import com.bumptech.glide.load.ResourceDecoder
-import com.bumptech.glide.load.engine.GlideException
 import com.bumptech.glide.load.engine.Resource
 import com.bumptech.glide.load.engine.bitmap_recycle.BitmapPool
 import com.bumptech.glide.load.resource.bitmap.BitmapResource
-import org.signal.core.util.bitmaps.ImageSizeLimit
 import org.signal.glide.common.io.InputStreamFactory
 import org.signal.glide.load.resource.bitmap.Downsampler
-import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.glide.isolated.IsolatedThumbnailDecoder
 
 /**
@@ -41,6 +38,9 @@ class InputStreamFactoryBitmapDecoder(
     )
   }
 
+  private val sizeGuard = OversizedImageStreamFactoryDecoder<Bitmap>()
+  private val webpGuard = WebpSanStreamFactoryDecoder<Bitmap>()
+
   constructor(
     context: Context,
     glide: Glide,
@@ -53,7 +53,7 @@ class InputStreamFactoryBitmapDecoder(
 
   override fun handles(source: InputStreamFactory, options: Options): Boolean = true
 
-  override fun decode(source: InputStreamFactory, width: Int, height: Int, options: Options): Resource<Bitmap?>? {
+  override fun decode(source: InputStreamFactory, width: Int, height: Int, options: Options): Resource<Bitmap>? {
     val isolated = isolatedDecoder
     val pool = bitmapPool
     val bypass = options.get(BYPASS_ISOLATED_DECODING) == true
@@ -63,16 +63,16 @@ class InputStreamFactoryBitmapDecoder(
         requestedWidth = width,
         requestedHeight = height
       )
-      return BitmapResource.obtain(bitmap, pool) as Resource<Bitmap?>?
+      return BitmapResource.obtain(bitmap, pool)
     }
-    if (!bypass && CollieFlags.isolatedImageThumbnails) {
-      if (source.create().use { ImageSizeLimit.exceedsLimit(it) }) {
-        throw GlideException("Image is too large to decode")
-      }
-      val isWebp = source.create().buffered().use { WebpSanitizerCheck.isWebp(it) }
-      if (isWebp && source.create().buffered().use { !WebpSanitizerCheck.isSanitized(it) }) {
-        throw GlideException("WebP image failed sanitization")
-      }
+
+    // Decide the route once per decode. Bypass skips isolation only. Every host path,
+    // including a preference change since handles(), must pass both guards.
+    if (sizeGuard.handles(source, options)) {
+      return sizeGuard.decode(source, width, height, options)
+    }
+    if (webpGuard.handles(source, options)) {
+      return webpGuard.decode(source, width, height, options)
     }
     return downsampler.decode(source, width, height, options)
   }
