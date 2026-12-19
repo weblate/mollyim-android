@@ -97,6 +97,9 @@ class LinkedDeviceAccountSettingsViewModelTest {
   fun `DeleteConfirmed unlinks this device then requests the wipe`() = runTest {
     viewModel.applyEvent(LinkedDeviceAccountSettingsState(showDeleteConfirmationDialog = true, deletionTarget = ORIGINAL_TARGET), LinkedDeviceAccountSettingsEvent.DeleteConfirmed, stateEmitter)
 
+    // A second queued tap must leave the pending wipe in place.
+    viewModel.applyEvent(emittedStates.last(), LinkedDeviceAccountSettingsEvent.DeleteConfirmed, stateEmitter)
+
     assertThat(emittedStates).hasSize(2)
 
     val deletingState = emittedStates.first()
