@@ -245,10 +245,10 @@ private fun ThreadRowContent(
       )
       .padding(vertical = RowHighlightInsetVertical)
       .clip(RowHighlightShape)
-      .then(if (isHighlighted && !isActive) Modifier.background(colorResource(R.color.conversation_list_selected_color)) else Modifier)
+      .then(if (isHighlighted && !isActive) Modifier.background(MaterialTheme.colorScheme.surfaceContainerHigh) else Modifier)
       .combinedClickable(
         interactionSource = remember { MutableInteractionSource() },
-        indication = ripple(color = colorResource(R.color.conversation_list_selected_color)),
+        indication = ripple(color = MaterialTheme.colorScheme.surfaceContainerHigh),
         onClick = { onEvent(ChatListEvent.ThreadClicked(row.threadId)) },
         onLongClick = {
           haptics.performHapticFeedback(HapticFeedbackType.LongPress)

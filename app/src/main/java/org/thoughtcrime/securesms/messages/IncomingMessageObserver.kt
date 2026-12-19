@@ -612,6 +612,7 @@ class IncomingMessageObserver(
 
     private var sleepTimer: SleepTimer
     private var ackFailed = false
+    private var resetAfterBatch = false
     private val canProcessMessages: Boolean
 
     init {
@@ -695,10 +696,11 @@ class IncomingMessageObserver(
                   val timePerMessage: Float = duration / batch.size.toFloat()
                   Log.d(TAG, "Decrypted ${batch.size} envelopes in $duration ms (~${round(timePerMessage * 100) / 100} ms per message)")
 
-                  if (ackFailed) {
+                  if (ackFailed && !resetAfterBatch) {
                     throw IOException("Connection closed before all ${batch.size} envelopes were acked")
                   }
                 }
+                if (terminated || resetAfterBatch) return
                 attempts = 0
                 SignalLocalMetrics.PushWebsocketFetch.onProcessedBatch()
                 drainedQueue = drainedQueue || !hasMore
@@ -724,6 +726,7 @@ class IncomingMessageObserver(
                 attempts = 0
               }
             } catch (e: WebSocketUnavailableException) {
+              if (terminated) break
               if (ClockSkewDetector.isDetected) {
                 Log.i(TAG, "Pipe unavailable because of clock skew, not reconnecting")
               } else {
@@ -761,10 +764,18 @@ class IncomingMessageObserver(
           }
         } finally {
           unhandedAdmissions.forEach(UnifiedPushLifecycle::failFetchAdmission)
-          Log.w(TAG, "Disconnecting auth websocket")
-          authWebSocket.disconnect()
           webSocketDisposable.dispose()
           decryptionDrained = false
+          // readMessageBatch writes drain state after its callback. Finish that and
+          // release this observer before a replacement can use the shared socket.
+          if (!terminated) {
+            if (resetAfterBatch) {
+              AppDependencies.resetNetwork(restartMessageObserver = true)
+            } else {
+              Log.w(TAG, "Disconnecting auth websocket")
+              authWebSocket.disconnect()
+            }
+          }
         }
         Log.i(TAG, "Looping...")
       }
@@ -772,7 +783,9 @@ class IncomingMessageObserver(
     }
 
     private fun waitForCooldown() {
-      val remaining = ConnectionCooldown.deferConnectionStart(context)
+      // The observer waits in place. Scheduling a generic fetch here would outlive
+      // the account authorization of a UnifiedPush-only connection.
+      val remaining = ConnectionCooldown.remaining()
       if (!remaining.isPositive()) {
         return
       }
@@ -853,7 +866,7 @@ class IncomingMessageObserver(
         }
 
         if (networkResetRequired) {
-          AppDependencies.resetNetwork(restartMessageObserver = false)
+          resetAfterBatch = true
         }
       }
 
@@ -900,7 +913,7 @@ class IncomingMessageObserver(
 
         if (results?.isNetworkResetRequired == true || SignalStore.account.pni != pniAtBatchStart) {
           Log.w(TAG, "Self identity changed mid-batch after envelope ${index + 1} of ${batch.size}. Stopping individual processing; the remainder will be redelivered to the new connection.")
-          AppDependencies.resetNetwork(restartMessageObserver = true)
+          resetAfterBatch = true
           break
         }
       }

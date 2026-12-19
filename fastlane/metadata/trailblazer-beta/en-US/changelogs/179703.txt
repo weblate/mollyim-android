@@ -1,0 +1,1 @@
+- Offline translation verifies Collieglot by package and certificate so updates keep working without re-authorization.

@@ -39,7 +39,6 @@ import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.unit.Dp
@@ -86,8 +85,8 @@ internal class SwipeToArchiveDecor(
 internal fun rememberSwipeToArchiveDecor(isUnarchive: Boolean): SwipeToArchiveDecor {
   val icon = rememberVectorPainter(ImageVector.vectorResource(if (isUnarchive) R.drawable.symbol_archive_up_24 else R.drawable.symbol_archive_24))
   val iconTint = MaterialTheme.colorScheme.onPrimary
-  val colorStart = colorResource(R.color.conversation_list_archive_background_start)
-  val colorEnd = colorResource(R.color.conversation_list_archive_background_end)
+  val colorStart = MaterialTheme.colorScheme.primary
+  val colorEnd = MaterialTheme.colorScheme.primary
   val iconInset = dimensionResource(CoreUiR.dimen.gutter) + dimensionResource(R.dimen.conversation_list_fragment_archive_padding)
   val rowBackground = MaterialTheme.colorScheme.background
 

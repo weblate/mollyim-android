@@ -26,16 +26,3 @@ dependencies {
   implementation(files(libs.javaClass.superclass.protectionDomain.codeSource.location))
   implementation(files(testLibs.javaClass.superclass.protectionDomain.codeSource.location))
 }
-
-gradlePlugin {
-  plugins {
-    register("pseudoLocales") {
-      id = "pseudo-locales"
-      implementationClass = "PseudoLocalesPlugin"
-    }
-    register("dependencyVerification") {
-      id = "dependency-verification"
-      implementationClass = "DependencyVerificationPlugin"
-    }
-  }
-}
