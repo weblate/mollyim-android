@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 # Copyright 2026 Collie contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-"""Compute Collieglot dev SHA-256 pins from a reviewed local APK.
+"""Compute Collieglot dev SHA-256 signer pin from a reviewed local APK.
 
-Avoids manual copy-pasting of the 64-character APK and current-signer digests
+Avoids manual copy-pasting of the 64-character current-signer digest
 when building TrailBlazer's local beta instrumentation variant.
 """
 import argparse
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -22,14 +21,6 @@ SHA256_RE = re.compile(r'^[0-9a-f]{64}$')
 SIGNER_SHA256_RE = re.compile(
     r'^Signer\s+#(\d+)\s+certificate\s+SHA-256\s+digest:\s*([0-9a-fA-F]{64})\s*$'
 )
-
-
-def compute_apk_sha256(apk_path: Path) -> str:
-    digest = hashlib.sha256()
-    with apk_path.open('rb') as stream:
-        for chunk in iter(lambda: stream.read(1024 * 1024), b''):
-            digest.update(chunk)
-    return digest.hexdigest()
 
 
 def parse_single_signer_sha256(apksigner_output: str) -> str:
@@ -118,15 +109,12 @@ def extract_signer_sha256(apk_path: Path, apksigner_path: Path) -> str:
     return parse_single_signer_sha256(result.stdout)
 
 
-def format_gradle_flags(signer_sha256: str, apk_sha256: str) -> list[str]:
+def format_gradle_flags(signer_sha256: str) -> list[str]:
     if not SHA256_RE.fullmatch(signer_sha256):
         raise ValueError(f'invalid signer SHA-256: {signer_sha256}')
-    if not SHA256_RE.fullmatch(apk_sha256):
-        raise ValueError(f'invalid APK SHA-256: {apk_sha256}')
     return [
         '-PcollieBetaInstrumentation=true',
         f'-PcollieglotDevSignerSha256={signer_sha256}',
-        f'-PcollieglotDevApkSha256={apk_sha256}',
     ]
 
 
@@ -159,9 +147,8 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         apksigner_path = find_apksigner(args.apksigner)
-        apk_sha256 = compute_apk_sha256(apk_path)
         signer_sha256 = extract_signer_sha256(apk_path, apksigner_path)
-        flags = format_gradle_flags(signer_sha256, apk_sha256)
+        flags = format_gradle_flags(signer_sha256)
     except (FileNotFoundError, ValueError, OSError) as error:
         print(f'error: {error}', file=sys.stderr)
         return 1
@@ -182,7 +169,6 @@ def main(argv: list[str] | None = None) -> int:
                 {
                     'apk': str(apk_path),
                     'collieglotDevSignerSha256': signer_sha256,
-                    'collieglotDevApkSha256': apk_sha256,
                     'gradleFlags': flags,
                 },
                 indent=2,
