@@ -337,7 +337,8 @@ class MainActivity :
           repeatOnLifecycle(Lifecycle.State.STARTED) {
             SetupStatusRepository.snapshot.collect { snapshot ->
               toolbarViewModel.setSetupStatus(snapshot.state)
-              if (DeclinedReminders.covers(mainNavigationViewModel.megaphone.value.event)) {
+              val megaphone = mainNavigationViewModel.megaphone.value
+              if (megaphone != Megaphone.NONE && DeclinedReminders.covers(megaphone.event)) {
                 mainNavigationViewModel.onEvent(MainNavigationEvents.RequestNextMegaphone)
               }
             }
