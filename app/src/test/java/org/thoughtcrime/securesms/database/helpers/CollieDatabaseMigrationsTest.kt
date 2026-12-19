@@ -92,7 +92,7 @@ class CollieDatabaseMigrationsTest {
   @Test
   fun signalDatabaseVersionStaysAlignedWithUpstream342() {
     assertThat(SignalDatabaseMigrations.DATABASE_VERSION).isEqualTo(342)
-    assertThat(CollieDatabaseMigrations.DATABASE_VERSION).isEqualTo(4)
+    assertThat(CollieDatabaseMigrations.DATABASE_VERSION).isEqualTo(5)
   }
 
   @Test
@@ -107,7 +107,7 @@ class CollieDatabaseMigrationsTest {
       MessageTable.LOCAL_EVENT_EXPIRES_AT
     )
     assertThat(hasLocalEventExpiryIndex(db)).isTrue()
-    assertThat(db.getIndexes().any { it.name == MessageTable.INDEX_SHARED_LINK_DATE }).isTrue()
+    assertThat(db.getIndexes().map { it.name }).containsAll(MessageTable.INDEX_SHARED_LINK_DATE, MessageTable.INDEX_THREAD_SHARED_LINK_DATE)
   }
 
   @Test
@@ -115,6 +115,7 @@ class CollieDatabaseMigrationsTest {
     val db = freshDatabaseRule.writeableDatabase
     db.version = SignalDatabaseMigrations.DATABASE_VERSION
     db.execSQL("DROP INDEX ${MessageTable.INDEX_SHARED_LINK_DATE}")
+    db.execSQL("DROP INDEX ${MessageTable.INDEX_THREAD_SHARED_LINK_DATE}")
     db.execSQL("UPDATE ${CollieDatabaseMigrations.META_TABLE_NAME} SET schema_version = 3")
     insertMessage(db, id = 30)
     insertMessage(db, id = 31, body = "See HtTpS://signal.org")
@@ -126,6 +127,25 @@ class CollieDatabaseMigrationsTest {
     val candidates = db.query("SELECT _id FROM message INDEXED BY ${MessageTable.INDEX_SHARED_LINK_DATE} WHERE ${MessageTable.SHARED_LINK_CANDIDATE}")
       .readToList { it.requireLong(MessageTable.ID) }
     assertThat(candidates).isEqualTo(listOf(31L))
+    assertThat(db.getIndexes().any { it.name == MessageTable.INDEX_THREAD_SHARED_LINK_DATE }).isTrue()
+  }
+
+  @Test
+  fun collieVersionFourAddsThreadSeekAndKeepsAllChatsIndex() {
+    val db = freshDatabaseRule.writeableDatabase
+    db.execSQL("DROP INDEX ${MessageTable.INDEX_THREAD_SHARED_LINK_DATE}")
+    db.execSQL("UPDATE ${CollieDatabaseMigrations.META_TABLE_NAME} SET schema_version = 4")
+    insertMessage(db, body = "https://signal.org")
+
+    createSignalDatabaseHelper().ensureCollieSchemaOnOpen(db)
+
+    val indexes = db.getIndexes().associateBy { it.name }
+    assertThat(indexes.getValue(MessageTable.INDEX_SHARED_LINK_DATE).columns).isEqualTo(listOf(MessageTable.DATE_RECEIVED, MessageTable.THREAD_ID))
+    assertThat(indexes.getValue(MessageTable.INDEX_THREAD_SHARED_LINK_DATE).columns).isEqualTo(listOf(MessageTable.THREAD_ID, MessageTable.DATE_RECEIVED))
+    val links = db.query("SELECT _id FROM message INDEXED BY ${MessageTable.INDEX_THREAD_SHARED_LINK_DATE} WHERE thread_id = 20 AND ${MessageTable.SHARED_LINK_CANDIDATE}")
+      .readToList { it.requireLong(MessageTable.ID) }
+    assertThat(links).isEqualTo(listOf(30L))
+    assertThat(CollieDatabaseMigrations.getAppliedVersion(db)).isEqualTo(CollieDatabaseMigrations.DATABASE_VERSION)
   }
 
   @Test

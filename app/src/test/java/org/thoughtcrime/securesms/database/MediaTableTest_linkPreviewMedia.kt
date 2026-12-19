@@ -200,6 +200,30 @@ class MediaTableTest_linkPreviewMedia {
   }
 
   @Test
+  fun `oldest pages and counts keep body links and attachments separate across chats at the same timestamp`() {
+    val first = fixtures.createThread()
+    val other = fixtures.createThread()
+    val link = fixtures.insertMessage(first, body = "https://signal.org/first")
+    val otherLink = fixtures.insertMessage(other, body = "https://signal.org/other")
+    val image = fixtures.insertMessage(first, linkPreviews = null)
+    fixtures.insertAttachment(image)
+    val document = fixtures.insertMessage(first, body = "https://signal.org/file")
+    fixtures.insertAttachment(document, contentType = "application/pdf")
+    val preview = fixtures.insertMessage(first, linkPreviews = LINK_PREVIEWS)
+    fixtures.insertAttachment(preview)
+    SignalDatabase.writableDatabase.execSQL("UPDATE message SET date_received = 123")
+
+    val media = SignalDatabase.media
+    val allChats = MediaTable.ALL_THREADS.toLong()
+    assertThat(media.getLinkMediaCountForThread(first)).isEqualTo(2)
+    assertThat(media.getAllMediaCountForThread(first)).isEqualTo(4)
+    assertThat(media.getAllMediaCountForThread(allChats)).isEqualTo(5)
+    assertThat(media.getAllMediaForThread(first, Sorting.Oldest).readRecords().map { it.messageId }).containsExactly(link, image, document, preview)
+    val pages = listOf(0, 2, 4).flatMap { media.getAllMediaForThread(allChats, Sorting.Oldest, limit = 2, offset = it).readRecords() }
+    assertThat(pages.map { it.messageId }).containsExactly(link, otherLink, image, document, preview)
+  }
+
+  @Test
   fun `largest pages break ties between attachmentless links by message id even when received out of order`() {
     val allChats = MediaTable.ALL_THREADS.toLong()
     val threadId = fixtures.createThread()

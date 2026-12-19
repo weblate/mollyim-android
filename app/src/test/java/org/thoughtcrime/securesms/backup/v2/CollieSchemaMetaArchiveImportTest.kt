@@ -149,6 +149,9 @@ class CollieSchemaMetaArchiveImportTest {
     assertTrue(MessageTable.SOURCE_KIND in columns)
     assertTrue(MessageTable.SOURCE_DEVICE_ID in columns)
     assertTrue(MessageTable.LOCAL_EVENT_EXPIRES_AT in columns)
-    assertTrue(db.getIndexes().any { it.table == MessageTable.TABLE_NAME && it.name == MessageTable.INDEX_LOCAL_EVENT_EXPIRY })
+    val indexes = db.getIndexes().filter { it.table == MessageTable.TABLE_NAME }.map { it.name }
+    assertTrue(MessageTable.INDEX_LOCAL_EVENT_EXPIRY in indexes)
+    assertTrue(MessageTable.INDEX_SHARED_LINK_DATE in indexes)
+    assertTrue(MessageTable.INDEX_THREAD_SHARED_LINK_DATE in indexes)
   }
 }
