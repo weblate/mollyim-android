@@ -9,6 +9,10 @@ import org.thoughtcrime.securesms.BuildConfig
 
 /** Build-variant flags for Collie-only features. */
 object CollieFlags {
+  /** Gates shared model delivery in TrailBlazer Beta. */
+  val modelDelivery: Boolean
+    get() = BuildConfig.TRAILBLAZER_BETA
+
   val settingsBackup: Boolean
     get() = BuildConfig.TRAILBLAZER_BETA
 

@@ -645,3 +645,9 @@ kind = "feature"
 about = "Process-isolated decoding for V2 conversation image thumbnails"
 edition = "beta"
 flag = "isolatedImageThumbnails"
+
+[layers.model-delivery]
+kind = "feature"
+about = "Verified resumable model artifact delivery"
+edition = "beta"
+flag = "modelDelivery"
