@@ -519,7 +519,7 @@ class UnifiedPushRefreshJobTest {
     }
 
     coEvery { LinkDeviceRepository.loadDevices() } returns listOf(
-      Device(id = device.deviceId, name = "MollySocket", createdMillis = null, lastSeenMillis = 0, registrationId = 1)
+      Device(id = device.deviceId, name = "CollieSocket", createdMillis = null, lastSeenMillis = 0, registrationId = 1)
     )
   }
 
@@ -617,7 +617,7 @@ class UnifiedPushRefreshJobTest {
   @Test
   fun `a different device with the relay name is not revoked`() {
     coEvery { LinkDeviceRepository.loadDevices() } returns listOf(
-      Device(id = device.deviceId + 1, name = "MollySocket", createdMillis = null, lastSeenMillis = 0, registrationId = 1)
+      Device(id = device.deviceId + 1, name = "CollieSocket", createdMillis = null, lastSeenMillis = 0, registrationId = 1)
     )
 
     assertNull(runCleanup())

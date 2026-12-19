@@ -48,7 +48,7 @@ object MollySocketRepository {
 
   private val MEDIA_TYPE_JSON = "application/json; charset=utf-8".toMediaType()
 
-  private const val DEVICE_NAME = "MollySocket"
+  private const val DEVICE_NAME = "CollieSocket"
 
   @Throws(IOException::class, DeviceLimitExceededException::class)
   fun createDevice(cleanupDevice: (MollySocketDevice) -> Unit): MollySocketDevice {
