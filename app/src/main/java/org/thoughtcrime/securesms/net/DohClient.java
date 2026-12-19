@@ -27,9 +27,13 @@ public class DohClient implements Dns {
   private final DnsOverHttps client;
 
   public DohClient(@NonNull String url, SocketFactory socketFactory, ProxySelector proxySelector) {
+    this(url, buildHttpClient(socketFactory, proxySelector));
+  }
+
+  public DohClient(@NonNull String url, @NonNull OkHttpClient httpClient) {
     this.client = new DnsOverHttps.Builder()
                                   .url(HttpUrl.get(url))
-                                  .client(buildHttpClient(socketFactory, proxySelector))
+                                  .client(httpClient)
                                   .includeIPv6(false)
                                   .build();
   }
@@ -39,7 +43,7 @@ public class DohClient implements Dns {
     return client.lookup(hostname);
   }
 
-  static private OkHttpClient buildHttpClient(SocketFactory socketFactory, ProxySelector proxySelector) {
+  public static OkHttpClient buildHttpClient(SocketFactory socketFactory, ProxySelector proxySelector) {
     try {
       X509TrustManager trustManager = BlacklistingTrustManager.createForDefaultTrustStore();
       SSLContext       sslContext   = SSLContext.getInstance("TLS");

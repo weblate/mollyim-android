@@ -12,8 +12,29 @@ import javax.net.SocketFactory
 
 object Networking {
 
+  private val policyLock = Any()
+  private val policyListeners = mutableListOf<() -> Unit>()
+
+  /** Serializes call registration with changes to the network routing policy. */
+  fun <T> withPolicyLock(action: () -> T): T = synchronized(policyLock) { action() }
+
+  fun addPolicyListener(listener: () -> Unit) = synchronized(policyLock) {
+    policyListeners.add(listener)
+  }
+
+  fun invalidateNetworkPolicy() = synchronized(policyLock) {
+    policyListeners.forEach { it() }
+  }
+
   @JvmStatic
+  @Volatile
   var isEnabled: Boolean = false
+    set(value) = synchronized(policyLock) {
+      if (field != value) {
+        field = value
+        policyListeners.forEach { it() }
+      }
+    }
 
   @JvmStatic
   val socketFactory: SocketFactory = ProxySocketFactory {
@@ -22,7 +43,14 @@ object Networking {
   }
 
   @JvmStatic
+  @Volatile
   var socksProxy: SocksProxy? = null
+    set(value) = synchronized(policyLock) {
+      if (field != value) {
+        field = value
+        policyListeners.forEach { it() }
+      }
+    }
 
   /**
    * A SOCKS [Proxy] instance pointing to the "discard" service on localhost (port 9),
