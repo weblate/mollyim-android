@@ -171,7 +171,7 @@ private fun LinkedDeviceCallout(
 }
 
 @Composable
-private fun DeleteAppDataConfirmationDialog(
+internal fun DeleteAppDataConfirmationDialog(
   onConfirm: () -> Unit,
   onDismiss: () -> Unit
 ) {
@@ -182,7 +182,8 @@ private fun DeleteAppDataConfirmationDialog(
     confirmColor = MaterialTheme.colorScheme.error,
     onConfirm = onConfirm,
     dismiss = stringResource(android.R.string.cancel),
-    onDismiss = onDismiss
+    onDeny = onDismiss,
+    onDismissRequest = onDismiss
   )
 }
 

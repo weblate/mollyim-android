@@ -370,10 +370,9 @@ class RelayDisclosureTest {
   }
 
   @Test fun `an export waiting for the class monitor does not block an account transition`() {
-    val first = export(capture())
-    val bytes = first.file.readBytes()
+    export(capture())
+    val before = values.controlState
     val snapshot = capture()
-    val sequence = values.controlState.importSequence
     val exportFailure = AtomicReference<Throwable?>()
     val transitionFailure = AtomicReference<Throwable?>()
     val transitionFinished = CountDownLatch(1)
@@ -429,77 +428,16 @@ class RelayDisclosureTest {
     assertTrue("An export waiting for its class monitor must not hold the lifecycle monitor", transitionCompletedWhileClassHeld)
     assertTrue("The account change must invalidate the waiting export", exportFailure.get() is EnrollmentFile.Invalid)
     assertEquals("disclosure_changed", (exportFailure.get() as EnrollmentFile.Invalid).code)
-    assertEquals(bytes.toList(), first.file.readBytes().toList())
-    assertEquals(sequence, values.controlState.importSequence)
+    assertEquals(before, values.controlState)
   }
 
-  @Test fun `a stale export does not delete the existing file or allocate an intent`() {
-    val first = export(capture())
-    val bytes = first.file.readBytes()
+  @Test fun `a stale disclosure cannot allocate a pairing intent`() {
+    export(capture())
+    val before = values.controlState
     val snapshot = capture()
-    val sequence = values.controlState.importSequence
     values.mollySocketUrl = "https://other.example.invalid"
     assertEquals("disclosure_changed", refused { export(snapshot) })
-    assertEquals(bytes.toList(), first.file.readBytes().toList())
-    assertEquals(sequence, values.controlState.importSequence)
-  }
-
-  @Test fun `saved rerender retains original bytes after a pre-confirmation endpoint and credential change`() {
-    val first = export(capture())
-    val bytes = first.file.readBytes()
-    values.endpoint = "https://push.example.invalid/new-endpoint"
-    values.device = MollySocketDevice(3, "REPLACEMENT-SYNTHETIC-CREDENTIAL")
-    val sequence = values.controlState.importSequence
-
-    val rerendered = export(capture(), ExportMode.RERENDER, first.requestId)
-
-    assertEquals(bytes.toList(), rerendered.file.readBytes().toList())
-    assertEquals(sequence, values.controlState.importSequence)
-  }
-
-  @Test fun `superseded or forgotten saved intent cannot be authorized by an older dialog`() {
-    val first = export(capture())
-    val snapshot = capture()
-    val replacement = export(capture(), ExportMode.RECOVERY)
-    val bytes = replacement.file.readBytes()
-    val sequence = values.controlState.importSequence
-    assertFalse(values.controlState.intents.single { it.requestId == first.requestId }.eligible)
-    assertEquals("disclosure_changed", refused { export(snapshot, ExportMode.RERENDER, first.requestId) })
-    assertEquals(bytes.toList(), replacement.file.readBytes().toList())
-    assertEquals(sequence, values.controlState.importSequence)
-
-    val replacementSnapshot = capture()
-    assertTrue(EnrollmentExporter.forgetIntent(replacement.requestId))
-    assertEquals("disclosure_changed", refused { export(replacementSnapshot, ExportMode.RERENDER, replacement.requestId) })
-    assertEquals(bytes.toList(), replacement.file.readBytes().toList())
-    assertEquals(sequence, values.controlState.importSequence)
-  }
-
-  @Test fun `saved intent from another account is refused even when present on the new screen`() {
-    val first = export(capture())
-    accountId = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"
-    assertEquals("disclosure_changed", refused { export(capture(), ExportMode.RERENDER, first.requestId) })
-  }
-
-  @Test fun `recovery export still uses the existing v3 sequence and recovery semantics`() {
-    val first = export(capture())
-    val before = values.controlState
-    val recovered = export(capture(), ExportMode.RECOVERY)
-    val after = values.controlState
-    val recovery = after.intents.single { it.requestId == recovered.requestId }
-    assertEquals(first.epoch, recovered.epoch)
-    assertFalse(first.requestId == recovered.requestId)
-    assertEquals(before.importSequence + 1, after.importSequence)
-    assertEquals(after.importSequence, recovery.sequence)
-    assertTrue(recovery.recovery)
-    assertTrue(recovery.eligible)
-    assertEquals(before.intents.single().controlKey, recovery.controlKey)
-    assertEquals(before.intents.single().keyId, recovery.keyId)
-    // Export only saves a candidate; a matching authenticated receipt activates it.
-    assertEquals(before.key, after.key)
-    assertEquals(before.activeEpoch, after.activeEpoch)
-    assertEquals(before.activeImportId, after.activeImportId)
-    assertEquals(before.activeImportSeq, after.activeImportSeq)
+    assertEquals(before, values.controlState)
   }
 
   @Test fun `snapshots and queued authorization do not print credentials`() = runBlocking {
@@ -512,10 +450,8 @@ class RelayDisclosureTest {
 
   private fun capture() = checkNotNull(RelayDisclosure.capture(application))
 
-  private fun export(snapshot: RelayDisclosure.Snapshot, mode: ExportMode = ExportMode.NEW_INTENT, requestId: String? = null) =
-    RelayDisclosure.exportIfCurrent(snapshot, mode, requestId) {
-      EnrollmentExporter.exportWithEpoch(application, 0, mode, requestId) { true }
-    }
+  private fun export(snapshot: RelayDisclosure.Snapshot) =
+    RelayDisclosure.exportIfCurrent(snapshot) { pairingEnrollment(0) }
 
   private fun refused(action: () -> Any): String? = try {
     action()

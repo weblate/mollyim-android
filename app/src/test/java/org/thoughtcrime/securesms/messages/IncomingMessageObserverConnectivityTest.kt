@@ -73,6 +73,7 @@ class IncomingMessageObserverConnectivityTest {
     every { auth.hasKeepAliveTokens() } returns false
     every { auth.connect() } answers { connected.countDown() }
     every { store.misc.isClientDeprecated } returns false
+    every { store.misc.isOldDeviceTransferLocked } returns false
     every { store.misc.connectionCooldown } returns null
     UnifiedPushLifecycle.resetForTests(initiallyReady = false)
     UnifiedPushLifecycle.initialize(incompleteTransition = false, legacyContextIsCoherent = true)

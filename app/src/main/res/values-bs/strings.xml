@@ -4631,7 +4631,7 @@
     <!-- Title of the confirmation dialog shown when deleting app data from a linked device -->
     <string name="LinkedDeviceAccountSettingsFragment__delete_app_data_question">Obrisati podatke aplikacije?</string>
     <!-- Message of the confirmation dialog explaining that only this device\'s data is deleted, not the account -->
-    <string name="LinkedDeviceAccountSettingsFragment__this_will_delete_all_data_and_messages">Time će se izbrisati svi podaci i poruke iz aplikacije Signal na ovom uređaju. Vaš Signal račun i podaci na primarnom uređaju ili drugim povezanim uređajima neće biti izbrisani. Aplikacija će se zatvoriti nakon što se ovaj postupak završi.</string>
+    <string name="LinkedDeviceAccountSettingsFragment__this_will_delete_all_data_and_messages">Time će se izbrisati svi podaci i poruke iz aplikacije Collie na ovom uređaju. Vaš Signal račun i podaci na primarnom uređaju ili drugim povezanim uređajima neće biti izbrisani. Aplikacija će se zatvoriti nakon što se ovaj postupak završi.</string>
 
     <!-- LinkedDeviceAccountLearnMoreBottomSheet -->
     <!-- Emphasized lead-in phrase shown in bold at the start of the learn more sheet body. Must appear verbatim within LinkedDeviceAccountLearnMoreBottomSheet__linked_devices_let_you_access. -->

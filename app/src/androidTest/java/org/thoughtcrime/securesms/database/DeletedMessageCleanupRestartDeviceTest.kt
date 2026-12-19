@@ -64,7 +64,7 @@ class DeletedMessageCleanupRestartDeviceTest {
         val thread = SignalDatabase.threads.getOrCreateThreadIdFor(recipient)
         repeat(if (index == 0) 1050 else 150) { offset ->
           val ts = stamp + index * 2000 + offset
-          val id = MmsHelper.insert(recipient, "$token body-$index-$offset", ts, threadId = thread)
+          val id = MessageTestHelper.insert(recipient, "$token body-$index-$offset", ts, threadId = thread)
           if (index == 0) deleted += id else survivors += id
         }
         val payload = "attachment belonging to thread $index".toByteArray()
@@ -77,7 +77,7 @@ class DeletedMessageCleanupRestartDeviceTest {
           size = payload.size.toLong(),
           fileName = "fixture-$index.txt"
         )
-        val id = MmsHelper.insert(
+        val id = MessageTestHelper.insert(
           OutgoingMessage(
             threadRecipient = recipient,
             sentTimeMillis = stamp + index * 2000 + 1500,

@@ -37,7 +37,7 @@ import org.signal.mediaoverview.MediaOverviewItem
 import org.signal.mediaoverview.MediaOverviewTestTags
 import org.thoughtcrime.securesms.ScreenLockController
 import org.thoughtcrime.securesms.database.AttachmentTable
-import org.thoughtcrime.securesms.database.MmsHelper
+import org.thoughtcrime.securesms.database.MessageTestHelper
 import org.thoughtcrime.securesms.database.SignalDatabase
 import org.thoughtcrime.securesms.database.UriAttachmentBuilder
 import org.thoughtcrime.securesms.dependencies.AppDependencies
@@ -103,7 +103,7 @@ class AttachmentRemovalScreenshotTest {
         fileName = "weekend-photo.png"
       )
       val threadId = SignalDatabase.threads.getOrCreateThreadIdFor(contact)
-      val messageId = MmsHelper.insert(
+      val messageId = MessageTestHelper.insert(
         OutgoingMessage(
           threadRecipient = contact,
           sentTimeMillis = System.currentTimeMillis(),
