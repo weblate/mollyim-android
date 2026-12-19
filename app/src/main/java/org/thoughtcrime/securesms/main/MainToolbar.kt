@@ -642,8 +642,8 @@ private fun ProxyAction(
 
 @Composable
 private fun HeadsUpIndicator(state: MainToolbarState, modifier: Modifier = Modifier) {
-  // The status line already says it, so the dot would repeat it.
-  if (state.statusLine == StatusLine.BackupsFailing && !state.hasUnreadPayments) {
+  // The status line already says it on Chats, so the dot would repeat it.
+  if (state.destination == MainListRoute.Chats && state.statusLine == StatusLine.BackupsFailing && !state.hasUnreadPayments) {
     return
   }
 

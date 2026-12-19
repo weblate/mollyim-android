@@ -73,7 +73,12 @@ class CollieBarkupValues(store: KeyValueStore, private val nowMs: () -> Long = S
   internal fun summary(account: String): Summary? {
     val enrollment = enrollment(account) ?: return null
     val status = Status.entries.getOrElse(getInteger(STATUS, 0)) { Status.READY }
-    return Summary(enrollment.id, enrollment.api.host, status, getLong(LAST_SUCCESS, 0), getLong(WORKING_SINCE, 0))
+    var workingSince = getLong(WORKING_SINCE, 0)
+    if (status == Status.WORKING && workingSince == 0L) {
+      workingSince = nowMs()
+      store.beginWrite().putLong(WORKING_SINCE, workingSince).apply()
+    }
+    return Summary(enrollment.id, enrollment.api.host, status, getLong(LAST_SUCCESS, 0), workingSince)
   }
 
   @Synchronized

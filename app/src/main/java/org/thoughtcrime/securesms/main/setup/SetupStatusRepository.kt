@@ -157,7 +157,7 @@ object SetupStatusRepository {
     )
 
     val state = SetupRules.evaluate(inputs)
-    forgetSettledChoices(state)
+    forgetSettledChoices(inputs)
     val details = Details(
       delivery = delivery,
       pushTestResult = PushHealth.Hop.fromCode(health.lastResult),
@@ -171,11 +171,23 @@ object SetupStatusRepository {
   }
 
   /** Turning an item on ends an earlier "no", so losing it again later prompts once more. */
-  private fun forgetSettledChoices(state: SetupState) {
+  private fun forgetSettledChoices(inputs: SetupInputs) {
     val values = SignalStore.collieSetup
-    state.rows.filter { it.isOn }.forEach { row ->
-      if (values.choice(row.item) != SetupChoice.NONE) values.setChoice(row.item, SetupChoice.NONE)
-      if (row.item == SetupItem.BATTERY && SignalStore.uiHints.hasPromptedOptimizeDoze()) SignalStore.uiHints.setHasPromptedOptimizeDoze(false)
+    val enabled = mapOf(
+      SetupItem.NOTIFICATIONS to inputs.notificationsEnabled,
+      SetupItem.BATTERY to inputs.batteryUnrestricted,
+      SetupItem.UPDATE_CHECKS to inputs.updateChecksEnabled,
+      SetupItem.BACKUPS to inputs.backupsEnabled
+    )
+    enabled.forEach { (item, isOn) ->
+      if (!isOn) return@forEach
+      val current = values.choice(item)
+      if (current != SetupChoice.NONE && current == inputs.choices[item]) {
+        values.setChoice(item, SetupChoice.NONE)
+      }
+      if (item == SetupItem.BATTERY && inputs.batteryPromptDismissed && SignalStore.uiHints.hasPromptedOptimizeDoze()) {
+        SignalStore.uiHints.setHasPromptedOptimizeDoze(false)
+      }
     }
   }
 

@@ -165,6 +165,7 @@ import org.thoughtcrime.securesms.main.setup.SetupStatusRepository
 import org.thoughtcrime.securesms.main.Material3OnScrollHelperBinder
 import org.thoughtcrime.securesms.main.rememberDecoratedDetailEntries
 import org.thoughtcrime.securesms.mediasend.MediaSendLauncher
+import org.thoughtcrime.securesms.megaphone.DeclinedReminders
 import org.thoughtcrime.securesms.megaphone.Megaphone
 import org.thoughtcrime.securesms.megaphone.MegaphoneActionController
 import org.thoughtcrime.securesms.megaphone.Megaphones
@@ -335,6 +336,9 @@ class MainActivity :
           repeatOnLifecycle(Lifecycle.State.STARTED) {
             SetupStatusRepository.snapshot.collect { snapshot ->
               toolbarViewModel.setSetupStatus(snapshot.state)
+              if (DeclinedReminders.covers(mainNavigationViewModel.megaphone.value.event)) {
+                mainNavigationViewModel.onEvent(MainNavigationEvents.RequestNextMegaphone)
+              }
             }
           }
         }
