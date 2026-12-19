@@ -2056,7 +2056,7 @@ class ThreadTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
           )
 
           if (notifyListeners) {
-            notifyConversationListListeners()
+            AppDependencies.databaseObserver.notifyConversationListListeners(db)
           }
         }
         return@withinTransaction shouldDelete
