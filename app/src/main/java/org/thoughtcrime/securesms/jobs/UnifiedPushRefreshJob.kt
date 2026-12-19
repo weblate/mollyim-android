@@ -244,12 +244,13 @@ class UnifiedPushRefreshJob private constructor(
   internal fun provisionBridgeCredential(
     context: Context,
     lease: UnifiedPushLifecycle.Lease<UnifiedPushAccountTransition.AccountContext>,
+    kind: MollySocketRepository.BridgeKind = MollySocketRepository.BridgeKind.LEGACY,
   ): MollySocketDevice? {
     lease.snapshot.pushDevice?.let { return it }
     // Never wait while holding a lease: a cleanup transition may be draining leases.
     if (!provisioningLock.tryLock()) return null
     try {
-      return provisionBridgeCredentialLocked(context, lease)
+      return provisionBridgeCredentialLocked(context, lease, kind)
     } finally {
       provisioningLock.unlock()
     }
@@ -258,13 +259,14 @@ class UnifiedPushRefreshJob private constructor(
   private fun provisionBridgeCredentialLocked(
     context: Context,
     lease: UnifiedPushLifecycle.Lease<UnifiedPushAccountTransition.AccountContext>,
+    kind: MollySocketRepository.BridgeKind,
   ): MollySocketDevice? = try {
       synchronized(UnifiedPushLifecycle.monitor) {
         if (!UnifiedPushLifecycle.isReadyLocked() || UnifiedPushLifecycle.currentGeneration() != lease.generation ||
           !UnifiedPushAccountTransition.accountAndLocalDeviceMatchLocked(lease.snapshot) ||
           SignalStore.unifiedpush.pendingRelayCleanup != null || SignalStore.unifiedpush.device != null) return null
       }
-      val created = MollySocketRepository.createDevice { device ->
+      val created = MollySocketRepository.createDevice(kind) { device ->
         if (clearDevice(device, lease, unlinkConfirmed = false, compensating = true) == null) {
           throw IOException("Could not claim cleanup of new linked device")
         }
