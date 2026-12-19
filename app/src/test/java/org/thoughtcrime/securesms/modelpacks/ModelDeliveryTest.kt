@@ -75,13 +75,16 @@ class ModelDeliveryTest {
     File(root, "fixture-v1.part").writeBytes(data.copyOfRange(0, 4))
     File(root, "fixture-v1.etag").writeText("\"v1\"")
     var calls = 0
+    val progress = mutableListOf<Pair<Long, Long>>()
     delivery(Interceptor { chain ->
       calls++
       assertEquals("bytes=4-", chain.request().header("Range"))
       assertEquals("\"v1\"", chain.request().header("If-Range"))
       response(chain, 206, data.copyOfRange(4, data.size), "ETag" to "\"v1\"", "Content-Range" to "bytes 4-${data.size - 1}/${data.size}")
-    }).download(artifact.id)
+    }).download(artifact.id) { bytes, total -> progress.add(bytes to total) }
     assertEquals(1, calls)
+    assertEquals(data.size.toLong() to data.size.toLong(), progress.last())
+    assertTrue(progress.all { (bytes, total) -> bytes in 5..total && total == data.size.toLong() })
     assertArrayEquals(data, File(root, "fixture-v1.ready").readBytes())
   }
   @Test fun `changed representation restarts from zero`() {
@@ -145,6 +148,12 @@ class ModelDeliveryTest {
     })
     assertThrows(IOException::class.java) { subject.download(artifact.id) }
     assertThrows(IOException::class.java) { subject.openVerified(artifact.id) }
+  }
+  @Test fun `a previously cancelled signal prevents starting a transfer`() {
+    val signal = CancellationSignal().apply { cancel() }
+    val subject = delivery(Interceptor { throw AssertionError("Cancelled transfer must not start") })
+    assertThrows(IOException::class.java) { subject.download(artifact.id, signal) }
+    assertFalse(File(root, "fixture-v1.ready").exists())
   }
   @Test fun `explicit cleanup removes retained artifact`() {
     val subject = delivery(Interceptor { chain -> response(chain, 200, data) })

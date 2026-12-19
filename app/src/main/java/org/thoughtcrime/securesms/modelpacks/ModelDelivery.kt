@@ -230,11 +230,13 @@ class ModelDelivery internal constructor(
   private val currentOperation = ThreadLocal<Operation>()
   private val root = File(context.noBackupFilesDir, "model-delivery")
 
-  private inline fun <T> operation(action: () -> T): T {
+  private inline fun <T> operation(cancellation: CancellationSignal? = null, action: () -> T): T {
     val value = Operation()
     synchronized(operations) { operations.add(value) }
+    cancellation?.setOnCancelListener { value.cancel() }
     currentOperation.set(value)
     try { return action() } finally {
+      cancellation?.setOnCancelListener(null)
       currentOperation.remove()
       synchronized(operations) { operations.remove(value) }
     }
@@ -246,11 +248,13 @@ class ModelDelivery internal constructor(
     snapshot.forEach { it.cancel() }
   }
 
-  fun download(id: String) = operation { locked(id) { artifact, partial, validator ->
+  /** Progress is transferred bytes and expected bytes, not verification or installation. Runs on the caller's thread. */
+  fun download(id: String, cancellation: CancellationSignal? = null, progress: (Long, Long) -> Unit = { _, _ -> }) = operation(cancellation) { locked(id) { artifact, partial, validator ->
     val op = currentOperation.get()!!
     val ready = File(root, "${artifact.id}.ready")
     if (ready.exists()) {
       verify(artifact, ready)
+      progress(artifact.length, artifact.length)
       return@locked
     }
     val generation = if (client == null) generation() else null
@@ -290,7 +294,7 @@ class ModelDelivery internal constructor(
           val declared = body.contentLength()
           if (declared != -1L && declared != artifact.length - offset) throw IOException("Wrong response length")
           if (strong(current)) validator.writeText(current) else validator.delete()
-          FileOutputStream(partial, offset > 0).use { output -> copyBounded(body.byteStream(), output, artifact.length - offset) }
+          FileOutputStream(partial, offset > 0).use { output -> copyBounded(body.byteStream(), output, artifact.length - offset) { bytes -> progress(offset + bytes, artifact.length) } }
           true
         }
         if (!completed) continue
@@ -342,8 +346,8 @@ class ModelDelivery internal constructor(
     throw IOException("Too many redirects")
   }
 
-  /** Imports bytes selected by the user; a failed import never replaces a verified source. */
-  fun importFile(id: String, uri: Uri) = operation {
+  /** Imports selected bytes; progress runs on the caller's thread and a failed import preserves the verified source. */
+  fun importFile(id: String, uri: Uri, cancellation: CancellationSignal? = null, progress: (Long, Long) -> Unit = { _, _ -> }) = operation(cancellation) {
     if (!importSlot.tryAcquire()) throw IOException("Another import is active")
     val op = currentOperation.get()!!
     val signal = CancellationSignal()
@@ -359,7 +363,7 @@ class ModelDelivery internal constructor(
       op.descriptor = descriptor
       checkCancelled()
       ParcelFileDescriptor.AutoCloseInputStream(descriptor).use { input ->
-        FileOutputStream(temp).use { copyBounded(input, it, artifact.length) }
+        FileOutputStream(temp).use { copyBounded(input, it, artifact.length) { bytes -> progress(bytes, artifact.length) } }
       }
       verify(artifact, temp)
       locked(id) { _, partial, validator ->
@@ -379,13 +383,13 @@ class ModelDelivery internal constructor(
     }
   }
 
-  fun openVerified(id: String): ParcelFileDescriptor = operation { locked(id) { artifact, _, _ ->
+  fun openVerified(id: String, cancellation: CancellationSignal? = null): ParcelFileDescriptor = operation(cancellation) { locked(id) { artifact, _, _ ->
     val ready = File(root, "${artifact.id}.ready")
     verify(artifact, ready)
     ParcelFileDescriptor.open(ready, ParcelFileDescriptor.MODE_READ_ONLY)
   } }
 
-  // Receipt acknowledgement is unavailable until an authenticated companion adapter exists.
+  /** Explicitly remove retained sources after authenticated acknowledgement or user cleanup. */
   fun cleanup(id: String) = locked(id) { artifact, partial, validator ->
     partial.delete(); validator.delete(); File(root, "${artifact.id}.import").delete(); File(root, "${artifact.id}.ready").delete(); Unit
   }
@@ -404,7 +408,7 @@ class ModelDelivery internal constructor(
     }
   }
 
-  private fun copyBounded(input: InputStream, output: FileOutputStream, limit: Long) {
+  private fun copyBounded(input: InputStream, output: FileOutputStream, limit: Long, progress: (Long) -> Unit) {
     val buffer = ByteArray(64 * 1024)
     var total = 0L
     while (true) {
@@ -414,6 +418,7 @@ class ModelDelivery internal constructor(
       total += count
       if (total > limit) throw IOException("Artifact exceeds expected length")
       output.write(buffer, 0, count)
+      progress(total)
     }
     output.fd.sync()
     if (total != limit) throw IOException("Artifact truncated")
