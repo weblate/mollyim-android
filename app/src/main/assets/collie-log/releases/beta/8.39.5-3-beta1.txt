@@ -1,0 +1,15 @@
+version: 8.39.5-3-beta1
+date: 2026-12-19
+tag: trailblazer-v8.39.5-3-beta1
+
+topic: settings
+pr: 549
+Upgrading from 8.39.5-1-beta1 resets per-chat Collieglot routes to Off. Select them again after updating.
+
+topic: fixes
+pr: 567
+Image loading skips duplicate validation when isolated thumbnails are off.
+
+topic: fixes
+pr: 563
+Fixed a startup crash when there was no active setup reminder.

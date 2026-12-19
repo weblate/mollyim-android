@@ -82,12 +82,12 @@ public class SignalGlideComponents implements RegisterGlideComponents {
 
     registry.prepend(File.class, File.class, UnitModelLoader.Factory.getInstance());
 
-    WebpSanStreamFactoryDecoder<Bitmap>        webpSanStreamFactoryDecoder        = new WebpSanStreamFactoryDecoder<>(false);
-    OversizedImageStreamFactoryDecoder<Bitmap> oversizedImageStreamFactoryDecoder = new OversizedImageStreamFactoryDecoder<>(false);
+    WebpSanStreamFactoryDecoder<Bitmap>        webpSanStreamFactoryDecoder        = new WebpSanStreamFactoryDecoder<>();
+    OversizedImageStreamFactoryDecoder<Bitmap> oversizedImageStreamFactoryDecoder = new OversizedImageStreamFactoryDecoder<>();
     registry.prepend(InputStream.class, Bitmap.class, new WebpSanDecoder<>());
     registry.prepend(InputStream.class, Bitmap.class, new OversizedImageDecoder<>());
-    registry.prepend(InputStreamFactory.class, Bitmap.class, new WebpSanStreamFactoryDecoder<>(true));
-    registry.prepend(InputStreamFactory.class, Bitmap.class, new OversizedImageStreamFactoryDecoder<>(true));
+    // The bitmap decoder validates host decodes itself, after choosing whether to use the isolated worker.
+    registry.prepend(InputStreamFactory.class, Bitmap.class, new InputStreamFactoryBitmapDecoder(context, glide, registry));
 
     // Need to use these bucket labels to not break GIF loading
     registry.prepend(Registry.BUCKET_BITMAP_DRAWABLE, InputStream.class, BitmapDrawable.class, new WebpSanDecoder<>());
@@ -139,7 +139,6 @@ public class SignalGlideComponents implements RegisterGlideComponents {
     if (CollieFlags.INSTANCE.getIsolatedImageThumbnails()) {
       registry.append(IsolatedThumbnailModel.class, Bitmap.class, new IsolatedThumbnailModelLoader.Factory(context));
     }
-    registry.append(InputStreamFactory.class, Bitmap.class, new InputStreamFactoryBitmapDecoder(context, glide, registry));
     registry.append(ChunkedImageUrl.class, InputStream.class, new ChunkedImageUrlLoader.Factory());
     registry.append(StickerRemoteUri.class, InputStream.class, new StickerRemoteUriLoader.Factory());
     registry.append(BlurHash.class, BlurHash.class, new BlurHashModelLoader.Factory());

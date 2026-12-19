@@ -19,8 +19,6 @@ data class ViewColorSet(
   val background: ViewColor
 ) : Parcelable {
   companion object {
-    val PRIMARY = forCustomColor(0xFF6448E5.toInt())
-
     fun forCustomColor(@ColorInt customColor: Int): ViewColorSet {
       return ViewColorSet(
         foreground = ViewColor.ColorResource(CoreUiR.color.signal_colorOnCustom),
