@@ -1,3 +1,0 @@
-topic: setup
-pr: 540
-Decline an individual setup reminder without hiding the rest, and see a warning when enabled backups stop working.

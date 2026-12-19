@@ -1,3 +1,0 @@
-topic: fixes
-pr: 551
-New CollieSocket pairings now appear as "CollieSocket" in Linked Devices instead of "MollySocket".

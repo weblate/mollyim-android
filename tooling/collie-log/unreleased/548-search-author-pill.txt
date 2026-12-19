@@ -1,3 +1,0 @@
-topic: fixes
-pr: 548
-Fixed a crash when filtering message search results by author.
