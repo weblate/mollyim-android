@@ -4358,7 +4358,7 @@
     <!-- Title of the confirmation dialog shown when deleting app data from a linked device -->
     <string name="LinkedDeviceAccountSettingsFragment__delete_app_data_question">Alle app-gegevens wissen?</string>
     <!-- Message of the confirmation dialog explaining that only this device\'s data is deleted, not the account -->
-    <string name="LinkedDeviceAccountSettingsFragment__this_will_delete_all_data_and_messages">Hiermee verwijder je alle gegevens en berichten van de Signal-app op dit apparaat. Je Signal-account en -gegevens op je primaire apparaat of andere gekoppelde apparaten worden niet verwijderd. De app wordt gesloten nadat dit proces is voltooid.</string>
+    <string name="LinkedDeviceAccountSettingsFragment__this_will_delete_all_data_and_messages">Hiermee verwijder je alle gegevens en berichten van de Collie-app op dit apparaat. Je Signal-account en -gegevens op je primaire apparaat of andere gekoppelde apparaten worden niet verwijderd. De app wordt gesloten nadat dit proces is voltooid.</string>
 
     <!-- LinkedDeviceAccountLearnMoreBottomSheet -->
     <!-- Emphasized lead-in phrase shown in bold at the start of the learn more sheet body. Must appear verbatim within LinkedDeviceAccountLearnMoreBottomSheet__linked_devices_let_you_access. -->
