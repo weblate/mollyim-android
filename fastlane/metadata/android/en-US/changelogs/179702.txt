@@ -1,0 +1,3 @@
+- Decline an individual setup reminder without hiding the rest, and see a warning when enabled backups stop working.
+- Improved on-device backup snapshots so recent database changes are captured reliably.
+- Fixed a crash when filtering message search results by author.

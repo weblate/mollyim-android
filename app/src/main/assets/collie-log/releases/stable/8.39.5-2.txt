@@ -1,0 +1,15 @@
+version: 8.39.5-2
+date: 2026-12-19
+tag: v8.39.5-2
+
+topic: setup
+pr: 540
+Decline an individual setup reminder without hiding the rest, and see a warning when enabled backups stop working.
+
+topic: backups
+pr: 538
+Improved on-device backup snapshots so recent database changes are captured reliably.
+
+topic: fixes
+pr: 548
+Fixed a crash when filtering message search results by author.
