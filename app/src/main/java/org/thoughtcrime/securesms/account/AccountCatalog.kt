@@ -12,6 +12,7 @@ import org.signal.storage.keyvalue.KeyValueDataSet
 import org.signal.storage.keyvalue.KeyValuePersistentStorage
 import org.thoughtcrime.securesms.BuildConfig
 import java.io.File
+import java.nio.file.Files
 import java.security.SecureRandom
 import java.util.UUID
 
@@ -32,10 +33,20 @@ internal class AccountCatalog private constructor(private val context: Context, 
     }
   }
 
+  // Android may alias the system-managed data directory. Reject links below that boundary.
+  private fun checkedChild(parent: File, name: String): File = File(parent, name).also {
+    check(!Files.isSymbolicLink(it.toPath())) { "Unexpected link in account storage" }
+  }
+
+  private fun checkCatalogPath() {
+    check(!Files.isSymbolicLink(checkNotNull(directory.parentFile).toPath()))
+    check(!Files.isSymbolicLink(directory.toPath()))
+  }
+
   private fun <T> catalog(action: (SQLiteDatabase) -> T): T {
+    checkCatalogPath()
     check(directory.mkdirs() || directory.isDirectory)
-    val file = File(directory, "catalog.db")
-    check(directory.canonicalFile == directory && file.canonicalFile == file)
+    val file = checkedChild(directory, "catalog.db")
     val existingOwners = checkNotNull(directory.listFiles()).any { it.isDirectory }
     if (existingOwners) check(file.length() > 0) { "Missing account catalog" }
     // Android's default corruption handler deletes the database. Never discard the key catalog.
@@ -73,9 +84,10 @@ internal class AccountCatalog private constructor(private val context: Context, 
   }
 
   fun open(record: Record): Owner {
-    val root = File(directory, record.id.toString())
+    checkCatalogPath()
+    val root = checkedChild(directory, record.id.toString())
     check(directory.isDirectory && (root.mkdir() || root.isDirectory))
-    check(root.canonicalFile == root.absoluteFile)
+    checkedChild(root, "owner.lock")
     val handle = AccountStorageBroker.open(root, record.incarnation) { lockedRoot ->
       // Revalidate after acquiring owner.lock and before touching the incarnation's data.
       val sealed = catalog { db ->
@@ -84,13 +96,12 @@ internal class AccountCatalog private constructor(private val context: Context, 
           checkNotNull(it.getString(0))
         }
       }
-      val data = File(lockedRoot, record.incarnation.toString())
+      val data = checkedChild(lockedRoot, record.incarnation.toString())
       check(data.mkdir() || data.isDirectory)
-      check(data.canonicalFile == data)
       val ownerContext = object : ContextWrapper(context) {
         override fun getDatabasePath(name: String): File {
           require(name == KeyValueDatabase.DATABASE_NAME)
-          return File(data, name).also { check(it.canonicalFile == it) }
+          return checkedChild(data, name)
         }
       }
       AccountStorageBroker.Binding(SealedStore(sealed), { true }, BoundSealer(record)) { secret ->

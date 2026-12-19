@@ -11,6 +11,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.signal.storage.keyvalue.KeyValueDataSet
 import java.io.File
+import java.nio.file.Files
 import java.util.UUID
 
 @RunWith(AndroidJUnit4::class)
@@ -23,6 +24,20 @@ class AccountCatalogDeviceTest {
 
   @Test fun applicationFactoryStillRefusesSecondaryStorage() {
     assertThrows(IllegalStateException::class.java) { AccountCatalog.forApplication(context) }
+  }
+
+  @Test fun rejectsRedirectedDatabaseBeforeOpeningIt() {
+    val record = catalog.create()
+    val data = File(directory, "${record.id}/${record.incarnation}")
+    check(data.mkdirs())
+    val target = File(directory, "redirected.db")
+    val link = File(data, org.signal.storage.keyvalue.KeyValueDatabase.DATABASE_NAME)
+    Files.createSymbolicLink(link.toPath(), target.toPath())
+    assertThrows(IllegalStateException::class.java) { catalog.open(record) }
+    check(!target.exists())
+    Files.delete(link.toPath())
+    catalog.open(record).drain()
+    directory.deleteRecursively()
   }
 
   @Test fun missingCatalogDoesNotStrandAnExistingOwner() {
