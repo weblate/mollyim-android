@@ -47,11 +47,16 @@ import org.signal.paging.PagingController
 import org.signal.paging.StateFlowPagedData
 import org.thoughtcrime.securesms.chatlist.ChatListTestData.thread
 import org.thoughtcrime.securesms.components.settings.app.chats.folders.ChatFolderRecord
+import org.thoughtcrime.securesms.components.settings.app.chats.folders.CollieCatchAllConfig
+import org.thoughtcrime.securesms.components.settings.app.chats.folders.CollieCatchAllMode
+import org.thoughtcrime.securesms.components.settings.app.chats.folders.CollieChatFolderRulesStore
+import org.thoughtcrime.securesms.components.settings.app.chats.folders.CollieGroupSizeRule
 import org.thoughtcrime.securesms.conversationlist.chatfilter.ConversationFilterRequest
 import org.thoughtcrime.securesms.conversationlist.chatfilter.ConversationFilterSource
 import org.thoughtcrime.securesms.conversationlist.chatfilter.FilterPullState
 import org.thoughtcrime.securesms.conversationlist.model.ConversationFilter
 import org.thoughtcrime.securesms.database.ThreadTable
+import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.search.SearchFilter
 import org.thoughtcrime.securesms.testing.CoroutineDispatcherRule
 import kotlin.time.Duration.Companion.minutes
@@ -86,7 +91,9 @@ class ChatListViewModelTest {
   @Before
   fun setUp() {
     Dispatchers.setMain(testDispatcher)
-    mockkObject(ChatListRepository)
+    mockkObject(ChatListRepository, CollieFlags, CollieChatFolderRulesStore)
+    every { CollieFlags.smartChatTabs } returns true
+    every { CollieChatFolderRulesStore.catchAll() } returns CollieCatchAllConfig()
 
     coEvery { ChatListRepository.getFolders() } answers { folders }
     every { ChatListRepository.getFolderChanges() } returns folderChanges
@@ -125,7 +132,7 @@ class ChatListViewModelTest {
 
   @After
   fun tearDown() {
-    unmockkObject(ChatListRepository)
+    unmockkObject(ChatListRepository, CollieFlags, CollieChatFolderRulesStore)
     Dispatchers.resetMain()
   }
 
@@ -247,6 +254,79 @@ class ChatListViewModelTest {
 
     viewModel.onEvent(ChatListEvent.FolderMenuDismissed)
     assertThat(viewModel.state.value.folderMenuId).isNull()
+  }
+
+  @Test
+  fun `hiding the selected catch-all closes its menu and selects the first visible folder until clicked again`() = runTest(testDispatcher) {
+    val other = ChatListFolderData(ALL_CHATS, catchAllName = "Inbox")
+    folders = listOf(other, ChatListFolderData(FAMILY), ChatListFolderData(WORK))
+    val viewModel = ChatListViewModel(isArchived = false, savedStateHandle = savedStateHandle)
+    assertThat(viewModel.state.value.folders.first().catchAllName).isEqualTo("Inbox")
+    viewModel.onEvent(ChatListEvent.FolderLongClicked(1))
+
+    folders = listOf(other.copy(isVisible = false), ChatListFolderData(FAMILY), ChatListFolderData(WORK))
+    folderChanges.emit(Unit)
+
+    assertThat(viewModel.state.value.folderMenuId).isNull()
+    assertThat(viewModel.state.value.folders.map { it.id }).containsExactly(2L, 3L)
+    verify { ChatListRepository.createPagedData(FAMILY, UNFILTERED, false, any()) }
+
+    folders = listOf(other, ChatListFolderData(FAMILY))
+    folderChanges.emit(Unit)
+    assertThat(viewModel.state.value.folders.map { it.isSelected }).containsExactly(false, true)
+  }
+
+  @Test
+  fun `a hidden catch-all with no visible alternatives remains the list source`() = runTest(testDispatcher) {
+    folders = listOf(ChatListFolderData(ALL_CHATS, isVisible = false, catchAllName = ""))
+    val viewModel = ChatListViewModel(isArchived = false, savedStateHandle = savedStateHandle)
+
+    assertThat(viewModel.state.value.folders).isEmpty()
+    verify { ChatListRepository.createPagedData(ALL_CHATS, UNFILTERED, false, any()) }
+  }
+
+  @Test
+  fun `uncategorized pages again for mode and rule changes but not a rename`() = runTest(testDispatcher) {
+    folders = listOf(ChatListFolderData(ALL_CHATS), ChatListFolderData(FAMILY))
+    val viewModel = ChatListViewModel(isArchived = false, savedStateHandle = savedStateHandle)
+
+    folders = listOf(ChatListFolderData(ALL_CHATS, catchAllName = ""), ChatListFolderData(FAMILY))
+    folderChanges.emit(Unit)
+    verify(exactly = 2) { ChatListRepository.createPagedData(ALL_CHATS, UNFILTERED, false, any()) }
+
+    folders = listOf(ChatListFolderData(ALL_CHATS, catchAllName = "Inbox"), ChatListFolderData(FAMILY))
+    folderChanges.emit(Unit)
+    assertThat(viewModel.state.value.folders.first().catchAllName).isEqualTo("Inbox")
+    verify(exactly = 2) { ChatListRepository.createPagedData(ALL_CHATS, UNFILTERED, false, any()) }
+
+    folders = listOf(folders.first(), ChatListFolderData(FAMILY.copy(groupSizeRule = CollieGroupSizeRule(minMembers = 5))))
+    folderChanges.emit(Unit)
+    verify(exactly = 3) { ChatListRepository.createPagedData(ALL_CHATS, UNFILTERED, false, any()) }
+  }
+
+  @Test
+  fun `marking uncategorized read uses the folder query even before the next folder refresh`() = runTest(testDispatcher) {
+    folders = listOf(ChatListFolderData(ALL_CHATS), ChatListFolderData(FAMILY))
+    val viewModel = ChatListViewModel(isArchived = false, savedStateHandle = savedStateHandle)
+    every { CollieChatFolderRulesStore.catchAll() } returns CollieCatchAllConfig(mode = CollieCatchAllMode.UNCATEGORIZED)
+
+    viewModel.onEvent(ChatListEvent.FolderMarkAllReadClicked(1))
+
+    coVerify { ChatListRepository.markFolderRead(ALL_CHATS) }
+    coVerify(exactly = 0) { ChatListRepository.markAllRead() }
+  }
+
+  @Test
+  fun `disabled smart tabs ignore a stored uncategorized mode when marking all read`() = runTest(testDispatcher) {
+    every { CollieFlags.smartChatTabs } returns false
+    every { CollieChatFolderRulesStore.catchAll() } returns CollieCatchAllConfig(mode = CollieCatchAllMode.UNCATEGORIZED)
+    folders = listOf(ChatListFolderData(ALL_CHATS), ChatListFolderData(FAMILY))
+    val viewModel = ChatListViewModel(isArchived = false, savedStateHandle = savedStateHandle)
+
+    viewModel.onEvent(ChatListEvent.FolderMarkAllReadClicked(1))
+
+    coVerify { ChatListRepository.markAllRead() }
+    coVerify(exactly = 0) { ChatListRepository.markFolderRead(any()) }
   }
 
   @Test

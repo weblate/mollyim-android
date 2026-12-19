@@ -30,11 +30,13 @@ import org.signal.core.ui.compose.EventDrivenViewModel
 import org.signal.core.util.logging.Log
 import org.signal.paging.PagingController
 import org.thoughtcrime.securesms.components.settings.app.chats.folders.ChatFolderRecord
+import org.thoughtcrime.securesms.conversationlist.CollieChatFolderTabs
 import org.thoughtcrime.securesms.conversationlist.chatfilter.ConversationFilterRequest
 import org.thoughtcrime.securesms.conversationlist.chatfilter.ConversationFilterSource
 import org.thoughtcrime.securesms.conversationlist.chatfilter.FilterPullState
 import org.thoughtcrime.securesms.conversationlist.model.ConversationFilter
 import org.thoughtcrime.securesms.database.ChatFolderQuery
+import org.thoughtcrime.securesms.database.CollieChatFolderSql
 import org.thoughtcrime.securesms.database.ThreadTable
 import org.thoughtcrime.securesms.search.SearchFilter
 import kotlin.time.AbstractLongTimeSource
@@ -103,7 +105,7 @@ class ChatListViewModel(
     viewModelScope.launch {
       query
         .filterNotNull()
-        .distinctUntilChangedBy { it.filterRequest to ChatFolderQuery.from(it.folder) }
+        .distinctUntilChangedBy { Triple(it.filterRequest, ChatFolderQuery.from(it.folder), it.catchAllDependencies) }
         .collectLatest { page(it) }
     }
 
@@ -327,7 +329,7 @@ class ChatListViewModel(
         _actions.send(ChatListAction.OpenChatFolderSettings)
       }
       is ChatListEvent.FolderClicked -> {
-        if (folders.any { it.record.id == event.folderId }) {
+        if (folders.any { it.isVisible && it.record.id == event.folderId }) {
           selectedFolderId = event.folderId
           applyFolders()
         }
@@ -341,7 +343,7 @@ class ChatListViewModel(
       is ChatListEvent.FolderMarkAllReadClicked -> {
         dismissFolderMenu()
         val folder = findFolder(event.folderId) ?: return
-        if (folder.folderType == ChatFolderRecord.FolderType.ALL) {
+        if (folder.folderType == ChatFolderRecord.FolderType.ALL && !CollieChatFolderSql.isUncategorizedCatchAll(folder)) {
           ChatListRepository.markAllRead()
         } else {
           ChatListRepository.markFolderRead(folder)
@@ -517,16 +519,19 @@ class ChatListViewModel(
   }
 
   private fun applyFolders() {
-    val selectedFolder = folders.firstOrNull { it.record.id == selectedFolderId } ?: folders.firstOrNull()
+    val visible = folders.filter { it.isVisible }
+    val records = folders.map { it.record }
+    val id = CollieChatFolderTabs.selectedFolderId(visible.map { it.record }, records, selectedFolderId ?: -1L)
+    val selectedFolder = folders.firstOrNull { it.record.id == id } ?: visible.firstOrNull() ?: folders.firstOrNull()
     val selectedRecord = selectedFolder?.record ?: ChatFolderRecord.getAllChatsFolderForBackup()
 
     selectedFolderId = selectedFolder?.record?.id
     savedStateHandle[SAVED_FOLDERS] = SavedFolders(folders = folders, selectedFolderId = selectedFolderId, filterRequest = filterRequest)
 
-    val chips = if (isArchived || folders.size <= 1) {
+    val chips = if (isArchived || visible.size <= 1) {
       emptyList()
     } else {
-      folders.map { folder ->
+      visible.map { folder ->
         ChatListFolder(
           id = folder.record.id,
           name = folder.record.name,
@@ -534,7 +539,8 @@ class ChatListViewModel(
           unreadCount = folder.unreadCount,
           isEmpty = folder.isEmpty,
           isMuted = folder.isMuted,
-          isSelected = folder.record.id == selectedRecord.id
+          isSelected = folder.record.id == selectedRecord.id,
+          catchAllName = folder.catchAllName
         )
       }
     }
@@ -548,7 +554,9 @@ class ChatListViewModel(
         filterSource = filterRequest.source
       )
     }
-    query.value = Query(folder = selectedRecord, filterRequest = filterRequest)
+    // The uncategorized query also depends on the rules of the other folders.
+    val dependencies = if (selectedFolder?.catchAllName != null) records.map { ChatFolderQuery.from(it) } else null
+    query.value = Query(selectedRecord, filterRequest, dependencies)
   }
 
   private fun setFilter(filter: ConversationFilter, source: ConversationFilterSource) {
@@ -648,7 +656,11 @@ class ChatListViewModel(
     val filterRequest: ConversationFilterRequest
   ) : Parcelable
 
-  private data class Query(val folder: ChatFolderRecord, val filterRequest: ConversationFilterRequest)
+  private data class Query(
+    val folder: ChatFolderRecord,
+    val filterRequest: ConversationFilterRequest,
+    val catchAllDependencies: List<ChatFolderQuery>?
+  )
 }
 
 /**

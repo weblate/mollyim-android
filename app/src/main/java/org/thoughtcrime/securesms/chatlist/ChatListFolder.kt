@@ -19,7 +19,9 @@ data class ChatListFolder(
   val unreadCount: Int = 0,
   val isEmpty: Boolean = false,
   val isMuted: Boolean = false,
-  val isSelected: Boolean = false
+  val isSelected: Boolean = false,
+  /** Null for stock labels, blank for the localized uncategorized label. */
+  val catchAllName: String? = null
 ) {
   override fun toString(): String {
     return "ChatListFolder(id=$id, isAllChats=$isAllChats, unreadCount=$unreadCount, isEmpty=$isEmpty, isMuted=$isMuted, isSelected=$isSelected)"

@@ -17,5 +17,7 @@ data class ChatListFolderData(
   val record: ChatFolderRecord,
   val unreadCount: Int = 0,
   val isEmpty: Boolean = false,
-  val isMuted: Boolean = false
+  val isMuted: Boolean = false,
+  val isVisible: Boolean = true,
+  val catchAllName: String? = null
 ) : Parcelable

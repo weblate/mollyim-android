@@ -66,6 +66,7 @@ import org.signal.core.ui.compose.DropdownMenus
 import org.signal.core.ui.compose.SignalPreviewWrapper
 import org.signal.emoji.EmojiText
 import org.thoughtcrime.securesms.R
+import org.thoughtcrime.securesms.components.settings.app.chats.folders.CollieCatchAllConfig
 import org.thoughtcrime.securesms.main.ScrollTint
 import org.thoughtcrime.securesms.main.rememberScrollTint
 import org.signal.core.ui.R as CoreUiR
@@ -328,7 +329,11 @@ private fun FolderChip(
         .testTag(ChatListTestTags.folder(folder.id))
     ) {
       EmojiText(
-        text = if (folder.isAllChats) stringResource(R.string.ChatFoldersFragment__all_chats) else folder.name,
+        text = when {
+          folder.catchAllName != null -> CollieCatchAllConfig(customName = folder.catchAllName).displayName(stringResource(R.string.CollieSmartTabs__other))
+          folder.isAllChats -> stringResource(R.string.ChatFoldersFragment__all_chats)
+          else -> folder.name
+        },
         style = MaterialTheme.typography.labelLarge,
         color = if (folder.isSelected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
         maxLines = 1,
