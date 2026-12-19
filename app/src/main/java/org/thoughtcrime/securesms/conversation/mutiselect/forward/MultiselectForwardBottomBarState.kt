@@ -12,7 +12,7 @@ import org.thoughtcrime.securesms.recipients.Recipient
 data class MultiselectForwardBottomBarState @RememberInComposition constructor(
   val selection: List<SelectedContact> = emptyList(),
   val message: String = "",
-  val sendButtonColors: ViewColorSet = ViewColorSet.PRIMARY,
+  val sendButtonColors: ViewColorSet? = null,
   val isSendButtonEnabled: Boolean = true,
   val isSendButtonVisible: Boolean = false,
   val isAddMessageVisible: Boolean = false
