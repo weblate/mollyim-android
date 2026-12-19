@@ -16,7 +16,8 @@ import org.thoughtcrime.securesms.keyvalue.CollieBarkupValues
 import org.thoughtcrime.securesms.testutil.DirectExecutor
 
 class BarkupEnrollmentTest {
-  private val values = CollieBarkupValues(KeyValueStore(MockKeyValuePersistentStorage.withDataSet(KeyValueDataSet()), DirectExecutor()))
+  private var nowMs = 0L
+  private val values = CollieBarkupValues(KeyValueStore(MockKeyValuePersistentStorage.withDataSet(KeyValueDataSet()), DirectExecutor())) { nowMs }
   private val api = barkupApi("https://backup.example")
   private val credentials = BarkupCredentials("A1234567890B", "test-token")
 
@@ -45,5 +46,20 @@ class BarkupEnrollmentTest {
     assertTrue(values.enable(latest, api, credentials) { "account:1" })
     assertNull(values.enrollment("account:2"))
     assertEquals("backup.example", values.summary("account:1")?.host)
+  }
+
+  @Test
+  fun `retries keep the time the attempt began, and any result ends it`() {
+    assertTrue(values.enable(values.beginPairing("account:1"), api, credentials) { "account:1" })
+    val enrollment = values.enrollment("account:1")!!
+
+    nowMs = 100
+    values.setStatus(enrollment, CollieBarkupValues.Status.WORKING)
+    nowMs = 200
+    values.setStatus(enrollment, CollieBarkupValues.Status.WORKING)
+    assertEquals(100L, values.summary("account:1")?.workingSince)
+
+    values.setStatus(enrollment, CollieBarkupValues.Status.FAILED)
+    assertEquals(0L, values.summary("account:1")?.workingSince)
   }
 }

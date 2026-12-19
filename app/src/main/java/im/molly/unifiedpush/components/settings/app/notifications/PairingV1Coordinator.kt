@@ -2,6 +2,7 @@ package im.molly.unifiedpush.components.settings.app.notifications
 
 import android.content.Context
 import androidx.core.app.ShareCompat
+import im.molly.unifiedpush.MollySocketRepository
 import im.molly.unifiedpush.UnifiedPushDistributor
 import im.molly.unifiedpush.control.ControlFrame
 import im.molly.unifiedpush.control.ControlState
@@ -682,7 +683,7 @@ internal class PairingV1Coordinator(private val context: Context) {
       lease.use {
         var snapshot = approvedSnapshot
         if (SignalStore.unifiedpush.device == null) {
-          if (UnifiedPushRefreshJob().provisionBridgeCredential(context, lease) == null) throw EnrollmentFile.Invalid("not_ready")
+          if (UnifiedPushRefreshJob().provisionBridgeCredential(context, lease, MollySocketRepository.BridgeKind.COLLIESOCKET) == null) throw EnrollmentFile.Invalid("not_ready")
           snapshot = RelayDisclosure.capture(context) ?: throw EnrollmentFile.Invalid("disclosure_changed")
           if (snapshot.account.accountId != approvedSnapshot.account.accountId ||
             snapshot.account.localDeviceId != approvedSnapshot.account.localDeviceId ||

@@ -76,7 +76,7 @@ class SetupRulesTest {
 
   @Test
   fun `hiding setup lasts until a new item needs doing`() {
-    val hidden = ready.copy(backupsEnabled = false, hiddenItems = setOf(SetupItem.BACKUPS))
+    val hidden = ready.copy(backupsEnabled = false, choices = mapOf(SetupItem.BACKUPS to SetupChoice.HIDDEN))
     assertEquals(StatusLine.None, SetupRules.evaluate(hidden).statusLine)
     assertEquals(0, SetupRules.evaluate(hidden).visibleRemaining)
 
@@ -122,9 +122,69 @@ class SetupRulesTest {
 
   @Test
   fun `a release action shows even when setup is hidden`() {
-    val inputs = ready.copy(backupsEnabled = false, hiddenItems = setOf(SetupItem.BACKUPS), releaseActionPending = true)
+    val inputs = ready.copy(backupsEnabled = false, choices = mapOf(SetupItem.BACKUPS to SetupChoice.HIDDEN), releaseActionPending = true)
 
     assertEquals(StatusLine.Issue(Problem.RELEASE_ACTION), SetupRules.evaluate(inputs).statusLine)
     assertFalse(SetupRules.evaluate(inputs).remaining.isEmpty())
+  }
+
+  @Test
+  fun `declining an item stops its prompts but keeps it listed as skipped`() {
+    val off = ready.copy(notificationsEnabled = false, backupsEnabled = false)
+    val declined = SetupRules.evaluate(off.copy(choices = mapOf(SetupItem.NOTIFICATIONS to SetupChoice.DECLINED, SetupItem.BACKUPS to SetupChoice.DECLINED)))
+
+    assertNull(declined.problem)
+    assertEquals(StatusLine.None, declined.statusLine)
+    assertTrue(declined.remaining.isEmpty())
+    assertTrue(declined.hasSkipped)
+  }
+
+  @Test
+  fun `declining one item leaves the others alone`() {
+    val inputs = ready.copy(notificationsEnabled = false, backupsEnabled = false, choices = mapOf(SetupItem.BACKUPS to SetupChoice.DECLINED))
+
+    assertEquals(StatusLine.Issue(Problem.NOTIFICATIONS_OFF), SetupRules.evaluate(inputs).statusLine)
+  }
+
+  @Test
+  fun `hiding setup does not silence a problem`() {
+    val inputs = ready.copy(notificationsEnabled = false, choices = mapOf(SetupItem.NOTIFICATIONS to SetupChoice.HIDDEN))
+
+    assertEquals(Problem.NOTIFICATIONS_OFF, SetupRules.problem(inputs))
+  }
+
+  @Test
+  fun `only an explicit no silences late messages, not the old battery reminder`() {
+    val late = ready.copy(delivery = Delivery.WEBSOCKET, messagesDelayed = true, batteryPromptDismissed = true)
+    assertEquals(Problem.MESSAGES_DELAYED, SetupRules.problem(late))
+    assertNull(SetupRules.problem(late.copy(choices = mapOf(SetupItem.BATTERY to SetupChoice.DECLINED))))
+  }
+
+  @Test
+  fun `push faults cannot be declined`() {
+    assertEquals(
+      listOf(Problem.NOTIFICATIONS_OFF, Problem.MESSAGES_DELAYED),
+      Problem.entries.filter { it.declinableItem != null }
+    )
+    val declinedAll = SetupItem.entries.associateWith { SetupChoice.DECLINED }
+    assertEquals(Problem.PUSH_FAILING, SetupRules.problem(ready.copy(pushFallback = true, choices = declinedAll)))
+  }
+
+  @Test
+  fun `failing backups rank below problems and above news`() {
+    val failing = ready.copy(backupsFailing = true, showUpdated = true)
+    assertEquals(StatusLine.BackupsFailing, SetupRules.evaluate(failing).statusLine)
+    assertNull(SetupRules.evaluate(failing).problem)
+    assertEquals(StatusLine.Issue(Problem.NOTIFICATIONS_OFF), SetupRules.evaluate(failing.copy(notificationsEnabled = false)).statusLine)
+  }
+
+  @Test
+  fun `failing backups are neither done nor left to set up`() {
+    val state = SetupRules.evaluate(ready.copy(backupsFailing = true))
+
+    assertEquals(ItemStatus.FAILING, state.rows.single { it.item == SetupItem.BACKUPS }.status)
+    assertEquals(state.rows.size - 1, state.settledCount)
+    assertTrue(state.remaining.isEmpty())
+    assertEquals(SetupItem.BACKUPS, state.orderedRows().first().item)
   }
 }

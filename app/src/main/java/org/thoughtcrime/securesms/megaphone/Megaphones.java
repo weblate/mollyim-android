@@ -91,6 +91,7 @@ public final class Megaphones {
     long currentTime = System.currentTimeMillis();
 
     List<Megaphone> megaphones = buildDisplayOrder(context, records).entrySet().stream()
+                                                                    .filter(e -> !DeclinedReminders.covers(e.getKey()))
                                                                     .filter(e -> {
                                                                       MegaphoneRecord   record   = Objects.requireNonNull(records.get(e.getKey()));
                                                                       MegaphoneSchedule schedule = e.getValue();

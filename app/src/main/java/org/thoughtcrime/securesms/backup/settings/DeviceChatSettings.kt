@@ -36,7 +36,7 @@ internal data class DeviceTranslation(val source: String, val target: String, va
         return null
       }
       return route.takeIf {
-        it.provider == BuildConfig.COLLIEGLOT_APK_SHA256 && it.provider.isNotEmpty() &&
+        it.provider == BuildConfig.COLLIEGLOT_SIGNER_SHA256 && it.provider.isNotEmpty() &&
           InlineTranslationCapabilities.validTag(it.source) && InlineTranslationCapabilities.validTag(it.target) &&
           it.source != it.target && (it.mode == TranslationMode.DIRECT || (it.source != "en" && it.target != "en"))
       }
@@ -61,14 +61,14 @@ internal object DeviceChatSettings {
         val id = RecipientId.from(key.toLongOrNull()?.takeIf { it > 0 } ?: continue)
         val route = InlineTranslationPreferences(context, id).read() ?: continue
         val identity = StableRecipientKeys.key(id) ?: continue
-        result["$TRANSLATION/$identity"] = DeviceTranslation(route.source, route.target, route.mode, BuildConfig.COLLIEGLOT_APK_SHA256).encode()
+        result["$TRANSLATION/$identity"] = DeviceTranslation(route.source, route.target, route.mode, BuildConfig.COLLIEGLOT_SIGNER_SHA256).encode()
       }
     }
   }
 
   /**
-   * Verifying the provider hashes its whole APK. Create one per preview or commit batch, so each batch
-   * checks once and a commit never reuses the preview's result.
+   * Verifying the provider checks its package and current signing certificate. Create one per
+   * preview or commit batch, so each batch checks once and a commit never reuses the preview's result.
    */
   class ProviderCheck(private val context: Context) {
     val approved: Boolean by lazy { CollieglotIdentity(context).service() != null }

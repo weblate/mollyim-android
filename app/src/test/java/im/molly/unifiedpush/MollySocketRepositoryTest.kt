@@ -47,7 +47,7 @@ class MollySocketRepositoryTest {
     mockkObject(MollySocketRepository, recordPrivateCalls = true)
     mockkObject(LinkDeviceRepository)
     // Registration succeeds and returns a new device ID; only the steps after it run for real.
-    every { MollySocketRepository["registerNewDevice"](any<String>()) } returns newDeviceId
+    every { MollySocketRepository["registerNewDevice"](any<String>(), any<String>()) } returns newDeviceId
   }
 
   @After
@@ -136,12 +136,31 @@ class MollySocketRepositoryTest {
     coVerify(exactly = 1) { LinkDeviceRepository.removeDevice(newDeviceId) }
   }
 
+  @Test
+  fun `a legacy relay link keeps the MollySocket device name`() {
+    every { MollySocketRepository["loadPreKeys"](newDeviceId) } returns Unit
+
+    createDevice().getOrThrow()
+
+    verify(exactly = 1) { MollySocketRepository["registerNewDevice"](any<String>(), "MollySocket") }
+  }
+
+  @Test
+  fun `a CollieSocket link is named CollieSocket`() {
+    every { MollySocketRepository["loadPreKeys"](newDeviceId) } returns Unit
+
+    createDevice(MollySocketRepository.BridgeKind.COLLIESOCKET).getOrThrow()
+
+    verify(exactly = 1) { MollySocketRepository["registerNewDevice"](any<String>(), "CollieSocket") }
+    verify(exactly = 0) { MollySocketRepository["registerNewDevice"](any<String>(), "MollySocket") }
+  }
+
   /** Device removal refuses the main thread, which is the Robolectric test thread. */
-  private fun createDevice(): Result<MollySocketDevice> {
+  private fun createDevice(kind: MollySocketRepository.BridgeKind = MollySocketRepository.BridgeKind.LEGACY): Result<MollySocketDevice> {
     val executor = Executors.newSingleThreadExecutor()
     return try {
       executor.submit<Result<MollySocketDevice>> {
-        runCatching { MollySocketRepository.createDevice(MollySocketRepository::removeDevice) }
+        runCatching { MollySocketRepository.createDevice(kind, MollySocketRepository::removeDevice) }
       }.get(5, TimeUnit.SECONDS)
     } finally {
       executor.shutdownNow()
