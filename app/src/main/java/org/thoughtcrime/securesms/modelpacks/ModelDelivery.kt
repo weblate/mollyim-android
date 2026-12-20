@@ -59,6 +59,8 @@ internal object ModelCatalog {
  * The integration authenticates the companion and its installation receipt before calling
  * the future receipt adapter. A descriptor is read-only and the source remains until explicit cleanup.
  * All operations perform disk or network I/O and must run off the main thread.
+ * A cancellation signal may be used by only one active operation across all instances;
+ * concurrent reuse is rejected with IOException. Sequential reuse is supported.
  */
 class ModelDelivery internal constructor(
   private val context: Context,
@@ -68,6 +70,8 @@ class ModelDelivery internal constructor(
 ) {
   internal companion object {
     val processLock = Any()
+    private val signalLock = Any()
+    private val activeSignals = java.util.Collections.newSetFromMap(java.util.IdentityHashMap<CancellationSignal, Boolean>())
     val importSlot = Semaphore(1)
     private class Policy {
       var retired = false
@@ -232,13 +236,25 @@ class ModelDelivery internal constructor(
 
   private inline fun <T> operation(cancellation: CancellationSignal? = null, action: () -> T): T {
     val value = Operation()
+    if (cancellation != null) {
+      synchronized(signalLock) {
+        if (!activeSignals.add(cancellation)) throw IOException("Cancellation signal already in use")
+      }
+      try { cancellation.setOnCancelListener { value.cancel() } }
+      catch (error: Throwable) { synchronized(signalLock) { activeSignals.remove(cancellation) }; throw error }
+    }
     synchronized(operations) { operations.add(value) }
-    cancellation?.setOnCancelListener { value.cancel() }
+    val previous = currentOperation.get()
     currentOperation.set(value)
     try { return action() } finally {
-      cancellation?.setOnCancelListener(null)
-      currentOperation.remove()
-      synchronized(operations) { operations.remove(value) }
+      try {
+        if (cancellation != null) {
+          try { cancellation.setOnCancelListener(null) } finally { synchronized(signalLock) { activeSignals.remove(cancellation) } }
+        }
+      } finally {
+        if (previous == null) currentOperation.remove() else currentOperation.set(previous)
+        synchronized(operations) { operations.remove(value) }
+      }
     }
   }
 
@@ -248,7 +264,7 @@ class ModelDelivery internal constructor(
     snapshot.forEach { it.cancel() }
   }
 
-  /** Progress is transferred bytes and expected bytes, not verification or installation. Runs on the caller's thread. */
+  /** Progress runs on the caller's thread. A cancellation signal may be used by only one active operation across instances. */
   fun download(id: String, cancellation: CancellationSignal? = null, progress: (Long, Long) -> Unit = { _, _ -> }) = operation(cancellation) { locked(id) { artifact, partial, validator ->
     val op = currentOperation.get()!!
     val ready = File(root, "${artifact.id}.ready")

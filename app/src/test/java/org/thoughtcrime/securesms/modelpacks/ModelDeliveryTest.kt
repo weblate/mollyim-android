@@ -155,6 +155,43 @@ class ModelDeliveryTest {
     assertThrows(IOException::class.java) { subject.download(artifact.id, signal) }
     assertFalse(File(root, "fixture-v1.ready").exists())
   }
+  @Test fun `shared signal is rejected across instances without losing cancellation`() {
+    val entered = CountDownLatch(1)
+    val release = CountDownLatch(1)
+    val signal = CancellationSignal()
+    val first = delivery(Interceptor { chain ->
+      entered.countDown()
+      release.await()
+      response(chain, 200, data)
+    })
+    val second = delivery(Interceptor { throw AssertionError("Rejected operation must not start") })
+    val result = AtomicReference<Throwable?>()
+    val worker = thread { try { first.download(artifact.id, signal) } catch (error: Throwable) { result.set(error) } }
+    try {
+      assertTrue(entered.await(10, TimeUnit.SECONDS))
+      assertThrows(IOException::class.java) { second.download(artifact.id, signal) }
+      signal.cancel()
+    } finally { release.countDown(); worker.join(10000) }
+    assertFalse(worker.isAlive)
+    assertTrue(result.get() is IOException)
+    assertFalse(File(root, "fixture-v1.ready").exists())
+  }
+
+  @Test fun `nested operation restores outer cancellation before publication`() {
+    root.mkdirs()
+    val nested = artifact.copy(id = "nested-v1")
+    File(root, "nested-v1.ready").writeBytes(data)
+    val client = OkHttpClient.Builder().addInterceptor(Interceptor { chain -> response(chain, 200, data) }).build()
+    val subject = ModelDelivery(context, mapOf(artifact.id to artifact, nested.id to nested), client) { true }
+    val signal = CancellationSignal()
+    assertThrows(IOException::class.java) {
+      subject.download(artifact.id, signal) { _, _ ->
+        subject.openVerified(nested.id).close()
+        signal.cancel()
+      }
+    }
+    assertFalse(File(root, "fixture-v1.ready").exists())
+  }
   @Test fun `explicit cleanup removes retained artifact`() {
     val subject = delivery(Interceptor { chain -> response(chain, 200, data) })
     subject.download(artifact.id)
