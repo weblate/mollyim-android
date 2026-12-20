@@ -9,12 +9,16 @@ import org.thoughtcrime.securesms.jobs.IndividualSendJobV2
 import org.thoughtcrime.securesms.jobs.protos.IndividualSendJobV2Data
 
 /** Drive the real controller synchronously. Only the test factory is registered, with no network or OS scheduling. */
-internal class AccountJobFixture(application: Application, private val runtime: Runtime) {
+internal class AccountJobFixture(
+  application: Application,
+  private val runtime: Runtime,
+  private val execute: (Runtime, Long) -> String = ::lookup
+) {
   private val controller = JobController(
     application,
     runtime.jobs,
     JobInstantiator(mapOf(KEY to Job.Factory { parameters, data ->
-      Lookup(parameters, runtime, IndividualSendJobV2.getMessageId(data))
+      Lookup(parameters, runtime, IndividualSendJobV2.getMessageId(data), execute)
     })),
     ConstraintInstantiator(
       mapOf(
@@ -34,7 +38,7 @@ internal class AccountJobFixture(application: Application, private val runtime: 
 
   fun enqueue() {
     val parameters = Job.Parameters.Builder(ID).setQueue("same-queue").setMaxAttempts(3).build()
-    controller.submitJobs(listOf(Lookup(parameters, runtime, 42L)))
+    controller.submitJobs(listOf(Lookup(parameters, runtime, 42L, execute)))
   }
 
   fun dispatch(expected: String, attempt: Int): Job {
@@ -59,18 +63,14 @@ internal class AccountJobFixture(application: Application, private val runtime: 
     check(runtime.jobs.getJobSpec(ID) == null)
   }
 
-  private class Lookup(parameters: Parameters, private val runtime: Runtime, private val messageId: Long) : Job(parameters) {
+  private class Lookup(parameters: Parameters, private val runtime: Runtime, private val messageId: Long, private val execute: (Runtime, Long) -> String) : Job(parameters) {
     var resultText: String? = null
 
     override fun getFactoryKey() = KEY
     override fun serialize() = IndividualSendJobV2Data(messageId = messageId).encode()
 
     override fun run(): Result {
-      val thread = runtime.threadForMessage(messageId)
-      val text = runtime.drafts(thread).single().value
-      assertEquals(text, runtime.getDataSet().getString("shared", null))
-      assertEquals(listOf(messageId), runtime.search(thread, text))
-      resultText = text
+      resultText = execute(runtime, messageId)
       return Result.success()
     }
 
@@ -80,5 +80,13 @@ internal class AccountJobFixture(application: Application, private val runtime: 
   private companion object {
     const val ID = "same-job"
     const val KEY = "account-lookup"
+
+    fun lookup(runtime: Runtime, messageId: Long): String {
+      val thread = runtime.threadForMessage(messageId)
+      val text = runtime.drafts(thread).single().value
+      assertEquals(text, runtime.getDataSet().getString("shared", null))
+      assertEquals(listOf(messageId), runtime.search(thread, text))
+      return text
+    }
   }
 }

@@ -2562,6 +2562,14 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
   }
 
   fun markAsSent(messageId: Long, sealedSender: Boolean) {
+    recordSent(messageId, sealedSender)
+    scheduleSentEventExpiry(messageId)
+    AppDependencies.databaseObserver.notifyMessageUpdateObservers(MessageId(messageId))
+    AppDependencies.databaseObserver.notifyConversationListListeners()
+  }
+
+  /** Storage only. Expiry and observers belong to the owning runtime. */
+  internal fun recordSent(messageId: Long, sealedSender: Boolean) {
     val maskOff = MessageTypes.BASE_TYPE_MASK
     val maskOn = MessageTypes.BASE_SENT_TYPE or MessageTypes.PUSH_MESSAGE_BIT or MessageTypes.SECURE_MESSAGE_BIT
 
@@ -2574,10 +2582,6 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
         WHERE $ID = $messageId
       """
     )
-
-    scheduleSentEventExpiry(messageId)
-    AppDependencies.databaseObserver.notifyMessageUpdateObservers(MessageId(messageId))
-    AppDependencies.databaseObserver.notifyConversationListListeners()
   }
 
   fun markAsRemoteDelete(targetMessage: MessageRecord, deletedBy: RecipientId) {
@@ -2870,7 +2874,10 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
     return setMessagesRead(query, args.toTypedArray())
   }
 
-  fun setMessagesReadSince(threadId: Long, sinceTimestamp: Long): List<MarkedMessageInfo> {
+  fun setMessagesReadSince(threadId: Long, sinceTimestamp: Long): List<MarkedMessageInfo> =
+    setMessagesReadSince(threadId, sinceTimestamp, SignalStore.releaseChannel.releaseChannelRecipientId)
+
+  internal fun setMessagesReadSince(threadId: Long, sinceTimestamp: Long, releaseChannelId: RecipientId?): List<MarkedMessageInfo> {
     // The standalone "($READ = 0 OR $REACTIONS_UNREAD = 1 OR $VOTES_UNREAD = 1)" term below is logically redundant -- it's implied by the
     // larger read/reactions/votes clause that follows. We need it to satisfy the query planner so we can use INDEX_THREAD_DATE_RECEIVED_UNREAD.
     // The index needs to appear exactly in the query.
@@ -2903,7 +2910,7 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
       args += sinceTimestamp.toString()
     }
 
-    return setMessagesRead(query, args.toTypedArray(), index = INDEX_THREAD_DATE_RECEIVED_UNREAD)
+    return setMessagesRead(query, args.toTypedArray(), index = INDEX_THREAD_DATE_RECEIVED_UNREAD, releaseChannelId = releaseChannelId)
   }
 
   fun setGroupStoryMessagesReadSince(threadId: Long, groupStoryId: Long, sinceTimestamp: Long): List<MarkedMessageInfo> {
@@ -2968,8 +2975,12 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
     return setMessagesRead("$STORY_TYPE = 0 AND $PARENT_STORY_ID <= 0 AND ($READ = 0 OR ($REACTIONS_UNREAD = 1 AND ($outgoingTypeClause)) OR ($VOTES_UNREAD = 1 AND ($outgoingTypeClause)))", null)
   }
 
-  private fun setMessagesRead(where: String, arguments: Array<String>?, index: String = INDEX_THREAD_STORY_SCHEDULED_DATE_LATEST_REVISION_ID): List<MarkedMessageInfo> {
-    val releaseChannelId = SignalStore.releaseChannel.releaseChannelRecipientId
+  private fun setMessagesRead(
+    where: String,
+    arguments: Array<String>?,
+    index: String = INDEX_THREAD_STORY_SCHEDULED_DATE_LATEST_REVISION_ID,
+    releaseChannelId: RecipientId? = SignalStore.releaseChannel.releaseChannelRecipientId
+  ): List<MarkedMessageInfo> {
     val startTime = System.currentTimeMillis()
     val results = writableDatabase.rawQuery(
       """
@@ -6280,7 +6291,13 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
     return missingTargetTimestamps
   }
 
-  private fun incrementReceiptCountInternal(targetTimestamp: Long, receiptAuthor: RecipientId, receiptSentTimestamp: Long, receiptType: ReceiptType, messageQualifier: MessageQualifier, stopwatch: Stopwatch? = null, receiptDataCache: MutableMap<Long, ReceiptData>? = null): Set<MessageReceiptUpdate> {
+  /** One-to-one messages only. The caller owns thread updates and unmatched receipts. */
+  internal fun recordDirectDelivery(self: RecipientId, peer: RecipientId, sentAt: Long, deliveredAt: Long): Boolean =
+    writableDatabase.withinTransaction {
+      incrementReceiptCountInternal(sentAt, peer, deliveredAt, ReceiptType.DELIVERY, MessageQualifier.NORMAL, directSelf = self).isNotEmpty()
+    }
+
+  private fun incrementReceiptCountInternal(targetTimestamp: Long, receiptAuthor: RecipientId, receiptSentTimestamp: Long, receiptType: ReceiptType, messageQualifier: MessageQualifier, stopwatch: Stopwatch? = null, receiptDataCache: MutableMap<Long, ReceiptData>? = null, directSelf: RecipientId? = null): Set<MessageReceiptUpdate> {
     val qualifierWhere: String = when (messageQualifier) {
       MessageQualifier.NORMAL -> " AND NOT ($IS_STORY_CLAUSE)"
       MessageQualifier.STORY -> " AND $IS_STORY_CLAUSE"
@@ -6307,8 +6324,9 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
             )
           )
           $qualifierWhere
+          ${if (directSelf != null) "AND $STORY_TYPE = 0 AND $TO_RECIPIENT_ID = ${receiptAuthor.toLong()}" else ""}
           """,
-          Recipient.self().id,
+          directSelf ?: Recipient.self().id,
           receiptAuthor
         )
         .limit(1)
@@ -6331,7 +6349,7 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
     stopwatch?.split("receipt-query")
 
     if (receiptData == null) {
-      if (receiptType == ReceiptType.DELIVERY) {
+      if (directSelf == null && receiptType == ReceiptType.DELIVERY) {
         earlyDeliveryReceiptCache.increment(targetTimestamp, receiptAuthor, receiptSentTimestamp)
       }
 
