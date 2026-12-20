@@ -315,7 +315,7 @@ fun ChatListScreen(
                   when (row) {
                     null -> Spacer(modifier = Modifier.height(100.dp))
                     is ChatListRow.Thread -> SwipeToArchive(
-                      enabled = !state.isSelecting && row.threadId != state.contextMenuThreadId,
+                      enabled = state.isSwipeEnabled && !state.isSelecting && row.threadId != state.contextMenuThreadId,
                       decor = swipeDecor,
                       onSwiped = {
                         swipedAway += row.threadId

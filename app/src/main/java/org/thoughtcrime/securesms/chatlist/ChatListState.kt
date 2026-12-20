@@ -45,6 +45,7 @@ data class ChatListState(
   val isSearchOpen: Boolean = false,
   val searchQuery: String = "",
   val searchFilter: SearchFilter = SearchFilter.EMPTY,
+  val isSwipeEnabled: Boolean = true,
   val isIncognitoEnabled: Boolean = false,
   val selection: Set<Long> = emptySet(),
   val selectionActions: List<ChatListMenuAction> = emptyList(),

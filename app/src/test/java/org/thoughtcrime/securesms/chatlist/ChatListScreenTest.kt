@@ -357,6 +357,16 @@ class ChatListScreenTest {
   }
 
   @Test
+  fun `disabled archive gesture leaves the row in place`() {
+    setContent(ChatListState(isLoaded = true, rows = listOf(thread(1), thread(2)), isSwipeEnabled = false))
+
+    composeTestRule.onNodeWithTag(ChatListTestTags.thread(2)).performTouchInput { swipeRight(startX = left + 20f, endX = right - 20f, durationMillis = 400) }
+    composeTestRule.waitForIdle()
+
+    assertThat(interactions).doesNotContain(ChatListEvent.ThreadSwiped(2))
+  }
+
+  @Test
   fun `chats cannot be swiped away while selecting`() {
     setContent(ChatListState(isLoaded = true, rows = listOf(thread(1), thread(2)), selection = setOf(1L)))
 
