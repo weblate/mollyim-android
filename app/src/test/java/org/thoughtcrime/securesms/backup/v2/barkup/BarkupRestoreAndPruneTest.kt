@@ -153,6 +153,59 @@ class BarkupRestoreAndPruneTest {
   }
 
   @Test
+  fun `private pairing uses the scanned identity and falls back before sending any credentials`() {
+    val first = "https://100.64.1.1:18083"
+    val second = "https://192.168.1.2:18083"
+    fun offer(cert: String, alternate: String = second) = BarkupOffer.parse(
+      """{"collie_barkup_pairing":1,"url":"$first","token":"test","expires_at":"2099-01-01T00:00:00Z","routes":["$first","$alternate"],"certificate":"$cert"}"""
+    )
+    for (invalid in listOf(first, "https://8.8.8.8:18083", "https://localhost:18083", "https://100.128.0.1:18083", "http://192.168.0.1:18083")) {
+      assertThrows(IOException::class.java) { offer(tls.certificate, invalid) }
+    }
+    assertThrows(IOException::class.java) { offer("bogus") }
+    val privateOffer = offer(tls.certificate)
+    val storage = org.signal.storage.keyvalue.MockKeyValuePersistentStorage.withDataSet(org.signal.storage.keyvalue.KeyValueDataSet())
+    val values = org.thoughtcrime.securesms.keyvalue.CollieBarkupValues(
+      org.signal.storage.keyvalue.KeyValueStore(storage, org.thoughtcrime.securesms.testutil.DirectExecutor())
+    )
+    val credential = BarkupCredentials("a1234567890b", "fixture", privateOffer.privateRoutes)
+    assertTrue(values.enable(values.beginPairing("account-1"), privateOffer.api, credential) { "account-1" })
+    assertNull(values.enrollment("account-2"))
+    val restored = values.enrollment("account-1")!!.privateRoutes!!
+    assertEquals(tls.certificate, restored.certificate)
+    assertEquals(privateOffer.privateRoutes!!.origins, restored.origins)
+    values.disable()
+    assertNull(values.enrollment("account-1"))
+
+    MockBarkupServer(tls) { exchange ->
+      MockResponse(200, """{"version":1,"token":"issued","label":"phone","device_id":"abcdefghijkl"}""".toByteArray()).writeTo(exchange)
+    }.use { server ->
+      val factory = object : javax.net.SocketFactory() {
+        override fun createSocket() = object : Socket() {
+          override fun connect(endpoint: java.net.SocketAddress, timeout: Int) {
+            if ((endpoint as InetSocketAddress).address.hostAddress == "100.64.1.1") throw java.net.ConnectException()
+            super.connect(InetSocketAddress("127.0.0.1", server.api.port), timeout)
+          }
+        }
+        override fun createSocket(host: String, port: Int): Socket = error("unexpected")
+        override fun createSocket(host: String, port: Int, local: InetAddress, localPort: Int): Socket = error("unexpected")
+        override fun createSocket(host: InetAddress, port: Int): Socket = error("unexpected")
+        override fun createSocket(host: InetAddress, port: Int, local: InetAddress, localPort: Int): Socket = error("unexpected")
+      }
+      val base = tls.httpClient().newBuilder().socketFactory(factory).build()
+      val wrong = offer(LoopbackTls.create().certificate)
+      assertThrows(IOException::class.java) { BarkupClient(wrong.api, http = base, privateRoutes = wrong.privateRoutes).redeem(wrong) }
+      assertEquals(0, server.requestCount)
+      val code = offer(tls.certificate)
+      val client = BarkupClient(code.api, http = base, privateRoutes = code.privateRoutes)
+      val credentials = client.redeem(code)
+      assertEquals("192.168.1.2", client.activeRoute?.host)
+      assertEquals(code.privateRoutes, BarkupRestoreSession.fromCredentials(code.api, credentials).privateRoutes)
+      assertEquals(1, server.requestCount)
+    }
+  }
+
+  @Test
   fun `pruneFiles parses removed_bytes on 200 OK and returns Conflict on 409`() {
     val authHeaders = CopyOnWriteArrayList<String?>()
     val responses = ArrayDeque(
@@ -2018,6 +2071,7 @@ class BarkupRestoreAndPruneTest {
   }
 
   private class LoopbackTls(
+    val certificate: String,
     val serverContext: SSLContext,
     private val clientContext: SSLContext,
     private val trustManager: X509TrustManager
@@ -2046,7 +2100,7 @@ class BarkupRestoreAndPruneTest {
         builder.addExtension(
           Extension.subjectAlternativeName,
           false,
-          GeneralNames(GeneralName(GeneralName.iPAddress, "127.0.0.1"))
+          GeneralNames(arrayOf(GeneralName(GeneralName.iPAddress, "127.0.0.1"), GeneralName(GeneralName.dNSName, "barkup.invalid")))
         )
         val signer = JcaContentSignerBuilder("SHA256withRSA").build(keyPair.private)
         val cert = JcaX509CertificateConverter().getCertificate(builder.build(signer))
@@ -2072,7 +2126,7 @@ class BarkupRestoreAndPruneTest {
         val trustManager = tmf.trustManagers.filterIsInstance<X509TrustManager>().single()
         val serverContext = SSLContext.getInstance("TLS", TLS_PROVIDER).apply { init(kmf.keyManagers, null, null) }
         val clientContext = SSLContext.getInstance("TLS", TLS_PROVIDER).apply { init(null, arrayOf(trustManager), null) }
-        return LoopbackTls(serverContext, clientContext, trustManager)
+        return LoopbackTls(cert.encoded.toByteString().base64(), serverContext, clientContext, trustManager)
       }
     }
   }

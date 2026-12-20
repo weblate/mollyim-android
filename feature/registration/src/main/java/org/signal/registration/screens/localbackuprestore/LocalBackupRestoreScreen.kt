@@ -68,7 +68,8 @@ import java.util.Date
 fun LocalBackupRestoreScreen(
   state: LocalBackupRestoreState,
   onEvent: (LocalBackupRestoreEvents) -> Unit,
-  modifier: Modifier = Modifier
+  modifier: Modifier = Modifier,
+  computer: ComputerBackupSource? = null
 ) {
   val folderPickerLauncher = rememberLauncherForActivityResult(
     contract = ActivityResultContracts.OpenDocumentTree()
@@ -92,7 +93,7 @@ fun LocalBackupRestoreScreen(
 
   when (state.restorePhase) {
     LocalBackupRestoreState.RestorePhase.SelectFolder -> {
-      SelectFolderContent(onEvent = onEvent, modifier = modifier)
+      SelectFolderContent(onEvent = onEvent, modifier = modifier, computer = computer)
     }
     LocalBackupRestoreState.RestorePhase.Scanning -> {
       ScanningContent(modifier = modifier)
@@ -128,6 +129,7 @@ fun LocalBackupRestoreScreen(
 
 @Composable
 private fun SelectFolderContent(
+  computer: ComputerBackupSource?,
   onEvent: (LocalBackupRestoreEvents) -> Unit,
   modifier: Modifier = Modifier
 ) {
@@ -155,6 +157,7 @@ private fun SelectFolderContent(
         onClick = { onEvent(LocalBackupRestoreEvents.PickBackupFolder) },
         modifier = Modifier.testTag(TestTags.LOCAL_BACKUP_RESTORE_SELECT_FOLDER_BUTTON)
       )
+      computer?.ComputerBackupPicker { onEvent(LocalBackupRestoreEvents.BackupFolderSelected(it)) }
     },
     secondaryButton = { buttonModifier ->
       CancelButton(onEvent, buttonModifier)

@@ -4,7 +4,22 @@
  */
 package org.thoughtcrime.securesms.components.settings.app.backups.local
 
+import android.Manifest
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.LifecycleRegistry
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
+import org.signal.qr.QrScannerView
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
@@ -129,8 +144,14 @@ internal fun BarkupSettingsRow(
     }
   }
 
+  var scanning by remember { mutableStateOf(false) }
+  val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { allowed ->
+    scanning = allowed
+    if (!allowed) error = R.string.BarkupQr__camera
+  }
   val current = summary
   val dismiss = {
+    scanning = false
     offerText = ""
     error = null
     visible = false
@@ -141,15 +162,32 @@ internal fun BarkupSettingsRow(
     properties = DialogProperties(dismissOnBackPress = !busy, dismissOnClickOutside = !busy),
     title = { Text(stringResource(R.string.BarkupSettings__title)) },
     text = {
-      Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+      Column(modifier = Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         if (current == null) {
-          Text(stringResource(R.string.BarkupSettings__instructions))
+          Text(stringResource(R.string.BarkupQr__instructions))
+          if (scanning && canPair) {
+            BarkupScanner { value ->
+              scanning = false
+              offerText = value.takeIf { it.length <= 4096 }.orEmpty()
+              if (offerText.isEmpty()) error = R.string.BarkupSettings__invalid_offer
+            }
+          }
+          TextButton(
+            enabled = canPair && !busy,
+            onClick = {
+              error = null
+              offerText = ""
+              if (scanning) scanning = false else permission.launch(Manifest.permission.CAMERA)
+            }
+          ) {
+            Text(stringResource(if (scanning) R.string.BarkupQr__stop else R.string.BarkupQr__scan))
+          }
           OutlinedTextField(
             value = offerText,
             onValueChange = { if (it.length <= 4096) offerText = it },
             label = { Text(stringResource(R.string.BarkupSettings__pairing_offer)) },
             modifier = Modifier.fillMaxWidth(),
-            enabled = canPair && !busy,
+            enabled = canPair && !busy && !scanning,
             isError = offerText.isNotBlank() && offer == null,
             singleLine = true,
             visualTransformation = PasswordVisualTransformation(),
@@ -160,18 +198,9 @@ internal fun BarkupSettingsRow(
           }
           if (offer != null) Text(stringResource(R.string.BarkupSettings__connect_to, offer.api.host))
         } else {
-          Text(stringResource(R.string.BarkupSettings__connected_to, current.host))
-          Text(
-            if (current.status == CollieBarkupValues.Status.WORKING) {
-              stringResource(R.string.BarkupSettings__backup_pending)
-            } else if (current.status == CollieBarkupValues.Status.FAILED) {
-              stringResource(R.string.BarkupSettings__backup_failed)
-            } else if (current.lastSuccess != 0L) {
-              stringResource(R.string.BarkupSettings__backup_saved)
-            } else {
-              stringResource(R.string.BarkupSettings__no_backup)
-            }
-          )
+          BarkupProgressPanel(current)
+          BarkupScheduleSettings(current.enrollmentId)
+          if (current.lastSuccess == 0L) Text(stringResource(R.string.MessageBackupsKeyEducationScreen__store_your_recovery))
           TextButton(onClick = { dismiss(); viewRecoveryKey() }) {
             Text(stringResource(R.string.UnifiedOnDeviceBackupsSettingsScreen__view_recovery_key))
           }
@@ -215,7 +244,7 @@ internal fun BarkupSettingsRow(
               offerText = ""
               error = null
               try {
-                val credentials = BarkupClient(code.api).redeemCancellable(code)
+                val credentials = BarkupClient(code.api, privateRoutes = code.privateRoutes).redeemCancellable(code)
                 withContext(Dispatchers.IO) {
                   currentCoroutineContext().ensureActive()
                   if (!SignalStore.collieBarkup.enable(attempt, code.api, credentials) { CollieRemoteArchiveJob.account() }) {
@@ -263,4 +292,27 @@ internal fun BarkupSettingsRow(
 
 private fun currentSummary(): CollieBarkupValues.Summary? {
   return CollieRemoteArchiveJob.account()?.let { SignalStore.collieBarkup.summary(it) }
+}
+
+// Scope CameraX to the scanner itself so closing the dialog always releases the camera.
+@Composable
+internal fun BarkupScanner(onCode: (String) -> Unit) {
+  val parent = LocalLifecycleOwner.current
+  val context = LocalContext.current
+  val scanner = remember(context, parent) { QrScannerView(context) }
+  AndroidView(factory = { scanner }, modifier = Modifier.fillMaxWidth().height(260.dp))
+  DisposableEffect(scanner) {
+    val owner = object : LifecycleOwner {
+      override val lifecycle = LifecycleRegistry(this)
+    }
+    val observer = LifecycleEventObserver { _, event -> owner.lifecycle.handleLifecycleEvent(event) }
+    parent.lifecycle.addObserver(observer)
+    val subscription = scanner.qrData.take(1).observeOn(AndroidSchedulers.mainThread()).subscribe { onCode(it) }
+    scanner.start(owner)
+    onDispose {
+      subscription.dispose()
+      parent.lifecycle.removeObserver(observer)
+      owner.lifecycle.currentState = Lifecycle.State.DESTROYED
+    }
+  }
 }

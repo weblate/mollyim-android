@@ -54,7 +54,8 @@ import kotlin.concurrent.withLock
 internal class BarkupRestoreSession(
   api: HttpUrl,
   val token: String,
-  val deviceId: String? = null
+  val deviceId: String? = null,
+  val privateRoutes: BarkupPrivateRoutes? = null
 ) {
   val api: HttpUrl = barkupApi(api.toString())
 
@@ -64,11 +65,11 @@ internal class BarkupRestoreSession(
 
   companion object {
     fun fromEnrollment(enrollment: CollieBarkupValues.Enrollment): BarkupRestoreSession {
-      return BarkupRestoreSession(api = enrollment.api, token = enrollment.token)
+      return BarkupRestoreSession(api = enrollment.api, token = enrollment.token, privateRoutes = enrollment.privateRoutes)
     }
 
     fun fromCredentials(api: HttpUrl, credentials: BarkupCredentials): BarkupRestoreSession {
-      return BarkupRestoreSession(api = api, token = credentials.token, deviceId = credentials.deviceId)
+      return BarkupRestoreSession(api = api, token = credentials.token, deviceId = credentials.deviceId, privateRoutes = credentials.privateRoutes)
     }
   }
 }
@@ -292,6 +293,7 @@ internal class BarkupRestoreRepository(
     val client = BarkupClient(
       api = session.api,
       token = session.token,
+      privateRoutes = session.privateRoutes,
       http = http,
       checkActive = activeCheck,
       downloadChunkBytes = downloadChunkBytes
@@ -304,7 +306,7 @@ internal class BarkupRestoreRepository(
   }
 
   private inline fun <T> withUnauthenticatedClient(
-    api: HttpUrl,
+    offer: BarkupOffer,
     noinline checkActive: () -> Unit,
     block: (BarkupClient) -> T
   ): T {
@@ -312,7 +314,8 @@ internal class BarkupRestoreRepository(
     activeCheck()
     val http = httpFactory()
     val client = BarkupClient(
-      api = api,
+      api = offer.api,
+      privateRoutes = offer.privateRoutes,
       http = http,
       checkActive = activeCheck,
       downloadChunkBytes = downloadChunkBytes
@@ -341,7 +344,7 @@ internal class BarkupRestoreRepository(
     val activeCheck = guardedCheckActive(checkActive)
     activeCheck()
     val offer = BarkupOffer.parse(offerText, now)
-    return withUnauthenticatedClient(offer.api, activeCheck) { client ->
+    return withUnauthenticatedClient(offer, activeCheck) { client ->
       val credentials = client.redeem(offer)
       BarkupRestoreSession.fromCredentials(offer.api, credentials)
     }
@@ -356,7 +359,7 @@ internal class BarkupRestoreRepository(
     val activeCheck = guardedCheckActive(checkActive)
     activeCheck()
     val offer = BarkupOffer.parse(offerText, now)
-    return withUnauthenticatedClient(offer.api, activeCheck) { client ->
+    return withUnauthenticatedClient(offer, activeCheck) { client ->
       val credentials = client.redeemCancellable(offer)
       BarkupRestoreSession.fromCredentials(offer.api, credentials)
     }
@@ -518,6 +521,7 @@ internal class BarkupRestoreRepository(
       val client = BarkupClient(
         api = session.api,
         token = session.token,
+        privateRoutes = session.privateRoutes,
         http = http,
         checkActive = activeCheck,
         downloadChunkBytes = downloadChunkBytes

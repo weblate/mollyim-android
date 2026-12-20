@@ -1,0 +1,8 @@
+<resources>
+    <string name="BarkupQr__instructions">In Collie Pack, open Encrypted backups. Scan the code on your computer or paste a pairing offer. Only connect to a computer you trust.</string>
+    <string name="BarkupQr__scan">Scan QR code</string>
+    <string name="BarkupQr__stop">Close camera</string>
+    <string name="BarkupQr__camera">Allow camera access to scan a code, or paste the offer below.</string>
+    <string name="BarkupQr__restore">Restore from computer</string>
+    <string name="BarkupQr__scan_restore">Scan a fresh pairing code on your computer. You will need the recovery key for your backup.</string>
+</resources>

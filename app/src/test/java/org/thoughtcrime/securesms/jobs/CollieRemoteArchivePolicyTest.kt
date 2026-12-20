@@ -73,7 +73,7 @@ class CollieRemoteArchivePolicyTest {
   fun selectiveJobPreservesItsPolicyAcrossPersistenceAndLegacyJobsStayFull() {
     val factory = CollieRemoteArchiveJob.Factory()
     val parameters = Job.Parameters.Builder().build()
-    for (state in listOf("Eold-enrollment", "Told-enrollment", "Eselected-enrollment:0", "Eselected-enrollment:5", "Eselected-enrollment:15")) {
+    for (state in listOf("Eold-enrollment", "Told-enrollment", "Eselected-enrollment:0", "Eselected-enrollment:5", "Eselected-enrollment:15", "Eselected-enrollment:15#2", "Told-enrollment#1")) {
       val restored = factory.create(parameters, state.toByteArray(Charsets.US_ASCII))
       assertEquals(state, restored.serialize().toString(Charsets.US_ASCII))
     }
@@ -429,6 +429,8 @@ class CollieRemoteArchivePolicyTest {
     val previousApp = ApplicationInstance.getOrNull()
     ApplicationInstance.setForTests(app)
     mockkObject(CollieFlags)
+    mockkObject(BarkupConditions)
+    every { BarkupConditions.check(any(), any(), any(), any()) } returns null
     mockkObject(SignalStore)
     mockkStatic(KeyCachingService::class)
     mockkConstructor(BarkupArchive::class)
@@ -443,6 +445,8 @@ class CollieRemoteArchivePolicyTest {
       every { anyConstructed<BarkupArchive>().hasPending(any()) } returns true
       every { anyConstructed<BarkupArchive>().publish(any(), any(), any()) } just Runs
       every { anyConstructed<BarkupArchive>().clear() } just Runs
+      every { anyConstructed<BarkupArchive>().completedAt(any()) } returns null
+      every { anyConstructed<BarkupArchive>().markCompleted(any(), any(), any()) } just Runs
 
       val parameters = Job.Parameters.Builder().setQueue(CollieRemoteArchiveJob.TRANSFER_QUEUE).build()
       val serialized = "T${enrollment.id}".toByteArray(Charsets.US_ASCII)
@@ -472,6 +476,7 @@ class CollieRemoteArchivePolicyTest {
       unmockkStatic(KeyCachingService::class)
       unmockkObject(SignalStore)
       unmockkObject(CollieFlags)
+      unmockkObject(BarkupConditions)
       if (previousApp != null) {
         ApplicationInstance.setForTests(previousApp)
       } else {

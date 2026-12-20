@@ -102,7 +102,16 @@ class LocalBackupRestoreViewModel(
     }
   }
 
+  private var selectedSource: Uri? = null
+
+  override fun onCleared() {
+    selectedSource?.let { (repository.storageController as? ComputerBackupSource)?.releaseComputerBackup(it) }
+    super.onCleared()
+  }
+
   private fun applyBackupFolderSelected(state: LocalBackupRestoreState, uri: Uri): LocalBackupRestoreState {
+    selectedSource?.let { (repository.storageController as? ComputerBackupSource)?.releaseComputerBackup(it) }
+    selectedSource = uri
     scanFolder(uri)
     return state.copy(
       launchFolderPicker = false,

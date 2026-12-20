@@ -9,8 +9,10 @@ import org.signal.network.util.JsonUtil
 import org.signal.storage.keyvalue.KeyValueStore
 import org.signal.storage.keyvalue.SignalStoreValues
 import org.thoughtcrime.securesms.backup.v2.barkup.BarkupCredentials
+import org.thoughtcrime.securesms.backup.v2.barkup.BarkupPrivateRoutes
 import org.thoughtcrime.securesms.backup.v2.barkup.barkupApi
 import org.thoughtcrime.securesms.backup.v2.barkup.barkupJson
+import org.thoughtcrime.securesms.jobs.BarkupSchedule
 import java.io.IOException
 import java.util.UUID
 
@@ -26,11 +28,25 @@ class CollieBarkupValues(store: KeyValueStore, private val nowMs: () -> Long = S
   override fun onFirstEverAppLaunch() = Unit
   override val keysToIncludeInBackup: List<String> = emptyList()
 
+  internal fun lastCompleted(): Long = getLong(LAST_SUCCESS, 0)
+
+  internal fun schedule(id: String): BarkupSchedule {
+    val saved = getString("collie.barkup.schedule", null)
+    return BarkupSchedule.decode(saved?.takeIf { it.startsWith("$id:") }?.substringAfter(':'))
+  }
+
+  @Synchronized
+  internal fun setSchedule(id: String, schedule: BarkupSchedule) {
+    val record = getString(ENROLLMENT, null) ?: return
+    if (barkupJson(record).path("id").textValue() != id) return
+    store.beginWrite().putString("collie.barkup.schedule", "$id:${schedule.encode()}").apply()
+  }
+
   private var pairingGeneration = 0L
 
-  internal enum class Status { READY, WORKING, FAILED }
+  internal enum class Status { READY, WORKING, FAILED, MISSING_MEDIA }
 
-  internal class Enrollment(val id: String, val account: String, val api: HttpUrl, val token: String)
+  internal class Enrollment(val id: String, val account: String, val api: HttpUrl, val token: String, val privateRoutes: BarkupPrivateRoutes? = null)
 
   internal class PairingAttempt(val account: String, val generation: Long)
 
@@ -45,7 +61,7 @@ class CollieBarkupValues(store: KeyValueStore, private val nowMs: () -> Long = S
       val id = json.path("id").textValue() ?: return null
       val api = barkupApi(json.path("api").textValue() ?: return null)
       val token = json.path("token").textValue() ?: return null
-      Enrollment(id, account, api, token)
+      Enrollment(id, account, api, token, BarkupPrivateRoutes.parse(json, api))
     } catch (_: IOException) {
       null
     }
@@ -58,7 +74,12 @@ class CollieBarkupValues(store: KeyValueStore, private val nowMs: () -> Long = S
   internal fun enable(attempt: PairingAttempt, api: HttpUrl, credentials: BarkupCredentials, currentAccount: () -> String?): Boolean {
     if (attempt.generation != pairingGeneration || currentAccount() != attempt.account) return false
     pairingGeneration++
-    val record = JsonUtil.toJson(mapOf("account" to attempt.account, "id" to UUID.randomUUID().toString(), "api" to api.toString(), "token" to credentials.token, "device_id" to credentials.deviceId))
+    val fields = mutableMapOf<String, Any>("account" to attempt.account, "id" to UUID.randomUUID().toString(), "api" to api.toString(), "token" to credentials.token, "device_id" to credentials.deviceId)
+    credentials.privateRoutes?.let { routes ->
+      fields["routes"] = routes.origins.map { "https://${it.host}:${it.port}" }
+      fields["certificate"] = routes.certificate
+    }
+    val record = JsonUtil.toJson(fields)
     check(record.isNotEmpty())
     store.beginWrite()
       .putString(ENROLLMENT, record)
@@ -92,7 +113,7 @@ class CollieBarkupValues(store: KeyValueStore, private val nowMs: () -> Long = S
       write.putLong(WORKING_SINCE, nowMs())
     }
     if (completedAt != null) write.putLong(LAST_SUCCESS, maxOf(completedAt, getLong(LAST_SUCCESS, 0)))
-    write.apply()
+    if (completedAt != null) write.commitAndWaitForPersistence() else write.apply()
   }
 
   @Synchronized
@@ -104,7 +125,7 @@ class CollieBarkupValues(store: KeyValueStore, private val nowMs: () -> Long = S
     } catch (_: IOException) {
       null
     }
-    store.beginWrite().remove(ENROLLMENT).remove(STATUS).remove(LAST_SUCCESS).remove(WORKING_SINCE).commitAndWaitForPersistence()
+    store.beginWrite().remove(ENROLLMENT).remove("collie.barkup.schedule").remove(STATUS).remove(LAST_SUCCESS).remove(WORKING_SINCE).commitAndWaitForPersistence()
     enrollmentId?.let(onRevoked)
   }
 }

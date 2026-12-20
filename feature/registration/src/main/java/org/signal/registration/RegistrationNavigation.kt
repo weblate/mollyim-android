@@ -1230,6 +1230,7 @@ private fun EntryProviderScope<NavKey>.navigationEntries(
     }
 
     LocalBackupRestoreScreen(
+      computer = registrationRepository.storageController as? org.signal.registration.screens.localbackuprestore.ComputerBackupSource,
       state = state,
       onEvent = { viewModel.onEvent(it) }
     )

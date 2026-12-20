@@ -15,6 +15,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.documentfile.provider.DocumentFile
 import androidx.test.core.app.ActivityScenario
@@ -36,6 +37,7 @@ import org.thoughtcrime.securesms.components.settings.app.AppSettingsNavigationA
 import org.thoughtcrime.securesms.jobmanager.Job
 import org.thoughtcrime.securesms.jobs.CollieRemoteArchiveJob
 import org.thoughtcrime.securesms.jobs.LocalBackupJob
+import org.thoughtcrime.securesms.keyvalue.CollieBarkupValues
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.testing.SignalActivityRule
 import org.thoughtcrime.securesms.util.BackupUtil
@@ -184,13 +186,29 @@ class BarkupSettingsDeviceTest {
           await(context.getString(R.string.BarkupSettings__connected_to, "backup.example"))
           compose.onNodeWithText(context.getString(R.string.BarkupSettings__backup_now)).assertIsDisplayed()
           capture("trailblazer-barkup-connected")
+          val paired = checkNotNull(SignalStore.collieBarkup.enrollment(account))
+          SignalStore.collieBarkup.setStatus(paired, CollieBarkupValues.Status.WORKING)
+          try {
+            BarkupProgress.latest.value = BarkupProgress(paired.id, "192.168.1.20", 19_000_000_000L, 1_000_000_000, 600_000_000)
+            val sent = android.text.format.Formatter.formatShortFileSize(context, 600_000_000)
+            val total = android.text.format.Formatter.formatShortFileSize(context, 1_000_000_000)
+            await(context.getString(R.string.BarkupProgress__increment, sent, total))
+            capture("trailblazer-barkup-incremental")
+          } finally {
+            BarkupProgress.latest.value = null
+            SignalStore.collieBarkup.setStatus(paired, CollieBarkupValues.Status.READY)
+          }
+          compose.onNodeWithText(context.getString(R.string.BarkupSchedule__title)).performScrollTo().performClick()
+          await(context.getString(R.string.BarkupSchedule__window))
+          capture("trailblazer-barkup-schedule")
+          compose.onNodeWithText(context.getString(android.R.string.ok)).performClick()
           compose.onNodeWithText(context.getString(R.string.BarkupSettings__backup_now)).performClick()
           await(context.getString(R.string.BackupMediaSelection__title))
           capture("trailblazer-barkup-media-selection")
           compose.onNodeWithText(context.getString(android.R.string.cancel)).performClick()
           compose.onNodeWithText(title).performClick()
           await(context.getString(R.string.BarkupSettings__connected_to, "backup.example"))
-          compose.onNodeWithText(context.getString(R.string.BarkupSettings__disconnect)).performClick()
+          compose.onNodeWithText(context.getString(R.string.BarkupSettings__disconnect)).performScrollTo().performClick()
           await(context.getString(R.string.BarkupSettings__not_connected))
           assertNull(SignalStore.collieBarkup.enrollment(account))
         }

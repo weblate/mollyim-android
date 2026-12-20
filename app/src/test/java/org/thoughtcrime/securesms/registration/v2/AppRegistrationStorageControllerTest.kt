@@ -920,6 +920,15 @@ class AppRegistrationStorageControllerTest {
   }
 
   @Test
+  fun `a computer restore handle from an earlier process cannot import a backup`() = runBlocking<Unit> {
+    val root = Uri.parse("barkup://expired")
+    val snapshot = root.buildUpon().appendPath("2026-01-02-00-00-00").build()
+    assertThat(checkNotNull(runCatching { controller.verifyLocalBackupKey(snapshot, aep) }.exceptionOrNull())).isInstanceOf<java.io.IOException>()
+    val result = controller.restoreLocalBackupV2(root, snapshot, aep).toList().last()
+    assertThat(result).isInstanceOf<LocalBackupRestoreProgress.Error>()
+  }
+
+  @Test
   fun `v2 restore rejects a new account generation before mutating the archive`() = runBlocking<Unit> {
     commitThenSetUpV2Restore(RegistrationData(accountData = accountData(), accountEntropyPool = aep.value, pin = PIN))
     coEvery { LocalArchiver.import(any(), any(), any(), any()) } coAnswers {

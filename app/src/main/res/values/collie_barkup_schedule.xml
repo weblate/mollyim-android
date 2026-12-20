@@ -1,0 +1,16 @@
+<resources>
+    <string name="BarkupSchedule__title">Schedule and data use</string>
+    <string name="BarkupSchedule__window">Limit automatic backups to certain hours</string>
+    <string name="BarkupSchedule__start">From %1$s</string>
+    <string name="BarkupSchedule__end">Until %1$s</string>
+    <string name="BarkupSchedule__charging">Only while charging</string>
+    <string name="BarkupSchedule__local">Wait for a new local backup</string>
+    <string name="BarkupSchedule__unmetered">Unmetered connections only</string>
+    <string name="BarkupSchedule__vpn">Allow a metered VPN over unmetered Wi-Fi</string>
+    <string name="BarkupSchedule__manual">Manual backups still follow your data limits and wait for local backups to finish.</string>
+    <string name="BarkupSchedule__waiting_window">Waiting for backup hours</string>
+    <string name="BarkupSchedule__waiting_local">Waiting for a local backup</string>
+    <string name="BarkupSchedule__waiting_power">Waiting for power</string>
+    <string name="BarkupSchedule__waiting_network">Waiting for a connection</string>
+    <string name="BarkupSchedule__waiting_metered">Waiting for an unmetered connection</string>
+</resources>
