@@ -210,7 +210,7 @@ def report_busy_upstream_files(base):
             continue
         if line.startswith("FAIL: "):
             line = ("WARN: " + line[len("FAIL: "):] + " over budget; CI fails unless the pull request "
-                    "description gives a Hotspot reason line for each file listed above.")
+                    "description compares implementations in a Hotspot block for each flagged file.")
         print(line)
     if result.returncode not in (0, 1):
         print(f"Busy upstream file advisory unavailable: {(result.stderr or '').strip()}")

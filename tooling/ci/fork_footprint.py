@@ -746,58 +746,136 @@ def markdown(report):
 
 def pr_markdown(report):
     base, head = report["base"], report["head"]
-    merges = report["upgrade_merges"]
     refs = latest_upstreams(upstream_merges(base))
-    upstream_owned = set().union(*(set(tree_blobs(ref)) for ref in refs.values())) if refs else set()
+    trees = {kind: set(tree_blobs(ref)) for kind, ref in refs.items()}
+    upstream_owned = set().union(*trees.values())
     delta_base = report.get("delta_base") or base
     touched = sorted(upstream_owned & set(paths_between(delta_base, head)))
-    injected_hunks, injected_lines = upstream_delta_stats(delta_base, head, touched, attr_source=base)
+    import check_upstream_hotspots as busy
+    busy.REPO_DIR = REPO
+    edits = {path: busy.file_edit(base, delta_base, head, path) for path in touched}
+    totals = busy.Edit(*(sum(column) for column in zip(*edits.values()))) if edits else busy.Edit(0, 0, 0, 0, 0)
     repeated = {r["path"] for r in report["upgrade_conflict_recurrence"] if r["count"] > 1}
     hotspots = sorted(repeated & set(touched))
     domains = Counter(domain(p)[0] for p in touched if runtime_path(p))
-    string_edits = [p for p in paths_between(delta_base, head) if is_string_path(p) and p in touched]
-    lines = ["## Fork footprint delta", "", f"Base: {inline_code(base)} · Head: {inline_code(head)}", "",
-             f"- Upstream files touched: **{len(touched)}**; new hunks in those files: **{injected_hunks}**, added lines: **{injected_lines}**.",
-             f"- Historical repeat-conflict hotspots hit: **{len(hotspots)}**.",
-             f"- Inline edits to upstream localized strings: **{len(string_edits)}**.",
-             f"- Molly-vs-Signal drift overlaps: **{len(report['drift_intersection'])}**.",
-             "- Affected security domains: " + (", ".join(f"{k} ({v})" for k, v in sorted(domains.items())) or "none identified") + ".", ""]
+    string_edits = [p for p in touched if is_string_path(p)]
+    reference = [f"Base: {inline_code(base)} · Head: {inline_code(head)}", "",
+                 f"- Upstream files touched: **{len(touched)}**. Estimated changes: **{totals.summary()}**.",
+                 f"- Historical repeat-conflict hotspots hit: **{len(hotspots)}**.",
+                 f"- Inline edits to upstream localized strings: **{len(string_edits)}**.",
+                 f"- Molly-vs-Signal drift overlaps: **{len(report['drift_intersection'])}**.",
+                 "- Affected security domains: " + (", ".join(f"{k} ({v})" for k, v in sorted(domains.items())) or "none identified") + "."]
     if hotspots:
-        lines.append("Repeated hotspots: " + ", ".join(inline_code(p) for p in hotspots[:12]) + ".")
-    lines += busy_upstream_lines(base, head)
+        reference.append("- Repeated hotspots: " + ", ".join(inline_code(p) for p in hotspots[:12]) + ".")
     if string_edits:
-        lines.append("Localized strings: " + ", ".join(inline_code(p) for p in string_edits[:12]) + ".")
+        reference.append("- Localized strings: " + ", ".join(inline_code(p) for p in string_edits[:12]) + ".")
+    divergence = {}
+    if "signal" in refs and not busy.range_has_upstream_merge(base, head):
+        for path in touched:
+            if path in trees["signal"]:
+                divergence[path] = tuple(busy.file_edit(base, refs["signal"], rev, path)
+                                         for rev in (delta_base, head))
+    lines = busy_upstream_lines(base, head, edits, divergence, reference)
     return "\n".join(lines).rstrip() + "\n"
 
 
-def busy_upstream_lines(base, head):
-    """Summarize busy upstream files with the same rules the required PR check enforces."""
+def divergence_summary(pairs):
+    """Count a replaced line once, with the same baseline on both sides."""
+    def counts(edits):
+        return (sum(e.hunks for e in edits), sum(e.replaced for e in edits),
+                sum(e.inserted for e in edits), sum(e.deleted for e in edits))
+    before, after = (counts(side) for side in zip(*pairs))
+    return ", ".join(f"{label} {a} → {b}" for label, a, b in
+                     zip(("hunks", "replaced", "inserted", "deleted"), before, after))
+
+
+def target_policy_matches(base):
+    """Compare the trusted publisher with the target checker without executing target code."""
+    checker = Path(__file__).with_name("check_upstream_hotspots.py")
+    return ref_text(base, "tooling/ci/" + checker.name) == checker.read_text(encoding="utf-8")
+
+
+def busy_upstream_lines(base, head, edits, divergence=None, reference=()):
+    """Lead with code review tasks. Only the required check sees the live PR description."""
+    import check_upstream_hotspots as busy
+    busy.REPO_DIR = REPO
+    divergence = divergence or {}
+    rows = []
+    release = None
     try:
-        import check_upstream_hotspots as busy
-        busy.REPO_DIR = REPO
-        release, rows = busy.busy_file_edits(base, head)
-    except (ImportError, OSError, subprocess.CalledProcessError):
-        return ["", "Busy upstream files: unavailable."]
-    if release is None:
-        return []
-    over = [row for row in rows if row[1] > busy.DEFAULT_MAX_HUNKS]
-    lines = ["", f"Busy upstream files edited ({busy.DEFAULT_MIN_COMMITS}+ Signal commits in the "
-             f"{busy.DEFAULT_DAYS} days before {inline_code(release)}): **{len(rows)}**; "
-             f"over the {busy.DEFAULT_MAX_HUNKS}-hunk budget: **{len(over)}**."]
+        if busy.range_has_upstream_merge(base, head):
+            decision = "Upstream merge is exempt from edit limits"
+        else:
+            release, rows = busy.busy_file_edits(base, head, edits=edits)
+            decision = "Within upstream edit limits" if rows else "No files subject to upstream edit limits"
+            if release is None:
+                decision = "Upstream review skipped — no Signal release found"
+    except (OSError, subprocess.CalledProcessError):
+        decision = "Upstream review unavailable — check the Layer trailers log"
+
+    over = sorted((row for row in rows if row.over_budget()),
+                  key=lambda r: (-r.edit.replaced, -r.edit.decisions, -r.edit.hunks, r.path))
     if over:
-        lines.append("Over budget: " + ", ".join(
-            f"{inline_code(path)} ({hunks} hunks, {commits} Signal commits)" for path, hunks, commits in over[:12]) + ".")
+        decision = (f"Implementation review required — {len(over)} of {len(rows)} checked files over budget"
+                    if len(rows) > 1 else "Implementation review required — 1 file over budget")
+    matches = target_policy_matches(base)
+    if not matches:
+        decision = "Advisory only — target branch uses a different upstream check"
+    lines = [f"## {decision}", ""]
+    if not matches:
+        lines += ["These measurements use the publisher’s policy. Follow **Layer trailers** on the target "
+                  "branch for the actual limits, rerun instructions and accepted PR description format.", ""]
+    if over:
+        lines += [busy.REVIEW_INSTRUCTION, "",
+                  "| File | Edits / limit | Replaced lines / limit | Edits vs Signal before → after | Investigate |",
+                  "| --- | ---: | ---: | ---: | --- |"]
+        used = set()
+        for row in over:
+            pair = divergence.get(row.path)
+            delta = f"{pair[0].hunks} → {pair[1].hunks}" if pair else "—"
+            tasks = list(row.investigations(existing=bool(pair and pair[0].hunks)))
+            used.update(tasks)
+            path = inline_code(row.path).replace("|", r"\|")
+            hunks = f"{row.edit.hunks} / {row.limit}"
+            replaced = f"{row.edit.replaced} / {busy.MAX_REPLACED}"
+            if row.edit.hunks > row.limit:
+                hunks = f"**{hunks}**"
+            if row.edit.replaced > busy.MAX_REPLACED:
+                replaced = f"**{replaced}**"
+            lines.append(f"| {path} | {hunks} | {replaced} | {delta} | {', '.join(tasks)} |")
+        lines += ["", "### Investigate", ""]
+        lines += [f"- **{task}** — {prompt}" for task, prompt in busy.INVESTIGATIONS.items() if task in used]
+        if matches:
+            lines += ["", "### Verify the revision", "",
+                      "Run the affected tests, commit the revision, then compare the new edit counts with the table.", "",
+                      "```sh", f"python3 tooling/ci/check_upstream_hotspots.py --base {base} --head HEAD", "```", "",
+                      "The local check reads comparisons from `COLLIE_PR_BODY` if set. "
+                      "The required **Layer trailers** check evaluates the current PR description.", ""]
+
+    lines += ["<details><summary>Measurements, history and method</summary>", "", *reference, ""]
+    if release:
+        lines += [f"Files that conflicted in {inline_code(release)} or changed in {busy.DEFAULT_MIN_COMMITS}+ Signal "
+                  f"commits in the preceding {busy.DEFAULT_DAYS} days allow {busy.DEFAULT_MAX_HUNKS} edits. "
+                  f"Other upstream Java/Kotlin files allow {busy.SOURCE_MAX_HUNKS}. Both allow {busy.MAX_REPLACED} replaced lines.", ""]
+    lines += ["Each edit is a zero-context Git hunk. Replacements pair removed and added lines within it. "
+              "Decision lines flag possible Java/Kotlin branches and loops. Only PR edits count toward limits.", ""]
+    if divergence:
+        lines += ["**Cumulative difference from Signal** across touched Signal files "
+                  f"(merge base → head): {divergence_summary(divergence.values())}.", ""]
+    details = {row.path: row for row in rows}
+    changes = {**edits, **{row.path: row.edit for row in rows}}
+    for path in sorted(changes, key=lambda p: (-changes[p].replaced, -changes[p].decisions, -changes[p].hunks, p)):
+        summary = details[path].summary() if path in details else changes[path].summary()
+        lines.append(f"- {inline_code(path)} — {summary}")
+        if path in divergence:
+            lines.append(f"  - Against Signal: {divergence_summary([divergence[path]])}")
+    lines += ["", "</details>"]
+    if over and matches:
+        lines += ["", "### Only for files still over budget", "",
+                  "After evaluating the alternatives, add one block per remaining file to the PR description. "
+                  f"Use distinct answers of at least {busy.MIN_FIELD_CHARS} characters each.", "", "```",
+                  "Hotspot: path/to/file", *[f"{label}: <{prompt}>" for label, prompt in busy.COMPARISON.items()], "```"]
     return lines
-
-
-def upstream_delta_stats(base, head, exact_paths, attr_source=None):
-    """Count only exact upstream-owned files, using Git's path-aware metadata."""
-    if not exact_paths:
-        return 0, 0
-    hunks, _path_hunks, _spans = diff_hunk_metadata(base, head, exact_paths, attr_source=attr_source)
-    numstat = diff_numstat(base, head, attr_source=attr_source)
-    added_lines = sum(numstat.get(path, (0, 0))[0] for path in exact_paths)
-    return hunks, added_lines
 
 
 def inline_code(value, limit=240):
@@ -816,6 +894,22 @@ def bounded_comment(body):
     suffix = "\n_Report shortened to fit the GitHub comment size limit._\n"
     if body.startswith(marker):
         body = body[len(marker):]
+    if len((marker + body).encode("utf-8")) <= MAX_COMMENT_BYTES:
+        return marker + body
+    # Keep revision validation, verification and the comparison template intact.
+    # Drop supplementary measurements before dropping any flagged table rows.
+    start, details, rest = body.partition("\n<details><summary>Measurements, history and method</summary>\n")
+    if details:
+        measurements, end, template = rest.partition("\n</details>")
+        revision = measurements.strip().split("\n", 1)[0]
+        notice = "See the Actions summary for the full report when available, or Layer trailers for checked files."
+        body = start + details + "\n" + revision + "\n\n" + notice + "\n" + end + template
+        if len((marker + body).encode("utf-8")) <= MAX_COMMENT_BYTES:
+            return marker + body
+        table, heading, tail = body.partition("\n### Investigate\n")
+        if heading:
+            body = table
+            suffix = "\n\n" + notice + "\n" + heading + tail
     available = MAX_COMMENT_BYTES - len((marker + suffix).encode("utf-8"))
     kept, size = [], 0
     for line in body.splitlines(keepends=True):
@@ -824,8 +918,6 @@ def bounded_comment(body):
             break
         kept.append(line)
         size += encoded_size
-    if len(kept) == len(body.splitlines(keepends=True)):
-        return marker + body
     return marker + "".join(kept).rstrip() + suffix
 
 
@@ -1020,8 +1112,9 @@ def main(argv=None):
                     f.write("should_comment=false\n")
                 print("Comment skipped: workflow run did not map to one current validated pull request.")
             else:
-                report = bounded_comment(pr_markdown(entanglement(result["base_sha"], result["head_sha"],
-                                                                  history_ref=result["base_sha"])))
+                full_report = pr_markdown(entanglement(result["base_sha"], result["head_sha"],
+                                                       history_ref=result["base_sha"]))
+                report = bounded_comment(full_report)
                 raw_report = report.encode("utf-8")
                 if len(raw_report) > MAX_COMMENT_BYTES or not report.startswith("<!-- collie-fork-footprint -->"):
                     raise ValueError("generated report is oversized or missing its marker")
@@ -1041,7 +1134,7 @@ def main(argv=None):
                 summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
                 if summary_path:
                     with open(summary_path, "a", encoding="utf-8") as summary:
-                        summary.write(report)
+                        summary.write(full_report)
         elif args.command == "dossiers":
             if args.max_kb < 1:
                 raise ValueError("--max-kb must be positive")
