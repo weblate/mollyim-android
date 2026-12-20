@@ -92,7 +92,7 @@ internal fun BarkupScheduleSettings(enrollmentId: String) {
 @Composable
 private fun ScheduleToggle(label: Int, checked: Boolean, change: (Boolean) -> Unit) {
   Row(Modifier.fillMaxWidth().toggleable(checked, onValueChange = change).padding(vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-    Text(stringResource(label).asCollieSettingTitle(), Modifier.weight(1f))
+    Text(stringResource(label), Modifier.weight(1f))
     Checkbox(checked, onCheckedChange = null)
   }
 }
@@ -104,6 +104,6 @@ private fun ScheduleTime(label: Int, minute: Int, change: (Int) -> Unit) {
   TextButton(onClick = {
     TimePickerDialog(context, { _, h, m -> change(h * 60 + m) }, time.hour, time.minute, DateFormat.is24HourFormat(context)).show()
   }) {
-    Text(stringResource(label, time.format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT))).asCollieSettingTitle())
+    Text(stringResource(label, time.format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT))))
   }
 }
