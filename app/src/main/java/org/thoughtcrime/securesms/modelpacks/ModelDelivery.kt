@@ -236,14 +236,25 @@ class ModelDelivery internal constructor(
 
   private inline fun <T> operation(cancellation: CancellationSignal? = null, action: () -> T): T {
     val value = Operation()
-    if (cancellation != null) {
-      synchronized(signalLock) {
-        if (!activeSignals.add(cancellation)) throw IOException("Cancellation signal already in use")
+    synchronized(operations) {
+      if (cancellation != null) {
+        synchronized(signalLock) {
+          if (!activeSignals.add(cancellation)) throw IOException("Cancellation signal already in use")
+        }
       }
-      try { cancellation.setOnCancelListener { value.cancel() } }
-      catch (error: Throwable) { synchronized(signalLock) { activeSignals.remove(cancellation) }; throw error }
+      operations.add(value)
     }
-    synchronized(operations) { operations.add(value) }
+    if (cancellation != null) {
+      try { cancellation.setOnCancelListener { value.cancel() } }
+      catch (error: Throwable) {
+        runCatching { cancellation.setOnCancelListener(null) }
+        synchronized(operations) {
+          operations.remove(value)
+          synchronized(signalLock) { activeSignals.remove(cancellation) }
+        }
+        throw error
+      }
+    }
     val previous = currentOperation.get()
     currentOperation.set(value)
     try { return action() } finally {
