@@ -6,6 +6,8 @@ package org.thoughtcrime.securesms.backup.v2.barkup
 
 import com.fasterxml.jackson.databind.JsonNode
 import okhttp3.HttpUrl
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
+import org.conscrypt.Conscrypt
 import okhttp3.OkHttpClient
 import okio.ByteString.Companion.decodeBase64
 import java.io.IOException
@@ -22,11 +24,20 @@ import javax.net.ssl.X509TrustManager
 internal class BarkupPrivateRoutes private constructor(
   val origins: List<HttpUrl>,
   val certificate: String,
+  val tunnel: HttpUrl?,
   private val leaf: X509Certificate
 ) {
   companion object {
     fun parse(node: JsonNode, api: HttpUrl): BarkupPrivateRoutes? {
-      if (!node.has("certificate") && !node.has("routes")) return null
+      if (!node.has("certificate") && !node.has("routes") && !node.has("tunnel")) return null
+      val tunnel = node.get("tunnel")?.let {
+        val raw = it.textValue() ?: throw IOException("Invalid Barkup tunnel")
+        val url = raw.toHttpUrlOrNull() ?: throw IOException("Invalid Barkup tunnel")
+        if (!url.isHttps || url.encodedPath != "/" || url.query != null || url.fragment != null ||
+          url.username.isNotEmpty() || url.password.isNotEmpty() || url.toString() != "$raw/"
+        ) throw IOException("Expected a canonical HTTPS origin")
+        url
+      }
       val routes = node.path("routes")
       if (!routes.isArray || routes.size() !in 1..8) throw IOException("Invalid Barkup routes")
       val origins = routes.map {
@@ -51,23 +62,32 @@ internal class BarkupPrivateRoutes private constructor(
           throw IOException("Invalid Barkup certificate")
         }
         leaf.verify(leaf.publicKey)
-        return BarkupPrivateRoutes(origins, encoded, leaf)
+        return BarkupPrivateRoutes(origins, encoded, tunnel, leaf)
       } catch (e: GeneralSecurityException) {
         throw IOException("Invalid Barkup certificate", e)
       }
     }
   }
 
-  fun secure(base: OkHttpClient): OkHttpClient {
+  fun ordered(active: HttpUrl?): List<HttpUrl> {
+    val preferred = origins.sortedBy { it.host.startsWith("100.") }
+    return preferred.sortedByDescending { it == active } + listOfNotNull(tunnel)
+  }
+
+  fun secure(base: OkHttpClient, overTunnel: Boolean = false): OkHttpClient {
     val store = KeyStore.getInstance(KeyStore.getDefaultType()).apply {
       load(null, null)
       setCertificateEntry("computer", leaf)
     }
     val factory = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm()).apply { init(store) }
     val manager = factory.trustManagers.filterIsInstance<X509TrustManager>().single()
-    val tls = SSLContext.getInstance("TLS").apply { init(null, arrayOf(manager), null) }
+    val tls = if (overTunnel) SSLContext.getInstance("TLS", Conscrypt.newProvider()) else SSLContext.getInstance("TLS")
+    tls.init(null, arrayOf(manager), null)
+    val sockets = tls.socketFactory
+    // A WebSocket has streams but no native TCP file descriptor.
+    if (overTunnel) Conscrypt.setUseEngineSocket(sockets, true)
     return base.newBuilder()
-      .sslSocketFactory(tls.socketFactory, manager)
+      .sslSocketFactory(sockets, manager)
       .hostnameVerifier { host, session ->
         origins.any { it.host == host } && session.peerCertificates.firstOrNull() == leaf &&
           base.hostnameVerifier.verify("barkup.invalid", session)

@@ -78,6 +78,7 @@ class CollieBarkupValues(store: KeyValueStore, private val nowMs: () -> Long = S
     credentials.privateRoutes?.let { routes ->
       fields["routes"] = routes.origins.map { "https://${it.host}:${it.port}" }
       fields["certificate"] = routes.certificate
+      routes.tunnel?.let { fields["tunnel"] = it.toString().removeSuffix("/") }
     }
     val record = JsonUtil.toJson(fields)
     check(record.isNotEmpty())

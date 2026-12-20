@@ -52,7 +52,8 @@ internal class BarkupOffer private constructor(val api: HttpUrl, val token: Stri
       val node = barkupJson(text)
       val fields = node.fieldNames().asSequence().toSet()
       val standard = setOf("collie_barkup_pairing", "url", "token", "expires_at")
-      if ((fields != standard && fields != standard + setOf("certificate", "routes")) ||
+      val phone = standard + setOf("certificate", "routes")
+      if ((fields != standard && fields != phone && fields != phone + "tunnel") ||
         !node.path("collie_barkup_pairing").isInt || node.path("collie_barkup_pairing").asInt() != 1
       ) {
         throw IOException("Invalid Barkup pairing offer")
@@ -126,9 +127,20 @@ internal class BarkupClient(
 ) {
   @Volatile var activeRoute: HttpUrl? = null
     private set
-  private val http = privateRoutes?.secure(http) ?: http
+  private val baseHttp = http
+  private val http = privateRoutes?.secure(baseHttp) ?: baseHttp
   private val networkGeneration = BarkupNetworkPolicy.register(http).let { registered ->
     (http.dns as? BarkupDns)?.generation ?: registered
+  }
+  private val tunnel = privateRoutes?.tunnel?.let { BarkupTunnel(baseHttp, it, networkGeneration) }
+  private val tunneled = tunnel?.let {
+    // The outer WebSocket inherits proxy, DNS and network policy from the regular client.
+    // The inner connection uses a separate pool and never opens a direct socket.
+    requireNotNull(privateRoutes).secure(baseHttp, overTunnel = true).newBuilder()
+      .proxy(java.net.Proxy.NO_PROXY)
+      .socketFactory(it)
+      .connectionPool(okhttp3.ConnectionPool(1, 5, TimeUnit.SECONDS))
+      .build()
   }
   private val activeCalls = mutableSetOf<Call>()
   private var canceled = false
@@ -351,6 +363,7 @@ internal class BarkupClient(
   @Synchronized
   fun cancel() {
     canceled = true
+    tunnel?.cancel()
     (http.dns as? BarkupDns)?.cancel()
     activeCalls.toList().forEach { it.cancel() }
   }
@@ -892,13 +905,14 @@ internal class BarkupClient(
     token?.let { builder.header("Authorization", "Bearer $it") }
     offset?.let { builder.header("Upload-Offset", it.toString()) }
     range?.let { builder.header("Range", it.headerValue()) }
-    val routes = privateRoutes?.origins?.sortedByDescending { it == activeRoute } ?: listOf(api)
+    val routes = privateRoutes?.ordered(activeRoute) ?: listOf(api)
     for ((index, route) in routes.withIndex()) {
       checkActive()
       val attempt = BarkupPrivateRoutes.Attempt()
-      val request = builder.url(url.newBuilder().host(route.host).build()).tag(BarkupPrivateRoutes.Attempt::class.java, attempt).build()
+      val viaTunnel = route == privateRoutes?.tunnel
+      val request = builder.url(if (viaTunnel) url else url.newBuilder().host(route.host).build()).tag(BarkupPrivateRoutes.Attempt::class.java, attempt).build()
       try {
-        return executeOnce(request, read).also { activeRoute = route }
+        return executeOnce(if (viaTunnel) requireNotNull(tunneled) else http, request, read).also { activeRoute = route }
       } catch (failure: IOException) {
         if (attempt.connected || index == routes.lastIndex) throw failure
       }
@@ -906,7 +920,7 @@ internal class BarkupClient(
     throw IOException("No Barkup route")
   }
 
-  private fun <T> executeOnce(request: Request, read: (Response) -> T): T {
+  private fun <T> executeOnce(http: OkHttpClient, request: Request, read: (Response) -> T): T {
     val call = synchronized(this) {
       if (canceled) throw IOException("Barkup client canceled")
       BarkupNetworkPolicy.newCall(http, networkGeneration, request).also { activeCalls.add(it) }

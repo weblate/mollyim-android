@@ -156,14 +156,17 @@ class BarkupRestoreAndPruneTest {
   fun `private pairing uses the scanned identity and falls back before sending any credentials`() {
     val first = "https://100.64.1.1:18083"
     val second = "https://192.168.1.2:18083"
-    fun offer(cert: String, alternate: String = second) = BarkupOffer.parse(
-      """{"collie_barkup_pairing":1,"url":"$first","token":"test","expires_at":"2099-01-01T00:00:00Z","routes":["$first","$alternate"],"certificate":"$cert"}"""
+    fun offer(cert: String, alternate: String = second, tunnel: String? = null) = BarkupOffer.parse(
+      """{"collie_barkup_pairing":1,"url":"$first","token":"test","expires_at":"2099-01-01T00:00:00Z","routes":["$first","$alternate"],"certificate":"$cert"${tunnel?.let { ""","tunnel":"$it"""" }.orEmpty()}}"""
     )
     for (invalid in listOf(first, "https://8.8.8.8:18083", "https://localhost:18083", "https://100.128.0.1:18083", "http://192.168.0.1:18083")) {
       assertThrows(IOException::class.java) { offer(tls.certificate, invalid) }
     }
     assertThrows(IOException::class.java) { offer("bogus") }
-    val privateOffer = offer(tls.certificate)
+    for (invalid in listOf("http://server.test", "https://server.test/", "https://user@server.test", "https://server.test:443", "https://server.test/a", "https://server.test?q", "https://server.test#f")) {
+      assertThrows(IOException::class.java) { offer(tls.certificate, tunnel = invalid) }
+    }
+    val privateOffer = offer(tls.certificate, tunnel = "https://server.test:8443")
     val storage = org.signal.storage.keyvalue.MockKeyValuePersistentStorage.withDataSet(org.signal.storage.keyvalue.KeyValueDataSet())
     val values = org.thoughtcrime.securesms.keyvalue.CollieBarkupValues(
       org.signal.storage.keyvalue.KeyValueStore(storage, org.thoughtcrime.securesms.testutil.DirectExecutor())
@@ -173,6 +176,9 @@ class BarkupRestoreAndPruneTest {
     assertNull(values.enrollment("account-2"))
     val restored = values.enrollment("account-1")!!.privateRoutes!!
     assertEquals(tls.certificate, restored.certificate)
+    assertEquals("https://server.test:8443/", restored.tunnel.toString())
+    assertEquals(listOf("192.168.1.2", "100.64.1.1", "server.test"), restored.ordered(null).map { it.host })
+    assertEquals(restored.ordered(null), restored.ordered(restored.tunnel))
     assertEquals(privateOffer.privateRoutes!!.origins, restored.origins)
     values.disable()
     assertNull(values.enrollment("account-1"))
@@ -183,7 +189,7 @@ class BarkupRestoreAndPruneTest {
       val factory = object : javax.net.SocketFactory() {
         override fun createSocket() = object : Socket() {
           override fun connect(endpoint: java.net.SocketAddress, timeout: Int) {
-            if ((endpoint as InetSocketAddress).address.hostAddress == "100.64.1.1") throw java.net.ConnectException()
+            if ((endpoint as InetSocketAddress).address.hostAddress == "192.168.1.2") throw java.net.ConnectException()
             super.connect(InetSocketAddress("127.0.0.1", server.api.port), timeout)
           }
         }
@@ -199,7 +205,7 @@ class BarkupRestoreAndPruneTest {
       val code = offer(tls.certificate)
       val client = BarkupClient(code.api, http = base, privateRoutes = code.privateRoutes)
       val credentials = client.redeem(code)
-      assertEquals("192.168.1.2", client.activeRoute?.host)
+      assertEquals("100.64.1.1", client.activeRoute?.host)
       assertEquals(code.privateRoutes, BarkupRestoreSession.fromCredentials(code.api, credentials).privateRoutes)
       assertEquals(1, server.requestCount)
     }

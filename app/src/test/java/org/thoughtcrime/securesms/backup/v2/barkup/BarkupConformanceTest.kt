@@ -147,11 +147,46 @@ class BarkupConformanceTest {
     Networking.socksProxy = null
     try {
       val offer = BarkupOffer.parse(File(control, "offer.json").readText())
-      fun transport() = if (offer.privateRoutes == null) localTlsClient(File(control, "tls/ca.pem")) else BarkupClient.newHttpClient()
+      val privateAttempts = java.util.concurrent.atomic.AtomicInteger()
+      fun transport() = if (offer.privateRoutes == null || offer.privateRoutes.tunnel != null) {
+        localTlsClient(File(control, "tls/ca.pem")).newBuilder().addInterceptor { chain ->
+          if (chain.request().url.encodedPath == "/.well-known/collie-barkup/v1") {
+            check(chain.request().header("Authorization") == null)
+            check(chain.request().header("Cookie") == null)
+            check(chain.request().url.query == null)
+          }
+          chain.proceed(chain.request())
+        }.apply {
+          if (offer.privateRoutes?.tunnel != null && Networking.socksProxy == null) {
+            // Keep the live fixture on loopback. Simulate an unavailable LAN without
+            // touching a real private host. The inner TLS socket uses BarkupTunnel.
+            socketFactory(object : javax.net.SocketFactory() {
+              override fun createSocket() = object : java.net.Socket() {
+                override fun connect(endpoint: java.net.SocketAddress, timeout: Int) {
+                  if (!(endpoint as java.net.InetSocketAddress).address.isLoopbackAddress) {
+                    privateAttempts.incrementAndGet()
+                    throw java.net.ConnectException()
+                  }
+                  super.connect(endpoint, timeout)
+                }
+              }
+              override fun createSocket(host: String, port: Int): java.net.Socket = error("unexpected")
+              override fun createSocket(host: String, port: Int, local: java.net.InetAddress, localPort: Int): java.net.Socket = error("unexpected")
+              override fun createSocket(host: java.net.InetAddress, port: Int): java.net.Socket = error("unexpected")
+              override fun createSocket(host: java.net.InetAddress, port: Int, local: java.net.InetAddress, localPort: Int): java.net.Socket = error("unexpected")
+            })
+          }
+        }.build()
+      } else {
+        BarkupClient.newHttpClient()
+      }
       val http = transport()
       val pairer = BarkupClient(offer.api, http = http, privateRoutes = offer.privateRoutes)
       val credentials = pairer.redeem(offer)
+      offer.privateRoutes?.tunnel?.let { assertEquals(it, pairer.activeRoute) }
+      val beforeRetry = privateAttempts.get()
       assertEquals(403, assertThrows(BarkupHttpException::class.java) { pairer.redeem(offer) }.status)
+      if (offer.privateRoutes?.tunnel != null) assertTrue(privateAttempts.get() > beforeRetry)
       val client = BarkupClient(offer.api, credentials.token, http, privateRoutes = credentials.privateRoutes)
       assertTrue(client.snapshots().isEmpty())
       System.getenv("COLLIE_BARKUP_SELECTIVE_FIXTURE")?.let { fixture ->
