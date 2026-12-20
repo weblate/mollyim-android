@@ -75,13 +75,16 @@ class ModelDeliveryTest {
     File(root, "fixture-v1.part").writeBytes(data.copyOfRange(0, 4))
     File(root, "fixture-v1.etag").writeText("\"v1\"")
     var calls = 0
+    val progress = mutableListOf<Pair<Long, Long>>()
     delivery(Interceptor { chain ->
       calls++
       assertEquals("bytes=4-", chain.request().header("Range"))
       assertEquals("\"v1\"", chain.request().header("If-Range"))
       response(chain, 206, data.copyOfRange(4, data.size), "ETag" to "\"v1\"", "Content-Range" to "bytes 4-${data.size - 1}/${data.size}")
-    }).download(artifact.id)
+    }).download(artifact.id) { bytes, total -> progress.add(bytes to total) }
     assertEquals(1, calls)
+    assertEquals(data.size.toLong() to data.size.toLong(), progress.last())
+    assertTrue(progress.all { (bytes, total) -> bytes in 5..total && total == data.size.toLong() })
     assertArrayEquals(data, File(root, "fixture-v1.ready").readBytes())
   }
   @Test fun `changed representation restarts from zero`() {
@@ -145,6 +148,88 @@ class ModelDeliveryTest {
     })
     assertThrows(IOException::class.java) { subject.download(artifact.id) }
     assertThrows(IOException::class.java) { subject.openVerified(artifact.id) }
+  }
+  @Test fun `a previously cancelled signal prevents starting a transfer`() {
+    val signal = CancellationSignal().apply { cancel() }
+    val subject = delivery(Interceptor { throw AssertionError("Cancelled transfer must not start") })
+    assertThrows(IOException::class.java) { subject.download(artifact.id, signal) }
+    assertFalse(File(root, "fixture-v1.ready").exists())
+  }
+  @Test fun `shared signal is rejected across instances without losing cancellation`() {
+    val entered = CountDownLatch(1)
+    val release = CountDownLatch(1)
+    val signal = CancellationSignal()
+    val first = delivery(Interceptor { chain ->
+      entered.countDown()
+      release.await()
+      response(chain, 200, data)
+    })
+    val second = delivery(Interceptor { throw AssertionError("Rejected operation must not start") })
+    val result = AtomicReference<Throwable?>()
+    val worker = thread { try { first.download(artifact.id, signal) } catch (error: Throwable) { result.set(error) } }
+    try {
+      assertTrue(entered.await(10, TimeUnit.SECONDS))
+      assertThrows(IOException::class.java) { second.download(artifact.id, signal) }
+      signal.cancel()
+    } finally { release.countDown(); worker.join(10000) }
+    assertFalse(worker.isAlive)
+    assertTrue(result.get() is IOException)
+    assertFalse(File(root, "fixture-v1.ready").exists())
+  }
+
+  @Test fun `instance cancellation reaches operation while listener installation is blocked`() {
+    val entered = CountDownLatch(1)
+    val release = CountDownLatch(1)
+    val signal = mockk<CancellationSignal>(relaxed = true)
+    every { signal.setOnCancelListener(any()) } answers { entered.countDown(); release.await(); Unit }
+    val subject = delivery(Interceptor { throw AssertionError("Cancelled operation must not start") })
+    val result = AtomicReference<Throwable?>()
+    val cancelResult = AtomicReference<Throwable?>()
+    val cancelled = CountDownLatch(1)
+    val worker = thread(isDaemon = true) { try { subject.download(artifact.id, signal) } catch (error: Throwable) { result.set(error) } }
+    var canceller: Thread? = null
+    try {
+      assertTrue(entered.await(10, TimeUnit.SECONDS))
+      canceller = thread(isDaemon = true) {
+        try { subject.cancel() } catch (error: Throwable) { cancelResult.set(error) } finally { cancelled.countDown() }
+      }
+      assertTrue("Cancellation must finish while listener installation is blocked", cancelled.await(10, TimeUnit.SECONDS))
+      assertNull(cancelResult.get())
+    } finally {
+      release.countDown()
+      canceller?.join(10000)
+      worker.join(10000)
+    }
+    assertFalse(canceller?.isAlive == true)
+    assertFalse(worker.isAlive)
+    assertTrue(result.get() is IOException)
+    assertFalse(File(root, "fixture-v1.ready").exists())
+  }
+
+  @Test fun `listener installation failure releases the signal for later use`() {
+    val signal = mockk<CancellationSignal>(relaxed = true)
+    every { signal.setOnCancelListener(any()) } throws IllegalStateException("listener failure")
+    val subject = delivery(Interceptor { chain -> response(chain, 200, data) })
+    assertThrows(IllegalStateException::class.java) { subject.download(artifact.id, signal) }
+    every { signal.setOnCancelListener(any()) } answers { Unit }
+    subject.download(artifact.id, signal)
+    assertArrayEquals(data, File(root, "fixture-v1.ready").readBytes())
+  }
+
+  @Test fun `nested operation restores outer cancellation before publication`() {
+    root.mkdirs()
+    val nested = artifact.copy(id = "nested-v1")
+    File(root, "nested-v1.ready").writeBytes(data)
+    val client = OkHttpClient.Builder().addInterceptor(Interceptor { chain -> response(chain, 200, data) }).build()
+    val subject = ModelDelivery(context, mapOf(artifact.id to artifact, nested.id to nested), client) { true }
+    val signal = CancellationSignal()
+    assertThrows(IOException::class.java) {
+      subject.download(artifact.id, signal) { _, _ ->
+        subject.openVerified(nested.id).close()
+        signal.cancel()
+      }
+    }
+    assertFalse(File(root, "fixture-v1.ready").exists())
   }
   @Test fun `explicit cleanup removes retained artifact`() {
     val subject = delivery(Interceptor { chain -> response(chain, 200, data) })
