@@ -7,14 +7,23 @@ import org.signal.storage.database.DatabaseSecretSealer
 import org.signal.storage.database.DatabaseSecretStore
 import org.signal.storage.keyvalue.KeyValueDataSet
 import org.signal.storage.keyvalue.KeyValueDatabase
+import org.signal.storage.keyvalue.KeyValuePersistentStorage
 import org.thoughtcrime.securesms.BuildConfig
 import org.thoughtcrime.securesms.database.DraftTable
+import org.thoughtcrime.securesms.database.JobDatabase
 import org.thoughtcrime.securesms.database.SearchTable
 import org.thoughtcrime.securesms.database.SignalDatabase
+import org.thoughtcrime.securesms.jobmanager.persistence.ConstraintSpec
+import org.thoughtcrime.securesms.jobmanager.persistence.FullSpec
+import org.thoughtcrime.securesms.jobmanager.persistence.JobSpec
+import org.thoughtcrime.securesms.jobmanager.persistence.JobStorage
+import org.thoughtcrime.securesms.jobs.FastJobStorage
+import org.thoughtcrime.securesms.jobs.MinimalJobSpec
 import java.io.File
 import java.io.RandomAccessFile
 import java.util.UUID
 import java.util.concurrent.CompletableFuture
+import java.util.function.Predicate
 
 /**
  * Worker-thread lifecycle for one physical store per stable, app-private root.
@@ -39,6 +48,7 @@ internal object AccountStorageBroker {
     fun <T : AutoCloseable> own(resource: T): T
     fun attach(database: KeyValueDatabase)
     fun attach(database: SignalDatabase)
+    fun attach(database: JobDatabase)
   }
 
   private class Entry(val handle: Handle) : Resources {
@@ -47,6 +57,8 @@ internal object AccountStorageBroker {
     var lifetime: DatabaseSecretLifetime? = null
     var keyValue: KeyValueDatabase? = null
     var messages: SignalDatabase? = null
+    var jobs: FastJobStorage? = null
+    val runtime = Runtime(handle)
     var accepting = true
     var users = 0
     private val acquired = mutableListOf<AutoCloseable>()
@@ -65,6 +77,11 @@ internal object AccountStorageBroker {
     override fun attach(database: SignalDatabase) {
       check(keyValue != null && messages == null)
       messages = own(database)
+    }
+
+    override fun attach(database: JobDatabase) {
+      check(messages != null && jobs == null)
+      jobs = FastJobStorage(own(database)).apply { init() }
     }
 
     fun release() {
@@ -124,43 +141,113 @@ internal object AccountStorageBroker {
     borrow(checkNotNull(it.lifetime).getOrCreateDatabaseSecret(), operation)
   }
 
-  fun read(handle: Handle): KeyValueDataSet = lease(handle) { checkNotNull(it.keyValue).getDataSet() }
+  fun openRuntime(root: File, incarnation: UUID, bind: (File) -> Binding): Runtime =
+    lease(open(root, incarnation, bind)) {
+      checkNotNull(it.jobs)
+      it.runtime
+    }
 
-  fun write(handle: Handle, data: KeyValueDataSet, removes: Collection<String>) = lease(handle) {
-    checkNotNull(it.keyValue).writeDataSet(data, removes)
+  /** One capability per unlock. Retained callbacks only keep the handle, never open resources. */
+  class Runtime internal constructor(private val handle: Handle) : KeyValuePersistentStorage {
+    val jobs: JobStorage = RuntimeJobs(handle)
+
+    override fun getDataSet(): KeyValueDataSet = lease(handle) { checkNotNull(it.keyValue).getDataSet() }
+
+    override fun writeDataSet(dataSet: KeyValueDataSet, removes: Collection<String>) = lease(handle) {
+      checkNotNull(it.keyValue).writeDataSet(dataSet, removes)
+    }
+
+    fun messageCount(threadId: Long) = lease(handle) {
+      checkNotNull(it.messages).messageTable.getMessageCountForThread(threadId)
+    }
+
+    fun search(threadId: Long, query: String): List<Long> = lease(handle) {
+      checkNotNull(it.messages).searchTable.queryMessages(query, threadId)?.use { cursor ->
+        val column = cursor.getColumnIndexOrThrow(SearchTable.MESSAGE_ID)
+        buildList {
+          while (cursor.moveToNext()) add(cursor.getLong(column))
+        }
+      }.orEmpty()
+    }
+
+    fun drafts(threadId: Long) = lease(handle) {
+      checkNotNull(it.messages).draftTable.getDrafts(threadId)
+    }
+
+    fun replaceDrafts(threadId: Long, drafts: List<DraftTable.Draft>) = lease(handle) {
+      checkNotNull(it.messages).draftTable.replaceDrafts(threadId, drafts)
+    }
+
+    @VisibleForTesting
+    fun withMessagesForTest(operation: (SignalDatabase) -> Unit) = lease(handle) {
+      check(BuildConfig.DEBUG)
+      operation(checkNotNull(it.messages))
+    }
+
+    @VisibleForTesting
+    fun withKeyValueForTest(operation: (KeyValueDatabase) -> Unit) = lease(handle) {
+      check(BuildConfig.DEBUG)
+      operation(checkNotNull(it.keyValue))
+    }
+
+    fun threadForMessage(messageId: Long) = lease(handle) {
+      checkNotNull(it.messages).messageTable.getThreadIdForMessage(messageId)
+    }
+
+    fun drain() = AccountStorageBroker.drain(handle)
   }
 
-  fun messageCount(handle: Handle, threadId: Long) = lease(handle) {
-    checkNotNull(it.messages).messageTable.getMessageCountForThread(threadId)
-  }
+  // JobController retains its JobStorage between calls. Check the original epoch for every
+  // access, including late completions. Never hand out FastJobStorage or its database.
+  private class RuntimeJobs(private val handle: Handle) : JobStorage {
+    private fun <T> access(operation: (JobStorage) -> T): T = lease(handle) { operation(checkNotNull(it.jobs)) }
 
-  fun search(handle: Handle, threadId: Long, query: String): List<Long> = lease(handle) {
-    checkNotNull(it.messages).searchTable.queryMessages(query, threadId)?.use { cursor ->
-      val column = cursor.getColumnIndexOrThrow(SearchTable.MESSAGE_ID)
-      buildList {
-        while (cursor.moveToNext()) add(cursor.getLong(column))
+    // The broker initializes the cache exactly once, before publishing the runtime.
+    override fun init() = access { Unit }
+    override fun insertJobs(fullSpecs: List<FullSpec>) = access { it.insertJobs(fullSpecs) }
+    override fun getJobSpec(id: String) = access { it.getJobSpec(id) }
+    override fun getAllMatchingFilter(predicate: Predicate<JobSpec>) = access { it.getAllMatchingFilter(predicate) }
+    override fun getAllMinimalJobSpecsMatchingFilter(predicate: Predicate<MinimalJobSpec>) = access { it.getAllMinimalJobSpecsMatchingFilter(predicate) }
+
+    // JobController synchronously asks for the candidate's constraints inside its filter.
+    // Share only that snapshot on this adapter and thread. Other broker calls stay forbidden.
+    private val candidate = ThreadLocal<Pair<String, List<ConstraintSpec>>>()
+
+    override fun getNextEligibleJob(currentTime: Long, filter: (MinimalJobSpec) -> Boolean) = access { storage ->
+      storage.getNextEligibleJob(currentTime) { job ->
+        candidate.set(job.id to storage.getConstraintSpecs(job.id).toList())
+        try {
+          filter(job)
+        } finally {
+          candidate.remove()
+        }
       }
-    }.orEmpty()
-  }
+    }
 
-  fun drafts(handle: Handle, threadId: Long) = lease(handle) {
-    checkNotNull(it.messages).draftTable.getDrafts(threadId)
-  }
+    override fun getConstraintSpecs(jobId: String): List<ConstraintSpec> {
+      candidate.get()?.let { (id, constraints) -> if (id == jobId) return constraints }
+      return access { it.getConstraintSpecs(jobId).toList() }
+    }
 
-  fun replaceDrafts(handle: Handle, threadId: Long, drafts: List<DraftTable.Draft>) = lease(handle) {
-    checkNotNull(it.messages).draftTable.replaceDrafts(threadId, drafts)
-  }
 
-  @VisibleForTesting
-  fun withMessagesForTest(handle: Handle, operation: (SignalDatabase) -> Unit) = lease(handle) {
-    check(BuildConfig.DEBUG)
-    operation(checkNotNull(it.messages))
-  }
-
-  @VisibleForTesting
-  fun withKeyValueForTest(handle: Handle, operation: (KeyValueDatabase) -> Unit) = lease(handle) {
-    check(BuildConfig.DEBUG)
-    operation(checkNotNull(it.keyValue))
+    override fun getEligibleJobCount(currentTime: Long) = access { it.getEligibleJobCount(currentTime) }
+    override fun getJobsInQueue(queue: String) = access { it.getJobsInQueue(queue) }
+    override fun getJobCountForFactory(factoryKey: String) = access { it.getJobCountForFactory(factoryKey) }
+    override fun getJobCountForFactoryAndQueue(factoryKey: String, queueKey: String) = access { it.getJobCountForFactoryAndQueue(factoryKey, queueKey) }
+    override fun areQueuesEmpty(queueKeys: Set<String>) = access { it.areQueuesEmpty(queueKeys) }
+    override fun areFactoriesEmpty(factoryKeys: Set<String>) = access { it.areFactoriesEmpty(factoryKeys) }
+    override fun markJobAsRunning(id: String, currentTime: Long) = access { it.markJobAsRunning(id, currentTime) }
+    override fun updateJobAfterRetry(id: String, currentTime: Long, runAttempt: Int, nextBackoffInterval: Long, serializedData: ByteArray?) = access { it.updateJobAfterRetry(id, currentTime, runAttempt, nextBackoffInterval, serializedData) }
+    override fun updateAllJobsToBePending() = access { it.updateAllJobsToBePending() }
+    override fun updateJobs(jobSpecs: List<JobSpec>) = access { it.updateJobs(jobSpecs) }
+    override fun transformJobs(transformer: (JobSpec) -> JobSpec) = access { it.transformJobs(transformer) }
+    override fun deleteJob(id: String) = access { it.deleteJob(id) }
+    override fun deleteJobs(ids: List<String>) = access { it.deleteJobs(ids) }
+    override fun getDependencySpecsThatDependOnJob(jobSpecId: String) = access { it.getDependencySpecsThatDependOnJob(jobSpecId) }
+    override fun debugGetJobSpecs(limit: Int) = access { it.debugGetJobSpecs(limit) }
+    override fun debugGetConstraintSpecs(limit: Int) = access { it.debugGetConstraintSpecs(limit) }
+    override fun debugGetAllDependencySpecs() = access { it.debugGetAllDependencySpecs() }
+    override fun debugAdditionalDetails() = access { it.debugAdditionalDetails() }
   }
 
   private fun <T> lease(handle: Handle, operation: (Entry) -> T): T = nonRecursive {
@@ -202,6 +289,7 @@ internal object AccountStorageBroker {
 
   private fun release(entry: Entry, quarantine: Boolean = false) {
     entry.release()
+    entry.jobs = null
     entry.messages = null
     entry.keyValue = null
     entry.lifetime = null

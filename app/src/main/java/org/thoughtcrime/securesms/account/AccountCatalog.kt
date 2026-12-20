@@ -8,10 +8,8 @@ import org.signal.storage.database.DatabaseSecretSealer
 import org.signal.storage.database.DatabaseSecretStore
 import org.signal.storage.database.KeystoreDatabaseSecretSealer
 import org.signal.storage.keyvalue.KeyValueDatabase
-import org.signal.storage.keyvalue.KeyValueDataSet
-import org.signal.storage.keyvalue.KeyValuePersistentStorage
 import org.thoughtcrime.securesms.BuildConfig
-import org.thoughtcrime.securesms.database.DraftTable
+import org.thoughtcrime.securesms.database.JobDatabase
 import org.thoughtcrime.securesms.database.SignalDatabase
 import java.io.File
 import java.nio.file.Files
@@ -85,12 +83,12 @@ internal class AccountCatalog private constructor(private val context: Context, 
     return record
   }
 
-  fun open(record: Record): Owner {
+  fun open(record: Record): AccountStorageBroker.Runtime {
     checkCatalogPath()
     val root = checkedChild(directory, record.id.toString())
     check(directory.isDirectory && (root.mkdir() || root.isDirectory))
     checkedChild(root, "owner.lock")
-    val handle = AccountStorageBroker.open(root, record.incarnation) { lockedRoot ->
+    return AccountStorageBroker.openRuntime(root, record.incarnation) { lockedRoot ->
       // Revalidate after acquiring owner.lock and before touching the incarnation's data.
       val sealed = catalog { db ->
         db.rawQuery("SELECT sealed FROM accounts WHERE id = ? AND incarnation = ?", arrayOf(record.id.toString(), record.incarnation.toString())).use {
@@ -110,9 +108,9 @@ internal class AccountCatalog private constructor(private val context: Context, 
         val messages = SignalDatabase(ownerContext, secret, AttachmentSecret(null, null, key), SignalDatabase.DATABASE_NAME, CatalogMigrationDependencies(database))
         attach(messages)
         messages.rawWritableDatabase
+        attach(JobDatabase(ownerContext, secret))
       }
     }
-    return Owner(handle)
   }
 
   /** Older catalog records may have key-value data only. Never replace a lost attachment key. */
@@ -136,32 +134,6 @@ internal class AccountCatalog private constructor(private val context: Context, 
       key.fill(0)
       throw failure
     }
-  }
-
-  class Owner internal constructor(private val handle: AccountStorageBroker.Handle) : KeyValuePersistentStorage {
-    override fun getDataSet(): KeyValueDataSet = AccountStorageBroker.read(handle)
-
-    override fun writeDataSet(dataSet: KeyValueDataSet, removes: Collection<String>) =
-      AccountStorageBroker.write(handle, dataSet, removes)
-
-    fun messageCount(threadId: Long) = AccountStorageBroker.messageCount(handle, threadId)
-
-    fun search(threadId: Long, query: String) = AccountStorageBroker.search(handle, threadId, query)
-
-    fun drafts(threadId: Long) = AccountStorageBroker.drafts(handle, threadId)
-
-    fun replaceDrafts(threadId: Long, drafts: List<DraftTable.Draft>) =
-      AccountStorageBroker.replaceDrafts(handle, threadId, drafts)
-
-    @VisibleForTesting
-    fun withMessagesForTest(operation: (SignalDatabase) -> Unit) =
-      AccountStorageBroker.withMessagesForTest(handle, operation)
-
-    @VisibleForTesting
-    fun withKeyValueForTest(operation: (KeyValueDatabase) -> Unit) =
-      AccountStorageBroker.withKeyValueForTest(handle, operation)
-
-    fun drain() = AccountStorageBroker.drain(handle)
   }
 
   private class SealedStore(private val sealed: String) : DatabaseSecretStore {
