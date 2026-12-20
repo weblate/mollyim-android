@@ -26,11 +26,18 @@ UPSTREAM_TRAILER_RE = re.compile(r"^Upstream: (?:signalapp/Signal-Android|mollyi
 SIGNAL_TRAILER_RE = re.compile(rf"^Upstream: {re.escape(SIGNAL_REPOSITORY)} (.+)$", re.M)
 SOURCE_SUFFIXES = (".java", ".kt", ".kts")
 REVIEW_INSTRUCTION = (
-    "Implement the best overall option. Compare correctness, user experience, maintainability, and upstream "
-    "compatibility. If another option is better, change the code and rerun the check. Do not rationalize work "
-    "already done. Accept more merge work when it buys a better result. When quality is comparable, prefer the option closest "
-    "to upstream."
+    "Implement the best overall option. Compare correctness, user experience, maintainability and upstream "
+    "compatibility. If another design wins, change the code instead of defending the current patch. "
+    "Accept extra merge work for better quality. Prefer upstream compatibility when quality is comparable."
 )
+INVESTIGATIONS = {
+    "Scattered edits": "Check whether one shared hook can replace repeated edits without obscuring behavior.",
+    "Replacements": "Identify which upstream behavior the rewrite takes over. Can the original implementation still handle it?",
+    "Branching": "Compare inline conditions with a Collie helper. Test the upstream default and the Collie path.",
+    "Existing changes": "Check whether an existing Collie integration can be reused or simplified.",
+    "Prior conflict": "Review the last Signal merge resolution and verify the behavior it preserved.",
+    "Deletions": "Verify which removed behavior must stay removed on the next upgrade.",
+}
 COMPARISON = {
     "Choice": "what you implemented and why it wins overall",
     "Alternative": "a viable alternative, what it improves and what it costs",
@@ -188,6 +195,20 @@ class BusyFile(NamedTuple):
     def over_budget(self):
         return self.edit.over_budget(self.limit)
 
+    def investigations(self, existing=False):
+        if self.edit.hunks > self.limit:
+            yield "Scattered edits"
+        if self.edit.replaced > MAX_REPLACED:
+            yield "Replacements"
+        if self.edit.decisions:
+            yield "Branching"
+        if existing:
+            yield "Existing changes"
+        if self.conflicted:
+            yield "Prior conflict"
+        if self.edit.deleted:
+            yield "Deletions"
+
     def summary(self):
         conflict = ", conflicted in last Signal merge" if self.conflicted else ""
         return f"{self.edit.summary()}, limit {self.limit} hunks, {self.commits} Signal {'commit' if self.commits == 1 else 'commits'}{conflict}"
@@ -232,19 +253,25 @@ def check(base, head, reasons_text, days, min_commits, max_hunks, out=sys.stdout
         name = os.path.basename(row.path)
         if row.path not in reasons and not (names[name] == 1 and name in reasons):
             unexplained.add(row.path)
+    if unexplained:
+        print(f"Implementation review required for {len(unexplained)} {'file' if len(unexplained) == 1 else 'files'}.", file=out)
+        print(REVIEW_INSTRUCTION, file=out)
     print(f"Busy upstream files: Signal changed them in {min_commits}+ commits during the {days} days "
           f"before {release}, or they conflicted in that merge. Limit {max_hunks} hunks. "
           f"Other upstream Java/Kotlin files allow {SOURCE_MAX_HUNKS} hunks. Both allow {MAX_REPLACED} replaced lines per file.", file=out)
-    for row in rows:
+    for row in sorted(rows, key=lambda row: row.path not in unexplained):
         state = "ok"
         if row.over_budget():
             state = "over budget" if row.path in unexplained else "over budget, comparison provided"
         print(f"  {row.path}: {row.summary()} ({state})", file=out)
+        if row.path in unexplained:
+            for task in row.investigations():
+                print(f"    {INVESTIGATIONS[task]}", file=out)
     if not unexplained:
         print("PASS: Busy upstream files", file=out)
         return True
     print("", file=out)
-    print(REVIEW_INSTRUCTION, file=out)
+    print(f"After committing changes, rerun python3 tooling/ci/check_upstream_hotspots.py --base {base} --head HEAD", file=out)
     print("For each file still over budget, compare implementations in the PR description "
           "(docs/SOFT-FORK-ARCHITECTURE.md). Use at least 20 characters per field:", file=out)
     for path in sorted(unexplained):

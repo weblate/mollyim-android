@@ -360,7 +360,7 @@ class ForkFootprintTests(unittest.TestCase):
         report = {"base": "base-full-sha", "head": "head-full-sha", "upgrade_merges": [],
                   "upgrade_conflict_recurrence": [], "drift_intersection": [], "feature_collisions": []}
         with patch.object(fp, "upstream_merges", return_value=[]), patch.object(fp, "paths_between", return_value=[]), \
-                patch.object(fp, "busy_upstream_lines", return_value=[]):
+                patch("check_upstream_hotspots.range_has_upstream_merge", return_value=True):
             body = fp.pr_markdown(report)
         self.assertIn("Base: `base-full-sha` · Head: `head-full-sha`", body)
 
@@ -409,9 +409,45 @@ class ForkFootprintTests(unittest.TestCase):
         self.assertIn("Alternative:", text)
         self.assertIn("Evidence:", text)
         self.assertLess(text.index("Thread.kt"), text.index("Small.kt"))
-        self.assertEqual(text.count("Thread.kt"), 1)
+        self.assertIn("| `app/Thread.kt` | 1 / 3 | **10 / 9** | — | Replacements, Branching, Prior conflict |", text)
+        self.assertNotIn("Scattered edits", text)
+        self.assertLess(text.index("Thread.kt"), text.index("### Investigate"))
+        self.assertLess(text.index("### Investigate"), text.index("### Verify"))
+        self.assertLess(text.index("--base base-sha --head HEAD"), text.index("<details>"))
+        self.assertLess(text.index("</details>"), text.index("Hotspot: path/to/file"))
         with patch.object(busy, "range_has_upstream_merge", return_value=True):
-            self.assertIn("exempt", fp.busy_upstream_lines("base", "head", {})[-1])
+            self.assertIn("exempt", fp.busy_upstream_lines("base", "head", {})[0])
+
+    def test_all_flagged_files_precede_instructions_and_survive_before_details(self):
+        import check_upstream_hotspots as busy
+        rows = [busy.BusyFile(f"app/File{i}.kt", busy.Edit(7, 0, 8, 0, 0), 1, False, 6)
+                for i in range(20)]
+        pair = (busy.Edit(4, 2, 1, 0, 0), busy.Edit(11, 2, 9, 0, 0))
+        revision = f"Base: `{'a'*40}` · Head: `{'b'*40}`"
+        with patch.object(busy, "range_has_upstream_merge", return_value=False), \
+                patch.object(busy, "busy_file_edits", return_value=("v1", rows)):
+            body = "\n".join(fp.busy_upstream_lines("a"*40, "b"*40, {}, {rows[0].path: pair}, [revision]))
+        table = body.partition("### Investigate")[0]
+        self.assertEqual(table.count("| `app/"), 20)
+        self.assertIn("**7 / 6** | 0 / 9 | 4 → 11 | Scattered edits, Existing changes", table)
+        with patch.object(fp, "MAX_COMMENT_BYTES", 3000):
+            short = fp.bounded_comment(body)
+            self.assertLessEqual(len(short.encode()), 3000)
+            self.assertIn(revision, short)
+            self.assertIn("Actions summary", short)
+            self.assertIn("### Verify", short)
+            self.assertIn("Hotspot: path/to/file", short)
+            self.assertEqual(fp.bounded_comment(short), short)
+
+    def test_under_budget_and_unavailable_reports_never_prompt_for_exceptions(self):
+        import check_upstream_hotspots as busy
+        rows = [busy.BusyFile("file.kt", busy.Edit(1, 1, 0, 0, 0), 9, False)]
+        with patch.object(busy, "range_has_upstream_merge", return_value=False), \
+                patch.object(busy, "busy_file_edits", side_effect=[("v1", rows), OSError()]):
+            clean, unavailable = ("\n".join(fp.busy_upstream_lines("base", "head", {})) for _ in range(2))
+        self.assertTrue(clean.startswith("## Within upstream edit limits"))
+        self.assertIn("unavailable", unavailable)
+        self.assertNotIn("Hotspot:", clean + unavailable)
 
     def test_domain_assignment_is_stable_and_covers_unknown_paths(self):
         self.assertEqual(fp.domain("app/src/main/java/AuthManager.kt")[0], "D2")

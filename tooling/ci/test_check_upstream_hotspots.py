@@ -101,7 +101,10 @@ class BusyUpstreamFileTests(unittest.TestCase):
         self.commit("Scatter edits", "2026-06-15T00:00:00+00:00")
         ok, output = self.run_check()
         self.assertFalse(ok, output)
+        self.assertTrue(output.startswith("Implementation review required for 1 file."))
         self.assertIn(f"{BUSY}: 3 hunks, 3 replaced", output)
+        self.assertLess(output.index("one shared hook"), output.index("--head HEAD"))
+        self.assertLess(output.index("--head HEAD"), output.index("Hotspot: "))
         self.assertIn(f"Hotspot: {BUSY}", output)
         self.assertIn("FAIL: Busy upstream files", output)
 
