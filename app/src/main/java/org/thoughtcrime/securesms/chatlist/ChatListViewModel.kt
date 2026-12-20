@@ -63,7 +63,9 @@ class ChatListViewModel(
     private const val SAVED_FOLDERS = "conversation_list_folders"
   }
 
-  private val _state = MutableStateFlow(ChatListState(isArchived = isArchived, isIncognitoEnabled = ChatListRepository.isIncognitoEnabled()))
+  private fun isSwipeEnabled(): Boolean = isArchived || ChatListRepository.isSwipeToArchiveEnabled()
+
+  private val _state = MutableStateFlow(ChatListState(isArchived = isArchived, isIncognitoEnabled = ChatListRepository.isIncognitoEnabled(), isSwipeEnabled = isSwipeEnabled()))
   private val _actions = Channel<ChatListAction>(Channel.BUFFERED)
 
   val state: StateFlow<ChatListState> = _state.asStateFlow()
@@ -148,7 +150,7 @@ class ChatListViewModel(
           _actions.send(ChatListAction.ShowRecaptchaSheet)
         }
 
-        _state.update { it.copy(isIncognitoEnabled = ChatListRepository.isIncognitoEnabled()) }
+        _state.update { it.copy(isIncognitoEnabled = ChatListRepository.isIncognitoEnabled(), isSwipeEnabled = isSwipeEnabled()) }
 
         timestampTicker?.cancel()
         timestampTicker = viewModelScope.launch {
@@ -227,6 +229,7 @@ class ChatListViewModel(
         perform(event.action, listOf(event.thread))
       }
       is ChatListEvent.ThreadSwiped -> {
+        if (!_state.value.isSwipeEnabled) return
         if (isArchived) {
           ChatListRepository.unarchive(event.threadId)
           _actions.send(ChatListAction.ShowSwipeUnarchivedNotice(event.threadId))

@@ -17,6 +17,7 @@ A warning or a retry is not a pass to ignore. Add the test below and open an iss
 | `EncryptedArchiveRoundTripTest.aBackupPastTheMinimumSizeGetsRandomPaddingAndStillValidates` (device test) | "padding was not randomized" | libsignal draws the padding size, so a few writes can land on the same size by chance | Fixed in #534: keeps writing until two sizes differ, at most 8 times |
 | `VoiceNoteRecordingPauseInstrumentationTest` (device test) | "Mic gesture ... should lock recording" with `recording=false` | The test pressed the microphone while the chat list was still closing, so the press never reached it | Fixed: waits until the chat list is gone |
 | Hosted emulator, any device test | `could not connect to TCP port 5554`, boot timeout, "invalid color buffer", or most classes failing at once | GitHub-hosted emulator, not the change | Retried once automatically |
+| `MediaThemeRuntimeTest` video-palette test (device test) | One test fails with run code -1 amid "Failed to find ColorBuffer" / "invalid color buffer" emulator errors while the other test in the class passes | Hosted-emulator graphics failure while the test decodes real video and takes screenshots; the auto-retry does not trigger because only one class fails | Observed on #557 (2026-12-19); a manual rerun passed |
 
 ## Writing tests that do not flake
 

@@ -246,6 +246,8 @@ object ChatListRepository {
 
   fun getPinLimit(): Int = RemoteConfig.pinnedChatLimit
 
+  fun isSwipeToArchiveEnabled(): Boolean = !CollieFlags.disableSwipeToArchive || SignalStore.settings.swipeToArchive
+
   fun isIncognitoEnabled(): Boolean = SignalStore.labs.incognito
 
   fun isMultiDevice(): Boolean = SignalStore.account.isMultiDevice
