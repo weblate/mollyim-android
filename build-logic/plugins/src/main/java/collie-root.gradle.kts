@@ -38,15 +38,17 @@ gradle.projectsEvaluated {
 }
 
 // Collie native substitutions: ordinary tracked project configuration.
+// Versions must match gradle/libs.versions.toml (libsignal-client, signal-ringrtc) and
+// build-inputs/native-artifacts.json; CI's dependency-verification plugin rejects drift.
 allprojects {
   configurations.configureEach {
     resolutionStrategy.dependencySubstitution {
-        substitute(module("im.molly:libsignal-android")).using(module("im.collie.native:libsignal-android:0.108.0-collie.1"))
-        substitute(module("im.molly:libsignal-client")).using(module("im.collie.native:libsignal-client:0.108.0-collie.1"))
-        substitute(module("im.molly:ringrtc-android")).using(module("im.collie.native:ringrtc-android:2.75.0-collie.1"))
-        substitute(module("org.signal:libsignal-android")).using(module("im.collie.native:libsignal-android:0.108.0-collie.1"))
-        substitute(module("org.signal:libsignal-client")).using(module("im.collie.native:libsignal-client:0.108.0-collie.1"))
-        substitute(module("org.signal:ringrtc-android")).using(module("im.collie.native:ringrtc-android:2.75.0-collie.1"))
+        substitute(module("im.molly:libsignal-android")).using(module("im.collie.native:libsignal-android:0.109.2-collie.1"))
+        substitute(module("im.molly:libsignal-client")).using(module("im.collie.native:libsignal-client:0.109.2-collie.1"))
+        substitute(module("im.molly:ringrtc-android")).using(module("im.collie.native:ringrtc-android:2.77.0-collie.1"))
+        substitute(module("org.signal:libsignal-android")).using(module("im.collie.native:libsignal-android:0.109.2-collie.1"))
+        substitute(module("org.signal:libsignal-client")).using(module("im.collie.native:libsignal-client:0.109.2-collie.1"))
+        substitute(module("org.signal:ringrtc-android")).using(module("im.collie.native:ringrtc-android:2.77.0-collie.1"))
     }
   }
 }
