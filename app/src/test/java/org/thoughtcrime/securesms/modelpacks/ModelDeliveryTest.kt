@@ -184,11 +184,23 @@ class ModelDeliveryTest {
     every { signal.setOnCancelListener(any()) } answers { entered.countDown(); release.await(); Unit }
     val subject = delivery(Interceptor { throw AssertionError("Cancelled operation must not start") })
     val result = AtomicReference<Throwable?>()
-    val worker = thread { try { subject.download(artifact.id, signal) } catch (error: Throwable) { result.set(error) } }
+    val cancelResult = AtomicReference<Throwable?>()
+    val cancelled = CountDownLatch(1)
+    val worker = thread(isDaemon = true) { try { subject.download(artifact.id, signal) } catch (error: Throwable) { result.set(error) } }
+    var canceller: Thread? = null
     try {
       assertTrue(entered.await(10, TimeUnit.SECONDS))
-      subject.cancel()
-    } finally { release.countDown(); worker.join(10000) }
+      canceller = thread(isDaemon = true) {
+        try { subject.cancel() } catch (error: Throwable) { cancelResult.set(error) } finally { cancelled.countDown() }
+      }
+      assertTrue("Cancellation must finish while listener installation is blocked", cancelled.await(10, TimeUnit.SECONDS))
+      assertNull(cancelResult.get())
+    } finally {
+      release.countDown()
+      canceller?.join(10000)
+      worker.join(10000)
+    }
+    assertFalse(canceller?.isAlive == true)
     assertFalse(worker.isAlive)
     assertTrue(result.get() is IOException)
     assertFalse(File(root, "fixture-v1.ready").exists())
