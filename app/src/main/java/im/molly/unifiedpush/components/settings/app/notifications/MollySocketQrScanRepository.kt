@@ -24,18 +24,16 @@ object MollySocketQrScanRepository {
   /**
    * Resolves QR data to a MollySocket link URI, coercing it to a standard set of [QrScanResult]s.
    */
-  fun lookupQrLink(data: String): Single<QrScanResult> {
+  fun lookupQrLink(data: String, allowExpiredForRouting: Boolean = true): Single<QrScanResult> {
     // Pairing offers are strict JSON and need no network lookup. Keep add_receiver parseable so
     // the settings flow can reject the reserved intent with specific copy before any mutation.
     if (data.trimStart().startsWith("{")) {
       return Single.fromCallable {
-        runCatching { PairingTransport.parse(data, System.currentTimeMillis() / 1000, allowExpiredForRouting = true) }
-          .fold({ QrScanResult.Success(data) }, { error ->
-            if (error is EnrollmentFile.Invalid && error.code == "invalid_submit_url") {
-              QrScanResult.InvalidPairingDestination
-            } else QrScanResult.InvalidData
-          })
+        parsePairingOffer(data, allowExpiredForRouting = allowExpiredForRouting)
       }.subscribeOn(Schedulers.computation())
+    }
+    if (data.startsWith('\uFEFF')) {
+      return Single.just(QrScanResult.InvalidData)
     }
     val uri = Uri.parse(data)
     return when (val mollySocket = MollySocket.parseLink(uri)) {
@@ -57,6 +55,23 @@ object MollySocketQrScanRepository {
       else -> Single.just(QrScanResult.InvalidData)
     }
   }
+
+  internal fun parsePairingOffer(
+    data: String,
+    nowSeconds: Long = System.currentTimeMillis() / 1000,
+    allowExpiredForRouting: Boolean = true,
+  ): QrScanResult = runCatching {
+    PairingTransport.parse(data, nowSeconds, allowExpiredForRouting = allowExpiredForRouting)
+  }.fold(
+    onSuccess = { QrScanResult.Success(data) },
+    onFailure = { error ->
+      when ((error as? EnrollmentFile.Invalid)?.code) {
+        "invalid_submit_url" -> QrScanResult.InvalidPairingDestination
+        "session_expired" -> QrScanResult.ExpiredPairingOffer
+        else -> QrScanResult.InvalidData
+      }
+    },
+  )
 
   private fun checkMollySocketServer(url: String): Single<Boolean> {
     return Single

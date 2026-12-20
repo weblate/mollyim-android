@@ -13,6 +13,7 @@ import android.view.WindowManager
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -509,6 +510,50 @@ class RelayDisclosureUiTest {
     assertAuthorizationUnchanged()
   }
 
+  @Test
+  fun manualPasteOfferShowsErrorsAndOpensConsent() = withFixtureDistributor {
+    val screenSecurity = SignalStore.settings.isScreenSecurityEnabled
+    SignalStore.settings.isScreenSecurityEnabled = false
+    try {
+      withSettings {
+        clickSetting(R.string.PairingV1__notification_relay)
+        compose.onNodeWithText(context.getString(R.string.MollySocketQrScan__enter_link)).performClick()
+        val field = compose.onNodeWithText(context.getString(R.string.MollySocketQrScan__manual_link_hint))
+        field.assertExists()
+        compose.waitForIdle()
+        screenshot("paste-dialog")
+
+        field.performTextReplacement("{\"collie_pairing_transport\":2")
+        compose.onNodeWithText(context.getString(R.string.MollySocketQrScan__submit_link)).performClick()
+        val invalidText = context.getString(R.string.MollySocketQrScan__invalid_manual_link)
+        compose.waitUntil(5_000) { compose.onAllNodesWithText(invalidText, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText(invalidText, useUnmergedTree = true).assertExists()
+        compose.waitForIdle()
+        screenshot("paste-invalid")
+
+        val expired = wrappedBridgeOffer(expiresAt = System.currentTimeMillis() / 1000 - 60)
+        field.performTextReplacement(expired)
+        compose.onNodeWithText(context.getString(R.string.MollySocketQrScan__submit_link)).performClick()
+        val expiredText = context.getString(R.string.MollySocketQrScan__expired_manual_offer)
+        compose.waitUntil(5_000) { compose.onAllNodesWithText(expiredText, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText(expiredText, useUnmergedTree = true).assertExists()
+        compose.waitForIdle()
+        screenshot("paste-expired")
+
+        val valid = wrappedBridgeOffer()
+        field.performTextReplacement("  $valid  ")
+        compose.onNodeWithText(context.getString(R.string.MollySocketQrScan__submit_link)).performClick()
+        onView(withText(R.string.PairingV1__replace_setup_confirm)).inRoot(isDialog()).check(matches(isDisplayed()))
+        instrumentation.waitForIdleSync()
+        screenshot("paste-consent")
+        onView(withText(android.R.string.cancel)).inRoot(isDialog()).perform(click())
+        assertAuthorizationUnchanged()
+      }
+    } finally {
+      SignalStore.settings.isScreenSecurityEnabled = screenSecurity
+    }
+  }
+
   private fun assertFourRows() {
     for (title in listOf(
       R.string.UnifiedPushSettingsFragment__status,
@@ -522,11 +567,11 @@ class RelayDisclosureUiTest {
     onView(withText("Server parameters")).check(doesNotExist())
   }
 
-  private fun wrappedBridgeOffer(): String {
+  private fun wrappedBridgeOffer(expiresAt: Long = System.currentTimeMillis() / 1000 + 600): String {
     val offer = ObjectMapper().readTree(fixture("colliesocket-pairing-v1/fixtures/sealed-vectors.json"))[0]["offer"]
       .deepCopy<com.fasterxml.jackson.databind.node.ObjectNode>()
       .put("intent", "pair_bridge")
-      .put("expires_at", System.currentTimeMillis() / 1000 + 600)
+      .put("expires_at", expiresAt)
       .put("provider_origin", "https://push.example.invalid")
     return """{"collie_pairing_transport":1,"submit_url":"https://relay.example.invalid:9443/pairing/v1/submit","offer":$offer}"""
   }
