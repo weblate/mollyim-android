@@ -14,6 +14,7 @@ import org.signal.storage.database.DatabaseSecret
 import org.signal.storage.database.SignalDatabaseOpenHelper
 import org.signal.storage.database.SqlCipherDatabaseHook
 import org.signal.storage.database.SqlCipherErrorHandler
+import org.thoughtcrime.securesms.account.AccountDatabaseContext
 import org.thoughtcrime.securesms.account.AccountStorage
 import org.thoughtcrime.securesms.database.SignalDatabase.Companion.runInTransaction
 import org.thoughtcrime.securesms.database.helpers.CollieDatabaseMigrations
@@ -33,7 +34,7 @@ open class SignalDatabase @JvmOverloads constructor(private val context: Applica
     null,
     SignalDatabaseMigrations.DATABASE_VERSION,
     0,
-    SqlCipherErrorHandler(context, name, databaseSecret) { db -> messageSearch.rebuildIndex(db) },
+    SqlCipherErrorHandler(context, name, databaseSecret) { db -> SearchTable.rebuildOnConnection(db) },
     SqlCipherDatabaseHook(),
     true
   ),
@@ -98,8 +99,11 @@ open class SignalDatabase @JvmOverloads constructor(private val context: Applica
   val lastResortKeyTuples: LastResortKeyTupleTable = LastResortKeyTupleTable(context, this)
   val attachmentMetadataTable: AttachmentMetadataTable = AttachmentMetadataTable(context, this)
 
+  // IssueReporter writes to the process-wide log database and reads legacy settings.
+  private fun wrap(db: net.zetetic.database.sqlcipher.SQLiteDatabase) = SignalSQLiteDatabase(db, context !is AccountDatabaseContext)
+
   override fun onConfigure(db: net.zetetic.database.sqlcipher.SQLiteDatabase) {
-    configureCollieDatabase(SignalSQLiteDatabase(db))
+    configureCollieDatabase(wrap(db))
   }
 
   @VisibleForTesting
@@ -108,7 +112,7 @@ open class SignalDatabase @JvmOverloads constructor(private val context: Applica
   }
 
   override fun onOpen(db: net.zetetic.database.sqlcipher.SQLiteDatabase) {
-    ensureCollieSchemaOnOpen(SignalSQLiteDatabase(db), db.isReadOnly)
+    ensureCollieSchemaOnOpen(wrap(db), db.isReadOnly)
     db.setForeignKeyConstraintsEnabled(true)
   }
 
@@ -118,7 +122,7 @@ open class SignalDatabase @JvmOverloads constructor(private val context: Applica
   }
 
   override fun onCreate(db: net.zetetic.database.sqlcipher.SQLiteDatabase) {
-    val signalDb = SignalSQLiteDatabase(db)
+    val signalDb = wrap(db)
     onCreateTablesIndexesAndTriggers(signalDb)
 
     // Requires FTS5
@@ -214,8 +218,8 @@ open class SignalDatabase @JvmOverloads constructor(private val context: Applica
     db.setForeignKeyConstraintsEnabled(false)
     try {
       // Transactions and version bumps are handled in the migrate method
-      val signalDb = SignalSQLiteDatabase(db)
-      SignalDatabaseMigrations.migrate(context, signalDb, oldVersion, newVersion, migrationDependencies)
+      val signalDb = wrap(db)
+      SignalDatabaseMigrations.migrate(context, signalDb, oldVersion, newVersion, migrationDependencies, searchTable)
       if (newVersion < 0 || newVersion >= SignalDatabaseMigrations.DATABASE_VERSION) {
         CollieDatabaseMigrations.migrate(context, signalDb)
       }
@@ -252,10 +256,10 @@ open class SignalDatabase @JvmOverloads constructor(private val context: Applica
     get() = super.writableDatabase
 
   open val signalReadableDatabase: SignalSQLiteDatabase
-    get() = SignalSQLiteDatabase(super.readableDatabase)
+    get() = wrap(super.readableDatabase)
 
   open val signalWritableDatabase: SignalSQLiteDatabase
-    get() = SignalSQLiteDatabase(super.writableDatabase)
+    get() = wrap(super.writableDatabase)
 
   override val sqlCipherDatabase: net.zetetic.database.sqlcipher.SQLiteDatabase
     get() = super.writableDatabase
