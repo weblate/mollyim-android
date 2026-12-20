@@ -42,13 +42,13 @@ class AccountStorage private constructor(private val context: Context) {
 
     /**
      * Guard for any future factory of storage owners other than the legacy account. It refuses unless
-     * [CollieFlags.multipleAccounts] is on, and refuses even then until the ownership broker from
-     * docs/agents/account-secret-lifetime.md exists, so no code path can open a second account's storage early.
+     * [CollieFlags.multipleAccounts] is on, and refuses even then until every storage dependency in
+     * docs/agents/account-secret-lifetime.md uses the broker, so no code path can open a second account's storage early.
      */
     @JvmStatic
     fun requireAdditionalAccountStorageAllowed() {
       check(CollieFlags.multipleAccounts) { "Multiple accounts are not available in this edition" }
-      error("Storage for additional accounts needs the account ownership broker, which does not exist yet")
+      error("Storage for additional accounts requires all storage dependencies to use the ownership broker")
     }
 
     private var legacyOwner: OwnedPreferences? = null
