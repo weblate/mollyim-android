@@ -297,6 +297,8 @@ internal class ScribeBinding(
       transfer?.close()
       val submitted = try { pending?.done?.await(10, TimeUnit.SECONDS) ?: true } catch (_: InterruptedException) { Thread.currentThread().interrupt(); false }
       val needsRemote = id > 0 && (pending == null || pending?.accepted == true)
+      // The pinned broker's synchronous void cancel returns normally only after confirmed teardown
+      // (or a recorded confirmed completion); unconfirmed or otherwise absent sessions throw.
       state.success = submitted && (!needsRemote || runCatching { requireNotNull(remote).cancel(generation, id, callback) }.isSuccess) && synchronized(lock) { !teardownUnconfirmed }
       return state.success
     } finally {
