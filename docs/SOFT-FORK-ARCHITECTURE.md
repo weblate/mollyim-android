@@ -6,17 +6,28 @@ Collie tracks Signal and Molly while keeping a small set of product, release, an
 
 When changing a recurring upstream monolith, aim for a one to three line hook: a narrow call, guard, or provider choice at an existing boundary. Keep new behavior in a Collie-owned class or module and make the upstream call site delegate to it. Avoid copy-and-paste forks, broad rewrites, and unrelated formatting in the same change. If a small hook cannot express the behavior, document why and isolate the larger seam.
 
-The required `Layer trailers` check watches files that conflicted in the latest Signal merge into `main` and files Signal changed in at least six commits during the 180 days before that release. A PR must explain each of these files where it changes more than **three separate places** or replaces more than **nine lines**. The second limit allows three three-line hooks and catches a large rewrite in one place.
+**Implement the best overall option.** Compare correctness, user experience, maintainability and compatibility with upstream. If a different implementation wins, change the code and rerun the check. Work already done is no reason to keep a weaker design. A larger upstream change can be the better choice when it preserves behavior or avoids a more fragile abstraction. When quality is comparable, prefer the option closest to upstream.
 
-`tooling/ci/check_upstream_hotspots.py` counts separate places using Git hunks with zero lines of context. Within each hunk, it pairs removed and added lines to estimate replacements. Replacing four lines with seven counts as four replacements and three insertions. Pure insertions and deletions still count toward the three-place limit. The fork footprint comment also flags added Java and Kotlin lines that look like conditions or loops. This is a review prompt. Keyword matches alone never fail CI.
+The required `Layer trailers` check asks for a comparison when either limit is exceeded.
 
-Explain why the code needs to stay in the upstream file on one line per file in the PR description. Use at least 20 characters for the explanation.
+| Files | Separate edits | Replaced lines |
+| --- | ---: | ---: |
+| Files that conflicted in the latest Signal merge or changed in at least six Signal commits in the preceding 180 days | 3 | 9 |
+| Other Java and Kotlin files in the latest merged Signal or Molly trees, including Kotlin scripts | 6 | 9 |
+
+Generated paths and upstream merge PRs are exempt. `tooling/ci/check_upstream_hotspots.py` counts Git hunks with zero context. Within each hunk, replacing four lines with seven counts as four replacements and three insertions. Pure insertions and deletions still count toward the separate edit limit.
+
+The PR comment also compares the touched Signal files at the PR merge base and head against the same Signal release. This includes inherited differences and shows whether the patch adds to or reduces them. Only the PR edits count toward the limits. Likely Java and Kotlin conditions and loops are prompts for review.
+
+For each file still over budget, put a block like this in the PR description. Use one line per field with at least 20 characters. CI checks the structure and rejects identical fields and unfilled placeholders. Reviewers assess the evidence and tradeoffs. Preflight reports the same limits as warnings.
 
 ```
-Hotspot reason: app/src/main/java/org/thoughtcrime/securesms/database/ThreadTable.kt: each query must filter by account before applying its row limit
+Hotspot: app/src/main/java/org/thoughtcrime/securesms/database/ThreadTable.kt
+Choice: Filter each query before pagination so each account gets a full page.
+Alternative: Filtering once in a wrapper changes fewer queries but can hide matching rows beyond the page limit.
+Compatibility: Both retain the public API. The query edits need review when Signal adds queries, but preserve page semantics.
+Evidence: With a limit of two and rows from accounts A, A, B in order, filtering after the limit returns no rows for B.
 ```
-
-Before adding a reason, drop hunks that only rename or reformat Signal's code, and move logic into a Collie-owned file behind a short hook. Generated files and pull requests that merge an upstream release are exempt. Preflight shows the same result as a warning, and the fork footprint comment lists the busy files a pull request edits.
 
 ## Isolate product data
 

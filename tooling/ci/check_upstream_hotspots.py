@@ -5,10 +5,8 @@ A file is busy when Signal changed it in at least ``--min-commits`` commits duri
 ``--days`` before the latest Signal release merged into the base branch. The window is
 anchored to that release's commit date. Recorded conflicts in that merge also qualify.
 
-A pull request fails when it adds more than ``--max-hunks`` separate diff hunks or replaces
-more than nine lines in a busy file, unless the pull request description carries a line such as
-
-    Hotspot reason: app/src/main/java/org/thoughtcrime/securesms/database/ThreadTable.kt: why the hook cannot be smaller
+Other upstream Java and Kotlin files get six hunks. Both tiers allow nine replacements.
+Larger changes require a per-file comparison in the PR description.
 
 This script is copied out of the trusted base revision in CI, so it must stay self-contained.
 """
@@ -26,8 +24,21 @@ from typing import NamedTuple
 SIGNAL_REPOSITORY = "signalapp/Signal-Android"
 UPSTREAM_TRAILER_RE = re.compile(r"^Upstream: (?:signalapp/Signal-Android|mollyim/mollyim-android) ", re.M)
 SIGNAL_TRAILER_RE = re.compile(rf"^Upstream: {re.escape(SIGNAL_REPOSITORY)} (.+)$", re.M)
-REASON_RE = re.compile(r"^\s*(?:[-*]\s*)?Hotspot reason:[ \t]*`?([^`:\r\n]+?)`?(?:[ \t]*[:\u2014]|[ \t]+-)[ \t]*(.+?)[^\S\n]*$", re.I | re.M)
-MIN_REASON_CHARS = 20
+SOURCE_SUFFIXES = (".java", ".kt", ".kts")
+REVIEW_INSTRUCTION = (
+    "Implement the best overall option. Compare correctness, user experience, maintainability, and upstream "
+    "compatibility. If another option is better, change the code and rerun the check. Do not rationalize work "
+    "already done. Accept more merge work when it buys a better result. When quality is comparable, prefer the option closest "
+    "to upstream."
+)
+COMPARISON = {
+    "Choice": "what you implemented and why it wins overall",
+    "Alternative": "a viable alternative, what it improves and what it costs",
+    "Compatibility": "how both options affect upstream behavior and future merges",
+    "Evidence": "a test, measurement or specific code constraint supporting the tradeoff",
+}
+MIN_FIELD_CHARS = 20
+SOURCE_MAX_HUNKS = 6
 # Generated files that dependency or profile updates must rewrite; conflicts there are regenerated, not resolved.
 GENERATED_PATH_RE = re.compile(r"^(?:gradle/verification-metadata\.xml|.*/src/[^/]+/generated/.*)$")
 DEFAULT_DAYS = 180
@@ -113,7 +124,7 @@ def file_edit(base, merge_base, head, path):
     # A literal path can also select descendants after a file becomes a directory.
     # Git emits numstat records and patches in the same order, even for binary files.
     records, _, patches = raw.partition("\0\0")
-    code = path.endswith((".java", ".kt", ".kts"))
+    code = path.endswith(SOURCE_SUFFIXES)
     hunks = replaced = inserted = deleted = decisions = 0
     for record, section in zip(records.split("\0"), patches.split("\ndiff --git ")):
         if not record or record.split("\t", 2)[2] != path:
@@ -134,13 +145,37 @@ def file_edit(base, merge_base, head, path):
     return Edit(hunks, replaced, inserted, deleted, decisions)
 
 
-def parse_reasons(text):
-    reasons = {}
-    for path, reason in REASON_RE.findall(text or ""):
-        reason = reason.strip()
-        if len(reason) >= MIN_REASON_CHARS and not reason.startswith("<"):
-            reasons[path] = reason
-    return reasons
+def compared_paths(text):
+    """Require a complete comparison in one block. Reviewers judge the tradeoffs."""
+    paths = set()
+    labels = {key.casefold() for key in COMPARISON}
+    for block in re.split(r"(?im)^[ \t]*(?:[-*] )?Hotspot:[ \t]*", text or "")[1:]:
+        lines = block.splitlines()
+        if not lines:
+            continue
+        path = lines[0].strip().strip("`")
+        fields = {}
+        for line in lines[1:]:
+            label, _, value = line.strip().partition(":")
+            if label.casefold() not in labels:
+                break
+            value = " ".join(value.split()).casefold()
+            if len(value) >= MIN_FIELD_CHARS and not value.startswith("<"):
+                fields[label.casefold()] = value
+        if len(set(fields.values())) == len(COMPARISON):
+            paths.add(path)
+    return paths
+
+
+def upstream_sources(base, signal_commit):
+    """Use exact paths in trusted upstream trees, never a PR's directory conventions."""
+    refs = [signal_commit]
+    parents = git("log", "-1", "--merges", "--date-order", "--format=%P",
+                  "--grep=^Upstream: mollyim/mollyim-android ", "--end-of-options", base).split()
+    if len(parents) == 2:
+        refs.append(parents[1])
+    return {path for ref in refs for path in git("ls-tree", "-r", "--name-only", "-z", ref).split("\0")
+            if path.endswith(SOURCE_SUFFIXES)}
 
 
 class BusyFile(NamedTuple):
@@ -148,25 +183,32 @@ class BusyFile(NamedTuple):
     edit: Edit
     commits: int
     conflicted: bool
+    limit: int = DEFAULT_MAX_HUNKS
+
+    def over_budget(self):
+        return self.edit.over_budget(self.limit)
 
     def summary(self):
         conflict = ", conflicted in last Signal merge" if self.conflicted else ""
-        return f"{self.edit.summary()}, {self.commits} Signal {'commit' if self.commits == 1 else 'commits'}{conflict}"
+        return f"{self.edit.summary()}, limit {self.limit} hunks, {self.commits} Signal {'commit' if self.commits == 1 else 'commits'}{conflict}"
 
 
-def busy_file_edits(base, head, days=DEFAULT_DAYS, min_commits=DEFAULT_MIN_COMMITS, edits=None):
-    """Return the release and busy files, largest replacements first."""
+def busy_file_edits(base, head, days=DEFAULT_DAYS, min_commits=DEFAULT_MIN_COMMITS, edits=None,
+                    max_hunks=DEFAULT_MAX_HUNKS):
+    """Return the release and checked files, largest replacements first."""
     signal_commit, release, conflicts = latest_signal_release(base)
     if not signal_commit:
         return None, []
     churn = signal_churn(signal_commit, days)
     merge_base = git("merge-base", "--end-of-options", base, head).strip()
+    sources = upstream_sources(base, signal_commit)
     rows = []
     for path in changed_paths(merge_base, head):
         commits = churn.get(path, 0)
-        if (commits >= min_commits or path in conflicts) and not GENERATED_PATH_RE.match(path):
+        busy = commits >= min_commits or path in conflicts
+        if (busy or path in sources) and not GENERATED_PATH_RE.match(path):
             edit = edits[path] if edits and path in edits else file_edit(base, merge_base, head, path)
-            rows.append(BusyFile(path, edit, commits, path in conflicts))
+            rows.append(BusyFile(path, edit, commits, path in conflicts, max_hunks if busy else SOURCE_MAX_HUNKS))
     rows.sort(key=lambda row: (-row.edit.replaced, -row.edit.hunks, row.path))
     return release, rows
 
@@ -177,13 +219,13 @@ def check(base, head, reasons_text, days, min_commits, max_hunks, out=sys.stdout
         print("SKIP: this range merges an upstream release; its own Signal and Molly changes are not budgeted.", file=out)
         print("PASS: Busy upstream files", file=out)
         return True
-    release, rows = busy_file_edits(base, head, days, min_commits)
+    release, rows = busy_file_edits(base, head, days, min_commits, max_hunks=max_hunks)
     if release is None:
         print("SKIP: no merged Signal release found in the base history.", file=out)
         print("PASS: Busy upstream files", file=out)
         return True
-    reasons = parse_reasons(reasons_text)
-    over = [row for row in rows if row.edit.over_budget(max_hunks)]
+    reasons = compared_paths(reasons_text)
+    over = [row for row in rows if row.over_budget()]
     names = Counter(os.path.basename(row.path) for row in over)
     unexplained = set()
     for row in over:
@@ -191,21 +233,24 @@ def check(base, head, reasons_text, days, min_commits, max_hunks, out=sys.stdout
         if row.path not in reasons and not (names[name] == 1 and name in reasons):
             unexplained.add(row.path)
     print(f"Busy upstream files: Signal changed them in {min_commits}+ commits during the {days} days "
-          f"before {release}, or they conflicted in that merge. Budget: {max_hunks} hunks and {MAX_REPLACED} replaced lines per file.", file=out)
+          f"before {release}, or they conflicted in that merge. Limit {max_hunks} hunks. "
+          f"Other upstream Java/Kotlin files allow {SOURCE_MAX_HUNKS} hunks. Both allow {MAX_REPLACED} replaced lines per file.", file=out)
     for row in rows:
         state = "ok"
-        if row.edit.over_budget(max_hunks):
-            state = "over budget" if row.path in unexplained else "over budget, reason given"
+        if row.over_budget():
+            state = "over budget" if row.path in unexplained else "over budget, comparison provided"
         print(f"  {row.path}: {row.summary()} ({state})", file=out)
     if not unexplained:
         print("PASS: Busy upstream files", file=out)
         return True
     print("", file=out)
-    print("Scattered edits and large replacements can conflict with Signal updates. Move the logic into a "
-          "Collie-owned file and leave a short hook (docs/SOFT-FORK-ARCHITECTURE.md), drop changes that only "
-          "rename or reformat, or explain in the pull request description with one line per file:", file=out)
+    print(REVIEW_INSTRUCTION, file=out)
+    print("For each file still over budget, compare implementations in the PR description "
+          "(docs/SOFT-FORK-ARCHITECTURE.md). Use at least 20 characters per field:", file=out)
     for path in sorted(unexplained):
-        print(f"  Hotspot reason: {path}: <why a smaller hook cannot work>", file=out)
+        print(f"Hotspot: {path}", file=out)
+        for label, prompt in COMPARISON.items():
+            print(f"{label}: <{prompt}>", file=out)
     print("FAIL: Busy upstream files", file=out)
     return False
 

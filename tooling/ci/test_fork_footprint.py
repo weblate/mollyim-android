@@ -378,9 +378,19 @@ class ForkFootprintTests(unittest.TestCase):
                 patch.object(busy, "busy_file_edits", return_value=("v1", [])):
             body = fp.pr_markdown(report)
         measure.assert_any_call("base", "ancestor", "head", "A.kt")
+        measure.assert_any_call("base", "ref", "ancestor", "A.kt")
+        measure.assert_any_call("base", "ref", "head", "A.kt")
+        self.assertIn("Cumulative difference from Signal", body)
         self.assertIn("3 hunks, 4 replaced, +31 inserted, -3 deleted, 2 decision lines", body)
         self.assertLess(body.index("B.kt"), body.index("A.kt"))
         self.assertNotIn("Collie.kt", body)
+
+    def test_cumulative_difference_shrinks_when_signal_code_is_restored(self):
+        import check_upstream_hotspots as busy
+        pairs = [(busy.Edit(3, 5, 2, 1, 0), busy.Edit(0, 0, 0, 0, 0)),
+                 (busy.Edit(1, 2, 0, 0, 1), busy.Edit(1, 2, 0, 0, 1))]
+        self.assertEqual(fp.divergence_summary(pairs),
+                         "hunks 4 → 1, replaced 7 → 2, inserted 2 → 0, deleted 1 → 0")
 
     def test_busy_upstream_lines_use_the_required_check_rules(self):
         import check_upstream_hotspots as busy
@@ -391,10 +401,13 @@ class ForkFootprintTests(unittest.TestCase):
             lines = fp.busy_upstream_lines("base-sha", "head-sha", {})
         edits.assert_called_once_with("base-sha", "head-sha", edits={})
         text = "\n".join(lines)
-        self.assertIn("1 of 2 busy files over budget", text)
+        self.assertIn("1 of 2 checked files over budget", text)
         self.assertIn("`app/Thread.kt` — 1 hunk, 10 replaced", text)
         self.assertIn("conflicted in last Signal merge", text)
-        self.assertIn("Hotspot reason:", text)
+        self.assertIn("Hotspot: path/to/file", text)
+        self.assertIn("best overall option", text)
+        self.assertIn("Alternative:", text)
+        self.assertIn("Evidence:", text)
         self.assertLess(text.index("Thread.kt"), text.index("Small.kt"))
         self.assertEqual(text.count("Thread.kt"), 1)
         with patch.object(busy, "range_has_upstream_merge", return_value=True):

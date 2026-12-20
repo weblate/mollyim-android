@@ -747,7 +747,8 @@ def markdown(report):
 def pr_markdown(report):
     base, head = report["base"], report["head"]
     refs = latest_upstreams(upstream_merges(base))
-    upstream_owned = set().union(*(set(tree_blobs(ref)) for ref in refs.values())) if refs else set()
+    trees = {kind: set(tree_blobs(ref)) for kind, ref in refs.items()}
+    upstream_owned = set().union(*trees.values())
     delta_base = report.get("delta_base") or base
     touched = sorted(upstream_owned & set(paths_between(delta_base, head)))
     import check_upstream_hotspots as busy
@@ -766,12 +767,18 @@ def pr_markdown(report):
              "- Affected security domains: " + (", ".join(f"{k} ({v})" for k, v in sorted(domains.items())) or "none identified") + ".", ""]
     if hotspots:
         lines.append("Repeated hotspots: " + ", ".join(inline_code(p) for p in hotspots[:12]) + ".")
-    lines += busy_upstream_lines(base, head, edits)
+    divergence = {}
+    if "signal" in refs and not busy.range_has_upstream_merge(base, head):
+        for path in touched:
+            if path in trees["signal"]:
+                divergence[path] = tuple(busy.file_edit(base, refs["signal"], rev, path)
+                                         for rev in (delta_base, head))
+    lines += busy_upstream_lines(base, head, edits, divergence)
     if edits:
         lines += ["", "Replacements pair removed and added lines within each edit. The remaining lines count as "
                   "insertions or deletions. Decision lines flag possible Java/Kotlin conditions and loops on the new side.", ""]
         if totals.decisions:
-            lines.append("- Move branching into a Collie helper where possible. Test both the upstream default and the Collie path.")
+            lines.append("- Consider whether a Collie helper makes the branching clearer. Test both the upstream default and the Collie path.")
         if totals.deleted:
             lines.append("- Check deletions for behavior that must stay removed when Signal changes the same code.")
     if string_edits:
@@ -779,8 +786,18 @@ def pr_markdown(report):
     return "\n".join(lines).rstrip() + "\n"
 
 
-def busy_upstream_lines(base, head, edits):
-    """Report the check's thresholds without assuming the PR body contains a reason."""
+def divergence_summary(pairs):
+    """Count a replaced line once, with the same baseline on both sides."""
+    def counts(edits):
+        return (sum(e.hunks for e in edits), sum(e.replaced for e in edits),
+                sum(e.inserted for e in edits), sum(e.deleted for e in edits))
+    before, after = (counts(side) for side in zip(*pairs))
+    return ", ".join(f"{label} {a} → {b}" for label, a, b in
+                     zip(("hunks", "replaced", "inserted", "deleted"), before, after))
+
+
+def busy_upstream_lines(base, head, edits, divergence=None):
+    """Report the check's thresholds without assuming the PR body contains a comparison."""
     import check_upstream_hotspots as busy
     busy.REPO_DIR = REPO
     lines = [""]
@@ -794,15 +811,23 @@ def busy_upstream_lines(base, head, edits):
     except (OSError, subprocess.CalledProcessError):
         lines.append("Busy upstream files: unavailable.")
 
-    over = {row.path: row for row in rows if row.edit.over_budget()}
+    over = {row.path: row for row in rows if row.over_budget()}
+    if divergence:
+        lines += [f"**Cumulative difference from Signal** for {len(divergence)} touched "
+                  f"{'file' if len(divergence) == 1 else 'files'} "
+                  f"(PR merge base → head): {divergence_summary(divergence.values())}.", ""]
     if release and rows:
-        lines.append(f"**{len(over)} of {len(rows)} busy files over budget** "
-                     f"({busy.DEFAULT_MAX_HUNKS} hunks and {busy.MAX_REPLACED} replaced lines allowed per file). "
-                     f"Signal changed these files in {busy.DEFAULT_MIN_COMMITS}+ commits in the "
-                     f"{busy.DEFAULT_DAYS} days before {inline_code(release)}, or they conflicted in that merge.")
+        lines.append(f"**{len(over)} of {len(rows)} checked files over budget**. "
+                     f"Allow {busy.DEFAULT_MAX_HUNKS} hunks for files that conflicted in {inline_code(release)} "
+                     f"or changed in {busy.DEFAULT_MIN_COMMITS}+ Signal commits in the preceding {busy.DEFAULT_DAYS} days, "
+                     f"and {busy.SOURCE_MAX_HUNKS} for other upstream Java/Kotlin files. "
+                     f"Both limits allow {busy.MAX_REPLACED} replaced lines.")
     if over:
-        lines += ["", "**Required before merge** — reduce each flagged edit to a short hook or explain why "
-                  "that cannot work in the PR description with a `Hotspot reason: path: explanation` line per file."]
+        lines += ["", "**Required before merge**", "", busy.REVIEW_INSTRUCTION, "",
+                  "For each file still over budget, compare the chosen implementation with a concrete alternative "
+                  "in the PR description. Explain why the benefits outweigh the costs and cite evidence. "
+                  "Use one block per file with at least 20 characters per field.", "", "```",
+                  "Hotspot: path/to/file", *[f"{label}: <{prompt}>" for label, prompt in busy.COMPARISON.items()], "```"]
     # A recently deleted upstream path can still be in the required check.
     details = {row.path: row for row in rows}
     changes = {**edits, **{row.path: row.edit for row in rows}}
@@ -814,8 +839,10 @@ def busy_upstream_lines(base, head, edits):
         flag = "**Over budget** " if path in over else ""
         summary = details[path].summary() if path in details else changes[path].summary()
         lines.append(f"- {flag}{inline_code(path)} — {summary}")
+        if divergence and len(divergence) > 1 and path in divergence:
+            lines.append(f"  - Against Signal: {divergence_summary([divergence[path]])}")
     if len(ranked) > 12:
-        lines.append(f"Showing 12 of {len(ranked)} files. See Layer trailers for all busy files.")
+        lines.append(f"Showing 12 of {len(ranked)} files. See Layer trailers for all checked files.")
     return lines
 
 

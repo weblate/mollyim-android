@@ -120,7 +120,7 @@ jobs:
           fi
       - name: Keep edits to busy upstream files small
         env:
-          # Passed as data: the checker only searches it for "Hotspot reason:" lines.
+          # Passed as data: the checker only searches it for implementation comparisons.
           COLLIE_PR_BODY: ${{ github.event.pull_request.body }}
         run: |
           BASE="refs/remotes/origin/$GITHUB_BASE_REF"
