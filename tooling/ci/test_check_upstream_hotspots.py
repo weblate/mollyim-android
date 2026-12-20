@@ -20,6 +20,14 @@ QUIET = "app/src/main/java/Quiet.kt"
 GENERATED = "gradle/verification-metadata.xml"
 
 
+def comparison(path):
+    return (f"Hotspot: {path}\n"
+            "Choice: Apply the filter in the query before pagination.\n"
+            "Alternative: A wrapper is simpler but loses rows after pagination.\n"
+            "Compatibility: A wrapper changes page semantics while SQL keeps them.\n"
+            "Evidence: The mixed-account test fails with a wrapper.")
+
+
 class BusyUpstreamFileTests(unittest.TestCase):
     def setUp(self):
         self.tmp = TemporaryDirectory()
@@ -93,9 +101,43 @@ class BusyUpstreamFileTests(unittest.TestCase):
         self.commit("Scatter edits", "2026-06-15T00:00:00+00:00")
         ok, output = self.run_check()
         self.assertFalse(ok, output)
-        self.assertIn(f"{BUSY}: 3 hunks, 3 Signal commits (over budget)", output)
-        self.assertIn(f"Hotspot reason: {BUSY}:", output)
+        self.assertTrue(output.startswith("Implementation review required for 1 file."))
+        self.assertIn(f"{BUSY}: 3 hunks, 3 replaced", output)
+        self.assertLess(output.index("one shared hook"), output.index("--head HEAD"))
+        self.assertLess(output.index("--head HEAD"), output.index("Hotspot: "))
+        self.assertIn(f"Hotspot: {BUSY}", output)
         self.assertIn("FAIL: Busy upstream files", output)
+
+    def test_one_large_replacement_requires_a_real_reason(self):
+        self.edit_lines(BUSY, range(9))
+        self.commit("At limit", "2026-06-15T00:00:00+00:00")
+        self.assertTrue(self.run_check()[0])
+        self.edit_lines(BUSY, [9])
+        self.commit("Over limit", "2026-06-16T00:00:00+00:00")
+        ok, output = self.run_check()
+        self.assertFalse(ok, output)
+        self.assertIn("1 hunk, 10 replaced", output)
+        self.assertFalse(self.run_check(output)[0])
+        self.assertTrue(self.run_check(comparison(BUSY))[0])
+
+    def test_separate_insertions_and_deletions_are_not_replacements(self):
+        self.write(BUSY, "".join(self.read(BUSY).splitlines(True)[12:]) +
+                   "if (ready && allowed) run()\n// if (comment)\n" + "call()\n" * 12)
+        self.commit("Move behavior", "2026-06-15T00:00:00+00:00")
+        ok, output = self.run_check()
+        self.assertTrue(ok, output)
+        self.assertIn("2 hunks, 0 replaced, +14 inserted, -12 deleted, 1 decision", output)
+
+    def test_last_signal_conflict_counts_even_when_churn_is_low(self):
+        self.git("commit", "--amend", "-qm", "Merge Signal v1.0\n\nConflicts at merge time:\n"
+                 f"- {QUIET} (both modified)\n\nLayer: upgrade\nUpstream: signalapp/Signal-Android v1.0")
+        self.base = self.git("rev-parse", "HEAD").strip()
+        self.edit_lines(QUIET, range(10))
+        self.commit("Rewrite quiet file", "2026-06-15T00:00:00+00:00")
+        ok, output = self.run_check()
+        self.assertFalse(ok, output)
+        self.assertIn("conflicted in last Signal merge", output)
+        self.assertIn(f"Hotspot: {QUIET}", output)
 
     def test_edits_within_budget_quiet_files_and_generated_files_pass(self):
         self.edit_lines(BUSY, [2, 10])
@@ -104,17 +146,25 @@ class BusyUpstreamFileTests(unittest.TestCase):
         self.commit("Small hook", "2026-06-15T00:00:00+00:00")
         ok, output = self.run_check()
         self.assertTrue(ok, output)
-        self.assertNotIn(QUIET, output)
+        self.assertIn(f"{QUIET}: 5 hunks", output)
         self.assertNotIn(GENERATED, output)
 
     def test_reason_in_description_accepts_full_path_or_file_name(self):
         self.edit_lines(BUSY, [2, 10, 20])
         self.commit("Scatter edits", "2026-06-15T00:00:00+00:00")
-        for reasons in (f"Hotspot reason: {BUSY}: owner lookup must reach every query here",
-                        "- Hotspot reason: `Busy.kt` \u2014 owner lookup must reach every query here"):
+        for reasons in (comparison(BUSY), comparison("`Busy.kt`")):
             ok, output = self.run_check(reasons)
             self.assertTrue(ok, output)
-            self.assertIn("over budget, reason given", output)
+            self.assertIn("over budget, comparison provided", output)
+
+    def test_one_basename_cannot_excuse_two_files(self):
+        rows = [hotspots.BusyFile(path, hotspots.Edit(1, 10, 0, 0, 0), 6, False)
+                for path in ("a/Busy.kt", "b/Busy.kt")]
+        with patch.object(hotspots, "busy_file_edits", return_value=("v1", rows)):
+            ok, output = self.run_check(comparison("Busy.kt"))
+        self.assertFalse(ok, output)
+        for row in rows:
+            self.assertIn(f"Hotspot: {row.path}", output)
 
     def test_short_reason_is_not_accepted(self):
         self.edit_lines(BUSY, [2, 10, 20])
@@ -148,10 +198,33 @@ class BusyUpstreamFileTests(unittest.TestCase):
         self.assertTrue(ok, output)
         self.assertIn("SKIP: this range merges an upstream release", output)
 
-    def test_parse_reasons_requires_path_and_explanation(self):
-        reasons = hotspots.parse_reasons(
-            "Intro\nHotspot reason: a/B.kt: this needs every call site changed\nHotspot reason: C.kt\n")
-        self.assertEqual(reasons, {"a/B.kt": "this needs every call site changed"})
+    def test_comparison_requires_distinct_fields_and_evidence(self):
+        block = comparison(BUSY)
+        for incomplete in ("Hotspot reason: Busy.kt: this needs every call site changed",
+                           block.split("Evidence:")[0], block.split("Evidence:")[0] + "Evidence: <cite a real test here>",
+                           block.replace("A wrapper is simpler but loses rows after pagination.",
+                                         "Apply the filter in the query before pagination.")):
+            self.assertFalse(hotspots.compared_paths(incomplete))
+        self.assertEqual(hotspots.compared_paths(block + "\n" + comparison(QUIET)), {BUSY, QUIET})
+
+    def test_other_upstream_sources_allow_six_hunks_but_not_seven(self):
+        self.edit_lines(QUIET, range(0, 12, 2))
+        self.write("app/src/main/java/Collie.kt", "new code\n" * 50)
+        self.commit("At quiet limit", "2026-06-15T00:00:00+00:00")
+        ok, output = self.run_check()
+        self.assertTrue(ok, output)
+        self.assertNotIn("Collie.kt", output)
+        self.edit_lines(QUIET, [12])
+        self.commit("Above quiet limit", "2026-06-16T00:00:00+00:00")
+        ok, output = self.run_check()
+        self.assertFalse(ok, output)
+        self.assertIn("best overall option", output)
+        self.assertIn("Hotspot: " + QUIET, output)
+
+    def test_other_upstream_sources_share_the_replacement_limit(self):
+        self.edit_lines(QUIET, range(10))
+        self.commit("Rewrite quiet file", "2026-06-15T00:00:00+00:00")
+        self.assertFalse(self.run_check()[0])
 
 
 if __name__ == "__main__":

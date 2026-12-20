@@ -280,6 +280,7 @@ class ForkFootprintTests(unittest.TestCase):
     def test_workflow_run_outputs_bounded_base64_report_after_validation(self):
         base, head = "b" * 40, "a" * 40
         report = f"<!-- collie-fork-footprint -->\nBase: `{base}` · Head: `{head}`\n"
+        report += "measurement\n" * 6000 + "last file\n"
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             event, meta, output, summary = (root / name for name in ("event.json", "meta.json", "output", "summary"))
@@ -298,7 +299,9 @@ class ForkFootprintTests(unittest.TestCase):
             self.assertEqual(values["should_comment"], "true")
             self.assertEqual(values["repository"], "owner/repo")
             self.assertEqual(values["pr_number"], "7")
-            self.assertEqual(fp.base64.b64decode(values["report_b64"]).decode(), report)
+            posted = fp.base64.b64decode(values["report_b64"]).decode()
+            self.assertLessEqual(len(posted.encode()), fp.MAX_COMMENT_BYTES)
+            self.assertNotIn("last file", posted)
             self.assertEqual(summary.read_text(), report)
 
     def test_workflow_run_skips_comment_if_pr_moves_during_report_generation(self):
@@ -356,32 +359,117 @@ class ForkFootprintTests(unittest.TestCase):
                 self.assertEqual(fp.main(["pr-report", "--base", "base-full-sha", "--head", "head-full-sha", "--post-comment"]), 0)
             self.assertEqual(summary.read_text(), "## full report\n")
 
-    def test_pr_markdown_reports_full_shas(self):
+    @patch.object(fp, "target_policy_matches", return_value=True)
+    def test_pr_markdown_reports_full_shas(self, matches):
         report = {"base": "base-full-sha", "head": "head-full-sha", "upgrade_merges": [],
                   "upgrade_conflict_recurrence": [], "drift_intersection": [], "feature_collisions": []}
         with patch.object(fp, "upstream_merges", return_value=[]), patch.object(fp, "paths_between", return_value=[]), \
-                patch.object(fp, "busy_upstream_lines", return_value=[]):
+                patch("check_upstream_hotspots.range_has_upstream_merge", return_value=True):
             body = fp.pr_markdown(report)
         self.assertIn("Base: `base-full-sha` · Head: `head-full-sha`", body)
 
-    def test_busy_upstream_lines_use_the_required_check_rules(self):
+    @patch.object(fp, "target_policy_matches", return_value=True)
+    def test_pr_reports_only_upstream_edits_and_ranks_replacements_first(self, matches):
         import check_upstream_hotspots as busy
-        rows = [("app/Thread.kt", 24, 14), ("app/Small.kt", 1, 20)]
-        with patch.object(busy, "busy_file_edits", return_value=("v8.39.5", rows)) as edits:
-            lines = fp.busy_upstream_lines("base-sha", "head-sha")
-        edits.assert_called_once_with("base-sha", "head-sha")
-        text = "\n".join(lines)
-        self.assertIn("in the 180 days before `v8.39.5`): **2**; over the 3-hunk budget: **1**.", text)
-        self.assertIn("`app/Thread.kt` (24 hunks, 14 Signal commits)", text)
-        self.assertNotIn("Small.kt", text)
-        with patch.object(busy, "busy_file_edits", side_effect=subprocess.CalledProcessError(128, "git")):
-            self.assertEqual(fp.busy_upstream_lines("base-sha", "head-sha"), ["", "Busy upstream files: unavailable."])
+        report = {"base": "base", "head": "head", "delta_base": "ancestor",
+                  "upgrade_conflict_recurrence": [], "drift_intersection": []}
+        edits = {"A.kt": busy.Edit(1, 0, 30, 0, 2), "B.kt": busy.Edit(2, 4, 1, 3, 0)}
+        with patch.object(fp, "upstream_merges", return_value=[]), \
+                patch.object(fp, "latest_upstreams", return_value={"signal": "ref"}), \
+                patch.object(fp, "tree_blobs", return_value=edits), \
+                patch.object(fp, "paths_between", return_value=[*edits, "Collie.kt"]), \
+                patch.object(busy, "file_edit", side_effect=lambda *args: edits[args[-1]]) as measure, \
+                patch.object(busy, "range_has_upstream_merge", return_value=False), \
+                patch.object(busy, "busy_file_edits", return_value=("v1", [])):
+            body = fp.pr_markdown(report)
+        measure.assert_any_call("base", "ancestor", "head", "A.kt")
+        measure.assert_any_call("base", "ref", "ancestor", "A.kt")
+        measure.assert_any_call("base", "ref", "head", "A.kt")
+        self.assertIn("Cumulative difference from Signal", body)
+        self.assertIn("3 hunks, 4 replaced, +31 inserted, -3 deleted, 2 decision lines", body)
+        self.assertLess(body.index("B.kt"), body.index("A.kt"))
+        self.assertNotIn("Collie.kt", body)
 
-    def test_pr_upstream_counts_only_exact_paths_from_numstat_and_hunk_metadata(self):
-        with patch.object(fp, "diff_numstat", return_value={"node": (2, 1), "node/child.kt": (90, 0)}), \
-                patch.object(fp, "diff_hunk_metadata", return_value=(3, {"node": 3}, {})) as hunks:
-            self.assertEqual(fp.upstream_delta_stats("base", "head", ["node"]), (3, 2))
-        hunks.assert_called_once_with("base", "head", ["node"], attr_source=None)
+    def test_cumulative_difference_shrinks_when_signal_code_is_restored(self):
+        import check_upstream_hotspots as busy
+        pairs = [(busy.Edit(3, 5, 2, 1, 0), busy.Edit(0, 0, 0, 0, 0)),
+                 (busy.Edit(1, 2, 0, 0, 1), busy.Edit(1, 2, 0, 0, 1))]
+        self.assertEqual(fp.divergence_summary(pairs),
+                         "hunks 4 → 1, replaced 7 → 2, inserted 2 → 0, deleted 1 → 0")
+
+    @patch.object(fp, "target_policy_matches", return_value=True)
+    def test_busy_upstream_lines_use_the_required_check_rules(self, matches):
+        import check_upstream_hotspots as busy
+        rows = [busy.BusyFile("app/Thread.kt", busy.Edit(1, 10, 0, 0, 2), 1, True),
+                busy.BusyFile("app/Small.kt", busy.Edit(1, 1, 0, 0, 0), 20, False)]
+        with patch.object(busy, "range_has_upstream_merge", return_value=False), \
+                patch.object(busy, "busy_file_edits", return_value=("v8.39.5", rows)) as edits:
+            lines = fp.busy_upstream_lines("base-sha", "head-sha", {})
+        edits.assert_called_once_with("base-sha", "head-sha", edits={})
+        text = "\n".join(lines)
+        self.assertIn("1 of 2 checked files over budget", text)
+        self.assertIn("`app/Thread.kt` — 1 hunk, 10 replaced", text)
+        self.assertIn("conflicted in last Signal merge", text)
+        self.assertIn("Hotspot: path/to/file", text)
+        self.assertIn("best overall option", text)
+        self.assertIn("Alternative:", text)
+        self.assertIn("Evidence:", text)
+        self.assertLess(text.index("Thread.kt"), text.index("Small.kt"))
+        self.assertIn("| `app/Thread.kt` | 1 / 3 | **10 / 9** | — | Replacements, Branching, Prior conflict |", text)
+        self.assertNotIn("Scattered edits", text)
+        self.assertLess(text.index("Thread.kt"), text.index("### Investigate"))
+        self.assertLess(text.index("### Investigate"), text.index("### Verify"))
+        self.assertLess(text.index("--base base-sha --head HEAD"), text.index("<details>"))
+        self.assertLess(text.index("</details>"), text.index("Hotspot: path/to/file"))
+        with patch.object(busy, "range_has_upstream_merge", return_value=True):
+            self.assertIn("exempt", fp.busy_upstream_lines("base", "head", {})[0])
+
+    def test_publisher_does_not_prescribe_a_different_target_policy(self):
+        import check_upstream_hotspots as busy
+        rows = [busy.BusyFile("Busy.kt", busy.Edit(7, 1, 0, 0, 0), 8, False)]
+        with patch.object(fp, "ref_text", return_value="Hotspot reason: old policy") as read, \
+                patch.object(busy, "range_has_upstream_merge", return_value=False), \
+                patch.object(busy, "busy_file_edits", return_value=("v1", rows)):
+            body = "\n".join(fp.busy_upstream_lines("target", "head", {}))
+        read.assert_called_once_with("target", "tooling/ci/check_upstream_hotspots.py")
+        self.assertIn("Advisory only", body)
+        self.assertIn("Layer trailers", body)
+        self.assertIn("Busy.kt", body)
+        self.assertNotIn("Hotspot:", body)
+        self.assertNotIn("--base target", body)
+
+    @patch.object(fp, "target_policy_matches", return_value=True)
+    def test_all_flagged_files_precede_instructions_and_survive_before_details(self, matches):
+        import check_upstream_hotspots as busy
+        rows = [busy.BusyFile(f"app/File{i}.kt", busy.Edit(7, 0, 8, 0, 0), 1, False, 6)
+                for i in range(20)]
+        pair = (busy.Edit(4, 2, 1, 0, 0), busy.Edit(11, 2, 9, 0, 0))
+        revision = f"Base: `{'a'*40}` · Head: `{'b'*40}`"
+        with patch.object(busy, "range_has_upstream_merge", return_value=False), \
+                patch.object(busy, "busy_file_edits", return_value=("v1", rows)):
+            body = "\n".join(fp.busy_upstream_lines("a"*40, "b"*40, {}, {rows[0].path: pair}, [revision]))
+        table = body.partition("### Investigate")[0]
+        self.assertEqual(table.count("| `app/"), 20)
+        self.assertIn("**7 / 6** | 0 / 9 | 4 → 11 | Scattered edits, Existing changes", table)
+        with patch.object(fp, "MAX_COMMENT_BYTES", 3000):
+            short = fp.bounded_comment(body)
+            self.assertLessEqual(len(short.encode()), 3000)
+            self.assertIn(revision, short)
+            self.assertIn("Actions summary", short)
+            self.assertIn("### Verify", short)
+            self.assertIn("Hotspot: path/to/file", short)
+            self.assertEqual(fp.bounded_comment(short), short)
+
+    @patch.object(fp, "target_policy_matches", return_value=True)
+    def test_under_budget_and_unavailable_reports_never_prompt_for_exceptions(self, matches):
+        import check_upstream_hotspots as busy
+        rows = [busy.BusyFile("file.kt", busy.Edit(1, 1, 0, 0, 0), 9, False)]
+        with patch.object(busy, "range_has_upstream_merge", return_value=False), \
+                patch.object(busy, "busy_file_edits", side_effect=[("v1", rows), OSError()]):
+            clean, unavailable = ("\n".join(fp.busy_upstream_lines("base", "head", {})) for _ in range(2))
+        self.assertTrue(clean.startswith("## Within upstream edit limits"))
+        self.assertIn("unavailable", unavailable)
+        self.assertNotIn("Hotspot:", clean + unavailable)
 
     def test_domain_assignment_is_stable_and_covers_unknown_paths(self):
         self.assertEqual(fp.domain("app/src/main/java/AuthManager.kt")[0], "D2")
@@ -551,6 +639,9 @@ class ForkFootprintTests(unittest.TestCase):
             (root / "node").mkdir()
             (root / "node/child.kt").write_text("new child\n")
             run("add", "-A"); run("commit", "-qm", "head"); head = run("rev-parse", "HEAD")
+            import check_upstream_hotspots as busy
+            with patch.object(busy, "REPO_DIR", root):
+                self.assertEqual(busy.file_edit(base, base, head, "node"), busy.Edit(1, 0, 0, 1, 0))
             count, path_counts, spans = fp.diff_hunk_metadata(base, head, ["node", "node/child.kt"])
             self.assertEqual(count, 2)
             self.assertEqual(path_counts, {"node": 1, "node/child.kt": 1})
