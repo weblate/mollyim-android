@@ -36,7 +36,6 @@ import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.After
@@ -96,6 +95,8 @@ class ChatListViewModelTest {
     Dispatchers.setMain(testDispatcher)
     mockkObject(ChatListRepository, CollieFlags, CollieChatFolderRulesStore)
     every { CollieFlags.smartChatTabs } returns true
+    every { CollieFlags.criteriaRuleBuilder } returns true
+    every { CollieChatFolderRulesStore.criteria(any()) } returns null
     every { CollieChatFolderRulesStore.catchAll() } returns CollieCatchAllConfig()
 
     coEvery { ChatListRepository.getFolders() } answers { folders }
@@ -189,30 +190,35 @@ class ChatListViewModelTest {
 
   @Test
   fun `a restored folder re-resolves its criteria from the rules store after process death`() = runTest(testDispatcher) {
-    // Simulate the @IgnoredOnParcel loss: the rules store holds no rule yet, so both the fresh
-    // load and the saved-state restore see a null criteria. FAMILY is first so it is the selected
-    // folder both generations page.
+    // The saved record has no criteria, as after a Parcel round trip.
+    folders = listOf(ChatListFolderData(FAMILY), ChatListFolderData(ALL_CHATS))
+    ChatListViewModel(isArchived = false, savedStateHandle = savedStateHandle)
+    val fresh = CompletableDeferred<List<ChatListFolderData>>()
+    coEvery { ChatListRepository.getFolders() } coAnswers { fresh.await() }
     val criteria = CollieCriteriaSpec(domain = CriteriaDomain.CHAT)
-    val storedFamily = FAMILY.copy(criteria = null)
-    folders = listOf(ChatListFolderData(storedFamily), ChatListFolderData(ALL_CHATS))
-
-    mockkObject(CollieChatFolderRulesStore)
-    every { CollieChatFolderRulesStore.criteria(any()) } returns null
-
-    val first = ChatListViewModel(isArchived = false, savedStateHandle = savedStateHandle)
-    runCurrent()
-
-    // The rule is stored now; a later generation restores it from the store rather than paging
-    // with the null criteria the Parcel dropped. The fresh load still sees no rule, so only the
-    // restore path can carry it.
     every { CollieChatFolderRulesStore.criteria(FAMILY.chatFolderId) } returns criteria
 
-    val restored = ChatListViewModel(isArchived = false, savedStateHandle = savedStateHandle)
-    runCurrent()
+    ChatListViewModel(isArchived = false, savedStateHandle = savedStateHandle)
 
-    verify { ChatListRepository.createPagedData(match { it.criteria == criteria }, any(), any(), any()) }
+    verify(exactly = 1) { ChatListRepository.createPagedData(FAMILY.copy(criteria = criteria), UNFILTERED, false, any()) }
+    verify(exactly = 0) { CollieChatFolderRulesStore.criteria(ALL_CHATS.chatFolderId) }
 
-    unmockkObject(CollieChatFolderRulesStore)
+    // Removing only the rule in the fresh result must page the same folder again.
+    fresh.complete(folders)
+    verify(exactly = 2) { ChatListRepository.createPagedData(FAMILY, UNFILTERED, false, any()) }
+  }
+
+  @Test
+  fun `restoration skips the rules store when either feature is disabled`() = runTest(testDispatcher) {
+    folders = listOf(ChatListFolderData(FAMILY))
+    ChatListViewModel(isArchived = false, savedStateHandle = savedStateHandle)
+    every { CollieFlags.criteriaRuleBuilder } returns false
+    ChatListViewModel(isArchived = false, savedStateHandle = savedStateHandle)
+    every { CollieFlags.criteriaRuleBuilder } returns true
+    every { CollieFlags.smartChatTabs } returns false
+    ChatListViewModel(isArchived = false, savedStateHandle = savedStateHandle)
+
+    verify(exactly = 0) { CollieChatFolderRulesStore.criteria(any()) }
   }
 
   @Test

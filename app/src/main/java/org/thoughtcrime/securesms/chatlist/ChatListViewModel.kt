@@ -39,6 +39,7 @@ import org.thoughtcrime.securesms.conversationlist.model.ConversationFilter
 import org.thoughtcrime.securesms.database.ChatFolderQuery
 import org.thoughtcrime.securesms.database.CollieChatFolderSql
 import org.thoughtcrime.securesms.database.ThreadTable
+import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.search.SearchFilter
 import kotlin.time.AbstractLongTimeSource
 import kotlin.time.Duration
@@ -521,18 +522,17 @@ class ChatListViewModel(
     applyFolders()
   }
 
-  /**
-   * [ChatFolderRecord.criteria] is marked `@IgnoredOnParcel`, so a process-death restore through
-   * [SavedStateHandle] comes back with a null criteria even though the rule is still stored. The
-   * rules store is the source of truth and is read synchronously, so re-resolve each folder's
-   * criteria here rather than paging or running bulk folder actions against a null rule until the
-   * next [loadFolders] completes. Mirrors [org.thoughtcrime.securesms.database.ChatFolderTables]
-   * re-applying the stored rules when it loads folders from the database.
-   */
-  private fun List<ChatListFolderData>.withCriteriaRestored(): List<ChatListFolderData> =
-    map { folder ->
-      if (folder.record.criteria != null) folder else folder.copy(record = folder.record.copy(criteria = CollieChatFolderRulesStore.criteria(folder.record.chatFolderId)))
+  // Parcel drops criteria. Restore them before the first page or bulk action, while loadFolders is pending.
+  private fun List<ChatListFolderData>.withCriteriaRestored(): List<ChatListFolderData> {
+    if (!CollieFlags.smartChatTabs || !CollieFlags.criteriaRuleBuilder) return this
+
+    return map { folder ->
+      val record = folder.record
+      if (record.folderType == ChatFolderRecord.FolderType.ALL || record.criteria != null) return@map folder
+      val criteria = CollieChatFolderRulesStore.criteria(record.chatFolderId) ?: return@map folder
+      folder.copy(record = record.copy(criteria = criteria))
     }
+  }
 
   private fun applyFolders() {
     val visible = folders.filter { it.isVisible }
