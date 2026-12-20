@@ -30,6 +30,7 @@ import org.signal.core.ui.compose.EventDrivenViewModel
 import org.signal.core.util.logging.Log
 import org.signal.paging.PagingController
 import org.thoughtcrime.securesms.components.settings.app.chats.folders.ChatFolderRecord
+import org.thoughtcrime.securesms.components.settings.app.chats.folders.CollieChatFolderRulesStore
 import org.thoughtcrime.securesms.conversationlist.CollieChatFolderTabs
 import org.thoughtcrime.securesms.conversationlist.chatfilter.ConversationFilterRequest
 import org.thoughtcrime.securesms.conversationlist.chatfilter.ConversationFilterSource
@@ -38,6 +39,7 @@ import org.thoughtcrime.securesms.conversationlist.model.ConversationFilter
 import org.thoughtcrime.securesms.database.ChatFolderQuery
 import org.thoughtcrime.securesms.database.CollieChatFolderSql
 import org.thoughtcrime.securesms.database.ThreadTable
+import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.search.SearchFilter
 import kotlin.time.AbstractLongTimeSource
 import kotlin.time.Duration
@@ -93,7 +95,7 @@ class ChatListViewModel(
 
   init {
     savedStateHandle.get<SavedFolders>(SAVED_FOLDERS)?.let { saved ->
-      folders = saved.folders
+      folders = saved.folders.withCriteriaRestored()
       selectedFolderId = saved.selectedFolderId
       filterRequest = saved.filterRequest
       applyFolders()
@@ -521,6 +523,18 @@ class ChatListViewModel(
   private suspend fun loadFolders() {
     folders = ChatListRepository.getFolders()
     applyFolders()
+  }
+
+  // Parcel drops criteria. Restore them before the first page or bulk action, while loadFolders is pending.
+  private fun List<ChatListFolderData>.withCriteriaRestored(): List<ChatListFolderData> {
+    if (!CollieFlags.smartChatTabs || !CollieFlags.criteriaRuleBuilder) return this
+
+    return map { folder ->
+      val record = folder.record
+      if (record.folderType == ChatFolderRecord.FolderType.ALL || record.criteria != null) return@map folder
+      val criteria = CollieChatFolderRulesStore.criteria(record.chatFolderId) ?: return@map folder
+      folder.copy(record = record.copy(criteria = criteria))
+    }
   }
 
   private fun applyFolders() {

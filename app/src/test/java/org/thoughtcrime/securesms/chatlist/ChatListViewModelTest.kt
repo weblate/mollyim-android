@@ -46,6 +46,8 @@ import org.signal.core.models.recipients.RecipientId
 import org.signal.paging.PagingController
 import org.signal.paging.StateFlowPagedData
 import org.thoughtcrime.securesms.chatlist.ChatListTestData.thread
+import org.thoughtcrime.securesms.collie.criteria.CollieCriteriaSpec
+import org.thoughtcrime.securesms.collie.criteria.CriteriaDomain
 import org.thoughtcrime.securesms.components.settings.app.chats.folders.ChatFolderRecord
 import org.thoughtcrime.securesms.components.settings.app.chats.folders.CollieCatchAllConfig
 import org.thoughtcrime.securesms.components.settings.app.chats.folders.CollieCatchAllMode
@@ -93,6 +95,8 @@ class ChatListViewModelTest {
     Dispatchers.setMain(testDispatcher)
     mockkObject(ChatListRepository, CollieFlags, CollieChatFolderRulesStore)
     every { CollieFlags.smartChatTabs } returns true
+    every { CollieFlags.criteriaRuleBuilder } returns true
+    every { CollieChatFolderRulesStore.criteria(any()) } returns null
     every { CollieChatFolderRulesStore.catchAll() } returns CollieCatchAllConfig()
 
     coEvery { ChatListRepository.getFolders() } answers { folders }
@@ -183,6 +187,39 @@ class ChatListViewModelTest {
     val viewModel = ChatListViewModel(isArchived = true, savedStateHandle = savedStateHandle)
 
     assertThat(viewModel.state.value.folders).isEmpty()
+  }
+
+  @Test
+  fun `a restored folder re-resolves its criteria from the rules store after process death`() = runTest(testDispatcher) {
+    // The saved record has no criteria, as after a Parcel round trip.
+    folders = listOf(ChatListFolderData(FAMILY), ChatListFolderData(ALL_CHATS))
+    ChatListViewModel(isArchived = false, savedStateHandle = savedStateHandle)
+    val fresh = CompletableDeferred<List<ChatListFolderData>>()
+    coEvery { ChatListRepository.getFolders() } coAnswers { fresh.await() }
+    val criteria = CollieCriteriaSpec(domain = CriteriaDomain.CHAT)
+    every { CollieChatFolderRulesStore.criteria(FAMILY.chatFolderId) } returns criteria
+
+    ChatListViewModel(isArchived = false, savedStateHandle = savedStateHandle)
+
+    verify(exactly = 1) { ChatListRepository.createPagedData(FAMILY.copy(criteria = criteria), UNFILTERED, false, any()) }
+    verify(exactly = 0) { CollieChatFolderRulesStore.criteria(ALL_CHATS.chatFolderId) }
+
+    // Removing only the rule in the fresh result must page the same folder again.
+    fresh.complete(folders)
+    verify(exactly = 2) { ChatListRepository.createPagedData(FAMILY, UNFILTERED, false, any()) }
+  }
+
+  @Test
+  fun `restoration skips the rules store when either feature is disabled`() = runTest(testDispatcher) {
+    folders = listOf(ChatListFolderData(FAMILY))
+    ChatListViewModel(isArchived = false, savedStateHandle = savedStateHandle)
+    every { CollieFlags.criteriaRuleBuilder } returns false
+    ChatListViewModel(isArchived = false, savedStateHandle = savedStateHandle)
+    every { CollieFlags.criteriaRuleBuilder } returns true
+    every { CollieFlags.smartChatTabs } returns false
+    ChatListViewModel(isArchived = false, savedStateHandle = savedStateHandle)
+
+    verify(exactly = 0) { CollieChatFolderRulesStore.criteria(any()) }
   }
 
   @Test
