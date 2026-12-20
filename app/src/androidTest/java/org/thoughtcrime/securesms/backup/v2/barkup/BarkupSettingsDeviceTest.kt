@@ -62,6 +62,10 @@ class BarkupSettingsDeviceTest {
         withScreenSecurityTemporarilyDisabled(scenario) {
           capture("on-device-backup-before-media-selection")
           compose.onNodeWithText(create).performClick()
+          if (!org.thoughtcrime.securesms.flags.CollieFlags.backupMediaSelection) {
+            compose.onNodeWithText(picker).assertDoesNotExist()
+            return
+          }
           await(picker)
           capture("on-device-backup-all-media")
           compose.onNodeWithText(context.getString(R.string.BackupMediaSelection__videos)).performClick()
