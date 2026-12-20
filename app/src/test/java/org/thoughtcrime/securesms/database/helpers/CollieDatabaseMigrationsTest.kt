@@ -27,6 +27,7 @@ import org.signal.core.database.getIndexes
 import org.signal.core.database.select
 import org.signal.core.database.withinTransaction
 import org.signal.core.util.crypto.AttachmentSecret
+import org.signal.core.util.readToList
 import org.signal.core.util.readToSingleObject
 import org.signal.core.util.requireInt
 import org.signal.core.util.requireIntOrNull
@@ -77,8 +78,8 @@ class CollieDatabaseMigrationsTest {
     db.execSQL("INSERT OR IGNORE INTO recipient (_id) VALUES (10)")
     db.execSQL("INSERT OR IGNORE INTO thread (_id, recipient_id) VALUES (20, 10)")
     db.execSQL(
-      "INSERT INTO message (_id, date_sent, date_received, thread_id, from_recipient_id, to_recipient_id, type, body) VALUES (?, 100, 101, 20, 10, 10, 1, ?)",
-      arrayOf(id, body)
+      "INSERT INTO message (_id, date_sent, date_received, thread_id, from_recipient_id, to_recipient_id, type, body) VALUES (?, ?, 101, 20, 10, 10, 1, ?)",
+      arrayOf(id, id, body)
     )
   }
 
@@ -91,7 +92,7 @@ class CollieDatabaseMigrationsTest {
   @Test
   fun signalDatabaseVersionStaysAlignedWithUpstream342() {
     assertThat(SignalDatabaseMigrations.DATABASE_VERSION).isEqualTo(342)
-    assertThat(CollieDatabaseMigrations.DATABASE_VERSION).isEqualTo(3)
+    assertThat(CollieDatabaseMigrations.DATABASE_VERSION).isEqualTo(5)
   }
 
   @Test
@@ -106,6 +107,45 @@ class CollieDatabaseMigrationsTest {
       MessageTable.LOCAL_EVENT_EXPIRES_AT
     )
     assertThat(hasLocalEventExpiryIndex(db)).isTrue()
+    assertThat(db.getIndexes().map { it.name }).containsAll(MessageTable.INDEX_SHARED_LINK_DATE, MessageTable.INDEX_THREAD_SHARED_LINK_DATE)
+  }
+
+  @Test
+  fun collieVersionThreeIndexesExistingLinksWithoutChangingSignalVersion() {
+    val db = freshDatabaseRule.writeableDatabase
+    db.version = SignalDatabaseMigrations.DATABASE_VERSION
+    db.execSQL("DROP INDEX ${MessageTable.INDEX_SHARED_LINK_DATE}")
+    db.execSQL("DROP INDEX ${MessageTable.INDEX_THREAD_SHARED_LINK_DATE}")
+    db.execSQL("UPDATE ${CollieDatabaseMigrations.META_TABLE_NAME} SET schema_version = 3")
+    insertMessage(db, id = 30)
+    insertMessage(db, id = 31, body = "See HtTpS://signal.org")
+
+    createSignalDatabaseHelper().ensureCollieSchemaOnOpen(db)
+
+    assertThat(db.version).isEqualTo(SignalDatabaseMigrations.DATABASE_VERSION)
+    assertThat(CollieDatabaseMigrations.getAppliedVersion(db)).isEqualTo(CollieDatabaseMigrations.DATABASE_VERSION)
+    val candidates = db.query("SELECT _id FROM message INDEXED BY ${MessageTable.INDEX_SHARED_LINK_DATE} WHERE ${MessageTable.SHARED_LINK_CANDIDATE}")
+      .readToList { it.requireLong(MessageTable.ID) }
+    assertThat(candidates).isEqualTo(listOf(31L))
+    assertThat(db.getIndexes().any { it.name == MessageTable.INDEX_THREAD_SHARED_LINK_DATE }).isTrue()
+  }
+
+  @Test
+  fun collieVersionFourAddsThreadSeekAndKeepsAllChatsIndex() {
+    val db = freshDatabaseRule.writeableDatabase
+    db.execSQL("DROP INDEX ${MessageTable.INDEX_THREAD_SHARED_LINK_DATE}")
+    db.execSQL("UPDATE ${CollieDatabaseMigrations.META_TABLE_NAME} SET schema_version = 4")
+    insertMessage(db, body = "https://signal.org")
+
+    createSignalDatabaseHelper().ensureCollieSchemaOnOpen(db)
+
+    val indexes = db.getIndexes().associateBy { it.name }
+    assertThat(indexes.getValue(MessageTable.INDEX_SHARED_LINK_DATE).columns).isEqualTo(listOf(MessageTable.DATE_RECEIVED, MessageTable.THREAD_ID))
+    assertThat(indexes.getValue(MessageTable.INDEX_THREAD_SHARED_LINK_DATE).columns).isEqualTo(listOf(MessageTable.THREAD_ID, MessageTable.DATE_RECEIVED))
+    val links = db.query("SELECT _id FROM message INDEXED BY ${MessageTable.INDEX_THREAD_SHARED_LINK_DATE} WHERE thread_id = 20 AND ${MessageTable.SHARED_LINK_CANDIDATE}")
+      .readToList { it.requireLong(MessageTable.ID) }
+    assertThat(links).isEqualTo(listOf(30L))
+    assertThat(CollieDatabaseMigrations.getAppliedVersion(db)).isEqualTo(CollieDatabaseMigrations.DATABASE_VERSION)
   }
 
   @Test
@@ -119,7 +159,7 @@ class CollieDatabaseMigrationsTest {
     createSignalDatabaseHelper().ensureCollieSchemaOnOpen(db)
 
     assertThat(db.version).isEqualTo(333)
-    assertThat(CollieDatabaseMigrations.getAppliedVersion(db)).isEqualTo(3)
+    assertThat(CollieDatabaseMigrations.getAppliedVersion(db)).isEqualTo(CollieDatabaseMigrations.DATABASE_VERSION)
     assertThat(SqlUtil.tableExists(db, CollieDeleteSanitizer.TABLE_NAME)).isTrue()
     assertThat(CollieDeleteSanitizer.pendingGeneration(db)).isNull()
     db.query("SELECT body FROM message WHERE _id = 30").use {
@@ -411,7 +451,7 @@ class CollieDatabaseMigrationsTest {
   private fun createBase333Database(jdbcDb: JdbcSqliteDatabase): SQLiteDatabase {
     jdbcDb.execSQL("CREATE TABLE recipient (_id INTEGER PRIMARY KEY)")
     jdbcDb.execSQL("CREATE TABLE thread (_id INTEGER PRIMARY KEY, recipient_id INTEGER NOT NULL)")
-    jdbcDb.execSQL("CREATE TABLE message (_id INTEGER PRIMARY KEY, date_sent INTEGER NOT NULL, date_received INTEGER NOT NULL, thread_id INTEGER NOT NULL, from_recipient_id INTEGER NOT NULL, to_recipient_id INTEGER NOT NULL, type INTEGER NOT NULL, body TEXT)")
+    jdbcDb.execSQL("CREATE TABLE message (_id INTEGER PRIMARY KEY, date_sent INTEGER NOT NULL, date_received INTEGER NOT NULL, thread_id INTEGER NOT NULL, from_recipient_id INTEGER NOT NULL, to_recipient_id INTEGER NOT NULL, type INTEGER NOT NULL, body TEXT, link_previews TEXT)")
     return TestSignalSQLiteDatabase(jdbcDb).apply { version = 333 }
   }
 

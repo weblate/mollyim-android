@@ -182,6 +182,63 @@ class MediaTableTest_linkPreviewMedia {
   }
 
   @Test
+  fun `all chats counts and pages only HTTPS body links and locally stored previews`() {
+    val allChats = MediaTable.ALL_THREADS.toLong()
+    val threadId = fixtures.createThread()
+    val link = fixtures.insertMessage(threadId, body = "See HtTpS://signal.org")
+    fixtures.insertMessage(threadId, body = "http://signal.org")
+    fixtures.insertMessage(threadId, body = "https://signal.org/later", scheduledDate = 123)
+    fixtures.insertMessage(threadId, linkPreviews = LINK_PREVIEWS)
+    val preview = fixtures.insertMessage(threadId, linkPreviews = LINK_PREVIEWS)
+    fixtures.insertAttachment(preview)
+
+    val media = SignalDatabase.media
+    assertThat(media.getLinkMediaCountForThread(allChats)).isEqualTo(2)
+    assertThat(media.getAllMediaCountForThread(allChats)).isEqualTo(2)
+    assertThat(media.getLinkMediaForThread(allChats, Sorting.Newest).readRecords().map { it.messageId }).containsExactly(preview, link)
+    assertThat(media.getAllMediaForThread(allChats, Sorting.Newest, limit = 1, offset = 1).readRecords().single().messageId).isEqualTo(link)
+  }
+
+  @Test
+  fun `oldest pages and counts keep body links and attachments separate across chats at the same timestamp`() {
+    val first = fixtures.createThread()
+    val other = fixtures.createThread()
+    val link = fixtures.insertMessage(first, body = "https://signal.org/first")
+    val otherLink = fixtures.insertMessage(other, body = "https://signal.org/other")
+    val image = fixtures.insertMessage(first, linkPreviews = null)
+    fixtures.insertAttachment(image)
+    val document = fixtures.insertMessage(first, body = "https://signal.org/file")
+    fixtures.insertAttachment(document, contentType = "application/pdf")
+    val preview = fixtures.insertMessage(first, linkPreviews = LINK_PREVIEWS)
+    fixtures.insertAttachment(preview)
+    SignalDatabase.writableDatabase.execSQL("UPDATE message SET date_received = 123")
+
+    val media = SignalDatabase.media
+    val allChats = MediaTable.ALL_THREADS.toLong()
+    assertThat(media.getLinkMediaCountForThread(first)).isEqualTo(2)
+    assertThat(media.getAllMediaCountForThread(first)).isEqualTo(4)
+    assertThat(media.getAllMediaCountForThread(allChats)).isEqualTo(5)
+    assertThat(media.getAllMediaForThread(first, Sorting.Oldest).readRecords().map { it.messageId }).containsExactly(link, image, document, preview)
+    val pages = listOf(0, 2, 4).flatMap { media.getAllMediaForThread(allChats, Sorting.Oldest, limit = 2, offset = it).readRecords() }
+    assertThat(pages.map { it.messageId }).containsExactly(link, otherLink, image, document, preview)
+  }
+
+  @Test
+  fun `largest pages break ties between attachmentless links by message id even when received out of order`() {
+    val allChats = MediaTable.ALL_THREADS.toLong()
+    val threadId = fixtures.createThread()
+    val first = fixtures.insertMessage(threadId, body = "https://signal.org/first")
+    val second = fixtures.insertMessage(threadId, body = "https://signal.org/second")
+    SignalDatabase.writableDatabase.execSQL("UPDATE message SET date_received = 1 WHERE _id = ?", arrayOf(second))
+
+    val media = SignalDatabase.media
+    val links = (0..1).map { media.getLinkMediaForThread(allChats, Sorting.Largest, limit = 1, offset = it).readRecords().single().messageId }
+    val all = (0..1).map { media.getAllMediaForThread(allChats, Sorting.Largest, limit = 1, offset = it).readRecords().single().messageId }
+    assertThat(links).containsExactly(first, second)
+    assertThat(all).containsExactly(first, second)
+  }
+
+  @Test
   fun `given a message with previews disabled, when I get link media, then its body link is listed`() {
     val threadId = fixtures.createThread()
     fixtures.insertMessage(threadId, body = "A link https://signal.org/help")

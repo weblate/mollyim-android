@@ -102,6 +102,13 @@ class MediaTable internal constructor(context: Context?, databaseHelper: SignalD
         LEFT JOIN ${ThreadTable.TABLE_NAME} ON ${ThreadTable.TABLE_NAME}.${ThreadTable.ID} = ${MessageTable.TABLE_NAME}.${MessageTable.THREAD_ID}
       """
 
+    /** Start with attachments even when SQLite estimates that very few messages are non-stories. */
+    private const val MEDIA_QUERY_TABLES_BY_ATTACHMENT = """
+        ${AttachmentTable.TABLE_NAME}
+        CROSS JOIN ${MessageTable.TABLE_NAME} ON ${AttachmentTable.TABLE_NAME}.${AttachmentTable.MESSAGE_ID} = ${MessageTable.TABLE_NAME}.${MessageTable.ID}
+        LEFT JOIN ${ThreadTable.TABLE_NAME} ON ${ThreadTable.TABLE_NAME}.${ThreadTable.ID} = ${MessageTable.TABLE_NAME}.${MessageTable.THREAD_ID}
+      """
+
     /** Attachments read largest first from the size index, so an all-chats page can stop once it has its rows. */
     private const val MEDIA_QUERY_TABLES_BY_SIZE = """
         ${AttachmentTable.TABLE_NAME} INDEXED BY ${AttachmentTable.MEDIA_OVERVIEW_SIZE_INDEX}
@@ -280,12 +287,13 @@ class MediaTable internal constructor(context: Context?, databaseHelper: SignalD
   }
 
   /**
-   * Every attachment and link in the thread. Each half comes out of its own index already in order, so
-   * SQLite merges them and can stop at the page instead of sorting both in full.
+   * Every attachment and link in the thread. For a single chat, both date indexes stream in receive
+   * order so SQLite can stop at the end of the page.
    */
   @JvmOverloads
   fun getAllMediaForThread(threadId: Long, sorting: Sorting, limit: Int = 0, offset: Int = 0): Cursor {
-    val query = allMediaQuery(threadId, mediaSource(threadId, sorting))
+    val attachments = allMediaAttachmentsQuery(threadId, sorting)
+    val query = "$attachments UNION ALL ${threadLinkMediaQuery(threadId)}"
       .projectedSortedBy(sorting)
       .paged(limit, offset)
 
@@ -294,7 +302,12 @@ class MediaTable internal constructor(context: Context?, databaseHelper: SignalD
 
   /** How many rows [getAllMediaForThread] would return for the thread. */
   fun getAllMediaCountForThread(threadId: Long): Int {
-    return count(allMediaQuery(threadId, countSource(threadId)), null)
+    // Count both branches in one snapshot without materializing the full UNION ALL projection.
+    val query = """
+      SELECT (SELECT COUNT(*) FROM (${allMediaAttachmentsQuery(threadId)}))
+           + (SELECT COUNT(*) FROM (${threadLinkMediaQuery(threadId)}))
+    """
+    return readableDatabase.rawQuery(query, null).readToSingleInt(0)
   }
 
   /**
@@ -430,20 +443,25 @@ class MediaTable internal constructor(context: Context?, databaseHelper: SignalD
       """
   }
 
-  /** Every non-link attachment plus every link, unordered. */
-  private fun allMediaQuery(threadId: Long, source: String): String {
-    val allMediaSubquery = """
+  /** Non-link attachments in the All tab. Only a single chat has a covering message index here. */
+  private fun allMediaAttachmentsQuery(threadId: Long, sorting: Sorting? = null): String {
+    val allThreads = threadId == ALL_THREADS.toLong()
+    val source = when {
+      allThreads && sorting != Sorting.Largest -> "$MEDIA_QUERY_TABLES_BY_ATTACHMENT WHERE ${threadSubqueryFilter(threadId)}"
+      sorting != null -> mediaSource(threadId, sorting)
+      else -> countSource(threadId)
+    }
+    val excludePreview = if (allThreads) "NOT $LINK_PREVIEW_THUMBNAIL_CONDITION" else NOT_LINK_PREVIEW_THUMBNAIL_CONDITION
+    return """
       SELECT
         $MEDIA_QUERY_PROJECTION
       FROM
         $source AND
         ${availabilityCondition(threadId)} AND
         ${AttachmentTable.CONTENT_TYPE} NOT LIKE 'text/x-signal-plain' AND
-        $NOT_LINK_PREVIEW_THUMBNAIL_CONDITION AND
+        $excludePreview AND
         $MEDIA_QUERY_CONDITIONS
       """
-
-    return "$allMediaSubquery UNION ALL ${threadLinkMediaQuery(threadId)}"
   }
 
   /** Links in [threadId], in received order. The global view requires stored preview images for the preview branch. */
@@ -455,13 +473,17 @@ class MediaTable internal constructor(context: Context?, databaseHelper: SignalD
       "${MessageTable.TABLE_NAME}.${MessageTable.THREAD_ID} = $threadId"
     }
 
-    val messages = if (CollieFlags.previewIndependentSharedLinks) {
-      MessageTable.TABLE_NAME
-    } else {
-      "${MessageTable.TABLE_NAME} INDEXED BY ${MessageTable.INDEX_LINK_PREVIEW_DATE}"
+    val includeBodyLinks = CollieFlags.previewIndependentSharedLinks
+    val index = when {
+      !includeBodyLinks -> MessageTable.INDEX_LINK_PREVIEW_DATE
+      allThreads -> MessageTable.INDEX_SHARED_LINK_DATE
+      else -> MessageTable.INDEX_THREAD_SHARED_LINK_DATE
     }
-
-    return linkMediaQuery(filter = filter, messages = messages, requireStoredPreviewImage = allThreads)
+    return linkMediaQuery(
+      filter = if (includeBodyLinks) "$filter AND ${MessageTable.SHARED_LINK_CANDIDATE}" else filter,
+      messages = "${MessageTable.TABLE_NAME} INDEXED BY $index",
+      requireStoredPreviewImage = allThreads
+    )
   }
 
   /** What makes a non-gallery attachment listable in [threadId]. */
@@ -741,7 +763,8 @@ class MediaTable internal constructor(context: Context?, databaseHelper: SignalD
         ${AttachmentTable.TABLE_NAME}.${AttachmentTable.DISPLAY_ORDER} DESC,
         ${AttachmentTable.TABLE_NAME}.${AttachmentTable.ID} DESC
       """,
-      "${AttachmentTable.DATA_SIZE} DESC, ${AttachmentTable.DISPLAY_ORDER} DESC, ${AttachmentTable.ID} DESC"
+      // Links without attachments tie on all three attachment columns. Keep pages stable across indexes.
+      "${AttachmentTable.DATA_SIZE} DESC, ${AttachmentTable.DISPLAY_ORDER} DESC, ${AttachmentTable.ID} DESC, $MEDIA_MESSAGE_ID ASC"
     );
 
     val orderBy: String = " ORDER BY $order"
