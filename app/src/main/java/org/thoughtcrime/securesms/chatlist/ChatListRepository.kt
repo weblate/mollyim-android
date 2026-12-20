@@ -25,7 +25,10 @@ import org.signal.remoteconfig.RemoteConfig
 import org.thoughtcrime.securesms.backup.v2.ArchiveRestoreProgress
 import org.thoughtcrime.securesms.components.settings.app.chats.folders.ChatFolderRecord
 import org.thoughtcrime.securesms.components.settings.app.chats.folders.ChatFoldersRepository
+import org.thoughtcrime.securesms.components.settings.app.chats.folders.CollieCatchAllConfig
+import org.thoughtcrime.securesms.components.settings.app.chats.folders.CollieChatFolderRulesStore
 import org.thoughtcrime.securesms.components.spoiler.SpoilerAnnotation
+import org.thoughtcrime.securesms.conversationlist.CollieChatFolderTabs
 import org.thoughtcrime.securesms.conversationlist.ConversationListDataSource
 import org.thoughtcrime.securesms.conversationlist.chatfilter.ConversationFilterRequest
 import org.thoughtcrime.securesms.conversationlist.chatfilter.ConversationFilterSource
@@ -36,6 +39,7 @@ import org.thoughtcrime.securesms.database.RxDatabaseObserver
 import org.thoughtcrime.securesms.database.SignalDatabase
 import org.thoughtcrime.securesms.database.model.ThreadWithRecipient
 import org.thoughtcrime.securesms.dependencies.AppDependencies
+import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.jobs.RefreshOwnProfileJob
 import org.thoughtcrime.securesms.keyvalue.AccountValues
 import org.thoughtcrime.securesms.keyvalue.SignalStore
@@ -80,9 +84,19 @@ object ChatListRepository {
         val folders = ChatFoldersRepository.getCurrentFolders()
         val contents = if (folders.size > 1) ChatFoldersRepository.getUnreadCountAndEmptyAndMutedStatusForFolders(folders) else emptyMap()
 
+        val catchAll = if (CollieFlags.smartChatTabs) CollieChatFolderRulesStore.catchAll() else CollieCatchAllConfig()
+        val visibleIds = CollieChatFolderTabs.visibleFolders(folders, catchAll).mapTo(HashSet()) { it.id }
+
         folders.map { folder ->
           val (unreadCount, isEmpty, isMuted) = contents[folder.id] ?: Triple(0, false, false)
-          ChatListFolderData(record = folder, unreadCount = unreadCount, isEmpty = isEmpty, isMuted = isMuted)
+          ChatListFolderData(
+            record = folder,
+            unreadCount = unreadCount,
+            isEmpty = isEmpty,
+            isMuted = isMuted,
+            isVisible = folder.id in visibleIds,
+            catchAllName = CollieChatFolderTabs.catchAllName(folder, catchAll)
+          )
         }
       } finally {
         SignalTrace.endSection()

@@ -48,7 +48,7 @@ import org.signal.storage.keyvalue.LabsValues
 import org.signal.storage.keyvalue.UiHintValues
 import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.avatar.fallback.FallbackAvatar
-import org.thoughtcrime.securesms.conversation.ConversationAdapter
+import org.thoughtcrime.securesms.conversation.v2.ConversationAdapterV2
 import org.thoughtcrime.securesms.conversation.ConversationItem
 import org.thoughtcrime.securesms.conversation.ConversationItemDisplayMode
 import org.thoughtcrime.securesms.conversation.ConversationMessage
@@ -212,7 +212,7 @@ class StarredMessagesUxPolishTest {
   @Test
   fun `inline unstar button is not shown in Standard display mode and hides when recycled from Starred mode`() {
     val item = inflateConversationItem()
-    val listener = mockk<ConversationAdapter.ItemClickListener>(relaxed = true)
+    val listener = mockk<ConversationAdapterV2.ItemClickListener>(relaxed = true)
     item.setEventListener(listener)
 
     bindItem(item, messageId = 10L, displayMode = ConversationItemDisplayMode.Standard)
@@ -244,7 +244,7 @@ class StarredMessagesUxPolishTest {
     activity.setContentView(container)
 
     val item = inflateConversationItem()
-    val listener = mockk<ConversationAdapter.ItemClickListener>(relaxed = true)
+    val listener = mockk<ConversationAdapterV2.ItemClickListener>(relaxed = true)
     item.setEventListener(listener)
 
     bindItem(item, messageId = 88L, displayMode = ConversationItemDisplayMode.Starred)
@@ -284,7 +284,7 @@ class StarredMessagesUxPolishTest {
     assertEquals(View.GONE, textUnstar!!.visibility)
     assertEquals("Unstar", textUnstar.contentDescription.toString())
 
-    val clickListener = mockk<ConversationAdapter.ItemClickListener>(relaxed = true)
+    val clickListener = mockk<ConversationAdapterV2.ItemClickListener>(relaxed = true)
     var currentDisplayMode: ConversationItemDisplayMode = ConversationItemDisplayMode.Starred
     val v2Context = mockk<V2ConversationContext>(relaxed = true) {
       every { displayMode } answers { currentDisplayMode }

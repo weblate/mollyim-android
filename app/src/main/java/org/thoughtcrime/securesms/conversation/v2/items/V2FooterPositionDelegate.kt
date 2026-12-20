@@ -28,6 +28,7 @@ class V2FooterPositionDelegate private constructor(
   private val body: EmojiTextView,
   private val footerSpacer: Space?,
   private val thumbnailView: Stub<V2ConversationItemThumbnail>?,
+  private val alert: View?,
   private val translation: View? = null
 ) : V2ConversationItemLayout.OnMeasureListener {
 
@@ -45,6 +46,7 @@ class V2FooterPositionDelegate private constructor(
     binding.body,
     binding.footerSpace,
     null,
+    binding.alert,
     binding.translation?.container
   )
 
@@ -60,7 +62,8 @@ class V2FooterPositionDelegate private constructor(
     binding.textBridge.bodyWrapper,
     binding.textBridge.body,
     binding.textBridge.footerSpace,
-    binding.thumbnailStub
+    binding.thumbnailStub,
+    binding.textBridge.alert
   )
 
   private val gutters = 48.dp + 16.dp
@@ -98,7 +101,7 @@ class V2FooterPositionDelegate private constructor(
     val maxWidth = if (thumbnailView?.isVisible == true) {
       thumbnailView.get().layoutParams.width
     } else {
-      root.measuredWidth - gutters
+      root.measuredWidth - gutters - (if (alert?.visible == true) alert.measuredWidth else 0)
     }
 
     val lastLineWidth = body.lastLineWidth
@@ -182,6 +185,7 @@ class V2FooterPositionDelegate private constructor(
    */
   private fun footerSignature(): Int {
     var signature = if (thumbnailView?.isVisible == true) thumbnailView.get().layoutParams.width else -1
+    signature = signature * 31 + (if (alert?.visible == true) alert.measuredWidth else 0)
     for (view in footerViews) {
       signature = signature * 31 + (if (view.visible) 1 else 0)
       if (view is TextView) {

@@ -145,7 +145,7 @@ class MollyNotificationsSettingsScreenTest {
     messageNotificationsState = MessageNotificationsState(
       notificationsEnabled = true, canEnableNotifications = true, sound = Uri.EMPTY, vibrateEnabled = true,
       ledColor = "blue", ledBlink = "", inChatSoundsEnabled = true, repeatAlerts = 1, messagePrivacy = "",
-      priority = 1, troubleshootNotifications = true, reactionNotificationEnabled = true, unreadReminderEnabled = true,
+      priority = 1, troubleshootReason = NotificationsSettingsRepository.TroubleshootReason.BATTERY_OPTIMIZATION, reactionNotificationEnabled = true, unreadReminderEnabled = true,
       allowCallsWhileMuted = false, allowMentionsWhileMuted = false, allowRepliesWhileMuted = false
     ),
     callNotificationsState = CallNotificationsState(true, true, Uri.EMPTY, true),

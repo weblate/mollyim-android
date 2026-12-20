@@ -12,20 +12,29 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import im.molly.unifiedpush.lifecycle.UnifiedPushAccountTransition
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 import org.signal.core.util.PendingIntentFlags.mutable
+import org.signal.core.util.concurrent.SignalDispatchers
 import org.signal.core.util.concurrent.SignalExecutors
 import org.signal.core.util.logging.Log
-import org.signal.remoteconfig.RemoteConfig
 import org.thoughtcrime.securesms.MainActivity
 import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.thoughtcrime.securesms.jobs.MessageFetchJob
+import org.thoughtcrime.securesms.jobs.SendDeliveryReceiptJob
+import org.thoughtcrime.securesms.messages.DrainResult
 import org.thoughtcrime.securesms.messages.WebSocketDrainer
 import org.thoughtcrime.securesms.notifications.NotificationChannels
 import org.thoughtcrime.securesms.notifications.NotificationIds
 import org.thoughtcrime.securesms.util.SignalLocalMetrics
 import org.thoughtcrime.securesms.util.concurrent.SerialMonoLifoExecutor
 import kotlin.time.Duration.Companion.minutes
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * Our goals with FCM processing are as follows:
@@ -52,6 +61,11 @@ object FcmFetchManager {
 
   private val KEEP_ALIVE_TOKEN = "FcmFetch"
 
+  @VisibleForTesting
+  internal const val DELIVERY_RECEIPTS_KEY = "delivery-receipts"
+  private val DELIVERY_RECEIPTS_TIMEOUT = 15.seconds
+  private val DELIVERY_RECEIPTS_SETTLE = 1.seconds
+
   val WEBSOCKET_DRAIN_TIMEOUT: Long
     get() {
       return if (AppDependencies.signalServiceNetworkAccess.isCensored()) {
@@ -66,8 +80,21 @@ object FcmFetchManager {
   @Volatile
   private var lastPushGeneration = 0L
 
+  @VisibleForTesting
+  internal var fetchActive = false
+
   @Volatile
   private var highPriority = false
+
+  private val holds = mutableMapOf<String, Long>()
+
+  private val holdScope = CoroutineScope(SupervisorJob())
+
+  private var deliveryReceiptsSettle: Job? = null
+
+  private val deliveryReceiptListener by lazy {
+    AppDependencies.jobManager.addFactoryEmptyListener(SendDeliveryReceiptJob.KEY) { onDeliveryReceiptsEmpty() }
+  }
 
   @JvmStatic
   fun startBackgroundService(context: Context) {
@@ -125,10 +152,12 @@ object FcmFetchManager {
 
     try {
       val metricId = SignalLocalMetrics.PushWebsocketFetch.startFetch()
-      val success = retrieveMessages(context, authorization)
-      if (success) {
+      val result = retrieveMessages(context, authorization)
+      if (result == DrainResult.DRAINED) {
         SignalLocalMetrics.PushWebsocketFetch.onDrained(metricId)
         cancelMayHaveMessagesNotification(context)
+      } else if (result == DrainResult.DEFERRED) {
+        SignalLocalMetrics.PushWebsocketFetch.onDeferred(metricId)
       } else {
         SignalLocalMetrics.PushWebsocketFetch.onTimedOut(metricId)
         if (hasHighPriorityContext) {
@@ -140,11 +169,11 @@ object FcmFetchManager {
       throw t
     } finally {
       // A failed fetch or fallback must not leave the checking-for-messages service running.
-      // Keep it alive only when another push has queued work that will perform its own cleanup.
+      // A newer push or the last outstanding hold takes responsibility for cleanup.
       synchronized(this) {
         if (lastPushGeneration == enqueueGeneration) {
-          Log.i(TAG, "No newer push since fetch start. Stopping.")
-          val cleanupFailure = stopFetchServices(context)
+          fetchActive = false
+          val cleanupFailure = if (holds.isEmpty()) stopFetchServices(context) else null
           if (cleanupFailure != null) {
             if (fetchFailure != null) {
               fetchFailure.addSuppressed(cleanupFailure)
@@ -153,6 +182,96 @@ object FcmFetchManager {
             }
           }
         }
+      }
+    }
+  }
+
+  private fun stopIfIdle(context: Context) {
+    if (!fetchActive && holds.isEmpty()) {
+      stopFetchServices(context)?.let { throw it }
+    }
+  }
+
+  /**
+   * Keeps the fetch services running until [key] is released or [timeoutMs] passes. Ignored when nothing is running.
+   */
+  @JvmStatic
+  fun hold(key: String, timeoutMs: Long): Boolean {
+    synchronized(this) {
+      if (!fetchActive && holds.isEmpty()) {
+        return false
+      }
+
+      val expiresAt = System.currentTimeMillis() + timeoutMs
+      val previous = holds[key]
+      if (previous == null || previous < expiresAt) {
+        holds[key] = expiresAt
+        holdScope.launch(SignalDispatchers.Default) {
+          delay(timeoutMs)
+          expire(key, expiresAt)
+        }
+      }
+
+      if (previous == null) {
+        Log.i(TAG, "Holding for $key. Holds: ${holds.size}")
+      }
+      return previous == null
+    }
+  }
+
+  @JvmStatic
+  fun release(key: String) {
+    synchronized(this) {
+      if (holds.remove(key) != null) {
+        Log.i(TAG, "Released hold $key. Holds: ${holds.size}")
+        stopIfIdle(AppDependencies.application)
+      }
+    }
+  }
+
+  /**
+   * Must be called before enqueuing the receipts, since the hold is released whenever no receipt jobs remain.
+   */
+  @JvmStatic
+  fun holdForDeliveryReceipts() {
+    deliveryReceiptListener
+    synchronized(this) {
+      deliveryReceiptsSettle?.cancel()
+      deliveryReceiptsSettle = null
+      hold(DELIVERY_RECEIPTS_KEY, DELIVERY_RECEIPTS_TIMEOUT.inWholeMilliseconds)
+    }
+  }
+
+  /**
+   * Rechecks after a delay because a new batch extends the hold before its receipts reach job storage.
+   */
+  @VisibleForTesting
+  internal fun onDeliveryReceiptsEmpty() {
+    synchronized(this) {
+      if (DELIVERY_RECEIPTS_KEY !in holds) {
+        return
+      }
+
+      deliveryReceiptsSettle?.cancel()
+      deliveryReceiptsSettle = holdScope.launch(SignalDispatchers.IO) {
+        delay(DELIVERY_RECEIPTS_SETTLE)
+        AppDependencies.jobManager.flush()
+        synchronized(this@FcmFetchManager) {
+          if (isActive && AppDependencies.jobManager.areFactoriesEmpty(setOf(SendDeliveryReceiptJob.KEY))) {
+            deliveryReceiptsSettle = null
+            release(DELIVERY_RECEIPTS_KEY)
+          }
+        }
+      }
+    }
+  }
+
+  private fun expire(key: String, expiresAt: Long) {
+    synchronized(this) {
+      if (holds[key] == expiresAt) {
+        holds.remove(key)
+        Log.w(TAG, "Hold $key timed out. Holds: ${holds.size}")
+        stopIfIdle(AppDependencies.application)
       }
     }
   }
@@ -179,6 +298,7 @@ object FcmFetchManager {
       if (highPriority) {
         this.highPriority = true
       }
+      fetchActive = true
       lastPushGeneration++
       val enqueueGeneration = lastPushGeneration
       Log.i(TAG, "Updating last push generation to $enqueueGeneration")
@@ -205,7 +325,7 @@ object FcmFetchManager {
   }
 
   @JvmStatic
-  fun retrieveMessages(context: Context): Boolean {
+  fun retrieveMessages(context: Context): DrainResult {
     return retrieveMessages(context, null)
   }
 
@@ -214,42 +334,44 @@ object FcmFetchManager {
   fun retrieveMessages(
     context: Context,
     authorization: UnifiedPushAccountTransition.FetchAuthorization?,
-  ): Boolean {
+  ): DrainResult {
     if (authorization != null) {
       when (WebSocketDrainer.blockUntilUnifiedPushFetchDrainedAndProcessed(authorization, WEBSOCKET_DRAIN_TIMEOUT)) {
         org.thoughtcrime.securesms.messages.UnifiedPushFetchResult.DRAINED -> {
           Log.i(TAG, "Successfully retrieved messages through observer admission.")
-          return true
+          return DrainResult.DRAINED
         }
         org.thoughtcrime.securesms.messages.UnifiedPushFetchResult.REVOKED -> {
           Log.i(TAG, "UnifiedPush fetch was revoked before fallback scheduling.")
-          return true
+          return DrainResult.DRAINED
         }
         org.thoughtcrime.securesms.messages.UnifiedPushFetchResult.RETRYABLE_FAILURE -> {
           val fallbackLease = UnifiedPushAccountTransition.acquireFetchLease(authorization)
           if (fallbackLease == null) {
             Log.i(TAG, "UnifiedPush fallback authorization expired before scheduling.")
-            return true
+            return DrainResult.DRAINED
           }
           try {
             scheduleFallback(context, authorization)
           } finally {
             fallbackLease.close()
           }
-          return false
+          return DrainResult.FAILED
         }
       }
     }
 
-    val success = WebSocketDrainer.blockUntilDrainedAndProcessed(WEBSOCKET_DRAIN_TIMEOUT, KEEP_ALIVE_TOKEN)
+    val result = WebSocketDrainer.blockUntilDrainedAndProcessed(WEBSOCKET_DRAIN_TIMEOUT, KEEP_ALIVE_TOKEN)
 
-    if (success) {
+    if (result == DrainResult.DRAINED) {
       Log.i(TAG, "Successfully retrieved messages.")
+    } else if (result == DrainResult.DEFERRED) {
+      Log.i(TAG, "Fetch deferred until the connection cooldown ends.")
     } else {
       scheduleFallback(context, null)
     }
 
-    return success
+    return result
   }
 
   private fun scheduleFallback(context: Context, authorization: UnifiedPushAccountTransition.FetchAuthorization?) {

@@ -256,7 +256,7 @@ class ChatReactionOverlayController(
     return outcome.consumed
   }
 
-  /** Activates a reaction slot without going through the pointer scrub gesture. */
+  /** A slot activated without the scrub gesture, as an accessibility service does. */
   fun onEmojiClicked(index: Int) {
     if (!isShowing || !isRevealed) {
       return

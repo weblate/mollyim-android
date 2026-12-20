@@ -62,17 +62,24 @@ object PlainTextKeyValueStore {
     get() = sharedPrefs.getLong(SMS_MIGRATION_ID_OFFSET, -1)
     set(value) = sharedPrefs.edit(commit = true) { putLong(SMS_MIGRATION_ID_OFFSET, value) }
 
+  @JvmStatic
+  fun isDatabaseSecretKey(key: String): Boolean = key == DATABASE_ENCRYPTED_SECRET || key == DATABASE_UNENCRYPTED_SECRET
+
   /** The keystore-sealed secret used to open the main database. */
   @JvmStatic
   var databaseEncryptedSecret: String?
     get() = sharedPrefs.getString(DATABASE_ENCRYPTED_SECRET, null)
-    set(value) = sharedPrefs.edit(commit = true) { putString(DATABASE_ENCRYPTED_SECRET, value) }
+    set(value) {
+      check(sharedPrefs.edit().putString(DATABASE_ENCRYPTED_SECRET, value).commit()) { "Failed to persist database secret" }
+    }
 
   /** Legacy plaintext database secret, only present until it's been sealed into [databaseEncryptedSecret]. */
   @JvmStatic
   var databaseLegacyUnencryptedSecret: String?
     get() = sharedPrefs.getString(DATABASE_UNENCRYPTED_SECRET, null)
-    set(value) = sharedPrefs.edit(commit = true) { putString(DATABASE_UNENCRYPTED_SECRET, value) }
+    set(value) {
+      check(sharedPrefs.edit().putString(DATABASE_UNENCRYPTED_SECRET, value).commit()) { "Failed to persist legacy database secret" }
+    }
 
   /** The keystore-sealed secret used to decrypt attachments on disk. */
   @JvmStatic

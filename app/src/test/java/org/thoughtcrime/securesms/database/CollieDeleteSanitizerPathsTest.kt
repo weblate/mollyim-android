@@ -182,9 +182,10 @@ class CollieDeleteSanitizerPathsTest {
     incoming(author, threadId, "stays zqxkeptterm", 100)
     val expired = incoming(author, threadId, "zqxexpiredterm", 200)
     val remote = incoming(author, threadId, "zqxremoteterm", 300)
-    // Status and expiry bookkeeping reindexes the row and leaves the previous index entry behind.
-    SignalDatabase.messages.markExpireStarted(expired, 1_000)
-    SignalDatabase.messages.markExpireStarted(remote, 1_000)
+    // Since migration 342 only changes to the body or row ID reindex a message.
+    for (id in listOf(expired, remote)) {
+      db.update(MessageTable.TABLE_NAME, contentValuesOf(MessageTable.BODY to "edited"), "${MessageTable.ID} = ?", arrayOf(id.toString()))
+    }
 
     SignalDatabase.messages.deleteMessage(expired)
     SignalDatabase.messages.markAsRemoteDelete(SignalDatabase.messages.getMessageRecord(remote), recipients.self)
@@ -307,11 +308,12 @@ class CollieDeleteSanitizerPathsTest {
     assertThat(snippet(threadId)).isEqualTo("deleted text")
     val databaseObserver = AppDependencies.databaseObserver
     clearMocks(databaseObserver)
+    val owningDatabase = db
 
     runCleanupPass()
 
     assertThat(snippet(threadId)).isNull()
-    verify(exactly = 1) { databaseObserver.notifyConversationListListeners() }
+    verify(exactly = 1) { databaseObserver.notifyConversationListListeners(refEq(owningDatabase)) }
   }
 
   @Test

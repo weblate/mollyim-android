@@ -2,11 +2,15 @@
 <!-- Keeps the CollieSocket enrollment export (it holds the linked-device password) out of backups and transfers. -->
 <data-extraction-rules>
     <cloud-backup>
+        <exclude domain="file" path="collie-account-state/" />
+        <exclude domain="device_file" path="collie-account-state/" />
         <exclude domain="external" path="." />
         <exclude domain="device_sharedpref" path="collie_appearance.xml" />
         <exclude domain="sharedpref" path="inline_translation.xml" />
     </cloud-backup>
     <device-transfer>
+        <exclude domain="file" path="collie-account-state/" />
+        <exclude domain="device_file" path="collie-account-state/" />
         <exclude domain="external" path="." />
         <exclude domain="device_sharedpref" path="collie_appearance.xml" />
         <exclude domain="sharedpref" path="inline_translation.xml" />

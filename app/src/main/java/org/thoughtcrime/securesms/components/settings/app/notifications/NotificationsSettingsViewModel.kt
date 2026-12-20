@@ -30,9 +30,7 @@ import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.signal.storage.keyvalue.PlainTextKeyValueStore
 import org.thoughtcrime.securesms.keyvalue.SettingsValues.NotificationDeliveryMethod
 import org.thoughtcrime.securesms.keyvalue.SignalStore
-import org.thoughtcrime.securesms.notifications.DeviceSpecificNotificationConfig
 import org.thoughtcrime.securesms.notifications.NotificationChannels
-import org.thoughtcrime.securesms.notifications.SlowNotificationHeuristics
 import org.thoughtcrime.securesms.preferences.widgets.NotificationPrivacyPreference
 import org.thoughtcrime.securesms.recipients.Recipient
 import org.thoughtcrime.securesms.recipients.RecipientForeverObserver
@@ -277,13 +275,10 @@ class NotificationsSettingsViewModel : ViewModel(), RecipientForeverObserver {
         repeatAlerts = SignalStore.settings.messageNotificationsRepeatAlerts,
         messagePrivacy = SignalStore.settings.messageNotificationsPrivacy.toString(),
         priority = SignalStore.settings.messageNotificationPriority,
-        troubleshootNotifications = if (calculateSlowNotifications) {
-          (SlowNotificationHeuristics.isBatteryOptimizationsOn() && SlowNotificationHeuristics.isHavingDelayedNotifications()) ||
-            SlowNotificationHeuristics.getDeviceSpecificShowCondition() == DeviceSpecificNotificationConfig.ShowCondition.ALWAYS
-        } else if (currentState != null) {
-          currentState.messageNotificationsState.troubleshootNotifications
+        troubleshootReason = if (calculateSlowNotifications) {
+          NotificationsSettingsRepository.getTroubleshootReason()
         } else {
-          false
+          currentState?.messageNotificationsState?.troubleshootReason
         },
         reactionNotificationEnabled = SignalStore.settings.reactionNotifications,
         unreadReminderEnabled = SignalStore.settings.unreadReminderEnabled,

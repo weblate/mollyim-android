@@ -66,7 +66,7 @@ import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.ScreenLockController
 import org.thoughtcrime.securesms.attachments.UriAttachment
 import org.thoughtcrime.securesms.database.AttachmentTable
-import org.thoughtcrime.securesms.database.MmsHelper
+import org.thoughtcrime.securesms.database.MessageTestHelper
 import org.thoughtcrime.securesms.database.SignalDatabase
 import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.thoughtcrime.securesms.keyvalue.SettingsValues
@@ -410,7 +410,7 @@ class MediaThemeRuntimeTest {
       transformProperties = TransformProperties.empty()
     )
     val threadId = SignalDatabase.threads.getOrCreateThreadIdFor(harness.self)
-    val messageId = MmsHelper.insert(
+    val messageId = MessageTestHelper.insert(
       OutgoingMessage(
         threadRecipient = harness.self,
         sentTimeMillis = System.currentTimeMillis(),

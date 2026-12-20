@@ -65,7 +65,7 @@ class ContactIndexDatabase private constructor(
   null,
   DATABASE_VERSION,
   0,
-  SqlCipherDeletingErrorHandler(indexFileName),
+  SqlCipherDeletingErrorHandler(application, indexFileName),
   SqlCipherDatabaseHook(),
   true
 ) {

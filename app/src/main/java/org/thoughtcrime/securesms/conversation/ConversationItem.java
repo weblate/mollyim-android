@@ -173,7 +173,7 @@ import java.util.concurrent.TimeUnit;
 import kotlin.Pair;
 /**
  * A view that displays an individual conversation item within a conversation
- * thread.  Used by ComposeMessageActivity's ListActivity via a ConversationAdapter.
+ * thread.
  *
  * @author Moxie Marlinspike
  */

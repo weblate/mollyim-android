@@ -7,6 +7,9 @@ import org.signal.core.database.areForeignKeyConstraintsEnabled
 import org.signal.core.util.logging.Log
 import org.thoughtcrime.securesms.database.SignalDatabase
 import org.thoughtcrime.securesms.database.helpers.migration.SignalDatabaseMigration
+import org.thoughtcrime.securesms.database.helpers.migration.LegacyMigrationDependencies
+import org.thoughtcrime.securesms.database.helpers.migration.MigrationDependencies
+import org.thoughtcrime.securesms.database.helpers.migration.StorageMigration
 import org.thoughtcrime.securesms.database.helpers.migration.V149_LegacyMigrations
 import org.thoughtcrime.securesms.database.helpers.migration.V150_UrgentMslFlagMigration
 import org.thoughtcrime.securesms.database.helpers.migration.V151_MyStoryMigration
@@ -196,6 +199,7 @@ import org.thoughtcrime.securesms.database.helpers.migration.V338_AddThreadPendi
 import org.thoughtcrime.securesms.database.helpers.migration.V339_WidenMessageThreadDateIndex
 import org.thoughtcrime.securesms.database.helpers.migration.V340_ProfileAvatarFullUrl
 import org.thoughtcrime.securesms.database.helpers.migration.V341_AddProfileEtagToRecipientTable
+import org.thoughtcrime.securesms.database.helpers.migration.V342_FilterFtsUpdateTrigger
 import org.thoughtcrime.securesms.database.SQLiteDatabase as SignalSqliteDatabase
 
 /**
@@ -396,10 +400,11 @@ object SignalDatabaseMigrations {
     338 to V338_AddThreadPendingMessageDeleteBefore,
     339 to V339_WidenMessageThreadDateIndex,
     340 to V340_ProfileAvatarFullUrl,
-    341 to V341_AddProfileEtagToRecipientTable
+    341 to V341_AddProfileEtagToRecipientTable,
+    342 to V342_FilterFtsUpdateTrigger
   )
 
-  const val DATABASE_VERSION = 341
+  const val DATABASE_VERSION = 342
 
   // MOLLY: Optional additional migrations specific to Molly
   private val extraMigrations: List<Pair<Int, SignalDatabaseMigration>> = listOf(
@@ -409,7 +414,8 @@ object SignalDatabaseMigrations {
   )
 
   @JvmStatic
-  fun migrate(context: Application, db: SignalSqliteDatabase, oldVersion: Int, newVersion: Int) {
+  @JvmOverloads
+  fun migrate(context: Application, db: SignalSqliteDatabase, oldVersion: Int, newVersion: Int, dependencies: MigrationDependencies = LegacyMigrationDependencies) {
     val initialForeignKeyState = db.areForeignKeyConstraintsEnabled()
 
     // Merge migrations by version, with `signalMigrations` first
@@ -453,7 +459,11 @@ object SignalDatabaseMigrations {
       db.beginTransaction()
       try {
         migrationList.forEach { migration ->
-          migration.migrate(context, db, oldVersion, newVersion)
+          if (migration is StorageMigration) {
+            migration.migrate(context, db, oldVersion, newVersion, dependencies)
+          } else {
+            migration.migrate(context, db, oldVersion, newVersion)
+          }
         }
         db.version = version
         db.setTransactionSuccessful()

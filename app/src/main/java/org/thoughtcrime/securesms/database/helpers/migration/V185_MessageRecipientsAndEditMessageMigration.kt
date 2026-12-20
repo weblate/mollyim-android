@@ -13,10 +13,8 @@ import org.signal.core.util.readToSingleObject
 import org.signal.core.util.requireLong
 import org.signal.core.util.requireNonNullString
 import org.signal.core.util.requireString
-import org.signal.storage.keyvalue.KeyValueDatabase
 import org.thoughtcrime.securesms.database.SQLiteDatabase
 import org.thoughtcrime.securesms.dependencies.AppDependencies
-import org.thoughtcrime.securesms.util.SecurePreferenceManager
 
 /**
  * This is a combination of the edit message and message recipient migrations (would have been V185 and v186), but as they
@@ -31,7 +29,7 @@ import org.thoughtcrime.securesms.util.SecurePreferenceManager
  *
  */
 @Suppress("ClassName", "DEPRECATION")
-object V185_MessageRecipientsAndEditMessageMigration : SignalDatabaseMigration {
+object V185_MessageRecipientsAndEditMessageMigration : StorageMigration {
 
   private val TAG = Log.tag(V185_MessageRecipientsAndEditMessageMigration::class.java)
 
@@ -39,10 +37,10 @@ object V185_MessageRecipientsAndEditMessageMigration : SignalDatabaseMigration {
     .map { "type & ${0x1F} = $it" }
     .joinToString(separator = " OR ") + ")"
 
-  override fun migrate(context: Application, db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
+  override fun migrate(context: Application, db: SQLiteDatabase, oldVersion: Int, newVersion: Int, dependencies: MigrationDependencies) {
     val stopwatch = Stopwatch("migration")
 
-    var selfId: RecipientId? = getSelfId(db)
+    var selfId: RecipientId? = getSelfId(db, dependencies)
 
     if (selfId == null) {
       val outgoingMessageCount = db.rawQuery("SELECT COUNT(*) FROM message WHERE $outgoingClause").readToSingleInt()
@@ -51,8 +49,8 @@ object V185_MessageRecipientsAndEditMessageMigration : SignalDatabaseMigration {
       } else {
         Log.w(TAG, "There's outgoing messages, but no self recipient! Attempting to repair.")
 
-        val localAci: ACI? = getLocalAci(context)
-        val localE164: String? = getLocalE164(context)
+        val localAci: ACI? = getLocalAci(context, dependencies)
+        val localE164: String? = getLocalE164(context, dependencies)
 
         if (localAci != null || localE164 != null) {
           Log.w(TAG, "Inserting a recipient for our local data.")
@@ -247,8 +245,8 @@ object V185_MessageRecipientsAndEditMessageMigration : SignalDatabaseMigration {
     stopwatch.stop(TAG)
   }
 
-  private fun getSelfId(db: SQLiteDatabase): RecipientId? {
-    val idByAci: RecipientId? = getLocalAci(AppDependencies.application)?.let { aci ->
+  private fun getSelfId(db: SQLiteDatabase, dependencies: MigrationDependencies): RecipientId? {
+    val idByAci: RecipientId? = getLocalAci(AppDependencies.application, dependencies)?.let { aci ->
       db.rawQuery("SELECT _id FROM recipient WHERE uuid = ?", SqlUtil.buildArgs(aci))
         .readToSingleObject { RecipientId.from(it.requireLong("_id")) }
     }
@@ -259,7 +257,7 @@ object V185_MessageRecipientsAndEditMessageMigration : SignalDatabaseMigration {
 
     Log.w(TAG, "Failed to find by ACI! Will try by E164.")
 
-    val idByE164: RecipientId? = getLocalE164(AppDependencies.application)?.let { e164 ->
+    val idByE164: RecipientId? = getLocalE164(AppDependencies.application, dependencies)?.let { e164 ->
       db.rawQuery("SELECT _id FROM recipient WHERE phone = ?", SqlUtil.buildArgs(e164))
         .readToSingleObject { RecipientId.from(it.requireLong("_id")) }
     }
@@ -271,9 +269,9 @@ object V185_MessageRecipientsAndEditMessageMigration : SignalDatabaseMigration {
     return idByE164
   }
 
-  private fun getLocalAci(context: Application): ACI? {
-    if (KeyValueDatabase.exists(context)) {
-      val keyValueDatabase = KeyValueDatabase.getInstance(context).readableDatabase
+  private fun getLocalAci(context: Application, dependencies: MigrationDependencies): ACI? {
+    if (dependencies.keyValueExists(context)) {
+      val keyValueDatabase = dependencies.keyValueDatabase(context)
       keyValueDatabase.query("key_value", arrayOf("value"), "key IN (?, ?)", SqlUtil.buildArgs("account.aci", "account.1.aci"), null, null, null).use { cursor ->
         return if (cursor.moveToFirst()) {
           ACI.parseOrNull(cursor.requireString("value"))
@@ -284,13 +282,13 @@ object V185_MessageRecipientsAndEditMessageMigration : SignalDatabaseMigration {
       }
     } else {
       Log.w(TAG, "Pre-KV database -- searching for ACI in shared prefs.")
-      return ACI.parseOrNull(SecurePreferenceManager.getSecurePreferences(context).getString("pref_local_uuid", null))
+      return ACI.parseOrNull(dependencies.preferences(context).getString("pref_local_uuid", null))
     }
   }
 
-  private fun getLocalE164(context: Application): String? {
-    if (KeyValueDatabase.exists(context)) {
-      val keyValueDatabase = KeyValueDatabase.getInstance(context).readableDatabase
+  private fun getLocalE164(context: Application, dependencies: MigrationDependencies): String? {
+    if (dependencies.keyValueExists(context)) {
+      val keyValueDatabase = dependencies.keyValueDatabase(context)
       keyValueDatabase.query("key_value", arrayOf("value"), "key IN (?, ?)", SqlUtil.buildArgs("account.e164", "account.1.e164"), null, null, null).use { cursor ->
         return if (cursor.moveToFirst()) {
           cursor.requireString("value")
@@ -301,7 +299,7 @@ object V185_MessageRecipientsAndEditMessageMigration : SignalDatabaseMigration {
       }
     } else {
       Log.w(TAG, "Pre-KV database -- searching for E164 in shared prefs.")
-      return SecurePreferenceManager.getSecurePreferences(context).getString("pref_local_number", null)
+      return dependencies.preferences(context).getString("pref_local_number", null)
     }
   }
 

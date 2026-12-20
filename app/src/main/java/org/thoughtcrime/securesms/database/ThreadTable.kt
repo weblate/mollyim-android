@@ -1583,7 +1583,7 @@ class ThreadTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
       if (areThreadIdAndRecipientAssociated(candidateId, recipient)) {
         candidateId
       } else {
-        val remapped = RemappedRecords.getInstance().getThread(candidateId)
+        val remapped = databaseHelper.remappedRecordsResolver.getThread(candidateId)
         if (remapped.isPresent) {
           if (areThreadIdAndRecipientAssociated(remapped.get(), recipient)) {
             Log.i(TAG, "Using remapped threadId: $candidateId -> ${remapped.get()}")
@@ -1591,7 +1591,7 @@ class ThreadTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
           } else {
             Log.i(TAG, "There's a remap for $candidateId -> ${remapped.get()}, but it's not associated with $recipient. Deleting old remap and throwing.")
             writableDatabase.withinTransaction {
-              RemappedRecords.getInstance().deleteThread(candidateId, remapped.get())
+              databaseHelper.remappedRecordsResolver.deleteThread(candidateId, remapped.get())
             }
             throw IllegalArgumentException("Candidate threadId ($candidateId) is not associated with recipient ($recipient)")
           }
@@ -1657,7 +1657,8 @@ class ThreadTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
             null
           }
         }
-      if (threadId != null) {
+      // A mapping read inside a transaction could be rolled back, so only cache committed reads.
+      if (threadId != null && !readableDatabase.inTransaction()) {
         synchronized(threadIdCache) {
           threadIdCache[recipientId] = threadId
         }
@@ -1994,12 +1995,13 @@ class ThreadTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
     syncThreadDelete: Boolean,
     clearSnippetIfEmpty: Boolean = false
   ): Boolean {
+    val messages = databaseHelper.messageTable
     if (threadId == -1L) {
       Log.d(TAG, "Skipping update for threadId -1")
       return false
     }
 
-    return writableDatabase.withinTransaction {
+    return writableDatabase.withinTransaction { db ->
       val meaningfulMessages = messages.hasMeaningfulMessage(threadId)
 
       val isPinned by lazy { getPinnedThreadIds().contains(threadId) }
@@ -2054,7 +2056,7 @@ class ThreadTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
           )
 
           if (notifyListeners) {
-            notifyConversationListListeners()
+            AppDependencies.databaseObserver.notifyConversationListListeners(db)
           }
         }
         return@withinTransaction shouldDelete
@@ -2089,14 +2091,14 @@ class ThreadTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
       )
 
       if (notifyListeners) {
-        notifyConversationListListeners()
+        AppDependencies.databaseObserver.notifyConversationListListeners(db)
       }
       return@withinTransaction false
     }
   }
 
   private fun hasMoreRecentDraft(threadId: Long, timestamp: Long): Boolean {
-    val drafts: DraftTable.Drafts = SignalDatabase.drafts.getDrafts(threadId)
+    val drafts: DraftTable.Drafts = databaseHelper.draftTable.getDrafts(threadId)
     if (drafts.isNotEmpty()) {
       val threadRecord: ThreadRecord? = getThreadRecord(threadId)
       if (threadRecord != null &&
@@ -2168,7 +2170,7 @@ class ThreadTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
       check(primaryThreadId != null)
       check(secondaryThreadId != null)
 
-      SignalDatabase.remappedRecords.deleteStaleThreadMapping(secondaryThreadId)
+      databaseHelper.remappedRecordTables.deleteStaleThreadMapping(secondaryThreadId)
       for (table in threadIdDatabaseTables) {
         table.remapThread(secondaryThreadId, primaryThreadId)
       }
@@ -2204,7 +2206,7 @@ class ThreadTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
         .where("$ID = ?", primaryThreadId)
         .run()
 
-      RemappedRecords.getInstance().addThread(secondaryThreadId, primaryThreadId)
+      databaseHelper.remappedRecordsResolver.addThread(databaseHelper, secondaryThreadId, primaryThreadId)
 
       MergeResult(threadId = primaryThreadId, previousThreadId = secondaryThreadId, neededMerge = true)
     }
@@ -2509,7 +2511,9 @@ class ThreadTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
   }
 
   fun clearCache() {
-    threadIdCache.clear()
+    synchronized(threadIdCache) {
+      threadIdCache.clear()
+    }
   }
 
   private fun createQuery(where: String, orderBy: String, offset: Long, limit: Long): String {

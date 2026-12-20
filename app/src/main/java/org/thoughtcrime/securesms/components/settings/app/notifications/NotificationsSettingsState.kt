@@ -29,7 +29,7 @@ data class MessageNotificationsState(
   val repeatAlerts: Int,
   val messagePrivacy: String,
   val priority: Int,
-  val troubleshootNotifications: Boolean,
+  val troubleshootReason: NotificationsSettingsRepository.TroubleshootReason?,
   val reactionNotificationEnabled: Boolean,
   val unreadReminderEnabled: Boolean,
   val allowCallsWhileMuted: Boolean,

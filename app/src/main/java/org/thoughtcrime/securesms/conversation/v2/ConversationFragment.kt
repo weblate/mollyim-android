@@ -224,7 +224,6 @@ import org.thoughtcrime.securesms.contactshare.SharedContactSource
 import org.thoughtcrime.securesms.contactshare.resolveOrCreateSignalRecipient
 import org.thoughtcrime.securesms.conversation.AttachmentKeyboardButton
 import org.thoughtcrime.securesms.conversation.BadDecryptLearnMoreDialog
-import org.thoughtcrime.securesms.conversation.ConversationAdapter
 import org.thoughtcrime.securesms.conversation.ConversationArgs
 import org.thoughtcrime.securesms.conversation.ConversationBottomSheetCallback
 import org.thoughtcrime.securesms.conversation.ConversationData
@@ -1461,7 +1460,7 @@ class ConversationFragment :
 
   //region Fragment callbacks and listeners
 
-  override fun getConversationAdapterListener(): ConversationAdapter.ItemClickListener {
+  override fun getConversationAdapterListener(): ConversationAdapterV2.ItemClickListener {
     return adapter.clickListener
   }
 
@@ -4416,7 +4415,7 @@ class ConversationFragment :
 
   // region Conversation Callbacks
 
-  private inner class ConversationItemClickListener : ConversationAdapter.ItemClickListener {
+  private inner class ConversationItemClickListener : ConversationAdapterV2.ItemClickListener {
     override fun onQuoteClicked(messageRecord: MmsMessageRecord) {
       val quote: Quote? = messageRecord.quote
       if (quote == null) {
@@ -6021,11 +6020,10 @@ class ConversationFragment :
       }
 
       val typingStatusSender = AppDependencies.typingStatusSender
-      if (text.length == 0) {
+      val isDeletion = text.length < previousText.length && previousText.contains(text)
+      if (text.isEmpty()) {
         typingStatusSender.onTypingStoppedWithNotify(args.threadId)
-      } else if (text.length < previousText.length && previousText.contains(text)) {
-        typingStatusSender.onTypingStopped(args.threadId)
-      } else {
+      } else if (!isDeletion) {
         typingStatusSender.onTypingStarted(args.threadId)
       }
 

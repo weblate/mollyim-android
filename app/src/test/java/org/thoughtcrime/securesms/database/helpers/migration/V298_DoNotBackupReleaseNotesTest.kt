@@ -7,6 +7,13 @@ package org.thoughtcrime.securesms.database.helpers.migration
 
 import android.app.Application
 import android.content.ContentValues
+import android.content.SharedPreferences
+import android.database.MatrixCursor
+import androidx.test.core.app.ApplicationProvider
+import io.mockk.every
+import io.mockk.mockk
+import org.junit.Assert.assertThrows
+import org.thoughtcrime.securesms.database.helpers.SignalDatabaseMigrations
 import assertk.assertThat
 import assertk.assertions.isEqualTo
 import org.junit.Rule
@@ -97,6 +104,37 @@ class V298_DoNotBackupReleaseNotesTest {
 
     assertArchiveState(releaseNoteAttachmentId, expectedState = AttachmentTable.ArchiveTransferState.NONE.value)
     assertArchiveState(otherAttachmentId, expectedState = AttachmentTable.ArchiveTransferState.FINISHED.value)
+  }
+
+  @Test
+  fun `upgrade retries with the injected key value state after failure`() {
+    val attachmentId = insertAttachment(insertMessage(releaseNoteRecipientId), AttachmentTable.ArchiveTransferState.FINISHED.value, 2)
+    val otherId = insertAttachment(insertMessage(otherRecipientId), AttachmentTable.ArchiveTransferState.FINISHED.value, 2)
+    val keyValue = mockk<net.zetetic.database.sqlcipher.SQLiteDatabase>()
+    every { keyValue.query("key_value", any<Array<String>>(), "key = ?", any<Array<String>>(), null, null, null) } answers {
+      MatrixCursor(arrayOf("value")).apply { addRow(arrayOf(releaseNoteRecipientId)) }
+    }
+    var fail = true
+    val dependencies = object : MigrationDependencies {
+      override fun preferences(context: Application): SharedPreferences = error("Preferences should not be read")
+      override fun keyValueExists(context: Application) = true
+      override fun keyValueDatabase(context: Application): net.zetetic.database.sqlcipher.SQLiteDatabase {
+        if (fail) throw IllegalStateException("injected failure")
+        return keyValue
+      }
+    }
+    val context = ApplicationProvider.getApplicationContext<Application>()
+    assertThrows(IllegalStateException::class.java) {
+      SignalDatabaseMigrations.migrate(context, signalDatabaseRule.database, 297, 298, dependencies)
+    }
+    assertArchiveState(attachmentId, AttachmentTable.ArchiveTransferState.FINISHED.value)
+    fail = false
+    SignalDatabaseMigrations.migrate(context, signalDatabaseRule.database, 297, 298, dependencies)
+    assertArchiveState(attachmentId, AttachmentTable.ArchiveTransferState.NONE.value)
+    assertArchiveState(otherId, AttachmentTable.ArchiveTransferState.FINISHED.value)
+    SignalDatabaseMigrations.migrate(context, signalDatabaseRule.database, 297, 298, dependencies)
+    assertArchiveState(attachmentId, AttachmentTable.ArchiveTransferState.NONE.value)
+    assertArchiveState(otherId, AttachmentTable.ArchiveTransferState.FINISHED.value)
   }
 
   private fun runMigration() {

@@ -19,6 +19,8 @@ class UiHintValues(store: KeyValueStore, context: Context) : SignalStoreValues(s
     private const val HAS_SEEN_SAFETY_NUMBER_NUX = "uihints.has_seen_safety_number_nux"
     private const val DISMISSED_BATTERY_SAVER_PROMPT = "uihints.declined_battery_saver_prompt"
     private const val LAST_BATTERY_SAVER_PROMPT = "uihints.last_battery_saver_prompt"
+    private const val DISMISSED_DATA_SAVER_PROMPT = "uihints.dismissed_data_saver_prompt"
+    private const val LAST_DATA_SAVER_PROMPT = "uihints.last_data_saver_prompt"
     private const val HAS_COMPLETED_USERNAME_ONBOARDING = "uihints.has_completed_username_onboarding"
     private const val HAS_SEEN_DOUBLE_TAP_EDIT_EDUCATION_SHEET = "uihints.has_seen_double_tap_edit_education_sheet"
     private const val DISMISSED_CONTACTS_PERMISSION_BANNER = "uihints.dismissed_contacts_permission_banner"
@@ -151,6 +153,9 @@ class UiHintValues(store: KeyValueStore, context: Context) : SignalStoreValues(s
 
   var lastBatterySaverPrompt: Long by longValue(LAST_BATTERY_SAVER_PROMPT, 0)
 
+  var hasDismissedDataSaverPrompt: Boolean by booleanValue(DISMISSED_DATA_SAVER_PROMPT, false)
+
+  var lastDataSaverPrompt: Long by longValue(LAST_DATA_SAVER_PROMPT, 0)
 
   var hasSeenDoubleTapEditEducationSheet: Boolean by booleanValue(HAS_SEEN_DOUBLE_TAP_EDIT_EDUCATION_SHEET, false)
 

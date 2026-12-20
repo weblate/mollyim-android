@@ -75,9 +75,40 @@ object SlowNotificationHeuristics {
     return true
   }
 
+  @JvmStatic
+  fun shouldPromptDataSaver(): Boolean {
+    val remoteEnabled = LocaleRemoteConfig.isBatterySaverPromptEnabled() || LocaleRemoteConfig.isDelayedNotificationPromptEnabled()
+    if (!remoteEnabled || SignalStore.uiHints.hasDismissedDataSaverPrompt) {
+      return false
+    }
+
+    return System.currentTimeMillis() - SignalStore.uiHints.lastDataSaverPrompt >= 7.days.inWholeMilliseconds
+  }
+
+  @JvmStatic
+  fun isDataSaverRestrictingBackground(): Boolean {
+    return DeviceProperties.getDataSaverState(AppDependencies.application).isRestricted
+  }
+
   @WorkerThread
   @JvmStatic
-  fun isHavingDelayedNotifications(): Boolean {
+  fun isDataSaverDelayingNotifications(): Boolean {
+    if (!canNotificationsBeDelayed() || !isDataSaverRestrictingBackground()) {
+      return false
+    }
+
+    val configuration = getConfiguration()
+    val metrics = LocalMetricsDatabase.getInstance(AppDependencies.application).getMetrics()
+
+    val delayed = hasLongMessageLatency(metrics, configuration.dataSaverMinimumEventAgeMs, configuration.dataSaverMinimumMessageLatencyEvents, configuration.dataSaverMessageLatencyPercentiles)
+    if (delayed) {
+      Log.w(TAG, "Data Saver is restricting background data and message latency is high")
+    }
+    return delayed
+  }
+
+  @JvmStatic
+  fun canNotificationsBeDelayed(): Boolean {
     if (SignalStore.account.isLinkedDevice) {
       // Linked devices are expected to be off for long stretches, so the heuristic produces spurious warnings
       return false
@@ -86,6 +117,15 @@ object SlowNotificationHeuristics {
       !NotificationChannels.getInstance().areNotificationsEnabled()
     ) {
       // If user does not have notifications enabled, we shouldn't bother them about delayed notifications
+      return false
+    }
+    return true
+  }
+
+  @WorkerThread
+  @JvmStatic
+  fun isHavingDelayedNotifications(): Boolean {
+    if (!canNotificationsBeDelayed()) {
       return false
     }
     val configuration = getConfiguration()
@@ -121,7 +161,7 @@ object SlowNotificationHeuristics {
   @JvmStatic
   fun isBatteryOptimizationsOn(): Boolean {
     val applicationContext = AppDependencies.application
-    if (DeviceProperties.getDataSaverState(applicationContext) == DeviceProperties.DataSaverState.ENABLED) {
+    if (isDataSaverRestrictingBackground()) {
       return false
     }
     if (PowerManagerCompat.isIgnoringBatteryOptimizations(applicationContext)) {
@@ -209,5 +249,8 @@ data class Configuration(
   val serviceStartFailurePercentage: Float,
   val weeklyFailedQueueDrains: Int,
   val minimumMessageLatencyEvents: Int,
-  val messageLatencyPercentiles: Map<Int, Long>
+  val messageLatencyPercentiles: Map<Int, Long>,
+  val dataSaverMinimumEventAgeMs: Long = 1.days.inWholeMilliseconds,
+  val dataSaverMinimumMessageLatencyEvents: Int = 20,
+  val dataSaverMessageLatencyPercentiles: Map<Int, Long> = mapOf(90 to 2.minutes.inWholeMilliseconds)
 )

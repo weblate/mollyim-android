@@ -25,6 +25,12 @@ kind = "feature"
 about = "Persist authenticated message source devices in local history"
 edition = "stable"
 
+[layers.account-storage]
+kind = "feature"
+about = "Per-account storage ownership, the groundwork for multiple accounts; the flag gates creating a second account"
+edition = "beta"
+flag = "multipleAccounts"
+
 [layers.selected-message-translation]
 kind = "feature"
 about = "Translation through a verified external provider"
@@ -645,3 +651,9 @@ kind = "feature"
 about = "Process-isolated decoding for V2 conversation image thumbnails"
 edition = "beta"
 flag = "isolatedImageThumbnails"
+
+[layers.model-delivery]
+kind = "feature"
+about = "Verified resumable model artifact delivery"
+edition = "beta"
+flag = "modelDelivery"

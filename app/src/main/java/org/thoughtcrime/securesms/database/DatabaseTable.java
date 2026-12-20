@@ -18,11 +18,8 @@ package org.thoughtcrime.securesms.database;
 
 import android.content.Context;
 
-import androidx.annotation.VisibleForTesting;
-
 import org.thoughtcrime.securesms.dependencies.AppDependencies;
 
-import java.util.HashSet;
 import java.util.Set;
 
 public abstract class DatabaseTable {
@@ -33,28 +30,27 @@ public abstract class DatabaseTable {
   protected       SignalDatabase databaseHelper;
   protected final Context        context;
 
-  static final Set<RecipientIdDatabaseReference> recipientIdDatabaseTables = new HashSet<>();
-  static final Set<ThreadIdDatabaseReference>    threadIdDatabaseTables    = new HashSet<>();
-
   public DatabaseTable(Context context, SignalDatabase databaseHelper) {
     this.context        = context;
     this.databaseHelper = databaseHelper;
 
     if (databaseHelper != null && databaseHelper.isPrimaryDatabase()) {
       if (this instanceof RecipientIdDatabaseReference) {
-        recipientIdDatabaseTables.add((RecipientIdDatabaseReference) this);
+        databaseHelper.recipientIdDatabaseTables.add((RecipientIdDatabaseReference) this);
       }
 
       if (this instanceof ThreadIdDatabaseReference) {
-        threadIdDatabaseTables.add((ThreadIdDatabaseReference) this);
+        databaseHelper.threadIdDatabaseTables.add((ThreadIdDatabaseReference) this);
       }
     }
   }
 
-  @VisibleForTesting
-  public static void clearTableReferencesForTests() {
-    recipientIdDatabaseTables.clear();
-    threadIdDatabaseTables.clear();
+  protected Set<RecipientIdDatabaseReference> getRecipientIdDatabaseTables() {
+    return databaseHelper.recipientIdDatabaseTables;
+  }
+
+  protected Set<ThreadIdDatabaseReference> getThreadIdDatabaseTables() {
+    return databaseHelper.threadIdDatabaseTables;
   }
 
   protected void notifyConversationListeners(Set<Long> threadIds) {

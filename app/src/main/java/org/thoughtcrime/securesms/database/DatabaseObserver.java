@@ -305,6 +305,14 @@ public class DatabaseObserver {
     });
   }
 
+  public void notifyConversationListListeners(@NonNull SQLiteDatabase database) {
+    database.runPostSuccessfulTransaction(KEY_CONVERSATION_LIST, () -> executor.execute(() -> {
+      for (Observer listener : conversationListObservers) {
+        listener.onChanged();
+      }
+    }));
+  }
+
   public void notifyPaymentListeners(@NonNull UUID paymentId) {
     runPostSuccessfulTransaction(KEY_PAYMENT + paymentId.toString(), () -> {
       notifyMapped(paymentObservers, paymentId);

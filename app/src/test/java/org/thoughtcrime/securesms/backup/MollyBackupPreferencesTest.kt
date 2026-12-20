@@ -115,6 +115,28 @@ class MollyBackupPreferencesTest {
   }
 
   @Test
+  fun `historical V1 preference records preserve local secrets and restore ordinary preference`() {
+    val keys = listOf("pref_database_encrypted_secret", "pref_database_unencrypted_secret")
+    keys.forEach { preferences.edit().putString(it, "local").commit() }
+    val records = keys.map { SharedPreference.Builder().file_("im.molly.app_preferences").key(it).value_("foreign").build() } +
+      SharedPreference.Builder().file_("im.molly.app_preferences").key(PlainTextKeyValueStore.BIOMETRIC_SCREEN_LOCK_ENABLED).booleanValue(true).build()
+    records.forEach { FullBackupImporter.processPreference(context, SharedPreference.ADAPTER.decode(it.encode()), keyValueStorage) }
+    keys.forEach { assertEquals("local", preferences.getString(it, null)) }
+    assertTrue(PlainTextKeyValueStore.biometricScreenLockEnabled)
+  }
+
+  @Test
+  fun `restore does not replace local database secrets`() {
+    val keys = listOf("pref_database_encrypted_secret", "pref_database_unencrypted_secret")
+    keys.forEach { preferences.edit().putString(it, "local").commit() }
+    keys.forEach { key ->
+      val record = SharedPreference.Builder().file_(BuildConfig.APPLICATION_ID + "_preferences").key(key).value_("foreign").build()
+      FullBackupImporter.processPreference(context, record, keyValueStorage)
+      assertEquals("local", preferences.getString(key, null))
+    }
+  }
+
+  @Test
   fun `literal Molly file preserves timeout triggers and long and historical integer timeouts`() {
     val trigger = SharedPreference.Builder()
       .file_("im.molly.app")

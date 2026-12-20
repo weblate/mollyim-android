@@ -20,7 +20,6 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
-import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.graphics.Canvas;
@@ -236,6 +235,7 @@ public class ConversationListFragment extends MainFragment implements Conversati
   private SignalContextMenu                      activeContextMenu;
   private LifecycleDisposable                    lifecycleDisposable;
   private ChatFolderAdapter                      chatFolderAdapter;
+  private ChatFolderSelectionDecoration          chatFolderSelectionDecoration;
   private RecyclerView.SmoothScroller            smoothScroller;
 
   protected ConversationListArchiveItemDecoration archiveDecoration;
@@ -462,6 +462,9 @@ public class ConversationListFragment extends MainFragment implements Conversati
     chatFolderList.setAdapter(chatFolderAdapter);
     chatFolderList.setItemAnimator(chatFolderItemAnimator);
 
+    chatFolderSelectionDecoration = new ChatFolderSelectionDecoration(requireContext());
+    chatFolderSelectionDecoration.attachTo(chatFolderList);
+
     list.setLayoutManager(new LinearLayoutManager(requireActivity()));
     list.setItemAnimator(itemAnimator);
     list.addItemDecoration(archiveDecoration);
@@ -524,11 +527,8 @@ public class ConversationListFragment extends MainFragment implements Conversati
     }
 
     requireCallback().bindScrollHelper(list, getViewLifecycleOwner(), chatFolderList, color -> {
-      for (int i = 0; i < chatFolderList.getChildCount(); i++) {
-        View child = chatFolderList.getChildAt(i);
-        if (child != null && child.isSelected()) {
-          child.setBackgroundTintList(ColorStateList.valueOf(color));
-        }
+      if (chatFolderSelectionDecoration != null) {
+        chatFolderSelectionDecoration.setColor(color);
       }
       return Unit.INSTANCE;
     });
@@ -564,6 +564,11 @@ public class ConversationListFragment extends MainFragment implements Conversati
     voiceNotePlayerViewStub = null;
     snapToTopDataObserver   = null;
     itemAnimator            = null;
+
+    if (chatFolderSelectionDecoration != null) {
+      chatFolderSelectionDecoration.detach();
+      chatFolderSelectionDecoration = null;
+    }
 
     activeAdapter  = null;
     defaultAdapter = null;
@@ -1085,6 +1090,15 @@ public class ConversationListFragment extends MainFragment implements Conversati
       if (firstVisibleItem == 0) {
         list.scrollToPosition(0);
       }
+
+      if (list.getItemAnimator() == null) {
+        list.post(() -> {
+          if (list != null) {
+            list.setItemAnimator(itemAnimator);
+          }
+        });
+      }
+
       onPostSubmitList(conversations.size());
     });
   }
@@ -1470,10 +1484,7 @@ public class ConversationListFragment extends MainFragment implements Conversati
       items.add(new ActionItem(R.drawable.symbol_archive_up_24, getResources().getString(R.string.ConversationListFragment_unarchive), () -> handleUnarchive(id)));
     } else {
       if (!isFromSearch) {
-        if (viewModel.getCurrentFolder().getFolderType() == ChatFolderRecord.FolderType.ALL &&
-            (conversation.getThreadRecord().getRecipient().isIndividual() ||
-             conversation.getThreadRecord().getRecipient().isPushV2Group()))
-        {
+        if (viewModel.getCurrentFolder().getFolderType() == ChatFolderRecord.FolderType.ALL && canAddToFolder(conversation)) {
           items.add(new ActionItem(R.drawable.symbol_folder_add, getString(R.string.ConversationListFragment_add_to_folder), () ->
               showAddToFolderBottomSheet(conversation)
           ));
@@ -1528,6 +1539,18 @@ public class ConversationListFragment extends MainFragment implements Conversati
         threadIds,
         threadTypes
     );
+  }
+
+  private static boolean canAddToFolder(@NonNull Conversation conversation) {
+    Recipient recipient = conversation.getThreadRecord().getRecipient();
+    return recipient.isIndividual() || recipient.isPushV2Group();
+  }
+
+  private @NonNull Set<Conversation> getEligibleChatsForFolder() {
+    return viewModel.currentSelectedConversations()
+                    .stream()
+                    .filter(ConversationListFragment::canAddToFolder)
+                    .collect(Collectors.toSet());
   }
 
   private int getThreadType(Conversation conversation) {
@@ -1601,9 +1624,9 @@ public class ConversationListFragment extends MainFragment implements Conversati
 
     items.add(new ActionItem(org.signal.core.ui.R.drawable.symbol_check_circle_24, getString(R.string.ConversationListFragment_select_all), viewModel::onSelectAllClick));
 
-    if (!isArchived()) {
+    if (!isArchived() && !getEligibleChatsForFolder().isEmpty()) {
       items.add(new ActionItem(R.drawable.symbol_folder_add, getString(R.string.ConversationListFragment_add_to_folder), () -> {
-        showAddToFolderBottomSheet(viewModel.currentSelectedConversations());
+        showAddToFolderBottomSheet(getEligibleChatsForFolder());
       }));
     }
 
@@ -1666,8 +1689,7 @@ public class ConversationListFragment extends MainFragment implements Conversati
     pullViewAppBarLayout.setExpanded(false, true);
   }
 
-  @Override
-  public boolean isScrolled() {
+  private boolean isScrolled() {
     return list.canScrollVertically(-1);
   }
 
@@ -1708,34 +1730,7 @@ public class ConversationListFragment extends MainFragment implements Conversati
       chatFolderList.getLayoutManager().startSmoothScroll(smoothScroller);
     }
 
-    // Manage change animations so we don't animate the list when switching folders
-    itemAnimator.disableChangeAnimations();
-    defaultAdapter.registerAdapterDataObserver(new RecyclerView.AdapterDataObserver() {
-      @Override
-      public void onChanged() {
-        defaultAdapter.unregisterAdapterDataObserver(this);
-        itemAnimator.enableChangeAnimations();
-      }
-
-      @Override
-      public void onItemRangeInserted(int positionStart, int itemCount) {
-        defaultAdapter.unregisterAdapterDataObserver(this);
-        itemAnimator.enableChangeAnimations();
-      }
-
-      @Override
-      public void onItemRangeChanged(int positionStart, int itemCount) {
-        defaultAdapter.unregisterAdapterDataObserver(this);
-        itemAnimator.enableChangeAnimations();
-      }
-
-      @Override
-      public void onItemRangeRemoved(int positionStart, int itemCount) {
-        defaultAdapter.unregisterAdapterDataObserver(this);
-        itemAnimator.enableChangeAnimations();
-      }
-    });
-
+    list.setItemAnimator(null);
     viewModel.select(chatFolder);
   }
 

@@ -149,6 +149,24 @@ class PushProcessMessageJobCallPermissionTest {
   }
 
   @Test
+  fun `factory and runner preserve ordinary messages for typed destinations and future owner fields`() {
+    val ordinary = Content(dataMessage = DataMessage(body = "hello", timestamp = 1_000))
+    val destinations = listOf(ServiceId.ACI.from(UUID(0, 8)), ServiceId.PNI.from(UUID(0, 9)))
+    val owner = "b75d0b93-e7df-42d7-8793-c664180d87a8".toByteArray()
+    for (destination in destinations) {
+      val serialized = data(ordinary).let { it.copy(metadata = it.metadata.copy(destinationServiceId = destination.toByteArray().toByteString())) }.encode()
+      // Field 8 was briefly used for a local owner ID. Older jobs omit it.
+      for (bytes in listOf(serialized, serialized + byteArrayOf(0x42, owner.size.toByte()) + owner)) {
+        val restored = PushProcessMessageJob.Factory().create(Job.Parameters.Builder().build(), bytes).apply {
+          setContext(ApplicationProvider.getApplicationContext())
+        }
+        assertEquals(true, restored.run().isSuccess)
+      }
+    }
+    verify(exactly = 4) { processor.process(any(), ordinary, any(), 1_000, any(), any(), any(), null) }
+  }
+
+  @Test
   fun `mixed calling and ordinary wire content is rejected before content processing`() {
     val ordinary = Content(dataMessage = DataMessage(body = "hello", timestamp = 1_000))
     val serialized = data(ordinary)

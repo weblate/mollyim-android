@@ -39,17 +39,17 @@ import org.signal.storage.database.SqlCipherLibraryLoader
  * tables.
  */
 open class KeyValueDatabase @VisibleForTesting internal constructor(
-  application: Application,
+  context: Context,
   databaseSecret: DatabaseSecret,
   name: String
 ) : SQLiteOpenHelper(
-  application,
+  context,
   name,
   databaseSecret.asHex(),
   null,
   DATABASE_VERSION,
   0,
-  SqlCipherErrorHandler(application, name),
+  SqlCipherErrorHandler(context, name, databaseSecret),
   SqlCipherDatabaseHook(),
   true
 ),
@@ -102,6 +102,13 @@ open class KeyValueDatabase @VisibleForTesting internal constructor(
     @JvmStatic
     fun createWithName(application: Application, name: String): KeyValueDatabase {
       return KeyValueDatabase(application, DatabaseSecretProvider.getOrCreateDatabaseSecret(application), name)
+    }
+
+    /** Caller owns the helper and must close it before another owner opens the same file. */
+    @JvmStatic
+    fun createForOwner(context: Context, databaseSecret: DatabaseSecret, name: String): KeyValueDatabase {
+      SqlCipherLibraryLoader.load()
+      return KeyValueDatabase(context, databaseSecret, name)
     }
   }
 

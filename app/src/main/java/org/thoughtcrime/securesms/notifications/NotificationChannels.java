@@ -20,6 +20,7 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.VisibleForTesting;
 import androidx.annotation.WorkerThread;
 
 import java.util.stream.Collectors;
@@ -59,15 +60,16 @@ public class NotificationChannels {
     static final int CALLS_PRIORITY_BUMP    = 3;
     static final int VIBRATE_OFF_OTHER      = 4;
     static final int AUDIO_ATTRIBUTE_CHANGE = 5;
+    static final int SILENT_CALLS           = 6;
   }
 
-  private static final int VERSION = 5;
+  private static final int VERSION = 6;
 
   private static final String CATEGORY_MESSAGES = "messages";
   private static final String CONTACT_PREFIX    = "contact_";
   private static final String MESSAGES_PREFIX   = "messages_";
 
-  public final String CALLS                            = "calls_v3";
+  public final String CALLS                            = "calls_v4";
   public final String FAILURES                         = "failures";
   public final String APP_UPDATES                      = "app_updates";
   public final String BACKUPS                          = "backups_v2";
@@ -83,6 +85,7 @@ public class NotificationChannels {
   public final String NEW_LINKED_DEVICE                = "new_linked_device";
   public final String INTERNAL_ISSUES                  = "internal_issues";
   public final String UNREAD_REMINDERS                 = "unread_reminders";
+  public final String CALL_ALERTS                      = "call_alerts";
 
   private static volatile NotificationChannels instance;
 
@@ -674,6 +677,7 @@ public class NotificationChannels {
     NotificationChannel additionalMessageNotifications = new NotificationChannel(ADDITIONAL_MESSAGE_NOTIFICATIONS, context.getString(R.string.NotificationChannel_additional_message_notifications), NotificationManager.IMPORTANCE_HIGH);
     NotificationChannel newLinkedDevice                = new NotificationChannel(NEW_LINKED_DEVICE, context.getString(R.string.NotificationChannel_new_linked_device), NotificationManager.IMPORTANCE_HIGH);
     NotificationChannel unreadReminders                = new NotificationChannel(UNREAD_REMINDERS, context.getString(R.string.NotificationChannel_unread_reminders), NotificationManager.IMPORTANCE_DEFAULT);
+    NotificationChannel callAlerts                     = new NotificationChannel(CALL_ALERTS, context.getString(R.string.NotificationChannel_call_alerts), NotificationManager.IMPORTANCE_HIGH);
 
     messages.setGroup(CATEGORY_MESSAGES);
     setVibrationEnabled(messages, SignalStore.settings().isMessageVibrateEnabled());
@@ -691,6 +695,8 @@ public class NotificationChannels {
     reactions.setName(context.getString(R.string.CollieNotificationChannel_reactions));
 
     calls.setShowBadge(false);
+    calls.setSound(null, null);
+    calls.enableVibration(false);
     backups.setShowBadge(false);
     lockedStatus.setShowBadge(false);
     other.setShowBadge(false);
@@ -700,8 +706,9 @@ public class NotificationChannels {
     background.setShowBadge(false);
     callStatus.setShowBadge(false);
     appAlerts.setShowBadge(false);
+    callAlerts.setShowBadge(false);
 
-    notificationManager.createNotificationChannels(Arrays.asList(messages, reactions, calls, failures, backups, lockedStatus, other, voiceNotes, joinEvents, background, callStatus, appAlerts, additionalMessageNotifications, newLinkedDevice, unreadReminders));
+    notificationManager.createNotificationChannels(Arrays.asList(messages, reactions, calls, failures, backups, lockedStatus, other, voiceNotes, joinEvents, background, callStatus, appAlerts, additionalMessageNotifications, newLinkedDevice, unreadReminders, callAlerts));
 
     if (BuildConfig.MANAGE_COLLIE_UPDATES) {
       NotificationChannel appUpdates = new NotificationChannel(APP_UPDATES, context.getString(R.string.NotificationChannel_app_updates), NotificationManager.IMPORTANCE_DEFAULT);
@@ -778,6 +785,35 @@ public class NotificationChannels {
         SignalStore.misc().setNotificationMessagesChannelVersion(newMessageChannelVersion);
       }
     }
+
+    if (oldVersion < Version.SILENT_CALLS) {
+      migrateCallsChannelToSilent(notificationManager);
+    }
+  }
+
+  @TargetApi(26)
+  @VisibleForTesting
+  static void migrateCallsChannelToSilent(@NonNull NotificationManager notificationManager) {
+    NotificationChannel existingChannel = notificationManager.getNotificationChannel("calls_v3");
+    if (existingChannel == null) {
+      return;
+    }
+
+    Log.i(TAG, "Migrating calls channel to a silent channel, importance: " + existingChannel.getImportance());
+    notificationManager.deleteNotificationChannel("calls_v3");
+
+    NotificationChannel newChannel = new NotificationChannel("calls_v4", existingChannel.getName(), existingChannel.getImportance());
+
+    newChannel.setGroup(existingChannel.getGroup());
+    newChannel.setSound(null, null);
+    newChannel.enableVibration(false);
+    newChannel.setBypassDnd(existingChannel.canBypassDnd());
+    newChannel.setLockscreenVisibility(existingChannel.getLockscreenVisibility());
+    newChannel.setShowBadge(existingChannel.canShowBadge());
+    newChannel.setLightColor(existingChannel.getLightColor());
+    newChannel.enableLights(existingChannel.shouldShowLights());
+
+    notificationManager.createNotificationChannel(newChannel);
   }
 
   @TargetApi(26)

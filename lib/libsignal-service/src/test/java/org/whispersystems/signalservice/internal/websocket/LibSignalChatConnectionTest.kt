@@ -28,10 +28,12 @@ import org.signal.libsignal.internal.CompletableFuture
 import org.signal.libsignal.net.ChatConnection
 import org.signal.libsignal.net.ChatConnectionListener
 import org.signal.libsignal.net.ChatServiceException
+import org.signal.libsignal.net.ConnectedElsewhereException
 import org.signal.libsignal.net.Network
 import org.signal.libsignal.net.UnauthenticatedChatConnection
 import org.signal.network.NetworkResult
 import org.signal.network.crypto.SealedSenderAccess
+import org.signal.network.exceptions.NonSuccessfulResponseCodeException
 import org.signal.network.websocket.WebSocketRequestMessage
 import org.signal.network.websocket.WebSocketResponseMessage
 import org.signal.network.websocket.WebsocketResponse
@@ -452,6 +454,30 @@ class LibSignalChatConnectionTest {
     assertThrows(IOException::class.java) {
       connection.readRequest(1000)
     }
+  }
+
+  @Test
+  fun `readRequest reports 4409 when the server displaced the connection`() {
+    setupConnectedConnection()
+
+    chatListener!!.onConnectionInterrupted(chatConnection, ConnectedElsewhereException("connected elsewhere"))
+
+    val error = assertThrows(NonSuccessfulResponseCodeException::class.java) {
+      connection.readRequest(1000)
+    }
+    assertEquals(4409, error.code)
+  }
+
+  @Test
+  fun `readRequest reports a plain close for other interruptions`() {
+    setupConnectedConnection()
+
+    chatListener!!.onConnectionInterrupted(chatConnection, ChatServiceException("simulated interrupt"))
+
+    val error = assertThrows(IOException::class.java) {
+      connection.readRequest(1000)
+    }
+    assertFalse(error is NonSuccessfulResponseCodeException)
   }
 
   @Test

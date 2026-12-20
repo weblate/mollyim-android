@@ -14,15 +14,18 @@ import org.signal.storage.database.DatabaseSecret
 import org.signal.storage.database.SignalDatabaseOpenHelper
 import org.signal.storage.database.SqlCipherDatabaseHook
 import org.signal.storage.database.SqlCipherErrorHandler
+import org.thoughtcrime.securesms.account.AccountStorage
 import org.thoughtcrime.securesms.database.SignalDatabase.Companion.runInTransaction
 import org.thoughtcrime.securesms.database.helpers.CollieDatabaseMigrations
 import org.thoughtcrime.securesms.database.helpers.SignalDatabaseMigrations
+import org.thoughtcrime.securesms.database.helpers.migration.MigrationDependencies
+import org.thoughtcrime.securesms.database.helpers.migration.OwnerMigrationDependencies
 import org.thoughtcrime.securesms.database.model.AvatarPickerDatabase
 import java.io.File
 import java.util.function.BinaryOperator
 import org.thoughtcrime.securesms.database.SQLiteDatabase as SignalSQLiteDatabase
 
-open class SignalDatabase(private val context: Application, databaseSecret: DatabaseSecret, attachmentSecret: AttachmentSecret, name: String = DATABASE_NAME) :
+open class SignalDatabase @JvmOverloads constructor(private val context: Application, databaseSecret: DatabaseSecret, attachmentSecret: AttachmentSecret, name: String = DATABASE_NAME, private val migrationDependencies: MigrationDependencies = OwnerMigrationDependencies()) :
   SQLiteOpenHelper(
     context,
     name,
@@ -30,7 +33,7 @@ open class SignalDatabase(private val context: Application, databaseSecret: Data
     null,
     SignalDatabaseMigrations.DATABASE_VERSION,
     0,
-    SqlCipherErrorHandler(context, name) { db -> messageSearch.rebuildIndex(db) },
+    SqlCipherErrorHandler(context, name, databaseSecret) { db -> messageSearch.rebuildIndex(db) },
     SqlCipherDatabaseHook(),
     true
   ),
@@ -42,6 +45,12 @@ open class SignalDatabase(private val context: Application, databaseSecret: Data
     purgeSearchIndex = { searchTable.optimizeIndex(30_000) },
     rewriteStalePreviews = { threadTable.rewritePreviewsOfDeletedMessages() }
   )
+
+  /** Executes against this helper's connection; this does not manage helper lifetime. */
+  fun <T> withTransaction(block: (SignalSQLiteDatabase) -> T): T = signalWritableDatabase.withinTransaction(block)
+
+  @JvmField internal val recipientIdDatabaseTables = mutableSetOf<RecipientIdDatabaseReference>()
+  @JvmField internal val threadIdDatabaseTables = mutableSetOf<ThreadIdDatabaseReference>()
 
   val messageTable: MessageTable = MessageTable(context, this)
   val attachmentTable: AttachmentTable = AttachmentTable(context, this, attachmentSecret)
@@ -62,6 +71,8 @@ open class SignalDatabase(private val context: Application, databaseSecret: Data
   val stickerTables: StickerTables = StickerTables(context, this, attachmentSecret)
   val storageIdDatabase: UnknownStorageIdTable = UnknownStorageIdTable(context, this)
   val remappedRecordTables: RemappedRecordTables = RemappedRecordTables(context, this)
+  @get:JvmName("getRemappedRecordsResolver")
+  internal var remappedRecordsResolver = RemappedRecords(this)
   val mentionTable: MentionTable = MentionTable(context, this)
   val chatColorsTable: ChatColorsTable = ChatColorsTable(context, this)
   val emojiSearchTable: EmojiSearchTable = EmojiSearchTable(context, this)
@@ -204,7 +215,7 @@ open class SignalDatabase(private val context: Application, databaseSecret: Data
     try {
       // Transactions and version bumps are handled in the migrate method
       val signalDb = SignalSQLiteDatabase(db)
-      SignalDatabaseMigrations.migrate(context, signalDb, oldVersion, newVersion)
+      SignalDatabaseMigrations.migrate(context, signalDb, oldVersion, newVersion, migrationDependencies)
       if (newVersion < 0 || newVersion >= SignalDatabaseMigrations.DATABASE_VERSION) {
         CollieDatabaseMigrations.migrate(context, signalDb)
       }
@@ -276,7 +287,7 @@ open class SignalDatabase(private val context: Application, databaseSecret: Data
       if (instance == null) {
         synchronized(SignalDatabase::class.java) {
           if (instance == null) {
-            instance = SignalDatabase(application, databaseSecret, attachmentSecret)
+            instance = SignalDatabase(application, databaseSecret, attachmentSecret, AccountStorage.legacy(application).databaseName)
           }
         }
       }
@@ -326,12 +337,12 @@ open class SignalDatabase(private val context: Application, databaseSecret: Data
 
     @JvmStatic
     fun databaseFileExists(context: Context): Boolean {
-      return context.getDatabasePath(DATABASE_NAME).exists()
+      return AccountStorage.legacy(context).databaseFile().exists()
     }
 
     @JvmStatic
     fun getDatabaseFile(context: Context): File {
-      return context.getDatabasePath(DATABASE_NAME)
+      return AccountStorage.legacy(context).databaseFile()
     }
 
     /**

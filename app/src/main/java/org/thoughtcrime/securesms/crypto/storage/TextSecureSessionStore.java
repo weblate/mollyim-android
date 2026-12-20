@@ -20,21 +20,29 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Collectors;
+import java.util.function.Supplier;
 
 public class TextSecureSessionStore implements SignalServiceSessionStore {
 
   private static final String TAG = Log.tag(TextSecureSessionStore.class);
 
   private final ServiceId accountId;
+  private final Supplier<SessionTable> sessions;
 
   public TextSecureSessionStore(@NonNull ServiceId accountId) {
     this.accountId = accountId;
+    this.sessions = SignalDatabase::sessions;
+  }
+
+  public TextSecureSessionStore(@NonNull ServiceId accountId, @NonNull SessionTable sessions) {
+    this.accountId = accountId;
+    this.sessions = () -> sessions;
   }
 
   @Override
   public SessionRecord loadSession(@NonNull SignalProtocolAddress address) {
     try (SignalSessionLock.Lock unused = ReentrantSessionLock.INSTANCE.acquire()) {
-      SessionRecord sessionRecord = SignalDatabase.sessions().load(accountId, address);
+      SessionRecord sessionRecord = sessions.get().load(accountId, address);
 
       if (sessionRecord == null) {
         Log.w(TAG, "No existing session information found for " + address);
@@ -48,7 +56,7 @@ public class TextSecureSessionStore implements SignalServiceSessionStore {
   @Override
   public List<SessionRecord> loadExistingSessions(List<SignalProtocolAddress> addresses) throws NoSessionException {
     try (SignalSessionLock.Lock unused = ReentrantSessionLock.INSTANCE.acquire()) {
-      List<SessionRecord> sessionRecords = SignalDatabase.sessions().load(accountId, addresses);
+      List<SessionRecord> sessionRecords = sessions.get().load(accountId, addresses);
 
       if (sessionRecords.size() != addresses.size()) {
         String message = "Mismatch! Asked for " + addresses.size() + " sessions, but only found " + sessionRecords.size() + "!";
@@ -67,14 +75,14 @@ public class TextSecureSessionStore implements SignalServiceSessionStore {
   @Override
   public void storeSession(@NonNull SignalProtocolAddress address, @NonNull SessionRecord record) {
     try (SignalSessionLock.Lock unused = ReentrantSessionLock.INSTANCE.acquire()) {
-      SignalDatabase.sessions().store(accountId, address, record);
+      sessions.get().store(accountId, address, record);
     }
   }
 
   @Override
   public boolean containsSession(SignalProtocolAddress address) {
     try (SignalSessionLock.Lock unused = ReentrantSessionLock.INSTANCE.acquire()) {
-      SessionRecord sessionRecord = SignalDatabase.sessions().load(accountId, address);
+      SessionRecord sessionRecord = sessions.get().load(accountId, address);
 
       return sessionRecord != null && sessionRecord.hasSenderChain();
     }
@@ -84,7 +92,7 @@ public class TextSecureSessionStore implements SignalServiceSessionStore {
   public void deleteSession(SignalProtocolAddress address) {
     try (SignalSessionLock.Lock unused = ReentrantSessionLock.INSTANCE.acquire()) {
       Log.w(TAG, "Deleting session for " + address);
-      SignalDatabase.sessions().delete(accountId, address);
+      sessions.get().delete(accountId, address);
     }
   }
 
@@ -92,21 +100,21 @@ public class TextSecureSessionStore implements SignalServiceSessionStore {
   public void deleteAllSessions(String name) {
     try (SignalSessionLock.Lock unused = ReentrantSessionLock.INSTANCE.acquire()) {
       Log.w(TAG, "Deleting all sessions for " + name);
-      SignalDatabase.sessions().deleteAllFor(accountId, name);
+      sessions.get().deleteAllFor(accountId, name);
     }
   }
 
   @Override
   public List<Integer> getSubDeviceSessions(String name) {
     try (SignalSessionLock.Lock unused = ReentrantSessionLock.INSTANCE.acquire()) {
-      return SignalDatabase.sessions().getSubDevices(accountId, name);
+      return sessions.get().getSubDevices(accountId, name);
     }
   }
 
   @Override
   public Map<SignalProtocolAddress, SessionRecord> getAllAddressesWithActiveSessions(List<String> addressNames) {
     try (SignalSessionLock.Lock unused = ReentrantSessionLock.INSTANCE.acquire()) {
-      return SignalDatabase.sessions()
+      return sessions.get()
                            .getAllFor(accountId, addressNames)
                            .stream()
                            .filter(row -> isActive(row.getRecord()))
@@ -117,10 +125,10 @@ public class TextSecureSessionStore implements SignalServiceSessionStore {
   @Override
   public void archiveSession(SignalProtocolAddress address) {
     try (SignalSessionLock.Lock unused = ReentrantSessionLock.INSTANCE.acquire()) {
-      SessionRecord session = SignalDatabase.sessions().load(accountId, address);
+      SessionRecord session = sessions.get().load(accountId, address);
       if (session != null) {
         session.archiveCurrentState();
-        SignalDatabase.sessions().store(accountId, address, session);
+        sessions.get().store(accountId, address, session);
       }
     }
   }
@@ -165,7 +173,7 @@ public class TextSecureSessionStore implements SignalServiceSessionStore {
 
   public void archiveSiblingSessions(@NonNull SignalProtocolAddress address) {
     try (SignalSessionLock.Lock unused = ReentrantSessionLock.INSTANCE.acquire()) {
-      List<SessionTable.SessionRow> sessions = SignalDatabase.sessions().getAllFor(accountId, address.getName());
+      List<SessionTable.SessionRow> sessions = this.sessions.get().getAllFor(accountId, address.getName());
 
       for (SessionTable.SessionRow row : sessions) {
         if (row.getDeviceId() != address.getDeviceId()) {
@@ -178,7 +186,7 @@ public class TextSecureSessionStore implements SignalServiceSessionStore {
 
   public void archiveAllSessions() {
     try (SignalSessionLock.Lock unused = ReentrantSessionLock.INSTANCE.acquire()) {
-      List<SessionTable.SessionRow> sessions = SignalDatabase.sessions().getAll(accountId);
+      List<SessionTable.SessionRow> sessions = this.sessions.get().getAll(accountId);
 
       for (SessionTable.SessionRow row : sessions) {
         row.getRecord().archiveCurrentState();

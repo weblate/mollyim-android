@@ -75,6 +75,7 @@ class MollyNotificationStartupRaceTest {
   fun `slow startup refresh preserves pending Play Services error`() {
     val entered = CountDownLatch(1)
     val release = CountDownLatch(1)
+    every { SlowNotificationHeuristics.isDataSaverDelayingNotifications() } returns false
     every { SlowNotificationHeuristics.isBatteryOptimizationsOn() } answers {
       entered.countDown()
       check(release.await(5, TimeUnit.SECONDS))
@@ -87,7 +88,7 @@ class MollyNotificationStartupRaceTest {
       viewModel.setPlayServicesErrorCode(42)
       release.countDown()
       runBlocking {
-        withTimeout(5000) { viewModel.state.first { it.messageNotificationsState.troubleshootNotifications } }
+        withTimeout(5000) { viewModel.state.first { it.messageNotificationsState.troubleshootReason != null } }
       }
       assertEquals(42, viewModel.state.value.playServicesErrorCode)
       viewModel.setPlayServicesErrorCode(null)

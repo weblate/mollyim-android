@@ -15,7 +15,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.thoughtcrime.securesms.database.AttachmentTable
 import org.thoughtcrime.securesms.database.MessageTable
-import org.thoughtcrime.securesms.database.MmsHelper
+import org.thoughtcrime.securesms.database.MessageTestHelper
 import org.thoughtcrime.securesms.database.SignalDatabase
 import org.thoughtcrime.securesms.database.UriAttachmentBuilder
 import org.thoughtcrime.securesms.dependencies.AppDependencies
@@ -62,7 +62,7 @@ class StorageShareFixtureTest {
       )
     }
     val threadId = SignalDatabase.threads.getOrCreateThreadIdFor(harness.self)
-    val messageId = MmsHelper.insert(
+    val messageId = MessageTestHelper.insert(
       OutgoingMessage(
         threadRecipient = harness.self,
         sentTimeMillis = System.currentTimeMillis(),
