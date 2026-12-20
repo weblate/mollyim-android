@@ -93,9 +93,40 @@ class BusyUpstreamFileTests(unittest.TestCase):
         self.commit("Scatter edits", "2026-06-15T00:00:00+00:00")
         ok, output = self.run_check()
         self.assertFalse(ok, output)
-        self.assertIn(f"{BUSY}: 3 hunks, 3 Signal commits (over budget)", output)
+        self.assertIn(f"{BUSY}: 3 hunks, 3 replaced", output)
         self.assertIn(f"Hotspot reason: {BUSY}:", output)
         self.assertIn("FAIL: Busy upstream files", output)
+
+    def test_one_large_replacement_requires_a_real_reason(self):
+        self.edit_lines(BUSY, range(9))
+        self.commit("At limit", "2026-06-15T00:00:00+00:00")
+        self.assertTrue(self.run_check()[0])
+        self.edit_lines(BUSY, [9])
+        self.commit("Over limit", "2026-06-16T00:00:00+00:00")
+        ok, output = self.run_check()
+        self.assertFalse(ok, output)
+        self.assertIn("1 hunk, 10 replaced", output)
+        self.assertFalse(self.run_check(output)[0])
+        self.assertTrue(self.run_check(f"Hotspot reason: {BUSY}: all ten overrides must match the new interface")[0])
+
+    def test_separate_insertions_and_deletions_are_not_replacements(self):
+        self.write(BUSY, "".join(self.read(BUSY).splitlines(True)[12:]) +
+                   "if (ready && allowed) run()\n// if (comment)\n" + "call()\n" * 12)
+        self.commit("Move behavior", "2026-06-15T00:00:00+00:00")
+        ok, output = self.run_check()
+        self.assertTrue(ok, output)
+        self.assertIn("2 hunks, 0 replaced, +14 inserted, -12 deleted, 1 decision", output)
+
+    def test_last_signal_conflict_counts_even_when_churn_is_low(self):
+        self.git("commit", "--amend", "-qm", "Merge Signal v1.0\n\nConflicts at merge time:\n"
+                 f"- {QUIET} (both modified)\n\nLayer: upgrade\nUpstream: signalapp/Signal-Android v1.0")
+        self.base = self.git("rev-parse", "HEAD").strip()
+        self.edit_lines(QUIET, range(10))
+        self.commit("Rewrite quiet file", "2026-06-15T00:00:00+00:00")
+        ok, output = self.run_check()
+        self.assertFalse(ok, output)
+        self.assertIn("conflicted in last Signal merge", output)
+        self.assertIn(f"Hotspot reason: {QUIET}:", output)
 
     def test_edits_within_budget_quiet_files_and_generated_files_pass(self):
         self.edit_lines(BUSY, [2, 10])
@@ -115,6 +146,15 @@ class BusyUpstreamFileTests(unittest.TestCase):
             ok, output = self.run_check(reasons)
             self.assertTrue(ok, output)
             self.assertIn("over budget, reason given", output)
+
+    def test_one_basename_cannot_excuse_two_files(self):
+        rows = [hotspots.BusyFile(path, hotspots.Edit(1, 10, 0, 0, 0), 6, False)
+                for path in ("a/Busy.kt", "b/Busy.kt")]
+        with patch.object(hotspots, "busy_file_edits", return_value=("v1", rows)):
+            ok, output = self.run_check("Hotspot reason: Busy.kt: the callback must handle all ten cases")
+        self.assertFalse(ok, output)
+        for row in rows:
+            self.assertIn(f"Hotspot reason: {row.path}:", output)
 
     def test_short_reason_is_not_accepted(self):
         self.edit_lines(BUSY, [2, 10, 20])

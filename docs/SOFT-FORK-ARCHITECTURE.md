@@ -6,10 +6,14 @@ Collie tracks Signal and Molly while keeping a small set of product, release, an
 
 When changing a recurring upstream monolith, aim for a one to three line hook: a narrow call, guard, or provider choice at an existing boundary. Keep new behavior in a Collie-owned class or module and make the upstream call site delegate to it. Avoid copy-and-paste forks, broad rewrites, and unrelated formatting in the same change. If a small hook cannot express the behavior, document why and isolate the larger seam.
 
-A busy upstream file is one Signal changed in six or more commits during the 180 days before the latest Signal release merged into `main`. `tooling/ci/check_upstream_hotspots.py` builds that list from Git history, so it follows Signal instead of a fixed list. The required `Layer trailers` check fails a pull request that adds more than three diff hunks to a busy file, unless the pull request description explains each such file on its own line:
+The required `Layer trailers` check watches files that conflicted in the latest Signal merge into `main` and files Signal changed in at least six commits during the 180 days before that release. A PR must explain each of these files where it changes more than **three separate places** or replaces more than **nine lines**. The second limit allows three three-line hooks and catches a large rewrite in one place.
+
+`tooling/ci/check_upstream_hotspots.py` counts separate places using Git hunks with zero lines of context. Within each hunk, it pairs removed and added lines to estimate replacements. Replacing four lines with seven counts as four replacements and three insertions. Pure insertions and deletions still count toward the three-place limit. The fork footprint comment also flags added Java and Kotlin lines that look like conditions or loops. This is a review prompt. Keyword matches alone never fail CI.
+
+Explain why the code needs to stay in the upstream file on one line per file in the PR description. Use at least 20 characters for the explanation.
 
 ```
-Hotspot reason: app/src/main/java/org/thoughtcrime/securesms/database/ThreadTable.kt: why a short hook cannot do this
+Hotspot reason: app/src/main/java/org/thoughtcrime/securesms/database/ThreadTable.kt: each query must filter by account before applying its row limit
 ```
 
 Before adding a reason, drop hunks that only rename or reformat Signal's code, and move logic into a Collie-owned file behind a short hook. Generated files and pull requests that merge an upstream release are exempt. Preflight shows the same result as a warning, and the fork footprint comment lists the busy files a pull request edits.

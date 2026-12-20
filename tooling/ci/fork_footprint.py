@@ -746,58 +746,77 @@ def markdown(report):
 
 def pr_markdown(report):
     base, head = report["base"], report["head"]
-    merges = report["upgrade_merges"]
     refs = latest_upstreams(upstream_merges(base))
     upstream_owned = set().union(*(set(tree_blobs(ref)) for ref in refs.values())) if refs else set()
     delta_base = report.get("delta_base") or base
     touched = sorted(upstream_owned & set(paths_between(delta_base, head)))
-    injected_hunks, injected_lines = upstream_delta_stats(delta_base, head, touched, attr_source=base)
+    import check_upstream_hotspots as busy
+    busy.REPO_DIR = REPO
+    edits = {path: busy.file_edit(base, delta_base, head, path) for path in touched}
+    totals = busy.Edit(*(sum(column) for column in zip(*edits.values()))) if edits else busy.Edit(0, 0, 0, 0, 0)
     repeated = {r["path"] for r in report["upgrade_conflict_recurrence"] if r["count"] > 1}
     hotspots = sorted(repeated & set(touched))
     domains = Counter(domain(p)[0] for p in touched if runtime_path(p))
-    string_edits = [p for p in paths_between(delta_base, head) if is_string_path(p) and p in touched]
+    string_edits = [p for p in touched if is_string_path(p)]
     lines = ["## Fork footprint delta", "", f"Base: {inline_code(base)} · Head: {inline_code(head)}", "",
-             f"- Upstream files touched: **{len(touched)}**; new hunks in those files: **{injected_hunks}**, added lines: **{injected_lines}**.",
+             f"- Upstream files touched: **{len(touched)}**. Estimated changes: **{totals.summary()}**.",
              f"- Historical repeat-conflict hotspots hit: **{len(hotspots)}**.",
              f"- Inline edits to upstream localized strings: **{len(string_edits)}**.",
              f"- Molly-vs-Signal drift overlaps: **{len(report['drift_intersection'])}**.",
              "- Affected security domains: " + (", ".join(f"{k} ({v})" for k, v in sorted(domains.items())) or "none identified") + ".", ""]
     if hotspots:
         lines.append("Repeated hotspots: " + ", ".join(inline_code(p) for p in hotspots[:12]) + ".")
-    lines += busy_upstream_lines(base, head)
+    lines += busy_upstream_lines(base, head, edits)
+    if edits:
+        lines += ["", "Replacements pair removed and added lines within each edit. The remaining lines count as "
+                  "insertions or deletions. Decision lines flag possible Java/Kotlin conditions and loops on the new side.", ""]
+        if totals.decisions:
+            lines.append("- Move branching into a Collie helper where possible. Test both the upstream default and the Collie path.")
+        if totals.deleted:
+            lines.append("- Check deletions for behavior that must stay removed when Signal changes the same code.")
     if string_edits:
         lines.append("Localized strings: " + ", ".join(inline_code(p) for p in string_edits[:12]) + ".")
     return "\n".join(lines).rstrip() + "\n"
 
 
-def busy_upstream_lines(base, head):
-    """Summarize busy upstream files with the same rules the required PR check enforces."""
+def busy_upstream_lines(base, head, edits):
+    """Report the check's thresholds without assuming the PR body contains a reason."""
+    import check_upstream_hotspots as busy
+    busy.REPO_DIR = REPO
+    lines = [""]
+    rows = []
+    release = None
     try:
-        import check_upstream_hotspots as busy
-        busy.REPO_DIR = REPO
-        release, rows = busy.busy_file_edits(base, head)
-    except (ImportError, OSError, subprocess.CalledProcessError):
-        return ["", "Busy upstream files: unavailable."]
-    if release is None:
-        return []
-    over = [row for row in rows if row[1] > busy.DEFAULT_MAX_HUNKS]
-    lines = ["", f"Busy upstream files edited ({busy.DEFAULT_MIN_COMMITS}+ Signal commits in the "
-             f"{busy.DEFAULT_DAYS} days before {inline_code(release)}): **{len(rows)}**; "
-             f"over the {busy.DEFAULT_MAX_HUNKS}-hunk budget: **{len(over)}**."]
+        if busy.range_has_upstream_merge(base, head):
+            lines.append("Upstream merge — the busy-file check is exempt.")
+        else:
+            release, rows = busy.busy_file_edits(base, head, edits=edits)
+    except (OSError, subprocess.CalledProcessError):
+        lines.append("Busy upstream files: unavailable.")
+
+    over = {row.path: row for row in rows if row.edit.over_budget()}
+    if release and rows:
+        lines.append(f"**{len(over)} of {len(rows)} busy files over budget** "
+                     f"({busy.DEFAULT_MAX_HUNKS} hunks and {busy.MAX_REPLACED} replaced lines allowed per file). "
+                     f"Signal changed these files in {busy.DEFAULT_MIN_COMMITS}+ commits in the "
+                     f"{busy.DEFAULT_DAYS} days before {inline_code(release)}, or they conflicted in that merge.")
     if over:
-        lines.append("Over budget: " + ", ".join(
-            f"{inline_code(path)} ({hunks} hunks, {commits} Signal commits)" for path, hunks, commits in over[:12]) + ".")
+        lines += ["", "**Required before merge** — reduce each flagged edit to a short hook or explain why "
+                  "that cannot work in the PR description with a `Hotspot reason: path: explanation` line per file."]
+    # A recently deleted upstream path can still be in the required check.
+    details = {row.path: row for row in rows}
+    changes = {**edits, **{row.path: row.edit for row in rows}}
+    ranked = sorted(changes, key=lambda p: (p not in over, -changes[p].replaced, -changes[p].decisions,
+                                            -changes[p].hunks, p))
+    if ranked:
+        lines.append("")
+    for path in ranked[:12]:
+        flag = "**Over budget** " if path in over else ""
+        summary = details[path].summary() if path in details else changes[path].summary()
+        lines.append(f"- {flag}{inline_code(path)} — {summary}")
+    if len(ranked) > 12:
+        lines.append(f"Showing 12 of {len(ranked)} files. See Layer trailers for all busy files.")
     return lines
-
-
-def upstream_delta_stats(base, head, exact_paths, attr_source=None):
-    """Count only exact upstream-owned files, using Git's path-aware metadata."""
-    if not exact_paths:
-        return 0, 0
-    hunks, _path_hunks, _spans = diff_hunk_metadata(base, head, exact_paths, attr_source=attr_source)
-    numstat = diff_numstat(base, head, attr_source=attr_source)
-    added_lines = sum(numstat.get(path, (0, 0))[0] for path in exact_paths)
-    return hunks, added_lines
 
 
 def inline_code(value, limit=240):
