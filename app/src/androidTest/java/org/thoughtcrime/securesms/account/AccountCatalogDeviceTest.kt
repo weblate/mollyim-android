@@ -1,5 +1,6 @@
 package org.thoughtcrime.securesms.account
 
+import android.app.Application
 import android.database.sqlite.SQLiteDatabase
 import android.os.Process
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -15,6 +16,7 @@ import org.junit.runner.RunWith
 import org.signal.storage.keyvalue.KeyValueDataSet
 import org.thoughtcrime.securesms.database.DraftTable
 import org.thoughtcrime.securesms.database.SignalDatabase
+import org.thoughtcrime.securesms.jobmanager.AccountJobFixture
 import java.io.File
 import java.nio.file.Files
 import java.util.UUID
@@ -111,6 +113,8 @@ class AccountCatalogDeviceTest {
 
   @Test fun isolatedValuesSurviveReopen() {
     val legacy = SignalDatabase.instance
+    val application = context.applicationContext as Application
+    var staleCompletion: (() -> Unit)? = null
     val phase = arguments.getString("catalogPhase")
     if (phase != null) {
       require(arguments.containsKey("catalogFixture") && phase in setOf("interrupt", "interruptMessages", "recover"))
@@ -132,6 +136,18 @@ class AccountCatalogDeviceTest {
           a.withMessagesForTest { it.searchTable.fullyResetTables() }
           assertEquals(listOf(42L), a.search(77, "first"))
           assertEquals(emptyList<Long>(), a.search(77, "second"))
+          assertSame(a, catalog.open(first))
+          val jobsA = AccountJobFixture(application, a)
+          val jobsB = AccountJobFixture(application, b)
+          jobsA.enqueue()
+          jobsB.enqueue()
+          val firstAttempt = jobsA.dispatch("first", 0)
+          jobsA.retry(firstAttempt)
+          val running = jobsB.dispatch("second", 0)
+          staleCompletion = {
+            assertThrows(IllegalStateException::class.java) { running.run() }
+            assertThrows(IllegalStateException::class.java) { jobsB.finish(running) }
+          }
           if (phase == "interrupt") a.withKeyValueForTest { interruptWrite(it.writableDatabase, "key_value") }
           if (phase == "interruptMessages") a.withMessagesForTest { interruptWrite(it.rawWritableDatabase, "message") }
         } finally {
@@ -139,6 +155,7 @@ class AccountCatalogDeviceTest {
         }
         assertThrows(IllegalStateException::class.java) { a.getDataSet() }
         assertThrows(IllegalStateException::class.java) { a.messageCount(77) }
+        assertThrows(IllegalStateException::class.java) { a.jobs.getJobSpec("same-job") }
         assertEquals(1, b.messageCount(77))
         assertEquals("second", b.getDataSet().getString("shared", null))
       } finally {
@@ -151,6 +168,13 @@ class AccountCatalogDeviceTest {
     records.zip(listOf("first", "second")).forEach { (record, expected) ->
       val owner = reopened.open(record)
       try {
+        val controller = AccountJobFixture(application, owner)
+        if (expected == "second") {
+          staleCompletion?.invoke()
+        }
+        val job = controller.dispatch(expected, if (expected == "first") 1 else 0)
+        controller.finish(job)
+        controller.assertEmpty()
         assertEquals(1, owner.messageCount(77))
         assertEquals(listOf(42L), owner.search(77, expected))
         assertEquals(expected, owner.drafts(77).single().value)
@@ -163,7 +187,7 @@ class AccountCatalogDeviceTest {
     directory.deleteRecursively()
   }
 
-  private fun seedMessages(owner: AccountCatalog.Owner, record: AccountCatalog.Record, body: String) {
+  private fun seedMessages(owner: AccountStorageBroker.Runtime, record: AccountCatalog.Record, body: String) {
     owner.withMessagesForTest { helper ->
       val expected = File(directory, "${record.id}/${record.incarnation}/${SignalDatabase.DATABASE_NAME}")
       assertEquals(expected.canonicalFile, File(checkNotNull(helper.rawWritableDatabase.path)).canonicalFile)

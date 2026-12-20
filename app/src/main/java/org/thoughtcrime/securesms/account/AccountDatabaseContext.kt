@@ -4,6 +4,7 @@ import android.app.Application
 import android.content.Context
 import android.content.SharedPreferences
 import org.signal.storage.keyvalue.KeyValueDatabase
+import org.thoughtcrime.securesms.database.JobDatabase
 import org.thoughtcrime.securesms.database.SignalDatabase
 import org.thoughtcrime.securesms.database.StickerTables
 import org.thoughtcrime.securesms.database.helpers.migration.MigrationDependencies
@@ -19,9 +20,12 @@ internal class AccountDatabaseContext(base: Context, private val data: File) : A
   override fun getApplicationContext(): Context = this
 
   override fun getDatabasePath(name: String): File {
-    require(name == SignalDatabase.DATABASE_NAME || name == KeyValueDatabase.DATABASE_NAME)
+    require(name == SignalDatabase.DATABASE_NAME || name == KeyValueDatabase.DATABASE_NAME || name == JobDatabase.DATABASE_NAME)
     return child(name)
   }
+
+  // The legacy job corruption handler deletes by name. Never delegate that to the base app.
+  override fun deleteDatabase(name: String): Boolean = error("Catalog databases require explicit recovery")
 
   override fun getDir(name: String, mode: Int): File {
     require(mode == MODE_PRIVATE && (name == "parts" || name == StickerTables.DIRECTORY))
