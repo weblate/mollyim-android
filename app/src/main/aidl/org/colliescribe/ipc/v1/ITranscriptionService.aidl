@@ -13,7 +13,11 @@ interface ITranscriptionService {
   void closeHandshake(long generation, ITranscriptionCallback callback);
   /** Returns a positive session ID, or zero when the request was not accepted. */
   long transcribe(long generation, long requestId, in ParcelFileDescriptor audio, String mimeType, ITranscriptionCallback callback);
-  /** Idempotent cancellation of a session owned by the caller. */
+  /** Blocking; call on a background thread. Requires a confirmed matching handshake.
+   * For an accepted session, a normal return confirms teardown, including a retained
+   * confirmed completion. Throws if teardown cannot be confirmed or the session is unknown;
+   * authentication or handshake failures throw SecurityException. Binder failure leaves
+   * teardown uncertain. */
   void cancel(long generation, long sessionId, ITranscriptionCallback callback);
   /** 0 absent or unverified, 1 installed and verified. Requires a confirmed handshake.
    * Supported pack ID: tinyasr-en-es-it-pt-v1. Performs disk reads on the Binder thread. */
