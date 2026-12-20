@@ -280,6 +280,7 @@ class ForkFootprintTests(unittest.TestCase):
     def test_workflow_run_outputs_bounded_base64_report_after_validation(self):
         base, head = "b" * 40, "a" * 40
         report = f"<!-- collie-fork-footprint -->\nBase: `{base}` · Head: `{head}`\n"
+        report += "measurement\n" * 6000 + "last file\n"
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             event, meta, output, summary = (root / name for name in ("event.json", "meta.json", "output", "summary"))
@@ -298,7 +299,9 @@ class ForkFootprintTests(unittest.TestCase):
             self.assertEqual(values["should_comment"], "true")
             self.assertEqual(values["repository"], "owner/repo")
             self.assertEqual(values["pr_number"], "7")
-            self.assertEqual(fp.base64.b64decode(values["report_b64"]).decode(), report)
+            posted = fp.base64.b64decode(values["report_b64"]).decode()
+            self.assertLessEqual(len(posted.encode()), fp.MAX_COMMENT_BYTES)
+            self.assertNotIn("last file", posted)
             self.assertEqual(summary.read_text(), report)
 
     def test_workflow_run_skips_comment_if_pr_moves_during_report_generation(self):
@@ -356,7 +359,8 @@ class ForkFootprintTests(unittest.TestCase):
                 self.assertEqual(fp.main(["pr-report", "--base", "base-full-sha", "--head", "head-full-sha", "--post-comment"]), 0)
             self.assertEqual(summary.read_text(), "## full report\n")
 
-    def test_pr_markdown_reports_full_shas(self):
+    @patch.object(fp, "target_policy_matches", return_value=True)
+    def test_pr_markdown_reports_full_shas(self, matches):
         report = {"base": "base-full-sha", "head": "head-full-sha", "upgrade_merges": [],
                   "upgrade_conflict_recurrence": [], "drift_intersection": [], "feature_collisions": []}
         with patch.object(fp, "upstream_merges", return_value=[]), patch.object(fp, "paths_between", return_value=[]), \
@@ -364,7 +368,8 @@ class ForkFootprintTests(unittest.TestCase):
             body = fp.pr_markdown(report)
         self.assertIn("Base: `base-full-sha` · Head: `head-full-sha`", body)
 
-    def test_pr_reports_only_upstream_edits_and_ranks_replacements_first(self):
+    @patch.object(fp, "target_policy_matches", return_value=True)
+    def test_pr_reports_only_upstream_edits_and_ranks_replacements_first(self, matches):
         import check_upstream_hotspots as busy
         report = {"base": "base", "head": "head", "delta_base": "ancestor",
                   "upgrade_conflict_recurrence": [], "drift_intersection": []}
@@ -392,7 +397,8 @@ class ForkFootprintTests(unittest.TestCase):
         self.assertEqual(fp.divergence_summary(pairs),
                          "hunks 4 → 1, replaced 7 → 2, inserted 2 → 0, deleted 1 → 0")
 
-    def test_busy_upstream_lines_use_the_required_check_rules(self):
+    @patch.object(fp, "target_policy_matches", return_value=True)
+    def test_busy_upstream_lines_use_the_required_check_rules(self, matches):
         import check_upstream_hotspots as busy
         rows = [busy.BusyFile("app/Thread.kt", busy.Edit(1, 10, 0, 0, 2), 1, True),
                 busy.BusyFile("app/Small.kt", busy.Edit(1, 1, 0, 0, 0), 20, False)]
@@ -418,7 +424,22 @@ class ForkFootprintTests(unittest.TestCase):
         with patch.object(busy, "range_has_upstream_merge", return_value=True):
             self.assertIn("exempt", fp.busy_upstream_lines("base", "head", {})[0])
 
-    def test_all_flagged_files_precede_instructions_and_survive_before_details(self):
+    def test_publisher_does_not_prescribe_a_different_target_policy(self):
+        import check_upstream_hotspots as busy
+        rows = [busy.BusyFile("Busy.kt", busy.Edit(7, 1, 0, 0, 0), 8, False)]
+        with patch.object(fp, "ref_text", return_value="Hotspot reason: old policy") as read, \
+                patch.object(busy, "range_has_upstream_merge", return_value=False), \
+                patch.object(busy, "busy_file_edits", return_value=("v1", rows)):
+            body = "\n".join(fp.busy_upstream_lines("target", "head", {}))
+        read.assert_called_once_with("target", "tooling/ci/check_upstream_hotspots.py")
+        self.assertIn("Advisory only", body)
+        self.assertIn("Layer trailers", body)
+        self.assertIn("Busy.kt", body)
+        self.assertNotIn("Hotspot:", body)
+        self.assertNotIn("--base target", body)
+
+    @patch.object(fp, "target_policy_matches", return_value=True)
+    def test_all_flagged_files_precede_instructions_and_survive_before_details(self, matches):
         import check_upstream_hotspots as busy
         rows = [busy.BusyFile(f"app/File{i}.kt", busy.Edit(7, 0, 8, 0, 0), 1, False, 6)
                 for i in range(20)]
@@ -439,7 +460,8 @@ class ForkFootprintTests(unittest.TestCase):
             self.assertIn("Hotspot: path/to/file", short)
             self.assertEqual(fp.bounded_comment(short), short)
 
-    def test_under_budget_and_unavailable_reports_never_prompt_for_exceptions(self):
+    @patch.object(fp, "target_policy_matches", return_value=True)
+    def test_under_budget_and_unavailable_reports_never_prompt_for_exceptions(self, matches):
         import check_upstream_hotspots as busy
         rows = [busy.BusyFile("file.kt", busy.Edit(1, 1, 0, 0, 0), 9, False)]
         with patch.object(busy, "range_has_upstream_merge", return_value=False), \

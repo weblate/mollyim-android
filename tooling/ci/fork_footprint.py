@@ -789,6 +789,12 @@ def divergence_summary(pairs):
                      zip(("hunks", "replaced", "inserted", "deleted"), before, after))
 
 
+def target_policy_matches(base):
+    """Compare the trusted publisher with the target checker without executing target code."""
+    checker = Path(__file__).with_name("check_upstream_hotspots.py")
+    return ref_text(base, "tooling/ci/" + checker.name) == checker.read_text(encoding="utf-8")
+
+
 def busy_upstream_lines(base, head, edits, divergence=None, reference=()):
     """Lead with code review tasks. Only the required check sees the live PR description."""
     import check_upstream_hotspots as busy
@@ -812,7 +818,13 @@ def busy_upstream_lines(base, head, edits, divergence=None, reference=()):
     if over:
         decision = (f"Implementation review required — {len(over)} of {len(rows)} checked files over budget"
                     if len(rows) > 1 else "Implementation review required — 1 file over budget")
+    matches = target_policy_matches(base)
+    if not matches:
+        decision = "Advisory only — target branch uses a different upstream check"
     lines = [f"## {decision}", ""]
+    if not matches:
+        lines += ["These measurements use the publisher’s policy. Follow **Layer trailers** on the target "
+                  "branch for the actual limits, rerun instructions and accepted PR description format.", ""]
     if over:
         lines += [busy.REVIEW_INSTRUCTION, "",
                   "| File | Edits / limit | Replaced lines / limit | Edits vs Signal before → after | Investigate |",
@@ -833,11 +845,12 @@ def busy_upstream_lines(base, head, edits, divergence=None, reference=()):
             lines.append(f"| {path} | {hunks} | {replaced} | {delta} | {', '.join(tasks)} |")
         lines += ["", "### Investigate", ""]
         lines += [f"- **{task}** — {prompt}" for task, prompt in busy.INVESTIGATIONS.items() if task in used]
-        lines += ["", "### Verify the revision", "",
-                  "Run the affected tests, commit the revision, then compare the new edit counts with the table.", "",
-                  "```sh", f"python3 tooling/ci/check_upstream_hotspots.py --base {base} --head HEAD", "```", "",
-                  "The local check reads comparisons from `COLLIE_PR_BODY` if set. "
-                  "The required **Layer trailers** check evaluates the current PR description.", ""]
+        if matches:
+            lines += ["", "### Verify the revision", "",
+                      "Run the affected tests, commit the revision, then compare the new edit counts with the table.", "",
+                      "```sh", f"python3 tooling/ci/check_upstream_hotspots.py --base {base} --head HEAD", "```", "",
+                      "The local check reads comparisons from `COLLIE_PR_BODY` if set. "
+                      "The required **Layer trailers** check evaluates the current PR description.", ""]
 
     lines += ["<details><summary>Measurements, history and method</summary>", "", *reference, ""]
     if release:
@@ -857,7 +870,7 @@ def busy_upstream_lines(base, head, edits, divergence=None, reference=()):
         if path in divergence:
             lines.append(f"  - Against Signal: {divergence_summary([divergence[path]])}")
     lines += ["", "</details>"]
-    if over:
+    if over and matches:
         lines += ["", "### Only for files still over budget", "",
                   "After evaluating the alternatives, add one block per remaining file to the PR description. "
                   f"Use distinct answers of at least {busy.MIN_FIELD_CHARS} characters each.", "", "```",
@@ -889,7 +902,7 @@ def bounded_comment(body):
     if details:
         measurements, end, template = rest.partition("\n</details>")
         revision = measurements.strip().split("\n", 1)[0]
-        notice = "Full report and all flagged files are in the Fork footprint Actions summary."
+        notice = "See the Actions summary for the full report when available, or Layer trailers for checked files."
         body = start + details + "\n" + revision + "\n\n" + notice + "\n" + end + template
         if len((marker + body).encode("utf-8")) <= MAX_COMMENT_BYTES:
             return marker + body
@@ -1099,8 +1112,9 @@ def main(argv=None):
                     f.write("should_comment=false\n")
                 print("Comment skipped: workflow run did not map to one current validated pull request.")
             else:
-                report = bounded_comment(pr_markdown(entanglement(result["base_sha"], result["head_sha"],
-                                                                  history_ref=result["base_sha"])))
+                full_report = pr_markdown(entanglement(result["base_sha"], result["head_sha"],
+                                                       history_ref=result["base_sha"]))
+                report = bounded_comment(full_report)
                 raw_report = report.encode("utf-8")
                 if len(raw_report) > MAX_COMMENT_BYTES or not report.startswith("<!-- collie-fork-footprint -->"):
                     raise ValueError("generated report is oversized or missing its marker")
@@ -1120,7 +1134,7 @@ def main(argv=None):
                 summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
                 if summary_path:
                     with open(summary_path, "a", encoding="utf-8") as summary:
-                        summary.write(report)
+                        summary.write(full_report)
         elif args.command == "dossiers":
             if args.max_kb < 1:
                 raise ValueError("--max-kb must be positive")
