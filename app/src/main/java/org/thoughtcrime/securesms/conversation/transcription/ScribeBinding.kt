@@ -17,7 +17,6 @@ import android.os.ParcelFileDescriptor
 import java.io.InputStream
 import org.colliescribe.ipc.v1.ITranscriptionCallback
 import org.colliescribe.ipc.v1.ITranscriptionService
-import org.signal.core.util.concurrent.SignalExecutors
 import java.security.SecureRandom
 import java.util.concurrent.Executor
 import java.util.concurrent.CountDownLatch
@@ -57,7 +56,7 @@ internal class ScribeBinding(
   @Volatile private var remote: ITranscriptionService? = null
   @Volatile private var generation = 0L
   private var remoteBinder: IBinder? = null
-  private val death = IBinder.DeathRecipient { close() }
+  private val death = IBinder.DeathRecipient { scheduleClose() }
   @Volatile private var audio: RevocableAudio? = null
   private val request = RequestSlot()
   private var segments = SegmentBounds()
@@ -75,21 +74,21 @@ internal class ScribeBinding(
       if (closed.get() || Binder.getCallingUid() != verified.uid || value != challenge) return
       executor.execute {
         val returned = try { handshakeReturned.await(10, TimeUnit.SECONDS) } catch (_: InterruptedException) { Thread.currentThread().interrupt(); false }
-        if (!returned) { close(); return@execute }
+        if (!returned) { scheduleClose(); return@execute }
         val service = remote ?: return@execute
-        if (closed.get() || identity.service() != verified) { close(); return@execute }
+        if (closed.get() || identity.service() != verified) { scheduleClose(); return@execute }
         try {
           val currentGeneration = generation
-          if (currentGeneration <= 0) { close(); return@execute }
+          if (currentGeneration <= 0) { scheduleClose(); return@execute }
           service.confirmHandshake(challenge, currentGeneration, this)
           if (!closed.get() && ready.compareAndSet(false, true)) listener.onReady()
-        } catch (_: Exception) { close() }
+        } catch (_: Exception) { scheduleClose() }
       }
     }
 
     override fun onResult(generation: Long, sessionId: Long, transcript: String) {
       if (Binder.getCallingUid() != expected?.uid || generation != this@ScribeBinding.generation) return
-      if (transcript.length > 256 * 1024) { close(); return }
+      if (transcript.length > 256 * 1024) { scheduleClose(); return }
       if (!finishAudio(sessionId) || closed.get() || !ready.get()) return
       val pending = result.get() as? Pending ?: return
       if (pending.id != sessionId) return
@@ -125,8 +124,7 @@ internal class ScribeBinding(
       }
       if (allowed) runCatching { remote?.ackSegment(expectedGeneration, sessionId, sequence, callback) }
     }
-    try { SignalExecutors.BOUNDED.execute(task) }
-    catch (_: java.util.concurrent.RejectedExecutionException) { Thread(task, "scribe-ack").start() }
+    ScribeCleanupDispatcher.submit(task)
   }
 
   /** Blocking operations; call off the main thread. A Binder failure is an ambiguous result. */
@@ -209,7 +207,7 @@ internal class ScribeBinding(
   private val connection = object : ServiceConnection {
     override fun onServiceConnected(name: ComponentName, binder: IBinder) {
       val verified = expected
-      if (closed.get() || verified == null || name != verified.component) { close(); return }
+      if (closed.get() || verified == null || name != verified.component) { scheduleClose(); return }
       val service = ITranscriptionService.Stub.asInterface(binder)
       try {
         synchronized(lock) {
@@ -220,19 +218,19 @@ internal class ScribeBinding(
         }
         executor.execute {
           try { if (!closed.get()) generation = service.handshake(challenge, callback) }
-          catch (_: Exception) { close() }
-          finally { handshakeReturned.countDown(); if (closed.get()) runCatching { service.closeHandshake(generation, callback) } }
+          catch (_: Exception) { scheduleClose() }
+          finally { handshakeReturned.countDown(); if (closed.get()) ScribeCleanupDispatcher.submit(Runnable { runCatching { service.closeHandshake(generation, callback) } }) }
         }
-      } catch (_: Exception) { close() }
+      } catch (_: Exception) { scheduleClose() }
     }
-    override fun onServiceDisconnected(name: ComponentName) { close() }
-    override fun onBindingDied(name: ComponentName) { close() }
-    override fun onNullBinding(name: ComponentName) { close() }
+    override fun onServiceDisconnected(name: ComponentName) { scheduleClose() }
+    override fun onBindingDied(name: ComponentName) { scheduleClose() }
+    override fun onNullBinding(name: ComponentName) { scheduleClose() }
   }
 
   private val replaced = object : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-      if (intent.data?.schemeSpecificPart == ScribeIdentity.PACKAGE) close()
+      if (intent.data?.schemeSpecificPart == ScribeIdentity.PACKAGE) scheduleClose()
     }
   }
 
@@ -303,6 +301,12 @@ internal class ScribeBinding(
       state.done.countDown()
       synchronized(lock) { if (state.success && cancellation === state) cancellation = null }
     }
+  }
+
+  private fun scheduleClose() {
+    revoke()
+    TranscriptionSessions.remove(this)
+    ScribeCleanupDispatcher.submit(Runnable { close() })
   }
 
   override fun close() {

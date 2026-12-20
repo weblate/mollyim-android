@@ -5,7 +5,6 @@
 package org.thoughtcrime.securesms.conversation.transcription
 
 import org.thoughtcrime.securesms.service.KeyCachingService
-import org.signal.core.util.concurrent.SignalExecutors
 
 /** Tracks connections so lock can revoke them before delayed shutdown. */
 object TranscriptionSessions {
@@ -61,8 +60,7 @@ object TranscriptionSessions {
   }
 
   private fun dispatch(cleanup: Runnable) {
-    try { SignalExecutors.BOUNDED.execute(cleanup) }
-    catch (_: java.util.concurrent.RejectedExecutionException) { runCatching { Thread(cleanup, "scribe-cleanup").start() } }
+    ScribeCleanupDispatcher.submit(cleanup)
   }
 
   internal fun publish(session: ScribeBinding, action: () -> Unit): Boolean = synchronized(lock) {

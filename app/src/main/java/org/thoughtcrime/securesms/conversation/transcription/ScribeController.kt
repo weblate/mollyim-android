@@ -20,6 +20,7 @@ internal sealed interface ScribeState {
   data object Connecting : ScribeState
   data object NeedsModel : ScribeState
   data object Ready : ScribeState
+  data object Busy : ScribeState
   data class Installing(val phase: ScribeInstallPhase, val artifactId: String, val bytes: Long, val total: Long) : ScribeState
   data class Transcribing(val source: VoiceNoteSource, val segments: List<ScribeSegment>) : ScribeState
   data class Result(val source: VoiceNoteSource, val text: String, val segments: List<ScribeSegment>) : ScribeState
@@ -132,7 +133,8 @@ internal class ScribeController(
           { id, bytes, total -> publish(operation) { stateValue.value = ScribeState.Installing(phase, id, bytes, total) } }
         )
         publish(operation) { stateValue.value = if (success) ScribeState.Ready else ScribeState.Error }
-      } catch (_: Exception) { fail(operation) }
+      } catch (_: ScribeProvisioningBusyException) { busy(operation) }
+      catch (_: Exception) { fail(operation) }
     }
   }
 
@@ -140,13 +142,22 @@ internal class ScribeController(
     close()
   }
 
-  private fun refresh() {
-    val operation = epoch.get()
+  /** Recheck the companion after a busy result; retained sources are reconciled on success. */
+  fun retry() {
+    var operation = 0L
+    publish(epoch.get()) {
+      if (stateValue.value is ScribeState.Busy) { operation = epoch.incrementAndGet(); stateValue.value = ScribeState.Connecting }
+    }
+    if (operation != 0L) refresh(operation)
+  }
+
+  private fun refresh(operation: Long = epoch.get()) {
     executor.execute {
       try {
         val installed = provisioner.modelState() == 1
         publish(operation) { stateValue.value = if (installed) ScribeState.Ready else ScribeState.NeedsModel }
-      } catch (_: Exception) { fail(operation) }
+      } catch (_: ScribeProvisioningBusyException) { busy(operation) }
+      catch (_: Exception) { fail(operation) }
     }
   }
 
@@ -160,6 +171,7 @@ internal class ScribeController(
   }
 
   private fun fail(operation: Long) = publish(operation) { current.set(null); callbacks.clear(); stateValue.value = ScribeState.Error }
+  private fun busy(operation: Long) = publish(operation) { stateValue.value = ScribeState.Busy }
 
   private fun clear() = publicationGuard.run { epoch.incrementAndGet(); current.set(null); callbacks.clear(); stateValue.value = ScribeState.Unavailable }
 
@@ -168,9 +180,8 @@ internal class ScribeController(
     binding.revoke()
     clear()
     TranscriptionSessions.removeClear(this)
-    val cleanup = Runnable { provisioner.cancel(); binding.close() }
-    try { SignalExecutors.BOUNDED.execute(cleanup) }
-    catch (_: java.util.concurrent.RejectedExecutionException) { Thread(cleanup, "scribe-cleanup").start() }
+    ScribeCleanupDispatcher.submit(Runnable { provisioner.cancel() })
+    ScribeCleanupDispatcher.submit(Runnable { binding.close() })
   }
 }
 

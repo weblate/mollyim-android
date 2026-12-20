@@ -9,6 +9,8 @@ import java.io.IOException
 import java.util.concurrent.atomic.AtomicReference
 import java.util.concurrent.locks.ReentrantLock
 
+internal class ScribeProvisioningBusyException : IOException("Model provisioning busy")
+
 /** A single installation operation. All methods except cancel run off the main thread.
  * Progress reports bytes transferred, not verification or installation completion. */
 internal class ScribeModelProvisioner(private val binding: ScribeBinding, private val delivery: ModelDelivery) {
@@ -66,7 +68,7 @@ internal class ScribeModelProvisioner(private val binding: ScribeBinding, privat
   }
 
   private inline fun <T> withInstallationSlot(action: () -> T): T {
-    if (installationLock.isHeldByCurrentThread || !installationLock.tryLock()) throw IOException("Model provisioning busy")
+    if (installationLock.isHeldByCurrentThread || !installationLock.tryLock()) throw ScribeProvisioningBusyException()
     try { return action() } finally { installationLock.unlock() }
   }
 }

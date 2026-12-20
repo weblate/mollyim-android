@@ -9,6 +9,9 @@ import io.mockk.*
 import java.io.ByteArrayInputStream
 import java.util.ArrayDeque
 import java.util.concurrent.Executor
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
 import org.junit.After
 import org.junit.Assert.*
 import org.junit.Before
@@ -155,5 +158,26 @@ class ScribeControllerTest {
     assertEquals(ScribeInstallPhase.IMPORT, (controller.state.value as ScribeState.Installing).phase)
     controller.cancel()
     work.drain()
+  }
+
+  @Test fun `busy provisioning can be retried after the prior call finishes`() {
+    val entered = CountDownLatch(1)
+    val release = CountDownLatch(1)
+    val pool = Executors.newSingleThreadExecutor()
+    every { binding.modelState(any()) } answers { entered.countDown(); release.await(); 1 }
+    val other = ScribeModelProvisioner(binding, delivery)
+    try {
+      val blocked = pool.submit<Int> { other.modelState() }
+      assertTrue(entered.await(10, TimeUnit.SECONDS))
+      controller.listener.onReady()
+      work.drain()
+      assertEquals(ScribeState.Busy, controller.state.value)
+      release.countDown()
+      assertEquals(1, blocked.get(10, TimeUnit.SECONDS).toInt())
+      every { binding.modelState(any()) } returns 1
+      controller.retry()
+      work.drain()
+      assertEquals(ScribeState.Ready, controller.state.value)
+    } finally { release.countDown(); pool.shutdownNow(); assertTrue(pool.awaitTermination(10, TimeUnit.SECONDS)) }
   }
 }
