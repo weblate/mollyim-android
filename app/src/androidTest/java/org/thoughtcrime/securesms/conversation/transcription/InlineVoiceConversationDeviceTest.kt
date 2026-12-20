@@ -174,7 +174,9 @@ class InlineVoiceConversationDeviceTest {
         }
         assertTrue("Second transcript did not render", device.wait(Until.hasObject(By.text("Second transcript")), 10_000))
         assertTrue("Cancelled result appeared in a recycled row", !device.hasObject(By.text("Late cancelled result")))
-        device.findObject(By.text("Second transcript")).click()
+        val timestamp = By.text("0:12")
+        assertTrue("Timestamp control did not render", device.wait(Until.hasObject(timestamp), 10_000))
+        device.findObject(timestamp).click()
         waitUntil("Timestamp did not reach the conversation seek callback") { sought.get() != null }
         assertEquals(second to 12_000L, sought.get())
 

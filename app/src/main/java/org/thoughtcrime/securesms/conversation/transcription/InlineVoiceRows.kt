@@ -5,12 +5,16 @@ import android.net.Uri
 import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.ComposeView
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -21,6 +25,7 @@ import kotlinx.coroutines.withContext
 import org.signal.core.ui.compose.theme.SignalTheme
 import org.signal.core.util.concurrent.SignalExecutors
 import org.thoughtcrime.securesms.R
+import org.thoughtcrime.securesms.components.voice.VoiceNotePlaybackState
 import org.thoughtcrime.securesms.database.model.MessageRecord
 import org.thoughtcrime.securesms.database.model.MmsMessageRecord
 import org.thoughtcrime.securesms.database.DatabaseObserver
@@ -56,9 +61,20 @@ internal class InlineVoiceRows(
   private val seek: (Uri, Long, Long) -> Unit,
   private val configured: Boolean = ScribePolicy.configured().isConfigured(),
   private val playbackToken: (Uri) -> Pair<Long, Long> = { 0L to 0L },
+  private val playbackState: LiveData<VoiceNotePlaybackState>? = null,
   private val controllerFactory: (android.content.Context) -> InlineVoiceController = ::RealInlineVoiceController
 ) : DefaultLifecycleObserver {
-  private data class Row(val source: VoiceNoteSource, val view: ComposeView, val parent: LinearLayout, var attached: Boolean = false)
+  private class Row(
+    val source: VoiceNoteSource,
+    val audioUri: Uri?,
+    val view: ComposeView,
+    val parent: LinearLayout,
+    val isOutgoing: Boolean,
+    var attached: Boolean = false
+  ) {
+    var playbackPositionMs by mutableStateOf<Long?>(null)
+    var bodyTextColor by mutableStateOf<Int?>(null)
+  }
   private val rows = mutableMapOf<View, Row>()
   private val results = mutableMapOf<VoiceNoteSource, VoiceTranscriptionState.Complete>()
   private val expanded = mutableMapOf<VoiceNoteSource, Boolean>()
@@ -74,8 +90,13 @@ internal class InlineVoiceRows(
   private var pausedDownload = false
   private var resumeDownload = false
   private var pendingSource: VoiceNoteSource? = null
+  private var latestPlayback: VoiceNotePlaybackState? = null
   private val clearForLock: () -> Unit = { clear() }
   private val databaseObserver = DatabaseObserver.Observer { invalidateChangedSources() }
+  private val playbackObserver = Observer<VoiceNotePlaybackState> { state ->
+    latestPlayback = state
+    syncPlaybackPositions(state)
+  }
 
   init {
     owner.lifecycle.addObserver(this)
@@ -86,6 +107,21 @@ internal class InlineVoiceRows(
       AppDependencies.databaseObserver.registerMessageRemovalObserver(threadId, databaseObserver)
       AppDependencies.databaseObserver.registerAttachmentDeletedObserver(databaseObserver)
       AppDependencies.databaseObserver.registerAttachmentUpdatedObserver(databaseObserver)
+      playbackState?.observe(owner, playbackObserver)
+    }
+  }
+
+  private fun syncPlaybackPositions(state: VoiceNotePlaybackState?) {
+    val locked = KeyCachingService.isLocked()
+    rows.values.forEach { row ->
+      val nextPosition = if (locked) {
+        null
+      } else {
+        resolveScopedPlaybackPositionMs(state, row.source.messageId, row.source.threadId, row.audioUri)
+      }
+      if (row.playbackPositionMs != nextPosition) {
+        row.playbackPositionMs = nextPosition
+      }
     }
   }
 
@@ -110,28 +146,50 @@ internal class InlineVoiceRows(
     val source = if (CollieFlags.voiceTranscription && configured && !KeyCachingService.isLocked()) VoiceNoteSource.from(record)?.takeIf { it.threadId == threadId } else null
     val audio = root.findViewById<View>(R.id.audio_view)
     val parent = audio?.parent as? LinearLayout
+    val resolvedBodyTextColor = root.findViewById<TextView>(R.id.conversation_item_body)?.currentTextColor
+    val audioUri = (record as? MmsMessageRecord)?.slideDeck?.audioSlide?.uri
     val existing = rows[root]
-    if (source != null && parent != null && existing?.source == source && existing.parent === parent && (!existing.attached || existing.view.parent === parent)) return
+    if (source != null && parent != null && existing?.source == source && existing.parent === parent && (!existing.attached || existing.view.parent === parent)) {
+      if (existing.bodyTextColor != resolvedBodyTextColor) {
+        existing.bodyTextColor = resolvedBodyTextColor
+      }
+      existing.playbackPositionMs = resolveScopedPlaybackPositionMs(latestPlayback, source.messageId, source.threadId, existing.audioUri)
+      return
+    }
     unbind(root)
     if (source == null || audio == null || parent == null) return
     val compose = ComposeView(root.context)
-    val row = Row(source, compose, parent)
+    val row = Row(source, audioUri, compose, parent, isOutgoing = record.isOutgoing).apply {
+      bodyTextColor = resolvedBodyTextColor
+      playbackPositionMs = resolveScopedPlaybackPositionMs(latestPlayback, source.messageId, source.threadId, audioUri)
+    }
     rows[root] = row
     owner.lifecycleScope.launch {
       val valid = withContext(Dispatchers.IO) { runCatching { source.isCurrent() }.getOrDefault(false) }
       if (rows[root] !== row) return@launch
       if (!valid || KeyCachingService.isLocked()) { unbind(root); return@launch }
-      parent.addView(compose, parent.indexOfChild(audio) + 1, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+      val audioMargins = audio.layoutParams as? ViewGroup.MarginLayoutParams
+      val layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+        if (audioMargins != null) {
+          marginStart = audioMargins.marginStart
+          marginEnd = audioMargins.marginEnd
+        }
+      }
+      parent.addView(compose, parent.indexOfChild(audio) + 1, layoutParams)
       row.attached = true
       compose.setContent {
         SignalTheme {
           val state = rowState(source)
+          val bubbleColors = bubbleIntegratedVoiceColors(
+            bodyTextColor = row.bodyTextColor?.let(::Color),
+            isOutgoing = row.isOutgoing
+          )
           InlineVoiceTranscription(
             state = state, modelState = model, messageKey = source,
             onTranscribe = { withCurrent(root, row) { start(source) } },
             onCancel = { if (activeSource == source) resetController() },
             onSeekToTimestamp = { position ->
-              val uri = (record as? MmsMessageRecord)?.slideDeck?.audioSlide?.uri
+              val uri = row.audioUri
               val request = ++seekGeneration
               if (uri != null) {
                 val playbackRequest = playbackToken(uri)
@@ -146,7 +204,10 @@ internal class InlineVoiceRows(
             onPauseModelInstall = { pausedDownload = true; resetController() },
             expanded = expanded[source] ?: false,
             onExpandedChange = { expanded[source] = it; renderVersion++ },
-            transcriptionBusy = activeSource != null && activeSource != source
+            transcriptionBusy = activeSource != null && activeSource != source,
+            playbackPositionMs = row.playbackPositionMs,
+            colors = bubbleColors,
+            showTopDivider = true
           )
         }
       }
@@ -234,7 +295,7 @@ internal class InlineVoiceRows(
         if (state is ScribeState.Result) {
           running.remove(state.source)
           activeSource = null
-          val segments = state.segments.map { VoiceTranscriptSegment(it.text, it.startMs) }
+          val segments = state.segments.map { VoiceTranscriptSegment(it.text, it.startMs, it.endMs) }
           // Streaming previews can be dropped, so never substitute an incomplete preview for the result.
           results[state.source] = if (state.text.isBlank()) {
             VoiceTranscriptionState.Complete(emptyList())
@@ -296,9 +357,11 @@ internal class InlineVoiceRows(
     resumeDownload = false
     running.clear()
     failedSource = null
+    latestPlayback = null
     model = VoiceModelState.Unavailable
     renderVersion++
     rows.values.forEach { row ->
+      row.playbackPositionMs = null
       row.view.disposeComposition()
       (row.view.parent as? ViewGroup)?.removeView(row.view)
     }
@@ -306,6 +369,7 @@ internal class InlineVoiceRows(
   }
 
   override fun onDestroy(owner: LifecycleOwner) {
+    playbackState?.removeObserver(playbackObserver)
     AppDependencies.databaseObserver.unregisterObserver(databaseObserver)
     VoiceTranscriptionUiSessions.remove(clearForLock)
     clear()

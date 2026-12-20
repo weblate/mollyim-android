@@ -3011,7 +3011,8 @@ class ConversationFragment :
         importModel = { voicePickerActive = true; voiceAsrPicker.launch(arrayOf("*/*")) },
         clearPicker = { voicePickerActive = false; selectedVoiceAsr = null },
         seek = { uri, messageId, positionMs -> getVoiceNoteMediaController().startSinglePlaybackAt(uri, messageId, positionMs) },
-        playbackToken = { getVoiceNoteMediaController().playbackToken(it) }
+        playbackToken = { getVoiceNoteMediaController().playbackToken(it) },
+        playbackState = getVoiceNoteMediaController().voiceNotePlaybackState
       )
       inlineVoiceRows = rows
       adapter.bindInlineVoiceRow = { view, record ->
