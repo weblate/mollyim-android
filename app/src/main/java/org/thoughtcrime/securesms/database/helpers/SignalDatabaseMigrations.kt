@@ -5,6 +5,7 @@ import android.content.Context
 import android.database.sqlite.SQLiteException
 import org.signal.core.database.areForeignKeyConstraintsEnabled
 import org.signal.core.util.logging.Log
+import org.thoughtcrime.securesms.database.SearchTable
 import org.thoughtcrime.securesms.database.SignalDatabase
 import org.thoughtcrime.securesms.database.helpers.migration.SignalDatabaseMigration
 import org.thoughtcrime.securesms.database.helpers.migration.LegacyMigrationDependencies
@@ -415,7 +416,7 @@ object SignalDatabaseMigrations {
 
   @JvmStatic
   @JvmOverloads
-  fun migrate(context: Application, db: SignalSqliteDatabase, oldVersion: Int, newVersion: Int, dependencies: MigrationDependencies = LegacyMigrationDependencies) {
+  fun migrate(context: Application, db: SignalSqliteDatabase, oldVersion: Int, newVersion: Int, dependencies: MigrationDependencies = LegacyMigrationDependencies, searchTable: SearchTable? = null) {
     val initialForeignKeyState = db.areForeignKeyConstraintsEnabled()
 
     // Merge migrations by version, with `signalMigrations` first
@@ -479,7 +480,7 @@ object SignalDatabaseMigrations {
 
       if (ftsException != null) {
         Log.w(TAG, "Encountered FTS format issue! Attempting to repair.", ftsException)
-        SignalDatabase.messageSearch.fullyResetTables(db)
+        (searchTable ?: SignalDatabase.messageSearch).fullyResetTables(db)
         throw ftsException
       }
 

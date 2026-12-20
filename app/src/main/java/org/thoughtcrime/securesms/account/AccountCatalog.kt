@@ -1,9 +1,9 @@
 package org.thoughtcrime.securesms.account
 
 import android.content.Context
-import android.content.ContextWrapper
 import android.database.sqlite.SQLiteDatabase
 import androidx.annotation.VisibleForTesting
+import org.signal.core.util.crypto.AttachmentSecret
 import org.signal.storage.database.DatabaseSecretSealer
 import org.signal.storage.database.DatabaseSecretStore
 import org.signal.storage.database.KeystoreDatabaseSecretSealer
@@ -11,6 +11,8 @@ import org.signal.storage.keyvalue.KeyValueDatabase
 import org.signal.storage.keyvalue.KeyValueDataSet
 import org.signal.storage.keyvalue.KeyValuePersistentStorage
 import org.thoughtcrime.securesms.BuildConfig
+import org.thoughtcrime.securesms.database.DraftTable
+import org.thoughtcrime.securesms.database.SignalDatabase
 import java.io.File
 import java.nio.file.Files
 import java.security.SecureRandom
@@ -98,19 +100,42 @@ internal class AccountCatalog private constructor(private val context: Context, 
       }
       val data = checkedChild(lockedRoot, record.incarnation.toString())
       check(data.mkdir() || data.isDirectory)
-      val ownerContext = object : ContextWrapper(context) {
-        override fun getDatabasePath(name: String): File {
-          require(name == KeyValueDatabase.DATABASE_NAME)
-          return checkedChild(data, name)
-        }
-      }
+      val ownerContext = AccountDatabaseContext(context, data)
       AccountStorageBroker.Binding(SealedStore(sealed), { true }, BoundSealer(record)) { secret ->
         val database = KeyValueDatabase.createForOwner(ownerContext, secret, KeyValueDatabase.DATABASE_NAME)
         attach(database)
         database.writableDatabase
+        val key = attachmentKey(record, data)
+        own(AutoCloseable { key.fill(0) })
+        val messages = SignalDatabase(ownerContext, secret, AttachmentSecret(null, null, key), SignalDatabase.DATABASE_NAME, CatalogMigrationDependencies(database))
+        attach(messages)
+        messages.rawWritableDatabase
       }
     }
     return Owner(handle)
+  }
+
+  /** Older catalog records may have key-value data only. Never replace a lost attachment key. */
+  private fun attachmentKey(record: Record, data: File): ByteArray = catalog { db ->
+    db.execSQL("CREATE TABLE IF NOT EXISTS attachment_keys (incarnation TEXT PRIMARY KEY NOT NULL, sealed TEXT NOT NULL)")
+    val id = record.incarnation.toString()
+    val sealer = BoundSealer(record, "collie-attachments-v1")
+    val sealed = db.rawQuery("SELECT sealed FROM attachment_keys WHERE incarnation = ?", arrayOf(id)).use {
+      if (it.moveToFirst()) checkNotNull(it.getString(0)) else null
+    }
+    if (sealed != null) return@catalog sealer.unseal(sealed)
+
+    check(checkNotNull(data.list()).all { it == KeyValueDatabase.DATABASE_NAME || it.startsWith(KeyValueDatabase.DATABASE_NAME + "-") }) {
+      "Missing attachment key for existing account storage"
+    }
+    val key = ByteArray(32).also { SecureRandom().nextBytes(it) }
+    try {
+      db.execSQL("INSERT INTO attachment_keys VALUES (?, ?)", arrayOf(id, sealer.seal(key)))
+      key
+    } catch (failure: Throwable) {
+      key.fill(0)
+      throw failure
+    }
   }
 
   class Owner internal constructor(private val handle: AccountStorageBroker.Handle) : KeyValuePersistentStorage {
@@ -118,6 +143,19 @@ internal class AccountCatalog private constructor(private val context: Context, 
 
     override fun writeDataSet(dataSet: KeyValueDataSet, removes: Collection<String>) =
       AccountStorageBroker.write(handle, dataSet, removes)
+
+    fun messageCount(threadId: Long) = AccountStorageBroker.messageCount(handle, threadId)
+
+    fun search(threadId: Long, query: String) = AccountStorageBroker.search(handle, threadId, query)
+
+    fun drafts(threadId: Long) = AccountStorageBroker.drafts(handle, threadId)
+
+    fun replaceDrafts(threadId: Long, drafts: List<DraftTable.Draft>) =
+      AccountStorageBroker.replaceDrafts(handle, threadId, drafts)
+
+    @VisibleForTesting
+    fun withMessagesForTest(operation: (SignalDatabase) -> Unit) =
+      AccountStorageBroker.withMessagesForTest(handle, operation)
 
     @VisibleForTesting
     fun withKeyValueForTest(operation: (KeyValueDatabase) -> Unit) =
@@ -136,8 +174,8 @@ internal class AccountCatalog private constructor(private val context: Context, 
   }
 
   // Bind the sealed payload to both identifiers so rows cannot exchange keys.
-  private class BoundSealer(record: Record) : DatabaseSecretSealer {
-    private val prefix = "collie-account-v1/${record.id}/${record.incarnation}/".toByteArray()
+  private class BoundSealer(record: Record, purpose: String = "collie-account-v1") : DatabaseSecretSealer {
+    private val prefix = "$purpose/${record.id}/${record.incarnation}/".toByteArray()
 
     override fun seal(secret: ByteArray): String {
       val payload = prefix + secret
