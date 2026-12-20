@@ -431,6 +431,7 @@ public class ApplicationContext extends Application implements AppForegroundObse
 
   @MainThread
   public void onLock(boolean keyExpired) {
+    org.thoughtcrime.securesms.conversation.transcription.VoiceTranscriptionUiSessions.onLock();
     Log.i(TAG, "onLock()");
 
     ActiveCallManager.stop();

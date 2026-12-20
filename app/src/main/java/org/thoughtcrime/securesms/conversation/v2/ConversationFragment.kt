@@ -56,6 +56,7 @@ import android.widget.TextView.OnEditorActionListener
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.MainThread
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
@@ -278,6 +279,7 @@ import org.thoughtcrime.securesms.conversation.translation.CollieglotIdentity
 import org.thoughtcrime.securesms.conversation.translation.InlineTranslationDialogFragment
 import org.thoughtcrime.securesms.conversation.translation.InlineTranslationPreferences
 import org.thoughtcrime.securesms.conversation.translation.InlineTranslationRows
+import org.thoughtcrime.securesms.conversation.transcription.InlineVoiceRows
 import org.thoughtcrime.securesms.conversation.v2.computed.ConversationMessageComputeWorkers
 import org.thoughtcrime.securesms.conversation.v2.data.AvatarDownloadStateCache
 import org.thoughtcrime.securesms.conversation.v2.data.ConversationMessageElement
@@ -616,6 +618,24 @@ class ConversationFragment :
   private val doubleTapToEditDebouncer = DoubleClickDebouncer(200)
   private val recentEmojis: RecentEmojiStore by lazy { RecentEmojiStore(AppDependencies.application, RecentEmojiStore.RECENT_STORAGE_KEY) }
   private val nicknameEditActivityLauncher = registerForActivityResult(NicknameActivity.Contract()) {}
+  private var inlineVoiceRows: InlineVoiceRows? = null
+  private var selectedVoiceAsr: Uri? = null
+  private var voicePickerActive = false
+  private val voiceVadPicker = registerForActivityResult(ActivityResultContracts.OpenDocument()) { vad ->
+    val asr = selectedVoiceAsr.takeIf { voicePickerActive }
+    selectedVoiceAsr = null
+    voicePickerActive = false
+    if (asr != null && vad != null) inlineVoiceRows?.installOffline(asr, vad)
+  }
+  private val voiceAsrPicker = registerForActivityResult(ActivityResultContracts.OpenDocument()) { asr ->
+    if (voicePickerActive && asr != null) {
+      selectedVoiceAsr = asr
+      voiceVadPicker.launch(arrayOf("*/*"))
+    } else {
+      voicePickerActive = false
+      selectedVoiceAsr = null
+    }
+  }
   private val handler = Handler(Looper.getMainLooper())
 
   private lateinit var layoutManager: ConversationLayoutManager
@@ -1414,6 +1434,9 @@ class ConversationFragment :
   }
 
   override fun onDestroyView() {
+    selectedVoiceAsr = null
+    voicePickerActive = false
+    inlineVoiceRows = null
     viewModel.collapseAllEvents()
     // Fragment-scoped, so anything still waiting on a hide would outlive the binding.
     container.clearPendingActions()
@@ -2980,6 +3003,22 @@ class ConversationFragment :
       chatColorsDataProvider = viewModel::chatColorsSnapshot,
       displayDialogFragment = { it.show(childFragmentManager, null) }
     )
+
+    if (!args.isIncognito && CollieFlags.voiceTranscription) {
+      val rows = InlineVoiceRows(
+        owner = viewLifecycleOwner,
+        threadId = args.threadId,
+        importModel = { voicePickerActive = true; voiceAsrPicker.launch(arrayOf("*/*")) },
+        clearPicker = { voicePickerActive = false; selectedVoiceAsr = null },
+        seek = { uri, messageId, positionMs -> getVoiceNoteMediaController().startSinglePlaybackAt(uri, messageId, positionMs) },
+        playbackToken = { getVoiceNoteMediaController().playbackToken(it) }
+      )
+      inlineVoiceRows = rows
+      adapter.bindInlineVoiceRow = { view, record ->
+        if (adapter.isMessageRequestAccepted) rows.bind(view, record) else rows.unbind(view)
+      }
+      adapter.unbindInlineVoiceRow = rows::unbind
+    }
 
     if (!args.isIncognito && CollieFlags.inlineTranslation && CollieglotIdentity.configured) {
       adapter.inlineTranslationRows = InlineTranslationRows(

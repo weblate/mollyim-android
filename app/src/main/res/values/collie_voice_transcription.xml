@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceTranscription__transcribe">Transcribe voice note</string>
+    <string name="CollieVoiceTranscription__install_model">Install transcription model</string>
+    <string name="CollieVoiceTranscription__install_model_description">Install an on-device model to transcribe voice notes</string>
+    <string name="CollieVoiceTranscription__installing_model">Installing transcription model…</string>
+    <string name="CollieVoiceTranscription__checking_model">Checking transcription model…</string>
+    <string name="CollieVoiceTranscription__model_choice_description">Download the model, or select the speech model file followed by the voice activity model file.</string>
+    <!-- Attribution: https://huggingface.co/TelegramMessenger/TinyASR/blob/444b8ff30da9237f4b0e9532bf483d158dde40cb/README.md -->
+    <string name="CollieVoiceTranscription__model_attribution">Speech recognition: tinyasr by dkaraush and contributors, GPL-3.0-or-later. Voice activity detection: Silero VAD. Model card: https://huggingface.co/TelegramMessenger/TinyASR</string>
+    <string name="CollieVoiceTranscription__download_model">Download model</string>
+    <string name="CollieVoiceTranscription__import_model">Select model files</string>
+    <string name="CollieVoiceTranscription__model_paused">Model download paused</string>
+    <string name="CollieVoiceTranscription__pause">Pause</string>
+    <string name="CollieVoiceTranscription__resume">Resume</string>
+    <string name="CollieVoiceTranscription__cancel_model_install">Cancel model installation</string>
+    <string name="CollieVoiceTranscription__model_unavailable">The transcription model is unavailable.</string>
+    <string name="CollieVoiceTranscription__manage_model">Manage model</string>
+    <string name="CollieVoiceTranscription__transcribing">Transcribing voice note…</string>
+    <string name="CollieVoiceTranscription__streaming_transcript">Transcription in progress</string>
+    <string name="CollieVoiceTranscription__cancel">Cancel</string>
+    <string name="CollieVoiceTranscription__failed">Transcription couldn’t be completed.</string>
+    <string name="CollieVoiceTranscription__retry">Try again</string>
+    <string name="CollieVoiceTranscription__transcript">Transcript</string>
+    <string name="CollieVoiceTranscription__time_markers">Preview time markers</string>
+    <string name="CollieVoiceTranscription__copy">Copy</string>
+    <string name="CollieVoiceTranscription__expand">Expand transcript</string>
+    <string name="CollieVoiceTranscription__collapse">Collapse transcript</string>
+    <string name="CollieVoiceTranscription__show_more">Show full transcript</string>
+    <string name="CollieVoiceTranscription__seek_at">Seek audio to %1$s</string>
+  <string name="CollieVoiceTranscription__no_speech">No speech detected</string>
+</resources>

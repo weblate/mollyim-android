@@ -17,6 +17,8 @@ import java.security.MessageDigest
 
 /** Pins are supplied by the release configuration, not by the companion. */
 internal data class ScribePolicy(val signer: String, val apkHashes: Set<String>, val minimumVersion: Long) {
+  fun isConfigured() = signer.isNotEmpty() && apkHashes.isNotEmpty() && minimumVersion > 0
+
   companion object {
     fun configured() = ScribePolicy(BuildConfig.SCRIBE_SIGNER_SHA256, setOf(BuildConfig.SCRIBE_APK_SHA256).filter { it.isNotEmpty() }.toSet(), BuildConfig.SCRIBE_MINIMUM_VERSION)
   }
