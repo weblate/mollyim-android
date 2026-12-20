@@ -95,18 +95,21 @@ class ScribeBindingRaceTest {
         callback.set(listener); return id
       }
     }
-    val binding = binding(broker, errors)
-    try {
-      val id = binding.transcribe(ByteArrayInputStream(byteArrayOf()))
-      assertTrue(id > 0)
-      callback.get().onError(2, id, 3)
-      assertEquals("stale callback was delivered", 0, errors.get())
-      callback.get().onError(1, id, 3)
-      assertEquals(1, errors.get())
-      assertFalse(binding.cancel())
-      assertFalse(binding.cancel())
-      assertEquals(0L, binding.transcribe(ByteArrayInputStream(byteArrayOf())))
-    } finally { binding.close() }
+    for (errorCode in listOf(1, 3)) {
+      val binding = binding(broker, errors)
+      try {
+        val id = binding.transcribe(ByteArrayInputStream(byteArrayOf()))
+        assertTrue(id > 0)
+        callback.get().onError(2, id, 3)
+        assertEquals("stale callback was delivered", 0, errors.get())
+        callback.get().onError(1, id, errorCode)
+        assertEquals(1, errors.get())
+        assertFalse(binding.cancel())
+        assertFalse(binding.cancel())
+        assertEquals(0L, binding.transcribe(ByteArrayInputStream(byteArrayOf())))
+      } finally { binding.close() }
+      errors.set(0)
+    }
   }
 
   @Test fun cancelAfterRejectionDoesNotCancelAnUnknownRequest() {

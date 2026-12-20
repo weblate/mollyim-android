@@ -100,7 +100,7 @@ internal class ScribeBinding(
 
     override fun onError(generation: Long, sessionId: Long, error: Int) {
       if (Binder.getCallingUid() != expected?.uid || generation != this@ScribeBinding.generation) return
-      if (!finishAudio(sessionId, error == 3) || closed.get() || !ready.get()) return
+      if (!finishAudio(sessionId, teardownMayBeUnconfirmed(error)) || closed.get() || !ready.get()) return
       val pending = result.get() as? Pending ?: return
       if (pending.id == sessionId && result.compareAndSet(pending, null)) listener.onError(sessionId, error)
     }
