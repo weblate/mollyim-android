@@ -76,8 +76,8 @@ class UnifiedPushSettingsViewModel(private val application: Application) : ViewM
   internal sealed interface PairingUi {
     data object Working : PairingUi
     data class Paired(val hostLabel: String) : PairingUi
-    data object AwaitingPush : PairingUi
-    data class Offline(val sessionId: String, val hadSubmitUrl: Boolean) : PairingUi
+    data class AwaitingPush(@StringRes val instructions: Int) : PairingUi
+    data class Offline(val sessionId: String, @StringRes val instructions: Int) : PairingUi
     data class Error(val message: String) : PairingUi
   }
 
@@ -203,8 +203,14 @@ class UnifiedPushSettingsViewModel(private val application: Application) : ViewM
       val session = (sealed as PairingV1Coordinator.SealResult.Ready).session
       when (val submitted = pairingCoordinator.submit(session, scan)) {
         PairingTransport.Result.Accepted -> PairingUi.Paired(offer.hostLabel)
-        PairingTransport.Result.AwaitingPush -> PairingUi.AwaitingPush
-        PairingTransport.Result.Offline -> PairingUi.Offline(session.id, scan.submitUrl != null || scan.hasSignalRoute)
+        PairingTransport.Result.AwaitingPush -> PairingUi.AwaitingPush(
+          if (offer.intent == "add_receiver") R.string.PairingV1__receiver_waiting else R.string.PairingV1__bridge_waiting
+        )
+        PairingTransport.Result.Offline -> PairingUi.Offline(session.id, when {
+          offer.intent == "add_receiver" && (scan.submitUrl != null || scan.hasSignalRoute) -> R.string.PairingV1__receiver_unreachable
+          scan.submitUrl != null || scan.hasSignalRoute -> R.string.PairingV1__offline_unreachable
+          else -> R.string.PairingV1__offline_manual
+        })
         else -> {
           pairingCoordinator.cancelOfferAttempt(offer.sessionId)
           pairingError(when (submitted) {

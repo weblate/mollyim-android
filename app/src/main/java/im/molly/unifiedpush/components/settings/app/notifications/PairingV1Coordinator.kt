@@ -271,6 +271,9 @@ internal class PairingV1Coordinator(private val context: Context) {
   fun parseScan(json: String, nowSeconds: Long = System.currentTimeMillis() / 1000): PairingTransport.Scan {
     val scan = PairingTransport.parse(json, nowSeconds)
     synchronized(UnifiedPushLifecycle.monitor) {
+      if (scan.offer.intent == "add_receiver" && scan.bridgeDeviceId == SignalStore.account.deviceId) {
+        throw EnrollmentFile.Invalid("bridge_is_this_device")
+      }
       if (SignalStore.account.isLinkedDevice && scan.offer.intent != "add_receiver") {
         throw EnrollmentFile.Invalid("linked_device_requires_add_receiver")
       }

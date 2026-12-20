@@ -84,11 +84,15 @@ class UnifiedPushSettingsFragment : DSLSettingsFragment(
             .show()
         }
         is UnifiedPushSettingsViewModel.PairingUi.Offline -> {
-          showOfflinePairing(result.sessionId, result.hadSubmitUrl)
+          showOfflinePairing(result.sessionId, result.instructions)
         }
-        UnifiedPushSettingsViewModel.PairingUi.AwaitingPush -> {
+        is UnifiedPushSettingsViewModel.PairingUi.AwaitingPush -> {
           viewModel.consumePairingResult()
-          Toast.makeText(requireContext(), R.string.PairingV1__waiting_confirmation, Toast.LENGTH_LONG).show()
+          pairingDialog = MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.PairingV1__waiting_confirmation)
+            .setMessage(result.instructions)
+            .setPositiveButton(android.R.string.ok, null)
+            .show()
         }
         is UnifiedPushSettingsViewModel.PairingUi.Error -> {
           viewModel.consumePairingResult()
@@ -137,6 +141,14 @@ class UnifiedPushSettingsFragment : DSLSettingsFragment(
     val scan = try {
       viewModel.parsePairingScan(json)
     } catch (e: EnrollmentFile.Invalid) {
+      if (e.code == "bridge_is_this_device") {
+        pairingDialog = MaterialAlertDialogBuilder(requireContext())
+          .setTitle(R.string.PairingV1__cannot_add_device)
+          .setMessage(R.string.PairingV1__bridge_is_this_device)
+          .setPositiveButton(android.R.string.ok, null)
+          .show()
+        return
+      }
       showPairingError(when (e.code) {
         "unsupported_intent" -> R.string.PairingV1__unsupported_add_receiver
         "linked_device_requires_add_receiver" -> R.string.PairingV1__linked_device_requires_add_receiver
@@ -248,10 +260,10 @@ class UnifiedPushSettingsFragment : DSLSettingsFragment(
       .show()
   }
 
-  private fun showOfflinePairing(sessionId: String, hadSubmitUrl: Boolean) {
+  private fun showOfflinePairing(sessionId: String, @StringRes instructions: Int) {
     pairingDialog = MaterialAlertDialogBuilder(requireContext())
       .setTitle(R.string.PairingV1__offline_title)
-      .setMessage(if (hadSubmitUrl) R.string.PairingV1__offline_unreachable else R.string.PairingV1__offline_manual)
+      .setMessage(instructions)
       .setPositiveButton(R.string.PairingV1__share_request) { _, _ ->
         if (viewModel.sharePairingRequest(requireContext(), sessionId)) viewModel.consumePairingResult()
         else showPairingError(R.string.PairingV1__share_failed)

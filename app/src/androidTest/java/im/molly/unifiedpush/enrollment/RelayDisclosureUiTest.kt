@@ -172,13 +172,34 @@ class RelayDisclosureUiTest {
           (host.childFragmentManager.primaryNavigationFragment as UnifiedPushSettingsFragment).showPairingConsentFixtureForTest(wrapper)
         }
         val expectedTitle = "Add this device to “Collie Lab”?"
-        val expectedMessage = "Push server: https://push.example.test\nDistributor: Test distributor\nSend to https://push.example.test\n\nAdds this device to your existing notification relay without linking another Signal device."
+        val expectedMessage = "Push server: https://push.example.test\nDistributor: Test distributor\nSend to https://push.example.test\n\nUse this code on a device linked to the same Signal account as CollieSocket. It sets up notifications for this device."
         onView(withText(expectedTitle)).inRoot(isDialog()).check(matches(isDisplayed()))
         onView(withId(android.R.id.message)).inRoot(isDialog()).check(matches(withText(expectedMessage)))
         onView(withText(android.R.string.cancel)).inRoot(isDialog()).check(matches(isDisplayed()))
         onView(withText(R.string.PairingV1__add_receiver_consent_confirm)).inRoot(isDialog()).check(matches(isDisplayed()))
         screenshot("08-add-receiver-consent")
         onView(withText(android.R.string.cancel)).inRoot(isDialog()).perform(click())
+      }
+    } finally {
+      SignalStore.account.deviceId = previousDeviceId
+    }
+  }
+
+  @Test
+  fun receiverCodePointingToThisDeviceExplainsHowToRecover() {
+    val previousDeviceId = SignalStore.account.deviceId
+    SignalStore.account.deviceId = 2
+    try {
+      withSettings {
+        val offer = ObjectMapper().readTree(fixture("colliesocket-pairing-v1/fixtures/sealed-vectors.json"))[0]["offer"]
+          .deepCopy<com.fasterxml.jackson.databind.node.ObjectNode>()
+          .put("intent", "add_receiver")
+          .put("expires_at", System.currentTimeMillis() / 1000 + 600)
+        val wrapper = """{"collie_pairing_transport":2,"bridge_device_id":2,"signal_bridge_submit":true,"offer":$offer}"""
+        returnQrResult(wrapper) { clickSetting(R.string.PairingV1__notification_relay) }
+        onView(withText(R.string.PairingV1__bridge_is_this_device)).inRoot(isDialog()).check(matches(isDisplayed()))
+        screenshot("receiver-qr-wrong-device")
+        onView(withText(android.R.string.ok)).inRoot(isDialog()).perform(click())
       }
     } finally {
       SignalStore.account.deviceId = previousDeviceId
@@ -200,7 +221,7 @@ class RelayDisclosureUiTest {
           val host = activity.supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment
           (host.childFragmentManager.primaryNavigationFragment as UnifiedPushSettingsFragment).showPairingConsentFixtureForTest(wrapper)
         }
-        val expectedMessage = "Push server: https://push.example.test\nDistributor: Test distributor\nSent encrypted through Signal\n\nAdds this device to your existing notification relay without linking another Signal device."
+        val expectedMessage = "Push server: https://push.example.test\nDistributor: Test distributor\nSent encrypted through Signal\n\nUse this code on a device linked to the same Signal account as CollieSocket. It sets up notifications for this device."
         onView(withText("Add this device to “Collie Lab”?")).inRoot(isDialog()).check(matches(isDisplayed()))
         onView(withId(android.R.id.message)).inRoot(isDialog()).check(matches(withText(expectedMessage)))
         onView(withText(R.string.PairingV1__add_receiver_consent_confirm)).inRoot(isDialog()).check(matches(isDisplayed()))
