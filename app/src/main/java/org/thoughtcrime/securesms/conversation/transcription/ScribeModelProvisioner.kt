@@ -7,6 +7,7 @@ import org.thoughtcrime.securesms.modelpacks.ModelDelivery
 import org.thoughtcrime.securesms.modelpacks.ModelPacks
 import java.io.IOException
 import java.util.concurrent.atomic.AtomicReference
+import java.util.concurrent.locks.ReentrantLock
 
 /** A single installation operation. All methods except cancel run off the main thread.
  * Progress reports bytes transferred, not verification or installation completion. */
@@ -15,7 +16,7 @@ internal class ScribeModelProvisioner(private val binding: ScribeBinding, privat
   fun cancel() { active.get()?.cancel() }
 
   /** Reconcile an earlier ambiguous install. A verified status acknowledges retained sources. */
-  fun modelState(): Int = synchronized(installationLock) {
+  fun modelState(): Int = withInstallationSlot {
     val result = binding.modelState(ModelPacks.TINYASR_MULTILINGUAL_V1)
     val acknowledged = TranscriptionSessions.consume(binding) { if (binding.isUsable() && result == 1) true else null } == true
     if (acknowledged) artifacts.forEach(delivery::cleanup)
@@ -38,7 +39,7 @@ internal class ScribeModelProvisioner(private val binding: ScribeBinding, privat
     check(active.compareAndSet(null, signal)) { "An installation is already active" }
     try {
       if (!TranscriptionSessions.registerCancellation(binding, signal) { signal.cancel() }) throw IOException("Session unavailable")
-      return synchronized(installationLock) {
+      return withInstallationSlot {
         acquire(signal)
         if (signal.isCanceled) throw IOException("Installation cancelled")
         TranscriptionSessions.publish(binding) { activating() }
@@ -60,7 +61,12 @@ internal class ScribeModelProvisioner(private val binding: ScribeBinding, privat
   }
 
   private companion object {
-    val installationLock = Any()
+    val installationLock = ReentrantLock()
     val artifacts = listOf(ModelPacks.TINYASR_MULTILINGUAL_V1_ASR, ModelPacks.TINYASR_MULTILINGUAL_V1_VAD)
+  }
+
+  private inline fun <T> withInstallationSlot(action: () -> T): T {
+    if (installationLock.isHeldByCurrentThread || !installationLock.tryLock()) throw IOException("Model provisioning busy")
+    try { return action() } finally { installationLock.unlock() }
   }
 }

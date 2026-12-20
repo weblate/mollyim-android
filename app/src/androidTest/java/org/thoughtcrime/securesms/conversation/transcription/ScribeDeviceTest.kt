@@ -238,14 +238,15 @@ class ScribeDeviceTest {
         val text = bindingRef.get()?.takeResult(sessionId)
         if (text?.contains("country", ignoreCase = true) != true) allResultsValid.set(false)
         result.set(text)
-        if (resubmit && deliveries.incrementAndGet() == 1) {
+        val delivered = deliveries.incrementAndGet()
+        if (resubmit && delivered == 1) {
           val next = runCatching { bindingRef.get().transcribe(openAudio()) }.getOrDefault(0)
           if (next <= 0) { result.set(null); complete.countDown() }
         }
         complete.countDown()
       }
-      override fun onError(sessionId: Long, code: Int) { while (complete.count > 0) complete.countDown() }
-      override fun onDisconnected() { ready.countDown(); while (complete.count > 0) complete.countDown() }
+      override fun onError(sessionId: Long, code: Int) { allResultsValid.set(false); while (complete.count > 0) complete.countDown() }
+      override fun onDisconnected() { allResultsValid.set(false); ready.countDown(); while (complete.count > 0) complete.countDown() }
     }
     val binding = ScribeBinding(context, ScribeIdentity(context, ScribePolicy(signer, setOf(apk), info.longVersionCode)), executor, listener)
     val secondReady = CountDownLatch(1)
@@ -269,6 +270,7 @@ class ScribeDeviceTest {
       val text = result.get()
       assertNotNull(text)
       assertTrue(allResultsValid.get())
+      assertEquals(if (resubmit) 2 else 1, deliveries.get())
       assertTrue(text!!.contains("country", ignoreCase = true))
     } finally { second.close(); binding.close(); executor.shutdownNow(); SignalDatabase.messages.deleteMessage(messageId) }
   }

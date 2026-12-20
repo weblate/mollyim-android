@@ -30,7 +30,7 @@ object TranscriptionSessions {
       matching.keys.forEach(cancellationActions::remove)
       matching.values.map { it.second }
     }
-    if (actions.isNotEmpty()) dispatch(Runnable { actions.forEach { runCatching { it() } } })
+    dispatchCleanup(actions, ::dispatch)
   }
 
   internal fun registerCancellation(session: ScribeBinding, key: Any, cancel: () -> Unit): Boolean = synchronized(lock) {
@@ -57,11 +57,7 @@ object TranscriptionSessions {
       val actions = cancellationActions.values.map { it.second }.also { cancellationActions.clear() }
       bindings to actions
     }
-    val cleanup = Runnable {
-      snapshot.second.forEach { runCatching { it() } }
-      snapshot.first.forEach { runCatching { it.close() } }
-    }
-    dispatch(cleanup)
+    dispatchCleanup(snapshot.second + snapshot.first.map { session -> { session.close() } }, ::dispatch)
   }
 
   private fun dispatch(cleanup: Runnable) {
@@ -78,4 +74,9 @@ object TranscriptionSessions {
   }
 
   @JvmStatic fun onUnlock() { synchronized(lock) { locked = false } }
+}
+
+/** Schedule each cleanup separately so one blocked Binder call does not hold the rest. */
+internal fun dispatchCleanup(actions: List<() -> Unit>, schedule: (Runnable) -> Unit) {
+  actions.forEach { action -> schedule(Runnable { runCatching { action() } }) }
 }
