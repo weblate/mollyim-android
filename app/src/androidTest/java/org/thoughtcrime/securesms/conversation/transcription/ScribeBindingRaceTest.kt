@@ -136,18 +136,21 @@ class ScribeBindingRaceTest {
 
   @Test fun lostSubmissionReplyNeverClaimsTeardown() {
     val remoteCancels = AtomicInteger()
+    val cancelCalled = CountDownLatch(1)
     val broker = object : Broker() {
       override fun transcribe(generation: Long, id: Long, audio: ParcelFileDescriptor?, mime: String?, callback: ITranscriptionCallback?): Long {
         throw android.os.RemoteException("reply lost")
       }
       override fun cancel(generation: Long, id: Long, callback: ITranscriptionCallback?) {
         remoteCancels.incrementAndGet()
+        cancelCalled.countDown()
         throw IllegalStateException("unknown teardown")
       }
     }
     val binding = binding(broker)
     try {
       assertEquals(0L, binding.transcribe(ByteArrayInputStream(byteArrayOf())))
+      assertTrue(cancelCalled.await(10, TimeUnit.SECONDS))
       assertEquals(1, remoteCancels.get())
       assertFalse(binding.cancel())
       assertFalse(binding.cancel())

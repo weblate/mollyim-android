@@ -115,7 +115,7 @@ class ScribeControllerTest {
     assertEquals(ScribeState.Unavailable, controller.state.value)
     verify(exactly = 0) { note.open() }
     verify(exactly = 0) { binding.transcribe(any(), any(), any()) }
-    verify { binding.revoke() }
+    verify { binding.releaseLocal() }
   }
 
   @Test fun `terminal result does not wait for a slow preview consumer`() {

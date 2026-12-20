@@ -19,7 +19,7 @@ object TranscriptionSessions {
   }
 
   internal fun remove(session: ScribeBinding) {
-    val actions = synchronized(lock) {
+    synchronized(lock) {
       sessions.remove(session)
       clearActions.filterValues { it.first === session }.also { matching ->
         matching.values.forEach { it.second() }
@@ -27,9 +27,8 @@ object TranscriptionSessions {
       }
       val matching = cancellationActions.filterValues { it.first === session }
       matching.keys.forEach(cancellationActions::remove)
-      matching.values.map { it.second }
+      matching.values.forEach { runCatching { it.second() } }
     }
-    dispatchCleanup(actions, ::dispatch)
   }
 
   internal fun registerCancellation(session: ScribeBinding, key: Any, cancel: () -> Unit): Boolean = synchronized(lock) {
@@ -53,10 +52,12 @@ object TranscriptionSessions {
       clearActions.values.forEach { it.second() }
       clearActions.clear()
       val bindings = sessions.toList().also { sessions.clear(); it.forEach(ScribeBinding::revoke) }
-      val actions = cancellationActions.values.map { it.second }.also { cancellationActions.clear() }
-      bindings to actions
+      cancellationActions.values.forEach { runCatching { it.second() } }
+      cancellationActions.clear()
+      bindings
     }
-    dispatchCleanup(snapshot.second + snapshot.first.map { session -> { session.close() } }, ::dispatch)
+    snapshot.forEach { it.releaseLocal() }
+    dispatchCleanup(snapshot.map { session -> { session.close() } }, ::dispatch)
   }
 
   private fun dispatch(cleanup: Runnable) {

@@ -2,6 +2,8 @@
 package org.thoughtcrime.securesms.conversation.transcription
 
 import android.app.Application
+import android.content.Context
+import io.mockk.*
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
@@ -40,6 +42,17 @@ class TranscriptionCleanupTest {
       assertTrue(entered.await(10, TimeUnit.SECONDS))
       repeat(ScribeCleanupDispatcher.QUEUE_CAPACITY) { assertTrue(ScribeCleanupDispatcher.submit(Runnable { finished.countDown() })) }
       assertFalse(ScribeCleanupDispatcher.submit(Runnable { error("Rejected cleanup must not run") }))
+      val context = mockk<Context>(relaxed = true)
+      every { context.applicationContext } returns context
+      val listener = mockk<ScribeBinding.Listener>(relaxed = true)
+      val binding = ScribeBinding(context, mockk(relaxed = true), { it.run() }, listener)
+      fun field(name: String) = ScribeBinding::class.java.getDeclaredField(name).apply { isAccessible = true }
+      field("bound").setBoolean(binding, true)
+      field("receiverRegistered").setBoolean(binding, true)
+      ScribeBinding::class.java.getDeclaredMethod("scheduleClose").apply { isAccessible = true }.invoke(binding)
+      verify(exactly = 1) { context.unbindService(any()) }
+      verify(exactly = 1) { context.unregisterReceiver(any()) }
+      verify(exactly = 1) { listener.onDisconnected() }
       SignalExecutors.BOUNDED.execute { shared.countDown() }
       assertTrue(shared.await(10, TimeUnit.SECONDS))
     } finally { release.countDown(); assertTrue(finished.await(10, TimeUnit.SECONDS)) }

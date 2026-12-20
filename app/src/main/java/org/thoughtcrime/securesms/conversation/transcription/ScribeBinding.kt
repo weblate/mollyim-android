@@ -42,6 +42,7 @@ internal class ScribeBinding(
   private val app = context.applicationContext
   private val closed = AtomicBoolean()
   private val cleaned = AtomicBoolean()
+  private val localReleased = AtomicBoolean()
   private val ready = AtomicBoolean()
   private sealed interface Publication { val id: Long }
   private data class Pending(override val id: Long) : Publication
@@ -192,14 +193,15 @@ internal class ScribeBinding(
           if (pending is Pending && pending.id == requestId) result.compareAndSet(pending, null)
           shouldCancel = id > 0
         } else shouldCancel = closed.get() || cancellation != null
+        if (id > 0 && shouldCancel) teardownUnconfirmed = true
         false
       }
     }
     submitted.done.countDown()
     if (start) transfer.start() else {
-      if (ambiguous) runCatching { service.cancel(generation, requestId, callback) }
-      else if (id > 0 && shouldCancel) runCatching { service.cancel(generation, id, callback) }
       transfer.close()
+      val cancelId = if (ambiguous) requestId else if (id > 0 && shouldCancel) id else 0L
+      if (cancelId > 0) ScribeCleanupDispatcher.submit(Runnable { runCatching { service.cancel(generation, cancelId, callback) } })
     }
     return if (id == requestId) id else 0L
   }
@@ -304,23 +306,28 @@ internal class ScribeBinding(
   }
 
   private fun scheduleClose() {
-    revoke()
-    TranscriptionSessions.remove(this)
+    releaseLocal()
     ScribeCleanupDispatcher.submit(Runnable { close() })
   }
 
-  override fun close() {
+  /** Revoke and release local Android resources independently of remote cleanup. */
+  internal fun releaseLocal() {
     revoke()
-    if (!cleaned.compareAndSet(false, true)) return
+    if (!localReleased.compareAndSet(false, true)) return
     TranscriptionSessions.remove(this)
+    val resources = synchronized(lock) {
+      Triple(bound, receiverRegistered, remoteBinder).also { bound = false; receiverRegistered = false; remoteBinder = null }
+    }
+    if (resources.first) runCatching { app.unbindService(connection) }
+    if (resources.second) runCatching { app.unregisterReceiver(replaced) }
+    runCatching { resources.third?.unlinkToDeath(death, 0) }
+    listener.onDisconnected()
+  }
+
+  override fun close() {
+    releaseLocal()
+    if (!cleaned.compareAndSet(false, true)) return
     cancel()
     runCatching { remote?.closeHandshake(generation, callback) }
-    synchronized(lock) {
-      if (bound) { app.unbindService(connection); bound = false }
-      if (receiverRegistered) { app.unregisterReceiver(replaced); receiverRegistered = false }
-      runCatching { remoteBinder?.unlinkToDeath(death, 0) }
-      remoteBinder = null
-    }
-    listener.onDisconnected()
   }
 }

@@ -177,10 +177,9 @@ internal class ScribeController(
 
   override fun close() {
     if (!closed.compareAndSet(false, true)) return
-    binding.revoke()
+    binding.releaseLocal()
     clear()
     TranscriptionSessions.removeClear(this)
-    ScribeCleanupDispatcher.submit(Runnable { provisioner.cancel() })
     ScribeCleanupDispatcher.submit(Runnable { binding.close() })
   }
 }

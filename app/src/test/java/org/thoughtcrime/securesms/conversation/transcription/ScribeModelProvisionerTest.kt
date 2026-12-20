@@ -3,6 +3,7 @@ package org.thoughtcrime.securesms.conversation.transcription
 
 import android.app.Application
 import android.os.ParcelFileDescriptor
+import android.os.CancellationSignal
 import io.mockk.*
 import java.io.IOException
 import java.util.concurrent.CountDownLatch
@@ -93,5 +94,43 @@ class ScribeModelProvisionerTest {
       assertEquals(1, first.get(10, TimeUnit.SECONDS).toInt())
       verify(exactly = 2) { delivery.cleanup(any()) }
     } finally { release.countDown(); pool.shutdownNow(); assertTrue(pool.awaitTermination(10, TimeUnit.SECONDS)) }
+  }
+
+  @Test fun `model cancellation is delivered while remote cleanup is saturated`() {
+    val occupied = CountDownLatch(ScribeCleanupDispatcher.WORKERS)
+    val releaseRemote = CountDownLatch(1)
+    val drained = CountDownLatch(ScribeCleanupDispatcher.WORKERS + ScribeCleanupDispatcher.QUEUE_CAPACITY)
+    val entered = CountDownLatch(1)
+    val cancelled = CountDownLatch(1)
+    val releaseTransfer = CountDownLatch(1)
+    val pool = Executors.newSingleThreadExecutor()
+    var cancelAction: (() -> Unit)? = null
+    every { TranscriptionSessions.registerCancellation(binding, any(), any()) } answers { cancelAction = thirdArg(); true }
+    every { delivery.download(any(), any(), any()) } answers {
+      val signal = secondArg<CancellationSignal>()
+      signal.setOnCancelListener { cancelled.countDown() }
+      entered.countDown()
+      releaseTransfer.await()
+      Unit
+    }
+    try {
+      repeat(ScribeCleanupDispatcher.WORKERS) {
+        assertTrue(ScribeCleanupDispatcher.submit(Runnable { occupied.countDown(); try { releaseRemote.await() } finally { drained.countDown() } }))
+      }
+      assertTrue(occupied.await(10, TimeUnit.SECONDS))
+      repeat(ScribeCleanupDispatcher.QUEUE_CAPACITY) { assertTrue(ScribeCleanupDispatcher.submit(Runnable { drained.countDown() })) }
+      val operation = pool.submit<Boolean> { try { provisioner.installNetwork { _, _, _ -> }; false } catch (_: IOException) { true } }
+      assertTrue(entered.await(10, TimeUnit.SECONDS))
+      requireNotNull(cancelAction).invoke()
+      assertTrue(cancelled.await(10, TimeUnit.SECONDS))
+      releaseTransfer.countDown()
+      assertTrue(operation.get(10, TimeUnit.SECONDS))
+      verify(exactly = 0) { delivery.cleanup(any()) }
+    } finally {
+      releaseTransfer.countDown(); releaseRemote.countDown()
+      pool.shutdownNow()
+      assertTrue(pool.awaitTermination(10, TimeUnit.SECONDS))
+      assertTrue(drained.await(10, TimeUnit.SECONDS))
+    }
   }
 }
