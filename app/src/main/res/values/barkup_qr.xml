@@ -4,5 +4,6 @@
     <string name="BarkupQr__stop">Close camera</string>
     <string name="BarkupQr__camera">Allow camera access to scan a code, or paste the offer below.</string>
     <string name="BarkupQr__restore">Restore from computer</string>
-    <string name="BarkupQr__scan_restore">Scan a fresh pairing code on your computer. You will need the recovery key for your backup.</string>
+    <string name="BarkupQr__scan_restore">Scan a fresh code on your computer. Restore can use its public notification tunnel if enabled. Keep your recovery key handy.</string>
+    <string name="BarkupQr__tunnel">Away from home, encrypted backups can also travel through %1$s.</string>
 </resources>

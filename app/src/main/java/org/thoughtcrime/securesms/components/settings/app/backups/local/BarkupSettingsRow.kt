@@ -197,6 +197,7 @@ internal fun BarkupSettingsRow(
             Text(stringResource(R.string.BarkupSettings__invalid_offer), color = MaterialTheme.colorScheme.error)
           }
           if (offer != null) Text(stringResource(R.string.BarkupSettings__connect_to, offer.api.host))
+          offer?.privateRoutes?.tunnel?.let { Text(stringResource(R.string.BarkupQr__tunnel, it.host)) }
         } else {
           BarkupProgressPanel(current)
           BarkupScheduleSettings(current.enrollmentId)

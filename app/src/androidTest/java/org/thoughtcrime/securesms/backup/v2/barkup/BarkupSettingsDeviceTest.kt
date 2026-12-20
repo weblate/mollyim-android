@@ -17,6 +17,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import androidx.documentfile.provider.DocumentFile
 import androidx.test.core.app.ActivityScenario
 import androidx.test.platform.app.InstrumentationRegistry
@@ -165,6 +166,15 @@ class BarkupSettingsDeviceTest {
         capture("trailblazer-barkup-pairing")
         compose.onNodeWithText(offer).performTextInput("invalid")
         compose.onNodeWithText(context.getString(R.string.BarkupSettings__invalid_offer)).assertIsDisplayed()
+        // Public test certificate only. No private key or working pairing credential exists.
+        val cert = "MIIBpDCCAUqgAwIBAgIUBGku0/moHMR6h5kfD4F/k7yZcpEwCgYIKoZIzj0EAwIwGTEXMBUGA1UEAwwOYmFya3VwLmludmFsaWQwIBcNMjYxMjIwMjI0NDQ3WhgPMjEyNjExMjYyMjQ0NDdaMBkxFzAVBgNVBAMMDmJhcmt1cC5pbnZhbGlkMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEDQcofyzTChOn5tTP5K7TF6wVKHDhF/7qzX/Ty4yASJBIIO+XZbgiDieV582tn1Kof+gYc2kwMnKq/F+IlxIns6NuMGwwHQYDVR0OBBYEFDy90zzTWTAIXHtQDn+71G9tghyRMB8GA1UdIwQYMBaAFDy90zzTWTAIXHtQDn+71G9tghyRMA8GA1UdEwEB/wQFMAMBAf8wGQYDVR0RBBIwEIIOYmFya3VwLmludmFsaWQwCgYIKoZIzj0EAwIDSAAwRQIhAMcnvmQtBXhYmKDIdOl9s/me2pMIkZ4rVlpgl7BmSsqUAiBXVKiQjYGbheVwE+DCn8tjyupY2pKlVl3+FuG3pWCAgQ=="
+        val address = "https://192.168.1.20:18083"
+        val remote = """{"collie_barkup_pairing":1,"url":"$address","token":"fixture","expires_at":"2099-01-01T00:00:00Z","routes":["$address"],"certificate":"$cert","tunnel":"https://push.example.org"}"""
+        compose.onNodeWithText(offer).performTextReplacement(remote)
+        val route = context.getString(R.string.BarkupQr__tunnel, "push.example.org")
+        compose.onNodeWithText(route).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.BarkupSettings__pair_and_enable)).assertIsEnabled()
+        capture("trailblazer-barkup-remote")
         compose.onNodeWithText(context.getString(android.R.string.cancel)).performClick()
       }
     }
