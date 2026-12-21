@@ -462,17 +462,7 @@ class AppRegistrationStorageController(private val context: Context) : StorageCo
   }
 
   override suspend fun verifyLocalBackupKey(backupUri: Uri, aep: AccountEntropyPool): Boolean = withContext(Dispatchers.IO) {
-    if (backupUri.scheme == "barkup") {
-      return@withContext try {
-        computer.repository.fetchSnapshot(
-          computer.source(backupUri).session, requireNotNull(backupUri.lastPathSegment),
-          downloadMedia = false, context = context, messageBackupKey = aep.deriveMessageBackupKey()
-        )
-        true
-      } catch (_: org.thoughtcrime.securesms.backup.v2.barkup.BarkupInvalidKeyException) {
-        false
-      }
-    }
+    if (backupUri.scheme == "barkup") return@withContext computer.verifyKey(context, backupUri, aep)
     val backupDir = DocumentFile.fromTreeUri(context, backupUri)
     if (backupDir == null || !backupDir.canRead()) {
       Log.w(TAG, "[verifyLocalBackupKey] Could not open backup directory.")
@@ -499,32 +489,27 @@ class AppRegistrationStorageController(private val context: Context) : StorageCo
       val progressService = BackupProgressService.start(context, context.getString(R.string.BackupProgressService_title))
       DataRestoreConstraint.isRestoringData = true
       try {
-        val remote = if (backupUri.scheme == "barkup") computer.source(backupUri) else null
         val messageBackupKey = aep.deriveMessageBackupKey()
-        val preparingGeneration = if (remote != null) UnifiedPushLifecycle.currentGeneration() else null
-        val snapshotFileSystem = if (remote != null) {
-          require(rootUri == remote.root)
-          try {
-            computer.repository.fetchSnapshot(
-              remote.session, requireNotNull(backupUri.lastPathSegment), downloadMedia = true,
-              checkActive = {
-                if (preparingGeneration != UnifiedPushLifecycle.currentGeneration()) throw IOException("Registration changed")
-                computer.source(backupUri)
-              },
-              context = context, messageBackupKey = messageBackupKey
-            )
-          } catch (_: org.thoughtcrime.securesms.backup.v2.barkup.BarkupInvalidKeyException) {
+        val preparingGeneration = if (backupUri.scheme == "barkup") UnifiedPushLifecycle.currentGeneration() else null
+        val remote = if (preparingGeneration != null) {
+          computer.prepareRestore(context, rootUri, backupUri, messageBackupKey) {
+            if (preparingGeneration != UnifiedPushLifecycle.currentGeneration()) throw IOException("Registration changed")
+          } ?: run {
             trySend(LocalBackupRestoreProgress.IncorrectCredential)
             return@launch
           }
-          null
         } else {
+          null
+        }
+        val snapshotFileSystem = if (remote == null) {
           val backupDir = DocumentFile.fromTreeUri(context, backupUri)
           if (backupDir == null || !backupDir.canRead()) {
             trySend(LocalBackupRestoreProgress.Error(IllegalStateException("Could not open backup directory")))
             return@launch
           }
           SnapshotFileSystem(context, backupDir)
+        } else {
+          null
         }
         val restoreResult = withRegistrationDataOperationLock {
           val selfAci: ACI
@@ -568,11 +553,7 @@ class AppRegistrationStorageController(private val context: Context) : StorageCo
             }
           }
           if (remote != null) {
-            computer.repository.importSnapshot(
-              context, remote.session, selfData, messageBackupKey, requireNotNull(backupUri.lastPathSegment),
-              checkActive = { computer.source(backupUri) },
-              runImport = runImport
-            )
+            computer.importRestore(context, remote, backupUri, selfData, messageBackupKey, runImport)
           } else {
             LocalArchiver.import(requireNotNull(snapshotFileSystem), selfData, messageBackupKey, runImport)
           }

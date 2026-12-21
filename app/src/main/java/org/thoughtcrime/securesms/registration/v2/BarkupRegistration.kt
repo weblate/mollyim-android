@@ -5,6 +5,7 @@
 package org.thoughtcrime.securesms.registration.v2
 
 import android.Manifest
+import android.content.Context
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -21,12 +22,19 @@ import androidx.compose.ui.res.stringResource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.signal.core.models.AccountEntropyPool
+import org.signal.core.models.backup.MessageBackupKey
+import org.signal.core.util.Result
 import org.signal.registration.screens.localbackuprestore.ComputerBackupSource
 import org.signal.registration.screens.localbackuprestore.LocalBackupInfo
 import org.thoughtcrime.securesms.R
+import org.thoughtcrime.securesms.backup.v2.BackupRepository
+import org.thoughtcrime.securesms.backup.v2.ImportResult
+import org.thoughtcrime.securesms.backup.v2.barkup.BarkupInvalidKeyException
 import org.thoughtcrime.securesms.backup.v2.barkup.BarkupOffer
 import org.thoughtcrime.securesms.backup.v2.barkup.BarkupRestoreRepository
 import org.thoughtcrime.securesms.backup.v2.barkup.BarkupRestoreSession
+import org.thoughtcrime.securesms.backup.v2.local.LocalArchiver
 import org.thoughtcrime.securesms.components.settings.app.backups.local.BarkupScanner
 import org.thoughtcrime.securesms.flags.CollieFlags
 import java.io.IOException
@@ -108,5 +116,56 @@ internal class BarkupRegistration : ComputerBackupSource {
         .atOffset(ZoneOffset.UTC).atZoneSameInstant(ZoneId.systemDefault()).toLocalDateTime()
       LocalBackupInfo(LocalBackupInfo.BackupType.V2, date, name, root.buildUpon().appendPath(name).build())
     }
+  }
+
+  fun verifyKey(context: Context, backupUri: Uri, aep: AccountEntropyPool): Boolean {
+    return try {
+      repository.fetchSnapshot(
+        source(backupUri).session, requireNotNull(backupUri.lastPathSegment),
+        downloadMedia = false, context = context, messageBackupKey = aep.deriveMessageBackupKey()
+      )
+      true
+    } catch (_: BarkupInvalidKeyException) {
+      false
+    }
+  }
+
+  fun prepareRestore(
+    context: Context,
+    rootUri: Uri,
+    backupUri: Uri,
+    messageBackupKey: MessageBackupKey,
+    checkGeneration: () -> Unit
+  ): Source? {
+    val remote = source(backupUri)
+    require(rootUri == remote.root)
+    return try {
+      repository.fetchSnapshot(
+        remote.session, requireNotNull(backupUri.lastPathSegment), downloadMedia = true,
+        checkActive = {
+          checkGeneration()
+          source(backupUri)
+        },
+        context = context, messageBackupKey = messageBackupKey
+      )
+      remote
+    } catch (_: BarkupInvalidKeyException) {
+      null
+    }
+  }
+
+  suspend fun importRestore(
+    context: Context,
+    remote: Source,
+    backupUri: Uri,
+    selfData: BackupRepository.SelfData,
+    messageBackupKey: MessageBackupKey,
+    runImport: suspend (() -> ImportResult) -> ImportResult
+  ): Result<LocalArchiver.RestoreSuccess, LocalArchiver.RestoreFailure> {
+    return repository.importSnapshot(
+      context, remote.session, selfData, messageBackupKey, requireNotNull(backupUri.lastPathSegment),
+      checkActive = { source(backupUri) },
+      runImport = runImport
+    )
   }
 }

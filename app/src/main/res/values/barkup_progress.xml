@@ -1,10 +1,10 @@
 <resources>
     <string name="BarkupProgress__last">Last successful backup · %1$s</string>
-    <string name="BarkupProgress__route">Last reached via %1$s</string>
-    <string name="BarkupProgress__media">%1$s already stored · %2$s uploaded · %3$s left</string>
+    <string name="BarkupProgress__reused_caption">%1$s already stored on computer</string>
     <string name="BarkupProgress__increment">New media · %1$s of %2$s</string>
     <string name="BarkupProgress__finishing">Finishing backup…</string>
-    <string name="BarkupProgress__offline">Computer unreachable</string>
-    <string name="BarkupProgress__online">Connected · %1$s</string>
+    <string name="BarkupProgress__offline">Unreachable</string>
+    <string name="BarkupProgress__online_short">Online</string>
+    <string name="BarkupProgress__online_via">Online via %1$s</string>
     <string name="BarkupProgress__missing">Backup stopped. Some selected media is unavailable on this phone. Download it or choose less media and try again.</string>
 </resources>

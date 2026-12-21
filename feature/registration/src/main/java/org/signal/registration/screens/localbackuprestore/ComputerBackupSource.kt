@@ -6,6 +6,7 @@ package org.signal.registration.screens.localbackuprestore
 
 import android.net.Uri
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.staticCompositionLocalOf
 
 /** Optional app-owned picker. Only opaque handles enter navigation and saved state. */
 interface ComputerBackupSource {
@@ -14,3 +15,5 @@ interface ComputerBackupSource {
 
   fun releaseComputerBackup(uri: Uri)
 }
+
+val LocalComputerBackupSource = staticCompositionLocalOf<ComputerBackupSource?> { null }

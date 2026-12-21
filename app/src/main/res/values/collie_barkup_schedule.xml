@@ -1,11 +1,12 @@
 <resources>
     <string name="BarkupSchedule__title">Schedule and data use</string>
-    <string name="BarkupSchedule__window">Limit automatic backups to certain hours</string>
+    <string name="BarkupSchedule__chip_unmetered">Unmetered only</string>
+    <string name="BarkupSchedule__chip_charging">While charging</string>
+    <string name="BarkupSchedule__chip_hours">Backup hours</string>
+    <string name="BarkupSchedule__advanced">Advanced conditions</string>
     <string name="BarkupSchedule__start">From %1$s</string>
     <string name="BarkupSchedule__end">Until %1$s</string>
-    <string name="BarkupSchedule__charging">Only while charging</string>
     <string name="BarkupSchedule__local">Wait for a new local backup</string>
-    <string name="BarkupSchedule__unmetered">Unmetered connections only</string>
     <string name="BarkupSchedule__vpn">Allow a metered VPN over unmetered Wi-Fi</string>
     <string name="BarkupSchedule__manual">Manual backups still follow your data limits and wait for local backups to finish.</string>
     <string name="BarkupSchedule__waiting_window">Waiting for backup hours</string>

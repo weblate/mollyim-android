@@ -5,79 +5,210 @@
 package org.thoughtcrime.securesms.components.settings.app.backups.local
 
 import android.text.format.Formatter
-import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedCard
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.backup.v2.barkup.BarkupClient
+import org.thoughtcrime.securesms.backup.v2.barkup.BarkupProgress
+import org.thoughtcrime.securesms.jobs.BarkupConditions
+import org.thoughtcrime.securesms.jobs.BarkupWait
 import org.thoughtcrime.securesms.jobs.CollieRemoteArchiveJob
+import org.thoughtcrime.securesms.keyvalue.CollieBarkupValues
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import java.io.IOException
-import org.thoughtcrime.securesms.backup.v2.barkup.BarkupProgress
-import org.thoughtcrime.securesms.keyvalue.CollieBarkupValues
 import java.text.DateFormat
 import java.util.Date
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun BarkupProgressPanel(current: CollieBarkupValues.Summary) {
+internal fun BarkupProgressPanel(
+  current: CollieBarkupValues.Summary,
+  busy: Boolean,
+  onBackupNow: () -> Unit
+) {
   val latest by BarkupProgress.latest.collectAsState()
+  val waiting by BarkupConditions.waiting.collectAsState()
   val progress = latest?.takeIf { it.enrollmentId == current.enrollmentId && current.status == CollieBarkupValues.Status.WORKING }
-  Text(stringResource(R.string.BarkupSettings__connected_to, current.host))
-  if (progress == null) ComputerConnection(current.enrollmentId)
-  if (current.lastSuccess > 0) {
-    Text(stringResource(R.string.BarkupProgress__last, DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(current.lastSuccess))))
-  }
-  when (current.status) {
-    CollieBarkupValues.Status.MISSING_MEDIA -> Text(stringResource(R.string.BarkupProgress__missing))
-    CollieBarkupValues.Status.FAILED -> Text(stringResource(R.string.BarkupSettings__backup_failed))
-    CollieBarkupValues.Status.READY -> if (current.lastSuccess == 0L) Text(stringResource(R.string.BarkupSettings__no_backup))
-    CollieBarkupValues.Status.WORKING -> if (progress == null) {
-      Text(stringResource(R.string.BarkupSettings__backup_pending))
-    } else {
-      Text(stringResource(R.string.BarkupProgress__route, progress.route))
-      if (progress.total > 0) {
-        val context = LocalContext.current
-        fun bytes(value: Long) = Formatter.formatShortFileSize(context, value)
-        val colors = MaterialTheme.colorScheme
-        Text(stringResource(R.string.BarkupProgress__media, bytes(progress.reused), bytes(progress.confirmed), bytes(progress.remaining)))
-        Canvas(Modifier.fillMaxWidth().height(10.dp)) {
-          val scale = size.width / progress.total
-          drawRect(colors.surfaceVariant)
-          drawRect(colors.primary, size = Size(progress.reused * scale, size.height))
-          drawRect(colors.tertiary, Offset(progress.reused * scale, 0f), Size(progress.confirmed * scale, size.height))
-        }
-        if (progress.incremental > 0 && !progress.finishing) {
-          Text(stringResource(R.string.BarkupProgress__increment, bytes(progress.confirmed), bytes(progress.incremental)))
-          LinearProgressIndicator(progress = { progress.confirmed.toFloat() / progress.incremental }, modifier = Modifier.fillMaxWidth())
+  val activeRoute = if (progress == null) rememberComputerConnection(current.enrollmentId) else progress.route
+
+  OutlinedCard(
+    modifier = Modifier.fillMaxWidth(),
+    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+  ) {
+    Column(
+      modifier = Modifier
+        .fillMaxWidth()
+        .padding(16.dp),
+      verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+      FlowRow(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+        itemVerticalAlignment = Alignment.CenterVertically
+      ) {
+        Text(
+          text = current.host,
+          style = MaterialTheme.typography.titleMedium,
+          maxLines = 2,
+          overflow = TextOverflow.Ellipsis
+        )
+        activeRoute?.let { route ->
+          val offline = route.isEmpty()
+          val pillText = when {
+            offline -> stringResource(R.string.BarkupProgress__offline)
+            route.equals(current.host, ignoreCase = true) -> stringResource(R.string.BarkupProgress__online_short)
+            else -> stringResource(R.string.BarkupProgress__online_via, route)
+          }
+          Surface(
+            shape = RoundedCornerShape(999.dp),
+            color = if (offline) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.secondaryContainer,
+            contentColor = if (offline) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onSecondaryContainer
+          ) {
+            Text(
+              text = pillText,
+              style = MaterialTheme.typography.labelMedium,
+              modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+            )
+          }
         }
       }
-      if (progress.finishing) Text(stringResource(R.string.BarkupProgress__finishing))
+
+      if (current.lastSuccess > 0) {
+        Text(
+          text = stringResource(
+            R.string.BarkupProgress__last,
+            DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(current.lastSuccess))
+          ),
+          style = MaterialTheme.typography.bodyMedium,
+          color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+      } else if (current.status == CollieBarkupValues.Status.READY) {
+        Text(
+          text = stringResource(R.string.BarkupSettings__no_backup),
+          style = MaterialTheme.typography.bodyMedium,
+          color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+      }
+
+      waiting?.takeIf { it.first == current.enrollmentId }?.second?.let { waitReason ->
+        Text(
+          text = stringResource(
+            when (waitReason) {
+              BarkupWait.WINDOW -> R.string.BarkupSchedule__waiting_window
+              BarkupWait.LOCAL -> R.string.BarkupSchedule__waiting_local
+              BarkupWait.NETWORK -> R.string.BarkupSchedule__waiting_network
+              BarkupWait.METERED -> R.string.BarkupSchedule__waiting_metered
+              BarkupWait.POWER -> R.string.BarkupSchedule__waiting_power
+            }
+          ),
+          style = MaterialTheme.typography.bodyMedium,
+          color = MaterialTheme.colorScheme.primary
+        )
+      }
+
+      when (current.status) {
+        CollieBarkupValues.Status.MISSING_MEDIA -> {
+          Text(
+            text = stringResource(R.string.BarkupProgress__missing),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.error
+          )
+        }
+        CollieBarkupValues.Status.FAILED -> {
+          Text(
+            text = stringResource(R.string.BarkupSettings__backup_failed),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.error
+          )
+        }
+        CollieBarkupValues.Status.READY -> Unit
+        CollieBarkupValues.Status.WORKING -> {
+          if (progress == null) {
+            Text(
+              text = stringResource(R.string.BarkupSettings__backup_pending),
+              style = MaterialTheme.typography.bodyMedium,
+              color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+          } else {
+            val context = LocalContext.current
+            fun bytes(value: Long) = Formatter.formatShortFileSize(context, value)
+            if (progress.finishing) {
+              Text(
+                text = stringResource(R.string.BarkupProgress__finishing),
+                style = MaterialTheme.typography.bodyMedium
+              )
+              LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+            } else if (progress.incremental > 0) {
+              Text(
+                text = stringResource(R.string.BarkupProgress__increment, bytes(progress.confirmed), bytes(progress.incremental)),
+                style = MaterialTheme.typography.bodyMedium
+              )
+              LinearProgressIndicator(
+                progress = { (progress.confirmed.toFloat() / progress.incremental).coerceIn(0f, 1f) },
+                modifier = Modifier.fillMaxWidth()
+              )
+            } else {
+              Text(
+                text = stringResource(R.string.BarkupSettings__backup_pending),
+                style = MaterialTheme.typography.bodyMedium
+              )
+              LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+            }
+            if (progress.reused > 0) {
+              Text(
+                text = stringResource(R.string.BarkupProgress__reused_caption, bytes(progress.reused)),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+              )
+            }
+          }
+        }
+      }
+
+      FilledTonalButton(
+        onClick = onBackupNow,
+        enabled = !busy,
+        modifier = Modifier.fillMaxWidth()
+      ) {
+        Text(stringResource(R.string.BarkupSettings__backup_now))
+      }
     }
   }
 }
 
 /** Only probe a paired private computer while its details are visible. */
 @Composable
-private fun ComputerConnection(id: String) {
+private fun rememberComputerConnection(id: String): String? {
   var route by remember(id) { mutableStateOf<String?>(null) }
   LaunchedEffect(id) {
     withContext(Dispatchers.IO) {
@@ -102,7 +233,5 @@ private fun ComputerConnection(id: String) {
       }
     }
   }
-  route?.let { host ->
-    Text(if (host.isEmpty()) stringResource(R.string.BarkupProgress__offline) else stringResource(R.string.BarkupProgress__online, host))
-  }
+  return route
 }
