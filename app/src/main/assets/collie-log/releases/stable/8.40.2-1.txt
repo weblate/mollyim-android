@@ -1,3 +1,6 @@
+version: 8.40.2-1
+date: 2026-12-21
+
 topic: push
 pr: 589
 Paste a UnifiedPush pairing offer when you cannot scan a QR code.
@@ -19,13 +22,13 @@ pr: 599
 Improved spacing around checkboxes and notification setup.
 
 topic: fixes
+pr: 567
+Avoid checking the same image twice while loading it.
+
+topic: fixes
 pr: 566
 Shared media and link counts load faster in large chats.
 
 topic: signal
 pr: 554
 Updated to Signal 8.40.2.
-
-topic: fixes
-pr: 567
-Avoid checking the same image twice while loading it.
