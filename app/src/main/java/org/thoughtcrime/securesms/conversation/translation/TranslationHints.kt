@@ -7,12 +7,24 @@ package org.thoughtcrime.securesms.conversation.translation
 import java.util.Locale
 
 internal object TranslationHints {
-  // Greetings are uncommon in the UI text used to build the profiles.
-  private val greetings = mapOf(
-    "en" to setOf("hello", "hey", "hi", "thanks"),
-    "es" to setOf("hola", "gracias", "adiós", "buenos", "buenas"),
-    "fr" to setOf("bonjour", "salut", "merci", "bonsoir"),
-    "de" to setOf("hallo", "danke", "tschüss"),
+  // Conversational words are underrepresented in the UI text used to build the profiles.
+  private val conversationWords = mapOf(
+    "en" to setOf(
+      "hello", "hey", "hi", "thanks", "yes", "please", "you", "home", "good", "night", "today", "tomorrow",
+      "sorry", "where", "what", "when", "your", "my", "our", "they", "she", "we", "with", "the", "can", "late"
+    ),
+    "es" to setOf(
+      "hola", "gracias", "adiós", "buenos", "buenas", "sí", "vale", "hasta", "luego", "qué", "cómo", "estoy",
+      "voy", "mañana", "quiero", "dónde", "cuándo", "noche", "días", "nosotros", "ellos", "yo", "ella", "menos", "muy"
+    ),
+    "fr" to setOf(
+      "bonjour", "salut", "merci", "bonsoir", "ça", "où", "demain", "pourquoi", "comment", "suis", "oui", "bien",
+      "chez", "toi", "peux", "nous", "vous", "ils", "elles", "avec", "je", "très"
+    ),
+    "de" to setOf(
+      "hallo", "danke", "tschüss", "bitte", "heute", "morgen", "ich", "wie", "wann", "warum", "gute", "alles",
+      "wir", "euch", "mein", "dein", "mit", "nicht", "schon", "noch", "gleich", "bis"
+    ),
     "it" to setOf("ciao", "grazie"),
     "pt" to setOf("olá", "obrigado", "obrigada")
   )
@@ -30,15 +42,21 @@ internal object TranslationHints {
   fun detect(text: String, candidates: Set<String>, profiles: Map<String, Set<String>>, prior: String? = null): String? {
     val tokens = words.findAll(links.replace(text.lowercase(), "")).map { it.value }.take(100).toList()
     if (tokens.isEmpty() || tokens.singleOrNull() in setOf("ok", "okay", "no", "cool", "super")) return null
+    // A single shared word or name is weak evidence. Conflicting chat hints are
+    // also a poor reason to pick a translation direction, even with a sender prior.
+    val hints = conversationWords.filterValues { vocabulary -> tokens.any { it in vocabulary } }
+    if (hints.size > 1) return null
+    val uncertainWord = tokens.size == 1 && hints.isEmpty() && tokens.first().length <= 6 && tokens.first().all { it in 'a'..'z' }
     val grams = tokens.flatMap { "_${it}_".windowed(3) }
     val scores = candidates.mapNotNull { tag ->
       val language = Locale.forLanguageTag(tag).language
       val profile = profiles[language] ?: return@mapNotNull null
-      val greeting = if (tokens.first() in greetings[language].orEmpty()) 4 else 0
-      tag to grams.count { it in profile } + greeting
+      val bonus = if (language in hints) 4 else 0
+      tag to grams.count { it in profile } + bonus
     }.sortedByDescending { it.second }
     val best = scores.firstOrNull() ?: return null
     val margin = best.second - (scores.getOrNull(1)?.second ?: 0)
+    if (uncertainWord && (best.second < grams.size || margin < 3)) return null
     if (best.second < 2 || best.second * 4 < grams.size) return null
     return best.first.takeIf { margin >= 2 || (margin == 1 && (it == prior || best.second == grams.size)) }
   }

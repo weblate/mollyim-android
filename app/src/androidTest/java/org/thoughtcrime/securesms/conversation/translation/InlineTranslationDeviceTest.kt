@@ -348,6 +348,72 @@ class InlineTranslationDeviceTest {
     }
   }
 
+  @Test
+  fun visibleRowsAndSelectedReplyTranslateWithoutSending() {
+    assumeTrue(CollieglotIdentity.configured)
+    val context = harness.context
+    val instrumentation = InstrumentationRegistry.getInstrumentation()
+    val device = UiDevice.getInstance(instrumentation)
+    val from = harness.others.single()
+    val preferences = InlineTranslationPreferences(context, from)
+    val capture = InstrumentationRegistry.getArguments().getString("collieglotCapture") == "true"
+    val security = SignalStore.settings.isScreenSecurityEnabled
+    SignalDatabase.recipients.setProfileSharing(from, true)
+    val threadId = SignalDatabase.threads.getOrCreateThreadIdFor(Recipient.resolved(from))
+    val original = "Buenos días."
+    val id = insert(from, threadId, System.currentTimeMillis(), original)
+    try {
+      if (capture) instrumentation.runOnMainSync { SignalStore.settings.isScreenSecurityEnabled = false }
+      SignalDatabase.threads.setRead(threadId)
+      enableDirectionThroughSettings(from, TranslationDirection("es", "en"))
+      instrumentation.runOnMainSync { preferences.write(null) }
+      val intent = ConversationIntents.createBuilder(context, from, threadId).blockingGet().build()
+      ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+        openConversation(scenario, intent)
+        scrollToDescendant(R.id.conversation_item_recycler, withText(original), timeoutMs = 20_000)
+        if (capture) captureState("visible_before")
+        instrumentation.runOnMainSync {
+          preferences.write(TranslationDirection("es", "en"))
+          preferences.toggle("auto")
+          preferences.toggle("preview")
+        }
+        assertTrue("Visible row did not translate", device.wait(Until.hasObject(By.textContains("Good morning")), 30_000L))
+        val count = SignalDatabase.messages.getMessageCountForThread(threadId)
+        val draft = "Test: Good morning."
+        fun editor(action: (android.widget.EditText) -> Unit) {
+          scenario.onActivity { action(it.findViewById(R.id.embedded_text_editor)) }
+        }
+        editor {
+          it.setText(draft)
+          it.setSelection(6, draft.length)
+        }
+        val replace = By.text(context.getString(R.string.InlineTranslation__replace))
+        checkNotNull(device.wait(Until.findObject(replace), 30_000L)) { "No preview for selected text" }
+        editor { assertEquals(draft, it.text.toString()) }
+        if (capture) captureState("reply_preview")
+        checkNotNull(device.findObject(replace)).click()
+        val undo = By.text(context.getString(R.string.InlineTranslation__undo))
+        checkNotNull(device.wait(Until.findObject(undo), 5_000L)) { "Undo missing" }
+        editor { assertTrue(it.text.toString().startsWith("Test: Buenos días")) }
+        if (capture) captureState("reply_undo")
+        checkNotNull(device.findObject(undo)).click()
+        editor {
+          assertEquals(draft, it.text.toString())
+          assertEquals(6, it.selectionStart)
+          assertEquals(draft.length, it.selectionEnd)
+          it.text.clear()
+        }
+        assertEquals("Preview and replacement must not send", count, SignalDatabase.messages.getMessageCountForThread(threadId))
+      }
+    } finally {
+      instrumentation.runOnMainSync {
+        preferences.write(null)
+        SignalStore.settings.isScreenSecurityEnabled = security
+      }
+      SignalDatabase.messages.deleteMessage(id)
+    }
+  }
+
   private fun openConversation(scenario: ActivityScenario<MainActivity>, intent: Intent) {
     scenario.onActivity { activity ->
       val previousIntent = activity.intent

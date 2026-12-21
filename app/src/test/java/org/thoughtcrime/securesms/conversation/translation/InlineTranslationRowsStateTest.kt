@@ -84,6 +84,56 @@ class InlineTranslationRowsStateTest {
   }
 
   @Test
+  fun chatPhrasesAndAmbiguousMessagesUseOnlyEnabledLanguages() {
+    val profiles = appContext.assets.open("translation_profiles.txt").bufferedReader().useLines { lines ->
+      lines.associate { line -> line.substringBefore(' ') to line.substringAfter(' ').split(' ').toSet() }
+    }
+    val languages = setOf("en", "es", "de", "fr")
+    val examples = mapOf(
+      "es" to listOf(
+        "¿Vienes a cenar?", "¿A qué hora llegas?", "Estoy en casa", "Nos vemos en diez minutos",
+        "Te quiero", "Hasta luego", "Vale", "Gracias por tu ayuda",
+        "Me llamas cuando puedas", "Ya voy", "Sí", "Buenas noches",
+        "¿Puedes venir mañana?", "¿Ya comiste?", "Te echo de menos", "Hablamos más tarde",
+        "Estoy llegando"
+      ),
+      "en" to listOf(
+        "Where are you?", "I am home", "I will be there soon", "See you tomorrow",
+        "Are you free tonight?", "Thank you", "Can you pick me up?", "Good night",
+        "Yes", "Sounds good", "Are we still meeting for lunch?", "Can I call you later?",
+        "I’ll be there in five minutes", "My train is late", "I’m running late"
+      ),
+      "de" to listOf(
+        "Wie geht es dir?", "Gute Nacht", "Bis morgen", "Ich bin gleich da",
+        "Wir sehen uns später", "Danke schön", "Wo bist du gerade?", "Können wir später telefonieren?",
+        "Ich komme etwas später", "Wir treffen uns um acht", "Alles klar?"
+      ),
+      "fr" to listOf(
+        "Ça va ?", "À tout à l’heure", "Tu es où ?", "Je suis en route",
+        "Bonne nuit", "À demain", "Est-ce que tu viens ce soir ?", "On se voit demain",
+        "Je t’appelle plus tard", "Tu peux m’aider ?", "Je suis en retard"
+      ),
+      null to listOf(
+        "OK", "No", "super", "Pizza",
+        "Alex", "Taxi", "Google", "👍",
+        "1234", "Paris", "LOL", "haha",
+        "Café", "Hotel", "Menu", "Radio",
+        "Berlin", "merci thanks", "hola hello", "👍🏽",
+        "❤️", "https://example.com", "12:30", "OK!",
+        "LOL 😂", "😊😊", "Anna", "2026-12-20",
+        "🚕"
+      )
+    )
+    for ((language, phrases) in examples) {
+      for (phrase in phrases) {
+        for (prior in listOf(null, "es", "fr")) {
+          assertEquals("$phrase (previous language $prior)", language, TranslationHints.detect(phrase, languages, profiles, prior))
+        }
+      }
+    }
+  }
+
+  @Test
   fun constrainedDetectionAndSuppression() {
     val data = appContext.assets.open("translation_profiles.txt").bufferedReader().useLines { lines ->
       lines.associate { line -> line.substringBefore(' ') to line.substringAfter(' ').split(' ').toSet() }
