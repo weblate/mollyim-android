@@ -667,6 +667,11 @@ about = "Verified resumable model artifact delivery"
 edition = "beta"
 flag = "modelDelivery"
 
+[layers.expanded-message-reactions]
+kind = "feature"
+about = "Expanded multi-row message reactions without +1 collapsing and message-sender highlight"
+edition = "beta"
+flag = "expandedMessageReactions"
 [layers.text-only-mode]
 kind = "feature"
 about = "Per-chat, device-local text-only and media-restriction mode"

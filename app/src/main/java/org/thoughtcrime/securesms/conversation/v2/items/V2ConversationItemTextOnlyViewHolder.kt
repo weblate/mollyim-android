@@ -49,6 +49,7 @@ import org.thoughtcrime.securesms.database.model.MessageRecord
 import org.thoughtcrime.securesms.database.model.MmsMessageRecord
 import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.thoughtcrime.securesms.keyvalue.SignalStore
+import org.thoughtcrime.securesms.reactions.configureExpandedReactions
 import org.thoughtcrime.securesms.recipients.Recipient
 import org.thoughtcrime.securesms.util.InterceptableLongClickCopyLinkSpan
 import org.thoughtcrime.securesms.util.LongClickMovementMethod
@@ -148,6 +149,7 @@ open class V2ConversationItemTextOnlyViewHolder<Model : MappingModel<Model>>(
 
   init {
     binding.root.addOnMeasureListener(footerDelegate)
+    binding.reactions.configureExpandedReactions(binding.bodyWrapper.id, binding.isIncoming)
     binding.bodyWrapper.addOnLayoutChangeListener { _, _, top, _, bottom, _, _, _, _ ->
       val wrapperHeight = bottom - top
       val yTranslation = (wrapperHeight - 38.dp) / 2f
@@ -721,7 +723,9 @@ open class V2ConversationItemTextOnlyViewHolder<Model : MappingModel<Model>>(
       binding.reactions.clear()
       binding.root.removeOnMeasureListener(reactionMeasureListener)
     } else {
-      binding.reactions.setReactions(conversationMessage.messageRecord.reactions)
+      val record = conversationMessage.messageRecord
+      binding.reactions.setReactions(record.reactions, record.fromRecipient.id)
+      binding.reactions.setAvoidOverlapTopMargin(record.isFailed || record.isRateLimited)
       binding.root.addOnMeasureListener(reactionMeasureListener)
       binding.reactions.setOnClickListener {
         if (conversationContext.selectedItems.isEmpty()) {

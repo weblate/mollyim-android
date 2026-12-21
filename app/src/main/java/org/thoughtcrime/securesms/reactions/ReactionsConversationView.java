@@ -15,28 +15,33 @@ import androidx.core.content.ContextCompat;
 
 
 import org.signal.core.models.recipients.RecipientId;
+import org.signal.core.ui.util.ThemeUtil;
 import org.thoughtcrime.securesms.R;
 import org.thoughtcrime.securesms.components.emoji.EmojiImageView;
-import org.signal.emoji.EmojiUtil;
 import org.thoughtcrime.securesms.database.model.ReactionRecord;
+import org.thoughtcrime.securesms.flags.CollieFlags;
 import org.thoughtcrime.securesms.recipients.Recipient;
 import org.signal.core.ui.util.ViewUtil;
 
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
+import java.util.Objects;
 
 public class ReactionsConversationView extends LinearLayout {
 
   // Normally 6dp, but we have 1dp left+right margin on the pills themselves
-  private static final int OUTER_MARGIN = ViewUtil.dpToPx(5);
+  private static final int OUTER_MARGIN         = ViewUtil.dpToPx(5);
+  private static final int ROW_SPACING          = ViewUtil.dpToPx(4);
+  private static final int DEFAULT_TOP_MARGIN   = ViewUtil.dpToPx(-4);
+  private static final int CLEAR_TOP_MARGIN     = ViewUtil.dpToPx(2);
 
   private boolean              outgoing;
   private List<ReactionRecord> records;
+  private @Nullable RecipientId messageSenderId;
   private int                  bubbleWidth;
+  private int                  maxAvailableWidth;
   private boolean              isSettingBubbleWidth;
+  private @Nullable ExpandedReactionsHelper.FlowLayoutResult lastFlowLayout;
 
   public ReactionsConversationView(Context context) {
     super(context);
@@ -54,13 +59,153 @@ public class ReactionsConversationView extends LinearLayout {
     if (attrs != null) {
       TypedArray typedArray = getContext().getTheme().obtainStyledAttributes(attrs, R.styleable.ReactionsConversationView, 0, 0);
       outgoing = typedArray.getBoolean(R.styleable.ReactionsConversationView_rcv_outgoing, false);
+      typedArray.recycle();
     }
   }
 
   public void clear() {
     this.records.clear();
+    this.messageSenderId = null;
     this.bubbleWidth = 0;
+    this.lastFlowLayout = null;
     removeAllViews();
+  }
+
+  public void setMaxAvailableWidth(int maxAvailableWidth) {
+    if (this.maxAvailableWidth != maxAvailableWidth) {
+      this.maxAvailableWidth = Math.max(0, maxAvailableWidth);
+      if (!isInLayout()) {
+        requestLayout();
+      }
+    }
+  }
+
+  public void setAvoidOverlapTopMargin(boolean avoidOverlap) {
+    if (!CollieFlags.INSTANCE.getExpandedMessageReactions()) {
+      return;
+    }
+    MarginLayoutParams params = getMarginLayoutParams();
+    int desiredTopMargin = avoidOverlap ? CLEAR_TOP_MARGIN : DEFAULT_TOP_MARGIN;
+    if (params.topMargin != desiredTopMargin) {
+      params.topMargin = desiredTopMargin;
+      if (!isInLayout()) {
+        requestLayout();
+      }
+    }
+  }
+
+  @Override
+  protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+    if (!CollieFlags.INSTANCE.getExpandedMessageReactions()) {
+      super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+      return;
+    }
+
+    int childCount = getChildCount();
+    if (childCount == 0) {
+      lastFlowLayout = null;
+      setMeasuredDimension(
+          resolveSize(getPaddingLeft() + getPaddingRight(), widthMeasureSpec),
+          resolveSize(getPaddingTop() + getPaddingBottom(), heightMeasureSpec)
+      );
+      return;
+    }
+
+    int horizontalPadding = getPaddingLeft() + getPaddingRight();
+    int verticalPadding   = getPaddingTop() + getPaddingBottom();
+
+    int widthMode = MeasureSpec.getMode(widthMeasureSpec);
+    int availableWidth = widthMode == MeasureSpec.UNSPECIFIED
+                         ? Integer.MAX_VALUE
+                         : Math.max(0, MeasureSpec.getSize(widthMeasureSpec) - horizontalPadding);
+
+    if (!isSettingBubbleWidth && maxAvailableWidth > 0 && availableWidth > maxAvailableWidth) {
+      availableWidth = maxAvailableWidth;
+    }
+
+    List<ExpandedReactionsHelper.FlowChildSize> childSizes = new ArrayList<>(childCount);
+    int unspecifiedSpec = MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED);
+
+    for (int i = 0; i < childCount; i++) {
+      View child = getChildAt(i);
+      MarginLayoutParams lp = (MarginLayoutParams) child.getLayoutParams();
+      int childWidthSpec = getChildMeasureSpec(unspecifiedSpec, 0, lp.width);
+      int childHeightSpec = getChildMeasureSpec(unspecifiedSpec, 0, lp.height);
+      child.measure(childWidthSpec, childHeightSpec);
+      childSizes.add(new ExpandedReactionsHelper.FlowChildSize(
+          child.getMeasuredWidth(),
+          child.getMeasuredHeight(),
+          lp.getMarginStart(),
+          lp.getMarginEnd()
+      ));
+    }
+
+    ExpandedReactionsHelper.FlowLayoutResult layout = ExpandedReactionsHelper.computeFlowLayout(
+        childSizes,
+        availableWidth,
+        ROW_SPACING,
+        outgoing,
+        ViewUtil.isLtr(this)
+    );
+    // The intrinsic width probe must not replace the layout for the constrained row.
+    lastFlowLayout = isSettingBubbleWidth ? null : layout;
+
+    setMeasuredDimension(
+        resolveSize(layout.getWidth() + horizontalPadding, widthMeasureSpec),
+        resolveSize(layout.getHeight() + verticalPadding, heightMeasureSpec)
+    );
+  }
+
+  @Override
+  protected void onLayout(boolean changed, int l, int t, int r, int b) {
+    if (!CollieFlags.INSTANCE.getExpandedMessageReactions()) {
+      super.onLayout(changed, l, t, r, b);
+      return;
+    }
+
+    int childCount = getChildCount();
+    if (childCount == 0) {
+      return;
+    }
+
+    int paddingLeft = getPaddingLeft();
+    int paddingTop  = getPaddingTop();
+    int availableWidth = Math.max(0, (r - l) - paddingLeft - getPaddingRight());
+
+    ExpandedReactionsHelper.FlowLayoutResult layout = lastFlowLayout;
+    if (layout == null || layout.getPlacements().size() != childCount || layout.getWidth() > availableWidth) {
+      List<ExpandedReactionsHelper.FlowChildSize> childSizes = new ArrayList<>(childCount);
+      for (int i = 0; i < childCount; i++) {
+        View child = getChildAt(i);
+        MarginLayoutParams lp = (MarginLayoutParams) child.getLayoutParams();
+        childSizes.add(new ExpandedReactionsHelper.FlowChildSize(
+            child.getMeasuredWidth(),
+            child.getMeasuredHeight(),
+            lp.getMarginStart(),
+            lp.getMarginEnd()
+        ));
+      }
+      layout = ExpandedReactionsHelper.computeFlowLayout(
+          childSizes,
+          availableWidth,
+          ROW_SPACING,
+          outgoing,
+          ViewUtil.isLtr(this)
+      );
+      lastFlowLayout = layout;
+    }
+
+    List<ExpandedReactionsHelper.FlowPlacement> placements = layout.getPlacements();
+    for (int i = 0; i < childCount; i++) {
+      View child = getChildAt(i);
+      ExpandedReactionsHelper.FlowPlacement placement = placements.get(i);
+      child.layout(
+          paddingLeft + placement.getLeft(),
+          paddingTop + placement.getTop(),
+          paddingLeft + placement.getRight(),
+          paddingTop + placement.getBottom()
+      );
+    }
   }
 
   @Override
@@ -118,19 +263,31 @@ public class ReactionsConversationView extends LinearLayout {
   }
 
   public boolean setReactions(@NonNull List<ReactionRecord> records) {
-    if (records.equals(this.records)) {
+    return setReactions(records, null);
+  }
+
+  public boolean setReactions(@NonNull List<ReactionRecord> records, @Nullable RecipientId messageSenderId) {
+    if (!CollieFlags.INSTANCE.getExpandedMessageReactions()) messageSenderId = null;
+    if (records.equals(this.records) && Objects.equals(messageSenderId, this.messageSenderId)) {
       return false;
     }
 
     bubbleWidth = -1;
+    lastFlowLayout = null;
     this.records.clear();
     this.records.addAll(records);
+    this.messageSenderId = messageSenderId;
 
-    List<Reaction> reactions = buildSortedReactionsList(records);
+    List<ExpandedReactionsHelper.ReactionPillModel> reactions = ExpandedReactionsHelper.buildSortedReactionPills(
+        records,
+        Recipient.self().getId(),
+        messageSenderId,
+        CollieFlags.INSTANCE.getExpandedMessageReactions()
+    );
 
     removeAllViews();
 
-    for (Reaction reaction : reactions) {
+    for (ExpandedReactionsHelper.ReactionPillModel reaction : reactions) {
       View pill = buildPill(getContext(), this, reaction);
       addView(pill);
     }
@@ -138,40 +295,10 @@ public class ReactionsConversationView extends LinearLayout {
     return true;
   }
 
-  private static @NonNull List<Reaction> buildSortedReactionsList(@NonNull List<ReactionRecord> records) {
-    Map<String, Reaction> counters = new LinkedHashMap<>();
-    RecipientId           selfId   = Recipient.self().getId();
-
-    for (ReactionRecord record : records) {
-      String   baseEmoji = EmojiUtil.getCanonicalRepresentation(record.getEmoji());
-      Reaction info      = counters.get(baseEmoji);
-
-      if (info == null) {
-        info = new Reaction(baseEmoji, record.getEmoji(), 1, record.getDateReceived(), selfId.equals(record.getAuthor()));
-      } else {
-        info.update(record.getEmoji(), record.getDateReceived(), selfId.equals(record.getAuthor()));
-      }
-
-      counters.put(baseEmoji, info);
-    }
-
-    List<Reaction> reactions = new ArrayList<>(counters.values());
-
-    Collections.sort(reactions, Collections.reverseOrder());
-
-    if (reactions.size() > 3) {
-      List<Reaction> shortened = new ArrayList<>(3);
-      shortened.add(reactions.get(0));
-      shortened.add(reactions.get(1));
-      shortened.add(reactions.stream().skip(2).reduce(new Reaction(null, null, 0, 0, false), Reaction::merge));
-
-      return shortened;
-    } else {
-      return reactions;
-    }
-  }
-
   private void setStartMargin(int margin) {
+    if (CollieFlags.INSTANCE.getExpandedMessageReactions()) {
+      getMarginLayoutParams().setMarginStart(margin);
+    }
     if (ViewUtil.isLtr(this)) {
       getMarginLayoutParams().leftMargin = margin;
     } else {
@@ -180,6 +307,9 @@ public class ReactionsConversationView extends LinearLayout {
   }
 
   private void setEndMargin(int margin) {
+    if (CollieFlags.INSTANCE.getExpandedMessageReactions()) {
+      getMarginLayoutParams().setMarginEnd(margin);
+    }
     if (ViewUtil.isLtr(this)) {
       getMarginLayoutParams().rightMargin = margin;
     } else {
@@ -191,7 +321,7 @@ public class ReactionsConversationView extends LinearLayout {
     return (MarginLayoutParams) getLayoutParams();
   }
 
-  private static View buildPill(@NonNull Context context, @NonNull ViewGroup parent, @NonNull Reaction reaction) {
+  private static View buildPill(@NonNull Context context, @NonNull ViewGroup parent, @NonNull ExpandedReactionsHelper.ReactionPillModel reaction) {
     View           root      = LayoutInflater.from(context).inflate(R.layout.reactions_pill, parent, false);
     EmojiImageView emojiView = root.findViewById(R.id.reactions_pill_emoji);
     TextView       countView = root.findViewById(R.id.reactions_pill_count);
@@ -212,7 +342,10 @@ public class ReactionsConversationView extends LinearLayout {
       countView.setText(context.getString(R.string.ReactionsConversationView_plus, reaction.count));
     }
 
-    if (reaction.userWasSender) {
+    if (CollieFlags.INSTANCE.getExpandedMessageReactions() && reaction.getMessageSenderReacted()) {
+      root.setBackground(ContextCompat.getDrawable(context, R.drawable.collie_reaction_pill_background_message_sender));
+      countView.setTextColor(ThemeUtil.getThemedColor(context, com.google.android.material.R.attr.colorOnSecondaryContainer));
+    } else if (reaction.userWasSender) {
       root.setBackground(ContextCompat.getDrawable(context, R.drawable.reaction_pill_background_selected));
       countView.setTextColor(ContextCompat.getColor(context, R.color.reactions_pill_selected_text_color));
     } else {
@@ -220,51 +353,5 @@ public class ReactionsConversationView extends LinearLayout {
     }
 
     return root;
-  }
-
-  private static class Reaction implements Comparable<Reaction> {
-    private String  baseEmoji;
-    private String  displayEmoji;
-    private int     count;
-    private long    lastSeen;
-    private boolean userWasSender;
-
-    Reaction(@Nullable String baseEmoji, @Nullable String displayEmoji, int count, long lastSeen, boolean userWasSender) {
-      this.baseEmoji     = baseEmoji;
-      this.displayEmoji  = displayEmoji;
-      this.count         = count;
-      this.lastSeen      = lastSeen;
-      this.userWasSender = userWasSender;
-    }
-
-    void update(@NonNull String displayEmoji, long lastSeen, boolean userWasSender) {
-      if (!this.userWasSender) {
-        if (userWasSender || lastSeen > this.lastSeen) {
-          this.displayEmoji = displayEmoji;
-        }
-      }
-
-      this.count         = this.count + 1;
-      this.lastSeen      = Math.max(this.lastSeen, lastSeen);
-      this.userWasSender = this.userWasSender || userWasSender;
-    }
-
-    @NonNull Reaction merge(@NonNull Reaction other) {
-      this.count         = this.count + other.count;
-      this.lastSeen      = Math.max(this.lastSeen, other.lastSeen);
-      this.userWasSender = this.userWasSender || other.userWasSender;
-      return this;
-    }
-
-    @Override
-    public int compareTo(Reaction rhs) {
-      Reaction lhs = this;
-
-      if (lhs.count != rhs.count) {
-        return Integer.compare(lhs.count, rhs.count);
-      }
-
-      return Long.compare(lhs.lastSeen, rhs.lastSeen);
-    }
   }
 }
