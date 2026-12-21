@@ -31,7 +31,8 @@ internal class ScribeBinding(
   private val executor: Executor,
   private val listener: Listener,
   private val awaitSubmission: (CountDownLatch) -> Boolean = { it.await(10, TimeUnit.SECONDS) },
-  private val beforeTransferRegistered: () -> Unit = {}
+  private val beforeTransferRegistered: () -> Unit = {},
+  private val schedulePreviewAcknowledgement: (Runnable) -> Unit = { ScribeCleanupDispatcher.submit(it) }
 ) : AutoCloseable {
   interface Listener {
     fun onReady()
@@ -114,7 +115,7 @@ internal class ScribeBinding(
       if (Binder.getCallingUid() != expected?.uid || generation != this@ScribeBinding.generation) return
       TranscriptionSessions.publish(this@ScribeBinding) {
         val accepted = synchronized(lock) {
-          streamingRequest && request.matches(sessionId) && previews.accept(sequence) && segments.accept(startMs, endMs, text)
+          audio != null && streamingRequest && request.matches(sessionId) && previews.accept(sequence) && segments.accept(startMs, endMs, text)
         }
         if (!closed.get() && ready.get() && accepted) {
           listener.onSegment(sessionId, startMs, endMs, text) { acknowledgeSegment(generation, sessionId, sequence) }
@@ -126,11 +127,11 @@ internal class ScribeBinding(
   private fun acknowledgeSegment(expectedGeneration: Long, sessionId: Long, sequence: Long) {
     val task = Runnable {
       val allowed = synchronized(lock) {
-        !closed.get() && ready.get() && generation == expectedGeneration && request.matches(sessionId) && previews.acknowledge(sessionId, sequence)
+        !closed.get() && ready.get() && audio != null && generation == expectedGeneration && request.matches(sessionId) && previews.acknowledge(sessionId, sequence)
       }
       if (allowed) runCatching { remote?.ackSegment(expectedGeneration, sessionId, sequence, callback) }
     }
-    ScribeCleanupDispatcher.submit(task)
+    schedulePreviewAcknowledgement(task)
   }
 
   /** Blocking operations; call off the main thread. A Binder failure is an ambiguous result. */

@@ -275,6 +275,42 @@ class ScribeBindingSubmissionTest {
     } finally { reply.countDown(); binding.close(); held.forEach { it.release() }; pool.shutdownNow(); assertTrue(pool.awaitTermination(10, TimeUnit.SECONDS)); unmockkStatic(KeyCachingService::class) }
   }
 
+  @Test fun `terminal callback suppresses later preview and queued acknowledgement`() {
+    mockkStatic(KeyCachingService::class)
+    every { KeyCachingService.isLocked() } returns false
+    TranscriptionSessions.onUnlock()
+    val context = mockk<Context>(relaxed = true)
+    every { context.applicationContext } returns context
+    every { context.bindService(any<Intent>(), any<ServiceConnection>(), any<Int>()) } returns true
+    val identity = mockk<ScribeIdentity>()
+    every { identity.service() } returns VerifiedScribe(ComponentName("example", "example.Service"), Binder.getCallingUid())
+    val listener = mockk<ScribeBinding.Listener>(relaxed = true)
+    every { listener.onSegment(any(), any(), any(), any(), any()) } answers { arg<() -> Unit>(4).invoke() }
+    val queued = mutableListOf<Runnable>()
+    val remote = mockk<ITranscriptionService>(relaxed = true)
+    every { remote.transcribeSegments(any(), any(), any(), any(), any()) } answers {
+      val id = secondArg<Long>()
+      val callback = arg<ITranscriptionCallback>(4)
+      callback.onSegment(1, id, 1, 0, 100, "before")
+      callback.onError(1, id, 1)
+      callback.onSegment(1, id, 2, 100, 200, "after")
+      id
+    }
+    val binding = ScribeBinding(context, identity, { it.run() }, listener, schedulePreviewAcknowledgement = { queued.add(it) })
+    fun field(name: String) = ScribeBinding::class.java.getDeclaredField(name).apply { isAccessible = true }
+    try {
+      assertTrue(binding.bind())
+      field("remote").set(binding, remote)
+      field("generation").setLong(binding, 1)
+      (field("ready").get(binding) as AtomicBoolean).set(true)
+      assertTrue(binding.transcribe(ByteArrayInputStream(byteArrayOf()), streaming = true) > 0)
+      verify(exactly = 1) { listener.onSegment(any(), any(), any(), any(), any()) }
+      assertEquals(1, queued.size)
+      queued.single().run()
+      verify(exactly = 0) { remote.ackSegment(any(), any(), any(), any()) }
+    } finally { binding.close(); unmockkStatic(KeyCachingService::class) }
+  }
+
   @Test fun `active transfer releases local resources when remote cleanup is saturated`() {
     val occupied = CountDownLatch(ScribeCleanupDispatcher.WORKERS)
     val releaseRemote = CountDownLatch(1)
