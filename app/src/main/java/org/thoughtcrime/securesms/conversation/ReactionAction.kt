@@ -16,6 +16,7 @@ enum class ReactionAction {
   RESEND,
   DOWNLOAD,
   COPY,
+  TRANSLATE,
   MULTISELECT,
   VIEW_INFO,
   DELETE,

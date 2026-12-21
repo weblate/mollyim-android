@@ -52,4 +52,17 @@
     <string name="InlineTranslation__retry">Retry</string>
     <string name="InlineTranslation__dismiss">Dismiss</string>
     <string name="InlineTranslation__ready">Translation ready</string>
+    <string name="InlineTranslation__options">Options</string>
+    <string name="InlineTranslation__menu_options">Translation options</string>
+    <string name="InlineTranslation__show">Show translation</string>
+    <string name="InlineTranslation__detect">Detect language automatically</string>
+    <string name="InlineTranslation__detect_hint">Also detect these languages alongside %1$s</string>
+    <string name="InlineTranslation__preview">Preview replies automatically</string>
+    <string name="InlineTranslation__disclosure">After you pause typing, unsent plain text goes to Collieglot on this device. Sending stays manual.</string>
+    <string name="InlineTranslation__replace">Replace</string>
+    <string name="InlineTranslation__undo">Undo</string>
+    <string name="InlineTranslation__auto">Auto → %1$s</string>
+    <string name="InlineTranslation__missing">Set up %1$s in Collieglot to translate replies.</string>
+    <string name="InlineTranslation__from">Translated from %1$s</string>
+    <string name="InlineTranslation__manual">Translate message</string>
 </resources>

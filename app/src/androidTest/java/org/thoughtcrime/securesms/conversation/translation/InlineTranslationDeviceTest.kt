@@ -17,11 +17,13 @@ import androidx.test.core.app.ActivityScenario
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.Espresso.openActionBarOverflowOrOptionsMenu
 import androidx.test.espresso.action.ViewActions.click
+import androidx.test.espresso.action.ViewActions.longClick
 import androidx.test.espresso.assertion.ViewAssertions.matches
 import androidx.test.espresso.matcher.ViewMatchers.Visibility
 import androidx.test.espresso.matcher.ViewMatchers.hasSibling
 import androidx.test.espresso.matcher.ViewMatchers.isDescendantOfA
 import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
+import androidx.test.espresso.matcher.ViewMatchers.withContentDescription
 import androidx.test.espresso.matcher.ViewMatchers.withEffectiveVisibility
 import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.espresso.matcher.ViewMatchers.withText
@@ -132,7 +134,7 @@ class InlineTranslationDeviceTest {
         scrollToDescendant(R.id.conversation_item_recycler, original, timeoutMs = 20_000)
         onView(translationBlock).check(matches(withEffectiveVisibility(Visibility.GONE)))
         onView(translation).check(matches(withEffectiveVisibility(Visibility.GONE)))
-        assertFalse(device.hasObject(By.text(harness.context.getString(R.string.InlineTranslation__active_banner))))
+        assertFalse(device.hasObject(By.text(harness.context.getString(R.string.InlineTranslation__options))))
         if (capture) captureState("off")
       }
 
@@ -150,20 +152,16 @@ class InlineTranslationDeviceTest {
         }
         assertTrue(
           "Active translation banner must appear below toolbar",
-          device.wait(Until.hasObject(By.text(harness.context.getString(R.string.InlineTranslation__active_banner))), 5_000L)
-        )
-        assertTrue(
-          "Banner Turn off button must be visible",
-          device.hasObject(By.text(harness.context.getString(R.string.InlineTranslation__turn_off)))
+          device.wait(Until.hasObject(By.text(harness.context.getString(R.string.InlineTranslation__options))), 5_000L)
         )
         onView(original).check(matches(isDisplayed()))
-        onView(headerLabel).check(matches(allOf(isDisplayed(), withText(R.string.InlineTranslation__header_translated))))
-        onView(hideButton).check(matches(allOf(isDisplayed(), withText(R.string.InlineTranslation__hide))))
+        onView(headerLabel).check(matches(withEffectiveVisibility(Visibility.GONE)))
+        onView(hideButton).check(matches(allOf(isDisplayed(), withContentDescription(R.string.InlineTranslation__hide))))
         onView(allOf(withId(R.id.conversation_item_translation), isDisplayed())).check { view, error ->
           if (error != null) throw error
           val translated = view as TextView
           assertFalse("Translated text must not include legacy prefix", translated.text.toString().startsWith("Translation:"))
-          val container = translated.parent as View
+          val container = translated.parent.parent as View
           val bubble = container.parent as View
           val body = bubble.findViewById<TextView>(R.id.conversation_item_body)
           val footer = (bubble.parent as View).findViewById<TextView>(R.id.conversation_item_footer_date)
@@ -181,7 +179,7 @@ class InlineTranslationDeviceTest {
         onView(original).check(matches(isDisplayed()))
         assertTrue(
           "Active translation banner must hide when turned off",
-          device.wait(Until.gone(By.text(harness.context.getString(R.string.InlineTranslation__active_banner))), 5_000L)
+          device.wait(Until.gone(By.text(harness.context.getString(R.string.InlineTranslation__options))), 5_000L)
         )
       }
     } finally {
@@ -194,7 +192,7 @@ class InlineTranslationDeviceTest {
   }
 
   @Test
-  fun activeBannerHideTranslationUnavailableAndQuickMenuToggle() {
+  fun activeBannerHideTranslationUnavailableAndOptions() {
     assumeTrue("Run against the explicitly pinned development artifacts", CollieglotIdentity.configured)
     assertTrue("Install the approved Collieglot APK first", CollieglotIdentity(harness.context).service() != null)
     val fixture = routeFixture()
@@ -237,23 +235,30 @@ class InlineTranslationDeviceTest {
         }
         assertTrue(
           "Active translation banner must be visible",
-          device.wait(Until.hasObject(By.text(harness.context.getString(R.string.InlineTranslation__active_banner))), 5_000L)
+          device.wait(Until.hasObject(By.text(harness.context.getString(R.string.InlineTranslation__options))), 5_000L)
         )
-        assertTrue(device.hasObject(By.text(harness.context.getString(R.string.InlineTranslation__turn_off))))
         onView(allOf<View>(withId(R.id.conversation_item_translation_label), isDescendantOfA(firstBlock)))
-          .check(matches(allOf(isDisplayed(), withText(R.string.InlineTranslation__header_translated))))
-        onView(firstHide).check(matches(allOf(isDisplayed(), withText(R.string.InlineTranslation__hide))))
+          .check(matches(withEffectiveVisibility(Visibility.GONE)))
+        onView(firstHide).check(matches(allOf(isDisplayed(), withContentDescription(R.string.InlineTranslation__hide))))
         if (capture) captureState("banner_and_translated")
 
         // 2. Per-message "Hide translation" hides the message block while banner remains active.
+        onView(firstHide).perform(longClick())
+        assertTrue(device.wait(Until.hasObject(By.text(harness.context.getString(android.R.string.copy))), 5_000L))
+        assertTrue(device.hasObject(By.text(harness.context.getString(R.string.InlineTranslation__from, java.util.Locale.forLanguageTag(fixture.direction.source).displayName))))
+        if (capture) captureState("translation_menu")
+        device.pressBack()
         onView(firstHide).perform(click())
-        onView(firstBlock).check(matches(withEffectiveVisibility(Visibility.GONE)))
+        if (capture) captureState("message_hidden")
+        onView(firstHide).check(matches(withContentDescription(R.string.InlineTranslation__show)))
+        onView(firstTranslated).check(matches(withEffectiveVisibility(Visibility.GONE)))
+        onView(firstHide).perform(click())
+        onView(firstTranslated).check(matches(isDisplayed()))
         onView(firstOriginal).check(matches(isDisplayed()))
         assertTrue(
           "Banner must remain active after hiding one message's translation",
-          device.hasObject(By.text(harness.context.getString(R.string.InlineTranslation__active_banner)))
+          device.hasObject(By.text(harness.context.getString(R.string.InlineTranslation__options)))
         )
-        if (capture) captureState("message_hidden")
 
         // 3. "Translation unavailable" + "Retry" / "Dismiss" error block and recovery.
         val failNext = java.util.concurrent.atomic.AtomicBoolean(true)
@@ -317,17 +322,18 @@ class InlineTranslationDeviceTest {
         }
         onView(retryError).check(matches(withEffectiveVisibility(Visibility.GONE)))
 
-        // 4. Quick toggle in options menu: "Turn off translation" -> off -> "Translate messages".
+        // 4. Reopen options, then explicitly switch translation off.
         openActionBarOverflowOrOptionsMenu(harness.context)
-        val turnOffMenu = checkNotNull(
-          device.wait(Until.findObject(By.text(harness.context.getString(R.string.InlineTranslation__menu_turn_off))), 5_000L)
-        ) { "Options menu did not show Turn off translation while active" }
-        if (capture) captureState("menu_turn_off")
-        turnOffMenu.click()
+        val optionsMenu = checkNotNull(
+          device.wait(Until.findObject(By.text(harness.context.getString(R.string.InlineTranslation__menu_options))), 5_000L)
+        ) { "Options menu did not show Translation options while active" }
+        if (capture) captureState("menu_options")
+        optionsMenu.click()
+        checkNotNull(device.wait(Until.findObject(By.text(harness.context.getString(R.string.InlineTranslation__off))), 5_000L)).click()
 
         assertTrue(
           "Active translation banner must disappear after tapping Turn off translation",
-          device.wait(Until.gone(By.text(harness.context.getString(R.string.InlineTranslation__active_banner))), 5_000L)
+          device.wait(Until.gone(By.text(harness.context.getString(R.string.InlineTranslation__options))), 5_000L)
         )
         assertNull(preferences.read())
         onView(retryBlock).check(matches(withEffectiveVisibility(Visibility.GONE)))
@@ -346,6 +352,72 @@ class InlineTranslationDeviceTest {
         if (capture) SignalStore.settings.isScreenSecurityEnabled = previousScreenSecurity
       }
       messages.forEach { SignalDatabase.messages.deleteMessage(it) }
+    }
+  }
+
+  @Test
+  fun visibleRowsAndSelectedReplyTranslateWithoutSending() {
+    assumeTrue(CollieglotIdentity.configured)
+    val context = harness.context
+    val instrumentation = InstrumentationRegistry.getInstrumentation()
+    val device = UiDevice.getInstance(instrumentation)
+    val from = harness.others.single()
+    val preferences = InlineTranslationPreferences(context, from)
+    val capture = InstrumentationRegistry.getArguments().getString("collieglotCapture") == "true"
+    val security = SignalStore.settings.isScreenSecurityEnabled
+    SignalDatabase.recipients.setProfileSharing(from, true)
+    val threadId = SignalDatabase.threads.getOrCreateThreadIdFor(Recipient.resolved(from))
+    val original = "Buenos días."
+    val id = insert(from, threadId, System.currentTimeMillis(), original)
+    try {
+      if (capture) instrumentation.runOnMainSync { SignalStore.settings.isScreenSecurityEnabled = false }
+      SignalDatabase.threads.setRead(threadId)
+      enableDirectionThroughSettings(from, TranslationDirection("es", "en"))
+      instrumentation.runOnMainSync { preferences.write(null) }
+      val intent = ConversationIntents.createBuilder(context, from, threadId).blockingGet().build()
+      ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+        openConversation(scenario, intent)
+        scrollToDescendant(R.id.conversation_item_recycler, withText(original), timeoutMs = 20_000)
+        if (capture) captureState("visible_before")
+        instrumentation.runOnMainSync {
+          preferences.write(TranslationDirection("es", "en"))
+          preferences.toggle("auto")
+          preferences.toggle("preview")
+        }
+        assertTrue("Visible row did not translate", device.wait(Until.hasObject(By.textContains("Good morning")), 30_000L))
+        val count = SignalDatabase.messages.getMessageCountForThread(threadId)
+        val draft = "Test: Good morning."
+        fun editor(action: (android.widget.EditText) -> Unit) {
+          scenario.onActivity { action(it.findViewById(R.id.embedded_text_editor)) }
+        }
+        editor {
+          it.setText(draft)
+          it.setSelection(6, draft.length)
+        }
+        val replace = By.desc(context.getString(R.string.InlineTranslation__replace))
+        checkNotNull(device.wait(Until.findObject(replace), 30_000L)) { "No preview for selected text" }
+        editor { assertEquals(draft, it.text.toString()) }
+        if (capture) captureState("reply_preview")
+        checkNotNull(device.findObject(replace)).click()
+        val undo = By.text(context.getString(R.string.InlineTranslation__undo))
+        checkNotNull(device.wait(Until.findObject(undo), 5_000L)) { "Undo missing" }
+        editor { assertTrue(it.text.toString().startsWith("Test: Buenos días")) }
+        if (capture) captureState("reply_undo")
+        checkNotNull(device.findObject(undo)).click()
+        editor {
+          assertEquals(draft, it.text.toString())
+          assertEquals(6, it.selectionStart)
+          assertEquals(draft.length, it.selectionEnd)
+          it.text.clear()
+        }
+        assertEquals("Preview and replacement must not send", count, SignalDatabase.messages.getMessageCountForThread(threadId))
+      }
+    } finally {
+      instrumentation.runOnMainSync {
+        preferences.write(null)
+        SignalStore.settings.isScreenSecurityEnabled = security
+      }
+      SignalDatabase.messages.deleteMessage(id)
     }
   }
 

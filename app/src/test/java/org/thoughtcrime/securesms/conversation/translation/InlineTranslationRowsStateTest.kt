@@ -75,6 +75,80 @@ class InlineTranslationRowsStateTest {
   }
 
   @Test
+  fun selectionReplacementKeepsSurroundingTextAndExactUndoRange() {
+    val draft = "👋 Hello everyone"
+    val selection = DraftSelection(draft, 8, 3)
+    assertEquals("Hello", selection.body)
+    assertEquals(DraftReplacement(draft, "👋 Hola everyone", 8, 3), selection.replace("Hola"))
+    assertEquals(draft, DraftSelection(draft, 3, 3).body)
+  }
+
+  @Test
+  fun chatPhrasesAndAmbiguousMessagesUseOnlyEnabledLanguages() {
+    val profiles = appContext.assets.open("translation_profiles.txt").bufferedReader().useLines { lines ->
+      lines.associate { line -> line.substringBefore(' ') to line.substringAfter(' ').split(' ').toSet() }
+    }
+    val languages = setOf("en", "es", "de", "fr")
+    val examples = mapOf(
+      "es" to listOf(
+        "¿Vienes a cenar?", "¿A qué hora llegas?", "Estoy en casa", "Nos vemos en diez minutos",
+        "Te quiero", "Hasta luego", "Vale", "Gracias por tu ayuda",
+        "Me llamas cuando puedas", "Ya voy", "Sí", "Buenas noches",
+        "¿Puedes venir mañana?", "¿Ya comiste?", "Te echo de menos", "Hablamos más tarde",
+        "Estoy llegando"
+      ),
+      "en" to listOf(
+        "Where are you?", "I am home", "I will be there soon", "See you tomorrow",
+        "Are you free tonight?", "Thank you", "Can you pick me up?", "Good night",
+        "Yes", "Sounds good", "Are we still meeting for lunch?", "Can I call you later?",
+        "I’ll be there in five minutes", "My train is late", "I’m running late"
+      ),
+      "de" to listOf(
+        "Wie geht es dir?", "Gute Nacht", "Bis morgen", "Ich bin gleich da",
+        "Wir sehen uns später", "Danke schön", "Wo bist du gerade?", "Können wir später telefonieren?",
+        "Ich komme etwas später", "Wir treffen uns um acht", "Alles klar?"
+      ),
+      "fr" to listOf(
+        "Ça va ?", "À tout à l’heure", "Tu es où ?", "Je suis en route",
+        "Bonne nuit", "À demain", "Est-ce que tu viens ce soir ?", "On se voit demain",
+        "Je t’appelle plus tard", "Tu peux m’aider ?", "Je suis en retard"
+      ),
+      null to listOf(
+        "OK", "No", "super", "Pizza",
+        "Alex", "Taxi", "Google", "👍",
+        "1234", "Paris", "LOL", "haha",
+        "Café", "Hotel", "Menu", "Radio",
+        "Berlin", "merci thanks", "hola hello", "👍🏽",
+        "❤️", "https://example.com", "12:30", "OK!",
+        "LOL 😂", "😊😊", "Anna", "2026-12-20",
+        "🚕"
+      )
+    )
+    for ((language, phrases) in examples) {
+      for (phrase in phrases) {
+        for (prior in listOf(null, "es", "fr")) {
+          assertEquals("$phrase (previous language $prior)", language, TranslationHints.detect(phrase, languages, profiles, prior))
+        }
+      }
+    }
+  }
+
+  @Test
+  fun constrainedDetectionAndSuppression() {
+    val data = appContext.assets.open("translation_profiles.txt").bufferedReader().useLines { lines ->
+      lines.associate { line -> line.substringBefore(' ') to line.substringAfter(' ').split(' ').toSet() }
+    }
+    val languages = setOf("en", "es", "de", "fr")
+    for ((phrase, expected) in mapOf("Hola!" to "es", "Buenos días" to "es", "See you tonight" to "en", "Merci beaucoup" to "fr", "Ich liebe dich" to "de", "No" to null)) {
+      assertEquals(phrase, expected, TranslationHints.detect(phrase, languages, data))
+    }
+    assertFalse(TranslationHints.hasWords("123 😂 https://example.com"))
+    assertTrue(TranslationHints.unchanged("Okay!", " okay. "))
+    assertFalse(TranslationHints.unchanged("I can go", "I can't go"))
+    assertFalse(TranslationHints.unchanged("10.50", "1050"))
+  }
+
+  @Test
   fun hideTranslationPersistsAcrossPreDrawAndScrollOffUntilOptOutOrDirectionChange() {
     var direction: TranslationDirection? = TranslationDirection("es", "en")
     var onScreen = true
@@ -104,10 +178,10 @@ class InlineTranslationRowsStateTest {
 
     rows.onPreDraw()
     assertEquals(1, calls)
-    assertEquals(InlineTranslationUiState.Translated("Good morning."), output.lastState)
+    assertEquals(InlineTranslationUiState.Translated("Good morning.", source = "es"), output.lastState)
 
     output.tapHideOrCancel()
-    assertEquals(InlineTranslationUiState.Hidden, output.lastState)
+    assertEquals(InlineTranslationUiState.Translated("Good morning.", collapsed = true, source = "es"), output.lastState)
 
     // Subsequent redraws and scrolling off/back on-screen must keep the message hidden.
     rows.onPreDraw()
@@ -116,23 +190,33 @@ class InlineTranslationRowsStateTest {
     onScreen = true
     rows.onPreDraw()
     assertEquals(1, calls)
-    assertEquals(InlineTranslationUiState.Hidden, output.lastState)
+    assertEquals(InlineTranslationUiState.Translated("Good morning.", collapsed = true, source = "es"), output.lastState)
+
+    output.tapHideOrCancel()
+    assertEquals(InlineTranslationUiState.Translated("Good morning.", source = "es"), output.lastState)
+    rows.unbind(rowView)
+    rows.bind(rowView, output, incomingRecord(id = 10L, threadId = 7L, body = "Buenos días."))
+    assertEquals(InlineTranslationUiState.Translated("Good morning.", source = "es"), output.lastState)
+    rows.onWindowFocusChanged(false)
+    rows.onWindowFocusChanged(true)
+    rows.onPreDraw()
+    assertEquals(1, calls)
 
     // Changing direction clears per-message dismissals and translates again.
     direction = TranslationDirection("es", "de", TranslationMode.VIA_ENGLISH)
     rows.onPreDraw()
     assertEquals(2, calls)
-    assertEquals(InlineTranslationUiState.Translated("Good morning."), output.lastState)
+    assertEquals(InlineTranslationUiState.Translated("Good morning.", source = "es"), output.lastState)
 
     // Turning off then turning back on also clears dismissals.
     output.tapHideOrCancel()
-    assertEquals(InlineTranslationUiState.Hidden, output.lastState)
+    assertEquals(InlineTranslationUiState.Translated("Good morning.", collapsed = true, source = "es"), output.lastState)
     direction = null
     rows.onPreDraw()
     direction = TranslationDirection("es", "de", TranslationMode.VIA_ENGLISH)
     rows.onPreDraw()
     assertEquals(3, calls)
-    assertEquals(InlineTranslationUiState.Translated("Good morning."), output.lastState)
+    assertEquals(InlineTranslationUiState.Translated("Good morning.", source = "es"), output.lastState)
   }
 
   @Test
@@ -163,6 +247,7 @@ class InlineTranslationRowsStateTest {
     lifecycleOwner.moveTo(Lifecycle.State.RESUMED)
 
     rows.onPreDraw()
+    testDispatcher.scheduler.advanceTimeBy(201)
     assertEquals(InlineTranslationUiState.Pending, output.lastState)
     assertEquals(1, calls)
 
@@ -216,8 +301,8 @@ class InlineTranslationRowsStateTest {
     // Retry clears failure and translates cleanly with an explicit accessibility announcement.
     output.tapRetry()
     assertEquals(2, calls)
-    assertEquals(InlineTranslationUiState.Translated("Good morning."), output.lastState)
-    assertEquals(listOf(InlineTranslationUiState.Translated("Good morning.")), output.announcedStates)
+    assertEquals(InlineTranslationUiState.Translated("Good morning.", source = "es"), output.lastState)
+    assertEquals(listOf(InlineTranslationUiState.Translated("Good morning.", source = "es")), output.announcedStates)
   }
 
   @Test
@@ -292,6 +377,7 @@ class InlineTranslationRowsStateTest {
 
     // 1. Opt-out while pending must retire silently to Hidden.
     rows.onPreDraw()
+    testDispatcher.scheduler.advanceTimeBy(201)
     assertEquals(InlineTranslationUiState.Pending, output.lastState)
     direction = null
     rows.onPreDraw()
@@ -312,6 +398,7 @@ class InlineTranslationRowsStateTest {
     hasFocus = true
     rows.bind(rowView, output, incomingRecord(id = 16L, threadId = 11L, body = "Buenas noches."))
     rows.onPreDraw()
+    testDispatcher.scheduler.advanceTimeBy(201)
     assertEquals(InlineTranslationUiState.Pending, output.lastState)
     hasFocus = false
     rows.onWindowFocusChanged(false)
@@ -354,6 +441,7 @@ class InlineTranslationRowsStateTest {
     lifecycleOwner.moveTo(Lifecycle.State.RESUMED)
 
     rows.onPreDraw()
+    testDispatcher.scheduler.advanceTimeBy(201)
     assertEquals(InlineTranslationUiState.Pending, output.lastState)
     val staleDismissA = output.currentHideOrCancel
     val staleRetryA = output.currentRetry
@@ -363,7 +451,7 @@ class InlineTranslationRowsStateTest {
     rows.bind(rowView, output, incomingRecord(id = 21L, threadId = 12L, body = "Buenas noches."))
     rows.onPreDraw()
     assertEquals(1, messageBCalls)
-    assertEquals(InlineTranslationUiState.Translated("Good evening."), output.lastState)
+    assertEquals(InlineTranslationUiState.Translated("Good evening.", source = "es"), output.lastState)
 
     // Completing stale in-flight work or invoking stale callbacks from message A must NOT affect message B.
     messageADeferred.complete("Good morning.")
@@ -372,11 +460,11 @@ class InlineTranslationRowsStateTest {
     staleDismissErrorA()
 
     assertEquals(1, messageBCalls)
-    assertEquals(InlineTranslationUiState.Translated("Good evening."), output.lastState)
+    assertEquals(InlineTranslationUiState.Translated("Good evening.", source = "es"), output.lastState)
   }
 
   @Test
-  fun pauseRetiresToHiddenAndResumePreservesPerMessageDismissals() {
+  fun pauseClearsPrivateTranslationsAndResumeRequestsFreshResults() {
     var callsA = 0
     var callsB = 0
     val outputA = RecordingRowView()
@@ -417,25 +505,25 @@ class InlineTranslationRowsStateTest {
     rows.onPreDraw()
     assertEquals(1, callsA)
     assertEquals(1, callsB)
-    assertEquals(InlineTranslationUiState.Translated("Good morning."), outputA.lastState)
-    assertEquals(InlineTranslationUiState.Translated("Good evening."), outputB.lastState)
+    assertEquals(InlineTranslationUiState.Translated("Good morning.", source = "es"), outputA.lastState)
+    assertEquals(InlineTranslationUiState.Translated("Good evening.", source = "es"), outputB.lastState)
 
     // Hide message A while leaving message B translated.
     outputA.tapHideOrCancel()
-    assertEquals(InlineTranslationUiState.Hidden, outputA.lastState)
+    assertEquals(InlineTranslationUiState.Translated("Good morning.", collapsed = true, source = "es"), outputA.lastState)
 
-    // Pausing retires active translations without forgetting per-message dismissals.
+    // Pausing clears private translation results.
     lifecycleOwner.moveTo(Lifecycle.State.STARTED)
     assertEquals(InlineTranslationUiState.Hidden, outputA.lastState)
     assertEquals(InlineTranslationUiState.Hidden, outputB.lastState)
 
-    // Resuming re-translates message B while keeping message A dismissed.
+    // Resuming re-translates both rows after the private cache was cleared.
     lifecycleOwner.moveTo(Lifecycle.State.RESUMED)
     rows.onPreDraw()
-    assertEquals(1, callsA)
+    assertEquals(2, callsA)
     assertEquals(2, callsB)
-    assertEquals(InlineTranslationUiState.Hidden, outputA.lastState)
-    assertEquals(InlineTranslationUiState.Translated("Good evening."), outputB.lastState)
+    assertEquals(InlineTranslationUiState.Translated("Good morning.", source = "es"), outputA.lastState)
+    assertEquals(InlineTranslationUiState.Translated("Good evening.", source = "es"), outputB.lastState)
   }
 
   @Test
@@ -509,7 +597,7 @@ class InlineTranslationRowsStateTest {
     assertTrue(binding.root.isVisible)
     assertTrue(binding.conversationItemTranslationHeader.isVisible)
     assertEquals(themed.getString(R.string.InlineTranslation__header_translating), binding.conversationItemTranslationLabel.text.toString())
-    assertEquals(themed.getString(R.string.InlineTranslation__cancel), binding.conversationItemTranslationHide.text.toString())
+    assertEquals(themed.getString(R.string.InlineTranslation__cancel), binding.conversationItemTranslationHide.contentDescription.toString())
     assertFalse(binding.conversationItemTranslation.isVisible)
     assertFalse(binding.conversationItemTranslationError.isVisible)
 
@@ -519,8 +607,8 @@ class InlineTranslationRowsStateTest {
     )
     assertTrue(binding.root.isVisible)
     assertTrue(binding.conversationItemTranslationHeader.isVisible)
-    assertEquals(themed.getString(R.string.InlineTranslation__header_translated), binding.conversationItemTranslationLabel.text.toString())
-    assertEquals(themed.getString(R.string.InlineTranslation__hide), binding.conversationItemTranslationHide.text.toString())
+    assertFalse(binding.conversationItemTranslationLabel.isVisible)
+    assertEquals(themed.getString(R.string.InlineTranslation__hide), binding.conversationItemTranslationHide.contentDescription.toString())
     assertTrue(binding.conversationItemTranslation.isVisible)
     assertEquals("Good morning.", binding.conversationItemTranslation.text.toString())
     assertFalse(binding.conversationItemTranslationError.isVisible)
@@ -579,7 +667,8 @@ class InlineTranslationRowsStateTest {
       val translatedBody = fixture.binding.conversationItemTranslation
 
       assertTrue("Body '$shortBody' must have positive width", fixture.bodyView.measuredWidth > 0)
-      assertTrue("Header label must not collapse to 0 for '$shortBody'", label.measuredWidth > 0)
+      assertFalse(label.isVisible)
+      assertEquals(translatedBody.parent, hideButton.parent)
       assertTrue("Hide button must have positive width for '$shortBody'", hideButton.measuredWidth > 0)
       assertTrue("Translated body must have positive width for '$shortBody'", translatedBody.measuredWidth > 0)
       assertTrue(
@@ -654,7 +743,7 @@ class InlineTranslationRowsStateTest {
         is InlineTranslationUiState.Translated,
         InlineTranslationUiState.Pending -> {
           val header = fixture.binding.conversationItemTranslationHeader
-          val label = fixture.binding.conversationItemTranslationLabel
+          val label = if (state == InlineTranslationUiState.Pending) fixture.binding.conversationItemTranslationLabel else fixture.binding.conversationItemTranslation
           val hideButton = fixture.binding.conversationItemTranslationHide
           assertTrue("Header label must have positive width for $state", label.measuredWidth > 0)
           assertTrue("Hide/Cancel button must have positive width for $state", hideButton.measuredWidth > 0)
@@ -757,6 +846,7 @@ class InlineTranslationRowsStateTest {
   }
 
   private fun incomingRecord(id: Long, threadId: Long, body: String): MmsMessageRecord = mockk(relaxed = true) {
+    every { fromRecipient.id } returns RecipientId.from(50L)
     every { isPush } returns true
     every { isSecure } returns true
     every { isLatestRevision } returns true

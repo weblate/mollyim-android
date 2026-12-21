@@ -94,20 +94,20 @@ helpful, and hide local overrides on blocked, left, or terminated chats.
 
 ### 2.3 The Collie italicization rule
 
-Whenever a Collie-added setting is displayed **outside** the Collie settings
-screen (for example in Appearance, Chats, Notifications, Data and storage, or
-Conversation Settings):
+Use italics once, at the highest entry point that distinguishes a Collie
+feature on a shared screen. Apply this rule in Stable and TrailBlazer Beta.
 
-- **Italicize its visible title** in both Stable and TrailBlazer Beta:
-  - In Compose: use `asCollieSettingTitle()`.
-  - In legacy DSL settings: use `DSLSettingsText.ItalicModifier`.
-  - In standard Android Views (such as Message Details rows): use
-    `StyleSpan(Typeface.ITALIC)` / `textStyle="italic"` on the label.
-- **Keep descriptions, current values, subtitles, and footnotes in normal
-  (non-italic) style.**
-- **Keep all controls inside `CollieSettingsScreen.kt` in normal style**
-  (italicization distinguishes Collie additions injected into upstream Signal
-  screens).
+For example, italicize **Back up to my computer**. Keep the inline **Schedule and data use**
+heading, selectors, times and other choices in normal type.
+Descriptions, current values, subtitles, footnotes and controls inside
+`CollieSettingsScreen.kt` also stay in normal type.
+
+- Compose uses `asCollieSettingTitle()`.
+- Legacy settings use `DSLSettingsText.ItalicModifier`.
+- Android Views use `StyleSpan(Typeface.ITALIC)` or `textStyle="italic"`.
+
+Use buttons for actions and navigation within the app. Reserve underlined
+links for external destinations.
 
 ---
 
@@ -236,6 +236,6 @@ python3 tooling/ci/run_ui_smoke.py --edition beta
       changed.
 - [ ] Narrow `360dp` phone width verified with no clipped text or overlapping
       controls.
-- [ ] Collie-added settings outside `CollieSettingsScreen.kt` have italicized
-      titles (and normal descriptions/values).
+- [ ] Only the highest relevant Collie entry point is italicized. Nested
+      choices and values use normal type.
 - [ ] `python3 tooling/ci/preflight.py` passes locally before push.

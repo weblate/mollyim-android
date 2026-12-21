@@ -102,3 +102,18 @@ Run the focused boundary tests with:
 ```sh
 python3 -m unittest discover -s tooling/release -p 'test_*.py' -v
 ```
+
+## Rolling back TrailBlazer Beta with computer backups
+
+Before replacing a build that supports scheduled computer backups with an
+older build that retains app data, finish any pending backups and verify the
+latest successful backup on the computer. Then choose **Disconnect** in **Back up to my computer**
+and confirm the phone shows that the computer is disconnected. This clears
+the saved pairing and cancels outstanding jobs. Disconnecting before a backup
+finishes discards pending work.
+
+Do not downgrade a paired installation in place. Older workers cannot read
+retry counts on queued transfers or enforce the selected network and time
+restrictions, even after the queue drains. If you cannot complete the steps
+above, stay on the current build. Pair again and check the schedule after
+returning to a build that supports it.
