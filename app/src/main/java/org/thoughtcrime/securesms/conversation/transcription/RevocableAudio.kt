@@ -10,6 +10,10 @@ import android.system.Os
 import android.system.OsConstants
 import java.io.InputStream
 import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.ArrayBlockingQueue
+import java.util.concurrent.RejectedExecutionException
+import java.util.concurrent.ThreadPoolExecutor
+import java.util.concurrent.TimeUnit
 import org.signal.core.util.logging.Log
 
 /** Takes ownership even when pipe creation fails. */
@@ -24,6 +28,9 @@ internal fun revocableAudio(input: InputStream): RevocableAudio = try {
 internal class RevocableAudio(private val input: InputStream) : AutoCloseable {
   private val revoked = AtomicBoolean()
   private val inputClosing = AtomicBoolean()
+  private val inputCloseRequested = AtomicBoolean()
+  private val writerClosing = AtomicBoolean()
+  private val readerClosing = AtomicBoolean()
   private val writeLock = Any()
   private val pipe = ParcelFileDescriptor.createReliablePipe()
   val readEnd: ParcelFileDescriptor = pipe[0]
@@ -51,26 +58,40 @@ internal class RevocableAudio(private val input: InputStream) : AutoCloseable {
             if (written == 0 && !revoked.get()) Thread.sleep(5)
           }
         }
-        if (revoked.get()) writeEnd.closeWithError("Audio revoked") else writeEnd.close()
+        closeWriter(if (revoked.get()) "Audio revoked" else null)
       } catch (_: Exception) {
-        runCatching { writeEnd.closeWithError("Audio transfer failed") }
+        closeWriter("Audio transfer failed")
       } finally {
         buffer.fill(0)
-        runCatching { input.close() }
+        closeInput()
       }
     }, "scribe-audio").start()
   }
 
   fun revoke() { synchronized(writeLock) { revoked.set(true) } }
 
+  private fun closeInput() { if (inputClosing.compareAndSet(false, true)) runCatching { input.close() } }
+
+  private fun closeWriter(error: String?) = synchronized(writeLock) {
+    if (writerClosing.compareAndSet(false, true)) runCatching { if (error == null) writeEnd.close() else writeEnd.closeWithError(error) }
+  }
+
   /** Close local pipe ends now; a source with a blocking close cannot hold the vault lock. */
   override fun close() {
     revoke()
-    runCatching { writeEnd.closeWithError("Audio revoked") }
-    runCatching { readEnd.close() }
-    if (inputClosing.compareAndSet(false, true)) {
-      try { Thread({ runCatching { input.close() } }, "scribe-audio-close").apply { isDaemon = true }.start() }
-      catch (_: RuntimeException) { Log.w("RevocableAudio", "Unable to schedule source closure") }
-    }
+    closeWriter("Audio revoked")
+    if (readerClosing.compareAndSet(false, true)) runCatching { readEnd.close() }
+    if (inputCloseRequested.compareAndSet(false, true)) ScribeSourceCleanupDispatcher.submit(Runnable { closeInput() })
   }
+}
+
+/** Local source closure is bounded separately from remote Binder cleanup. */
+internal object ScribeSourceCleanupDispatcher {
+  internal const val WORKERS = 2
+  internal const val QUEUE_CAPACITY = 16
+  private val executor = ThreadPoolExecutor(WORKERS, WORKERS, 0, TimeUnit.SECONDS, ArrayBlockingQueue(QUEUE_CAPACITY), { task ->
+    Thread(task, "scribe-source-close").apply { isDaemon = true }
+  })
+  fun submit(task: Runnable): Boolean = try { executor.execute(task); true }
+  catch (_: RejectedExecutionException) { Log.w("RevocableAudio", "Source closure capacity exhausted; closure is unconfirmed"); false }
 }

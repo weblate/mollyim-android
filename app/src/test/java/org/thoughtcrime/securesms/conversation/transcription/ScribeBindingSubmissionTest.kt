@@ -110,4 +110,63 @@ class ScribeBindingSubmissionTest {
       verify(exactly = 1) { remote.cancel(any(), any(), any()) }
     } finally { allowReply.countDown(); pool.shutdownNow(); assertTrue(pool.awaitTermination(10, TimeUnit.SECONDS)); binding.close() }
   }
+
+  @Test fun `late accepted reply after cancellation timeout triggers best effort cancel`() {
+    val remote = mockk<ITranscriptionService>(relaxed = true)
+    val entered = CountDownLatch(1)
+    val reply = CountDownLatch(1)
+    val remoteCancel = CountDownLatch(1)
+    every { remote.transcribe(any(), any(), any(), any(), any()) } answers { entered.countDown(); reply.await(); secondArg<Long>() }
+    every { remote.cancel(any(), any(), any()) } answers { remoteCancel.countDown(); Unit }
+    val context = ApplicationProvider.getApplicationContext<Application>()
+    val binding = ScribeBinding(context, mockk(relaxed = true), { it.run() }, mockk(relaxed = true), { false })
+    fun field(name: String) = ScribeBinding::class.java.getDeclaredField(name).apply { isAccessible = true }
+    field("remote").set(binding, remote)
+    field("generation").setLong(binding, 1)
+    (field("ready").get(binding) as AtomicBoolean).set(true)
+    val pool = Executors.newSingleThreadExecutor()
+    try {
+      val submission = pool.submit<Long> { binding.transcribe(ByteArrayInputStream(byteArrayOf())) }
+      assertTrue(entered.await(10, TimeUnit.SECONDS))
+      assertFalse(binding.cancel())
+      reply.countDown()
+      assertTrue(submission.get(10, TimeUnit.SECONDS) > 0)
+      assertTrue(remoteCancel.await(10, TimeUnit.SECONDS))
+      assertFalse(binding.cancel())
+      verify(exactly = 1) { remote.cancel(any(), any(), any()) }
+    } finally { reply.countDown(); pool.shutdownNow(); assertTrue(pool.awaitTermination(10, TimeUnit.SECONDS)); binding.close() }
+  }
+
+  @Test fun `local release captures a transfer racing registration`() {
+    val registering = CountDownLatch(1)
+    val allowRegistration = CountDownLatch(1)
+    val allowReply = CountDownLatch(1)
+    val inputClosed = CountDownLatch(1)
+    val remote = mockk<ITranscriptionService>(relaxed = true)
+    every { remote.transcribe(any(), any(), any(), any(), any()) } answers { allowReply.await(); secondArg<Long>() }
+    val context = ApplicationProvider.getApplicationContext<Application>()
+    val binding = ScribeBinding(context, mockk(relaxed = true), { it.run() }, mockk(relaxed = true),
+      beforeTransferRegistered = { registering.countDown(); allowRegistration.await() })
+    fun field(name: String) = ScribeBinding::class.java.getDeclaredField(name).apply { isAccessible = true }
+    field("remote").set(binding, remote)
+    field("generation").setLong(binding, 1)
+    (field("ready").get(binding) as AtomicBoolean).set(true)
+    val source = object : ByteArrayInputStream(byteArrayOf()) { override fun close() { inputClosed.countDown(); super.close() } }
+    val pool = Executors.newSingleThreadExecutor()
+    val closer = Thread { binding.releaseLocal() }
+    try {
+      val submission = pool.submit<Long> { binding.transcribe(source) }
+      assertTrue(registering.await(10, TimeUnit.SECONDS))
+      closer.start()
+      val deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(10)
+      while (closer.state != Thread.State.BLOCKED && System.nanoTime() < deadline) Thread.yield()
+      assertEquals(Thread.State.BLOCKED, closer.state)
+      allowRegistration.countDown()
+      closer.join(10000)
+      assertFalse(closer.isAlive)
+      assertTrue(inputClosed.await(10, TimeUnit.SECONDS))
+      allowReply.countDown()
+      submission.get(10, TimeUnit.SECONDS)
+    } finally { allowRegistration.countDown(); allowReply.countDown(); pool.shutdownNow(); assertTrue(pool.awaitTermination(10, TimeUnit.SECONDS)); binding.close() }
+  }
 }

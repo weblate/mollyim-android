@@ -29,7 +29,9 @@ internal class ScribeBinding(
   context: Context,
   private val identity: ScribeIdentity,
   private val executor: Executor,
-  private val listener: Listener
+  private val listener: Listener,
+  private val awaitSubmission: (CountDownLatch) -> Boolean = { it.await(10, TimeUnit.SECONDS) },
+  private val beforeTransferRegistered: () -> Unit = {}
 ) : AutoCloseable {
   interface Listener {
     fun onReady()
@@ -66,7 +68,7 @@ internal class ScribeBinding(
   private class Submission { val done = CountDownLatch(1); @Volatile var accepted = false }
   private var submission: Submission? = null
   private var teardownUnconfirmed = false
-  private class Cancellation { val done = CountDownLatch(1); @Volatile var success = false }
+  private class Cancellation { val done = CountDownLatch(1); @Volatile var success = false; var abandoned = false }
   private var cancellation: Cancellation? = null
 
   private val callback = object : ITranscriptionCallback.Stub() {
@@ -165,6 +167,7 @@ internal class ScribeBinding(
     val submitted = Submission()
     val requestId = synchronized(lock) {
       if (closed.get() || !ready.get() || teardownUnconfirmed || audio != null || result.get() != null || cancellation != null) { transfer.close(); return 0L }
+      beforeTransferRegistered()
       val id = request.reserve()
       if (id == 0L) { transfer.close(); return 0L }
       audio = transfer
@@ -185,22 +188,23 @@ internal class ScribeBinding(
     val start = synchronized(lock) {
       if (ambiguous) teardownUnconfirmed = true
       if (submission === submitted) submission = null
-      if (id == requestId && !closed.get() && audio === transfer && request.matches(id)) true else {
+      val shouldStart = if (id == requestId && !closed.get() && audio === transfer && request.matches(id)) true else {
         if (audio === transfer) {
           audio = null
           request.clear()
           val pending = result.get()
           if (pending is Pending && pending.id == requestId) result.compareAndSet(pending, null)
-          shouldCancel = id > 0
-        } else shouldCancel = closed.get() && cancellation == null
+          shouldCancel = ambiguous || id > 0
+        } else shouldCancel = cancellation?.abandoned ?: (closed.get() || ambiguous)
         if (id > 0 && shouldCancel) teardownUnconfirmed = true
         false
       }
+      submitted.done.countDown()
+      shouldStart
     }
-    submitted.done.countDown()
     if (start) transfer.start() else {
       transfer.close()
-      val cancelId = if (ambiguous) requestId else if (id > 0 && shouldCancel) id else 0L
+      val cancelId = if (ambiguous && shouldCancel) requestId else if (id > 0 && shouldCancel) id else 0L
       if (cancelId > 0) ScribeCleanupDispatcher.submit(Runnable { runCatching { service.cancel(generation, cancelId, callback) } })
     }
     return if (id == requestId) id else 0L
@@ -240,8 +244,8 @@ internal class ScribeBinding(
   fun bind(): Boolean {
     if (!TranscriptionSessions.register(this)) return false
     val verified = identity.service() ?: run { TranscriptionSessions.remove(this); return false }
-    synchronized(lock) {
-      if (closed.get() || bound || receiverRegistered) { TranscriptionSessions.remove(this); return false }
+    val boundSuccessfully = synchronized(lock) {
+      if (closed.get() || bound || receiverRegistered) return@synchronized false
       expected = verified
       val filter = IntentFilter(Intent.ACTION_PACKAGE_REPLACED).apply { addDataScheme("package") }
       try {
@@ -249,21 +253,24 @@ internal class ScribeBinding(
         else @Suppress("DEPRECATION") app.registerReceiver(replaced, filter)
         receiverRegistered = true
         bound = app.bindService(Intent().setComponent(verified.component), connection, Context.BIND_AUTO_CREATE or Context.BIND_IMPORTANT)
-        if (!bound) { app.unregisterReceiver(replaced); receiverRegistered = false; TranscriptionSessions.remove(this) }
-        return bound
+        if (!bound) { app.unregisterReceiver(replaced); receiverRegistered = false }
+        bound
       } catch (_: Exception) {
         if (receiverRegistered) { app.unregisterReceiver(replaced); receiverRegistered = false }
-        TranscriptionSessions.remove(this)
-        return false
+        false
       }
     }
+    if (!boundSuccessfully) TranscriptionSessions.remove(this)
+    return boundSuccessfully
   }
 
   internal fun revoke() {
-    closed.set(true)
-    ready.set(false)
-    result.set(null)
-    audio?.revoke()
+    synchronized(lock) {
+      closed.set(true)
+      ready.set(false)
+      result.set(null)
+      audio?.revoke()
+    }
   }
 
   /** Call off the main thread. False means termination was not confirmed. */
@@ -295,8 +302,16 @@ internal class ScribeBinding(
     }
     try {
       transfer?.close()
-      val submitted = try { pending?.done?.await(10, TimeUnit.SECONDS) ?: true } catch (_: InterruptedException) { Thread.currentThread().interrupt(); false }
+      val submitted = try { pending?.done?.let(awaitSubmission) ?: true } catch (_: InterruptedException) { Thread.currentThread().interrupt(); false }
       val needsRemote = id > 0 && (pending == null || pending?.accepted == true)
+      if (!submitted) {
+        val lateReply = synchronized(lock) {
+          teardownUnconfirmed = true
+          state.abandoned = true
+          pending != null && pending!!.done.count == 0L && pending!!.accepted && id > 0
+        }
+        if (lateReply) ScribeCleanupDispatcher.submit(Runnable { runCatching { remote?.cancel(generation, id, callback) } })
+      }
       state.success = submitted && (!needsRemote || runCatching { requireNotNull(remote).cancel(generation, id, callback) }.isSuccess) && synchronized(lock) { !teardownUnconfirmed }
       return state.success
     } finally {
@@ -313,7 +328,8 @@ internal class ScribeBinding(
   /** Revoke and release local Android resources independently of remote cleanup. */
   internal fun releaseLocal() {
     revoke()
-    audio?.close()
+    val transfer = synchronized(lock) { audio }
+    transfer?.close()
     if (!localReleased.compareAndSet(false, true)) return
     TranscriptionSessions.remove(this)
     val resources = synchronized(lock) {
