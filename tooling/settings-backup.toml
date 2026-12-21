@@ -345,6 +345,18 @@ keying = "recipient_stable"
 runtime_effect = "none"
 reason = "Bound to the verified external translation provider being installed on the target device"
 
+[settings."collie.chat.text_only_mode"]
+layer = "text-only-mode"
+storage = "signal_store"
+owner = "account"
+v2_backup = false
+device_export = true
+category = "per_chat_overrides"
+keying = "recipient_stable"
+runtime_effect = "none"
+match_keys = ["collie.chat.text_only_mode.*"]
+reason = "Per-chat device-local media restriction overrides stay off V2 backups and are selectable in standalone device export"
+
 # =============================================================================
 # Never Exported (Tier C): secrets, credentials, anchors, OS URIs, ephemera
 # =============================================================================
