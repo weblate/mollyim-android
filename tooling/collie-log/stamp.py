@@ -197,6 +197,14 @@ def previous_release(git, edition):
     return tag
 
 
+def resolve_layer(layers, name):
+    seen = set()
+    while name in layers and "alias_of" in layers[name] and name not in seen:
+        seen.add(name)
+        name = layers[name]["alias_of"]
+    return name
+
+
 def unlisted_changes(git, edition, items, no_note):
     """Stop when a change this product's users get has no entry; list the other merges for review."""
     base = previous_release(git, edition)
@@ -214,7 +222,7 @@ def unlisted_changes(git, edition, items, no_note):
         # Git's own trailer parser drops Layer when a blank line separates it from the next trailer.
         # Merge commits inside the PR count too, as they do for check_beta_gating.py.
         messages = git("log", "--format=%B", f"{commit}^1..{commit}")
-        names = {name for key, name in TRAILER.findall(messages)
+        names = {resolve_layer(layers, name) for key, name in TRAILER.findall(messages)
                  if key == ("Promote" if edition == "stable" else "Layer")}
         if edition == "beta":
             names = {name for name in names if layers.get(name, {}).get("edition") == "beta"
