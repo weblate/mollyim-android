@@ -850,4 +850,13 @@
     <string name="PasskeyVerificationScreen__cancel">Cancel</string>
     <!-- Dialog message shown when a passkey verification attempt fails for a reason the user can\'t act on -->
     <string name="PasskeyVerificationScreen__something_went_wrong_with_your_passkey">Something went wrong with your passkey. Please try again.</string>
+    <string name="LinkAccountScreen__mirror">Show QR on computer</string>
+    <string name="LinkAccountScreen__mirror_scan">Scan the temporary code in Collie Pack on your own trusted computer. This sends your linking code to that computer.</string>
+    <string name="LinkAccountScreen__mirror_permission">Allow camera access to scan the temporary code in Collie Pack.</string>
+    <string name="LinkAccountScreen__mirror_failed">Couldn’t show the code. Check that both devices are on the same Wi-Fi and scan a fresh Collie Pack code.</string>
+    <string name="LinkAccountScreen__mirror_sending">Sending linking code…</string>
+    <string name="LinkAccountScreen__mirror_sent">Check that Collie Pack shows %1$s. If it matches, open Molly or Signal on this phone and scan the new QR under Linked devices. Then return to Collie.</string>
+    <string name="LinkAccountScreen__open_primary_app">Open Molly, Signal or Collie on your primary phone.</string>
+    <string name="LinkAccountScreen__open_primary_settings">Tap your profile picture to open Settings.</string>
+    <string name="LinkAccountScreen__scan_from_primary">Under “Linked devices”, tap + and scan the QR code. On this same phone, use “Show QR on computer” first.</string>
 </resources>
