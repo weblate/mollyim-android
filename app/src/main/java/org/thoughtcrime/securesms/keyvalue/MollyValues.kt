@@ -40,6 +40,7 @@ class MollyValues internal constructor(store: KeyValueStore, private val context
     const val NETWORK_CONFIG_SEEN = "pref_network_config_seen"
     const val PASSPHRASE_LOCK_TIMEOUT = "pref_passphrase_lock_timeout"
     const val PASSPHRASE_LOCK_TRIGGER = "pref_passphrase_lock_trigger"
+    const val USB_LOCK_CUSTOM_MODES = "collie.passphrase.usb_custom_modes"
 
   }
 
@@ -61,6 +62,16 @@ class MollyValues internal constructor(store: KeyValueStore, private val context
   var appInactivityLockTimeout: Long by longValue("collie.passphrase.inactivity.seconds", 300)
 
   var usbLockModes: Int by integerValue("collie.passphrase.usb_modes", 0)
+
+  var usbLockCustomModes: Int?
+    get() = if (store.containsKey(USB_LOCK_CUSTOM_MODES)) getInteger(USB_LOCK_CUSTOM_MODES, 0) else null
+    set(value) {
+      if (value == null) {
+        store.beginWrite().remove(USB_LOCK_CUSTOM_MODES).apply()
+      } else {
+        putInteger(USB_LOCK_CUSTOM_MODES, value)
+      }
+    }
 
   var passphraseLockTimeout: Long by longValue(PASSPHRASE_LOCK_TIMEOUT, 0)
 

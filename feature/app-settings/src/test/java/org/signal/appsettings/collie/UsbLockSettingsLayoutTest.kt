@@ -11,7 +11,7 @@ import org.signal.core.ui.SignalLayoutStressTest
 class UsbLockSettingsLayoutTest : SignalLayoutStressTest() {
 
   @Test
-  fun `passphrase required card and presets`() = assertPassesLayoutChecks {
+  fun `passphrase required card and slider`() = assertPassesLayoutChecks {
     UsbLockSettingsScreen(
       selectedModes = 0,
       passphraseConfigured = false,
@@ -23,9 +23,21 @@ class UsbLockSettingsLayoutTest : SignalLayoutStressTest() {
   }
 
   @Test
-  fun `data and debug preset selected`() = assertPassesLayoutChecks {
+  fun `computer connections preset selected`() = assertPassesLayoutChecks {
     UsbLockSettingsScreen(
-      selectedModes = UsbLockPreset.DATA_AND_DEBUG.mask,
+      selectedModes = UsbLockPreset.COMPUTER_CONNECTIONS.mask,
+      passphraseConfigured = true,
+      onModeChanged = { _, _ -> },
+      onPresetSelected = {},
+      onSetupPassphraseClick = {},
+      onBack = {}
+    )
+  }
+
+  @Test
+  fun `data connections preset selected`() = assertPassesLayoutChecks {
+    UsbLockSettingsScreen(
+      selectedModes = UsbLockPreset.DATA_CONNECTIONS.mask,
       passphraseConfigured = true,
       onModeChanged = { _, _ -> },
       onPresetSelected = {},
@@ -37,7 +49,7 @@ class UsbLockSettingsLayoutTest : SignalLayoutStressTest() {
   @Test
   fun `custom selection`() = assertPassesLayoutChecks {
     UsbLockSettingsScreen(
-      selectedModes = UsbLockMode.MTP.mask or UsbLockMode.ADB.mask,
+      selectedModes = UsbLockPreset.COMPUTER_CONNECTIONS.mask or UsbLockMode.POWER.mask,
       passphraseConfigured = true,
       onModeChanged = { _, _ -> },
       onPresetSelected = {},
@@ -47,9 +59,9 @@ class UsbLockSettingsLayoutTest : SignalLayoutStressTest() {
   }
 
   @Test
-  fun `strict preset selected`() = assertPassesLayoutChecks {
+  fun `all preset selected`() = assertPassesLayoutChecks {
     UsbLockSettingsScreen(
-      selectedModes = UsbLockPreset.STRICT.mask,
+      selectedModes = UsbLockPreset.ALL.mask,
       passphraseConfigured = true,
       onModeChanged = { _, _ -> },
       onPresetSelected = {},

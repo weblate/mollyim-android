@@ -428,6 +428,7 @@ class AppSettingsNavigationDeviceTest {
     val originalPassphrase = PlainTextKeyValueStore.passphraseLockEnabled
     val originalTrigger = molly.passphraseLockTrigger
     val originalSelection = molly.usbLockModes
+    val originalCustom = molly.usbLockCustomModes
 
     fun openUsbLock() {
       awaitNode(AppSettingsTestTags.SCROLLER)
@@ -444,6 +445,7 @@ class AppSettingsNavigationDeviceTest {
         PlainTextKeyValueStore.passphraseLockEnabled = false
         molly.passphraseLockTrigger = originalTrigger.withScreenOffTimeoutEnabled(false)
         molly.usbLockModes = 0
+        molly.usbLockCustomModes = null
       }
 
       ActivityScenario.launch<AppSettingsNavigationActivity>(AppSettingsActivity.home(context)).use { scenario ->
@@ -464,23 +466,46 @@ class AppSettingsNavigationDeviceTest {
       instrumentation.runOnMainSync {
         PlainTextKeyValueStore.passphraseLockEnabled = true
         molly.usbLockModes = 0
+        molly.usbLockCustomModes = null
       }
 
       ActivityScenario.launch<AppSettingsNavigationActivity>(AppSettingsActivity.home(context)).use { scenario ->
         openUsbLock()
         compose.onNodeWithTag(UsbLockSettingsTestTags.SCROLLER)
           .performScrollToNode(hasTestTag(UsbLockSettingsTestTags.PRESETS_ROW))
-        compose.onNodeWithTag(UsbLockSettingsTestTags.preset(UsbLockPreset.DATA_AND_DEBUG)).performClick()
-        compose.onNodeWithTag(UsbLockSettingsTestTags.preset(UsbLockPreset.DATA_AND_DEBUG)).assertIsSelected()
-        compose.onNodeWithTag(UsbLockSettingsTestTags.preset(UsbLockPreset.STRICT)).assertIsNotSelected()
-        assertEquals(UsbLockPreset.DATA_AND_DEBUG.mask, molly.usbLockModes)
+        compose.onNodeWithTag(UsbLockSettingsTestTags.preset(UsbLockPreset.DATA_CONNECTIONS)).performClick()
+        compose.onNodeWithTag(UsbLockSettingsTestTags.preset(UsbLockPreset.DATA_CONNECTIONS)).assertIsSelected()
+        compose.onNodeWithTag(UsbLockSettingsTestTags.preset(UsbLockPreset.ALL)).assertIsNotSelected()
+        assertEquals(UsbLockPreset.DATA_CONNECTIONS.mask, molly.usbLockModes)
         withScreenSecurityTemporarilyDisabled(scenario) {
-          captureScreenshot(scenario, "usb-lock-preset-data-debug")
+          captureScreenshot(scenario, "usb-lock-preset-data")
+        }
+
+        // Customize from Computer + USB power, switch to All, then recall Custom.
+        compose.onNodeWithTag(UsbLockSettingsTestTags.preset(UsbLockPreset.COMPUTER_CONNECTIONS)).performClick()
+        compose.onNodeWithTag(UsbLockSettingsTestTags.SCROLLER)
+          .performScrollToNode(hasTestTag(UsbLockSettingsTestTags.option(UsbLockMode.POWER)))
+        compose.onNodeWithTag(UsbLockSettingsTestTags.option(UsbLockMode.POWER)).performClick()
+        val expectedCustom = UsbLockPreset.COMPUTER_CONNECTIONS.mask or UsbLockMode.POWER.mask
+        assertEquals(expectedCustom, molly.usbLockModes)
+        assertEquals(expectedCustom, molly.usbLockCustomModes)
+
+        compose.onNodeWithTag(UsbLockSettingsTestTags.SCROLLER)
+          .performScrollToNode(hasTestTag(UsbLockSettingsTestTags.PRESETS_CARD))
+        compose.onNodeWithTag(UsbLockSettingsTestTags.preset(UsbLockPreset.ALL)).performClick()
+        assertEquals(UsbLockPreset.ALL.mask, molly.usbLockModes)
+
+        compose.onNodeWithTag(UsbLockSettingsTestTags.CUSTOM_BUTTON).performClick()
+        compose.onNodeWithTag(UsbLockSettingsTestTags.CUSTOM_BUTTON).assertIsSelected()
+        assertEquals(expectedCustom, molly.usbLockModes)
+        withScreenSecurityTemporarilyDisabled(scenario) {
+          captureScreenshot(scenario, "usb-lock-custom")
         }
       }
     } finally {
       instrumentation.runOnMainSync {
         molly.usbLockModes = originalSelection
+        molly.usbLockCustomModes = originalCustom
         molly.passphraseLockTrigger = originalTrigger
         PlainTextKeyValueStore.passphraseLockEnabled = originalPassphrase
       }

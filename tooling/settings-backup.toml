@@ -218,6 +218,17 @@ keying = "global"
 runtime_effect = "usb_lock_receiver"
 reason = "Depends on physical USB usage and passphrase lock on this device"
 
+[settings."collie.passphrase.usb_custom_modes"]
+layer = "usb-lock"
+storage = "signal_store"
+owner = "installation"
+v2_backup = false
+device_export = false
+category = "lock_and_hardening"
+keying = "global"
+runtime_effect = "none"
+reason = "UI convenience memory of the last custom USB lock combination; active lock policy is stored in collie.passphrase.usb_modes"
+
 [settings."pref_passphrase_lock_policy"]
 layer = "passphrase"
 storage = "signal_store"
