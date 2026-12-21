@@ -6,6 +6,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.ServiceConnection
+import android.os.IBinder
 import android.os.RemoteException
 import android.os.ParcelFileDescriptor
 import androidx.test.core.app.ApplicationProvider
@@ -13,13 +14,10 @@ import io.mockk.*
 import java.io.ByteArrayInputStream
 import java.io.InputStream
 import java.io.FileDescriptor
-import java.io.File
-import java.io.FileInputStream
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
-import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicReference
 import org.colliescribe.ipc.v1.ITranscriptionService
 import org.junit.Assert.*
@@ -32,46 +30,6 @@ import org.thoughtcrime.securesms.service.KeyCachingService
 @RunWith(RobolectricTestRunner::class)
 @Config(manifest = Config.NONE, application = Application::class)
 class ScribeBindingSubmissionTest {
-  @Test fun `rejected source close falls back on submission worker without starting writer`() {
-    val occupied = CountDownLatch(ScribeSourceCleanupDispatcher.WORKERS)
-    val releaseWorkers = CountDownLatch(1)
-    val drained = CountDownLatch(ScribeSourceCleanupDispatcher.WORKERS + ScribeSourceCleanupDispatcher.QUEUE_CAPACITY)
-    val submitted = CountDownLatch(1)
-    val reply = CountDownLatch(1)
-    val closed = CountDownLatch(1)
-    val closeCount = AtomicInteger()
-    val remote = mockk<ITranscriptionService>(relaxed = true)
-    every { remote.transcribe(any(), any(), any(), any(), any()) } answers { submitted.countDown(); reply.await(); secondArg<Long>() }
-    val binding = ScribeBinding(ApplicationProvider.getApplicationContext<Application>(), mockk(relaxed = true), { it.run() }, mockk(relaxed = true))
-    fun field(name: String) = ScribeBinding::class.java.getDeclaredField(name).apply { isAccessible = true }
-    field("remote").set(binding, remote)
-    field("generation").setLong(binding, 1)
-    (field("ready").get(binding) as AtomicBoolean).set(true)
-    val file = File.createTempFile("scribe-source", ".audio", ApplicationProvider.getApplicationContext<Application>().cacheDir)
-    val closedOn = AtomicReference<Thread>()
-    val submissionThread = AtomicReference<Thread>()
-    val input = object : FileInputStream(file) {
-      override fun close() { closedOn.set(Thread.currentThread()); closeCount.incrementAndGet(); super.close(); closed.countDown() }
-    }
-    val sourceFd = input.fd
-    val pool = Executors.newFixedThreadPool(2)
-    try {
-      repeat(ScribeSourceCleanupDispatcher.WORKERS) { assertTrue(ScribeSourceCleanupDispatcher.submit(Runnable { occupied.countDown(); try { releaseWorkers.await() } finally { drained.countDown() } })) }
-      assertTrue(occupied.await(10, TimeUnit.SECONDS))
-      repeat(ScribeSourceCleanupDispatcher.QUEUE_CAPACITY) { assertTrue(ScribeSourceCleanupDispatcher.submit(Runnable { drained.countDown() })) }
-      val submission = pool.submit<Long> { submissionThread.set(Thread.currentThread()); binding.transcribe(input) }
-      assertTrue(submitted.await(10, TimeUnit.SECONDS))
-      pool.submit { binding.releaseLocal() }.get(10, TimeUnit.SECONDS)
-      assertEquals(0, closeCount.get())
-      reply.countDown()
-      submission.get(10, TimeUnit.SECONDS)
-      assertTrue(closed.await(10, TimeUnit.SECONDS))
-      assertEquals(1, closeCount.get())
-      assertFalse(sourceFd.valid())
-      assertSame(submissionThread.get(), closedOn.get())
-    } finally { reply.countDown(); releaseWorkers.countDown(); assertTrue(drained.await(10, TimeUnit.SECONDS)); pool.shutdownNow(); assertTrue(pool.awaitTermination(10, TimeUnit.SECONDS)); binding.close(); file.delete() }
-  }
-
   @Test fun `revocation does not wait for blocked bind service and late binding is released`() {
     val entered = CountDownLatch(1)
     val reply = CountDownLatch(1)
@@ -118,6 +76,126 @@ class ScribeBindingSubmissionTest {
       verify(exactly = 1) { context.unbindService(any()) }
       verify(exactly = 1) { context.unregisterReceiver(any()) }
     } finally { binding.close(); unmockkStatic(KeyCachingService::class) }
+  }
+
+  @Test fun `late handshake is closed through its reserved teardown`() {
+    val entered = CountDownLatch(1)
+    val reply = CountDownLatch(1)
+    val remoteClosed = CountDownLatch(1)
+    mockkStatic(KeyCachingService::class)
+    every { KeyCachingService.isLocked() } returns false
+    TranscriptionSessions.onUnlock()
+    val context = mockk<Context>(relaxed = true)
+    every { context.applicationContext } returns context
+    val connection = slot<ServiceConnection>()
+    every { context.bindService(any<Intent>(), capture(connection), any<Int>()) } returns true
+    val component = ComponentName("example", "example.Service")
+    val identity = mockk<ScribeIdentity>()
+    every { identity.service() } returns VerifiedScribe(component, 42)
+    val remote = mockk<ITranscriptionService>(relaxed = true)
+    every { remote.handshake(any(), any()) } answers { entered.countDown(); reply.await(); 7L }
+    every { remote.closeHandshake(7L, any()) } answers { remoteClosed.countDown(); Unit }
+    val binder = mockk<IBinder>(relaxed = true)
+    every { binder.queryLocalInterface(any()) } returns remote
+    val pool = Executors.newSingleThreadExecutor()
+    val binding = ScribeBinding(context, identity, pool, mockk(relaxed = true))
+    try {
+      assertTrue(binding.bind())
+      connection.captured.onServiceConnected(component, binder)
+      assertTrue(entered.await(10, TimeUnit.SECONDS))
+      binding.releaseLocal()
+      assertFalse(remoteClosed.await(100, TimeUnit.MILLISECONDS))
+      reply.countDown()
+      assertTrue(remoteClosed.await(10, TimeUnit.SECONDS))
+      verify(exactly = 1) { remote.closeHandshake(7L, any()) }
+      verify(exactly = 1) { context.unbindService(any()) }
+    } finally { reply.countDown(); binding.close(); pool.shutdownNow(); assertTrue(pool.awaitTermination(10, TimeUnit.SECONDS)); unmockkStatic(KeyCachingService::class) }
+  }
+
+  @Test fun `binding rejects saturated teardown capacity and recovers`() {
+    mockkStatic(KeyCachingService::class)
+    every { KeyCachingService.isLocked() } returns false
+    TranscriptionSessions.onUnlock()
+    val context = mockk<Context>(relaxed = true)
+    every { context.applicationContext } returns context
+    every { context.bindService(any<Intent>(), any<ServiceConnection>(), any<Int>()) } returns true
+    val identity = mockk<ScribeIdentity>()
+    every { identity.service() } returns VerifiedScribe(ComponentName("example", "example.Service"), 42)
+    val reservations = (1..ScribeTeardownSlots.CAPACITY).map { requireNotNull(ScribeTeardownSlots.reserve()) }
+    val rejected = ScribeBinding(context, identity, { it.run() }, mockk(relaxed = true))
+    val accepted = ScribeBinding(context, identity, { it.run() }, mockk(relaxed = true))
+    try {
+      assertFalse(rejected.bind())
+      verify(exactly = 0) { context.bindService(any<Intent>(), any<ServiceConnection>(), any<Int>()) }
+      reservations.first().release()
+      assertTrue(accepted.bind())
+    } finally { accepted.close(); rejected.close(); reservations.forEach { it.release() }; unmockkStatic(KeyCachingService::class) }
+  }
+
+  @Test fun `reserved teardown waits for late submission before cancelling`() {
+    val entered = CountDownLatch(1)
+    val reply = CountDownLatch(1)
+    val cancelled = CountDownLatch(1)
+    mockkStatic(KeyCachingService::class)
+    every { KeyCachingService.isLocked() } returns false
+    TranscriptionSessions.onUnlock()
+    val context = mockk<Context>(relaxed = true)
+    every { context.applicationContext } returns context
+    every { context.bindService(any<Intent>(), any<ServiceConnection>(), any<Int>()) } returns true
+    val identity = mockk<ScribeIdentity>()
+    every { identity.service() } returns VerifiedScribe(ComponentName("example", "example.Service"), 42)
+    val remote = mockk<ITranscriptionService>(relaxed = true)
+    every { remote.transcribe(any(), any(), any(), any(), any()) } answers { entered.countDown(); reply.await(); secondArg<Long>() }
+    every { remote.cancel(any(), any(), any()) } answers { cancelled.countDown(); Unit }
+    val binding = ScribeBinding(context, identity, { it.run() }, mockk(relaxed = true))
+    fun field(name: String) = ScribeBinding::class.java.getDeclaredField(name).apply { isAccessible = true }
+    val pool = Executors.newSingleThreadExecutor()
+    try {
+      assertTrue(binding.bind())
+      field("remote").set(binding, remote)
+      field("generation").setLong(binding, 1)
+      (field("ready").get(binding) as AtomicBoolean).set(true)
+      val submission = pool.submit<Long> { binding.transcribe(ByteArrayInputStream(byteArrayOf())) }
+      assertTrue(entered.await(10, TimeUnit.SECONDS))
+      binding.releaseLocal()
+      assertFalse(cancelled.await(100, TimeUnit.MILLISECONDS))
+      reply.countDown()
+      assertTrue(submission.get(10, TimeUnit.SECONDS) > 0)
+      assertTrue(cancelled.await(10, TimeUnit.SECONDS))
+      verify(exactly = 1) { remote.cancel(any(), any(), any()) }
+    } finally { reply.countDown(); binding.close(); pool.shutdownNow(); assertTrue(pool.awaitTermination(10, TimeUnit.SECONDS)); unmockkStatic(KeyCachingService::class) }
+  }
+
+  @Test fun `ambiguous submission uses reserved teardown when shared cleanup is saturated`() {
+    val occupied = CountDownLatch(ScribeCleanupDispatcher.WORKERS)
+    val release = CountDownLatch(1)
+    val drained = CountDownLatch(ScribeCleanupDispatcher.WORKERS + ScribeCleanupDispatcher.QUEUE_CAPACITY)
+    val cancelled = CountDownLatch(1)
+    mockkStatic(KeyCachingService::class)
+    every { KeyCachingService.isLocked() } returns false
+    TranscriptionSessions.onUnlock()
+    val context = mockk<Context>(relaxed = true)
+    every { context.applicationContext } returns context
+    every { context.bindService(any<Intent>(), any<ServiceConnection>(), any<Int>()) } returns true
+    val identity = mockk<ScribeIdentity>()
+    every { identity.service() } returns VerifiedScribe(ComponentName("example", "example.Service"), 42)
+    val remote = mockk<ITranscriptionService>(relaxed = true)
+    every { remote.transcribe(any(), any(), any(), any(), any()) } throws RemoteException("lost reply")
+    every { remote.cancel(any(), any(), any()) } answers { cancelled.countDown(); Unit }
+    val binding = ScribeBinding(context, identity, { it.run() }, mockk(relaxed = true))
+    fun field(name: String) = ScribeBinding::class.java.getDeclaredField(name).apply { isAccessible = true }
+    try {
+      repeat(ScribeCleanupDispatcher.WORKERS) { assertTrue(ScribeCleanupDispatcher.submit(Runnable { occupied.countDown(); try { release.await() } finally { drained.countDown() } })) }
+      assertTrue(occupied.await(10, TimeUnit.SECONDS))
+      repeat(ScribeCleanupDispatcher.QUEUE_CAPACITY) { assertTrue(ScribeCleanupDispatcher.submit(Runnable { drained.countDown() })) }
+      assertTrue(binding.bind())
+      field("remote").set(binding, remote)
+      field("generation").setLong(binding, 1)
+      (field("ready").get(binding) as AtomicBoolean).set(true)
+      assertEquals(0L, binding.transcribe(ByteArrayInputStream(byteArrayOf())))
+      assertTrue(cancelled.await(10, TimeUnit.SECONDS))
+      verify(exactly = 1) { remote.cancel(any(), any(), any()) }
+    } finally { binding.close(); release.countDown(); assertTrue(drained.await(10, TimeUnit.SECONDS)); unmockkStatic(KeyCachingService::class) }
   }
 
   @Test fun `active transfer releases local resources when remote cleanup is saturated`() {

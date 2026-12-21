@@ -18,6 +18,23 @@ import org.signal.core.util.concurrent.SignalExecutors
 @RunWith(RobolectricTestRunner::class)
 @Config(manifest = Config.NONE, application = Application::class)
 class TranscriptionCleanupTest {
+  @Test fun `reserved teardown remains bounded and recovers after blocked work`() {
+    val entered = CountDownLatch(ScribeTeardownSlots.CAPACITY)
+    val release = CountDownLatch(1)
+    val finished = CountDownLatch(ScribeTeardownSlots.CAPACITY)
+    val reservations = (1..ScribeTeardownSlots.CAPACITY).map { requireNotNull(ScribeTeardownSlots.reserve()) }
+    try {
+      reservations.forEach { it.submit { entered.countDown(); try { release.await() } finally { finished.countDown() } } }
+      assertTrue(entered.await(10, TimeUnit.SECONDS))
+      assertTrue(ScribeTeardownSlots.reserve() == null)
+    } finally { release.countDown(); assertTrue(finished.await(10, TimeUnit.SECONDS)) }
+    val deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(10)
+    var recovered: ScribeTeardownSlots.Reservation? = null
+    while (recovered == null && System.nanoTime() < deadline) { recovered = ScribeTeardownSlots.reserve(); if (recovered == null) Thread.yield() }
+    assertTrue(recovered != null)
+    recovered?.release()
+  }
+
   @Test fun `blocked remote cleanup does not delay another binding`() {
     val executor = Executors.newFixedThreadPool(2)
     val entered = CountDownLatch(1)

@@ -11,26 +11,28 @@ import android.system.OsConstants
 import java.io.InputStream
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.ArrayBlockingQueue
-import java.util.concurrent.RejectedExecutionException
 import java.util.concurrent.ThreadPoolExecutor
+import java.util.concurrent.Semaphore
 import java.util.concurrent.TimeUnit
-import org.signal.core.util.logging.Log
 
 /** Takes ownership even when pipe creation fails. */
-internal fun revocableAudio(input: InputStream): RevocableAudio = try {
-  RevocableAudio(input)
-} catch (error: Throwable) {
-  runCatching { input.close() }
-  throw error
+internal fun revocableAudio(input: InputStream): RevocableAudio {
+  if (!ScribeSourceCleanupDispatcher.reserve()) {
+    input.close()
+    throw IllegalStateException("Audio cleanup capacity unavailable")
+  }
+  return try {
+    RevocableAudio(input)
+  } catch (error: Throwable) {
+    try { runCatching { input.close() } } finally { ScribeSourceCleanupDispatcher.release() }
+    throw error
+  }
 }
 
 /** One-pass pipe. Revocation prevents further writes; it cannot erase bytes already received. */
 internal class RevocableAudio(private val input: InputStream) : AutoCloseable {
   private val revoked = AtomicBoolean()
-  private val inputClosing = AtomicBoolean()
-  private val inputCloseLock = Any()
-  private var inputCloseRequested = false
-  private var inputCloseRejected = false
+  private val inputCloseRequested = AtomicBoolean()
   private val writerClosing = AtomicBoolean()
   private val readerClosing = AtomicBoolean()
   private val writeLock = Any()
@@ -65,14 +67,20 @@ internal class RevocableAudio(private val input: InputStream) : AutoCloseable {
         closeWriter("Audio transfer failed")
       } finally {
         buffer.fill(0)
-        closeInput()
+        requestInputClose()
       }
     }, "scribe-audio").start()
   }
 
   fun revoke() { synchronized(writeLock) { revoked.set(true) } }
 
-  private fun closeInput() { if (inputClosing.compareAndSet(false, true)) runCatching { input.close() } }
+  private fun requestInputClose() {
+    if (inputCloseRequested.compareAndSet(false, true)) {
+      ScribeSourceCleanupDispatcher.submit(Runnable {
+        try { runCatching { input.close() } } finally { ScribeSourceCleanupDispatcher.release() }
+      })
+    }
+  }
 
   private fun closeWriter(error: String?) = synchronized(writeLock) {
     if (writerClosing.compareAndSet(false, true)) runCatching { if (error == null) writeEnd.close() else writeEnd.closeWithError(error) }
@@ -83,28 +91,18 @@ internal class RevocableAudio(private val input: InputStream) : AutoCloseable {
     revoke()
     closeWriter("Audio revoked")
     if (readerClosing.compareAndSet(false, true)) runCatching { readEnd.close() }
-    synchronized(inputCloseLock) {
-      if (!inputCloseRequested) {
-        inputCloseRequested = true
-        inputCloseRejected = !ScribeSourceCleanupDispatcher.submit(Runnable { closeInput() })
-      }
-    }
-  }
-  /** Call on the submission worker after close; never on the vault revocation path. */
-  fun closeRejectedSource() {
-    val rejected = synchronized(inputCloseLock) { inputCloseRejected }
-    if (rejected) closeInput()
+    requestInputClose()
   }
 }
 
-/** Local source closure is bounded separately from remote Binder cleanup. */
+/** A reservation guarantees a source-close slot before the source is admitted. */
 internal object ScribeSourceCleanupDispatcher {
-  private val TAG = Log.tag(ScribeSourceCleanupDispatcher::class.java)
   internal const val WORKERS = 2
-  internal const val QUEUE_CAPACITY = 16
-  private val executor = ThreadPoolExecutor(WORKERS, WORKERS, 0, TimeUnit.SECONDS, ArrayBlockingQueue(QUEUE_CAPACITY), { task ->
+  private val permits = Semaphore(WORKERS)
+  private val executor = ThreadPoolExecutor(WORKERS, WORKERS, 0, TimeUnit.SECONDS, ArrayBlockingQueue(WORKERS), { task ->
     Thread(task, "scribe-source-close").apply { isDaemon = true }
   })
-  fun submit(task: Runnable): Boolean = try { executor.execute(task); true }
-  catch (_: RejectedExecutionException) { Log.w(TAG, "Source closure capacity exhausted; closure is unconfirmed"); false }
+  fun reserve(): Boolean = permits.tryAcquire()
+  fun release() = permits.release()
+  fun submit(task: Runnable) { executor.execute(task) }
 }

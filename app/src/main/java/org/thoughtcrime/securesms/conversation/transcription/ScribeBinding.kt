@@ -44,6 +44,8 @@ internal class ScribeBinding(
   private val app = context.applicationContext
   private val closed = AtomicBoolean()
   private val cleaned = AtomicBoolean()
+  private var teardownReservation: ScribeTeardownSlots.Reservation? = null
+  private var handshakeStarted = false
   private val localReleased = AtomicBoolean()
   private val ready = AtomicBoolean()
   private sealed interface Publication { val id: Long }
@@ -179,7 +181,7 @@ internal class ScribeBinding(
       submission = submitted
       id
     }
-    if (requestId == 0L) { transfer.close(); transfer.closeRejectedSource(); return 0L }
+    if (requestId == 0L) { transfer.close(); return 0L }
     var ambiguous = false
     val id = try {
       if (streaming) service.transcribeSegments(generation, requestId, transfer.readEnd, mimeType, callback)
@@ -187,11 +189,21 @@ internal class ScribeBinding(
     } catch (_: Exception) { ambiguous = true; 0L }
     submitted.accepted = id == requestId || ambiguous
     var shouldCancel = false
+    var shouldClose = false
     val start = synchronized(lock) {
       if (ambiguous) teardownUnconfirmed = true
       if (submission === submitted) submission = null
       val shouldStart = if (id == requestId && !closed.get() && audio === transfer && request.matches(id)) true else {
-        if (audio === transfer) {
+        if (closed.get() && teardownReservation != null && audio === transfer) {
+          shouldCancel = false
+        } else if (audio === transfer && teardownReservation != null && (ambiguous || id > 0)) {
+          teardownUnconfirmed = true
+          closed.set(true)
+          ready.set(false)
+          result.set(null)
+          transfer.revoke()
+          shouldClose = true
+        } else if (audio === transfer) {
           audio = null
           request.clear()
           val pending = result.get()
@@ -206,7 +218,7 @@ internal class ScribeBinding(
     }
     if (start) transfer.start() else {
       transfer.close()
-      transfer.closeRejectedSource()
+      if (shouldClose) close()
       val cancelId = if (ambiguous && shouldCancel) requestId else if (id > 0 && shouldCancel) id else 0L
       if (cancelId > 0) ScribeCleanupDispatcher.submit(Runnable { runCatching { service.cancel(generation, cancelId, callback) } })
     }
@@ -224,13 +236,14 @@ internal class ScribeBinding(
           binder.linkToDeath(death, 0)
           remoteBinder = binder
           remote = service
+          handshakeStarted = true
         }
         executor.execute {
           try { if (!closed.get()) generation = service.handshake(challenge, callback) }
           catch (_: Exception) { scheduleClose() }
-          finally { handshakeReturned.countDown(); if (closed.get()) ScribeCleanupDispatcher.submit(Runnable { runCatching { service.closeHandshake(generation, callback) } }) }
+          finally { handshakeReturned.countDown() }
         }
-      } catch (_: Exception) { scheduleClose() }
+      } catch (_: Exception) { handshakeReturned.countDown(); scheduleClose() }
     }
     override fun onServiceDisconnected(name: ComponentName) { scheduleClose() }
     override fun onBindingDied(name: ComponentName) { scheduleClose() }
@@ -247,14 +260,16 @@ internal class ScribeBinding(
   fun bind(): Boolean {
     if (!TranscriptionSessions.register(this)) return false
     val verified = identity.service() ?: run { TranscriptionSessions.remove(this); return false }
+    val reservation = ScribeTeardownSlots.reserve() ?: run { TranscriptionSessions.remove(this); return false }
     val started = synchronized(lock) {
       if (closed.get() || binding || bound || receiverRegistered) false else {
+        teardownReservation = reservation
         binding = true
         expected = verified
         true
       }
     }
-    if (!started) { TranscriptionSessions.remove(this); return false }
+    if (!started) { reservation.release(); TranscriptionSessions.remove(this); return false }
     var boundSuccessfully = false
     var bindAttempted = false
     try {
@@ -279,7 +294,7 @@ internal class ScribeBinding(
         if (!boundSuccessfully && receiverRegistered) { receiverRegistered = false; true } else false
       }
       if (removeReceiver) runCatching { app.unregisterReceiver(replaced) }
-      if (!boundSuccessfully) TranscriptionSessions.remove(this)
+      if (!boundSuccessfully) close()
     }
     return boundSuccessfully
   }
@@ -294,7 +309,9 @@ internal class ScribeBinding(
   }
 
   /** Call off the main thread. False means termination was not confirmed. */
-  fun cancel(): Boolean {
+  fun cancel(): Boolean = cancel(false)
+
+  private fun cancel(waitForSubmission: Boolean): Boolean {
     var transfer: RevocableAudio? = null
     var id = 0L
     var pending: Submission? = null
@@ -322,7 +339,7 @@ internal class ScribeBinding(
     }
     try {
       transfer?.close()
-      val submitted = try { pending?.done?.let(awaitSubmission) ?: true } catch (_: InterruptedException) { Thread.currentThread().interrupt(); false }
+      val submitted = try { pending?.done?.let { if (waitForSubmission) { it.await(); true } else awaitSubmission(it) } ?: true } catch (_: InterruptedException) { Thread.currentThread().interrupt(); false }
       val needsRemote = id > 0 && (pending == null || pending?.accepted == true)
       if (!submitted) {
         val lateReply = synchronized(lock) {
@@ -340,16 +357,14 @@ internal class ScribeBinding(
     }
   }
 
-  private fun scheduleClose() {
-    releaseLocal()
-    ScribeCleanupDispatcher.submit(Runnable { close() })
-  }
+  private fun scheduleClose() { close() }
 
   /** Revoke and release local Android resources independently of remote cleanup. */
   internal fun releaseLocal() {
     revoke()
     val transfer = synchronized(lock) { audio }
     transfer?.close()
+    requestTeardown()
     if (!localReleased.compareAndSet(false, true)) return
     TranscriptionSessions.remove(this)
     val resources = synchronized(lock) {
@@ -361,10 +376,16 @@ internal class ScribeBinding(
     listener.onDisconnected()
   }
 
-  override fun close() {
-    releaseLocal()
+  private fun requestTeardown() {
+    val reservation = synchronized(lock) { teardownReservation } ?: return
     if (!cleaned.compareAndSet(false, true)) return
-    cancel()
-    runCatching { remote?.closeHandshake(generation, callback) }
+    reservation.submit {
+      val waitForHandshake = synchronized(lock) { handshakeStarted }
+      if (waitForHandshake) handshakeReturned.await()
+      cancel(true)
+      runCatching { remote?.closeHandshake(generation, callback) }
+    }
   }
+
+  override fun close() { releaseLocal() }
 }

@@ -21,36 +21,52 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(manifest = Config.NONE, application = Application::class)
 class RevocableAudioTest {
-  @Test fun `source cleanup saturation preserves pipe revocation and one close owner`() {
-    val occupied = CountDownLatch(ScribeSourceCleanupDispatcher.WORKERS)
-    val releaseWorkers = CountDownLatch(1)
-    val drained = CountDownLatch(ScribeSourceCleanupDispatcher.WORKERS + ScribeSourceCleanupDispatcher.QUEUE_CAPACITY)
+  @Test fun `admission remains bounded while close is blocked and recovers after release`() {
+    val entered = CountDownLatch(ScribeSourceCleanupDispatcher.WORKERS)
+    val release = CountDownLatch(1)
+    val finished = CountDownLatch(ScribeSourceCleanupDispatcher.WORKERS)
+    val transfers = (1..ScribeSourceCleanupDispatcher.WORKERS).map {
+      revocableAudio(object : InputStream() {
+        override fun read(): Int = -1
+        override fun close() { entered.countDown(); try { release.await() } finally { finished.countDown() } }
+      })
+    }
+    var rejectedClosed = false
+    try {
+      transfers.forEach { it.close() }
+      assertTrue(entered.await(10, TimeUnit.SECONDS))
+      assertThrows(IllegalStateException::class.java) {
+        revocableAudio(object : ByteArrayInputStream(byteArrayOf()) { override fun close() { rejectedClosed = true; super.close() } })
+      }
+      assertTrue(rejectedClosed)
+    } finally { release.countDown(); assertTrue(finished.await(10, TimeUnit.SECONDS)) }
+    val deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(10)
+    var next: RevocableAudio? = null
+    while (next == null && System.nanoTime() < deadline) {
+      next = runCatching { revocableAudio(ByteArrayInputStream(byteArrayOf())) }.getOrNull()
+      if (next == null) Thread.yield()
+    }
+    assertNotNull(next)
+    next?.close()
+  }
+
+  @Test fun `revocation closes a source whose read waits for close once`() {
     val reading = CountDownLatch(1)
-    val releaseRead = CountDownLatch(1)
     val closed = CountDownLatch(1)
-    val closeCount = AtomicInteger()
+    val count = AtomicInteger()
     val input = object : InputStream() {
-      override fun read(): Int { reading.countDown(); releaseRead.await(); return -1 }
-      override fun close() { closeCount.incrementAndGet(); closed.countDown() }
+      override fun read(): Int { reading.countDown(); closed.await(); return -1 }
+      override fun close() { count.incrementAndGet(); closed.countDown() }
     }
     val audio = revocableAudio(input)
-    val readFd = audio.readEnd.fileDescriptor
-    try {
-      repeat(ScribeSourceCleanupDispatcher.WORKERS) {
-        assertTrue(ScribeSourceCleanupDispatcher.submit(Runnable { occupied.countDown(); try { releaseWorkers.await() } finally { drained.countDown() } }))
-      }
-      assertTrue(occupied.await(10, TimeUnit.SECONDS))
-      repeat(ScribeSourceCleanupDispatcher.QUEUE_CAPACITY) { assertTrue(ScribeSourceCleanupDispatcher.submit(Runnable { drained.countDown() })) }
-      audio.start()
-      assertTrue(reading.await(10, TimeUnit.SECONDS))
-      audio.close()
-      audio.close()
-      assertFalse(readFd.valid())
-      assertEquals(0, closeCount.get())
-      releaseRead.countDown()
-      assertTrue(closed.await(10, TimeUnit.SECONDS))
-      assertEquals(1, closeCount.get())
-    } finally { releaseRead.countDown(); releaseWorkers.countDown(); assertTrue(drained.await(10, TimeUnit.SECONDS)); audio.close() }
+    val fd = audio.readEnd.fileDescriptor
+    audio.start()
+    assertTrue(reading.await(10, TimeUnit.SECONDS))
+    audio.close()
+    audio.close()
+    assertFalse(fd.valid())
+    assertTrue(closed.await(10, TimeUnit.SECONDS))
+    assertEquals(1, count.get())
   }
 
   @Test fun `pipe creation failure closes the owned input`() {

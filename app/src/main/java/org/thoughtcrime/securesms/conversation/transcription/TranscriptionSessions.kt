@@ -57,11 +57,7 @@ object TranscriptionSessions {
       bindings
     }
     snapshot.forEach { it.releaseLocal() }
-    dispatchCleanup(snapshot.map { session -> { session.close() } }, ::dispatch)
-  }
-
-  private fun dispatch(cleanup: Runnable) {
-    ScribeCleanupDispatcher.submit(cleanup)
+    snapshot.forEach { it.close() }
   }
 
   internal fun publish(session: ScribeBinding, action: () -> Unit): Boolean = synchronized(lock) {

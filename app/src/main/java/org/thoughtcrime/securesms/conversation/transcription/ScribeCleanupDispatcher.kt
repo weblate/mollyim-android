@@ -24,3 +24,20 @@ internal object ScribeCleanupDispatcher {
     false
   }
 }
+
+/** Capacity is claimed before binding and held until that binding's teardown finishes. */
+internal object ScribeTeardownSlots {
+  internal const val CAPACITY = 4
+  private val permits = java.util.concurrent.Semaphore(CAPACITY)
+  private val executor = ThreadPoolExecutor(CAPACITY, CAPACITY, 0, TimeUnit.SECONDS, ArrayBlockingQueue(CAPACITY), { task ->
+    Thread(task, "scribe-teardown").apply { isDaemon = true }
+  })
+  class Reservation internal constructor() {
+    private val used = java.util.concurrent.atomic.AtomicBoolean()
+    fun release() { if (used.compareAndSet(false, true)) permits.release() }
+    fun submit(action: () -> Unit) {
+      if (used.compareAndSet(false, true)) executor.execute { try { action() } finally { permits.release() } }
+    }
+  }
+  fun reserve(): Reservation? = if (permits.tryAcquire()) Reservation() else null
+}

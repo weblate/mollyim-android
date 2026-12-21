@@ -180,7 +180,7 @@ internal class ScribeController(
     binding.releaseLocal()
     clear()
     TranscriptionSessions.removeClear(this)
-    ScribeCleanupDispatcher.submit(Runnable { binding.close() })
+    binding.close()
   }
 }
 
