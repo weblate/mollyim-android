@@ -99,11 +99,12 @@ internal class RevocableAudio(private val input: InputStream) : AutoCloseable {
 
 /** Local source closure is bounded separately from remote Binder cleanup. */
 internal object ScribeSourceCleanupDispatcher {
+  private val TAG = Log.tag(ScribeSourceCleanupDispatcher::class.java)
   internal const val WORKERS = 2
   internal const val QUEUE_CAPACITY = 16
   private val executor = ThreadPoolExecutor(WORKERS, WORKERS, 0, TimeUnit.SECONDS, ArrayBlockingQueue(QUEUE_CAPACITY), { task ->
     Thread(task, "scribe-source-close").apply { isDaemon = true }
   })
   fun submit(task: Runnable): Boolean = try { executor.execute(task); true }
-  catch (_: RejectedExecutionException) { Log.w("RevocableAudio", "Source closure capacity exhausted; closure is unconfirmed"); false }
+  catch (_: RejectedExecutionException) { Log.w(TAG, "Source closure capacity exhausted; closure is unconfirmed"); false }
 }
