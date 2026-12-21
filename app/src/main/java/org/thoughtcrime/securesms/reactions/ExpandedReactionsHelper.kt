@@ -16,10 +16,10 @@ object ExpandedReactionsHelper {
 
   data class ReactionPillModel(
     val baseEmoji: String?,
-    val displayEmoji: String?,
-    val count: Int,
+    @JvmField val displayEmoji: String?,
+    @JvmField val count: Int,
     val lastSeen: Long,
-    val userWasSender: Boolean,
+    @JvmField val userWasSender: Boolean,
     val messageSenderReacted: Boolean
   ) : Comparable<ReactionPillModel> {
 
