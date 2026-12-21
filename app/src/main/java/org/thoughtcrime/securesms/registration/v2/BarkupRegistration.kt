@@ -122,7 +122,7 @@ internal class BarkupRegistration : ComputerBackupSource {
     return try {
       repository.fetchSnapshot(
         source(backupUri).session, requireNotNull(backupUri.lastPathSegment),
-        downloadMedia = false, context = context, messageBackupKey = aep.deriveMessageBackupKey()
+        downloadMedia = false, checkActive = { source(backupUri) }, context = context, messageBackupKey = aep.deriveMessageBackupKey()
       )
       true
     } catch (_: BarkupInvalidKeyException) {

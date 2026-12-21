@@ -221,7 +221,7 @@ private fun rememberComputerConnection(id: String): String? {
       try {
         while (active() != null) {
           route = try {
-            client.snapshots()
+            client.snapshotsCancellable()
             client.activeRoute?.host
           } catch (_: IOException) {
             ""

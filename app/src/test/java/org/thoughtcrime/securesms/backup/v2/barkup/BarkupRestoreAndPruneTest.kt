@@ -20,6 +20,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import okhttp3.OkHttpClient
 import okio.ByteString.Companion.toByteString
 import org.bouncycastle.asn1.x500.X500Name
@@ -1101,7 +1102,7 @@ class BarkupRestoreAndPruneTest {
   }
 
   @Test
-  fun `importSnapshot runs on IO, hands off media inside runImport in isolated subdir, and cleans up on failure or cancel`() {
+  fun `importSnapshot runs on IO, hands off media after runImport in isolated subdir, and cleans up on failure or cancel`() {
     val context = ApplicationProvider.getApplicationContext<Context>()
     val fixture = createSnapshotFixture()
     val ts = "2026-11-27-12-34-56"
@@ -1176,7 +1177,7 @@ class BarkupRestoreAndPruneTest {
         assertEquals(RestoreResult.success(LocalArchiver.RestoreSuccess.FullSuccess), result)
         assertNotEquals("importSnapshot must run on Dispatchers.IO", callerThreadName, runImportThread.get())
         assertEquals(
-          listOf("enterRunImport", "importBackup", "onMediaStaged", "exitRunImport", "afterRunImport"),
+          listOf("enterRunImport", "importBackup", "exitRunImport", "afterRunImport", "onMediaStaged"),
           events.toList()
         )
         val firstHandoff = requireNotNull(handedOffRoot.get())
@@ -1189,6 +1190,25 @@ class BarkupRestoreAndPruneTest {
         repo.fetchSnapshot(otherSession, timestamp = ts, downloadMedia = false)
         assertTrue("Handed-off media must remain intact for async media job", firstPhoto.isFile)
         assertArrayEquals(fixture.photoCipher, firstPhoto.readBytes())
+
+        // The database can succeed before registration fails to apply the recovery key.
+        val beforeKeyFailure = File(staging, "handoffs").list()?.toSet().orEmpty()
+        assertThrows(IllegalStateException::class.java) {
+          runBlocking {
+            repo.importSnapshot(
+              context = context,
+              session = session,
+              selfData = dummySelfData(),
+              messageBackupKey = fixture.key,
+              onMediaStaged = { throw AssertionError("Media queued before key adoption") },
+              runImport = { importBackup ->
+                importBackup()
+                error("Key adoption failed")
+              }
+            )
+          }
+        }
+        assertEquals(beforeKeyFailure, File(staging, "handoffs").list()?.toSet().orEmpty())
 
         // Terminal failure in LocalArchiver.import cleans up its own handoff directory without touching firstHandoff
         val handoffsBeforeFailure = File(staging, "handoffs").list()?.toSet().orEmpty()
@@ -1278,6 +1298,29 @@ class BarkupRestoreAndPruneTest {
       val session = BarkupRestoreSession(server.api, "tok-space")
       assertIoError("Insufficient storage space") {
         repo.fetchSnapshot(session, timestamp = ts, downloadMedia = false)
+      }
+    }
+  }
+
+  @Test
+  fun `closing details cancels a snapshot probe before the server replies`() {
+    val started = CountDownLatch(1)
+    val release = CountDownLatch(1)
+    MockBarkupServer(tls) { exchange ->
+      started.countDown()
+      release.await(15, TimeUnit.SECONDS)
+      runCatching { MockResponse(200, "[]".toByteArray()).writeTo(exchange) }
+    }.use { server ->
+      val client = BarkupClient(server.api, "tok-probe", tls.httpClient())
+      try {
+        runBlocking {
+          val probe = async(Dispatchers.Default) { client.snapshotsCancellable() }
+          assertTrue(started.await(5, TimeUnit.SECONDS))
+          withTimeout(5_000) { probe.cancelAndJoin() }
+          assertTrue(probe.isCancelled)
+        }
+      } finally {
+        release.countDown()
       }
     }
   }

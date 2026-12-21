@@ -191,10 +191,14 @@ internal class BarkupClient(
     }
   }
 
-  suspend fun redeemCancellable(offer: BarkupOffer): BarkupCredentials = coroutineScope {
+  suspend fun redeemCancellable(offer: BarkupOffer): BarkupCredentials = cancellable { redeem(offer) }
+
+  suspend fun snapshotsCancellable(): List<String> = cancellable { snapshots() }
+
+  private suspend fun <T> cancellable(request: () -> T): T = coroutineScope {
     suspendCancellableCoroutine { continuation ->
       val worker = launch(Dispatchers.IO) {
-        continuation.resumeWith(runCatching { redeem(offer) })
+        continuation.resumeWith(runCatching(request))
       }
       continuation.invokeOnCancellation {
         cancel()

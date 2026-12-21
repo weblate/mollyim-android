@@ -493,7 +493,7 @@ internal class BarkupRestoreRepository(
    * 2. Verifies `metadata.version <= LocalArchiver.VERSION` and [messageBackupKey] decrypts `main` BEFORE fetching `files`.
    * 3. Fetches and parses `files` manifest, then downloads referenced media objects via chunked Range transfers.
    * 4. Promotes staged files to an isolated handoff directory so subsequent restores cannot interfere with async media jobs.
-   * 5. Imports the V2 archive via [LocalArchiver.import], invoking [onMediaStaged] inside [runImport] right after `importBackup()` succeeds.
+   * 5. Imports the V2 archive via [LocalArchiver.import], handing off media only after registration applies the recovery key.
    */
   suspend fun importSnapshot(
     context: Context,
@@ -590,9 +590,8 @@ internal class BarkupRestoreRepository(
     coroutineContext.ensureActive()
     activeCheck()
 
-    var mediaHandedOff = false
     val result = try {
-      LocalArchiver.import(
+      val restored = LocalArchiver.import(
         snapshotFileSystem = handoffStaged.openSnapshotFileSystem(context),
         selfData = selfData,
         messageBackupKey = messageBackupKey,
@@ -600,22 +599,18 @@ internal class BarkupRestoreRepository(
           runImport {
             coroutineContext.ensureActive()
             activeCheck()
-            val importResult = importBackup()
-            if (importResult is ImportResult.Success) {
-              onMediaStaged(handoffStaged.archiveRoot)
-              mediaHandedOff = true
-            }
-            importResult
+            importBackup()
           }
         }
       )
+      // Registration can still fail after the database import, during key adoption.
+      if (restored is Result.Success) onMediaStaged(handoffStaged.archiveRoot)
+      restored
     } catch (error: Throwable) {
-      if (!mediaHandedOff) {
-        withStagingLock { deleteTreeNoFollow(handoffStaged.archiveRoot) }
-      }
+      withStagingLock { deleteTreeNoFollow(handoffStaged.archiveRoot) }
       throw error
     }
-    if (result !is Result.Success && !mediaHandedOff) {
+    if (result !is Result.Success) {
       withStagingLock { deleteTreeNoFollow(handoffStaged.archiveRoot) }
     }
     result

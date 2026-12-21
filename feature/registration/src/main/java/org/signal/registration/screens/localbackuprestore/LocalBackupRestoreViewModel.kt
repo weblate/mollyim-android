@@ -72,7 +72,13 @@ class LocalBackupRestoreViewModel(
         stateEmitter(state.copy(storageCapable = event.state.storageCapable))
       }
       is LocalBackupRestoreEvents.PickBackupFolder -> {
-        stateEmitter(state.copy(launchFolderPicker = true))
+        val source = state.selectedFolderUri
+        if (state.restorePhase == LocalBackupRestoreState.RestorePhase.Error && source?.scheme == "barkup") {
+          stateEmitter(state.copy(restorePhase = LocalBackupRestoreState.RestorePhase.Scanning, errorMessage = null))
+          scanFolder(source)
+        } else {
+          stateEmitter(state.copy(launchFolderPicker = true))
+        }
       }
       is LocalBackupRestoreEvents.BackupFolderSelected -> {
         stateEmitter(applyBackupFolderSelected(state, event.uri))
@@ -223,6 +229,7 @@ class LocalBackupRestoreViewModel(
         Log.w(TAG, "Error scanning backup folder", e)
         _state.value = LocalBackupRestoreState(
           restorePhase = LocalBackupRestoreState.RestorePhase.Error,
+          selectedFolderUri = uri,
           errorMessage = e.message,
           storageCapable = _state.value.storageCapable
         )

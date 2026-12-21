@@ -103,6 +103,20 @@ class LocalBackupRestoreViewModelTest {
     assertThat(emittedStates.last().launchFolderPicker).isTrue()
   }
 
+  @Test
+  fun `retry after a computer scan failure lists the same source without a folder picker`() = runTest {
+    val viewModel = createViewModel(isPreRegistration = false)
+    val source = mockk<Uri>()
+    every { source.scheme } returns "barkup"
+    val state = LocalBackupRestoreState(restorePhase = LocalBackupRestoreState.RestorePhase.Error, selectedFolderUri = source)
+
+    viewModel.applyEvent(state, LocalBackupRestoreEvents.PickBackupFolder, stateEmitter)
+
+    assertThat(emittedStates.single().restorePhase).isEqualTo(LocalBackupRestoreState.RestorePhase.Scanning)
+    assertThat(emittedStates.single().launchFolderPicker).isEqualTo(false)
+    coVerify(exactly = 1) { mockRepository.scanLocalBackupFolder(source) }
+  }
+
   // ==================== BackupFolderSelected Tests ====================
 
   @Test
