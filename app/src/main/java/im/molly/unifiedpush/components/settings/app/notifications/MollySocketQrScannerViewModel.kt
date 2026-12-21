@@ -34,6 +34,12 @@ class MollySocketQrScannerViewModel : ViewModel() {
     )
   }
 
+  fun onManualInputChanged() {
+    if (state.value.manualLookupError != null) {
+      _state.value = state.value.copy(manualLookupError = null)
+    }
+  }
+
   fun onManualEntryDismissed() {
     cancelManualLookup()
     manualEntryOwnsScanner = false
@@ -69,7 +75,7 @@ class MollySocketQrScannerViewModel : ViewModel() {
       manualLookupInProgress = true
     )
 
-    manualLookupDisposable = MollySocketQrScanRepository.lookupQrLink(data)
+    manualLookupDisposable = MollySocketQrScanRepository.lookupQrLink(data, allowExpiredForRouting = false)
       .observeOn(AndroidSchedulers.mainThread())
       .subscribe { result ->
         if (generation != requestGeneration || !manualEntryOwnsScanner) return@subscribe

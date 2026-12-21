@@ -103,11 +103,11 @@ internal class BarkupArchive(private val root: File, private val clock: Clock = 
           name = { MediaName.forLocalBackupFilename(attachment.plaintextHash, attachment.localBackupKey.key).name },
           length = { attachment.cipherLength }
         ) { output ->
-          val input = source() ?: throw IOException("Missing Barkup attachment")
+          val input = source() ?: throw BarkupSourceUnavailable()
           PaddingInputStream(input, attachment.size).use { padded ->
             AttachmentCipherOutputStream(attachment.localBackupKey.key, null, output).use { ciphertext ->
               val copied = StreamUtil.copy(padded, ciphertext, false, false)
-              if (copied != PaddingInputStream.getPaddedSize(attachment.size)) throw IOException("Incomplete Barkup attachment")
+              if (copied != PaddingInputStream.getPaddedSize(attachment.size)) throw BarkupSourceUnavailable()
             }
           }
         }
@@ -175,6 +175,23 @@ internal class BarkupArchive(private val root: File, private val clock: Clock = 
       val serverMedia = client.mediaInventory()
       val manifest = File(pending, SnapshotFileSystem.FILES_NAME)
       val plan = File(pending, "plan")
+      val owner = File(pending, "owner").readText(Charsets.US_ASCII)
+      val progress = BarkupMediaCounter(owner)
+      // Staged files belong to this increment, even after a retry finds them on the server.
+      plan.forEachLine(Charsets.US_ASCII) { line ->
+        checkActive()
+        val name = line.substringBefore(' ')
+        val length = line.substringAfter(' ', "").toLongOrNull()
+        if (!BARKUP_MEDIA_NAME.matches(name) || length == null || length <= 0L) throw IOException("Invalid Barkup media plan")
+        val staged = File(pending, "media/$name").isFile
+        val present = serverMedia[name] == length
+        if (!staged && !present) throw BarkupMissingMedia()
+        progress.include(length, staged, present && File(pending, "confirmed/$name").isFile)
+      }
+      fun report(offset: Long = 0, finishing: Boolean = false) {
+        client.activeRoute?.let { BarkupProgress.latest.value = progress.snapshot(it.host, offset, finishing) }
+      }
+      report()
       plan.forEachLine(Charsets.US_ASCII) { line ->
         checkActive()
         val name = line.substringBefore(' ')
@@ -185,10 +202,13 @@ internal class BarkupArchive(private val root: File, private val clock: Clock = 
         if (serverMedia[name] == length && (!ciphertext.isFile || done.isFile)) return@forEachLine
         if (!ciphertext.isFile) throw BarkupMissingMedia()
         if (ciphertext.length() != length) throw IOException("Invalid staged Barkup media")
-        client.uploadMedia(name, ciphertext, FileSession(File(pending, "uploads/$name")))
+        client.uploadMedia(name, ciphertext, FileSession(File(pending, "uploads/$name"))) { report(it) }
+        progress.complete(length)
+        report()
         mark(done)
       }
 
+      report(finishing = true)
       // The manifest is created only after all its media objects have been confirmed.
       if (!manifest.isFile) {
         val temporaryManifest = File(pending, "files.tmp")
@@ -227,6 +247,8 @@ internal class BarkupArchive(private val root: File, private val clock: Clock = 
         }
       }
       throw error
+    } finally {
+      BarkupProgress.latest.value = null
     }
   }
 
@@ -269,7 +291,7 @@ internal class BarkupArchive(private val root: File, private val clock: Clock = 
 
     fun checkFailure() {
       val error = failure.get() ?: return
-      if (error is BarkupInactive) throw error
+      if (error is BarkupInactive || error is BarkupSourceUnavailable) throw error
       throw IOException("Unable to stage a Barkup attachment", error)
     }
   }
@@ -318,4 +340,5 @@ private fun atomicText(file: File, text: String) {
 private fun mark(file: File) = atomicText(file, "1")
 
 internal class BarkupInactive : IOException("Barkup is no longer enabled for this account")
+internal class BarkupSourceUnavailable : IOException("Selected media is unavailable on this phone")
 internal class BarkupMissingMedia : IOException("Previously present Barkup media must be exported again")

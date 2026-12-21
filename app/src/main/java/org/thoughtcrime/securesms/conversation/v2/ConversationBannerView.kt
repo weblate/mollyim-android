@@ -65,7 +65,7 @@ class ConversationBannerView @JvmOverloads constructor(
   private val inlineTranslationBannerStub: Stub<ComposeView> by lazy { ViewUtil.findStubById(this, R.id.inline_translation_banner_stub) }
 
   private var inlineTranslationBannerHasWallpaper: Boolean? = null
-  private var onTurnOffInlineTranslation: (() -> Unit)? = null
+  private var onOptionsInlineTranslation: (() -> Unit)? = null
   private var inlineTranslationBannerLayoutListenerAttached = false
 
   var onInlineTranslationBannerLayoutChanged: (() -> Unit)? = null
@@ -197,9 +197,11 @@ class ConversationBannerView @JvmOverloads constructor(
     }
   }
 
-  fun showInlineTranslationBanner(hasWallpaper: Boolean, onTurnOff: () -> Unit) {
+  private var activeRoute: String? = null
+
+  fun showInlineTranslationBanner(hasWallpaper: Boolean, route: String, onOptions: () -> Unit) {
     if (!CollieFlags.inlineTranslation) return
-    onTurnOffInlineTranslation = onTurnOff
+    onOptionsInlineTranslation = onOptions
     val view = inlineTranslationBannerStub.get()
     if (!inlineTranslationBannerLayoutListenerAttached) {
       inlineTranslationBannerLayoutListenerAttached = true
@@ -210,14 +212,16 @@ class ConversationBannerView @JvmOverloads constructor(
       }
     }
     val wasVisible = view.visible
-    if (inlineTranslationBannerHasWallpaper != hasWallpaper || !wasVisible) {
+    if (activeRoute != route || inlineTranslationBannerHasWallpaper != hasWallpaper || !wasVisible) {
+      activeRoute = route
       inlineTranslationBannerHasWallpaper = hasWallpaper
       view.setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
       view.setContent {
         SignalTheme {
           InlineTranslationBanner(
+            route = route,
             hasWallpaper = hasWallpaper,
-            onTurnOff = { onTurnOffInlineTranslation?.invoke() }
+            onOptions = { onOptionsInlineTranslation?.invoke() }
           )
         }
       }
@@ -231,7 +235,7 @@ class ConversationBannerView @JvmOverloads constructor(
   fun hideInlineTranslationBanner() {
     val wasVisible = inlineTranslationBannerStub.isVisible
     inlineTranslationBannerHasWallpaper = null
-    onTurnOffInlineTranslation = null
+    onOptionsInlineTranslation = null
     hide(inlineTranslationBannerStub)
     if (wasVisible) {
       onInlineTranslationBannerLayoutChanged?.invoke()

@@ -119,6 +119,20 @@ class EnterAepForLocalBackupViewModelTest {
   }
 
   @Test
+  fun `temporary backup connection failure leaves recovery key available for retry`() = runTest {
+    val viewModel = createViewModel()
+    val initialState = EnterAepState(recoveryKey = AepInput.from(VALID_AEP))
+    coEvery { mockRepository.verifyLocalBackupKey(any(), any()) } throws java.io.IOException()
+
+    viewModel.applyEvent(initialState, EnterAepEvents.Submit, stateEmitter)
+
+    assertThat(emittedStates.last().registrationError).isEqualTo(RegistrationError.NetworkError)
+    assertThat(emittedStates.last().recoveryKey).isEqualTo(initialState.recoveryKey)
+    assertThat(emittedStates.last().isRegistering).isEqualTo(false)
+    coVerify(exactly = 0) { mockRepository.registerAccountWithRecoveryPassword(any(), any(), any(), any(), any(), any()) }
+  }
+
+  @Test
   fun `Submit with successful registration emits UserSuppliedAepSubmitted and Registered, then hands the key back`() = runTest {
     val viewModel = createViewModel()
     val aep = AccountEntropyPool(VALID_AEP)

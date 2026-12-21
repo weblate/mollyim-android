@@ -126,6 +126,33 @@ class DeviceSettingsTest {
   }
 
   @Test
+  fun textOnlyModeOverridesRoundTripByStableRecipientAndSkipUnmatchedChats() {
+    every { CollieFlags.textOnlyMode } returns true
+    val identity = "aci:10000000-0000-0000-0000-000000000001"
+    val textOnly = DeviceChatSettings.TEXT_ONLY
+    val source = RecipientId.from(42)
+    val target = RecipientId.from(73)
+    mockkObject(StableRecipientKeys, SignalDatabase.Companion)
+    try {
+      every { StableRecipientKeys.forEachRecipient(any()) } answers { firstArg<(Long, Boolean) -> Unit>()(source.toLong(), false) }
+      every { StableRecipientKeys.key(source) } returns identity
+      every { StableRecipientKeys.resolve(identity) } returns target
+      every { StableRecipientKeys.resolve("e164:+12345678") } returns null
+      every { SignalDatabase.runInTransaction<Boolean>(any()) } answers { firstArg<(SQLiteDatabase) -> Boolean>()(mockk()) }
+      SignalStore.settings.setChatTextOnlyModeEnabled(source.toLong(), true)
+      val captured = DeviceSettings.capture(context).filterKeys { it.startsWith("$textOnly/") }
+      assertEquals(mapOf("$textOnly/$identity" to "true"), captured)
+      SignalStore.settings.setChatTextOnlyModeEnabled(source.toLong(), false)
+      val applied = DeviceSettings.apply(context, captured + ("$textOnly/e164:+12345678" to "true"))
+      assertEquals(captured.keys, applied)
+      assertFalse(SignalStore.settings.isChatTextOnlyModeEnabled(source.toLong()))
+      assertTrue(SignalStore.settings.isChatTextOnlyModeEnabled(target.toLong()))
+    } finally {
+      unmockkObject(StableRecipientKeys, SignalDatabase.Companion)
+    }
+  }
+
+  @Test
   fun importedCallPolicyKeepsTheLocalAnchorAndUnselectedBlocks() {
     every { CollieFlags.callSafety } returns true
     CallPermissions.setDefault(CallContext.GROUP, CallPermission.BLOCK)
@@ -174,6 +201,12 @@ class DeviceSettingsTest {
     every { CollieFlags.usbLock } returns true
     every { CollieFlags.customMessageRetention } returns true
     assertEquals("POWER,ADB", DeviceSettings.validate(context, modes, "ADB,POWER"))
+    assertEquals("HOST_NON_AUDIO", DeviceSettings.validate(context, modes, "HOST_NON_AUDIO"))
+    assertEquals("HOST_AUDIO", DeviceSettings.validate(context, modes, "HOST_AUDIO"))
+    assertEquals(
+      "POWER,MTP,PTP,ADB,TETHERING,ACCESSORY,HOST_NON_AUDIO,HOST_AUDIO",
+      DeviceSettings.validate(context, modes, "HOST_AUDIO,HOST_NON_AUDIO,ACCESSORY,TETHERING,ADB,PTP,MTP,POWER")
+    )
     assertNull(DeviceSettings.validate(context, modes, "ADB,ADB"))
     assertNull(DeviceSettings.validate(context, modes, "UNKNOWN"))
     assertNull(DeviceSettings.validate(context, days, "-1"))

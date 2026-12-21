@@ -1229,10 +1229,14 @@ private fun EntryProviderScope<NavKey>.navigationEntries(
       }
     }
 
-    LocalBackupRestoreScreen(
-      state = state,
-      onEvent = { viewModel.onEvent(it) }
-    )
+    androidx.compose.runtime.CompositionLocalProvider(
+      org.signal.registration.screens.localbackuprestore.LocalComputerBackupSource provides (registrationRepository.storageController as? org.signal.registration.screens.localbackuprestore.ComputerBackupSource)
+    ) {
+      LocalBackupRestoreScreen(
+        state = state,
+        onEvent = { viewModel.onEvent(it) }
+      )
+    }
   }
 
   // -- Enter Backup Passphrase (V1)

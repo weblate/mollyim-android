@@ -4789,6 +4789,9 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
         }
 
         totalDeletedCount += deletedCount
+        if (deletedCount > 0) {
+          AppDependencies.databaseObserver.notifyMessageRemovalListeners(threadId)
+        }
       } while (deletedCount > 0)
     }
     SignalTrace.endSection()

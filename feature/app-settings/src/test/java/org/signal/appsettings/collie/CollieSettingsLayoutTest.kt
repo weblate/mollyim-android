@@ -23,4 +23,14 @@ class CollieSettingsLayoutTest : SignalLayoutStressTest() {
       onEvent = {}
     )
   }
+
+  @Test
+  fun `swipe to reply inline segmented row`() = assertPassesLayoutChecks {
+    CollieSettingsScreen(
+      state = LabsSettingsState(),
+      onEvent = {},
+      showSwipeToReplyDirection = true,
+      swipeToReplyTowardStart = false
+    )
+  }
 }

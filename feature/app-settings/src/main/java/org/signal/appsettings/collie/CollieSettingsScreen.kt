@@ -6,11 +6,23 @@
 package org.signal.appsettings.collie
 
 import androidx.annotation.VisibleForTesting
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
@@ -38,6 +50,8 @@ object CollieSettingsTestTags {
   const val ROW_APP_UPDATES = "collie-app-updates"
   const val SECTION_CHATS = "collie-chats-section"
   const val ROW_SWIPE_TO_REPLY = "collie-swipe-to-reply"
+  const val SWIPE_TO_REPLY_RIGHT = "collie-swipe-to-reply-right"
+  const val SWIPE_TO_REPLY_LEFT = "collie-swipe-to-reply-left"
   const val ROW_SWIPE_TO_ARCHIVE = "collie-swipe-to-archive"
   const val ROW_TEXT_FILTERS = "collie-text-filters"
   const val ROW_OFFLINE_TRANSLATION = "collie-offline-translation"
@@ -147,20 +161,38 @@ fun CollieSettingsScreen(
 
         if (showSwipeToReplyDirection) {
           item {
+            val isLtr = LocalLayoutDirection.current == LayoutDirection.Ltr
+            val rightValue = if (isLtr) "end" else "start"
+            val leftValue = if (isLtr) "start" else "end"
             val swipeRight = stringResource(R.string.CollieSwipeToReply__right)
             val swipeLeft = stringResource(R.string.CollieSwipeToReply__left)
-            val labels = if (LocalLayoutDirection.current == LayoutDirection.Ltr) {
-              arrayOf(swipeRight, swipeLeft)
-            } else {
-              arrayOf(swipeLeft, swipeRight)
-            }
+            val selectedValue = if (swipeToReplyTowardStart) "start" else "end"
+            val pointsRight = selectedValue == rightValue
 
-            Rows.RadioListRow(
-              text = stringResource(R.string.CollieSwipeToReply__title),
-              labels = labels,
-              values = arrayOf("end", "start"),
-              selectedValue = if (swipeToReplyTowardStart) "start" else "end",
+            CollieSegmentedSettingRow(
+              title = stringResource(R.string.CollieSwipeToReply__title),
+              options = listOf(
+                CollieSegmentedOption(
+                  value = rightValue,
+                  label = stringResource(R.string.CollieSwipeToReply__right_short),
+                  contentDescription = swipeRight,
+                  testTag = CollieSettingsTestTags.SWIPE_TO_REPLY_RIGHT
+                ),
+                CollieSegmentedOption(
+                  value = leftValue,
+                  label = stringResource(R.string.CollieSwipeToReply__left_short),
+                  contentDescription = swipeLeft,
+                  testTag = CollieSettingsTestTags.SWIPE_TO_REPLY_LEFT
+                )
+              ),
+              selectedValue = selectedValue,
               onSelected = { onSwipeToReplyDirectionChanged(it == "start") },
+              hint = {
+                SwipeToReplyGestureHint(
+                  pointsRight = pointsRight,
+                  label = if (pointsRight) swipeRight else swipeLeft
+                )
+              },
               modifier = Modifier.testTag(CollieSettingsTestTags.ROW_SWIPE_TO_REPLY)
             )
           }
@@ -415,6 +447,91 @@ fun CollieSettingsScreen(
         }
       }
     }
+  }
+}
+
+@Composable
+private fun SwipeToReplyGestureHint(
+  pointsRight: Boolean,
+  label: String
+) {
+  val iconTint = MaterialTheme.colorScheme.onSurfaceVariant
+  Row(
+    verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.spacedBy(8.dp)
+  ) {
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+      Surface(
+        shape = RoundedCornerShape(10.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+      ) {
+        Row(
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(4.dp),
+          modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+        ) {
+          if (pointsRight) {
+            Icon(
+              painter = SignalIcons.Reply.painter,
+              contentDescription = null,
+              tint = iconTint,
+              modifier = Modifier.size(14.dp)
+            )
+            PhysicalHorizontalArrow(pointsRight = true, color = iconTint)
+          } else {
+            PhysicalHorizontalArrow(pointsRight = false, color = iconTint)
+            Icon(
+              painter = SignalIcons.Reply.painter,
+              contentDescription = null,
+              tint = iconTint,
+              modifier = Modifier.size(14.dp)
+            )
+          }
+        }
+      }
+    }
+
+    Text(
+      text = label,
+      style = MaterialTheme.typography.bodySmall,
+      color = MaterialTheme.colorScheme.onSurfaceVariant
+    )
+  }
+}
+
+@Composable
+private fun PhysicalHorizontalArrow(
+  pointsRight: Boolean,
+  color: androidx.compose.ui.graphics.Color
+) {
+  Canvas(modifier = Modifier.size(width = 18.dp, height = 12.dp)) {
+    val midY = size.height / 2f
+    val stroke = 1.6.dp.toPx()
+    val head = 4.dp.toPx()
+    drawLine(
+      color = color,
+      start = Offset(0f, midY),
+      end = Offset(size.width, midY),
+      strokeWidth = stroke,
+      cap = StrokeCap.Round
+    )
+    val tipX = if (pointsRight) size.width else 0f
+    val backX = if (pointsRight) size.width - head else head
+    drawLine(
+      color = color,
+      start = Offset(backX, midY - head),
+      end = Offset(tipX, midY),
+      strokeWidth = stroke,
+      cap = StrokeCap.Round
+    )
+    drawLine(
+      color = color,
+      start = Offset(backX, midY + head),
+      end = Offset(tipX, midY),
+      strokeWidth = stroke,
+      cap = StrokeCap.Round
+    )
   }
 }
 

@@ -73,6 +73,10 @@ public class VoiceNotePlaybackService extends MediaSessionService {
     player.addListener(new VoiceNotePlayerEventListener());
 
     voiceNotePlayerCallback = new VoiceNotePlayerCallback(this, player);
+    player.setOnPlaybackCancelled(() -> {
+      voiceNotePlayerCallback.cancelPendingPlayback();
+      return kotlin.Unit.INSTANCE;
+    });
 
     final MediaSession session = buildMediaSession(false);
     if (session == null) {
@@ -231,10 +235,11 @@ public class VoiceNotePlaybackService extends MediaSessionService {
 
           if (attachment == null) {
             Log.d(TAG, "Removing media item at index " + i + " due to missing attachment.");
+            voiceNotePlayerCallback.cancelPendingPlayback(uri);
             boolean isCurrentlyPlaying = (i == player.getCurrentMediaItemIndex());
 
             if (isCurrentlyPlaying) {
-              player.stop();
+              player.stopScoped();
             }
 
             player.removeMediaItem(i);
@@ -279,7 +284,11 @@ public class VoiceNotePlaybackService extends MediaSessionService {
       return null;
     }
     try {
-      return new MediaSession.Builder(this, player).setCallback(voiceNotePlayerCallback).setId(SESSION_ID).build();
+      Player sessionPlayer = new VoiceNoteSessionPlayer(player, () -> {
+        voiceNotePlayerCallback.cancelPendingPlayback();
+        return kotlin.Unit.INSTANCE;
+      });
+      return new MediaSession.Builder(this, sessionPlayer).setCallback(voiceNotePlayerCallback).setId(SESSION_ID).build();
     } catch (IllegalStateException | IllegalArgumentException e) {
 
       if (isRetry) {

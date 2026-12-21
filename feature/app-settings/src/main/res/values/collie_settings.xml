@@ -34,6 +34,10 @@
     <string name="UsbLockSettings__tethering_description">USB networking</string>
     <string name="UsbLockSettings__accessory">USB accessory</string>
     <string name="UsbLockSettings__accessory_description">USB accessory mode (AOA docks or car kits); not USB-C audio adapters</string>
+    <string name="UsbLockSettings__host_non_audio">Non-audio peripherals</string>
+    <string name="UsbLockSettings__host_non_audio_description">Keyboards, drives, hubs, and mixed devices (including audio adapters with extra HID controls). Skips pure USB-C audio adapters; cannot stop OS driver exploits or instant keystroke injection before lock.</string>
+    <string name="UsbLockSettings__host_audio">Audio-only devices</string>
+    <string name="UsbLockSettings__host_audio_description">Digital USB-C headphones and USB audio adapters. Passive analog adapters are not reported by Android.</string>
     <string name="CollieSettings__protect_backup_key">Protect backup recovery key</string>
     <string name="CollieSettings__protect_backup_key_description">Require phone authentication to view or change the recovery key used by encrypted backups.</string>
     <string name="CollieSettings__recovery_pin_guard">Require PIN for recovery changes</string>

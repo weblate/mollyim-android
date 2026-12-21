@@ -16,6 +16,8 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.text.font.FontStyle
 import androidx.test.core.app.ApplicationProvider
@@ -30,6 +32,7 @@ import org.robolectric.annotation.Config
 import org.signal.core.ui.CoreUiDependenciesRule
 import org.signal.core.ui.compose.theme.SignalTheme
 import org.thoughtcrime.securesms.R
+import org.thoughtcrime.securesms.components.settings.TextFiltersSheetTestTags
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = Application::class)
@@ -82,13 +85,14 @@ class ChatTextFiltersRowTest {
   }
 
   @Test
-  fun `saving rules in dialog immediately updates trailing count and invokes callback`() {
+  fun `saving rules in sheet via plain text and chips immediately updates trailing count and invokes callback`() {
     val saved = mutableListOf<String>()
     composeTestRule.setContent {
       SignalTheme {
         ChatTextFiltersRowContent(
           stateKey = 42L,
           initialRules = "",
+          inheritedRules = "citrus\napricot",
           onSaveRules = { saved += it }
         )
       }
@@ -98,33 +102,36 @@ class ChatTextFiltersRowTest {
       .assertTextEquals("Off")
 
     composeTestRule.onNodeWithTag(ChatTextFiltersRowTestTags.ROW).performClick()
-    composeTestRule.onNodeWithText(app.getString(R.string.TextFiltersDialog__rules))
+    composeTestRule.onNodeWithTag(TextFiltersSheetTestTags.INHERITED_SECTION).assertIsDisplayed()
+    composeTestRule.onNodeWithTag(TextFiltersSheetTestTags.PLAIN_TEXT_TOGGLE).performScrollTo().performClick()
+    composeTestRule.onNodeWithTag(TextFiltersSheetTestTags.PLAIN_TEXT_INPUT)
+      .performScrollTo()
       .performTextReplacement("spoiler\n  \nmatch result\nspoiler")
-    composeTestRule.onNodeWithText(app.getString(android.R.string.ok)).performClick()
+    composeTestRule.onNodeWithTag(TextFiltersSheetTestTags.SAVE_BUTTON).performClick()
 
     assertEquals(listOf("spoiler\n  \nmatch result\nspoiler"), saved)
     composeTestRule.onNodeWithTag(ChatTextFiltersRowTestTags.STATUS, useUnmergedTree = true)
       .assertTextEquals("2 filters")
 
     composeTestRule.onNodeWithTag(ChatTextFiltersRowTestTags.ROW).performClick()
-    composeTestRule.onNodeWithText(app.getString(R.string.TextFiltersDialog__rules))
-      .performTextReplacement("single")
-    composeTestRule.onNodeWithText(app.getString(android.R.string.ok)).performClick()
+    composeTestRule.onNodeWithTag(TextFiltersSheetTestTags.CLEAR_ALL_BUTTON).performClick()
+    composeTestRule.onNodeWithTag(TextFiltersSheetTestTags.INPUT).performTextInput("single")
+    composeTestRule.onNodeWithTag(TextFiltersSheetTestTags.ADD_BUTTON).performClick()
+    composeTestRule.onNodeWithTag(TextFiltersSheetTestTags.SAVE_BUTTON).performClick()
 
     composeTestRule.onNodeWithTag(ChatTextFiltersRowTestTags.STATUS, useUnmergedTree = true)
       .assertTextEquals("1 filter")
 
     composeTestRule.onNodeWithTag(ChatTextFiltersRowTestTags.ROW).performClick()
-    composeTestRule.onNodeWithText(app.getString(R.string.TextFiltersDialog__rules))
-      .performTextReplacement("   ")
-    composeTestRule.onNodeWithText(app.getString(android.R.string.ok)).performClick()
+    composeTestRule.onNodeWithTag(TextFiltersSheetTestTags.chip("single")).performClick()
+    composeTestRule.onNodeWithTag(TextFiltersSheetTestTags.SAVE_BUTTON).performClick()
 
     composeTestRule.onNodeWithTag(ChatTextFiltersRowTestTags.STATUS, useUnmergedTree = true)
       .assertTextEquals("Off")
   }
 
   @Test
-  fun `dismissing dialog leaves active rule count unchanged`() {
+  fun `dismissing sheet leaves active rule count unchanged`() {
     var saveCalls = 0
     composeTestRule.setContent {
       SignalTheme {
@@ -140,9 +147,9 @@ class ChatTextFiltersRowTest {
       .assertTextEquals("1 filter")
 
     composeTestRule.onNodeWithTag(ChatTextFiltersRowTestTags.ROW).performClick()
-    composeTestRule.onNodeWithText(app.getString(R.string.TextFiltersDialog__rules))
-      .performTextReplacement("a\nb\nc")
-    composeTestRule.onNodeWithText(app.getString(android.R.string.cancel)).performClick()
+    composeTestRule.onNodeWithTag(TextFiltersSheetTestTags.INPUT).performTextInput("second")
+    composeTestRule.onNodeWithTag(TextFiltersSheetTestTags.ADD_BUTTON).performClick()
+    composeTestRule.onNodeWithTag(TextFiltersSheetTestTags.CANCEL_BUTTON).performClick()
 
     assertEquals(0, saveCalls)
     composeTestRule.onNodeWithTag(ChatTextFiltersRowTestTags.STATUS, useUnmergedTree = true)
@@ -150,7 +157,7 @@ class ChatTextFiltersRowTest {
   }
 
   @Test
-  fun `switching stateKey resets displayed rules and closes an open dialog`() {
+  fun `switching stateKey resets displayed rules and closes an open sheet`() {
     var activeKey by mutableStateOf(1L)
 
     composeTestRule.setContent {
@@ -164,15 +171,15 @@ class ChatTextFiltersRowTest {
     }
 
     composeTestRule.onNodeWithTag(ChatTextFiltersRowTestTags.ROW).performClick()
-    composeTestRule.onNodeWithText(app.getString(R.string.TextFiltersDialog__rules))
-      .performTextReplacement("spoiler")
-    composeTestRule.onNodeWithText(app.getString(android.R.string.ok)).performClick()
+    composeTestRule.onNodeWithTag(TextFiltersSheetTestTags.INPUT).performTextInput("spoiler")
+    composeTestRule.onNodeWithTag(TextFiltersSheetTestTags.ADD_BUTTON).performClick()
+    composeTestRule.onNodeWithTag(TextFiltersSheetTestTags.SAVE_BUTTON).performClick()
 
     composeTestRule.onNodeWithTag(ChatTextFiltersRowTestTags.STATUS, useUnmergedTree = true)
       .assertTextEquals("1 filter")
 
     composeTestRule.onNodeWithTag(ChatTextFiltersRowTestTags.ROW).performClick()
-    composeTestRule.onNodeWithText(app.getString(R.string.TextFiltersDialog__rules)).assertIsDisplayed()
+    composeTestRule.onNodeWithTag(TextFiltersSheetTestTags.INPUT).assertIsDisplayed()
 
     composeTestRule.runOnIdle {
       activeKey = 2L
@@ -180,6 +187,6 @@ class ChatTextFiltersRowTest {
 
     composeTestRule.onNodeWithTag(ChatTextFiltersRowTestTags.STATUS, useUnmergedTree = true)
       .assertTextEquals("Off")
-    composeTestRule.onNodeWithText(app.getString(R.string.TextFiltersDialog__rules)).assertDoesNotExist()
+    composeTestRule.onNodeWithTag(TextFiltersSheetTestTags.INPUT).assertDoesNotExist()
   }
 }

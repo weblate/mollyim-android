@@ -51,7 +51,9 @@ enum class UsbLockMode(val mask: Int, @StringRes val title: Int, @StringRes val 
   PTP(1 shl 2, R.string.UsbLockSettings__ptp, R.string.UsbLockSettings__ptp_description),
   ADB(1 shl 3, R.string.UsbLockSettings__adb, R.string.UsbLockSettings__adb_description),
   TETHERING(1 shl 4, R.string.UsbLockSettings__tethering, R.string.UsbLockSettings__tethering_description),
-  ACCESSORY(1 shl 5, R.string.UsbLockSettings__accessory, R.string.UsbLockSettings__accessory_description)
+  ACCESSORY(1 shl 5, R.string.UsbLockSettings__accessory, R.string.UsbLockSettings__accessory_description),
+  HOST_NON_AUDIO(1 shl 6, R.string.UsbLockSettings__host_non_audio, R.string.UsbLockSettings__host_non_audio_description),
+  HOST_AUDIO(1 shl 7, R.string.UsbLockSettings__host_audio, R.string.UsbLockSettings__host_audio_description)
 }
 
 private val ALL_USB_LOCK_MODES_MASK: Int = UsbLockMode.entries.fold(0) { acc, mode -> acc or mode.mask }

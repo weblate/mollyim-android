@@ -3,6 +3,10 @@
     <string name="TimerNoticeRetention__title">Timer-change notices</string>
     <string name="TimerNoticeRetention__description">This only applies to new notices on this device. A notice that turns the timer off uses the previous timer.</string>
     <string name="TimerNoticeRetention__device_default">Use device default</string>
+    <string name="TimerNoticeRetention__device_default_summary">Use device default · %1$s</string>
+    <string name="TimerNoticeRetention__device_default_short">Default</string>
     <string name="TimerNoticeRetention__keep">Keep notices</string>
+    <string name="TimerNoticeRetention__keep_short">Keep</string>
     <string name="TimerNoticeRetention__expire">Auto-delete notices</string>
+    <string name="TimerNoticeRetention__expire_short">Expire</string>
 </resources>

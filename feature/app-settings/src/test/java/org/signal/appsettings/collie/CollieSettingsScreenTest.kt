@@ -77,8 +77,7 @@ class CollieSettingsScreenTest {
     val tag = CollieSettingsTestTags.ROW_SWIPE_TO_REPLY
     scrollTo(tag)
     composeTestRule.onNodeWithText("Swipe right").assertIsDisplayed()
-    composeTestRule.onNodeWithTag(tag).performClick()
-    composeTestRule.onNodeWithText("Swipe left").performClick()
+    composeTestRule.onNodeWithTag(CollieSettingsTestTags.SWIPE_TO_REPLY_LEFT).performClick()
     composeTestRule.onNodeWithText("Swipe left").assertIsDisplayed()
 
     composeTestRule.runOnIdle {
@@ -86,8 +85,7 @@ class CollieSettingsScreenTest {
       layoutDirection.value = LayoutDirection.Rtl
     }
     composeTestRule.onNodeWithText("Swipe right").assertIsDisplayed()
-    composeTestRule.onNodeWithTag(tag).performClick()
-    composeTestRule.onNodeWithText("Swipe left").performClick()
+    composeTestRule.onNodeWithTag(CollieSettingsTestTags.SWIPE_TO_REPLY_LEFT).performClick()
     composeTestRule.onNodeWithText("Swipe left").assertIsDisplayed()
     composeTestRule.runOnIdle {
       assertThat(!towardStart.value).isTrue()
