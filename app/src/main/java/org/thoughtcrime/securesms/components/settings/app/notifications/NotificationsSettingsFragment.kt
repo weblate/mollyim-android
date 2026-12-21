@@ -47,7 +47,6 @@ import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
@@ -89,9 +88,8 @@ import org.thoughtcrime.securesms.R
 import org.signal.appsettings.R as AppSettingsR
 import org.thoughtcrime.securesms.components.PromptBatterySaverDialogFragment
 import org.thoughtcrime.securesms.components.compose.DataSaverNotificationBottomSheet
-import org.signal.appsettings.asCollieSettingTitle
 import org.signal.appsettings.routes.AppSettingsRoute
-import org.thoughtcrime.securesms.components.settings.app.notifications.reactions.summaryRes
+import org.thoughtcrime.securesms.components.settings.app.notifications.reactions.ReactionSettingsRow
 import org.thoughtcrime.securesms.components.settings.app.routes.AppSettingsRouter
 import org.thoughtcrime.securesms.components.settings.models.Banner
 import org.thoughtcrime.securesms.events.PushServiceEvent
@@ -659,18 +657,7 @@ fun NotificationsSettingsScreen(
 
       item {
         if (CollieFlags.reactionNotificationRules) {
-          Rows.TextRow(
-            text = stringResource(R.string.CollieReactionNotifications__title).asCollieSettingTitle(),
-            label = AnnotatedString(
-              stringResource(
-                state.messageNotificationsState.reactionNotificationRules.summaryRes(
-                  state.messageNotificationsState.reactionNotificationEnabled
-                )
-              )
-            ),
-            enabled = state.messageNotificationsState.canEnableNotifications,
-            onClick = callbacks::onReactionNotificationsClicked
-          )
+          ReactionSettingsRow(state.messageNotificationsState, callbacks::onReactionNotificationsClicked)
         } else {
           Rows.ToggleRow(
             text = stringResource(AppSettingsR.string.preferences_notifications__reaction),
