@@ -275,7 +275,11 @@ class ScribeBindingSubmissionTest {
     } finally { reply.countDown(); binding.close(); held.forEach { it.release() }; pool.shutdownNow(); assertTrue(pool.awaitTermination(10, TimeUnit.SECONDS)); unmockkStatic(KeyCachingService::class) }
   }
 
-  @Test fun `terminal callback suppresses later preview and queued acknowledgement`() {
+  @Test fun `terminal callback suppresses a preview when the gate is open`() = terminalPreviewTest(ackBeforeTerminal = true)
+
+  @Test fun `terminal callback suppresses a queued acknowledgement`() = terminalPreviewTest(ackBeforeTerminal = false)
+
+  private fun terminalPreviewTest(ackBeforeTerminal: Boolean) {
     mockkStatic(KeyCachingService::class)
     every { KeyCachingService.isLocked() } returns false
     TranscriptionSessions.onUnlock()
@@ -292,6 +296,7 @@ class ScribeBindingSubmissionTest {
       val id = secondArg<Long>()
       val callback = arg<ITranscriptionCallback>(4)
       callback.onSegment(1, id, 1, 0, 100, "before")
+      if (ackBeforeTerminal) queued.removeAt(0).run()
       callback.onError(1, id, 1)
       callback.onSegment(1, id, 2, 100, 200, "after")
       id
@@ -305,9 +310,14 @@ class ScribeBindingSubmissionTest {
       (field("ready").get(binding) as AtomicBoolean).set(true)
       assertTrue(binding.transcribe(ByteArrayInputStream(byteArrayOf()), streaming = true) > 0)
       verify(exactly = 1) { listener.onSegment(any(), any(), any(), any(), any()) }
-      assertEquals(1, queued.size)
-      queued.single().run()
-      verify(exactly = 0) { remote.ackSegment(any(), any(), any(), any()) }
+      if (ackBeforeTerminal) {
+        assertTrue(queued.isEmpty())
+        verify(exactly = 1) { remote.ackSegment(any(), any(), any(), any()) }
+      } else {
+        assertEquals(1, queued.size)
+        queued.single().run()
+        verify(exactly = 0) { remote.ackSegment(any(), any(), any(), any()) }
+      }
     } finally { binding.close(); unmockkStatic(KeyCachingService::class) }
   }
 
