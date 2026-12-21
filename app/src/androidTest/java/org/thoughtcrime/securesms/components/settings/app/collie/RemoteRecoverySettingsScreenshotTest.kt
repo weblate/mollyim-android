@@ -19,7 +19,7 @@ import org.junit.runner.RunWith
 import org.signal.appsettings.collie.RemoteRecoverySettingsScreen
 import org.signal.appsettings.collie.RemoteRecoverySettingsState
 import org.signal.appsettings.collie.RemoteRecoverySettingsTestTags
-import org.signal.core.ui.theme.SignalTheme
+import org.signal.core.ui.compose.theme.SignalTheme
 
 /**
  * Targeted Compose instrumentation test using synthetic data only for verifying
