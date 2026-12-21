@@ -1,0 +1,6 @@
+- Pair Collie Pack to lock Collie or erase its local data. You can allow erase after unlinking separately.
+- Added support for a compatible on-device voice transcription companion.
+- Pair a trusted computer for scheduled backups and restore from it during setup.
+- Turn on text-only mode for individual chats on this device.
+- Messages, drafts, attachments and search results stay with their account.
+- Each account keeps its settings and keys separate.
