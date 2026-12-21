@@ -155,6 +155,7 @@ private fun ScheduleToggle(label: Int, checked: Boolean, change: (Boolean) -> Un
       .heightIn(min = 48.dp)
       .toggleable(value = checked, role = Role.Checkbox, onValueChange = change)
       .padding(vertical = 8.dp),
+    horizontalArrangement = Arrangement.spacedBy(12.dp),
     verticalAlignment = Alignment.CenterVertically
   ) {
     Text(
