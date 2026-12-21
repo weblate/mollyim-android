@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ChatTextOnlyMode__title">Text-only mode</string>
+    <string name="ChatTextOnlyMode__description">Block automatic media downloads, confirm before opening media, and hide attachment and voice-note controls.</string>
+    <string name="ChatTextOnlyMode__composer_hint">Text-only message</string>
+    <string name="ChatTextOnlyMode__confirm_download_title">Download media in text-only chat?</string>
+    <string name="ChatTextOnlyMode__confirm_download_message">Text-only mode is on for this chat to avoid automatically downloading or decoding media. Download this attachment anyway?</string>
+    <string name="ChatTextOnlyMode__confirm_download_action">Download</string>
+    <string name="ChatTextOnlyMode__confirm_open_title">Open media in text-only chat?</string>
+    <string name="ChatTextOnlyMode__confirm_open_message">Text-only mode is on for this chat to reduce media decoding. Open this media anyway?</string>
+    <string name="ChatTextOnlyMode__confirm_open_action">Open</string>
+    <string name="ChatTextOnlyMode__media_blocked_toast">Text-only mode is on for this chat.</string>
+</resources>

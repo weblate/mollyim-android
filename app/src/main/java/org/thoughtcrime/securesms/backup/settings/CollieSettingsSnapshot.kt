@@ -47,7 +47,8 @@ internal object CollieSettingsSnapshot {
     "pref_log_and_apk_updates" to SettingScope("device_and_app", false, "android", SettingOwner.INSTALLATION),
     "labs.bluetooth_voice_note_input" to SettingScope("device_and_app", false, "android", SettingOwner.INSTALLATION),
     "settings.storage.expire_timer_notices.per_chat" to SettingScope("per_chat_overrides", false, "android", SettingOwner.ACCOUNT),
-    "inline_translation" to SettingScope("per_chat_overrides", false, "android", SettingOwner.ACCOUNT)
+    "inline_translation" to SettingScope("per_chat_overrides", false, "android", SettingOwner.ACCOUNT),
+    "collie.chat.text_only_mode" to SettingScope("per_chat_overrides", false, "android", SettingOwner.ACCOUNT)
   )
 
   private val mapper = ObjectMapper()

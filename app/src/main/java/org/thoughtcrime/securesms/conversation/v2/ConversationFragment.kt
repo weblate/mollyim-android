@@ -232,6 +232,8 @@ import org.thoughtcrime.securesms.conversation.ConversationIntents.ConversationS
 import org.thoughtcrime.securesms.conversation.ConversationItem
 import org.thoughtcrime.securesms.conversation.ConversationItemSelection
 import org.thoughtcrime.securesms.conversation.ConversationItemSwipeCallback
+import org.thoughtcrime.securesms.conversation.textonly.ChatTextOnlyMode
+import org.thoughtcrime.securesms.conversation.textonly.ChatTextOnlyModeDialogs
 import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.conversation.ConversationMessage
 import org.thoughtcrime.securesms.conversation.ConversationOptionsMenu
@@ -1346,6 +1348,7 @@ class ConversationFragment :
     if (CollieFlags.textFilters) {
       adapter.refreshTextFilters((viewModel.recipientSnapshot?.id ?: args.recipientId).toLong())
     }
+    refreshTextOnlyMode()
 
     // Reselects which gifs play, since a gif whose tapped playback was dropped on pause may now autoplay.
     binding.conversationItemRecycler.requestLayout()
@@ -2199,6 +2202,9 @@ class ConversationFragment :
     }
 
     composeText.setMessageSendType(MessageSendType.SignalMessageSendType)
+    if (isTextOnlyModeActive()) {
+      composeText.setHint(getString(R.string.ChatTextOnlyMode__composer_hint))
+    }
 
     invalidateOptionsMenu()
   }
@@ -3159,12 +3165,37 @@ class ConversationFragment :
 
   private fun initializeStickerSuggestions() {
     stickerViewModel.stickers
-      .subscribeBy(onNext = inputPanel::setStickerSuggestions)
+      .subscribeBy(onNext = { stickers ->
+        inputPanel.setStickerSuggestions(if (isTextOnlyModeActive()) emptyList() else stickers)
+      })
       .addTo(disposables)
   }
 
+  private fun isTextOnlyModeActive(): Boolean {
+    return ChatTextOnlyMode.isEnabled(viewModel.recipientSnapshot?.id ?: args.recipientId)
+  }
+
+  private fun refreshTextOnlyMode() {
+    val textOnly = isTextOnlyModeActive()
+    if (textOnly) {
+      composeText.setHint(getString(R.string.ChatTextOnlyMode__composer_hint))
+      mediaKeyboardTabs = setOf(MediaKeyboardTab.EMOJI)
+      inputPanel.setStickerSuggestions(emptyList())
+      if (container.isInputShowing) {
+        container.hideAll(composeText)
+      }
+    } else {
+      composeText.setMessageSendType(MessageSendType.SignalMessageSendType)
+      if (!inputPanel.inEditMessageMode()) {
+        mediaKeyboardTabs = null
+      }
+    }
+    updateLinkPreviewState()
+    updateToggleButtonState()
+  }
+
   private fun updateLinkPreviewState() {
-    if (viewModel.isPushAvailable && !attachmentManager.isAttachmentPresent && context != null && inputPanel.editMessage?.hasNonTextSlide() != true) {
+    if (viewModel.isPushAvailable && !isTextOnlyModeActive() && !attachmentManager.isAttachmentPresent && context != null && inputPanel.editMessage?.hasNonTextSlide() != true) {
       linkPreviewViewModel.onEnabled()
       linkPreviewViewModel.onTextChanged(composeText.textTrimmed.toString(), composeText.selectionStart, composeText.selectionEnd)
     } else {
@@ -3202,6 +3233,12 @@ class ConversationFragment :
         buttonToggle.display(sendButton)
         quickAttachment.hide(true)
         inlineAttachment.hide(true)
+      }
+
+      isTextOnlyModeActive() -> {
+        buttonToggle.display(sendButton)
+        quickAttachment.hide(false)
+        inlineAttachment.hide(false)
       }
 
       composeText.text.isNullOrBlank() && !attachmentManager.isAttachmentPresent -> {
@@ -4516,15 +4553,17 @@ class ConversationFragment :
         return
       }
 
-      disposables += viewModel.getTemporaryViewOnceUri(messageRecord).subscribeBy(
-        onSuccess = {
-          container.hideAll(composeText)
-          startActivity(ViewOnceMessageActivity.getIntent(requireContext(), messageRecord.id, it))
-        },
-        onComplete = {
-          toast(R.string.ConversationFragment_failed_to_open_message)
-        }
-      )
+      ChatTextOnlyModeDialogs.confirmOpenIfNeeded(requireContext(), viewModel.recipientSnapshot?.id ?: args.recipientId) {
+        disposables += viewModel.getTemporaryViewOnceUri(messageRecord).subscribeBy(
+          onSuccess = {
+            container.hideAll(composeText)
+            startActivity(ViewOnceMessageActivity.getIntent(requireContext(), messageRecord.id, it))
+          },
+          onComplete = {
+            toast(R.string.ConversationFragment_failed_to_open_message)
+          }
+        )
+      }
     }
 
     override fun onSharedContactDetailsClicked(contact: Contact, avatarTransitionView: View) {
@@ -5981,7 +6020,7 @@ class ConversationFragment :
         }, 50)
       }
 
-      if (!inputPanel.inEditMessageMode()) {
+      if (!inputPanel.inEditMessageMode() && !isTextOnlyModeActive()) {
         stickerViewModel.onInputTextUpdated(s.toString())
       } else {
         stickerViewModel.onInputTextUpdated("")
@@ -5989,7 +6028,9 @@ class ConversationFragment :
     }
 
     override fun onCursorPositionChanged(start: Int, end: Int) {
-      linkPreviewViewModel.onTextChanged(composeText.textTrimmed.toString(), start, end)
+      if (!isTextOnlyModeActive()) {
+        linkPreviewViewModel.onTextChanged(composeText.textTrimmed.toString(), start, end)
+      }
     }
 
     override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {
@@ -6154,14 +6195,13 @@ class ConversationFragment :
     }
 
     override fun onExitEditMode() {
-      updateToggleButtonState()
       draftViewModel.deleteMessageEditDraft()
       mediaKeyboardTabs = null
       previousTab?.let {
         onKeyboardChanged(it)
         previousTab = null
       }
-      updateLinkPreviewState()
+      refreshTextOnlyMode()
     }
 
     override fun onQuickCameraToggleClicked() {
@@ -6173,7 +6213,10 @@ class ConversationFragment :
 
   private inner class InputPanelMediaListener {
     fun onMediaSelected(uri: Uri, contentType: String?) {
-      if (inputPanel.inEditMessageMode()) {
+      if (isTextOnlyModeActive()) {
+        Log.i(TAG, "Disregarding keyboard media because text-only mode is active")
+        toast(R.string.ChatTextOnlyMode__media_blocked_toast)
+      } else if (inputPanel.inEditMessageMode()) {
         Log.i(TAG, "Disregarding media because we are in edit mode")
       } else if (MediaUtil.isGif(contentType) || MediaUtil.isImageType(contentType)) {
         disposables += viewModel.getKeyboardImageDetails(uri)
