@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="RemoteRecoverySettings__title">Remote recovery</string>
-    <string name="RemoteRecoverySettings__summary">Lock or erase this installation with an owner-held Ed25519 key.</string>
-    <string name="RemoteRecoverySettings__description">Allow a paired offline owner key to remotely lock or erase this Collie installation over encrypted UnifiedPush. Only the 32-byte public key is stored here; keep the private key on your trusted controller device.</string>
+    <string name="RemoteRecoverySettings__summary">Use Collie Pack to lock Collie or erase its data on this device.</string>
+    <string name="RemoteRecoverySettings__description">Pair this device with Collie Pack on a trusted computer. Choose whether that computer can lock Collie or erase all local Collie data. Keep the private key on your computer.</string>
     <string name="RemoteRecoverySettings__auth_prompt">Unlock to change remote recovery</string>
     <string name="RemoteRecoverySettings__section_controller">Controller key</string>
     <string name="RemoteRecoverySettings__pair_key">Pair controller public key</string>
@@ -12,7 +12,7 @@
     <string name="RemoteRecoverySettings__paired_no_label">Paired controller key</string>
     <string name="RemoteRecoverySettings__fingerprint_label">Controller key fingerprint</string>
     <string name="RemoteRecoverySettings__revoke_grants">Revoke recovery grants</string>
-    <string name="RemoteRecoverySettings__revoke_grants_summary">Clear the paired controller key, turn off remote lock and erase, and advance the enrollment generation.</string>
+    <string name="RemoteRecoverySettings__revoke_grants_summary">Remove the paired key and turn off remote lock and erase.</string>
     <string name="RemoteRecoverySettings__revoke_confirm_title">Revoke remote recovery grants?</string>
     <string name="RemoteRecoverySettings__revoke_confirm_body">This removes the paired controller key, turns off remote lock and erase, and invalidates any commands signed for the current generation.</string>
     <string name="RemoteRecoverySettings__revoke_confirm_action">Revoke</string>
@@ -26,15 +26,15 @@
     <string name="RemoteRecoverySettings__erase_confirm_body">A valid erase command signed by your controller key will wipe all local Collie messages, keys, and settings on this device without confirmation. Keep backups separate if you need them.</string>
     <string name="RemoteRecoverySettings__erase_confirm_action">Enable remote erase</string>
     <string name="RemoteRecoverySettings__erase_after_unlink_title">Keep remote erase after unlink</string>
-    <string name="RemoteRecoverySettings__erase_after_unlink_summary">If this device is unlinked from its account, remove remote lock and keep only remote erase armed.</string>
+    <string name="RemoteRecoverySettings__erase_after_unlink_summary">Allow this device to check for erase requests after unlinking. Finish setup in Collie Pack and check the connection below.</string>
     <string name="RemoteRecoverySettings__erase_after_unlink_confirm_title">Keep remote erase after unlink?</string>
-    <string name="RemoteRecoverySettings__erase_after_unlink_confirm_body">If this account is unlinked, remote lock is revoked immediately and remote erase stays armed in erase-only mode until you relink, replace the account, or revoke grants.</string>
+    <string name="RemoteRecoverySettings__erase_after_unlink_confirm_body">Unlinking ends messaging and remote lock. If you finish setup, this device can still contact CollieSocket to check for requests to erase all local Collie data. Android may delay checks. Relinking, switching accounts or revoking recovery ends this access.</string>
     <string name="RemoteRecoverySettings__erase_after_unlink_confirm_action">Keep erase after unlink</string>
     <string name="RemoteRecoverySettings__section_identity">Enrollment identity</string>
     <string name="RemoteRecoverySettings__product_label">Product</string>
     <string name="RemoteRecoverySettings__installation_id_label">Installation ID</string>
     <string name="RemoteRecoverySettings__generation_label">Enrollment generation</string>
-    <string name="RemoteRecoverySettings__delivery_note">A push provider 2xx response means the relay accepted the message, not that this device received or executed it.</string>
+    <string name="RemoteRecoverySettings__delivery_note">Delivery can be delayed. A receipt from the push service does not confirm that Collie locked or erased its data.</string>
     <string name="RemoteRecoverySettings__pair_dialog_title">Controller public key</string>
     <string name="RemoteRecoverySettings__pair_dialog_hint">Paste the 32-byte canonical base64url Ed25519 verifying key from your controller. Never paste a private key.</string>
     <string name="RemoteRecoverySettings__pair_dialog_key_label">Ed25519 public key (base64url)</string>
