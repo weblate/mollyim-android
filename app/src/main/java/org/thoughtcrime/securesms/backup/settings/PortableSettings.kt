@@ -12,7 +12,13 @@ import org.thoughtcrime.securesms.conversation.colors.ChatColors
 import org.thoughtcrime.securesms.database.SignalDatabase
 import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.thoughtcrime.securesms.flags.CollieFlags
+import org.thoughtcrime.securesms.keyvalue.CollieReactionNotificationValues
 import org.thoughtcrime.securesms.keyvalue.SignalStore
+import org.thoughtcrime.securesms.notifications.profiles.NotificationProfileId
+import org.thoughtcrime.securesms.notifications.reactions.ChatReactionOverride
+import org.thoughtcrime.securesms.notifications.reactions.ProfileReactionOverride
+import org.thoughtcrime.securesms.notifications.reactions.ReactionNotificationRulesCodec
+import org.thoughtcrime.securesms.notifications.reactions.ReactionNotificationStore
 import org.thoughtcrime.securesms.service.LocalBackupListener
 import org.thoughtcrime.securesms.util.DynamicTheme
 import org.thoughtcrime.securesms.util.ThemePalettes
@@ -33,6 +39,9 @@ object PortableSettings {
   private const val TIMER = "settings.storage.expire_timer_notices"
   private const val MUSIC = "voice_note_recording.keep_music_playing"
   private const val FILTERS = "settings.text_filters"
+  private const val REACTION_RULES = CollieReactionNotificationValues.RULES
+  private const val REACTION_PER_CHAT = CollieReactionNotificationValues.PER_CHAT
+  private const val REACTION_PER_PROFILE = CollieReactionNotificationValues.PER_PROFILE
 
   @WorkerThread
   fun capture(context: Context): Map<String, String> = buildMap {
@@ -60,6 +69,16 @@ object PortableSettings {
       }
     }
     if (CollieFlags.smartChatTabs) PortableFolders.capture(this)
+    if (CollieFlags.reactionNotificationRules) {
+      SignalStore.collieReactionNotifications.rulesJson?.let { put(REACTION_RULES, it) }
+      ReactionNotificationStore.getAllChatOverrides().forEach { (id, override) ->
+        val identity = StableRecipientKeys.key(RecipientId.from(id)) ?: return@forEach
+        put("$REACTION_PER_CHAT/$identity", override.wireName)
+      }
+      ReactionNotificationStore.getAllProfileOverrides().forEach { (profileId, override) ->
+        put("$REACTION_PER_PROFILE/$profileId", override.wireName)
+      }
+    }
     PortableGroups.capture(this)
   }
 
@@ -73,6 +92,23 @@ object PortableSettings {
         SYSTEM_COLOR -> value.takeIf { CollieFlags.systemChatColor && it == "true" && knownChat(identity) }
         FILTERS -> value.takeIf { CollieFlags.textFilters && knownChat(identity) }
         PortableFolders.KEY -> if (CollieFlags.smartChatTabs) PortableFolders.validate(identity, value) else null
+        REACTION_RULES -> if (CollieFlags.reactionNotificationRules && identity == null) {
+          ReactionNotificationRulesCodec.encodeRules(ReactionNotificationRulesCodec.decodeRulesStrict(value))
+        } else {
+          null
+        }
+        REACTION_PER_CHAT -> value.takeIf {
+          CollieFlags.reactionNotificationRules &&
+            identity != null &&
+            knownChat(identity) &&
+            ChatReactionOverride.fromWireName(it) != null
+        }
+        REACTION_PER_PROFILE -> value.takeIf {
+          CollieFlags.reactionNotificationRules &&
+            identity != null &&
+            runCatching { NotificationProfileId.from(identity) }.isSuccess &&
+            ProfileReactionOverride.fromWireName(it) != null
+        }
         PortableGroups.HUB, PortableGroups.ADMISSION -> PortableGroups.validate(name, identity, value)
         else -> if (identity == null) validateGlobal(name, value) else null
       }
@@ -148,6 +184,20 @@ object PortableSettings {
           } ?: continue
         }
         PortableFolders.KEY -> PortableFolders.apply(identity, value)
+        REACTION_RULES -> SignalStore.collieReactionNotifications.rulesJson = value
+        REACTION_PER_CHAT -> {
+          val override = ChatReactionOverride.fromWireName(value) ?: continue
+          SignalDatabase.runInTransaction {
+            StableRecipientKeys.resolve(requireNotNull(identity))?.also {
+              ReactionNotificationStore.setChatOverride(it, override)
+            }
+          } ?: continue
+        }
+        REACTION_PER_PROFILE -> {
+          val override = ProfileReactionOverride.fromWireName(value) ?: continue
+          val profileId = runCatching { NotificationProfileId.from(requireNotNull(identity)) }.getOrNull() ?: continue
+          ReactionNotificationStore.setProfileOverride(profileId, override)
+        }
         PortableGroups.HUB -> PortableGroups.applyHub(requireNotNull(identity), value)
         PortableGroups.ADMISSION -> {
           admissions[key] = value

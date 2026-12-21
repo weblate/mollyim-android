@@ -21,6 +21,7 @@ import org.signal.appsettings.routes.navigateTo
 import org.signal.core.ui.compose.EventDrivenViewModel
 import org.signal.core.util.logging.Log
 import org.thoughtcrime.securesms.components.settings.app.notifications.profiles.NotificationProfileEdits
+import org.thoughtcrime.securesms.notifications.reactions.ReactionNotificationStore
 
 /**
  * Drives [NotificationProfileDetailsScreen].
@@ -50,7 +51,14 @@ class NotificationProfileDetailsViewModel(
           if (details == null) {
             parentEventEmitter.navigateBack(popUpTo = PopUpTo(AppSettingsRoute.NotificationsRoute.ProfileDetails::class, inclusive = true))
           } else {
-            _state.update { it.copy(profile = details.profile, members = details.members, activeStatus = details.activeStatus) }
+            _state.update {
+              it.copy(
+                profile = details.profile,
+                members = details.members,
+                activeStatus = details.activeStatus,
+                reactionOverride = ReactionNotificationStore.getProfileOverride(details.profile.notificationProfileId)
+              )
+            }
           }
         }
     }
@@ -77,6 +85,11 @@ class NotificationProfileDetailsViewModel(
       NotificationProfileDetailsEvent.ScheduleClicked -> parentEventEmitter.navigateTo(AppSettingsRoute.NotificationsRoute.EditSchedule(profileId, createMode = false))
       is NotificationProfileDetailsEvent.AllowAllCallsToggled -> NotificationProfileEdits.setAllowAllCalls(profileId, event.enabled)
       is NotificationProfileDetailsEvent.NotifyForAllMentionsToggled -> NotificationProfileEdits.setAllowAllMentions(profileId, event.enabled)
+      is NotificationProfileDetailsEvent.ReactionOverrideSelected -> {
+        val profile = _state.value.profile ?: return
+        _state.update { it.copy(reactionOverride = event.override) }
+        ReactionNotificationStore.setProfileOverride(profile.notificationProfileId, event.override)
+      }
       NotificationProfileDetailsEvent.DeleteClicked -> _state.update { it.copy(dialog = NotificationProfileDetailsState.Dialog.ConfirmDelete) }
       NotificationProfileDetailsEvent.DeleteConfirmed -> {
         _state.update { it.copy(dialog = NotificationProfileDetailsState.Dialog.None) }

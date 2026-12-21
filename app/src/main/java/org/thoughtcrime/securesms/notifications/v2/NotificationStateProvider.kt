@@ -17,9 +17,12 @@ import org.thoughtcrime.securesms.database.model.MessageRecord
 import org.thoughtcrime.securesms.database.model.MmsMessageRecord
 import org.thoughtcrime.securesms.database.model.ReactionRecord
 import org.thoughtcrime.securesms.dependencies.AppDependencies
+import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.notifications.NotificationChannels
 import org.thoughtcrime.securesms.notifications.profiles.NotificationProfile
+import org.thoughtcrime.securesms.notifications.reactions.ReactionDeliveryTier
+import org.thoughtcrime.securesms.notifications.reactions.ReactionNotificationStore
 import org.thoughtcrime.securesms.polls.PollVote
 import org.thoughtcrime.securesms.recipients.Recipient
 import org.thoughtcrime.securesms.util.isStoryReaction
@@ -111,20 +114,34 @@ object NotificationStateProvider {
         null
       }
     }
+    val silentReactionChannel by lazy {
+      if (NotificationChannels.supported() && CollieFlags.reactionNotificationRules) {
+        ServiceUtil.getNotificationManager(AppDependencies.application).getNotificationChannel(NotificationChannels.REACTIONS_SILENT)
+      } else {
+        null
+      }
+    }
 
     messages.groupBy { it.thread }
       .forEach { (thread, threadMessages) ->
         var notificationItems: MutableList<NotificationItem> = mutableListOf()
+        val reactionTiers: MutableMap<ReactionNotification, ReactionDeliveryTier> = mutableMapOf()
         val recipient = threadMessages.first().threadRecipient
         val messageChannel by lazy {
           val manager = ServiceUtil.getNotificationManager(AppDependencies.application)
           recipient.notificationChannel?.let { manager.getNotificationChannel(it) }
             ?: manager.getNotificationChannel(NotificationChannels.getInstance().messagesChannel)
         }
-        val showReactions by lazy {
-          val channel = reactionChannel
-          !NotificationChannels.supported() ||
-            (channel != null && channel.importance != NotificationManager.IMPORTANCE_NONE && messageChannel?.importance != NotificationManager.IMPORTANCE_NONE)
+        fun channelForTier(tier: ReactionDeliveryTier): NotificationChannel? = when (tier) {
+          ReactionDeliveryTier.SILENT -> silentReactionChannel ?: reactionChannel
+          ReactionDeliveryTier.NOISY -> reactionChannel
+          ReactionDeliveryTier.OFF -> null
+        }
+        fun canShowReactionForTier(tier: ReactionDeliveryTier): Boolean {
+          if (tier == ReactionDeliveryTier.OFF) return false
+          if (!NotificationChannels.supported()) return true
+          val channel = channelForTier(tier)
+          return channel != null && channel.importance != NotificationManager.IMPORTANCE_NONE && messageChannel?.importance != NotificationManager.IMPORTANCE_NONE
         }
 
         for (notification: NotificationMessage in threadMessages) {
@@ -141,8 +158,14 @@ object NotificationStateProvider {
               when (notification.includeReaction(it, notificationProfile)) {
                 MessageInclusion.INCLUDE -> {
                   val reaction = ReactionNotification(notification.threadRecipient, notification.messageRecord, it)
-                  if (showReactions) {
+                  val tier = ReactionNotificationStore.resolveForNotification(
+                    emoji = it.emoji,
+                    recipientId = recipient.id,
+                    activeProfileId = notificationProfile?.notificationProfileId
+                  )
+                  if (canShowReactionForTier(tier)) {
                     notificationItems += reaction
+                    reactionTiers[reaction] = tier
                   } else if (reaction.isNewNotification) {
                     // Track freshness without marking the original message or its other events read.
                     channelBlockedReactionIds += reaction.id
@@ -176,13 +199,31 @@ object NotificationStateProvider {
         }
 
         if (notificationItems.isNotEmpty()) {
-          val canAlertForReactions = if (NotificationChannels.supported() && notificationItems.any { it is ReactionNotification }) {
-            val usesReactionChannel = recipient.notificationChannel == null && notificationItems.all { it is ReactionNotification }
-            canAlertForReaction(checkNotNull(reactionChannel), if (usesReactionChannel) null else messageChannel)
+          val remainingReactions = notificationItems.filterIsInstance<ReactionNotification>()
+          val newReactions = remainingReactions.filter { it.isNewNotification }
+          val governingReactions = newReactions.ifEmpty { remainingReactions }
+          val effectiveReactionTier = when {
+            governingReactions.isEmpty() -> ReactionDeliveryTier.NOISY
+            governingReactions.any { reactionTiers[it] == ReactionDeliveryTier.NOISY } -> ReactionDeliveryTier.NOISY
+            else -> ReactionDeliveryTier.SILENT
+          }
+          val reactionChannelId = if (CollieFlags.reactionNotificationRules && effectiveReactionTier == ReactionDeliveryTier.SILENT && silentReactionChannel != null) {
+            NotificationChannels.REACTIONS_SILENT
+          } else {
+            NotificationChannels.REACTIONS
+          }
+          val canAlertForReactions = if (remainingReactions.isNotEmpty()) {
+            if (NotificationChannels.supported()) {
+              val usesReactionChannel = recipient.notificationChannel == null && notificationItems.all { it is ReactionNotification }
+              val targetChannel = checkNotNull(channelForTier(effectiveReactionTier))
+              canAlertForReaction(targetChannel, if (usesReactionChannel) null else messageChannel)
+            } else {
+              effectiveReactionTier == ReactionDeliveryTier.NOISY
+            }
           } else {
             true
           }
-          conversations += NotificationConversation(recipient, thread, notificationItems, canAlertForReactions)
+          conversations += NotificationConversation(recipient, thread, notificationItems, canAlertForReactions, reactionChannelId)
         }
       }
 

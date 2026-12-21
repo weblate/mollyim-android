@@ -3,6 +3,7 @@ package org.thoughtcrime.securesms.components.settings.app.notifications
 import android.net.Uri
 import im.molly.unifiedpush.enrollment.RelayDisclosure
 import org.thoughtcrime.securesms.keyvalue.SettingsValues.NotificationDeliveryMethod
+import org.thoughtcrime.securesms.notifications.reactions.ReactionNotificationRules
 
 data class NotificationsSettingsState(
   val messageNotificationsState: MessageNotificationsState,
@@ -34,7 +35,8 @@ data class MessageNotificationsState(
   val unreadReminderEnabled: Boolean,
   val allowCallsWhileMuted: Boolean,
   val allowMentionsWhileMuted: Boolean,
-  val allowRepliesWhileMuted: Boolean
+  val allowRepliesWhileMuted: Boolean,
+  val reactionNotificationRules: ReactionNotificationRules = ReactionNotificationRules.STANDARD
 )
 
 data class CallNotificationsState(

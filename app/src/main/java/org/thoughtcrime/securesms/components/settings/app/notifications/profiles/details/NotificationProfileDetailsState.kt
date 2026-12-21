@@ -7,6 +7,7 @@ package org.thoughtcrime.securesms.components.settings.app.notifications.profile
 
 import org.thoughtcrime.securesms.notifications.profiles.NotificationProfile
 import org.thoughtcrime.securesms.notifications.profiles.NotificationProfiles
+import org.thoughtcrime.securesms.notifications.reactions.ProfileReactionOverride
 import org.thoughtcrime.securesms.recipients.Recipient
 
 /**
@@ -22,7 +23,8 @@ data class NotificationProfileDetailsState(
   /** Whether the user asked to see every member rather than the first few. */
   val expanded: Boolean = false,
   val dialog: Dialog = Dialog.None,
-  val snackbar: Snackbar = Snackbar.None
+  val snackbar: Snackbar = Snackbar.None,
+  val reactionOverride: ProfileReactionOverride = ProfileReactionOverride.GLOBAL
 ) {
 
   companion object {

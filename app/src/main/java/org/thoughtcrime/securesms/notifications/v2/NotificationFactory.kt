@@ -315,7 +315,7 @@ object NotificationFactory {
     }
 
     val reactionRingtone = if (NotificationChannels.supported() && conversation.notificationItems.any { it is ReactionNotification }) {
-      NotificationChannels.getInstance().getReactionRingtone(conversation.recipient)
+      NotificationChannels.getInstance().getReactionRingtone(conversation.recipient, conversation.reactionChannelId)
     } else {
       null
     }

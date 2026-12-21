@@ -639,6 +639,14 @@
             app:popEnterAnim="@anim/fragment_close_enter"
             app:popExitAnim="@anim/fragment_close_exit" />
 
+        <action
+            android:id="@+id/action_notificationsSettingsFragment_to_reactionNotificationsSettingsFragment"
+            app:destination="@id/reactionNotificationsSettingsFragment"
+            app:enterAnim="@anim/fragment_open_enter"
+            app:exitAnim="@anim/fragment_open_exit"
+            app:popEnterAnim="@anim/fragment_close_enter"
+            app:popExitAnim="@anim/fragment_close_exit" />
+
         <argument
             android:name="play_services_error_code"
             android:defaultValue="0"
@@ -650,6 +658,11 @@
             app:argType="boolean" />
 
     </fragment>
+
+    <fragment
+        android:id="@+id/reactionNotificationsSettingsFragment"
+        android:name="org.thoughtcrime.securesms.components.settings.app.notifications.reactions.ReactionNotificationsSettingsFragment"
+        android:label="reaction_notifications_settings_fragment" />
 
     <!-- region Privacy -->
 

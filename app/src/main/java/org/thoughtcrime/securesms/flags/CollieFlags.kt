@@ -176,4 +176,8 @@ object CollieFlags {
    */
   val multipleAccounts: Boolean
     get() = BuildConfig.TRAILBLAZER_BETA
+
+  /** Gates configurable reaction notification channels, emoji classes, and per-chat/profile overrides in TrailBlazer Beta. */
+  val reactionNotificationRules: Boolean
+    get() = BuildConfig.TRAILBLAZER_BETA
 }

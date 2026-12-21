@@ -5,8 +5,18 @@
 
 package org.thoughtcrime.securesms.components.settings.conversation.sounds
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -17,6 +27,9 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import org.signal.appsettings.asCollieSettingTitle
 import org.signal.core.ui.compose.DayNightPreviews
 import org.signal.core.ui.compose.Dialogs
 import org.signal.core.ui.compose.Dividers
@@ -27,6 +40,8 @@ import org.signal.core.ui.compose.SignalIcons
 import org.signal.core.ui.compose.Texts
 import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.database.RecipientTable.NotificationSetting
+import org.thoughtcrime.securesms.flags.CollieFlags
+import org.thoughtcrime.securesms.notifications.reactions.ChatReactionOverride
 import org.signal.core.ui.R as CoreUiR
 
 @Composable
@@ -120,6 +135,51 @@ fun SoundsAndNotificationsSettingsScreen(
           checked = state.unreadReminders == NotificationSetting.ALWAYS_NOTIFY,
           onCheckChanged = { onEvent(SoundsAndNotificationsEvent.SetUnreadReminder(if (it) NotificationSetting.ALWAYS_NOTIFY else NotificationSetting.DO_NOT_NOTIFY)) }
         )
+      }
+
+      if (CollieFlags.reactionNotificationRules) {
+        item {
+          Dividers.Default()
+        }
+
+        item {
+          val options = remember { ChatReactionOverride.entries }
+          Column(
+            modifier = Modifier
+              .fillMaxWidth()
+              .padding(horizontal = 20.dp, vertical = 12.dp)
+          ) {
+            Text(
+              text = stringResource(R.string.CollieReactionNotifications__chat_override_title).asCollieSettingTitle(),
+              style = MaterialTheme.typography.bodyLarge,
+              color = MaterialTheme.colorScheme.onSurface
+            )
+            Spacer(modifier = Modifier.height(10.dp))
+            SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+              options.forEachIndexed { index, option ->
+                SegmentedButton(
+                  selected = state.reactionOverride == option,
+                  onClick = { onEvent(SoundsAndNotificationsEvent.SetReactionOverride(option)) },
+                  shape = SegmentedButtonDefaults.itemShape(index = index, count = options.size),
+                  modifier = Modifier.defaultMinSize(minHeight = 48.dp)
+                ) {
+                  Text(
+                    text = stringResource(
+                      when (option) {
+                        ChatReactionOverride.GLOBAL -> R.string.CollieReactionNotifications__chat_override_global
+                        ChatReactionOverride.ALL_NOISY -> R.string.CollieReactionNotifications__chat_override_noisy
+                        ChatReactionOverride.ALL_SILENT -> R.string.CollieReactionNotifications__chat_override_silent
+                        ChatReactionOverride.OFF -> R.string.CollieReactionNotifications__chat_override_off
+                      }
+                    ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                  )
+                }
+              }
+            }
+          }
+        }
       }
     }
   }

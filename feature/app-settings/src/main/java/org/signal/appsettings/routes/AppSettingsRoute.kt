@@ -217,6 +217,9 @@ sealed interface AppSettingsRoute : Parcelable, DetailNavKey {
     data object MutedNotifications : NotificationsRoute
 
     @Serializable
+    data object ReactionNotifications : NotificationsRoute
+
+    @Serializable
     data object NotificationProfiles : NotificationsRoute
 
     // MOLLY: UnifiedPush delivery setting and the no-Google Play services problem route

@@ -7,11 +7,22 @@ package org.thoughtcrime.securesms.components.settings.app.notifications.profile
 
 import android.text.format.DateFormat
 import androidx.annotation.VisibleForTesting
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
@@ -19,8 +30,11 @@ import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewWrapper
+import androidx.compose.ui.unit.dp
 import org.signal.appsettings.AppSettingsLazyColumn
+import org.signal.appsettings.asCollieSettingTitle
 import org.signal.core.models.recipients.RecipientId
 import org.signal.core.ui.compose.DayNightPreviews
 import org.signal.core.ui.compose.Dialogs
@@ -38,10 +52,12 @@ import org.thoughtcrime.securesms.components.settings.app.notifications.profiles
 import org.thoughtcrime.securesms.components.settings.app.notifications.profiles.NotificationProfileRecipient
 import org.thoughtcrime.securesms.components.settings.app.notifications.profiles.models.NotificationProfileRow
 import org.thoughtcrime.securesms.database.RecipientTable
+import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.notifications.profiles.NotificationProfile
 import org.thoughtcrime.securesms.notifications.profiles.NotificationProfileId
 import org.thoughtcrime.securesms.notifications.profiles.NotificationProfileSchedule
 import org.thoughtcrime.securesms.notifications.profiles.NotificationProfiles
+import org.thoughtcrime.securesms.notifications.reactions.ProfileReactionOverride
 import org.thoughtcrime.securesms.recipients.Recipient
 import org.thoughtcrime.securesms.util.formatHours
 import java.time.DayOfWeek
@@ -193,6 +209,48 @@ fun NotificationProfileDetailsScreen(
             .animateItem()
             .testTag(NotificationProfileDetailsTestTags.ROW_NOTIFY_FOR_ALL_MENTIONS)
         )
+      }
+
+      if (CollieFlags.reactionNotificationRules) {
+        item(key = "collie-profile-reactions") {
+          val options = remember { ProfileReactionOverride.entries }
+          Column(
+            modifier = Modifier
+              .animateItem()
+              .fillMaxWidth()
+              .padding(horizontal = 20.dp, vertical = 12.dp)
+          ) {
+            Text(
+              text = stringResource(R.string.CollieReactionNotifications__profile_override_title).asCollieSettingTitle(),
+              style = MaterialTheme.typography.bodyLarge,
+              color = MaterialTheme.colorScheme.onSurface
+            )
+            Spacer(modifier = Modifier.height(10.dp))
+            SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+              options.forEachIndexed { index, option ->
+                SegmentedButton(
+                  selected = state.reactionOverride == option,
+                  onClick = { onEvent(NotificationProfileDetailsEvent.ReactionOverrideSelected(option)) },
+                  shape = SegmentedButtonDefaults.itemShape(index = index, count = options.size),
+                  modifier = Modifier.defaultMinSize(minHeight = 48.dp)
+                ) {
+                  Text(
+                    text = stringResource(
+                      when (option) {
+                        ProfileReactionOverride.GLOBAL -> R.string.CollieReactionNotifications__profile_override_global
+                        ProfileReactionOverride.NOISY_EXCEPTIONS_ONLY -> R.string.CollieReactionNotifications__profile_override_noisy_only
+                        ProfileReactionOverride.ALL_SILENT -> R.string.CollieReactionNotifications__profile_override_silent
+                        ProfileReactionOverride.OFF -> R.string.CollieReactionNotifications__profile_override_off
+                      }
+                    ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                  )
+                }
+              }
+            }
+          }
+        }
       }
 
       item(key = "divider-delete") { Dividers.Default(modifier = Modifier.animateItem()) }

@@ -2,6 +2,7 @@ package org.thoughtcrime.securesms.components.settings.conversation.sounds
 
 import org.signal.core.models.recipients.RecipientId
 import org.thoughtcrime.securesms.database.RecipientTable.NotificationSetting
+import org.thoughtcrime.securesms.notifications.reactions.ChatReactionOverride
 import org.thoughtcrime.securesms.recipients.Recipient
 
 data class SoundsAndNotificationsSettingsState(
@@ -13,7 +14,8 @@ data class SoundsAndNotificationsSettingsState(
   val hasCustomNotificationSettings: Boolean = false,
   val hasMentionsSupport: Boolean = false,
   val channelConsistencyCheckComplete: Boolean = false,
-  val unreadReminders: NotificationSetting = NotificationSetting.ALWAYS_NOTIFY
+  val unreadReminders: NotificationSetting = NotificationSetting.ALWAYS_NOTIFY,
+  val reactionOverride: ChatReactionOverride = ChatReactionOverride.GLOBAL
 ) {
   val isMuted = muteUntil > 0
 }

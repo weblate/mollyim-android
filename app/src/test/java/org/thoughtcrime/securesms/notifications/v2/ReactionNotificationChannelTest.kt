@@ -130,10 +130,37 @@ class ReactionNotificationChannelTest {
     assertFalse(NotificationStateProvider.canAlertForReaction(reactions, messages))
   }
 
+  @Test
+  fun `silent reaction channel routes reaction-only threads and summary cleanly`() {
+    val silentOnly = conversation(reaction(), canAlertForReactions = false, reactionChannelId = NotificationChannels.REACTIONS_SILENT)
+    val secondSilentOnly = silentOnly.copy(thread = ConversationId.forConversation(12))
+    val noisyOnly = conversation(reaction(), canAlertForReactions = true, reactionChannelId = NotificationChannels.REACTIONS)
+
+    assertEquals(NotificationChannels.REACTIONS_SILENT, silentOnly.getChannelId())
+    assertFalse(silentOnly.hasSameContent(noisyOnly))
+
+    mockkStatic(NotificationChannels::class) {
+      val channels = mockk<NotificationChannels> {
+        every { messagesChannel } returns "messages_1"
+      }
+      every { NotificationChannels.getInstance() } returns channels
+
+      assertEquals(
+        NotificationChannels.REACTIONS_SILENT,
+        NotificationState.EMPTY.copy(conversations = listOf(silentOnly, secondSilentOnly)).getSummaryChannelId()
+      )
+      assertEquals(
+        NotificationChannels.REACTIONS,
+        NotificationState.EMPTY.copy(conversations = listOf(silentOnly, noisyOnly)).getSummaryChannelId()
+      )
+    }
+  }
+
   private fun conversation(
     vararg items: NotificationItem,
-    canAlertForReactions: Boolean = true
-  ): NotificationConversation = NotificationConversation(recipient, thread, items.toList(), canAlertForReactions)
+    canAlertForReactions: Boolean = true,
+    reactionChannelId: String = NotificationChannels.REACTIONS
+  ): NotificationConversation = NotificationConversation(recipient, thread, items.toList(), canAlertForReactions, reactionChannelId)
 
   private fun message(new: Boolean): MessageNotification = mockk {
     every { isNewNotification } returns new
