@@ -122,7 +122,7 @@ object AppSettingsRepository {
     if (localV2Enabled && localV2LastBackupFailed) {
       return false
     }
-    if (barkupStatus == CollieBarkupValues.Status.FAILED) {
+    if (barkupStatus == CollieBarkupValues.Status.FAILED || barkupStatus == CollieBarkupValues.Status.MISSING_MEDIA) {
       return false
     }
 

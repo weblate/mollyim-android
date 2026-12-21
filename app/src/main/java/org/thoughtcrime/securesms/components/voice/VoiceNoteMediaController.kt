@@ -25,6 +25,7 @@ import androidx.media3.common.MediaItem.RequestMetadata
 import androidx.media3.common.Player
 import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
+import androidx.media3.session.SessionCommand
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.core.Observable
 import io.reactivex.rxjava3.schedulers.Schedulers
@@ -32,6 +33,7 @@ import org.signal.core.models.recipients.RecipientId
 import org.signal.core.util.concurrent.LifecycleDisposable
 import org.signal.core.util.concurrent.addTo
 import org.signal.core.util.logging.Log
+import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.recipients.Recipient
 import org.thoughtcrime.securesms.util.DefaultValueLiveData
 import org.thoughtcrime.securesms.util.livedata.LiveDataUtil
@@ -51,6 +53,10 @@ class VoiceNoteMediaController(val activity: FragmentActivity, private var postp
   private lateinit var voiceNoteProximityWakeLockManager: VoiceNoteProximityWakeLockManager
   private var progressEventHandler: ProgressEventHandler? = null
   private var queuedPlayback: PlaybackItem? = null
+  private var pendingPlaybackUri: Uri? = null
+  private val targetGenerations = mutableMapOf<Uri, Long>()
+  internal var playbackGeneration: Long = 0
+    private set
 
   init {
     activity.lifecycle.addObserver(this)
@@ -155,8 +161,9 @@ class VoiceNoteMediaController(val activity: FragmentActivity, private var postp
     uninitializedMediaController.addListener(PlaybackStateListener())
     Log.d(TAG, "MediaController successfully initialized. (${activity.localClassName})")
     mediaControllerProperty = uninitializedMediaController
-    queuedPlayback?.let { startPlayback(it) }
+    val queued = queuedPlayback
     queuedPlayback = null
+    queued?.let { dispatchPlayback(it) }
     notifyProgressEventHandler()
   }
 
@@ -184,38 +191,61 @@ class VoiceNoteMediaController(val activity: FragmentActivity, private var postp
     startPlayback(PlaybackItem(audioSlideUri, messageId, -1, progress, true))
   }
 
+  /** Start this message at an absolute transcript timestamp, including when it is not playing. */
+  fun startSinglePlaybackAt(audioSlideUri: Uri, messageId: Long, positionMs: Long) {
+    if (CollieFlags.voiceTranscription) startPlayback(PlaybackItem(audioSlideUri, messageId, -1, 0.0, true, positionMs.coerceAtLeast(0L)))
+  }
+
   fun startSinglePlaybackForDraft(draftUri: Uri, threadId: Long, progress: Double) {
     startPlayback(PlaybackItem(draftUri, -1, threadId, progress, true))
   }
 
   fun resumePlayback(audioSlideUri: Uri, messageId: Long) {
-    val mediaController = mediaControllerProperty
-    if (mediaController == null) {
-      Log.w(TAG, "Tried to resume playback before the media controller was ready.")
-      return
-    }
-    if (isCurrentTrack(audioSlideUri)) {
-      mediaController.play()
+    if (CollieFlags.voiceTranscription) {
+      startPlayback(PlaybackItem(audioSlideUri, messageId, -1, 0.0, true, resume = true))
     } else {
-      startSinglePlayback(audioSlideUri, messageId, 0.0)
+      val controller = mediaControllerProperty
+      if (controller == null) {
+        Log.w(TAG, "Tried to resume playback before the media controller was ready.")
+      } else if (isCurrentTrack(audioSlideUri)) {
+        controller.play()
+      } else {
+        startSinglePlayback(audioSlideUri, messageId, 0.0)
+      }
     }
   }
 
   fun pausePlayback(audioSlideUri: Uri) {
-    if (isCurrentTrack(audioSlideUri)) {
-      pausePlayback()
-    } else {
-      Log.i(TAG, "Tried to pause $audioSlideUri but currently playing item is ${getCurrentlyPlayingUri()}")
+    if (!CollieFlags.voiceTranscription) {
+      if (isCurrentTrack(audioSlideUri)) pausePlayback()
+      return
+    }
+    advanceTargetGeneration(audioSlideUri)
+    val queuedTarget = queuedPlayback?.audioSlideUri == audioSlideUri
+    val pendingTarget = pendingPlaybackUri == audioSlideUri
+    if (queuedTarget) queuedPlayback = null
+    if (pendingTarget) pendingPlaybackUri = null
+    if (queuedTarget || pendingTarget || isCurrentTrack(audioSlideUri)) {
+      mediaControllerProperty?.let { sendPlaybackControl(it, VoiceNotePlayerCallback.ACTION_PAUSE, audioSlideUri) }
     }
   }
 
   fun pausePlayback() {
+    if (CollieFlags.voiceTranscription) {
+      queuedPlayback = null
+      pendingPlaybackUri = null
+      playbackGeneration++
+    }
     val mediaController = mediaControllerProperty
     if (mediaController == null) {
       Log.w(TAG, "Tried to pause playback before the media controller was ready.")
       return
     }
-    mediaController.pause()
+    if (CollieFlags.voiceTranscription) {
+      sendPlaybackControl(mediaController, VoiceNotePlayerCallback.ACTION_PAUSE)
+    } else {
+      mediaController.pause()
+    }
   }
 
   fun seekToPosition(audioSlideUri: Uri, progress: Double) {
@@ -232,15 +262,17 @@ class VoiceNoteMediaController(val activity: FragmentActivity, private var postp
   }
 
   fun stopPlaybackAndReset(audioSlideUri: Uri) {
-    val mediaController = mediaControllerProperty
-    if (mediaController == null) {
-      Log.w(TAG, "Tried to stopPlaybackAndReset before the media controller was ready.")
+    if (!CollieFlags.voiceTranscription) {
+      if (isCurrentTrack(audioSlideUri)) mediaControllerProperty?.stop()
       return
     }
-    if (isCurrentTrack(audioSlideUri)) {
-      mediaController.stop()
-    } else {
-      Log.i(TAG, "Tried to stop $audioSlideUri but currently playing item is ${getCurrentlyPlayingUri()}")
+    advanceTargetGeneration(audioSlideUri)
+    val queuedTarget = queuedPlayback?.audioSlideUri == audioSlideUri
+    val pendingTarget = pendingPlaybackUri == audioSlideUri
+    if (queuedTarget) queuedPlayback = null
+    if (pendingTarget) pendingPlaybackUri = null
+    if (queuedTarget || pendingTarget || isCurrentTrack(audioSlideUri)) {
+      mediaControllerProperty?.let { sendPlaybackControl(it, VoiceNotePlayerCallback.ACTION_STOP, audioSlideUri) }
     }
   }
 
@@ -268,6 +300,15 @@ class VoiceNoteMediaController(val activity: FragmentActivity, private var postp
    * @param singlePlayback The player will only play back the specified Uri, and not build a playlist.
    */
   private fun startPlayback(playbackItem: PlaybackItem) {
+    playbackGeneration++
+    if (CollieFlags.voiceTranscription) {
+      advanceTargetGeneration(playbackItem.audioSlideUri)
+      pendingPlaybackUri = if (getCurrentlyPlayingUri() == playbackItem.audioSlideUri) null else playbackItem.audioSlideUri
+    }
+    dispatchPlayback(playbackItem)
+  }
+
+  private fun dispatchPlayback(playbackItem: PlaybackItem) {
     val mediaController = mediaControllerProperty
     if (mediaController == null) {
       Log.w(TAG, "Tried to start playback before the media controller was ready.")
@@ -275,27 +316,37 @@ class VoiceNoteMediaController(val activity: FragmentActivity, private var postp
       return
     }
 
-    if (isCurrentTrack(playbackItem.audioSlideUri)) {
-      val duration: Long = mediaController.duration
-      mediaController.seekTo((duration * playbackItem.progress).toLong())
-      mediaController.play()
-    } else {
-      val extras = bundleOf(
-        EXTRA_MESSAGE_ID to playbackItem.messageId,
-        EXTRA_THREAD_ID to playbackItem.threadId,
-        EXTRA_PROGRESS to playbackItem.progress,
-        EXTRA_PLAY_SINGLE to playbackItem.singlePlayback
-      )
-      val requestMetadata = RequestMetadata.Builder().setMediaUri(playbackItem.audioSlideUri).setExtras(extras).build()
-      if (playbackItem.singlePlayback) {
-        mediaController.clearMediaItems()
+    queuedPlayback = null
+    if (!CollieFlags.voiceTranscription) {
+      if (isCurrentTrack(playbackItem.audioSlideUri)) {
+        mediaController.seekTo((mediaController.duration * playbackItem.progress).toLong())
+        mediaController.play()
+      } else {
+        val extras = bundleOf(
+          EXTRA_MESSAGE_ID to playbackItem.messageId,
+          EXTRA_THREAD_ID to playbackItem.threadId,
+          EXTRA_PROGRESS to playbackItem.progress,
+          EXTRA_PLAY_SINGLE to playbackItem.singlePlayback
+        )
+        val metadata = RequestMetadata.Builder().setMediaUri(playbackItem.audioSlideUri).setExtras(extras).build()
+        if (playbackItem.singlePlayback) mediaController.clearMediaItems()
+        mediaController.addMediaItem(MediaItem.Builder().setUri(playbackItem.audioSlideUri).setRequestMetadata(metadata).build())
+        mediaController.play()
       }
-      val mediaItem = MediaItem.Builder()
-        .setUri(playbackItem.audioSlideUri)
-        .setRequestMetadata(requestMetadata).build()
-      mediaController.addMediaItem(mediaItem)
-      mediaController.play()
+      return
     }
+    val extras = bundleOf(
+      EXTRA_URI to playbackItem.audioSlideUri.toString(),
+      EXTRA_MESSAGE_ID to playbackItem.messageId,
+      EXTRA_THREAD_ID to playbackItem.threadId,
+      EXTRA_PROGRESS to playbackItem.progress,
+      EXTRA_PLAY_SINGLE to playbackItem.singlePlayback,
+      EXTRA_RESUME to playbackItem.resume,
+      EXTRA_PLAYBACK_GENERATION to playbackGeneration,
+      EXTRA_TARGET_GENERATION to (targetGenerations[playbackItem.audioSlideUri] ?: 0L)
+    )
+    playbackItem.positionMs?.let { extras.putLong(EXTRA_POSITION_MS, it) }
+    mediaController.sendCustomCommand(SessionCommand(VoiceNotePlayerCallback.ACTION_PLAYBACK, Bundle.EMPTY), extras)
   }
 
   private fun isCurrentTrack(uri: Uri): Boolean {
@@ -307,6 +358,21 @@ class VoiceNoteMediaController(val activity: FragmentActivity, private var postp
     return uri == getCurrentlyPlayingUri()
   }
 
+  private fun advanceTargetGeneration(uri: Uri) {
+    targetGenerations[uri] = (targetGenerations[uri] ?: 0L) + 1
+  }
+
+  internal fun playbackToken(uri: Uri): Pair<Long, Long> = playbackGeneration to (targetGenerations[uri] ?: 0L)
+
+  private fun sendPlaybackControl(controller: MediaController, action: String, uri: Uri? = null) {
+    val args = bundleOf(EXTRA_PLAYBACK_GENERATION to playbackGeneration)
+    uri?.let {
+      args.putString(EXTRA_URI, it.toString())
+      args.putLong(EXTRA_TARGET_GENERATION, targetGenerations[it] ?: 0L)
+    }
+    controller.sendCustomCommand(SessionCommand(action, Bundle.EMPTY), args)
+  }
+
   private fun isActivityResumed() = activity.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
 
   private fun getCurrentlyPlayingUri(): Uri? = mediaControllerProperty?.currentMediaItem?.requestMetadata?.mediaUri
@@ -314,6 +380,7 @@ class VoiceNoteMediaController(val activity: FragmentActivity, private var postp
   inner class PlaybackStateListener : Player.Listener {
     override fun onEvents(player: Player, events: Player.Events) {
       super.onEvents(player, events)
+      if (CollieFlags.voiceTranscription && pendingPlaybackUri == player.currentMediaItem?.requestMetadata?.mediaUri) pendingPlaybackUri = null
       if (events.contains(Player.EVENT_PLAYBACK_STATE_CHANGED) || events.contains(Player.EVENT_IS_PLAYING_CHANGED)) {
         if (!isActivityResumed()) {
           return
@@ -351,6 +418,11 @@ class VoiceNoteMediaController(val activity: FragmentActivity, private var postp
     var EXTRA_THREAD_ID = "voice.note.thread_id"
     var EXTRA_MESSAGE_ID = "voice.note.message_id"
     var EXTRA_PROGRESS = "voice.note.playhead"
+    const val EXTRA_URI = "voice.note.uri"
+    const val EXTRA_RESUME = "voice.note.resume"
+    const val EXTRA_POSITION_MS = "voice.note.position_ms"
+    const val EXTRA_TARGET_GENERATION = "voice.note.target_generation"
+    const val EXTRA_PLAYBACK_GENERATION = "voice.note.playback_generation"
     var EXTRA_PLAY_SINGLE = "voice.note.play.single"
 
     @JvmStatic
@@ -450,5 +522,5 @@ class VoiceNoteMediaController(val activity: FragmentActivity, private var postp
   /**
    * Holder class that contains everything one might need to begin voice note playback. Useful for queueing up items to play when the media controller is being initialized.
    */
-  data class PlaybackItem(val audioSlideUri: Uri, val messageId: Long, val threadId: Long, val progress: Double, val singlePlayback: Boolean)
+  data class PlaybackItem(val audioSlideUri: Uri, val messageId: Long, val threadId: Long, val progress: Double, val singlePlayback: Boolean, val positionMs: Long? = null, val resume: Boolean = false)
 }

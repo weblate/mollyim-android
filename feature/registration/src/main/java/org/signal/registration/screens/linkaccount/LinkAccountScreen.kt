@@ -38,7 +38,6 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -57,14 +56,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.LinkAnnotation
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.TextLinkStyles
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
@@ -83,8 +75,6 @@ import org.signal.core.ui.compose.QrCode
 import org.signal.core.ui.compose.QrCodeData
 import org.signal.core.ui.compose.SignalIcons
 import org.signal.core.ui.compose.SmallTabletLandscapeDayPreview
-import org.signal.core.ui.fonts.SignalSymbols
-import org.signal.core.ui.fonts.SignalSymbols.SignalSymbol
 import org.signal.core.ui.rememberWindowBreakpoint
 import org.signal.core.util.Util
 import org.signal.registration.R
@@ -324,8 +314,10 @@ private fun LinkingCodeSection(state: LinkAccountScreenState) {
     horizontalAlignment = Alignment.CenterHorizontally,
     verticalArrangement = spacedBy(8.dp)
   ) {
+    val ready = linkingCode != null && state.qrCodeState is QrState.Loaded && !state.isRegistering && !state.isWaitingForPrimary && !state.showError && !state.showDeleteDataDialog
+    LinkingMirrorButton(linkingCode.takeIf { ready })
     Buttons.MediumTonal(
-      enabled = linkingCode != null && state.qrCodeState is QrState.Loaded && !state.isRegistering && !state.isWaitingForPrimary && !state.showError && !state.showDeleteDataDialog,
+      enabled = ready,
       onClick = {
         linkingCode?.let {
           Util.copyToClipboardSensitive(context, it)
@@ -362,17 +354,17 @@ private fun Steps(
   Column(verticalArrangement = verticalArrangement) {
     Step(
       icon = SignalIcons.DevicePhone.imageVector,
-      text = stringResource(R.string.LinkAccountScreen__open_signal_on_your_phone)
+      text = stringResource(R.string.LinkAccountScreen__open_primary_app)
     )
 
     Step(
       icon = SignalIcons.PersonCircle.imageVector,
-      text = stringResource(R.string.LinkAccountScreen__tap_your_profile_picture_to_open_signal_settings)
+      text = stringResource(R.string.LinkAccountScreen__open_primary_settings)
     )
 
     Step(
       icon = SignalIcons.Devices.imageVector,
-      text = stringResource(R.string.LinkAccountScreen__tap_linked_devices_and_link_new_device)
+      text = stringResource(R.string.LinkAccountScreen__scan_from_primary)
     )
 
     GetHelp(
@@ -387,7 +379,7 @@ private fun GetHelp(
   onEvent: (LinkAccountScreenEvent) -> Unit,
   modifier: Modifier = Modifier
 ) {
-  TextButton(
+  Buttons.MediumTonal(
     onClick = { onEvent(LinkAccountScreenEvent.GetHelpClick) },
     modifier = modifier.testTag(TestTags.LINK_ACCOUNT_GET_HELP_BUTTON)
   ) {
@@ -679,7 +671,7 @@ private fun OnePaneFooterContent(
         .fillMaxWidth()
         .padding(params.footerPadding)
     ) {
-      DontHaveSignal(onEvent)
+      CreateAccountButton(onEvent)
     }
   }
 }
@@ -700,7 +692,7 @@ private fun TwoPaneFooterContent(
     ) {
       Spacer(modifier = Modifier.weight(1f))
 
-      DontHaveSignal(onEvent)
+      CreateAccountButton(onEvent)
 
       Spacer(modifier = Modifier.weight(1f))
     }
@@ -708,37 +700,13 @@ private fun TwoPaneFooterContent(
 }
 
 @Composable
-private fun DontHaveSignal(onEvent: (LinkAccountScreenEvent) -> Unit) {
-  Text(
-    text = buildAnnotatedString {
-      SignalSymbol(glyph = SignalSymbols.Glyph.DEVICE_PHONE)
-      append(' ')
-      append(stringResource(R.string.LinkAccountScreen__dont_have_signal_on_another_device))
-      append(' ')
-
-      withLink(
-        LinkAnnotation.Clickable(
-          tag = "create-account",
-          styles = TextLinkStyles(
-            style = SpanStyle(
-              color = MaterialTheme.colorScheme.onSurfaceVariant,
-              fontWeight = FontWeight.Bold,
-              textDecoration = TextDecoration.Underline
-            )
-          ),
-          linkInteractionListener = {
-            onEvent(LinkAccountScreenEvent.CreateAccountClick)
-          }
-        )
-      ) {
-        append(stringResource(R.string.LinkAccountScreen__create_account).replace(' ', '\u00A0'))
-      }
-    },
-    color = MaterialTheme.colorScheme.onSurfaceVariant,
-    textAlign = TextAlign.Center,
-    style = MaterialTheme.typography.bodyMedium,
+private fun CreateAccountButton(onEvent: (LinkAccountScreenEvent) -> Unit) {
+  Buttons.MediumTonal(
+    onClick = { onEvent(LinkAccountScreenEvent.CreateAccountClick) },
     modifier = Modifier.testTag(TestTags.LINK_ACCOUNT_CREATE_ACCOUNT_LINK)
-  )
+  ) {
+    Text(stringResource(R.string.LinkAccountScreen__create_account))
+  }
 }
 
 @AllDevicePreviews

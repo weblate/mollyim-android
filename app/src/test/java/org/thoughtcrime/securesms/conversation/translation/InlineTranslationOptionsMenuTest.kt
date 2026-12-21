@@ -103,7 +103,7 @@ class InlineTranslationOptionsMenuTest {
   }
 
   @Test
-  fun showsItalicTurnOffTranslationWhenActive() {
+  fun showsItalicTranslationOptionsWhenActive() {
     every { CollieFlags.inlineTranslation } returns true
     val callback = mockCallback(showToggle = true, isActive = true)
     val menu = createMenu(callback)
@@ -111,7 +111,7 @@ class InlineTranslationOptionsMenuTest {
     val item = menu.findItem(R.id.menu_inline_translation)
     assertNotNull(item)
     val title = item.title
-    assertEquals(themedContext.getString(R.string.InlineTranslation__menu_turn_off), title.toString())
+    assertEquals(themedContext.getString(R.string.InlineTranslation__menu_options), title.toString())
     assertItalicSpan(title)
   }
 

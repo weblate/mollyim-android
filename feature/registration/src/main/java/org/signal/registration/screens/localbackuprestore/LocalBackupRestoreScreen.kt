@@ -155,6 +155,7 @@ private fun SelectFolderContent(
         onClick = { onEvent(LocalBackupRestoreEvents.PickBackupFolder) },
         modifier = Modifier.testTag(TestTags.LOCAL_BACKUP_RESTORE_SELECT_FOLDER_BUTTON)
       )
+      LocalComputerBackupSource.current?.ComputerBackupPicker { onEvent(LocalBackupRestoreEvents.BackupFolderSelected(it)) }
     },
     secondaryButton = { buttonModifier ->
       CancelButton(onEvent, buttonModifier)
