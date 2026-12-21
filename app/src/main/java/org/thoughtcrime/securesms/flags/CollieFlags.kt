@@ -188,4 +188,8 @@ object CollieFlags {
   /** Gates expanded multi-row message reactions and message-sender pill highlighting in TrailBlazer Beta. */
   val expandedMessageReactions: Boolean
     get() = BuildConfig.TRAILBLAZER_BETA
+
+  /** Gates owner-authorized remote lock and erase recovery in TrailBlazer Beta. */
+  val remoteRecovery: Boolean
+    get() = BuildConfig.TRAILBLAZER_BETA
 }

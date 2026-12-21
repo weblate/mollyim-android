@@ -144,6 +144,9 @@ sealed interface AppSettingsRoute : Parcelable, DetailNavKey {
 
     @Serializable
     data object ChooseGroupPeople : CollieRoute
+
+    @Serializable
+    data object RemoteRecovery : CollieRoute
   }
 
   @Serializable

@@ -1,0 +1,365 @@
+{
+  "synthetic": true,
+  "protocol": "remote-control/v1",
+  "owner_seed_hex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+  "owner_pubkey_b64url": "ebVWLo_mVPlAeLES6KmLp5AfhTrmlb7X4OORC60ElmQ",
+  "owner_pubkey_hex": "79b5562e8fe654f94078b112e8a98ba7901f853ae695bed7e0e3910bad049664",
+  "positive": [
+    {
+      "name": "valid_lock_trailblazer",
+      "now": 1766300000,
+      "expected_product": "collieim-android-trailblazer",
+      "expected_installation_id": "11111111-2222-4333-8444-555555555555",
+      "expected_generation": 1,
+      "command": {
+        "version": 1,
+        "purpose": "owner-recovery",
+        "action": "lock",
+        "delivery_mode": "bounded_ttl",
+        "product": "collieim-android-trailblazer",
+        "installation_id": "11111111-2222-4333-8444-555555555555",
+        "enrollment_generation": 1,
+        "command_id": "99999999-8888-4777-8666-555555555551",
+        "issued_at": 1766299990,
+        "expires_at": 1766303600
+      },
+      "transcript_hex": "434f4c4c4945534f434b45542d52430101000e6f776e65722d7265636f766572790100001c636f6c6c6965696d2d616e64726f69642d747261696c626c617a6572111111112222433384445555555555550000000000000001999999998888477786665555555555510000000069479956000000006947a770",
+      "frame_b64url": "Q09MTElFU09DS0VULVJDAQEADm93bmVyLXJlY292ZXJ5AQAAHGNvbGxpZWltLWFuZHJvaWQtdHJhaWxibGF6ZXIRERERIiJDM4REVVVVVVVVAAAAAAAAAAGZmZmZiIhHd4ZmVVVVVVVRAAAAAGlHmVYAAAAAaUencIPvEj-G9iqNVfErxbpnyzEGbMWg42p56QaS6tjf6VWk6Iom_5-iCM7dVdxJ6q5KuZA56IrO1VKENBG-W1427wM",
+      "payload": {
+        "protocol": "remote-control/v1",
+        "command": "Q09MTElFU09DS0VULVJDAQEADm93bmVyLXJlY292ZXJ5AQAAHGNvbGxpZWltLWFuZHJvaWQtdHJhaWxibGF6ZXIRERERIiJDM4REVVVVVVVVAAAAAAAAAAGZmZmZiIhHd4ZmVVVVVVVRAAAAAGlHmVYAAAAAaUencIPvEj-G9iqNVfErxbpnyzEGbMWg42p56QaS6tjf6VWk6Iom_5-iCM7dVdxJ6q5KuZA56IrO1VKENBG-W1427wM"
+      }
+    },
+    {
+      "name": "valid_lock_stable",
+      "now": 1766300000,
+      "expected_product": "collieim-android",
+      "expected_installation_id": "11111111-2222-4333-8444-555555555555",
+      "expected_generation": 1,
+      "command": {
+        "version": 1,
+        "purpose": "owner-recovery",
+        "action": "lock",
+        "delivery_mode": "bounded_ttl",
+        "product": "collieim-android",
+        "installation_id": "11111111-2222-4333-8444-555555555555",
+        "enrollment_generation": 1,
+        "command_id": "99999999-8888-4777-8666-555555555552",
+        "issued_at": 1766299990,
+        "expires_at": 1766303600
+      },
+      "transcript_hex": "434f4c4c4945534f434b45542d52430101000e6f776e65722d7265636f7665727901000010636f6c6c6965696d2d616e64726f6964111111112222433384445555555555550000000000000001999999998888477786665555555555520000000069479956000000006947a770",
+      "frame_b64url": "Q09MTElFU09DS0VULVJDAQEADm93bmVyLXJlY292ZXJ5AQAAEGNvbGxpZWltLWFuZHJvaWQRERERIiJDM4REVVVVVVVVAAAAAAAAAAGZmZmZiIhHd4ZmVVVVVVVSAAAAAGlHmVYAAAAAaUencMIOlIMhc-McxuJo1XmU3sYwBo1TjKaVT_PkR91Ro60OFCj1pDVxFDkUy4k6aji8UQL_7OEr6dfyKR1Nf7ObRAs",
+      "payload": {
+        "protocol": "remote-control/v1",
+        "command": "Q09MTElFU09DS0VULVJDAQEADm93bmVyLXJlY292ZXJ5AQAAEGNvbGxpZWltLWFuZHJvaWQRERERIiJDM4REVVVVVVVVAAAAAAAAAAGZmZmZiIhHd4ZmVVVVVVVSAAAAAGlHmVYAAAAAaUencMIOlIMhc-McxuJo1XmU3sYwBo1TjKaVT_PkR91Ro60OFCj1pDVxFDkUy4k6aji8UQL_7OEr6dfyKR1Nf7ObRAs"
+      }
+    },
+    {
+      "name": "valid_erase_trailblazer",
+      "now": 1766300000,
+      "expected_product": "collieim-android-trailblazer",
+      "expected_installation_id": "11111111-2222-4333-8444-555555555555",
+      "expected_generation": 2,
+      "command": {
+        "version": 1,
+        "purpose": "owner-recovery",
+        "action": "erase",
+        "delivery_mode": "bounded_ttl",
+        "product": "collieim-android-trailblazer",
+        "installation_id": "11111111-2222-4333-8444-555555555555",
+        "enrollment_generation": 2,
+        "command_id": "99999999-8888-4777-8666-555555555553",
+        "issued_at": 1766299990,
+        "expires_at": 1766303600
+      },
+      "transcript_hex": "434f4c4c4945534f434b45542d52430101000e6f776e65722d7265636f766572790200001c636f6c6c6965696d2d616e64726f69642d747261696c626c617a6572111111112222433384445555555555550000000000000002999999998888477786665555555555530000000069479956000000006947a770",
+      "frame_b64url": "Q09MTElFU09DS0VULVJDAQEADm93bmVyLXJlY292ZXJ5AgAAHGNvbGxpZWltLWFuZHJvaWQtdHJhaWxibGF6ZXIRERERIiJDM4REVVVVVVVVAAAAAAAAAAKZmZmZiIhHd4ZmVVVVVVVTAAAAAGlHmVYAAAAAaUencCCxvRuoKy1lFp-s8lkpclEEM3vaI1wWn1Prr3dn-8wPnLntGtLk5NzR4WV8NrEeLMcE5E-DL0Ph0HRwG2JezwE",
+      "payload": {
+        "protocol": "remote-control/v1",
+        "command": "Q09MTElFU09DS0VULVJDAQEADm93bmVyLXJlY292ZXJ5AgAAHGNvbGxpZWltLWFuZHJvaWQtdHJhaWxibGF6ZXIRERERIiJDM4REVVVVVVVVAAAAAAAAAAKZmZmZiIhHd4ZmVVVVVVVTAAAAAGlHmVYAAAAAaUencCCxvRuoKy1lFp-s8lkpclEEM3vaI1wWn1Prr3dn-8wPnLntGtLk5NzR4WV8NrEeLMcE5E-DL0Ph0HRwG2JezwE"
+      }
+    },
+    {
+      "name": "valid_max_24h_window",
+      "now": 1766300000,
+      "expected_product": "collieim-android-trailblazer",
+      "expected_installation_id": "11111111-2222-4333-8444-555555555555",
+      "expected_generation": 1,
+      "command": {
+        "version": 1,
+        "purpose": "owner-recovery",
+        "action": "lock",
+        "delivery_mode": "bounded_ttl",
+        "product": "collieim-android-trailblazer",
+        "installation_id": "11111111-2222-4333-8444-555555555555",
+        "enrollment_generation": 1,
+        "command_id": "99999999-8888-4777-8666-555555555554",
+        "issued_at": 1766300000,
+        "expires_at": 1766386400
+      },
+      "transcript_hex": "434f4c4c4945534f434b45542d52430101000e6f776e65722d7265636f766572790100001c636f6c6c6965696d2d616e64726f69642d747261696c626c617a6572111111112222433384445555555555550000000000000001999999998888477786665555555555540000000069479960000000006948eae0",
+      "frame_b64url": "Q09MTElFU09DS0VULVJDAQEADm93bmVyLXJlY292ZXJ5AQAAHGNvbGxpZWltLWFuZHJvaWQtdHJhaWxibGF6ZXIRERERIiJDM4REVVVVVVVVAAAAAAAAAAGZmZmZiIhHd4ZmVVVVVVVUAAAAAGlHmWAAAAAAaUjq4Fq8v0VKK3RikrnU6cBrpqEfhvCN-dk-OxZdrbYsC_eODZw-GO-jNSFlt31QRxmHCPbVQbvDZm3YXnBNwMJiawg",
+      "payload": {
+        "protocol": "remote-control/v1",
+        "command": "Q09MTElFU09DS0VULVJDAQEADm93bmVyLXJlY292ZXJ5AQAAHGNvbGxpZWltLWFuZHJvaWQtdHJhaWxibGF6ZXIRERERIiJDM4REVVVVVVVVAAAAAAAAAAGZmZmZiIhHd4ZmVVVVVVVUAAAAAGlHmWAAAAAAaUjq4Fq8v0VKK3RikrnU6cBrpqEfhvCN-dk-OxZdrbYsC_eODZw-GO-jNSFlt31QRxmHCPbVQbvDZm3YXnBNwMJiawg"
+      }
+    },
+    {
+      "name": "valid_erase_until_reconnect",
+      "now": 1766300000,
+      "expected_product": "collieim-android-trailblazer",
+      "expected_installation_id": "11111111-2222-4333-8444-555555555555",
+      "expected_generation": 2,
+      "command": {
+        "version": 1,
+        "purpose": "owner-recovery",
+        "action": "erase",
+        "delivery_mode": "until_reconnect",
+        "product": "collieim-android-trailblazer",
+        "installation_id": "11111111-2222-4333-8444-555555555555",
+        "enrollment_generation": 2,
+        "command_id": "99999999-8888-4777-8666-555555555555",
+        "issued_at": 1766200000,
+        "expires_at": 0
+      },
+      "transcript_hex": "434f4c4c4945534f434b45542d52430101000e6f776e65722d7265636f766572790201001c636f6c6c6965696d2d616e64726f69642d747261696c626c617a65721111111122224333844455555555555500000000000000029999999988884777866655555555555500000000694612c00000000000000000",
+      "frame_b64url": "Q09MTElFU09DS0VULVJDAQEADm93bmVyLXJlY292ZXJ5AgEAHGNvbGxpZWltLWFuZHJvaWQtdHJhaWxibGF6ZXIRERERIiJDM4REVVVVVVVVAAAAAAAAAAKZmZmZiIhHd4ZmVVVVVVVVAAAAAGlGEsAAAAAAAAAAAPBCNNZjPUHHAiEpgR9IPfzEMVpgBYl7QLNaPxxiuM9oMCdeLrYlRa_EWUYIPIEn6gdbWYIYOaZ7-pT3sh-2oAo",
+      "payload": {
+        "protocol": "remote-control/v1",
+        "command": "Q09MTElFU09DS0VULVJDAQEADm93bmVyLXJlY292ZXJ5AgEAHGNvbGxpZWltLWFuZHJvaWQtdHJhaWxibGF6ZXIRERERIiJDM4REVVVVVVVVAAAAAAAAAAKZmZmZiIhHd4ZmVVVVVVVVAAAAAGlGEsAAAAAAAAAAAPBCNNZjPUHHAiEpgR9IPfzEMVpgBYl7QLNaPxxiuM9oMCdeLrYlRa_EWUYIPIEn6gdbWYIYOaZ7-pT3sh-2oAo"
+      }
+    }
+  ],
+  "negative": [
+    {
+      "name": "tampered_signature",
+      "now": 1766300000,
+      "expected_product": "collieim-android-trailblazer",
+      "expected_installation_id": "11111111-2222-4333-8444-555555555555",
+      "expected_generation": 1,
+      "expected_error": "invalid_signature",
+      "payload": {
+        "protocol": "remote-control/v1",
+        "command": "Q09MTElFU09DS0VULVJDAQEADm93bmVyLXJlY292ZXJ5AQAAHGNvbGxpZWltLWFuZHJvaWQtdHJhaWxibGF6ZXIRERERIiJDM4REVVVVVVVVAAAAAAAAAAGZmZmZiIhHd4ZmVVVVVVVRAAAAAGlHmVYAAAAAaUencIPvEj-G9iqNVfErxbpnyzEGbMWg42p56QaS6tjf6VWk6Iom_5-iCM7dVdxJ6q5KuZA56IrO1VKENBG-W1427wI"
+      }
+    },
+    {
+      "name": "wrong_signer",
+      "now": 1766300000,
+      "expected_product": "collieim-android-trailblazer",
+      "expected_installation_id": "11111111-2222-4333-8444-555555555555",
+      "expected_generation": 1,
+      "expected_error": "invalid_signature",
+      "payload": {
+        "protocol": "remote-control/v1",
+        "command": "Q09MTElFU09DS0VULVJDAQEADm93bmVyLXJlY292ZXJ5AQAAHGNvbGxpZWltLWFuZHJvaWQtdHJhaWxibGF6ZXIRERERIiJDM4REVVVVVVVVAAAAAAAAAAGZmZmZiIhHd4ZmVVVVVVVRAAAAAGlHmVYAAAAAaUencOtGoXeK0EBSIAVKJ9va6Oxbtr0P_c7yDv2DLZJyzt8uD3rTwgM1ZFnH7D1DnMEN2FKpxufA-i-J8cKixsu5GQ0"
+      }
+    },
+    {
+      "name": "cross_edition_mismatch",
+      "now": 1766300000,
+      "expected_product": "collieim-android",
+      "expected_installation_id": "11111111-2222-4333-8444-555555555555",
+      "expected_generation": 1,
+      "expected_error": "product_mismatch",
+      "payload": {
+        "protocol": "remote-control/v1",
+        "command": "Q09MTElFU09DS0VULVJDAQEADm93bmVyLXJlY292ZXJ5AQAAHGNvbGxpZWltLWFuZHJvaWQtdHJhaWxibGF6ZXIRERERIiJDM4REVVVVVVVVAAAAAAAAAAGZmZmZiIhHd4ZmVVVVVVVRAAAAAGlHmVYAAAAAaUencIPvEj-G9iqNVfErxbpnyzEGbMWg42p56QaS6tjf6VWk6Iom_5-iCM7dVdxJ6q5KuZA56IrO1VKENBG-W1427wM"
+      }
+    },
+    {
+      "name": "wrong_installation",
+      "now": 1766300000,
+      "expected_product": "collieim-android-trailblazer",
+      "expected_installation_id": "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee",
+      "expected_generation": 1,
+      "expected_error": "installation_mismatch",
+      "payload": {
+        "protocol": "remote-control/v1",
+        "command": "Q09MTElFU09DS0VULVJDAQEADm93bmVyLXJlY292ZXJ5AQAAHGNvbGxpZWltLWFuZHJvaWQtdHJhaWxibGF6ZXIRERERIiJDM4REVVVVVVVVAAAAAAAAAAGZmZmZiIhHd4ZmVVVVVVVRAAAAAGlHmVYAAAAAaUencIPvEj-G9iqNVfErxbpnyzEGbMWg42p56QaS6tjf6VWk6Iom_5-iCM7dVdxJ6q5KuZA56IrO1VKENBG-W1427wM"
+      }
+    },
+    {
+      "name": "stale_generation",
+      "now": 1766300000,
+      "expected_product": "collieim-android-trailblazer",
+      "expected_installation_id": "11111111-2222-4333-8444-555555555555",
+      "expected_generation": 2,
+      "expected_error": "generation_mismatch",
+      "payload": {
+        "protocol": "remote-control/v1",
+        "command": "Q09MTElFU09DS0VULVJDAQEADm93bmVyLXJlY292ZXJ5AQAAHGNvbGxpZWltLWFuZHJvaWQtdHJhaWxibGF6ZXIRERERIiJDM4REVVVVVVVVAAAAAAAAAAGZmZmZiIhHd4ZmVVVVVVVRAAAAAGlHmVYAAAAAaUencIPvEj-G9iqNVfErxbpnyzEGbMWg42p56QaS6tjf6VWk6Iom_5-iCM7dVdxJ6q5KuZA56IrO1VKENBG-W1427wM"
+      }
+    },
+    {
+      "name": "expired_command",
+      "now": 1766300000,
+      "expected_product": "collieim-android-trailblazer",
+      "expected_installation_id": "11111111-2222-4333-8444-555555555555",
+      "expected_generation": 1,
+      "expected_error": "expired",
+      "payload": {
+        "protocol": "remote-control/v1",
+        "command": "Q09MTElFU09DS0VULVJDAQEADm93bmVyLXJlY292ZXJ5AQAAHGNvbGxpZWltLWFuZHJvaWQtdHJhaWxibGF6ZXIRERERIiJDM4REVVVVVVVVAAAAAAAAAAGZmZmZiIhHd4ZmVVVVVVVRAAAAAGlHfUAAAAAAaUeZXxAYfnx9KehdYlppmbc12bEI5lS2RVxrJY4q_GS6LIa9UcOuPX4c_Ta-jPSD67_xElwh943KxX5Aws-3kgvd3wY"
+      }
+    },
+    {
+      "name": "future_command",
+      "now": 1766300000,
+      "expected_product": "collieim-android-trailblazer",
+      "expected_installation_id": "11111111-2222-4333-8444-555555555555",
+      "expected_generation": 1,
+      "expected_error": "future_command",
+      "payload": {
+        "protocol": "remote-control/v1",
+        "command": "Q09MTElFU09DS0VULVJDAQEADm93bmVyLXJlY292ZXJ5AQAAHGNvbGxpZWltLWFuZHJvaWQtdHJhaWxibGF6ZXIRERERIiJDM4REVVVVVVVVAAAAAAAAAAGZmZmZiIhHd4ZmVVVVVVVRAAAAAGlHmZ0AAAAAaUencHhILq7nFgK1FTdFYAgQMUn1SE01f7PDLe6bMNBq_VKdAENVfM9eh5L0_6Kmzm-LbFPxWaPKneTNsfYLATpzgQo"
+      }
+    },
+    {
+      "name": "lifetime_exceeds_24h",
+      "now": 1766300000,
+      "expected_product": "collieim-android-trailblazer",
+      "expected_installation_id": "11111111-2222-4333-8444-555555555555",
+      "expected_generation": 1,
+      "expected_error": "lifetime_too_long",
+      "payload": {
+        "protocol": "remote-control/v1",
+        "command": "Q09MTElFU09DS0VULVJDAQEADm93bmVyLXJlY292ZXJ5AQAAHGNvbGxpZWltLWFuZHJvaWQtdHJhaWxibGF6ZXIRERERIiJDM4REVVVVVVVVAAAAAAAAAAGZmZmZiIhHd4ZmVVVVVVVRAAAAAGlHmWAAAAAAaUjq4fiKBydpyGrqw5let2lmSxeulLXvho9V7oI2ovpZu5ztJHLKMZHidHaZssTbujSHynkonfz4kIL5yxUEPI86CAs"
+      }
+    },
+    {
+      "name": "non_positive_lifetime",
+      "now": 1766300000,
+      "expected_product": "collieim-android-trailblazer",
+      "expected_installation_id": "11111111-2222-4333-8444-555555555555",
+      "expected_generation": 1,
+      "expected_error": "non_positive_lifetime",
+      "payload": {
+        "protocol": "remote-control/v1",
+        "command": "Q09MTElFU09DS0VULVJDAQEADm93bmVyLXJlY292ZXJ5AQAAHGNvbGxpZWltLWFuZHJvaWQtdHJhaWxibGF6ZXIRERERIiJDM4REVVVVVVVVAAAAAAAAAAGZmZmZiIhHd4ZmVVVVVVVRAAAAAGlHmWAAAAAAaUeZYOV7iZv5TjBmqNd-DZE83wukbxX_s0x638mhkMfkfzNnk129vg6f9-W38_brh_jMsJiMY156nCALFH_G1ufKZQA"
+      }
+    },
+    {
+      "name": "bad_magic",
+      "now": 1766300000,
+      "expected_product": "collieim-android-trailblazer",
+      "expected_installation_id": "11111111-2222-4333-8444-555555555555",
+      "expected_generation": 1,
+      "expected_error": "bad_magic",
+      "payload": {
+        "protocol": "remote-control/v1",
+        "command": "vE9MTElFU09DS0VULVJDAQEADm93bmVyLXJlY292ZXJ5AQAAHGNvbGxpZWltLWFuZHJvaWQtdHJhaWxibGF6ZXIRERERIiJDM4REVVVVVVVVAAAAAAAAAAGZmZmZiIhHd4ZmVVVVVVVRAAAAAGlHmVYAAAAAaUencPIUa60yFiAt7CYv8TqLZXatM8PCsTWMyS3KWHZg7afuZ2VDhcb1AMnlM-66HJXf-TTv8B-YgN_Yl5NZIQh5xAM"
+      }
+    },
+    {
+      "name": "wrong_version",
+      "now": 1766300000,
+      "expected_product": "collieim-android-trailblazer",
+      "expected_installation_id": "11111111-2222-4333-8444-555555555555",
+      "expected_generation": 1,
+      "expected_error": "wrong_version",
+      "payload": {
+        "protocol": "remote-control/v1",
+        "command": "Q09MTElFU09DS0VULVJDAQIADm93bmVyLXJlY292ZXJ5AQAAHGNvbGxpZWltLWFuZHJvaWQtdHJhaWxibGF6ZXIRERERIiJDM4REVVVVVVVVAAAAAAAAAAGZmZmZiIhHd4ZmVVVVVVVRAAAAAGlHmVYAAAAAaUencM2m1NtUtu1pE8IpH4zcywyFrZlyaxlKCCQ6tex0KgjLdRw-HQ9gejW80EPybsM1zU4_H03OWHWZC_6orkj4KAQ"
+      }
+    },
+    {
+      "name": "wrong_purpose",
+      "now": 1766300000,
+      "expected_product": "collieim-android-trailblazer",
+      "expected_installation_id": "11111111-2222-4333-8444-555555555555",
+      "expected_generation": 1,
+      "expected_error": "wrong_purpose",
+      "payload": {
+        "protocol": "remote-control/v1",
+        "command": "Q09MTElFU09DS0VULVJDAQEADXdyb25nLXB1cnBvc2UBAAAcY29sbGllaW0tYW5kcm9pZC10cmFpbGJsYXplchEREREiIkMzhERVVVVVVVUAAAAAAAAAAZmZmZmIiEd3hmZVVVVVVVEAAAAAaUeZVgAAAABpR6dw8e7YzfILbb0qJbLHFBOgXgnQKe84k2r_gXdlrHb3Id2OrBOf-jrXF-xchthMbtWVbugYXfoUW1dj6-FBQ1KABA"
+      }
+    },
+    {
+      "name": "unknown_action",
+      "now": 1766300000,
+      "expected_product": "collieim-android-trailblazer",
+      "expected_installation_id": "11111111-2222-4333-8444-555555555555",
+      "expected_generation": 1,
+      "expected_error": "unknown_action",
+      "payload": {
+        "protocol": "remote-control/v1",
+        "command": "Q09MTElFU09DS0VULVJDAQEADm93bmVyLXJlY292ZXJ5AwAAHGNvbGxpZWltLWFuZHJvaWQtdHJhaWxibGF6ZXIRERERIiJDM4REVVVVVVVVAAAAAAAAAAGZmZmZiIhHd4ZmVVVVVVVRAAAAAGlHmVYAAAAAaUencLiOjfx4Hu2tu6H9iMdAaommdbU0qgMJZXgGPNZnNWSAqARXQGkT984fuLLt2sBJ3g_CuMV77xMwk3aLhCSt5gg"
+      }
+    },
+    {
+      "name": "lock_until_reconnect_rejected",
+      "now": 1766300000,
+      "expected_product": "collieim-android-trailblazer",
+      "expected_installation_id": "11111111-2222-4333-8444-555555555555",
+      "expected_generation": 1,
+      "expected_error": "until_reconnect_erase_only",
+      "payload": {
+        "protocol": "remote-control/v1",
+        "command": "Q09MTElFU09DS0VULVJDAQEADm93bmVyLXJlY292ZXJ5AQEAHGNvbGxpZWltLWFuZHJvaWQtdHJhaWxibGF6ZXIRERERIiJDM4REVVVVVVVVAAAAAAAAAAGZmZmZiIhHd4ZmVVVVVVVWAAAAAGlHmVYAAAAAAAAAAPAloLGJ8mTK2HEzS0uYzFU909xEMTUetDRTnqm13q81lcWsgvT_eqRoqwsMnLCYDv_JxR6ql-qmejkcfo3T4Q4"
+      }
+    },
+    {
+      "name": "trailing_garbage",
+      "now": 1766300000,
+      "expected_product": "collieim-android-trailblazer",
+      "expected_installation_id": "11111111-2222-4333-8444-555555555555",
+      "expected_generation": 1,
+      "expected_error": "invalid_signature",
+      "payload": {
+        "protocol": "remote-control/v1",
+        "command": "Q09MTElFU09DS0VULVJDAQEADm93bmVyLXJlY292ZXJ5AQAAHGNvbGxpZWltLWFuZHJvaWQtdHJhaWxibGF6ZXIRERERIiJDM4REVVVVVVVVAAAAAAAAAAGZmZmZiIhHd4ZmVVVVVVVRAAAAAGlHmVYAAAAAaUencIPvEj-G9iqNVfErxbpnyzEGbMWg42p56QaS6tjf6VWk6Iom_5-iCM7dVdxJ6q5KuZA56IrO1VKENBG-W1427wMA"
+      }
+    },
+    {
+      "name": "truncated_frame",
+      "now": 1766300000,
+      "expected_product": "collieim-android-trailblazer",
+      "expected_installation_id": "11111111-2222-4333-8444-555555555555",
+      "expected_generation": 1,
+      "expected_error": "truncated",
+      "payload": {
+        "protocol": "remote-control/v1",
+        "command": "Q09MTElFU09DS0VULVJDAQEADm93bmVyLXJlY292ZXJ5AQAAHGNvbGxpZWltLWFuZHJvaWQtdHJhaWxibGF6ZXIRERERIiJDM4REVVVVVVVVAAAAAAAAAAGZmZmZiIhHd4ZmVVVVVVVRAAAAAGlHmVYAAAAAaUencIPvEj-G9iqNVfErxbpnyzEGbMWg42p56QaS6tjf6VWk6Iom_5-iCM7dVdxJ6q5KuZA56IrO1Q"
+      }
+    },
+    {
+      "name": "wrong_protocol",
+      "now": 1766300000,
+      "expected_product": "collieim-android-trailblazer",
+      "expected_installation_id": "11111111-2222-4333-8444-555555555555",
+      "expected_generation": 1,
+      "expected_error": "wrong_protocol",
+      "payload": {
+        "protocol": "remote-control/v2",
+        "command": "Q09MTElFU09DS0VULVJDAQEADm93bmVyLXJlY292ZXJ5AQAAHGNvbGxpZWltLWFuZHJvaWQtdHJhaWxibGF6ZXIRERERIiJDM4REVVVVVVVVAAAAAAAAAAGZmZmZiIhHd4ZmVVVVVVVRAAAAAGlHmVYAAAAAaUencIPvEj-G9iqNVfErxbpnyzEGbMWg42p56QaS6tjf6VWk6Iom_5-iCM7dVdxJ6q5KuZA56IrO1VKENBG-W1427wM"
+      }
+    },
+    {
+      "name": "unknown_extra_field",
+      "now": 1766300000,
+      "expected_product": "collieim-android-trailblazer",
+      "expected_installation_id": "11111111-2222-4333-8444-555555555555",
+      "expected_generation": 1,
+      "expected_error": "invalid_payload_keys",
+      "payload": {
+        "protocol": "remote-control/v1",
+        "command": "Q09MTElFU09DS0VULVJDAQEADm93bmVyLXJlY292ZXJ5AQAAHGNvbGxpZWltLWFuZHJvaWQtdHJhaWxibGF6ZXIRERERIiJDM4REVVVVVVVVAAAAAAAAAAGZmZmZiIhHd4ZmVVVVVVVRAAAAAGlHmVYAAAAAaUencIPvEj-G9iqNVfErxbpnyzEGbMWg42p56QaS6tjf6VWk6Iom_5-iCM7dVdxJ6q5KuZA56IrO1VKENBG-W1427wM",
+        "extra": true
+      }
+    },
+    {
+      "name": "padded_base64url",
+      "now": 1766300000,
+      "expected_product": "collieim-android-trailblazer",
+      "expected_installation_id": "11111111-2222-4333-8444-555555555555",
+      "expected_generation": 1,
+      "expected_error": "non_canonical_base64url",
+      "payload": {
+        "protocol": "remote-control/v1",
+        "command": "Q09MTElFU09DS0VULVJDAQEADm93bmVyLXJlY292ZXJ5AQAAHGNvbGxpZWltLWFuZHJvaWQtdHJhaWxibGF6ZXIRERERIiJDM4REVVVVVVVVAAAAAAAAAAGZmZmZiIhHd4ZmVVVVVVVRAAAAAGlHmVYAAAAAaUencIPvEj-G9iqNVfErxbpnyzEGbMWg42p56QaS6tjf6VWk6Iom_5-iCM7dVdxJ6q5KuZA56IrO1VKENBG-W1427wM="
+      }
+    }
+  ]
+}

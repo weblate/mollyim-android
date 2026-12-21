@@ -62,6 +62,7 @@ object CollieSettingsTestTags {
   const val ROW_DELETED_MESSAGE_CLEANUP = "collie-deleted-message-cleanup"
   const val ROW_ISOLATE_MEDIA_DECODING = "collie-isolate-media-decoding"
   const val ROW_USB_LOCK = "collie-usb-lock"
+  const val ROW_REMOTE_RECOVERY = "collie-remote-recovery"
   const val SECTION_HARDENING = "collie-hardening-section"
   const val SECTION_LABS = "collie-labs-section"
   const val ROW_RECOVERY_PIN_GUARD = "collie-recovery-pin-guard"
@@ -86,9 +87,11 @@ fun CollieSettingsScreen(
   showCalls: Boolean = false,
   showHardening: Boolean = false,
   showUsbLock: Boolean = false,
+  showRemoteRecovery: Boolean = false,
   onAppUpdatesClick: () -> Unit = {},
   onGroupPrivacyClicked: () -> Unit = {},
   onCallsClicked: () -> Unit = {},
+  onRemoteRecoveryClicked: () -> Unit = {},
   recoveryPinGuardEnabled: Boolean = false,
   onRecoveryPinGuardChanged: (Boolean) -> Unit = {},
   protectBackupKey: Boolean = false,
@@ -361,6 +364,17 @@ fun CollieSettingsScreen(
               label = stringResource(R.string.UsbLockSettings__summary),
               onClick = onUsbLockClicked,
               modifier = Modifier.testTag(CollieSettingsTestTags.ROW_USB_LOCK)
+            )
+          }
+        }
+
+        if (showRemoteRecovery) {
+          item {
+            Rows.TextRow(
+              text = stringResource(R.string.RemoteRecoverySettings__title),
+              label = stringResource(R.string.RemoteRecoverySettings__summary),
+              onClick = onRemoteRecoveryClicked,
+              modifier = Modifier.testTag(CollieSettingsTestTags.ROW_REMOTE_RECOVERY)
             )
           }
         }

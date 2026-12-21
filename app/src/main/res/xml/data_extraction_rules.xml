@@ -7,6 +7,7 @@
         <exclude domain="external" path="." />
         <exclude domain="device_sharedpref" path="collie_appearance.xml" />
         <exclude domain="sharedpref" path="inline_translation.xml" />
+        <exclude domain="sharedpref" path="collie_remote_recovery.xml" />
     </cloud-backup>
     <device-transfer>
         <exclude domain="file" path="collie-account-state/" />
@@ -14,5 +15,6 @@
         <exclude domain="external" path="." />
         <exclude domain="device_sharedpref" path="collie_appearance.xml" />
         <exclude domain="sharedpref" path="inline_translation.xml" />
+        <exclude domain="sharedpref" path="collie_remote_recovery.xml" />
     </device-transfer>
 </data-extraction-rules>
