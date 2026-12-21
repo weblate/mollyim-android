@@ -1,0 +1,75 @@
+version: 8.40.2-1-beta1
+date: 2026-12-21
+tag: trailblazer-v8.40.2-1-beta1
+
+topic: setup
+pr: 586
+Added support for a compatible on-device voice transcription companion.
+
+topic: backups
+pr: 585
+Pair a trusted computer for scheduled backups and restore from it during setup.
+
+topic: privacy
+pr: 605
+Pair Collie Pack to lock Collie or erase its local data. You can allow erase after unlinking separately.
+
+topic: privacy
+pr: 588
+Turn on text-only mode for individual chats on this device.
+
+topic: privacy
+pr: 580
+Messages, drafts, attachments and search results stay with their account.
+
+topic: privacy
+pr: 579
+Each account keeps its settings and keys separate.
+
+topic: updates
+pr: 583
+Track model transfer progress and cancel an individual transfer.
+
+topic: updates
+pr: 559
+Interrupted model downloads can resume and are verified before use.
+
+topic: settings
+pr: 596
+Preview translated replies before sending.
+
+topic: settings
+pr: 595
+See all reactions across multiple lines, with the message sender's reaction highlighted.
+
+topic: settings
+pr: 592
+Edit text filters as chips in a bottom sheet.
+
+topic: settings
+pr: 572
+Use smart chat tabs in the updated chat list.
+
+topic: look
+pr: 599
+Improved spacing around checkboxes and notification setup.
+
+topic: look
+pr: 598
+Voice note transcripts appear inline when a compatible transcription provider is available.
+
+topic: fixes
+pr: 600
+Voice notes respect text-only mode.
+
+topic: fixes
+pr: 581
+Background tasks use the account that scheduled them.
+
+topic: fixes
+pr: 577
+The updated chat list respects your swipe-to-archive setting.
+
+topic: fixes
+pr: 575
+Chat folder rules are restored when Android restarts the app.
