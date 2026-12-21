@@ -20,6 +20,7 @@
   <a href="https://github.com/0cwa/collieim-android/releases/latest"><img src="https://img.shields.io/github/downloads/0cwa/collieim-android/total?style=flat&amp;label=release%20downloads&amp;color=687E59&amp;labelColor=5A4033" alt="Total release asset downloads"></a>
   <a href="https://github.com/0cwa/collieim-android/releases/tag/v8.35.1-1-rc1"><img src="https://img.shields.io/badge/Android-8.1%2B-2F4F3A?style=flat&amp;labelColor=5A4033" alt="Android 8.1 or newer"></a>
   <a href="https://github.com/0cwa/collieim-android/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-687E59?style=flat&amp;labelColor=5A4033" alt="AGPL 3.0 only"></a>
+  <a href="https://hosted.weblate.org/engage/collie-im/?utm_source=widget"><img src="https://hosted.weblate.org/widget/collie-im/svg-badge.svg" alt="Translation status"></a>
 </p>
 
 Welcome!  Collie is an independent Android messenger built on [Signal](https://signal.org/) and [Molly](https://molly.im/). It uses the Signal network for private messages and calls, with Molly's protections for data stored on your device.  [We contribute](https://github.com/mollyim/mollyim-android/pull/852) [back upstream](https://github.com/mollyim/mollyim-android/pull/853).
@@ -110,6 +111,21 @@ Uploading encrypted on-device backups to a paired Collie Pack server is planned 
 ## Contributing
 
 Fork pull requests are welcome. The [contributor guide](.github/CONTRIBUTING.md) covers local setup, builds, and submitting a pull request.
+
+### Translations
+
+Help translate Collie's strings on [Collie IM on Hosted Weblate](https://hosted.weblate.org/engage/collie-im/). Shared upstream Molly strings still come from Molly's translations.
+
+### Related repositories
+
+- [Collie Desktop](https://github.com/0cwa/Collie-Desktop) — Desktop messenger client for Windows, macOS, and Linux
+- [Collieglot](https://github.com/0cwa/Collieglot) — On-device offline translation for Android
+- [CollieSocket](https://github.com/0cwa/colliesocket) — UnifiedPush notification bridge for Collie and Molly
+- [Collie Pack](https://github.com/0cwa/collie-pack) — Self-hosted UnifiedPush and Mollysocket bundle
+- [Collie Whistle](https://github.com/0cwa/collie-whistle) — Self-hosted ntfy-compatible UnifiedPush server
+- [Collie Barkup](https://github.com/0cwa/collie-barkup) — Encrypted V2 backup sidecar and wire contract
+- [Collie Howl](https://github.com/0cwa/collie-howl) — Encrypted debug-log drop box and wire contract
+- [Collie Release Engineering](https://github.com/0cwa/collie-release-engineering) — Public source reconstruction and release engineering
 
 ## License
 
