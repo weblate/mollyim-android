@@ -83,7 +83,7 @@ fun RemoteRecoverySettingsEntry(parentEventEmitter: (AppSettingsNavigationEvent)
           controllerLabel = s.controllerLabel,
           controllerKeyFingerprint = s.controllerFingerprint(),
           deviceKeyFingerprint = RemoteRecoveryStore.restoreDeviceIdentity(s)?.fingerprint,
-          exportedReceiptJson = uiState.exportedReceiptJson,
+          exportedReceiptJson = null,
           errorMessage = error,
         )
       }
@@ -138,15 +138,33 @@ fun RemoteRecoverySettingsEntry(parentEventEmitter: (AppSettingsNavigationEvent)
           authenticate {
             scope.launch {
               val enrolled = withContext(Dispatchers.IO) {
-                RemoteRecoveryStore.enrollDeviceIdentity(context, event.accountId, event.receiverId, event.origin)
+                val activeRoute = synchronized(im.molly.unifiedpush.lifecycle.UnifiedPushLifecycle.monitor) {
+                  val liveAccountId = org.thoughtcrime.securesms.keyvalue.SignalStore.account.aci?.toString()
+                    ?: return@synchronized null
+                  im.molly.unifiedpush.control.ReceiverControlState.parse(
+                    org.thoughtcrime.securesms.keyvalue.SignalStore.unifiedpush.v4ReceiverState,
+                  )?.takeIf { it.confirmed && it.accountId.equals(liveAccountId, ignoreCase = true) }
+                } ?: return@withContext null
+                RemoteRecoveryStore.enrollDeviceIdentity(
+                  context = context,
+                  accountId = activeRoute.accountId,
+                  receiverId = activeRoute.receiverId,
+                  origin = event.origin,
+                )
               }
               uiState = if (enrolled != null) {
                 mapSnapshot(RemoteRecoveryStore.Snapshot.Loaded(enrolled.second))
               } else {
-                uiState.copy(errorMessage = saveFailedError)
+                uiState.copy(
+                  exportedReceiptJson = null,
+                  errorMessage = "Confirmed active encrypted push enrollment is required.",
+                )
               }
             }
           }
+        }
+        RemoteRecoverySettingsEvent.CheckNowClicked -> {
+          RemoteRecoveryHandler.checkPendingReconnectAsync(context)
         }
         RemoteRecoverySettingsEvent.ExportReceiptClicked -> {
           authenticate {

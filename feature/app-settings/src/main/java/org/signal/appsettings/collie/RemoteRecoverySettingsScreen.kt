@@ -62,8 +62,9 @@ data class RemoteRecoverySettingsState(
 sealed interface RemoteRecoverySettingsEvent {
   data object NavigateBackClicked : RemoteRecoverySettingsEvent
   data class PairControllerSubmitted(val publicKeyB64Url: String, val label: String) : RemoteRecoverySettingsEvent
-  data class EnrollDeviceIdentitySubmitted(val accountId: String, val receiverId: String, val origin: String) : RemoteRecoverySettingsEvent
+  data class EnrollDeviceIdentitySubmitted(val origin: String) : RemoteRecoverySettingsEvent
   data object ExportReceiptClicked : RemoteRecoverySettingsEvent
+  data object CheckNowClicked : RemoteRecoverySettingsEvent
   data class LockToggled(val enabled: Boolean) : RemoteRecoverySettingsEvent
   data class EraseToggled(val enabled: Boolean) : RemoteRecoverySettingsEvent
   data class EraseAfterUnlinkConsentedToggled(val consented: Boolean) : RemoteRecoverySettingsEvent
@@ -86,6 +87,7 @@ object RemoteRecoverySettingsTestTags {
   const val ROW_DEVICE_FINGERPRINT = "collie-remote-recovery-device-fingerprint"
   const val ROW_ENROLL_DEVICE = "collie-remote-recovery-enroll-device"
   const val ROW_EXPORT_RECEIPT = "collie-remote-recovery-export-receipt"
+  const val ROW_CHECK_NOW = "collie-remote-recovery-check-now"
   const val ROW_RESET_CORRUPT = "collie-remote-recovery-reset-corrupt"
 }
 
@@ -116,9 +118,9 @@ fun RemoteRecoverySettingsScreen(
 
   if (showEnrollDeviceDialog) {
     EnrollDeviceIdentityDialog(
-      onConfirm = { acct, recv, origin ->
+      onConfirm = { origin ->
         showEnrollDeviceDialog = false
-        onEvent(RemoteRecoverySettingsEvent.EnrollDeviceIdentitySubmitted(acct, recv, origin))
+        onEvent(RemoteRecoverySettingsEvent.EnrollDeviceIdentitySubmitted(origin))
       },
       onDismiss = { showEnrollDeviceDialog = false },
     )
@@ -383,6 +385,16 @@ fun RemoteRecoverySettingsScreen(
         }
       }
 
+      if (state.deviceKeyFingerprint != null && state.eraseEnabled && state.eraseAfterUnlinkConsented) {
+        item {
+          Rows.TextRow(
+            text = "Check recovery connection now",
+            onClick = { onEvent(RemoteRecoverySettingsEvent.CheckNowClicked) },
+            modifier = Modifier.testTag(RemoteRecoverySettingsTestTags.ROW_CHECK_NOW),
+          )
+        }
+      }
+
       state.exportedReceiptJson?.let { receipt ->
         item {
           MonospaceIdentityRow(
@@ -435,32 +447,20 @@ private fun MonospaceIdentityRow(
 
 @Composable
 private fun EnrollDeviceIdentityDialog(
-  onConfirm: (String, String, String) -> Unit,
+  onConfirm: (String) -> Unit,
   onDismiss: () -> Unit,
 ) {
-  var accountId by remember { mutableStateOf("") }
-  var receiverId by remember { mutableStateOf("") }
   var origin by remember { mutableStateOf("") }
-  val valid = accountId.trim().isNotEmpty() && receiverId.trim().isNotEmpty() && origin.trim().startsWith("https://")
+  val valid = origin.trim().startsWith("https://")
   AlertDialog(
     onDismissRequest = onDismiss,
     title = { Text("Enroll device recovery key") },
     text = {
       Column {
-        OutlinedTextField(
-          value = accountId,
-          onValueChange = { accountId = it },
-          label = { Text("Account ID (UUIDv4)") },
-          singleLine = true,
-          modifier = Modifier.fillMaxWidth(),
-        )
-        Spacer(modifier = Modifier.height(8.dp))
-        OutlinedTextField(
-          value = receiverId,
-          onValueChange = { receiverId = it },
-          label = { Text("Receiver ID (UUIDv4)") },
-          singleLine = true,
-          modifier = Modifier.fillMaxWidth(),
+        Text(
+          text = "Uses this phone's confirmed active encrypted push enrollment. Enter the HTTPS recovery origin configured in Collie Pack.",
+          style = MaterialTheme.typography.bodySmall,
+          color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(modifier = Modifier.height(8.dp))
         OutlinedTextField(
@@ -475,7 +475,7 @@ private fun EnrollDeviceIdentityDialog(
     confirmButton = {
       TextButton(
         enabled = valid,
-        onClick = { onConfirm(accountId.trim(), receiverId.trim(), origin.trim()) },
+        onClick = { onConfirm(origin.trim()) },
       ) { Text(stringResource(android.R.string.ok)) }
     },
     dismissButton = {
