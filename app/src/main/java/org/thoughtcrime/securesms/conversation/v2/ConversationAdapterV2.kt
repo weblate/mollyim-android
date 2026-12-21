@@ -131,6 +131,8 @@ class ConversationAdapterV2(
   }
 
   internal var inlineTranslationRows: InlineTranslationRows? = null
+  internal var bindInlineVoiceRow: ((View, MessageRecord) -> Unit)? = null
+  internal var unbindInlineVoiceRow: ((View) -> Unit)? = null
 
   private val _selected = hashSetOf<MultiselectPart>()
   private var adapterPosition = RecyclerView.NO_POSITION
@@ -281,6 +283,7 @@ class ConversationAdapterV2(
 
   override fun onViewRecycled(holder: MappingViewHolder<*>) {
     inlineTranslationRows?.unbind(holder.itemView)
+    unbindInlineVoiceRow?.invoke(holder.itemView)
     if (holder is ConversationViewHolder) {
       holder.bindable.unbind()
     }
@@ -501,6 +504,7 @@ class ConversationAdapterV2(
       bindable.setGestureDetector(gestureDetector)
 
       if (bindPayloadsIfAvailable()) {
+        bindInlineVoiceRow?.invoke(itemView, model.conversationMessage.messageRecord)
         return
       }
 
@@ -523,6 +527,7 @@ class ConversationAdapterV2(
         displayMode
       )
       bindable.setParentScrolling(isParentInScroll)
+      bindInlineVoiceRow?.invoke(itemView, model.conversationMessage.messageRecord)
     }
   }
 
@@ -532,6 +537,7 @@ class ConversationAdapterV2(
       bindable.setGestureDetector(gestureDetector) // MOLLY: also double-tap-to-react incoming
 
       if (bindPayloadsIfAvailable()) {
+        bindInlineVoiceRow?.invoke(itemView, model.conversationMessage.messageRecord)
         return
       }
 
@@ -554,6 +560,7 @@ class ConversationAdapterV2(
         displayMode
       )
       bindable.setParentScrolling(isParentInScroll)
+      bindInlineVoiceRow?.invoke(itemView, model.conversationMessage.messageRecord)
     }
   }
 
