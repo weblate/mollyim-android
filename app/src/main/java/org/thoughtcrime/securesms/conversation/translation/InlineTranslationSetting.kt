@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
@@ -125,6 +126,7 @@ internal fun InlineTranslationPickerDialog(
   }
 
   InlineTranslationPickerDialogContent(
+    settings = settings,
     selected = selected,
     choices = choices,
     locale = locale,
@@ -145,7 +147,8 @@ internal fun InlineTranslationPickerDialogContent(
   onSelectReady: (TranslationDirection) -> Unit,
   onLaunchOnboarding: () -> Unit,
   onRetry: () -> Unit,
-  onDismiss: () -> Unit
+  onDismiss: () -> Unit,
+  settings: InlineTranslationPreferences? = null
 ) {
   var choosingPivot by remember { mutableStateOf(false) }
   var pivotSource by remember { mutableStateOf<String?>(null) }
@@ -252,6 +255,33 @@ internal fun InlineTranslationPickerDialogContent(
                     onClick = { onSelect(null) }
                   )
                 )
+                if (settings != null && selected != null && choices.supports(selected)) {
+                  var flags by remember(settings, selected) { mutableStateOf(settings.flags()) }
+                  @Composable
+                  fun option(key: String, title: String) {
+                    Row(
+                      modifier = Modifier.fillMaxWidth().toggleable(key in flags, role = Role.Checkbox) {
+                        settings.toggle(key)
+                        flags = settings.flags()
+                      }.heightIn(min = 48.dp),
+                      verticalAlignment = Alignment.CenterVertically
+                    ) {
+                      androidx.compose.material3.Checkbox(key in flags, onCheckedChange = null)
+                      Text(title.asCollieSettingTitle(), modifier = Modifier.padding(start = 12.dp))
+                    }
+                  }
+                  option("preview", stringResource(R.string.InlineTranslation__preview))
+                  Text(stringResource(R.string.InlineTranslation__disclosure), style = MaterialTheme.typography.bodySmall)
+                  option("auto", stringResource(R.string.InlineTranslation__detect))
+                  if ("auto" in flags) {
+                    val others = choices.ready.filter { it.target == selected.target && it.source != selected.source }
+                    if (others.isNotEmpty()) {
+                      Text(stringResource(R.string.InlineTranslation__detect_hint, languageName(selected.source, locale)))
+                      for (route in others) option("source-${route.source}", languageName(route.source, locale))
+                    }
+                  }
+                  Dividers.Default()
+                }
                 if (choices.pivotSources.isNotEmpty()) {
                   val activePivotLabel = selected?.takeIf { it.mode == TranslationMode.VIA_ENGLISH }?.label(locale)
                   Rows.TextRow(
