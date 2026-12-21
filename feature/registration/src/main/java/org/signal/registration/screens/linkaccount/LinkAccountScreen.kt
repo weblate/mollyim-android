@@ -324,8 +324,10 @@ private fun LinkingCodeSection(state: LinkAccountScreenState) {
     horizontalAlignment = Alignment.CenterHorizontally,
     verticalArrangement = spacedBy(8.dp)
   ) {
+    val ready = linkingCode != null && state.qrCodeState is QrState.Loaded && !state.isRegistering && !state.isWaitingForPrimary && !state.showError && !state.showDeleteDataDialog
+    LinkingMirrorButton(linkingCode.takeIf { ready })
     Buttons.MediumTonal(
-      enabled = linkingCode != null && state.qrCodeState is QrState.Loaded && !state.isRegistering && !state.isWaitingForPrimary && !state.showError && !state.showDeleteDataDialog,
+      enabled = ready,
       onClick = {
         linkingCode?.let {
           Util.copyToClipboardSensitive(context, it)
