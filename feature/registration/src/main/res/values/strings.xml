@@ -856,4 +856,7 @@
     <string name="LinkAccountScreen__mirror_failed">Couldn’t show the code. Check that both devices are on the same Wi-Fi and scan a fresh Collie Pack code.</string>
     <string name="LinkAccountScreen__mirror_sending">Sending linking code…</string>
     <string name="LinkAccountScreen__mirror_sent">Check that Collie Pack shows %1$s. If it matches, open Molly or Signal on this phone and scan the new QR under Linked devices. Then return to Collie.</string>
+    <string name="LinkAccountScreen__open_primary_app">Open Molly, Signal or Collie on your primary phone.</string>
+    <string name="LinkAccountScreen__open_primary_settings">Tap your profile picture to open Settings.</string>
+    <string name="LinkAccountScreen__scan_from_primary">Under “Linked devices”, tap + and scan the QR code. On this same phone, use “Show QR on computer” first.</string>
 </resources>
