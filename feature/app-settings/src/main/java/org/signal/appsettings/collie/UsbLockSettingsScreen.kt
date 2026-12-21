@@ -33,7 +33,8 @@ enum class UsbLockMode(val mask: Int, @StringRes val title: Int, @StringRes val 
   PTP(1 shl 2, R.string.UsbLockSettings__ptp),
   ADB(1 shl 3, R.string.UsbLockSettings__adb, R.string.UsbLockSettings__adb_description),
   TETHERING(1 shl 4, R.string.UsbLockSettings__tethering),
-  ACCESSORY(1 shl 5, R.string.UsbLockSettings__accessory)
+  ACCESSORY(1 shl 5, R.string.UsbLockSettings__accessory),
+  HOST_NON_AUDIO(1 shl 6, R.string.UsbLockSettings__host_non_audio, R.string.UsbLockSettings__host_non_audio_description)
 }
 
 object UsbLockSettingsTestTags {

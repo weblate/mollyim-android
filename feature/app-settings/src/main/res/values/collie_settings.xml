@@ -22,6 +22,8 @@
     <string name="UsbLockSettings__adb_description">Android reports the ADB function. Computer authorization is a separate step.</string>
     <string name="UsbLockSettings__tethering">USB tethering (RNDIS or NCM)</string>
     <string name="UsbLockSettings__accessory">USB accessory</string>
+    <string name="UsbLockSettings__host_non_audio">Non-audio USB peripherals (host mode)</string>
+    <string name="UsbLockSettings__host_non_audio_description">Locks when non-audio or composite peripherals attach, including adapters with extra button controls (HID). Skips pure USB-C audio adapters. Cannot stop OS kernel or driver exploits, or instant keystroke injection before lock. Android does not report passive analog USB-C audio adapters.</string>
     <string name="CollieSettings__protect_backup_key">Protect backup recovery key</string>
     <string name="CollieSettings__protect_backup_key_description">Require phone authentication to view or change the recovery key used by encrypted backups.</string>
     <string name="CollieSettings__recovery_pin_guard">Require PIN for recovery changes</string>
