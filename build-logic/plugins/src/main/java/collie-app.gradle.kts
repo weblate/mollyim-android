@@ -45,6 +45,14 @@ require(!collieReleasePrepared.get() || !betaInstrumentation) {
 
 val collieglotDevSigner = providers.gradleProperty("collieglotDevSignerSha256").getOrElse("")
 val sha256 = Regex("[0-9a-f]{64}")
+val scribeDevSigner = providers.gradleProperty("scribeDevSignerSha256").getOrElse("")
+val scribeDevApk = providers.gradleProperty("scribeDevApkSha256").getOrElse("")
+val scribeDevVersion = providers.gradleProperty("scribeDevMinimumVersion").getOrElse("")
+if (scribeDevSigner.isNotEmpty() || scribeDevApk.isNotEmpty() || scribeDevVersion.isNotEmpty()) {
+  require(betaInstrumentation && sha256.matches(scribeDevSigner) && sha256.matches(scribeDevApk) && (scribeDevVersion.toLongOrNull() ?: 0L) > 0) {
+    "Scribe development pins require collieBetaInstrumentation=true, signer and APK SHA-256 pins, and a positive minimum version"
+  }
+}
 if (collieglotDevSigner.isNotEmpty()) {
   require(betaInstrumentation && sha256.matches(collieglotDevSigner)) {
     "Collieglot development approval requires a lowercase SHA-256 signer pin and collieBetaInstrumentation=true"
@@ -64,6 +72,9 @@ pluginManager.withPlugin("com.android.application") {
     android.defaultConfig.buildConfigField("boolean", "TRAILBLAZER_BETA", "false")
     android.defaultConfig.buildConfigField("String", "COLLIEGLOT_PACKAGE", "\"\"")
     android.defaultConfig.buildConfigField("String", "COLLIEGLOT_SIGNER_SHA256", "\"\"")
+    android.defaultConfig.buildConfigField("String", "SCRIBE_SIGNER_SHA256", "\"\"")
+    android.defaultConfig.buildConfigField("String", "SCRIBE_APK_SHA256", "\"\"")
+    android.defaultConfig.buildConfigField("long", "SCRIBE_MINIMUM_VERSION", "0L")
     android.productFlavors.getByName("store").buildConfigField("boolean", "MANAGE_COLLIE_UPDATES", "false")
     android.productFlavors.getByName("website").buildConfigField("boolean", "MANAGE_COLLIE_UPDATES", "true")
     android.buildTypes.getByName("beta").apply {
@@ -85,6 +96,9 @@ pluginManager.withPlugin("com.android.application") {
       manifestPlaceholders["collieglotProviderPackage"] = collieglotPackage
       buildConfigField("String", "COLLIEGLOT_PACKAGE", "\"$collieglotPackage\"")
       buildConfigField("String", "COLLIEGLOT_SIGNER_SHA256", "\"$collieglotSigner\"")
+      buildConfigField("String", "SCRIBE_SIGNER_SHA256", "\"$scribeDevSigner\"")
+      buildConfigField("String", "SCRIBE_APK_SHA256", "\"$scribeDevApk\"")
+      buildConfigField("long", "SCRIBE_MINIMUM_VERSION", "${scribeDevVersion.toLongOrNull() ?: 0L}L")
     }
     android.defaultConfig.apply {
       versionCode = releaseVersionCode.orNull?.toInt()

@@ -11,5 +11,6 @@
 
     <queries>
         <package android:name="${collieglotProviderPackage}" />
+        <package android:name="org.colliescribe.offline" />
     </queries>
 </manifest>

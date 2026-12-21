@@ -409,6 +409,7 @@ public class ApplicationContext extends Application implements AppForegroundObse
 
   @MainThread
   public void onUnlock() {
+    org.thoughtcrime.securesms.conversation.transcription.TranscriptionSessions.onUnlock();
     Log.i(TAG, "onUnlock()");
 
     if (!isAppInitialized) {
