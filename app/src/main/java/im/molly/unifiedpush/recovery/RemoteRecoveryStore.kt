@@ -504,12 +504,51 @@ object RemoteRecoveryStore {
     onAccountOrReceiverReset(context, RemoteRecoveryProtocol.expectedProduct(), KeyStoreSealer)
   }
 
+  private fun clearSealedStateFailClosedLocked(context: Context): Boolean {
+    check(Thread.holdsLock(UnifiedPushLifecycle.monitor))
+    val removed = try {
+      context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        .edit()
+        .remove(KEY_SEALED_STATE)
+        .commit()
+    } catch (t: Throwable) {
+      Log.w(TAG, "Unable to remove sealed recovery key via SharedPreferences.", t)
+      false
+    }
+    val cleared = removed || try {
+      context.deleteSharedPreferences(PREFS_NAME)
+    } catch (t: Throwable) {
+      Log.w(TAG, "Unable to delete dedicated recovery SharedPreferences file.", t)
+      false
+    }
+    if (!cleared) {
+      Log.e(TAG, "Failed to invalidate dedicated recovery preferences file; failing closed.")
+      RemoteRecoveryReconnectJob.cancel(context)
+      throw IllegalStateException("Unable to clear remote recovery authority during account reset.")
+    }
+    RemoteRecoveryReconnectJob.cancel(context)
+    return true
+  }
+
   internal fun onAccountOrReceiverReset(
     context: Context,
     expectedProduct: String = RemoteRecoveryProtocol.expectedProduct(),
     sealer: Sealer = KeyStoreSealer,
   ): Boolean = synchronized(UnifiedPushLifecycle.monitor) {
-    val current = (readSnapshotLocked(context, sealer) as? Snapshot.Loaded)?.state ?: return@synchronized false
+    val snap = readSnapshotLocked(context, sealer)
+    val current = when (snap) {
+      is Snapshot.Loaded -> snap.state
+      is Snapshot.Uninitialized -> {
+        RemoteRecoveryReconnectJob.cancel(context)
+        return@synchronized false
+      }
+      is Snapshot.Corrupt -> {
+        // Temporary Keystore read errors can clear later; fail closed by clearing
+        // only the dedicated recovery prefs file (never touching shared KeyStoreHelper keys).
+        clearSealedStateFailClosedLocked(context)
+        return@synchronized false
+      }
+    }
     revokeAllLocked(context, current, expectedProduct, sealer)
   }
 
@@ -541,14 +580,10 @@ object RemoteRecoveryStore {
     )
     val ok = writeStateLocked(context, updated, sealer)
     if (!ok) {
-      // Fail closed: if persisting the revoked state fails (e.g., Keystore/disk error),
-      // remove the sealed authority synchronously so old recovery keys can never stay usable.
-      context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        .edit()
-        .remove(KEY_SEALED_STATE)
-        .commit()
+      clearSealedStateFailClosedLocked(context)
+    } else {
+      RemoteRecoveryReconnectJob.cancel(context)
     }
-    RemoteRecoveryReconnectJob.cancel(context)
     return ok
   }
 

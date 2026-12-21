@@ -181,6 +181,9 @@ fun RemoteRecoverySettingsEntry(parentEventEmitter: (AppSettingsNavigationEvent)
               is RemoteRecoveryHandler.ReconnectCheckOutcome.ArmedPendingCommitted -> uiState.copy(
                 reachabilityStatus = if (outcome.cleared) "Erase command verified and initiated." else "Erase command verified; waiting to retry clear.",
               )
+              is RemoteRecoveryHandler.ReconnectCheckOutcome.StateChanged -> uiState.copy(
+                reachabilityStatus = "Settings changed during check. Please check again.",
+              )
               is RemoteRecoveryHandler.ReconnectCheckOutcome.NotEligible -> uiState.copy(
                 reachabilityStatus = "Not ready (${outcome.reason}). Enable erase, post-unlink consent, and device key first.",
               )

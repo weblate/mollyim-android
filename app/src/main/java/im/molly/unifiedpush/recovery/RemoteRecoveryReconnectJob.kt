@@ -46,6 +46,7 @@ class RemoteRecoveryReconnectJob : JobService() {
             false
           }
           is RemoteRecoveryHandler.ReconnectCheckOutcome.ArmedPendingCommitted -> false
+          is RemoteRecoveryHandler.ReconnectCheckOutcome.StateChanged -> false
           is RemoteRecoveryHandler.ReconnectCheckOutcome.NotEligible -> {
             cancel(appContext)
             false

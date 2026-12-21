@@ -111,6 +111,7 @@ object RemoteRecoveryHandler {
   sealed interface ReconnectCheckOutcome {
     data object ArmedNoPending : ReconnectCheckOutcome
     data class ArmedPendingCommitted(val cleared: Boolean) : ReconnectCheckOutcome
+    data object StateChanged : ReconnectCheckOutcome
     data class NotEligible(val reason: String) : ReconnectCheckOutcome
     data class Failed(val reason: String) : ReconnectCheckOutcome
   }
@@ -130,6 +131,7 @@ object RemoteRecoveryHandler {
           is ReconnectCheckOutcome.Failed -> RemoteRecoveryReconnectJob.schedule(appContext)
           is ReconnectCheckOutcome.NotEligible -> RemoteRecoveryReconnectJob.cancel(appContext)
           is ReconnectCheckOutcome.ArmedNoPending -> RemoteRecoveryReconnectJob.ensurePeriodicScheduled(appContext)
+          is ReconnectCheckOutcome.StateChanged,
           is ReconnectCheckOutcome.ArmedPendingCommitted -> Unit
         }
       } catch (t: Throwable) {
@@ -197,8 +199,8 @@ object RemoteRecoveryHandler {
         RemoteRecoveryReconnectJob.ensurePeriodicScheduled(context)
         ReconnectCheckOutcome.ArmedNoPending
       } else {
-        RemoteRecoveryReconnectJob.cancel(context)
-        ReconnectCheckOutcome.NotEligible("state_changed")
+        // Do not cancel here: a newer enrollment may have already scheduled its periodic job.
+        ReconnectCheckOutcome.StateChanged
       }
     }
 
