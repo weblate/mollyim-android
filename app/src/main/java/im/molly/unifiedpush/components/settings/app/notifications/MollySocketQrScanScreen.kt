@@ -9,9 +9,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FloatingActionButton
@@ -29,6 +32,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
@@ -65,10 +69,12 @@ fun MollySocketQrScanScreen(
   manualLookupError: QrScanResult?,
   manualLookupInProgress: Boolean,
   hasCameraPermission: Boolean,
-  modifier: Modifier = Modifier
+  modifier: Modifier = Modifier,
+  onManualInputChanged: () -> Unit = {}
 ) {
   var showManualEntry by rememberSaveable { mutableStateOf(false) }
   var manualLink by rememberSaveable { mutableStateOf("") }
+  val clipboardManager = LocalClipboardManager.current
 
   when (qrScanResult) {
     QrScanResult.InvalidData -> {
@@ -77,6 +83,10 @@ fun MollySocketQrScanScreen(
 
     QrScanResult.InvalidPairingDestination -> {
       QrScanResultDialog(message = stringResource(R.string.PairingV1__invalid_submit_url), onDismiss = onQrResultHandled)
+    }
+
+    QrScanResult.ExpiredPairingOffer -> {
+      QrScanResultDialog(message = stringResource(R.string.PairingV1__offer_expired), onDismiss = onQrResultHandled)
     }
 
     QrScanResult.NetworkError -> {
@@ -195,22 +205,48 @@ fun MollySocketQrScanScreen(
       onManualEntryDismissed()
     }
     AlertDialog(
+      modifier = Modifier.imePadding(),
       onDismissRequest = dismissManualEntry,
       title = { Text(stringResource(R.string.MollySocketQrScan__manual_link_title)) },
       text = {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(
+          verticalArrangement = Arrangement.spacedBy(8.dp),
+          modifier = Modifier.verticalScroll(rememberScrollState()),
+        ) {
           OutlinedTextField(
             value = manualLink,
-            onValueChange = { manualLink = it },
+            onValueChange = {
+              manualLink = it
+              onManualInputChanged()
+            },
             label = { Text(stringResource(R.string.MollySocketQrScan__manual_link_hint)) },
-            singleLine = true,
+            minLines = 2,
+            maxLines = 3,
+            isError = manualLookupError != null,
             enabled = !manualLookupInProgress,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri)
+            keyboardOptions = KeyboardOptions(
+              keyboardType = KeyboardType.Text,
+              autoCorrectEnabled = false,
+            ),
+            modifier = Modifier.fillMaxWidth()
           )
+          TextButton(
+            enabled = !manualLookupInProgress,
+            onClick = {
+              clipboardManager.getText()?.text?.let { pasted ->
+                manualLink = pasted
+                onManualInputChanged()
+              }
+            },
+            modifier = Modifier.align(Alignment.End)
+          ) {
+            Text(stringResource(R.string.MollySocketQrScan__paste))
+          }
           manualLookupError?.let { error ->
             val message = when (error) {
               QrScanResult.InvalidData -> stringResource(R.string.MollySocketQrScan__invalid_manual_link)
               QrScanResult.InvalidPairingDestination -> stringResource(R.string.PairingV1__invalid_submit_url)
+              QrScanResult.ExpiredPairingOffer -> stringResource(R.string.MollySocketQrScan__expired_manual_offer)
               QrScanResult.NetworkError -> stringResource(R.string.MollySocketLink_experienced_a_network_error_please_try_again)
               QrScanResult.QrNotFound -> stringResource(R.string.MollySocketLink_try_scanning_another_image_containing_a_mollysocket_qr_code)
               is QrScanResult.NotFound -> stringResource(R.string.MollySocketLink_mollysocket_server_not_found_at_s, error.data)
