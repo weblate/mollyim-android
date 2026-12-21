@@ -440,6 +440,18 @@ class StampTests(unittest.TestCase):
         self.assertEqual(self.snapshot(), before)
         self.assertEqual(list(Path(outside.name).iterdir()), [])
 
+    def test_beta_alias_trailer_resolves_to_canonical_layer(self):
+        resolve_layer = runpy.run_path(str(STAMP))["resolve_layer"]
+        layers = {
+            "image-preview-isolation": {"kind": "feature", "edition": "beta"},
+            "isolated-image-thumbnails": {"alias_of": "image-preview-isolation"},
+        }
+        self.assertEqual(resolve_layer(layers, "isolated-image-thumbnails"), "image-preview-isolation")
+        self.assertEqual(resolve_layer(layers, "image-preview-isolation"), "image-preview-isolation")
+        self.assertEqual(resolve_layer(layers, "unknown"), "unknown")
+        cycle = {"a": {"alias_of": "b"}, "b": {"alias_of": "a"}}
+        self.assertIn(resolve_layer(cycle, "a"), {"a", "b"})
+
 
 if __name__ == "__main__":
     unittest.main()

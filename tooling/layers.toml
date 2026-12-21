@@ -652,11 +652,14 @@ about = "Opt-in encrypted debug log upload to a Collie Howl drop box"
 edition = "beta"
 flag = "howlEncryptedDebugLogs"
 
-[layers.isolated-image-thumbnails]
+[layers.image-preview-isolation]
 kind = "feature"
 about = "Process-isolated decoding for V2 conversation image thumbnails"
 edition = "beta"
 flag = "isolatedImageThumbnails"
+
+[layers.isolated-image-thumbnails]
+alias_of = "image-preview-isolation"
 
 [layers.model-delivery]
 kind = "feature"
