@@ -17,7 +17,6 @@ import org.thoughtcrime.securesms.database.model.MessageRecord
 import org.thoughtcrime.securesms.database.model.MmsMessageRecord
 import org.thoughtcrime.securesms.database.model.ReactionRecord
 import org.thoughtcrime.securesms.dependencies.AppDependencies
-import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.notifications.NotificationChannels
 import org.thoughtcrime.securesms.notifications.profiles.NotificationProfile
@@ -107,19 +106,8 @@ object NotificationStateProvider {
     val profileFilteredMessages: MutableList<NotificationState.FilteredMessage> = mutableListOf()
     val reactionsDisabledFilteredMessages: MutableList<NotificationState.FilteredMessage> = mutableListOf()
     val channelBlockedReactionIds: MutableSet<Long> = mutableSetOf()
-    val reactionChannel by lazy {
-      if (NotificationChannels.supported()) {
-        ServiceUtil.getNotificationManager(AppDependencies.application).getNotificationChannel(NotificationChannels.REACTIONS)
-      } else {
-        null
-      }
-    }
-    val silentReactionChannel by lazy {
-      if (NotificationChannels.supported() && CollieFlags.reactionNotificationRules) {
-        ServiceUtil.getNotificationManager(AppDependencies.application).getNotificationChannel(NotificationChannels.REACTIONS_SILENT)
-      } else {
-        null
-      }
+    val reactionChannels = ReactionChannelLookup { id ->
+      ServiceUtil.getNotificationManager(AppDependencies.application).getNotificationChannel(id)
     }
 
     messages.groupBy { it.thread }
@@ -132,15 +120,10 @@ object NotificationStateProvider {
           recipient.notificationChannel?.let { manager.getNotificationChannel(it) }
             ?: manager.getNotificationChannel(NotificationChannels.getInstance().messagesChannel)
         }
-        fun channelForTier(tier: ReactionDeliveryTier): NotificationChannel? = when (tier) {
-          ReactionDeliveryTier.SILENT -> silentReactionChannel ?: reactionChannel
-          ReactionDeliveryTier.NOISY -> reactionChannel
-          ReactionDeliveryTier.OFF -> null
-        }
         fun canShowReactionForTier(tier: ReactionDeliveryTier): Boolean {
           if (tier == ReactionDeliveryTier.OFF) return false
           if (!NotificationChannels.supported()) return true
-          val channel = channelForTier(tier)
+          val channel = reactionChannels[tier]
           return channel != null && channel.importance != NotificationManager.IMPORTANCE_NONE && messageChannel?.importance != NotificationManager.IMPORTANCE_NONE
         }
 
@@ -207,15 +190,11 @@ object NotificationStateProvider {
             governingReactions.any { reactionTiers[it] == ReactionDeliveryTier.NOISY } -> ReactionDeliveryTier.NOISY
             else -> ReactionDeliveryTier.SILENT
           }
-          val reactionChannelId = if (CollieFlags.reactionNotificationRules && effectiveReactionTier == ReactionDeliveryTier.SILENT && silentReactionChannel != null) {
-            NotificationChannels.REACTIONS_SILENT
-          } else {
-            NotificationChannels.REACTIONS
-          }
+          val reactionChannelId = if (effectiveReactionTier == ReactionDeliveryTier.SILENT) NotificationChannels.REACTIONS_SILENT else NotificationChannels.REACTIONS
           val canAlertForReactions = if (remainingReactions.isNotEmpty()) {
             if (NotificationChannels.supported()) {
               val usesReactionChannel = recipient.notificationChannel == null && notificationItems.all { it is ReactionNotification }
-              val targetChannel = checkNotNull(channelForTier(effectiveReactionTier))
+              val targetChannel = checkNotNull(reactionChannels[effectiveReactionTier])
               canAlertForReaction(targetChannel, if (usesReactionChannel) null else messageChannel)
             } else {
               effectiveReactionTier == ReactionDeliveryTier.NOISY

@@ -17,6 +17,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.thoughtcrime.securesms.notifications.NotificationChannels
+import org.thoughtcrime.securesms.notifications.reactions.ReactionDeliveryTier
 import org.thoughtcrime.securesms.recipients.Recipient
 
 @RunWith(RobolectricTestRunner::class)
@@ -28,6 +29,16 @@ class ReactionNotificationChannelTest {
     every { notificationChannel } returns null
   }
   private val thread = ConversationId.forConversation(10)
+
+  @Test
+  fun `missing silent channel never falls back to audible reactions`() {
+    val noisy = NotificationChannel(NotificationChannels.REACTIONS, "Reactions", NotificationManager.IMPORTANCE_DEFAULT)
+    val channels = ReactionChannelLookup { id -> noisy.takeIf { id == NotificationChannels.REACTIONS } }
+
+    assertSame(noisy, channels[ReactionDeliveryTier.NOISY])
+    assertNull(channels[ReactionDeliveryTier.SILENT])
+    assertNull(channels[ReactionDeliveryTier.OFF])
+  }
 
   @Test
   fun `a newer reaction only changes the channel after the last message is removed`() {
