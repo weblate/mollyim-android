@@ -45,3 +45,27 @@ Interrupted model downloads can resume and are verified before use.
 topic: updates
 pr: 583
 Track model transfer progress and cancel an individual transfer.
+
+topic: look
+pr: 599
+Improved spacing around checkboxes and notification setup.
+
+topic: privacy
+pr: 579
+Each account keeps its settings and keys separate.
+
+topic: privacy
+pr: 580
+Messages, drafts, attachments and search results stay with their account.
+
+topic: fixes
+pr: 581
+Background tasks use the account that scheduled them.
+
+topic: setup
+pr: 586
+Added support for a compatible on-device voice transcription companion.
+
+topic: look
+pr: 598
+Voice note transcripts appear inline when a compatible transcription provider is available.
