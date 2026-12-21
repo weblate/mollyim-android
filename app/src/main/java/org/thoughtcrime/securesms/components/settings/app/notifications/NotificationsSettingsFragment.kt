@@ -16,6 +16,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Spacer
@@ -607,13 +608,13 @@ fun NotificationsSettingsScreen(
       if (focusPushNotifications && !hasFocusedPushNotifications) {
         val itemCount = snapshotFlow { listState.layoutInfo.totalItemsCount }.first { it > 0 }
         hasFocusedPushNotifications = true
-        val itemsAfterHeader = if (state.isLinkedDevice) 3 else 4
-        listState.scrollToItem((itemCount - itemsAfterHeader).coerceAtLeast(0))
+        listState.scrollToItem((itemCount - 4).coerceAtLeast(0))
       }
     }
 
     LazyColumn(
       state = listState,
+      contentPadding = PaddingValues(top = 8.dp, bottom = 16.dp),
       modifier = Modifier.padding(it)
     ) {
       if (!state.messageNotificationsState.canEnableNotifications) {
@@ -905,7 +906,7 @@ fun NotificationsSettingsScreen(
             contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
             shape = RoundedCornerShape(16.dp),
             border = BorderStroke(2.dp, MaterialTheme.colorScheme.primary),
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp)
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)
           ) {
             Column {
               Text(

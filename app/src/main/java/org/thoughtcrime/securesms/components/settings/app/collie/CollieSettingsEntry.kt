@@ -111,6 +111,7 @@ fun CollieSettingsEntry(parentEventEmitter: (AppSettingsNavigationEvent) -> Unit
     showCalls = CollieFlags.callSafety,
     showHardening = CollieFlags.hardeningSettings,
     showUsbLock = CollieFlags.usbLock,
+    showRemoteRecovery = CollieFlags.remoteRecovery,
     showDeletedMessageCleanup = CollieFlags.deletedMessageCleanup,
     deletedMessageCleanupEnabled = deletedMessageCleanupEnabled,
     onDeletedMessageCleanupChanged = { enabled ->
@@ -150,6 +151,7 @@ fun CollieSettingsEntry(parentEventEmitter: (AppSettingsNavigationEvent) -> Unit
       }
     },
     onUsbLockClicked = { parentEventEmitter.navigateTo(AppSettingsRoute.CollieRoute.UsbLock) },
+    onRemoteRecoveryClicked = { parentEventEmitter.navigateTo(AppSettingsRoute.CollieRoute.RemoteRecovery) },
     protectBackupKey = protectBackupKey,
     onProtectBackupKeyChanged = { desired ->
       authenticate {

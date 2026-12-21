@@ -10,5 +10,5 @@ contact_links:
     url: https://github.com/0cwa/collieim-android/discussions/new?category=q-a
     about: Any bigger questions, possibly relevant to documentation.
   - name: 📚 Translation Feedback
-    url: https://hosted.weblate.org/projects/molly-instant-messenger/
-    about: Share feedback on translations with Molly - Collie adopts Molly's changes. (With more features we'll set up our own Weblate).
+    url: https://hosted.weblate.org/engage/collie-im/
+    about: Translate Collie or share feedback on Collie's strings on Weblate. (Shared upstream Molly strings continue to come from Molly.)

@@ -1,0 +1,8 @@
+- Paste a UnifiedPush pairing offer when you cannot scan a QR code.
+- Linked devices now explain how to pair with CollieSocket.
+- Display the linking QR code on a trusted computer.
+- Choose between two or three options directly in Collie settings.
+- Improved spacing around checkboxes and notification setup.
+- Avoid checking the same image twice while loading it.
+- Shared media and link counts load faster in large chats.
+- Updated to Signal 8.40.2.

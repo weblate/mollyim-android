@@ -24,6 +24,7 @@ import im.molly.unifiedpush.enrollment.RelayDisclosure
 import im.molly.unifiedpush.lifecycle.UnifiedPushAccountTransition
 import im.molly.unifiedpush.lifecycle.UnifiedPushLifecycle
 import im.molly.unifiedpush.model.RegistrationStatus
+import im.molly.unifiedpush.recovery.RemoteRecoveryHandler
 import org.signal.core.util.concurrent.SignalExecutors
 import org.signal.core.util.logging.Log
 import org.signal.core.util.eventbus.EventBus
@@ -959,6 +960,9 @@ class UnifiedPushReceiver : MessagingReceiver() {
 
   override fun onMessage(context: Context, message: PushMessage, instance: String) {
     routeCandidateAcknowledgment(context, instance)
+    if (org.thoughtcrime.securesms.flags.CollieFlags.remoteRecovery && RemoteRecoveryHandler.handleIncomingMessage(context, message, instance)) {
+      return
+    }
     if (appLocked) {
       // SignalStore is unavailable while locked, so a custom instance can only be trusted after unlock.
       LockedPushState.recordPushArrived(context, System.currentTimeMillis())

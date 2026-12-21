@@ -683,3 +683,9 @@ kind = "feature"
 about = "Per-chat, device-local text-only and media-restriction mode"
 edition = "beta"
 flag = "textOnlyMode"
+
+[layers.remote-recovery]
+kind = "feature"
+about = "Owner-authorized remote lock and erase over encrypted UnifiedPush"
+edition = "beta"
+flag = "remoteRecovery"

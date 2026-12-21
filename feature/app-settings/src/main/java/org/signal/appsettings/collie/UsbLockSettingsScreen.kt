@@ -6,26 +6,23 @@
 package org.signal.appsettings.collie
 
 import androidx.annotation.StringRes
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.selection.toggleable
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import org.signal.appsettings.AppSettingsLazyColumn
 import org.signal.appsettings.R
+import org.signal.core.ui.compose.CollieCheckboxRow
 import org.signal.core.ui.compose.Scaffolds
 import org.signal.core.ui.compose.SignalIcons
 import org.signal.core.ui.compose.horizontalGutters
+import org.signal.core.ui.R as CoreUiR
 
 enum class UsbLockMode(val mask: Int, @StringRes val title: Int, @StringRes val description: Int? = null) {
   POWER(1 shl 0, R.string.UsbLockSettings__power, R.string.UsbLockSettings__power_description),
@@ -65,20 +62,17 @@ fun UsbLockSettingsScreen(
         item(key = mode.name) {
           val selected = selectedModes and mode.mask != 0
           val enabled = passphraseConfigured || selected
-          Row(
-            modifier = Modifier
-              .fillMaxWidth()
-              .testTag(UsbLockSettingsTestTags.option(mode))
-              .toggleable(value = selected, enabled = enabled, role = Role.Checkbox, onValueChange = { onModeChanged(mode, it) })
-              .horizontalGutters()
-              .padding(vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically
+          CollieCheckboxRow(
+            checked = selected,
+            enabled = enabled,
+            trailingCheckbox = true,
+            horizontalSpacing = 16.dp,
+            contentPadding = PaddingValues(horizontal = dimensionResource(CoreUiR.dimen.gutter), vertical = 12.dp),
+            modifier = Modifier.testTag(UsbLockSettingsTestTags.option(mode)),
+            onCheckedChange = { onModeChanged(mode, it) }
           ) {
-            Column(modifier = Modifier.weight(1f)) {
-              Text(stringResource(mode.title), style = MaterialTheme.typography.bodyLarge)
-              mode.description?.let { Text(stringResource(it), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-            }
-            Checkbox(checked = selected, enabled = enabled, onCheckedChange = null)
+            Text(stringResource(mode.title), style = MaterialTheme.typography.bodyLarge)
+            mode.description?.let { Text(stringResource(it), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
           }
         }
       }

@@ -25,6 +25,9 @@ import androidx.core.view.WindowInsetsCompat;
 import org.signal.core.util.logging.Log;
 import org.thoughtcrime.securesms.crypto.MasterSecret;
 import org.thoughtcrime.securesms.crypto.MasterSecretUtil;
+import org.thoughtcrime.securesms.flags.CollieFlags;
+
+import im.molly.unifiedpush.recovery.RemoteRecoveryStore;
 import org.signal.storage.keyvalue.PlainTextKeyValueStore;
 import org.thoughtcrime.securesms.util.SystemWindowInsetsSetter;
 
@@ -81,6 +84,9 @@ public class PassphraseCreateActivity extends PassphraseActivity {
     }
 
     PlainTextKeyValueStore.setPassphraseLockEnabled(enabled);
+    if (!enabled && CollieFlags.INSTANCE.getRemoteRecovery()) {
+      RemoteRecoveryStore.onPassphraseLockDisabled(this);
+    }
   }
 
   private void generateSecrets(MasterSecret masterSecret) {
