@@ -787,6 +787,35 @@ class RemoteRecoveryStoreTest {
   }
 
   @Test
+  fun `failed persistence on reset still invalidates stored recovery authority fail-closed`() {
+    val (pubB64, _priv) = generateEd25519KeyPair()
+    val product = RemoteRecoveryProtocol.PRODUCT_TRAILBLAZER
+    val acct = "11111111-1111-4111-8111-111111111111"
+    val recv = "22222222-2222-4222-8222-222222222222"
+    val origin = "https://recovery.example.org"
+
+    assertTrue(RemoteRecoveryStore.pairControllerKey(context, pubB64, "Desk", product, testSealer) is RemoteRecoveryStore.MutationResult.Updated)
+    assertTrue(RemoteRecoveryStore.setEraseEnabled(context, true, product, testSealer) is RemoteRecoveryStore.MutationResult.Updated)
+    assertTrue(RemoteRecoveryStore.setEraseAfterUnlinkConsented(context, true, product, testSealer) is RemoteRecoveryStore.MutationResult.Updated)
+    assertNotNull(RemoteRecoveryStore.enrollDeviceIdentity(context, acct, recv, origin, product, testSealer))
+
+    val failingSealer = object : RemoteRecoveryStore.Sealer {
+      override fun seal(plaintext: ByteArray): String = throw java.io.IOException("simulated keystore failure")
+      override fun unseal(sealed: String): ByteArray = testSealer.unseal(sealed)
+    }
+
+    assertFalse(RemoteRecoveryStore.onAccountOrReceiverReset(context, product, failingSealer))
+    assertFalse(RemoteRecoveryStore.hasSealedState(context))
+    val after = RemoteRecoveryHandler.checkPendingReconnectDetailed(
+      context = context,
+      nowProvider = { 1_766_300_020L },
+      expectedProduct = product,
+      sealer = testSealer,
+    )
+    assertTrue(after is RemoteRecoveryHandler.ReconnectCheckOutcome.NotEligible)
+  }
+
+  @Test
   fun `failed OS clear retries up to MAX_ERASE_ATTEMPTS then locks fail-closed without restart loop`() {
     val (pubB64, priv) = generateEd25519KeyPair()
     val product = RemoteRecoveryProtocol.PRODUCT_TRAILBLAZER

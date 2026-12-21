@@ -129,7 +129,7 @@ object RemoteRecoveryHandler {
         when (checkPendingReconnectDetailed(appContext)) {
           is ReconnectCheckOutcome.Failed -> RemoteRecoveryReconnectJob.schedule(appContext)
           is ReconnectCheckOutcome.NotEligible -> RemoteRecoveryReconnectJob.cancel(appContext)
-          is ReconnectCheckOutcome.ArmedNoPending,
+          is ReconnectCheckOutcome.ArmedNoPending -> RemoteRecoveryReconnectJob.ensurePeriodicScheduled(appContext)
           is ReconnectCheckOutcome.ArmedPendingCommitted -> Unit
         }
       } catch (t: Throwable) {
@@ -178,7 +178,29 @@ object RemoteRecoveryHandler {
       transport.checkPending()
     } catch (t: Throwable) {
       return ReconnectCheckOutcome.Failed(t.message ?: "network_error")
-    } ?: return ReconnectCheckOutcome.ArmedNoPending
+    }
+
+    if (envelopeBytes == null) {
+      // Revalidate generation, identity, and consent before reporting armed.
+      val stillValid = synchronized(UnifiedPushLifecycle.monitor) {
+        val state = (RemoteRecoveryStore.snapshotLocked(context, sealer) as? RemoteRecoveryStore.Snapshot.Loaded)?.state
+          ?: return@synchronized false
+        val currentId = RemoteRecoveryStore.restoreDeviceIdentity(state) ?: return@synchronized false
+        state.eraseEnabled &&
+          state.eraseAfterUnlinkConsented &&
+          !state.eraseFailedLocked &&
+          state.installationId == installationId &&
+          state.enrollmentGeneration == generation &&
+          currentId.fingerprint == identity.fingerprint
+      }
+      return if (stillValid) {
+        RemoteRecoveryReconnectJob.ensurePeriodicScheduled(context)
+        ReconnectCheckOutcome.ArmedNoPending
+      } else {
+        RemoteRecoveryReconnectJob.cancel(context)
+        ReconnectCheckOutcome.NotEligible("state_changed")
+      }
+    }
 
     // Verify, require UNTIL_RECONNECT + ERASE + fresh consent, and commit durable pendingErase.
     val committedCommandId: String = synchronized(UnifiedPushLifecycle.monitor) {
@@ -473,7 +495,7 @@ object RemoteRecoveryHandler {
 
     val values = SignalStore.unifiedpush
     if (state.unlinkedEraseOnly) {
-      if (SignalStore.account.isRegistered || values.hasIncompleteAccountTransition) {
+      if ((SignalStore.account.isRegistered && !SignalStore.account.isUnauthorizedReceived) || values.hasIncompleteAccountTransition) {
         return false
       }
       if (values.endpoint != null && (values.endpointInstance ?: "default") != instance) {

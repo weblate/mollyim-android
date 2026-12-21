@@ -540,9 +540,15 @@ object RemoteRecoveryStore {
       deviceIdentity = null,
     )
     val ok = writeStateLocked(context, updated, sealer)
-    if (ok) {
-      RemoteRecoveryReconnectJob.cancel(context)
+    if (!ok) {
+      // Fail closed: if persisting the revoked state fails (e.g., Keystore/disk error),
+      // remove the sealed authority synchronously so old recovery keys can never stay usable.
+      context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        .edit()
+        .remove(KEY_SEALED_STATE)
+        .commit()
     }
+    RemoteRecoveryReconnectJob.cancel(context)
     return ok
   }
 

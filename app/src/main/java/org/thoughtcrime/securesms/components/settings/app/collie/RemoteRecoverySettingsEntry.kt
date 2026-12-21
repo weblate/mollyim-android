@@ -39,6 +39,7 @@ fun RemoteRecoverySettingsEntry(parentEventEmitter: (AppSettingsNavigationEvent)
   val scope = rememberCoroutineScope()
   val authenticate = rememberBackupKeyPhoneAuthentication(stringResource(AppSettingsR.string.RemoteRecoverySettings__auth_prompt))
   var uiState by remember { mutableStateOf(RemoteRecoverySettingsState()) }
+  var checkEpoch by remember { mutableStateOf(0L) }
 
   val invalidKeyError = stringResource(AppSettingsR.string.RemoteRecoverySettings__pair_dialog_invalid_key)
   val passphraseRequiredError = stringResource(AppSettingsR.string.RemoteRecoverySettings__error_passphrase_required)
@@ -110,6 +111,7 @@ fun RemoteRecoverySettingsEntry(parentEventEmitter: (AppSettingsNavigationEvent)
 
   fun runAuthenticatedMutation(mutation: () -> RemoteRecoveryStore.MutationResult) {
     authenticate {
+      checkEpoch += 1L
       scope.launch {
         val result = withContext(Dispatchers.IO) { mutation() }
         uiState = when (result) {
@@ -165,11 +167,13 @@ fun RemoteRecoverySettingsEntry(parentEventEmitter: (AppSettingsNavigationEvent)
           }
         }
         RemoteRecoverySettingsEvent.CheckNowClicked -> {
+          val startedEpoch = checkEpoch
           uiState = uiState.copy(reachabilityStatus = "Checking recovery listener…")
           scope.launch {
             val outcome = withContext(Dispatchers.IO) {
               RemoteRecoveryHandler.checkPendingReconnectDetailed(context)
             }
+            if (checkEpoch != startedEpoch) return@launch
             uiState = when (outcome) {
               is RemoteRecoveryHandler.ReconnectCheckOutcome.ArmedNoPending -> uiState.copy(
                 reachabilityStatus = "Connected (armed) — nothing pending.",
