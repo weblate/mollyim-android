@@ -29,6 +29,9 @@ import org.junit.Assume.assumeTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.signal.libsignal.zkgroup.groups.GroupMasterKey
+import org.signal.storageservice.storage.protos.groups.Member
+import org.signal.storageservice.storage.protos.groups.local.DecryptedGroup
 import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.ScreenLockController
 import org.thoughtcrime.securesms.conversation.ConversationIntents
@@ -41,13 +44,19 @@ import org.thoughtcrime.securesms.keyvalue.SettingsValues
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.mms.IncomingMessage
 import org.thoughtcrime.securesms.mms.OutgoingMessage
+import org.thoughtcrime.securesms.mms.QuoteMissingState
+import org.thoughtcrime.securesms.mms.QuoteModel
 import org.thoughtcrime.securesms.profiles.ProfileName
 import org.thoughtcrime.securesms.recipients.Recipient
 import org.thoughtcrime.securesms.testing.DisableAnimationsRule
+import org.thoughtcrime.securesms.testing.GroupTestingUtils
 import org.thoughtcrime.securesms.testing.SignalActivityRule
 import org.thoughtcrime.securesms.testing.actions.scrollToDescendant
+import org.thoughtcrime.securesms.util.DynamicTheme
+import org.thoughtcrime.securesms.util.ThemePalettes
 import java.io.File
 import java.util.concurrent.TimeUnit
+import kotlin.random.Random
 
 @RunWith(AndroidJUnit4::class)
 @SdkSuppress(minSdkVersion = 35)
@@ -63,7 +72,7 @@ class ExpandedReactionsDeviceTest {
 
   @Test
   fun expandedReactionsRenderAllEmojisHighlightSenderAndAvoidRareStateOverlap() {
-    assumeTrue("Expanded message reactions are Beta-only", CollieFlags.expandedMessageReactions)
+    assumeTrue("Expanded message reactions flag must be enabled", CollieFlags.expandedMessageReactions)
 
     val aliceId = harness.others[0]
     val bobId = harness.others[1]
@@ -87,6 +96,7 @@ class ExpandedReactionsDeviceTest {
     val previousAutoLock = ScreenLockController.autoLock
     val previousLockAtStart = ScreenLockController.lockScreenAtStart
     val previousTheme = SignalStore.settings.theme
+    val previousPureBlack = ThemePalettes.isPureBlackEnabled(harness.context)
     val insertedIds = mutableListOf<Long>()
 
     try {
@@ -175,18 +185,93 @@ class ExpandedReactionsDeviceTest {
 
       val intent = ConversationIntents.createBuilderSync(harness.context, aliceId, threadId).build()
 
-      SignalStore.settings.theme = SettingsValues.Theme.LIGHT
+      applyTheme(SettingsValues.Theme.LIGHT, pureBlack = false)
       verifyConversationInTheme(intent, incomingBody, failedBody, "expanded_reactions_light.png")
 
-      SignalStore.settings.theme = SettingsValues.Theme.DARK
+      applyTheme(SettingsValues.Theme.DARK, pureBlack = false)
       verifyConversationInTheme(intent, incomingBody, failedBody, "expanded_reactions_dark.png")
+
+      applyTheme(SettingsValues.Theme.DARK, pureBlack = true)
+      verifyConversationInTheme(intent, incomingBody, failedBody, "expanded_reactions_pure_black.png")
+
+      // Group chat with visible sender avatar + quoted reply (legacy/media ConversationItem)
+      val selfMember = GroupTestingUtils.member(Recipient.self().requireAci())
+      val decryptedGroup = DecryptedGroup.Builder()
+        .members(listOf(selfMember) + harness.others.map { GroupTestingUtils.member(Recipient.resolved(it).requireAci(), role = Member.Role.DEFAULT) })
+        .revision(0)
+        .title("Design Crew")
+        .build()
+      val groupId = SignalDatabase.groups.create(GroupMasterKey(Random.nextBytes(GroupMasterKey.SIZE)), decryptedGroup, null)!!
+      val groupRecipientId = SignalDatabase.recipients.getOrInsertFromGroupId(groupId)
+      SignalDatabase.recipients.setProfileSharing(groupRecipientId, true)
+      val groupRecipient = Recipient.resolved(groupRecipientId)
+      val groupThreadId = SignalDatabase.threads.getOrCreateThreadIdFor(groupRecipient)
+
+      val groupShortBody = "ok"
+      val groupShortId = SignalDatabase.messages.insertMessageInbox(
+        IncomingMessage(
+          type = MessageType.NORMAL,
+          from = aliceId,
+          groupId = groupId,
+          sentTimeMillis = baseTime + 40_000L,
+          serverTimeMillis = baseTime + 40_000L,
+          receivedTimeMillis = baseTime + 41_000L,
+          body = groupShortBody
+        ),
+        groupThreadId
+      ).get().messageId
+      insertedIds += groupShortId
+
+      val groupEmojis = listOf("👍", "❤️", "😂", "🎉", "🔥", "🙏", "🤩", "🚀", "✨", "🎯", "🌟", "👏")
+      groupEmojis.forEachIndexed { index, emoji ->
+        SignalDatabase.reactions.addReaction(
+          MessageId(groupShortId),
+          ReactionRecord(emoji, harness.others[index], baseTime + 410 + index, baseTime + 410 + index)
+        )
+      }
+
+      val quotedReplyBody = "Quoted reply with 6 reactions"
+      val quote = QuoteModel(baseTime + 40_000L, aliceId, groupShortBody, QuoteMissingState.None, null, null, QuoteModel.Type.NORMAL, null)
+      val quotedReplyId = SignalDatabase.messages.insertMessageOutbox(
+        OutgoingMessage.text(groupRecipient, quotedReplyBody, expiresIn = 0L, sentTimeMillis = baseTime + 50_000L).copy(outgoingQuote = quote),
+        groupThreadId
+      ).messageId
+      insertedIds += quotedReplyId
+      SignalDatabase.messages.markAsSent(quotedReplyId)
+
+      listOf(
+        "🔥" to selfId,
+        "👍" to aliceId,
+        "🎉" to bobId,
+        "👏" to carolId,
+        "💯" to daveId,
+        "🚀" to eveId
+      ).forEachIndexed { index, (emoji, author) ->
+        SignalDatabase.reactions.addReaction(
+          MessageId(quotedReplyId),
+          ReactionRecord(emoji, author, baseTime + 510 + index, baseTime + 510 + index)
+        )
+      }
+
+      val groupIntent = ConversationIntents.createBuilderSync(harness.context, groupRecipientId, groupThreadId).build()
+      applyTheme(SettingsValues.Theme.DARK, pureBlack = false)
+      verifyGroupAndQuotedConversation(groupIntent, groupShortBody, quotedReplyBody, "expanded_reactions_group_dark.png")
     } finally {
       insertedIds.forEach { SignalDatabase.messages.deleteMessage(it) }
-      SignalStore.settings.theme = previousTheme
+      applyTheme(previousTheme, pureBlack = previousPureBlack)
       SignalStore.settings.isScreenSecurityEnabled = previousScreenSecurity
       ScreenLockController.enableAutoLock(previousAutoLock)
       ScreenLockController.lockScreenAtStart = previousLockAtStart
     }
+  }
+
+  private fun applyTheme(theme: SettingsValues.Theme, pureBlack: Boolean) {
+    SignalStore.settings.theme = theme
+    ThemePalettes.setPureBlack(harness.context, pureBlack)
+    instrumentation.runOnMainSync {
+      DynamicTheme.setDefaultDayNightMode(harness.context)
+    }
+    instrumentation.waitForIdleSync()
   }
 
   private fun verifyConversationInTheme(
@@ -257,6 +342,68 @@ class ExpandedReactionsDeviceTest {
     }
   }
 
+  private fun verifyGroupAndQuotedConversation(
+    intent: Intent,
+    shortIncomingBody: String,
+    quotedReplyBody: String,
+    screenshotName: String
+  ) {
+    val launchIntent = Intent(intent).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+    harness.context.startActivity(launchIntent)
+    scrollToDescendant(R.id.conversation_item_recycler, withText(quotedReplyBody), timeoutMs = 20_000)
+    SystemClock.sleep(500)
+
+    val activity = getResumedActivity()
+    assertNotNull("Group conversation activity should be resumed", activity)
+
+    try {
+      instrumentation.runOnMainSync {
+        val root = activity!!.window.decorView
+
+        val shortRow = findRowContainingText(root, shortIncomingBody)
+        assertNotNull("Group incoming short row should be visible", shortRow)
+        val shortReactions = shortRow!!.findViewById<ReactionsConversationView>(R.id.conversation_item_reactions)
+          ?: shortRow.findViewById(R.id.reactions_view)
+        val avatar = shortRow.findViewById<View>(R.id.contact_photo)
+
+        assertNotNull("Group incoming reactions should exist", shortReactions)
+        assertEquals("All 12 distinct emoji pills should render on group incoming short message", 12, shortReactions!!.childCount)
+        assertTrue(
+          "12 pills in group chat should wrap onto multiple rows (height=${shortReactions.height})",
+          shortReactions.height > shortReactions.getChildAt(0).height
+        )
+        assertNotNull("Group avatar should exist", avatar)
+        assertTrue("Group avatar should be visible", avatar!!.isVisible)
+
+        val reactionsRect = Rect()
+        val avatarRect = Rect()
+        shortReactions.getGlobalVisibleRect(reactionsRect)
+        avatar.getGlobalVisibleRect(avatarRect)
+        assertFalse(
+          "Group reactions ($reactionsRect) must not overlap sender avatar ($avatarRect)",
+          Rect.intersects(reactionsRect, avatarRect)
+        )
+
+        val quotedRow = findRowContainingText(root, quotedReplyBody)
+        assertNotNull("Quoted outgoing row should be visible", quotedRow)
+        val quotedReactions = quotedRow!!.findViewById<ReactionsConversationView>(R.id.conversation_item_reactions)
+          ?: quotedRow.findViewById(R.id.reactions_view)
+        assertNotNull("Quoted reply reactions should exist", quotedReactions)
+        assertEquals("All 6 distinct emoji pills should render on quoted reply", 6, quotedReactions!!.childCount)
+      }
+
+      captureScreenshot(activity!!, screenshotName)
+    } finally {
+      instrumentation.runOnMainSync {
+        if (!activity!!.isFinishing && !activity.isDestroyed) {
+          activity.finish()
+        }
+      }
+      instrumentation.waitForIdleSync()
+      SystemClock.sleep(300)
+    }
+  }
+
   private fun getResumedActivity(): Activity? {
     var resumed: Activity? = null
     instrumentation.runOnMainSync {
@@ -270,7 +417,7 @@ class ExpandedReactionsDeviceTest {
   private fun findRowContainingText(root: View, text: String): ViewGroup? {
     val bodyViews = ArrayList<View>()
     root.findViewsWithText(bodyViews, text, View.FIND_VIEWS_WITH_TEXT)
-    val bodyView = bodyViews.firstOrNull() ?: return null
+    val bodyView = bodyViews.firstOrNull { it.id == R.id.conversation_item_body } ?: bodyViews.firstOrNull() ?: return null
     var current: View? = bodyView
     while (current != null) {
       if (current is ViewGroup &&
