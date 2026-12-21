@@ -36,6 +36,7 @@ object ReactionMenu {
     isNonAdminInAnnouncementGroup: Boolean,
     canEditGroupInfo: Boolean,
     canHideFilteredMessage: Boolean,
+    canTranslate: Boolean = false,
     onAction: (ReactionAction) -> Unit
   ): Menu {
     val menuState = MenuState.getMenuState(
@@ -82,6 +83,10 @@ object ReactionMenu {
 
     if (CollieFlags.textFilters && canHideFilteredMessage) {
       add(CoreUiR.drawable.symbol_eyes_24, R.string.ConversationTextFilters__hide_again, ReactionAction.HIDE_FILTERED_MESSAGE)
+    }
+
+    if (CollieFlags.inlineTranslation && canTranslate) {
+      add(R.drawable.collie_symbol_globe_24, R.string.InlineTranslation__manual, ReactionAction.TRANSLATE)
     }
 
     if (menuState.shouldShowCopyAction()) {

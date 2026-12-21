@@ -1,7 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="TextFiltersDialog__title">Text filters</string>
-    <string name="TextFiltersDialog__description">Enter one word or phrase per line. Matching messages collapse in the open conversation until you reveal them. Their text can still appear in search, notifications, chat previews, and replies that quote them.</string>
+    <string name="TextFiltersDialog__description">Matching messages collapse in the open conversation until you reveal them. Their text can still appear in search, notifications, chat previews, and replies that quote them.</string>
+    <string name="TextFiltersDialog__add_label">Add word or phrase</string>
+    <string name="TextFiltersDialog__add_placeholder">e.g. spoiler</string>
+    <string name="TextFiltersDialog__add_button">Add</string>
+    <string name="TextFiltersDialog__add_button_disabled_state">Enter a word or phrase first</string>
+    <string name="TextFiltersDialog__duplicate_notice">Already added</string>
+    <plurals name="TextFiltersDialog__active_header">
+        <item quantity="one">Active filter (%d)</item>
+        <item quantity="other">Active filters (%d)</item>
+    </plurals>
+    <string name="TextFiltersDialog__empty_state">No filters yet. Add a word or phrase above.</string>
+    <string name="TextFiltersDialog__clear_all">Clear all</string>
+    <string name="TextFiltersDialog__remove_rule_cd">Remove filter %1$s</string>
+    <string name="TextFiltersDialog__remove_rule_action">Remove filter</string>
+    <string name="TextFiltersDialog__edit_as_plain_text">Edit as plain text</string>
+    <string name="TextFiltersDialog__plain_text_hint">One word or phrase per line</string>
+    <string name="TextFiltersDialog__plain_text_expanded_state">Expanded</string>
+    <string name="TextFiltersDialog__plain_text_collapsed_state">Collapsed</string>
+    <string name="TextFiltersDialog__inherited_global_title">Also active from global filters</string>
+    <string name="TextFiltersDialog__inherited_global_description">Read-only rules managed in Collie settings.</string>
+    <string name="TextFiltersDialog__inherited_rule_cd">Global filter %1$s (read-only)</string>
+    <string name="TextFiltersDialog__save">Save</string>
     <string name="TextFiltersDialog__rules">Words and phrases</string>
     <string name="ChatTextFiltersRow__description">Add filters for this chat on this device.</string>
     <string name="ChatTextFiltersRow__off">Off</string>

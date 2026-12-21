@@ -6,11 +6,17 @@
 package org.thoughtcrime.securesms.conversation.translation
 
 import android.app.Application
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.assertHeightIsEqualTo
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import org.collie.translation.ipc.v1.CapabilitySnapshot
 import org.collie.translation.ipc.v1.RouteCapability
@@ -40,6 +46,23 @@ class InlineTranslationSettingTest {
 
   private val context: Application
     get() = ApplicationProvider.getApplicationContext()
+
+  @Test
+  fun activeBannerShowsRouteAndOpensOptions() {
+    var opened = false
+    composeTestRule.setContent {
+      SignalTheme {
+        InlineTranslationBanner(route = "Spanish → English", hasWallpaper = false, onOptions = { opened = true }, modifier = Modifier.testTag("banner"))
+      }
+    }
+    composeTestRule.onNodeWithText("Spanish → English").assertIsDisplayed()
+    val options = composeTestRule.onNodeWithText(context.getString(R.string.InlineTranslation__options))
+    val height = options.getUnclippedBoundsInRoot().let { it.bottom - it.top }
+    assertTrue(height >= 48.dp)
+    composeTestRule.onNodeWithTag("banner").assertHeightIsEqualTo(height + 2.dp)
+    options.performClick()
+    assertTrue(opened)
+  }
 
   @Test
   fun resolveProviderChoicesDistinguishesNotInstalledIncompatibleAndAuthorizationStates() {
