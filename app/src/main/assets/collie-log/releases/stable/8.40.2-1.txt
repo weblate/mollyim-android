@@ -1,5 +1,6 @@
 version: 8.40.2-1
 date: 2026-12-21
+tag: v8.40.2-1
 
 topic: push
 pr: 589
