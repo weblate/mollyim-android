@@ -9,9 +9,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FloatingActionButton
@@ -202,10 +205,14 @@ fun MollySocketQrScanScreen(
       onManualEntryDismissed()
     }
     AlertDialog(
+      modifier = Modifier.imePadding(),
       onDismissRequest = dismissManualEntry,
       title = { Text(stringResource(R.string.MollySocketQrScan__manual_link_title)) },
       text = {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(
+          verticalArrangement = Arrangement.spacedBy(8.dp),
+          modifier = Modifier.verticalScroll(rememberScrollState()),
+        ) {
           OutlinedTextField(
             value = manualLink,
             onValueChange = {
@@ -214,7 +221,7 @@ fun MollySocketQrScanScreen(
             },
             label = { Text(stringResource(R.string.MollySocketQrScan__manual_link_hint)) },
             minLines = 2,
-            maxLines = 6,
+            maxLines = 3,
             isError = manualLookupError != null,
             enabled = !manualLookupInProgress,
             keyboardOptions = KeyboardOptions(

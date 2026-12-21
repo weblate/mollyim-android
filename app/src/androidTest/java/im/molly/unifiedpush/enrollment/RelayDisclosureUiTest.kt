@@ -10,6 +10,7 @@ import android.content.Intent
 import android.os.Environment
 import android.provider.MediaStore
 import android.view.WindowManager
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
@@ -537,6 +538,7 @@ class RelayDisclosureUiTest {
         val expiredText = context.getString(R.string.MollySocketQrScan__expired_manual_offer)
         compose.waitUntil(5_000) { compose.onAllNodesWithText(expiredText, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText(expiredText, useUnmergedTree = true).assertExists()
+        compose.onNodeWithText(context.getString(R.string.MollySocketQrScan__submit_link)).assertIsDisplayed()
         compose.waitForIdle()
         screenshot("paste-expired")
 
