@@ -53,6 +53,7 @@ internal class ScribeBinding(
   private val challenge = SecureRandom().nextLong()
   private val handshakeReturned = CountDownLatch(1)
   private val lock = Any()
+  private var binding = false
   private var bound = false
   private var receiverRegistered = false
   @Volatile private var expected: VerifiedScribe? = null
@@ -166,10 +167,10 @@ internal class ScribeBinding(
     val transfer = revocableAudio(input)
     val submitted = Submission()
     val requestId = synchronized(lock) {
-      if (closed.get() || !ready.get() || teardownUnconfirmed || audio != null || result.get() != null || cancellation != null) { transfer.close(); return 0L }
+      if (closed.get() || !ready.get() || teardownUnconfirmed || audio != null || result.get() != null || cancellation != null) return@synchronized 0L
       beforeTransferRegistered()
       val id = request.reserve()
-      if (id == 0L) { transfer.close(); return 0L }
+      if (id == 0L) return@synchronized 0L
       audio = transfer
       segments = SegmentBounds()
       previews = PreviewGate(id)
@@ -178,6 +179,7 @@ internal class ScribeBinding(
       submission = submitted
       id
     }
+    if (requestId == 0L) { transfer.close(); transfer.closeRejectedSource(); return 0L }
     var ambiguous = false
     val id = try {
       if (streaming) service.transcribeSegments(generation, requestId, transfer.readEnd, mimeType, callback)
@@ -204,6 +206,7 @@ internal class ScribeBinding(
     }
     if (start) transfer.start() else {
       transfer.close()
+      transfer.closeRejectedSource()
       val cancelId = if (ambiguous && shouldCancel) requestId else if (id > 0 && shouldCancel) id else 0L
       if (cancelId > 0) ScribeCleanupDispatcher.submit(Runnable { runCatching { service.cancel(generation, cancelId, callback) } })
     }
@@ -244,23 +247,38 @@ internal class ScribeBinding(
   fun bind(): Boolean {
     if (!TranscriptionSessions.register(this)) return false
     val verified = identity.service() ?: run { TranscriptionSessions.remove(this); return false }
-    val boundSuccessfully = synchronized(lock) {
-      if (closed.get() || bound || receiverRegistered) return@synchronized false
-      expected = verified
-      val filter = IntentFilter(Intent.ACTION_PACKAGE_REPLACED).apply { addDataScheme("package") }
-      try {
-        if (Build.VERSION.SDK_INT >= 33) app.registerReceiver(replaced, filter, Context.RECEIVER_NOT_EXPORTED)
-        else @Suppress("DEPRECATION") app.registerReceiver(replaced, filter)
-        receiverRegistered = true
-        bound = app.bindService(Intent().setComponent(verified.component), connection, Context.BIND_AUTO_CREATE or Context.BIND_IMPORTANT)
-        if (!bound) { app.unregisterReceiver(replaced); receiverRegistered = false }
-        bound
-      } catch (_: Exception) {
-        if (receiverRegistered) { app.unregisterReceiver(replaced); receiverRegistered = false }
-        false
+    val started = synchronized(lock) {
+      if (closed.get() || binding || bound || receiverRegistered) false else {
+        binding = true
+        expected = verified
+        true
       }
     }
-    if (!boundSuccessfully) TranscriptionSessions.remove(this)
+    if (!started) { TranscriptionSessions.remove(this); return false }
+    var boundSuccessfully = false
+    try {
+      val filter = IntentFilter(Intent.ACTION_PACKAGE_REPLACED).apply { addDataScheme("package") }
+      if (Build.VERSION.SDK_INT >= 33) app.registerReceiver(replaced, filter, Context.RECEIVER_NOT_EXPORTED)
+      else @Suppress("DEPRECATION") app.registerReceiver(replaced, filter)
+      val receiverClaimed = synchronized(lock) {
+        if (closed.get()) false else { receiverRegistered = true; true }
+      }
+      if (!receiverClaimed) { app.unregisterReceiver(replaced); return false }
+      val acquired = app.bindService(Intent().setComponent(verified.component), connection, Context.BIND_AUTO_CREATE or Context.BIND_IMPORTANT)
+      boundSuccessfully = synchronized(lock) {
+        if (acquired && !closed.get()) { bound = true; true } else false
+      }
+      if (acquired && !boundSuccessfully) app.unbindService(connection)
+    } catch (_: Exception) {
+      boundSuccessfully = false
+    } finally {
+      val removeReceiver = synchronized(lock) {
+        binding = false
+        if (!boundSuccessfully && receiverRegistered) { receiverRegistered = false; true } else false
+      }
+      if (removeReceiver) runCatching { app.unregisterReceiver(replaced) }
+      if (!boundSuccessfully) TranscriptionSessions.remove(this)
+    }
     return boundSuccessfully
   }
 

@@ -28,7 +28,9 @@ internal fun revocableAudio(input: InputStream): RevocableAudio = try {
 internal class RevocableAudio(private val input: InputStream) : AutoCloseable {
   private val revoked = AtomicBoolean()
   private val inputClosing = AtomicBoolean()
-  private val inputCloseRequested = AtomicBoolean()
+  private val inputCloseLock = Any()
+  private var inputCloseRequested = false
+  private var inputCloseRejected = false
   private val writerClosing = AtomicBoolean()
   private val readerClosing = AtomicBoolean()
   private val writeLock = Any()
@@ -81,7 +83,17 @@ internal class RevocableAudio(private val input: InputStream) : AutoCloseable {
     revoke()
     closeWriter("Audio revoked")
     if (readerClosing.compareAndSet(false, true)) runCatching { readEnd.close() }
-    if (inputCloseRequested.compareAndSet(false, true)) ScribeSourceCleanupDispatcher.submit(Runnable { closeInput() })
+    synchronized(inputCloseLock) {
+      if (!inputCloseRequested) {
+        inputCloseRequested = true
+        inputCloseRejected = !ScribeSourceCleanupDispatcher.submit(Runnable { closeInput() })
+      }
+    }
+  }
+  /** Call on the submission worker after close; never on the vault revocation path. */
+  fun closeRejectedSource() {
+    val rejected = synchronized(inputCloseLock) { inputCloseRejected }
+    if (rejected) closeInput()
   }
 }
 
