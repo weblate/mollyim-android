@@ -92,6 +92,8 @@ class ChatTextOnlyModeTest {
     assertFalse(ChatTextOnlyMode.shouldBlockAutoDownload(otherChatId, "image/jpeg", 10_000L))
     assertFalse(ChatTextOnlyMode.shouldSuppressNotificationThumbnail(otherChatId))
     assertTrue(ChatTextOnlyMode.shouldSuppressNotificationThumbnail(chatId))
+    assertTrue(ChatTextOnlyMode.shouldAllowConsecutiveVoiceNotePlayback(otherChatId))
+    assertFalse(ChatTextOnlyMode.shouldAllowConsecutiveVoiceNotePlayback(chatId))
   }
 
   @Test

@@ -4753,11 +4753,20 @@ class ConversationFragment :
     }
 
     override fun onVoiceNotePlay(uri: Uri, messageId: Long, position: Double) {
-      getVoiceNoteMediaController().startConsecutivePlayback(uri, messageId, position)
+      val recipientId = viewModel.recipientSnapshot?.id ?: args.recipientId
+      ChatTextOnlyModeDialogs.confirmOpenIfNeeded(requireContext(), recipientId) {
+        if (ChatTextOnlyMode.shouldAllowConsecutiveVoiceNotePlayback(recipientId)) {
+          getVoiceNoteMediaController().startConsecutivePlayback(uri, messageId, position)
+        } else {
+          getVoiceNoteMediaController().startSinglePlayback(uri, messageId, position)
+        }
+      }
     }
 
     override fun onSingleVoiceNotePlay(uri: Uri, messageId: Long, position: Double) {
-      getVoiceNoteMediaController().startSinglePlayback(uri, messageId, position)
+      ChatTextOnlyModeDialogs.confirmOpenIfNeeded(requireContext(), viewModel.recipientSnapshot?.id ?: args.recipientId) {
+        getVoiceNoteMediaController().startSinglePlayback(uri, messageId, position)
+      }
     }
 
     override fun onVoiceNoteSeekTo(uri: Uri, position: Double) {
