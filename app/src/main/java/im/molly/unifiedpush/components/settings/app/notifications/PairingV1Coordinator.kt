@@ -557,7 +557,6 @@ internal class PairingV1Coordinator(private val context: Context) {
         receiverId = receiverId,
         controlKey = controlKey,
         label = ReceiverEnrollmentV4.sanitizedLabel(offer.hostLabel),
-        includeRemoteControl = org.thoughtcrime.securesms.flags.CollieFlags.remoteRecovery,
       ))
       val sealed = PairingV1.seal(offer, enrollment, consented.endpoint)
       sealedCandidate = sealed

@@ -82,6 +82,7 @@ class RemoteRecoveryStoreTest {
     publicKeyB64Url: String = vectors["owner_pubkey_b64url"].asText(),
     clockHighWater: Long = 0L,
     replayIds: List<RemoteRecoveryStore.ReplayEntry> = emptyList(),
+    eraseAfterUnlinkConsented: Boolean = false,
   ) {
     val state = RemoteRecoveryStore.State(
       lockEnabled = actionLock,
@@ -95,6 +96,7 @@ class RemoteRecoveryStoreTest {
       clockHighWater = clockHighWater,
       pendingErase = null,
       everEnrolled = true,
+      eraseAfterUnlinkConsented = eraseAfterUnlinkConsented,
     )
     assertTrue(RemoteRecoveryStore.overwriteStateForTest(context, state, testSealer))
   }
@@ -618,12 +620,58 @@ class RemoteRecoveryStoreTest {
   }
 
   @Test
+  fun `until_reconnect erase is rejected when ordinary erase is enabled without post-unlink consent`() {
+    val (pubB64, priv) = generateEd25519KeyPair()
+    val installId = "11111111-2222-4333-8444-555555555555"
+    val product = RemoteRecoveryProtocol.PRODUCT_TRAILBLAZER
+    val now = 1_766_300_000L
+    seedVectorState(
+      actionLock = false,
+      actionErase = true,
+      product = product,
+      installationId = installId,
+      generation = 1L,
+      publicKeyB64Url = pubB64,
+      eraseAfterUnlinkConsented = false,
+    )
+
+    val payload = signPayload(
+      privateKey = priv,
+      action = RemoteRecoveryProtocol.Action.ERASE,
+      deliveryMode = RemoteRecoveryProtocol.DeliveryMode.UNTIL_RECONNECT,
+      product = product,
+      installationId = installId,
+      generation = 1L,
+      issuedAt = now,
+      expiresAt = 0L,
+    )
+    val decision = RemoteRecoveryStore.evaluateAndCommitCommand(
+      context = context,
+      payloadBytes = payload,
+      now = now,
+      passphraseReady = false,
+      expectedProduct = product,
+      sealer = testSealer,
+    )
+    assertTrue(decision is RemoteRecoveryStore.CommandDecision.Rejected)
+    assertEquals("until_reconnect_requires_consent", (decision as RemoteRecoveryStore.CommandDecision.Rejected).reason)
+  }
+
+  @Test
   fun `failed OS clear retries up to MAX_ERASE_ATTEMPTS then locks fail-closed without restart loop`() {
     val (pubB64, priv) = generateEd25519KeyPair()
     val product = RemoteRecoveryProtocol.PRODUCT_TRAILBLAZER
     val installId = "11111111-2222-4333-8444-555555555555"
     val now = 1_766_300_000L
-    seedVectorState(actionLock = false, actionErase = true, product = product, installationId = installId, generation = 1L, publicKeyB64Url = pubB64)
+    seedVectorState(
+      actionLock = false,
+      actionErase = true,
+      product = product,
+      installationId = installId,
+      generation = 1L,
+      publicKeyB64Url = pubB64,
+      eraseAfterUnlinkConsented = true,
+    )
 
     val payload = signPayload(
       privateKey = priv,

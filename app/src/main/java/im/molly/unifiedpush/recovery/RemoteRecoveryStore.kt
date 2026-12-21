@@ -75,6 +75,7 @@ object RemoteRecoveryStore {
     val eraseAfterUnlinkConsented: Boolean = false,
     val unlinkedEraseOnly: Boolean = false,
     val eraseFailedLocked: Boolean = false,
+    val deviceIdentity: com.fasterxml.jackson.databind.JsonNode? = null,
   ) {
     val enabled: Boolean get() = lockEnabled || eraseEnabled
 
@@ -372,6 +373,26 @@ object RemoteRecoveryStore {
   }
 
   @JvmStatic
+  fun onIdentityChanging() {
+    if (!org.thoughtcrime.securesms.flags.CollieFlags.remoteRecovery || !org.thoughtcrime.securesms.dependencies.AppDependencies.isInitialized) {
+      return
+    }
+    onAccountOrReceiverReset(org.thoughtcrime.securesms.dependencies.AppDependencies.application)
+  }
+
+  @JvmStatic
+  fun onRegistrationChanging(previous: Boolean, registered: Boolean, isAciChanged: Boolean) {
+    if (!org.thoughtcrime.securesms.flags.CollieFlags.remoteRecovery || !org.thoughtcrime.securesms.dependencies.AppDependencies.isInitialized) {
+      return
+    }
+    val context = org.thoughtcrime.securesms.dependencies.AppDependencies.application
+    when {
+      isAciChanged || (registered && !previous) -> onAccountOrReceiverReset(context)
+      previous && !registered -> onAccountUnlinked(context)
+    }
+  }
+
+  @JvmStatic
   fun onAccountOrReceiverReset(context: Context) {
     onAccountOrReceiverReset(context, RemoteRecoveryProtocol.expectedProduct(), KeyStoreSealer)
   }
@@ -511,6 +532,9 @@ object RemoteRecoveryStore {
         if (!state.eraseEnabled) {
           return CommandDecision.Rejected("erase_not_enabled")
         }
+        if (cmd.deliveryMode == RemoteRecoveryProtocol.DeliveryMode.UNTIL_RECONNECT && !state.eraseAfterUnlinkConsented) {
+          return CommandDecision.Rejected("until_reconnect_requires_consent")
+        }
       }
     }
 
@@ -637,6 +661,7 @@ object RemoteRecoveryStore {
     }
     val cmd = verified.command
     if (cmd.action != RemoteRecoveryProtocol.Action.ERASE ||
+      (cmd.deliveryMode == RemoteRecoveryProtocol.DeliveryMode.UNTIL_RECONNECT && !state.eraseAfterUnlinkConsented) ||
       cmd.commandId != pending.commandId ||
       cmd.installationId != pending.installationId ||
       cmd.enrollmentGeneration != pending.enrollmentGeneration ||

@@ -10,9 +10,6 @@ import java.util.Base64
 /** Builds the receiver-only encrypted-push v4 import. It deliberately has no Signal password field. */
 object ReceiverEnrollmentV4 {
   const val CONTRACT_COMMIT = "f8db2525d9ea25661efd4903037cc3f2ecdbe918"
-  const val REMOTE_CONTROL_CAPABILITY = "remote-control/v1"
-  private val BASE_CAPABILITIES = listOf("wake", "test", "status")
-  private val REMOTE_CONTROL_CAPABILITIES = BASE_CAPABILITIES + REMOTE_CONTROL_CAPABILITY
   private val mapper = ObjectMapper(JsonFactory().enable(JsonParser.Feature.STRICT_DUPLICATE_DETECTION))
   private val UUID_V4 = Regex("[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}")
   private val UUID_ANY = Regex("[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
@@ -29,7 +26,6 @@ object ReceiverEnrollmentV4 {
     val receiverId: String,
     val controlKey: String,
     val label: String? = null,
-    val includeRemoteControl: Boolean = false,
   )
 
   fun newUuid(random: SecureRandom = SecureRandom()): String {
@@ -54,11 +50,6 @@ object ReceiverEnrollmentV4 {
     val controlKey = EnrollmentFile.canonicalKey(input.controlKey, 32)
     if (input.controlKey != controlKey) throw EnrollmentFile.Invalid("invalid_enrollment")
     val label = input.label?.also { if (it.length !in 1..64 || it.any { c -> c !in ' '..'~' }) throw EnrollmentFile.Invalid("invalid_enrollment") }
-    val capabilitiesJson = if (input.includeRemoteControl) {
-      "[\"wake\",\"test\",\"status\",\"remote-control/v1\"]"
-    } else {
-      "[\"wake\",\"test\",\"status\"]"
-    }
     return buildString {
       append("{\"enrollment_version\":4,\"request_id\":").append(EnrollmentFile.json(input.requestId))
       append(",\"import_seq\":1,\"account_id\":").append(EnrollmentFile.json(input.accountId))
@@ -66,7 +57,7 @@ object ReceiverEnrollmentV4 {
       append(",\"subscription\":{\"endpoint\":").append(EnrollmentFile.json(input.endpoint))
       append(",\"p256dh\":").append(EnrollmentFile.json(p256dh)).append(",\"auth\":").append(EnrollmentFile.json(auth))
       append(",\"instance\":").append(EnrollmentFile.json(input.instance)).append(",\"subscription_epoch\":1")
-      append(",\"encryption_required\":true,\"supported_event_versions\":[1,2,3,4],\"capabilities\":").append(capabilitiesJson).append('}')
+      append(",\"encryption_required\":true,\"supported_event_versions\":[1,2,3,4],\"capabilities\":[\"wake\",\"test\",\"status\"]}")
       append(",\"control_key\":").append(EnrollmentFile.json(controlKey))
       append(",\"receiver_id\":").append(EnrollmentFile.json(input.receiverId))
       if (label != null) append(",\"label\":").append(EnrollmentFile.json(label))
@@ -97,7 +88,7 @@ object ReceiverEnrollmentV4 {
       val subscription = root["subscription"]
       require(subscription.isObject && subscription.fieldNames().asSequence().toSet() == setOf("endpoint", "p256dh", "auth", "instance", "subscription_epoch", "encryption_required", "supported_event_versions", "capabilities"))
       require(integer(subscription["subscription_epoch"]) == 1L && subscription["encryption_required"].booleanValue())
-      require(subscription["supported_event_versions"].toString() == "[1,2,3,4]" && isAllowedCapabilities(subscription["capabilities"]))
+      require(subscription["supported_event_versions"].toString() == "[1,2,3,4]" && subscription["capabilities"].toString() == "[\"wake\",\"test\",\"status\"]")
       val input = Input(root["request_id"].textValue(), root["account_id"].textValue(), device.toInt(),
         subscription["endpoint"].textValue(), subscription["p256dh"].textValue(), subscription["auth"].textValue(),
         subscription["instance"].textValue(), root["receiver_id"].textValue(), root["control_key"].textValue(), root["label"]?.textValue())
@@ -117,15 +108,5 @@ object ReceiverEnrollmentV4 {
     EnrollmentFile.canonicalKey(input.auth, 16)
     require(input.controlKey == EnrollmentFile.canonicalKey(input.controlKey, 32))
     input.label?.let { require(it.length in 1..64 && it.all { c -> c in ' '..'~' }) }
-  }
-
-  private fun isAllowedCapabilities(node: JsonNode?): Boolean {
-    if (node == null || !node.isArray) return false
-    val values = (0 until node.size()).map { idx ->
-      val item = node[idx]
-      if (!item.isTextual) return false
-      item.textValue()
-    }
-    return values == BASE_CAPABILITIES || values == REMOTE_CONTROL_CAPABILITIES
   }
 }

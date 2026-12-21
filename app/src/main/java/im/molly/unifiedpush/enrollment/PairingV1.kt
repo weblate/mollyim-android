@@ -319,7 +319,7 @@ object PairingV1 {
         receipt.textOrNull("instance") != sealed.expectedInstance ||
         receipt["subscription_epoch"]?.let { !it.isIntegralNumber || !it.canConvertToLong() || it.longValue() != sealed.expectedEpoch } != false ||
         receipt["selected_event_version"]?.let { !it.isIntegralNumber || !it.canConvertToInt() || it.intValue() != 4 } != false ||
-        !isAllowedCapabilities(receipt["capabilities"]) || status != "accepted" || replayed == null) invalid("invalid_response")
+        receipt["capabilities"]?.toString() != "[\"wake\",\"test\",\"status\"]" || status != "accepted" || replayed == null) invalid("invalid_response")
       return
     }
     if (receipt.size() != 8 ||
@@ -328,21 +328,10 @@ object PairingV1 {
       receipt.textOrNull("instance") != sealed.expectedInstance ||
       receipt["subscription_epoch"]?.let { !it.isIntegralNumber || !it.canConvertToLong() || it.longValue() != sealed.expectedEpoch } != false ||
       receipt["selected_event_version"]?.let { !it.isIntegralNumber || !it.canConvertToInt() || it.intValue() != 3 } != false ||
-      !isAllowedCapabilities(receipt["capabilities"]) ||
+      receipt["capabilities"]?.toString() != "[\"wake\",\"test\",\"status\"]" ||
       status !in setOf("accepted", "unchanged") || replayed == null ||
       (status == "unchanged" && !replayed) || (!replayed && status != "accepted")
     ) invalid("invalid_response")
-  }
-
-  private fun isAllowedCapabilities(node: JsonNode?): Boolean {
-    if (node == null || !node.isArray) return false
-    val values = (0 until node.size()).map { idx ->
-      val item = node[idx]
-      if (!item.isTextual) return false
-      item.textValue()
-    }
-    return values == listOf("wake", "test", "status") ||
-      values == listOf("wake", "test", "status", ReceiverEnrollmentV4.REMOTE_CONTROL_CAPABILITY)
   }
 
   private fun JsonNode.textOrNull(name: String): String? = this[name]?.takeIf { it.isTextual }?.textValue()
