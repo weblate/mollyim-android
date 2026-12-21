@@ -23,8 +23,10 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasTestTag
@@ -49,6 +51,7 @@ import org.signal.appsettings.account.AccountSettingsTestTags
 import org.signal.appsettings.appearance.AppearanceSettingsTestTags
 import org.signal.appsettings.collie.CollieSettingsTestTags
 import org.signal.appsettings.collie.UsbLockMode
+import org.signal.appsettings.collie.UsbLockPreset
 import org.signal.appsettings.collie.UsbLockSettingsTestTags
 import org.signal.appsettings.help.HelpSettingsTestTags
 import org.signal.appsettings.home.AppSettingsTestTags
@@ -405,6 +408,74 @@ class AppSettingsNavigationDeviceTest {
         option(UsbLockMode.MTP)
         withScreenSecurityTemporarilyDisabled(scenario) {
           captureScreenshot(scenario, "usb-lock-selected")
+        }
+      }
+    } finally {
+      instrumentation.runOnMainSync {
+        molly.usbLockModes = originalSelection
+        molly.passphraseLockTrigger = originalTrigger
+        PlainTextKeyValueStore.passphraseLockEnabled = originalPassphrase
+      }
+    }
+  }
+
+  @Test
+  fun usbLockPassphraseCtaOpensPrivacyAndPresetsPersist() {
+    assumeTrue("Requires TrailBlazer Beta usbLock", CollieFlags.usbLock)
+    val context = harness.context
+    val instrumentation = InstrumentationRegistry.getInstrumentation()
+    val molly = SignalStore.molly
+    val originalPassphrase = PlainTextKeyValueStore.passphraseLockEnabled
+    val originalTrigger = molly.passphraseLockTrigger
+    val originalSelection = molly.usbLockModes
+
+    fun openUsbLock() {
+      awaitNode(AppSettingsTestTags.SCROLLER)
+      compose.onNodeWithTag(AppSettingsTestTags.SCROLLER).performScrollToNode(hasTestTag(AppSettingsTestTags.ROW_COLLIE))
+      compose.onNodeWithTag(AppSettingsTestTags.ROW_COLLIE).performClick()
+      awaitNode(CollieSettingsTestTags.SCROLLER)
+      compose.onNodeWithTag(CollieSettingsTestTags.SCROLLER).performScrollToNode(hasTestTag(CollieSettingsTestTags.ROW_USB_LOCK))
+      compose.onNodeWithTag(CollieSettingsTestTags.ROW_USB_LOCK).performClick()
+      awaitNode(UsbLockSettingsTestTags.SCROLLER)
+    }
+
+    try {
+      instrumentation.runOnMainSync {
+        PlainTextKeyValueStore.passphraseLockEnabled = false
+        molly.passphraseLockTrigger = originalTrigger.withScreenOffTimeoutEnabled(false)
+        molly.usbLockModes = 0
+      }
+
+      ActivityScenario.launch<AppSettingsNavigationActivity>(AppSettingsActivity.home(context)).use { scenario ->
+        openUsbLock()
+        compose.onNodeWithTag(UsbLockSettingsTestTags.SCROLLER)
+          .performScrollToNode(hasTestTag(UsbLockSettingsTestTags.PASSPHRASE_CARD))
+        compose.onNodeWithTag(UsbLockSettingsTestTags.PASSPHRASE_CARD).assertIsDisplayed()
+        withScreenSecurityTemporarilyDisabled(scenario) {
+          captureScreenshot(scenario, "usb-lock-no-passphrase")
+        }
+        compose.onNodeWithTag(UsbLockSettingsTestTags.PASSPHRASE_CTA).performClick()
+        awaitNode(PrivacySettingsTestTags.SCROLLER)
+        compose.onNodeWithTag(PrivacySettingsTestTags.SCROLLER)
+          .performScrollToNode(hasTestTag(PrivacySettingsTestTags.ROW_PASSPHRASE_LOCK))
+        compose.onNodeWithTag(PrivacySettingsTestTags.ROW_PASSPHRASE_LOCK).assertIsDisplayed()
+      }
+
+      instrumentation.runOnMainSync {
+        PlainTextKeyValueStore.passphraseLockEnabled = true
+        molly.usbLockModes = 0
+      }
+
+      ActivityScenario.launch<AppSettingsNavigationActivity>(AppSettingsActivity.home(context)).use { scenario ->
+        openUsbLock()
+        compose.onNodeWithTag(UsbLockSettingsTestTags.SCROLLER)
+          .performScrollToNode(hasTestTag(UsbLockSettingsTestTags.PRESETS_ROW))
+        compose.onNodeWithTag(UsbLockSettingsTestTags.preset(UsbLockPreset.DATA_AND_DEBUG)).performClick()
+        compose.onNodeWithTag(UsbLockSettingsTestTags.preset(UsbLockPreset.DATA_AND_DEBUG)).assertIsSelected()
+        compose.onNodeWithTag(UsbLockSettingsTestTags.preset(UsbLockPreset.STRICT)).assertIsNotSelected()
+        assertEquals(UsbLockPreset.DATA_AND_DEBUG.mask, molly.usbLockModes)
+        withScreenSecurityTemporarilyDisabled(scenario) {
+          captureScreenshot(scenario, "usb-lock-preset-data-debug")
         }
       }
     } finally {

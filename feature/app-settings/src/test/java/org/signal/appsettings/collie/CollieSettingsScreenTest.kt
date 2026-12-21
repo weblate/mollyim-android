@@ -12,9 +12,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.isToggleable
@@ -418,6 +421,135 @@ class CollieSettingsScreenTest {
     option(UsbLockMode.PTP).performClick().assertIsOn()
     option(UsbLockMode.MTP).performClick().assertIsOff()
     option(UsbLockMode.PTP).assertIsOn()
+  }
+
+  @Test
+  fun `USB lock shows passphrase CTA card when unconfigured and hides it once configured`() {
+    var passphraseConfigured by mutableStateOf(false)
+    var setupClicked = 0
+    composeTestRule.setContent {
+      UsbLockSettingsScreen(
+        selectedModes = 0,
+        passphraseConfigured = passphraseConfigured,
+        onModeChanged = { _, _ -> },
+        onPresetSelected = {},
+        onSetupPassphraseClick = { setupClicked++ },
+        onBack = {}
+      )
+    }
+
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.SCROLLER)
+      .performScrollToNode(hasTestTag(UsbLockSettingsTestTags.PASSPHRASE_CARD))
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.PASSPHRASE_CARD).assertIsDisplayed()
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.PASSPHRASE_CTA).assertIsEnabled().performClick()
+    assertThat(setupClicked).isEqualTo(1)
+
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.SCROLLER)
+      .performScrollToNode(hasTestTag(UsbLockSettingsTestTags.preset(UsbLockPreset.OFF)))
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.preset(UsbLockPreset.OFF)).assertIsSelected().assertIsNotEnabled()
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.preset(UsbLockPreset.DATA_AND_DEBUG)).assertIsNotSelected().assertIsNotEnabled()
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.preset(UsbLockPreset.STRICT)).assertIsNotSelected().assertIsNotEnabled()
+
+    composeTestRule.runOnIdle { passphraseConfigured = true }
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.PASSPHRASE_CARD).assertDoesNotExist()
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.preset(UsbLockPreset.DATA_AND_DEBUG)).assertIsEnabled()
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.preset(UsbLockPreset.STRICT)).assertIsEnabled()
+  }
+
+  @Test
+  fun `USB lock presets update bitmask and custom toggles clear preset selection`() {
+    var selectedModes by mutableStateOf(0)
+    composeTestRule.setContent {
+      UsbLockSettingsScreen(
+        selectedModes = selectedModes,
+        passphraseConfigured = true,
+        onModeChanged = { mode, selected ->
+          selectedModes = if (selected) selectedModes or mode.mask else selectedModes and mode.mask.inv()
+        },
+        onPresetSelected = { selectedModes = it },
+        onBack = {}
+      )
+    }
+
+    fun preset(preset: UsbLockPreset) = composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.preset(preset))
+    fun option(mode: UsbLockMode) = composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.option(mode))
+
+    preset(UsbLockPreset.OFF).assertIsSelected()
+    preset(UsbLockPreset.DATA_AND_DEBUG).performClick()
+    assertThat(selectedModes).isEqualTo(
+      UsbLockMode.MTP.mask or
+        UsbLockMode.PTP.mask or
+        UsbLockMode.ADB.mask or
+        UsbLockMode.TETHERING.mask or
+        UsbLockMode.ACCESSORY.mask
+    )
+    assertThat(selectedModes and UsbLockMode.POWER.mask).isEqualTo(0)
+    preset(UsbLockPreset.DATA_AND_DEBUG).assertIsSelected()
+    preset(UsbLockPreset.OFF).assertIsNotSelected()
+    preset(UsbLockPreset.STRICT).assertIsNotSelected()
+
+    preset(UsbLockPreset.STRICT).performClick()
+    assertThat(selectedModes).isEqualTo(UsbLockMode.entries.fold(0) { acc, mode -> acc or mode.mask })
+    preset(UsbLockPreset.STRICT).assertIsSelected()
+
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.SCROLLER)
+      .performScrollToNode(hasTestTag(UsbLockSettingsTestTags.option(UsbLockMode.MTP)))
+    option(UsbLockMode.MTP).performClick().assertIsOff()
+
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.SCROLLER)
+      .performScrollToNode(hasTestTag(UsbLockSettingsTestTags.PRESETS_ROW))
+    preset(UsbLockPreset.OFF).assertIsNotSelected()
+    preset(UsbLockPreset.DATA_AND_DEBUG).assertIsNotSelected()
+    preset(UsbLockPreset.STRICT).assertIsNotSelected()
+
+    preset(UsbLockPreset.OFF).performClick()
+    assertThat(selectedModes).isEqualTo(0)
+    preset(UsbLockPreset.OFF).assertIsSelected()
+  }
+
+  @Test
+  fun `USB lock displays plain-language subtitles and allows clearing legacy modes without passphrase`() {
+    var selectedModes by mutableStateOf(UsbLockMode.MTP.mask)
+    val context = ApplicationProvider.getApplicationContext<Application>()
+    composeTestRule.setContent {
+      UsbLockSettingsScreen(
+        selectedModes = selectedModes,
+        passphraseConfigured = false,
+        onModeChanged = { mode, selected ->
+          selectedModes = if (selected) selectedModes or mode.mask else selectedModes and mode.mask.inv()
+        },
+        onPresetSelected = { selectedModes = it },
+        onBack = {}
+      )
+    }
+
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.SCROLLER)
+      .performScrollToNode(hasTestTag(UsbLockSettingsTestTags.PRESETS_ROW))
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.preset(UsbLockPreset.OFF)).assertIsEnabled()
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.preset(UsbLockPreset.DATA_AND_DEBUG)).assertIsNotEnabled()
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.preset(UsbLockPreset.STRICT)).assertIsNotEnabled()
+
+    val disabledReason = context.getString(R.string.UsbLockSettings__requires_passphrase)
+    val dataDebugNode = composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.preset(UsbLockPreset.DATA_AND_DEBUG)).fetchSemanticsNode()
+    assertThat(dataDebugNode.config[SemanticsProperties.StateDescription]).isEqualTo(disabledReason)
+
+    val expectedSubtitles = listOf(
+      UsbLockMode.MTP to R.string.UsbLockSettings__mtp_description,
+      UsbLockMode.PTP to R.string.UsbLockSettings__ptp_description,
+      UsbLockMode.TETHERING to R.string.UsbLockSettings__tethering_description,
+      UsbLockMode.ACCESSORY to R.string.UsbLockSettings__accessory_description
+    )
+    expectedSubtitles.forEach { (mode, descRes) ->
+      composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.SCROLLER)
+        .performScrollToNode(hasTestTag(UsbLockSettingsTestTags.option(mode)))
+      composeTestRule.onNodeWithText(context.getString(descRes)).assertIsDisplayed()
+    }
+
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.SCROLLER)
+      .performScrollToNode(hasTestTag(UsbLockSettingsTestTags.PRESETS_ROW))
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.preset(UsbLockPreset.OFF)).performClick()
+    assertThat(selectedModes).isEqualTo(0)
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.preset(UsbLockPreset.OFF)).assertIsSelected().assertIsNotEnabled()
   }
 
   @Test
