@@ -6,16 +6,21 @@ package org.thoughtcrime.securesms.conversation.translation
 
 import android.content.ClipData
 import android.content.ClipboardManager
+import android.content.Context
 import android.os.PersistableBundle
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -24,8 +29,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -40,6 +47,7 @@ import org.signal.core.ui.compose.theme.SignalTheme
 import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.components.ComposeText
 import java.util.Locale
+import org.signal.core.ui.R as CoreUiR
 
 /** Draft and undo text live only in this chat view. No send path reads the preview. */
 internal class ReplyTranslation(
@@ -111,14 +119,17 @@ internal class ReplyTranslation(
       panel.isVisible = true
       panel.setContent {
         SignalTheme {
-          Surface {
+          Box(Modifier.fillMaxWidth().padding(end = 8.dp), contentAlignment = Alignment.CenterEnd) {
             TextButton(onClick = {
               if (allowed() && previous.after == input.editableText.toString()) {
                 undo = null
                 input.editableText.replace(0, input.length(), previous.before)
                 input.setSelection(previous.start, previous.end)
               }
-            }) { Text(stringResource(R.string.InlineTranslation__undo)) }
+            }) {
+              Icon(painterResource(R.drawable.symbol_undo_24), null, Modifier.size(18.dp))
+              Text(stringResource(R.string.InlineTranslation__undo), Modifier.padding(start = 4.dp))
+            }
           }
         }
       }
@@ -154,53 +165,60 @@ internal class ReplyTranslation(
           Surface {
             Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp)) {
               val name = Locale.forLanguageTag(language).displayName
-              Text(
-                result ?: if (supported) stringResource(R.string.InlineTranslation__error_unavailable)
-                else stringResource(R.string.InlineTranslation__missing, name),
-                modifier = Modifier.padding(top = 8.dp).heightIn(max = 84.dp).verticalScroll(rememberScrollState()),
-                style = MaterialTheme.typography.bodyMedium
-              )
-              Row {
-                var expanded by remember { mutableStateOf(false) }
-                TextButton(onClick = { expanded = true }, modifier = Modifier.weight(1f)) {
-                  Text("$name ▾", maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
-                DropdownMenu(expanded, onDismissRequest = { expanded = false }) {
-                  for (tag in routes.distinct()) {
-                    DropdownMenuItem(text = { Text(Locale.forLanguageTag(tag).displayName) }, onClick = {
-                      expanded = false
-                      target = tag
-                      refresh()
-                    })
+              Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.weight(1f)) {
+                  var expanded by remember { mutableStateOf(false) }
+                  TextButton(onClick = { expanded = true }) {
+                    Text(name, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                    Icon(painterResource(R.drawable.symbol_chevron_down_24), null, Modifier.size(18.dp))
+                  }
+                  DropdownMenu(expanded, onDismissRequest = { expanded = false }) {
+                    for (tag in routes.distinct()) {
+                      DropdownMenuItem(text = { Text(Locale.forLanguageTag(tag).displayName) }, onClick = {
+                        expanded = false
+                        target = tag
+                        refresh()
+                      })
+                    }
                   }
                 }
                 if (result != null) {
-                  TextButton(onClick = {
-                    if (current()) {
-                      val clip = ClipData.newPlainText(null, result)
-                      if (android.os.Build.VERSION.SDK_INT >= 24) {
-                        clip.description.extras = PersistableBundle().apply { putBoolean("android.content.extra.IS_SENSITIVE", true) }
-                      }
-                      context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(clip)
-                    }
-                  }) { Text(stringResource(android.R.string.copy)) }
-                  TextButton(onClick = {
+                  IconButton(onClick = { if (current()) context.copyTranslation(result) }) {
+                    Icon(painterResource(CoreUiR.drawable.symbol_copy_android_24), stringResource(android.R.string.copy))
+                  }
+                  IconButton(onClick = {
                     if (current()) {
                       undo = selection.replace(result)
                       input.editableText.replace(selection.from, selection.to, result)
                       refresh()
                     }
-                  }) { Text(stringResource(R.string.InlineTranslation__replace)) }
+                  }) {
+                    Icon(painterResource(R.drawable.symbol_arrow_down_24), stringResource(R.string.InlineTranslation__replace))
+                  }
                 } else if (supported) {
                   TextButton(onClick = { choices = null; refresh() }) { Text(stringResource(R.string.InlineTranslation__retry)) }
                 }
               }
+              Text(
+                result ?: if (supported) stringResource(R.string.InlineTranslation__error_unavailable)
+                else stringResource(R.string.InlineTranslation__missing, name),
+                modifier = Modifier.padding(start = 8.dp, end = 8.dp, bottom = 8.dp).heightIn(max = 84.dp).verticalScroll(rememberScrollState()),
+                style = MaterialTheme.typography.bodyLarge
+              )
             }
           }
         }
       }
     }
   }
+}
+
+internal fun Context.copyTranslation(result: String) {
+  val clip = ClipData.newPlainText(null, result)
+  if (android.os.Build.VERSION.SDK_INT >= 24) {
+    clip.description.extras = PersistableBundle().apply { putBoolean("android.content.extra.IS_SENSITIVE", true) }
+  }
+  getSystemService(ClipboardManager::class.java)?.setPrimaryClip(clip)
 }
 
 internal class DraftSelection(private val text: String, private val start: Int, private val end: Int) {

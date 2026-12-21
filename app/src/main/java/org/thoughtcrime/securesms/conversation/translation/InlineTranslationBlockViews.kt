@@ -15,6 +15,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.annotation.ColorInt
+import androidx.appcompat.widget.PopupMenu
 import androidx.core.graphics.ColorUtils
 import androidx.core.view.AccessibilityDelegateCompat
 import androidx.core.view.ViewCompat
@@ -27,6 +28,7 @@ import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.databinding.CollieInlineTranslationBlockBinding
 import kotlin.math.roundToInt
 import com.google.android.material.R as MaterialR
+import org.signal.core.ui.R as CoreUiR
 
 private const val MIN_ERROR_CONTRAST_RATIO = 4.5
 
@@ -78,9 +80,8 @@ class InlineTranslationBlockViews(
   val container: LinearLayout,
   private val divider: View,
   private val header: LinearLayout,
-  private val globeIcon: ImageView,
   private val headerLabel: TextView,
-  private val hideButton: TextView,
+  private val hideButton: ImageView,
   val translatedBody: TextView,
   private val errorContainer: LinearLayout,
   private val errorIcon: ImageView,
@@ -93,7 +94,6 @@ class InlineTranslationBlockViews(
     container = binding.root,
     divider = binding.conversationItemTranslationDivider,
     header = binding.conversationItemTranslationHeader,
-    globeIcon = binding.conversationItemTranslationIcon,
     headerLabel = binding.conversationItemTranslationLabel,
     hideButton = binding.conversationItemTranslationHide,
     translatedBody = binding.conversationItemTranslation,
@@ -107,6 +107,7 @@ class InlineTranslationBlockViews(
   var canInteract: () -> Boolean = { true }
   var onInteractionBlocked: () -> Unit = {}
 
+  private var translationMenu: PopupMenu? = null
   private var currentState: InlineTranslationUiState = InlineTranslationUiState.Hidden
   private var onHideOrCancelAction: () -> Unit = {}
   private var onRetryAction: () -> Unit = {}
@@ -133,7 +134,6 @@ class InlineTranslationBlockViews(
   )
 
   init {
-    setButtonRole(hideButton)
     setButtonRole(retryButton)
     setButtonRole(dismissButton)
 
@@ -155,9 +155,8 @@ class InlineTranslationBlockViews(
     )
 
     divider.setBackgroundColor(dividerColor)
-    ImageViewCompat.setImageTintList(globeIcon, ColorStateList.valueOf(captionColor))
+    ImageViewCompat.setImageTintList(hideButton, ColorStateList.valueOf(captionColor))
     headerLabel.setTextColor(captionColor)
-    hideButton.setTextColor(actionColor)
     hideRipple.setColor(rippleColor)
     translatedBody.setTextColor(bodyTextColor)
 
@@ -197,7 +196,13 @@ class InlineTranslationBlockViews(
       return
     }
 
+    translationMenu?.dismiss()
+    headerLabel.setOnClickListener(null)
+    headerLabel.isClickable = false
+    headerLabel.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_AUTO
     currentState = state
+    hideButton.setOnLongClickListener(null)
+    hideButton.isLongClickable = false
 
     when (state) {
       InlineTranslationUiState.Hidden -> {
@@ -211,8 +216,10 @@ class InlineTranslationBlockViews(
       InlineTranslationUiState.Pending -> {
         container.isVisible = true
         header.isVisible = true
+        headerLabel.isVisible = true
         headerLabel.setText(R.string.InlineTranslation__header_translating)
-        hideButton.setText(R.string.InlineTranslation__cancel)
+        hideButton.setImageResource(CoreUiR.drawable.symbol_x_24)
+        hideButton.contentDescription = container.context.getString(R.string.InlineTranslation__cancel)
         hideButton.setOnClickListener {
           if (canInteract()) onHideOrCancelAction() else onInteractionBlocked()
         }
@@ -226,10 +233,19 @@ class InlineTranslationBlockViews(
       is InlineTranslationUiState.Translated -> {
         container.isVisible = true
         header.isVisible = true
-        headerLabel.text = state.source?.let {
-          headerLabel.context.getString(R.string.InlineTranslation__from, java.util.Locale.forLanguageTag(it).displayName)
-        } ?: headerLabel.context.getString(R.string.InlineTranslation__header_translated)
-        hideButton.setText(if (state.collapsed) R.string.InlineTranslation__show else R.string.InlineTranslation__hide)
+        headerLabel.isVisible = state.collapsed
+        if (state.collapsed) {
+          headerLabel.setText(R.string.InlineTranslation__show)
+          headerLabel.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+          headerLabel.setOnClickListener { hideButton.performClick() }
+        }
+        hideButton.setImageResource(R.drawable.collie_symbol_globe_24)
+        val toggle = if (state.collapsed) R.string.InlineTranslation__show else R.string.InlineTranslation__hide
+        hideButton.contentDescription = container.context.getString(toggle)
+        hideButton.setOnLongClickListener {
+          if (canInteract()) showTranslationMenu(state, toggle) else onInteractionBlocked()
+          true
+        }
         hideButton.setOnClickListener {
           if (canInteract()) onHideOrCancelAction() else onInteractionBlocked()
         }
@@ -260,6 +276,29 @@ class InlineTranslationBlockViews(
 
     if (announceResult) {
       announceTerminalState(state)
+    }
+  }
+
+  private fun showTranslationMenu(state: InlineTranslationUiState.Translated, toggle: Int) {
+    val context = container.context
+    val source = state.source?.let {
+      context.getString(R.string.InlineTranslation__from, java.util.Locale.forLanguageTag(it).displayName)
+    } ?: context.getString(R.string.InlineTranslation__header_translated)
+    translationMenu = PopupMenu(context, hideButton).apply {
+      setOnDismissListener { translationMenu = null }
+      menu.add(source).isEnabled = false
+      menu.add(0, android.R.id.copy, 0, android.R.string.copy)
+      menu.add(toggle)
+      setOnMenuItemClickListener { item ->
+        if (currentState != state || !container.isShown) return@setOnMenuItemClickListener false
+        when {
+          !canInteract() -> onInteractionBlocked()
+          item.itemId == android.R.id.copy -> context.copyTranslation(state.text)
+          else -> onHideOrCancelAction()
+        }
+        true
+      }
+      show()
     }
   }
 

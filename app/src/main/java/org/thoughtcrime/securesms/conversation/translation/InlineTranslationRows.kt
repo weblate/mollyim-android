@@ -383,7 +383,7 @@ internal class InlineTranslationRows(
           }
           val current = withContext(ioDispatcher) { isCurrentInDb(message) }
           if (current && mayRender(direction) && dismissKey !in dismissedMessages) {
-            complete(translated, announceResult)
+            complete(translated, announceResult, direction.source)
           } else {
             renderState(InlineTranslationUiState.Hidden)
           }
@@ -419,7 +419,7 @@ internal class InlineTranslationRows(
 
         val current = remote.revalidate(route) && withContext(ioDispatcher) { isCurrentInDb(message) }
         if (current && mayRender(direction) && dismissKey !in dismissedMessages && sessions[route.mode] === remote && remote.isCurrent()) {
-          complete(translated, announceResult, detected.takeIf { auto })
+          complete(translated, announceResult, detected)
         } else {
           showUnavailableIfStillEligible(direction, announceResult)
         }

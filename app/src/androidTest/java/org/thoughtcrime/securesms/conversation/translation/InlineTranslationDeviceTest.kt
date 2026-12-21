@@ -17,11 +17,13 @@ import androidx.test.core.app.ActivityScenario
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.Espresso.openActionBarOverflowOrOptionsMenu
 import androidx.test.espresso.action.ViewActions.click
+import androidx.test.espresso.action.ViewActions.longClick
 import androidx.test.espresso.assertion.ViewAssertions.matches
 import androidx.test.espresso.matcher.ViewMatchers.Visibility
 import androidx.test.espresso.matcher.ViewMatchers.hasSibling
 import androidx.test.espresso.matcher.ViewMatchers.isDescendantOfA
 import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
+import androidx.test.espresso.matcher.ViewMatchers.withContentDescription
 import androidx.test.espresso.matcher.ViewMatchers.withEffectiveVisibility
 import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.espresso.matcher.ViewMatchers.withText
@@ -153,13 +155,13 @@ class InlineTranslationDeviceTest {
           device.wait(Until.hasObject(By.text(harness.context.getString(R.string.InlineTranslation__options))), 5_000L)
         )
         onView(original).check(matches(isDisplayed()))
-        onView(headerLabel).check(matches(allOf(isDisplayed(), withText(R.string.InlineTranslation__header_translated))))
-        onView(hideButton).check(matches(allOf(isDisplayed(), withText(R.string.InlineTranslation__hide))))
+        onView(headerLabel).check(matches(withEffectiveVisibility(Visibility.GONE)))
+        onView(hideButton).check(matches(allOf(isDisplayed(), withContentDescription(R.string.InlineTranslation__hide))))
         onView(allOf(withId(R.id.conversation_item_translation), isDisplayed())).check { view, error ->
           if (error != null) throw error
           val translated = view as TextView
           assertFalse("Translated text must not include legacy prefix", translated.text.toString().startsWith("Translation:"))
-          val container = translated.parent as View
+          val container = translated.parent.parent as View
           val bubble = container.parent as View
           val body = bubble.findViewById<TextView>(R.id.conversation_item_body)
           val footer = (bubble.parent as View).findViewById<TextView>(R.id.conversation_item_footer_date)
@@ -236,14 +238,19 @@ class InlineTranslationDeviceTest {
           device.wait(Until.hasObject(By.text(harness.context.getString(R.string.InlineTranslation__options))), 5_000L)
         )
         onView(allOf<View>(withId(R.id.conversation_item_translation_label), isDescendantOfA(firstBlock)))
-          .check(matches(allOf(isDisplayed(), withText(R.string.InlineTranslation__header_translated))))
-        onView(firstHide).check(matches(allOf(isDisplayed(), withText(R.string.InlineTranslation__hide))))
+          .check(matches(withEffectiveVisibility(Visibility.GONE)))
+        onView(firstHide).check(matches(allOf(isDisplayed(), withContentDescription(R.string.InlineTranslation__hide))))
         if (capture) captureState("banner_and_translated")
 
         // 2. Per-message "Hide translation" hides the message block while banner remains active.
+        onView(firstHide).perform(longClick())
+        assertTrue(device.wait(Until.hasObject(By.text(harness.context.getString(android.R.string.copy))), 5_000L))
+        assertTrue(device.hasObject(By.text(harness.context.getString(R.string.InlineTranslation__from, java.util.Locale.forLanguageTag(fixture.direction.source).displayName))))
+        if (capture) captureState("translation_menu")
+        device.pressBack()
         onView(firstHide).perform(click())
         if (capture) captureState("message_hidden")
-        onView(firstHide).check(matches(withText(R.string.InlineTranslation__show)))
+        onView(firstHide).check(matches(withContentDescription(R.string.InlineTranslation__show)))
         onView(firstTranslated).check(matches(withEffectiveVisibility(Visibility.GONE)))
         onView(firstHide).perform(click())
         onView(firstTranslated).check(matches(isDisplayed()))
@@ -387,7 +394,7 @@ class InlineTranslationDeviceTest {
           it.setText(draft)
           it.setSelection(6, draft.length)
         }
-        val replace = By.text(context.getString(R.string.InlineTranslation__replace))
+        val replace = By.desc(context.getString(R.string.InlineTranslation__replace))
         checkNotNull(device.wait(Until.findObject(replace), 30_000L)) { "No preview for selected text" }
         editor { assertEquals(draft, it.text.toString()) }
         if (capture) captureState("reply_preview")

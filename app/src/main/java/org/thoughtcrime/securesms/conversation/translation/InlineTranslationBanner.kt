@@ -24,7 +24,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
@@ -63,7 +62,7 @@ internal fun InlineTranslationBanner(
       modifier = Modifier
         .fillMaxWidth()
         .background(backgroundColor)
-        .padding(horizontal = 12.dp, vertical = 6.dp),
+        .padding(horizontal = 12.dp),
       verticalAlignment = Alignment.CenterVertically,
       horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
@@ -83,20 +82,14 @@ internal fun InlineTranslationBanner(
         overflow = TextOverflow.Ellipsis
       )
 
-      Surface(
-        shape = pillShape,
-        color = SignalTheme.colors.colorSurface5,
-        modifier = Modifier
-          .clip(pillShape)
-          .defaultMinSize(minHeight = 48.dp)
-          .clickable(role = Role.Button, onClick = onOptions)
+      Box(
+        modifier = Modifier.defaultMinSize(minHeight = 48.dp).clickable(role = Role.Button, onClick = onOptions),
+        contentAlignment = Alignment.Center
       ) {
-        Box(
-          modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-          contentAlignment = Alignment.Center
-        ) {
+        Surface(shape = pillShape, color = SignalTheme.colors.colorSurface5) {
           Text(
             text = stringResource(R.string.InlineTranslation__options),
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurface
           )
