@@ -119,6 +119,7 @@ import org.thoughtcrime.securesms.database.model.MmsMessageRecord;
 import org.thoughtcrime.securesms.database.model.Quote;
 import org.thoughtcrime.securesms.dependencies.AppDependencies;
 import org.thoughtcrime.securesms.events.PartProgressEvent;
+import org.thoughtcrime.securesms.flags.CollieFlags;
 import org.thoughtcrime.securesms.giph.mp4.GiphyMp4PlaybackPolicy;
 import org.thoughtcrime.securesms.jobs.AttachmentDownloadJob;
 import org.thoughtcrime.securesms.keyvalue.SignalStore;
@@ -1968,7 +1969,34 @@ public final class ConversationItem extends RelativeLayout implements BindableCo
   }
 
   private void setReactionsWithWidth(@NonNull MessageRecord current, int width) {
-    reactionsView.setReactions(current.getReactions());
+    reactionsView.setReactions(current.getReactions(), current.getFromRecipient().getId());
+    if (CollieFlags.INSTANCE.getExpandedMessageReactions()) {
+      boolean hasSideIndicator = (alertView != null && alertView.getVisibility() == VISIBLE) ||
+                                 (quotedIndicator != null && quotedIndicator.getVisibility() == VISIBLE) ||
+                                 (scheduledIndicator != null && scheduledIndicator.getVisibility() == VISIBLE) ||
+                                 (goToPinnedIndicator != null && goToPinnedIndicator.getVisibility() == VISIBLE);
+      reactionsView.setAvoidOverlapTopMargin(hasSideIndicator || current.isFailed() || current.isRateLimited());
+
+      int parentWidth = getWidth();
+      if (parentWidth > 0) {
+        int edgeMargin = getResources().getDimensionPixelSize(R.dimen.message_bubble_edge_margin);
+        boolean isLtr = ViewUtil.isLtr(this);
+        int maxWidth;
+        if (current.isOutgoing()) {
+          int bubbleEndSpace = isLtr
+                               ? (bodyBubble.getRight() > 0 ? bodyBubble.getRight() - getPaddingLeft() : parentWidth - getPaddingLeft() - getPaddingRight())
+                               : (bodyBubble.getLeft() > 0 ? parentWidth - getPaddingRight() - bodyBubble.getLeft() : parentWidth - getPaddingLeft() - getPaddingRight());
+          maxWidth = Math.max(0, bubbleEndSpace - edgeMargin);
+        } else {
+          int bubbleStartSpace = isLtr
+                                 ? (bodyBubble.getLeft() > 0 ? parentWidth - getPaddingRight() - bodyBubble.getLeft() : parentWidth - getPaddingLeft() - getPaddingRight())
+                                 : (bodyBubble.getRight() > 0 ? bodyBubble.getRight() - getPaddingLeft() : parentWidth - getPaddingLeft() - getPaddingRight());
+          int alertInset = (alertView != null && alertView.getVisibility() == VISIBLE) ? alertView.getWidth() : 0;
+          maxWidth = Math.max(0, bubbleStartSpace - Math.max(edgeMargin, alertInset));
+        }
+        reactionsView.setMaxAvailableWidth(maxWidth);
+      }
+    }
     reactionsView.setBubbleWidth(width);
     reactionsView.setOnClickListener(v -> {
       if (eventListener == null) return;

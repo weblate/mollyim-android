@@ -657,3 +657,9 @@ kind = "feature"
 about = "Verified resumable model artifact delivery"
 edition = "beta"
 flag = "modelDelivery"
+
+[layers.expanded-message-reactions]
+kind = "feature"
+about = "Expanded multi-row message reactions without +1 collapsing and message-sender highlight"
+edition = "beta"
+flag = "expandedMessageReactions"

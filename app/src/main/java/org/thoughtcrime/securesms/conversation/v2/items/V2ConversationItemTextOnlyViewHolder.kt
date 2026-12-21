@@ -23,6 +23,7 @@ import android.view.GestureDetector
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
 import androidx.core.view.updateLayoutParams
 import androidx.lifecycle.Observer
@@ -48,6 +49,7 @@ import org.thoughtcrime.securesms.conversation.v2.data.ConversationMessageElemen
 import org.thoughtcrime.securesms.database.model.MessageRecord
 import org.thoughtcrime.securesms.database.model.MmsMessageRecord
 import org.thoughtcrime.securesms.dependencies.AppDependencies
+import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.recipients.Recipient
 import org.thoughtcrime.securesms.util.InterceptableLongClickCopyLinkSpan
@@ -148,6 +150,24 @@ open class V2ConversationItemTextOnlyViewHolder<Model : MappingModel<Model>>(
 
   init {
     binding.root.addOnMeasureListener(footerDelegate)
+    if (CollieFlags.expandedMessageReactions) {
+      val reactionsParams = binding.reactions.layoutParams as? ConstraintLayout.LayoutParams
+      if (reactionsParams != null) {
+        reactionsParams.constrainedWidth = true
+        if (binding.isIncoming) {
+          reactionsParams.startToStart = binding.bodyWrapper.id
+          reactionsParams.endToEnd = ConstraintLayout.LayoutParams.PARENT_ID
+          reactionsParams.horizontalBias = 0f
+          reactionsParams.marginEnd = 48.dp
+        } else {
+          reactionsParams.startToStart = ConstraintLayout.LayoutParams.PARENT_ID
+          reactionsParams.endToEnd = binding.bodyWrapper.id
+          reactionsParams.horizontalBias = 1f
+          reactionsParams.marginStart = 48.dp
+        }
+        binding.reactions.layoutParams = reactionsParams
+      }
+    }
     binding.bodyWrapper.addOnLayoutChangeListener { _, _, top, _, bottom, _, _, _, _ ->
       val wrapperHeight = bottom - top
       val yTranslation = (wrapperHeight - 38.dp) / 2f
@@ -721,7 +741,9 @@ open class V2ConversationItemTextOnlyViewHolder<Model : MappingModel<Model>>(
       binding.reactions.clear()
       binding.root.removeOnMeasureListener(reactionMeasureListener)
     } else {
-      binding.reactions.setReactions(conversationMessage.messageRecord.reactions)
+      val record = conversationMessage.messageRecord
+      binding.reactions.setReactions(record.reactions, record.fromRecipient.id)
+      binding.reactions.setAvoidOverlapTopMargin(record.isFailed || record.isRateLimited)
       binding.root.addOnMeasureListener(reactionMeasureListener)
       binding.reactions.setOnClickListener {
         if (conversationContext.selectedItems.isEmpty()) {
