@@ -24,10 +24,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
@@ -36,20 +33,16 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.signal.core.ui.compose.theme.SignalTheme
 import org.thoughtcrime.securesms.R
-import org.thoughtcrime.securesms.util.DynamicTheme
 
 /** Compact persistent banner shown below the conversation toolbar while on-device translation is active. */
 @Composable
 internal fun InlineTranslationBanner(
+  route: String,
   hasWallpaper: Boolean,
-  onTurnOff: () -> Unit,
+  onOptions: () -> Unit,
   modifier: Modifier = Modifier
 ) {
-  val topDividerColor = if (DynamicTheme.isDarkTheme(LocalContext.current)) {
-    Color(0xFF4A4C52)
-  } else {
-    Color(0xFFCCCFD5)
-  }
+  val topDividerColor = MaterialTheme.colorScheme.outlineVariant
   val backgroundColor = if (hasWallpaper) {
     colorResource(R.color.conversation_toolbar_color_wallpaper_scrolled)
   } else {
@@ -69,7 +62,7 @@ internal fun InlineTranslationBanner(
       modifier = Modifier
         .fillMaxWidth()
         .background(backgroundColor)
-        .padding(horizontal = 12.dp, vertical = 6.dp),
+        .padding(horizontal = 12.dp),
       verticalAlignment = Alignment.CenterVertically,
       horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
@@ -81,7 +74,7 @@ internal fun InlineTranslationBanner(
       )
 
       Text(
-        text = stringResource(R.string.InlineTranslation__active_banner),
+        text = route,
         modifier = Modifier.weight(1f),
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -89,20 +82,14 @@ internal fun InlineTranslationBanner(
         overflow = TextOverflow.Ellipsis
       )
 
-      Surface(
-        shape = pillShape,
-        color = SignalTheme.colors.colorSurface5,
-        modifier = Modifier
-          .clip(pillShape)
-          .defaultMinSize(minHeight = 32.dp)
-          .clickable(role = Role.Button, onClick = onTurnOff)
+      Box(
+        modifier = Modifier.defaultMinSize(minHeight = 48.dp).clickable(role = Role.Button, onClick = onOptions),
+        contentAlignment = Alignment.Center
       ) {
-        Box(
-          modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-          contentAlignment = Alignment.Center
-        ) {
+        Surface(shape = pillShape, color = SignalTheme.colors.colorSurface5) {
           Text(
-            text = stringResource(R.string.InlineTranslation__turn_off),
+            text = stringResource(R.string.InlineTranslation__options),
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurface
           )

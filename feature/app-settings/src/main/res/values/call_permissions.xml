@@ -22,6 +22,9 @@
     <string name="CollieCalls__block_group">Block group calls</string>
     <string name="CollieCalls__inherit">Use device default</string>
     <string name="CollieCalls__inherit_summary">Use device default · %1$s</string>
+    <string name="CollieCalls__default_short">Default</string>
+    <string name="CollieCalls__allow_short">Allow</string>
+    <string name="CollieCalls__block_short">Block</string>
     <string name="CollieCalls__direct_override_description">Choose whether this contact may call you. Existing blocks and identity checks still apply. Blocking incoming calls does not stop you from calling them. Changing this permission ends any current call on this device.</string>
     <string name="CollieCalls__group_override_description">This permission applies only to incoming calls in this group. You can still choose to join a group call. It does not change whether members can call you privately, or allow calls in other groups. Changing this permission ends any current call on this device.</string>
     <string name="CollieCalls__loading">Loading call permissions…</string>

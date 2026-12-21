@@ -50,6 +50,10 @@ object CollieFlags {
   val inlineTranslation: Boolean
     get() = BuildConfig.TRAILBLAZER_BETA
 
+  /** Gates offline voice-note transcription in TrailBlazer Beta. */
+  val voiceTranscription: Boolean
+    get() = BuildConfig.TRAILBLAZER_BETA
+
   /** Centralized Beta gate for the Dynamic System chat bubble color option. */
   val systemChatColor: Boolean
     get() = BuildConfig.TRAILBLAZER_BETA
@@ -168,6 +172,10 @@ object CollieFlags {
 
   /** Gates process-isolated decoding for V2 conversation image thumbnails in TrailBlazer Beta. */
   val isolatedImageThumbnails: Boolean
+    get() = BuildConfig.TRAILBLAZER_BETA
+
+  /** Gates per-chat, device-local text-only and media-restriction mode in TrailBlazer Beta. */
+  val textOnlyMode: Boolean
     get() = BuildConfig.TRAILBLAZER_BETA
 
   /**

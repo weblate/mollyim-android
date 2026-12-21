@@ -20,6 +20,7 @@ class CollieConversationSectionConfigTest {
       hasCallPermission = true,
       canOpenGroupHub = true,
       hasGroupHubAction = true,
+      textOnlyModeFlag = false,
       textFiltersFlag = false,
       eventRetentionFlag = false,
       inlineTranslationFlag = false,
@@ -29,6 +30,7 @@ class CollieConversationSectionConfigTest {
 
     assertFalse(config.isVisible)
     assertFalse(config.showStarredMessages)
+    assertFalse(config.showTextOnlyMode)
     assertFalse(config.showTextFilters)
     assertFalse(config.showTimerNoticeRetention)
     assertFalse(config.showInlineTranslation)
@@ -54,6 +56,7 @@ class CollieConversationSectionConfigTest {
 
     assertTrue(config.isVisible)
     assertTrue(config.showStarredMessages)
+    assertFalse(config.showTextOnlyMode)
     assertFalse(config.showTextFilters)
     assertFalse(config.showTimerNoticeRetention)
     assertFalse(config.showInlineTranslation)
@@ -71,6 +74,7 @@ class CollieConversationSectionConfigTest {
       hasCallPermission = true,
       canOpenGroupHub = true,
       hasGroupHubAction = true,
+      textOnlyModeFlag = true,
       textFiltersFlag = true,
       eventRetentionFlag = true,
       inlineTranslationFlag = true,
@@ -80,6 +84,7 @@ class CollieConversationSectionConfigTest {
 
     assertTrue(config.isVisible)
     assertTrue(config.showStarredMessages)
+    assertTrue(config.showTextOnlyMode)
     assertTrue(config.showTextFilters)
     assertTrue(config.showTimerNoticeRetention)
     assertTrue(config.showInlineTranslation)
@@ -96,6 +101,7 @@ class CollieConversationSectionConfigTest {
       hasCallPermission = true,
       canOpenGroupHub = false,
       hasGroupHubAction = true,
+      textOnlyModeFlag = true,
       textFiltersFlag = true,
       eventRetentionFlag = true,
       inlineTranslationFlag = true,
@@ -105,6 +111,7 @@ class CollieConversationSectionConfigTest {
 
     assertTrue(configWithStarred.isVisible)
     assertTrue(configWithStarred.showStarredMessages)
+    assertFalse(configWithStarred.showTextOnlyMode)
     assertFalse(configWithStarred.showTextFilters)
     assertFalse(configWithStarred.showTimerNoticeRetention)
     assertFalse(configWithStarred.showInlineTranslation)
@@ -125,6 +132,7 @@ class CollieConversationSectionConfigTest {
       hasCallPermission = true,
       canOpenGroupHub = false,
       hasGroupHubAction = false,
+      textOnlyModeFlag = true,
       textFiltersFlag = true,
       eventRetentionFlag = true,
       inlineTranslationFlag = true,
@@ -133,6 +141,7 @@ class CollieConversationSectionConfigTest {
     )
 
     assertTrue(config.isVisible)
+    assertTrue(config.showTextOnlyMode)
     assertTrue(config.showTextFilters)
     assertTrue(config.showTimerNoticeRetention)
     assertFalse(config.showInlineTranslation)
@@ -145,6 +154,7 @@ class CollieConversationSectionConfigTest {
     val config = CollieConversationSectionConfig.resolve(
       starredMessagesEnabled = true,
       canConfigureCollieOverrides = true,
+      textOnlyModeFlag = true,
       textFiltersFlag = true,
       eventRetentionFlag = true,
       inlineTranslationFlag = true,
@@ -154,6 +164,7 @@ class CollieConversationSectionConfigTest {
 
     assertTrue(config.isVisible)
     assertTrue(config.showStarredMessages)
+    assertTrue(config.showTextOnlyMode)
     assertTrue(config.showTextFilters)
     assertTrue(config.showTimerNoticeRetention)
     assertFalse(config.showInlineTranslation)

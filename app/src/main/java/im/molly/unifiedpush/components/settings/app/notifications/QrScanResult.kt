@@ -9,6 +9,8 @@ sealed class QrScanResult {
 
   data object InvalidPairingDestination : QrScanResult()
 
+  data object ExpiredPairingOffer : QrScanResult()
+
   data object NetworkError : QrScanResult()
 
   data object QrNotFound : QrScanResult()

@@ -16,11 +16,13 @@ import assertk.assertions.isNotNull
 import assertk.assertions.isNull
 import assertk.assertions.isTrue
 import assertk.assertions.prop
+import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
@@ -101,6 +103,43 @@ class LocalBackupRestoreViewModelTest {
 
     assertThat(emittedStates).hasSize(1)
     assertThat(emittedStates.last().launchFolderPicker).isTrue()
+  }
+
+  @Test
+  fun `retry after a computer scan failure lists the same source without a folder picker`() = runTest {
+    val viewModel = createViewModel(isPreRegistration = false)
+    val source = mockk<Uri>()
+    every { source.scheme } returns "barkup"
+    val state = LocalBackupRestoreState(restorePhase = LocalBackupRestoreState.RestorePhase.Error, selectedFolderUri = source)
+
+    viewModel.applyEvent(state, LocalBackupRestoreEvents.PickBackupFolder, stateEmitter)
+
+    assertThat(emittedStates.single().restorePhase).isEqualTo(LocalBackupRestoreState.RestorePhase.Scanning)
+    assertThat(emittedStates.single().launchFolderPicker).isEqualTo(false)
+    coVerify(exactly = 1) { mockRepository.scanLocalBackupFolder(source) }
+  }
+
+  @Test
+  fun `replacing a computer source cancels its pending scan without reporting a failure`() = runTest {
+    val viewModel = createViewModel(isPreRegistration = false)
+    val source = mockk<Uri>()
+    val next = mockk<Uri>()
+    var stopped = false
+    coEvery { mockRepository.scanLocalBackupFolder(source) } coAnswers {
+      try {
+        awaitCancellation()
+      } finally {
+        stopped = true
+      }
+    }
+    coEvery { mockRepository.scanLocalBackupFolder(next) } returns emptyList()
+
+    viewModel.applyEvent(LocalBackupRestoreState(), LocalBackupRestoreEvents.BackupFolderSelected(source), stateEmitter)
+    viewModel.applyEvent(emittedStates.last(), LocalBackupRestoreEvents.BackupFolderSelected(next), stateEmitter)
+
+    assertThat(stopped).isTrue()
+    assertThat(viewModel.state.value.selectedFolderUri).isEqualTo(next)
+    assertThat(viewModel.state.value.restorePhase).isEqualTo(LocalBackupRestoreState.RestorePhase.NoBackupFound)
   }
 
   // ==================== BackupFolderSelected Tests ====================

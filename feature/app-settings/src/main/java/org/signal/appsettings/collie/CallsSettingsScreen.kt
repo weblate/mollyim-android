@@ -31,8 +31,15 @@ object CallsSettingsTestTags {
   const val DISABLE_ALL = "collie-calls-disable-all"
   const val ON_DEMAND = "collie-calls-on-demand"
   const val INCOMING = "collie-calls-incoming"
+  const val INCOMING_ALLOW = "collie-calls-incoming-allow"
+  const val INCOMING_BLOCK = "collie-calls-incoming-block"
   const val GROUPS = "collie-calls-groups"
+  const val GROUPS_ALLOW = "collie-calls-groups-allow"
+  const val GROUPS_BLOCK = "collie-calls-groups-block"
   const val OVERRIDE = "collie-calls-override"
+  const val OVERRIDE_INHERIT = "collie-calls-override-inherit"
+  const val OVERRIDE_ALLOW = "collie-calls-override-allow"
+  const val OVERRIDE_BLOCK = "collie-calls-override-block"
 }
 
 /** The single Calls destination leaves room for later call-safety controls without expanding Collie's main screen. */
@@ -91,10 +98,25 @@ fun CallsSettingsScreen(state: CallsSettingsState, onEvent: (CallsSettingsEvent)
       item { Dividers.Default() }
       item { Texts.SectionHeader(stringResource(R.string.CollieCalls__defaults)) }
       item {
-        Rows.RadioListRow(
-          text = stringResource(R.string.CollieCalls__incoming),
-          labels = arrayOf(stringResource(R.string.CollieCalls__allow_incoming), stringResource(R.string.CollieCalls__block_incoming)),
-          values = arrayOf("allow", "block"),
+        val allowIncoming = stringResource(R.string.CollieCalls__allow_incoming)
+        val blockIncoming = stringResource(R.string.CollieCalls__block_incoming)
+        CollieSegmentedSettingRow(
+          title = stringResource(R.string.CollieCalls__incoming),
+          subtitle = if (state.allowIncoming) allowIncoming else blockIncoming,
+          options = listOf(
+            CollieSegmentedOption(
+              value = "allow",
+              label = stringResource(R.string.CollieCalls__allow_short),
+              contentDescription = allowIncoming,
+              testTag = CallsSettingsTestTags.INCOMING_ALLOW
+            ),
+            CollieSegmentedOption(
+              value = "block",
+              label = stringResource(R.string.CollieCalls__block_short),
+              contentDescription = blockIncoming,
+              testTag = CallsSettingsTestTags.INCOMING_BLOCK
+            )
+          ),
           selectedValue = if (state.allowIncoming) "allow" else "block",
           enabled = editable && !state.allCallingDisabled,
           onSelected = { onEvent(CallsSettingsEvent.IncomingChanged(it == "allow")) },
@@ -103,10 +125,25 @@ fun CallsSettingsScreen(state: CallsSettingsState, onEvent: (CallsSettingsEvent)
         CallPermissionDescription(stringResource(R.string.CollieCalls__direct_default_description))
       }
       item {
-        Rows.RadioListRow(
-          text = stringResource(R.string.CollieCalls__groups),
-          labels = arrayOf(stringResource(R.string.CollieCalls__allow_group), stringResource(R.string.CollieCalls__block_group)),
-          values = arrayOf("allow", "block"),
+        val allowGroup = stringResource(R.string.CollieCalls__allow_group)
+        val blockGroup = stringResource(R.string.CollieCalls__block_group)
+        CollieSegmentedSettingRow(
+          title = stringResource(R.string.CollieCalls__groups),
+          subtitle = if (state.allowGroups) allowGroup else blockGroup,
+          options = listOf(
+            CollieSegmentedOption(
+              value = "allow",
+              label = stringResource(R.string.CollieCalls__allow_short),
+              contentDescription = allowGroup,
+              testTag = CallsSettingsTestTags.GROUPS_ALLOW
+            ),
+            CollieSegmentedOption(
+              value = "block",
+              label = stringResource(R.string.CollieCalls__block_short),
+              contentDescription = blockGroup,
+              testTag = CallsSettingsTestTags.GROUPS_BLOCK
+            )
+          ),
           selectedValue = if (state.allowGroups) "allow" else "block",
           enabled = editable && !state.allCallingDisabled,
           onSelected = { onEvent(CallsSettingsEvent.GroupsChanged(it == "allow")) },

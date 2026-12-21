@@ -45,12 +45,15 @@ import java.time.format.DateTimeParseException
 import java.util.UUID
 import java.util.concurrent.TimeUnit
 
-internal class BarkupOffer private constructor(val api: HttpUrl, val token: String) {
+internal class BarkupOffer private constructor(val api: HttpUrl, val token: String, val privateRoutes: BarkupPrivateRoutes?) {
   companion object {
     internal fun parse(text: String, now: Instant = Instant.now()): BarkupOffer {
       if (text.length > 4096) throw IOException("Barkup offer exceeds size limit")
       val node = barkupJson(text)
-      if (node.fieldNames().asSequence().toSet() != setOf("collie_barkup_pairing", "url", "token", "expires_at") ||
+      val fields = node.fieldNames().asSequence().toSet()
+      val standard = setOf("collie_barkup_pairing", "url", "token", "expires_at")
+      val phone = standard + setOf("certificate", "routes")
+      if ((fields != standard && fields != phone && fields != phone + "tunnel") ||
         !node.path("collie_barkup_pairing").isInt || node.path("collie_barkup_pairing").asInt() != 1
       ) {
         throw IOException("Invalid Barkup pairing offer")
@@ -63,12 +66,13 @@ internal class BarkupOffer private constructor(val api: HttpUrl, val token: Stri
         throw IOException("Invalid Barkup offer expiry")
       }
       if (!expires.isAfter(now)) throw IOException("Barkup pairing offer expired")
-      return BarkupOffer(barkupApi(node.text("url")), node.bearer("token"))
+      val api = barkupApi(node.text("url"))
+      return BarkupOffer(api, node.bearer("token"), BarkupPrivateRoutes.parse(node, api))
     }
   }
 }
 
-internal class BarkupCredentials(val deviceId: String, val token: String)
+internal class BarkupCredentials(val deviceId: String, val token: String, val privateRoutes: BarkupPrivateRoutes? = null)
 
 internal val BARKUP_MEDIA_SHARD = Regex("[a-f0-9]{2}")
 internal val BARKUP_MEDIA_NAME = Regex("[a-f0-9]{64}")
@@ -116,12 +120,27 @@ private fun JsonNode.bearer(name: String): String {
 internal class BarkupClient(
   private val api: HttpUrl,
   private val token: String? = null,
-  private val http: OkHttpClient = newHttpClient(),
+  http: OkHttpClient = newHttpClient(),
   private val checkActive: () -> Unit = {},
-  private val downloadChunkBytes: Long = DEFAULT_DOWNLOAD_CHUNK_BYTES
+  private val downloadChunkBytes: Long = DEFAULT_DOWNLOAD_CHUNK_BYTES,
+  private val privateRoutes: BarkupPrivateRoutes? = null
 ) {
+  @Volatile var activeRoute: HttpUrl? = null
+    private set
+  private val baseHttp = http
+  private val http = privateRoutes?.secure(baseHttp) ?: baseHttp
   private val networkGeneration = BarkupNetworkPolicy.register(http).let { registered ->
     (http.dns as? BarkupDns)?.generation ?: registered
+  }
+  private val tunnel = privateRoutes?.tunnel?.let { BarkupTunnel(baseHttp, it, networkGeneration) }
+  private val tunneled = tunnel?.let {
+    // The outer WebSocket inherits proxy, DNS and network policy from the regular client.
+    // The inner connection uses a separate pool and never opens a direct socket.
+    requireNotNull(privateRoutes).secure(baseHttp, overTunnel = true).newBuilder()
+      .proxy(java.net.Proxy.NO_PROXY)
+      .socketFactory(it)
+      .connectionPool(okhttp3.ConnectionPool(1, 5, TimeUnit.SECONDS))
+      .build()
   }
   private val activeCalls = mutableSetOf<Call>()
   private var canceled = false
@@ -160,7 +179,7 @@ internal class BarkupClient(
   }
 
   fun redeem(offer: BarkupOffer): BarkupCredentials {
-    require(api == offer.api && token == null)
+    require(api == offer.api && token == null && privateRoutes === offer.privateRoutes)
     return execute("POST", "pair/redeem", json(mapOf("token" to offer.token))) { response ->
       response.expect(200)
       val node = response.json()
@@ -168,14 +187,18 @@ internal class BarkupClient(
       if (!node.path("version").isInt || node.path("version").asInt() != 1 || !BARKUP_DEVICE_ID.matches(deviceId) || !BARKUP_LABEL.matches(node.text("label"))) {
         throw IOException("Invalid Barkup pairing response")
       }
-      BarkupCredentials(deviceId, node.bearer("token"))
+      BarkupCredentials(deviceId, node.bearer("token"), privateRoutes)
     }
   }
 
-  suspend fun redeemCancellable(offer: BarkupOffer): BarkupCredentials = coroutineScope {
+  suspend fun redeemCancellable(offer: BarkupOffer): BarkupCredentials = cancellable { redeem(offer) }
+
+  suspend fun snapshotsCancellable(): List<String> = cancellable { snapshots() }
+
+  private suspend fun <T> cancellable(request: () -> T): T = coroutineScope {
     suspendCancellableCoroutine { continuation ->
       val worker = launch(Dispatchers.IO) {
-        continuation.resumeWith(runCatching { redeem(offer) })
+        continuation.resumeWith(runCatching(request))
       }
       continuation.invokeOnCancellation {
         cancel()
@@ -213,10 +236,10 @@ internal class BarkupClient(
     execute("POST", "snapshots/$timestamp", EMPTY_BODY) { it.expect(201) }
   }
 
-  fun uploadMedia(name: String, ciphertext: File, session: BarkupUploadSession) {
+  fun uploadMedia(name: String, ciphertext: File, session: BarkupUploadSession, confirmed: (Long) -> Unit = {}) {
     require(BARKUP_MEDIA_NAME.matches(name))
     val path = "files/${name.take(2)}/$name"
-    upload("uploads", mapOf("name" to name, "length" to ciphertext.length()), ciphertext, session) {
+    upload("uploads", mapOf("name" to name, "length" to ciphertext.length()), ciphertext, session, confirmed) {
       sameBytes(path, ciphertext)
     }
   }
@@ -344,6 +367,7 @@ internal class BarkupClient(
   @Synchronized
   fun cancel() {
     canceled = true
+    tunnel?.cancel()
     (http.dns as? BarkupDns)?.cancel()
     activeCalls.toList().forEach { it.cancel() }
   }
@@ -353,7 +377,7 @@ internal class BarkupClient(
     return timestamp in snapshots() && members.all { (member, file) -> sameBytes("snapshots/$timestamp/$member", file) }
   }
 
-  private fun upload(startPath: String, startFields: Map<String, Any>, file: File, session: BarkupUploadSession, recoverCommit: () -> Boolean) {
+  private fun upload(startPath: String, startFields: Map<String, Any>, file: File, session: BarkupUploadSession, confirmed: (Long) -> Unit = {}, recoverCommit: () -> Boolean) {
     val length = file.length()
     require(length > 0)
     val previous = session.read()
@@ -378,6 +402,7 @@ internal class BarkupClient(
     }
     var offset = previousOffset ?: 0L
     if (offset !in 0..length) throw IOException("Invalid Barkup upload offset")
+    confirmed(offset)
 
     while (offset < length) {
       val count = minOf(length - offset, SEND_CHUNK.toLong())
@@ -388,6 +413,7 @@ internal class BarkupClient(
       }
       if (recorded != nextOffset) throw IOException("Unexpected Barkup upload offset")
       offset = recorded
+      confirmed(offset)
     }
 
     execute("POST", "uploads/$id/commit", EMPTY_BODY) { it.expect(200, 201) }
@@ -883,9 +909,25 @@ internal class BarkupClient(
     token?.let { builder.header("Authorization", "Bearer $it") }
     offset?.let { builder.header("Upload-Offset", it.toString()) }
     range?.let { builder.header("Range", it.headerValue()) }
+    val routes = privateRoutes?.ordered(activeRoute) ?: listOf(api)
+    for ((index, route) in routes.withIndex()) {
+      checkActive()
+      val attempt = BarkupPrivateRoutes.Attempt()
+      val viaTunnel = route == privateRoutes?.tunnel
+      val request = builder.url(if (viaTunnel) url else url.newBuilder().host(route.host).build()).tag(BarkupPrivateRoutes.Attempt::class.java, attempt).build()
+      try {
+        return executeOnce(if (viaTunnel) requireNotNull(tunneled) else http, request, read).also { activeRoute = route }
+      } catch (failure: IOException) {
+        if (attempt.connected || index == routes.lastIndex) throw failure
+      }
+    }
+    throw IOException("No Barkup route")
+  }
+
+  private fun <T> executeOnce(http: OkHttpClient, request: Request, read: (Response) -> T): T {
     val call = synchronized(this) {
       if (canceled) throw IOException("Barkup client canceled")
-      BarkupNetworkPolicy.newCall(http, networkGeneration, builder.build()).also { activeCalls.add(it) }
+      BarkupNetworkPolicy.newCall(http, networkGeneration, request).also { activeCalls.add(it) }
     }
     try {
       val result = call.execute().use { response ->

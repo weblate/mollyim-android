@@ -54,7 +54,8 @@ import kotlin.concurrent.withLock
 internal class BarkupRestoreSession(
   api: HttpUrl,
   val token: String,
-  val deviceId: String? = null
+  val deviceId: String? = null,
+  val privateRoutes: BarkupPrivateRoutes? = null
 ) {
   val api: HttpUrl = barkupApi(api.toString())
 
@@ -64,11 +65,11 @@ internal class BarkupRestoreSession(
 
   companion object {
     fun fromEnrollment(enrollment: CollieBarkupValues.Enrollment): BarkupRestoreSession {
-      return BarkupRestoreSession(api = enrollment.api, token = enrollment.token)
+      return BarkupRestoreSession(api = enrollment.api, token = enrollment.token, privateRoutes = enrollment.privateRoutes)
     }
 
     fun fromCredentials(api: HttpUrl, credentials: BarkupCredentials): BarkupRestoreSession {
-      return BarkupRestoreSession(api = api, token = credentials.token, deviceId = credentials.deviceId)
+      return BarkupRestoreSession(api = api, token = credentials.token, deviceId = credentials.deviceId, privateRoutes = credentials.privateRoutes)
     }
   }
 }
@@ -292,6 +293,7 @@ internal class BarkupRestoreRepository(
     val client = BarkupClient(
       api = session.api,
       token = session.token,
+      privateRoutes = session.privateRoutes,
       http = http,
       checkActive = activeCheck,
       downloadChunkBytes = downloadChunkBytes
@@ -304,7 +306,7 @@ internal class BarkupRestoreRepository(
   }
 
   private inline fun <T> withUnauthenticatedClient(
-    api: HttpUrl,
+    offer: BarkupOffer,
     noinline checkActive: () -> Unit,
     block: (BarkupClient) -> T
   ): T {
@@ -312,7 +314,8 @@ internal class BarkupRestoreRepository(
     activeCheck()
     val http = httpFactory()
     val client = BarkupClient(
-      api = api,
+      api = offer.api,
+      privateRoutes = offer.privateRoutes,
       http = http,
       checkActive = activeCheck,
       downloadChunkBytes = downloadChunkBytes
@@ -341,7 +344,7 @@ internal class BarkupRestoreRepository(
     val activeCheck = guardedCheckActive(checkActive)
     activeCheck()
     val offer = BarkupOffer.parse(offerText, now)
-    return withUnauthenticatedClient(offer.api, activeCheck) { client ->
+    return withUnauthenticatedClient(offer, activeCheck) { client ->
       val credentials = client.redeem(offer)
       BarkupRestoreSession.fromCredentials(offer.api, credentials)
     }
@@ -356,7 +359,7 @@ internal class BarkupRestoreRepository(
     val activeCheck = guardedCheckActive(checkActive)
     activeCheck()
     val offer = BarkupOffer.parse(offerText, now)
-    return withUnauthenticatedClient(offer.api, activeCheck) { client ->
+    return withUnauthenticatedClient(offer, activeCheck) { client ->
       val credentials = client.redeemCancellable(offer)
       BarkupRestoreSession.fromCredentials(offer.api, credentials)
     }
@@ -370,10 +373,10 @@ internal class BarkupRestoreRepository(
   }
 
   /** Lists finalized snapshot timestamps sorted newest-first. */
-  fun listSnapshots(session: BarkupRestoreSession, checkActive: () -> Unit = {}): List<String> {
+  suspend fun listSnapshots(session: BarkupRestoreSession, checkActive: () -> Unit = {}): List<String> {
     val activeCheck = guardedCheckActive(checkActive)
     return withClient(session, activeCheck) { client ->
-      client.snapshots().sortedDescending()
+      client.snapshotsCancellable().sortedDescending()
     }
   }
 
@@ -490,7 +493,7 @@ internal class BarkupRestoreRepository(
    * 2. Verifies `metadata.version <= LocalArchiver.VERSION` and [messageBackupKey] decrypts `main` BEFORE fetching `files`.
    * 3. Fetches and parses `files` manifest, then downloads referenced media objects via chunked Range transfers.
    * 4. Promotes staged files to an isolated handoff directory so subsequent restores cannot interfere with async media jobs.
-   * 5. Imports the V2 archive via [LocalArchiver.import], invoking [onMediaStaged] inside [runImport] right after `importBackup()` succeeds.
+   * 5. Imports the V2 archive via [LocalArchiver.import], handing off media only after registration applies the recovery key.
    */
   suspend fun importSnapshot(
     context: Context,
@@ -518,6 +521,7 @@ internal class BarkupRestoreRepository(
       val client = BarkupClient(
         api = session.api,
         token = session.token,
+        privateRoutes = session.privateRoutes,
         http = http,
         checkActive = activeCheck,
         downloadChunkBytes = downloadChunkBytes
@@ -586,9 +590,8 @@ internal class BarkupRestoreRepository(
     coroutineContext.ensureActive()
     activeCheck()
 
-    var mediaHandedOff = false
     val result = try {
-      LocalArchiver.import(
+      val restored = LocalArchiver.import(
         snapshotFileSystem = handoffStaged.openSnapshotFileSystem(context),
         selfData = selfData,
         messageBackupKey = messageBackupKey,
@@ -596,22 +599,18 @@ internal class BarkupRestoreRepository(
           runImport {
             coroutineContext.ensureActive()
             activeCheck()
-            val importResult = importBackup()
-            if (importResult is ImportResult.Success) {
-              onMediaStaged(handoffStaged.archiveRoot)
-              mediaHandedOff = true
-            }
-            importResult
+            importBackup()
           }
         }
       )
+      // Registration can still fail after the database import, during key adoption.
+      if (restored is Result.Success) onMediaStaged(handoffStaged.archiveRoot)
+      restored
     } catch (error: Throwable) {
-      if (!mediaHandedOff) {
-        withStagingLock { deleteTreeNoFollow(handoffStaged.archiveRoot) }
-      }
+      withStagingLock { deleteTreeNoFollow(handoffStaged.archiveRoot) }
       throw error
     }
-    if (result !is Result.Success && !mediaHandedOff) {
+    if (result !is Result.Success) {
       withStagingLock { deleteTreeNoFollow(handoffStaged.archiveRoot) }
     }
     result

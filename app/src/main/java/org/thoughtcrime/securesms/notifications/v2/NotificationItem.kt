@@ -17,6 +17,7 @@ import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.ScreenLockController
 import org.thoughtcrime.securesms.contactshare.Contact
 import org.thoughtcrime.securesms.contactshare.ContactUtil
+import org.thoughtcrime.securesms.conversation.textonly.ChatTextOnlyMode
 import org.thoughtcrime.securesms.database.MentionUtil
 import org.thoughtcrime.securesms.database.SignalDatabase
 import org.thoughtcrime.securesms.database.ThreadBodyUtil
@@ -54,7 +55,7 @@ sealed class NotificationItem(val threadRecipient: Recipient, protected val reco
   val id: Long = record.id
   val thread = ConversationId.fromMessageRecord(record)
   val isMms: Boolean = record.isMms
-  val slideDeck: SlideDeck? = if (record.isViewOnce) null else (record as? MmsMessageRecord)?.slideDeck
+  val slideDeck: SlideDeck? = if (record.isViewOnce || ChatTextOnlyMode.shouldSuppressNotificationThumbnail(threadRecipient.id)) null else (record as? MmsMessageRecord)?.slideDeck
   val isJoined: Boolean = record.isJoined
   val isPersonSelf: Boolean
     get() = authorRecipient.isSelf
