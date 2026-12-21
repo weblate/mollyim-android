@@ -63,5 +63,17 @@ class UsbLockHostModeScreenTest {
 
     composeTestRule.onNodeWithTag(tag).performClick().assertIsOff()
     assertThat(selectedModes).isEqualTo(0)
+
+    val audioTag = UsbLockSettingsTestTags.option(UsbLockMode.HOST_AUDIO)
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.SCROLLER)
+      .performScrollToNode(hasTestTag(audioTag))
+    composeTestRule.onNodeWithTag(audioTag).assertIsDisplayed().assertIsOff()
+    composeTestRule.onNodeWithText(context.getString(R.string.UsbLockSettings__host_audio)).assertIsDisplayed()
+    composeTestRule.onNodeWithText(context.getString(R.string.UsbLockSettings__host_audio_description)).assertIsDisplayed()
+
+    composeTestRule.onNodeWithTag(audioTag).performClick().assertIsOn()
+    assertThat(selectedModes).isEqualTo(UsbLockMode.HOST_AUDIO.mask)
+    composeTestRule.onNodeWithTag(audioTag).performClick().assertIsOff()
+    assertThat(selectedModes).isEqualTo(0)
   }
 }

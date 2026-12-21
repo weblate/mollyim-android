@@ -24,6 +24,7 @@ internal class UsbLockReceiver : BroadcastReceiver() {
   private var onUsbPower = false
   private var gadgetModes = 0
   private val attachedNonAudioDevices = mutableSetOf<String>()
+  private val attachedAudioDevices = mutableSetOf<String>()
 
   override fun onReceive(context: Context, intent: Intent) {
     val risingModes = when (intent.action) {
@@ -42,7 +43,9 @@ internal class UsbLockReceiver : BroadcastReceiver() {
 
   internal fun seedAttachedDevices(devices: Collection<UsbDevice>) {
     for (device in devices) {
-      if (!isPureAudioUsbDevice(device)) {
+      if (isPureAudioUsbDevice(device)) {
+        attachedAudioDevices.add(device.deviceName)
+      } else {
         attachedNonAudioDevices.add(device.deviceName)
       }
     }
@@ -72,12 +75,16 @@ internal class UsbLockReceiver : BroadcastReceiver() {
 
   private fun updateHostDeviceAttached(intent: Intent): Int {
     val device = IntentCompat.getParcelableExtra(intent, UsbManager.EXTRA_DEVICE, UsbDevice::class.java) ?: return 0
-    if (isPureAudioUsbDevice(device)) return 0
-    return if (attachedNonAudioDevices.add(device.deviceName)) UsbLockMode.HOST_NON_AUDIO.mask else 0
+    return if (isPureAudioUsbDevice(device)) {
+      if (attachedAudioDevices.add(device.deviceName)) UsbLockMode.HOST_AUDIO.mask else 0
+    } else {
+      if (attachedNonAudioDevices.add(device.deviceName)) UsbLockMode.HOST_NON_AUDIO.mask else 0
+    }
   }
 
   private fun updateHostDeviceDetached(intent: Intent): Int {
     val device = IntentCompat.getParcelableExtra(intent, UsbManager.EXTRA_DEVICE, UsbDevice::class.java) ?: return 0
+    attachedAudioDevices.remove(device.deviceName)
     attachedNonAudioDevices.remove(device.deviceName)
     return 0
   }

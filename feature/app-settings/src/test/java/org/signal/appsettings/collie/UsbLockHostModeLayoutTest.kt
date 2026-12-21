@@ -21,9 +21,9 @@ class UsbLockHostModeLayoutTest : SignalLayoutStressTest() {
   }
 
   @Test
-  fun `host non-audio selected`() = assertPassesLayoutChecks {
+  fun `host non-audio and audio selected`() = assertPassesLayoutChecks {
     UsbLockSettingsScreen(
-      selectedModes = UsbLockMode.HOST_NON_AUDIO.mask,
+      selectedModes = UsbLockMode.HOST_NON_AUDIO.mask or UsbLockMode.HOST_AUDIO.mask,
       passphraseConfigured = true,
       onModeChanged = { _, _ -> },
       onBack = {}

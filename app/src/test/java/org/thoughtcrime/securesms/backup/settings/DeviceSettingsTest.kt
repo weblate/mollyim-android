@@ -202,9 +202,10 @@ class DeviceSettingsTest {
     every { CollieFlags.customMessageRetention } returns true
     assertEquals("POWER,ADB", DeviceSettings.validate(context, modes, "ADB,POWER"))
     assertEquals("HOST_NON_AUDIO", DeviceSettings.validate(context, modes, "HOST_NON_AUDIO"))
+    assertEquals("HOST_AUDIO", DeviceSettings.validate(context, modes, "HOST_AUDIO"))
     assertEquals(
-      "POWER,MTP,PTP,ADB,TETHERING,ACCESSORY,HOST_NON_AUDIO",
-      DeviceSettings.validate(context, modes, "HOST_NON_AUDIO,ACCESSORY,TETHERING,ADB,PTP,MTP,POWER")
+      "POWER,MTP,PTP,ADB,TETHERING,ACCESSORY,HOST_NON_AUDIO,HOST_AUDIO",
+      DeviceSettings.validate(context, modes, "HOST_AUDIO,HOST_NON_AUDIO,ACCESSORY,TETHERING,ADB,PTP,MTP,POWER")
     )
     assertNull(DeviceSettings.validate(context, modes, "ADB,ADB"))
     assertNull(DeviceSettings.validate(context, modes, "UNKNOWN"))

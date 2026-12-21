@@ -212,6 +212,36 @@ class UsbLockReceiverHostModeTest {
     assertFalse(KeyCachingService.isLocked())
   }
 
+  @Test
+  fun `pure audio host devices lock only when HOST_AUDIO is enabled and seed without spurious lock`() {
+    val application = ApplicationProvider.getApplicationContext<Application>()
+    every { molly.usbLockModes } returns UsbLockMode.HOST_AUDIO.mask
+    val existingAudio = fakeDevice("/dev/bus/usb/001/050", UsbConstants.USB_CLASS_PER_INTERFACE, UsbConstants.USB_CLASS_AUDIO, UsbConstants.USB_CLASS_AUDIO)
+    val newAudio = fakeDevice("/dev/bus/usb/001/051", UsbConstants.USB_CLASS_MISC, UsbConstants.USB_CLASS_AUDIO)
+    val composite = fakeDevice("/dev/bus/usb/001/052", UsbConstants.USB_CLASS_PER_INTERFACE, UsbConstants.USB_CLASS_AUDIO, UsbConstants.USB_CLASS_HID)
+
+    val receiver = UsbLockReceiver()
+    receiver.seedAttachedDevices(listOf(existingAudio))
+    receiver.onReceive(application, attached(existingAudio))
+    assertFalse(KeyCachingService.isLocked())
+
+    // Composite audio + HID emits HOST_NON_AUDIO, not HOST_AUDIO.
+    receiver.onReceive(application, attached(composite))
+    assertFalse(KeyCachingService.isLocked())
+
+    // Newly attached pure audio adapter triggers HOST_AUDIO.
+    receiver.onReceive(application, attached(newAudio))
+    assertTrue(KeyCachingService.isLocked())
+    unlockForTest()
+
+    // Duplicate attach without detach does not trigger again; detach + reattach does.
+    receiver.onReceive(application, attached(newAudio))
+    assertFalse(KeyCachingService.isLocked())
+    receiver.onReceive(application, detached(newAudio))
+    receiver.onReceive(application, attached(newAudio))
+    assertTrue(KeyCachingService.isLocked())
+  }
+
   private fun attached(device: UsbDevice): Intent =
     Intent(UsbManager.ACTION_USB_DEVICE_ATTACHED).putExtra(UsbManager.EXTRA_DEVICE, device)
 
