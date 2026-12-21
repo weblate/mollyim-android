@@ -638,8 +638,10 @@ class MediaThemeRuntimeTest {
 
   private enum class Sample(val asset: String, val mimeType: String, val width: Int, val height: Int) {
     IMAGE("images/theme_sample.png", "image/png", 160, 90),
-    // Matching RGB bands, one-second H.264 baseline with explicit SDR BT.709 color metadata.
-    VIDEO("videos/theme_sample.mp4", "video/mp4", 160, 90)
+    // Keep playback longer than the 20s readiness and 5s capture windows. The one-second clip
+    // can rewind before the first screenshot on hosted emulators. Repeat its packets without
+    // re-encoding: ffmpeg -stream_loop 29 -i theme_sample.mp4 -c copy -movflags +faststart theme_palette.mp4
+    VIDEO("videos/theme_palette.mp4", "video/mp4", 160, 90)
   }
 
   companion object {
