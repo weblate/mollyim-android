@@ -21,6 +21,7 @@ import org.thoughtcrime.securesms.attachments.Attachment
 import org.thoughtcrime.securesms.attachments.Cdn
 import org.thoughtcrime.securesms.attachments.DatabaseAttachment
 import org.thoughtcrime.securesms.attachments.InvalidAttachmentException
+import org.thoughtcrime.securesms.conversation.textonly.ChatTextOnlyMode
 import org.thoughtcrime.securesms.database.AttachmentTable
 import org.thoughtcrime.securesms.database.SignalDatabase
 import org.thoughtcrime.securesms.dependencies.AppDependencies
@@ -127,7 +128,8 @@ class AttachmentDownloadJob private constructor(
           val downloadJob = AttachmentDownloadJob(
             messageId = databaseAttachment.mmsId,
             attachmentId = databaseAttachment.attachmentId,
-            forceDownload = true
+            forceDownload = true,
+            requestSource = RequestSource.USER
           )
           AppDependencies.jobManager.add(downloadJob)
           downloadJob.id
@@ -196,11 +198,18 @@ class AttachmentDownloadJob private constructor(
 
     val attachment = SignalDatabase.attachments.getAttachment(attachmentId)
     val pending = attachment != null && attachment.transferState != AttachmentTable.TRANSFER_PROGRESS_DONE && !attachment.isPermanentlyFailed
+    val blockedByTextOnly = attachment != null && requestSource != RequestSource.USER && isBlockedByTextOnlyMode(attachment)
 
-    if (pending && (forceDownload || AttachmentUtil.isAutoDownloadPermitted(context, attachment))) {
+    if (pending && !blockedByTextOnly && (forceDownload || AttachmentUtil.isAutoDownloadPermitted(context, attachment))) {
       Log.i(TAG, "onAdded() Marking attachment progress as 'started'")
       SignalDatabase.attachments.setTransferState(messageId, attachmentId, AttachmentTable.TRANSFER_PROGRESS_STARTED)
     }
+  }
+
+  private fun isBlockedByTextOnlyMode(attachment: DatabaseAttachment): Boolean {
+    val message = SignalDatabase.messages.getMessageRecordOrNull(messageId) ?: return false
+    val recipient = SignalDatabase.threads.getRecipientForThreadId(message.threadId) ?: return false
+    return ChatTextOnlyMode.shouldBlockAutoDownload(recipient.id, attachment.contentType, attachment.size)
   }
 
   @Throws(Exception::class)
@@ -237,6 +246,12 @@ class AttachmentDownloadJob private constructor(
     val recipient = message?.let { SignalDatabase.threads.getRecipientForThreadId(it.threadId) }
     if (recipient != null && GroupAdmission.isHeld(recipient)) {
       Log.i(TAG, "Not downloading media for a group awaiting local approval.")
+      SignalDatabase.attachments.setTransferState(messageId, attachmentId, AttachmentTable.TRANSFER_PROGRESS_PENDING)
+      return
+    }
+
+    if (recipient != null && requestSource != RequestSource.USER && ChatTextOnlyMode.shouldBlockAutoDownload(recipient.id, attachment.contentType, attachment.size)) {
+      Log.i(TAG, "Not auto-downloading media in a text-only chat.")
       SignalDatabase.attachments.setTransferState(messageId, attachmentId, AttachmentTable.TRANSFER_PROGRESS_PENDING)
       return
     }

@@ -23,6 +23,7 @@ import org.signal.core.util.mebiBytes
 import org.signal.remoteconfig.RemoteConfig
 import org.thoughtcrime.securesms.attachments.Cdn
 import org.thoughtcrime.securesms.attachments.DatabaseAttachment
+import org.thoughtcrime.securesms.conversation.textonly.ChatTextOnlyMode
 import org.thoughtcrime.securesms.database.AttachmentTable
 import org.thoughtcrime.securesms.database.MessageTable
 import org.thoughtcrime.securesms.database.NoSuchMessageException
@@ -51,6 +52,7 @@ class AttachmentUtilTest {
     @JvmStatic
     fun setUpMocks() {
       mockkStatic(GroupAdmission::class)
+      mockkStatic(ChatTextOnlyMode::class)
       mockkObject(SignalDatabase.Companion)
       mockkStatic(NotInCallConstraint::class)
       mockkStatic(NetworkUtil::class)
@@ -64,16 +66,17 @@ class AttachmentUtilTest {
     @JvmStatic
     fun tearDownMocks() {
       unmockkObject(SignalDatabase.Companion, SignalStore, RemoteConfig, MultiDeviceDeleteSyncJob.Companion)
-      unmockkStatic(GroupAdmission::class, NotInCallConstraint::class, NetworkUtil::class, RemoteConfig::class)
+      unmockkStatic(GroupAdmission::class, ChatTextOnlyMode::class, NotInCallConstraint::class, NetworkUtil::class, RemoteConfig::class)
     }
   }
 
   @Before
   fun setUp() {
-    clearStaticMockk(GroupAdmission::class, NotInCallConstraint::class, NetworkUtil::class, RemoteConfig::class)
+    clearStaticMockk(GroupAdmission::class, ChatTextOnlyMode::class, NotInCallConstraint::class, NetworkUtil::class, RemoteConfig::class)
     clearMocks(SignalDatabase.Companion, SignalStore, RemoteConfig, MultiDeviceDeleteSyncJob.Companion)
 
     every { GroupAdmission.isHeld(any<Recipient>()) } returns false
+    every { ChatTextOnlyMode.shouldBlockAutoDownload(any(), any(), any()) } returns false
 
     every { SignalDatabase.instance } returns mockk {
       every { messageTable } returns this@AttachmentUtilTest.messageTable
@@ -328,6 +331,25 @@ class AttachmentUtilTest {
   fun `small voice note always permitted`() {
     val attachment = attachment(size = 10L * 1024, voiceNote = true, contentType = "audio/aac", fileName = null)
     assertTrue(AttachmentUtil.isAutoDownloadPermitted(context, attachment))
+  }
+
+  @Test
+  fun `text-only mode blocks small stickers, small voice notes, and images while allowing long text`() {
+    every { SignalStore.settings.wifiMediaDownloadAllowed } returns setOf("image", "audio", "video", "documents")
+    every { ChatTextOnlyMode.shouldBlockAutoDownload(any(), any(), any()) } answers {
+      !ChatTextOnlyMode.isAutoDownloadAllowedInTextOnlyMode(secondArg(), thirdArg())
+    }
+
+    val smallSticker = attachment(size = 10L * 1024, isSticker = true, contentType = "image/webp")
+    val smallVoiceNote = attachment(size = 10L * 1024, voiceNote = true, contentType = "audio/aac", fileName = null)
+    val photo = attachment(size = 50L * 1024, contentType = "image/jpeg")
+    val longText = attachment(size = MessageUtil.MAX_TOTAL_BODY_SIZE_BYTES.toLong(), contentType = MediaUtil.LONG_TEXT)
+
+    assertFalse(AttachmentUtil.isAutoDownloadPermitted(context, smallSticker))
+    assertFalse(AttachmentUtil.isAutoDownloadPermitted(context, smallVoiceNote))
+    assertFalse(AttachmentUtil.isAutoDownloadPermitted(context, photo))
+    assertTrue(AttachmentUtil.isAutoDownloadPermitted(context, longText))
+    assertFalse(AttachmentUtil.isDocumentAutoDownloadBlockedBySize(context, hugeAttachment(), messageRecord, toRecipient))
   }
 
   @Test

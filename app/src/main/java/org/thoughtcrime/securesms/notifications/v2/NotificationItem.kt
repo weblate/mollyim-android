@@ -17,6 +17,7 @@ import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.ScreenLockController
 import org.thoughtcrime.securesms.contactshare.Contact
 import org.thoughtcrime.securesms.contactshare.ContactUtil
+import org.thoughtcrime.securesms.conversation.textonly.ChatTextOnlyMode
 import org.thoughtcrime.securesms.database.MentionUtil
 import org.thoughtcrime.securesms.database.SignalDatabase
 import org.thoughtcrime.securesms.database.ThreadBodyUtil
@@ -288,18 +289,30 @@ class MessageNotification(threadRecipient: Recipient, record: MessageRecord, val
   }
 
   override fun getLargeIconUri(): Uri? {
+    if (ChatTextOnlyMode.shouldSuppressNotificationThumbnail(threadRecipient.id)) {
+      return null
+    }
+
     val slide: Slide? = slideDeck?.thumbnailSlide ?: slideDeck?.stickerSlide
 
     return if (slide?.isInProgress == false) slide.uri else null
   }
 
   override fun getBigPictureUri(): Uri? {
+    if (ChatTextOnlyMode.shouldSuppressNotificationThumbnail(threadRecipient.id)) {
+      return null
+    }
+
     val slide: Slide? = slideDeck?.thumbnailSlide
 
     return if (slide?.isInProgress == false) slide.uri else null
   }
 
   override fun getThumbnailInfo(context: Context): ThumbnailInfo {
+    if (ChatTextOnlyMode.shouldSuppressNotificationThumbnail(threadRecipient.id)) {
+      return ThumbnailInfo.NONE
+    }
+
     return if (SignalStore.settings.messageNotificationsPrivacy.isDisplayMessage && !KeyCachingService.isLocked()) {
       if (thumbnailInfo.needsShrinking) {
         thumbnailInfo = NotificationThumbnails.get(context, this)

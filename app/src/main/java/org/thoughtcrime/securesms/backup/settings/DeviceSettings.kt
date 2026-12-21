@@ -118,7 +118,7 @@ object DeviceSettings {
       }?.toString()
       else -> when {
         key.startsWith(DeviceCallSettings.PREFIX) -> DeviceCallSettings.validate(key, value)
-        key.startsWith("${DeviceChatSettings.TIMER}/") || key.startsWith("${DeviceChatSettings.TRANSLATION}/") -> DeviceChatSettings.validate(key, value, provider)
+        key.startsWith("${DeviceChatSettings.TIMER}/") || key.startsWith("${DeviceChatSettings.TRANSLATION}/") || key.startsWith("${DeviceChatSettings.TEXT_ONLY}/") -> DeviceChatSettings.validate(key, value, provider)
         else -> null
       }
     }

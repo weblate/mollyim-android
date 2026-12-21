@@ -100,6 +100,7 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
     private const val SWIPE_TO_REPLY_TOWARD_START = "settings.swipeToReplyTowardStart"
     private const val THREAD_TRIM_SYNC_TO_LINKED_DEVICES = "settings.storage.syncThreadTrimDeletes"
     private const val EXPIRE_TIMER_NOTICES = "settings.storage.expire_timer_notices"
+    private const val CHAT_TEXT_ONLY_MODE = "collie.chat.text_only_mode"
     private const val PASSPHRASE_TIMEOUT_ENABLED = "settings.passphrase.timeout.enabled"
     private const val PASSPHRASE_TIMEOUT = "settings.passphrase.timeout"
     private const val SCREEN_LOCK_ENABLED = "settings.screen.lock.enabled"
@@ -266,6 +267,21 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
 
   fun shouldExpireTimerNotices(recipientId: Long): Boolean =
     getExpireTimerNoticesOverride(recipientId) ?: expireTimerNotices
+
+  fun isChatTextOnlyModeEnabled(recipientId: Long): Boolean {
+    if (recipientId <= 0L) return false
+    return getBoolean("$CHAT_TEXT_ONLY_MODE.$recipientId", false)
+  }
+
+  fun setChatTextOnlyModeEnabled(recipientId: Long, enabled: Boolean) {
+    if (recipientId <= 0L) return
+    val key = "$CHAT_TEXT_ONLY_MODE.$recipientId"
+    if (enabled) {
+      putBoolean(key, true)
+    } else {
+      store.beginWrite().remove(key).commit()
+    }
+  }
 
   var syncThreadTrimDeletes: Boolean
     get() {

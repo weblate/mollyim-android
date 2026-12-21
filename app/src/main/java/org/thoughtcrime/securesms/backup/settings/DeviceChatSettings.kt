@@ -47,6 +47,7 @@ internal data class DeviceTranslation(val source: String, val target: String, va
 internal object DeviceChatSettings {
   const val TIMER = "settings.storage.expire_timer_notices.per_chat"
   const val TRANSLATION = "inline_translation"
+  const val TEXT_ONLY = "collie.chat.text_only_mode"
 
   fun capture(context: Context, result: MutableMap<String, String>) {
     if (CollieFlags.eventRetention) {
@@ -54,6 +55,13 @@ internal object DeviceChatSettings {
         val override = SignalStore.settings.getExpireTimerNoticesOverride(id) ?: return@forEachRecipient
         val identity = StableRecipientKeys.key(RecipientId.from(id)) ?: return@forEachRecipient
         result["$TIMER/$identity"] = override.toString()
+      }
+    }
+    if (CollieFlags.textOnlyMode) {
+      StableRecipientKeys.forEachRecipient { id, _ ->
+        if (!SignalStore.settings.isChatTextOnlyModeEnabled(id)) return@forEachRecipient
+        val identity = StableRecipientKeys.key(RecipientId.from(id)) ?: return@forEachRecipient
+        result["$TEXT_ONLY/$identity"] = "true"
       }
     }
     if (CollieglotIdentity.configured) {
@@ -78,6 +86,7 @@ internal object DeviceChatSettings {
     val normalized = when (key.substringBefore('/')) {
       TIMER -> value.toBooleanStrictOrNull()?.takeIf { CollieFlags.eventRetention }?.toString()
       TRANSLATION -> DeviceTranslation.parse(value)?.takeIf { provider.approved }?.encode()
+      TEXT_ONLY -> value.toBooleanStrictOrNull()?.takeIf { CollieFlags.textOnlyMode }?.toString()
       else -> null
     }
     return normalized?.takeIf { StableRecipientKeys.resolve(key.substringAfter('/')) != null }
@@ -88,6 +97,7 @@ internal object DeviceChatSettings {
     when (key.substringBefore('/')) {
       TIMER -> SignalStore.settings.setExpireTimerNoticesOverride(id.toLong(), value.toBooleanStrict())
       TRANSLATION -> (DeviceTranslation.parse(value) ?: return@runInTransaction false).write(context, id)
+      TEXT_ONLY -> SignalStore.settings.setChatTextOnlyModeEnabled(id.toLong(), value.toBooleanStrict())
       else -> return@runInTransaction false
     }
     true
