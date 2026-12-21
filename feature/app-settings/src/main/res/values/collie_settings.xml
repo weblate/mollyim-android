@@ -23,7 +23,7 @@
     <string name="UsbLockSettings__tethering">USB tethering (RNDIS or NCM)</string>
     <string name="UsbLockSettings__accessory">USB accessory</string>
     <string name="UsbLockSettings__host_non_audio">Non-audio peripherals</string>
-    <string name="UsbLockSettings__host_non_audio_description">Keyboards, drives, hubs, and mixed devices (including audio adapters with extra HID controls). Skips pure USB-C audio adapters; cannot stop OS driver exploits or instant keystroke injection before lock.</string>
+    <string name="UsbLockSettings__host_non_audio_description">Drives, MIDI gear, mixed audio adapters, and other host devices Android reports. Android filters standalone hubs and standard boot keyboards or mice from USB attach broadcasts; skips pure USB-C audio adapters and cannot stop OS driver exploits or instant input before lock.</string>
     <string name="UsbLockSettings__host_audio">Audio-only devices</string>
     <string name="UsbLockSettings__host_audio_description">Digital USB-C headphones and USB audio adapters. Passive analog adapters are not reported by Android.</string>
     <string name="CollieSettings__protect_backup_key">Protect backup recovery key</string>

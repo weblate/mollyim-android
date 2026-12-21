@@ -30,7 +30,7 @@ internal class UsbLockReceiver : BroadcastReceiver() {
     val risingModes = when (intent.action) {
       Intent.ACTION_BATTERY_CHANGED -> updateUsbPower(intent)
       USB_STATE -> updateGadgetModes(intent)
-      UsbManager.ACTION_USB_DEVICE_ATTACHED -> updateHostDeviceAttached(intent)
+      UsbManager.ACTION_USB_DEVICE_ATTACHED -> updateHostDeviceAttached(context, intent)
       UsbManager.ACTION_USB_DEVICE_DETACHED -> updateHostDeviceDetached(intent)
       else -> 0
     }
@@ -42,12 +42,41 @@ internal class UsbLockReceiver : BroadcastReceiver() {
   }
 
   internal fun seedAttachedDevices(devices: Collection<UsbDevice>) {
+    attachedAudioDevices.clear()
+    attachedNonAudioDevices.clear()
     for (device in devices) {
       if (isPureAudioUsbDevice(device)) {
         attachedAudioDevices.add(device.deviceName)
       } else {
         attachedNonAudioDevices.add(device.deviceName)
       }
+    }
+  }
+
+  /**
+   * Reconciles tracked host devices against a fresh [UsbManager.deviceList] snapshot after registration,
+   * removing stale names and returning any rising modes for devices attached during the registration window.
+   */
+  internal fun reconcileAttachedDevices(devices: Collection<UsbDevice>): Int {
+    val currentNames = devices.mapTo(HashSet(devices.size)) { it.deviceName }
+    attachedAudioDevices.retainAll(currentNames)
+    attachedNonAudioDevices.retainAll(currentNames)
+
+    var risingModes = 0
+    for (device in devices) {
+      val mode = recordAttachedDevice(device)
+      risingModes = risingModes or mode
+    }
+    return risingModes
+  }
+
+  private fun recordAttachedDevice(device: UsbDevice): Int {
+    return if (isPureAudioUsbDevice(device)) {
+      attachedNonAudioDevices.remove(device.deviceName)
+      if (attachedAudioDevices.add(device.deviceName)) UsbLockMode.HOST_AUDIO.mask else 0
+    } else {
+      attachedAudioDevices.remove(device.deviceName)
+      if (attachedNonAudioDevices.add(device.deviceName)) UsbLockMode.HOST_NON_AUDIO.mask else 0
     }
   }
 
@@ -73,13 +102,16 @@ internal class UsbLockReceiver : BroadcastReceiver() {
     return gadgetModes and previous.inv()
   }
 
-  private fun updateHostDeviceAttached(intent: Intent): Int {
+  private fun updateHostDeviceAttached(context: Context, intent: Intent): Int {
     val device = IntentCompat.getParcelableExtra(intent, UsbManager.EXTRA_DEVICE, UsbDevice::class.java) ?: return 0
-    return if (isPureAudioUsbDevice(device)) {
-      if (attachedAudioDevices.add(device.deviceName)) UsbLockMode.HOST_AUDIO.mask else 0
-    } else {
-      if (attachedNonAudioDevices.add(device.deviceName)) UsbLockMode.HOST_NON_AUDIO.mask else 0
+    // Prune any stale device names missed during an earlier detach so bus-path reuse cannot suppress locks.
+    val liveDevices = context.getSystemService(UsbManager::class.java)?.deviceList
+    if (liveDevices != null && liveDevices.isNotEmpty()) {
+      val liveNames = liveDevices.values.mapTo(HashSet(liveDevices.size)) { it.deviceName }
+      attachedAudioDevices.retainAll(liveNames)
+      attachedNonAudioDevices.retainAll(liveNames)
     }
+    return recordAttachedDevice(device)
   }
 
   private fun updateHostDeviceDetached(intent: Intent): Int {
@@ -93,32 +125,50 @@ internal class UsbLockReceiver : BroadcastReceiver() {
     // AOSP defines this protected sticky action outside the public SDK. OEM support may vary.
     const val USB_STATE = "android.hardware.usb.action.USB_STATE"
 
+    // USB Audio Class interface subclasses (AOSP UsbDescriptor).
+    internal const val USB_SUBCLASS_AUDIO_CONTROL = 0x01
+    internal const val USB_SUBCLASS_AUDIO_STREAMING = 0x02
+    internal const val USB_SUBCLASS_MIDI_STREAMING = 0x03
+
     /**
      * Returns true only when [device] exposes a non-empty set of strictly [UsbConstants.USB_CLASS_AUDIO]
-     * interfaces and no non-audio device class. USB_CLASS_MISC is allowed at the device level because
-     * Interface Association Descriptor (IAD) audio-only DACs commonly report it.
+     * interfaces restricted to AudioControl (0x01) and AudioStreaming (0x02), includes at least one
+     * AudioStreaming interface, and carries no non-audio device class. MIDI streaming (0x03),
+     * unknown audio subclasses, and AudioControl-only stubs are classified as non-audio.
+     * USB_CLASS_MISC is allowed at the device level because IAD audio-only DACs commonly report it.
      */
     internal fun isPureAudioUsbDevice(device: UsbDevice): Boolean {
-      val interfaceClasses = List(device.interfaceCount.coerceAtLeast(0)) { index ->
-        device.getInterface(index).interfaceClass
+      val interfaces = List(device.interfaceCount.coerceAtLeast(0)) { index ->
+        val usbInterface = device.getInterface(index)
+        usbInterface.interfaceClass to usbInterface.interfaceSubclass
       }
-      return isPureAudioUsbDevice(device.deviceClass, interfaceClasses)
+      return isPureAudioUsbDevice(device.deviceClass, interfaces)
     }
 
-    internal fun isPureAudioUsbDevice(deviceClass: Int, interfaceClasses: List<Int>): Boolean {
+    internal fun isPureAudioUsbDevice(deviceClass: Int, interfaces: List<Pair<Int, Int>>): Boolean {
       val allowedDeviceClass = deviceClass == UsbConstants.USB_CLASS_PER_INTERFACE ||
         deviceClass == UsbConstants.USB_CLASS_AUDIO ||
         deviceClass == UsbConstants.USB_CLASS_MISC
-      return allowedDeviceClass &&
-        interfaceClasses.isNotEmpty() &&
-        interfaceClasses.all { it == UsbConstants.USB_CLASS_AUDIO }
+      if (!allowedDeviceClass || interfaces.isEmpty()) return false
+
+      var hasAudioStreaming = false
+      for ((interfaceClass, interfaceSubclass) in interfaces) {
+        if (interfaceClass != UsbConstants.USB_CLASS_AUDIO) return false
+        when (interfaceSubclass) {
+          USB_SUBCLASS_AUDIO_CONTROL -> Unit
+          USB_SUBCLASS_AUDIO_STREAMING -> hasAudioStreaming = true
+          else -> return false
+        }
+      }
+      return hasAudioStreaming
     }
 
     @JvmStatic
     @MainThread
     fun register(application: Application) {
       val receiver = UsbLockReceiver()
-      application.getSystemService(UsbManager::class.java)?.deviceList?.values?.let { devices ->
+      val usbManager = application.getSystemService(UsbManager::class.java)
+      usbManager?.deviceList?.values?.let { devices ->
         receiver.seedAttachedDevices(devices)
       }
       val filter = IntentFilter().apply {
@@ -132,6 +182,13 @@ internal class UsbLockReceiver : BroadcastReceiver() {
         application.registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED)
       } else {
         application.registerReceiver(receiver, filter)
+      }
+      // Reconcile immediately after registration to catch devices attached during the registration window.
+      val risingAfterRegister = usbManager?.deviceList?.values?.let { devices ->
+        receiver.reconcileAttachedDevices(devices)
+      } ?: 0
+      if (risingAfterRegister != 0) {
+        KeyCachingService.onUsbModesConnected(application, risingAfterRegister)
       }
     }
   }
