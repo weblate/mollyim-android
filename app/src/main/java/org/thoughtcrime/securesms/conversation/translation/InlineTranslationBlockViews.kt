@@ -59,7 +59,7 @@ internal fun resolveBubbleErrorColor(
 sealed interface InlineTranslationUiState {
   data object Hidden : InlineTranslationUiState
   data object Pending : InlineTranslationUiState
-  data class Translated(val text: String) : InlineTranslationUiState
+  data class Translated(val text: String, val collapsed: Boolean = false, val source: String? = null) : InlineTranslationUiState
   data object Unavailable : InlineTranslationUiState
 }
 
@@ -226,15 +226,17 @@ class InlineTranslationBlockViews(
       is InlineTranslationUiState.Translated -> {
         container.isVisible = true
         header.isVisible = true
-        headerLabel.setText(R.string.InlineTranslation__header_translated)
-        hideButton.setText(R.string.InlineTranslation__hide)
+        headerLabel.text = state.source?.let {
+          headerLabel.context.getString(R.string.InlineTranslation__from, java.util.Locale.forLanguageTag(it).displayName)
+        } ?: headerLabel.context.getString(R.string.InlineTranslation__header_translated)
+        hideButton.setText(if (state.collapsed) R.string.InlineTranslation__show else R.string.InlineTranslation__hide)
         hideButton.setOnClickListener {
           if (canInteract()) onHideOrCancelAction() else onInteractionBlocked()
         }
         retryButton.setOnClickListener(null)
         dismissButton.setOnClickListener(null)
         translatedBody.text = state.text
-        translatedBody.isVisible = true
+        translatedBody.isVisible = !state.collapsed
         errorContainer.isVisible = false
       }
 

@@ -42,6 +42,19 @@ class InlineTranslationSettingTest {
     get() = ApplicationProvider.getApplicationContext()
 
   @Test
+  fun activeBannerShowsRouteAndOpensOptions() {
+    var opened = false
+    composeTestRule.setContent {
+      SignalTheme {
+        InlineTranslationBanner(route = "Spanish → English", hasWallpaper = false, onOptions = { opened = true })
+      }
+    }
+    composeTestRule.onNodeWithText("Spanish → English").assertIsDisplayed()
+    composeTestRule.onNodeWithText(context.getString(R.string.InlineTranslation__options)).performClick()
+    assertTrue(opened)
+  }
+
+  @Test
   fun resolveProviderChoicesDistinguishesNotInstalledIncompatibleAndAuthorizationStates() {
     assertEquals(
       CollieglotStatus.NOT_INSTALLED,

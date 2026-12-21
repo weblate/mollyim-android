@@ -132,7 +132,7 @@ class InlineTranslationDeviceTest {
         scrollToDescendant(R.id.conversation_item_recycler, original, timeoutMs = 20_000)
         onView(translationBlock).check(matches(withEffectiveVisibility(Visibility.GONE)))
         onView(translation).check(matches(withEffectiveVisibility(Visibility.GONE)))
-        assertFalse(device.hasObject(By.text(harness.context.getString(R.string.InlineTranslation__active_banner))))
+        assertFalse(device.hasObject(By.text(harness.context.getString(R.string.InlineTranslation__options))))
         if (capture) captureState("off")
       }
 
@@ -150,11 +150,7 @@ class InlineTranslationDeviceTest {
         }
         assertTrue(
           "Active translation banner must appear below toolbar",
-          device.wait(Until.hasObject(By.text(harness.context.getString(R.string.InlineTranslation__active_banner))), 5_000L)
-        )
-        assertTrue(
-          "Banner Turn off button must be visible",
-          device.hasObject(By.text(harness.context.getString(R.string.InlineTranslation__turn_off)))
+          device.wait(Until.hasObject(By.text(harness.context.getString(R.string.InlineTranslation__options))), 5_000L)
         )
         onView(original).check(matches(isDisplayed()))
         onView(headerLabel).check(matches(allOf(isDisplayed(), withText(R.string.InlineTranslation__header_translated))))
@@ -181,7 +177,7 @@ class InlineTranslationDeviceTest {
         onView(original).check(matches(isDisplayed()))
         assertTrue(
           "Active translation banner must hide when turned off",
-          device.wait(Until.gone(By.text(harness.context.getString(R.string.InlineTranslation__active_banner))), 5_000L)
+          device.wait(Until.gone(By.text(harness.context.getString(R.string.InlineTranslation__options))), 5_000L)
         )
       }
     } finally {
@@ -194,7 +190,7 @@ class InlineTranslationDeviceTest {
   }
 
   @Test
-  fun activeBannerHideTranslationUnavailableAndQuickMenuToggle() {
+  fun activeBannerHideTranslationUnavailableAndOptions() {
     assumeTrue("Run against the explicitly pinned development artifacts", CollieglotIdentity.configured)
     assertTrue("Install the approved Collieglot APK first", CollieglotIdentity(harness.context).service() != null)
     val fixture = routeFixture()
@@ -237,9 +233,8 @@ class InlineTranslationDeviceTest {
         }
         assertTrue(
           "Active translation banner must be visible",
-          device.wait(Until.hasObject(By.text(harness.context.getString(R.string.InlineTranslation__active_banner))), 5_000L)
+          device.wait(Until.hasObject(By.text(harness.context.getString(R.string.InlineTranslation__options))), 5_000L)
         )
-        assertTrue(device.hasObject(By.text(harness.context.getString(R.string.InlineTranslation__turn_off))))
         onView(allOf<View>(withId(R.id.conversation_item_translation_label), isDescendantOfA(firstBlock)))
           .check(matches(allOf(isDisplayed(), withText(R.string.InlineTranslation__header_translated))))
         onView(firstHide).check(matches(allOf(isDisplayed(), withText(R.string.InlineTranslation__hide))))
@@ -247,13 +242,16 @@ class InlineTranslationDeviceTest {
 
         // 2. Per-message "Hide translation" hides the message block while banner remains active.
         onView(firstHide).perform(click())
-        onView(firstBlock).check(matches(withEffectiveVisibility(Visibility.GONE)))
+        if (capture) captureState("message_hidden")
+        onView(firstHide).check(matches(withText(R.string.InlineTranslation__show)))
+        onView(firstTranslated).check(matches(withEffectiveVisibility(Visibility.GONE)))
+        onView(firstHide).perform(click())
+        onView(firstTranslated).check(matches(isDisplayed()))
         onView(firstOriginal).check(matches(isDisplayed()))
         assertTrue(
           "Banner must remain active after hiding one message's translation",
-          device.hasObject(By.text(harness.context.getString(R.string.InlineTranslation__active_banner)))
+          device.hasObject(By.text(harness.context.getString(R.string.InlineTranslation__options)))
         )
-        if (capture) captureState("message_hidden")
 
         // 3. "Translation unavailable" + "Retry" / "Dismiss" error block and recovery.
         val failNext = java.util.concurrent.atomic.AtomicBoolean(true)
@@ -317,17 +315,18 @@ class InlineTranslationDeviceTest {
         }
         onView(retryError).check(matches(withEffectiveVisibility(Visibility.GONE)))
 
-        // 4. Quick toggle in options menu: "Turn off translation" -> off -> "Translate messages".
+        // 4. Reopen options, then explicitly switch translation off.
         openActionBarOverflowOrOptionsMenu(harness.context)
-        val turnOffMenu = checkNotNull(
-          device.wait(Until.findObject(By.text(harness.context.getString(R.string.InlineTranslation__menu_turn_off))), 5_000L)
-        ) { "Options menu did not show Turn off translation while active" }
-        if (capture) captureState("menu_turn_off")
-        turnOffMenu.click()
+        val optionsMenu = checkNotNull(
+          device.wait(Until.findObject(By.text(harness.context.getString(R.string.InlineTranslation__menu_options))), 5_000L)
+        ) { "Options menu did not show Translation options while active" }
+        if (capture) captureState("menu_options")
+        optionsMenu.click()
+        checkNotNull(device.wait(Until.findObject(By.text(harness.context.getString(R.string.InlineTranslation__off))), 5_000L)).click()
 
         assertTrue(
           "Active translation banner must disappear after tapping Turn off translation",
-          device.wait(Until.gone(By.text(harness.context.getString(R.string.InlineTranslation__active_banner))), 5_000L)
+          device.wait(Until.gone(By.text(harness.context.getString(R.string.InlineTranslation__options))), 5_000L)
         )
         assertNull(preferences.read())
         onView(retryBlock).check(matches(withEffectiveVisibility(Visibility.GONE)))

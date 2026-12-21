@@ -278,6 +278,7 @@ import org.thoughtcrime.securesms.conversation.translation.CollieglotIdentity
 import org.thoughtcrime.securesms.conversation.translation.InlineTranslationDialogFragment
 import org.thoughtcrime.securesms.conversation.translation.InlineTranslationPreferences
 import org.thoughtcrime.securesms.conversation.translation.InlineTranslationRows
+import org.thoughtcrime.securesms.conversation.translation.ReplyTranslation
 import org.thoughtcrime.securesms.conversation.v2.computed.ConversationMessageComputeWorkers
 import org.thoughtcrime.securesms.conversation.v2.data.AvatarDownloadStateCache
 import org.thoughtcrime.securesms.conversation.v2.data.ConversationMessageElement
@@ -652,6 +653,7 @@ class ConversationFragment :
   /** The keyboard the toggle showed before edit mode forced it to emoji. */
   private var previousTab: MediaKeyboardTab? = null
   private var reShowScheduleMessagesBar: Boolean = false
+  private var replyTranslation: ReplyTranslation? = null
   private var composeTextEventsListener: ComposeTextEventsListener? = null
   private var dataObserver: DataObserver? = null
   private var menuProvider: ConversationOptionsMenu.Provider? = null
@@ -1428,6 +1430,7 @@ class ConversationFragment :
       (requireActivity().supportFragmentManager.findFragmentByTag(MESSAGE_DETAILS_TAG) as? DialogFragment)?.dismissAllowingStateLoss()
     }
 
+    replyTranslation = null
     super.onDestroyView()
     if (pinnedShortcutReceiver != null) {
       requireActivity().unregisterReceiver(pinnedShortcutReceiver)
@@ -2107,7 +2110,12 @@ class ConversationFragment :
       val hasWallpaper = viewModel.wallpaperSnapshot != null || recipient?.wallpaper != null
       binding.conversationBanner.showInlineTranslationBanner(
         hasWallpaper = hasWallpaper,
-        onTurnOff = { preferences.write(null) }
+        route = preferences.read()?.let { route ->
+          val target = java.util.Locale.forLanguageTag(route.target).displayName
+          if ("auto" in preferences.flags()) getString(R.string.InlineTranslation__auto, target)
+          else "${java.util.Locale.forLanguageTag(route.source).displayName} → $target"
+        }.orEmpty(),
+        onOptions = { InlineTranslationDialogFragment.show(childFragmentManager, args.recipientId) }
       )
     } else {
       binding.conversationBanner.hideInlineTranslationBanner()
@@ -2990,6 +2998,15 @@ class ConversationFragment :
         foregroundHost = { isResumed && isDisplayedByHost() && adapter.isMessageRequestAccepted }
       )
       val preferences = InlineTranslationPreferences(requireContext(), args.recipientId)
+      val translations = requireNotNull(adapter.inlineTranslationRows)
+      replyTranslation = ReplyTranslation(
+        viewLifecycleOwner, composeText, binding.replyTranslationPreview, translations, preferences,
+        suggestedLanguage = { translations.replyLanguage(inputPanel.quote.orNull()?.author) },
+        eligible = {
+          isResumed && isDisplayedByHost() && adapter.isMessageRequestAccepted &&
+            viewModel.recipientSnapshot?.expiresInSeconds == 0 && inputPanel.editMessage == null && !attachmentManager.isAttachmentPresent
+        }
+      )
       val preferenceListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         if (key == preferences.key || key == null) {
           val refresh = {
@@ -3009,12 +3026,14 @@ class ConversationFragment :
         private val strongListener = preferenceListener
 
         override fun onStart(owner: LifecycleOwner) {
+          preferences.options.registerOnSharedPreferenceChangeListener(strongListener)
           preferences.preferences.registerOnSharedPreferenceChangeListener(strongListener)
           presentInlineTranslationBanner()
           invalidateOptionsMenu()
         }
 
         override fun onStop(owner: LifecycleOwner) {
+          preferences.options.unregisterOnSharedPreferenceChangeListener(strongListener)
           preferences.preferences.unregisterOnSharedPreferenceChangeListener(strongListener)
         }
       })
@@ -3697,6 +3716,7 @@ class ConversationFragment :
       isNonAdminInAnnouncementGroup = conversationGroupViewModel.isNonAdminInAnnouncementGroup(),
       canEditGroupInfo = conversationGroupViewModel.canEditGroupInfo(),
       focusedView = focusedView,
+      canTranslate = adapter.inlineTranslationRows?.canTranslate(conversationMessage.messageRecord) == true,
       canHideFilteredMessage = CollieFlags.textFilters && adapter.isFilteredMessageRevealed(conversationMessage.messageRecord.id)
     )
     viewModel.setIsReactionDelegateShowing(true)
@@ -5522,12 +5542,7 @@ class ConversationFragment :
 
     override fun handleInlineTranslationToggle() {
       if (!CollieFlags.inlineTranslation || !CollieglotIdentity.configured || args.isIncognito) return
-      val preferences = InlineTranslationPreferences(requireContext(), args.recipientId)
-      if (preferences.read() != null) {
-        preferences.write(null)
-      } else {
-        InlineTranslationDialogFragment.show(childFragmentManager, args.recipientId)
-      }
+      InlineTranslationDialogFragment.show(childFragmentManager, args.recipientId)
     }
   }
 
@@ -5566,6 +5581,7 @@ class ConversationFragment :
         ReactionAction.FORWARD -> handleForwardMessageParts(conversationMessage.multiselectCollection.toSet())
         ReactionAction.RESEND -> handleResend(conversationMessage)
         ReactionAction.DOWNLOAD -> handleSaveAttachment(conversationMessage.messageRecord as MmsMessageRecord)
+        ReactionAction.TRANSLATE -> adapter.inlineTranslationRows?.translateManually(conversationMessage.messageRecord)
         ReactionAction.COPY -> handleCopyMessage(conversationMessage.multiselectCollection.toSet())
         ReactionAction.MULTISELECT -> handleEnterMultiselect(conversationMessage)
         ReactionAction.VIEW_INFO -> handleDisplayDetails(conversationMessage)
@@ -6012,6 +6028,7 @@ class ConversationFragment :
     }
 
     override fun afterTextChanged(s: Editable) {
+      replyTranslation?.refresh()
       if (composeText.textTrimmed.isEmpty() || beforeLength == 0) {
         composeText.postDelayed({
           if (lifecycle.currentState.isAtLeast(Lifecycle.State.CREATED)) {
@@ -6028,6 +6045,7 @@ class ConversationFragment :
     }
 
     override fun onCursorPositionChanged(start: Int, end: Int) {
+      replyTranslation?.refresh()
       if (!isTextOnlyModeActive()) {
         linkPreviewViewModel.onTextChanged(composeText.textTrimmed.toString(), start, end)
       }
@@ -6072,6 +6090,7 @@ class ConversationFragment :
     }
 
     override fun onStylingChanged() {
+      replyTranslation?.refresh()
       handleSaveDraftOnTextChange(composeText.textTrimmed)
     }
   }

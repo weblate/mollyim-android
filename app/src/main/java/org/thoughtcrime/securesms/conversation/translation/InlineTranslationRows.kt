@@ -14,14 +14,17 @@ import android.graphics.Rect
 import android.view.View
 import android.view.ViewTreeObserver
 import androidx.core.content.ContextCompat
+import androidx.core.view.doOnNextLayout
+import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.RecyclerView
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -62,9 +65,58 @@ internal class InlineTranslationRows(
   private val rows: MutableMap<View, Row> = Collections.synchronizedMap(LinkedHashMap())
   private val dismissedMessages: MutableSet<InlineTranslationDismissKey> = Collections.synchronizedSet(HashSet())
   private val visibleRect = Rect()
+  // Queue incoming rows separately so a preview waits behind at most one queued row.
+  private val incomingLock = Mutex()
   private val requestLock = Mutex()
   private var session: InlineTranslationSession? = null
-  private var attemptedSession = false
+  private val sessions = mutableMapOf<TranslationMode, InlineTranslationSession>()
+  private val failedModes = mutableSetOf<TranslationMode>()
+  private val cache = android.util.LruCache<InlineTranslationMessage, InlineTranslationUiState>(100)
+  private val collapsed = mutableSetOf<InlineTranslationDismissKey>()
+  private val languages = mutableMapOf<RecipientId, Pair<Long, String>>()
+  private var profiles: Map<String, Set<String>>? = null
+  private var flags = emptySet<String>()
+  internal var onReset: () -> Unit = {}
+  internal var onFocusReturned: () -> Unit = {}
+
+  fun replyLanguage(sender: RecipientId?): String? =
+    if (sender != null) languages[sender]?.second else languages.values.maxByOrNull { it.first }?.second
+
+  suspend fun detect(body: String, route: TranslationDirection, prior: String? = null): String? {
+    val candidates = flags.filter { it.startsWith("source-") }.map { it.removePrefix("source-") }.toSet() + route.source + route.target
+    val data = profiles ?: withContext(ioDispatcher) {
+      context.assets.open("translation_profiles.txt").bufferedReader().useLines { lines ->
+        lines.associate { line -> line.substringBefore(' ') to line.substringAfter(' ').split(' ').toSet() }
+      }
+    }.also { profiles = it }
+    return withContext(Dispatchers.Default) { TranslationHints.detect(body, candidates, data, prior) }
+  }
+
+  suspend fun preview(direction: TranslationDirection, body: String, current: () -> Boolean): String? = requestLock.withLock {
+    if (!permitted || !current()) return@withLock null
+    val remote = getSession(direction.mode) ?: return@withLock null
+    remote.translate(direction, body, { true }, { permitted && "preview" in settings.flags() }, current)
+      ?.takeIf { remote.revalidate(direction) && current() }
+  }
+  private var anchoring = false
+
+  /** Keep history under the reader's finger. Reverse layout already pins the newest row. */
+  private fun anchorHistory() {
+    val layout = recycler.layoutManager as? LinearLayoutManager ?: return
+    if (anchoring || recycler.isComputingLayout || recycler.scrollState != RecyclerView.SCROLL_STATE_IDLE ||
+      layout.findFirstVisibleItemPosition() <= 0) return
+    val position = layout.findLastVisibleItemPosition()
+    val anchor = layout.findViewByPosition(position) ?: return
+    val top = anchor.top
+    anchoring = true
+    recycler.doOnNextLayout {
+      anchoring = false
+      if (recycler.scrollState == RecyclerView.SCROLL_STATE_IDLE && layout.findViewByPosition(position) === anchor) {
+        recycler.scrollBy(0, anchor.top - top)
+      }
+    }
+  }
+
   private var resumed = false
   private var lastDirection: TranslationDirection? = null
 
@@ -73,6 +125,13 @@ internal class InlineTranslationRows(
 
   private val preferencesListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
     if (key == settings.key || key == null) {
+      val updated = settings.flags()
+      if (key == settings.key && updated - "preview" == flags - "preview" && activeDirection() == lastDirection) {
+        flags = updated
+        onReset()
+        return@OnSharedPreferenceChangeListener
+      }
+      flags = updated
       lastDirection = activeDirection()
       reset(clearDismissals = true)
       recycler.invalidate()
@@ -93,13 +152,29 @@ internal class InlineTranslationRows(
 
   fun bind(view: View, output: InlineTranslationRowView, record: MessageRecord) {
     val message = InlineTranslationMessage.from(record)?.takeIf { it.threadId == threadId }
-    if (rows[view]?.message == message) return
+    if (message != null && rows[view]?.message == message) return
     unbind(view)
+    cache.snapshot().keys.filter { it.id == record.id && it != message }.forEach(cache::remove)
     if (message != null) {
-      rows[view] = Row(view, output, message)
+      val row = Row(view, output, message, record.fromRecipient.id)
+      rows[view] = row
+      if (permitted && foregroundHost() && lastDirection == activeDirection()) row.restore()
     } else {
       output.render(InlineTranslationUiState.Hidden)
     }
+  }
+
+  fun canTranslate(record: MessageRecord): Boolean {
+    val message = InlineTranslationMessage.from(record) ?: return false
+    return activeDirection() != null && message.threadId == threadId && TranslationHints.hasWords(message.body) &&
+      rows.values.any { it.message == message }
+  }
+
+  fun translateManually(record: MessageRecord) {
+    if (!canTranslate(record)) return
+    val message = InlineTranslationMessage.from(record) ?: return
+    cache.remove(message)
+    rows.values.firstOrNull { it.message == message }?.forceTranslation()
   }
 
   fun unbind(view: View) {
@@ -109,6 +184,8 @@ internal class InlineTranslationRows(
   override fun onResume(owner: LifecycleOwner) {
     if (!isEnabled()) return
     resumed = true
+    flags = settings.flags()
+    settings.options.registerOnSharedPreferenceChangeListener(preferencesListener)
     settings.preferences.registerOnSharedPreferenceChangeListener(preferencesListener)
     ContextCompat.registerReceiver(
       context,
@@ -131,6 +208,7 @@ internal class InlineTranslationRows(
     if (!resumed) return
     resumed = false
     permitted = false
+    settings.options.unregisterOnSharedPreferenceChangeListener(preferencesListener)
     settings.preferences.unregisterOnSharedPreferenceChangeListener(preferencesListener)
     context.unregisterReceiver(packageListener)
     recycler.viewTreeObserver.removeOnPreDrawListener(this)
@@ -144,7 +222,14 @@ internal class InlineTranslationRows(
   }
 
   override fun onWindowFocusChanged(hasFocus: Boolean) {
-    if (!hasFocus) reset(clearDismissals = false) else recycler.invalidate()
+    if (!hasFocus) {
+      permitted = false
+      rows.values.toList().forEach { it.pause() }
+    } else {
+      onFocusReturned()
+      recycler.requestLayout()
+      recycler.invalidate()
+    }
   }
 
   override fun onPreDraw(): Boolean {
@@ -155,14 +240,15 @@ internal class InlineTranslationRows(
         reset(clearDismissals = true)
       }
       lastDirection = direction
-    } else if (permitted && !canTranslate) {
+    } else if (resumed && !foregroundHost() && (permitted || cache.size() > 0)) {
       reset(clearDismissals = false)
     }
     permitted = canTranslate
     if (direction != null && canTranslate) {
       val snapshot = synchronized(rows) { rows.values.toList() }
-      for (row in snapshot) {
-        if (row.isOnScreen()) row.show(direction) else row.clear()
+      for (row in snapshot.sortedByDescending { it.view.top }) {
+        if (!row.isOnScreen()) row.pause()
+        else if (recycler.scrollState != RecyclerView.SCROLL_STATE_SETTLING) row.show(direction)
       }
     }
     return true
@@ -177,48 +263,76 @@ internal class InlineTranslationRows(
     }
     val snapshot = synchronized(rows) { rows.values.toList() }
     for (row in snapshot) row.clear()
-    val old = session
+    cache.evictAll()
+    collapsed.clear()
+    languages.clear()
+    onReset()
     session = null
-    attemptedSession = false
-    old?.close()
+    failedModes.clear()
+    val old = sessions.values.toList()
+    sessions.clear()
+    old.forEach { it.close() }
   }
 
   private suspend fun getSession(mode: TranslationMode): InlineTranslationSession? {
-    session?.let { return it.takeIf(InlineTranslationSession::isCurrent) }
-    if (attemptedSession || !permitted) return null
+    sessions[mode]?.let { return it.takeIf(InlineTranslationSession::isCurrent) }
+    if (mode in failedModes || !permitted) return null
     val endpoint = withContext(ioDispatcher) { identity.service() }
     if (!permitted || endpoint == null) {
-      attemptedSession = true
+      if (permitted) failedModes.add(mode)
       return null
     }
-
     val candidate = InlineTranslationSession(context, identity, endpoint, mode) { invalidated, refresh ->
-      if (session === invalidated) {
+      if (sessions[mode] === invalidated) {
         reset(clearDismissals = false)
-        attemptedSession = !refresh
+        if (!refresh) failedModes.add(mode)
         recycler.invalidate()
       }
     }
+    sessions[mode] = candidate
     session = candidate
-    attemptedSession = true
     try {
       if (candidate.open() && session === candidate && permitted) return candidate
     } finally {
       if (!candidate.isCurrent() || session !== candidate || !permitted) {
         candidate.close()
+        if (sessions[mode] === candidate) {
+          sessions.remove(mode)
+          if (permitted && kotlinx.coroutines.currentCoroutineContext().isActive) failedModes.add(mode)
+        }
         if (session === candidate) session = null
       }
     }
     return null
   }
 
-  private inner class Row(val view: View, val output: InlineTranslationRowView, val message: InlineTranslationMessage) {
+  private inner class Row(val view: View, val output: InlineTranslationRowView, val message: InlineTranslationMessage, val sender: RecipientId?) {
     private val dismissKey = InlineTranslationDismissKey.from(message)
     private var job: Job? = null
     private var attempted = false
+    private var manual = false
 
     @Volatile
     private var visible = false
+
+    fun restore(): Boolean {
+      val saved = cache.get(message) ?: return false
+      attempted = true
+      renderState(if (saved is InlineTranslationUiState.Translated) saved.copy(collapsed = dismissKey in collapsed) else saved)
+      return true
+    }
+
+    private fun complete(text: String, announce: Boolean, source: String? = null) {
+      val state = if (TranslationHints.unchanged(message.body, text)) InlineTranslationUiState.Hidden else InlineTranslationUiState.Translated(text, source = source)
+      manual = false
+      cache.put(message, state)
+      if (visible) anchorHistory()
+      renderState(state, announce)
+    }
+
+    fun pause() {
+      if (job?.isActive == true || cache.get(message) == null && attempted) clear()
+    }
 
     fun show(direction: TranslationDirection, announceResult: Boolean = false) {
       if (rows[view] !== this) return
@@ -227,65 +341,87 @@ internal class InlineTranslationRows(
         renderState(InlineTranslationUiState.Hidden)
         return
       }
-      if (attempted) return
+      if (attempted || restore()) return
       attempted = true
-      if (translateRunner != null || session != null || !attemptedSession) {
-        renderState(InlineTranslationUiState.Pending)
+      if (!TranslationHints.hasWords(message.body)) {
+        cache.put(message, InlineTranslationUiState.Hidden)
+        return
       }
       job = scope.launch {
-        try {
-          requestLock.withLock {
-            if (!mayRender(direction) || dismissKey in dismissedMessages) {
-              renderState(InlineTranslationUiState.Hidden)
-              return@withLock
-            }
-
-            if (translateRunner != null) {
-              val translated = translateRunner.invoke(
-                direction,
-                message,
-                { canSend(direction) },
-                { mayRender(direction) }
-              )
-              if (translated == null) {
-                showUnavailableIfStillEligible(direction, announceResult)
-                return@withLock
-              }
-              val current = withContext(ioDispatcher) { isCurrentInDb(message) }
-              if (current && mayRender(direction) && dismissKey !in dismissedMessages) {
-                renderState(InlineTranslationUiState.Translated(translated), announceResult = announceResult)
-              } else {
-                renderState(InlineTranslationUiState.Hidden)
-              }
-              return@withLock
-            }
-
-            val remote = getSession(direction.mode)
-            if (remote == null) {
-              showUnavailableIfStillEligible(direction, announceResult)
-              return@withLock
-            }
-            val translated = remote.translate(
-              direction,
-              message.body,
-              isCurrentMessage = { isCurrentInDb(message) },
-              maySend = { canSend(direction) },
-              stillVisible = { mayRender(direction) }
-            )
-            if (translated == null) {
-              showUnavailableIfStillEligible(direction, announceResult)
-              return@withLock
-            }
-
-            val current = remote.revalidate(direction) && withContext(ioDispatcher) { isCurrentInDb(message) }
-            if (current && mayRender(direction) && dismissKey !in dismissedMessages && session === remote && remote.isCurrent()) {
-              renderState(InlineTranslationUiState.Translated(translated), announceResult = announceResult)
-            } else {
-              showUnavailableIfStillEligible(direction, announceResult)
-            }
+        val pending = launch {
+          delay(200)
+          if (mayRender(direction)) {
+            anchorHistory()
+            renderState(InlineTranslationUiState.Pending)
           }
-        } catch (e: CancellationException) {
-          throw e
+        }
+        try {
+          incomingLock.withLock { translateRow(direction, announceResult) }
+        } finally {
+          pending.cancel()
+        }
+      }
+    }
+
+    private suspend fun translateRow(direction: TranslationDirection, announceResult: Boolean) {
+      requestLock.withLock {
+        if (!mayRender(direction) || dismissKey in dismissedMessages) {
+          renderState(InlineTranslationUiState.Hidden)
+          return@withLock
+        }
+
+        if (translateRunner != null) {
+          val translated = translateRunner.invoke(
+            direction,
+            message,
+            { canSend(direction) },
+            { mayRender(direction) }
+          )
+          if (translated == null) {
+            showUnavailableIfStillEligible(direction, announceResult)
+            return@withLock
+          }
+          val current = withContext(ioDispatcher) { isCurrentInDb(message) }
+          if (current && mayRender(direction) && dismissKey !in dismissedMessages) {
+            complete(translated, announceResult)
+          } else {
+            renderState(InlineTranslationUiState.Hidden)
+          }
+          return@withLock
+        }
+
+        val auto = !manual && "auto" in flags
+        val detected = if (auto) detect(message.body, direction, languages[sender]?.second) else direction.source
+        if (detected == null || detected == direction.target) {
+          complete(message.body, false)
+          return@withLock
+        }
+        if (sender != null && message.revision >= (languages[sender]?.first ?: 0L)) {
+          languages[sender] = message.revision to detected
+        }
+        val route = if (detected == direction.source) direction else TranslationDirection(detected, direction.target)
+        val remote = getSession(route.mode)
+        if (remote == null) {
+          showUnavailableIfStillEligible(direction, announceResult)
+          return@withLock
+        }
+        val translated = remote.translate(
+          route,
+          message.body,
+          isCurrentMessage = { isCurrentInDb(message) },
+          maySend = { canSend(direction) },
+          stillVisible = { mayRender(direction) }
+        )
+        if (translated == null) {
+          showUnavailableIfStillEligible(direction, announceResult)
+          return@withLock
+        }
+
+        val current = remote.revalidate(route) && withContext(ioDispatcher) { isCurrentInDb(message) }
+        if (current && mayRender(direction) && dismissKey !in dismissedMessages && sessions[route.mode] === remote && remote.isCurrent()) {
+          complete(translated, announceResult, detected.takeIf { auto })
+        } else {
+          showUnavailableIfStillEligible(direction, announceResult)
         }
       }
     }
@@ -306,8 +442,20 @@ internal class InlineTranslationRows(
 
     private fun dismiss() {
       if (rows[view] !== this) return
+      if (cache.get(message) is InlineTranslationUiState.Translated) {
+        anchorHistory()
+        if (!collapsed.add(dismissKey)) collapsed.remove(dismissKey)
+        restore()
+        return
+      }
       dismissedMessages.add(dismissKey)
       clear()
+    }
+
+    fun forceTranslation() {
+      manual = true
+      collapsed.remove(dismissKey)
+      retry()
     }
 
     private fun retry() {
@@ -318,7 +466,7 @@ internal class InlineTranslationRows(
         session = null
         existing.close()
       }
-      attemptedSession = false
+      failedModes.clear()
       job?.cancel()
       job = null
       attempted = false
@@ -378,7 +526,7 @@ internal data class InlineTranslationMessage(val id: Long, val threadId: Long, v
         !record.isPush || !record.isSecure || record.isOutgoing || record.isUpdate ||
         record.isRemoteDelete || record.expiresIn != 0L || record.expireStarted != 0L || record.isViewOnce ||
         !record.isLatestRevision || record.isInMemoryMessageRecord || record.isMmsNotification ||
-        record.slideDeck.slides.isNotEmpty() || record.quote != null || record.sharedContacts.isNotEmpty() ||
+        record.slideDeck.slides.isNotEmpty() || record.sharedContacts.isNotEmpty() ||
         record.linkPreviews.isNotEmpty() || record.messageRanges != null || record.parentStoryId != null ||
         record.storyType.isStory || record.giftBadge != null || record.payment != null || record.call != null || record.poll != null
       ) return null
