@@ -373,10 +373,10 @@ internal class BarkupRestoreRepository(
   }
 
   /** Lists finalized snapshot timestamps sorted newest-first. */
-  fun listSnapshots(session: BarkupRestoreSession, checkActive: () -> Unit = {}): List<String> {
+  suspend fun listSnapshots(session: BarkupRestoreSession, checkActive: () -> Unit = {}): List<String> {
     val activeCheck = guardedCheckActive(checkActive)
     return withClient(session, activeCheck) { client ->
-      client.snapshots().sortedDescending()
+      client.snapshotsCancellable().sortedDescending()
     }
   }
 

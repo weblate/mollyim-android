@@ -109,7 +109,7 @@ internal class BarkupRegistration : ComputerBackupSource {
       ?: throw IOException("Computer pairing expired")
   }
 
-  fun list(root: Uri): List<LocalBackupInfo> {
+  suspend fun list(root: Uri): List<LocalBackupInfo> {
     val session = source(root).session
     return repository.listSnapshots(session).map { name ->
       val date = LocalDateTime.parse(name, DateTimeFormatter.ofPattern("uuuu-MM-dd-HH-mm-ss", java.util.Locale.US))

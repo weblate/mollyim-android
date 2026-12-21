@@ -8,6 +8,7 @@ package org.signal.registration.screens.localbackuprestore
 import android.net.Uri
 import androidx.annotation.VisibleForTesting
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -109,14 +110,21 @@ class LocalBackupRestoreViewModel(
   }
 
   private var selectedSource: Uri? = null
+  private var scanJob: Job? = null
+
+  private fun releaseSource() {
+    scanJob?.cancel()
+    selectedSource?.let { (repository.storageController as? ComputerBackupSource)?.releaseComputerBackup(it) }
+    selectedSource = null
+  }
 
   override fun onCleared() {
-    selectedSource?.let { (repository.storageController as? ComputerBackupSource)?.releaseComputerBackup(it) }
+    releaseSource()
     super.onCleared()
   }
 
   private fun applyBackupFolderSelected(state: LocalBackupRestoreState, uri: Uri): LocalBackupRestoreState {
-    selectedSource?.let { (repository.storageController as? ComputerBackupSource)?.releaseComputerBackup(it) }
+    releaseSource()
     selectedSource = uri
     scanFolder(uri)
     return state.copy(
@@ -197,6 +205,7 @@ class LocalBackupRestoreViewModel(
   }
 
   private fun applyCancel(stateEmitter: (LocalBackupRestoreState) -> Unit) {
+    releaseSource()
     restoreJob?.cancel()
     stateEmitter(LocalBackupRestoreState())
     if (isPreRegistration) {
@@ -206,7 +215,8 @@ class LocalBackupRestoreViewModel(
   }
 
   private fun scanFolder(uri: Uri) {
-    viewModelScope.launch {
+    scanJob?.cancel()
+    scanJob = viewModelScope.launch {
       try {
         val backups = repository.scanLocalBackupFolder(uri)
         val mostRecent = backups.firstOrNull()
@@ -225,6 +235,8 @@ class LocalBackupRestoreViewModel(
             storageCapable = _state.value.storageCapable
           )
         }
+      } catch (e: CancellationException) {
+        throw e
       } catch (e: Exception) {
         Log.w(TAG, "Error scanning backup folder", e)
         _state.value = LocalBackupRestoreState(

@@ -789,7 +789,7 @@ class BarkupRestoreAndPruneTest {
       assertNull(repo.activeSession())
       assertThrows(BarkupRestoreDisabledException::class.java) { repo.redeemOffer(offerJson) }
       assertThrows(BarkupRestoreDisabledException::class.java) { runBlocking { repo.redeemOfferCancellable(offerJson) } }
-      assertThrows(BarkupRestoreDisabledException::class.java) { repo.listSnapshots(session) }
+      assertThrows(BarkupRestoreDisabledException::class.java) { runBlocking { repo.listSnapshots(session) } }
       assertThrows(BarkupRestoreDisabledException::class.java) { repo.discoverLatestSnapshot(session) }
       assertThrows(BarkupRestoreDisabledException::class.java) { repo.fetchSnapshot(session) }
       assertThrows(BarkupRestoreDisabledException::class.java) {
@@ -1303,7 +1303,7 @@ class BarkupRestoreAndPruneTest {
   }
 
   @Test
-  fun `closing details cancels a snapshot probe before the server replies`() {
+  fun `canceling restore stops the snapshot listing before the server replies`() {
     val started = CountDownLatch(1)
     val release = CountDownLatch(1)
     MockBarkupServer(tls) { exchange ->
@@ -1311,10 +1311,11 @@ class BarkupRestoreAndPruneTest {
       release.await(15, TimeUnit.SECONDS)
       runCatching { MockResponse(200, "[]".toByteArray()).writeTo(exchange) }
     }.use { server ->
-      val client = BarkupClient(server.api, "tok-probe", tls.httpClient())
+      val repo = BarkupRestoreRepository(stagingRoot = temp.newFolder(), httpFactory = tls::httpClient, isEnabled = { true })
+      val session = BarkupRestoreSession(server.api, "tok-probe")
       try {
         runBlocking {
-          val probe = async(Dispatchers.Default) { client.snapshotsCancellable() }
+          val probe = async(Dispatchers.Default) { repo.listSnapshots(session) }
           assertTrue(started.await(5, TimeUnit.SECONDS))
           withTimeout(5_000) { probe.cancelAndJoin() }
           assertTrue(probe.isCancelled)
@@ -1511,7 +1512,7 @@ class BarkupRestoreAndPruneTest {
       assertEquals("restored-bearer", active.token)
 
       // 2. List snapshots newest-first and discover newest finalized snapshot.
-      assertEquals(listOf(newestTs, olderTs), repo.listSnapshots(session))
+      assertEquals(listOf(newestTs, olderTs), runBlocking { repo.listSnapshots(session) })
       assertEquals(newestTs, repo.discoverLatestSnapshot(session))
 
       // 3. First fetch drops mid-main; second stages header without media; fetchSnapshotMedia drops mid-photo then resumes via Range 206.
