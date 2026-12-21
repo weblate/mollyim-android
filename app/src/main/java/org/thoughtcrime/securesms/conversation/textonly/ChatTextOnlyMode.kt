@@ -80,4 +80,13 @@ object ChatTextOnlyMode {
   fun shouldSuppressNotificationThumbnail(recipientId: RecipientId?): Boolean {
     return isEnabled(recipientId)
   }
+
+  /**
+   * Returns false in text-only chats so confirming one voice note does not automatically
+   * decode and play subsequent voice notes in the conversation.
+   */
+  @JvmStatic
+  fun shouldAllowConsecutiveVoiceNotePlayback(recipientId: RecipientId?): Boolean {
+    return !isEnabled(recipientId)
+  }
 }
