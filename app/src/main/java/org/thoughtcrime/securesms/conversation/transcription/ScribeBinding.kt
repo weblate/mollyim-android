@@ -32,7 +32,8 @@ internal class ScribeBinding(
   private val listener: Listener,
   private val awaitSubmission: (CountDownLatch) -> Boolean = { it.await(10, TimeUnit.SECONDS) },
   private val beforeTransferRegistered: () -> Unit = {},
-  private val schedulePreviewAcknowledgement: (Runnable) -> Unit = { ScribeCleanupDispatcher.submit(it) }
+  private val schedulePreviewAcknowledgement: (Runnable) -> Unit = { ScribeCleanupDispatcher.submit(it) },
+  private val beforeTeardown: () -> Unit = {}
 ) : AutoCloseable {
   interface Listener {
     fun onReady()
@@ -46,7 +47,7 @@ internal class ScribeBinding(
   private val closed = AtomicBoolean()
   private val cleaned = AtomicBoolean()
   private val teardownFinished = CountDownLatch(1)
-  @Volatile private var remoteCancelReturned = false
+  @Volatile private var remoteCancelReturnedFor = 0L
   private var teardownReservation: ScribeTeardownSlots.Reservation? = null
   private var handshakeStarted = false
   private val localReleased = AtomicBoolean()
@@ -344,7 +345,7 @@ internal class ScribeBinding(
         val finished = if (waitForSubmission) { state.done.await(); true } else state.done.await(20, TimeUnit.SECONDS)
         if (finished && waitForSubmission && state.abandoned) {
           state.pending?.done?.await()
-          if (state.pending?.accepted == true && state.id > 0) runCatching { requireNotNull(remote).cancel(generation, state.id, callback); remoteCancelReturned = true }
+          if (state.pending?.accepted == true && state.id > 0) runCatching { requireNotNull(remote).cancel(generation, state.id, callback); remoteCancelReturnedFor = state.id }
         }
         finished && state.success
       } catch (_: InterruptedException) { Thread.currentThread().interrupt(); false }
@@ -362,7 +363,7 @@ internal class ScribeBinding(
         if (synchronized(lock) { teardownReservation != null }) close()
         else if (lateReply) ScribeCleanupDispatcher.submit(Runnable { runCatching { remote?.cancel(generation, id, callback) } })
       }
-      state.success = submitted && (!needsRemote || runCatching { requireNotNull(remote).cancel(generation, id, callback); remoteCancelReturned = true }.isSuccess) && synchronized(lock) { !teardownUnconfirmed }
+      state.success = submitted && (!needsRemote || runCatching { requireNotNull(remote).cancel(generation, id, callback); remoteCancelReturnedFor = id }.isSuccess) && synchronized(lock) { !teardownUnconfirmed }
       return state.success
     } finally {
       state.done.countDown()
@@ -394,6 +395,7 @@ internal class ScribeBinding(
     if (!cleaned.compareAndSet(false, true)) return
     reservation.submit {
       try {
+        beforeTeardown()
         val waitForHandshake = synchronized(lock) { handshakeStarted }
         if (waitForHandshake) handshakeReturned.await()
         cancel(true)
@@ -402,9 +404,9 @@ internal class ScribeBinding(
     }
   }
 
-  /** Test synchronization: true only after a remote cancel call returned normally. */
-  internal fun awaitRemoteCancelReturn(timeout: Long, unit: TimeUnit): Boolean =
-    teardownFinished.await(timeout, unit) && remoteCancelReturned
+  /** Test synchronization: true only if remote cancel returned normally for this request. */
+  internal fun awaitRemoteCancelReturn(id: Long, timeout: Long, unit: TimeUnit): Boolean =
+    id > 0 && teardownFinished.await(timeout, unit) && remoteCancelReturnedFor == id
 
   override fun close() { releaseLocal() }
 }

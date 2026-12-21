@@ -18,6 +18,7 @@ import java.io.FileDescriptor
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicReference
 import org.colliescribe.ipc.v1.ITranscriptionService
@@ -164,7 +165,7 @@ class ScribeBindingSubmissionTest {
       reply.countDown()
       assertTrue(submission.get(10, TimeUnit.SECONDS) > 0)
       assertTrue(cancelled.await(10, TimeUnit.SECONDS))
-      assertTrue(binding.awaitRemoteCancelReturn(10, TimeUnit.SECONDS))
+      assertTrue(binding.awaitRemoteCancelReturn(submission.get(10, TimeUnit.SECONDS), 10, TimeUnit.SECONDS))
       verify(exactly = 1) { remote.cancel(any(), any(), any()) }
     } finally { reply.countDown(); binding.close(); pool.shutdownNow(); assertTrue(pool.awaitTermination(10, TimeUnit.SECONDS)); unmockkStatic(KeyCachingService::class) }
   }
@@ -188,10 +189,75 @@ class ScribeBindingSubmissionTest {
       field("remote").set(binding, remote)
       field("generation").setLong(binding, 1)
       (field("ready").get(binding) as AtomicBoolean).set(true)
-      assertTrue(binding.transcribe(ByteArrayInputStream(byteArrayOf())) > 0)
+      val id = binding.transcribe(ByteArrayInputStream(byteArrayOf()))
+      assertTrue(id > 0)
       binding.releaseLocal()
-      assertFalse(binding.awaitRemoteCancelReturn(10, TimeUnit.SECONDS))
+      assertFalse(binding.awaitRemoteCancelReturn(id, 10, TimeUnit.SECONDS))
       verify(exactly = 1) { remote.cancel(any(), any(), any()) }
+    } finally { binding.close(); unmockkStatic(KeyCachingService::class) }
+  }
+
+  @Test fun `terminal callback after revocation cannot steal request from teardown`() {
+    val beforeCleanup = CountDownLatch(1)
+    val allowCleanup = CountDownLatch(1)
+    val callback = AtomicReference<ITranscriptionCallback>()
+    mockkStatic(KeyCachingService::class)
+    every { KeyCachingService.isLocked() } returns false
+    TranscriptionSessions.onUnlock()
+    val context = mockk<Context>(relaxed = true)
+    every { context.applicationContext } returns context
+    every { context.bindService(any<Intent>(), any<ServiceConnection>(), any<Int>()) } returns true
+    val identity = mockk<ScribeIdentity>()
+    every { identity.service() } returns VerifiedScribe(ComponentName("example", "example.Service"), Binder.getCallingUid())
+    val remote = mockk<ITranscriptionService>(relaxed = true)
+    every { remote.transcribe(any(), any(), any(), any(), any()) } answers { callback.set(arg(4)); secondArg<Long>() }
+    val binding = ScribeBinding(context, identity, { it.run() }, mockk(relaxed = true),
+      beforeTeardown = { beforeCleanup.countDown(); allowCleanup.await() })
+    fun field(name: String) = ScribeBinding::class.java.getDeclaredField(name).apply { isAccessible = true }
+    try {
+      assertTrue(binding.bind())
+      field("remote").set(binding, remote)
+      field("generation").setLong(binding, 1)
+      (field("ready").get(binding) as AtomicBoolean).set(true)
+      val id = binding.transcribe(ByteArrayInputStream(byteArrayOf()))
+      assertTrue(id > 0)
+      binding.releaseLocal()
+      assertTrue(beforeCleanup.await(10, TimeUnit.SECONDS))
+      callback.get().onError(1, id, 1)
+      allowCleanup.countDown()
+      assertTrue(binding.awaitRemoteCancelReturn(id, 10, TimeUnit.SECONDS))
+      verify(exactly = 1) { remote.cancel(1, id, any()) }
+    } finally { allowCleanup.countDown(); binding.close(); unmockkStatic(KeyCachingService::class) }
+  }
+
+  @Test fun `earlier confirmed cancellation cannot confirm a later failed request`() {
+    mockkStatic(KeyCachingService::class)
+    every { KeyCachingService.isLocked() } returns false
+    TranscriptionSessions.onUnlock()
+    val context = mockk<Context>(relaxed = true)
+    every { context.applicationContext } returns context
+    every { context.bindService(any<Intent>(), any<ServiceConnection>(), any<Int>()) } returns true
+    val identity = mockk<ScribeIdentity>()
+    every { identity.service() } returns VerifiedScribe(ComponentName("example", "example.Service"), 42)
+    val calls = AtomicInteger()
+    val remote = mockk<ITranscriptionService>(relaxed = true)
+    every { remote.transcribe(any(), any(), any(), any(), any()) } answers { secondArg<Long>() }
+    every { remote.cancel(any(), any(), any()) } answers { if (calls.incrementAndGet() == 2) throw IllegalStateException("unconfirmed") }
+    val binding = ScribeBinding(context, identity, { it.run() }, mockk(relaxed = true))
+    fun field(name: String) = ScribeBinding::class.java.getDeclaredField(name).apply { isAccessible = true }
+    try {
+      assertTrue(binding.bind())
+      field("remote").set(binding, remote)
+      field("generation").setLong(binding, 1)
+      (field("ready").get(binding) as AtomicBoolean).set(true)
+      val first = binding.transcribe(ByteArrayInputStream(byteArrayOf()))
+      assertTrue(first > 0 && binding.cancel())
+      val second = binding.transcribe(ByteArrayInputStream(byteArrayOf()))
+      assertTrue(second > 0 && second != first)
+      binding.releaseLocal()
+      assertFalse(binding.awaitRemoteCancelReturn(second, 10, TimeUnit.SECONDS))
+      verify(exactly = 1) { remote.cancel(1, first, any()) }
+      verify(exactly = 1) { remote.cancel(1, second, any()) }
     } finally { binding.close(); unmockkStatic(KeyCachingService::class) }
   }
 

@@ -6,6 +6,7 @@ package org.thoughtcrime.securesms.conversation.transcription
 
 import android.content.pm.PackageManager
 import android.content.ComponentName
+import android.content.Context
 import android.content.Intent
 import android.content.ServiceConnection
 import android.os.IBinder
@@ -168,24 +169,35 @@ class ScribeDeviceTest {
     val activeBinding = binding(activeListener)
     val freshBinding = binding(freshListener)
     val fixture = File(requireNotNull(context.getExternalFilesDir(null)), "speech.aac")
+    val keeperReady = CountDownLatch(1)
+    val keeper = object : ServiceConnection {
+      override fun onServiceConnected(name: ComponentName, binder: IBinder) { keeperReady.countDown() }
+      override fun onServiceDisconnected(name: ComponentName) { }
+    }
+    val service = requireNotNull(ScribeIdentity(context, ScribePolicy(signer, setOf(apk), info.longVersionCode)).service())
+    var keeperBound = false
     val blocked = object : InputStream() {
       override fun read(): Int { readStarted.countDown(); sourceClosed.await(30, TimeUnit.SECONDS); return -1 }
       override fun read(bytes: ByteArray, offset: Int, length: Int): Int = read()
       override fun close() { sourceClosed.countDown() }
     }
     try {
+      keeperBound = context.bindService(Intent().setComponent(service.component), keeper, Context.BIND_AUTO_CREATE)
+      assertTrue("fixture service connection failed", keeperBound)
+      assertTrue("fixture service did not connect", keeperReady.await(30, TimeUnit.SECONDS))
       assertTrue(pendingBinding.bind())
       assertTrue(pendingReady.await(30, TimeUnit.SECONDS))
       val id = pendingBinding.transcribe(fixture.inputStream())
       assertTrue(id > 0 && pendingResult.await(120, TimeUnit.SECONDS))
       assertTrue(activeBinding.bind())
       assertTrue(activeReady.await(30, TimeUnit.SECONDS))
-      assertTrue(activeBinding.transcribe(blocked) > 0)
+      val activeId = activeBinding.transcribe(blocked)
+      assertTrue(activeId > 0)
       assertTrue(readStarted.await(30, TimeUnit.SECONDS))
       InstrumentationRegistry.getInstrumentation().runOnMainSync { TranscriptionSessions.cancelAll() }
       assertTrue("source remained open after vault lock", sourceClosed.await(30, TimeUnit.SECONDS))
       assertTrue(activeClosed.await(30, TimeUnit.SECONDS))
-      assertTrue("active remote cancellation did not return normally", activeBinding.awaitRemoteCancelReturn(30, TimeUnit.SECONDS))
+      assertTrue("active remote cancellation did not return normally", activeBinding.awaitRemoteCancelReturn(activeId, 30, TimeUnit.SECONDS))
       assertTrue("source cleanup did not finish", ScribeSourceCleanupDispatcher.awaitIdle(30, TimeUnit.SECONDS))
       assertTrue(pendingBinding.takeResult(id) == null)
       assertTrue("locked binding accepted a new request", activeBinding.transcribe(InputStream.nullInputStream()) == 0L)
@@ -195,7 +207,12 @@ class ScribeDeviceTest {
       assertTrue(freshBinding.transcribe(fixture.inputStream()) > 0)
       assertTrue(freshResult.await(120, TimeUnit.SECONDS))
       assertTrue(freshId.get()?.let(freshBinding::takeResult)?.contains("country", ignoreCase = true) == true)
-    } finally { TranscriptionSessions.onUnlock(); pendingBinding.close(); activeBinding.close(); freshBinding.close(); executor.shutdownNow() }
+    } finally {
+      TranscriptionSessions.onUnlock()
+      pendingBinding.close(); activeBinding.close(); freshBinding.close()
+      if (keeperBound) context.unbindService(keeper)
+      executor.shutdownNow()
+    }
   }
 
   @Test fun publicSpeechThroughBrokerAndWorker() {
