@@ -2,16 +2,25 @@
 package org.thoughtcrime.securesms.conversation.transcription
 
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.click
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.dp
 import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -23,6 +32,61 @@ class InlineVoiceTranscriptionTest {
   @get:Rule val compose = createComposeRule()
   private val context get() = InstrumentationRegistry.getInstrumentation().targetContext
   private fun text(id: Int) = context.getString(id)
+
+  @Test fun reusedTranscriptUsesCurrentTextLayoutAndSeekCallback() {
+    var message by mutableStateOf(1)
+    var firstSeek = -1L
+    var secondSeek = -1L
+    val firstCallback: (Long) -> Unit = { firstSeek = it }
+    val secondCallback: (Long) -> Unit = { secondSeek = it }
+    val segment = VoiceTranscriptSegment("Hello", 12_000L, 13_000L)
+    compose.setContent {
+      MaterialTheme {
+        InlineVoiceTranscription(
+          state = VoiceTranscriptionState.Complete(listOf(segment), if (message == 1) "xx Hello alpha" else "x\n Hello beta"),
+          modelState = VoiceModelState.Ready,
+          onTranscribe = {}, onCancel = {},
+          onSeekToTimestamp = if (message == 1) firstCallback else secondCallback,
+          onInstallModel = {}, onCancelModelInstall = {}, onManageModel = {},
+          onImportModel = {}, onResumeModelInstall = {}, messageKey = message,
+          modifier = Modifier.width(212.dp)
+        )
+      }
+    }
+    fun tapHello(text: String) {
+      val layouts = mutableListOf<TextLayoutResult>()
+      compose.onNodeWithText(text).performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it.invoke(layouts) }
+      val position = layouts.single().getBoundingBox(4).center
+      compose.onNodeWithText(text).performTouchInput { click(position) }
+    }
+    tapHello("xx Hello alpha")
+    assertEquals(12_000L, firstSeek)
+    compose.runOnIdle { message = 2 }
+    tapHello("x\n Hello beta")
+    assertEquals(12_000L, secondSeek)
+    assertEquals(12_000L, firstSeek)
+  }
+
+  @Test fun busyModelCanBeRetriedWithoutOfferingTranscription() {
+    var model by mutableStateOf<VoiceModelState>(VoiceModelState.Busy)
+    var retries = 0
+    compose.setContent {
+      MaterialTheme {
+        InlineVoiceTranscription(
+          state = VoiceTranscriptionState.Idle, modelState = model,
+          onTranscribe = {}, onCancel = {}, onSeekToTimestamp = {},
+          onInstallModel = {}, onCancelModelInstall = {},
+          onManageModel = { retries++; model = VoiceModelState.Checking },
+          onImportModel = {}, onResumeModelInstall = {}, messageKey = 1
+        )
+      }
+    }
+    compose.onNodeWithText(text(R.string.CollieVoiceTranscription__model_busy)).assertIsDisplayed()
+    compose.onNodeWithContentDescription(text(R.string.CollieVoiceTranscription__transcribe)).assertDoesNotExist()
+    compose.onNodeWithText(text(R.string.CollieVoiceTranscription__retry)).performClick()
+    assertEquals(1, retries)
+    compose.onNodeWithText(text(R.string.CollieVoiceTranscription__model_busy)).assertDoesNotExist()
+  }
 
   @Test fun modelOnboardingSheetAndCancellationAreVisible() {
     var model by mutableStateOf<VoiceModelState>(VoiceModelState.NotInstalled)
@@ -138,14 +202,18 @@ class InlineVoiceTranscriptionTest {
           onInstallModel = {}, onCancelModelInstall = {}, onManageModel = {}, onImportModel = {}, onResumeModelInstall = {},
           messageKey = key,
           playbackPositionMs = playbackMs,
+          modifier = Modifier.width(212.dp),
           reducedMotion = true
         )
       }
     }
     // Collapsed hides 4th timestamp chip until expanded.
     compose.onNodeWithContentDescription(context.getString(R.string.CollieVoiceTranscription__seek_at, "0:07")).assertDoesNotExist()
+    compose.onNodeWithContentDescription(text(R.string.CollieVoiceTranscription__copy_transcript)).assertIsDisplayed()
+    compose.onNodeWithContentDescription(text(R.string.CollieVoiceTranscription__expand)).assertIsDisplayed()
     compose.onNodeWithContentDescription(text(R.string.CollieVoiceTranscription__expand)).performClick()
-    compose.onNodeWithContentDescription(context.getString(R.string.CollieVoiceTranscription__seek_at, "0:07")).assertIsDisplayed().performClick()
+    compose.onNodeWithContentDescription(text(R.string.CollieVoiceTranscription__collapse)).assertIsDisplayed()
+    compose.onNodeWithContentDescription(context.getString(R.string.CollieVoiceTranscription__seek_at, "0:07")).performScrollTo().assertIsDisplayed().performClick()
     assertEquals(7_000L, seek)
 
     // Active highlight underlines only the matching segment and clears in silence gaps.
@@ -164,6 +232,7 @@ class InlineVoiceTranscriptionTest {
     // Changing messageKey resets local expansion state.
     compose.runOnIdle { key = 2 }
     compose.onNodeWithContentDescription(context.getString(R.string.CollieVoiceTranscription__seek_at, "0:07")).assertDoesNotExist()
+    compose.onNodeWithContentDescription(context.getString(R.string.CollieVoiceTranscription__seek_at, "0:00")).assertIsDisplayed()
   }
 
   @Test fun runningTranscriptShowsPreviewAndCanBeCancelled() {

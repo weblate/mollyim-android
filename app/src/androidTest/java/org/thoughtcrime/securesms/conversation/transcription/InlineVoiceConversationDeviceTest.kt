@@ -30,6 +30,8 @@ import org.junit.runner.RunWith
 import org.thoughtcrime.securesms.MainActivity
 import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.conversation.ConversationIntents
+import org.thoughtcrime.securesms.conversation.textonly.ChatTextOnlyMode
+import org.thoughtcrime.securesms.conversation.textonly.ChatTextOnlyModeDialogs
 import org.thoughtcrime.securesms.database.AttachmentTable
 import org.thoughtcrime.securesms.database.MessageType
 import org.thoughtcrime.securesms.database.SignalDatabase
@@ -70,6 +72,7 @@ class InlineVoiceConversationDeviceTest {
     override fun transcribe(source: VoiceNoteSource) { requested = source; state.value = ScribeState.Transcribing(source, emptyList()) }
     override fun installNetwork() = Unit
     override fun installOffline(asr: Uri, vad: Uri) = Unit
+    override fun retry() = Unit
     override fun close() { closed = true }
   }
 
@@ -108,6 +111,71 @@ class InlineVoiceConversationDeviceTest {
         waitUntil("Deleting a recycled note did not close its active controller") { active.closed }
       }
     } finally {
+      if (SignalDatabase.messages.getMessageRecordOrNull(message) != null) SignalDatabase.messages.deleteMessage(message)
+    }
+  }
+
+  @Test fun textOnlyConfirmationGuardsTranscriptionAndTimestampSeek() {
+    assumeTrue("Requires TrailBlazer Beta text-only mode", CollieFlags.voiceTranscription && CollieFlags.textOnlyMode)
+    val recipient = harness.others.single()
+    val thread = SignalDatabase.threads.getOrCreateThreadIdFor(Recipient.resolved(recipient))
+    val message = insert(thread, byteArrayOf(1, 2, 3, 4), voiceNote = true)
+    val record = requireNotNull(SignalDatabase.messages.getMessageRecordOrNull(message)).withAttachments()
+    val source = requireNotNull(VoiceNoteSource.from(record))
+    val controllers = CopyOnWriteArrayList<FakeController>()
+    val sought = AtomicReference<Pair<Long, Long>>()
+    val device = UiDevice.getInstance(instrumentation)
+    ChatTextOnlyMode.setEnabled(recipient.toLong(), true)
+    try {
+      ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+        lateinit var root: LinearLayout
+        scenario.onActivity { activity ->
+          root = LinearLayout(activity).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = android.view.Gravity.CENTER_VERTICAL
+            addView(View(activity).apply { id = R.id.audio_view }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 1))
+          }
+          activity.findViewById<ViewGroup>(android.R.id.content).addView(root)
+          val rows = InlineVoiceRows(activity, thread, {}, {}, { _, id, position -> sought.set(id to position) },
+            confirmMedia = { action -> ChatTextOnlyModeDialogs.confirmOpenIfNeeded(activity, recipient) { action() } },
+            configured = true) { FakeController().also { controllers.add(it) } }
+          rows.bind(root, record)
+        }
+        assertRowReady(device, scenario, root, source, controllers, "Text-only row")
+        val transcribe = By.desc(harness.context.getString(R.string.CollieVoiceTranscription__transcribe))
+        val open = By.text(harness.context.getString(R.string.ChatTextOnlyMode__confirm_open_action))
+        val cancel = By.text(harness.context.getString(android.R.string.cancel))
+        device.findObject(transcribe).click()
+        assertTrue("Transcription confirmation missing", device.wait(Until.hasObject(open), 10_000))
+        device.findObject(cancel).click()
+        instrumentation.waitForIdleSync()
+        assertNull("Dismissal started transcription", controllers.last().requested)
+        device.findObject(transcribe).click()
+        assertTrue(device.wait(Until.hasObject(open), 10_000))
+        device.findObject(open).click()
+        waitUntil("Confirmation did not start transcription") { controllers.last().requested == source }
+        instrumentation.runOnMainSync { controllers.last().state.value = ScribeState.Result(source, "Second transcript", listOf(ScribeSegment(12_000, 13_000, "Second transcript"))) }
+        assertTrue(device.wait(Until.hasObject(By.text("0:12")), 10_000))
+        device.findObject(By.text("0:12")).click()
+        assertTrue("Seek confirmation missing", device.wait(Until.hasObject(open), 10_000))
+        device.findObject(cancel).click()
+        instrumentation.waitForIdleSync()
+        assertNull("Dismissal sought audio", sought.get())
+        device.findObject(By.text("0:12")).click()
+        assertTrue(device.wait(Until.hasObject(open), 10_000))
+        device.findObject(open).click()
+        waitUntil("Confirmation did not seek audio") { sought.get() != null }
+        assertEquals(message to 12_000L, sought.get())
+        sought.set(null)
+        device.findObject(By.text("0:12")).click()
+        assertTrue(device.wait(Until.hasObject(open), 10_000))
+        SignalDatabase.messages.deleteMessage(message)
+        device.findObject(open).click()
+        assertTrue("Deleted transcript remained visible", device.wait(Until.gone(By.text("Second transcript")), 10_000))
+        assertNull("Confirmation sought a deleted note", sought.get())
+      }
+    } finally {
+      ChatTextOnlyMode.setEnabled(recipient.toLong(), false)
       if (SignalDatabase.messages.getMessageRecordOrNull(message) != null) SignalDatabase.messages.deleteMessage(message)
     }
   }
@@ -233,6 +301,36 @@ class InlineVoiceConversationDeviceTest {
     }
   }
 
+  @Test fun busyModelRetryRechecksTheRealCompanion() {
+    assumeTrue("Set scribeFixtureTest=true for the provisioned companion fixture", InstrumentationRegistry.getArguments().getString("scribeFixtureTest") == "true")
+    assumeTrue("Requires TrailBlazer Beta", CollieFlags.voiceTranscription)
+    assertNotNull("Install the companion pinned by this build", ScribeIdentity(harness.context, ScribePolicy.configured()).service())
+    val audio = File(requireNotNull(harness.context.getExternalFilesDir(null)), "speech.aac").readBytes()
+    val thread = SignalDatabase.threads.getOrCreateThreadIdFor(Recipient.resolved(harness.others.single()))
+    val message = try { insert(thread, audio, voiceNote = true) } finally { audio.fill(0) }
+    // Hold the real process-wide provisioning slot on the test thread, making the
+    // controller's authenticated status query deterministically encounter contention.
+    val field = ScribeModelProvisioner::class.java.getDeclaredField("installationLock").apply { isAccessible = true }
+    val slot = field.get(null) as java.util.concurrent.locks.ReentrantLock
+    slot.lock()
+    try {
+      withConversation(thread) {
+        val device = UiDevice.getInstance(instrumentation)
+        val busy = By.text(harness.context.getString(R.string.CollieVoiceTranscription__model_busy))
+        assertTrue("Real controller did not report the busy provisioning slot", device.wait(Until.hasObject(busy), 30_000))
+        val retry = By.text(harness.context.getString(R.string.CollieVoiceTranscription__retry))
+        assertTrue("Busy retry action was not available", device.wait(Until.hasObject(retry), 10_000))
+        slot.unlock()
+        device.findObject(retry).click()
+        val transcribe = By.desc(harness.context.getString(R.string.CollieVoiceTranscription__transcribe))
+        assertTrue("Authenticated retry did not return the installed model to Ready", device.wait(Until.hasObject(transcribe), 30_000))
+      }
+    } finally {
+      if (slot.isHeldByCurrentThread) slot.unlock()
+      SignalDatabase.messages.deleteMessage(message)
+    }
+  }
+
   @Test fun importsPublicModelsAndTranscribesStoredConversationVoiceNote() {
     assumeTrue("Set scribeImportFixtureTest=true for the clean companion and public model fixtures", InstrumentationRegistry.getArguments().getString("scribeImportFixtureTest") == "true")
     assumeTrue("Requires TrailBlazer Beta", CollieFlags.voiceTranscription)
@@ -272,6 +370,11 @@ class InlineVoiceConversationDeviceTest {
         device.findObject(transcribe).click()
         val transcript = By.text(Pattern.compile(".*country.*", Pattern.CASE_INSENSITIVE or Pattern.DOTALL))
         assertTrue("Stored public speech fixture did not produce the expected word 'country'", device.wait(Until.hasObject(transcript), 120_000))
+        val expand = By.desc(harness.context.getString(R.string.CollieVoiceTranscription__expand))
+        assertTrue("Expand action must be available", device.wait(Until.hasObject(expand), 10_000))
+        device.findObject(expand).click()
+        val collapse = By.desc(harness.context.getString(R.string.CollieVoiceTranscription__collapse))
+        assertTrue("Expanded transcript must expose collapse", device.wait(Until.hasObject(collapse), 10_000))
       }
     } finally {
       val sourcesAfter = downloadSourceIds()

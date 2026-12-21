@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="CollieVoiceTranscription__model_busy">Model setup is busy. Try again shortly.</string>
     <string name="CollieVoiceTranscription__transcribe">Transcribe voice note</string>
     <string name="CollieVoiceTranscription__transcribe_short">Transcribe</string>
     <string name="CollieVoiceTranscription__install_model">Install transcription model</string>

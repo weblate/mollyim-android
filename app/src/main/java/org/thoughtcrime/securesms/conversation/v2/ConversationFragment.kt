@@ -3011,6 +3011,9 @@ class ConversationFragment :
         importModel = { voicePickerActive = true; voiceAsrPicker.launch(arrayOf("*/*")) },
         clearPicker = { voicePickerActive = false; selectedVoiceAsr = null },
         seek = { uri, messageId, positionMs -> getVoiceNoteMediaController().startSinglePlaybackAt(uri, messageId, positionMs) },
+        confirmMedia = { action ->
+          ChatTextOnlyModeDialogs.confirmOpenIfNeeded(requireContext(), viewModel.recipientSnapshot?.id ?: args.recipientId) { action() }
+        },
         playbackToken = { getVoiceNoteMediaController().playbackToken(it) },
         playbackState = getVoiceNoteMediaController().voiceNotePlaybackState
       )

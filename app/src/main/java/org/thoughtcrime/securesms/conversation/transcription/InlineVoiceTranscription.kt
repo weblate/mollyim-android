@@ -15,7 +15,6 @@ import android.content.Context
 import android.os.Build
 import android.os.PersistableBundle
 import android.provider.Settings
-import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
@@ -23,6 +22,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -56,8 +56,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -70,6 +72,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
@@ -120,6 +123,7 @@ sealed interface VoiceModelState {
   data class Installing(val progress: Float? = null, val canPause: Boolean = false, val activating: Boolean = false) : VoiceModelState
   data object Paused : VoiceModelState
   data object Ready : VoiceModelState
+  data object Busy : VoiceModelState
   data object Unavailable : VoiceModelState
 }
 
@@ -412,6 +416,22 @@ fun InlineVoiceTranscription(
 
       VoiceModelState.Ready -> Unit
 
+      VoiceModelState.Busy -> {
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+          Text(
+            text = stringResource(R.string.CollieVoiceTranscription__model_busy),
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.secondaryText,
+            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
+          )
+          CompactTextAction(
+            label = stringResource(R.string.CollieVoiceTranscription__retry),
+            colors = colors,
+            onClick = onManageModel
+          )
+        }
+      }
+
       VoiceModelState.Unavailable -> {
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
           Text(
@@ -583,7 +603,10 @@ private fun CompletedTranscriptBlock(
   reducedMotion: Boolean
 ) {
   val context = LocalContext.current
-  var textLayoutResult by remember(messageKey, presentation.canonicalText) { mutableStateOf<TextLayoutResult?>(null) }
+  // Only publish the placed layout. Draw observes it so a change refreshes the highlight
+  // without letting provisional measurements drive composition or layout.
+  val textLayoutResult = remember(messageKey, presentation.canonicalText) { mutableStateOf<TextLayoutResult?>(null) }
+  val currentSeek by rememberUpdatedState(onSeekToTimestamp)
   var textOverflowsCollapsed by remember(messageKey, presentation.canonicalText) { mutableStateOf(false) }
 
   val activeSegment = remember(presentation.alignedSegments, playbackPositionMs) {
@@ -625,6 +648,10 @@ private fun CompletedTranscriptBlock(
   val singleSeekSegment = seekableAligned.singleOrNull()
 
   val canExpand = presentation.exceedsCollapsedThreshold || textOverflowsCollapsed
+  // Compose can measure a row at provisional widths before placing it in the bubble.
+  // Only the placed width may decide whether the transcript actually overflows.
+  val placedWidth = remember(messageKey, presentation.canonicalText) { intArrayOf(0) }
+  val layoutsByWidth = remember(messageKey, annotatedText, isExpanded) { linkedMapOf<Int, TextLayoutResult>() }
   val visibleMarkers = if (isExpanded) {
     presentation.seekMarkers
   } else {
@@ -632,18 +659,19 @@ private fun CompletedTranscriptBlock(
   }
   val activeMarkerTimestamp = activeSegment?.startMs
 
-  val containerModifier = if (reducedMotion) {
-    Modifier.fillMaxWidth()
-  } else {
-    Modifier.fillMaxWidth().animateContentSize(animationSpec = tween(durationMillis = 180))
-  }
-
-  Column(modifier = containerModifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+  Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
     val textModifier = Modifier
       .fillMaxWidth()
       .padding(top = 2.dp)
+      .onGloballyPositioned { coordinates ->
+        placedWidth[0] = coordinates.size.width
+        layoutsByWidth[placedWidth[0]]?.let { layout ->
+          textLayoutResult.value = layout
+          if (!isExpanded) textOverflowsCollapsed = layout.hasVisualOverflow
+        }
+      }
       .drawBehind {
-        val layout = textLayoutResult ?: return@drawBehind
+        val layout = textLayoutResult.value ?: return@drawBehind
         val active = activeSegment ?: return@drawBehind
         if (highlightAlpha <= 0f || layout.lineCount <= 0) return@drawBehind
         val textLength = layout.layoutInput.text.length
@@ -681,17 +709,20 @@ private fun CompletedTranscriptBlock(
       }
       .then(
         if (seekableAligned.isNotEmpty()) {
-          Modifier.pointerInput(seekableAligned) {
+          Modifier.pointerInput(seekableAligned, messageKey, presentation.canonicalText) {
             detectTapGestures { tapOffset ->
-              val layout = textLayoutResult ?: return@detectTapGestures
+              val layout = textLayoutResult.value ?: return@detectTapGestures
               if (tapOffset.y < 0f || tapOffset.y >= layout.size.height) return@detectTapGestures
               val charOffset = layout.getOffsetForPosition(tapOffset)
               val line = layout.getLineForOffset(charOffset)
               val visibleEnd = layout.getLineEnd(line, visibleEnd = true)
-              if (charOffset >= visibleEnd || charOffset >= layout.layoutInput.text.length) return@detectTapGestures
-              if (layout.isLineEllipsized(line) && charOffset >= visibleEnd - 1) return@detectTapGestures
-              if (!layout.getBoundingBox(charOffset).contains(tapOffset)) return@detectTapGestures
-              findSeekableSegmentAtOffset(seekableAligned, charOffset)?.startMs?.let(onSeekToTimestamp)
+              val lineStart = layout.getLineStart(line)
+              val glyphOffset = listOf(charOffset, charOffset - 1).firstOrNull { offset ->
+                offset >= lineStart && offset < visibleEnd && offset < layout.layoutInput.text.length &&
+                  !(layout.isLineEllipsized(line) && offset >= visibleEnd - 1) &&
+                  layout.getBoundingBox(offset).contains(tapOffset)
+              } ?: return@detectTapGestures
+              findSeekableSegmentAtOffset(seekableAligned, glyphOffset)?.startMs?.let(currentSeek)
             }
           }
         } else {
@@ -725,29 +756,39 @@ private fun CompletedTranscriptBlock(
       maxLines = if (isExpanded) Int.MAX_VALUE else COLLAPSED_TRANSCRIPT_MAX_LINES,
       overflow = TextOverflow.Ellipsis,
       onTextLayout = { layout ->
-        textLayoutResult = layout
-        if (!isExpanded) {
-          textOverflowsCollapsed = layout.hasVisualOverflow
+        layoutsByWidth[layout.size.width] = layout
+        if (layoutsByWidth.size > 8) layoutsByWidth.remove(layoutsByWidth.keys.first())
+        if (layout.size.width == placedWidth[0]) {
+          textLayoutResult.value = layout
+          if (!isExpanded) textOverflowsCollapsed = layout.hasVisualOverflow
         }
       },
       modifier = textModifier
     )
+
+    if (visibleMarkers.isNotEmpty()) {
+      val markerScroll = key(messageKey) { rememberScrollState() }
+      Row(
+        modifier = Modifier.fillMaxWidth().horizontalScroll(markerScroll),
+        horizontalArrangement = Arrangement.spacedBy(2.dp)
+      ) {
+        visibleMarkers.forEach { marker ->
+          val isActiveMarker = activeMarkerTimestamp != null && activeMarkerTimestamp == marker.timestampMs
+          TimestampChip(
+            marker = marker,
+            isActive = isActiveMarker,
+            colors = colors,
+            onClick = { onSeekToTimestamp(marker.timestampMs) }
+          )
+        }
+      }
+    }
 
     FlowRow(
       modifier = Modifier.fillMaxWidth(),
       horizontalArrangement = Arrangement.spacedBy(2.dp),
       verticalArrangement = Arrangement.spacedBy(0.dp)
     ) {
-      visibleMarkers.forEach { marker ->
-        val isActiveMarker = activeMarkerTimestamp != null && activeMarkerTimestamp == marker.timestampMs
-        TimestampChip(
-          marker = marker,
-          isActive = isActiveMarker,
-          colors = colors,
-          onClick = { onSeekToTimestamp(marker.timestampMs) }
-        )
-      }
-
       CompactUtilityChip(
         label = stringResource(if (copiedRecently) R.string.CollieVoiceTranscription__copied else R.string.CollieVoiceTranscription__copy),
         icon = if (copiedRecently) SignalIcons.Check else SignalIcons.Copy,

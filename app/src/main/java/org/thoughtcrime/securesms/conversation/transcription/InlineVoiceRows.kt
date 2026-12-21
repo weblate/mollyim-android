@@ -40,6 +40,7 @@ internal interface InlineVoiceController : AutoCloseable {
   fun transcribe(source: VoiceNoteSource)
   fun installNetwork()
   fun installOffline(asr: Uri, vad: Uri)
+  fun retry()
 }
 
 private class RealInlineVoiceController(context: android.content.Context) : InlineVoiceController {
@@ -49,6 +50,7 @@ private class RealInlineVoiceController(context: android.content.Context) : Inli
   override fun transcribe(source: VoiceNoteSource) = delegate.transcribe(source)
   override fun installNetwork() = delegate.installNetwork()
   override fun installOffline(asr: Uri, vad: Uri) = delegate.installOffline(asr, vad)
+  override fun retry() = delegate.retry()
   override fun close() = delegate.close()
 }
 
@@ -59,6 +61,7 @@ internal class InlineVoiceRows(
   private val importModel: () -> Unit,
   private val clearPicker: () -> Unit,
   private val seek: (Uri, Long, Long) -> Unit,
+  private val confirmMedia: (() -> Unit) -> Unit = { it() },
   private val configured: Boolean = ScribePolicy.configured().isConfigured(),
   private val playbackToken: (Uri) -> Pair<Long, Long> = { 0L to 0L },
   private val playbackState: LiveData<VoiceNotePlaybackState>? = null,
@@ -186,19 +189,21 @@ internal class InlineVoiceRows(
           )
           InlineVoiceTranscription(
             state = state, modelState = model, messageKey = source,
-            onTranscribe = { withCurrent(root, row) { start(source) } },
+            onTranscribe = { confirmMedia { withCurrent(root, row) { start(source) } } },
             onCancel = { if (activeSource == source) resetController() },
             onSeekToTimestamp = { position ->
               val uri = row.audioUri
               val request = ++seekGeneration
               if (uri != null) {
                 val playbackRequest = playbackToken(uri)
-                withCurrent(root, row) { if (request == seekGeneration && playbackRequest == playbackToken(uri)) seek(uri, source.messageId, position) }
+                confirmMedia {
+                  withCurrent(root, row) { if (request == seekGeneration && playbackRequest == playbackToken(uri)) seek(uri, source.messageId, position) }
+                }
               }
             },
             onInstallModel = { pausedDownload = false; controller?.installNetwork() },
             onCancelModelInstall = { pausedDownload = false; resumeDownload = false; clearPicker(); resetController() },
-            onManageModel = { resetController() },
+            onManageModel = { if (model == VoiceModelState.Busy) controller?.retry() else resetController() },
             onImportModel = importModel,
             onResumeModelInstall = { pausedDownload = false; resumeDownload = true; resetController() },
             onPauseModelInstall = { pausedDownload = true; resetController() },
@@ -289,6 +294,7 @@ internal class InlineVoiceRows(
           ScribeState.NeedsModel -> if (pausedDownload) VoiceModelState.Paused else VoiceModelState.NotInstalled
           is ScribeState.Installing -> VoiceModelState.Installing(if (state.total > 0) state.bytes.toFloat() / state.total else null, canPause = state.phase == ScribeInstallPhase.NETWORK, activating = state.phase == ScribeInstallPhase.ACTIVATING)
           ScribeState.Ready, is ScribeState.Transcribing, is ScribeState.Result -> VoiceModelState.Ready
+          ScribeState.Busy -> VoiceModelState.Busy
           ScribeState.Error -> VoiceModelState.Unavailable
           else -> VoiceModelState.Unavailable
         }
