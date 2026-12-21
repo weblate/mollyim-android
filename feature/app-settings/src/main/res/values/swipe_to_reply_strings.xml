@@ -4,4 +4,6 @@
     <!-- These are physical directions. The app maps them to the layout direction. -->
     <string name="CollieSwipeToReply__left">Swipe left</string>
     <string name="CollieSwipeToReply__right">Swipe right</string>
+    <string name="CollieSwipeToReply__left_short">Left</string>
+    <string name="CollieSwipeToReply__right_short">Right</string>
 </resources>
