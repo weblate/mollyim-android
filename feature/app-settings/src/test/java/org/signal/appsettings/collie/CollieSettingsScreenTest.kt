@@ -633,7 +633,9 @@ class CollieSettingsScreenTest {
 
     assertThat(committedMasks).isEqualTo(emptyList())
     assertThat(selectedModes).isEqualTo(0)
-    composeTestRule.onNodeWithText(context.getString(R.string.UsbLockSettings__preset_off)).assertIsDisplayed()
+    val titleAfterCancel = composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.PRESET_TITLE)
+      .fetchSemanticsNode().config[SemanticsProperties.Text].joinToString("")
+    assertThat(titleAfterCancel).isEqualTo(context.getString(R.string.UsbLockSettings__preset_off))
   }
 
   @Test
