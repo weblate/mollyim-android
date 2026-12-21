@@ -13,6 +13,7 @@ import org.signal.emoji.EmojiUtil
 import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.notifications.profiles.NotificationProfileId
+import java.util.UUID
 
 /**
  * Semantic delivery tier for a reaction notification.
@@ -106,12 +107,26 @@ enum class ReactionEmojiClass(
   }
 }
 
+data class CustomEmojiGroup(
+  val id: String = UUID.randomUUID().toString(),
+  val name: String,
+  val emojis: List<String>
+) {
+  val previewEmoji: String
+    get() = emojis.firstOrNull() ?: "\u2728"
+
+  fun contains(canonicalEmoji: String, canonicalize: (String) -> String = ::defaultCanonicalEmoji): Boolean {
+    return emojis.any { canonicalize(it) == canonicalEmoji }
+  }
+}
+
 data class ReactionBucketRule(
   val emojis: List<String> = emptyList(),
-  val classes: List<ReactionEmojiClass> = emptyList()
+  val classes: List<ReactionEmojiClass> = emptyList(),
+  val customGroupIds: List<String> = emptyList()
 ) {
   val isEmpty: Boolean
-    get() = emojis.isEmpty() && classes.isEmpty()
+    get() = emojis.isEmpty() && classes.isEmpty() && customGroupIds.isEmpty()
 }
 
 /**
@@ -125,7 +140,8 @@ data class ReactionNotificationRules(
   val noisy: ReactionBucketRule = ReactionBucketRule(),
   val silent: ReactionBucketRule = ReactionBucketRule(),
   val off: ReactionBucketRule = ReactionBucketRule(),
-  val unassigned: ReactionDeliveryTier = ReactionDeliveryTier.NOISY
+  val unassigned: ReactionDeliveryTier = ReactionDeliveryTier.NOISY,
+  val customGroups: List<CustomEmojiGroup> = emptyList()
 ) {
   fun bucket(tier: ReactionDeliveryTier): ReactionBucketRule = when (tier) {
     ReactionDeliveryTier.NOISY -> noisy
@@ -195,6 +211,70 @@ data class ReactionNotificationRules(
     )
   }
 
+  fun customGroup(groupId: String): CustomEmojiGroup? = customGroups.firstOrNull { it.id == groupId }
+
+  fun customGroupBucket(groupId: String): ReactionDeliveryTier? = when {
+    groupId in noisy.customGroupIds -> ReactionDeliveryTier.NOISY
+    groupId in silent.customGroupIds -> ReactionDeliveryTier.SILENT
+    groupId in off.customGroupIds -> ReactionDeliveryTier.OFF
+    else -> null
+  }
+
+  /**
+   * Creates or updates a user-defined [CustomEmojiGroup], canonicalizing its emojis.
+   * When [assignToTier] is non-null, routes the group exclusively into that bucket.
+   */
+  fun upsertCustomGroup(
+    group: CustomEmojiGroup,
+    assignToTier: ReactionDeliveryTier? = null,
+    canonicalize: (String) -> String = ::defaultCanonicalEmoji
+  ): Pair<ReactionNotificationRules, ReactionDeliveryTier?> {
+    val cleanName = group.name.trim().take(ReactionNotificationRulesCodec.MAX_GROUP_NAME_LENGTH)
+    val cleanEmojis = group.emojis.map { canonicalize(it).trim() }.filter { it.isNotEmpty() }.distinct()
+    if (cleanName.isEmpty() || cleanEmojis.isEmpty()) return this to null
+
+    val normalized = group.copy(name = cleanName, emojis = cleanEmojis)
+    val updatedGroups = if (customGroups.any { it.id == normalized.id }) {
+      customGroups.map { if (it.id == normalized.id) normalized else it }
+    } else {
+      customGroups + normalized
+    }
+    val withGroup = copy(customGroups = updatedGroups)
+    return if (assignToTier != null) {
+      withGroup.withCustomGroupInBucket(normalized.id, assignToTier)
+    } else {
+      withGroup to null
+    }
+  }
+
+  fun withCustomGroupInBucket(
+    groupId: String,
+    target: ReactionDeliveryTier
+  ): Pair<ReactionNotificationRules, ReactionDeliveryTier?> {
+    if (customGroup(groupId) == null) return this to null
+    val previousBucket = customGroupBucket(groupId)
+    val cleaned = withoutCustomGroupFromBuckets(groupId)
+    val updated = cleaned.updateBucket(target) { bucket ->
+      bucket.copy(customGroupIds = (bucket.customGroupIds + groupId).distinct())
+    }
+    val movedFrom = previousBucket?.takeIf { it != target }
+    return updated to movedFrom
+  }
+
+  fun withoutCustomGroupFromBuckets(groupId: String): ReactionNotificationRules {
+    return copy(
+      noisy = noisy.copy(customGroupIds = noisy.customGroupIds.filterNot { it == groupId }),
+      silent = silent.copy(customGroupIds = silent.customGroupIds.filterNot { it == groupId }),
+      off = off.copy(customGroupIds = off.customGroupIds.filterNot { it == groupId })
+    )
+  }
+
+  fun deleteCustomGroup(groupId: String): ReactionNotificationRules {
+    return withoutCustomGroupFromBuckets(groupId).copy(
+      customGroups = customGroups.filterNot { it.id == groupId }
+    )
+  }
+
   /**
    * Resolves the delivery tier for [emoji].
    * Precedence:
@@ -242,9 +322,25 @@ data class ReactionNotificationRules(
     val canonical = canonicalize(emoji).trim()
     if (canonical.isNotEmpty()) {
       explicitEmojiBucket(canonical, canonicalize)?.let { return it }
+      customGroupBucketForEmoji(canonical, canonicalize)?.let { return it }
       classBucketForEmoji(canonical, canonicalize)?.let { return it }
     }
     return unassigned
+  }
+
+  private fun customGroupBucketForEmoji(
+    canonical: String,
+    canonicalize: (String) -> String
+  ): ReactionDeliveryTier? {
+    fun matches(groupIds: List<String>): Boolean = groupIds.any { id ->
+      customGroup(id)?.contains(canonical, canonicalize) == true
+    }
+    return when {
+      matches(noisy.customGroupIds) -> ReactionDeliveryTier.NOISY
+      matches(silent.customGroupIds) -> ReactionDeliveryTier.SILENT
+      matches(off.customGroupIds) -> ReactionDeliveryTier.OFF
+      else -> null
+    }
   }
 
   private fun explicitEmojiBucket(
@@ -317,6 +413,9 @@ object ReactionNotificationRulesCodec {
   private const val VERSION = 1
   private const val MAX_EMOJIS_PER_BUCKET = 256
   private const val MAX_EMOJI_LENGTH = 32
+  internal const val MAX_CUSTOM_GROUPS = 32
+  internal const val MAX_GROUP_NAME_LENGTH = 40
+  private const val MAX_GROUP_ID_LENGTH = 64
 
   private val mapper = ObjectMapper()
     .enable(JsonParser.Feature.STRICT_DUPLICATE_DETECTION)
@@ -329,12 +428,25 @@ object ReactionNotificationRulesCodec {
     root.set<com.fasterxml.jackson.databind.JsonNode>("noisy", encodeBucket(rules.noisy))
     root.set<com.fasterxml.jackson.databind.JsonNode>("silent", encodeBucket(rules.silent))
     root.set<com.fasterxml.jackson.databind.JsonNode>("off", encodeBucket(rules.off))
+    if (rules.customGroups.isNotEmpty()) {
+      val groupsArray = root.putArray("customGroups")
+      rules.customGroups.forEach { group ->
+        val node = mapper.createObjectNode()
+        node.put("id", group.id)
+        node.put("name", group.name)
+        node.putArray("emojis").apply { group.emojis.forEach(::add) }
+        groupsArray.add(node)
+      }
+    }
     return mapper.writeValueAsString(root)
   }
 
   private fun encodeBucket(bucket: ReactionBucketRule) = mapper.createObjectNode().apply {
     putArray("emojis").apply { bucket.emojis.forEach(::add) }
     putArray("classes").apply { bucket.classes.forEach { add(it.id) } }
+    if (bucket.customGroupIds.isNotEmpty()) {
+      putArray("customGroupIds").apply { bucket.customGroupIds.forEach(::add) }
+    }
   }
 
   fun decodeRulesOrDefault(raw: String?): ReactionNotificationRules {
@@ -347,28 +459,61 @@ object ReactionNotificationRulesCodec {
     require(root.isObject) { "Rules JSON must be an object" }
     require(root.path("version").isInt && root.path("version").intValue() == VERSION) { "Unsupported version" }
     val unassigned = requireNotNull(ReactionDeliveryTier.fromWireName(root.path("unassigned").asText(null))) { "Invalid unassigned tier" }
-    val noisy = decodeBucket(root.path("noisy"))
-    val silent = decodeBucket(root.path("silent"))
-    val off = decodeBucket(root.path("off"))
-    return ReactionNotificationRules(noisy = noisy, silent = silent, off = off, unassigned = unassigned)
+    val customGroups = decodeCustomGroups(root.path("customGroups"))
+    val validGroupIds = customGroups.map { it.id }.toSet()
+    val noisy = decodeBucket(root.path("noisy"), validGroupIds)
+    val silent = decodeBucket(root.path("silent"), validGroupIds)
+    val off = decodeBucket(root.path("off"), validGroupIds)
+    return ReactionNotificationRules(
+      noisy = noisy,
+      silent = silent,
+      off = off,
+      unassigned = unassigned,
+      customGroups = customGroups
+    )
   }
 
-  private fun decodeBucket(node: com.fasterxml.jackson.databind.JsonNode): ReactionBucketRule {
+  private fun decodeCustomGroups(node: com.fasterxml.jackson.databind.JsonNode): List<CustomEmojiGroup> {
+    if (node.isMissingNode || node.isNull) return emptyList()
+    require(node.isArray && node.size() <= MAX_CUSTOM_GROUPS) { "Invalid customGroups array" }
+    val seenIds = mutableSetOf<String>()
+    return node.map { item ->
+      require(item.isObject) { "Custom group must be an object" }
+      val idNode = item.path("id")
+      require(idNode.isTextual) { "Custom group id must be text" }
+      val id = idNode.textValue().trim()
+      require(id.isNotEmpty() && id.length <= MAX_GROUP_ID_LENGTH && seenIds.add(id)) { "Invalid custom group id" }
+
+      val nameNode = item.path("name")
+      require(nameNode.isTextual) { "Custom group name must be text" }
+      val name = nameNode.textValue().trim()
+      require(name.isNotEmpty() && name.length <= MAX_GROUP_NAME_LENGTH) { "Invalid custom group name" }
+
+      val emojis = decodeEmojiArray(item.path("emojis"))
+      require(emojis.isNotEmpty()) { "Custom group must contain at least one emoji" }
+      CustomEmojiGroup(id = id, name = name, emojis = emojis)
+    }
+  }
+
+  private fun decodeEmojiArray(emojisNode: com.fasterxml.jackson.databind.JsonNode): List<String> {
+    if (emojisNode.isMissingNode || emojisNode.isNull) return emptyList()
+    require(emojisNode.isArray && emojisNode.size() <= MAX_EMOJIS_PER_BUCKET) { "Invalid emojis array" }
+    return emojisNode.map { item ->
+      require(item.isTextual) { "Emoji must be text" }
+      val text = item.textValue().trim()
+      require(text.isNotEmpty() && text.length <= MAX_EMOJI_LENGTH) { "Invalid emoji length" }
+      text
+    }.distinct()
+  }
+
+  private fun decodeBucket(
+    node: com.fasterxml.jackson.databind.JsonNode,
+    validGroupIds: Set<String>
+  ): ReactionBucketRule {
     if (node.isMissingNode || node.isNull) return ReactionBucketRule()
     require(node.isObject) { "Bucket must be an object" }
 
-    val emojisNode = node.path("emojis")
-    val emojis = if (emojisNode.isMissingNode || emojisNode.isNull) {
-      emptyList()
-    } else {
-      require(emojisNode.isArray && emojisNode.size() <= MAX_EMOJIS_PER_BUCKET) { "Invalid emojis array" }
-      emojisNode.map { item ->
-        require(item.isTextual) { "Emoji must be text" }
-        val text = item.textValue().trim()
-        require(text.isNotEmpty() && text.length <= MAX_EMOJI_LENGTH) { "Invalid emoji length" }
-        text
-      }.distinct()
-    }
+    val emojis = decodeEmojiArray(node.path("emojis"))
 
     val classesNode = node.path("classes")
     val classes = if (classesNode.isMissingNode || classesNode.isNull) {
@@ -381,7 +526,20 @@ object ReactionNotificationRulesCodec {
       }.distinct()
     }
 
-    return ReactionBucketRule(emojis = emojis, classes = classes)
+    val customGroupIdsNode = node.path("customGroupIds")
+    val customGroupIds = if (customGroupIdsNode.isMissingNode || customGroupIdsNode.isNull) {
+      emptyList()
+    } else {
+      require(customGroupIdsNode.isArray) { "Invalid customGroupIds array" }
+      customGroupIdsNode.map { item ->
+        require(item.isTextual) { "Custom group id must be text" }
+        val id = item.textValue().trim()
+        require(id in validGroupIds) { "Unknown custom group id: $id" }
+        id
+      }.distinct()
+    }
+
+    return ReactionBucketRule(emojis = emojis, classes = classes, customGroupIds = customGroupIds)
   }
 
   fun encodeStringMap(entries: Map<String, String>): String {

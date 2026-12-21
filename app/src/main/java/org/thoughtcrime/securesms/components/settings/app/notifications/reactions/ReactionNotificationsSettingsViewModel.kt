@@ -21,6 +21,7 @@ import org.thoughtcrime.securesms.database.SignalDatabase
 import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.notifications.NotificationChannels
+import org.thoughtcrime.securesms.notifications.reactions.CustomEmojiGroup
 import org.thoughtcrime.securesms.notifications.reactions.ReactionDeliveryTier
 import org.thoughtcrime.securesms.notifications.reactions.ReactionEmojiClass
 import org.thoughtcrime.securesms.notifications.reactions.ReactionNotificationPreset
@@ -111,6 +112,35 @@ class ReactionNotificationsSettingsViewModel : ViewModel() {
 
   fun removeClass(emojiClass: ReactionEmojiClass) {
     persistRules(_state.value.rules.withoutClass(emojiClass))
+  }
+
+  fun saveCustomGroup(group: CustomEmojiGroup, assignToTier: ReactionDeliveryTier?) {
+    val (updated, movedFrom) = _state.value.rules.upsertCustomGroup(group, assignToTier)
+    persistRules(
+      updated,
+      movedNotice = if (movedFrom != null && assignToTier != null) {
+        ReactionNotificationsUiState.MovedNotice(label = group.name.trim(), destination = assignToTier)
+      } else {
+        null
+      }
+    )
+  }
+
+  fun assignCustomGroup(groupId: String, target: ReactionDeliveryTier) {
+    val group = _state.value.rules.customGroup(groupId) ?: return
+    val (updated, movedFrom) = _state.value.rules.withCustomGroupInBucket(groupId, target)
+    persistRules(
+      updated,
+      movedNotice = movedFrom?.let { ReactionNotificationsUiState.MovedNotice(label = group.name, destination = target) }
+    )
+  }
+
+  fun unassignCustomGroup(groupId: String) {
+    persistRules(_state.value.rules.withoutCustomGroupFromBuckets(groupId))
+  }
+
+  fun deleteCustomGroup(groupId: String) {
+    persistRules(_state.value.rules.deleteCustomGroup(groupId))
   }
 
   fun clearMovedNotice() {

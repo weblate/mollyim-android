@@ -52,6 +52,18 @@
   <string name="CollieReactionNotifications__moved_snackbar">Moved %1$s to %2$s</string>
   <string name="CollieReactionNotifications__group_detail_remove">Remove group</string>
   <string name="CollieReactionNotifications__group_detail_close">Done</string>
+  <string name="CollieReactionNotifications__create_custom_group">Create custom group</string>
+  <string name="CollieReactionNotifications__edit_custom_group">Edit custom group</string>
+  <string name="CollieReactionNotifications__custom_groups_section">Your groups</string>
+  <string name="CollieReactionNotifications__builtin_groups_section">Built-in groups</string>
+  <string name="CollieReactionNotifications__custom_group_name_label">Group name</string>
+  <string name="CollieReactionNotifications__custom_group_name_placeholder">e.g. Work, VIP, Party</string>
+  <string name="CollieReactionNotifications__custom_group_emojis_label">Emojis in this group</string>
+  <string name="CollieReactionNotifications__custom_group_remove_from_bucket">Remove from bucket</string>
+  <string name="CollieReactionNotifications__custom_group_delete">Delete group</string>
+  <string name="CollieReactionNotifications__custom_group_save">Save</string>
+  <string name="CollieReactionNotifications__custom_group_create">Create</string>
+  <string name="CollieReactionNotifications__custom_group_edit_cd">Edit %1$s group</string>
 
   <string name="CollieReactionNotifications__class_yes_no">Yes / No</string>
   <string name="CollieReactionNotifications__class_urgent">Urgent</string>

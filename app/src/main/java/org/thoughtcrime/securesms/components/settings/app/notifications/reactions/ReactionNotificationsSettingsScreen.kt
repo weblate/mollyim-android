@@ -23,11 +23,14 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AssistChip
+import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.InputChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
@@ -65,11 +68,15 @@ import org.signal.core.ui.compose.Texts
 import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.mediakeyboard.SignalEmojiPicker
 import org.thoughtcrime.securesms.notifications.NotificationChannels
+import org.thoughtcrime.securesms.notifications.reactions.CustomEmojiGroup
 import org.thoughtcrime.securesms.notifications.reactions.ReactionBucketRule
 import org.thoughtcrime.securesms.notifications.reactions.ReactionDeliveryTier
 import org.thoughtcrime.securesms.notifications.reactions.ReactionEmojiClass
 import org.thoughtcrime.securesms.notifications.reactions.ReactionNotificationPreset
 import org.thoughtcrime.securesms.notifications.reactions.ReactionNotificationRules
+import org.thoughtcrime.securesms.notifications.reactions.ReactionNotificationRulesCodec
+import org.thoughtcrime.securesms.notifications.reactions.defaultCanonicalEmoji
+import java.util.UUID
 
 object ReactionNotificationsTestTags {
   const val LIST = "reaction-notifications-list"
@@ -79,6 +86,14 @@ object ReactionNotificationsTestTags {
   const val CHANNEL_NOISY = "reaction-channel-noisy"
   const val CHANNEL_SILENT = "reaction-channel-silent"
   const val UNASSIGNED_SEGMENTED = "reaction-unassigned-segmented"
+  const val ADD_GROUP_NOISY = "reaction-add-group-noisy"
+  const val ADD_GROUP_SILENT = "reaction-add-group-silent"
+  const val ADD_GROUP_OFF = "reaction-add-group-off"
+  const val CREATE_CUSTOM_GROUP = "reaction-create-custom-group"
+  const val CUSTOM_GROUP_NAME_INPUT = "reaction-custom-group-name-input"
+  const val CUSTOM_GROUP_ADD_EMOJI = "reaction-custom-group-add-emoji"
+  const val CUSTOM_GROUP_SAVE = "reaction-custom-group-save"
+  const val CUSTOM_GROUP_DELETE = "reaction-custom-group-delete"
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -92,6 +107,10 @@ fun ReactionNotificationsSettingsScreen(
   onRemoveEmoji: (String) -> Unit,
   onAddClass: (ReactionEmojiClass, ReactionDeliveryTier, String) -> Unit,
   onRemoveClass: (ReactionEmojiClass) -> Unit,
+  onSaveCustomGroup: (CustomEmojiGroup, ReactionDeliveryTier?) -> Unit = { _, _ -> },
+  onAssignCustomGroup: (String, ReactionDeliveryTier) -> Unit = { _, _ -> },
+  onUnassignCustomGroup: (String) -> Unit = {},
+  onDeleteCustomGroup: (String) -> Unit = {},
   onSelectUnassigned: (ReactionDeliveryTier) -> Unit,
   onMovedNoticeShown: () -> Unit
 ) {
@@ -100,6 +119,7 @@ fun ReactionNotificationsSettingsScreen(
   var emojiPickerTarget by remember { mutableStateOf<ReactionDeliveryTier?>(null) }
   var groupPickerTarget by remember { mutableStateOf<ReactionDeliveryTier?>(null) }
   var inspectedClass by remember { mutableStateOf<Pair<ReactionEmojiClass, ReactionDeliveryTier>?>(null) }
+  var editingCustomGroup by remember { mutableStateOf<CustomGroupEditorRequest?>(null) }
 
   LaunchedEffect(state.lastMovedMessage?.id) {
     val notice = state.lastMovedMessage ?: return@LaunchedEffect
@@ -209,10 +229,15 @@ fun ReactionNotificationsSettingsScreen(
           EmojiBucketCard(
             tier = ReactionDeliveryTier.NOISY,
             bucket = state.rules.noisy,
+            customGroups = state.rules.customGroups,
+            addGroupTestTag = ReactionNotificationsTestTags.ADD_GROUP_NOISY,
             onAddEmojiClick = { emojiPickerTarget = ReactionDeliveryTier.NOISY },
             onAddGroupClick = { groupPickerTarget = ReactionDeliveryTier.NOISY },
             onRemoveEmoji = onRemoveEmoji,
-            onInspectClass = { inspectedClass = it to ReactionDeliveryTier.NOISY }
+            onInspectClass = { inspectedClass = it to ReactionDeliveryTier.NOISY },
+            onEditCustomGroup = { group ->
+              editingCustomGroup = CustomGroupEditorRequest(existing = group, assignToTier = ReactionDeliveryTier.NOISY)
+            }
           )
         }
 
@@ -220,10 +245,15 @@ fun ReactionNotificationsSettingsScreen(
           EmojiBucketCard(
             tier = ReactionDeliveryTier.SILENT,
             bucket = state.rules.silent,
+            customGroups = state.rules.customGroups,
+            addGroupTestTag = ReactionNotificationsTestTags.ADD_GROUP_SILENT,
             onAddEmojiClick = { emojiPickerTarget = ReactionDeliveryTier.SILENT },
             onAddGroupClick = { groupPickerTarget = ReactionDeliveryTier.SILENT },
             onRemoveEmoji = onRemoveEmoji,
-            onInspectClass = { inspectedClass = it to ReactionDeliveryTier.SILENT }
+            onInspectClass = { inspectedClass = it to ReactionDeliveryTier.SILENT },
+            onEditCustomGroup = { group ->
+              editingCustomGroup = CustomGroupEditorRequest(existing = group, assignToTier = ReactionDeliveryTier.SILENT)
+            }
           )
         }
 
@@ -231,10 +261,15 @@ fun ReactionNotificationsSettingsScreen(
           EmojiBucketCard(
             tier = ReactionDeliveryTier.OFF,
             bucket = state.rules.off,
+            customGroups = state.rules.customGroups,
+            addGroupTestTag = ReactionNotificationsTestTags.ADD_GROUP_OFF,
             onAddEmojiClick = { emojiPickerTarget = ReactionDeliveryTier.OFF },
             onAddGroupClick = { groupPickerTarget = ReactionDeliveryTier.OFF },
             onRemoveEmoji = onRemoveEmoji,
-            onInspectClass = { inspectedClass = it to ReactionDeliveryTier.OFF }
+            onInspectClass = { inspectedClass = it to ReactionDeliveryTier.OFF },
+            onEditCustomGroup = { group ->
+              editingCustomGroup = CustomGroupEditorRequest(existing = group, assignToTier = ReactionDeliveryTier.OFF)
+            }
           )
         }
 
@@ -277,11 +312,52 @@ fun ReactionNotificationsSettingsScreen(
 
   groupPickerTarget?.let { target ->
     EmojiGroupPickerSheet(
+      customGroups = state.rules.customGroups,
       onDismiss = { groupPickerTarget = null },
+      onCreateCustomGroup = {
+        groupPickerTarget = null
+        editingCustomGroup = CustomGroupEditorRequest(existing = null, assignToTier = target)
+      },
+      onSelectCustomGroup = { group ->
+        onAssignCustomGroup(group.id, target)
+        groupPickerTarget = null
+      },
+      onEditCustomGroup = { group ->
+        groupPickerTarget = null
+        editingCustomGroup = CustomGroupEditorRequest(
+          existing = group,
+          assignToTier = state.rules.customGroupBucket(group.id)
+        )
+      },
       onSelectGroup = { emojiClass ->
         val label = context.getString(emojiClass.titleRes())
         onAddClass(emojiClass, target, label)
         groupPickerTarget = null
+      }
+    )
+  }
+
+  editingCustomGroup?.let { request ->
+    CustomEmojiGroupEditorSheet(
+      existing = request.existing,
+      assignedTier = request.existing?.let { state.rules.customGroupBucket(it.id) },
+      onDismiss = { editingCustomGroup = null },
+      onSave = { name, emojis ->
+        val group = CustomEmojiGroup(
+          id = request.existing?.id ?: UUID.randomUUID().toString(),
+          name = name,
+          emojis = emojis
+        )
+        onSaveCustomGroup(group, if (request.existing == null) request.assignToTier else null)
+        editingCustomGroup = null
+      },
+      onRemoveFromBucket = {
+        request.existing?.let { onUnassignCustomGroup(it.id) }
+        editingCustomGroup = null
+      },
+      onDelete = {
+        request.existing?.let { onDeleteCustomGroup(it.id) }
+        editingCustomGroup = null
       }
     )
   }
@@ -407,17 +483,28 @@ private fun ChannelLinkCard(
   }
 }
 
+private data class CustomGroupEditorRequest(
+  val existing: CustomEmojiGroup?,
+  val assignToTier: ReactionDeliveryTier?
+)
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun EmojiBucketCard(
   tier: ReactionDeliveryTier,
   bucket: ReactionBucketRule,
+  customGroups: List<CustomEmojiGroup>,
+  addGroupTestTag: String,
   onAddEmojiClick: () -> Unit,
   onAddGroupClick: () -> Unit,
   onRemoveEmoji: (String) -> Unit,
-  onInspectClass: (ReactionEmojiClass) -> Unit
+  onInspectClass: (ReactionEmojiClass) -> Unit,
+  onEditCustomGroup: (CustomEmojiGroup) -> Unit
 ) {
   val bucketTitle = stringResource(tier.bucketTitleRes())
+  val assignedCustomGroups = remember(bucket.customGroupIds, customGroups) {
+    bucket.customGroupIds.mapNotNull { id -> customGroups.firstOrNull { it.id == id } }
+  }
 
   Surface(
     shape = RoundedCornerShape(16.dp),
@@ -446,6 +533,24 @@ private fun EmojiBucketCard(
         verticalArrangement = Arrangement.spacedBy(4.dp),
         modifier = Modifier.fillMaxWidth()
       ) {
+        assignedCustomGroups.forEach { group ->
+          val cd = stringResource(R.string.CollieReactionNotifications__custom_group_edit_cd, group.name)
+          InputChip(
+            selected = true,
+            onClick = { onEditCustomGroup(group) },
+            label = {
+              Text(
+                text = "${group.previewEmoji} ${group.name} (${group.emojis.size})",
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+              )
+            },
+            modifier = Modifier
+              .defaultMinSize(minHeight = 48.dp)
+              .semantics { contentDescription = cd }
+          )
+        }
+
         bucket.classes.forEach { emojiClass ->
           val className = stringResource(emojiClass.titleRes())
           val cd = stringResource(R.string.CollieReactionNotifications__remove_group_cd, className, bucketTitle)
@@ -500,7 +605,9 @@ private fun EmojiBucketCard(
         AssistChip(
           onClick = onAddGroupClick,
           label = { Text(stringResource(R.string.CollieReactionNotifications__add_group)) },
-          modifier = Modifier.defaultMinSize(minHeight = 48.dp)
+          modifier = Modifier
+            .defaultMinSize(minHeight = 48.dp)
+            .testTag(addGroupTestTag)
         )
       }
     }
@@ -563,22 +670,128 @@ private fun UnassignedFallbackCard(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun EmojiGroupPickerSheet(
+  customGroups: List<CustomEmojiGroup>,
   onDismiss: () -> Unit,
+  onCreateCustomGroup: () -> Unit,
+  onSelectCustomGroup: (CustomEmojiGroup) -> Unit,
+  onEditCustomGroup: (CustomEmojiGroup) -> Unit,
   onSelectGroup: (ReactionEmojiClass) -> Unit
 ) {
   ModalBottomSheet(onDismissRequest = onDismiss) {
-    Column(
+    LazyColumn(
       modifier = Modifier
         .fillMaxWidth()
         .padding(horizontal = 16.dp, vertical = 8.dp)
     ) {
-      Text(
-        text = stringResource(R.string.CollieReactionNotifications__choose_group_title),
-        style = MaterialTheme.typography.titleMedium,
-        modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp)
-      )
+      item(key = "sheet-title") {
+        Text(
+          text = stringResource(R.string.CollieReactionNotifications__choose_group_title),
+          style = MaterialTheme.typography.titleMedium,
+          modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp)
+        )
+      }
 
-      ReactionEmojiClass.entries.forEach { emojiClass ->
+      item(key = "create-custom") {
+        Surface(
+          shape = RoundedCornerShape(12.dp),
+          color = MaterialTheme.colorScheme.secondaryContainer,
+          border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary),
+          modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 4.dp)
+            .defaultMinSize(minHeight = 56.dp)
+            .testTag(ReactionNotificationsTestTags.CREATE_CUSTOM_GROUP)
+            .clickable(role = Role.Button, onClick = onCreateCustomGroup)
+        ) {
+          Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
+          ) {
+            Icon(
+              imageVector = SignalIcons.Plus.imageVector,
+              contentDescription = null,
+              tint = MaterialTheme.colorScheme.onSecondaryContainer,
+              modifier = Modifier.size(20.dp)
+            )
+            Spacer(modifier = Modifier.width(12.dp))
+            Text(
+              text = stringResource(R.string.CollieReactionNotifications__create_custom_group),
+              style = MaterialTheme.typography.titleSmall,
+              color = MaterialTheme.colorScheme.onSecondaryContainer
+            )
+          }
+        }
+      }
+
+      if (customGroups.isNotEmpty()) {
+        item(key = "custom-header") {
+          Text(
+            text = stringResource(R.string.CollieReactionNotifications__custom_groups_section),
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp)
+          )
+        }
+
+        items(customGroups.size, key = { "custom-${customGroups[it].id}" }) { index ->
+          val group = customGroups[index]
+          Surface(
+            shape = RoundedCornerShape(12.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerLow,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+            modifier = Modifier
+              .fillMaxWidth()
+              .padding(vertical = 4.dp)
+              .defaultMinSize(minHeight = 56.dp)
+              .clickable(role = Role.Button) { onSelectCustomGroup(group) }
+          ) {
+            Row(
+              verticalAlignment = Alignment.CenterVertically,
+              modifier = Modifier.padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 8.dp)
+            ) {
+              Column(modifier = Modifier.weight(1f)) {
+                Text(
+                  text = group.name,
+                  style = MaterialTheme.typography.bodyLarge,
+                  color = MaterialTheme.colorScheme.onSurface,
+                  maxLines = 1,
+                  overflow = TextOverflow.Ellipsis
+                )
+                Spacer(modifier = Modifier.height(2.dp))
+                Text(
+                  text = group.emojis.joinToString(" "),
+                  style = MaterialTheme.typography.bodyMedium,
+                  color = MaterialTheme.colorScheme.onSurfaceVariant,
+                  maxLines = 1,
+                  overflow = TextOverflow.Ellipsis
+                )
+              }
+              IconButton(
+                onClick = { onEditCustomGroup(group) },
+                modifier = Modifier.defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
+              ) {
+                Icon(
+                  imageVector = SignalIcons.Edit.imageVector,
+                  contentDescription = stringResource(R.string.CollieReactionNotifications__custom_group_edit_cd, group.name),
+                  tint = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+              }
+            }
+          }
+        }
+      }
+
+      item(key = "builtin-header") {
+        Text(
+          text = stringResource(R.string.CollieReactionNotifications__builtin_groups_section),
+          style = MaterialTheme.typography.labelLarge,
+          color = MaterialTheme.colorScheme.onSurfaceVariant,
+          modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp)
+        )
+      }
+
+      items(ReactionEmojiClass.entries.size, key = { "builtin-${ReactionEmojiClass.entries[it].id}" }) { index ->
+        val emojiClass = ReactionEmojiClass.entries[index]
         Surface(
           shape = RoundedCornerShape(12.dp),
           color = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -605,16 +818,187 @@ private fun EmojiGroupPickerSheet(
         }
       }
 
-      Row(
-        horizontalArrangement = Arrangement.End,
-        modifier = Modifier
-          .fillMaxWidth()
-          .padding(top = 8.dp, bottom = 16.dp)
-      ) {
-        TextButton(onClick = onDismiss) {
-          Text(stringResource(android.R.string.cancel))
+      item(key = "sheet-cancel") {
+        Row(
+          horizontalArrangement = Arrangement.End,
+          modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 8.dp, bottom = 16.dp)
+        ) {
+          TextButton(onClick = onDismiss) {
+            Text(stringResource(android.R.string.cancel))
+          }
         }
       }
+    }
+  }
+}
+
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@Composable
+private fun CustomEmojiGroupEditorSheet(
+  existing: CustomEmojiGroup?,
+  assignedTier: ReactionDeliveryTier?,
+  onDismiss: () -> Unit,
+  onSave: (name: String, emojis: List<String>) -> Unit,
+  onRemoveFromBucket: () -> Unit,
+  onDelete: () -> Unit
+) {
+  var name by remember(existing?.id) { mutableStateOf(existing?.name.orEmpty()) }
+  var emojis by remember(existing?.id) { mutableStateOf(existing?.emojis.orEmpty()) }
+  var showEmojiPicker by remember { mutableStateOf(false) }
+  val canSave = name.trim().isNotEmpty() && emojis.isNotEmpty()
+
+  ModalBottomSheet(
+    onDismissRequest = onDismiss,
+    sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+  ) {
+    Column(
+      modifier = Modifier
+        .fillMaxWidth()
+        .padding(horizontal = 16.dp, vertical = 8.dp)
+    ) {
+      Text(
+        text = stringResource(
+          if (existing == null) R.string.CollieReactionNotifications__create_custom_group
+          else R.string.CollieReactionNotifications__edit_custom_group
+        ),
+        style = MaterialTheme.typography.titleMedium,
+        modifier = Modifier.padding(bottom = 12.dp)
+      )
+
+      OutlinedTextField(
+        value = name,
+        onValueChange = { name = it.take(ReactionNotificationRulesCodec.MAX_GROUP_NAME_LENGTH) },
+        singleLine = true,
+        label = { Text(stringResource(R.string.CollieReactionNotifications__custom_group_name_label)) },
+        placeholder = { Text(stringResource(R.string.CollieReactionNotifications__custom_group_name_placeholder)) },
+        modifier = Modifier
+          .fillMaxWidth()
+          .testTag(ReactionNotificationsTestTags.CUSTOM_GROUP_NAME_INPUT)
+      )
+
+      Spacer(modifier = Modifier.height(14.dp))
+
+      Text(
+        text = stringResource(R.string.CollieReactionNotifications__custom_group_emojis_label),
+        style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.onSurfaceVariant
+      )
+
+      Spacer(modifier = Modifier.height(8.dp))
+
+      FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+        modifier = Modifier.fillMaxWidth()
+      ) {
+        emojis.forEach { emoji ->
+          val cd = stringResource(R.string.CollieReactionNotifications__remove_emoji_cd, emoji, name.ifBlank { "group" })
+          InputChip(
+            selected = false,
+            onClick = { emojis = emojis.filterNot { it == emoji } },
+            label = { Text(text = emoji, style = MaterialTheme.typography.titleMedium) },
+            trailingIcon = {
+              Icon(
+                imageVector = SignalIcons.X.imageVector,
+                contentDescription = null,
+                modifier = Modifier.size(16.dp)
+              )
+            },
+            modifier = Modifier
+              .defaultMinSize(minHeight = 48.dp)
+              .semantics { contentDescription = cd }
+          )
+        }
+
+        AssistChip(
+          onClick = { showEmojiPicker = true },
+          label = { Text(stringResource(R.string.CollieReactionNotifications__add_emoji)) },
+          leadingIcon = {
+            Icon(
+              imageVector = SignalIcons.Plus.imageVector,
+              contentDescription = null,
+              modifier = Modifier.size(16.dp)
+            )
+          },
+          modifier = Modifier
+            .defaultMinSize(minHeight = 48.dp)
+            .testTag(ReactionNotificationsTestTags.CUSTOM_GROUP_ADD_EMOJI)
+        )
+      }
+
+      Spacer(modifier = Modifier.height(16.dp))
+
+      if (existing != null && assignedTier != null) {
+        TextButton(
+          onClick = onRemoveFromBucket,
+          modifier = Modifier.defaultMinSize(minHeight = 48.dp)
+        ) {
+          Text(stringResource(R.string.CollieReactionNotifications__custom_group_remove_from_bucket))
+        }
+      }
+
+      Row(
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+          .fillMaxWidth()
+          .padding(top = 4.dp, bottom = 16.dp)
+      ) {
+        if (existing != null) {
+          TextButton(
+            onClick = onDelete,
+            modifier = Modifier
+              .defaultMinSize(minHeight = 48.dp)
+              .testTag(ReactionNotificationsTestTags.CUSTOM_GROUP_DELETE)
+          ) {
+            Text(
+              text = stringResource(R.string.CollieReactionNotifications__custom_group_delete),
+              color = MaterialTheme.colorScheme.error
+            )
+          }
+        } else {
+          TextButton(
+            onClick = onDismiss,
+            modifier = Modifier.defaultMinSize(minHeight = 48.dp)
+          ) {
+            Text(stringResource(android.R.string.cancel))
+          }
+        }
+
+        Button(
+          enabled = canSave,
+          onClick = { onSave(name.trim(), emojis) },
+          modifier = Modifier
+            .defaultMinSize(minHeight = 48.dp)
+            .testTag(ReactionNotificationsTestTags.CUSTOM_GROUP_SAVE)
+        ) {
+          Text(
+            stringResource(
+              if (existing == null) R.string.CollieReactionNotifications__custom_group_create
+              else R.string.CollieReactionNotifications__custom_group_save
+            )
+          )
+        }
+      }
+    }
+  }
+
+  if (showEmojiPicker) {
+    ModalBottomSheet(
+      onDismissRequest = { showEmojiPicker = false },
+      sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    ) {
+      SignalEmojiPicker(
+        onEmojiSelected = { picked ->
+          val canonical = defaultCanonicalEmoji(picked).trim()
+          if (canonical.isNotEmpty() && canonical !in emojis) {
+            emojis = emojis + canonical
+          }
+          showEmojiPicker = false
+        }
+      )
     }
   }
 }

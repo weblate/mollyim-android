@@ -144,4 +144,65 @@ class ReactionNotificationRulesTest {
     val bytes = CollieSettingsSnapshot.encode(values)
     assertEquals(values, CollieSettingsSnapshot.decode(bytes))
   }
+
+  @Test
+  fun `custom emoji groups support create, edit, move, delete, and precedence over built-in classes`() {
+    val workGroup = CustomEmojiGroup(id = "grp-work", name = "Work", emojis = listOf("🔥", "👍🏽"))
+    val (withGroup, _) = ReactionNotificationRules.QUIET_EXCEPT_THUMBS
+      .withClassInBucket(ReactionEmojiClass.PROVOCATIVE, ReactionDeliveryTier.OFF).first
+      .upsertCustomGroup(workGroup, assignToTier = ReactionDeliveryTier.NOISY, canonicalize = skinToneCanonicalizer)
+
+    // Custom group routes 🔥 noisy
+    assertEquals(ReactionDeliveryTier.NOISY, withGroup.resolve(true, "🔥", canonicalize = skinToneCanonicalizer))
+
+    // Custom group overrides built-in class (🤬 is in PROVOCATIVE/OFF, put it in custom NOISY group)
+    val editedGroup = workGroup.copy(name = "VIP", emojis = listOf("🔥", "🤬"))
+    val (afterEdit, _) = withGroup.upsertCustomGroup(editedGroup, assignToTier = null, canonicalize = skinToneCanonicalizer)
+    assertEquals("VIP", afterEdit.customGroup("grp-work")?.name)
+    assertEquals(ReactionDeliveryTier.NOISY, afterEdit.resolve(true, "🤬", canonicalize = skinToneCanonicalizer))
+
+    // Individual emoji still overrides custom group
+    val (withIndividualOff, _) = afterEdit.withEmojiInBucket("🔥", ReactionDeliveryTier.OFF, skinToneCanonicalizer)
+    assertEquals(ReactionDeliveryTier.OFF, withIndividualOff.resolve(true, "🔥", canonicalize = skinToneCanonicalizer))
+
+    // Moving custom group between buckets enforces exclusivity
+    val (moved, movedFrom) = afterEdit.withCustomGroupInBucket("grp-work", ReactionDeliveryTier.SILENT)
+    assertEquals(ReactionDeliveryTier.NOISY, movedFrom)
+    assertEquals(ReactionDeliveryTier.SILENT, moved.customGroupBucket("grp-work"))
+    assertEquals(ReactionDeliveryTier.SILENT, moved.resolve(true, "🔥", canonicalize = skinToneCanonicalizer))
+
+    // Deleting custom group removes definition and all bucket references
+    val deleted = moved.deleteCustomGroup("grp-work")
+    assertNull(deleted.customGroup("grp-work"))
+    assertNull(deleted.customGroupBucket("grp-work"))
+    assertEquals(ReactionDeliveryTier.SILENT, deleted.resolve(true, "🔥", canonicalize = skinToneCanonicalizer))
+    assertEquals(ReactionDeliveryTier.OFF, deleted.resolve(true, "🤬", canonicalize = skinToneCanonicalizer))
+  }
+
+  @Test
+  fun `codec round-trips custom groups, stays compatible with v1 without custom groups, and rejects dangling ids`() {
+    val group = CustomEmojiGroup(id = "grp-1", name = "Party", emojis = listOf("🎉", "🥳"))
+    val (rules, _) = ReactionNotificationRules.QUIET_EXCEPT_THUMBS
+      .upsertCustomGroup(group, assignToTier = ReactionDeliveryTier.NOISY, canonicalize = skinToneCanonicalizer)
+
+    val encoded = ReactionNotificationRulesCodec.encodeRules(rules)
+    assertEquals(rules, ReactionNotificationRulesCodec.decodeRulesStrict(encoded))
+
+    // Backwards-compatible v1 JSON without customGroups/customGroupIds still decodes
+    val legacyV1 = """{"version":1,"unassigned":"silent","noisy":{"emojis":["👍"],"classes":[]},"silent":{"emojis":[],"classes":[]},"off":{"emojis":[],"classes":[]}}"""
+    val decodedLegacy = ReactionNotificationRulesCodec.decodeRulesStrict(legacyV1)
+    assertEquals(emptyList<CustomEmojiGroup>(), decodedLegacy.customGroups)
+    assertEquals(listOf("👍"), decodedLegacy.noisy.emojis)
+
+    // Dangling customGroupIds rejected
+    assertThrows(IllegalArgumentException::class.java) {
+      ReactionNotificationRulesCodec.decodeRulesStrict(
+        """{"version":1,"unassigned":"silent","noisy":{"emojis":[],"classes":[],"customGroupIds":["missing"]},"silent":{"emojis":[],"classes":[]},"off":{"emojis":[],"classes":[]}}"""
+      )
+    }
+
+    // Snapshot round-trip with custom groups
+    val snapshotValues = mapOf(CollieReactionNotificationValues.RULES to encoded)
+    assertEquals(snapshotValues, CollieSettingsSnapshot.decode(CollieSettingsSnapshot.encode(snapshotValues)))
+  }
 }

@@ -45,6 +45,10 @@ class ReactionNotificationsSettingsFragment : ComposeFragment() {
       onRemoveEmoji = viewModel::removeEmoji,
       onAddClass = viewModel::addClass,
       onRemoveClass = viewModel::removeClass,
+      onSaveCustomGroup = viewModel::saveCustomGroup,
+      onAssignCustomGroup = viewModel::assignCustomGroup,
+      onUnassignCustomGroup = viewModel::unassignCustomGroup,
+      onDeleteCustomGroup = viewModel::deleteCustomGroup,
       onSelectUnassigned = viewModel::setUnassignedTier,
       onMovedNoticeShown = viewModel::clearMovedNotice
     )
@@ -76,6 +80,10 @@ fun ReactionNotificationsEntry(
     onRemoveEmoji = vm::removeEmoji,
     onAddClass = vm::addClass,
     onRemoveClass = vm::removeClass,
+    onSaveCustomGroup = vm::saveCustomGroup,
+    onAssignCustomGroup = vm::assignCustomGroup,
+    onUnassignCustomGroup = vm::unassignCustomGroup,
+    onDeleteCustomGroup = vm::deleteCustomGroup,
     onSelectUnassigned = vm::setUnassignedTier,
     onMovedNoticeShown = vm::clearMovedNotice
   )
