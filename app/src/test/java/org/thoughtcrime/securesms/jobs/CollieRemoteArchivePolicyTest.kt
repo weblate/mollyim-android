@@ -70,6 +70,15 @@ class CollieRemoteArchivePolicyTest {
   }
 
   @Test
+  fun retiringTransferDoesNotSuppressTheNextPhase() {
+    val transfer = "Tenrollment#2".toByteArray()
+    assertFalse(CollieRemoteArchiveJob.coversRequest("enrollment", transfer, running = true, handoff = true))
+    assertTrue(CollieRemoteArchiveJob.coversRequest("enrollment", transfer, running = false, handoff = true))
+    assertTrue(CollieRemoteArchiveJob.coversRequest("enrollment", transfer, running = true, handoff = false))
+    assertFalse(CollieRemoteArchiveJob.coversRequest("other", transfer, running = false, handoff = true))
+  }
+
+  @Test
   fun selectiveJobPreservesItsPolicyAcrossPersistenceAndLegacyJobsStayFull() {
     val factory = CollieRemoteArchiveJob.Factory()
     val parameters = Job.Parameters.Builder().build()

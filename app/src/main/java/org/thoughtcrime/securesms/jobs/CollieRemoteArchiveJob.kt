@@ -212,6 +212,10 @@ class CollieRemoteArchiveJob private constructor(
       }
     }
 
+    internal fun coversRequest(id: String, data: ByteArray?, running: Boolean, handoff: Boolean): Boolean {
+      return !(handoff && running) && data?.toString(Charsets.US_ASCII)?.drop(1)?.substringBefore('#') == id
+    }
+
     private fun enqueueIfAbsent(id: String, handoffToTransfer: Boolean? = null) {
       val jobs = AppDependencies.jobManager
       val pending = jobs.findMinimalJobs {
@@ -221,7 +225,12 @@ class CollieRemoteArchiveJob private constructor(
           null -> it.queueKey == PREPARATION_QUEUE || it.queueKey == TRANSFER_QUEUE
         }
       }
-      if (jobs.getJobSpecs(pending.map { it.id }).none { it.serializedData?.toString(Charsets.US_ASCII)?.drop(1)?.substringBefore('#') == id }) {
+      // A predecessor may still be marked running after releasing archiveLock.
+      // Only a waiting job guarantees another pass after a phase handoff.
+      val covered = jobs.getJobSpecs(pending.map { it.id }).any {
+        coversRequest(id, it.serializedData, it.isRunning, handoffToTransfer != null)
+      }
+      if (!covered) {
         addJob(id, transfer = handoffToTransfer == true)
       }
     }
