@@ -54,7 +54,10 @@ import org.thoughtcrime.securesms.conversation.ConversationIntents
 import org.thoughtcrime.securesms.database.MessageType
 import org.thoughtcrime.securesms.database.SignalDatabase
 import org.thoughtcrime.securesms.flags.CollieFlags
+import org.thoughtcrime.securesms.keyvalue.SettingsValues
 import org.thoughtcrime.securesms.keyvalue.SignalStore
+import org.thoughtcrime.securesms.util.DynamicTheme
+import org.thoughtcrime.securesms.util.ThemePalettes
 import org.thoughtcrime.securesms.mms.IncomingMessage
 import org.thoughtcrime.securesms.mms.QuoteMissingState
 import org.thoughtcrime.securesms.mms.QuoteModel
@@ -249,6 +252,69 @@ class ConversationTextFiltersDeviceTest {
         }
       }
     } finally {
+      SignalStore.settings.globalTextFilters = previousGlobalRules
+      SignalStore.settings.setChatTextFilters(authorId, previousChatRules)
+      SignalStore.settings.isScreenSecurityEnabled = previousScreenSecurity
+    }
+  }
+
+  @Test
+  fun textFiltersChipSheetRendersInLightDarkAndPureBlack() {
+    assumeTrue("Requires TrailBlazer Beta textFilters", CollieFlags.textFilters)
+    val author = harness.others.single()
+    val authorId = author.toLong()
+    SignalDatabase.recipients.setProfileName(author, ProfileName.fromParts("Alex", ""))
+    val instrumentation = InstrumentationRegistry.getInstrumentation()
+    val previousGlobalRules = SignalStore.settings.globalTextFilters
+    val previousChatRules = SignalStore.settings.getChatTextFilters(authorId)
+    val previousScreenSecurity = SignalStore.settings.isScreenSecurityEnabled
+    val previousTheme = SignalStore.settings.theme
+    val previousPureBlack = SignalStore.settings.isPureBlackEnabled
+
+    val modes = listOf(
+      Triple("light", SettingsValues.Theme.LIGHT, false),
+      Triple("dark", SettingsValues.Theme.DARK, false),
+      Triple("pure-black", SettingsValues.Theme.DARK, true)
+    )
+
+    try {
+      SignalStore.settings.isScreenSecurityEnabled = false
+      SignalStore.settings.globalTextFilters = "citrus\napricot"
+      SignalStore.settings.setChatTextFilters(authorId, "spoiler\nmatch result")
+
+      modes.forEach { (label, theme, pureBlack) ->
+        instrumentation.runOnMainSync {
+          SignalStore.settings.setTheme(theme, false)
+          ThemePalettes.setPureBlack(harness.context, pureBlack)
+          DynamicTheme.setDefaultDayNightMode(harness.context)
+        }
+
+        ActivityScenario.launch<ConversationSettingsActivity>(
+          ConversationSettingsActivity.forRecipient(harness.context, Recipient.resolved(author))
+        ).use { scenario ->
+          compose.waitUntil(15_000) { compose.onAllNodes(hasScrollAction()).fetchSemanticsNodes().isNotEmpty() }
+          compose.onNode(hasScrollAction()).performScrollToNode(hasTestTag(ChatTextFiltersRowTestTags.ROW))
+          compose.waitUntil(15_000) {
+            compose.onAllNodesWithTag(ChatTextFiltersRowTestTags.ROW).fetchSemanticsNodes().isNotEmpty()
+          }
+          compose.onNodeWithTag(ChatTextFiltersRowTestTags.ROW).performClick()
+          compose.waitUntil(10_000) {
+            compose.onAllNodesWithTag(TextFiltersSheetTestTags.INHERITED_SECTION).fetchSemanticsNodes().isNotEmpty()
+          }
+          compose.onNodeWithTag(TextFiltersSheetTestTags.chip("spoiler")).assertIsDisplayed()
+          compose.onNodeWithTag(TextFiltersSheetTestTags.chip("match result")).assertIsDisplayed()
+          compose.onNodeWithTag(TextFiltersSheetTestTags.INHERITED_SECTION).assertIsDisplayed()
+          withScreenSecurityTemporarilyDisabled(scenario) {
+            captureScreenshot(scenario, "text-filters-chip-sheet-$label", waitForCompose = true)
+          }
+        }
+      }
+    } finally {
+      instrumentation.runOnMainSync {
+        SignalStore.settings.setTheme(previousTheme, false)
+        ThemePalettes.setPureBlack(harness.context, previousPureBlack)
+        DynamicTheme.setDefaultDayNightMode(harness.context)
+      }
       SignalStore.settings.globalTextFilters = previousGlobalRules
       SignalStore.settings.setChatTextFilters(authorId, previousChatRules)
       SignalStore.settings.isScreenSecurityEnabled = previousScreenSecurity
