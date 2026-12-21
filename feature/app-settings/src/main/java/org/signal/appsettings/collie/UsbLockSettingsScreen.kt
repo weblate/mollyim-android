@@ -61,12 +61,15 @@ enum class UsbLockPreset(val mask: Int, @StringRes val label: Int) {
     mask = 0,
     label = R.string.UsbLockSettings__preset_off
   ),
+  DEBUG_ONLY(
+    mask = UsbLockMode.ADB.mask,
+    label = R.string.UsbLockSettings__preset_debug_only
+  ),
   DATA_AND_DEBUG(
     mask = UsbLockMode.MTP.mask or
       UsbLockMode.PTP.mask or
       UsbLockMode.ADB.mask or
-      UsbLockMode.TETHERING.mask or
-      UsbLockMode.ACCESSORY.mask,
+      UsbLockMode.TETHERING.mask,
     label = R.string.UsbLockSettings__preset_data_and_debug
   ),
   STRICT(
@@ -233,15 +236,29 @@ private fun UsbLockPresetsSection(
   onPresetSelected: (Int) -> Unit,
   modifier: Modifier = Modifier
 ) {
+  val matchedPreset = UsbLockPreset.entries.firstOrNull { it.mask == knownSelectedModes }
   Column(
     verticalArrangement = Arrangement.spacedBy(8.dp),
     modifier = modifier.fillMaxWidth()
   ) {
-    Text(
-      text = stringResource(R.string.UsbLockSettings__presets),
-      style = MaterialTheme.typography.labelLarge,
-      color = MaterialTheme.colorScheme.onSurfaceVariant
-    )
+    Row(
+      horizontalArrangement = Arrangement.spacedBy(8.dp),
+      verticalAlignment = Alignment.CenterVertically,
+      modifier = Modifier.fillMaxWidth()
+    ) {
+      Text(
+        text = stringResource(R.string.UsbLockSettings__presets),
+        style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.onSurfaceVariant
+      )
+      if (matchedPreset == null) {
+        Text(
+          text = stringResource(R.string.UsbLockSettings__preset_custom),
+          style = MaterialTheme.typography.labelMedium,
+          color = MaterialTheme.colorScheme.primary
+        )
+      }
+    }
     FlowRow(
       horizontalArrangement = Arrangement.spacedBy(8.dp),
       verticalArrangement = Arrangement.spacedBy(8.dp),

@@ -447,6 +447,7 @@ class CollieSettingsScreenTest {
     composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.SCROLLER)
       .performScrollToNode(hasTestTag(UsbLockSettingsTestTags.preset(UsbLockPreset.OFF)))
     composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.preset(UsbLockPreset.OFF)).assertIsSelected().assertIsNotEnabled()
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.preset(UsbLockPreset.DEBUG_ONLY)).assertIsNotSelected().assertIsNotEnabled()
     composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.preset(UsbLockPreset.DATA_AND_DEBUG)).assertIsNotSelected().assertIsNotEnabled()
     composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.preset(UsbLockPreset.STRICT)).assertIsNotSelected().assertIsNotEnabled()
 
@@ -475,17 +476,23 @@ class CollieSettingsScreenTest {
     fun option(mode: UsbLockMode) = composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.option(mode))
 
     preset(UsbLockPreset.OFF).assertIsSelected()
+    preset(UsbLockPreset.DEBUG_ONLY).performClick()
+    assertThat(selectedModes).isEqualTo(UsbLockMode.ADB.mask)
+    preset(UsbLockPreset.DEBUG_ONLY).assertIsSelected()
+    preset(UsbLockPreset.DATA_AND_DEBUG).assertIsNotSelected()
+
     preset(UsbLockPreset.DATA_AND_DEBUG).performClick()
     assertThat(selectedModes).isEqualTo(
       UsbLockMode.MTP.mask or
         UsbLockMode.PTP.mask or
         UsbLockMode.ADB.mask or
-        UsbLockMode.TETHERING.mask or
-        UsbLockMode.ACCESSORY.mask
+        UsbLockMode.TETHERING.mask
     )
     assertThat(selectedModes and UsbLockMode.POWER.mask).isEqualTo(0)
+    assertThat(selectedModes and UsbLockMode.ACCESSORY.mask).isEqualTo(0)
     preset(UsbLockPreset.DATA_AND_DEBUG).assertIsSelected()
     preset(UsbLockPreset.OFF).assertIsNotSelected()
+    preset(UsbLockPreset.DEBUG_ONLY).assertIsNotSelected()
     preset(UsbLockPreset.STRICT).assertIsNotSelected()
 
     preset(UsbLockPreset.STRICT).performClick()
@@ -499,12 +506,16 @@ class CollieSettingsScreenTest {
     composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.SCROLLER)
       .performScrollToNode(hasTestTag(UsbLockSettingsTestTags.PRESETS_ROW))
     preset(UsbLockPreset.OFF).assertIsNotSelected()
+    preset(UsbLockPreset.DEBUG_ONLY).assertIsNotSelected()
     preset(UsbLockPreset.DATA_AND_DEBUG).assertIsNotSelected()
     preset(UsbLockPreset.STRICT).assertIsNotSelected()
+    val context = ApplicationProvider.getApplicationContext<Application>()
+    composeTestRule.onNodeWithText(context.getString(R.string.UsbLockSettings__preset_custom)).assertIsDisplayed()
 
     preset(UsbLockPreset.OFF).performClick()
     assertThat(selectedModes).isEqualTo(0)
     preset(UsbLockPreset.OFF).assertIsSelected()
+    composeTestRule.onNodeWithText(context.getString(R.string.UsbLockSettings__preset_custom)).assertDoesNotExist()
   }
 
   @Test

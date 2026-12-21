@@ -18,8 +18,10 @@
     <string name="UsbLockSettings__setup_passphrase_cta">Set up passphrase lock</string>
     <string name="UsbLockSettings__presets">Presets</string>
     <string name="UsbLockSettings__preset_off">Off</string>
+    <string name="UsbLockSettings__preset_debug_only">Debug only</string>
     <string name="UsbLockSettings__preset_data_and_debug">Data &amp; debug</string>
     <string name="UsbLockSettings__preset_strict">Strict (All USB)</string>
+    <string name="UsbLockSettings__preset_custom">Custom selection</string>
     <string name="UsbLockSettings__power">USB power</string>
     <string name="UsbLockSettings__power_description">Can occur with charging-only cables and alongside data connections. Some chargers are reported as AC power.</string>
     <string name="UsbLockSettings__mtp">File transfer (MTP)</string>
@@ -31,7 +33,7 @@
     <string name="UsbLockSettings__tethering">USB tethering (RNDIS or NCM)</string>
     <string name="UsbLockSettings__tethering_description">USB networking</string>
     <string name="UsbLockSettings__accessory">USB accessory</string>
-    <string name="UsbLockSettings__accessory_description">USB peripherals</string>
+    <string name="UsbLockSettings__accessory_description">USB accessory mode (AOA docks or car kits); not USB-C audio adapters</string>
     <string name="CollieSettings__protect_backup_key">Protect backup recovery key</string>
     <string name="CollieSettings__protect_backup_key_description">Require phone authentication to view or change the recovery key used by encrypted backups.</string>
     <string name="CollieSettings__recovery_pin_guard">Require PIN for recovery changes</string>

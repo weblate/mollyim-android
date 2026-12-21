@@ -35,6 +35,18 @@ class UsbLockSettingsLayoutTest : SignalLayoutStressTest() {
   }
 
   @Test
+  fun `custom selection`() = assertPassesLayoutChecks {
+    UsbLockSettingsScreen(
+      selectedModes = UsbLockMode.MTP.mask or UsbLockMode.ADB.mask,
+      passphraseConfigured = true,
+      onModeChanged = { _, _ -> },
+      onPresetSelected = {},
+      onSetupPassphraseClick = {},
+      onBack = {}
+    )
+  }
+
+  @Test
   fun `strict preset selected`() = assertPassesLayoutChecks {
     UsbLockSettingsScreen(
       selectedModes = UsbLockPreset.STRICT.mask,
