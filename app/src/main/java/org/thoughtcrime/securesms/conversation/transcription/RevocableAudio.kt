@@ -10,6 +10,7 @@ import android.system.Os
 import android.system.OsConstants
 import java.io.InputStream
 import java.util.concurrent.atomic.AtomicBoolean
+import org.signal.core.util.logging.Log
 
 /** Takes ownership even when pipe creation fails. */
 internal fun revocableAudio(input: InputStream): RevocableAudio = try {
@@ -22,6 +23,7 @@ internal fun revocableAudio(input: InputStream): RevocableAudio = try {
 /** One-pass pipe. Revocation prevents further writes; it cannot erase bytes already received. */
 internal class RevocableAudio(private val input: InputStream) : AutoCloseable {
   private val revoked = AtomicBoolean()
+  private val inputClosing = AtomicBoolean()
   private val writeLock = Any()
   private val pipe = ParcelFileDescriptor.createReliablePipe()
   val readEnd: ParcelFileDescriptor = pipe[0]
@@ -61,10 +63,14 @@ internal class RevocableAudio(private val input: InputStream) : AutoCloseable {
 
   fun revoke() { synchronized(writeLock) { revoked.set(true) } }
 
+  /** Close local pipe ends now; a source with a blocking close cannot hold the vault lock. */
   override fun close() {
     revoke()
-    runCatching { input.close() }
     runCatching { writeEnd.closeWithError("Audio revoked") }
     runCatching { readEnd.close() }
+    if (inputClosing.compareAndSet(false, true)) {
+      try { Thread({ runCatching { input.close() } }, "scribe-audio-close").apply { isDaemon = true }.start() }
+      catch (_: RuntimeException) { Log.w("RevocableAudio", "Unable to schedule source closure") }
+    }
   }
 }

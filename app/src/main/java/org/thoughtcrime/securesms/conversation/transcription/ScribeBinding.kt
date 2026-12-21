@@ -192,7 +192,7 @@ internal class ScribeBinding(
           val pending = result.get()
           if (pending is Pending && pending.id == requestId) result.compareAndSet(pending, null)
           shouldCancel = id > 0
-        } else shouldCancel = closed.get() || cancellation != null
+        } else shouldCancel = closed.get() && cancellation == null
         if (id > 0 && shouldCancel) teardownUnconfirmed = true
         false
       }
@@ -313,6 +313,7 @@ internal class ScribeBinding(
   /** Revoke and release local Android resources independently of remote cleanup. */
   internal fun releaseLocal() {
     revoke()
+    audio?.close()
     if (!localReleased.compareAndSet(false, true)) return
     TranscriptionSessions.remove(this)
     val resources = synchronized(lock) {
