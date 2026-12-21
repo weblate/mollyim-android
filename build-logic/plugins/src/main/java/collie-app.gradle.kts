@@ -7,6 +7,7 @@
 
 import com.android.build.api.dsl.ApplicationExtension
 import com.android.build.api.variant.ApplicationAndroidComponentsExtension
+import org.signal.buildtools.ScribePins
 
 // Publication migration gate: remove only with reviewed public native inputs and
 // direct-source acceptance. The legacy operator route is retained in engineering.
@@ -48,11 +49,15 @@ val sha256 = Regex("[0-9a-f]{64}")
 val scribeDevSigner = providers.gradleProperty("scribeDevSignerSha256").getOrElse("")
 val scribeDevApk = providers.gradleProperty("scribeDevApkSha256").getOrElse("")
 val scribeDevVersion = providers.gradleProperty("scribeDevMinimumVersion").getOrElse("")
+val scribeReleaseText = providers.fileContents(rootProject.layout.projectDirectory.file("tooling/scribe/release-pins.properties")).asText.orElse("").get()
+val scribeReleasePins = ScribePins.parse(scribeReleaseText)
 if (scribeDevSigner.isNotEmpty() || scribeDevApk.isNotEmpty() || scribeDevVersion.isNotEmpty()) {
   require(betaInstrumentation && sha256.matches(scribeDevSigner) && sha256.matches(scribeDevApk) && (scribeDevVersion.toLongOrNull() ?: 0L) > 0) {
     "Scribe development pins require collieBetaInstrumentation=true, signer and APK SHA-256 pins, and a positive minimum version"
   }
 }
+val scribeDevPins = ScribePins.development(scribeDevSigner, scribeDevApk, scribeDevVersion)
+val scribeBetaPins = ScribePins.select(beta = true, instrumentation = betaInstrumentation, release = scribeReleasePins, development = scribeDevPins)
 if (collieglotDevSigner.isNotEmpty()) {
   require(betaInstrumentation && sha256.matches(collieglotDevSigner)) {
     "Collieglot development approval requires a lowercase SHA-256 signer pin and collieBetaInstrumentation=true"
@@ -96,9 +101,9 @@ pluginManager.withPlugin("com.android.application") {
       manifestPlaceholders["collieglotProviderPackage"] = collieglotPackage
       buildConfigField("String", "COLLIEGLOT_PACKAGE", "\"$collieglotPackage\"")
       buildConfigField("String", "COLLIEGLOT_SIGNER_SHA256", "\"$collieglotSigner\"")
-      buildConfigField("String", "SCRIBE_SIGNER_SHA256", "\"$scribeDevSigner\"")
-      buildConfigField("String", "SCRIBE_APK_SHA256", "\"$scribeDevApk\"")
-      buildConfigField("long", "SCRIBE_MINIMUM_VERSION", "${scribeDevVersion.toLongOrNull() ?: 0L}L")
+      buildConfigField("String", "SCRIBE_SIGNER_SHA256", "\"${scribeBetaPins.signer}\"")
+      buildConfigField("String", "SCRIBE_APK_SHA256", "\"${scribeBetaPins.apk}\"")
+      buildConfigField("long", "SCRIBE_MINIMUM_VERSION", "${scribeBetaPins.minimumVersion}L")
     }
     android.defaultConfig.apply {
       versionCode = releaseVersionCode.orNull?.toInt()
