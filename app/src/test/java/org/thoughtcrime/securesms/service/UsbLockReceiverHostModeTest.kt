@@ -77,38 +77,50 @@ class UsbLockReceiverHostModeTest {
   }
 
   @Test
-  fun `pure audio dongles are skipped across audio device classes`() {
-    assertTrue(UsbLockReceiver.isPureAudioUsbDevice(UsbConstants.USB_CLASS_PER_INTERFACE, listOf(UsbConstants.USB_CLASS_AUDIO, UsbConstants.USB_CLASS_AUDIO)))
-    assertTrue(UsbLockReceiver.isPureAudioUsbDevice(UsbConstants.USB_CLASS_AUDIO, listOf(UsbConstants.USB_CLASS_AUDIO)))
-    assertTrue(UsbLockReceiver.isPureAudioUsbDevice(UsbConstants.USB_CLASS_MISC, listOf(UsbConstants.USB_CLASS_AUDIO, UsbConstants.USB_CLASS_AUDIO)))
+  fun `pure audio streaming dongles are skipped across allowed device classes`() {
+    val audioControl = UsbConstants.USB_CLASS_AUDIO to UsbLockReceiver.USB_SUBCLASS_AUDIO_CONTROL
+    val audioStreaming = UsbConstants.USB_CLASS_AUDIO to UsbLockReceiver.USB_SUBCLASS_AUDIO_STREAMING
+
+    assertTrue(UsbLockReceiver.isPureAudioUsbDevice(UsbConstants.USB_CLASS_PER_INTERFACE, listOf(audioControl, audioStreaming)))
+    assertTrue(UsbLockReceiver.isPureAudioUsbDevice(UsbConstants.USB_CLASS_AUDIO, listOf(audioStreaming)))
+    assertTrue(UsbLockReceiver.isPureAudioUsbDevice(UsbConstants.USB_CLASS_MISC, listOf(audioControl, audioStreaming)))
 
     val context = ApplicationProvider.getApplicationContext<Application>()
     val receiver = UsbLockReceiver()
-    receiver.onReceive(context, attached(fakeDevice("/dev/bus/usb/001/002", UsbConstants.USB_CLASS_PER_INTERFACE, UsbConstants.USB_CLASS_AUDIO, UsbConstants.USB_CLASS_AUDIO)))
+    receiver.onReceive(context, attached(fakeAudioDevice("/dev/bus/usb/001/002", UsbConstants.USB_CLASS_PER_INTERFACE, audioControl, audioStreaming)))
     assertFalse(KeyCachingService.isLocked())
 
-    receiver.onReceive(context, attached(fakeDevice("/dev/bus/usb/001/003", UsbConstants.USB_CLASS_AUDIO, UsbConstants.USB_CLASS_AUDIO)))
+    receiver.onReceive(context, attached(fakeAudioDevice("/dev/bus/usb/001/003", UsbConstants.USB_CLASS_AUDIO, audioStreaming)))
     assertFalse(KeyCachingService.isLocked())
 
-    receiver.onReceive(context, attached(fakeDevice("/dev/bus/usb/001/004", UsbConstants.USB_CLASS_MISC, UsbConstants.USB_CLASS_AUDIO, UsbConstants.USB_CLASS_AUDIO)))
+    receiver.onReceive(context, attached(fakeAudioDevice("/dev/bus/usb/001/004", UsbConstants.USB_CLASS_MISC, audioControl, audioStreaming)))
     assertFalse(KeyCachingService.isLocked())
   }
 
   @Test
-  fun `composite audio plus HID device triggers lock`() {
-    val context = ApplicationProvider.getApplicationContext<Application>()
-    val receiver = UsbLockReceiver()
-    val composite = fakeDevice(
-      name = "/dev/bus/usb/001/005",
-      deviceClass = UsbConstants.USB_CLASS_PER_INTERFACE,
-      UsbConstants.USB_CLASS_AUDIO,
-      UsbConstants.USB_CLASS_AUDIO,
-      UsbConstants.USB_CLASS_HID
-    )
+  fun `MIDI, audio-plus-MIDI, AudioControl-only, unknown audio subclass, and composite audio-plus-HID trigger HOST_NON_AUDIO`() {
+    val audioControl = UsbConstants.USB_CLASS_AUDIO to UsbLockReceiver.USB_SUBCLASS_AUDIO_CONTROL
+    val audioStreaming = UsbConstants.USB_CLASS_AUDIO to UsbLockReceiver.USB_SUBCLASS_AUDIO_STREAMING
+    val midiStreaming = UsbConstants.USB_CLASS_AUDIO to UsbLockReceiver.USB_SUBCLASS_MIDI_STREAMING
+    val unknownAudio = UsbConstants.USB_CLASS_AUDIO to 0x7f
+    val hid = UsbConstants.USB_CLASS_HID to 0x00
 
-    assertFalse(UsbLockReceiver.isPureAudioUsbDevice(composite))
-    receiver.onReceive(context, attached(composite))
-    assertTrue(KeyCachingService.isLocked())
+    val nonPureAudioDevices = listOf(
+      fakeAudioDevice("/dev/bus/usb/001/005", UsbConstants.USB_CLASS_PER_INTERFACE, audioControl, audioStreaming, hid),
+      fakeAudioDevice("/dev/bus/usb/001/006", UsbConstants.USB_CLASS_PER_INTERFACE, audioControl, midiStreaming),
+      fakeAudioDevice("/dev/bus/usb/001/007", UsbConstants.USB_CLASS_PER_INTERFACE, audioControl, audioStreaming, midiStreaming),
+      fakeAudioDevice("/dev/bus/usb/001/008", UsbConstants.USB_CLASS_PER_INTERFACE, audioControl),
+      fakeAudioDevice("/dev/bus/usb/001/009", UsbConstants.USB_CLASS_PER_INTERFACE, audioStreaming, unknownAudio)
+    )
+    val context = ApplicationProvider.getApplicationContext<Application>()
+
+    for (device in nonPureAudioDevices) {
+      unlockForTest()
+      val receiver = UsbLockReceiver()
+      assertFalse(device.deviceName, UsbLockReceiver.isPureAudioUsbDevice(device))
+      receiver.onReceive(context, attached(device))
+      assertTrue(device.deviceName, KeyCachingService.isLocked())
+    }
   }
 
   @Test
@@ -119,8 +131,8 @@ class UsbLockReceiverHostModeTest {
       fakeDevice("/dev/bus/usb/001/012", UsbConstants.USB_CLASS_COMM, UsbConstants.USB_CLASS_COMM, UsbConstants.USB_CLASS_CDC_DATA),
       fakeDevice("/dev/bus/usb/001/013", UsbConstants.USB_CLASS_HUB, UsbConstants.USB_CLASS_HUB),
       fakeDevice("/dev/bus/usb/001/014", UsbConstants.USB_CLASS_VENDOR_SPEC, UsbConstants.USB_CLASS_VENDOR_SPEC),
-      fakeDevice("/dev/bus/usb/001/015", UsbConstants.USB_CLASS_HUB, UsbConstants.USB_CLASS_AUDIO),
-      fakeDevice("/dev/bus/usb/001/016", UsbConstants.USB_CLASS_PER_INTERFACE, UsbConstants.USB_CLASS_AUDIO, UsbConstants.USB_CLASS_VENDOR_SPEC),
+      fakeAudioDevice("/dev/bus/usb/001/015", UsbConstants.USB_CLASS_HUB, UsbConstants.USB_CLASS_AUDIO to UsbLockReceiver.USB_SUBCLASS_AUDIO_STREAMING),
+      fakeAudioDevice("/dev/bus/usb/001/016", UsbConstants.USB_CLASS_PER_INTERFACE, UsbConstants.USB_CLASS_AUDIO to UsbLockReceiver.USB_SUBCLASS_AUDIO_STREAMING, UsbConstants.USB_CLASS_VENDOR_SPEC to 0),
       fakeDevice("/dev/bus/usb/001/017", UsbConstants.USB_CLASS_AUDIO),
       fakeDevice("/dev/bus/usb/001/018", UsbConstants.USB_CLASS_MISC)
     )
@@ -158,6 +170,19 @@ class UsbLockReceiverHostModeTest {
     shadowOf(Looper.getMainLooper()).idle()
     assertTrue(KeyCachingService.isLocked())
     assertEquals(1, shadowOf(application).broadcastIntents.count { it.action == KeyCachingService.CLEAR_KEY_EVENT })
+  }
+
+  @Test
+  fun `reconcile removes stale names and dispatches newly observed devices once`() {
+    val receiver = UsbLockReceiver()
+    val stale = fakeDevice("/dev/bus/usb/001/025", UsbConstants.USB_CLASS_PER_INTERFACE, UsbConstants.USB_CLASS_MASS_STORAGE)
+    val arrived = fakeDevice("/dev/bus/usb/001/026", UsbConstants.USB_CLASS_PER_INTERFACE, UsbConstants.USB_CLASS_HID)
+
+    receiver.seedAttachedDevices(listOf(stale))
+    assertEquals(UsbLockMode.HOST_NON_AUDIO.mask, receiver.reconcileAttachedDevices(listOf(arrived)))
+    assertEquals(0, receiver.reconcileAttachedDevices(listOf(arrived)))
+    // Because stale was pruned when missing from snapshot, a later attachment on that path rises again.
+    assertEquals(UsbLockMode.HOST_NON_AUDIO.mask, receiver.reconcileAttachedDevices(listOf(arrived, stale)))
   }
 
   @Test
@@ -216,17 +241,23 @@ class UsbLockReceiverHostModeTest {
   fun `pure audio host devices lock only when HOST_AUDIO is enabled and seed without spurious lock`() {
     val application = ApplicationProvider.getApplicationContext<Application>()
     every { molly.usbLockModes } returns UsbLockMode.HOST_AUDIO.mask
-    val existingAudio = fakeDevice("/dev/bus/usb/001/050", UsbConstants.USB_CLASS_PER_INTERFACE, UsbConstants.USB_CLASS_AUDIO, UsbConstants.USB_CLASS_AUDIO)
-    val newAudio = fakeDevice("/dev/bus/usb/001/051", UsbConstants.USB_CLASS_MISC, UsbConstants.USB_CLASS_AUDIO)
-    val composite = fakeDevice("/dev/bus/usb/001/052", UsbConstants.USB_CLASS_PER_INTERFACE, UsbConstants.USB_CLASS_AUDIO, UsbConstants.USB_CLASS_HID)
+    val audioControl = UsbConstants.USB_CLASS_AUDIO to UsbLockReceiver.USB_SUBCLASS_AUDIO_CONTROL
+    val audioStreaming = UsbConstants.USB_CLASS_AUDIO to UsbLockReceiver.USB_SUBCLASS_AUDIO_STREAMING
+    val midiStreaming = UsbConstants.USB_CLASS_AUDIO to UsbLockReceiver.USB_SUBCLASS_MIDI_STREAMING
+
+    val existingAudio = fakeAudioDevice("/dev/bus/usb/001/050", UsbConstants.USB_CLASS_PER_INTERFACE, audioControl, audioStreaming)
+    val newAudio = fakeAudioDevice("/dev/bus/usb/001/051", UsbConstants.USB_CLASS_MISC, audioControl, audioStreaming)
+    val composite = fakeAudioDevice("/dev/bus/usb/001/052", UsbConstants.USB_CLASS_PER_INTERFACE, audioControl, audioStreaming, UsbConstants.USB_CLASS_HID to 0)
+    val midi = fakeAudioDevice("/dev/bus/usb/001/053", UsbConstants.USB_CLASS_PER_INTERFACE, audioControl, midiStreaming)
 
     val receiver = UsbLockReceiver()
     receiver.seedAttachedDevices(listOf(existingAudio))
     receiver.onReceive(application, attached(existingAudio))
     assertFalse(KeyCachingService.isLocked())
 
-    // Composite audio + HID emits HOST_NON_AUDIO, not HOST_AUDIO.
+    // Composite audio + HID and MIDI devices emit HOST_NON_AUDIO, not HOST_AUDIO.
     receiver.onReceive(application, attached(composite))
+    receiver.onReceive(application, attached(midi))
     assertFalse(KeyCachingService.isLocked())
 
     // Newly attached pure audio adapter triggers HOST_AUDIO.
@@ -248,10 +279,14 @@ class UsbLockReceiverHostModeTest {
   private fun detached(device: UsbDevice): Intent =
     Intent(UsbManager.ACTION_USB_DEVICE_DETACHED).putExtra(UsbManager.EXTRA_DEVICE, device)
 
-  private fun fakeDevice(name: String, deviceClass: Int, vararg interfaceClasses: Int): UsbDevice {
-    val interfaces = interfaceClasses.map { interfaceClass ->
+  private fun fakeDevice(name: String, deviceClass: Int, vararg interfaceClasses: Int): UsbDevice =
+    fakeAudioDevice(name, deviceClass, *interfaceClasses.map { it to 0 }.toTypedArray())
+
+  private fun fakeAudioDevice(name: String, deviceClass: Int, vararg interfacesSpec: Pair<Int, Int>): UsbDevice {
+    val interfaces = interfacesSpec.map { (interfaceClass, interfaceSubclass) ->
       mockk<UsbInterface> {
         every { this@mockk.interfaceClass } returns interfaceClass
+        every { this@mockk.interfaceSubclass } returns interfaceSubclass
       }
     }
     return mockk<UsbDevice> {
