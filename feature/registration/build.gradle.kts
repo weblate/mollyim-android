@@ -42,6 +42,8 @@ dependencies {
   api(project(":lib:archive"))
   api(project(":lib:network"))
   implementation(project(":core:ui"))
+  implementation(project(":feature:camera"))
+  implementation(libs.androidx.camera.viewfinder.core)
   implementation(project(":core:util"))
   implementation(project(":core-gms:base"))
   implementation(project(":core:serialization"))

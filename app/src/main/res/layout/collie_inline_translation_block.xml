@@ -17,7 +17,7 @@
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:layout_marginTop="8dp"
-        android:layout_marginBottom="8dp" />
+        android:layout_marginBottom="2dp" />
 
     <org.thoughtcrime.securesms.conversation.translation.InlineTranslationHeaderLayout
         android:id="@+id/conversation_item_translation_header"
@@ -28,51 +28,37 @@
         android:visibility="gone"
         tools:visibility="visible">
 
-        <ImageView
-            android:id="@+id/conversation_item_translation_icon"
-            android:layout_width="16dp"
-            android:layout_height="16dp"
-            android:importantForAccessibility="no"
-            app:srcCompat="@drawable/collie_symbol_globe_24" />
-
         <TextView
             android:id="@+id/conversation_item_translation_label"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="5dp"
-            android:layout_marginEnd="8dp"
             android:layout_weight="1"
-            android:ellipsize="end"
-            android:maxLines="1"
-            android:text="@string/InlineTranslation__header_translated"
-            android:textAppearance="@style/Signal.Text.Caption" />
+            android:text="@string/InlineTranslation__header_translating"
+            android:textAppearance="@style/Signal.Text.Caption"
+            android:visibility="gone" />
 
         <TextView
-            android:id="@+id/conversation_item_translation_hide"
+            android:id="@+id/conversation_item_translation"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:clickable="true"
-            android:focusable="true"
-            android:fontFamily="sans-serif-medium"
-            android:gravity="center"
-            android:minHeight="32dp"
-            android:paddingHorizontal="8dp"
-            android:paddingVertical="4dp"
-            android:text="@string/InlineTranslation__hide"
-            android:textAppearance="@style/Signal.Text.Caption" />
+            android:layout_weight="1"
+            android:paddingVertical="6dp"
+            android:textAppearance="@style/Signal.Text.BodyMedium"
+            android:textDirection="firstStrong"
+            android:visibility="gone"
+            tools:text="Good morning."
+            tools:visibility="visible" />
+
+        <ImageButton
+            android:id="@+id/conversation_item_translation_hide"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/InlineTranslation__hide"
+            android:padding="15dp"
+            android:scaleType="fitCenter"
+            app:srcCompat="@drawable/collie_symbol_globe_24" />
 
     </org.thoughtcrime.securesms.conversation.translation.InlineTranslationHeaderLayout>
-
-    <TextView
-        android:id="@+id/conversation_item_translation"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:textAppearance="@style/Signal.Text.BodyMedium"
-        android:textDirection="firstStrong"
-        android:visibility="gone"
-        tools:text="Good morning."
-        tools:visibility="visible" />
 
     <org.thoughtcrime.securesms.conversation.translation.InlineTranslationBlockLayout
         android:id="@+id/conversation_item_translation_error"
@@ -123,7 +109,7 @@
                 android:focusable="true"
                 android:fontFamily="sans-serif-medium"
                 android:gravity="center"
-                android:minHeight="32dp"
+                android:minHeight="48dp"
                 android:paddingHorizontal="10dp"
                 android:paddingVertical="4dp"
                 android:text="@string/InlineTranslation__retry"
@@ -138,7 +124,7 @@
                 android:focusable="true"
                 android:fontFamily="sans-serif-medium"
                 android:gravity="center"
-                android:minHeight="32dp"
+                android:minHeight="48dp"
                 android:paddingHorizontal="8dp"
                 android:paddingVertical="4dp"
                 android:text="@string/InlineTranslation__dismiss"

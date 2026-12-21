@@ -44,6 +44,7 @@ public class DatabaseObserver {
   private static final String KEY_STORY_OBSERVER        = "Story";
   private static final String KEY_SCHEDULED_MESSAGES    = "ScheduledMessages";
   private static final String KEY_CONVERSATION_DELETES  = "ConversationDeletes";
+  private static final String KEY_MESSAGE_REMOVALS      = "MessageRemovals:";
 
   private static final String KEY_CALL_UPDATES      = "CallUpdates";
   private static final String KEY_CALL_LINK_UPDATES = "CallLinkUpdates";
@@ -58,6 +59,7 @@ public class DatabaseObserver {
   private final Map<Long, Set<Observer>>           conversationObservers;
   private final Map<Long, Set<Observer>>           verboseConversationObservers;
   private final Map<Long, Set<Observer>>           conversationDeleteObservers;
+  private final Map<Long, Set<Observer>>           messageRemovalObservers;
   private final Map<UUID, Set<Observer>>           paymentObservers;
   private final Map<Long, Set<Observer>>           scheduledMessageObservers;
   private final Set<Observer>                      allPaymentsObservers;
@@ -83,6 +85,7 @@ public class DatabaseObserver {
     this.conversationObservers        = new HashMap<>();
     this.verboseConversationObservers = new HashMap<>();
     this.conversationDeleteObservers  = new HashMap<>();
+    this.messageRemovalObservers      = new HashMap<>();
     this.paymentObservers             = new HashMap<>();
     this.allPaymentsObservers         = new HashSet<>();
     this.chatColorsObservers          = new HashSet<>();
@@ -125,6 +128,10 @@ public class DatabaseObserver {
     executor.execute(() -> {
       registerMapped(conversationDeleteObservers, threadId, listener);
     });
+  }
+
+  public void registerMessageRemovalObserver(long threadId, @NonNull Observer listener) {
+    executor.execute(() -> registerMapped(messageRemovalObservers, threadId, listener));
   }
 
   public void registerPaymentObserver(@NonNull UUID paymentId, @NonNull Observer listener) {
@@ -243,6 +250,7 @@ public class DatabaseObserver {
       unregisterMapped(storyObservers, listener);
       unregisterMapped(scheduledMessageObservers, listener);
       unregisterMapped(conversationDeleteObservers, listener);
+      unregisterMapped(messageRemovalObservers, listener);
       callUpdateObservers.remove(listener);
       unregisterMapped(callLinkObservers, listener);
       chatFolderObservers.remove(listener);
@@ -295,6 +303,10 @@ public class DatabaseObserver {
     runPostSuccessfulTransaction(KEY_CONVERSATION_DELETES + threadId, () -> {
       notifyMapped(conversationDeleteObservers, threadId);
     });
+  }
+
+  public void notifyMessageRemovalListeners(long threadId) {
+    runPostSuccessfulTransaction(KEY_MESSAGE_REMOVALS + threadId, () -> notifyMapped(messageRemovalObservers, threadId));
   }
 
   public void notifyConversationListListeners() {

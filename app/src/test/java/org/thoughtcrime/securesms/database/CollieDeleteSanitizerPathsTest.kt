@@ -102,6 +102,20 @@ class CollieDeleteSanitizerPathsTest {
   }
 
   @Test
+  fun `deleting a contact's group messages notifies that conversation`() {
+    val target = recipients.createRecipient("Target Person")
+    val other = recipients.createRecipient("Other Person")
+    val group = recipients.createGroup(target, other)
+    val threadId = SignalDatabase.threads.getOrCreateThreadIdFor(group.recipientId, true)
+    insert(IncomingMessage(type = MessageType.NORMAL, from = target, groupId = group.groupId, body = "goes", sentTimeMillis = 200, serverTimeMillis = 200, receivedTimeMillis = 200), threadId)
+    val observer = AppDependencies.databaseObserver
+    clearMocks(observer)
+    SignalDatabase.messages.deleteMessagesFromRecipient(target, Long.MAX_VALUE)
+    verify(exactly = 1) { observer.notifyMessageRemovalListeners(threadId) }
+    verify(exactly = 0) { observer.notifyConversationDeleteListeners(threadId) }
+  }
+
+  @Test
   fun `finishing a contact delete marks cleanup again after rewriting group snippets`() {
     val repository = ContactsManagementRepository(ApplicationProvider.getApplicationContext())
     val target = recipients.createRecipient("Target Person")

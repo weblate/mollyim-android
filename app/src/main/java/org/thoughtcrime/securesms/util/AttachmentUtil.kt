@@ -12,6 +12,7 @@ import org.signal.remoteconfig.RemoteConfig
 import org.thoughtcrime.securesms.attachments.Attachment
 import org.thoughtcrime.securesms.attachments.Cdn
 import org.thoughtcrime.securesms.attachments.DatabaseAttachment
+import org.thoughtcrime.securesms.conversation.textonly.ChatTextOnlyMode
 import org.thoughtcrime.securesms.database.MediaTable
 import org.thoughtcrime.securesms.database.NoSuchMessageException
 import org.thoughtcrime.securesms.database.SignalDatabase.Companion.attachments
@@ -65,6 +66,12 @@ object AttachmentUtil {
       return false
     }
 
+    val threadRecipient = getThreadRecipient(attachment)
+    if (ChatTextOnlyMode.shouldBlockAutoDownload(threadRecipient?.id, attachment.contentType, attachment.size)) {
+      Log.i(TAG, "Not auto downloading due to per-chat text-only mode")
+      return false
+    }
+
     if (attachment.size <= 0 && attachment.cdn != Cdn.S3) {
       Log.w(TAG, "Not auto downloading. Attachment has no declared size.")
       return false
@@ -91,6 +98,10 @@ object AttachmentUtil {
     }
 
     if (!isTrustedConversation(message.fromRecipient, threadRecipient, message)) {
+      return false
+    }
+
+    if (ChatTextOnlyMode.shouldBlockAutoDownload(threadRecipient.id, attachment.contentType, attachment.size)) {
       return false
     }
 
@@ -214,6 +225,16 @@ object AttachmentUtil {
       NetworkUtil.isConnectedRoaming(context) -> SignalStore.settings.roamingMediaDownloadAllowed
       NetworkUtil.isConnectedMobile(context) -> SignalStore.settings.mobileMediaDownloadAllowed
       else -> emptySet()
+    }
+  }
+
+  @WorkerThread
+  private fun getThreadRecipient(attachment: DatabaseAttachment): Recipient? {
+    return try {
+      val message = messages.getMessageRecord(attachment.mmsId)
+      threads.getRecipientForThreadId(message.threadId)
+    } catch (_: NoSuchMessageException) {
+      null
     }
   }
 

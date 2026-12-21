@@ -110,7 +110,13 @@ class EnterAepForLocalBackupViewModel(
 
     // Confirm the key actually decrypts the backup before going to the server, so a recovery-password rejection can
     // only mean the backup belongs to a different account rather than a mistyped key.
-    if (!repository.verifyLocalBackupKey(checkNotNull(backupUri).toUri(), aep)) {
+    val verified = try {
+      repository.verifyLocalBackupKey(checkNotNull(backupUri).toUri(), aep)
+    } catch (_: java.io.IOException) {
+      stateEmitter(inputState.copy(isRegistering = false, registrationError = RegistrationError.NetworkError))
+      return
+    }
+    if (!verified) {
       Log.w(TAG, "[Submit] Entered key cannot decrypt the selected backup.")
       stateEmitter(inputState.copy(isRegistering = false, recoveryKey = inputState.recoveryKey.copy(error = AepValidationError.Incorrect)))
       return
