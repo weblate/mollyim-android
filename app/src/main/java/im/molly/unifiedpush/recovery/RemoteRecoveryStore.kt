@@ -28,6 +28,7 @@ object RemoteRecoveryStore {
   private val TAG = Log.tag(RemoteRecoveryStore::class.java)
   const val PREFS_NAME = "collie_remote_recovery"
   const val MAX_REPLAY_RECORDS = 512
+  const val MAX_ERASE_ATTEMPTS = 3
   const val CLOCK_TOLERANCE_SECONDS = 60L
   private const val REPLAY_GRACE_SECONDS = 60L
   private const val KEY_SEALED_STATE = "sealed_state"
@@ -56,6 +57,7 @@ object RemoteRecoveryStore {
     val installationId: String,
     val enrollmentGeneration: Long,
     val expiresAt: Long,
+    val attempts: Int = 0,
   )
 
   data class State(
@@ -70,6 +72,9 @@ object RemoteRecoveryStore {
     val clockHighWater: Long,
     val pendingErase: PendingErase?,
     val everEnrolled: Boolean = false,
+    val eraseAfterUnlinkConsented: Boolean = false,
+    val unlinkedEraseOnly: Boolean = false,
+    val eraseFailedLocked: Boolean = false,
   ) {
     val enabled: Boolean get() = lockEnabled || eraseEnabled
 
@@ -108,6 +113,11 @@ object RemoteRecoveryStore {
     readSnapshotLocked(context, sealer)
   }
 
+  internal fun snapshotLocked(
+    context: Context,
+    sealer: Sealer = KeyStoreSealer,
+  ): Snapshot = readSnapshotLocked(context, sealer)
+
   fun ensureInitialized(
     context: Context,
     expectedProduct: String = RemoteRecoveryProtocol.expectedProduct(),
@@ -142,6 +152,9 @@ object RemoteRecoveryStore {
         is Snapshot.Uninitialized -> newInitialState(expectedProduct)
         is Snapshot.Corrupt -> return@synchronized MutationResult.Failed("corrupt_state")
       }
+      if (current.eraseFailedLocked) {
+        return@synchronized MutationResult.Failed("erase_failed_locked")
+      }
       val bumpGeneration = current.controllerPublicKey != null || current.everEnrolled || current.enabled
       val nextGeneration = if (bumpGeneration) nextGeneration(current.enrollmentGeneration) else current.enrollmentGeneration
       val updated = current.copy(
@@ -150,6 +163,7 @@ object RemoteRecoveryStore {
         controllerPublicKey = canonicalKey,
         controllerLabel = sanitizedLabel,
         pendingErase = null,
+        unlinkedEraseOnly = false,
         everEnrolled = true,
       )
       if (!writeStateLocked(context, updated, sealer)) {
@@ -171,6 +185,12 @@ object RemoteRecoveryStore {
       is Snapshot.Loaded -> snap.state
       is Snapshot.Uninitialized -> newInitialState(expectedProduct)
       is Snapshot.Corrupt -> return@synchronized MutationResult.Failed("corrupt_state")
+    }
+    if (current.eraseFailedLocked) {
+      return@synchronized MutationResult.Failed("erase_failed_locked")
+    }
+    if (enabled && current.unlinkedEraseOnly) {
+      return@synchronized MutationResult.Failed("unlinked_erase_only")
     }
     if (enabled && current.controllerPublicKey == null) {
       return@synchronized MutationResult.Failed("controller_key_required")
@@ -204,6 +224,9 @@ object RemoteRecoveryStore {
       is Snapshot.Uninitialized -> newInitialState(expectedProduct)
       is Snapshot.Corrupt -> return@synchronized MutationResult.Failed("corrupt_state")
     }
+    if (current.eraseFailedLocked) {
+      return@synchronized MutationResult.Failed("erase_failed_locked")
+    }
     if (enabled && current.controllerPublicKey == null) {
       return@synchronized MutationResult.Failed("controller_key_required")
     }
@@ -212,8 +235,49 @@ object RemoteRecoveryStore {
     }
     val updated = current.copy(
       eraseEnabled = enabled,
+      eraseAfterUnlinkConsented = if (!enabled) false else current.eraseAfterUnlinkConsented,
+      unlinkedEraseOnly = if (!enabled) false else current.unlinkedEraseOnly,
       enrollmentGeneration = nextGeneration(current.enrollmentGeneration),
       pendingErase = if (!enabled) null else current.pendingErase,
+      everEnrolled = true,
+    )
+    if (!writeStateLocked(context, updated, sealer)) {
+      MutationResult.Failed("persistence_failed")
+    } else {
+      MutationResult.Updated(updated)
+    }
+  }
+
+  fun setEraseAfterUnlinkConsented(
+    context: Context,
+    consented: Boolean,
+    expectedProduct: String = RemoteRecoveryProtocol.expectedProduct(),
+    sealer: Sealer = KeyStoreSealer,
+  ): MutationResult = synchronized(UnifiedPushLifecycle.monitor) {
+    val current = when (val snap = readSnapshotLocked(context, sealer)) {
+      is Snapshot.Loaded -> snap.state
+      is Snapshot.Uninitialized -> newInitialState(expectedProduct)
+      is Snapshot.Corrupt -> return@synchronized MutationResult.Failed("corrupt_state")
+    }
+    if (current.eraseFailedLocked) {
+      return@synchronized MutationResult.Failed("erase_failed_locked")
+    }
+    if (consented && current.controllerPublicKey == null) {
+      return@synchronized MutationResult.Failed("controller_key_required")
+    }
+    if (consented && !current.eraseEnabled) {
+      return@synchronized MutationResult.Failed("erase_required")
+    }
+    if (current.eraseAfterUnlinkConsented == consented) {
+      return@synchronized MutationResult.Updated(current)
+    }
+    val revokingUnlinked = !consented && current.unlinkedEraseOnly
+    val updated = current.copy(
+      eraseAfterUnlinkConsented = consented,
+      eraseEnabled = if (revokingUnlinked) false else current.eraseEnabled,
+      unlinkedEraseOnly = if (!consented) false else current.unlinkedEraseOnly,
+      enrollmentGeneration = nextGeneration(current.enrollmentGeneration),
+      pendingErase = if (revokingUnlinked) null else current.pendingErase,
       everEnrolled = true,
     )
     if (!writeStateLocked(context, updated, sealer)) {
@@ -236,6 +300,9 @@ object RemoteRecoveryStore {
     val updated = current.copy(
       lockEnabled = false,
       eraseEnabled = false,
+      eraseAfterUnlinkConsented = false,
+      unlinkedEraseOnly = false,
+      eraseFailedLocked = false,
       enrollmentGeneration = nextGeneration(current.enrollmentGeneration),
       controllerPublicKey = null,
       controllerLabel = null,
@@ -270,6 +337,41 @@ object RemoteRecoveryStore {
   }
 
   @JvmStatic
+  fun onAccountUnlinked(context: Context) {
+    onAccountUnlinked(context, System.currentTimeMillis() / 1000L, RemoteRecoveryProtocol.expectedProduct(), KeyStoreSealer)
+  }
+
+  internal fun onAccountUnlinked(
+    context: Context,
+    now: Long,
+    expectedProduct: String = RemoteRecoveryProtocol.expectedProduct(),
+    sealer: Sealer = KeyStoreSealer,
+  ): Boolean = synchronized(UnifiedPushLifecycle.monitor) {
+    val current = (readSnapshotLocked(context, sealer) as? Snapshot.Loaded)?.state ?: return@synchronized false
+    if (current.eraseEnabled && current.eraseAfterUnlinkConsented && current.controllerPublicKey != null && !current.eraseFailedLocked) {
+      val retainedReplay = current.replayIds.filter { it.expiresAt == 0L || it.expiresAt + REPLAY_GRACE_SECONDS > now }
+      val retainedPendingErase = current.pendingErase?.takeIf { pe ->
+        pe.installationId == current.installationId &&
+          pe.enrollmentGeneration == current.enrollmentGeneration &&
+          (pe.expiresAt == 0L || now < pe.expiresAt)
+      }
+      val nextClockHighWater = if (now > 0L) maxOf(current.clockHighWater, now) else current.clockHighWater
+      val updated = current.copy(
+        lockEnabled = false,
+        eraseEnabled = true,
+        eraseAfterUnlinkConsented = true,
+        unlinkedEraseOnly = true,
+        product = current.product.ifEmpty { expectedProduct },
+        replayIds = retainedReplay,
+        clockHighWater = nextClockHighWater,
+        pendingErase = retainedPendingErase,
+      )
+      return@synchronized writeStateLocked(context, updated, sealer)
+    }
+    revokeAllLocked(context, current, expectedProduct, sealer)
+  }
+
+  @JvmStatic
   fun onAccountOrReceiverReset(context: Context) {
     onAccountOrReceiverReset(context, RemoteRecoveryProtocol.expectedProduct(), KeyStoreSealer)
   }
@@ -280,12 +382,27 @@ object RemoteRecoveryStore {
     sealer: Sealer = KeyStoreSealer,
   ): Boolean = synchronized(UnifiedPushLifecycle.monitor) {
     val current = (readSnapshotLocked(context, sealer) as? Snapshot.Loaded)?.state ?: return@synchronized false
-    if (!current.enabled && current.controllerPublicKey == null && current.pendingErase == null) {
-      return@synchronized false
+    revokeAllLocked(context, current, expectedProduct, sealer)
+  }
+
+  private fun revokeAllLocked(
+    context: Context,
+    current: State,
+    expectedProduct: String,
+    sealer: Sealer,
+  ): Boolean {
+    check(Thread.holdsLock(UnifiedPushLifecycle.monitor))
+    if (!current.enabled && current.controllerPublicKey == null && current.pendingErase == null &&
+      !current.unlinkedEraseOnly && !current.eraseAfterUnlinkConsented && !current.eraseFailedLocked
+    ) {
+      return false
     }
     val updated = current.copy(
       lockEnabled = false,
       eraseEnabled = false,
+      eraseAfterUnlinkConsented = false,
+      unlinkedEraseOnly = false,
+      eraseFailedLocked = false,
       product = expectedProduct,
       enrollmentGeneration = nextGeneration(current.enrollmentGeneration),
       controllerPublicKey = null,
@@ -293,7 +410,7 @@ object RemoteRecoveryStore {
       pendingErase = null,
       everEnrolled = true,
     )
-    writeStateLocked(context, updated, sealer)
+    return writeStateLocked(context, updated, sealer)
   }
 
   fun resetCorruptState(
@@ -321,18 +438,40 @@ object RemoteRecoveryStore {
     expectedProduct: String = RemoteRecoveryProtocol.expectedProduct(),
     sealer: Sealer = KeyStoreSealer,
   ): CommandDecision = synchronized(UnifiedPushLifecycle.monitor) {
+    evaluateAndCommitCommandLocked(
+      context = context,
+      payloadBytes = payloadBytes,
+      now = now,
+      passphraseReady = passphraseReady,
+      expectedProduct = expectedProduct,
+      sealer = sealer,
+    )
+  }
+
+  internal fun evaluateAndCommitCommandLocked(
+    context: Context,
+    payloadBytes: ByteArray,
+    now: Long,
+    passphraseReady: Boolean,
+    expectedProduct: String = RemoteRecoveryProtocol.expectedProduct(),
+    sealer: Sealer = KeyStoreSealer,
+  ): CommandDecision {
+    check(Thread.holdsLock(UnifiedPushLifecycle.monitor))
     val state = when (val snap = readSnapshotLocked(context, sealer)) {
       is Snapshot.Loaded -> snap.state
-      is Snapshot.Uninitialized -> return@synchronized CommandDecision.Rejected("not_enrolled")
-      is Snapshot.Corrupt -> return@synchronized CommandDecision.Rejected("corrupt_state")
+      is Snapshot.Uninitialized -> return CommandDecision.Rejected("not_enrolled")
+      is Snapshot.Corrupt -> return CommandDecision.Rejected("corrupt_state")
     }
 
-    if (state.product != expectedProduct) {
-      return@synchronized CommandDecision.Rejected("product_mismatch")
+    if (state.eraseFailedLocked) {
+      return CommandDecision.Rejected("erase_failed_locked")
     }
-    val pubKeyB64 = state.controllerPublicKey ?: return@synchronized CommandDecision.Rejected("not_enrolled")
+    if (state.product != expectedProduct) {
+      return CommandDecision.Rejected("product_mismatch")
+    }
+    val pubKeyB64 = state.controllerPublicKey ?: return CommandDecision.Rejected("not_enrolled")
     val pubKeyBytes = RemoteRecoveryProtocol.parseCanonicalPublicKey(pubKeyB64)
-      ?: return@synchronized CommandDecision.Rejected("invalid_controller_key")
+      ?: return CommandDecision.Rejected("invalid_controller_key")
 
     val verified = when (
       val res = RemoteRecoveryProtocol.parseAndVerify(
@@ -345,12 +484,15 @@ object RemoteRecoveryStore {
       )
     ) {
       is RemoteRecoveryProtocol.VerifyResult.Verified -> res
-      is RemoteRecoveryProtocol.VerifyResult.Rejected -> return@synchronized CommandDecision.Rejected(res.errorCode)
+      is RemoteRecoveryProtocol.VerifyResult.Rejected -> return CommandDecision.Rejected(res.errorCode)
     }
 
     val cmd = verified.command
     when (cmd.action) {
       RemoteRecoveryProtocol.Action.LOCK -> {
+        if (state.unlinkedEraseOnly) {
+          return CommandDecision.Rejected("unlinked_erase_only")
+        }
         if (!passphraseReady) {
           if (state.lockEnabled) {
             val revoked = state.copy(
@@ -359,29 +501,29 @@ object RemoteRecoveryStore {
             )
             writeStateLocked(context, revoked, sealer)
           }
-          return@synchronized CommandDecision.Rejected("passphrase_lock_disabled")
+          return CommandDecision.Rejected("passphrase_lock_disabled")
         }
         if (!state.lockEnabled) {
-          return@synchronized CommandDecision.Rejected("lock_not_enabled")
+          return CommandDecision.Rejected("lock_not_enabled")
         }
       }
       RemoteRecoveryProtocol.Action.ERASE -> {
         if (!state.eraseEnabled) {
-          return@synchronized CommandDecision.Rejected("erase_not_enabled")
+          return CommandDecision.Rejected("erase_not_enabled")
         }
       }
     }
 
     if (state.clockHighWater > now + CLOCK_TOLERANCE_SECONDS) {
-      return@synchronized CommandDecision.Rejected("clock_rollback")
+      return CommandDecision.Rejected("clock_rollback")
     }
 
-    val retained = state.replayIds.filter { it.expiresAt + REPLAY_GRACE_SECONDS > now }
+    val retained = state.replayIds.filter { it.expiresAt == 0L || it.expiresAt + REPLAY_GRACE_SECONDS > now }
     if (retained.any { it.commandId == cmd.commandId }) {
-      return@synchronized CommandDecision.Rejected("replay")
+      return CommandDecision.Rejected("replay")
     }
     if (retained.size >= MAX_REPLAY_RECORDS) {
-      return@synchronized CommandDecision.Rejected("replay_capacity")
+      return CommandDecision.Rejected("replay_capacity")
     }
 
     val nextClockHighWater = maxOf(state.clockHighWater, now)
@@ -393,7 +535,7 @@ object RemoteRecoveryStore {
           replayIds = updatedReplay,
           clockHighWater = nextClockHighWater,
         )
-        if (!writeStateLocked(context, nextState, sealer)) {
+        return if (!writeStateLocked(context, nextState, sealer)) {
           CommandDecision.Rejected("persistence_failed")
         } else {
           CommandDecision.ExecuteLock(cmd, nextState)
@@ -411,9 +553,10 @@ object RemoteRecoveryStore {
         )
         if (recheck !is RemoteRecoveryProtocol.VerifyResult.Verified ||
           recheck.command.action != RemoteRecoveryProtocol.Action.ERASE ||
-          recheck.command.commandId != cmd.commandId
+          recheck.command.commandId != cmd.commandId ||
+          recheck.command.deliveryMode != cmd.deliveryMode
         ) {
-          return@synchronized CommandDecision.Rejected("recheck_failed")
+          return CommandDecision.Rejected("recheck_failed")
         }
         val pending = PendingErase(
           envelopeJson = verified.unpaddedWrapperJson,
@@ -421,13 +564,14 @@ object RemoteRecoveryStore {
           installationId = state.installationId,
           enrollmentGeneration = state.enrollmentGeneration,
           expiresAt = cmd.expiresAt,
+          attempts = 0,
         )
         val nextState = state.copy(
           replayIds = updatedReplay,
           clockHighWater = nextClockHighWater,
           pendingErase = pending,
         )
-        if (!writeStateLocked(context, nextState, sealer)) {
+        return if (!writeStateLocked(context, nextState, sealer)) {
           CommandDecision.Rejected("persistence_failed")
         } else {
           CommandDecision.ExecuteErase(cmd, pending, nextState)
@@ -447,23 +591,38 @@ object RemoteRecoveryStore {
     expectedProduct: String = RemoteRecoveryProtocol.expectedProduct(),
     sealer: Sealer = KeyStoreSealer,
   ): PendingErase? = synchronized(UnifiedPushLifecycle.monitor) {
-    val state = (readSnapshotLocked(context, sealer) as? Snapshot.Loaded)?.state ?: return@synchronized null
-    val pending = state.pendingErase ?: return@synchronized null
+    revalidatePendingEraseLocked(context, now, expectedProduct, sealer)
+  }
+
+  internal fun revalidatePendingEraseLocked(
+    context: Context,
+    now: Long,
+    expectedProduct: String = RemoteRecoveryProtocol.expectedProduct(),
+    sealer: Sealer = KeyStoreSealer,
+  ): PendingErase? {
+    check(Thread.holdsLock(UnifiedPushLifecycle.monitor))
+    val state = (readSnapshotLocked(context, sealer) as? Snapshot.Loaded)?.state ?: return null
+    val pending = state.pendingErase ?: return null
 
     fun clearAndReject(): PendingErase? {
       writeStateLocked(context, state.copy(pendingErase = null), sealer)
       return null
     }
 
-    if (!state.eraseEnabled) return@synchronized clearAndReject()
-    if (state.product != expectedProduct) return@synchronized clearAndReject()
-    val pubKeyB64 = state.controllerPublicKey ?: return@synchronized clearAndReject()
-    val pubKeyBytes = RemoteRecoveryProtocol.parseCanonicalPublicKey(pubKeyB64) ?: return@synchronized clearAndReject()
-    if (pending.installationId != state.installationId) return@synchronized clearAndReject()
-    if (pending.enrollmentGeneration != state.enrollmentGeneration) return@synchronized clearAndReject()
-    if (now >= pending.expiresAt) return@synchronized clearAndReject()
-    if (state.clockHighWater > now + CLOCK_TOLERANCE_SECONDS) return@synchronized clearAndReject()
-    if (state.replayIds.none { it.commandId == pending.commandId }) return@synchronized clearAndReject()
+    if (state.eraseFailedLocked) return clearAndReject()
+    if (pending.attempts >= MAX_ERASE_ATTEMPTS) {
+      writeStateLocked(context, state.copy(pendingErase = null, eraseFailedLocked = true), sealer)
+      return null
+    }
+    if (!state.eraseEnabled) return clearAndReject()
+    if (state.product != expectedProduct) return clearAndReject()
+    val pubKeyB64 = state.controllerPublicKey ?: return clearAndReject()
+    val pubKeyBytes = RemoteRecoveryProtocol.parseCanonicalPublicKey(pubKeyB64) ?: return clearAndReject()
+    if (pending.installationId != state.installationId) return clearAndReject()
+    if (pending.enrollmentGeneration != state.enrollmentGeneration) return clearAndReject()
+    if (pending.expiresAt != 0L && now >= pending.expiresAt) return clearAndReject()
+    if (state.clockHighWater > now + CLOCK_TOLERANCE_SECONDS) return clearAndReject()
+    if (state.replayIds.none { it.commandId == pending.commandId }) return clearAndReject()
 
     val verified = RemoteRecoveryProtocol.parseAndVerify(
       payloadBytes = pending.envelopeJson.toByteArray(Charsets.UTF_8),
@@ -474,18 +633,61 @@ object RemoteRecoveryStore {
       now = now,
     )
     if (verified !is RemoteRecoveryProtocol.VerifyResult.Verified) {
-      return@synchronized clearAndReject()
+      return clearAndReject()
     }
     val cmd = verified.command
     if (cmd.action != RemoteRecoveryProtocol.Action.ERASE ||
       cmd.commandId != pending.commandId ||
       cmd.installationId != pending.installationId ||
       cmd.enrollmentGeneration != pending.enrollmentGeneration ||
-      cmd.expiresAt != pending.expiresAt
+      cmd.expiresAt != pending.expiresAt ||
+      (pending.expiresAt == 0L && cmd.deliveryMode != RemoteRecoveryProtocol.DeliveryMode.UNTIL_RECONNECT) ||
+      (pending.expiresAt != 0L && cmd.deliveryMode != RemoteRecoveryProtocol.DeliveryMode.BOUNDED_TTL)
     ) {
-      return@synchronized clearAndReject()
+      return clearAndReject()
     }
-    pending
+    return pending
+  }
+
+  internal fun beginEraseAttemptLocked(
+    context: Context,
+    now: Long,
+    maxAttempts: Int = MAX_ERASE_ATTEMPTS,
+    expectedProduct: String = RemoteRecoveryProtocol.expectedProduct(),
+    sealer: Sealer = KeyStoreSealer,
+  ): PendingErase? {
+    check(Thread.holdsLock(UnifiedPushLifecycle.monitor))
+    val validated = revalidatePendingEraseLocked(context, now, expectedProduct, sealer) ?: return null
+    val state = (readSnapshotLocked(context, sealer) as? Snapshot.Loaded)?.state ?: return null
+    if (validated.attempts >= maxAttempts) {
+      writeStateLocked(context, state.copy(pendingErase = null, eraseFailedLocked = true), sealer)
+      return null
+    }
+    val updatedPending = validated.copy(attempts = validated.attempts + 1)
+    if (!writeStateLocked(context, state.copy(pendingErase = updatedPending), sealer)) {
+      return null
+    }
+    return updatedPending
+  }
+
+  internal fun markEraseFailedAfterAttemptLocked(
+    context: Context,
+    failedPending: PendingErase,
+    maxAttempts: Int = MAX_ERASE_ATTEMPTS,
+    sealer: Sealer = KeyStoreSealer,
+  ): Boolean {
+    check(Thread.holdsLock(UnifiedPushLifecycle.monitor))
+    if (failedPending.attempts < maxAttempts) return false
+    val state = (readSnapshotLocked(context, sealer) as? Snapshot.Loaded)?.state ?: return true
+    writeStateLocked(
+      context,
+      state.copy(
+        pendingErase = null,
+        eraseFailedLocked = true,
+      ),
+      sealer,
+    )
+    return true
   }
 
   @VisibleForTesting
@@ -578,6 +780,9 @@ object RemoteRecoveryStore {
     if (state.controllerLabel != null) root.put("controller_label", state.controllerLabel) else root.putNull("controller_label")
     root.put("clock_high_water", state.clockHighWater)
     root.put("ever_enrolled", state.everEnrolled)
+    root.put("erase_after_unlink_consented", state.eraseAfterUnlinkConsented)
+    root.put("unlinked_erase_only", state.unlinkedEraseOnly)
+    root.put("erase_failed_locked", state.eraseFailedLocked)
 
     val replayArray = mapper.createArrayNode()
     for (entry in state.replayIds) {
@@ -595,6 +800,7 @@ object RemoteRecoveryStore {
       pe.put("installation_id", state.pendingErase.installationId)
       pe.put("enrollment_generation", state.pendingErase.enrollmentGeneration)
       pe.put("expires_at", state.pendingErase.expiresAt)
+      pe.put("attempts", state.pendingErase.attempts)
       root.set<JsonNode>("pending_erase", pe)
     } else {
       root.putNull("pending_erase")
@@ -643,6 +849,18 @@ object RemoteRecoveryStore {
         val clockHighWater = hwNode.asLong().takeIf { it >= 0L } ?: return null
 
         val everEnrolled = root["ever_enrolled"]?.takeIf { it.isBoolean }?.asBoolean() ?: false
+        val eraseAfterUnlinkConsented = root["erase_after_unlink_consented"]?.let {
+          if (!it.isBoolean) return null
+          it.asBoolean()
+        } ?: false
+        val unlinkedEraseOnly = root["unlinked_erase_only"]?.let {
+          if (!it.isBoolean) return null
+          it.asBoolean()
+        } ?: false
+        val eraseFailedLocked = root["erase_failed_locked"]?.let {
+          if (!it.isBoolean) return null
+          it.asBoolean()
+        } ?: false
 
         val replayArray = root["replay_ids"] ?: return null
         if (!replayArray.isArray || replayArray.size() > MAX_REPLAY_RECORDS) return null
@@ -655,7 +873,7 @@ object RemoteRecoveryStore {
           if (!seenIds.add(id)) return null
           val expNode = item[1] ?: return null
           if (!expNode.isIntegralNumber || !expNode.canConvertToLong()) return null
-          val exp = expNode.asLong().takeIf { it >= 1L } ?: return null
+          val exp = expNode.asLong().takeIf { it >= 0L } ?: return null
           replayIds += ReplayEntry(id, exp)
         }
 
@@ -673,14 +891,22 @@ object RemoteRecoveryStore {
             val peGen = peGenNode.asLong().takeIf { it >= 1L } ?: return null
             val peExpNode = peNode["expires_at"] ?: return null
             if (!peExpNode.isIntegralNumber || !peExpNode.canConvertToLong()) return null
-            val peExp = peExpNode.asLong().takeIf { it >= 1L } ?: return null
-            PendingErase(env, cmdId, instId, peGen, peExp)
+            val peExp = peExpNode.asLong().takeIf { it >= 0L } ?: return null
+            val attempts = peNode["attempts"]?.let { node ->
+              if (!node.isIntegralNumber || !node.canConvertToInt()) return null
+              node.asInt().takeIf { it >= 0 } ?: return null
+            } ?: 0
+            PendingErase(env, cmdId, instId, peGen, peExp, attempts)
           }
           else -> return null
         }
 
-        // Reject incoherent states such as active lock/erase without a paired controller key.
+        // Reject incoherent states such as active lock/erase without a paired controller key,
+        // or unlinkedEraseOnly with lockEnabled or missing erase consent.
         if ((lockEnabled || eraseEnabled) && controllerPublicKey == null) return null
+        if (unlinkedEraseOnly && (lockEnabled || !eraseEnabled || !eraseAfterUnlinkConsented || controllerPublicKey == null)) {
+          return null
+        }
 
         State(
           lockEnabled = lockEnabled,
@@ -694,6 +920,9 @@ object RemoteRecoveryStore {
           clockHighWater = clockHighWater,
           pendingErase = pendingErase,
           everEnrolled = everEnrolled,
+          eraseAfterUnlinkConsented = eraseAfterUnlinkConsented,
+          unlinkedEraseOnly = unlinkedEraseOnly,
+          eraseFailedLocked = eraseFailedLocked,
         )
       }
     } catch (_: Exception) {

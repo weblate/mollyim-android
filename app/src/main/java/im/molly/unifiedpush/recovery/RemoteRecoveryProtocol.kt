@@ -19,22 +19,24 @@ import java.nio.charset.CharacterCodingException
 import java.nio.charset.CodingErrorAction
 import java.security.KeyFactory
 import java.security.MessageDigest
+import java.security.PrivateKey
 import java.security.Provider
 import java.security.PublicKey
 import java.security.Signature
+import java.security.spec.PKCS8EncodedKeySpec
 import java.security.spec.X509EncodedKeySpec
 import java.util.Base64
 import java.util.UUID
 
 /**
  * Pure protocol parser and Ed25519 signature verifier for `remote-control/v1`
- * (pinned to CollieSocket `b0156e72ec74cd0e038c7979fa1028051c0bc2e6`).
+ * (pinned to CollieSocket `12d9f5336e7b5dccd0d0d4c3c3b6e61028904d1d`).
  *
  * Completely separate from `EncryptedPush` (`encrypted-push/v1..v4`).
  */
 object RemoteRecoveryProtocol {
 
-  const val CONTRACT_COMMIT = "b0156e72ec74cd0e038c7979fa1028051c0bc2e6"
+  const val CONTRACT_COMMIT = "12d9f5336e7b5dccd0d0d4c3c3b6e61028904d1d"
   const val PROTOCOL_DISCRIMINANT = "remote-control/v1"
   const val VERSION = 1
   const val PURPOSE = "owner-recovery"
@@ -48,6 +50,9 @@ object RemoteRecoveryProtocol {
   const val CLOCK_TOLERANCE_SECONDS = 60L
 
   private val MAGIC = "COLLIESOCKET-RC\u0001".toByteArray(Charsets.US_ASCII)
+  private val RECEIPT_MAGIC = "COLLIESOCKET-RC-RCPT\u0000\u0000\u0000\u0001".toByteArray(Charsets.US_ASCII)
+  private val CHECK_MAGIC = "COLLIESOCKET-RC-CHEK\u0000\u0000\u0000\u0001".toByteArray(Charsets.US_ASCII)
+  private val ACK_MAGIC = "COLLIESOCKET-RC-ACK\u0000\u0000\u0000\u0000\u0001".toByteArray(Charsets.US_ASCII)
   private val BASE64URL_RE = Regex("[A-Za-z0-9_-]+")
   private val PRODUCT_RE = Regex("^[a-z0-9][a-z0-9._-]*$")
   private val UUID_V4_RE = Regex("[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}")
@@ -55,6 +60,11 @@ object RemoteRecoveryProtocol {
   // ASN.1 SubjectPublicKeyInfo prefix for raw 32-byte Ed25519 public key (OID 1.3.101.112).
   private val ED25519_SPKI_PREFIX = byteArrayOf(
     0x30, 0x2a, 0x30, 0x05, 0x06, 0x03, 0x2b, 0x65, 0x70, 0x03, 0x21, 0x00,
+  )
+
+  // ASN.1 PKCS#8 PrivateKeyInfo prefix for raw 32-byte Ed25519 seed (OID 1.3.101.112).
+  private val ED25519_PKCS8_PREFIX = byteArrayOf(
+    0x30, 0x2e, 0x02, 0x01, 0x00, 0x30, 0x05, 0x06, 0x03, 0x2b, 0x65, 0x70, 0x04, 0x22, 0x04, 0x20,
   )
 
   private val lenientMapper = ObjectMapper()
@@ -82,10 +92,24 @@ object RemoteRecoveryProtocol {
     }
   }
 
+  enum class DeliveryMode(val wireByte: Int, val wireName: String) {
+    BOUNDED_TTL(0, "bounded_ttl"),
+    UNTIL_RECONNECT(1, "until_reconnect");
+
+    companion object {
+      fun fromWireByte(value: Int): DeliveryMode? = when (value) {
+        0 -> BOUNDED_TTL
+        1 -> UNTIL_RECONNECT
+        else -> null
+      }
+    }
+  }
+
   data class Command(
     val version: Int,
     val purpose: String,
     val action: Action,
+    val deliveryMode: DeliveryMode = DeliveryMode.BOUNDED_TTL,
     val product: String,
     val installationId: String,
     val enrollmentGeneration: Long,
@@ -205,10 +229,25 @@ object RemoteRecoveryProtocol {
     if (command.product != expectedProduct) return VerifyResult.Rejected("product_mismatch")
     if (command.installationId != expectedInstallationId) return VerifyResult.Rejected("installation_mismatch")
     if (command.enrollmentGeneration != expectedGeneration) return VerifyResult.Rejected("generation_mismatch")
-    if (command.expiresAt <= command.issuedAt) return VerifyResult.Rejected("non_positive_lifetime")
-    if (command.expiresAt - command.issuedAt > MAX_LIFETIME_SECONDS) return VerifyResult.Rejected("lifetime_too_long")
-    if (command.issuedAt > now + CLOCK_TOLERANCE_SECONDS) return VerifyResult.Rejected("future_command")
-    if (now >= command.expiresAt) return VerifyResult.Rejected("expired")
+    val maxIssuedAt = if (now > Long.MAX_VALUE - CLOCK_TOLERANCE_SECONDS) {
+      Long.MAX_VALUE
+    } else {
+      now + CLOCK_TOLERANCE_SECONDS
+    }
+    when (command.deliveryMode) {
+      DeliveryMode.BOUNDED_TTL -> {
+        if (command.expiresAt <= command.issuedAt) return VerifyResult.Rejected("non_positive_lifetime")
+        val lifetime = command.expiresAt - command.issuedAt
+        if (lifetime < 0L || lifetime > MAX_LIFETIME_SECONDS) return VerifyResult.Rejected("lifetime_too_long")
+        if (command.issuedAt > maxIssuedAt) return VerifyResult.Rejected("future_command")
+        if (now >= command.expiresAt) return VerifyResult.Rejected("expired")
+      }
+      DeliveryMode.UNTIL_RECONNECT -> {
+        if (command.action != Action.ERASE) return VerifyResult.Rejected("until_reconnect_erase_only")
+        if (command.expiresAt != 0L) return VerifyResult.Rejected("invalid_until_reconnect_expiry")
+        if (command.issuedAt > maxIssuedAt) return VerifyResult.Rejected("future_command")
+      }
+    }
 
     return VerifyResult.Verified(command, text)
   }
@@ -248,9 +287,127 @@ object RemoteRecoveryProtocol {
 
   fun isValidUuidV4(value: String): Boolean = UUID_V4_RE.matches(value)
 
+  /**
+   * Encodes the canonical domain-separated transcript for a device-signed opt-in receipt
+   * (`COLLIESOCKET-RC-RCPT\x00\x00\x00\x01`).
+   */
+  fun encodeReceiptTranscript(
+    accountId: String,
+    receiverId: String,
+    product: String,
+    installationId: String,
+    enrollmentGeneration: Long,
+    controllerPublicKeyBytes: ByteArray,
+    eraseAllowed: Boolean,
+    eraseAfterUnlinkConsented: Boolean,
+    reachability: String,
+  ): ByteArray {
+    require(PRODUCT_RE.matches(product)) { "invalid_product" }
+    val productBytes = product.toByteArray(Charsets.UTF_8)
+    require(productBytes.size in 1..MAX_PRODUCT_BYTES) { "invalid_product" }
+    require(enrollmentGeneration >= 1L) { "invalid_generation" }
+    require(isValidUuidV4(receiverId)) { "invalid_receiver_id" }
+    require(isValidUuidV4(installationId)) { "invalid_installation_id" }
+    require(controllerPublicKeyBytes.size == 32 && toEd25519PublicKey(controllerPublicKeyBytes) != null) {
+      "invalid_controller_key"
+    }
+    val reachabilityBytes = reachability.toByteArray(Charsets.UTF_8)
+    require(reachabilityBytes.size <= 0xFFFF) { "invalid_reachability" }
+
+    val out = ByteArrayOutputStream(160)
+    out.write(RECEIPT_MAGIC)
+    out.write(uuidToBytes(accountId))
+    out.write(uuidToBytes(receiverId))
+    out.write(u16BigEndian(productBytes.size))
+    out.write(productBytes)
+    out.write(uuidToBytes(installationId))
+    out.write(u64BigEndian(enrollmentGeneration))
+    out.write(controllerPublicKeyBytes)
+    out.write(if (eraseAllowed) 1 else 0)
+    out.write(if (eraseAfterUnlinkConsented) 1 else 0)
+    out.write(u16BigEndian(reachabilityBytes.size))
+    out.write(reachabilityBytes)
+    return out.toByteArray()
+  }
+
+  /**
+   * Encodes the canonical domain-separated transcript for a device-authenticated reconnect check
+   * (`COLLIESOCKET-RC-CHEK\x00\x00\x00\x01`).
+   */
+  fun encodeCheckTranscript(
+    accountId: String,
+    receiverId: String,
+    installationId: String,
+    enrollmentGeneration: Long,
+    nonce: ByteArray,
+  ): ByteArray {
+    require(isValidUuidV4(receiverId)) { "invalid_receiver_id" }
+    require(isValidUuidV4(installationId)) { "invalid_installation_id" }
+    require(enrollmentGeneration >= 1L) { "invalid_generation" }
+    require(nonce.size == 16) { "invalid_nonce" }
+
+    val out = ByteArrayOutputStream(96)
+    out.write(CHECK_MAGIC)
+    out.write(uuidToBytes(accountId))
+    out.write(uuidToBytes(receiverId))
+    out.write(uuidToBytes(installationId))
+    out.write(u64BigEndian(enrollmentGeneration))
+    out.write(nonce)
+    return out.toByteArray()
+  }
+
+  /**
+   * Encodes the canonical domain-separated transcript for a device-authenticated command ack
+   * (`COLLIESOCKET-RC-ACK\x00\x00\x00\x00\x01`).
+   */
+  fun encodeAckTranscript(
+    commandId: String,
+    installationId: String,
+    enrollmentGeneration: Long,
+    outcome: String,
+  ): ByteArray {
+    require(isValidUuidV4(commandId)) { "invalid_command_id" }
+    require(isValidUuidV4(installationId)) { "invalid_installation_id" }
+    require(enrollmentGeneration >= 1L) { "invalid_generation" }
+    val outcomeBytes = outcome.toByteArray(Charsets.UTF_8)
+    require(outcomeBytes.size in 1..0xFFFF) { "invalid_outcome" }
+
+    val out = ByteArrayOutputStream(80)
+    out.write(ACK_MAGIC)
+    out.write(uuidToBytes(commandId))
+    out.write(uuidToBytes(installationId))
+    out.write(u64BigEndian(enrollmentGeneration))
+    out.write(u16BigEndian(outcomeBytes.size))
+    out.write(outcomeBytes)
+    return out.toByteArray()
+  }
+
+  fun signEd25519(privateKey: PrivateKey, message: ByteArray): ByteArray {
+    val signer = conscryptEd25519Provider?.let { Signature.getInstance("Ed25519", it) }
+      ?: Signature.getInstance("Ed25519")
+    signer.initSign(privateKey)
+    signer.update(message)
+    return signer.sign()
+  }
+
+  fun signEd25519WithSeed(seedBytes: ByteArray, message: ByteArray): ByteArray {
+    require(seedBytes.size == 32) { "invalid_seed" }
+    val pkcs8Bytes = ByteArray(ED25519_PKCS8_PREFIX.size + 32)
+    System.arraycopy(ED25519_PKCS8_PREFIX, 0, pkcs8Bytes, 0, ED25519_PKCS8_PREFIX.size)
+    System.arraycopy(seedBytes, 0, pkcs8Bytes, ED25519_PKCS8_PREFIX.size, 32)
+    val keyFactory = conscryptEd25519Provider?.let { KeyFactory.getInstance("Ed25519", it) }
+      ?: KeyFactory.getInstance("Ed25519")
+    val privateKey = keyFactory.generatePrivate(PKCS8EncodedKeySpec(pkcs8Bytes))
+    return signEd25519(privateKey, message)
+  }
+
   internal fun encodeTranscriptForTest(command: Command): ByteArray {
     require(command.version == VERSION) { "wrong_version" }
     require(command.purpose == PURPOSE) { "wrong_purpose" }
+    if (command.deliveryMode == DeliveryMode.UNTIL_RECONNECT) {
+      require(command.action == Action.ERASE) { "until_reconnect_erase_only" }
+      require(command.expiresAt == 0L) { "invalid_until_reconnect_expiry" }
+    }
     require(PRODUCT_RE.matches(command.product)) { "invalid_product" }
     val purposeBytes = command.purpose.toByteArray(Charsets.UTF_8)
     val productBytes = command.product.toByteArray(Charsets.UTF_8)
@@ -260,16 +417,17 @@ object RemoteRecoveryProtocol {
     val out = ByteArrayOutputStream()
     out.write(MAGIC)
     out.write(command.version)
-    out.write(ByteBuffer.allocate(2).order(ByteOrder.BIG_ENDIAN).putShort(purposeBytes.size.toShort()).array())
+    out.write(u16BigEndian(purposeBytes.size))
     out.write(purposeBytes)
     out.write(command.action.wireByte)
-    out.write(ByteBuffer.allocate(2).order(ByteOrder.BIG_ENDIAN).putShort(productBytes.size.toShort()).array())
+    out.write(command.deliveryMode.wireByte)
+    out.write(u16BigEndian(productBytes.size))
     out.write(productBytes)
     out.write(uuidToBytes(command.installationId))
-    out.write(ByteBuffer.allocate(8).order(ByteOrder.BIG_ENDIAN).putLong(command.enrollmentGeneration).array())
+    out.write(u64BigEndian(command.enrollmentGeneration))
     out.write(uuidToBytes(command.commandId))
-    out.write(ByteBuffer.allocate(8).order(ByteOrder.BIG_ENDIAN).putLong(command.issuedAt).array())
-    out.write(ByteBuffer.allocate(8).order(ByteOrder.BIG_ENDIAN).putLong(command.expiresAt).array())
+    out.write(u64BigEndian(command.issuedAt))
+    out.write(u64BigEndian(command.expiresAt))
     return out.toByteArray()
   }
 
@@ -301,6 +459,15 @@ object RemoteRecoveryProtocol {
     val actionByte = data[pos].toInt() and 0xFF
     pos += 1
     val action = Action.fromWireByte(actionByte) ?: return TranscriptDecode.Error("unknown_action")
+
+    if (pos + 1 > data.size) return TranscriptDecode.Error("truncated")
+    val deliveryModeByte = data[pos].toInt() and 0xFF
+    pos += 1
+    val deliveryMode = DeliveryMode.fromWireByte(deliveryModeByte)
+      ?: return TranscriptDecode.Error("unknown_delivery_mode")
+    if (deliveryMode == DeliveryMode.UNTIL_RECONNECT && action != Action.ERASE) {
+      return TranscriptDecode.Error("until_reconnect_erase_only")
+    }
 
     if (pos + 2 > data.size) return TranscriptDecode.Error("truncated")
     val productLen = ((data[pos].toInt() and 0xFF) shl 8) or (data[pos + 1].toInt() and 0xFF)
@@ -336,6 +503,7 @@ object RemoteRecoveryProtocol {
         version = version,
         purpose = purpose,
         action = action,
+        deliveryMode = deliveryMode,
         product = product,
         installationId = installationId,
         enrollmentGeneration = generation,
@@ -346,7 +514,7 @@ object RemoteRecoveryProtocol {
     )
   }
 
-  private fun verifyEd25519(publicKeyBytes: ByteArray, message: ByteArray, signatureBytes: ByteArray): Boolean {
+  fun verifyEd25519(publicKeyBytes: ByteArray, message: ByteArray, signatureBytes: ByteArray): Boolean {
     if (publicKeyBytes.size != 32 || signatureBytes.size != 64 || publicKeyBytes.all { it == 0.toByte() }) {
       return false
     }
@@ -405,4 +573,10 @@ object RemoteRecoveryProtocol {
 
   private fun readLongBigEndian(bytes: ByteArray, offset: Int): Long =
     ByteBuffer.wrap(bytes, offset, 8).order(ByteOrder.BIG_ENDIAN).getLong()
+
+  private fun u16BigEndian(value: Int): ByteArray =
+    ByteBuffer.allocate(2).order(ByteOrder.BIG_ENDIAN).putShort(value.toShort()).array()
+
+  private fun u64BigEndian(value: Long): ByteArray =
+    ByteBuffer.allocate(8).order(ByteOrder.BIG_ENDIAN).putLong(value).array()
 }

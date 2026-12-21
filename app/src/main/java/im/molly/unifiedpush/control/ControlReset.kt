@@ -38,7 +38,7 @@ object ControlReset {
     SignalStore.unifiedpush.commitV4ReceiverStates(null, null)
     LockedPushState.setEncryptedEnrollment(context, false)
     if (CollieFlags.remoteRecovery) {
-      RemoteRecoveryStore.onAccountOrReceiverReset(context)
+      RemoteRecoveryStore.onAccountUnlinked(context)
     }
   }
 
@@ -143,7 +143,7 @@ object ControlReset {
 
           LockedPushState.clearForLocalReset(context)
           if (CollieFlags.remoteRecovery) {
-            RemoteRecoveryStore.onAccountOrReceiverReset(context)
+            RemoteRecoveryStore.onAccountUnlinked(context)
           }
 
           for ((distributor, instance) in instancesToUnregister) {

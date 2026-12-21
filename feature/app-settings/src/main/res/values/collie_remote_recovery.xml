@@ -25,6 +25,11 @@
     <string name="RemoteRecoverySettings__erase_confirm_title">Allow remote erase?</string>
     <string name="RemoteRecoverySettings__erase_confirm_body">A valid erase command signed by your controller key will wipe all local Collie messages, keys, and settings on this device without confirmation. Keep backups separate if you need them.</string>
     <string name="RemoteRecoverySettings__erase_confirm_action">Enable remote erase</string>
+    <string name="RemoteRecoverySettings__erase_after_unlink_title">Keep remote erase after unlink</string>
+    <string name="RemoteRecoverySettings__erase_after_unlink_summary">If this device is unlinked from its account, remove remote lock and keep only remote erase armed.</string>
+    <string name="RemoteRecoverySettings__erase_after_unlink_confirm_title">Keep remote erase after unlink?</string>
+    <string name="RemoteRecoverySettings__erase_after_unlink_confirm_body">If this account is unlinked, remote lock is revoked immediately and remote erase stays armed in erase-only mode until you relink, replace the account, or revoke grants.</string>
+    <string name="RemoteRecoverySettings__erase_after_unlink_confirm_action">Keep erase after unlink</string>
     <string name="RemoteRecoverySettings__section_identity">Enrollment identity</string>
     <string name="RemoteRecoverySettings__product_label">Product</string>
     <string name="RemoteRecoverySettings__installation_id_label">Installation ID</string>
@@ -40,5 +45,8 @@
     <string name="RemoteRecoverySettings__reset_corrupt">Reset unreadable recovery state</string>
     <string name="RemoteRecoverySettings__error_passphrase_required">Enable an app passphrase lock in Privacy settings first.</string>
     <string name="RemoteRecoverySettings__error_controller_required">Pair a controller public key first.</string>
+    <string name="RemoteRecoverySettings__error_erase_required">Enable remote erase before allowing post-unlink erase.</string>
+    <string name="RemoteRecoverySettings__error_erase_failed_locked">Remote recovery is locked after repeated wipe failures. Revoke grants to reset.</string>
+    <string name="RemoteRecoverySettings__error_unlinked_erase_only">This device is unlinked and limited to remote erase only.</string>
     <string name="RemoteRecoverySettings__error_save_failed">Could not save remote recovery changes.</string>
 </resources>

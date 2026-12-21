@@ -447,6 +447,50 @@ class CollieSettingsScreenTest {
   }
 
   @Test
+  fun `Remote recovery post-unlink erase consent toggle is enabled only when eraseEnabled is true`() {
+    val events = mutableListOf<RemoteRecoverySettingsEvent>()
+    var eraseEnabled by mutableStateOf(false)
+    var eraseAfterUnlinkConsented by mutableStateOf(false)
+    composeTestRule.setContent {
+      RemoteRecoverySettingsScreen(
+        state = RemoteRecoverySettingsState(
+          isLoading = false,
+          lockEnabled = false,
+          eraseEnabled = eraseEnabled,
+          eraseAfterUnlinkConsented = eraseAfterUnlinkConsented,
+          passphraseLockReady = true,
+          product = "collieim-android-trailblazer",
+          installationId = "11111111-2222-4333-8444-555555555555",
+          enrollmentGeneration = 1L,
+          hasControllerKey = true,
+          controllerLabel = "Desktop",
+          controllerKeyFingerprint = "79B5 562E 8FE6 54F9",
+        ),
+        onEvent = { events += it },
+      )
+    }
+
+    composeTestRule.onNodeWithTag(RemoteRecoverySettingsTestTags.SCROLLER)
+      .performScrollToNode(hasTestTag(RemoteRecoverySettingsTestTags.ROW_ERASE_AFTER_UNLINK_TOGGLE))
+    composeTestRule.onNodeWithTag(RemoteRecoverySettingsTestTags.ROW_ERASE_AFTER_UNLINK_TOGGLE)
+      .assertIsNotEnabled()
+    switchIn(RemoteRecoverySettingsTestTags.ROW_ERASE_AFTER_UNLINK_TOGGLE).assertIsOff()
+
+    composeTestRule.runOnIdle { eraseEnabled = true }
+    composeTestRule.onNodeWithTag(RemoteRecoverySettingsTestTags.ROW_ERASE_AFTER_UNLINK_TOGGLE).performClick()
+    composeTestRule.onNodeWithText("Keep erase after unlink").performClick()
+    assertThat(events).containsExactly(RemoteRecoverySettingsEvent.EraseAfterUnlinkConsentedToggled(true))
+
+    composeTestRule.runOnIdle { eraseAfterUnlinkConsented = true }
+    switchIn(RemoteRecoverySettingsTestTags.ROW_ERASE_AFTER_UNLINK_TOGGLE).assertIsOn()
+    composeTestRule.onNodeWithTag(RemoteRecoverySettingsTestTags.ROW_ERASE_AFTER_UNLINK_TOGGLE).performClick()
+    assertThat(events).containsExactly(
+      RemoteRecoverySettingsEvent.EraseAfterUnlinkConsentedToggled(true),
+      RemoteRecoverySettingsEvent.EraseAfterUnlinkConsentedToggled(false),
+    )
+  }
+
+  @Test
   fun `USB lock starts with every option unchecked and only enables choices with a passphrase`() {
     var passphraseConfigured by mutableStateOf(false)
     var selectedModes by mutableStateOf(0)

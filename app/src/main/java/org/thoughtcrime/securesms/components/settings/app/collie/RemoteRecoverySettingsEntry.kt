@@ -43,6 +43,9 @@ fun RemoteRecoverySettingsEntry(parentEventEmitter: (AppSettingsNavigationEvent)
   val invalidKeyError = stringResource(AppSettingsR.string.RemoteRecoverySettings__pair_dialog_invalid_key)
   val passphraseRequiredError = stringResource(AppSettingsR.string.RemoteRecoverySettings__error_passphrase_required)
   val controllerRequiredError = stringResource(AppSettingsR.string.RemoteRecoverySettings__error_controller_required)
+  val eraseRequiredError = stringResource(AppSettingsR.string.RemoteRecoverySettings__error_erase_required)
+  val eraseFailedLockedError = stringResource(AppSettingsR.string.RemoteRecoverySettings__error_erase_failed_locked)
+  val unlinkedEraseOnlyError = stringResource(AppSettingsR.string.RemoteRecoverySettings__error_unlinked_erase_only)
   val saveFailedError = stringResource(AppSettingsR.string.RemoteRecoverySettings__error_save_failed)
 
   fun mapSnapshot(snap: RemoteRecoveryStore.Snapshot, error: String? = null): RemoteRecoverySettingsState {
@@ -69,6 +72,9 @@ fun RemoteRecoverySettingsEntry(parentEventEmitter: (AppSettingsNavigationEvent)
           isCorrupt = false,
           lockEnabled = s.lockEnabled,
           eraseEnabled = s.eraseEnabled,
+          eraseAfterUnlinkConsented = s.eraseAfterUnlinkConsented,
+          unlinkedEraseOnly = s.unlinkedEraseOnly,
+          eraseFailedLocked = s.eraseFailedLocked,
           passphraseLockReady = passphraseReady,
           product = s.product,
           installationId = s.installationId,
@@ -86,6 +92,9 @@ fun RemoteRecoverySettingsEntry(parentEventEmitter: (AppSettingsNavigationEvent)
     "invalid_controller_key" -> invalidKeyError
     "passphrase_required" -> passphraseRequiredError
     "controller_key_required" -> controllerRequiredError
+    "erase_required" -> eraseRequiredError
+    "erase_failed_locked" -> eraseFailedLockedError
+    "unlinked_erase_only" -> unlinkedEraseOnlyError
     else -> saveFailedError
   }
 
@@ -132,6 +141,11 @@ fun RemoteRecoverySettingsEntry(parentEventEmitter: (AppSettingsNavigationEvent)
         is RemoteRecoverySettingsEvent.EraseToggled -> {
           runAuthenticatedMutation {
             RemoteRecoveryStore.setEraseEnabled(context, event.enabled)
+          }
+        }
+        is RemoteRecoverySettingsEvent.EraseAfterUnlinkConsentedToggled -> {
+          runAuthenticatedMutation {
+            RemoteRecoveryStore.setEraseAfterUnlinkConsented(context, event.consented)
           }
         }
         RemoteRecoverySettingsEvent.RevokeGrantsConfirmed -> {

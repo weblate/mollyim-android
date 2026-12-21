@@ -44,6 +44,9 @@ data class RemoteRecoverySettingsState(
   val isCorrupt: Boolean = false,
   val lockEnabled: Boolean = false,
   val eraseEnabled: Boolean = false,
+  val eraseAfterUnlinkConsented: Boolean = false,
+  val unlinkedEraseOnly: Boolean = false,
+  val eraseFailedLocked: Boolean = false,
   val passphraseLockReady: Boolean = false,
   val product: String = "",
   val installationId: String = "",
@@ -59,6 +62,7 @@ sealed interface RemoteRecoverySettingsEvent {
   data class PairControllerSubmitted(val publicKeyB64Url: String, val label: String) : RemoteRecoverySettingsEvent
   data class LockToggled(val enabled: Boolean) : RemoteRecoverySettingsEvent
   data class EraseToggled(val enabled: Boolean) : RemoteRecoverySettingsEvent
+  data class EraseAfterUnlinkConsentedToggled(val consented: Boolean) : RemoteRecoverySettingsEvent
   data object RevokeGrantsConfirmed : RemoteRecoverySettingsEvent
   data object ResetCorruptConfirmed : RemoteRecoverySettingsEvent
   data object DismissError : RemoteRecoverySettingsEvent
@@ -70,6 +74,7 @@ object RemoteRecoverySettingsTestTags {
   const val ROW_REVOKE_GRANTS = "collie-remote-recovery-revoke-grants"
   const val ROW_LOCK_TOGGLE = "collie-remote-recovery-lock-toggle"
   const val ROW_ERASE_TOGGLE = "collie-remote-recovery-erase-toggle"
+  const val ROW_ERASE_AFTER_UNLINK_TOGGLE = "collie-remote-recovery-erase-after-unlink-toggle"
   const val ROW_PRODUCT = "collie-remote-recovery-product"
   const val ROW_INSTALLATION_ID = "collie-remote-recovery-installation-id"
   const val ROW_GENERATION = "collie-remote-recovery-generation"
@@ -86,6 +91,7 @@ fun RemoteRecoverySettingsScreen(
 ) {
   var showPairDialog by remember { mutableStateOf(false) }
   var showEraseConfirmDialog by remember { mutableStateOf(false) }
+  var showEraseAfterUnlinkConfirmDialog by remember { mutableStateOf(false) }
   var showRevokeConfirmDialog by remember { mutableStateOf(false) }
 
   if (showPairDialog) {
@@ -111,6 +117,20 @@ fun RemoteRecoverySettingsScreen(
         onEvent(RemoteRecoverySettingsEvent.EraseToggled(true))
       },
       onDismiss = { showEraseConfirmDialog = false },
+    )
+  }
+
+  if (showEraseAfterUnlinkConfirmDialog) {
+    Dialogs.SimpleAlertDialog(
+      title = stringResource(R.string.RemoteRecoverySettings__erase_after_unlink_confirm_title),
+      body = stringResource(R.string.RemoteRecoverySettings__erase_after_unlink_confirm_body),
+      confirm = stringResource(R.string.RemoteRecoverySettings__erase_after_unlink_confirm_action),
+      dismiss = stringResource(android.R.string.cancel),
+      onConfirm = {
+        showEraseAfterUnlinkConfirmDialog = false
+        onEvent(RemoteRecoverySettingsEvent.EraseAfterUnlinkConsentedToggled(true))
+      },
+      onDismiss = { showEraseAfterUnlinkConfirmDialog = false },
     )
   }
 
@@ -176,6 +196,17 @@ fun RemoteRecoverySettingsScreen(
         return@AppSettingsLazyColumn
       }
 
+      if (state.eraseFailedLocked) {
+        item {
+          Text(
+            text = stringResource(R.string.RemoteRecoverySettings__error_erase_failed_locked),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.error,
+            modifier = Modifier.horizontalGutters().padding(vertical = 8.dp),
+          )
+        }
+      }
+
       item { Dividers.Default() }
       item { Texts.SectionHeader(text = stringResource(R.string.RemoteRecoverySettings__section_controller)) }
 
@@ -193,13 +224,13 @@ fun RemoteRecoverySettingsScreen(
         Rows.TextRow(
           text = pairTitle,
           label = pairLabel,
-          enabled = !state.isLoading,
+          enabled = !state.isLoading && !state.eraseFailedLocked,
           onClick = { showPairDialog = true },
           modifier = Modifier.testTag(RemoteRecoverySettingsTestTags.ROW_PAIR_KEY),
         )
       }
 
-      if (state.hasControllerKey || state.lockEnabled || state.eraseEnabled) {
+      if (state.hasControllerKey || state.lockEnabled || state.eraseEnabled || state.eraseFailedLocked) {
         item {
           Rows.TextRow(
             text = stringResource(R.string.RemoteRecoverySettings__revoke_grants),
@@ -217,7 +248,8 @@ fun RemoteRecoverySettingsScreen(
       item {
         Rows.ToggleRow(
           checked = state.lockEnabled,
-          enabled = !state.isLoading && state.hasControllerKey && (state.lockEnabled || state.passphraseLockReady),
+          enabled = !state.isLoading && !state.eraseFailedLocked && !state.unlinkedEraseOnly &&
+            state.hasControllerKey && (state.lockEnabled || state.passphraseLockReady),
           text = stringResource(R.string.RemoteRecoverySettings__lock_title),
           label = stringResource(R.string.RemoteRecoverySettings__lock_summary),
           onCheckChanged = { onEvent(RemoteRecoverySettingsEvent.LockToggled(it)) },
@@ -239,7 +271,7 @@ fun RemoteRecoverySettingsScreen(
       item {
         Rows.ToggleRow(
           checked = state.eraseEnabled,
-          enabled = !state.isLoading && state.hasControllerKey,
+          enabled = !state.isLoading && !state.eraseFailedLocked && state.hasControllerKey,
           text = stringResource(R.string.RemoteRecoverySettings__erase_title),
           label = stringResource(R.string.RemoteRecoverySettings__erase_summary),
           onCheckChanged = { desired ->
@@ -250,6 +282,23 @@ fun RemoteRecoverySettingsScreen(
             }
           },
           modifier = Modifier.testTag(RemoteRecoverySettingsTestTags.ROW_ERASE_TOGGLE),
+        )
+      }
+
+      item {
+        Rows.ToggleRow(
+          checked = state.eraseEnabled && state.eraseAfterUnlinkConsented,
+          enabled = !state.isLoading && !state.eraseFailedLocked && state.hasControllerKey && state.eraseEnabled,
+          text = stringResource(R.string.RemoteRecoverySettings__erase_after_unlink_title),
+          label = stringResource(R.string.RemoteRecoverySettings__erase_after_unlink_summary),
+          onCheckChanged = { desired ->
+            if (desired) {
+              showEraseAfterUnlinkConfirmDialog = true
+            } else {
+              onEvent(RemoteRecoverySettingsEvent.EraseAfterUnlinkConsentedToggled(false))
+            }
+          },
+          modifier = Modifier.testTag(RemoteRecoverySettingsTestTags.ROW_ERASE_AFTER_UNLINK_TOGGLE),
         )
       }
 

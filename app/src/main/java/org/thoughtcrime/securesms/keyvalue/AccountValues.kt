@@ -560,11 +560,18 @@ class AccountValues internal constructor(store: KeyValueStore, context: Context)
       CollieRemoteArchiveJob.disconnect()
       AppDependencies.donationPermitsRepository.clearPermits()
       if (org.thoughtcrime.securesms.flags.CollieFlags.remoteRecovery && AppDependencies.isInitialized) {
-        im.molly.unifiedpush.recovery.RemoteRecoveryStore.onAccountOrReceiverReset(AppDependencies.application)
+        if (isAciChanged) {
+          im.molly.unifiedpush.recovery.RemoteRecoveryStore.onAccountOrReceiverReset(AppDependencies.application)
+        } else if (previous && !registered) {
+          im.molly.unifiedpush.recovery.RemoteRecoveryStore.onAccountUnlinked(AppDependencies.application)
+        }
       }
     }
 
     if (registered && (!previous || isAciChanged)) {
+      if (org.thoughtcrime.securesms.flags.CollieFlags.remoteRecovery && AppDependencies.isInitialized && !isAciChanged) {
+        im.molly.unifiedpush.recovery.RemoteRecoveryStore.onAccountOrReceiverReset(AppDependencies.application)
+      }
       registeredAtTimestamp = System.currentTimeMillis()
     } else if (!registered) {
       registeredAtTimestamp = -1

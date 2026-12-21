@@ -960,7 +960,7 @@ class UnifiedPushReceiver : MessagingReceiver() {
 
   override fun onMessage(context: Context, message: PushMessage, instance: String) {
     routeCandidateAcknowledgment(context, instance)
-    if (org.thoughtcrime.securesms.flags.CollieFlags.remoteRecovery && RemoteRecoveryHandler.handleIncomingMessage(context, message)) {
+    if (org.thoughtcrime.securesms.flags.CollieFlags.remoteRecovery && RemoteRecoveryHandler.handleIncomingMessage(context, message, instance)) {
       return
     }
     if (appLocked) {

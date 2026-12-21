@@ -27,14 +27,21 @@ class RemoteRecoveryProtocolTest {
   private fun ownerPubKey(): ByteArray =
     RemoteRecoveryProtocol.decodeCanonicalBase64Url(vectors["owner_pubkey_b64url"].asText())!!
 
+  private fun hexDecode(hex: String): ByteArray {
+    require(hex.length % 2 == 0)
+    return ByteArray(hex.length / 2) { i ->
+      hex.substring(i * 2, i * 2 + 2).toInt(16).toByte()
+    }
+  }
+
   @Test
-  fun `all 4 positive vectors verify and match expected transcripts and commands`() {
+  fun `all 5 positive vectors verify and match expected transcripts and commands`() {
     val pub = ownerPubKey()
     assertEquals(32, pub.size)
     assertEquals(vectors["owner_pubkey_hex"].asText(), pub.joinToString("") { "%02x".format(it) })
 
     val positive = vectors["positive"]
-    assertEquals(4, positive.size())
+    assertEquals(5, positive.size())
 
     for (case in positive) {
       val name = case["name"].asText()
@@ -53,6 +60,7 @@ class RemoteRecoveryProtocolTest {
       assertEquals(cmdNode["version"].asInt(), verified.command.version)
       assertEquals(cmdNode["purpose"].asText(), verified.command.purpose)
       assertEquals(cmdNode["action"].asText(), verified.command.action.wireName)
+      assertEquals(cmdNode["delivery_mode"].asText(), verified.command.deliveryMode.wireName)
       assertEquals(cmdNode["product"].asText(), verified.command.product)
       assertEquals(cmdNode["installation_id"].asText(), verified.command.installationId)
       assertEquals(cmdNode["enrollment_generation"].asLong(), verified.command.enrollmentGeneration)
@@ -68,10 +76,10 @@ class RemoteRecoveryProtocolTest {
   }
 
   @Test
-  fun `all 18 negative vectors reject with exact expected error`() {
+  fun `all 19 negative vectors reject with exact expected error`() {
     val pub = ownerPubKey()
     val negative = vectors["negative"]
-    assertEquals(18, negative.size())
+    assertEquals(19, negative.size())
 
     for (case in negative) {
       val name = case["name"].asText()
@@ -199,5 +207,92 @@ class RemoteRecoveryProtocolTest {
     assertEquals(RemoteRecoveryProtocol.PRODUCT_STABLE, RemoteRecoveryProtocol.expectedProduct("im.collie.app"))
     assertEquals(RemoteRecoveryProtocol.PRODUCT_STABLE, RemoteRecoveryProtocol.expectedProduct("im.collie.app.staging"))
     assertEquals(RemoteRecoveryProtocol.PRODUCT_TRAILBLAZER, RemoteRecoveryProtocol.expectedProduct("im.collie.app.trailblazer"))
+  }
+
+  @Test
+  fun `until_reconnect rejects non-zero expires_at and encodes delivery_mode byte`() {
+    val seed = hexDecode(vectors["owner_seed_hex"].asText())
+    val pub = ownerPubKey()
+    val installId = "11111111-2222-4333-8444-555555555555"
+    val cmdId = "99999999-8888-4777-8666-555555555559"
+    val now = 1_766_300_000L
+
+    val badTranscript = run {
+      val good = RemoteRecoveryProtocol.encodeTranscriptForTest(
+        RemoteRecoveryProtocol.Command(
+          version = 1,
+          purpose = RemoteRecoveryProtocol.PURPOSE,
+          action = RemoteRecoveryProtocol.Action.ERASE,
+          deliveryMode = RemoteRecoveryProtocol.DeliveryMode.UNTIL_RECONNECT,
+          product = RemoteRecoveryProtocol.PRODUCT_TRAILBLAZER,
+          installationId = installId,
+          enrollmentGeneration = 1L,
+          commandId = cmdId,
+          issuedAt = now,
+          expiresAt = 0L,
+        )
+      )
+      // Overwrite trailing expiresAt (8 bytes) with 1L.
+      good.copyOf().also { it[it.size - 1] = 1 }
+    }
+    val badSig = RemoteRecoveryProtocol.signEd25519WithSeed(seed, badTranscript)
+    val badPayload = """{"protocol":"remote-control/v1","command":"${RemoteRecoveryProtocol.encodeCanonicalBase64Url(badTranscript + badSig)}"}"""
+      .toByteArray(Charsets.UTF_8)
+
+    assertEquals(
+      RemoteRecoveryProtocol.VerifyResult.Rejected("invalid_until_reconnect_expiry"),
+      RemoteRecoveryProtocol.parseAndVerify(badPayload, pub, RemoteRecoveryProtocol.PRODUCT_TRAILBLAZER, installId, 1L, now),
+    )
+  }
+
+  @Test
+  fun `canonical receipt, check, and ack transcripts encode expected layout and verify with Ed25519`() {
+    val seed = hexDecode(vectors["owner_seed_hex"].asText())
+    val pub = ownerPubKey()
+    val accountId = "aaaaaaaa-1111-4222-8333-444444444444"
+    val receiverId = "bbbbbbbb-1111-4222-8333-444444444444"
+    val installId = "11111111-2222-4333-8444-555555555555"
+    val commandId = "99999999-8888-4777-8666-555555555551"
+
+    val rcpt = RemoteRecoveryProtocol.encodeReceiptTranscript(
+      accountId = accountId,
+      receiverId = receiverId,
+      product = RemoteRecoveryProtocol.PRODUCT_TRAILBLAZER,
+      installationId = installId,
+      enrollmentGeneration = 2L,
+      controllerPublicKeyBytes = pub,
+      eraseAllowed = true,
+      eraseAfterUnlinkConsented = true,
+      reachability = "armed",
+    )
+    assertEquals("COLLIESOCKET-RC-RCPT\u0000\u0000\u0000\u0001", String(rcpt.copyOfRange(0, 24), Charsets.US_ASCII))
+    val rcptSig = RemoteRecoveryProtocol.signEd25519WithSeed(seed, rcpt)
+    assertEquals(64, rcptSig.size)
+    assertTrue(RemoteRecoveryProtocol.verifyEd25519(pub, rcpt, rcptSig))
+    assertFalse(RemoteRecoveryProtocol.verifyEd25519(pub, rcpt + byteArrayOf(0), rcptSig))
+
+    val nonce = ByteArray(16) { (it + 1).toByte() }
+    val check = RemoteRecoveryProtocol.encodeCheckTranscript(
+      accountId = accountId,
+      receiverId = receiverId,
+      installationId = installId,
+      enrollmentGeneration = 2L,
+      nonce = nonce,
+    )
+    assertEquals("COLLIESOCKET-RC-CHEK\u0000\u0000\u0000\u0001", String(check.copyOfRange(0, 24), Charsets.US_ASCII))
+    assertEquals(24 + 16 + 16 + 16 + 8 + 16, check.size)
+    val checkSig = RemoteRecoveryProtocol.signEd25519WithSeed(seed, check)
+    assertTrue(RemoteRecoveryProtocol.verifyEd25519(pub, check, checkSig))
+
+    val ack = RemoteRecoveryProtocol.encodeAckTranscript(
+      commandId = commandId,
+      installationId = installId,
+      enrollmentGeneration = 2L,
+      outcome = "erased",
+    )
+    assertEquals("COLLIESOCKET-RC-ACK\u0000\u0000\u0000\u0000\u0001", String(ack.copyOfRange(0, 24), Charsets.US_ASCII))
+    assertEquals(24 + 16 + 16 + 8 + 2 + "erased".length, ack.size)
+    val ackSig = RemoteRecoveryProtocol.signEd25519WithSeed(seed, ack)
+    assertTrue(RemoteRecoveryProtocol.verifyEd25519(pub, ack, ackSig))
   }
 }

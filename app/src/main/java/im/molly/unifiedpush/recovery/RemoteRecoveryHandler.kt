@@ -5,27 +5,36 @@
 
 package im.molly.unifiedpush.recovery
 
+import android.app.ActivityManager
 import android.content.Context
 import android.content.Intent
 import android.os.UserManager
 import androidx.annotation.VisibleForTesting
-import org.signal.core.util.AppUtil
+import androidx.core.content.ContextCompat
+import im.molly.unifiedpush.control.ReceiverControlState
+import im.molly.unifiedpush.enrollment.PairingRegistrationGate
+import im.molly.unifiedpush.lifecycle.UnifiedPushAccountTransition
+import im.molly.unifiedpush.lifecycle.UnifiedPushLifecycle
+import im.molly.unifiedpush.receiver.LockedPushState
 import org.signal.core.util.logging.Log
 import org.signal.storage.keyvalue.PlainTextKeyValueStore
 import org.thoughtcrime.securesms.crypto.MasterSecretUtil
 import org.thoughtcrime.securesms.flags.CollieFlags
+import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.service.KeyCachingService
 import org.unifiedpush.android.connector.data.PushMessage
 
 /**
  * Runtime entry point for `remote-control/v1` push commands and startup pending-erase recovery.
  *
- * All entry points fail closed when [CollieFlags.remoteRecovery] is disabled, during Android Direct
- * Boot before first user unlock, or when validation/persistence fails.
+ * All evaluation, final revalidation, and execution run in a single critical section under
+ * [UnifiedPushLifecycle.monitor] and fail closed when [CollieFlags.remoteRecovery] is disabled,
+ * during Android Direct Boot before first user unlock, on scope mismatches, or on OS clear failure.
  */
 object RemoteRecoveryHandler {
 
   private val TAG = Log.tag(RemoteRecoveryHandler::class.java)
+  const val MAX_ERASE_ATTEMPTS = RemoteRecoveryStore.MAX_ERASE_ATTEMPTS
 
   fun isDirectBootLocked(context: Context): Boolean {
     val userManager = context.getSystemService(UserManager::class.java) ?: return false
@@ -40,7 +49,11 @@ object RemoteRecoveryHandler {
    * Returns `true` if the payload was consumed by remote-control handling (accepted or rejected
    * fail-closed) so it never falls through to wake/plaintext processing.
    */
-  fun handleIncomingMessage(context: Context, message: PushMessage): Boolean {
+  fun handleIncomingMessage(
+    context: Context,
+    message: PushMessage,
+    instance: String = "default",
+  ): Boolean {
     if (!CollieFlags.remoteRecovery) return false
     if (!RemoteRecoveryProtocol.isRemoteControlPayload(message.content)) return false
 
@@ -53,16 +66,17 @@ object RemoteRecoveryHandler {
       return true
     }
 
-    val now = System.currentTimeMillis() / 1000L
     handleDecryptedPayload(
       context = context,
       payloadBytes = message.content,
-      now = now,
+      nowProvider = { System.currentTimeMillis() / 1000L },
+      instance = instance,
       passphraseReady = isPassphraseLockReady(context),
       expectedProduct = RemoteRecoveryProtocol.expectedProduct(),
       sealer = RemoteRecoveryStore.KeyStoreSealer,
       executeLock = { triggerAppLock(context) },
-      executeErase = { AppUtil.clearAllDataAndRestart(context) },
+      executeErase = { clearApplicationUserData(context) },
+      onEraseAttemptFailed = { triggerAppLock(context) },
     )
     return true
   }
@@ -70,58 +84,254 @@ object RemoteRecoveryHandler {
   @JvmStatic
   fun resumePendingEraseIfAuthorized(context: Context) {
     if (!CollieFlags.remoteRecovery) return
-    if (isDirectBootLocked(context)) return
-    if (!RemoteRecoveryStore.hasSealedState(context)) return
+    resumePendingEraseIfAuthorized(
+      context = context,
+      nowProvider = { System.currentTimeMillis() / 1000L },
+      expectedProduct = RemoteRecoveryProtocol.expectedProduct(),
+      sealer = RemoteRecoveryStore.KeyStoreSealer,
+      executeErase = { clearApplicationUserData(context) },
+      onEraseAttemptFailed = { triggerAppLock(context) },
+    )
+  }
 
-    val now = System.currentTimeMillis() / 1000L
-    val pending = RemoteRecoveryStore.revalidatePendingErase(context, now) ?: return
-    Log.w(TAG, "Resuming revalidated remote erase for command ${pending.commandId}.")
-    AppUtil.clearAllDataAndRestart(context)
+  @VisibleForTesting
+  internal fun resumePendingEraseIfAuthorized(
+    context: Context,
+    nowProvider: () -> Long,
+    expectedProduct: String = RemoteRecoveryProtocol.expectedProduct(),
+    sealer: RemoteRecoveryStore.Sealer = RemoteRecoveryStore.KeyStoreSealer,
+    scopeValidator: ((RemoteRecoveryStore.State) -> Boolean)? = null,
+    executeErase: () -> Boolean,
+    onEraseAttemptFailed: () -> Unit = { triggerAppLock(context) },
+  ): Boolean = synchronized(UnifiedPushLifecycle.monitor) {
+    if (isDirectBootLocked(context)) return@synchronized false
+    if (!RemoteRecoveryStore.hasSealedState(context)) return@synchronized false
+
+    val snap = RemoteRecoveryStore.snapshotLocked(context, sealer)
+    val state = (snap as? RemoteRecoveryStore.Snapshot.Loaded)?.state ?: return@synchronized false
+    if (state.pendingErase == null) return@synchronized false
+
+    val scopeOk = scopeValidator?.invoke(state) ?: isStartupScopeAllowedLocked(state)
+    if (!scopeOk) {
+      Log.w(TAG, "Aborted pending remote erase on startup: account scope mismatch.")
+      return@synchronized false
+    }
+
+    executePendingEraseLocked(
+      context = context,
+      now = nowProvider(),
+      expectedProduct = expectedProduct,
+      sealer = sealer,
+      expectedCommandId = null,
+      executeErase = executeErase,
+      onEraseAttemptFailed = onEraseAttemptFailed,
+    )
   }
 
   @VisibleForTesting
   internal fun handleDecryptedPayload(
     context: Context,
     payloadBytes: ByteArray,
-    now: Long,
+    nowProvider: () -> Long,
+    instance: String = "default",
     passphraseReady: Boolean,
-    expectedProduct: String,
-    sealer: RemoteRecoveryStore.Sealer,
+    expectedProduct: String = RemoteRecoveryProtocol.expectedProduct(),
+    sealer: RemoteRecoveryStore.Sealer = RemoteRecoveryStore.KeyStoreSealer,
+    scopeValidator: ((RemoteRecoveryStore.State, String) -> Boolean)? = null,
     executeLock: () -> Unit,
-    executeErase: () -> Unit,
-  ): RemoteRecoveryStore.CommandDecision {
-    val decision = RemoteRecoveryStore.evaluateAndCommitCommand(
+    executeErase: () -> Boolean,
+    onEraseAttemptFailed: () -> Unit = { triggerAppLock(context) },
+  ): RemoteRecoveryStore.CommandDecision = synchronized(UnifiedPushLifecycle.monitor) {
+    if (isDirectBootLocked(context)) {
+      Log.w(TAG, "Rejected remote-control/v1 command during Direct Boot before user unlock.")
+      return@synchronized RemoteRecoveryStore.CommandDecision.Rejected("direct_boot_locked")
+    }
+
+    val snap = RemoteRecoveryStore.snapshotLocked(context, sealer)
+    if (snap is RemoteRecoveryStore.Snapshot.Loaded) {
+      val scopeOk = scopeValidator?.invoke(snap.state, instance)
+        ?: isDeliveryScopeAllowedLocked(context, snap.state, instance)
+      if (!scopeOk) {
+        Log.w(TAG, "Rejected remote-control/v1 command: receiving instance or account scope mismatch.")
+        return@synchronized RemoteRecoveryStore.CommandDecision.Rejected("scope_mismatch")
+      }
+    }
+
+    val decision = RemoteRecoveryStore.evaluateAndCommitCommandLocked(
       context = context,
       payloadBytes = payloadBytes,
-      now = now,
+      now = nowProvider(),
       passphraseReady = passphraseReady,
       expectedProduct = expectedProduct,
       sealer = sealer,
     )
+
     when (decision) {
       is RemoteRecoveryStore.CommandDecision.Rejected -> {
         Log.w(TAG, "Rejected remote-control/v1 command: ${decision.reason}")
       }
       is RemoteRecoveryStore.CommandDecision.ExecuteLock -> {
-        Log.i(TAG, "Executing authorized remote lock for command ${decision.command.commandId}.")
+        Log.i(TAG, "Executing authorized remote lock.")
         executeLock()
       }
       is RemoteRecoveryStore.CommandDecision.ExecuteErase -> {
-        val verifiedPending = RemoteRecoveryStore.revalidatePendingErase(
+        executePendingEraseLocked(
           context = context,
-          now = now,
+          now = nowProvider(),
           expectedProduct = expectedProduct,
           sealer = sealer,
+          expectedCommandId = decision.command.commandId,
+          executeErase = executeErase,
+          onEraseAttemptFailed = onEraseAttemptFailed,
         )
-        if (verifiedPending != null && verifiedPending.commandId == decision.command.commandId) {
-          Log.w(TAG, "Executing authorized remote erase for command ${verifiedPending.commandId}.")
-          executeErase()
-        } else {
-          Log.w(TAG, "Aborted remote erase: pending-erase revalidation failed.")
-        }
       }
     }
-    return decision
+    decision
+  }
+
+  private fun executePendingEraseLocked(
+    context: Context,
+    now: Long,
+    expectedProduct: String,
+    sealer: RemoteRecoveryStore.Sealer,
+    expectedCommandId: String?,
+    executeErase: () -> Boolean,
+    onEraseAttemptFailed: () -> Unit,
+  ): Boolean {
+    check(Thread.holdsLock(UnifiedPushLifecycle.monitor))
+    val validated = RemoteRecoveryStore.revalidatePendingEraseLocked(
+      context = context,
+      now = now,
+      expectedProduct = expectedProduct,
+      sealer = sealer,
+    )
+    if (validated == null || (expectedCommandId != null && validated.commandId != expectedCommandId)) {
+      Log.w(TAG, "Aborted remote erase: pending-erase revalidation failed.")
+      return false
+    }
+
+    val attempt = RemoteRecoveryStore.beginEraseAttemptLocked(
+      context = context,
+      now = now,
+      maxAttempts = MAX_ERASE_ATTEMPTS,
+      expectedProduct = expectedProduct,
+      sealer = sealer,
+    )
+    if (attempt == null) {
+      Log.w(TAG, "Remote erase blocked: maximum attempts reached or revalidation failed; locking fail-closed.")
+      onEraseAttemptFailed()
+      return false
+    }
+
+    Log.w(TAG, "Executing authorized remote erase (attempt ${attempt.attempts}/$MAX_ERASE_ATTEMPTS).")
+    val cleared = try {
+      executeErase()
+    } catch (t: Throwable) {
+      Log.e(TAG, "OS app-data clear failed with exception during remote erase.", t)
+      false
+    }
+
+    if (!cleared) {
+      val lockedOut = RemoteRecoveryStore.markEraseFailedAfterAttemptLocked(
+        context = context,
+        failedPending = attempt,
+        maxAttempts = MAX_ERASE_ATTEMPTS,
+        sealer = sealer,
+      )
+      Log.w(
+        TAG,
+        if (lockedOut) {
+          "OS app-data clear failed on final attempt; remote recovery locked fail-closed."
+        } else {
+          "OS app-data clear failed; locking app without automatic restart."
+        },
+      )
+      onEraseAttemptFailed()
+    }
+    return cleared
+  }
+
+  private fun isDeliveryScopeAllowedLocked(
+    context: Context,
+    state: RemoteRecoveryStore.State,
+    instance: String,
+  ): Boolean {
+    check(Thread.holdsLock(UnifiedPushLifecycle.monitor))
+    val protectedPairing = LockedPushState.protectedPairingInstance(context)
+    if (protectedPairing != null && protectedPairing != instance) {
+      return false
+    }
+    val pendingConfirmation = LockedPushState.peekPairingConfirmation(context)
+    if (pendingConfirmation != null && pendingConfirmation.instance == instance && protectedPairing != instance) {
+      return false
+    }
+    if (PairingRegistrationGate.current()?.binding?.instance == instance) {
+      return false
+    }
+    if (protectedPairing == null && PairingRegistrationGate.isPairingInstance(instance)) {
+      return false
+    }
+
+    if (!SignalStore.isInitialized) {
+      return true
+    }
+
+    val values = SignalStore.unifiedpush
+    if (state.unlinkedEraseOnly) {
+      if (SignalStore.account.isRegistered || values.hasIncompleteAccountTransition) {
+        return false
+      }
+      if (values.endpoint != null && (values.endpointInstance ?: "default") != instance) {
+        return false
+      }
+      return true
+    }
+
+    if (!UnifiedPushLifecycle.isReadyLocked()) {
+      return false
+    }
+    val accountContext = UnifiedPushAccountTransition.captureContextLocked() ?: return false
+    if (accountContext.instance != instance) {
+      return false
+    }
+    val receiver = ReceiverControlState.parse(values.v4ReceiverState)
+    if (receiver != null) {
+      if (!receiver.confirmed || receiver.instance != instance || receiver.accountId != accountContext.accountId) {
+        return false
+      }
+    } else {
+      val pendingReceiver = ReceiverControlState.parse(values.v4PendingReceiverState)
+      if (pendingReceiver?.instance == instance) {
+        return false
+      }
+    }
+    val pairing = values.pairingEndpointBinding
+    if (pairing != null) {
+      if (pairing.instance != instance || pairing.accountId != accountContext.accountId || pairing.deviceId != accountContext.localDeviceId) {
+        return false
+      }
+    }
+    return true
+  }
+
+  private fun isStartupScopeAllowedLocked(state: RemoteRecoveryStore.State): Boolean {
+    check(Thread.holdsLock(UnifiedPushLifecycle.monitor))
+    if (!SignalStore.isInitialized) {
+      return true
+    }
+    val values = SignalStore.unifiedpush
+    if (state.unlinkedEraseOnly) {
+      return !SignalStore.account.isRegistered && !values.hasIncompleteAccountTransition
+    }
+    if (!UnifiedPushLifecycle.isReadyLocked()) {
+      return false
+    }
+    return UnifiedPushAccountTransition.captureContextLocked() != null
+  }
+
+  private fun clearApplicationUserData(context: Context): Boolean {
+    val activityManager = ContextCompat.getSystemService(context, ActivityManager::class.java)
+    return activityManager != null && activityManager.clearApplicationUserData()
   }
 
   private fun triggerAppLock(context: Context) {
