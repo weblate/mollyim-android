@@ -35,6 +35,7 @@ import org.signal.core.ui.R as CoreUiR
  */
 internal data class CollieConversationSectionConfig(
   val showStarredMessages: Boolean = false,
+  val showTextOnlyMode: Boolean = false,
   val showTextFilters: Boolean = false,
   val showTimerNoticeRetention: Boolean = false,
   val showInlineTranslation: Boolean = false,
@@ -43,6 +44,7 @@ internal data class CollieConversationSectionConfig(
 ) {
   val isVisible: Boolean
     get() = showStarredMessages ||
+      showTextOnlyMode ||
       showTextFilters ||
       showTimerNoticeRetention ||
       showInlineTranslation ||
@@ -58,6 +60,7 @@ internal data class CollieConversationSectionConfig(
       hasCallPermission: Boolean = false,
       canOpenGroupHub: Boolean = false,
       hasGroupHubAction: Boolean = false,
+      textOnlyModeFlag: Boolean = CollieFlags.textOnlyMode,
       textFiltersFlag: Boolean = CollieFlags.textFilters,
       eventRetentionFlag: Boolean = CollieFlags.eventRetention,
       inlineTranslationFlag: Boolean = CollieFlags.inlineTranslation,
@@ -66,6 +69,7 @@ internal data class CollieConversationSectionConfig(
     ): CollieConversationSectionConfig {
       return CollieConversationSectionConfig(
         showStarredMessages = starredMessagesEnabled,
+        showTextOnlyMode = canConfigureCollieOverrides && textOnlyModeFlag,
         showTextFilters = canConfigureCollieOverrides && textFiltersFlag,
         showTimerNoticeRetention = canConfigureCollieOverrides && eventRetentionFlag,
         showInlineTranslation = hasInlineTranslation && canConfigureCollieOverrides && !isDeprecatedOrUnregistered && inlineTranslationFlag,
@@ -120,6 +124,12 @@ internal fun LazyListScope.collieConversationSection(
         count = starredMessagesCount,
         onClick = onStarredMessagesClick
       )
+    }
+  }
+
+  if (config.showTextOnlyMode) {
+    item {
+      ChatTextOnlyModeRow(recipientId)
     }
   }
 

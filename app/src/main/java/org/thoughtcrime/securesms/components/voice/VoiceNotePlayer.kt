@@ -36,6 +36,22 @@ class VoiceNotePlayer @JvmOverloads constructor(
     .setHandleAudioBecomingNoisy(true).build()
 ) : ForwardingPlayer(internalPlayer) {
 
+  var onPlaybackCancelled: (() -> Unit)? = null
+
+  internal fun pauseScoped() = super.pause()
+
+  fun stopScoped() = super.stop()
+
+  override fun pause() {
+    onPlaybackCancelled?.invoke()
+    super.pause()
+  }
+
+  override fun stop() {
+    onPlaybackCancelled?.invoke()
+    super.stop()
+  }
+
   companion object {
     private val TAG = Log.tag(VoiceNotePlayer::class.java)
   }
@@ -102,6 +118,25 @@ class VoiceNotePlayer @JvmOverloads constructor(
     } else {
       super.seekTo(windowIndex, positionMs)
     }
+  }
+}
+
+/** Observes controller commands even when the requested state is already set. */
+@OptIn(UnstableApi::class)
+class VoiceNoteSessionPlayer(player: Player, private val cancelPending: () -> Unit) : ForwardingPlayer(player) {
+  override fun setPlayWhenReady(playWhenReady: Boolean) {
+    if (!playWhenReady) cancelPending()
+    super.setPlayWhenReady(playWhenReady)
+  }
+
+  override fun pause() {
+    cancelPending()
+    super.pause()
+  }
+
+  override fun stop() {
+    cancelPending()
+    super.stop()
   }
 }
 

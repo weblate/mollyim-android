@@ -144,8 +144,7 @@ class CallPermissionsScreenshotTest {
         compose.waitUntil(10_000) { !CallPermissions.settings().allCallingDisabled }
         scrollTo(CallsSettingsTestTags.GROUPS)
         awaitEnabled(CallsSettingsTestTags.GROUPS)
-        compose.onNodeWithTag(CallsSettingsTestTags.GROUPS).performClick()
-        compose.onNodeWithText(context.getString(SettingsR.string.CollieCalls__block_group)).performClick()
+        compose.onNodeWithTag(CallsSettingsTestTags.GROUPS_BLOCK).performClick()
         compose.waitUntil(10_000) { CallPermissions.settings().groupDefault == CallPermission.BLOCK }
         awaitEnabled(CallsSettingsTestTags.GROUPS)
         capture(scenario, "04-separate-group-default.png")
@@ -155,9 +154,7 @@ class CallPermissionsScreenshotTest {
       ActivityScenario.launch<ConversationSettingsActivity>(ConversationSettingsActivity.forRecipient(context, contact)).use { scenario ->
         scrollToOverride()
         capture(scenario, "05-contact-inherit.png")
-        compose.onNodeWithTag(CallsSettingsTestTags.OVERRIDE).performClick()
-        capture(scenario, "06-contact-choices.png")
-        compose.onNodeWithText(context.getString(SettingsR.string.CollieCalls__block_incoming)).performClick()
+        compose.onNodeWithTag(CallsSettingsTestTags.OVERRIDE_BLOCK).performClick()
         compose.waitUntil(10_000) { CallPermissions.getOverride(contact) == CallPermission.BLOCK }
         awaitEnabled(CallsSettingsTestTags.OVERRIDE)
         capture(scenario, "07-contact-blocked.png")
@@ -165,9 +162,8 @@ class CallPermissionsScreenshotTest {
 
       ActivityScenario.launch<ConversationSettingsActivity>(ConversationSettingsActivity.forGroup(context, testGroup.groupId)).use { scenario ->
         scrollToOverride()
-        compose.onNodeWithTag(CallsSettingsTestTags.OVERRIDE).performClick()
-        capture(scenario, "08-group-choices.png")
-        compose.onNodeWithText(context.getString(SettingsR.string.CollieCalls__allow_group)).performClick()
+        capture(scenario, "08-group-inherit.png")
+        compose.onNodeWithTag(CallsSettingsTestTags.OVERRIDE_ALLOW).performClick()
         compose.waitUntil(10_000) { CallPermissions.getOverride(group) == CallPermission.ALLOW }
         awaitEnabled(CallsSettingsTestTags.OVERRIDE)
         capture(scenario, "09-group-allowed.png")

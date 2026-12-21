@@ -70,7 +70,8 @@ class CollieFlagsTest {
       CollieFlags.customMessageRetention,
       CollieFlags.customAppearanceColor,
       CollieFlags.disableSwipeToArchive,
-      CollieFlags.howlEncryptedDebugLogs
+      CollieFlags.howlEncryptedDebugLogs,
+      CollieFlags.expandedMessageReactions
     )
 
     betaFlags.forEach { flag ->

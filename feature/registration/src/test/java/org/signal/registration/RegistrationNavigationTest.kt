@@ -51,6 +51,10 @@ class RegistrationNavigationTest {
 
   @Before
   fun setup() {
+    RegistrationDependencies.provide(mockk(relaxed = true) {
+      every { sensitiveLogger } returns null
+      every { networkEnableCallback } returns {}
+    })
     mockRepository = mockk<RegistrationRepository>(relaxed = true)
     coEvery { mockRepository.restoreFlowState() } returns null
     coEvery { mockRepository.getPreExistingRegistrationData() } returns null

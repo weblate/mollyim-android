@@ -20,6 +20,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import okhttp3.OkHttpClient
 import okio.ByteString.Companion.toByteString
 import org.bouncycastle.asn1.x500.X500Name
@@ -149,6 +150,65 @@ class BarkupRestoreAndPruneTest {
     BarkupNetworkPolicy.transition {
       Networking.socksProxy = originalSocksProxy
       Networking.isEnabled = originalNetworkEnabled
+    }
+  }
+
+  @Test
+  fun `private pairing uses the scanned identity and falls back before sending any credentials`() {
+    val first = "https://100.64.1.1:18083"
+    val second = "https://192.168.1.2:18083"
+    fun offer(cert: String, alternate: String = second, tunnel: String? = null) = BarkupOffer.parse(
+      """{"collie_barkup_pairing":1,"url":"$first","token":"test","expires_at":"2099-01-01T00:00:00Z","routes":["$first","$alternate"],"certificate":"$cert"${tunnel?.let { ""","tunnel":"$it"""" }.orEmpty()}}"""
+    )
+    for (invalid in listOf(first, "https://8.8.8.8:18083", "https://localhost:18083", "https://100.128.0.1:18083", "http://192.168.0.1:18083")) {
+      assertThrows(IOException::class.java) { offer(tls.certificate, invalid) }
+    }
+    assertThrows(IOException::class.java) { offer("bogus") }
+    for (invalid in listOf("http://server.test", "https://server.test/", "https://user@server.test", "https://server.test:443", "https://server.test/a", "https://server.test?q", "https://server.test#f")) {
+      assertThrows(IOException::class.java) { offer(tls.certificate, tunnel = invalid) }
+    }
+    val privateOffer = offer(tls.certificate, tunnel = "https://server.test:8443")
+    val storage = org.signal.storage.keyvalue.MockKeyValuePersistentStorage.withDataSet(org.signal.storage.keyvalue.KeyValueDataSet())
+    val values = org.thoughtcrime.securesms.keyvalue.CollieBarkupValues(
+      org.signal.storage.keyvalue.KeyValueStore(storage, org.thoughtcrime.securesms.testutil.DirectExecutor())
+    )
+    val credential = BarkupCredentials("a1234567890b", "fixture", privateOffer.privateRoutes)
+    assertTrue(values.enable(values.beginPairing("account-1"), privateOffer.api, credential) { "account-1" })
+    assertNull(values.enrollment("account-2"))
+    val restored = values.enrollment("account-1")!!.privateRoutes!!
+    assertEquals(tls.certificate, restored.certificate)
+    assertEquals("https://server.test:8443/", restored.tunnel.toString())
+    assertEquals(listOf("192.168.1.2", "100.64.1.1", "server.test"), restored.ordered(null).map { it.host })
+    assertEquals(restored.ordered(null), restored.ordered(restored.tunnel))
+    assertEquals(privateOffer.privateRoutes!!.origins, restored.origins)
+    values.disable()
+    assertNull(values.enrollment("account-1"))
+
+    MockBarkupServer(tls) { exchange ->
+      MockResponse(200, """{"version":1,"token":"issued","label":"phone","device_id":"abcdefghijkl"}""".toByteArray()).writeTo(exchange)
+    }.use { server ->
+      val factory = object : javax.net.SocketFactory() {
+        override fun createSocket() = object : Socket() {
+          override fun connect(endpoint: java.net.SocketAddress, timeout: Int) {
+            if ((endpoint as InetSocketAddress).address.hostAddress == "192.168.1.2") throw java.net.ConnectException()
+            super.connect(InetSocketAddress("127.0.0.1", server.api.port), timeout)
+          }
+        }
+        override fun createSocket(host: String, port: Int): Socket = error("unexpected")
+        override fun createSocket(host: String, port: Int, local: InetAddress, localPort: Int): Socket = error("unexpected")
+        override fun createSocket(host: InetAddress, port: Int): Socket = error("unexpected")
+        override fun createSocket(host: InetAddress, port: Int, local: InetAddress, localPort: Int): Socket = error("unexpected")
+      }
+      val base = tls.httpClient().newBuilder().socketFactory(factory).build()
+      val wrong = offer(LoopbackTls.create().certificate)
+      assertThrows(IOException::class.java) { BarkupClient(wrong.api, http = base, privateRoutes = wrong.privateRoutes).redeem(wrong) }
+      assertEquals(0, server.requestCount)
+      val code = offer(tls.certificate)
+      val client = BarkupClient(code.api, http = base, privateRoutes = code.privateRoutes)
+      val credentials = client.redeem(code)
+      assertEquals("100.64.1.1", client.activeRoute?.host)
+      assertEquals(code.privateRoutes, BarkupRestoreSession.fromCredentials(code.api, credentials).privateRoutes)
+      assertEquals(1, server.requestCount)
     }
   }
 
@@ -729,7 +789,7 @@ class BarkupRestoreAndPruneTest {
       assertNull(repo.activeSession())
       assertThrows(BarkupRestoreDisabledException::class.java) { repo.redeemOffer(offerJson) }
       assertThrows(BarkupRestoreDisabledException::class.java) { runBlocking { repo.redeemOfferCancellable(offerJson) } }
-      assertThrows(BarkupRestoreDisabledException::class.java) { repo.listSnapshots(session) }
+      assertThrows(BarkupRestoreDisabledException::class.java) { runBlocking { repo.listSnapshots(session) } }
       assertThrows(BarkupRestoreDisabledException::class.java) { repo.discoverLatestSnapshot(session) }
       assertThrows(BarkupRestoreDisabledException::class.java) { repo.fetchSnapshot(session) }
       assertThrows(BarkupRestoreDisabledException::class.java) {
@@ -1042,7 +1102,7 @@ class BarkupRestoreAndPruneTest {
   }
 
   @Test
-  fun `importSnapshot runs on IO, hands off media inside runImport in isolated subdir, and cleans up on failure or cancel`() {
+  fun `importSnapshot runs on IO, hands off media after runImport in isolated subdir, and cleans up on failure or cancel`() {
     val context = ApplicationProvider.getApplicationContext<Context>()
     val fixture = createSnapshotFixture()
     val ts = "2026-11-27-12-34-56"
@@ -1117,7 +1177,7 @@ class BarkupRestoreAndPruneTest {
         assertEquals(RestoreResult.success(LocalArchiver.RestoreSuccess.FullSuccess), result)
         assertNotEquals("importSnapshot must run on Dispatchers.IO", callerThreadName, runImportThread.get())
         assertEquals(
-          listOf("enterRunImport", "importBackup", "onMediaStaged", "exitRunImport", "afterRunImport"),
+          listOf("enterRunImport", "importBackup", "exitRunImport", "afterRunImport", "onMediaStaged"),
           events.toList()
         )
         val firstHandoff = requireNotNull(handedOffRoot.get())
@@ -1130,6 +1190,25 @@ class BarkupRestoreAndPruneTest {
         repo.fetchSnapshot(otherSession, timestamp = ts, downloadMedia = false)
         assertTrue("Handed-off media must remain intact for async media job", firstPhoto.isFile)
         assertArrayEquals(fixture.photoCipher, firstPhoto.readBytes())
+
+        // The database can succeed before registration fails to apply the recovery key.
+        val beforeKeyFailure = File(staging, "handoffs").list()?.toSet().orEmpty()
+        assertThrows(IllegalStateException::class.java) {
+          runBlocking {
+            repo.importSnapshot(
+              context = context,
+              session = session,
+              selfData = dummySelfData(),
+              messageBackupKey = fixture.key,
+              onMediaStaged = { throw AssertionError("Media queued before key adoption") },
+              runImport = { importBackup ->
+                importBackup()
+                error("Key adoption failed")
+              }
+            )
+          }
+        }
+        assertEquals(beforeKeyFailure, File(staging, "handoffs").list()?.toSet().orEmpty())
 
         // Terminal failure in LocalArchiver.import cleans up its own handoff directory without touching firstHandoff
         val handoffsBeforeFailure = File(staging, "handoffs").list()?.toSet().orEmpty()
@@ -1219,6 +1298,30 @@ class BarkupRestoreAndPruneTest {
       val session = BarkupRestoreSession(server.api, "tok-space")
       assertIoError("Insufficient storage space") {
         repo.fetchSnapshot(session, timestamp = ts, downloadMedia = false)
+      }
+    }
+  }
+
+  @Test
+  fun `canceling restore stops the snapshot listing before the server replies`() {
+    val started = CountDownLatch(1)
+    val release = CountDownLatch(1)
+    MockBarkupServer(tls) { exchange ->
+      started.countDown()
+      release.await(15, TimeUnit.SECONDS)
+      runCatching { MockResponse(200, "[]".toByteArray()).writeTo(exchange) }
+    }.use { server ->
+      val repo = BarkupRestoreRepository(stagingRoot = temp.newFolder(), httpFactory = tls::httpClient, isEnabled = { true })
+      val session = BarkupRestoreSession(server.api, "tok-probe")
+      try {
+        runBlocking {
+          val probe = async(Dispatchers.Default) { repo.listSnapshots(session) }
+          assertTrue(started.await(5, TimeUnit.SECONDS))
+          withTimeout(5_000) { probe.cancelAndJoin() }
+          assertTrue(probe.isCancelled)
+        }
+      } finally {
+        release.countDown()
       }
     }
   }
@@ -1409,7 +1512,7 @@ class BarkupRestoreAndPruneTest {
       assertEquals("restored-bearer", active.token)
 
       // 2. List snapshots newest-first and discover newest finalized snapshot.
-      assertEquals(listOf(newestTs, olderTs), repo.listSnapshots(session))
+      assertEquals(listOf(newestTs, olderTs), runBlocking { repo.listSnapshots(session) })
       assertEquals(newestTs, repo.discoverLatestSnapshot(session))
 
       // 3. First fetch drops mid-main; second stages header without media; fetchSnapshotMedia drops mid-photo then resumes via Range 206.
@@ -2018,6 +2121,7 @@ class BarkupRestoreAndPruneTest {
   }
 
   private class LoopbackTls(
+    val certificate: String,
     val serverContext: SSLContext,
     private val clientContext: SSLContext,
     private val trustManager: X509TrustManager
@@ -2046,7 +2150,7 @@ class BarkupRestoreAndPruneTest {
         builder.addExtension(
           Extension.subjectAlternativeName,
           false,
-          GeneralNames(GeneralName(GeneralName.iPAddress, "127.0.0.1"))
+          GeneralNames(arrayOf(GeneralName(GeneralName.iPAddress, "127.0.0.1"), GeneralName(GeneralName.dNSName, "barkup.invalid")))
         )
         val signer = JcaContentSignerBuilder("SHA256withRSA").build(keyPair.private)
         val cert = JcaX509CertificateConverter().getCertificate(builder.build(signer))
@@ -2072,7 +2176,7 @@ class BarkupRestoreAndPruneTest {
         val trustManager = tmf.trustManagers.filterIsInstance<X509TrustManager>().single()
         val serverContext = SSLContext.getInstance("TLS", TLS_PROVIDER).apply { init(kmf.keyManagers, null, null) }
         val clientContext = SSLContext.getInstance("TLS", TLS_PROVIDER).apply { init(null, arrayOf(trustManager), null) }
-        return LoopbackTls(serverContext, clientContext, trustManager)
+        return LoopbackTls(cert.encoded.toByteString().base64(), serverContext, clientContext, trustManager)
       }
     }
   }

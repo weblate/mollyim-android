@@ -153,7 +153,7 @@ internal object ConversationOptionsMenu {
         menu.findItem(R.id.menu_inline_translation)?.apply {
           setTitle(
             if (isInlineTranslationActive) {
-              R.string.InlineTranslation__menu_turn_off
+              R.string.InlineTranslation__menu_options
             } else {
               R.string.InlineTranslation__menu_translate
             }

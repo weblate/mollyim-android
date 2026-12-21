@@ -52,7 +52,7 @@ object BackupHealth {
     CollieRemoteArchiveJob.account()?.let { SignalStore.collieBarkup.summary(it) }?.let { barkup ->
       add(
         Method(
-          failed = barkup.status == CollieBarkupValues.Status.FAILED,
+          failed = barkup.status == CollieBarkupValues.Status.FAILED || barkup.status == CollieBarkupValues.Status.MISSING_MEDIA,
           lastSuccessMs = barkup.lastSuccess,
           tryingSinceMs = if (barkup.status == CollieBarkupValues.Status.WORKING) barkup.workingSince else 0
         )

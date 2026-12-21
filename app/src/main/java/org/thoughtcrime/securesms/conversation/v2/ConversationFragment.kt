@@ -56,6 +56,7 @@ import android.widget.TextView.OnEditorActionListener
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.MainThread
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
@@ -232,6 +233,8 @@ import org.thoughtcrime.securesms.conversation.ConversationIntents.ConversationS
 import org.thoughtcrime.securesms.conversation.ConversationItem
 import org.thoughtcrime.securesms.conversation.ConversationItemSelection
 import org.thoughtcrime.securesms.conversation.ConversationItemSwipeCallback
+import org.thoughtcrime.securesms.conversation.textonly.ChatTextOnlyMode
+import org.thoughtcrime.securesms.conversation.textonly.ChatTextOnlyModeDialogs
 import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.conversation.ConversationMessage
 import org.thoughtcrime.securesms.conversation.ConversationOptionsMenu
@@ -276,6 +279,8 @@ import org.thoughtcrime.securesms.conversation.translation.CollieglotIdentity
 import org.thoughtcrime.securesms.conversation.translation.InlineTranslationDialogFragment
 import org.thoughtcrime.securesms.conversation.translation.InlineTranslationPreferences
 import org.thoughtcrime.securesms.conversation.translation.InlineTranslationRows
+import org.thoughtcrime.securesms.conversation.translation.ReplyTranslation
+import org.thoughtcrime.securesms.conversation.transcription.InlineVoiceRows
 import org.thoughtcrime.securesms.conversation.v2.computed.ConversationMessageComputeWorkers
 import org.thoughtcrime.securesms.conversation.v2.data.AvatarDownloadStateCache
 import org.thoughtcrime.securesms.conversation.v2.data.ConversationMessageElement
@@ -614,6 +619,24 @@ class ConversationFragment :
   private val doubleTapToEditDebouncer = DoubleClickDebouncer(200)
   private val recentEmojis: RecentEmojiStore by lazy { RecentEmojiStore(AppDependencies.application, RecentEmojiStore.RECENT_STORAGE_KEY) }
   private val nicknameEditActivityLauncher = registerForActivityResult(NicknameActivity.Contract()) {}
+  private var inlineVoiceRows: InlineVoiceRows? = null
+  private var selectedVoiceAsr: Uri? = null
+  private var voicePickerActive = false
+  private val voiceVadPicker = registerForActivityResult(ActivityResultContracts.OpenDocument()) { vad ->
+    val asr = selectedVoiceAsr.takeIf { voicePickerActive }
+    selectedVoiceAsr = null
+    voicePickerActive = false
+    if (asr != null && vad != null) inlineVoiceRows?.installOffline(asr, vad)
+  }
+  private val voiceAsrPicker = registerForActivityResult(ActivityResultContracts.OpenDocument()) { asr ->
+    if (voicePickerActive && asr != null) {
+      selectedVoiceAsr = asr
+      voiceVadPicker.launch(arrayOf("*/*"))
+    } else {
+      voicePickerActive = false
+      selectedVoiceAsr = null
+    }
+  }
   private val handler = Handler(Looper.getMainLooper())
 
   private lateinit var layoutManager: ConversationLayoutManager
@@ -650,6 +673,7 @@ class ConversationFragment :
   /** The keyboard the toggle showed before edit mode forced it to emoji. */
   private var previousTab: MediaKeyboardTab? = null
   private var reShowScheduleMessagesBar: Boolean = false
+  private var replyTranslation: ReplyTranslation? = null
   private var composeTextEventsListener: ComposeTextEventsListener? = null
   private var dataObserver: DataObserver? = null
   private var menuProvider: ConversationOptionsMenu.Provider? = null
@@ -1346,6 +1370,7 @@ class ConversationFragment :
     if (CollieFlags.textFilters) {
       adapter.refreshTextFilters((viewModel.recipientSnapshot?.id ?: args.recipientId).toLong())
     }
+    refreshTextOnlyMode()
 
     // Reselects which gifs play, since a gif whose tapped playback was dropped on pause may now autoplay.
     binding.conversationItemRecycler.requestLayout()
@@ -1411,6 +1436,9 @@ class ConversationFragment :
   }
 
   override fun onDestroyView() {
+    selectedVoiceAsr = null
+    voicePickerActive = false
+    inlineVoiceRows = null
     viewModel.collapseAllEvents()
     // Fragment-scoped, so anything still waiting on a hide would outlive the binding.
     container.clearPendingActions()
@@ -1425,6 +1453,7 @@ class ConversationFragment :
       (requireActivity().supportFragmentManager.findFragmentByTag(MESSAGE_DETAILS_TAG) as? DialogFragment)?.dismissAllowingStateLoss()
     }
 
+    replyTranslation = null
     super.onDestroyView()
     if (pinnedShortcutReceiver != null) {
       requireActivity().unregisterReceiver(pinnedShortcutReceiver)
@@ -2104,7 +2133,12 @@ class ConversationFragment :
       val hasWallpaper = viewModel.wallpaperSnapshot != null || recipient?.wallpaper != null
       binding.conversationBanner.showInlineTranslationBanner(
         hasWallpaper = hasWallpaper,
-        onTurnOff = { preferences.write(null) }
+        route = preferences.read()?.let { route ->
+          val target = java.util.Locale.forLanguageTag(route.target).displayName
+          if ("auto" in preferences.flags()) getString(R.string.InlineTranslation__auto, target)
+          else "${java.util.Locale.forLanguageTag(route.source).displayName} → $target"
+        }.orEmpty(),
+        onOptions = { InlineTranslationDialogFragment.show(childFragmentManager, args.recipientId) }
       )
     } else {
       binding.conversationBanner.hideInlineTranslationBanner()
@@ -2199,6 +2233,9 @@ class ConversationFragment :
     }
 
     composeText.setMessageSendType(MessageSendType.SignalMessageSendType)
+    if (isTextOnlyModeActive()) {
+      composeText.setHint(getString(R.string.ChatTextOnlyMode__composer_hint))
+    }
 
     invalidateOptionsMenu()
   }
@@ -2975,6 +3012,26 @@ class ConversationFragment :
       displayDialogFragment = { it.show(childFragmentManager, null) }
     )
 
+    if (!args.isIncognito && CollieFlags.voiceTranscription) {
+      val rows = InlineVoiceRows(
+        owner = viewLifecycleOwner,
+        threadId = args.threadId,
+        importModel = { voicePickerActive = true; voiceAsrPicker.launch(arrayOf("*/*")) },
+        clearPicker = { voicePickerActive = false; selectedVoiceAsr = null },
+        seek = { uri, messageId, positionMs -> getVoiceNoteMediaController().startSinglePlaybackAt(uri, messageId, positionMs) },
+        confirmMedia = { action ->
+          ChatTextOnlyModeDialogs.confirmOpenIfNeeded(requireContext(), viewModel.recipientSnapshot?.id ?: args.recipientId) { action() }
+        },
+        playbackToken = { getVoiceNoteMediaController().playbackToken(it) },
+        playbackState = getVoiceNoteMediaController().voiceNotePlaybackState
+      )
+      inlineVoiceRows = rows
+      adapter.bindInlineVoiceRow = { view, record ->
+        if (adapter.isMessageRequestAccepted) rows.bind(view, record) else rows.unbind(view)
+      }
+      adapter.unbindInlineVoiceRow = rows::unbind
+    }
+
     if (!args.isIncognito && CollieFlags.inlineTranslation && CollieglotIdentity.configured) {
       adapter.inlineTranslationRows = InlineTranslationRows(
         recycler = binding.conversationItemRecycler,
@@ -2984,6 +3041,15 @@ class ConversationFragment :
         foregroundHost = { isResumed && isDisplayedByHost() && adapter.isMessageRequestAccepted }
       )
       val preferences = InlineTranslationPreferences(requireContext(), args.recipientId)
+      val translations = requireNotNull(adapter.inlineTranslationRows)
+      replyTranslation = ReplyTranslation(
+        viewLifecycleOwner, composeText, binding.replyTranslationPreview, translations, preferences,
+        suggestedLanguage = { translations.replyLanguage(inputPanel.quote.orNull()?.author) },
+        eligible = {
+          isResumed && isDisplayedByHost() && adapter.isMessageRequestAccepted &&
+            viewModel.recipientSnapshot?.expiresInSeconds == 0 && inputPanel.editMessage == null && !attachmentManager.isAttachmentPresent
+        }
+      )
       val preferenceListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         if (key == preferences.key || key == null) {
           val refresh = {
@@ -3003,12 +3069,14 @@ class ConversationFragment :
         private val strongListener = preferenceListener
 
         override fun onStart(owner: LifecycleOwner) {
+          preferences.options.registerOnSharedPreferenceChangeListener(strongListener)
           preferences.preferences.registerOnSharedPreferenceChangeListener(strongListener)
           presentInlineTranslationBanner()
           invalidateOptionsMenu()
         }
 
         override fun onStop(owner: LifecycleOwner) {
+          preferences.options.unregisterOnSharedPreferenceChangeListener(strongListener)
           preferences.preferences.unregisterOnSharedPreferenceChangeListener(strongListener)
         }
       })
@@ -3159,12 +3227,37 @@ class ConversationFragment :
 
   private fun initializeStickerSuggestions() {
     stickerViewModel.stickers
-      .subscribeBy(onNext = inputPanel::setStickerSuggestions)
+      .subscribeBy(onNext = { stickers ->
+        inputPanel.setStickerSuggestions(if (isTextOnlyModeActive()) emptyList() else stickers)
+      })
       .addTo(disposables)
   }
 
+  private fun isTextOnlyModeActive(): Boolean {
+    return ChatTextOnlyMode.isEnabled(viewModel.recipientSnapshot?.id ?: args.recipientId)
+  }
+
+  private fun refreshTextOnlyMode() {
+    val textOnly = isTextOnlyModeActive()
+    if (textOnly) {
+      composeText.setHint(getString(R.string.ChatTextOnlyMode__composer_hint))
+      mediaKeyboardTabs = setOf(MediaKeyboardTab.EMOJI)
+      inputPanel.setStickerSuggestions(emptyList())
+      if (container.isInputShowing) {
+        container.hideAll(composeText)
+      }
+    } else {
+      composeText.setMessageSendType(MessageSendType.SignalMessageSendType)
+      if (!inputPanel.inEditMessageMode()) {
+        mediaKeyboardTabs = null
+      }
+    }
+    updateLinkPreviewState()
+    updateToggleButtonState()
+  }
+
   private fun updateLinkPreviewState() {
-    if (viewModel.isPushAvailable && !attachmentManager.isAttachmentPresent && context != null && inputPanel.editMessage?.hasNonTextSlide() != true) {
+    if (viewModel.isPushAvailable && !isTextOnlyModeActive() && !attachmentManager.isAttachmentPresent && context != null && inputPanel.editMessage?.hasNonTextSlide() != true) {
       linkPreviewViewModel.onEnabled()
       linkPreviewViewModel.onTextChanged(composeText.textTrimmed.toString(), composeText.selectionStart, composeText.selectionEnd)
     } else {
@@ -3202,6 +3295,12 @@ class ConversationFragment :
         buttonToggle.display(sendButton)
         quickAttachment.hide(true)
         inlineAttachment.hide(true)
+      }
+
+      isTextOnlyModeActive() -> {
+        buttonToggle.display(sendButton)
+        quickAttachment.hide(false)
+        inlineAttachment.hide(false)
       }
 
       composeText.text.isNullOrBlank() && !attachmentManager.isAttachmentPresent -> {
@@ -3660,6 +3759,7 @@ class ConversationFragment :
       isNonAdminInAnnouncementGroup = conversationGroupViewModel.isNonAdminInAnnouncementGroup(),
       canEditGroupInfo = conversationGroupViewModel.canEditGroupInfo(),
       focusedView = focusedView,
+      canTranslate = adapter.inlineTranslationRows?.canTranslate(conversationMessage.messageRecord) == true,
       canHideFilteredMessage = CollieFlags.textFilters && adapter.isFilteredMessageRevealed(conversationMessage.messageRecord.id)
     )
     viewModel.setIsReactionDelegateShowing(true)
@@ -4516,15 +4616,17 @@ class ConversationFragment :
         return
       }
 
-      disposables += viewModel.getTemporaryViewOnceUri(messageRecord).subscribeBy(
-        onSuccess = {
-          container.hideAll(composeText)
-          startActivity(ViewOnceMessageActivity.getIntent(requireContext(), messageRecord.id, it))
-        },
-        onComplete = {
-          toast(R.string.ConversationFragment_failed_to_open_message)
-        }
-      )
+      ChatTextOnlyModeDialogs.confirmOpenIfNeeded(requireContext(), viewModel.recipientSnapshot?.id ?: args.recipientId) {
+        disposables += viewModel.getTemporaryViewOnceUri(messageRecord).subscribeBy(
+          onSuccess = {
+            container.hideAll(composeText)
+            startActivity(ViewOnceMessageActivity.getIntent(requireContext(), messageRecord.id, it))
+          },
+          onComplete = {
+            toast(R.string.ConversationFragment_failed_to_open_message)
+          }
+        )
+      }
     }
 
     override fun onSharedContactDetailsClicked(contact: Contact, avatarTransitionView: View) {
@@ -4714,11 +4816,20 @@ class ConversationFragment :
     }
 
     override fun onVoiceNotePlay(uri: Uri, messageId: Long, position: Double) {
-      getVoiceNoteMediaController().startConsecutivePlayback(uri, messageId, position)
+      val recipientId = viewModel.recipientSnapshot?.id ?: args.recipientId
+      ChatTextOnlyModeDialogs.confirmOpenIfNeeded(requireContext(), recipientId) {
+        if (ChatTextOnlyMode.shouldAllowConsecutiveVoiceNotePlayback(recipientId)) {
+          getVoiceNoteMediaController().startConsecutivePlayback(uri, messageId, position)
+        } else {
+          getVoiceNoteMediaController().startSinglePlayback(uri, messageId, position)
+        }
+      }
     }
 
     override fun onSingleVoiceNotePlay(uri: Uri, messageId: Long, position: Double) {
-      getVoiceNoteMediaController().startSinglePlayback(uri, messageId, position)
+      ChatTextOnlyModeDialogs.confirmOpenIfNeeded(requireContext(), viewModel.recipientSnapshot?.id ?: args.recipientId) {
+        getVoiceNoteMediaController().startSinglePlayback(uri, messageId, position)
+      }
     }
 
     override fun onVoiceNoteSeekTo(uri: Uri, position: Double) {
@@ -5483,12 +5594,7 @@ class ConversationFragment :
 
     override fun handleInlineTranslationToggle() {
       if (!CollieFlags.inlineTranslation || !CollieglotIdentity.configured || args.isIncognito) return
-      val preferences = InlineTranslationPreferences(requireContext(), args.recipientId)
-      if (preferences.read() != null) {
-        preferences.write(null)
-      } else {
-        InlineTranslationDialogFragment.show(childFragmentManager, args.recipientId)
-      }
+      InlineTranslationDialogFragment.show(childFragmentManager, args.recipientId)
     }
   }
 
@@ -5527,6 +5633,7 @@ class ConversationFragment :
         ReactionAction.FORWARD -> handleForwardMessageParts(conversationMessage.multiselectCollection.toSet())
         ReactionAction.RESEND -> handleResend(conversationMessage)
         ReactionAction.DOWNLOAD -> handleSaveAttachment(conversationMessage.messageRecord as MmsMessageRecord)
+        ReactionAction.TRANSLATE -> adapter.inlineTranslationRows?.translateManually(conversationMessage.messageRecord)
         ReactionAction.COPY -> handleCopyMessage(conversationMessage.multiselectCollection.toSet())
         ReactionAction.MULTISELECT -> handleEnterMultiselect(conversationMessage)
         ReactionAction.VIEW_INFO -> handleDisplayDetails(conversationMessage)
@@ -5973,6 +6080,7 @@ class ConversationFragment :
     }
 
     override fun afterTextChanged(s: Editable) {
+      replyTranslation?.refresh()
       if (composeText.textTrimmed.isEmpty() || beforeLength == 0) {
         composeText.postDelayed({
           if (lifecycle.currentState.isAtLeast(Lifecycle.State.CREATED)) {
@@ -5981,7 +6089,7 @@ class ConversationFragment :
         }, 50)
       }
 
-      if (!inputPanel.inEditMessageMode()) {
+      if (!inputPanel.inEditMessageMode() && !isTextOnlyModeActive()) {
         stickerViewModel.onInputTextUpdated(s.toString())
       } else {
         stickerViewModel.onInputTextUpdated("")
@@ -5989,7 +6097,10 @@ class ConversationFragment :
     }
 
     override fun onCursorPositionChanged(start: Int, end: Int) {
-      linkPreviewViewModel.onTextChanged(composeText.textTrimmed.toString(), start, end)
+      replyTranslation?.refresh()
+      if (!isTextOnlyModeActive()) {
+        linkPreviewViewModel.onTextChanged(composeText.textTrimmed.toString(), start, end)
+      }
     }
 
     override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {
@@ -6031,6 +6142,7 @@ class ConversationFragment :
     }
 
     override fun onStylingChanged() {
+      replyTranslation?.refresh()
       handleSaveDraftOnTextChange(composeText.textTrimmed)
     }
   }
@@ -6154,14 +6266,13 @@ class ConversationFragment :
     }
 
     override fun onExitEditMode() {
-      updateToggleButtonState()
       draftViewModel.deleteMessageEditDraft()
       mediaKeyboardTabs = null
       previousTab?.let {
         onKeyboardChanged(it)
         previousTab = null
       }
-      updateLinkPreviewState()
+      refreshTextOnlyMode()
     }
 
     override fun onQuickCameraToggleClicked() {
@@ -6173,7 +6284,10 @@ class ConversationFragment :
 
   private inner class InputPanelMediaListener {
     fun onMediaSelected(uri: Uri, contentType: String?) {
-      if (inputPanel.inEditMessageMode()) {
+      if (isTextOnlyModeActive()) {
+        Log.i(TAG, "Disregarding keyboard media because text-only mode is active")
+        toast(R.string.ChatTextOnlyMode__media_blocked_toast)
+      } else if (inputPanel.inEditMessageMode()) {
         Log.i(TAG, "Disregarding media because we are in edit mode")
       } else if (MediaUtil.isGif(contentType) || MediaUtil.isImageType(contentType)) {
         disposables += viewModel.getKeyboardImageDetails(uri)

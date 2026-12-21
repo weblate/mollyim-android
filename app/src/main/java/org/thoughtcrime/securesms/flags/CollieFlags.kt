@@ -50,6 +50,10 @@ object CollieFlags {
   val inlineTranslation: Boolean
     get() = BuildConfig.TRAILBLAZER_BETA
 
+  /** Gates offline voice-note transcription in TrailBlazer Beta. */
+  val voiceTranscription: Boolean
+    get() = BuildConfig.TRAILBLAZER_BETA
+
   /** Centralized Beta gate for the Dynamic System chat bubble color option. */
   val systemChatColor: Boolean
     get() = BuildConfig.TRAILBLAZER_BETA
@@ -170,11 +174,19 @@ object CollieFlags {
   val isolatedImageThumbnails: Boolean
     get() = BuildConfig.TRAILBLAZER_BETA
 
+  /** Gates per-chat, device-local text-only and media-restriction mode in TrailBlazer Beta. */
+  val textOnlyMode: Boolean
+    get() = BuildConfig.TRAILBLAZER_BETA
+
   /**
    * Gates creating or switching to a second account in TrailBlazer Beta. The account-storage groundwork behind it
    * keeps the existing single account's storage unchanged and needs no gate of its own.
    */
   val multipleAccounts: Boolean
+    get() = BuildConfig.TRAILBLAZER_BETA
+
+  /** Gates expanded multi-row message reactions and message-sender pill highlighting in TrailBlazer Beta. */
+  val expandedMessageReactions: Boolean
     get() = BuildConfig.TRAILBLAZER_BETA
 
   /** Gates configurable reaction notification channels, emoji classes, and per-chat/profile overrides in TrailBlazer Beta. */

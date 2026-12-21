@@ -4,10 +4,12 @@
  */
 package org.thoughtcrime.securesms.components.settings.app.backups.local
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
@@ -47,7 +49,10 @@ internal fun BackupMediaSelectionDialog(
     title = { Text(stringResource(R.string.BackupMediaSelection__title)) },
     text = {
       Column(Modifier.verticalScroll(rememberScrollState())) {
-        Text(stringResource(R.string.BackupMediaSelection__description))
+        Text(
+          text = stringResource(R.string.BackupMediaSelection__description),
+          modifier = Modifier.padding(bottom = 8.dp)
+        )
         BackupMediaSelection.Category.entries.forEach { category ->
           val label = when (category) {
             BackupMediaSelection.Category.PHOTOS -> R.string.BackupMediaSelection__photos
@@ -59,6 +64,7 @@ internal fun BackupMediaSelectionDialog(
           Row(
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
               .toggleable(value = checked, enabled = !submitting, role = Role.Checkbox, onValueChange = { mask = selection.toggle(category).mask }),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically
           ) {
             Checkbox(checked = checked, onCheckedChange = null)

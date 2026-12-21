@@ -109,6 +109,7 @@ import org.thoughtcrime.securesms.conversation.clicklisteners.ResendClickListene
 import org.thoughtcrime.securesms.conversation.colors.Colorizer;
 import org.thoughtcrime.securesms.conversation.mutiselect.MultiselectCollection;
 import org.thoughtcrime.securesms.conversation.mutiselect.MultiselectPart;
+import org.thoughtcrime.securesms.conversation.textonly.ChatTextOnlyModeDialogs;
 import org.thoughtcrime.securesms.conversation.v2.items.InteractiveConversationElement;
 import org.thoughtcrime.securesms.conversation.v2.items.SenderNameWithLabelView;
 import org.thoughtcrime.securesms.conversation.v2.items.V2ConversationItemUtils;
@@ -119,6 +120,7 @@ import org.thoughtcrime.securesms.database.model.MmsMessageRecord;
 import org.thoughtcrime.securesms.database.model.Quote;
 import org.thoughtcrime.securesms.dependencies.AppDependencies;
 import org.thoughtcrime.securesms.events.PartProgressEvent;
+import org.thoughtcrime.securesms.flags.CollieFlags;
 import org.thoughtcrime.securesms.giph.mp4.GiphyMp4PlaybackPolicy;
 import org.thoughtcrime.securesms.jobs.AttachmentDownloadJob;
 import org.thoughtcrime.securesms.keyvalue.SignalStore;
@@ -1968,7 +1970,34 @@ public final class ConversationItem extends RelativeLayout implements BindableCo
   }
 
   private void setReactionsWithWidth(@NonNull MessageRecord current, int width) {
-    reactionsView.setReactions(current.getReactions());
+    reactionsView.setReactions(current.getReactions(), current.getFromRecipient().getId());
+    if (CollieFlags.INSTANCE.getExpandedMessageReactions()) {
+      boolean hasSideIndicator = (alertView != null && alertView.getVisibility() == VISIBLE) ||
+                                 (quotedIndicator != null && quotedIndicator.getVisibility() == VISIBLE) ||
+                                 (scheduledIndicator != null && scheduledIndicator.getVisibility() == VISIBLE) ||
+                                 (goToPinnedIndicator != null && goToPinnedIndicator.getVisibility() == VISIBLE);
+      reactionsView.setAvoidOverlapTopMargin(hasSideIndicator || current.isFailed() || current.isRateLimited());
+
+      int parentWidth = getWidth();
+      if (parentWidth > 0) {
+        int edgeMargin = getResources().getDimensionPixelSize(R.dimen.message_bubble_edge_margin);
+        boolean isLtr = ViewUtil.isLtr(this);
+        int maxWidth;
+        if (current.isOutgoing()) {
+          int bubbleEndSpace = isLtr
+                               ? (bodyBubble.getRight() > 0 ? bodyBubble.getRight() - getPaddingLeft() : parentWidth - getPaddingLeft() - getPaddingRight())
+                               : (bodyBubble.getLeft() > 0 ? parentWidth - getPaddingRight() - bodyBubble.getLeft() : parentWidth - getPaddingLeft() - getPaddingRight());
+          maxWidth = Math.max(0, bubbleEndSpace - edgeMargin);
+        } else {
+          int bubbleStartSpace = isLtr
+                                 ? (bodyBubble.getLeft() > 0 ? parentWidth - getPaddingRight() - bodyBubble.getLeft() : parentWidth - getPaddingLeft() - getPaddingRight())
+                                 : (bodyBubble.getRight() > 0 ? bodyBubble.getRight() - getPaddingLeft() : parentWidth - getPaddingLeft() - getPaddingRight());
+          int alertInset = (alertView != null && alertView.getVisibility() == VISIBLE) ? alertView.getWidth() : 0;
+          maxWidth = Math.max(0, bubbleStartSpace - Math.max(edgeMargin, alertInset));
+        }
+        reactionsView.setMaxAvailableWidth(maxWidth);
+      }
+    }
     reactionsView.setBubbleWidth(width);
     reactionsView.setOnClickListener(v -> {
       if (eventListener == null) return;
@@ -2793,25 +2822,27 @@ public final class ConversationItem extends RelativeLayout implements BindableCo
       if (messageRecord.isMmsNotification()) {
         Log.w(TAG, "Ignoring MMS download.");
       } else {
-        Log.i(TAG, "Scheduling push attachment downloads for " + slides.size() + " items");
-        boolean showFirstLargeFileDownload = false;
-        boolean hasSeenLargeFileDownload   = SignalStore.uiHints().getHasSeenAutoDownloadLargeFileSheet();
+        ChatTextOnlyModeDialogs.confirmDownloadIfNeeded(getContext(), conversationRecipient.getId(), () -> {
+          Log.i(TAG, "Scheduling push attachment downloads for " + slides.size() + " items");
+          boolean showFirstLargeFileDownload = false;
+          boolean hasSeenLargeFileDownload   = SignalStore.uiHints().getHasSeenAutoDownloadLargeFileSheet();
 
-        for (Slide slide : slides) {
-          DatabaseAttachment attachment = (DatabaseAttachment) slide.asAttachment();
-          String             jobId      = AttachmentDownloadJob.downloadAttachmentIfNeeded(attachment);
+          for (Slide slide : slides) {
+            DatabaseAttachment attachment = (DatabaseAttachment) slide.asAttachment();
+            String             jobId      = AttachmentDownloadJob.downloadAttachmentIfNeeded(attachment);
 
-          if (!hasSeenLargeFileDownload) {
-            boolean isQualifyingFile = slide.hasDocument() && jobId != null && (attachment.transferState == AttachmentTable.TRANSFER_PROGRESS_PENDING || attachment.transferState == AttachmentTable.TRANSFER_PROGRESS_FAILED);
-            if (isQualifyingFile && AttachmentUtil.isDocumentAutoDownloadBlockedBySize(getContext(), attachment, messageRecord, conversationRecipient.get())) {
-              showFirstLargeFileDownload = true;
+            if (!hasSeenLargeFileDownload) {
+              boolean isQualifyingFile = slide.hasDocument() && jobId != null && (attachment.transferState == AttachmentTable.TRANSFER_PROGRESS_PENDING || attachment.transferState == AttachmentTable.TRANSFER_PROGRESS_FAILED);
+              if (isQualifyingFile && AttachmentUtil.isDocumentAutoDownloadBlockedBySize(getContext(), attachment, messageRecord, conversationRecipient.get())) {
+                showFirstLargeFileDownload = true;
+              }
             }
           }
-        }
 
-        if (showFirstLargeFileDownload && eventListener != null) {
-          eventListener.onFirstLargeAttachmentDownloadStarted();
-        }
+          if (showFirstLargeFileDownload && eventListener != null) {
+            eventListener.onFirstLargeAttachmentDownloadStarted();
+          }
+        });
       }
     }
   }
@@ -2826,19 +2857,21 @@ public final class ConversationItem extends RelativeLayout implements BindableCo
     @Override
     public void onClick(View v, Slide slide) {
       if (MediaUtil.isInstantVideoSupported(slide)) {
-        final DatabaseAttachment databaseAttachment = (DatabaseAttachment) slide.asAttachment();
-        String                   jobId              = AttachmentDownloadJob.downloadAttachmentIfNeeded(databaseAttachment);
-        if (jobId != null) {
-          setup(v, slide);
-          AppDependencies.getJobManager().addListener(jobId, (job, jobState) -> {
-            if (jobState.isComplete()) {
-              cleanup();
-            }
-          });
-        } else {
-          launchMediaPreview(v, slide);
-          cleanup();
-        }
+        ChatTextOnlyModeDialogs.confirmOpenIfNeeded(getContext(), conversationRecipient.getId(), () -> {
+          final DatabaseAttachment databaseAttachment = (DatabaseAttachment) slide.asAttachment();
+          String                   jobId              = AttachmentDownloadJob.downloadAttachmentIfNeeded(databaseAttachment);
+          if (jobId != null) {
+            setup(v, slide);
+            AppDependencies.getJobManager().addListener(jobId, (job, jobState) -> {
+              if (jobState.isComplete()) {
+                cleanup();
+              }
+            });
+          } else {
+            launchMediaPreview(v, slide);
+            cleanup();
+          }
+        });
       } else {
         Log.d(TAG, "Non-eligible slide clicked.");
       }
@@ -2890,9 +2923,13 @@ public final class ConversationItem extends RelativeLayout implements BindableCo
     public void onClick(View v, Slide slide) {
       if (shouldInterceptClicks(messageRecord) || !batchSelected.isEmpty()) {
         performClick();
-      } else if (eventListener != null && hasSticker(messageRecord) && !stickerStub.get().playStickerIfStopped()) {
-        //noinspection ConstantConditions
-        eventListener.onStickerClicked(((MmsMessageRecord) messageRecord).getSlideDeck().getStickerSlide());
+      } else if (eventListener != null && hasSticker(messageRecord)) {
+        ChatTextOnlyModeDialogs.confirmOpenIfNeeded(getContext(), conversationRecipient.getId(), () -> {
+          if (!stickerStub.get().playStickerIfStopped()) {
+            //noinspection ConstantConditions
+            eventListener.onStickerClicked(((MmsMessageRecord) messageRecord).getSlideDeck().getStickerSlide());
+          }
+        });
       }
     }
   }
@@ -2908,23 +2945,27 @@ public final class ConversationItem extends RelativeLayout implements BindableCo
             .setPositiveButton(android.R.string.ok, null)
             .show();
       } else if ((!canPlayContent || inlinePlaybackEnded) && mediaItem != null && eventListener != null) {
-        eventListener.onPlayInlineContent(conversationMessage);
+        ChatTextOnlyModeDialogs.confirmOpenIfNeeded(getContext(), conversationRecipient.getId(), () -> eventListener.onPlayInlineContent(conversationMessage));
       } else if (MediaUtil.isImageOrVideoType(slide.getContentType()) && slide.getDisplayUri() != null) {
-        AttachmentDownloadJob.downloadAttachmentIfNeeded((DatabaseAttachment) slide.asAttachment());
-        launchMediaPreview(v, slide);
+        ChatTextOnlyModeDialogs.confirmOpenIfNeeded(getContext(), conversationRecipient.getId(), () -> {
+          AttachmentDownloadJob.downloadAttachmentIfNeeded((DatabaseAttachment) slide.asAttachment());
+          launchMediaPreview(v, slide);
+        });
       } else if (slide.getUri() != null) {
-        Log.i(TAG, "Clicked: " + slide.getUri() + " , " + slide.getContentType());
-        Uri publicUri = PartAuthority.getAttachmentPublicUri(slide.getUri());
-        Log.i(TAG, "Public URI: " + publicUri);
-        Intent intent = new Intent(Intent.ACTION_VIEW);
-        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-        intent.setDataAndType(PartAuthority.getAttachmentPublicUri(slide.getUri()), Intent.normalizeMimeType(slide.getContentType()));
-        try {
-          context.startActivity(intent);
-        } catch (ActivityNotFoundException anfe) {
-          Log.w(TAG, "No activity existed to view the media.");
-          Toast.makeText(context, R.string.ConversationItem_unable_to_open_media, Toast.LENGTH_LONG).show();
-        }
+        ChatTextOnlyModeDialogs.confirmOpenIfNeeded(getContext(), conversationRecipient.getId(), () -> {
+          Log.i(TAG, "Clicked: " + slide.getUri() + " , " + slide.getContentType());
+          Uri publicUri = PartAuthority.getAttachmentPublicUri(slide.getUri());
+          Log.i(TAG, "Public URI: " + publicUri);
+          Intent intent = new Intent(Intent.ACTION_VIEW);
+          intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+          intent.setDataAndType(PartAuthority.getAttachmentPublicUri(slide.getUri()), Intent.normalizeMimeType(slide.getContentType()));
+          try {
+            context.startActivity(intent);
+          } catch (ActivityNotFoundException anfe) {
+            Log.w(TAG, "No activity existed to view the media.");
+            Toast.makeText(context, R.string.ConversationItem_unable_to_open_media, Toast.LENGTH_LONG).show();
+          }
+        });
       } else if (slide.asAttachment().isMediaNoLongerAvailableForDownload() && !SignalStore.backup().backsUpMedia()) {
         Log.i(TAG, "Clicked unavailable media, attempting to display sheet.");
         if (eventListener != null) {

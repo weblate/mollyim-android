@@ -141,7 +141,8 @@ class SettingsBackupTest {
       "misc.group_hubs",
       "collie.local_call_permissions",
       "settings.keep_messages_custom_days",
-      "settings.storage.expire_timer_notices.per_chat"
+      "settings.storage.expire_timer_notices.per_chat",
+      "collie.chat.text_only_mode"
     )
     installation.forEach { key ->
       assertEquals(key, SettingOwner.INSTALLATION, CollieSettingsSnapshot.scope(key)?.owner)

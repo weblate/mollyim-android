@@ -98,11 +98,9 @@ class CallsSettingsScreenTest {
     setContent(defaults)
 
     scrollTo(CallsSettingsTestTags.INCOMING)
-    composeTestRule.onNodeWithTag(CallsSettingsTestTags.INCOMING).performClick()
-    composeTestRule.onNodeWithText("Block incoming calls").performClick()
+    composeTestRule.onNodeWithTag(CallsSettingsTestTags.INCOMING_BLOCK).performClick()
     scrollTo(CallsSettingsTestTags.GROUPS)
-    composeTestRule.onNodeWithTag(CallsSettingsTestTags.GROUPS).performClick()
-    composeTestRule.onNodeWithText("Block group calls").performClick()
+    composeTestRule.onNodeWithTag(CallsSettingsTestTags.GROUPS_BLOCK).performClick()
 
     assertThat(events).containsExactly(CallsSettingsEvent.IncomingChanged(false), CallsSettingsEvent.GroupsChanged(false))
   }
@@ -149,8 +147,7 @@ class CallsSettingsScreenTest {
     }
 
     composeTestRule.onNodeWithText("Use device default · Allow incoming calls").assertIsDisplayed()
-    composeTestRule.onNodeWithTag(CallsSettingsTestTags.OVERRIDE).performClick()
-    composeTestRule.onNodeWithText("Allow incoming calls").performClick()
+    composeTestRule.onNodeWithTag(CallsSettingsTestTags.OVERRIDE_ALLOW).performClick()
 
     assertThat(choices).containsExactly(CallPermissionChoice.ALLOW)
     composeTestRule.onNodeWithText("Use device default · Allow incoming calls").assertIsDisplayed()
@@ -169,9 +166,10 @@ class CallsSettingsScreenTest {
       }
     }
 
-    composeTestRule.onNodeWithTag(CallsSettingsTestTags.OVERRIDE).performClick()
-    composeTestRule.onNodeWithText("Allow group calls").assertIsDisplayed()
+    composeTestRule.onNodeWithText("Use device default · Allow group calls").assertIsDisplayed()
+    composeTestRule.onNodeWithTag(CallsSettingsTestTags.OVERRIDE_ALLOW).assertIsDisplayed()
     composeTestRule.onNodeWithText("Allow incoming calls").assertDoesNotExist()
+    composeTestRule.onNodeWithText("Use device default · Allow incoming calls").assertDoesNotExist()
   }
 
   @Test
