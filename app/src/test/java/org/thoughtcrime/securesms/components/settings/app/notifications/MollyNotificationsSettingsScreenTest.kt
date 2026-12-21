@@ -2,9 +2,13 @@ package org.thoughtcrime.securesms.components.settings.app.notifications
 
 import android.app.Application
 import android.net.Uri
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -13,6 +17,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import com.google.android.gms.common.ConnectionResult
 import im.molly.unifiedpush.enrollment.RelayDisclosure
@@ -129,6 +134,30 @@ class MollyNotificationsSettingsScreenTest {
     compose.setContent { SignalTheme { NotificationsSettingsScreen(current.value, callbacks, DeviceState(35, true)) } }
     compose.waitForIdle()
     compose.runOnIdle { assertEquals(listOf(ConnectionResult.SERVICE_UPDATING), errors) }
+  }
+
+  @Test
+  fun `focusing push notifications shows the highlight card with top margin on linked devices`() {
+    compose.setContent {
+      SignalTheme {
+        androidx.compose.foundation.layout.Box(Modifier.width(360.dp).height(420.dp)) {
+          NotificationsSettingsScreen(
+            state = state(isLinkedDevice = true),
+            callbacks = NotificationsSettingsCallbacks.Empty,
+            deviceState = DeviceState(35, true),
+            focusPushNotifications = true
+          )
+        }
+      }
+    }
+    compose.waitForIdle()
+    val cardTitle = compose.onNodeWithText(text(R.string.CollieSetup__delivery_title))
+    cardTitle.assertIsDisplayed()
+    val topBar = compose.onNodeWithText(text(R.string.preferences__notifications)).getUnclippedBoundsInRoot()
+    val titleBounds = cardTitle.getUnclippedBoundsInRoot()
+    // Card has 8dp LazyColumn top contentPadding + 8dp Surface top padding + 18dp inner text top padding (>= 34dp below app bar bottom).
+    val clearance = titleBounds.top - topBar.bottom
+    assert(clearance >= 24.dp) { "Expected top clearance >= 24.dp below toolbar title, got $clearance" }
   }
 
   private fun show(state: NotificationsSettingsState, callbacks: NotificationsSettingsCallbacks = NotificationsSettingsCallbacks.Empty) {
