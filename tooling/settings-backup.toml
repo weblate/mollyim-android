@@ -171,6 +171,36 @@ category = "smart_chat_tabs"
 keying = "chat_folder_uuid"
 runtime_effect = "folder_tabs"
 
+[settings."collie.reaction_notifications.rules.v1"]
+layer = "reaction-notification-rules"
+storage = "signal_store"
+owner = "account"
+v2_backup = true
+device_export = true
+category = "chats_and_ui"
+keying = "global"
+runtime_effect = "none"
+
+[settings."collie.reaction_notifications.per_chat.v1"]
+layer = "reaction-notification-rules"
+storage = "signal_store"
+owner = "account"
+v2_backup = true
+device_export = true
+category = "chats_and_ui"
+keying = "recipient_stable"
+runtime_effect = "none"
+
+[settings."collie.reaction_notifications.per_profile.v1"]
+layer = "reaction-notification-rules"
+storage = "signal_store"
+owner = "account"
+v2_backup = true
+device_export = true
+category = "chats_and_ui"
+keying = "global"
+runtime_effect = "none"
+
 [settings."misc.group_hubs"]
 layer = "group-hubs"
 storage = "signal_store"

@@ -6,6 +6,7 @@
 package org.thoughtcrime.securesms.components.settings.conversation.sounds
 
 import org.thoughtcrime.securesms.database.RecipientTable.NotificationSetting
+import org.thoughtcrime.securesms.notifications.reactions.ChatReactionOverride
 
 /**
  * Represents all user-driven actions that can occur on the Sounds & Notifications settings screen.
@@ -40,4 +41,9 @@ sealed interface SoundsAndNotificationsEvent {
    * User toggled "Unread reminders"
    */
   data class SetUnreadReminder(val setting: NotificationSetting) : SoundsAndNotificationsEvent
+
+  /**
+   * User changed the per-conversation Collie reaction notification override.
+   */
+  data class SetReactionOverride(val override: ChatReactionOverride) : SoundsAndNotificationsEvent
 }

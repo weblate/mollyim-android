@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Collie contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<resources>
+  <string name="CollieNotificationChannel_reactions_silent">Silent reactions</string>
+
+  <string name="CollieReactionNotifications__title">Reaction notifications</string>
+  <string name="CollieReactionNotifications__summary_off">Off</string>
+  <string name="CollieReactionNotifications__summary_standard">Standard (all noisy)</string>
+  <string name="CollieReactionNotifications__summary_quiet_thumbs">Noisy: 👍 👎 · Others: Silent</string>
+  <string name="CollieReactionNotifications__summary_custom">Custom rules</string>
+
+  <string name="CollieReactionNotifications__preset_section">Style</string>
+  <string name="CollieReactionNotifications__preset_standard_title">Standard</string>
+  <string name="CollieReactionNotifications__preset_standard_summary">Matches Signal. All reactions use the Reactions channel.</string>
+  <string name="CollieReactionNotifications__preset_quiet_title">Quiet except 👍 👎</string>
+  <string name="CollieReactionNotifications__preset_quiet_summary">Thumbs up and down stay noisy. All other reactions arrive silently.</string>
+  <string name="CollieReactionNotifications__preset_off_title">Off</string>
+  <string name="CollieReactionNotifications__preset_off_summary">Do not show notifications for reactions.</string>
+
+  <string name="CollieReactionNotifications__channels_section">This device\'s Android channels</string>
+  <string name="CollieReactionNotifications__channels_footer">Sound, vibration, and lockscreen behavior are managed per device in Android settings.</string>
+  <string name="CollieReactionNotifications__channel_noisy_title">Reactions</string>
+  <string name="CollieReactionNotifications__channel_silent_title">Silent reactions</string>
+  <string name="CollieReactionNotifications__channel_status_blocked">Blocked in Android settings</string>
+  <string name="CollieReactionNotifications__channel_status_silent">Silent</string>
+  <string name="CollieReactionNotifications__channel_status_sound_vibrate">Sound · Vibrate</string>
+  <string name="CollieReactionNotifications__channel_status_sound_only">Sound</string>
+  <string name="CollieReactionNotifications__channel_status_vibrate_only">Vibrate</string>
+  <string name="CollieReactionNotifications__channel_status_open_settings">Tap to customize</string>
+
+  <string name="CollieReactionNotifications__routing_section">Emoji routing</string>
+  <string name="CollieReactionNotifications__routing_footnote">Skin-tone variations match automatically. Individual emojis override emoji groups.</string>
+  <string name="CollieReactionNotifications__bucket_noisy">Noisy</string>
+  <string name="CollieReactionNotifications__bucket_noisy_hint">Uses the Reactions channel</string>
+  <string name="CollieReactionNotifications__bucket_silent">Silent</string>
+  <string name="CollieReactionNotifications__bucket_silent_hint">Uses the Silent reactions channel</string>
+  <string name="CollieReactionNotifications__bucket_off">Suppressed</string>
+  <string name="CollieReactionNotifications__bucket_off_hint">No notification or in-chat sound</string>
+  <string name="CollieReactionNotifications__bucket_empty">None</string>
+  <string name="CollieReactionNotifications__unassigned_title">Everything else</string>
+  <string name="CollieReactionNotifications__unassigned_summary">Applies to any emoji not listed above</string>
+  <string name="CollieReactionNotifications__tier_noisy">Noisy</string>
+  <string name="CollieReactionNotifications__tier_silent">Silent</string>
+  <string name="CollieReactionNotifications__tier_off">Off</string>
+
+  <string name="CollieReactionNotifications__add_emoji">Add emoji</string>
+  <string name="CollieReactionNotifications__add_group">Add group</string>
+  <string name="CollieReactionNotifications__choose_group_title">Add emoji group</string>
+  <string name="CollieReactionNotifications__remove_emoji_cd">Remove %1$s from %2$s</string>
+  <string name="CollieReactionNotifications__remove_group_cd">Remove %1$s group from %2$s</string>
+  <string name="CollieReactionNotifications__moved_snackbar">Moved %1$s to %2$s</string>
+  <string name="CollieReactionNotifications__group_detail_remove">Remove group</string>
+  <string name="CollieReactionNotifications__group_detail_close">Done</string>
+  <string name="CollieReactionNotifications__create_custom_group">Create custom group</string>
+  <string name="CollieReactionNotifications__edit_custom_group">Edit custom group</string>
+  <string name="CollieReactionNotifications__custom_groups_section">Your groups</string>
+  <string name="CollieReactionNotifications__builtin_groups_section">Built-in groups</string>
+  <string name="CollieReactionNotifications__custom_group_name_label">Group name</string>
+  <string name="CollieReactionNotifications__custom_group_name_placeholder">e.g. Work, VIP, Party</string>
+  <string name="CollieReactionNotifications__custom_group_emojis_label">Emojis in this group</string>
+  <string name="CollieReactionNotifications__custom_group_remove_from_bucket">Remove from bucket</string>
+  <string name="CollieReactionNotifications__custom_group_delete">Delete group</string>
+  <string name="CollieReactionNotifications__custom_group_save">Save</string>
+  <string name="CollieReactionNotifications__custom_group_create">Create</string>
+  <string name="CollieReactionNotifications__custom_group_edit_cd">Edit %1$s group</string>
+
+  <string name="CollieReactionNotifications__class_yes_no">Yes / No</string>
+  <string name="CollieReactionNotifications__class_urgent">Urgent</string>
+  <string name="CollieReactionNotifications__class_provocative">Provocative</string>
+  <string name="CollieReactionNotifications__class_hearts">Hearts &amp; Thanks</string>
+  <string name="CollieReactionNotifications__class_laughter">Laughter</string>
+
+  <string name="CollieReactionNotifications__chat_override_title">Reaction notifications</string>
+  <string name="CollieReactionNotifications__chat_override_global">Global</string>
+  <string name="CollieReactionNotifications__chat_override_noisy">Noisy</string>
+  <string name="CollieReactionNotifications__chat_override_silent">Silent</string>
+  <string name="CollieReactionNotifications__chat_override_off">Off</string>
+
+  <string name="CollieReactionNotifications__profile_override_title">Reactions</string>
+  <string name="CollieReactionNotifications__profile_override_global">Global</string>
+  <string name="CollieReactionNotifications__profile_override_noisy_only">Noisy only</string>
+  <string name="CollieReactionNotifications__profile_override_silent">Silent</string>
+  <string name="CollieReactionNotifications__profile_override_off">Off</string>
+</resources>

@@ -66,6 +66,7 @@ class SignalStore(context: Application, private val store: KeyValueStore) {
   val unifiedPushValues = UnifiedPushValues(store)
   val collieSetupValues = CollieSetupValues(store)
   val collieChatFolderValues = CollieChatFolderValues(store)
+  val collieReactionNotificationValues = CollieReactionNotificationValues(store)
   val voiceNoteRecordingValues = VoiceNoteRecordingValues(store)
   val groupAdmissionValues = GroupAdmissionValues(store)
   val callPermissionValues = CallPermissionValues(store, context.noBackupFilesDir)
@@ -359,6 +360,12 @@ class SignalStore(context: Application, private val store: KeyValueStore) {
     @get:JvmName("collieChatFolders")
     val collieChatFolders: CollieChatFolderValues
       get() = instance!!.collieChatFolderValues
+
+    /** Reaction notification routing rules and per-chat/profile overrides. */
+    @JvmStatic
+    @get:JvmName("collieReactionNotifications")
+    val collieReactionNotifications: CollieReactionNotificationValues
+      get() = instance!!.collieReactionNotificationValues
 
     @JvmStatic
     @get:JvmName("voiceNoteRecording")

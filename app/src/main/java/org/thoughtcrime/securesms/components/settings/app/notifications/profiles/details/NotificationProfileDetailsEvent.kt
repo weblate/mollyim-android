@@ -6,6 +6,7 @@
 package org.thoughtcrime.securesms.components.settings.app.notifications.profiles.details
 
 import org.signal.core.models.recipients.RecipientId
+import org.thoughtcrime.securesms.notifications.reactions.ProfileReactionOverride
 
 /**
  * Reminder that these events are logged, so don't include anything sensitive in the toString.
@@ -41,6 +42,9 @@ sealed interface NotificationProfileDetailsEvent {
 
   /** The user flipped the "Notify for all mentions" toggle. */
   data class NotifyForAllMentionsToggled(val enabled: Boolean) : NotificationProfileDetailsEvent
+
+  /** The user changed the per-profile Collie reaction override. */
+  data class ReactionOverrideSelected(val override: ProfileReactionOverride) : NotificationProfileDetailsEvent
 
   /** The user tapped "Delete profile". */
   data object DeleteClicked : NotificationProfileDetailsEvent
