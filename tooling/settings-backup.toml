@@ -492,3 +492,12 @@ category = "per_chat_overrides"
 keying = "recipient_stable"
 runtime_effect = "none"
 reason = "Automatic detection and consent to share unsent drafts with the local provider must be selected on this device"
+
+[settings."collie_remote_recovery"]
+layer = "remote-recovery"
+storage = "shared_prefs"
+owner = "installation"
+v2_backup = false
+device_export = false
+match_keys = ["collie_remote_recovery"]
+reason = "Owner-authorized remote recovery state sealed with Android Keystore: installation ID, generation, controller public key, replay IDs, clock high-water mark, and pending erase envelope; bound to this device install"

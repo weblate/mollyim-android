@@ -7,6 +7,7 @@ import im.molly.unifiedpush.enrollment.PairingRegistrationGate
 import im.molly.unifiedpush.lifecycle.UnifiedPushAccountTransition
 import im.molly.unifiedpush.lifecycle.UnifiedPushLifecycle
 import im.molly.unifiedpush.receiver.LockedPushState
+import im.molly.unifiedpush.recovery.RemoteRecoveryStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
@@ -15,6 +16,7 @@ import org.signal.storage.keyvalue.KeyValuePersistenceException
 import org.thoughtcrime.securesms.ApplicationContext
 import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.thoughtcrime.securesms.events.PushServiceEvent
+import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.jobs.UnifiedPushControlJob
 import org.thoughtcrime.securesms.jobs.UnifiedPushHealthJob
 import org.thoughtcrime.securesms.keyvalue.SettingsValues.ForceWebsocketMode
@@ -35,6 +37,9 @@ object ControlReset {
     SignalStore.unifiedpush.clearControl()
     SignalStore.unifiedpush.commitV4ReceiverStates(null, null)
     LockedPushState.setEncryptedEnrollment(context, false)
+    if (CollieFlags.remoteRecovery) {
+      RemoteRecoveryStore.onAccountOrReceiverReset(context)
+    }
   }
 
   /** A provider change discards its keys and epochs but never decreases a retained v3 import sequence. */
@@ -137,6 +142,9 @@ object ControlReset {
           }
 
           LockedPushState.clearForLocalReset(context)
+          if (CollieFlags.remoteRecovery) {
+            RemoteRecoveryStore.onAccountOrReceiverReset(context)
+          }
 
           for ((distributor, instance) in instancesToUnregister) {
             val currentSaved = UnifiedPush.getSavedDistributor(context)

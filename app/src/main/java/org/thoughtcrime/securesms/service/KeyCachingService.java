@@ -160,6 +160,17 @@ public class KeyCachingService extends Service {
     }
   }
 
+  public static void clearKeyForRemoteRecovery(Context context) {
+    if (!isLocked() && canLock(context)) {
+      if (activeService != null) {
+        activeService.cancelTimeout();
+      } else {
+        cancelScheduledTimeout(context);
+      }
+      broadcastLock(context, false);
+    }
+  }
+
   @Override
   public int onStartCommand(Intent intent, int flags, int startId) {
     if (intent == null || (intent.getAction() != null && isLocked())) {

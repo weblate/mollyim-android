@@ -176,5 +176,20 @@ class PairingV1Test {
     assertEquals("f0000000-0000-4000-8000-000000000002", sealed.expectedReceiverId)
   }
 
+  @Test fun `validateReceipt accepts optional remote-control v1 capability and rejects unknown capabilities`() {
+    val v = vectors[0]; val o = offer(v["offer"])
+    val sealed = vectorSealed(v, o)
+    val withRemoteControl = mapper.readTree(v["receipt_json"].asText()).deepCopy<com.fasterxml.jackson.databind.node.ObjectNode>()
+      .apply { putArray("capabilities").add("wake").add("test").add("status").add("remote-control/v1") }
+    assertEquals(
+      withRemoteControl.toString(),
+      PairingV1.openReceipt(o, sealed, PairingV1.responseForTest(o, sealed, withRemoteControl.toString())),
+    )
+
+    val unknownCap = mapper.readTree(v["receipt_json"].asText()).deepCopy<com.fasterxml.jackson.databind.node.ObjectNode>()
+      .apply { putArray("capabilities").add("wake").add("test").add("status").add("unknown-capability") }
+    bad { PairingV1.openReceipt(o, sealed, PairingV1.responseForTest(o, sealed, unknownCap.toString())) }
+  }
+
   private fun ByteArray.toHex() = joinToString("") { "%02x".format(it) }
 }

@@ -62,4 +62,25 @@ class ReceiverEnrollmentV4Test {
       assertThrows(EnrollmentFile.Invalid::class.java) { ReceiverEnrollmentV4.validate(enrollment.toString()) }
     }
   }
+
+  @Test fun `receiver enrollment accepts optional remote-control v1 capability and rejects unknown capabilities`() {
+    val subscription = receiver["subscription"]
+    val withRemoteControl = ReceiverEnrollmentV4.render(ReceiverEnrollmentV4.Input(
+      receiver["request_id"].asText(), receiver["account_id"].asText(), receiver["device_id"].intValue(),
+      subscription["endpoint"].asText(), subscription["p256dh"].asText(), subscription["auth"].asText(),
+      subscription["instance"].asText(), receiver["receiver_id"].asText(), receiver["control_key"].asText(),
+      receiver["label"].asText(),
+      includeRemoteControl = true,
+    ))
+    assertEquals(
+      listOf("wake", "test", "status", "remote-control/v1"),
+      mapper.readTree(withRemoteControl)["subscription"]["capabilities"].map { it.asText() },
+    )
+    ReceiverEnrollmentV4.validate(withRemoteControl)
+
+    val unknownCap = receiver.deepCopy<ObjectNode>().apply {
+      (get("subscription") as ObjectNode).putArray("capabilities").add("wake").add("test").add("status").add("unknown-cap/v1")
+    }
+    assertThrows(EnrollmentFile.Invalid::class.java) { ReceiverEnrollmentV4.validate(unknownCap.toString()) }
+  }
 }

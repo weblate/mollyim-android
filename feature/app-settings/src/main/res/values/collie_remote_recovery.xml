@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RemoteRecoverySettings__title">Remote recovery</string>
+    <string name="RemoteRecoverySettings__summary">Lock or erase this installation with an owner-held Ed25519 key.</string>
+    <string name="RemoteRecoverySettings__description">Allow a paired offline owner key to remotely lock or erase this Collie installation over encrypted UnifiedPush. Only the 32-byte public key is stored here; keep the private key on your trusted controller device.</string>
+    <string name="RemoteRecoverySettings__auth_prompt">Unlock to change remote recovery</string>
+    <string name="RemoteRecoverySettings__section_controller">Controller key</string>
+    <string name="RemoteRecoverySettings__pair_key">Pair controller public key</string>
+    <string name="RemoteRecoverySettings__rotate_key">Rotate controller public key</string>
+    <string name="RemoteRecoverySettings__not_paired">No controller key paired</string>
+    <string name="RemoteRecoverySettings__paired_with_label">Paired: %1$s</string>
+    <string name="RemoteRecoverySettings__paired_no_label">Paired controller key</string>
+    <string name="RemoteRecoverySettings__fingerprint_label">Controller key fingerprint</string>
+    <string name="RemoteRecoverySettings__revoke_grants">Revoke recovery grants</string>
+    <string name="RemoteRecoverySettings__revoke_grants_summary">Clear the paired controller key, turn off remote lock and erase, and advance the enrollment generation.</string>
+    <string name="RemoteRecoverySettings__revoke_confirm_title">Revoke remote recovery grants?</string>
+    <string name="RemoteRecoverySettings__revoke_confirm_body">This removes the paired controller key, turns off remote lock and erase, and invalidates any commands signed for the current generation.</string>
+    <string name="RemoteRecoverySettings__revoke_confirm_action">Revoke</string>
+    <string name="RemoteRecoverySettings__section_commands">Allowed commands</string>
+    <string name="RemoteRecoverySettings__lock_title">Allow remote lock</string>
+    <string name="RemoteRecoverySettings__lock_summary">Lock Collie and clear the cached passphrase key without opening the chat database.</string>
+    <string name="RemoteRecoverySettings__lock_requires_passphrase">Set up and enable an app passphrase lock in Privacy settings before enabling remote lock.</string>
+    <string name="RemoteRecoverySettings__erase_title">Allow remote erase</string>
+    <string name="RemoteRecoverySettings__erase_summary">Permanently wipe all local Collie app data when authorized by the paired controller key.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_title">Allow remote erase?</string>
+    <string name="RemoteRecoverySettings__erase_confirm_body">A valid erase command signed by your controller key will wipe all local Collie messages, keys, and settings on this device without confirmation. Keep backups separate if you need them.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_action">Enable remote erase</string>
+    <string name="RemoteRecoverySettings__section_identity">Enrollment identity</string>
+    <string name="RemoteRecoverySettings__product_label">Product</string>
+    <string name="RemoteRecoverySettings__installation_id_label">Installation ID</string>
+    <string name="RemoteRecoverySettings__generation_label">Enrollment generation</string>
+    <string name="RemoteRecoverySettings__delivery_note">A push provider 2xx response means the relay accepted the message, not that this device received or executed it.</string>
+    <string name="RemoteRecoverySettings__pair_dialog_title">Controller public key</string>
+    <string name="RemoteRecoverySettings__pair_dialog_hint">Paste the 32-byte canonical base64url Ed25519 verifying key from your controller. Never paste a private key.</string>
+    <string name="RemoteRecoverySettings__pair_dialog_key_label">Ed25519 public key (base64url)</string>
+    <string name="RemoteRecoverySettings__pair_dialog_label_label">Controller label (optional)</string>
+    <string name="RemoteRecoverySettings__pair_dialog_invalid_key">Enter a valid 32-byte canonical unpadded base64url Ed25519 public key.</string>
+    <string name="RemoteRecoverySettings__pair_dialog_save">Save key</string>
+    <string name="RemoteRecoverySettings__corrupt_banner">Stored remote recovery state could not be verified with the device keystore. Remote commands are blocked until you reset it.</string>
+    <string name="RemoteRecoverySettings__reset_corrupt">Reset unreadable recovery state</string>
+    <string name="RemoteRecoverySettings__error_passphrase_required">Enable an app passphrase lock in Privacy settings first.</string>
+    <string name="RemoteRecoverySettings__error_controller_required">Pair a controller public key first.</string>
+    <string name="RemoteRecoverySettings__error_save_failed">Could not save remote recovery changes.</string>
+</resources>

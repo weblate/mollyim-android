@@ -227,13 +227,17 @@ class AccountValues internal constructor(store: KeyValueStore, context: Context)
   }
 
   fun setAci(aci: ACI) {
-    val changed = this.aci != aci
+    val previousAci = this.aci
+    val changed = previousAci != aci
     if (changed) {
       org.thoughtcrime.securesms.calls.permissions.CallPermissions.onAccountRegistrationChanged()
     }
     putString(KEY_ACI, aci.toString())
     if (changed) {
       org.thoughtcrime.securesms.calls.permissions.CallPermissions.onAccountChanged(aci.toString())
+      if (previousAci != null && org.thoughtcrime.securesms.flags.CollieFlags.remoteRecovery && AppDependencies.isInitialized) {
+        im.molly.unifiedpush.recovery.RemoteRecoveryStore.onAccountOrReceiverReset(AppDependencies.application)
+      }
     }
     RegisteredConstraint.Observer.notifyListeners()
   }
@@ -555,6 +559,9 @@ class AccountValues internal constructor(store: KeyValueStore, context: Context)
     if ((previous && !registered) || isAciChanged) {
       CollieRemoteArchiveJob.disconnect()
       AppDependencies.donationPermitsRepository.clearPermits()
+      if (org.thoughtcrime.securesms.flags.CollieFlags.remoteRecovery && AppDependencies.isInitialized) {
+        im.molly.unifiedpush.recovery.RemoteRecoveryStore.onAccountOrReceiverReset(AppDependencies.application)
+      }
     }
 
     if (registered && (!previous || isAciChanged)) {

@@ -391,6 +391,62 @@ class CollieSettingsScreenTest {
   }
 
   @Test
+  fun `Remote recovery row is hidden unless gated on and opens its screen when enabled`() {
+    var opened = false
+    var showRemoteRecovery by mutableStateOf(false)
+    composeTestRule.setContent {
+      CollieSettingsScreen(
+        state = LabsSettingsState(),
+        onEvent = {},
+        showHardening = true,
+        showRemoteRecovery = showRemoteRecovery,
+        onRemoteRecoveryClicked = { opened = true },
+      )
+    }
+
+    val tag = CollieSettingsTestTags.ROW_REMOTE_RECOVERY
+    scrollTo(CollieSettingsTestTags.SECTION_HARDENING)
+    composeTestRule.onNodeWithTag(tag).assertDoesNotExist()
+    composeTestRule.runOnIdle { showRemoteRecovery = true }
+    scrollTo(tag)
+    composeTestRule.onNodeWithTag(tag).performClick()
+    assertThat(opened).isTrue()
+  }
+
+  @Test
+  fun `Remote recovery screen displays product, installationId, generation, fingerprint, and gates lock on passphrase`() {
+    val events = mutableListOf<RemoteRecoverySettingsEvent>()
+    composeTestRule.setContent {
+      RemoteRecoverySettingsScreen(
+        state = RemoteRecoverySettingsState(
+          isLoading = false,
+          lockEnabled = false,
+          eraseEnabled = false,
+          passphraseLockReady = false,
+          product = "collieim-android-trailblazer",
+          installationId = "11111111-2222-4333-8444-555555555555",
+          enrollmentGeneration = 3L,
+          hasControllerKey = true,
+          controllerLabel = "Desktop",
+          controllerKeyFingerprint = "79B5 562E 8FE6 54F9",
+        ),
+        onEvent = { events += it },
+      )
+    }
+
+    composeTestRule.onNodeWithTag(RemoteRecoverySettingsTestTags.SCROLLER)
+      .performScrollToNode(hasTestTag(RemoteRecoverySettingsTestTags.ROW_LOCK_TOGGLE))
+    composeTestRule.onNodeWithTag(RemoteRecoverySettingsTestTags.ROW_LOCK_TOGGLE).assertIsNotEnabled()
+
+    composeTestRule.onNodeWithTag(RemoteRecoverySettingsTestTags.SCROLLER)
+      .performScrollToNode(hasTestTag(RemoteRecoverySettingsTestTags.ROW_FINGERPRINT))
+    composeTestRule.onNodeWithText("collieim-android-trailblazer").assertIsDisplayed()
+    composeTestRule.onNodeWithText("11111111-2222-4333-8444-555555555555").assertIsDisplayed()
+    composeTestRule.onNodeWithText("3").assertIsDisplayed()
+    composeTestRule.onNodeWithText("79B5 562E 8FE6 54F9").assertIsDisplayed()
+  }
+
+  @Test
   fun `USB lock starts with every option unchecked and only enables choices with a passphrase`() {
     var passphraseConfigured by mutableStateOf(false)
     var selectedModes by mutableStateOf(0)
