@@ -57,11 +57,13 @@
   <string name="PairingV1__close_request">Close</string>
   <string name="PairingV1__recovery_blocked">Collie could not verify the current push setup. Check pairing on your computer. To switch relays, use Remove relay access in Advanced first.</string>
   <string name="PairingV1__relay_conflict">CollieSocket did not accept this setup. Check its pairing on your computer before trying again.</string>
-  <string name="MollySocketQrScan__enter_link">Enter link</string>
-  <string name="MollySocketQrScan__manual_link_title">Enter a CollieSocket or MollySocket link</string>
-  <string name="MollySocketQrScan__manual_link_hint">MollySocket link</string>
+  <string name="MollySocketQrScan__enter_link">Paste code or link</string>
+  <string name="MollySocketQrScan__manual_link_title">Paste pairing code or link</string>
+  <string name="MollySocketQrScan__manual_link_hint">Pairing code or MollySocket link</string>
+  <string name="MollySocketQrScan__paste">Paste</string>
   <string name="MollySocketQrScan__submit_link">Continue</string>
-  <string name="MollySocketQrScan__invalid_manual_link">Enter a valid MollySocket or pairing link.</string>
+  <string name="MollySocketQrScan__invalid_manual_link">Enter a valid pairing code (JSON) or MollySocket link.</string>
+  <string name="MollySocketQrScan__expired_manual_offer">This pairing code expired. Generate a new one on your computer.</string>
   <string name="PairingV1__cannot_add_device">Cannot add this device to CollieSocket</string>
   <string name="PairingV1__bridge_is_this_device">The CollieSocket device number in this code matches this phone’s device number. Check that this phone and CollieSocket are linked to the same Signal account, then generate a new “Add linked device” code in CollieSocket.</string>
   <string name="PairingV1__receiver_waiting">CollieSocket has not confirmed this device yet. Closing this dialog does not cancel the request. Check that this device and CollieSocket use the same Signal account. If the current code expires without confirmation, scan a new “Add linked device” code.</string>
