@@ -660,3 +660,9 @@ kind = "feature"
 about = "Verified resumable model artifact delivery"
 edition = "beta"
 flag = "modelDelivery"
+
+[layers.text-only-mode]
+kind = "feature"
+about = "Per-chat, device-local text-only and media-restriction mode"
+edition = "beta"
+flag = "textOnlyMode"
