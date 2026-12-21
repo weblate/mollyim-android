@@ -23,6 +23,7 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.text.font.FontStyle
@@ -45,6 +46,7 @@ import org.signal.appsettings.collie.CollieSettingsTestTags
 import org.signal.appsettings.routes.AppSettingsRoute
 import org.thoughtcrime.securesms.MainActivity
 import org.thoughtcrime.securesms.R
+import org.thoughtcrime.securesms.components.settings.TextFiltersSheetTestTags
 import org.thoughtcrime.securesms.components.settings.app.AppSettingsNavigationActivity
 import org.thoughtcrime.securesms.components.settings.conversation.ConversationSettingsActivity
 import org.thoughtcrime.securesms.components.settings.conversation.shared.ChatTextFiltersRowTestTags
@@ -190,9 +192,18 @@ class ConversationTextFiltersDeviceTest {
         )
 
         compose.onNodeWithTag(ChatTextFiltersRowTestTags.ROW).performClick()
-        compose.onNodeWithText(harness.context.getString(R.string.TextFiltersDialog__rules))
+        compose.waitUntil(10_000) {
+          compose.onAllNodesWithTag(TextFiltersSheetTestTags.INHERITED_SECTION).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithTag(TextFiltersSheetTestTags.INHERITED_SECTION).assertIsDisplayed()
+        withScreenSecurityTemporarilyDisabled(scenario) {
+          captureScreenshot(scenario, "text-filters-chip-sheet", waitForCompose = true)
+        }
+        compose.onNodeWithTag(TextFiltersSheetTestTags.PLAIN_TEXT_TOGGLE).performScrollTo().performClick()
+        compose.onNodeWithTag(TextFiltersSheetTestTags.PLAIN_TEXT_INPUT)
+          .performScrollTo()
           .performTextReplacement("citrus\napricot")
-        compose.onNodeWithText(harness.context.getString(android.R.string.ok)).performClick()
+        compose.onNodeWithTag(TextFiltersSheetTestTags.SAVE_BUTTON).performClick()
 
         val expectedTwoFilters = harness.context.resources.getQuantityString(R.plurals.ChatTextFiltersRow__active_count, 2, 2)
         compose.onNodeWithTag(ChatTextFiltersRowTestTags.STATUS, useUnmergedTree = true)

@@ -45,11 +45,13 @@ internal fun ChatTextFiltersRow(
 ) {
   if (!CollieFlags.textFilters) return
   val initialRules = remember(recipientId) { SignalStore.settings.getChatTextFilters(recipientId) }
+  val inheritedRules = remember(recipientId) { SignalStore.settings.globalTextFilters }
 
   ChatTextFiltersRowContent(
     stateKey = recipientId,
     initialRules = initialRules,
     onSaveRules = { SignalStore.settings.setChatTextFilters(recipientId, it) },
+    inheritedRules = inheritedRules,
     modifier = modifier
   )
 }
@@ -60,6 +62,7 @@ internal fun ChatTextFiltersRowContent(
   stateKey: Any,
   initialRules: String,
   onSaveRules: (String) -> Unit,
+  inheritedRules: String = "",
   modifier: Modifier = Modifier
 ) {
   var rules by remember(stateKey, initialRules) { mutableStateOf(initialRules) }
@@ -102,6 +105,7 @@ internal fun ChatTextFiltersRowContent(
   if (editing) {
     TextFiltersDialog(
       initialRules = rules,
+      inheritedRules = inheritedRules,
       onSave = { updated ->
         onSaveRules(updated)
         rules = updated
