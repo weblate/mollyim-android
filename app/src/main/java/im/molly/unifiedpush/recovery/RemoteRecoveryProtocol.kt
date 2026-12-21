@@ -18,7 +18,6 @@ import java.nio.ByteOrder
 import java.nio.charset.CharacterCodingException
 import java.nio.charset.CodingErrorAction
 import java.security.KeyFactory
-import java.security.MessageDigest
 import java.security.PrivateKey
 import java.security.Provider
 import java.security.PublicKey
@@ -58,7 +57,7 @@ object RemoteRecoveryProtocol {
   private val UUID_V4_RE = Regex("[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}")
 
   // ASN.1 SubjectPublicKeyInfo prefix for raw 32-byte Ed25519 public key (OID 1.3.101.112).
-  private val ED25519_SPKI_PREFIX = byteArrayOf(
+  internal val ED25519_SPKI_PREFIX = byteArrayOf(
     0x30, 0x2a, 0x30, 0x05, 0x06, 0x03, 0x2b, 0x65, 0x70, 0x03, 0x21, 0x00,
   )
 
@@ -70,7 +69,7 @@ object RemoteRecoveryProtocol {
   private val lenientMapper = ObjectMapper()
   private val strictMapper = ObjectMapper(JsonFactory().enable(JsonParser.Feature.STRICT_DUPLICATE_DETECTION))
 
-  private val conscryptEd25519Provider: Provider? by lazy {
+  internal val conscryptEd25519Provider: Provider? by lazy {
     runCatching {
       val provider = Conscrypt.newProvider()
       KeyFactory.getInstance("Ed25519", provider)
@@ -272,8 +271,9 @@ object RemoteRecoveryProtocol {
   }
 
   fun publicKeyFingerprint(publicKeyBytes: ByteArray): String {
-    val digest = MessageDigest.getInstance("SHA-256").digest(publicKeyBytes)
-    return digest.joinToString("") { "%02X".format(it) }.chunked(4).joinToString(" ")
+    // Match colliesocket-recovery and the desktop comparison prompt.
+    require(publicKeyBytes.size == 32)
+    return publicKeyBytes.take(12).joinToString("") { "%02X".format(it) }.chunked(4).joinToString("-")
   }
 
   fun newUuidV4(): String {

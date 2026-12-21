@@ -29,11 +29,7 @@ internal class RemoteRecoveryTransport(
   private val generation: Long,
   private val sign: (ByteArray) -> ByteArray,
 ) {
-  private val base = origin.toHttpUrl().also {
-    val uri = URI(origin)
-    require(it.isHttps && uri.host != null && uri.rawUserInfo == null)
-    require(uri.rawPath in setOf("", "/") && uri.rawQuery == null && uri.rawFragment == null)
-  }
+  private val base = recoveryOrigin(origin)
 
   /** Null means armed with nothing pending. The caller must verify the envelope and local consent. */
   fun checkPending(): ByteArray? {
@@ -88,11 +84,17 @@ internal class RemoteRecoveryTransport(
     }
   }
 
-  private companion object {
-    val random = SecureRandom()
-    val mapper = ObjectMapper(JsonFactory().enable(JsonParser.Feature.STRICT_DUPLICATE_DETECTION))
+  companion object {
+    fun recoveryOrigin(origin: String) = origin.toHttpUrl().also {
+      val uri = URI(origin)
+      require(it.isHttps && uri.host != null && uri.rawUserInfo == null)
+      require(uri.rawPath in setOf("", "/") && uri.rawQuery == null && uri.rawFragment == null)
+    }
+
+    private val random = SecureRandom()
+    private val mapper = ObjectMapper(JsonFactory().enable(JsonParser.Feature.STRICT_DUPLICATE_DETECTION))
       .enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS)
-    val client = OkHttpClient.Builder()
+    private val client = OkHttpClient.Builder()
       .followRedirects(false)
       .followSslRedirects(false)
       .retryOnConnectionFailure(false)
