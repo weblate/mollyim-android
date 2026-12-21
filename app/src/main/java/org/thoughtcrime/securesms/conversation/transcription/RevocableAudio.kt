@@ -108,5 +108,11 @@ internal object ScribeSourceCleanupDispatcher {
   })
   fun reserve(): Boolean = permits.tryAcquire()
   fun release() = permits.release()
+  /** Test synchronization only; never call from vault lock or the UI thread. */
+  internal fun awaitIdle(timeout: Long, unit: TimeUnit): Boolean {
+    if (!permits.tryAcquire(WORKERS, timeout, unit)) return false
+    permits.release(WORKERS)
+    return true
+  }
   fun submit(task: Runnable) { executor.execute(task) }
 }

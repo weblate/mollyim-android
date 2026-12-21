@@ -21,6 +21,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
+import org.junit.After
 import org.junit.BeforeClass
 import org.junit.Assume.assumeTrue
 import org.junit.runner.RunWith
@@ -49,6 +50,10 @@ import java.util.concurrent.atomic.AtomicInteger
 @SdkSuppress(minSdkVersion = 35)
 class ScribeDeviceTest {
   @get:Rule val harness = SignalActivityRule(othersCount = 1, networkEnabled = false)
+
+  @After fun awaitSourceCleanup() {
+    assertTrue("source cleanup did not finish", ScribeSourceCleanupDispatcher.awaitIdle(30, TimeUnit.SECONDS))
+  }
 
   companion object {
     @JvmStatic @BeforeClass fun requireFixture() {
@@ -180,6 +185,8 @@ class ScribeDeviceTest {
       InstrumentationRegistry.getInstrumentation().runOnMainSync { TranscriptionSessions.cancelAll() }
       assertTrue("source remained open after vault lock", sourceClosed.await(30, TimeUnit.SECONDS))
       assertTrue(activeClosed.await(30, TimeUnit.SECONDS))
+      assertTrue("active remote cancellation did not return normally", activeBinding.awaitRemoteCancelReturn(30, TimeUnit.SECONDS))
+      assertTrue("source cleanup did not finish", ScribeSourceCleanupDispatcher.awaitIdle(30, TimeUnit.SECONDS))
       assertTrue(pendingBinding.takeResult(id) == null)
       assertTrue("locked binding accepted a new request", activeBinding.transcribe(InputStream.nullInputStream()) == 0L)
       TranscriptionSessions.onUnlock()

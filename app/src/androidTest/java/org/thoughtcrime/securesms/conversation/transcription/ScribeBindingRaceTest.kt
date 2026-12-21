@@ -11,6 +11,7 @@ import org.colliescribe.ipc.v1.ITranscriptionCallback
 import org.colliescribe.ipc.v1.ITranscriptionService
 import org.junit.Assert.*
 import org.junit.Test
+import org.junit.After
 import org.junit.runner.RunWith
 import java.io.ByteArrayInputStream
 import java.io.InputStream
@@ -22,6 +23,10 @@ import java.util.concurrent.atomic.AtomicReference
 
 @RunWith(AndroidJUnit4::class)
 class ScribeBindingRaceTest {
+  @After fun awaitSourceCleanup() {
+    assertTrue("source cleanup did not finish", ScribeSourceCleanupDispatcher.awaitIdle(30, TimeUnit.SECONDS))
+  }
+
   private abstract class Broker : ITranscriptionService.Stub() {
     override fun handshake(challenge: Long, callback: ITranscriptionCallback?): Long = 1
     override fun confirmHandshake(challenge: Long, generation: Long, callback: ITranscriptionCallback?) { }

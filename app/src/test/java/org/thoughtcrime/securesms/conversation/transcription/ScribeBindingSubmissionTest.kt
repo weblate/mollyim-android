@@ -164,8 +164,35 @@ class ScribeBindingSubmissionTest {
       reply.countDown()
       assertTrue(submission.get(10, TimeUnit.SECONDS) > 0)
       assertTrue(cancelled.await(10, TimeUnit.SECONDS))
+      assertTrue(binding.awaitRemoteCancelReturn(10, TimeUnit.SECONDS))
       verify(exactly = 1) { remote.cancel(any(), any(), any()) }
     } finally { reply.countDown(); binding.close(); pool.shutdownNow(); assertTrue(pool.awaitTermination(10, TimeUnit.SECONDS)); unmockkStatic(KeyCachingService::class) }
+  }
+
+  @Test fun `failed remote cancellation is not reported as a normal return`() {
+    mockkStatic(KeyCachingService::class)
+    every { KeyCachingService.isLocked() } returns false
+    TranscriptionSessions.onUnlock()
+    val context = mockk<Context>(relaxed = true)
+    every { context.applicationContext } returns context
+    every { context.bindService(any<Intent>(), any<ServiceConnection>(), any<Int>()) } returns true
+    val identity = mockk<ScribeIdentity>()
+    every { identity.service() } returns VerifiedScribe(ComponentName("example", "example.Service"), 42)
+    val remote = mockk<ITranscriptionService>(relaxed = true)
+    every { remote.transcribe(any(), any(), any(), any(), any()) } answers { secondArg<Long>() }
+    every { remote.cancel(any(), any(), any()) } throws IllegalStateException("unconfirmed")
+    val binding = ScribeBinding(context, identity, { it.run() }, mockk(relaxed = true))
+    fun field(name: String) = ScribeBinding::class.java.getDeclaredField(name).apply { isAccessible = true }
+    try {
+      assertTrue(binding.bind())
+      field("remote").set(binding, remote)
+      field("generation").setLong(binding, 1)
+      (field("ready").get(binding) as AtomicBoolean).set(true)
+      assertTrue(binding.transcribe(ByteArrayInputStream(byteArrayOf())) > 0)
+      binding.releaseLocal()
+      assertFalse(binding.awaitRemoteCancelReturn(10, TimeUnit.SECONDS))
+      verify(exactly = 1) { remote.cancel(any(), any(), any()) }
+    } finally { binding.close(); unmockkStatic(KeyCachingService::class) }
   }
 
   @Test fun `ambiguous submission uses reserved teardown when shared cleanup is saturated`() {

@@ -35,19 +35,16 @@ class RevocableAudioTest {
     try {
       transfers.forEach { it.close() }
       assertTrue(entered.await(10, TimeUnit.SECONDS))
+      assertFalse(ScribeSourceCleanupDispatcher.awaitIdle(0, TimeUnit.SECONDS))
       assertThrows(IllegalStateException::class.java) {
         revocableAudio(object : ByteArrayInputStream(byteArrayOf()) { override fun close() { rejectedClosed = true; super.close() } })
       }
       assertTrue(rejectedClosed)
     } finally { release.countDown(); assertTrue(finished.await(10, TimeUnit.SECONDS)) }
-    val deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(10)
-    var next: RevocableAudio? = null
-    while (next == null && System.nanoTime() < deadline) {
-      next = runCatching { revocableAudio(ByteArrayInputStream(byteArrayOf())) }.getOrNull()
-      if (next == null) Thread.yield()
-    }
-    assertNotNull(next)
-    next?.close()
+    assertTrue(ScribeSourceCleanupDispatcher.awaitIdle(10, TimeUnit.SECONDS))
+    val next = revocableAudio(ByteArrayInputStream(byteArrayOf()))
+    next.close()
+    assertTrue(ScribeSourceCleanupDispatcher.awaitIdle(10, TimeUnit.SECONDS))
   }
 
   @Test fun `revocation closes a source whose read waits for close once`() {
