@@ -55,7 +55,7 @@ sealed class NotificationItem(val threadRecipient: Recipient, protected val reco
   val id: Long = record.id
   val thread = ConversationId.fromMessageRecord(record)
   val isMms: Boolean = record.isMms
-  val slideDeck: SlideDeck? = if (record.isViewOnce) null else (record as? MmsMessageRecord)?.slideDeck
+  val slideDeck: SlideDeck? = if (record.isViewOnce || ChatTextOnlyMode.shouldSuppressNotificationThumbnail(threadRecipient.id)) null else (record as? MmsMessageRecord)?.slideDeck
   val isJoined: Boolean = record.isJoined
   val isPersonSelf: Boolean
     get() = authorRecipient.isSelf
@@ -289,30 +289,18 @@ class MessageNotification(threadRecipient: Recipient, record: MessageRecord, val
   }
 
   override fun getLargeIconUri(): Uri? {
-    if (ChatTextOnlyMode.shouldSuppressNotificationThumbnail(threadRecipient.id)) {
-      return null
-    }
-
     val slide: Slide? = slideDeck?.thumbnailSlide ?: slideDeck?.stickerSlide
 
     return if (slide?.isInProgress == false) slide.uri else null
   }
 
   override fun getBigPictureUri(): Uri? {
-    if (ChatTextOnlyMode.shouldSuppressNotificationThumbnail(threadRecipient.id)) {
-      return null
-    }
-
     val slide: Slide? = slideDeck?.thumbnailSlide
 
     return if (slide?.isInProgress == false) slide.uri else null
   }
 
   override fun getThumbnailInfo(context: Context): ThumbnailInfo {
-    if (ChatTextOnlyMode.shouldSuppressNotificationThumbnail(threadRecipient.id)) {
-      return ThumbnailInfo.NONE
-    }
-
     return if (SignalStore.settings.messageNotificationsPrivacy.isDisplayMessage && !KeyCachingService.isLocked()) {
       if (thumbnailInfo.needsShrinking) {
         thumbnailInfo = NotificationThumbnails.get(context, this)
