@@ -96,6 +96,17 @@ class BarkupConformanceTest {
     assertFalse(archive.hasPending("new-scope"))
   }
 
+  @Test
+  fun unavailableSelectedMediaStopsPublicationWithADistinctReason() {
+    val archive = BarkupArchive(temp.newFolder())
+    assertThrows(BarkupSourceUnavailable::class.java) {
+      archive.prepare("scope", "enrollment", emptyMap(), {}, byteArrayOf(1)) { _, sink ->
+        sink.add(emptyMap(), {}, { "a".repeat(64) }, { 1L }) { throw BarkupSourceUnavailable() }
+      }
+    }
+    assertFalse(archive.hasPending("scope"))
+  }
+
   @Test(timeout = 20000)
   fun `exceptions in attachment workers fail the export without hanging or creating a ready archive`() {
     for (failure in listOf(IOException("broken read"), IllegalStateException("broken write"))) {
@@ -121,7 +132,7 @@ class BarkupConformanceTest {
   @Test
   fun `real Barkup keeps one-use pairing and resumes a finalized Android V2 archive across a lost response`() {
     // Optional isolated daemon fixture: storage/ is the daemon's fresh data directory,
-    // tls/ca.pem trusts its local HTTPS proxy, and offer.json is a new pair-create offer.
+    // offer.json is a fresh private phone offer or tls/ca.pem trusts the local HTTPS proxy.
     val controlPath = System.getenv("COLLIE_BARKUP_TEST_DIR")
     assumeNotNull(controlPath)
     val control = File(checkNotNull(controlPath))
@@ -135,12 +146,48 @@ class BarkupConformanceTest {
     Networking.isEnabled = true
     Networking.socksProxy = null
     try {
-      val http = localTlsClient(File(control, "tls/ca.pem"))
       val offer = BarkupOffer.parse(File(control, "offer.json").readText())
-      val pairer = BarkupClient(offer.api, http = http)
+      val privateAttempts = java.util.concurrent.atomic.AtomicInteger()
+      fun transport() = if (offer.privateRoutes == null || offer.privateRoutes.tunnel != null) {
+        localTlsClient(File(control, "tls/ca.pem")).newBuilder().addInterceptor { chain ->
+          if (chain.request().url.encodedPath == "/.well-known/collie-barkup/v1") {
+            check(chain.request().header("Authorization") == null)
+            check(chain.request().header("Cookie") == null)
+            check(chain.request().url.query == null)
+          }
+          chain.proceed(chain.request())
+        }.apply {
+          if (offer.privateRoutes?.tunnel != null && Networking.socksProxy == null) {
+            // Keep the live fixture on loopback. Simulate an unavailable LAN without
+            // touching a real private host. The inner TLS socket uses BarkupTunnel.
+            socketFactory(object : javax.net.SocketFactory() {
+              override fun createSocket() = object : java.net.Socket() {
+                override fun connect(endpoint: java.net.SocketAddress, timeout: Int) {
+                  if (!(endpoint as java.net.InetSocketAddress).address.isLoopbackAddress) {
+                    privateAttempts.incrementAndGet()
+                    throw java.net.ConnectException()
+                  }
+                  super.connect(endpoint, timeout)
+                }
+              }
+              override fun createSocket(host: String, port: Int): java.net.Socket = error("unexpected")
+              override fun createSocket(host: String, port: Int, local: java.net.InetAddress, localPort: Int): java.net.Socket = error("unexpected")
+              override fun createSocket(host: java.net.InetAddress, port: Int): java.net.Socket = error("unexpected")
+              override fun createSocket(host: java.net.InetAddress, port: Int, local: java.net.InetAddress, localPort: Int): java.net.Socket = error("unexpected")
+            })
+          }
+        }.build()
+      } else {
+        BarkupClient.newHttpClient()
+      }
+      val http = transport()
+      val pairer = BarkupClient(offer.api, http = http, privateRoutes = offer.privateRoutes)
       val credentials = pairer.redeem(offer)
+      offer.privateRoutes?.tunnel?.let { assertEquals(it, pairer.activeRoute) }
+      val beforeRetry = privateAttempts.get()
       assertEquals(403, assertThrows(BarkupHttpException::class.java) { pairer.redeem(offer) }.status)
-      val client = BarkupClient(offer.api, credentials.token, http)
+      if (offer.privateRoutes?.tunnel != null) assertTrue(privateAttempts.get() > beforeRetry)
+      val client = BarkupClient(offer.api, credentials.token, http, privateRoutes = credentials.privateRoutes)
       assertTrue(client.snapshots().isEmpty())
       System.getenv("COLLIE_BARKUP_SELECTIVE_FIXTURE")?.let { fixture ->
         val directory = temp.newFolder()
@@ -155,7 +202,7 @@ class BarkupConformanceTest {
           }
           response
         }.build()
-        verifySelectiveDeviceArchiveOnServer(directory, client, BarkupClient(offer.api, credentials.token, interrupted), control)
+        verifySelectiveDeviceArchiveOnServer(directory, client, BarkupClient(offer.api, credentials.token, interrupted, privateRoutes = credentials.privateRoutes), control)
         assertTrue(droppedFinalizeResponse)
         return
       }
@@ -194,7 +241,7 @@ class BarkupConformanceTest {
         }
         response
       }.build()
-      assertThrows(IOException::class.java) { archive.publish(scope, BarkupClient(offer.api, credentials.token, interrupted)) {} }
+      assertThrows(IOException::class.java) { archive.publish(scope, BarkupClient(offer.api, credentials.token, interrupted, privateRoutes = credentials.privateRoutes)) {} }
       assertTrue(patchResponseDropped)
       assertTrue(client.snapshots().isEmpty())
       assertFalse(File(directory, "pending/files").isFile)
@@ -217,7 +264,7 @@ class BarkupConformanceTest {
         }
         response
       }.build()
-      val resumed = BarkupClient(offer.api, credentials.token, observing)
+      val resumed = BarkupClient(offer.api, credentials.token, observing, privateRoutes = credentials.privateRoutes)
       assertThrows(IOException::class.java) { BarkupArchive(directory).publish(scope, resumed) {} }
       assertTrue(mediaCommitResponseDropped)
       assertTrue((4 * 1024 * 1024).toString() in resumeOffsets)
@@ -247,11 +294,17 @@ class BarkupConformanceTest {
         incrementalMacChunkSize = 0
       ).use { assertArrayEquals(plain, it.readBytes()) }
 
+      val restore = BarkupRestoreRepository(temp.newFolder(), httpFactory = { transport() }, isEnabled = { true })
+      val session = BarkupRestoreSession.fromCredentials(offer.api, credentials)
+      val restored = restore.fetchSnapshot(session, timestamp, context = context, messageBackupKey = key)
+      assertArrayEquals(saved.readBytes(), restored.mediaFiles.getValue(mediaName).readBytes())
+      assertTrue(LocalArchiver.canDecryptMainArchive(restored.openSnapshotFileSystem(context), key))
+
       Networking.isEnabled = false
-      assertThrows(IOException::class.java) { BarkupClient(offer.api, credentials.token, localTlsClient(File(control, "tls/ca.pem"))).snapshots() }
+      assertThrows(IOException::class.java) { BarkupClient(offer.api, credentials.token, transport(), privateRoutes = credentials.privateRoutes).snapshots() }
       Networking.isEnabled = true
       Networking.socksProxy = SocksProxy("127.0.0.1", SocksProxy.INVALID_PORT)
-      assertThrows(IOException::class.java) { BarkupClient(offer.api, credentials.token, localTlsClient(File(control, "tls/ca.pem"))).snapshots() }
+      assertThrows(IOException::class.java) { BarkupClient(offer.api, credentials.token, transport(), privateRoutes = credentials.privateRoutes).snapshots() }
     } finally {
       Networking.isEnabled = previousNetwork
       Networking.socksProxy = previousProxy

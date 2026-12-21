@@ -115,7 +115,13 @@ import kotlin.time.Duration.Companion.seconds
 /**
  * Implementation of [StorageController] that bridges to the app's existing storage infrastructure.
  */
-class AppRegistrationStorageController(private val context: Context) : StorageController {
+class AppRegistrationStorageController(private val context: Context) : StorageController, org.signal.registration.screens.localbackuprestore.ComputerBackupSource {
+  private val computer = BarkupRegistration()
+
+  @androidx.compose.runtime.Composable
+  override fun ComputerBackupPicker(onSelected: (Uri) -> Unit) = computer.ComputerBackupPicker(onSelected)
+
+  override fun releaseComputerBackup(uri: Uri) = computer.releaseComputerBackup(uri)
 
   /**
    * Serializes access to the in-progress registration data blob. Updates are read-modify-write, and concurrent
@@ -456,6 +462,7 @@ class AppRegistrationStorageController(private val context: Context) : StorageCo
   }
 
   override suspend fun verifyLocalBackupKey(backupUri: Uri, aep: AccountEntropyPool): Boolean = withContext(Dispatchers.IO) {
+    if (backupUri.scheme == "barkup") return@withContext computer.verifyKey(context, backupUri, aep)
     val backupDir = DocumentFile.fromTreeUri(context, backupUri)
     if (backupDir == null || !backupDir.canRead()) {
       Log.w(TAG, "[verifyLocalBackupKey] Could not open backup directory.")
@@ -482,14 +489,28 @@ class AppRegistrationStorageController(private val context: Context) : StorageCo
       val progressService = BackupProgressService.start(context, context.getString(R.string.BackupProgressService_title))
       DataRestoreConstraint.isRestoringData = true
       try {
-        val backupDir = DocumentFile.fromTreeUri(context, backupUri)
-        if (backupDir == null || !backupDir.canRead()) {
-          trySend(LocalBackupRestoreProgress.Error(IllegalStateException("Could not open backup directory")))
-          return@launch
-        }
-
-        val snapshotFileSystem = SnapshotFileSystem(context, backupDir)
         val messageBackupKey = aep.deriveMessageBackupKey()
+        val preparingGeneration = if (backupUri.scheme == "barkup") UnifiedPushLifecycle.currentGeneration() else null
+        val remote = if (preparingGeneration != null) {
+          computer.prepareRestore(context, rootUri, backupUri, messageBackupKey) {
+            if (preparingGeneration != UnifiedPushLifecycle.currentGeneration()) throw IOException("Registration changed")
+          } ?: run {
+            trySend(LocalBackupRestoreProgress.IncorrectCredential)
+            return@launch
+          }
+        } else {
+          null
+        }
+        val snapshotFileSystem = if (remote == null) {
+          val backupDir = DocumentFile.fromTreeUri(context, backupUri)
+          if (backupDir == null || !backupDir.canRead()) {
+            trySend(LocalBackupRestoreProgress.Error(IllegalStateException("Could not open backup directory")))
+            return@launch
+          }
+          SnapshotFileSystem(context, backupDir)
+        } else {
+          null
+        }
         val restoreResult = withRegistrationDataOperationLock {
           val selfAci: ACI
           val selfPni: PNI?
@@ -501,17 +522,18 @@ class AppRegistrationStorageController(private val context: Context) : StorageCo
             selfAci = checkNotNull(SignalStore.account.aci) { "Account not registered, cannot restore V2 backup" }
             selfPni = SignalStore.account.pni
             selfE164 = SignalStore.account.e164
+            check(preparingGeneration == null || preparingGeneration == UnifiedPushLifecycle.currentGeneration()) { "Registration changed" }
             generation = UnifiedPushLifecycle.currentGeneration()
             wasCoherentlyRegistered = UnifiedPushAccountTransition.hasCoherentRegisteredContext()
           }
           val selfData = BackupRepository.SelfData(selfAci, selfPni, selfE164, ProfileKeyUtil.getSelfProfileKey())
-          if (!LocalArchiver.canDecryptMainArchive(snapshotFileSystem, messageBackupKey)) {
+          if (snapshotFileSystem != null && !LocalArchiver.canDecryptMainArchive(snapshotFileSystem, messageBackupKey)) {
             Log.w(TAG, "V2 restore failed: recovery key cannot decrypt backup")
             trySend(LocalBackupRestoreProgress.IncorrectCredential)
             return@withRegistrationDataOperationLock null
           }
 
-          LocalArchiver.import(snapshotFileSystem, selfData, messageBackupKey) { importBackup ->
+          val runImport: suspend (() -> ImportResult) -> ImportResult = { importBackup ->
             // Keep push unavailable until both the archive and its recovery key have been applied.
             // If registration was incomplete before this restore, its commit still owns readiness.
             UnifiedPushAccountTransition.withTransition(expectedGeneration = generation, keepIncompleteMarker = !wasCoherentlyRegistered) {
@@ -526,9 +548,14 @@ class AppRegistrationStorageController(private val context: Context) : StorageCo
                 Log.i(TAG, "V2 restore changed the account's AEP. Refreshing state derived from the master key.")
                 BackupRepository.refreshMasterKeyDependents()
               }
-              AppDependencies.jobManager.add(LocalBackupRestoreMediaJob.create(rootUri))
+              if (remote == null) AppDependencies.jobManager.add(LocalBackupRestoreMediaJob.create(rootUri))
               result
             }
+          }
+          if (remote != null) {
+            computer.importRestore(context, remote, backupUri, selfData, messageBackupKey, runImport)
+          } else {
+            LocalArchiver.import(requireNotNull(snapshotFileSystem), selfData, messageBackupKey, runImport)
           }
         } ?: return@launch
         if (restoreResult is Result.Failure) {
@@ -539,14 +566,14 @@ class AppRegistrationStorageController(private val context: Context) : StorageCo
 
         // Re-enable new-style local backups pointing at the restored location, so the user keeps getting backups.
         // Skip it if the folder is the SignalBackups directory itself, since it can't be reused as a destination.
-        val archiveFileSystem = ArchiveFileSystem.openForRestore(context, rootUri)
+        val archiveFileSystem = if (remote == null) ArchiveFileSystem.openForRestore(context, rootUri) else null
         if (archiveFileSystem != null && !archiveFileSystem.isRootedAtSignalBackups) {
           SignalStore.backup.newLocalBackupsDirectory = rootUri.toString()
           SignalStore.backup.resetNewLocalBackupsStatus()
           SignalStore.backup.newLocalBackupsEnabled = true
           LocalBackupListener.setNextBackupTimeToIntervalFromNow(context)
           LocalBackupListener.schedule(context)
-        } else {
+        } else if (remote == null) {
           Log.w(TAG, "V2 local backup directory can't be reused as a destination; not re-enabling local backups.")
         }
 
@@ -568,6 +595,8 @@ class AppRegistrationStorageController(private val context: Context) : StorageCo
   }
 
   override suspend fun scanLocalBackupFolder(folderUri: Uri): List<LocalBackupInfo> = withContext(Dispatchers.IO) {
+    if (folderUri.scheme == "barkup") return@withContext computer.list(folderUri)
+
     // Persist access immediately, while the picker's transient grant is still alive. Restore jobs read from this
     // folder long after the registration activity (and its grant) are gone.
     try {

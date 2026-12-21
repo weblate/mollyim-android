@@ -89,7 +89,9 @@ class LocalArchiveJob internal constructor(
     return KEY
   }
 
-  override fun run(): Result = exportLock.withLock { if (isCanceled) Result.failure() else runArchive() }
+  override fun run(): Result = BarkupConditions.local {
+    exportLock.withLock { if (isCanceled) Result.failure() else runArchive() }
+  }
 
   private fun runArchive(): Result {
     Log.i(TAG, "Executing backup job...")

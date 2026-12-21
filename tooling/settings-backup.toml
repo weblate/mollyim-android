@@ -368,7 +368,7 @@ owner = "account"
 v2_backup = false
 device_export = false
 match_keys = ["collie.barkup.*"]
-reason = "Device-bound Barkup enrollment credentials, device ID, and sync status; must be re-paired per device"
+reason = "Device-bound Barkup enrollment credentials, device ID, schedule, and sync status; must be re-paired per device"
 
 [settings."unifiedpush.state"]
 layer = "unifiedpush"
