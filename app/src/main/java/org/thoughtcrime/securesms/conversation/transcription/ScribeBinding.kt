@@ -256,6 +256,7 @@ internal class ScribeBinding(
     }
     if (!started) { TranscriptionSessions.remove(this); return false }
     var boundSuccessfully = false
+    var bindAttempted = false
     try {
       val filter = IntentFilter(Intent.ACTION_PACKAGE_REPLACED).apply { addDataScheme("package") }
       if (Build.VERSION.SDK_INT >= 33) app.registerReceiver(replaced, filter, Context.RECEIVER_NOT_EXPORTED)
@@ -264,14 +265,15 @@ internal class ScribeBinding(
         if (closed.get()) false else { receiverRegistered = true; true }
       }
       if (!receiverClaimed) { app.unregisterReceiver(replaced); return false }
+      bindAttempted = true
       val acquired = app.bindService(Intent().setComponent(verified.component), connection, Context.BIND_AUTO_CREATE or Context.BIND_IMPORTANT)
       boundSuccessfully = synchronized(lock) {
         if (acquired && !closed.get()) { bound = true; true } else false
       }
-      if (acquired && !boundSuccessfully) app.unbindService(connection)
     } catch (_: Exception) {
       boundSuccessfully = false
     } finally {
+      if (bindAttempted && !boundSuccessfully) runCatching { app.unbindService(connection) }
       val removeReceiver = synchronized(lock) {
         binding = false
         if (!boundSuccessfully && receiverRegistered) { receiverRegistered = false; true } else false
