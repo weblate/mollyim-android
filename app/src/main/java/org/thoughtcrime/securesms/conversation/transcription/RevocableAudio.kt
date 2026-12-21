@@ -16,21 +16,25 @@ import java.util.concurrent.Semaphore
 import java.util.concurrent.TimeUnit
 
 /** Takes ownership even when pipe creation fails. */
-internal fun revocableAudio(input: InputStream): RevocableAudio {
-  if (!ScribeSourceCleanupDispatcher.reserve()) {
-    input.close()
-    throw IllegalStateException("Audio cleanup capacity unavailable")
-  }
-  return try {
-    RevocableAudio(input)
-  } catch (error: Throwable) {
-    try { runCatching { input.close() } } finally { ScribeSourceCleanupDispatcher.release() }
-    throw error
-  }
-}
+internal fun revocableAudio(input: InputStream): RevocableAudio = RevocableAudio.create(input)
 
 /** One-pass pipe. Revocation prevents further writes; it cannot erase bytes already received. */
-internal class RevocableAudio(private val input: InputStream) : AutoCloseable {
+internal class RevocableAudio private constructor(private val input: InputStream) : AutoCloseable {
+  companion object {
+    fun create(input: InputStream): RevocableAudio {
+      if (!ScribeSourceCleanupDispatcher.reserve()) {
+        input.close()
+        throw IllegalStateException("Audio cleanup capacity unavailable")
+      }
+      return try {
+        RevocableAudio(input)
+      } catch (error: Throwable) {
+        try { runCatching { input.close() } } finally { ScribeSourceCleanupDispatcher.release() }
+        throw error
+      }
+    }
+  }
+
   private val revoked = AtomicBoolean()
   private val inputCloseRequested = AtomicBoolean()
   private val writerClosing = AtomicBoolean()

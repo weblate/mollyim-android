@@ -19,7 +19,7 @@ class RevocableAudioTest {
       override fun read(): Int { if (first) { first = false; return 7 }; throw java.io.IOException("fixture failure") }
       override fun read(bytes: ByteArray, offset: Int, length: Int): Int { bytes[offset] = read().toByte(); return 1 }
     }
-    val transfer = RevocableAudio(input)
+    val transfer = revocableAudio(input)
     val reader = ParcelFileDescriptor.AutoCloseInputStream(transfer.readEnd)
     try {
       transfer.start()
@@ -45,7 +45,7 @@ class RevocableAudioTest {
         return 1
       }
     }
-    val transfer = RevocableAudio(input)
+    val transfer = revocableAudio(input)
     val reader = ParcelFileDescriptor.AutoCloseInputStream(transfer.readEnd)
     try {
       transfer.start()

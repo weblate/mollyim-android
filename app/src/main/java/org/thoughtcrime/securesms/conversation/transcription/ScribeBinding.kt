@@ -71,7 +71,7 @@ internal class ScribeBinding(
   private class Submission { val done = CountDownLatch(1); @Volatile var accepted = false }
   private var submission: Submission? = null
   private var teardownUnconfirmed = false
-  private class Cancellation { val done = CountDownLatch(1); @Volatile var success = false; var abandoned = false }
+  private class Cancellation(val id: Long, val pending: Submission?) { val done = CountDownLatch(1); @Volatile var success = false; var abandoned = false }
   private var cancellation: Cancellation? = null
 
   private val callback = object : ITranscriptionCallback.Stub() {
@@ -156,7 +156,7 @@ internal class ScribeBinding(
     val transfer = synchronized(lock) {
       if (audio == null || !request.matches(id)) return false
       if (unconfirmed) teardownUnconfirmed = true
-      audio.also { it?.revoke(); audio = null; request.clear() }
+      audio.also { it?.revoke(); audio = null; if (submission == null) request.clear() }
     }
     transfer?.close()
     return true
@@ -192,11 +192,11 @@ internal class ScribeBinding(
     var shouldClose = false
     val start = synchronized(lock) {
       if (ambiguous) teardownUnconfirmed = true
-      if (submission === submitted) submission = null
+      if (submission === submitted && !(ambiguous && teardownReservation != null)) submission = null
       val shouldStart = if (id == requestId && !closed.get() && audio === transfer && request.matches(id)) true else {
-        if (closed.get() && teardownReservation != null && audio === transfer) {
+        if (closed.get() && teardownReservation != null && cancellation == null) {
           shouldCancel = false
-        } else if (audio === transfer && teardownReservation != null && (ambiguous || id > 0)) {
+        } else if (teardownReservation != null && cancellation == null && (ambiguous || (audio === transfer && id > 0))) {
           teardownUnconfirmed = true
           closed.set(true)
           ready.set(false)
@@ -209,7 +209,10 @@ internal class ScribeBinding(
           val pending = result.get()
           if (pending is Pending && pending.id == requestId) result.compareAndSet(pending, null)
           shouldCancel = ambiguous || id > 0
-        } else shouldCancel = cancellation?.abandoned ?: (closed.get() || ambiguous)
+        } else {
+          shouldCancel = if (teardownReservation != null && cancellation != null) false else cancellation?.abandoned ?: (closed.get() || ambiguous)
+          if (cancellation == null && !ambiguous) request.clear()
+        }
         if (id > 0 && shouldCancel) teardownUnconfirmed = true
         false
       }
@@ -324,18 +327,24 @@ internal class ScribeBinding(
         result.set(null)
         if (audio == null && submission == null) return !teardownUnconfirmed
         audio?.revoke()
-        state = Cancellation()
+        id = request.clear()
+        pending = submission
+        state = Cancellation(id, pending)
         cancellation = state
         owner = true
         transfer = audio
-        id = request.clear()
-        pending = submission
         audio = null
-        submission = null
       }
     }
     if (!owner) {
-      return try { state.done.await(20, TimeUnit.SECONDS) && state.success } catch (_: InterruptedException) { Thread.currentThread().interrupt(); false }
+      return try {
+        val finished = if (waitForSubmission) { state.done.await(); true } else state.done.await(20, TimeUnit.SECONDS)
+        if (finished && waitForSubmission && state.abandoned) {
+          state.pending?.done?.await()
+          if (state.pending?.accepted == true && state.id > 0) runCatching { remote?.cancel(generation, state.id, callback) }
+        }
+        finished && state.success
+      } catch (_: InterruptedException) { Thread.currentThread().interrupt(); false }
     }
     try {
       transfer?.close()
@@ -347,7 +356,8 @@ internal class ScribeBinding(
           state.abandoned = true
           pending != null && pending!!.done.count == 0L && pending!!.accepted && id > 0
         }
-        if (lateReply) ScribeCleanupDispatcher.submit(Runnable { runCatching { remote?.cancel(generation, id, callback) } })
+        if (synchronized(lock) { teardownReservation != null }) close()
+        else if (lateReply) ScribeCleanupDispatcher.submit(Runnable { runCatching { remote?.cancel(generation, id, callback) } })
       }
       state.success = submitted && (!needsRemote || runCatching { requireNotNull(remote).cancel(generation, id, callback) }.isSuccess) && synchronized(lock) { !teardownUnconfirmed }
       return state.success
