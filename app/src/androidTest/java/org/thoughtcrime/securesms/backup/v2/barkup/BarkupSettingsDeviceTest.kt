@@ -201,6 +201,14 @@ class BarkupSettingsDeviceTest {
           compose.onAllNodesWithText("backup.example")[1].assertIsDisplayed()
           capture("trailblazer-barkup-connected")
           val paired = checkNotNull(SignalStore.collieBarkup.enrollment(account))
+          val reminder = context.getString(R.string.MessageBackupsKeyEducationScreen__store_your_recovery)
+          await(reminder)
+          SignalStore.collieBarkup.setStatus(paired, CollieBarkupValues.Status.READY, System.currentTimeMillis())
+          compose.waitUntil(15_000) {
+            compose.onAllNodesWithText(reminder).fetchSemanticsNodes(atLeastOneRootRequired = false).isEmpty()
+          }
+          compose.onNodeWithText(context.getString(R.string.UnifiedOnDeviceBackupsSettingsScreen__view_recovery_key)).performScrollTo().assertIsDisplayed()
+          capture("trailblazer-barkup-recovery-after-success")
           SignalStore.collieBarkup.setStatus(paired, CollieBarkupValues.Status.WORKING)
           try {
             BarkupProgress.latest.value = BarkupProgress(paired.id, "192.168.1.20", 19_000_000_000L, 1_000_000_000, 600_000_000)

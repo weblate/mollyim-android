@@ -97,8 +97,8 @@ helpful, and hide local overrides on blocked, left, or terminated chats.
 Use italics once, at the highest entry point that distinguishes a Collie
 feature on a shared screen. Apply this rule in Stable and TrailBlazer Beta.
 
-For example, italicize the **Schedule and data use** button. Keep the dialog
-title, selectors, times and other choices inside the dialog in normal type.
+For example, italicize **Back up to my computer**. Keep the inline **Schedule and data use**
+heading, selectors, times and other choices in normal type.
 Descriptions, current values, subtitles, footnotes and controls inside
 `CollieSettingsScreen.kt` also stay in normal type.
 

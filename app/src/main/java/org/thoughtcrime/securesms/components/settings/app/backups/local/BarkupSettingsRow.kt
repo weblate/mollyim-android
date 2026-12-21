@@ -29,6 +29,7 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
@@ -176,7 +177,10 @@ internal fun BarkupSettingsRow(
     confirmingDisconnect = false
     visible = false
   }
-  val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+  val sheetState = rememberModalBottomSheetState(
+    skipPartiallyExpanded = true,
+    confirmValueChange = { it != SheetValue.Hidden || !busy }
+  )
 
   ModalBottomSheet(
     onDismissRequest = { if (!busy) dismiss() },
@@ -351,11 +355,11 @@ internal fun BarkupSettingsRow(
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
               )
-              TextButton(onClick = { dismiss(); viewRecoveryKey() }) {
-                Text(stringResource(R.string.UnifiedOnDeviceBackupsSettingsScreen__view_recovery_key))
-              }
             }
           }
+        }
+        TextButton(onClick = { dismiss(); viewRecoveryKey() }) {
+          Text(stringResource(R.string.UnifiedOnDeviceBackupsSettingsScreen__view_recovery_key))
         }
 
         BarkupScheduleSettings(current.enrollmentId)
