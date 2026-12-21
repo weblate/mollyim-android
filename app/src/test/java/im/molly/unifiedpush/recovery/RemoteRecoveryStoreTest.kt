@@ -658,6 +658,48 @@ class RemoteRecoveryStoreTest {
   }
 
   @Test
+  fun `deviceIdentity round-trips sealed state, survives consented unlink, clears on revoke, and exports public receipt`() {
+    val (pubB64, _priv) = generateEd25519KeyPair()
+    val product = RemoteRecoveryProtocol.PRODUCT_TRAILBLAZER
+    val acct = "11111111-1111-4111-8111-111111111111"
+    val recv = "22222222-2222-4222-8222-222222222222"
+    val origin = "https://recovery.example.org"
+
+    assertTrue(RemoteRecoveryStore.pairControllerKey(context, pubB64, "Desk", product, testSealer) is RemoteRecoveryStore.MutationResult.Updated)
+    assertTrue(RemoteRecoveryStore.setEraseEnabled(context, true, product, testSealer) is RemoteRecoveryStore.MutationResult.Updated)
+    assertTrue(RemoteRecoveryStore.setEraseAfterUnlinkConsented(context, true, product, testSealer) is RemoteRecoveryStore.MutationResult.Updated)
+
+    val enrolled = RemoteRecoveryStore.enrollDeviceIdentity(context, acct, recv, origin, product, testSealer)
+    assertNotNull(enrolled)
+    val (identity, enrolledState) = enrolled!!
+    assertEquals(acct, identity.accountId)
+    assertEquals(recv, identity.receiverId)
+    assertEquals(origin, identity.origin)
+
+    val receiptJson = RemoteRecoveryStore.exportSignedReceipt(context, product, testSealer)
+    assertNotNull(receiptJson)
+    assertFalse(receiptJson!!.contains("private_key"))
+    val parsedReceipt = mapper.readTree(receiptJson)
+    assertEquals("remote-control/v1", parsedReceipt["protocol"].asText())
+    assertEquals(enrolledState.installationId, parsedReceipt["installation_id"].asText())
+    assertEquals(true, parsedReceipt["erase_allowed"].asBoolean())
+    assertEquals(true, parsedReceipt["erase_after_unlink_consented"].asBoolean())
+    assertEquals("unreachable", parsedReceipt["reachability"].asText())
+
+    // Ordinary consented unlink preserves deviceIdentity.
+    assertTrue(RemoteRecoveryStore.onAccountUnlinked(context, 1_766_300_000L, product, testSealer))
+    val unlinked = (RemoteRecoveryStore.snapshot(context, testSealer) as RemoteRecoveryStore.Snapshot.Loaded).state
+    assertTrue(unlinked.unlinkedEraseOnly)
+    assertNotNull(RemoteRecoveryStore.restoreDeviceIdentity(unlinked))
+    assertEquals(identity.fingerprint, RemoteRecoveryStore.restoreDeviceIdentity(unlinked)?.fingerprint)
+
+    // Explicit revoke clears deviceIdentity.
+    assertTrue(RemoteRecoveryStore.revokeGrants(context, product, testSealer) is RemoteRecoveryStore.MutationResult.Updated)
+    val revoked = (RemoteRecoveryStore.snapshot(context, testSealer) as RemoteRecoveryStore.Snapshot.Loaded).state
+    assertNull(revoked.deviceIdentity)
+  }
+
+  @Test
   fun `failed OS clear retries up to MAX_ERASE_ATTEMPTS then locks fail-closed without restart loop`() {
     val (pubB64, priv) = generateEd25519KeyPair()
     val product = RemoteRecoveryProtocol.PRODUCT_TRAILBLAZER

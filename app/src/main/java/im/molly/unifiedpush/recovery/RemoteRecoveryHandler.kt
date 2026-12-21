@@ -81,6 +81,119 @@ object RemoteRecoveryHandler {
     return true
   }
 
+  /**
+   * Schedules a non-blocking background reconnect check for pending `until_reconnect`
+   * erase commands (even when unlinked). Never delays startup or opens the chat database.
+   */
+  @JvmStatic
+  fun checkPendingReconnectAsync(context: Context) {
+    if (!CollieFlags.remoteRecovery) return
+    val appContext = context.applicationContext
+    org.signal.core.util.concurrent.SignalExecutors.BOUNDED_IO.execute {
+      try {
+        checkPendingReconnect(appContext)
+      } catch (t: Throwable) {
+        Log.w(TAG, "Background recovery reconnect check failed safely.", t)
+      }
+    }
+  }
+
+  /**
+   * Runs a blocking HTTPS `check-pending` call **outside** [UnifiedPushLifecycle.monitor],
+   * then re-acquires the monitor to verify `UNTIL_RECONNECT` + `ERASE` + fresh post-unlink
+   * consent and commit durable `pendingErase` BEFORE sending a best-effort `accepted` ACK
+   * (never delaying local OS clear on ACK failure).
+   */
+  @VisibleForTesting
+  internal fun checkPendingReconnect(
+    context: Context,
+    nowProvider: () -> Long = { System.currentTimeMillis() / 1000L },
+    expectedProduct: String = RemoteRecoveryProtocol.expectedProduct(),
+    sealer: RemoteRecoveryStore.Sealer = RemoteRecoveryStore.KeyStoreSealer,
+    transportFactory: ((RemoteRecoveryIdentity, String, Long) -> RemoteRecoveryTransport)? = null,
+    executeErase: () -> Boolean = { clearApplicationUserData(context) },
+    onEraseAttemptFailed: () -> Unit = { triggerAppLock(context) },
+  ): Boolean {
+    if (isDirectBootLocked(context)) return false
+    if (!RemoteRecoveryStore.hasSealedState(context)) return false
+
+    val (identity, installationId, generation) = synchronized(UnifiedPushLifecycle.monitor) {
+      val state = (RemoteRecoveryStore.snapshotLocked(context, sealer) as? RemoteRecoveryStore.Snapshot.Loaded)?.state
+        ?: return@synchronized null
+      if (!state.eraseEnabled || !state.eraseAfterUnlinkConsented || state.eraseFailedLocked) {
+        return@synchronized null
+      }
+      if (state.controllerPublicKey == null || state.product != expectedProduct) {
+        return@synchronized null
+      }
+      val id = RemoteRecoveryStore.restoreDeviceIdentity(state) ?: return@synchronized null
+      Triple(id, state.installationId, state.enrollmentGeneration)
+    } ?: return false
+
+    val transport = transportFactory?.invoke(identity, installationId, generation)
+      ?: identity.transport(installationId, generation)
+
+    // Perform blocking HTTPS check strictly outside the lifecycle monitor.
+    val envelopeBytes = try {
+      transport.checkPending()
+    } catch (_: Throwable) {
+      return false
+    } ?: return false
+
+    // Verify, require UNTIL_RECONNECT + ERASE + fresh consent, and commit durable pendingErase.
+    val committedCommandId: String = synchronized(UnifiedPushLifecycle.monitor) {
+      val state = (RemoteRecoveryStore.snapshotLocked(context, sealer) as? RemoteRecoveryStore.Snapshot.Loaded)?.state
+        ?: return@synchronized null
+      if (!state.eraseEnabled || !state.eraseAfterUnlinkConsented || state.eraseFailedLocked) {
+        return@synchronized null
+      }
+      val pubKeyB64 = state.controllerPublicKey ?: return@synchronized null
+      val pubKeyBytes = RemoteRecoveryProtocol.parseCanonicalPublicKey(pubKeyB64) ?: return@synchronized null
+      val verified = RemoteRecoveryProtocol.parseAndVerify(
+        payloadBytes = envelopeBytes,
+        publicKeyBytes = pubKeyBytes,
+        expectedProduct = expectedProduct,
+        expectedInstallationId = state.installationId,
+        expectedGeneration = state.enrollmentGeneration,
+        now = nowProvider(),
+      )
+      if (verified !is RemoteRecoveryProtocol.VerifyResult.Verified ||
+        verified.command.action != RemoteRecoveryProtocol.Action.ERASE ||
+        verified.command.deliveryMode != RemoteRecoveryProtocol.DeliveryMode.UNTIL_RECONNECT
+      ) {
+        return@synchronized null
+      }
+      val decision = RemoteRecoveryStore.evaluateAndCommitCommandLocked(
+        context = context,
+        payloadBytes = envelopeBytes,
+        now = nowProvider(),
+        passphraseReady = false,
+        expectedProduct = expectedProduct,
+        sealer = sealer,
+      )
+      (decision as? RemoteRecoveryStore.CommandDecision.ExecuteErase)?.command?.commandId
+    } ?: return false
+
+    // Best-effort accepted ACK after durable local commit; never delay local OS clear on failure.
+    try {
+      transport.acknowledge(committedCommandId, "accepted")
+    } catch (_: Throwable) {
+      Log.w(TAG, "Best-effort accepted recovery ACK failed; proceeding with local erase.")
+    }
+
+    return synchronized(UnifiedPushLifecycle.monitor) {
+      executePendingEraseLocked(
+        context = context,
+        now = nowProvider(),
+        expectedProduct = expectedProduct,
+        sealer = sealer,
+        expectedCommandId = committedCommandId,
+        executeErase = executeErase,
+        onEraseAttemptFailed = onEraseAttemptFailed,
+      )
+    }
+  }
+
   @JvmStatic
   fun resumePendingEraseIfAuthorized(context: Context) {
     if (!CollieFlags.remoteRecovery) return

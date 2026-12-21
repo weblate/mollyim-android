@@ -166,6 +166,7 @@ object RemoteRecoveryStore {
         pendingErase = null,
         unlinkedEraseOnly = false,
         everEnrolled = true,
+        deviceIdentity = if (current.controllerPublicKey != canonicalKey) null else current.deviceIdentity,
       )
       if (!writeStateLocked(context, updated, sealer)) {
         MutationResult.Failed("persistence_failed")
@@ -309,6 +310,7 @@ object RemoteRecoveryStore {
       controllerLabel = null,
       pendingErase = null,
       everEnrolled = true,
+      deviceIdentity = null,
     )
     if (!writeStateLocked(context, updated, sealer)) {
       MutationResult.Failed("persistence_failed")
@@ -370,6 +372,84 @@ object RemoteRecoveryStore {
       return@synchronized writeStateLocked(context, updated, sealer)
     }
     revokeAllLocked(context, current, expectedProduct, sealer)
+  }
+
+  /**
+   * Generates a new installation-local [RemoteRecoveryIdentity] bound to the exact
+   * `(accountId, receiverId, origin)` and stores its private state strictly inside the
+   * Keystore-sealed prefs JSON. Replaces any prior identity and bumps `enrollmentGeneration`.
+   */
+  fun enrollDeviceIdentity(
+    context: Context,
+    accountId: String,
+    receiverId: String,
+    origin: String,
+    expectedProduct: String = RemoteRecoveryProtocol.expectedProduct(),
+    sealer: Sealer = KeyStoreSealer,
+  ): Pair<RemoteRecoveryIdentity, State>? {
+    val identity = try {
+      RemoteRecoveryIdentity.generate(accountId.trim(), receiverId.trim(), origin.trim())
+    } catch (_: Throwable) {
+      return null
+    }
+    return synchronized(UnifiedPushLifecycle.monitor) {
+      val current = when (val snap = readSnapshotLocked(context, sealer)) {
+        is Snapshot.Loaded -> snap.state
+        is Snapshot.Uninitialized -> newInitialState(expectedProduct)
+        is Snapshot.Corrupt -> return@synchronized null
+      }
+      if (current.eraseFailedLocked || current.controllerPublicKey == null) {
+        return@synchronized null
+      }
+      val updated = current.copy(
+        deviceIdentity = identity.toSealedState(),
+        enrollmentGeneration = if (current.deviceIdentity != null) nextGeneration(current.enrollmentGeneration) else current.enrollmentGeneration,
+        pendingErase = if (current.deviceIdentity != null) null else current.pendingErase,
+        everEnrolled = true,
+      )
+      if (!writeStateLocked(context, updated, sealer)) {
+        null
+      } else {
+        identity to updated
+      }
+    }
+  }
+
+  fun restoreDeviceIdentity(state: State): RemoteRecoveryIdentity? {
+    val node = state.deviceIdentity ?: return null
+    return try {
+      RemoteRecoveryIdentity.restore(node)
+    } catch (_: Throwable) {
+      null
+    }
+  }
+
+  /**
+   * Exports the public-only signed `remote-control/v1` receipt JSON for out-of-band
+   * fingerprint verification and import into Collie Pack. Never exports private key material.
+   */
+  fun exportSignedReceipt(
+    context: Context,
+    expectedProduct: String = RemoteRecoveryProtocol.expectedProduct(),
+    sealer: Sealer = KeyStoreSealer,
+  ): String? = synchronized(UnifiedPushLifecycle.monitor) {
+    val state = (readSnapshotLocked(context, sealer) as? Snapshot.Loaded)?.state ?: return@synchronized null
+    if (state.product != expectedProduct || state.eraseFailedLocked) return@synchronized null
+    val controllerKey = state.controllerPublicKey ?: return@synchronized null
+    if (!state.lockEnabled && !state.eraseEnabled) return@synchronized null
+    val identity = restoreDeviceIdentity(state) ?: return@synchronized null
+    try {
+      identity.receipt(
+        product = state.product,
+        installationId = state.installationId,
+        generation = state.enrollmentGeneration,
+        controllerPublicKey = controllerKey,
+        eraseAllowed = state.eraseEnabled,
+        eraseAfterUnlinkConsented = state.eraseAfterUnlinkConsented,
+      )
+    } catch (_: Throwable) {
+      null
+    }
   }
 
   @JvmStatic
@@ -808,6 +888,7 @@ object RemoteRecoveryStore {
     root.put("erase_after_unlink_consented", state.eraseAfterUnlinkConsented)
     root.put("unlinked_erase_only", state.unlinkedEraseOnly)
     root.put("erase_failed_locked", state.eraseFailedLocked)
+    if (state.deviceIdentity != null) root.set<JsonNode>("device_identity", state.deviceIdentity) else root.putNull("device_identity")
 
     val replayArray = mapper.createArrayNode()
     for (entry in state.replayIds) {
@@ -886,6 +967,8 @@ object RemoteRecoveryStore {
           if (!it.isBoolean) return null
           it.asBoolean()
         } ?: false
+        val deviceIdentityNode = root["device_identity"]?.takeUnless { it.isNull }
+        if (deviceIdentityNode != null && !deviceIdentityNode.isObject) return null
 
         val replayArray = root["replay_ids"] ?: return null
         if (!replayArray.isArray || replayArray.size() > MAX_REPLAY_RECORDS) return null
@@ -948,6 +1031,7 @@ object RemoteRecoveryStore {
           eraseAfterUnlinkConsented = eraseAfterUnlinkConsented,
           unlinkedEraseOnly = unlinkedEraseOnly,
           eraseFailedLocked = eraseFailedLocked,
+          deviceIdentity = deviceIdentityNode,
         )
       }
     } catch (_: Exception) {
