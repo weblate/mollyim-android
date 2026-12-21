@@ -582,6 +582,7 @@ class AccountValues internal constructor(store: KeyValueStore, context: Context)
       val previous = isUnauthorizedReceived
 
       if (previous != value) {
+        im.molly.unifiedpush.recovery.RemoteRecoveryStore.onUnauthorizedChanging(previous, value)
         org.thoughtcrime.securesms.calls.permissions.CallPermissions.onAccountRegistrationChanged()
       }
       putBoolean(KEY_IS_UNAUTHORIZED_RECEIVED, value)

@@ -751,6 +751,42 @@ class RemoteRecoveryStoreTest {
   }
 
   @Test
+  fun `reconnect check distinguishes transient failure, not-eligible after revoke, and same-account relink reset`() {
+    val (pubB64, _priv) = generateEd25519KeyPair()
+    val product = RemoteRecoveryProtocol.PRODUCT_TRAILBLAZER
+    val acct = "11111111-1111-4111-8111-111111111111"
+    val recv = "22222222-2222-4222-8222-222222222222"
+    val origin = "https://recovery.example.org"
+
+    assertTrue(RemoteRecoveryStore.pairControllerKey(context, pubB64, "Desk", product, testSealer) is RemoteRecoveryStore.MutationResult.Updated)
+    assertTrue(RemoteRecoveryStore.setEraseEnabled(context, true, product, testSealer) is RemoteRecoveryStore.MutationResult.Updated)
+    assertTrue(RemoteRecoveryStore.setEraseAfterUnlinkConsented(context, true, product, testSealer) is RemoteRecoveryStore.MutationResult.Updated)
+    assertNotNull(RemoteRecoveryStore.enrollDeviceIdentity(context, acct, recv, origin, product, testSealer))
+
+    // Transient connectivity failure returns Failed so RemoteRecoveryReconnectJob reschedules with backoff.
+    val failingOutcome = RemoteRecoveryHandler.checkPendingReconnectDetailed(
+      context = context,
+      nowProvider = { 1_766_300_000L },
+      expectedProduct = product,
+      sealer = testSealer,
+      transportFactory = { id, inst, gen ->
+        RemoteRecoveryTransport("https://127.0.0.1:1", id.accountId, id.receiverId, inst, gen) { ByteArray(64) }
+      },
+    )
+    assertTrue(failingOutcome is RemoteRecoveryHandler.ReconnectCheckOutcome.Failed)
+
+    // Same-account reset clears deviceIdentity and generation bumps, returning NotEligible.
+    assertTrue(RemoteRecoveryStore.onAccountOrReceiverReset(context, product, testSealer))
+    val afterReset = RemoteRecoveryHandler.checkPendingReconnectDetailed(
+      context = context,
+      nowProvider = { 1_766_300_010L },
+      expectedProduct = product,
+      sealer = testSealer,
+    )
+    assertTrue(afterReset is RemoteRecoveryHandler.ReconnectCheckOutcome.NotEligible)
+  }
+
+  @Test
   fun `failed OS clear retries up to MAX_ERASE_ATTEMPTS then locks fail-closed without restart loop`() {
     val (pubB64, priv) = generateEd25519KeyPair()
     val product = RemoteRecoveryProtocol.PRODUCT_TRAILBLAZER

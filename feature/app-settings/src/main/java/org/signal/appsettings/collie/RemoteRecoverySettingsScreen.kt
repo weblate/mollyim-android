@@ -56,6 +56,7 @@ data class RemoteRecoverySettingsState(
   val controllerKeyFingerprint: String? = null,
   val deviceKeyFingerprint: String? = null,
   val exportedReceiptJson: String? = null,
+  val reachabilityStatus: String? = null,
   val errorMessage: String? = null,
 )
 
@@ -387,11 +388,28 @@ fun RemoteRecoverySettingsScreen(
 
       if (state.deviceKeyFingerprint != null && state.eraseEnabled && state.eraseAfterUnlinkConsented) {
         item {
+          Text(
+            text = "Step 1: Export and import this signed receipt into Collie Pack (compare fingerprints). Step 2: Tap Check recovery connection now to verify reachability.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.horizontalGutters().padding(vertical = 4.dp),
+          )
+        }
+        item {
           Rows.TextRow(
             text = "Check recovery connection now",
             onClick = { onEvent(RemoteRecoverySettingsEvent.CheckNowClicked) },
             modifier = Modifier.testTag(RemoteRecoverySettingsTestTags.ROW_CHECK_NOW),
           )
+        }
+        state.reachabilityStatus?.let { statusText ->
+          item {
+            MonospaceIdentityRow(
+              title = "Last reachability check",
+              value = statusText,
+              testTag = "collie-remote-recovery-reachability-status",
+            )
+          }
         }
       }
 

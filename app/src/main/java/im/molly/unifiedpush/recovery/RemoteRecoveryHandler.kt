@@ -107,9 +107,18 @@ object RemoteRecoveryHandler {
     }
   }
 
+  /** Result of an explicit or scheduled phone-authenticated reconnect check. */
+  sealed interface ReconnectCheckOutcome {
+    data object ArmedNoPending : ReconnectCheckOutcome
+    data class ArmedPendingCommitted(val cleared: Boolean) : ReconnectCheckOutcome
+    data class NotEligible(val reason: String) : ReconnectCheckOutcome
+    data class Failed(val reason: String) : ReconnectCheckOutcome
+  }
+
   /**
    * Schedules a non-blocking background reconnect check for pending `until_reconnect`
    * erase commands (even when unlinked). Never delays startup or opens the chat database.
+   * On transient network failure, schedules the persisted [RemoteRecoveryReconnectJob].
    */
   @JvmStatic
   fun checkPendingReconnectAsync(context: Context) {
@@ -117,21 +126,26 @@ object RemoteRecoveryHandler {
     val appContext = context.applicationContext
     org.signal.core.util.concurrent.SignalExecutors.BOUNDED_IO.execute {
       try {
-        checkPendingReconnect(appContext)
+        when (checkPendingReconnectDetailed(appContext)) {
+          is ReconnectCheckOutcome.Failed -> RemoteRecoveryReconnectJob.schedule(appContext)
+          is ReconnectCheckOutcome.NotEligible -> RemoteRecoveryReconnectJob.cancel(appContext)
+          is ReconnectCheckOutcome.ArmedNoPending,
+          is ReconnectCheckOutcome.ArmedPendingCommitted -> Unit
+        }
       } catch (t: Throwable) {
         Log.w(TAG, "Background recovery reconnect check failed safely.", t)
+        RemoteRecoveryReconnectJob.schedule(appContext)
       }
     }
   }
 
   /**
    * Runs a blocking HTTPS `check-pending` call **outside** [UnifiedPushLifecycle.monitor],
-   * then re-acquires the monitor to verify `UNTIL_RECONNECT` + `ERASE` + fresh post-unlink
-   * consent and commit durable `pendingErase` BEFORE sending a best-effort `accepted` ACK
-   * (never delaying local OS clear on ACK failure).
+   * returning a detailed [ReconnectCheckOutcome] so settings UI and [RemoteRecoveryReconnectJob]
+   * distinguish armed, not-yet-imported/unreachable, ineligible, and transient errors.
    */
   @VisibleForTesting
-  internal fun checkPendingReconnect(
+  internal fun checkPendingReconnectDetailed(
     context: Context,
     nowProvider: () -> Long = { System.currentTimeMillis() / 1000L },
     expectedProduct: String = RemoteRecoveryProtocol.expectedProduct(),
@@ -139,9 +153,9 @@ object RemoteRecoveryHandler {
     transportFactory: ((RemoteRecoveryIdentity, String, Long) -> RemoteRecoveryTransport)? = null,
     executeErase: () -> Boolean = { clearApplicationUserData(context) },
     onEraseAttemptFailed: () -> Unit = { triggerAppLock(context) },
-  ): Boolean {
-    if (isDirectBootLocked(context)) return false
-    if (!RemoteRecoveryStore.hasSealedState(context)) return false
+  ): ReconnectCheckOutcome {
+    if (isDirectBootLocked(context)) return ReconnectCheckOutcome.NotEligible("direct_boot_locked")
+    if (!RemoteRecoveryStore.hasSealedState(context)) return ReconnectCheckOutcome.NotEligible("not_enrolled")
 
     val (identity, installationId, generation) = synchronized(UnifiedPushLifecycle.monitor) {
       val state = (RemoteRecoveryStore.snapshotLocked(context, sealer) as? RemoteRecoveryStore.Snapshot.Loaded)?.state
@@ -154,7 +168,7 @@ object RemoteRecoveryHandler {
       }
       val id = RemoteRecoveryStore.restoreDeviceIdentity(state) ?: return@synchronized null
       Triple(id, state.installationId, state.enrollmentGeneration)
-    } ?: return false
+    } ?: return ReconnectCheckOutcome.NotEligible("consent_or_identity_missing")
 
     val transport = transportFactory?.invoke(identity, installationId, generation)
       ?: identity.transport(installationId, generation)
@@ -162,9 +176,9 @@ object RemoteRecoveryHandler {
     // Perform blocking HTTPS check strictly outside the lifecycle monitor.
     val envelopeBytes = try {
       transport.checkPending()
-    } catch (_: Throwable) {
-      return false
-    } ?: return false
+    } catch (t: Throwable) {
+      return ReconnectCheckOutcome.Failed(t.message ?: "network_error")
+    } ?: return ReconnectCheckOutcome.ArmedNoPending
 
     // Verify, require UNTIL_RECONNECT + ERASE + fresh consent, and commit durable pendingErase.
     val committedCommandId: String = synchronized(UnifiedPushLifecycle.monitor) {
@@ -198,7 +212,7 @@ object RemoteRecoveryHandler {
         sealer = sealer,
       )
       (decision as? RemoteRecoveryStore.CommandDecision.ExecuteErase)?.command?.commandId
-    } ?: return false
+    } ?: return ReconnectCheckOutcome.Failed("envelope_rejected")
 
     // Best-effort accepted ACK after durable local commit; never delay local OS clear on failure.
     try {
@@ -207,7 +221,7 @@ object RemoteRecoveryHandler {
       Log.w(TAG, "Best-effort accepted recovery ACK failed; proceeding with local erase.")
     }
 
-    return synchronized(UnifiedPushLifecycle.monitor) {
+    val cleared = synchronized(UnifiedPushLifecycle.monitor) {
       executePendingEraseLocked(
         context = context,
         now = nowProvider(),
@@ -218,7 +232,27 @@ object RemoteRecoveryHandler {
         onEraseAttemptFailed = onEraseAttemptFailed,
       )
     }
+    return ReconnectCheckOutcome.ArmedPendingCommitted(cleared)
   }
+
+  @VisibleForTesting
+  internal fun checkPendingReconnect(
+    context: Context,
+    nowProvider: () -> Long = { System.currentTimeMillis() / 1000L },
+    expectedProduct: String = RemoteRecoveryProtocol.expectedProduct(),
+    sealer: RemoteRecoveryStore.Sealer = RemoteRecoveryStore.KeyStoreSealer,
+    transportFactory: ((RemoteRecoveryIdentity, String, Long) -> RemoteRecoveryTransport)? = null,
+    executeErase: () -> Boolean = { clearApplicationUserData(context) },
+    onEraseAttemptFailed: () -> Unit = { triggerAppLock(context) },
+  ): Boolean = checkPendingReconnectDetailed(
+    context = context,
+    nowProvider = nowProvider,
+    expectedProduct = expectedProduct,
+    sealer = sealer,
+    transportFactory = transportFactory,
+    executeErase = executeErase,
+    onEraseAttemptFailed = onEraseAttemptFailed,
+  ) is ReconnectCheckOutcome.ArmedPendingCommitted
 
   @JvmStatic
   fun resumePendingEraseIfAuthorized(context: Context) {

@@ -84,6 +84,7 @@ fun RemoteRecoverySettingsEntry(parentEventEmitter: (AppSettingsNavigationEvent)
           controllerKeyFingerprint = s.controllerFingerprint(),
           deviceKeyFingerprint = RemoteRecoveryStore.restoreDeviceIdentity(s)?.fingerprint,
           exportedReceiptJson = null,
+          reachabilityStatus = null,
           errorMessage = error,
         )
       }
@@ -164,7 +165,26 @@ fun RemoteRecoverySettingsEntry(parentEventEmitter: (AppSettingsNavigationEvent)
           }
         }
         RemoteRecoverySettingsEvent.CheckNowClicked -> {
-          RemoteRecoveryHandler.checkPendingReconnectAsync(context)
+          uiState = uiState.copy(reachabilityStatus = "Checking recovery listener…")
+          scope.launch {
+            val outcome = withContext(Dispatchers.IO) {
+              RemoteRecoveryHandler.checkPendingReconnectDetailed(context)
+            }
+            uiState = when (outcome) {
+              is RemoteRecoveryHandler.ReconnectCheckOutcome.ArmedNoPending -> uiState.copy(
+                reachabilityStatus = "Connected (armed) — nothing pending.",
+              )
+              is RemoteRecoveryHandler.ReconnectCheckOutcome.ArmedPendingCommitted -> uiState.copy(
+                reachabilityStatus = if (outcome.cleared) "Erase command verified and initiated." else "Erase command verified; waiting to retry clear.",
+              )
+              is RemoteRecoveryHandler.ReconnectCheckOutcome.NotEligible -> uiState.copy(
+                reachabilityStatus = "Not ready (${outcome.reason}). Enable erase, post-unlink consent, and device key first.",
+              )
+              is RemoteRecoveryHandler.ReconnectCheckOutcome.Failed -> uiState.copy(
+                reachabilityStatus = "Not reachable yet (${outcome.reason}). Import the signed receipt into Collie Pack first, verify the HTTPS listener, then check again.",
+              )
+            }
+          }
         }
         RemoteRecoverySettingsEvent.ExportReceiptClicked -> {
           authenticate {

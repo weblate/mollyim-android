@@ -171,6 +171,9 @@ object RemoteRecoveryStore {
       if (!writeStateLocked(context, updated, sealer)) {
         MutationResult.Failed("persistence_failed")
       } else {
+        if (current.controllerPublicKey != canonicalKey) {
+          RemoteRecoveryReconnectJob.cancel(context)
+        }
         MutationResult.Updated(updated)
       }
     }
@@ -246,6 +249,9 @@ object RemoteRecoveryStore {
     if (!writeStateLocked(context, updated, sealer)) {
       MutationResult.Failed("persistence_failed")
     } else {
+      if (!enabled) {
+        RemoteRecoveryReconnectJob.cancel(context)
+      }
       MutationResult.Updated(updated)
     }
   }
@@ -285,6 +291,11 @@ object RemoteRecoveryStore {
     if (!writeStateLocked(context, updated, sealer)) {
       MutationResult.Failed("persistence_failed")
     } else {
+      if (!consented) {
+        RemoteRecoveryReconnectJob.cancel(context)
+      } else if (updated.deviceIdentity != null && updated.eraseEnabled) {
+        RemoteRecoveryReconnectJob.ensurePeriodicScheduled(context)
+      }
       MutationResult.Updated(updated)
     }
   }
@@ -315,6 +326,7 @@ object RemoteRecoveryStore {
     if (!writeStateLocked(context, updated, sealer)) {
       MutationResult.Failed("persistence_failed")
     } else {
+      RemoteRecoveryReconnectJob.cancel(context)
       MutationResult.Updated(updated)
     }
   }
@@ -410,6 +422,9 @@ object RemoteRecoveryStore {
       if (!writeStateLocked(context, updated, sealer)) {
         null
       } else {
+        if (updated.eraseEnabled && updated.eraseAfterUnlinkConsented) {
+          RemoteRecoveryReconnectJob.schedule(context)
+        }
         identity to updated
       }
     }
@@ -449,6 +464,18 @@ object RemoteRecoveryStore {
       )
     } catch (_: Throwable) {
       null
+    }
+  }
+
+  @JvmStatic
+  fun onUnauthorizedChanging(previous: Boolean, unauthorized: Boolean) {
+    if (!org.thoughtcrime.securesms.flags.CollieFlags.remoteRecovery || !org.thoughtcrime.securesms.dependencies.AppDependencies.isInitialized) {
+      return
+    }
+    val context = org.thoughtcrime.securesms.dependencies.AppDependencies.application
+    when {
+      !previous && unauthorized -> onAccountUnlinked(context)
+      previous && !unauthorized -> onAccountOrReceiverReset(context)
     }
   }
 
@@ -510,8 +537,13 @@ object RemoteRecoveryStore {
       controllerLabel = null,
       pendingErase = null,
       everEnrolled = true,
+      deviceIdentity = null,
     )
-    return writeStateLocked(context, updated, sealer)
+    val ok = writeStateLocked(context, updated, sealer)
+    if (ok) {
+      RemoteRecoveryReconnectJob.cancel(context)
+    }
+    return ok
   }
 
   fun resetCorruptState(
@@ -523,6 +555,7 @@ object RemoteRecoveryStore {
     if (!writeStateLocked(context, fresh, sealer)) {
       MutationResult.Failed("persistence_failed")
     } else {
+      RemoteRecoveryReconnectJob.cancel(context)
       MutationResult.Updated(fresh)
     }
   }
