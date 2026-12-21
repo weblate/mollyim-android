@@ -81,6 +81,32 @@ object RemoteRecoveryHandler {
     return true
   }
 
+  private val connectivityRegistered = java.util.concurrent.atomic.AtomicBoolean(false)
+
+  /**
+   * Registers a lifecycle-safe [android.net.ConnectivityManager.NetworkCallback] that
+   * schedules a background reconnect check when network connectivity returns (including
+   * after process restart or account unlink). Fails closed when revoked/relinked.
+   */
+  @JvmStatic
+  fun registerConnectivityTrigger(context: Context) {
+    if (!CollieFlags.remoteRecovery) return
+    if (!connectivityRegistered.compareAndSet(false, true)) return
+    val appContext = context.applicationContext
+    val cm = appContext.getSystemService(android.net.ConnectivityManager::class.java) ?: return
+    val callback = object : android.net.ConnectivityManager.NetworkCallback() {
+      override fun onAvailable(network: android.net.Network) {
+        checkPendingReconnectAsync(appContext)
+      }
+    }
+    try {
+      cm.registerDefaultNetworkCallback(callback)
+    } catch (t: Throwable) {
+      connectivityRegistered.set(false)
+      Log.w(TAG, "Unable to register recovery connectivity trigger.", t)
+    }
+  }
+
   /**
    * Schedules a non-blocking background reconnect check for pending `until_reconnect`
    * erase commands (even when unlinked). Never delays startup or opens the chat database.
@@ -254,6 +280,7 @@ object RemoteRecoveryHandler {
     executeLock: () -> Unit,
     executeErase: () -> Boolean,
     onEraseAttemptFailed: () -> Unit = { triggerAppLock(context) },
+    onUntilReconnectHint: () -> Unit = { checkPendingReconnectAsync(context) },
   ): RemoteRecoveryStore.CommandDecision = synchronized(UnifiedPushLifecycle.monitor) {
     if (isDirectBootLocked(context)) {
       Log.w(TAG, "Rejected remote-control/v1 command during Direct Boot before user unlock.")
@@ -267,6 +294,27 @@ object RemoteRecoveryHandler {
       if (!scopeOk) {
         Log.w(TAG, "Rejected remote-control/v1 command: receiving instance or account scope mismatch.")
         return@synchronized RemoteRecoveryStore.CommandDecision.Rejected("scope_mismatch")
+      }
+      // Never commit or execute until_reconnect directly from a push delivery:
+      // a delayed provider push could replay a cancelled command. Treat as a hint only
+      // and require a fresh authenticated check-pending response on the same enrollment.
+      val pubKeyBytes = snap.state.controllerPublicKey?.let { RemoteRecoveryProtocol.parseCanonicalPublicKey(it) }
+      if (pubKeyBytes != null) {
+        val verified = RemoteRecoveryProtocol.parseAndVerify(
+          payloadBytes = payloadBytes,
+          publicKeyBytes = pubKeyBytes,
+          expectedProduct = expectedProduct,
+          expectedInstallationId = snap.state.installationId,
+          expectedGeneration = snap.state.enrollmentGeneration,
+          now = nowProvider(),
+        )
+        if (verified is RemoteRecoveryProtocol.VerifyResult.Verified &&
+          verified.command.deliveryMode == RemoteRecoveryProtocol.DeliveryMode.UNTIL_RECONNECT
+        ) {
+          Log.i(TAG, "Received until_reconnect push hint; scheduling fresh check-pending.")
+          onUntilReconnectHint()
+          return@synchronized RemoteRecoveryStore.CommandDecision.Rejected("until_reconnect_hint_only")
+        }
       }
     }
 

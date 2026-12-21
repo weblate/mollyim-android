@@ -658,6 +658,57 @@ class RemoteRecoveryStoreTest {
   }
 
   @Test
+  fun `delayed until_reconnect push is treated as hint only and never commits or executes directly`() {
+    val (pubB64, priv) = generateEd25519KeyPair()
+    val installId = "11111111-2222-4333-8444-555555555555"
+    val product = RemoteRecoveryProtocol.PRODUCT_TRAILBLAZER
+    val now = 1_766_300_000L
+    seedVectorState(
+      actionLock = false,
+      actionErase = true,
+      product = product,
+      installationId = installId,
+      generation = 1L,
+      publicKeyB64Url = pubB64,
+      eraseAfterUnlinkConsented = true,
+    )
+
+    val payload = signPayload(
+      privateKey = priv,
+      action = RemoteRecoveryProtocol.Action.ERASE,
+      deliveryMode = RemoteRecoveryProtocol.DeliveryMode.UNTIL_RECONNECT,
+      product = product,
+      installationId = installId,
+      generation = 1L,
+      issuedAt = now,
+      expiresAt = 0L,
+    )
+    var hintCalls = 0
+    var eraseCalls = 0
+    val decision = RemoteRecoveryHandler.handleDecryptedPayload(
+      context = context,
+      payloadBytes = payload,
+      nowProvider = { now },
+      passphraseReady = false,
+      expectedProduct = product,
+      sealer = testSealer,
+      scopeValidator = { _, _ -> true },
+      executeLock = {},
+      executeErase = {
+        eraseCalls++
+        true
+      },
+      onUntilReconnectHint = { hintCalls++ },
+    )
+    assertTrue(decision is RemoteRecoveryStore.CommandDecision.Rejected)
+    assertEquals("until_reconnect_hint_only", (decision as RemoteRecoveryStore.CommandDecision.Rejected).reason)
+    assertEquals(1, hintCalls)
+    assertEquals(0, eraseCalls)
+    val state = (RemoteRecoveryStore.snapshot(context, testSealer) as RemoteRecoveryStore.Snapshot.Loaded).state
+    assertNull(state.pendingErase)
+  }
+
+  @Test
   fun `deviceIdentity round-trips sealed state, survives consented unlink, clears on revoke, and exports public receipt`() {
     val (pubB64, _priv) = generateEd25519KeyPair()
     val product = RemoteRecoveryProtocol.PRODUCT_TRAILBLAZER
@@ -718,12 +769,12 @@ class RemoteRecoveryStoreTest {
     val payload = signPayload(
       privateKey = priv,
       action = RemoteRecoveryProtocol.Action.ERASE,
-      deliveryMode = RemoteRecoveryProtocol.DeliveryMode.UNTIL_RECONNECT,
+      deliveryMode = RemoteRecoveryProtocol.DeliveryMode.BOUNDED_TTL,
       product = product,
       installationId = installId,
       generation = 1L,
       issuedAt = now,
-      expiresAt = 0L,
+      expiresAt = now + 3600L,
     )
 
     var eraseCalls = 0

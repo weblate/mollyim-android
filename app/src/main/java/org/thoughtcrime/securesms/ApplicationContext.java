@@ -227,6 +227,7 @@ public class ApplicationContext extends Application implements AppForegroundObse
 
     if (CollieFlags.INSTANCE.getRemoteRecovery()) {
       RemoteRecoveryHandler.resumePendingEraseIfAuthorized(this);
+      RemoteRecoveryHandler.registerConnectivityTrigger(this);
       RemoteRecoveryHandler.checkPendingReconnectAsync(this);
     }
     initializePassphraseLock();

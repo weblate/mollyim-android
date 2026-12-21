@@ -82,6 +82,8 @@ fun RemoteRecoverySettingsEntry(parentEventEmitter: (AppSettingsNavigationEvent)
           hasControllerKey = s.controllerPublicKey != null,
           controllerLabel = s.controllerLabel,
           controllerKeyFingerprint = s.controllerFingerprint(),
+          deviceKeyFingerprint = RemoteRecoveryStore.restoreDeviceIdentity(s)?.fingerprint,
+          exportedReceiptJson = uiState.exportedReceiptJson,
           errorMessage = error,
         )
       }
@@ -130,6 +132,34 @@ fun RemoteRecoverySettingsEntry(parentEventEmitter: (AppSettingsNavigationEvent)
         is RemoteRecoverySettingsEvent.PairControllerSubmitted -> {
           runAuthenticatedMutation {
             RemoteRecoveryStore.pairControllerKey(context, event.publicKeyB64Url, event.label)
+          }
+        }
+        is RemoteRecoverySettingsEvent.EnrollDeviceIdentitySubmitted -> {
+          authenticate {
+            scope.launch {
+              val enrolled = withContext(Dispatchers.IO) {
+                RemoteRecoveryStore.enrollDeviceIdentity(context, event.accountId, event.receiverId, event.origin)
+              }
+              uiState = if (enrolled != null) {
+                mapSnapshot(RemoteRecoveryStore.Snapshot.Loaded(enrolled.second))
+              } else {
+                uiState.copy(errorMessage = saveFailedError)
+              }
+            }
+          }
+        }
+        RemoteRecoverySettingsEvent.ExportReceiptClicked -> {
+          authenticate {
+            scope.launch {
+              val receipt = withContext(Dispatchers.IO) {
+                RemoteRecoveryStore.exportSignedReceipt(context)
+              }
+              uiState = if (receipt != null) {
+                uiState.copy(exportedReceiptJson = receipt, errorMessage = null)
+              } else {
+                uiState.copy(errorMessage = saveFailedError)
+              }
+            }
           }
         }
         is RemoteRecoverySettingsEvent.LockToggled -> {

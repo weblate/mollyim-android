@@ -54,12 +54,16 @@ data class RemoteRecoverySettingsState(
   val hasControllerKey: Boolean = false,
   val controllerLabel: String? = null,
   val controllerKeyFingerprint: String? = null,
+  val deviceKeyFingerprint: String? = null,
+  val exportedReceiptJson: String? = null,
   val errorMessage: String? = null,
 )
 
 sealed interface RemoteRecoverySettingsEvent {
   data object NavigateBackClicked : RemoteRecoverySettingsEvent
   data class PairControllerSubmitted(val publicKeyB64Url: String, val label: String) : RemoteRecoverySettingsEvent
+  data class EnrollDeviceIdentitySubmitted(val accountId: String, val receiverId: String, val origin: String) : RemoteRecoverySettingsEvent
+  data object ExportReceiptClicked : RemoteRecoverySettingsEvent
   data class LockToggled(val enabled: Boolean) : RemoteRecoverySettingsEvent
   data class EraseToggled(val enabled: Boolean) : RemoteRecoverySettingsEvent
   data class EraseAfterUnlinkConsentedToggled(val consented: Boolean) : RemoteRecoverySettingsEvent
@@ -79,6 +83,9 @@ object RemoteRecoverySettingsTestTags {
   const val ROW_INSTALLATION_ID = "collie-remote-recovery-installation-id"
   const val ROW_GENERATION = "collie-remote-recovery-generation"
   const val ROW_FINGERPRINT = "collie-remote-recovery-fingerprint"
+  const val ROW_DEVICE_FINGERPRINT = "collie-remote-recovery-device-fingerprint"
+  const val ROW_ENROLL_DEVICE = "collie-remote-recovery-enroll-device"
+  const val ROW_EXPORT_RECEIPT = "collie-remote-recovery-export-receipt"
   const val ROW_RESET_CORRUPT = "collie-remote-recovery-reset-corrupt"
 }
 
@@ -90,6 +97,7 @@ fun RemoteRecoverySettingsScreen(
   modifier: Modifier = Modifier,
 ) {
   var showPairDialog by remember { mutableStateOf(false) }
+  var showEnrollDeviceDialog by remember { mutableStateOf(false) }
   var showEraseConfirmDialog by remember { mutableStateOf(false) }
   var showEraseAfterUnlinkConfirmDialog by remember { mutableStateOf(false) }
   var showRevokeConfirmDialog by remember { mutableStateOf(false) }
@@ -103,6 +111,16 @@ fun RemoteRecoverySettingsScreen(
         onEvent(RemoteRecoverySettingsEvent.PairControllerSubmitted(key, label))
       },
       onDismiss = { showPairDialog = false },
+    )
+  }
+
+  if (showEnrollDeviceDialog) {
+    EnrollDeviceIdentityDialog(
+      onConfirm = { acct, recv, origin ->
+        showEnrollDeviceDialog = false
+        onEvent(RemoteRecoverySettingsEvent.EnrollDeviceIdentitySubmitted(acct, recv, origin))
+      },
+      onDismiss = { showEnrollDeviceDialog = false },
     )
   }
 
@@ -338,6 +356,44 @@ fun RemoteRecoverySettingsScreen(
       }
 
       item {
+        MonospaceIdentityRow(
+          title = "Device key fingerprint",
+          value = state.deviceKeyFingerprint ?: "Not enrolled",
+          testTag = RemoteRecoverySettingsTestTags.ROW_DEVICE_FINGERPRINT,
+        )
+      }
+
+      if (state.hasControllerKey && !state.eraseFailedLocked) {
+        item {
+          Rows.TextRow(
+            text = "Enroll device recovery key",
+            onClick = { showEnrollDeviceDialog = true },
+            modifier = Modifier.testTag(RemoteRecoverySettingsTestTags.ROW_ENROLL_DEVICE),
+          )
+        }
+      }
+
+      if (state.deviceKeyFingerprint != null && (state.lockEnabled || state.eraseEnabled)) {
+        item {
+          Rows.TextRow(
+            text = "Export signed recovery receipt",
+            onClick = { onEvent(RemoteRecoverySettingsEvent.ExportReceiptClicked) },
+            modifier = Modifier.testTag(RemoteRecoverySettingsTestTags.ROW_EXPORT_RECEIPT),
+          )
+        }
+      }
+
+      state.exportedReceiptJson?.let { receipt ->
+        item {
+          MonospaceIdentityRow(
+            title = "Signed public receipt (import into Collie Pack)",
+            value = receipt,
+            testTag = "collie-remote-recovery-exported-receipt",
+          )
+        }
+      }
+
+      item {
         Text(
           text = stringResource(R.string.RemoteRecoverySettings__delivery_note),
           style = MaterialTheme.typography.bodySmall,
@@ -375,6 +431,57 @@ private fun MonospaceIdentityRow(
       )
     }
   }
+}
+
+@Composable
+private fun EnrollDeviceIdentityDialog(
+  onConfirm: (String, String, String) -> Unit,
+  onDismiss: () -> Unit,
+) {
+  var accountId by remember { mutableStateOf("") }
+  var receiverId by remember { mutableStateOf("") }
+  var origin by remember { mutableStateOf("") }
+  val valid = accountId.trim().isNotEmpty() && receiverId.trim().isNotEmpty() && origin.trim().startsWith("https://")
+  AlertDialog(
+    onDismissRequest = onDismiss,
+    title = { Text("Enroll device recovery key") },
+    text = {
+      Column {
+        OutlinedTextField(
+          value = accountId,
+          onValueChange = { accountId = it },
+          label = { Text("Account ID (UUIDv4)") },
+          singleLine = true,
+          modifier = Modifier.fillMaxWidth(),
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        OutlinedTextField(
+          value = receiverId,
+          onValueChange = { receiverId = it },
+          label = { Text("Receiver ID (UUIDv4)") },
+          singleLine = true,
+          modifier = Modifier.fillMaxWidth(),
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        OutlinedTextField(
+          value = origin,
+          onValueChange = { origin = it },
+          label = { Text("Recovery HTTPS origin") },
+          singleLine = true,
+          modifier = Modifier.fillMaxWidth(),
+        )
+      }
+    },
+    confirmButton = {
+      TextButton(
+        enabled = valid,
+        onClick = { onConfirm(accountId.trim(), receiverId.trim(), origin.trim()) },
+      ) { Text(stringResource(android.R.string.ok)) }
+    },
+    dismissButton = {
+      TextButton(onClick = onDismiss) { Text(stringResource(android.R.string.cancel)) }
+    },
+  )
 }
 
 @Composable
