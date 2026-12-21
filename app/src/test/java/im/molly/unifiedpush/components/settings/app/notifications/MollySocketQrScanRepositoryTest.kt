@@ -2,6 +2,8 @@ package im.molly.unifiedpush.components.settings.app.notifications
 
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.node.ObjectNode
+import im.molly.unifiedpush.enrollment.CompactPairingOffer
+import im.molly.unifiedpush.enrollment.PairingTransport
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -63,6 +65,23 @@ class MollySocketQrScanRepositoryTest {
     assertEquals(
       QrScanResult.InvalidPairingDestination,
       MollySocketQrScanRepository.parsePairingOffer(unsafe, nowSeconds = now, allowExpiredForRouting = false),
+    )
+  }
+
+  @Test
+  fun `compact collie-pair-2 offer decodes to normalized transport v2 json and enforces expiry`() {
+    val v2 = """{"collie_pairing_transport":2,"signal_provisioning_uuid":"q-_9Zz0aB1cD2eF3gH4iJw==","offer":$offerJson}"""
+    val compact = CompactPairingOffer.encodeFromScan(PairingTransport.parse(v2, now))
+
+    val ok = MollySocketQrScanRepository.parsePairingOffer(compact, nowSeconds = now, allowExpiredForRouting = false)
+    assertTrue(ok is QrScanResult.Success)
+    assertEquals(
+      PairingTransport.parse(v2, now),
+      PairingTransport.parse((ok as QrScanResult.Success).data, now),
+    )
+    assertEquals(
+      QrScanResult.ExpiredPairingOffer,
+      MollySocketQrScanRepository.parsePairingOffer(compact, nowSeconds = now + 1, allowExpiredForRouting = false),
     )
   }
 }

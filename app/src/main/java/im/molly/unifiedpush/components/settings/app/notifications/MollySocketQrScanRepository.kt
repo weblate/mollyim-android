@@ -5,6 +5,7 @@ import android.net.Uri
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.DecodeFormat
 import im.molly.unifiedpush.MollySocketRepository
+import im.molly.unifiedpush.enrollment.CompactPairingOffer
 import im.molly.unifiedpush.enrollment.PairingTransport
 import im.molly.unifiedpush.enrollment.EnrollmentFile
 import im.molly.unifiedpush.model.MollySocket
@@ -27,9 +28,10 @@ object MollySocketQrScanRepository {
   fun lookupQrLink(data: String, allowExpiredForRouting: Boolean = true): Single<QrScanResult> {
     // Pairing offers are strict JSON and need no network lookup. Keep add_receiver parseable so
     // the settings flow can reject the reserved intent with specific copy before any mutation.
-    if (data.trimStart().startsWith("{")) {
+    val trimmed = data.trim()
+    if (trimmed.startsWith("{") || CompactPairingOffer.isCompactOffer(trimmed)) {
       return Single.fromCallable {
-        parsePairingOffer(data, allowExpiredForRouting = allowExpiredForRouting)
+        parsePairingOffer(trimmed, allowExpiredForRouting = allowExpiredForRouting)
       }.subscribeOn(Schedulers.computation())
     }
     if (data.startsWith('\uFEFF')) {
@@ -61,9 +63,15 @@ object MollySocketQrScanRepository {
     nowSeconds: Long = System.currentTimeMillis() / 1000,
     allowExpiredForRouting: Boolean = true,
   ): QrScanResult = runCatching {
-    PairingTransport.parse(data, nowSeconds, allowExpiredForRouting = allowExpiredForRouting)
+    val normalized = if (CompactPairingOffer.isCompactOffer(data)) {
+      CompactPairingOffer.decodeToTransportJson(data)
+    } else {
+      data
+    }
+    PairingTransport.parse(normalized, nowSeconds, allowExpiredForRouting = allowExpiredForRouting)
+    normalized
   }.fold(
-    onSuccess = { QrScanResult.Success(data) },
+    onSuccess = { normalized -> QrScanResult.Success(normalized) },
     onFailure = { error ->
       when ((error as? EnrollmentFile.Invalid)?.code) {
         "invalid_submit_url" -> QrScanResult.InvalidPairingDestination
