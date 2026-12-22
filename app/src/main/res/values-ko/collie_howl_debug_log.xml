@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieHowlDebugLog__upload_action">암호화 업로드</string>
+    <string name="CollieHowlDebugLog__dialog_title">디버그 로그 암호화 업로드</string>
+    <string name="CollieHowlDebugLog__dialog_message">개인정보가 제거된 디버그 로그는 설정된 Collie Howl 업로드 수신함(최대 5 MiB)으로 전송하기 전에 이 기기에서 gzip으로 압축되고 age v1(X25519)로 암호화됩니다.</string>
+    <string name="CollieHowlDebugLog__endpoint_hint">업로드 수신함 URL (HTTPS)</string>
+    <string name="CollieHowlDebugLog__recipient_hint">age 수신자 공개 키 (age1…)</string>
+    <string name="CollieHowlDebugLog__key_id_hint">키 ID (선택 사항, 기본값은 수신자 키)</string>
+    <string name="CollieHowlDebugLog__upload_confirm">암호화 후 업로드</string>
+    <string name="CollieHowlDebugLog__receipt_title">암호화된 디버그 로그 업로드됨</string>
+    <string name="CollieHowlDebugLog__receipt_subtitle">만료 %1$s · %2$s</string>
+    <string name="CollieHowlDebugLog__copy_id">ID 복사</string>
+    <string name="CollieHowlDebugLog__copy_receipt">세부 정보 복사</string>
+    <string name="CollieHowlDebugLog__clipboard_id_label">Howl 디버그 로그 영수증 ID</string>
+    <string name="CollieHowlDebugLog__clipboard_details_label">Howl 디버그 로그 영수증</string>
+    <string name="CollieHowlDebugLog__error_invalid_config">유효한 HTTPS 업로드 수신함 URL, age1… 수신자 공개 키, 키 ID를 입력하세요.</string>
+    <string name="CollieHowlDebugLog__error_too_large">암호화된 디버그 로그가 5 MiB 업로드 한도를 초과합니다. 대신 기기에 저장하거나 공유하세요.</string>
+    <string name="CollieHowlDebugLog__error_redirect">업로드 수신함 URL이 HTTP 리디렉션을 반환하여 업로드가 거부되었습니다.</string>
+    <string name="CollieHowlDebugLog__error_rate_limited">업로드 수신함에서 요청이 제한되었습니다. 잠시 후 다시 시도해 주세요.</string>
+    <string name="CollieHowlDebugLog__error_quota">업로드 수신함의 저장 용량이 가득 찼습니다. 대신 디버그 로그를 기기에 저장하거나 공유하세요.</string>
+    <string name="CollieHowlDebugLog__error_network">Collie의 네트워크 설정으로 업로드 수신함에 연결하지 못했습니다. 다시 시도해 주세요.</string>
+    <string name="CollieHowlDebugLog__error_upload">디버그 로그 암호화 업로드에 실패했습니다. 업로드 수신함 정보를 확인하고 다시 시도해 주세요.</string>
+</resources>

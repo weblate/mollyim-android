@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSwipeToReply__title">밀어서 답장</string>
+    <string name="CollieSwipeToReply__left">왼쪽으로 밀기</string>
+    <string name="CollieSwipeToReply__right">오른쪽으로 밀기</string>
+    <string name="CollieSwipeToReply__left_short">왼쪽</string>
+    <string name="CollieSwipeToReply__right_short">오른쪽</string>
+</resources>

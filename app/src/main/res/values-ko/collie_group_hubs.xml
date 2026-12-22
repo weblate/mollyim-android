@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupHub__title">그룹 허브</string>
+    <string name="GroupHub__for_general">그룹 허브</string>
+    <string name="GroupHub__new">새 허브</string>
+    <string name="GroupHub__edit_rooms">방 편집</string>
+    <string name="GroupHub__edit_rooms_for">%1$s 방 편집</string>
+    <string name="GroupHub__only_on_this_device">이 기기에서만 적용</string>
+    <string name="GroupHub__empty_title">관련 그룹 정리</string>
+    <string name="GroupHub__empty_body">관련 대화를 하나의 기본 그룹 아래로 묶어 빠르게 전환하세요.</string>
+    <string name="GroupHub__empty_body_no_groups">그룹 허브를 만들려면 그룹 대화에 참여하세요.</string>
+    <string name="GroupHub__general">일반</string>
+    <string name="GroupHub__rooms">방</string>
+    <string name="GroupHub__choose_general_hint">이 허브의 기본 그룹을 선택하세요. 이 기기에서만 적용됩니다.</string>
+    <string name="GroupHub__choose_rooms_hint">%1$s에서 열 방을 선택하세요. 이 기기에서만 적용됩니다.</string>
+    <string name="GroupHub__search_groups">그룹 찾기</string>
+    <string name="GroupHub__clear_search">검색어 지우기</string>
+    <string name="GroupHub__no_search_matches">검색어와 일치하는 그룹이 없습니다.</string>
+    <string name="GroupHub__no_other_groups">여기에 방으로 추가하려면 다른 그룹에 참여하세요.</string>
+    <string name="GroupHub__next">다음</string>
+    <string name="GroupHub__no_rooms">추가된 방 없음</string>
+    <string name="GroupHub__no_available_general">허브가 없는 활성 Signal 그룹을 선택하세요.</string>
+    <string name="GroupHub__unnamed">이름 없는 그룹</string>
+    <string name="GroupHub__group_unavailable">그룹을 사용할 수 없음</string>
+    <string name="GroupHub__general_unavailable">일반 그룹을 공유에 사용할 수 없습니다.</string>
+    <string name="GroupHub__save">저장</string>
+    <string name="GroupHub__remove">허브 제거</string>
+    <string name="GroupHub__remove_body">이 기기에서 이 허브를 제거할까요? 그룹과 메시지는 대화 목록에 그대로 남습니다.</string>
+    <string name="GroupHub__back">뒤로</string>
+    <string name="GroupHub__retry">재시도</string>
+    <string name="GroupHub__refresh_failed">그룹 허브를 새로 고치지 못했습니다.</string>
+    <string name="GroupHub__error">그룹 허브를 불러오거나 업데이트하지 못했습니다.</string>
+    <string name="GroupHub__share">목록 공유</string>
+    <string name="GroupHub__destination">일반 대화: %1$s</string>
+    <string name="GroupHub__share_description">일반 그룹에 공유할 그룹 이름과 링크를 선택하세요. 링크를 받은 사람은 누구나 해당 그룹의 기존 참여 설정에 따라 사용할 수 있습니다.</string>
+    <string name="GroupHub__include_link">초대 링크 포함</string>
+    <string name="GroupHub__no_link">활성 초대 링크 없음</string>
+    <string name="GroupHub__preview">목록 미리보기</string>
+    <string name="GroupHub__directory_heading">그룹 목록</string>
+    <string name="GroupHub__send_description">일반 그룹을 열어 대화 메시지로 보내세요. 일반 그룹의 자동 삭제 메시지 타이머가 적용됩니다.</string>
+    <string name="GroupHub__open_composer">일반 입력창 열기</string>
+    <string name="GroupHub__edit_entries">항목 편집</string>
+    <string name="GroupHub__draft_exists">일반 그룹에 이미 작성 중인 초안이 있습니다. 먼저 보내거나 지우세요.</string>
+    <string name="GroupHub__directory_changed">그룹이 변경되었습니다. 현재 목록을 미리 보려면 항목을 다시 선택하세요.</string>
+    <string name="GroupHub__unconfigured_subtitle">이 기기에서 관련 그룹 정리</string>
+    <plurals name="GroupHub__linked_rooms_subtitle">
+        <item quantity="other">이 기기에 연결된 방 %1$d개</item>
+    </plurals>
+    <string name="GroupHub__marked_unread">읽지 않음</string>
+    <plurals name="GroupHub__rooms_selected">
+        <item quantity="other">방 %d개 선택됨</item>
+    </plurals>
+    <plurals name="GroupHub__room_count">
+        <item quantity="other">방 %d개</item>
+    </plurals>
+    <plurals name="GroupHub__unread_count">
+        <item quantity="other">읽지 않은 메시지 %d개</item>
+    </plurals>
+</resources>

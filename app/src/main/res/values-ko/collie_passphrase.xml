@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ColliePassphrasePrompt__recovery_guidance">잠금 해제가 계속 실패하면 디버그 로그를 저장하거나 지원팀에 문의하세요.</string>
+</resources>

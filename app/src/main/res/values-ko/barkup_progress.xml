@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupProgress__last">마지막 백업 완료 · %1$s</string>
+    <string name="BarkupProgress__reused_caption">%1$s: 컴퓨터에 이미 저장됨</string>
+    <string name="BarkupProgress__increment">새 미디어 · %2$s 중 %1$s</string>
+    <string name="BarkupProgress__finishing">백업 마무리 중…</string>
+    <string name="BarkupProgress__offline">연결 불가</string>
+    <string name="BarkupProgress__online_short">온라인</string>
+    <string name="BarkupProgress__online_via">%1$s 경유 온라인</string>
+    <string name="BarkupProgress__missing">백업이 중지되었습니다. 선택한 일부 미디어를 이 휴대폰에서 사용할 수 없습니다. 미디어를 다운로드하거나 더 적게 선택한 뒤 다시 시도하세요.</string>
+</resources>

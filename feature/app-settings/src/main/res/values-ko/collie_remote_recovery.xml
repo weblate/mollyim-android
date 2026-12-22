@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RemoteRecoverySettings__title">원격 잠금 및 초기화</string>
+    <string name="RemoteRecoverySettings__summary">컴퓨터에서 Collie를 잠그거나 데이터를 초기화합니다.</string>
+    <string name="RemoteRecoverySettings__description">이 휴대폰을 분실하면 컴퓨터의 Collie Pack으로 Collie를 잠그거나 모든 데이터를 초기화하세요. 휴대폰을 Signal에서 연동 해제한 뒤에도 계속 작동합니다.</string>
+    <string name="RemoteRecoverySettings__auth_prompt">원격 잠금 및 초기화를 변경하려면 잠금을 해제하세요</string>
+    <string name="RemoteRecoverySettings__scan">Collie Pack 코드 스캔</string>
+    <string name="RemoteRecoverySettings__scan_summary">Collie Pack에서 ‘원격 잠금 및 초기화’를 열고 ‘휴대폰 추가’를 선택하세요.</string>
+    <string name="RemoteRecoverySettings__enter_key">코드 직접 입력</string>
+    <string name="RemoteRecoverySettings__key_dialog_title">Collie Pack 코드</string>
+    <string name="RemoteRecoverySettings__key_dialog_label">코드</string>
+    <string name="RemoteRecoverySettings__invalid_key">Collie Pack의 코드가 아닙니다.</string>
+    <string name="RemoteRecoverySettings__key_dialog_action">페어링</string>
+    <string name="RemoteRecoverySettings__old_pairing">이 휴대폰은 아직 이전 설정을 사용합니다. 다시 페어링해 교체하세요.</string>
+    <string name="RemoteRecoverySettings__status_choose">페어링되었습니다. 컴퓨터가 할 수 있는 작업을 선택하세요.</string>
+    <string name="RemoteRecoverySettings__status_address">푸시 앱의 주소를 기다리는 중입니다.</string>
+    <string name="RemoteRecoverySettings__status_approve">Collie Pack에서 이 휴대폰을 승인하세요. 같은 휴대폰 코드가 표시되는지 확인하세요.</string>
+    <string name="RemoteRecoverySettings__status_ready">준비됨</string>
+    <string name="RemoteRecoverySettings__status_title">상태</string>
+    <string name="RemoteRecoverySettings__phone_code">휴대폰 코드</string>
+    <string name="RemoteRecoverySettings__computer_code">컴퓨터 코드</string>
+    <string name="RemoteRecoverySettings__lock_title">원격 잠금</string>
+    <string name="RemoteRecoverySettings__lock_summary">Collie를 잠급니다. 암호 문구로 다시 열 수 있습니다.</string>
+    <string name="RemoteRecoverySettings__lock_requires_passphrase">먼저 개인정보 보호 설정에서 암호 문구 잠금을 켜세요.</string>
+    <string name="RemoteRecoverySettings__erase_title">원격 초기화</string>
+    <string name="RemoteRecoverySettings__erase_summary">이 휴대폰의 모든 Collie 데이터를 영구적으로 삭제합니다.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_title">원격 초기화를 허용할까요?</string>
+    <string name="RemoteRecoverySettings__erase_confirm_body">컴퓨터가 이 휴대폰에서 다시 묻지 않고 모든 Collie 메시지, 키, 설정을 삭제할 수 있게 됩니다. 이는 되돌릴 수 없습니다. Signal 백업은 별개이며 자동으로 만들어지지 않습니다.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_action">허용</string>
+    <string name="RemoteRecoverySettings__copy_details">페어링 세부 정보 복사</string>
+    <string name="RemoteRecoverySettings__copy_details_summary">Collie Pack에 휴대폰이 보이지 않으면 붙여 넣으세요.</string>
+    <string name="RemoteRecoverySettings__copied">복사됨</string>
+    <string name="RemoteRecoverySettings__remove">페어링 제거</string>
+    <string name="RemoteRecoverySettings__remove_confirm_title">페어링을 제거할까요?</string>
+    <string name="RemoteRecoverySettings__remove_confirm_body">컴퓨터에서 더 이상 이 휴대폰의 Collie를 잠그거나 데이터를 초기화할 수 없게 됩니다.</string>
+    <string name="RemoteRecoverySettings__remove_confirm_action">제거</string>
+    <string name="RemoteRecoverySettings__delivery_note">명령은 휴대폰이 온라인일 때 도착합니다. Collie Pack은 명령 전송 여부만 표시할 수 있으며 실행 여부는 알 수 없습니다. 이미 전송된 초기화 명령은 취소해도 약 6시간 동안 실행될 수 있습니다.</string>
+    <string name="RemoteRecoverySettings__scan_instructions">Collie Pack의 ‘원격 잠금 및 초기화’에 표시된 코드를 스캔하세요.</string>
+    <string name="RemoteRecoverySettings__error_no_push">먼저 Collie에서 푸시 알림을 설정하세요.</string>
+    <string name="RemoteRecoverySettings__error_no_account">먼저 이 휴대폰에서 Signal에 가입하거나 연동하세요.</string>
+    <string name="RemoteRecoverySettings__error_save_failed">변경 사항을 저장하지 못했습니다. 다시 시도하세요.</string>
+</resources>

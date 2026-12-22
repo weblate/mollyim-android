@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="PrivacySettingsScreen__screen_off_lock">화면이 꺼진 후 잠금</string>
+    <string name="PrivacySettingsScreen__app_inactivity_lock">Collie 비활성 후 잠금</string>
+    <string name="PrivacySettingsScreen__screen_off_timeout">화면 꺼짐 시간 제한</string>
+    <string name="PrivacySettingsScreen__app_inactivity_timeout">앱 비활성 시간 제한</string>
+    <string name="PrivacySettingsScreen__lock_immediately">즉시</string>
+    <string name="PrivacySettingsScreen__seconds">초</string>
+    <string name="PrivacySettingsScreen__timeout_seconds">%1$d초</string>
+</resources>

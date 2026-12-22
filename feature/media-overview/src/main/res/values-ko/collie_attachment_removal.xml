@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaOverviewScreen__remove_attachment">첨부파일 제거, 메시지 유지</string>
+    <string name="MediaOverviewScreen__remove_files">파일 제거</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_title">
+        <item quantity="other">첨부파일을 제거할까요?</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_message">
+        <item quantity="other">이 기기의 메시지에서 선택한 첨부파일 %1$d개를 제거할까요? 메시지, 텍스트, 반응은 그대로 유지되며 첨부파일 제거 표시가 남습니다.\n\n이 기기에서는 되돌릴 수 없습니다. 다른 기기, 다른 메시지, 수정 기록, 기존 백업에 있는 사본은 유지됩니다.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_button">
+        <item quantity="other">첨부파일 제거</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__removing_attachments">
+        <item quantity="other">첨부파일 제거 중…</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_complete">
+        <item quantity="other">메시지 유지됨</item>
+    </plurals>
+    <string name="MediaOverviewScreen__remove_attachments_partial">일부 첨부파일이 유지되었습니다</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_error">
+        <item quantity="other">첨부파일을 제거하지 못했습니다</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_result">
+        <item quantity="other">첨부파일 %2$d개 중 %1$d개를 제거했습니다. 메시지와 텍스트는 유지되었습니다.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_skipped">
+        <item quantity="other">첨부파일 %1$d개는 이미 제거되었거나 대상이 아닙니다. %2$d개는 제거하지 못했습니다. 남은 파일을 선택해 다시 시도할 수 있습니다.</item>
+    </plurals>
+</resources>

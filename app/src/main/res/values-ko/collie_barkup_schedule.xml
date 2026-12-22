@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupSchedule__title">일정 및 데이터 사용</string>
+    <string name="BarkupSchedule__chip_unmetered">무제한 연결만</string>
+    <string name="BarkupSchedule__chip_charging">충전 중일 때</string>
+    <string name="BarkupSchedule__chip_hours">백업 시간</string>
+    <string name="BarkupSchedule__advanced">고급 조건</string>
+    <string name="BarkupSchedule__start">%1$s부터</string>
+    <string name="BarkupSchedule__end">%1$s까지</string>
+    <string name="BarkupSchedule__local">새 로컬 백업 대기</string>
+    <string name="BarkupSchedule__vpn">무제한 Wi-Fi에서 종량제 VPN 허용</string>
+    <string name="BarkupSchedule__manual">수동 백업도 데이터 제한을 따르며 로컬 백업이 끝날 때까지 기다립니다.</string>
+    <string name="BarkupSchedule__waiting_window">백업 시간 대기 중</string>
+    <string name="BarkupSchedule__waiting_local">로컬 백업 대기 중</string>
+    <string name="BarkupSchedule__waiting_power">전원 연결 대기 중</string>
+    <string name="BarkupSchedule__waiting_network">연결 대기 중</string>
+    <string name="BarkupSchedule__waiting_metered">무제한 연결 대기 중</string>
+</resources>

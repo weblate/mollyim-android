@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupFolderChange__changed">새 백업은 이 폴더에 저장됩니다. 이전 백업은 기존 폴더에 남아 있습니다.</string>
+    <string name="BackupFolderChange__changed_round_sync">새 백업은 이 폴더에 저장됩니다. 이전 백업은 기존 폴더에 남아 있습니다. Round Sync 작업이 새 폴더에서 복사하도록 업데이트하세요.</string>
+    <string name="BackupFolderChange__failed">Collie가 해당 폴더에 저장할 수 없습니다. 백업 폴더는 변경되지 않았습니다.</string>
+</resources>

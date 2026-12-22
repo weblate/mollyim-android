@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__text_filters">텍스트 필터</string>
+    <string name="CollieSettings__text_filters_summary">선택한 단어나 문구가 포함된 메시지를 접어 둡니다.</string>
+    <string name="CollieSettings__text_filters_off">꺼짐</string>
+    <plurals name="CollieSettings__text_filters_active_count">
+        <item quantity="other">필터 %d개</item>
+    </plurals>
+</resources>

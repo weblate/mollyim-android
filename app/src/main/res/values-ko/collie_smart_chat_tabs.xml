@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSmartTabs__other">기타</string>
+    <string name="CollieSmartTabs__edit_catch_all_tab">전체·기타 탭 편집</string>
+    <string name="CollieSmartTabs__all_chats_organized">모든 대화가 정리되었습니다. 모든 대화가 설정한 탭 중 하나에 속합니다.</string>
+    <string name="CollieSmartTabs__catch_all_tab">전체·기타 탭</string>
+    <string name="CollieSmartTabs__mode_all_title">모든 대화</string>
+    <string name="CollieSmartTabs__mode_all_description">모든 대화를 보여 주는 탭을 항상 표시합니다.</string>
+    <string name="CollieSmartTabs__mode_uncategorized_title">미분류 대화만</string>
+    <string name="CollieSmartTabs__mode_uncategorized_description">“모든 대화”를 다른 탭에 속하지 않는 대화용 탭으로 바꿉니다.</string>
+    <string name="CollieSmartTabs__tab_name">탭 이름</string>
+    <string name="CollieSmartTabs__tab_name_count">%1$d / %2$d</string>
+    <string name="CollieSmartTabs__clear_tab_name">탭 이름 지우기</string>
+    <string name="CollieSmartTabs__save_error">탭을 저장하지 못했습니다. 다시 시도하세요.</string>
+    <string name="CollieSmartTabs__hide_when_empty">비어 있을 때 탭 숨기기</string>
+    <string name="CollieSmartTabs__hide_when_empty_description">모든 대화가 다른 탭에 포함되면 이 탭을 자동으로 숨깁니다.</string>
+    <string name="CollieSmartTabs__unread_only_note">읽지 않음 전용 탭은 분류로 치지 않으므로 메시지를 읽어도 대화가 사라지지 않습니다.</string>
+    <string name="CollieSmartTabs__shows_every_chat">모든 대화 표시</string>
+    <string name="CollieSmartTabs__uncategorized_hides_when_empty">미분류 대화 · 비어 있을 때 숨김</string>
+    <string name="CollieSmartTabs__uncategorized_chats">미분류 대화</string>
+    <string name="CollieSmartTabs__hidden_zero">숨김 (0)</string>
+    <string name="CollieSmartTabs__summary_separator">" · "</string>
+    <string name="CollieSmartTabs__summary_direct">1:1 대화</string>
+    <string name="CollieSmartTabs__summary_groups">그룹</string>
+    <string name="CollieSmartTabs__summary_groups_max">그룹 (≤ %1$d)</string>
+    <string name="CollieSmartTabs__summary_groups_min">그룹 (%1$d+)</string>
+    <string name="CollieSmartTabs__summary_groups_range">그룹 (%1$d–%2$d)</string>
+    <string name="CollieSmartTabs__summary_included">+%1$d 포함</string>
+    <string name="CollieSmartTabs__summary_excluded">−%1$d 제외</string>
+    <string name="CollieSmartTabs__summary_unread_only">읽지 않음만</string>
+    <string name="CollieSmartTabs__automatic_rules">자동 규칙</string>
+    <string name="CollieSmartTabs__advanced_rules">고급 규칙</string>
+    <string name="CollieSmartTabs__simple_rules">간단한 규칙</string>
+    <string name="CollieSmartTabs__direct_messages">1:1 대화</string>
+    <string name="CollieSmartTabs__group_chats">그룹 대화</string>
+    <string name="CollieSmartTabs__groups_none">없음</string>
+    <string name="CollieSmartTabs__groups_all">모든 그룹</string>
+    <string name="CollieSmartTabs__groups_small">소규모 그룹</string>
+    <string name="CollieSmartTabs__groups_large">대규모 그룹</string>
+    <string name="CollieSmartTabs__groups_custom">직접 지정</string>
+    <string name="CollieSmartTabs__up_to">최대</string>
+    <string name="CollieSmartTabs__members">명</string>
+    <string name="CollieSmartTabs__or_more_members">명 이상</string>
+    <string name="CollieSmartTabs__min">최소</string>
+    <string name="CollieSmartTabs__max">최대</string>
+    <string name="CollieSmartTabs__error_below_minimum">2명 이상을 입력하세요</string>
+    <string name="CollieSmartTabs__error_min_above_max">최소값은 최대값보다 클 수 없습니다</string>
+    <plurals name="CollieSmartTabs__matches_d_chats">
+        <item quantity="other">대화 %1$d개 일치 (1:1: %2$d, 그룹: %3$d)</item>
+    </plurals>
+    <string name="CollieSmartTabs__always_include">항상 포함</string>
+    <string name="CollieSmartTabs__always_include_description">위 규칙과 일치하지 않아도 특정 대화를 포함합니다.</string>
+    <string name="CollieSmartTabs__always_exclude">항상 제외</string>
+    <string name="CollieSmartTabs__always_exclude_description">위 규칙과 일치해도 특정 대화를 제외합니다.</string>
+    <string name="CollieSmartTabs__filters">필터</string>
+</resources>
