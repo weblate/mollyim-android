@@ -72,21 +72,30 @@ def encode(text):
 
 
 def read(path):
-  """Return {name: (value, comment)}. A plural's value is a dict of forms."""
+  """Return {name: (value, comment)}. A plural's value is a dict of forms.
+
+  A comment after a blank line describes every string up to the next blank line
+  or comment. Any other comment describes only the next string.
+  """
   if not path.exists():
     return {}
-  out, comment = {}, ""
+  out, comment, section, space = {}, "", False, ""
   root = ET.parse(path, ET.XMLParser(target=ET.TreeBuilder(insert_comments=True))).getroot()
   for e in root:
+    blank, space = space.count("\n") > 1, e.tail or ""
     if e.tag is ET.Comment:
-      comment = " ".join(e.text.split())
+      comment, section = " ".join(e.text.split()), blank
       continue
+    if blank:
+      comment = ""
     if e.get("translatable") == "false" or e.tag not in ("string", "plurals"):
       continue
     if len(e) and e.tag == "string":
       raise SystemExit(f"{path}: {e.get('name')} has inline markup, which this tool does not support")
     value = decode(e.text or "") if e.tag == "string" else {i.get("quantity"): decode(i.text or "") for i in e if i.tag == "item"}
     out[e.get("name")] = (value, comment)
+    if not section:
+      comment = ""
   return out
 
 
@@ -96,7 +105,11 @@ def target(source, lang):
 
 def signal(lang):
   folder = "values" if lang == "en" else f"values-{lang}"
-  return read_loose(ROOT / "app/src/main/res" / folder / "strings.xml")
+  out = {}
+  for path in ("app/src/main/res/{}/strings.xml", "app/src/main/res/{}/strings2.xml", "feature/app-settings/src/main/res/{}/strings.xml", "feature/app-settings/src/main/res/{}/strings2.xml"):
+    if (ROOT / path.format(folder)).exists():
+      out.update(read_loose(ROOT / path.format(folder)))
+  return out
 
 
 def read_loose(path):
@@ -121,7 +134,7 @@ def export(lang, out):
   en, tr, forms = signal("en"), signal(lang), plural_forms(lang)
   by_text = {}
   for name, text in en.items():
-    if re.search(r"payment|money|currency|donat|badge", name, re.I) or not PLACEHOLDER.sub("", text).strip(" ,."):
+    if re.search(r"payment|money|currency|donat|badge|MessageDetails", name, re.I) or not PLACEHOLDER.sub("", text).strip(" ,."):
       continue  # the same English often means something else there
     if name in tr and tr[name] != text and "Collie" not in text:
       by_text.setdefault(text, tr[name])
@@ -133,7 +146,7 @@ def export(lang, out):
         continue
       entry = {"key": key(source, name), "en": value}
       if comment:
-        entry["nearest_comment_above"] = comment
+        entry["comment"] = comment
       if isinstance(value, str) and value in by_text:
         entry["signal_wording"] = by_text[value]
       if len(parts[-1]) >= PART_SIZE:

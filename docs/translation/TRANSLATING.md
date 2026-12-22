@@ -96,7 +96,7 @@ Give every plural form your language uses. Each form must work for every number 
 
 `tooling/translations/translations.py` handles the XML, so work only with plain text.
 
-1. `translations.py export LANG DIR` writes `reference.json` (Signal's terms, tone examples and plural forms) and `part-N.json` with the strings that are not translated yet. `signal_wording` is how Signal translates the same English; use it unless the meaning differs here, and check short words such as "From" with care. `nearest_comment_above` can belong to a whole group of strings.
+1. `translations.py export LANG DIR` writes `reference.json` (Signal's terms, tone examples and plural forms) and `part-N.json` with the strings that are not translated yet. `signal_wording` is how Signal translates the same English; use it unless the meaning differs here, and check short words such as "From" with care. `comment` explains the string or its group.
 2. Read this page, `reference.json` and every part before you start, and decide on one translation for each recurring term.
 3. Write `part-N.out.json` as one object, `{"key": "translation"}`. A plural is `{"key": {"one": "…", "other": "…"}}`. Translate every string yourself; don't call a translation service or fill gaps with English.
 4. `translations.py import LANG DIR` checks everything and writes the XML only if there are no errors. Read the warnings and shorten text where it makes sense.
