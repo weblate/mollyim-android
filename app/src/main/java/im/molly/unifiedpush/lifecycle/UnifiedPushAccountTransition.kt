@@ -46,6 +46,15 @@ object UnifiedPushAccountTransition {
     override fun toString() = "FetchAuthorization(generation=$generation, localDeviceId=$localDeviceId, instance=$instance)"
   }
 
+  /** A coherent account whose durable marker was left behind by an earlier process. */
+  data class InterruptedTransition internal constructor(
+    val account: AccountContext,
+    val generation: Long,
+  )
+
+  /** Account generation this process started with when it inherited the durable marker, or null when it did not. */
+  private var inheritedMarkerAccountGeneration: Long? = null
+
   /** Legacy stores have no transition marker. They remain usable only when registered identity and credentials agree. */
   @JvmStatic
   fun initializeFromSignalStore() {
@@ -55,6 +64,33 @@ object UnifiedPushAccountTransition {
       incompleteTransition = marker,
       legacyContextIsCoherent = !marker && hasCoherentRegisteredContext(),
     )
+    synchronized(UnifiedPushLifecycle.monitor) {
+      inheritedMarkerAccountGeneration = if (values.hasIncompleteAccountTransition) UnifiedPushLifecycle.currentAccountGeneration() else null
+    }
+  }
+
+  /**
+   * Returns the account to verify when an earlier process died before clearing the durable marker. Endpoint and relay
+   * changes set the same marker as registration, so the marker alone does not show that the account is incoherent.
+   * Unfinished registrations and restores keep their in-progress data, and stay closed until they complete.
+   * Returns null once this process has started an account transition of its own, which then owns the marker.
+   */
+  fun captureInterruptedTransition(): InterruptedTransition? = synchronized(UnifiedPushLifecycle.monitor) {
+    if (!SignalStore.unifiedpush.hasIncompleteAccountTransition ||
+      UnifiedPushLifecycle.isTransitionInProgressLocked() ||
+      inheritedMarkerAccountGeneration != UnifiedPushLifecycle.currentAccountGeneration() ||
+      !SignalStore.registration.isRegistrationComplete ||
+      SignalStore.registration.inProgressRegistrationDataBlobUri != null || SignalStore.account.isUnauthorizedReceived
+    ) return@synchronized null
+    captureContextLocked()?.let { InterruptedTransition(it, UnifiedPushLifecycle.currentGeneration()) }
+  }
+
+  /**
+   * Clears the marker left by an earlier process. The caller must first confirm the credentials and identity keys of
+   * [interrupted] with the server. Throws [UnifiedPushLifecycle.StaleLifecycleGenerationException] if the account moved on.
+   */
+  fun completeInterruptedTransition(interrupted: InterruptedTransition) = runBlocking {
+    withTransition(expectedGeneration = interrupted.generation, completesAccountRegistration = true) { }
   }
 
   suspend fun <T> withTransition(
