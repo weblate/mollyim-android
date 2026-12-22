@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupProgress__last">Ostatnia udana kopia zapasowa · %1$s</string>
+    <string name="BarkupProgress__reused_caption">%1$s już zapisano na komputerze</string>
+    <string name="BarkupProgress__increment">Nowe multimedia · %1$s z %2$s</string>
+    <string name="BarkupProgress__finishing">Kończenie kopii zapasowej…</string>
+    <string name="BarkupProgress__offline">Nieosiągalny</string>
+    <string name="BarkupProgress__online_short">Online</string>
+    <string name="BarkupProgress__online_via">Online przez %1$s</string>
+    <string name="BarkupProgress__missing">Kopia zapasowa zatrzymana. Część wybranych multimediów jest niedostępna na telefonie. Pobierz je lub wybierz mniej multimediów i spróbuj ponownie.</string>
+</resources>

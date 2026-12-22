@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__text_filters">Filtry tekstu</string>
+    <string name="CollieSettings__text_filters_summary">Zwijaj wiadomości zawierające wybrane słowa lub frazy.</string>
+    <string name="CollieSettings__text_filters_off">Wyłączone</string>
+    <plurals name="CollieSettings__text_filters_active_count">
+        <item quantity="one">%d filtr</item>
+        <item quantity="few">%d filtry</item>
+        <item quantity="many">%d filtrów</item>
+        <item quantity="other">%d filtra</item>
+    </plurals>
+</resources>

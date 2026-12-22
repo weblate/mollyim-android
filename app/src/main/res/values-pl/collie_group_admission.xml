@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupAdmission__refresh_membership">Sprawdź członków</string>
+    <string name="MessageRequestBottomView_group_admission_checking">Twoje ustawienia zaproszeń wstrzymują tę grupę do czasu sprawdzenia jej członków. Sprawdź członków przed dołączeniem.</string>
+    <string name="MessageRequestBottomView_group_admission_review">Twoje ustawienia zaproszeń wstrzymały tę grupę do sprawdzenia. Zaakceptuj, aby dołączyć i udostępnić swoje imię i zdjęcie jej członkom.</string>
+</resources>

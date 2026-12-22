@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupMediaSelection__title">Wybierz multimedia do kopii</string>
+    <string name="BackupMediaSelection__description">Tekst wiadomości, podpisy, naklejki i tapety czatów są zachowywane. Wykluczone załączniki będą po przywróceniu widoczne jako niedostępne.</string>
+    <string name="BackupMediaSelection__none_selected">Wszystkie wymienione kategorie multimediów zostaną pominięte w tej kopii zapasowej.</string>
+    <string name="BackupMediaSelection__photos">Zdjęcia i podglądy obrazów</string>
+    <string name="BackupMediaSelection__videos">Filmy</string>
+    <string name="BackupMediaSelection__audio">Audio i wiadomości głosowe</string>
+    <string name="BackupMediaSelection__files">Inne pliki</string>
+    <string name="BackupMediaSelection__connection_changed">Połączenie Barkup uległo zmianie. Otwórz Barkup ponownie, aby rozpocząć kopię.</string>
+    <string name="BackupMediaSelection__queueing">Dodawanie kopii do kolejki…</string>
+    <string name="BackupMediaSelection__rotation_in_progress">Kod odzyskiwania kopii zapasowej jest właśnie aktualizowany. Spróbuj ponownie po zakończeniu.</string>
+    <string name="BackupMediaSelection__queue_failed">Nie udało się dodać kopii do kolejki. Spróbuj ponownie.</string>
+</resources>

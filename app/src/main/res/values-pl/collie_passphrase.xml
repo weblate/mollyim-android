@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ColliePassphrasePrompt__recovery_guidance">Jeśli odblokowywanie nadal nie działa, zapisz dziennik debugowania lub skontaktuj się z pomocą.</string>
+</resources>

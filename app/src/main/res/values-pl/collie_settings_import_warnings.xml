@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="SettingsImport__prune">Wiadomości starsze niż %1$s dni zostaną usunięte podczas następnego czyszczenia.</string>
+    <string name="SettingsImport__direct">Ruch będzie łączony bezpośrednio, bez proxy.</string>
+    <string name="SettingsImport__orbot">Ruch zostanie natychmiast skierowany przez Orbot. Sprawdź, czy działa.</string>
+    <string name="SettingsImport__socks">Ruch zostanie natychmiast skierowany przez %1$s:%2$s. Sprawdź, czy proxy działa.</string>
+    <string name="SettingsImport__delivery">Dostarczanie powiadomień przełączy się na %1$s. Sprawdź połączenie po imporcie.</string>
+    <string name="SettingsImport__round_sync">Kopie zapasowe będą uruchamiać zadanie Round Sync na tym telefonie.</string>
+    <string name="SettingsImport__round_sync_setup">Zainstaluj Round Sync i wybierz lokalne zadanie, aby zacząć synchronizację.</string>
+    <string name="SettingsImport__wipe_logs">Istniejące dzienniki debugowania zostaną usunięte.</string>
+    <string name="SettingsImport__backup_auth">Dostęp do kodu kopii zapasowej nie będzie już wymagać odblokowania blokadą ekranu.</string>
+    <string name="SettingsImport__biometrics">Blokada biometryczna ekranu zostanie wyłączona.</string>
+    <string name="SettingsImport__dormant">Ta zasada pozostanie nieaktywna, dopóki nie włączysz blokady hasłem na tym telefonie.</string>
+    <string name="SettingsImport__translation">Tłumaczenie będzie udostępniać tekst czatu zweryfikowanemu dostawcy tłumaczeń na tym telefonie.</string>
+    <string name="SettingsImport__on_demand">Zmienia moment uruchamiania silnika połączeń.</string>
+    <string name="SettingsImport__enable_calls">Ponownie włącza połączenia na tym urządzeniu. Potwierdź, że chcesz znieść to ograniczenie.</string>
+    <string name="SettingsImport__allow_calls">Zezwala na połączenia przychodzące i kończy aktywne połączenie. Potwierdź nadanie tego uprawnienia.</string>
+    <string name="SettingsImport__end_call">Zmiana uprawnień połączeń kończy aktywne połączenie.</string>
+</resources>

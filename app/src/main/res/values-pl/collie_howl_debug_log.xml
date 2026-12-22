@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieHowlDebugLog__upload_action">Szyfrowane przesyłanie</string>
+    <string name="CollieHowlDebugLog__dialog_title">Szyfrowane przesyłanie dziennika</string>
+    <string name="CollieHowlDebugLog__dialog_message">Oczyszczony dziennik debugowania jest kompresowany (gzip) i szyfrowany na tym urządzeniu za pomocą age v1 (X25519) przed wysłaniem do skonfigurowanej skrzynki Collie Howl (maks. 5 MiB).</string>
+    <string name="CollieHowlDebugLog__endpoint_hint">Adres URL skrzynki (HTTPS)</string>
+    <string name="CollieHowlDebugLog__recipient_hint">Klucz publiczny odbiorcy age (age1…)</string>
+    <string name="CollieHowlDebugLog__key_id_hint">ID klucza (opcjonalnie; domyślnie odbiorca)</string>
+    <string name="CollieHowlDebugLog__upload_confirm">Zaszyfruj i wyślij</string>
+    <string name="CollieHowlDebugLog__receipt_title">Przesłano zaszyfrowany dziennik</string>
+    <string name="CollieHowlDebugLog__receipt_subtitle">Wygasa %1$s · %2$s</string>
+    <string name="CollieHowlDebugLog__copy_id">Kopiuj ID</string>
+    <string name="CollieHowlDebugLog__copy_receipt">Kopiuj szczegóły</string>
+    <string name="CollieHowlDebugLog__clipboard_id_label">ID potwierdzenia dziennika Howl</string>
+    <string name="CollieHowlDebugLog__clipboard_details_label">Potwierdzenie dziennika Howl</string>
+    <string name="CollieHowlDebugLog__error_invalid_config">Wpisz poprawny adres HTTPS skrzynki, klucz publiczny age1… i ID klucza.</string>
+    <string name="CollieHowlDebugLog__error_too_large">Zaszyfrowany dziennik przekracza limit 5 MiB. Zapisz go lub udostępnij lokalnie.</string>
+    <string name="CollieHowlDebugLog__error_redirect">Przesyłanie odrzucone, ponieważ adres skrzynki zwrócił przekierowanie HTTP.</string>
+    <string name="CollieHowlDebugLog__error_rate_limited">Skrzynka ograniczyła liczbę przesyłań. Poczekaj chwilę i spróbuj ponownie.</string>
+    <string name="CollieHowlDebugLog__error_quota">Limit miejsca w skrzynce został przekroczony. Zapisz lub udostępnij dziennik lokalnie.</string>
+    <string name="CollieHowlDebugLog__error_network">Nie udało się połączyć ze skrzynką przy obecnych ustawieniach sieci Collie. Spróbuj ponownie.</string>
+    <string name="CollieHowlDebugLog__error_upload">Nie udało się wysłać zaszyfrowanego dziennika. Sprawdź dane skrzynki i spróbuj ponownie.</string>
+</resources>

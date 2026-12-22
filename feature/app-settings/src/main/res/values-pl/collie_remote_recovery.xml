@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RemoteRecoverySettings__title">Zdalna blokada i wymazywanie</string>
+    <string name="RemoteRecoverySettings__summary">Zablokuj Collie lub wymaż jego dane z komputera.</string>
+    <string name="RemoteRecoverySettings__description">Jeśli zgubisz ten telefon, użyj Collie Pack na komputerze, aby zablokować Collie lub wymazać wszystkie jego dane. To działa także po odłączeniu telefonu od Signal.</string>
+    <string name="RemoteRecoverySettings__auth_prompt">Odblokuj, aby zmienić zdalną blokadę i wymazywanie</string>
+    <string name="RemoteRecoverySettings__scan">Zeskanuj kod z Collie Pack</string>
+    <string name="RemoteRecoverySettings__scan_summary">W Collie Pack otwórz Zdalna blokada i wymazywanie i wybierz Dodaj telefon.</string>
+    <string name="RemoteRecoverySettings__enter_key">Wpisz kod zamiast tego</string>
+    <string name="RemoteRecoverySettings__key_dialog_title">Kod z Collie Pack</string>
+    <string name="RemoteRecoverySettings__key_dialog_label">Kod</string>
+    <string name="RemoteRecoverySettings__invalid_key">To nie jest kod z Collie Pack.</string>
+    <string name="RemoteRecoverySettings__key_dialog_action">Sparuj</string>
+    <string name="RemoteRecoverySettings__old_pairing">Ten telefon używa starszej konfiguracji. Sparuj go ponownie, aby ją zastąpić.</string>
+    <string name="RemoteRecoverySettings__status_choose">Sparowano. Wybierz, co komputer może zrobić.</string>
+    <string name="RemoteRecoverySettings__status_address">Oczekiwanie na adres z aplikacji push.</string>
+    <string name="RemoteRecoverySettings__status_approve">Zatwierdź ten telefon w Collie Pack. Sprawdź, czy pokazuje ten sam kod telefonu.</string>
+    <string name="RemoteRecoverySettings__status_ready">Gotowe</string>
+    <string name="RemoteRecoverySettings__status_title">Stan</string>
+    <string name="RemoteRecoverySettings__phone_code">Kod telefonu</string>
+    <string name="RemoteRecoverySettings__computer_code">Kod komputera</string>
+    <string name="RemoteRecoverySettings__lock_title">Zdalna blokada</string>
+    <string name="RemoteRecoverySettings__lock_summary">Zablokuj Collie. Hasło ponownie je odblokuje.</string>
+    <string name="RemoteRecoverySettings__lock_requires_passphrase">Najpierw włącz blokadę hasłem w ustawieniach prywatności.</string>
+    <string name="RemoteRecoverySettings__erase_title">Zdalne wymazywanie</string>
+    <string name="RemoteRecoverySettings__erase_summary">Trwale wymaż wszystkie dane Collie na tym telefonie.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_title">Zezwolić na zdalne wymazywanie?</string>
+    <string name="RemoteRecoverySettings__erase_confirm_body">Komputer będzie mógł wymazać wszystkie wiadomości, klucze i ustawienia Collie na tym telefonie bez pytania tutaj. Nie można tego cofnąć. Kopia zapasowa Signal jest osobna i nie tworzy się automatycznie.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_action">Zezwól</string>
+    <string name="RemoteRecoverySettings__copy_details">Kopiuj szczegóły parowania</string>
+    <string name="RemoteRecoverySettings__copy_details_summary">Wklej je do Collie Pack, jeśli telefon się tam nie pojawia.</string>
+    <string name="RemoteRecoverySettings__copied">Skopiowano</string>
+    <string name="RemoteRecoverySettings__remove">Usuń parowanie</string>
+    <string name="RemoteRecoverySettings__remove_confirm_title">Usunąć parowanie?</string>
+    <string name="RemoteRecoverySettings__remove_confirm_body">Komputer nie będzie już mógł zablokować Collie ani wymazać jego danych na tym telefonie.</string>
+    <string name="RemoteRecoverySettings__remove_confirm_action">Usuń</string>
+    <string name="RemoteRecoverySettings__delivery_note">Polecenia docierają, gdy telefon jest online. Collie Pack może pokazać, że polecenie zostało wysłane, ale nie to, że telefon je wykonał. Anulowane wymazywanie może nadal się wykonać przez ok. 6 godzin, jeśli zostało już wysłane.</string>
+    <string name="RemoteRecoverySettings__scan_instructions">Zeskanuj kod wyświetlany w Collie Pack w sekcji Zdalna blokada i wymazywanie.</string>
+    <string name="RemoteRecoverySettings__error_no_push">Najpierw skonfiguruj powiadomienia push w Collie.</string>
+    <string name="RemoteRecoverySettings__error_no_account">Najpierw zarejestruj lub połącz Signal na tym telefonie.</string>
+    <string name="RemoteRecoverySettings__error_save_failed">Nie udało się zapisać zmiany. Spróbuj ponownie.</string>
+</resources>

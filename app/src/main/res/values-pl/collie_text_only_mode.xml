@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ChatTextOnlyMode__title">Tryb tylko tekstowy</string>
+    <string name="ChatTextOnlyMode__description">Blokuj automatyczne pobieranie multimediów, pytaj przed ich otwarciem i ukryj przyciski załączników oraz wiadomości głosowych.</string>
+    <string name="ChatTextOnlyMode__composer_hint">Wiadomość tylko tekstowa</string>
+    <string name="ChatTextOnlyMode__confirm_download_title">Pobrać multimedia w czacie tekstowym?</string>
+    <string name="ChatTextOnlyMode__confirm_download_message">Tryb tylko tekstowy jest włączony dla tego czatu, aby uniknąć automatycznego pobierania i dekodowania multimediów. Mimo to pobrać załącznik?</string>
+    <string name="ChatTextOnlyMode__confirm_download_action">Pobierz</string>
+    <string name="ChatTextOnlyMode__confirm_open_title">Otworzyć multimedia w czacie tekstowym?</string>
+    <string name="ChatTextOnlyMode__confirm_open_message">Tryb tylko tekstowy jest włączony dla tego czatu, aby ograniczyć dekodowanie multimediów. Mimo to otworzyć multimedia?</string>
+    <string name="ChatTextOnlyMode__confirm_open_action">Otwórz</string>
+    <string name="ChatTextOnlyMode__media_blocked_toast">Tryb tylko tekstowy jest włączony dla tego czatu.</string>
+</resources>

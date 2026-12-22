@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupFolderChange__changed">Nowe kopie zapasowe będą zapisywane w tym folderze. Starsze pozostaną w poprzednim.</string>
+    <string name="BackupFolderChange__changed_round_sync">Nowe kopie zapasowe będą zapisywane w tym folderze. Starsze pozostaną w poprzednim. Zaktualizuj zadanie Round Sync, aby kopiowało z nowego folderu.</string>
+    <string name="BackupFolderChange__failed">Collie nie może zapisywać w tym folderze. Folder kopii zapasowych nie został zmieniony.</string>
+</resources>

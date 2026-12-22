@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaOverviewScreen__remove_attachment">Usuń załącznik, zachowaj wiadomość</string>
+    <string name="MediaOverviewScreen__remove_files">Usuń pliki</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_title">
+        <item quantity="one">Usunąć załącznik?</item>
+        <item quantity="few">Usunąć załączniki?</item>
+        <item quantity="many">Usunąć załączniki?</item>
+        <item quantity="other">Usunąć załączniki?</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_message">
+        <item quantity="one">Usunąć %1$d załącznik z wiadomości na tym urządzeniu? Wiadomość, tekst i reakcje pozostaną ze znacznikiem usunięcia załącznika.\n\nNie można tego tutaj cofnąć. Kopie na innych urządzeniach, w innych wiadomościach, w historii edycji i w istniejących kopiach zapasowych zostaną zachowane.</item>
+        <item quantity="few">Usunąć te %1$d załączniki z wiadomości na tym urządzeniu? Wiadomości, tekst i reakcje pozostaną ze znacznikami usunięcia załącznika.\n\nNie można tego tutaj cofnąć. Kopie na innych urządzeniach, w innych wiadomościach, w historii edycji i w istniejących kopiach zapasowych zostaną zachowane.</item>
+        <item quantity="many">Usunąć te %1$d załączników z wiadomości na tym urządzeniu? Wiadomości, tekst i reakcje pozostaną ze znacznikami usunięcia załącznika.\n\nNie można tego tutaj cofnąć. Kopie na innych urządzeniach, w innych wiadomościach, w historii edycji i w istniejących kopiach zapasowych zostaną zachowane.</item>
+        <item quantity="other">Usunąć te %1$d załącznika z wiadomości na tym urządzeniu? Wiadomości, tekst i reakcje pozostaną ze znacznikami usunięcia załącznika.\n\nNie można tego tutaj cofnąć. Kopie na innych urządzeniach, w innych wiadomościach, w historii edycji i w istniejących kopiach zapasowych zostaną zachowane.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_button">
+        <item quantity="one">Usuń załącznik</item>
+        <item quantity="few">Usuń załączniki</item>
+        <item quantity="many">Usuń załączniki</item>
+        <item quantity="other">Usuń załączniki</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__removing_attachments">
+        <item quantity="one">Usuwanie załącznika…</item>
+        <item quantity="few">Usuwanie załączników…</item>
+        <item quantity="many">Usuwanie załączników…</item>
+        <item quantity="other">Usuwanie załączników…</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_complete">
+        <item quantity="one">Wiadomość zachowano</item>
+        <item quantity="few">Wiadomości zachowano</item>
+        <item quantity="many">Wiadomości zachowano</item>
+        <item quantity="other">Wiadomości zachowano</item>
+    </plurals>
+    <string name="MediaOverviewScreen__remove_attachments_partial">Część załączników zachowano</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_error">
+        <item quantity="one">Nie udało się usunąć załącznika</item>
+        <item quantity="few">Nie udało się usunąć załączników</item>
+        <item quantity="many">Nie udało się usunąć załączników</item>
+        <item quantity="other">Nie udało się usunąć załączników</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_result">
+        <item quantity="one">Usunięto %1$d z %2$d załącznika. Wiadomość i tekst zostały zachowane.</item>
+        <item quantity="few">Usunięto %1$d z %2$d załączników. Wiadomości i tekst zostały zachowane.</item>
+        <item quantity="many">Usunięto %1$d z %2$d załączników. Wiadomości i tekst zostały zachowane.</item>
+        <item quantity="other">Usunięto %1$d z %2$d załącznika. Wiadomości i tekst zostały zachowane.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_skipped">
+        <item quantity="one">Załączniki już usunięte lub niedostępne do usunięcia: %1$d. Nie udało się usunąć: %2$d. Możesz zaznaczyć pozostałe pliki i spróbować ponownie.</item>
+        <item quantity="few">Załączniki już usunięte lub niedostępne do usunięcia: %1$d. Nie udało się usunąć: %2$d. Możesz zaznaczyć pozostałe pliki i spróbować ponownie.</item>
+        <item quantity="many">Załączniki już usunięte lub niedostępne do usunięcia: %1$d. Nie udało się usunąć: %2$d. Możesz zaznaczyć pozostałe pliki i spróbować ponownie.</item>
+        <item quantity="other">Załączniki już usunięte lub niedostępne do usunięcia: %1$d. Nie udało się usunąć: %2$d. Możesz zaznaczyć pozostałe pliki i spróbować ponownie.</item>
+    </plurals>
+</resources>

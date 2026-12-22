@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StickerImport_create">Utwórz pakiet naklejek</string>
+    <string name="StickerImport_title">Nazwa pakietu</string>
+    <string name="StickerImport_author">Autor</string>
+    <string name="StickerImport_emoji">Emoji dla naklejki %1$d</string>
+    <string name="StickerImport_publish">Prześlij pakiet</string>
+    <string name="StickerImport_uploading">Przesyłanie pakietu naklejek…</string>
+    <string name="StickerImport_created">Przesłano pakiet naklejek.</string>
+    <string name="StickerImport_failed">Nie udało się przesłać pakietu naklejek. Spróbuj ponownie.</string>
+    <string name="StickerImport_invalid_selection">Nie udało się użyć wybranych obrazów. Wybierz do 200 nieruchomych obrazów PNG lub WebP.</string>
+</resources>
