@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupQr__instructions">În Collie Pack, deschide Backup-uri criptate. Scanează codul de pe computer sau lipește o ofertă de împerechere. Conectează-te doar la un computer de încredere.</string>
+    <string name="BarkupQr__scan">Scanează codul QR</string>
+    <string name="BarkupQr__stop">Închide camera</string>
+    <string name="BarkupQr__camera">Permite accesul la cameră pentru a scana un cod sau lipește oferta mai jos.</string>
+    <string name="BarkupQr__restore">Restaurează de pe computer</string>
+    <string name="BarkupQr__scan_restore">Scanează un cod nou de pe computer. Restaurarea poate folosi tunelul public de notificări dacă este activat. Ține la îndemână codul de recuperare.</string>
+    <string name="BarkupQr__tunnel">Când nu ești acasă, backup-urile criptate pot circula și prin %1$s.</string>
+</resources>

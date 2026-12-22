@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupMediaSelection__title">Velg medier for sikkerhetskopien</string>
+    <string name="BackupMediaSelection__description">Meldingstekst, bildetekster, klistremerkemeldinger og samtalebakgrunner beholdes. Utelatte meldingsvedlegg vises som utilgjengelige etter gjenoppretting.</string>
+    <string name="BackupMediaSelection__none_selected">Alle oppførte mediekategorier utelates fra denne sikkerhetskopien.</string>
+    <string name="BackupMediaSelection__photos">Bilder og bildeforhåndsvisninger</string>
+    <string name="BackupMediaSelection__videos">Videoer</string>
+    <string name="BackupMediaSelection__audio">Lyd og talemeldinger</string>
+    <string name="BackupMediaSelection__files">Andre filer</string>
+    <string name="BackupMediaSelection__connection_changed">Barkup-tilkoblingen ble endret. Åpne Barkup på nytt for å starte en sikkerhetskopi.</string>
+    <string name="BackupMediaSelection__queueing">Legger sikkerhetskopi i kø…</string>
+    <string name="BackupMediaSelection__rotation_in_progress">Sikkerhetskoden for sikkerhetskopier blir oppdatert. Prøv igjen når oppdateringen er ferdig.</string>
+    <string name="BackupMediaSelection__queue_failed">Kunne ikke legge sikkerhetskopien i kø. Prøv igjen.</string>
+</resources>

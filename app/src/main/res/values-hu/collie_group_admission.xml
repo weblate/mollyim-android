@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupAdmission__refresh_membership">Tagság ellenőrzése</string>
+    <string name="MessageRequestBottomView_group_admission_checking">A csoportmeghívási beállításaid visszatartják ezt a csoportot a tagok ellenőrzéséig. Csatlakozás előtt ellenőrizd a tagságot, hogy lásd, kik vannak benne.</string>
+    <string name="MessageRequestBottomView_group_admission_review">A csoportmeghívási beállításaid felülvizsgálatra visszatartották ezt a csoportot. Fogadd el a csatlakozáshoz, és oszd meg a neved és a fotód a tagokkal.</string>
+</resources>

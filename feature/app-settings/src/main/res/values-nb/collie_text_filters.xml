@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__text_filters">Tekstfiltre</string>
+    <string name="CollieSettings__text_filters_summary">Skjul meldinger som inneholder ord eller uttrykk du velger.</string>
+    <string name="CollieSettings__text_filters_off">Av</string>
+    <plurals name="CollieSettings__text_filters_active_count">
+        <item quantity="one">%d filter</item>
+        <item quantity="other">%d filtre</item>
+    </plurals>
+</resources>

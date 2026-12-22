@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CallPermissions__calling_restricted">Apelurile nu sunt disponibile cu permisiunile actuale. Verifică Setări → Collie → Protecție sporită → Apeluri.</string>
+    <string name="CallPermissions__calling_disabled_on_device">Apelurile sunt dezactivate pe acest dispozitiv</string>
+    <string name="CallPermissions__starting_call">Se inițiază apelul…</string>
+</resources>

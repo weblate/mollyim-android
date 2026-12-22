@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__privacy">Adatvédelem</string>
+    <string name="GroupPrivacySettings__title">Csoportok</string>
+    <string name="GroupPrivacySettings__summary">Válaszd ki, kiknek az új csoporthoz adásai igényelnek felülvizsgálatot ezen az eszközön.</string>
+    <string name="GroupPrivacySettings__who_can_add">Ki adhat hozzá felülvizsgálat nélkül?</string>
+    <string name="GroupPrivacySettings__signal_default">Meglévő Signal-viselkedés</string>
+    <string name="GroupPrivacySettings__signal_default_description">A Signal szokásos ellenőrzései a megbízható emberekre és csoportokra.</string>
+    <string name="GroupPrivacySettings__contacts">Kontaktok ezen az eszközön</string>
+    <string name="GroupPrivacySettings__contacts_description">Csoporthoz adás engedélyezése az eszköz kontaktjai között szereplőktől. A többiekét felül kell vizsgálnod.</string>
+    <string name="GroupPrivacySettings__selected">Csak kiválasztottak</string>
+    <string name="GroupPrivacySettings__selected_description">Csoporthoz adás engedélyezése csak az alább felsoroltaktól. Mindenki másét felül kell vizsgálnod.</string>
+    <string name="GroupPrivacySettings__ask">Mindig kérdezzen</string>
+    <string name="GroupPrivacySettings__ask_description">Minden új csoporthoz adás felülvizsgálata, mielőtt használnád a csoportot ezen az eszközön.</string>
+    <string name="GroupPrivacySettings__local_scope">Ezek a vezérlők csak erre a Collie-telepítésre vonatkoznak. Nem akadályozzák meg, hogy valaki felvegye a fiókodat a szolgáltatáson, és nem módosítják a társított eszközeid működését.</string>
+    <string name="GroupPrivacySettings__review_scope">A felülvizsgálatra visszatartott csoportok a beállítás módosítása után is visszatartva maradnak. Nyisd meg a csoportot a felülvizsgálathoz. A már elfogadást igénylő meghívások továbbra is jóváhagyást kérnek, még a kiválasztottaktól is.</string>
+    <string name="GroupPrivacySettings__contacts_permission">A kontaktokhoz való hozzáférés ki van kapcsolva. A Collie nem tudja ellenőrizni, ki szerepel ezen az eszközön, így az új hozzáadások felülvizsgálatot igényelnek. A hozzáférést az Android alkalmazásengedélyeiben engedélyezheted.</string>
+    <string name="GroupPrivacySettings__unknown_actor">Ha a Collie nem tudja azonosítani, ki adott hozzá, a csoport felülvizsgálatot igényel. Valaki kiválasztása soha nem bírálja felül a tiltást.</string>
+    <string name="GroupPrivacySettings__chosen_people">Kiválasztott emberek</string>
+    <string name="GroupPrivacySettings__choose_people">Emberek kiválasztása</string>
+    <string name="GroupPrivacySettings__choose_people_description">Adj hozzá olyan regisztrált embereket, akiket ismersz. Alább eltávolíthatod őket.</string>
+    <string name="GroupPrivacySettings__empty_list">Nincs kiválasztott ember. Az új csoporthoz adások felülvizsgálatot igényelnek.</string>
+    <string name="GroupPrivacySettings__unavailable_person">Nem elérhető kontakt</string>
+    <string name="GroupPrivacySettings__contact_details_unavailable">Kontaktadatok nem érhetők el</string>
+    <string name="GroupPrivacySettings__person_ineligible">Jelenleg nem jogosult. A személytől érkező hozzáadások továbbra is felülvizsgálatot igényelnek.</string>
+    <string name="GroupPrivacySettings__remove_person">%1$s eltávolítása a kiválasztott emberek közül</string>
+    <string name="GroupPrivacySettings__loading">Csoportvezérlők betöltése…</string>
+    <string name="GroupPrivacySettings__saving">Mentés…</string>
+    <string name="GroupPrivacySettings__load_failed">Nem sikerült betölteni a csoportvezérlőket. Próbáld újra.</string>
+    <string name="GroupPrivacySettings__save_failed">Nem sikerült menteni a módosítást. Továbbra is az előző beállítás látható.</string>
+    <string name="GroupPrivacySettings__retry">Próbáld újra</string>
+    <string name="ChooseGroupPeople__description">Válassz regisztrált embereket, akik felülvizsgálat nélkül adhatnak hozzá, ha a „Csak kiválasztottak” beállítás aktív. Ez nem küld nekik üzenetet.</string>
+    <string name="ChooseGroupPeople__add">Emberek hozzáadása</string>
+    <plurals name="ChooseGroupPeople__selected">
+        <item quantity="one">%1$d személy kiválasztva</item>
+        <item quantity="other">%1$d személy kiválasztva</item>
+    </plurals>
+    <string name="ChooseGroupPeople__ineligible">Válassz ismert Signal-azonosítóval rendelkező, regisztrált személyt. Letiltott vagy rejtett emberek, a saját fiókod és csoportok nem adhatók hozzá.</string>
+    <string name="ChooseGroupPeople__identity_changed">Egy kiválasztott személy azonosítója vagy elérhetősége megváltozott. Lépj vissza, és válaszd ki újra. Senkit nem adtunk hozzá.</string>
+    <string name="ChooseGroupPeople__save_failed">Nem sikerült megerősíteni a módosítás mentését. Újrapróbálkozás előtt lépj vissza a lista újratöltéséhez.</string>
+</resources>

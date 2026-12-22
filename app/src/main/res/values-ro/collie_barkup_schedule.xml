@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupSchedule__title">Program și utilizare date</string>
+    <string name="BarkupSchedule__chip_unmetered">Doar necontorizată</string>
+    <string name="BarkupSchedule__chip_charging">La încărcare</string>
+    <string name="BarkupSchedule__chip_hours">Ore de backup</string>
+    <string name="BarkupSchedule__advanced">Condiții avansate</string>
+    <string name="BarkupSchedule__start">De la %1$s</string>
+    <string name="BarkupSchedule__end">Până la %1$s</string>
+    <string name="BarkupSchedule__local">Așteaptă un backup local nou</string>
+    <string name="BarkupSchedule__vpn">Permite VPN contorizat peste Wi-Fi necontorizat</string>
+    <string name="BarkupSchedule__manual">Backup-urile manuale respectă în continuare limitele de date și așteaptă finalizarea backup-urilor locale.</string>
+    <string name="BarkupSchedule__waiting_window">Se așteaptă orele de backup</string>
+    <string name="BarkupSchedule__waiting_local">Se așteaptă un backup local</string>
+    <string name="BarkupSchedule__waiting_power">Se așteaptă alimentarea</string>
+    <string name="BarkupSchedule__waiting_network">Se așteaptă conexiunea</string>
+    <string name="BarkupSchedule__waiting_metered">Se așteaptă o conexiune necontorizată</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__text_filters">Szövegszűrők</string>
+    <string name="CollieSettings__text_filters_summary">A választott szavakra vagy kifejezésekre illeszkedő üzenetek összecsukása.</string>
+    <string name="CollieSettings__text_filters_off">Ki</string>
+    <plurals name="CollieSettings__text_filters_active_count">
+        <item quantity="one">%d szűrő</item>
+        <item quantity="other">%d szűrő</item>
+    </plurals>
+</resources>

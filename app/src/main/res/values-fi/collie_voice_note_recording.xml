@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceNoteRecording__pause">Keskeytä äänitys</string>
+    <string name="CollieVoiceNoteRecording__resume">Jatka äänitystä</string>
+    <string name="CollieVoiceNoteRecording__paused_badge">Keskeytetty</string>
+    <string name="CollieVoiceNoteRecording__paused">Äänitys keskeytetty</string>
+    <string name="CollieVoiceNoteRecording__recording">Äänitetään ääniviestiä</string>
+</resources>

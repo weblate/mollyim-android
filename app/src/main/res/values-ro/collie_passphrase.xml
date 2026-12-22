@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ColliePassphrasePrompt__recovery_guidance">Dacă deblocarea eșuează în continuare, salvează un jurnal de depanare sau contactează asistența.</string>
+</resources>

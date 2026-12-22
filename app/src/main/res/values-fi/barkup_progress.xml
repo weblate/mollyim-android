@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupProgress__last">Viimeisin onnistunut varmuuskopio · %1$s</string>
+    <string name="BarkupProgress__reused_caption">%1$s jo tallennettu tietokoneelle</string>
+    <string name="BarkupProgress__increment">Uusi media · %1$s / %2$s</string>
+    <string name="BarkupProgress__finishing">Viimeistellään…</string>
+    <string name="BarkupProgress__offline">Ei tavoitettavissa</string>
+    <string name="BarkupProgress__online_short">Yhdistetty</string>
+    <string name="BarkupProgress__online_via">Yhdistetty: %1$s</string>
+    <string name="BarkupProgress__missing">Varmuuskopiointi keskeytyi. Osa valitusta mediasta ei ole saatavilla tässä puhelimessa. Lataa se tai valitse vähemmän mediaa ja yritä uudelleen.</string>
+</resources>

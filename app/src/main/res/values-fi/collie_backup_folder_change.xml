@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupFolderChange__changed">Uudet varmuuskopiot tallennetaan tähän kansioon. Aiemmat varmuuskopiot jäävät vanhaan kansioon.</string>
+    <string name="BackupFolderChange__changed_round_sync">Uudet varmuuskopiot tallennetaan tähän kansioon. Aiemmat varmuuskopiot jäävät vanhaan kansioon. Päivitä Round Sync -tehtäväsi kopioimaan uudesta kansiosta.</string>
+    <string name="BackupFolderChange__failed">Collie ei voi tallentaa tähän kansioon. Varmuuskopiokansiotasi ei muutettu.</string>
+</resources>

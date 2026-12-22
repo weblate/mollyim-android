@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieHowlDebugLog__upload_action">Încărcare criptată</string>
+    <string name="CollieHowlDebugLog__dialog_title">Încărcare criptată jurnal</string>
+    <string name="CollieHowlDebugLog__dialog_message">Jurnalul de depanare curățat este comprimat cu gzip și criptat pe acest dispozitiv cu age v1 (X25519) înainte de a fi încărcat într-un folder de încărcare Collie Howl configurat (max. 5 MiB).</string>
+    <string name="CollieHowlDebugLog__endpoint_hint">URL folder de încărcare (HTTPS)</string>
+    <string name="CollieHowlDebugLog__recipient_hint">Cheia publică age a destinatarului (age1…)</string>
+    <string name="CollieHowlDebugLog__key_id_hint">ID cheie (opțional; implicit destinatarul)</string>
+    <string name="CollieHowlDebugLog__upload_confirm">Criptează și încarcă</string>
+    <string name="CollieHowlDebugLog__receipt_title">Jurnal de depanare criptat și încărcat</string>
+    <string name="CollieHowlDebugLog__receipt_subtitle">Expiră %1$s · %2$s</string>
+    <string name="CollieHowlDebugLog__copy_id">Copiază ID-ul</string>
+    <string name="CollieHowlDebugLog__copy_receipt">Copiază detaliile</string>
+    <string name="CollieHowlDebugLog__clipboard_id_label">ID chitanță jurnal de depanare Howl</string>
+    <string name="CollieHowlDebugLog__clipboard_details_label">Chitanță jurnal de depanare Howl</string>
+    <string name="CollieHowlDebugLog__error_invalid_config">Introdu un URL HTTPS valid pentru folderul de încărcare, o cheie publică age1… și un ID de cheie.</string>
+    <string name="CollieHowlDebugLog__error_too_large">Jurnalul criptat depășește limita de 5 MiB. Salvează-l sau distribuie-l local.</string>
+    <string name="CollieHowlDebugLog__error_redirect">Încărcare respinsă deoarece URL-ul folderului de încărcare a returnat o redirecționare HTTP.</string>
+    <string name="CollieHowlDebugLog__error_rate_limited">Serverul a limitat temporar această încărcare. Așteaptă și încearcă din nou.</string>
+    <string name="CollieHowlDebugLog__error_quota">Spațiul folderului de încărcare este plin. Salvează sau distribuie jurnalul local.</string>
+    <string name="CollieHowlDebugLog__error_network">Nu s-a putut accesa folderul de încărcare folosind setările de rețea Collie. Încearcă din nou.</string>
+    <string name="CollieHowlDebugLog__error_upload">Încărcarea criptată a jurnalului a eșuat. Verifică detaliile folderului de încărcare și încearcă din nou.</string>
+</resources>

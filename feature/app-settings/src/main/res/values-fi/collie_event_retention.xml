@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ManageStorageSettings__expire_timer_notices">Poista ajastinmuutosilmoitukset automaattisesti</string>
+    <string name="ManageStorageSettings__expire_timer_notices_description">Tässä laitteessa uudet ilmoitukset vanhenevat ilmoittamansa ajastimen jälkeen. Ajastimen sammuttavat ilmoitukset käyttävät aiempaa ajastinta. Voit ohittaa tämän kussakin keskustelussa.</string>
+</resources>

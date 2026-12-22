@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieAttachmentRemoval_action">Elimină atașamentele, păstrează mesajele</string>
+    <string name="CollieAttachmentRemoval_short_action">Elimină fișiere</string>
+    <string name="CollieAttachmentRemoval_confirm">Elimini atașamentele?</string>
+    <plurals name="CollieAttachmentRemoval_confirmation">
+        <item quantity="one">Elimini acest atașament din mesaj pe acest dispozitiv? Mesajul, textul și reacțiile vor rămâne, cu un marcaj de atașament eliminat.\n\nAceastă acțiune nu poate fi anulată aici. Copiile de pe alte dispozitive, din alte mesaje, din istoricul editărilor și din backup-urile existente sunt păstrate.</item>
+        <item quantity="few">Elimini aceste %1$d atașamente din mesajele lor pe acest dispozitiv? Mesajele, textul și reacțiile vor rămâne, cu marcaje de atașament eliminat.\n\nAceastă acțiune nu poate fi anulată aici. Copiile de pe alte dispozitive, din alte mesaje, din istoricul editărilor și din backup-urile existente sunt păstrate.</item>
+        <item quantity="other">Elimini aceste %1$d de atașamente din mesajele lor pe acest dispozitiv? Mesajele, textul și reacțiile vor rămâne, cu marcaje de atașament eliminat.\n\nAceastă acțiune nu poate fi anulată aici. Copiile de pe alte dispozitive, din alte mesaje, din istoricul editărilor și din backup-urile existente sunt păstrate.</item>
+    </plurals>
+    <string name="CollieAttachmentRemoval_remove">Elimină atașamentele</string>
+    <string name="CollieAttachmentRemoval_progress">Se elimină atașamentele</string>
+    <string name="CollieAttachmentRemoval_complete">Mesaje păstrate</string>
+    <string name="CollieAttachmentRemoval_partial">Unele atașamente au fost păstrate</string>
+    <string name="CollieAttachmentRemoval_error">Nu s-au putut elimina atașamentele</string>
+    <string name="CollieAttachmentRemoval_result">S-au eliminat %1$d din %2$d atașamente. Mesajele și textul au fost păstrate.</string>
+    <string name="CollieAttachmentRemoval_skipped">%1$d atașamente erau deja eliminate sau nu mai sunt eligibile. %2$d nu au putut fi eliminate. Poți selecta fișierele rămase și încerca din nou.</string>
+    <string name="CollieAttachmentRemoval_removed">Atașament eliminat</string>
+    <string name="CollieAttachmentRemoval_removed_short">Eliminat</string>
+    <string name="CollieAttachmentRemoval_interrupted">Operațiune întreruptă</string>
+    <string name="CollieAttachmentRemoval_interrupted_message">Operațiunea s-a oprit înainte de a se afișa rezultatul. Este posibil ca unele elemente să fi fost deja eliminate. Verifică fișierele media rămase înainte de a încerca din nou.</string>
+    <string name="CollieAttachmentRemoval_removed_explanation">Acest atașament a fost eliminat din acest mesaj pe acest dispozitiv. Mesajul și textul au fost păstrate.</string>
+    <string name="CollieAttachmentRemoval_unavailable">Acest atașament nu poate fi eliminat acum. Mesajul său nu a fost modificat.</string>
+    <string name="CollieAttachmentRemoval_success">Atașament eliminat. Mesajul și textul au fost păstrate.</string>
+    <string name="CollieAttachmentRemoval_delete_error">Unele elemente nu au putut fi șterse. Verifică fișierele media rămase înainte de a încerca din nou.</string>
+</resources>

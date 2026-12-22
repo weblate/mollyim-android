@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__text_filters">Filtre de text</string>
+    <string name="CollieSettings__text_filters_summary">Restrânge mesajele care conțin cuvinte sau expresii alese.</string>
+    <string name="CollieSettings__text_filters_off">Dezactivat</string>
+    <plurals name="CollieSettings__text_filters_active_count">
+        <item quantity="one">%d filtru</item>
+        <item quantity="few">%d filtre</item>
+        <item quantity="other">%d de filtre</item>
+    </plurals>
+</resources>

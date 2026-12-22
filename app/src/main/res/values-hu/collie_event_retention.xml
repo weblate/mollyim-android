@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TimerNoticeRetention__title">Időzítő-módosítási értesítések</string>
+    <string name="TimerNoticeRetention__description">Ez csak az új értesítésekre vonatkozik ezen az eszközön. Az időzítőt kikapcsoló értesítés az előző időzítőt használja.</string>
+    <string name="TimerNoticeRetention__device_default">Eszköz alapértelmezése</string>
+    <string name="TimerNoticeRetention__device_default_summary">Eszköz alapértelmezése · %1$s</string>
+    <string name="TimerNoticeRetention__device_default_short">Alapértelmezett</string>
+    <string name="TimerNoticeRetention__keep">Értesítések megtartása</string>
+    <string name="TimerNoticeRetention__keep_short">Megtartás</string>
+    <string name="TimerNoticeRetention__expire">Értesítések automatikus törlése</string>
+    <string name="TimerNoticeRetention__expire_short">Lejárat</string>
+</resources>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RemoteRecoverySettings__title">Etälukitus ja tyhjennys</string>
+    <string name="RemoteRecoverySettings__summary">Lukitse Collie tai tyhjennä sen tiedot tietokoneeltasi.</string>
+    <string name="RemoteRecoverySettings__description">Jos kadotat tämän puhelimen, lukitse Collie tai tyhjennä kaikki sen tiedot tietokoneesi Collie Packilla. Tämä toimii myös sen jälkeen, kun poistat puhelimen yhdistämisen Signalista.</string>
+    <string name="RemoteRecoverySettings__auth_prompt">Avaa lukitus muuttaaksesi etälukitusta ja tyhjennystä</string>
+    <string name="RemoteRecoverySettings__scan">Skannaa koodi Collie Packista</string>
+    <string name="RemoteRecoverySettings__scan_summary">Avaa Collie Packissa Etälukitus ja tyhjennys ja valitse Lisää puhelin.</string>
+    <string name="RemoteRecoverySettings__enter_key">Syötä koodi sen sijaan</string>
+    <string name="RemoteRecoverySettings__key_dialog_title">Koodi Collie Packista</string>
+    <string name="RemoteRecoverySettings__key_dialog_label">Koodi</string>
+    <string name="RemoteRecoverySettings__invalid_key">Tämä ei ole Collie Packin koodi.</string>
+    <string name="RemoteRecoverySettings__key_dialog_action">Parita</string>
+    <string name="RemoteRecoverySettings__old_pairing">Tämä puhelin käyttää yhä aiempaa määritystä. Korvaa se parittamalla uudelleen.</string>
+    <string name="RemoteRecoverySettings__status_choose">Paritettu. Valitse, mitä tietokoneesi voi tehdä.</string>
+    <string name="RemoteRecoverySettings__status_address">Odotetaan osoitetta push-sovellukseltasi.</string>
+    <string name="RemoteRecoverySettings__status_approve">Hyväksy tämä puhelin Collie Packissa. Tarkista, että siinä näkyy sama puhelinkoodi.</string>
+    <string name="RemoteRecoverySettings__status_ready">Valmis</string>
+    <string name="RemoteRecoverySettings__status_title">Tila</string>
+    <string name="RemoteRecoverySettings__phone_code">Puhelinkoodi</string>
+    <string name="RemoteRecoverySettings__computer_code">Tietokonekoodi</string>
+    <string name="RemoteRecoverySettings__lock_title">Etälukitus</string>
+    <string name="RemoteRecoverySettings__lock_summary">Lukitse Collie. Salalauseesi avaa sen uudelleen.</string>
+    <string name="RemoteRecoverySettings__lock_requires_passphrase">Ota salalauselukitus ensin käyttöön tietosuoja-asetuksissa.</string>
+    <string name="RemoteRecoverySettings__erase_title">Etätyhjennys</string>
+    <string name="RemoteRecoverySettings__erase_summary">Tyhjennä pysyvästi kaikki Collien tiedot tästä puhelimesta.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_title">Sallitaanko etätyhjennys?</string>
+    <string name="RemoteRecoverySettings__erase_confirm_body">Tietokoneesi voi tyhjentää kaikki Collien viestit, avaimet ja asetukset tästä puhelimesta kysymättä täällä. Tätä ei voi kumota. Signal-varmuuskopio on erillinen, eikä sitä luoda puolestasi.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_action">Salli</string>
+    <string name="RemoteRecoverySettings__copy_details">Kopioi paritustiedot</string>
+    <string name="RemoteRecoverySettings__copy_details_summary">Liitä ne Collie Packiin, jos puhelin ei näy siellä.</string>
+    <string name="RemoteRecoverySettings__copied">Kopioitu</string>
+    <string name="RemoteRecoverySettings__remove">Poista paritus</string>
+    <string name="RemoteRecoverySettings__remove_confirm_title">Poistetaanko paritus?</string>
+    <string name="RemoteRecoverySettings__remove_confirm_body">Tietokoneesi ei voi enää lukita Collieta eikä tyhjentää sen tietoja tästä puhelimesta.</string>
+    <string name="RemoteRecoverySettings__remove_confirm_action">Poista</string>
+    <string name="RemoteRecoverySettings__delivery_note">Komennot saapuvat, kun puhelin on verkossa. Collie Pack voi näyttää, että komento lähetettiin, mutta ei sitä, että puhelin toteutti sen. Peruuttamasi tyhjennys voi silti toteutua noin 6 tunnin ajan, jos se ehti jo lähteä.</string>
+    <string name="RemoteRecoverySettings__scan_instructions">Skannaa koodi, jonka Collie Pack näyttää kohdassa Etälukitus ja tyhjennys.</string>
+    <string name="RemoteRecoverySettings__error_no_push">Ota push-ilmoitukset ensin käyttöön Colliessa.</string>
+    <string name="RemoteRecoverySettings__error_no_account">Rekisteröi tai yhdistä Signal ensin tähän puhelimeen.</string>
+    <string name="RemoteRecoverySettings__error_save_failed">Muutosta ei voitu tallentaa. Yritä uudelleen.</string>
+</resources>

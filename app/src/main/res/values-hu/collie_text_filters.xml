@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TextFiltersDialog__title">Szövegszűrők</string>
+    <string name="TextFiltersDialog__description">Az illeszkedő üzenetek összecsukódnak a nyitott beszélgetésben, amíg fel nem feded őket. A szövegük továbbra is megjelenhet a keresésben, az értesítésekben, a csevegés-előnézetekben és az őket idéző válaszokban.</string>
+    <string name="TextFiltersDialog__add_label">Szó vagy kifejezés hozzáadása</string>
+    <string name="TextFiltersDialog__add_placeholder">pl. spoiler</string>
+    <string name="TextFiltersDialog__add_button">Hozzáadás</string>
+    <string name="TextFiltersDialog__add_button_disabled_state">Előbb írj be egy szót vagy kifejezést</string>
+    <string name="TextFiltersDialog__duplicate_notice">Már hozzáadva</string>
+    <plurals name="TextFiltersDialog__active_header">
+        <item quantity="one">Aktív szűrő (%d)</item>
+        <item quantity="other">Aktív szűrők (%d)</item>
+    </plurals>
+    <string name="TextFiltersDialog__empty_state">Még nincsenek szűrők. Adj hozzá egy szót vagy kifejezést fent.</string>
+    <string name="TextFiltersDialog__clear_all">Összes törlése</string>
+    <string name="TextFiltersDialog__remove_rule_cd">%1$s szűrő eltávolítása</string>
+    <string name="TextFiltersDialog__remove_rule_action">Szűrő eltávolítása</string>
+    <string name="TextFiltersDialog__edit_as_plain_text">Egyszerű szövegként</string>
+    <string name="TextFiltersDialog__plain_text_hint">Soronként egy szó vagy kifejezés</string>
+    <string name="TextFiltersDialog__plain_text_expanded_state">Kibontva</string>
+    <string name="TextFiltersDialog__plain_text_collapsed_state">Összecsukva</string>
+    <string name="TextFiltersDialog__inherited_global_title">Globális szűrőkből is aktív</string>
+    <string name="TextFiltersDialog__inherited_global_description">A Collie-beállításokban kezelt, írásvédett szabályok.</string>
+    <string name="TextFiltersDialog__inherited_rule_cd">Globális szűrő: %1$s (írásvédett)</string>
+    <string name="TextFiltersDialog__save">Mentés</string>
+    <string name="TextFiltersDialog__rules">Szavak és kifejezések</string>
+    <string name="ChatTextFiltersRow__description">Szűrők hozzáadása ehhez a csevegéshez ezen az eszközön.</string>
+    <string name="ChatTextFiltersRow__off">Ki</string>
+    <plurals name="ChatTextFiltersRow__active_count">
+        <item quantity="one">%d szűrő</item>
+        <item quantity="other">%d szűrő</item>
+    </plurals>
+    <string name="ConversationTextFilters__reveal">Szűrt üzenet megjelenítése</string>
+    <string name="ConversationTextFilters__hide_again">Elrejtés újra</string>
+</resources>

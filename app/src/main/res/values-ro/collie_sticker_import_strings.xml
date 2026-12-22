@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StickerImport_create">Creează pachet de autocolante</string>
+    <string name="StickerImport_title">Nume pachet</string>
+    <string name="StickerImport_author">Autor</string>
+    <string name="StickerImport_emoji">Emoji pentru autocolantul %1$d</string>
+    <string name="StickerImport_publish">Încarcă pachetul</string>
+    <string name="StickerImport_uploading">Se încarcă pachetul…</string>
+    <string name="StickerImport_created">Pachet de autocolante încărcat.</string>
+    <string name="StickerImport_failed">Nu s-a putut încărca pachetul. Încearcă din nou.</string>
+    <string name="StickerImport_invalid_selection">Nu s-au putut folosi imaginile selectate. Alege cel mult 200 de imagini statice PNG sau WebP.</string>
+</resources>

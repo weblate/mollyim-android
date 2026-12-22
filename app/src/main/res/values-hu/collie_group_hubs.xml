@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupHub__title">Csoportközpontok</string>
+    <string name="GroupHub__for_general">Csoportközpont</string>
+    <string name="GroupHub__new">Új központ</string>
+    <string name="GroupHub__edit_rooms">Szobák szerkesztése</string>
+    <string name="GroupHub__edit_rooms_for">Szobák szerkesztése: %1$s</string>
+    <string name="GroupHub__only_on_this_device">Csak ezen az eszközön</string>
+    <string name="GroupHub__empty_title">Kapcsolódó csoportok rendszerezése</string>
+    <string name="GroupHub__empty_body">Rendezd a kapcsolódó csevegéseket egy fő csoport alá a gyors váltáshoz.</string>
+    <string name="GroupHub__empty_body_no_groups">Csatlakozz egy csoporthoz központ létrehozásához.</string>
+    <string name="GroupHub__general">Általános</string>
+    <string name="GroupHub__rooms">Szobák</string>
+    <string name="GroupHub__choose_general_hint">Válaszd ki a központ fő csoportját. Csak ezen az eszközön.</string>
+    <string name="GroupHub__choose_rooms_hint">Válassz szobákat, amelyek innen nyithatók meg: %1$s. Csak ezen az eszközön.</string>
+    <string name="GroupHub__search_groups">Csoport keresése</string>
+    <string name="GroupHub__clear_search">Keresés törlése</string>
+    <string name="GroupHub__no_search_matches">Nincs a keresésnek megfelelő csoport.</string>
+    <string name="GroupHub__no_other_groups">Csatlakozz egy másik csoporthoz, hogy szobaként adhasd hozzá ide.</string>
+    <string name="GroupHub__next">Tovább</string>
+    <string name="GroupHub__no_rooms">Nincs hozzáadott szoba</string>
+    <string name="GroupHub__no_available_general">Válassz egy aktív, központ nélküli Signal-csoportot.</string>
+    <string name="GroupHub__unnamed">Névtelen csoport</string>
+    <string name="GroupHub__group_unavailable">A csoport nem érhető el</string>
+    <string name="GroupHub__general_unavailable">Az Általános nem érhető el megosztáshoz.</string>
+    <string name="GroupHub__save">Mentés</string>
+    <string name="GroupHub__remove">Központ eltávolítása</string>
+    <string name="GroupHub__remove_body">Eltávolítod ezt a központot az eszközödről? A csoportok és az üzeneteik megmaradnak a Csevegések között.</string>
+    <string name="GroupHub__back">Vissza</string>
+    <string name="GroupHub__retry">Újra</string>
+    <string name="GroupHub__refresh_failed">Nem sikerült frissíteni a csoportközpontokat.</string>
+    <string name="GroupHub__error">A központok betöltése vagy frissítése nem sikerült.</string>
+    <string name="GroupHub__share">Jegyzék megosztása</string>
+    <string name="GroupHub__destination">Általános csevegés: %1$s</string>
+    <string name="GroupHub__share_description">Válaszd ki, mely csoportnevek és hivatkozások legyenek megosztva az Általánosban. Bárki, aki megkap egy hivatkozást, a csoport meglévő csatlakozási beállításaival használhatja.</string>
+    <string name="GroupHub__include_link">Meghívóhivatkozás melléklése</string>
+    <string name="GroupHub__no_link">Nincs aktív meghívóhivatkozás</string>
+    <string name="GroupHub__preview">Jegyzék előnézete</string>
+    <string name="GroupHub__directory_heading">Csoportjegyzék</string>
+    <string name="GroupHub__send_description">Nyisd meg az Általánost, hogy csevegési üzenetként elküldd. Az Általános eltűnő üzenet időzítője érvényesül.</string>
+    <string name="GroupHub__open_composer">Írás az Általánosban</string>
+    <string name="GroupHub__edit_entries">Bejegyzések szerkesztése</string>
+    <string name="GroupHub__draft_exists">Az Általánosban már van piszkozat. Előbb küldd el vagy töröld azt.</string>
+    <string name="GroupHub__directory_changed">Egy csoport megváltozott. Válaszd ki újra a bejegyzéseket az aktuális jegyzék előnézetéhez.</string>
+    <string name="GroupHub__unconfigured_subtitle">Kapcsolódó csoportok rendszerezése ezen az eszközön</string>
+    <plurals name="GroupHub__linked_rooms_subtitle">
+        <item quantity="one">%1$d kapcsolt szoba ezen az eszközön</item>
+        <item quantity="other">%1$d kapcsolt szoba ezen az eszközön</item>
+    </plurals>
+    <string name="GroupHub__marked_unread">Olvasatlan</string>
+    <plurals name="GroupHub__rooms_selected">
+        <item quantity="one">%d szoba kiválasztva</item>
+        <item quantity="other">%d szoba kiválasztva</item>
+    </plurals>
+    <plurals name="GroupHub__room_count">
+        <item quantity="one">%d szoba</item>
+        <item quantity="other">%d szoba</item>
+    </plurals>
+    <plurals name="GroupHub__unread_count">
+        <item quantity="one">%d olvasatlan üzenet</item>
+        <item quantity="other">%d olvasatlan üzenet</item>
+    </plurals>
+</resources>

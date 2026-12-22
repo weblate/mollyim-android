@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MessageDetailsHeader__sending_device_id">Avsenderenhetens ID</string>
+    <string name="MessageDetailsHeader__sending_device_primary">Hovedenhet (%1$d)</string>
+    <string name="MessageDetailsHeader__sending_device_linked">Tilkoblet enhet (%1$d)</string>
+    <string name="MessageDetailsHeader__copy_sending_device_id">Kopier avsenderenhetens ID</string>
+    <string name="InternalMessageDetails__source_kind">Kildetype</string>
+</resources>

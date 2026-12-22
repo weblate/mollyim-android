@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ChatTextOnlyMode__title">Csak szöveges mód</string>
+    <string name="ChatTextOnlyMode__description">Automatikus médialetöltés tiltása, megerősítés kérése média megnyitásakor, valamint a melléklet- és hangjegyzet-vezérlők elrejtése.</string>
+    <string name="ChatTextOnlyMode__composer_hint">Csak szöveges üzenet</string>
+    <string name="ChatTextOnlyMode__confirm_download_title">Média letöltése csak szöveges csevegésben?</string>
+    <string name="ChatTextOnlyMode__confirm_download_message">A csak szöveges mód be van kapcsolva ehhez a csevegéshez az automatikus médialetöltés és -dekódolás elkerülésére. Mégis letöltöd ezt a mellékletet?</string>
+    <string name="ChatTextOnlyMode__confirm_download_action">Letöltés</string>
+    <string name="ChatTextOnlyMode__confirm_open_title">Média megnyitása csak szöveges csevegésben?</string>
+    <string name="ChatTextOnlyMode__confirm_open_message">A csak szöveges mód be van kapcsolva ehhez a csevegéshez a médiadekódolás csökkentésére. Mégis megnyitod ezt a médiát?</string>
+    <string name="ChatTextOnlyMode__confirm_open_action">Megnyitás</string>
+    <string name="ChatTextOnlyMode__media_blocked_toast">Csak szöveges mód aktív ebben a csevegésben.</string>
+</resources>

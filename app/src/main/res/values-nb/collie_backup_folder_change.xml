@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupFolderChange__changed">Nye sikkerhetskopier lagres i denne mappen. Tidligere sikkerhetskopier blir liggende i den gamle mappen.</string>
+    <string name="BackupFolderChange__changed_round_sync">Nye sikkerhetskopier lagres i denne mappen. Tidligere sikkerhetskopier blir liggende i den gamle mappen. Oppdater Round Sync-oppgaven så den kopierer fra den nye mappen.</string>
+    <string name="BackupFolderChange__failed">Collie kan ikke lagre i den mappen. Mappen for sikkerhetskopier er ikke endret.</string>
+</resources>

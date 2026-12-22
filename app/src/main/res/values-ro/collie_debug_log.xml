@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieDebugLog__info_banner">Salvează o copie a jurnalului de depanare. Îl poți trimite asistenței Collie dacă dorești.</string>
+    <string name="CollieDebugLog__open_support">Deschide asistența Collie</string>
+    <string name="CollieDebugLog__save_button">Salvează jurnalul</string>
+    <string name="CollieDebugLog__share_button">Distribuie</string>
+    <string name="CollieDebugLog__saved_title">Jurnal de depanare salvat</string>
+    <string name="CollieDebugLog__saved_subtitle">%1$s · %2$s</string>
+    <string name="CollieDebugLog__open_file">Deschide</string>
+    <string name="CollieDebugLog__copy_name">Copiază numele</string>
+    <string name="CollieDebugLog__copied">Copiat</string>
+    <string name="CollieDebugLog__error_save">Nu s-a putut salva jurnalul de depanare. Încearcă din nou.</string>
+    <string name="CollieDebugLog__error_share">Nu s-a putut pregăti jurnalul de depanare pentru distribuire. Încearcă din nou.</string>
+    <string name="CollieDebugLog__error_no_text_viewer">Nicio aplicație nu deschide fișiere text.</string>
+    <string name="CollieDebugLog__error_no_browser">Nu este instalat niciun browser pentru a deschide asistența Collie.</string>
+    <string name="CollieDebugLog__dismiss_error">Închide</string>
+    <string name="CollieDebugLog__share_chooser_title">Distribuie jurnalul</string>
+    <string name="CollieDebugLog__email_chooser_title">Trimite e-mail la asistență</string>
+    <string name="CollieDebugLog__clipboard_label">Nume jurnal depanare</string>
+    <string name="CollieDebugLog__self_verification_title">Verificarea automată a cheii nu este disponibilă momentan</string>
+    <string name="CollieDebugLog__self_verification_body">Verificarea automată a cheii nu s-a putut finaliza pe acest dispozitiv. Deschide jurnalul local de depanare pentru detalii de diagnostic sau contactează asistența Collie.</string>
+    <string name="CollieDebugLog__open_debug_log">Deschide jurnalul</string>
+    <string name="CollieDebugLog__no_thanks">Nu, mulțumesc</string>
+    <string name="CollieDebugLog__contact_support_title">Jurnal de depanare</string>
+    <string name="CollieDebugLog__contact_support_body">Salvează o copie a jurnalului de depanare. Îl poți trimite asistenței Collie dacă dorești.</string>
+    <string name="CollieDebugLog__help_include_local_log_note">Jurnalul de depanare rămâne pe acest dispozitiv până îl distribui.</string>
+    <string name="CollieDebugLog__help_email_debug_log_attached">Jurnal de depanare atașat: %1$s</string>
+    <string name="CollieDebugLog__help_could_not_prepare_log">Nu s-a putut pregăti jurnalul de depanare. Îl poți salva din Ajutor &gt; Jurnal de depanare.</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ManageStorageSettings__expire_timer_notices">Șterge automat notificările temporizatorului</string>
+    <string name="ManageStorageSettings__expire_timer_notices_description">Pe acest dispozitiv, notificările noi expiră după durata pe care o anunță. Notificările care dezactivează temporizatorul folosesc durata anterioară. Poți schimba asta în fiecare conversație.</string>
+</resources>

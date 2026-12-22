@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieRegistrationDebugLog__title">Jurnal de depanare</string>
+    <string name="CollieRegistrationDebugLog__body">Salvează o copie a jurnalului de depanare. Îl poți trimite asistenței Collie dacă dorești.</string>
+    <string name="CollieRegistrationDebugLog__open_debug_log">Deschide jurnalul</string>
+    <string name="CollieRegistrationDebugLog__open_collie_support">Deschide asistența Collie</string>
+    <string name="CollieRegistrationDebugLog__no_thanks">Nu, mulțumesc</string>
+</resources>

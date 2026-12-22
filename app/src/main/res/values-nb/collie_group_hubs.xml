@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupHub__title">Gruppeknutepunkter</string>
+    <string name="GroupHub__for_general">Gruppeknutepunkt</string>
+    <string name="GroupHub__new">Nytt knutepunkt</string>
+    <string name="GroupHub__edit_rooms">Rediger rom</string>
+    <string name="GroupHub__edit_rooms_for">Rediger rom for %1$s</string>
+    <string name="GroupHub__only_on_this_device">Bare på denne enheten</string>
+    <string name="GroupHub__empty_title">Organiser relaterte grupper</string>
+    <string name="GroupHub__empty_body">Samle relaterte samtaler under én hovedgruppe for rask veksling.</string>
+    <string name="GroupHub__empty_body_no_groups">Bli med i en gruppesamtale for å opprette et gruppeknutepunkt.</string>
+    <string name="GroupHub__general">Generelt</string>
+    <string name="GroupHub__rooms">Rom</string>
+    <string name="GroupHub__choose_general_hint">Velg hovedgruppen for dette knutepunktet. Bare på denne enheten.</string>
+    <string name="GroupHub__choose_rooms_hint">Velg rom som skal åpnes fra %1$s. Bare på denne enheten.</string>
+    <string name="GroupHub__search_groups">Finn en gruppe</string>
+    <string name="GroupHub__clear_search">Fjern søk</string>
+    <string name="GroupHub__no_search_matches">Ingen grupper samsvarer med søket.</string>
+    <string name="GroupHub__no_other_groups">Bli med i en annen gruppe for å legge den til som rom her.</string>
+    <string name="GroupHub__next">Neste</string>
+    <string name="GroupHub__no_rooms">Ingen rom lagt til</string>
+    <string name="GroupHub__no_available_general">Velg en aktiv Signal-gruppe uten knutepunkt.</string>
+    <string name="GroupHub__unnamed">Gruppe uten navn</string>
+    <string name="GroupHub__group_unavailable">Gruppe utilgjengelig</string>
+    <string name="GroupHub__general_unavailable">Generelt er ikke tilgjengelig for deling.</string>
+    <string name="GroupHub__save">Lagre</string>
+    <string name="GroupHub__remove">Fjern knutepunkt</string>
+    <string name="GroupHub__remove_body">Fjerne dette knutepunktet fra enheten? Gruppene og meldingene blir værende i Samtaler.</string>
+    <string name="GroupHub__back">Tilbake</string>
+    <string name="GroupHub__retry">Prøv på nytt</string>
+    <string name="GroupHub__refresh_failed">Kunne ikke oppdatere gruppeknutepunkter.</string>
+    <string name="GroupHub__error">Kunne ikke laste eller oppdatere gruppeknutepunkter.</string>
+    <string name="GroupHub__share">Del oversikt</string>
+    <string name="GroupHub__destination">Samtale for Generelt: %1$s</string>
+    <string name="GroupHub__share_description">Velg hvilke gruppenavn og lenker som skal deles i Generelt. Alle som får en lenke kan bruke den med gruppens gjeldende innstillinger for å bli med.</string>
+    <string name="GroupHub__include_link">Ta med invitasjonslenke</string>
+    <string name="GroupHub__no_link">Ingen aktiv invitasjonslenke</string>
+    <string name="GroupHub__preview">Forhåndsvis oversikt</string>
+    <string name="GroupHub__directory_heading">Gruppeoversikt</string>
+    <string name="GroupHub__send_description">Åpne Generelt for å sende dette som en melding. Tidsuret for tidsavgrensede meldinger i Generelt gjelder.</string>
+    <string name="GroupHub__open_composer">Åpne skrivefeltet for Generelt</string>
+    <string name="GroupHub__edit_entries">Rediger oppføringer</string>
+    <string name="GroupHub__draft_exists">Generelt har allerede et utkast. Send eller fjern utkastet først.</string>
+    <string name="GroupHub__directory_changed">En gruppe ble endret. Velg oppføringer på nytt for å forhåndsvise den gjeldende oversikten.</string>
+    <string name="GroupHub__unconfigured_subtitle">Organiser relaterte grupper på denne enheten</string>
+    <plurals name="GroupHub__linked_rooms_subtitle">
+        <item quantity="one">%1$d tilknyttet rom på denne enheten</item>
+        <item quantity="other">%1$d tilknyttede rom på denne enheten</item>
+    </plurals>
+    <string name="GroupHub__marked_unread">Uleste</string>
+    <plurals name="GroupHub__rooms_selected">
+        <item quantity="one">%d rom valgt</item>
+        <item quantity="other">%d rom valgt</item>
+    </plurals>
+    <plurals name="GroupHub__room_count">
+        <item quantity="one">%d rom</item>
+        <item quantity="other">%d rom</item>
+    </plurals>
+    <plurals name="GroupHub__unread_count">
+        <item quantity="one">%d ulest melding</item>
+        <item quantity="other">%d uleste meldinger</item>
+    </plurals>
+</resources>

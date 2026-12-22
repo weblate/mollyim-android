@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="SettingsImport__prune">Meldinger eldre enn %1$s dager blir slettet ved neste opprydding.</string>
+    <string name="SettingsImport__direct">Trafikken kobler til direkte uten proxy.</string>
+    <string name="SettingsImport__orbot">Trafikken går umiddelbart gjennom Orbot. Kontroller at den kjører.</string>
+    <string name="SettingsImport__socks">Trafikken går umiddelbart gjennom %1$s:%2$s. Kontroller at proxyen kjører.</string>
+    <string name="SettingsImport__delivery">Varslingsleveringen byttes til %1$s. Sjekk tilkoblingen etter import.</string>
+    <string name="SettingsImport__round_sync">Sikkerhetskopier utløser denne telefonens Round Sync-oppgave.</string>
+    <string name="SettingsImport__round_sync_setup">Installer Round Sync og velg en lokal oppgave for å starte synkroniseringen.</string>
+    <string name="SettingsImport__wipe_logs">Eksisterende feilsøkingslogger blir slettet.</string>
+    <string name="SettingsImport__backup_auth">Skjermlåsen på telefonen kreves ikke lenger for sikkerhetskoden.</string>
+    <string name="SettingsImport__biometrics">Biometrisk skjermlås blir slått av.</string>
+    <string name="SettingsImport__dormant">Denne regelen forblir inaktiv til du slår på passordfraselås på denne telefonen.</string>
+    <string name="SettingsImport__translation">Oversettelse deler samtaletekst med den bekreftede oversettelsesleverandøren på denne telefonen.</string>
+    <string name="SettingsImport__on_demand">Endrer når anropsmotoren starter.</string>
+    <string name="SettingsImport__enable_calls">Slår på anrop igjen på denne enheten. Bekreft at du vil fjerne anropsbegrensningen.</string>
+    <string name="SettingsImport__allow_calls">Tillater innkommende anrop og avslutter pågående anrop. Bekreft at du vil gi denne tillatelsen.</string>
+    <string name="SettingsImport__end_call">Endring av anropstillatelser avslutter pågående anrop.</string>
+</resources>

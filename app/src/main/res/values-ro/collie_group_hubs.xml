@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupHub__title">Huburi de grupuri</string>
+    <string name="GroupHub__for_general">Hub de grupuri</string>
+    <string name="GroupHub__new">Hub nou</string>
+    <string name="GroupHub__edit_rooms">Editează camerele</string>
+    <string name="GroupHub__edit_rooms_for">Editează camerele pentru %1$s</string>
+    <string name="GroupHub__only_on_this_device">Doar pe acest dispozitiv</string>
+    <string name="GroupHub__empty_title">Organizează grupurile înrudite</string>
+    <string name="GroupHub__empty_body">Adună conversațiile de grup înrudite sub un grup principal pentru comutare rapidă.</string>
+    <string name="GroupHub__empty_body_no_groups">Intră într-un grup pentru a crea un hub de grupuri.</string>
+    <string name="GroupHub__general">General</string>
+    <string name="GroupHub__rooms">Camere</string>
+    <string name="GroupHub__choose_general_hint">Alege grupul principal pentru acest hub. Doar pe acest dispozitiv.</string>
+    <string name="GroupHub__choose_rooms_hint">Alege camerele care se deschid din %1$s. Doar pe acest dispozitiv.</string>
+    <string name="GroupHub__search_groups">Caută un grup</string>
+    <string name="GroupHub__clear_search">Șterge căutarea</string>
+    <string name="GroupHub__no_search_matches">Niciun grup nu corespunde căutării.</string>
+    <string name="GroupHub__no_other_groups">Intră în alt grup pentru a-l adăuga aici ca cameră.</string>
+    <string name="GroupHub__next">Următorul</string>
+    <string name="GroupHub__no_rooms">Nicio cameră adăugată</string>
+    <string name="GroupHub__no_available_general">Alege un grup Signal activ fără hub.</string>
+    <string name="GroupHub__unnamed">Grup fără nume</string>
+    <string name="GroupHub__group_unavailable">Grup indisponibil</string>
+    <string name="GroupHub__general_unavailable">General nu este disponibil pentru distribuire.</string>
+    <string name="GroupHub__save">Salvează</string>
+    <string name="GroupHub__remove">Elimină hubul</string>
+    <string name="GroupHub__remove_body">Elimini acest hub de pe dispozitiv? Grupurile și mesajele lor rămân în Conversații.</string>
+    <string name="GroupHub__back">Înapoi</string>
+    <string name="GroupHub__retry">Încearcă din nou</string>
+    <string name="GroupHub__refresh_failed">Nu s-au putut actualiza huburile de grupuri.</string>
+    <string name="GroupHub__error">Nu s-au putut încărca sau actualiza huburile de grupuri.</string>
+    <string name="GroupHub__share">Distribuie lista de grupuri</string>
+    <string name="GroupHub__destination">Conversație General: %1$s</string>
+    <string name="GroupHub__share_description">Alege numele și linkurile de grup de distribuit în General. Oricine primește un link îl poate folosi conform setărilor de alăturare ale grupului.</string>
+    <string name="GroupHub__include_link">Include linkul de invitație</string>
+    <string name="GroupHub__no_link">Niciun link de invitație activ</string>
+    <string name="GroupHub__preview">Previzualizează lista</string>
+    <string name="GroupHub__directory_heading">Listă de grupuri</string>
+    <string name="GroupHub__send_description">Deschide General pentru a trimite ca mesaj. Se aplică temporizatorul de dispariție a mesajelor din General.</string>
+    <string name="GroupHub__open_composer">Scrie în General</string>
+    <string name="GroupHub__edit_entries">Editează intrările</string>
+    <string name="GroupHub__draft_exists">General are deja o ciornă. Trimite-o sau șterge-o mai întâi.</string>
+    <string name="GroupHub__directory_changed">Un grup s-a schimbat. Alege intrările din nou pentru a previzualiza lista actuală.</string>
+    <string name="GroupHub__unconfigured_subtitle">Organizează grupurile înrudite pe acest dispozitiv</string>
+    <plurals name="GroupHub__linked_rooms_subtitle">
+        <item quantity="one">%1$d cameră conectată pe acest dispozitiv</item>
+        <item quantity="few">%1$d camere conectate pe acest dispozitiv</item>
+        <item quantity="other">%1$d de camere conectate pe acest dispozitiv</item>
+    </plurals>
+    <string name="GroupHub__marked_unread">Necitit</string>
+    <plurals name="GroupHub__rooms_selected">
+        <item quantity="one">%d cameră selectată</item>
+        <item quantity="few">%d camere selectate</item>
+        <item quantity="other">%d de camere selectate</item>
+    </plurals>
+    <plurals name="GroupHub__room_count">
+        <item quantity="one">%d cameră</item>
+        <item quantity="few">%d camere</item>
+        <item quantity="other">%d de camere</item>
+    </plurals>
+    <plurals name="GroupHub__unread_count">
+        <item quantity="one">%d mesaj necitit</item>
+        <item quantity="few">%d mesaje necitite</item>
+        <item quantity="other">%d de mesaje necitite</item>
+    </plurals>
+</resources>

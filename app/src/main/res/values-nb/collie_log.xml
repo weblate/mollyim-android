@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieLog__title">Prosjektlogg</string>
+    <string name="CollieWhatsNew__tab_this_update">Denne oppdateringen</string>
+    <string name="CollieWhatsNew__tab_project_log">Prosjektlogg</string>
+    <string name="CollieWhatsNew__see_project_log">Se alle endringer</string>
+    <string name="CollieLog__intro">Endringer i denne appen, nyeste først.</string>
+    <string name="CollieLog__development_build">Utviklingsbygg</string>
+    <string name="CollieLog__unavailable">Utgivelsesnotater for denne versjonen er ikke tilgjengelige.</string>
+    <string name="CollieLog__no_changes">Ingen endringer er oppført for dette bygget.</string>
+    <string name="CollieLog__your_version">Din versjon</string>
+    <plurals name="CollieLog__changes">
+        <item quantity="one">%1$d endring</item>
+        <item quantity="other">%1$d endringer</item>
+    </plurals>
+    <string name="CollieLog__expand">Vis endringer</string>
+    <string name="CollieLog__collapse">Skjul endringer</string>
+    <string name="CollieLog__details_on_github">Detaljer på GitHub</string>
+    <string name="CollieLog__links_note">Detaljer åpnes på GitHub i nettleseren din, som ikke bruker Collies proxy.</string>
+    <string name="CollieLog__topic_setup">Oppsett</string>
+    <string name="CollieLog__topic_push">Push</string>
+    <string name="CollieLog__topic_notifications">Varsler</string>
+    <string name="CollieLog__topic_backups">Sikkerhetskopiering</string>
+    <string name="CollieLog__topic_privacy">Personvern</string>
+    <string name="CollieLog__topic_security">Sikkerhet</string>
+    <string name="CollieLog__topic_updates">Oppdateringer</string>
+    <string name="CollieLog__topic_settings">Innstillinger</string>
+    <string name="CollieLog__topic_devices">Tilkoblede enheter</string>
+    <string name="CollieLog__topic_look">Utseende</string>
+    <string name="CollieLog__topic_signal">Signal</string>
+    <string name="CollieLog__topic_fixes">Feilrettinger</string>
+</resources>

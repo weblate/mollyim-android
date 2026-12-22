@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieLog__title">Jurnal de proiect</string>
+    <string name="CollieWhatsNew__tab_this_update">Această actualizare</string>
+    <string name="CollieWhatsNew__tab_project_log">Jurnal de proiect</string>
+    <string name="CollieWhatsNew__see_project_log">Vezi toate modificările</string>
+    <string name="CollieLog__intro">Modificări, de la cele mai noi.</string>
+    <string name="CollieLog__development_build">Versiune de dezvoltare</string>
+    <string name="CollieLog__unavailable">Notele de lansare pentru această versiune nu sunt disponibile.</string>
+    <string name="CollieLog__no_changes">Nu au fost listate modificări pentru această versiune.</string>
+    <string name="CollieLog__your_version">Versiunea ta</string>
+    <plurals name="CollieLog__changes">
+        <item quantity="one">%1$d modificare</item>
+        <item quantity="few">%1$d modificări</item>
+        <item quantity="other">%1$d de modificări</item>
+    </plurals>
+    <string name="CollieLog__expand">Arată modificările</string>
+    <string name="CollieLog__collapse">Ascunde modificările</string>
+    <string name="CollieLog__details_on_github">Detalii pe GitHub</string>
+    <string name="CollieLog__links_note">Detaliile se deschid pe GitHub în browser, fără să folosească proxy-ul Collie.</string>
+    <string name="CollieLog__topic_setup">Configurare</string>
+    <string name="CollieLog__topic_push">Push</string>
+    <string name="CollieLog__topic_notifications">Notificări</string>
+    <string name="CollieLog__topic_backups">Backup-uri</string>
+    <string name="CollieLog__topic_privacy">Confidențialitate</string>
+    <string name="CollieLog__topic_security">Securitate</string>
+    <string name="CollieLog__topic_updates">Actualizări</string>
+    <string name="CollieLog__topic_settings">Setări</string>
+    <string name="CollieLog__topic_devices">Dispozitive asociate</string>
+    <string name="CollieLog__topic_look">Aspect</string>
+    <string name="CollieLog__topic_signal">Signal</string>
+    <string name="CollieLog__topic_fixes">Corecturi</string>
+</resources>

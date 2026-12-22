@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="PrivacySettingsScreen__screen_off_lock">Zárolás a képernyő kikapcsolása után</string>
+    <string name="PrivacySettingsScreen__app_inactivity_lock">Zárolás a Collie tétlensége után</string>
+    <string name="PrivacySettingsScreen__screen_off_timeout">Képernyő-kikapcsolási idő</string>
+    <string name="PrivacySettingsScreen__app_inactivity_timeout">Alkalmazás-tétlenségi idő</string>
+    <string name="PrivacySettingsScreen__lock_immediately">Azonnali</string>
+    <string name="PrivacySettingsScreen__seconds">Másodperc</string>
+    <string name="PrivacySettingsScreen__timeout_seconds">%1$d másodperc</string>
+</resources>

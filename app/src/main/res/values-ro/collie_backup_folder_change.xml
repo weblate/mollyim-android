@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupFolderChange__changed">Backup-urile noi vor fi salvate în acest folder. Backup-urile anterioare rămân în folderul vechi.</string>
+    <string name="BackupFolderChange__changed_round_sync">Backup-urile noi vor fi salvate în acest folder. Backup-urile anterioare rămân în folderul vechi. Actualizează sarcina Round Sync ca să copieze din folderul nou.</string>
+    <string name="BackupFolderChange__failed">Collie nu poate salva în acel folder. Folderul de backup nu a fost schimbat.</string>
+</resources>

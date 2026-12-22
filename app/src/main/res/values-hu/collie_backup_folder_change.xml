@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupFolderChange__changed">Az új biztonsági mentések ebbe a mappába kerülnek. A korábbiak a régi mappában maradnak.</string>
+    <string name="BackupFolderChange__changed_round_sync">Az új biztonsági mentések ebbe a mappába kerülnek. A korábbiak a régi mappában maradnak. Frissítsd a Round Sync-feladatodat, hogy az új mappából másoljon.</string>
+    <string name="BackupFolderChange__failed">A Collie nem tud ebbe a mappába menteni. A biztonsági mentési mappád nem változott.</string>
+</resources>

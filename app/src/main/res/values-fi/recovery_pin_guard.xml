@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RecoveryPinGuard__enter_current_pin">Anna nykyinen tunnuslukusi</string>
+    <string name="RecoveryPinGuard__incorrect_pin">Väärä tunnusluku</string>
+    <string name="RecoveryPinGuard__no_pin">Nykyisen tunnusluvun on oltava asetettuna ja saatavilla tässä laitteessa.</string>
+</resources>

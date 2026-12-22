@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StorageShare_no_selected_items_can_be_shared">Yhtäkään valituista kohteista ei voi jakaa.</string>
+    <string name="StorageShare_some_selected_items_can_be_shared">Vain %1$d / %2$d valitusta kohteesta voidaan jakaa.</string>
+    <string name="StorageShare_share">Jaa</string>
+</resources>

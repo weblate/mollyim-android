@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ConversationGallery_could_not_open_selected_media">Nu s-au putut deschide fișierele media selectate. Alege-le din nou.</string>
+</resources>

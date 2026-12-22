@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSearch__filters_content_description">Üzenetkeresési szűrők</string>
+    <string name="CollieSearch__from_chip">Feladó</string>
+    <string name="CollieSearch__from_chip_active">Feladó: %1$s</string>
+    <string name="CollieSearch__from_author_title">Feladó szerint</string>
+    <string name="CollieSearch__anyone">Bárki</string>
+    <string name="CollieSearch__choose_person">Személy választása</string>
+    <string name="CollieSearch__date_chip">Dátum</string>
+    <string name="CollieSearch__date_range_active">%1$s – %2$s</string>
+    <string name="CollieSearch__date_from_active">Ettől: %1$s</string>
+    <string name="CollieSearch__date_through_active">Eddig: %1$s</string>
+    <string name="CollieSearch__date_last_7_days">Elmúlt 7 nap</string>
+    <string name="CollieSearch__date_last_30_days">Elmúlt 30 nap</string>
+    <string name="CollieSearch__date_range_invalid">A kezdő dátum nem lehet későbbi a záró dátumnál.</string>
+    <string name="CollieSearch__clear_chip">Törlés</string>
+    <string name="CollieSearch__clear_start_date">Kezdő dátum törlése</string>
+    <string name="CollieSearch__clear_end_date">Záró dátum törlése</string>
+    <string name="CollieSearch__clear_author">Feladó törlése</string>
+</resources>

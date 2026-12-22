@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieDebugLog__info_banner">Lagre en kopi av feilsøkingsloggen. Du kan dele den med Collie-kundestøtte hvis du vil.</string>
+    <string name="CollieDebugLog__open_support">Åpne Collie-kundestøtte</string>
+    <string name="CollieDebugLog__save_button">Lagre feilsøkingslogg</string>
+    <string name="CollieDebugLog__share_button">Del</string>
+    <string name="CollieDebugLog__saved_title">Feilsøkingslogg lagret</string>
+    <string name="CollieDebugLog__saved_subtitle">%1$s · %2$s</string>
+    <string name="CollieDebugLog__open_file">Åpne</string>
+    <string name="CollieDebugLog__copy_name">Kopier navn</string>
+    <string name="CollieDebugLog__copied">Kopiert</string>
+    <string name="CollieDebugLog__error_save">Kunne ikke lagre feilsøkingsloggen. Prøv igjen.</string>
+    <string name="CollieDebugLog__error_share">Kunne ikke klargjøre feilsøkingsloggen for deling. Prøv igjen.</string>
+    <string name="CollieDebugLog__error_no_text_viewer">Ingen app er installert for å åpne tekstfiler.</string>
+    <string name="CollieDebugLog__error_no_browser">Ingen nettleser er installert for å åpne Collie-kundestøtte.</string>
+    <string name="CollieDebugLog__dismiss_error">Lukk</string>
+    <string name="CollieDebugLog__share_chooser_title">Del feilsøkingslogg</string>
+    <string name="CollieDebugLog__email_chooser_title">Send e-post til kundestøtte</string>
+    <string name="CollieDebugLog__clipboard_label">Filnavn for feilsøkingslogg</string>
+    <string name="CollieDebugLog__self_verification_title">Automatisk nøkkelbekreftelse er ikke tilgjengelig nå</string>
+    <string name="CollieDebugLog__self_verification_body">Automatisk nøkkelbekreftelse kunne ikke fullføres på denne enheten. Åpne den lokale feilsøkingsloggen for å se detaljer, eller kontakt Collie-kundestøtte for hjelp.</string>
+    <string name="CollieDebugLog__open_debug_log">Åpne feilsøkingslogg</string>
+    <string name="CollieDebugLog__no_thanks">Nei takk</string>
+    <string name="CollieDebugLog__contact_support_title">Feilsøkingslogg</string>
+    <string name="CollieDebugLog__contact_support_body">Lagre en kopi av feilsøkingsloggen. Du kan dele den med Collie-kundestøtte hvis du vil.</string>
+    <string name="CollieDebugLog__help_include_local_log_note">Feilsøkingsloggen blir på denne enheten til du deler den.</string>
+    <string name="CollieDebugLog__help_email_debug_log_attached">Feilsøkingslogg vedlagt: %1$s</string>
+    <string name="CollieDebugLog__help_could_not_prepare_log">Kunne ikke klargjøre feilsøkingsloggen. Du kan lagre den fra Hjelp &gt; Feilsøkingslogg.</string>
+</resources>

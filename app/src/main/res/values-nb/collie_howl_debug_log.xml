@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieHowlDebugLog__upload_action">Kryptert opplasting</string>
+    <string name="CollieHowlDebugLog__dialog_title">Kryptert opplasting av feilsøkingslogg</string>
+    <string name="CollieHowlDebugLog__dialog_message">Den rensede feilsøkingsloggen din gzip-komprimeres og krypteres på denne enheten med age v1 (X25519) før den lastes opp til en konfigurert Collie Howl-opplastingsmappe (maks 5 MiB).</string>
+    <string name="CollieHowlDebugLog__endpoint_hint">Opplastingsmappens URL (HTTPS)</string>
+    <string name="CollieHowlDebugLog__recipient_hint">Offentlig age-mottakernøkkel (age1…)</string>
+    <string name="CollieHowlDebugLog__key_id_hint">Nøkkel-ID (valgfri; bruker mottaker som standard)</string>
+    <string name="CollieHowlDebugLog__upload_confirm">Krypter og last opp</string>
+    <string name="CollieHowlDebugLog__receipt_title">Kryptert feilsøkingslogg lastet opp</string>
+    <string name="CollieHowlDebugLog__receipt_subtitle">Utløper %1$s · %2$s</string>
+    <string name="CollieHowlDebugLog__copy_id">Kopier ID</string>
+    <string name="CollieHowlDebugLog__copy_receipt">Kopier detaljer</string>
+    <string name="CollieHowlDebugLog__clipboard_id_label">Kvitterings-ID for Howl-feilsøkingslogg</string>
+    <string name="CollieHowlDebugLog__clipboard_details_label">Kvittering for Howl-feilsøkingslogg</string>
+    <string name="CollieHowlDebugLog__error_invalid_config">Skriv inn en gyldig HTTPS-URL for opplastingsmappen, en offentlig age1…-mottakernøkkel og nøkkel-ID.</string>
+    <string name="CollieHowlDebugLog__error_too_large">Den krypterte feilsøkingsloggen overskrider grensen på 5 MiB. Lagre eller del den lokalt i stedet.</string>
+    <string name="CollieHowlDebugLog__error_redirect">Opplastingen ble avvist fordi URL-en til opplastingsmappen returnerte en HTTP-videresending.</string>
+    <string name="CollieHowlDebugLog__error_rate_limited">Opplastingsmappen begrenset denne opplastingen. Vent litt og prøv igjen.</string>
+    <string name="CollieHowlDebugLog__error_quota">Lagringskvoten i opplastingsmappen er full. Lagre eller del feilsøkingsloggen lokalt i stedet.</string>
+    <string name="CollieHowlDebugLog__error_network">Kunne ikke nå opplastingsmappen med Collies nettverksinnstillinger. Prøv igjen.</string>
+    <string name="CollieHowlDebugLog__error_upload">Kryptert opplasting av feilsøkingsloggen mislyktes. Sjekk opplysningene for opplastingsmappen og prøv igjen.</string>
+</resources>

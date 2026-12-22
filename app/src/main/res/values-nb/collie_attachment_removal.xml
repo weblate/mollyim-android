@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieAttachmentRemoval_action">Fjern vedlegg, behold meldinger</string>
+    <string name="CollieAttachmentRemoval_short_action">Fjern filer</string>
+    <string name="CollieAttachmentRemoval_confirm">Fjerne vedlegg?</string>
+    <plurals name="CollieAttachmentRemoval_confirmation">
+        <item quantity="one">Fjerne dette vedlegget fra meldingen på denne enheten? Meldingen, teksten og reaksjonene beholdes, med en markering om at vedlegget er fjernet.\n\nDette kan ikke angres her. Kopier på andre enheter, i andre meldinger, i redigeringshistorikken og i eksisterende sikkerhetskopier beholdes.</item>
+        <item quantity="other">Fjerne disse %1$d vedleggene fra meldingene på denne enheten? Meldingene, teksten og reaksjonene beholdes, med markeringer om at vedlegg er fjernet.\n\nDette kan ikke angres her. Kopier på andre enheter, i andre meldinger, i redigeringshistorikken og i eksisterende sikkerhetskopier beholdes.</item>
+    </plurals>
+    <string name="CollieAttachmentRemoval_remove">Fjern vedlegg</string>
+    <string name="CollieAttachmentRemoval_progress">Fjerner vedlegg</string>
+    <string name="CollieAttachmentRemoval_complete">Meldinger beholdt</string>
+    <string name="CollieAttachmentRemoval_partial">Noen vedlegg ble beholdt</string>
+    <string name="CollieAttachmentRemoval_error">Kunne ikke fjerne vedlegg</string>
+    <string name="CollieAttachmentRemoval_result">Fjernet %1$d av %2$d vedlegg. Meldingene og teksten din ble beholdt.</string>
+    <string name="CollieAttachmentRemoval_skipped">%1$d vedlegg var allerede fjernet eller kunne ikke fjernes lenger. %2$d kunne ikke fjernes. Du kan velge de gjenværende filene og prøve igjen.</string>
+    <string name="CollieAttachmentRemoval_removed">Vedlegg fjernet</string>
+    <string name="CollieAttachmentRemoval_removed_short">Fjernet</string>
+    <string name="CollieAttachmentRemoval_interrupted">Handlingen ble avbrutt</string>
+    <string name="CollieAttachmentRemoval_interrupted_message">Handlingen stoppet før resultatet kunne vises. Noen elementer kan allerede ha blitt fjernet. Sjekk de gjenværende mediene før du prøver igjen.</string>
+    <string name="CollieAttachmentRemoval_removed_explanation">Dette vedlegget ble fjernet fra denne meldingen på denne enheten. Meldingen og teksten ble beholdt.</string>
+    <string name="CollieAttachmentRemoval_unavailable">Dette vedlegget kan ikke fjernes nå. Meldingen er ikke endret.</string>
+    <string name="CollieAttachmentRemoval_success">Vedlegg fjernet. Melding og tekst beholdt.</string>
+    <string name="CollieAttachmentRemoval_delete_error">Noen elementer kunne ikke slettes. Sjekk de gjenværende mediene før du prøver igjen.</string>
+</resources>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaOverviewScreen__remove_attachment">Elimină atașamentul, păstrează mesajul</string>
+    <string name="MediaOverviewScreen__remove_files">Elimină fișiere</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_title">
+        <item quantity="one">Elimini atașamentul?</item>
+        <item quantity="few">Elimini atașamentele?</item>
+        <item quantity="other">Elimini atașamentele?</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_message">
+        <item quantity="one">Elimini acest atașament din mesaj pe acest dispozitiv? Mesajul, textul și reacțiile vor rămâne, cu un marcaj de atașament eliminat.\n\nAceastă acțiune nu poate fi anulată aici. Copiile de pe alte dispozitive, din alte mesaje, din istoricul editărilor și din backup-urile existente sunt păstrate.</item>
+        <item quantity="few">Elimini aceste %1$d atașamente din mesajele lor pe acest dispozitiv? Mesajele, textul și reacțiile vor rămâne, cu marcaje de atașament eliminat.\n\nAceastă acțiune nu poate fi anulată aici. Copiile de pe alte dispozitive, din alte mesaje, din istoricul editărilor și din backup-urile existente sunt păstrate.</item>
+        <item quantity="other">Elimini aceste %1$d de atașamente din mesajele lor pe acest dispozitiv? Mesajele, textul și reacțiile vor rămâne, cu marcaje de atașament eliminat.\n\nAceastă acțiune nu poate fi anulată aici. Copiile de pe alte dispozitive, din alte mesaje, din istoricul editărilor și din backup-urile existente sunt păstrate.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_button">
+        <item quantity="one">Elimină atașamentul</item>
+        <item quantity="few">Elimină atașamentele</item>
+        <item quantity="other">Elimină atașamentele</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__removing_attachments">
+        <item quantity="one">Se elimină atașamentul…</item>
+        <item quantity="few">Se elimină atașamentele…</item>
+        <item quantity="other">Se elimină atașamentele…</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_complete">
+        <item quantity="one">Mesaj păstrat</item>
+        <item quantity="few">Mesaje păstrate</item>
+        <item quantity="other">Mesaje păstrate</item>
+    </plurals>
+    <string name="MediaOverviewScreen__remove_attachments_partial">Unele atașamente au fost păstrate</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_error">
+        <item quantity="one">Nu s-a putut elimina atașamentul</item>
+        <item quantity="few">Nu s-au putut elimina atașamentele</item>
+        <item quantity="other">Nu s-au putut elimina atașamentele</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_result">
+        <item quantity="one">S-a eliminat %1$d din %2$d atașament. Mesajul și textul au fost păstrate.</item>
+        <item quantity="few">S-au eliminat %1$d din %2$d atașamente. Mesajele și textul au fost păstrate.</item>
+        <item quantity="other">S-au eliminat %1$d din %2$d de atașamente. Mesajele și textul au fost păstrate.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_skipped">
+        <item quantity="one">%1$d atașament era deja eliminat sau nu mai este eligibil. %2$d nu a putut fi eliminat. Poți selecta fișierele rămase și încerca din nou.</item>
+        <item quantity="few">%1$d atașamente erau deja eliminate sau nu mai sunt eligibile. %2$d nu au putut fi eliminate. Poți selecta fișierele rămase și încerca din nou.</item>
+        <item quantity="other">%1$d de atașamente erau deja eliminate sau nu mai sunt eligibile. %2$d nu au putut fi eliminate. Poți selecta fișierele rămase și încerca din nou.</item>
+    </plurals>
+</resources>

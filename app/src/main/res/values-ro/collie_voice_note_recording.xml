@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceNoteRecording__pause">Pune pe pauză înregistrarea</string>
+    <string name="CollieVoiceNoteRecording__resume">Reia înregistrarea</string>
+    <string name="CollieVoiceNoteRecording__paused_badge">În pauză</string>
+    <string name="CollieVoiceNoteRecording__paused">Înregistrare în pauză</string>
+    <string name="CollieVoiceNoteRecording__recording">Se înregistrează mesajul vocal</string>
+</resources>

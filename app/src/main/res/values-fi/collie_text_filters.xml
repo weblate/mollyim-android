@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TextFiltersDialog__title">Tekstisuodattimet</string>
+    <string name="TextFiltersDialog__description">Vastaavat viestit supistetaan avoimessa keskustelussa, kunnes näytät ne. Niiden teksti voi silti näkyä haussa, ilmoituksissa, keskustelujen esikatseluissa ja niitä lainaavissa vastauksissa.</string>
+    <string name="TextFiltersDialog__add_label">Lisää sana tai ilmaus</string>
+    <string name="TextFiltersDialog__add_placeholder">esim. juonipaljastus</string>
+    <string name="TextFiltersDialog__add_button">Lisää</string>
+    <string name="TextFiltersDialog__add_button_disabled_state">Anna ensin sana tai ilmaus</string>
+    <string name="TextFiltersDialog__duplicate_notice">Jo lisätty</string>
+    <plurals name="TextFiltersDialog__active_header">
+        <item quantity="one">Aktiivinen suodatin (%d)</item>
+        <item quantity="other">Aktiiviset suodattimet (%d)</item>
+    </plurals>
+    <string name="TextFiltersDialog__empty_state">Ei vielä suodattimia. Lisää sana tai ilmaus yllä.</string>
+    <string name="TextFiltersDialog__clear_all">Tyhjennä kaikki</string>
+    <string name="TextFiltersDialog__remove_rule_cd">Poista suodatin %1$s</string>
+    <string name="TextFiltersDialog__remove_rule_action">Poista suodatin</string>
+    <string name="TextFiltersDialog__edit_as_plain_text">Muokkaa pelkkänä tekstinä</string>
+    <string name="TextFiltersDialog__plain_text_hint">Yksi sana tai ilmaus riviä kohden</string>
+    <string name="TextFiltersDialog__plain_text_expanded_state">Laajennettu</string>
+    <string name="TextFiltersDialog__plain_text_collapsed_state">Supistettu</string>
+    <string name="TextFiltersDialog__inherited_global_title">Käytössä myös yleisistä suodattimista</string>
+    <string name="TextFiltersDialog__inherited_global_description">Vain luku -säännöt, joita hallitaan Collien asetuksissa.</string>
+    <string name="TextFiltersDialog__inherited_rule_cd">Yleinen suodatin %1$s (vain luku)</string>
+    <string name="TextFiltersDialog__save">Tallenna</string>
+    <string name="TextFiltersDialog__rules">Sanat ja ilmaukset</string>
+    <string name="ChatTextFiltersRow__description">Lisää suodattimia tälle keskustelulle tässä laitteessa.</string>
+    <string name="ChatTextFiltersRow__off">Ei käytössä</string>
+    <plurals name="ChatTextFiltersRow__active_count">
+        <item quantity="one">%d suodatin</item>
+        <item quantity="other">%d suodatinta</item>
+    </plurals>
+    <string name="ConversationTextFilters__reveal">Näytä suodatettu viesti</string>
+    <string name="ConversationTextFilters__hide_again">Piilota uudelleen</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StickerImport_create">Opprett klistremerkepakke</string>
+    <string name="StickerImport_title">Pakkenavn</string>
+    <string name="StickerImport_author">Opphavsperson</string>
+    <string name="StickerImport_emoji">Emoji for klistremerke %1$d</string>
+    <string name="StickerImport_publish">Last opp pakke</string>
+    <string name="StickerImport_uploading">Laster opp klistremerkepakke…</string>
+    <string name="StickerImport_created">Klistremerkepakken er lastet opp.</string>
+    <string name="StickerImport_failed">Kunne ikke laste opp klistremerkepakken. Prøv igjen.</string>
+    <string name="StickerImport_invalid_selection">Kunne ikke bruke de valgte bildene. Velg opptil 200 stillbilder i PNG eller WebP.</string>
+</resources>

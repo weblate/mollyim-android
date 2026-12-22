@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieCalls__title">Apeluri</string>
+    <string name="CollieCalls__summary">Alege cine te poate suna, controlează pornirea apelurilor sau dezactivează apelurile pe acest dispozitiv.</string>
+    <string name="CollieCalls__local_description">Aceste setări se aplică doar acestui dispozitiv. Sunt separate de setările pentru notificări și oprirea sunetului conversațiilor. Schimbarea unei permisiuni încheie orice apel activ pe acest dispozitiv.</string>
+    <string name="CollieCalls__device_restriction">Restricție dispozitiv</string>
+    <string name="CollieCalls__disable_all">Dezactivează toate apelurile pe acest dispozitiv</string>
+    <string name="CollieCalls__disable_all_description">Oprește apelurile primite și efectuate, apelurile de grup și linkurile de apel. Excepțiile pentru contacte și grupuri nu pot depăși această restricție.</string>
+    <string name="CollieCalls__startup">Pornirea apelurilor</string>
+    <string name="CollieCalls__on_demand">Pornește apelurile la cerere</string>
+    <string name="CollieCalls__on_demand_description">Pornește motorul de apeluri doar pentru apeluri și acțiuni permise. Reduce activitatea în fundal, dar apelurile se pot conecta mai greu.</string>
+    <string name="CollieCalls__engine_lifetime">Odată pornit, motorul de apeluri rămâne în memorie până la închiderea procesului aplicației. Această setare nu încheie apelul curent și nu descarcă motorul după apeluri. Dezactivarea tuturor apelurilor împiedică pornirea motorului într-un proces nou.</string>
+    <string name="CollieCalls__all_disabled">Toate apelurile sunt dezactivate pe acest dispozitiv. Dezactivează restricția din Setări → Collie → Protecție sporită → Apeluri pentru a schimba permisiunile.</string>
+    <string name="CollieCalls__defaults">Setări implicite dispozitiv</string>
+    <string name="CollieCalls__incoming">Apeluri primite</string>
+    <string name="CollieCalls__direct_default_description">Se aplică contactelor individuale dacă nu alegi altă permisiune în setările conversației lor. Îi poți suna în continuare pe cei blocați la apeluri primite.</string>
+    <string name="CollieCalls__groups">Apeluri de grup</string>
+    <string name="CollieCalls__group_default_description">Se aplică apelurilor de grup primite dacă nu alegi altă permisiune în setările grupului. Poți intra în continuare într-un apel de grup. Permiterea grupului nu permite membrilor să te sune privat.</string>
+    <string name="CollieCalls__allow_incoming">Permite apelurile primite</string>
+    <string name="CollieCalls__block_incoming">Blochează apelurile primite</string>
+    <string name="CollieCalls__allow_group">Permite apelurile de grup</string>
+    <string name="CollieCalls__block_group">Blochează apelurile de grup</string>
+    <string name="CollieCalls__inherit">Implicit pe dispozitiv</string>
+    <string name="CollieCalls__inherit_summary">Implicit pe dispozitiv · %1$s</string>
+    <string name="CollieCalls__default_short">Implicit</string>
+    <string name="CollieCalls__allow_short">Permite</string>
+    <string name="CollieCalls__block_short">Blochează</string>
+    <string name="CollieCalls__direct_override_description">Alege dacă acest contact te poate suna. Blocările și verificările de identitate existente rămân valabile. Blocarea apelurilor primite nu te împiedică să îl suni. Schimbarea încheie orice apel activ pe acest dispozitiv.</string>
+    <string name="CollieCalls__group_override_description">Se aplică doar apelurilor primite în acest grup. Poți intra în continuare într-un apel de grup. Nu schimbă apelurile private ale membrilor sau alte grupuri. Schimbarea încheie orice apel activ pe acest dispozitiv.</string>
+    <string name="CollieCalls__loading">Se încarcă permisiunile de apel…</string>
+    <string name="CollieCalls__unavailable">Permisiunile de apel nu sunt disponibile. Apelurile rămân blocate până pot fi citite.</string>
+    <string name="CollieCalls__save_failed_title">Nu s-a putut salva setarea</string>
+    <string name="CollieCalls__save_failed">Modificarea nu a putut fi salvată. Verifică setarea actuală și încearcă din nou.</string>
+    <string name="CollieCalls__try_again">Încearcă din nou</string>
+    <string name="CollieCalls__saving">Se salvează…</string>
+</resources>

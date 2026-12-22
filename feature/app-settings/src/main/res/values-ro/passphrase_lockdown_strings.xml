@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="PrivacySettingsScreen__screen_off_lock">Blochează la oprirea ecranului</string>
+    <string name="PrivacySettingsScreen__app_inactivity_lock">Blochează la inactivitate în Collie</string>
+    <string name="PrivacySettingsScreen__screen_off_timeout">Timp oprire ecran</string>
+    <string name="PrivacySettingsScreen__app_inactivity_timeout">Timp de inactivitate</string>
+    <string name="PrivacySettingsScreen__lock_immediately">Imediat</string>
+    <string name="PrivacySettingsScreen__seconds">Secunde</string>
+    <string name="PrivacySettingsScreen__timeout_seconds">%1$d secunde</string>
+</resources>

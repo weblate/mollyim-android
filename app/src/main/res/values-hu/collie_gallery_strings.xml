@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ConversationGallery_could_not_open_selected_media">Nem sikerült megnyitni a kiválasztott médiát. Válaszd ki újra a fájlokat.</string>
+</resources>

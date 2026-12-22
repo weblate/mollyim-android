@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ManageStorageSettings__expire_timer_notices">Slett varsler om tidsendring automatisk</string>
+    <string name="ManageStorageSettings__expire_timer_notices_description">På denne enheten utløper nye varsler etter tidsuret de kunngjør. Varsler som slår av tidsuret bruker det forrige tidsuret. Du kan overstyre dette i hver samtale.</string>
+</resources>

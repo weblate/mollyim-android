@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupQr__instructions">Åpne Krypterte sikkerhetskopier i Collie Pack. Skann koden på datamaskinen eller lim inn et sammenkoblingstilbud. Koble bare til en datamaskin du stoler på.</string>
+    <string name="BarkupQr__scan">Skann QR-kode</string>
+    <string name="BarkupQr__stop">Lukk kamera</string>
+    <string name="BarkupQr__camera">Gi tilgang til kameraet for å skanne en kode, eller lim inn tilbudet nedenfor.</string>
+    <string name="BarkupQr__restore">Gjenopprett fra datamaskin</string>
+    <string name="BarkupQr__scan_restore">Skann en ny kode på datamaskinen. Gjenoppretting kan bruke den offentlige varslingstunnelen hvis den er slått på. Ha sikkerhetskoden klar.</string>
+    <string name="BarkupQr__tunnel">Når du er borte, kan krypterte sikkerhetskopier også gå gjennom %1$s.</string>
+</resources>

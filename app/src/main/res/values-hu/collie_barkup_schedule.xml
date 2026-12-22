@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupSchedule__title">Ütemezés és adathasználat</string>
+    <string name="BarkupSchedule__chip_unmetered">Csak korlátlan</string>
+    <string name="BarkupSchedule__chip_charging">Töltés közben</string>
+    <string name="BarkupSchedule__chip_hours">Mentési órák</string>
+    <string name="BarkupSchedule__advanced">Haladó feltételek</string>
+    <string name="BarkupSchedule__start">Ettől: %1$s</string>
+    <string name="BarkupSchedule__end">Eddig: %1$s</string>
+    <string name="BarkupSchedule__local">Várakozás új helyi mentésre</string>
+    <string name="BarkupSchedule__vpn">Forgalomkorlátozott VPN engedélyezése korlátlan Wi-Fi-n</string>
+    <string name="BarkupSchedule__manual">A kézi biztonsági mentések is betartják az adatkorlátaidat, és megvárják a helyi mentések befejezését.</string>
+    <string name="BarkupSchedule__waiting_window">Várakozás a mentési időszakra</string>
+    <string name="BarkupSchedule__waiting_local">Várakozás helyi mentésre</string>
+    <string name="BarkupSchedule__waiting_power">Várakozás töltésre</string>
+    <string name="BarkupSchedule__waiting_network">Várakozás kapcsolatra</string>
+    <string name="BarkupSchedule__waiting_metered">Várakozás korlátlan kapcsolatra</string>
+</resources>

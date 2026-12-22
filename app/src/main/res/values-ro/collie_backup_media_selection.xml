@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupMediaSelection__title">Alege media pentru acest backup</string>
+    <string name="BackupMediaSelection__description">Textul mesajelor, explicațiile, autocolantele și fundalurile conversațiilor sunt păstrate. Atașamentele excluse vor apărea ca indisponibile după restaurare.</string>
+    <string name="BackupMediaSelection__none_selected">Toate categoriile media listate vor fi omise din acest backup.</string>
+    <string name="BackupMediaSelection__photos">Fotografii și previzualizări de imagini</string>
+    <string name="BackupMediaSelection__videos">Videoclipuri</string>
+    <string name="BackupMediaSelection__audio">Audio și mesaje vocale</string>
+    <string name="BackupMediaSelection__files">Alte fișiere</string>
+    <string name="BackupMediaSelection__connection_changed">Conexiunea Barkup s-a schimbat. Redeschide Barkup pentru a porni un backup.</string>
+    <string name="BackupMediaSelection__queueing">Se pregătește backup-ul…</string>
+    <string name="BackupMediaSelection__rotation_in_progress">Codul de recuperare al backup-ului se actualizează. Încearcă din nou când se termină actualizarea.</string>
+    <string name="BackupMediaSelection__queue_failed">Nu s-a putut pune backup-ul în coadă. Încearcă din nou.</string>
+</resources>

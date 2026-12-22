@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieLog__title">Projektnapló</string>
+    <string name="CollieWhatsNew__tab_this_update">Ez a frissítés</string>
+    <string name="CollieWhatsNew__tab_project_log">Projektnapló</string>
+    <string name="CollieWhatsNew__see_project_log">Összes változás</string>
+    <string name="CollieLog__intro">Változások az alkalmazásban, a legújabbaktól kezdve.</string>
+    <string name="CollieLog__development_build">Fejlesztői build</string>
+    <string name="CollieLog__unavailable">Ehhez a verzióhoz nem érhető el kiadási megjegyzés.</string>
+    <string name="CollieLog__no_changes">Ehhez a buildhez nincsenek felsorolt változások.</string>
+    <string name="CollieLog__your_version">Verziód</string>
+    <plurals name="CollieLog__changes">
+        <item quantity="one">%1$d változás</item>
+        <item quantity="other">%1$d változás</item>
+    </plurals>
+    <string name="CollieLog__expand">Változások megjelenítése</string>
+    <string name="CollieLog__collapse">Változások elrejtése</string>
+    <string name="CollieLog__details_on_github">Részletek a GitHubon</string>
+    <string name="CollieLog__links_note">A részletek a GitHubon nyílnak meg a böngésződben, amely nem használja a Collie proxyját.</string>
+    <string name="CollieLog__topic_setup">Beállítás</string>
+    <string name="CollieLog__topic_push">Push</string>
+    <string name="CollieLog__topic_notifications">Értesítések</string>
+    <string name="CollieLog__topic_backups">Biztonsági mentések</string>
+    <string name="CollieLog__topic_privacy">Adatvédelem</string>
+    <string name="CollieLog__topic_security">Biztonság</string>
+    <string name="CollieLog__topic_updates">Frissítések</string>
+    <string name="CollieLog__topic_settings">Beállítások</string>
+    <string name="CollieLog__topic_devices">Társított eszközök</string>
+    <string name="CollieLog__topic_look">Megjelenés</string>
+    <string name="CollieLog__topic_signal">Signal</string>
+    <string name="CollieLog__topic_fixes">Javítások</string>
+</resources>

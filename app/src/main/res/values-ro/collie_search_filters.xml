@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSearch__filters_content_description">Filtre de căutare mesaje</string>
+    <string name="CollieSearch__from_chip">De la</string>
+    <string name="CollieSearch__from_chip_active">De la: %1$s</string>
+    <string name="CollieSearch__from_author_title">De la autor</string>
+    <string name="CollieSearch__anyone">Oricine</string>
+    <string name="CollieSearch__choose_person">Alege o persoană</string>
+    <string name="CollieSearch__date_chip">Data</string>
+    <string name="CollieSearch__date_range_active">%1$s – %2$s</string>
+    <string name="CollieSearch__date_from_active">Din %1$s</string>
+    <string name="CollieSearch__date_through_active">Până la %1$s</string>
+    <string name="CollieSearch__date_last_7_days">Ultimele 7 zile</string>
+    <string name="CollieSearch__date_last_30_days">Ultimele 30 de zile</string>
+    <string name="CollieSearch__date_range_invalid">Data de început nu poate fi după data de sfârșit.</string>
+    <string name="CollieSearch__clear_chip">Resetează</string>
+    <string name="CollieSearch__clear_start_date">Șterge data de început</string>
+    <string name="CollieSearch__clear_end_date">Șterge data de sfârșit</string>
+    <string name="CollieSearch__clear_author">Șterge expeditorul</string>
+</resources>

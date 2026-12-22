@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CallPermissions__calling_restricted">Soittaminen ei ole käytettävissä nykyisillä puheluoikeuksilla. Tarkista Asetukset → Collie → Lisäsuojaus → Puhelut.</string>
+    <string name="CallPermissions__calling_disabled_on_device">Puhelut on poistettu käytöstä tässä laitteessa</string>
+    <string name="CallPermissions__starting_call">Aloitetaan puhelua…</string>
+</resources>

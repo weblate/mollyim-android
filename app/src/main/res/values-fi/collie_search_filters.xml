@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSearch__filters_content_description">Viestihaun suodattimet</string>
+    <string name="CollieSearch__from_chip">Lähettäjä</string>
+    <string name="CollieSearch__from_chip_active">Lähettäjä: %1$s</string>
+    <string name="CollieSearch__from_author_title">Lähettäjän mukaan</string>
+    <string name="CollieSearch__anyone">Kuka vain</string>
+    <string name="CollieSearch__choose_person">Valitse henkilö</string>
+    <string name="CollieSearch__date_chip">Päiväys</string>
+    <string name="CollieSearch__date_range_active">%1$s – %2$s</string>
+    <string name="CollieSearch__date_from_active">Alkaen %1$s</string>
+    <string name="CollieSearch__date_through_active">%1$s asti</string>
+    <string name="CollieSearch__date_last_7_days">Viimeiset 7 päivää</string>
+    <string name="CollieSearch__date_last_30_days">Viimeiset 30 päivää</string>
+    <string name="CollieSearch__date_range_invalid">Alkamispäivän on oltava viimeistään päättymispäivä.</string>
+    <string name="CollieSearch__clear_chip">Tyhjennä</string>
+    <string name="CollieSearch__clear_start_date">Tyhjennä alkamispäivä</string>
+    <string name="CollieSearch__clear_end_date">Tyhjennä päättymispäivä</string>
+    <string name="CollieSearch__clear_author">Tyhjennä lähettäjä</string>
+</resources>

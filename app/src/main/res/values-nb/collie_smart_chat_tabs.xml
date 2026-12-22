@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSmartTabs__other">Annet</string>
+    <string name="CollieSmartTabs__edit_catch_all_tab">Rediger samlefane</string>
+    <string name="CollieSmartTabs__all_chats_organized">Alle samtaler er organisert — hver samtale passer i én av fanene dine.</string>
+    <string name="CollieSmartTabs__catch_all_tab">Samlefane</string>
+    <string name="CollieSmartTabs__mode_all_title">Alle samtaler</string>
+    <string name="CollieSmartTabs__mode_all_description">Vis alltid en fane med alle samtaler.</string>
+    <string name="CollieSmartTabs__mode_uncategorized_title">Bare ukategoriserte samtaler</string>
+    <string name="CollieSmartTabs__mode_uncategorized_description">Erstatt «Alle samtaler» med en fane for samtaler som ikke passer i noen annen fane.</string>
+    <string name="CollieSmartTabs__tab_name">Fanenavn</string>
+    <string name="CollieSmartTabs__tab_name_count">%1$d / %2$d</string>
+    <string name="CollieSmartTabs__clear_tab_name">Fjern fanenavn</string>
+    <string name="CollieSmartTabs__save_error">Kunne ikke lagre fanen. Prøv igjen.</string>
+    <string name="CollieSmartTabs__hide_when_empty">Skjul fanen når den er tom</string>
+    <string name="CollieSmartTabs__hide_when_empty_description">Skjul denne fanen automatisk når alle samtaler dekkes av de andre fanene dine.</string>
+    <string name="CollieSmartTabs__unread_only_note">Faner for bare uleste teller ikke som kategorier, så samtaler forsvinner ikke etter at du har lest dem.</string>
+    <string name="CollieSmartTabs__shows_every_chat">Viser alle samtaler</string>
+    <string name="CollieSmartTabs__uncategorized_hides_when_empty">Ukategoriserte samtaler · Skjules når tom</string>
+    <string name="CollieSmartTabs__uncategorized_chats">Ukategoriserte samtaler</string>
+    <string name="CollieSmartTabs__hidden_zero">Skjult (0)</string>
+    <string name="CollieSmartTabs__summary_separator">" · "</string>
+    <string name="CollieSmartTabs__summary_direct">Direktemeldinger</string>
+    <string name="CollieSmartTabs__summary_groups">Grupper</string>
+    <string name="CollieSmartTabs__summary_groups_max">Grupper (≤ %1$d)</string>
+    <string name="CollieSmartTabs__summary_groups_min">Grupper (%1$d+)</string>
+    <string name="CollieSmartTabs__summary_groups_range">Grupper (%1$d–%2$d)</string>
+    <string name="CollieSmartTabs__summary_included">+%1$d inkludert</string>
+    <string name="CollieSmartTabs__summary_excluded">−%1$d utelatt</string>
+    <string name="CollieSmartTabs__summary_unread_only">Bare uleste</string>
+    <string name="CollieSmartTabs__automatic_rules">Automatiske regler</string>
+    <string name="CollieSmartTabs__advanced_rules">Avanserte regler</string>
+    <string name="CollieSmartTabs__simple_rules">Enkle regler</string>
+    <string name="CollieSmartTabs__direct_messages">Direktemeldinger</string>
+    <string name="CollieSmartTabs__group_chats">Gruppesamtaler</string>
+    <string name="CollieSmartTabs__groups_none">Ingen</string>
+    <string name="CollieSmartTabs__groups_all">Alle grupper</string>
+    <string name="CollieSmartTabs__groups_small">Små grupper</string>
+    <string name="CollieSmartTabs__groups_large">Store grupper</string>
+    <string name="CollieSmartTabs__groups_custom">Egendefinert område</string>
+    <string name="CollieSmartTabs__up_to">Opptil</string>
+    <string name="CollieSmartTabs__members">medlemmer</string>
+    <string name="CollieSmartTabs__or_more_members">eller flere medlemmer</string>
+    <string name="CollieSmartTabs__min">Min</string>
+    <string name="CollieSmartTabs__max">Maks</string>
+    <string name="CollieSmartTabs__error_below_minimum">Skriv inn 2 eller flere medlemmer</string>
+    <string name="CollieSmartTabs__error_min_above_max">Minimum kan ikke være større enn maksimum</string>
+    <plurals name="CollieSmartTabs__matches_d_chats">
+        <item quantity="one">Treffer %1$d samtale (direkte: %2$d, grupper: %3$d)</item>
+        <item quantity="other">Treffer %1$d samtaler (direkte: %2$d, grupper: %3$d)</item>
+    </plurals>
+    <string name="CollieSmartTabs__always_include">Inkluder alltid</string>
+    <string name="CollieSmartTabs__always_include_description">Ta med bestemte samtaler selv om de ikke passer reglene ovenfor.</string>
+    <string name="CollieSmartTabs__always_exclude">Utelat alltid</string>
+    <string name="CollieSmartTabs__always_exclude_description">Utelat bestemte samtaler selv om de passer reglene ovenfor.</string>
+    <string name="CollieSmartTabs__filters">Filtre</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupProgress__last">Siste vellykkede sikkerhetskopi · %1$s</string>
+    <string name="BarkupProgress__reused_caption">%1$s allerede lagret på datamaskinen</string>
+    <string name="BarkupProgress__increment">Nye medier · %1$s av %2$s</string>
+    <string name="BarkupProgress__finishing">Fullfører sikkerhetskopi…</string>
+    <string name="BarkupProgress__offline">Ikke tilgjengelig</string>
+    <string name="BarkupProgress__online_short">Tilkoblet</string>
+    <string name="BarkupProgress__online_via">Tilkoblet via %1$s</string>
+    <string name="BarkupProgress__missing">Sikkerhetskopieringen stoppet. Noen valgte medier er ikke tilgjengelige på denne telefonen. Last dem ned eller velg færre medier, og prøv igjen.</string>
+</resources>

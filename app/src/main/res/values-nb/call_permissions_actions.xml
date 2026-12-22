@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CallPermissions__calling_restricted">Anrop er ikke tilgjengelig med de gjeldende anropstillatelsene dine. Sjekk Innstillinger → Collie → Ekstra sikkerhet → Anrop.</string>
+    <string name="CallPermissions__calling_disabled_on_device">Anrop er slått av på denne enheten</string>
+    <string name="CallPermissions__starting_call">Starter anrop…</string>
+</resources>

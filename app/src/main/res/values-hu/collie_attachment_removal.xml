@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieAttachmentRemoval_action">Mellékletek eltávolítása, üzenetek megtartása</string>
+    <string name="CollieAttachmentRemoval_short_action">Fájlok törlése</string>
+    <string name="CollieAttachmentRemoval_confirm">Eltávolítod a mellékleteket?</string>
+    <plurals name="CollieAttachmentRemoval_confirmation">
+        <item quantity="one">Eltávolítod ezt a mellékletet az üzenetéből ezen az eszközön? Az üzenet, a szöveg és a reakciók megmaradnak egy eltávolított melléklet jelöléssel.\n\nEzt itt nem lehet visszavonni. A más eszközökön, más üzenetekben, a szerkesztési előzményekben és a meglévő biztonsági mentésekben lévő másolatok megmaradnak.</item>
+        <item quantity="other">Eltávolítod ezt a %1$d mellékletet az üzeneteikből ezen az eszközön? Az üzenetek, a szöveg és a reakciók megmaradnak eltávolított melléklet jelöléssel.\n\nEzt itt nem lehet visszavonni. A más eszközökön, más üzenetekben, a szerkesztési előzményekben és a meglévő biztonsági mentésekben lévő másolatok megmaradnak.</item>
+    </plurals>
+    <string name="CollieAttachmentRemoval_remove">Mellékletek eltávolítása</string>
+    <string name="CollieAttachmentRemoval_progress">Mellékletek eltávolítása</string>
+    <string name="CollieAttachmentRemoval_complete">Üzenetek megtartva</string>
+    <string name="CollieAttachmentRemoval_partial">Néhány melléklet megmaradt</string>
+    <string name="CollieAttachmentRemoval_error">Nem sikerült eltávolítani a mellékleteket</string>
+    <string name="CollieAttachmentRemoval_result">%1$d / %2$d melléklet eltávolítva. Az üzeneteid és a szöveg megmaradtak.</string>
+    <string name="CollieAttachmentRemoval_skipped">%1$d melléklet már el lett távolítva, vagy már nem törölhető. %2$d nem volt eltávolítható. Kiválaszthatod a fennmaradó fájlokat, és újra próbálkozhatsz.</string>
+    <string name="CollieAttachmentRemoval_removed">Melléklet eltávolítva</string>
+    <string name="CollieAttachmentRemoval_removed_short">Eltávolítva</string>
+    <string name="CollieAttachmentRemoval_interrupted">Művelet megszakítva</string>
+    <string name="CollieAttachmentRemoval_interrupted_message">A művelet leállt, mielőtt megjeleníthette volna az eredményt. Néhány elem már törlődhetett. Újrapróbálkozás előtt ellenőrizd a fennmaradó médiát.</string>
+    <string name="CollieAttachmentRemoval_removed_explanation">Ezt a mellékletet eltávolították ebből az üzenetből ezen az eszközön. Az üzenet és a szöveg megmaradt.</string>
+    <string name="CollieAttachmentRemoval_unavailable">Ez a melléklet most nem távolítható el. Az üzenet nem változott.</string>
+    <string name="CollieAttachmentRemoval_success">Melléklet eltávolítva. Az üzenet és a szöveg megmaradt.</string>
+    <string name="CollieAttachmentRemoval_delete_error">Néhány elemet nem sikerült törölni. Újrapróbálkozás előtt ellenőrizd a fennmaradó médiát.</string>
+</resources>

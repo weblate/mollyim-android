@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="AvatarPickerEntry_could_not_open_selected_image">Nu s-a putut deschide imaginea selectată. Alege fișierul din nou.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupAdmission__refresh_membership">Verifică membrii</string>
+    <string name="MessageRequestBottomView_group_admission_checking">Setările pentru invitații în grupuri rețin acest grup până la verificarea membrilor. Verifică membrii pentru a vedea cine este în el înainte să te alături.</string>
+    <string name="MessageRequestBottomView_group_admission_review">Setările pentru invitații în grupuri au reținut acest grup pentru verificare. Acceptă pentru a te alătura și a partaja numele și fotografia cu membrii săi.</string>
+</resources>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TextFiltersDialog__title">Filtre de text</string>
+    <string name="TextFiltersDialog__description">Mesajele potrivite sunt restrânse în conversația deschisă până le dezvălui. Textul lor poate apărea în continuare în căutare, notificări, previzualizări și răspunsurile care le citează.</string>
+    <string name="TextFiltersDialog__add_label">Adaugă cuvânt sau expresie</string>
+    <string name="TextFiltersDialog__add_placeholder">ex. spoiler</string>
+    <string name="TextFiltersDialog__add_button">Adaugă</string>
+    <string name="TextFiltersDialog__add_button_disabled_state">Introdu mai întâi un cuvânt sau o expresie</string>
+    <string name="TextFiltersDialog__duplicate_notice">Deja adăugat</string>
+    <plurals name="TextFiltersDialog__active_header">
+        <item quantity="one">Filtru activ (%d)</item>
+        <item quantity="few">Filtre active (%d)</item>
+        <item quantity="other">Filtre active (%d)</item>
+    </plurals>
+    <string name="TextFiltersDialog__empty_state">Încă nu există filtre. Adaugă un cuvânt sau o expresie mai sus.</string>
+    <string name="TextFiltersDialog__clear_all">Șterge tot</string>
+    <string name="TextFiltersDialog__remove_rule_cd">Elimină filtrul %1$s</string>
+    <string name="TextFiltersDialog__remove_rule_action">Elimină filtrul</string>
+    <string name="TextFiltersDialog__edit_as_plain_text">Editează ca text simplu</string>
+    <string name="TextFiltersDialog__plain_text_hint">Un cuvânt sau o expresie pe linie</string>
+    <string name="TextFiltersDialog__plain_text_expanded_state">Extins</string>
+    <string name="TextFiltersDialog__plain_text_collapsed_state">Restrâns</string>
+    <string name="TextFiltersDialog__inherited_global_title">Active și din filtrele globale</string>
+    <string name="TextFiltersDialog__inherited_global_description">Reguli doar pentru citire, gestionate în setările Collie.</string>
+    <string name="TextFiltersDialog__inherited_rule_cd">Filtru global %1$s (doar pentru citire)</string>
+    <string name="TextFiltersDialog__save">Salvează</string>
+    <string name="TextFiltersDialog__rules">Cuvinte și expresii</string>
+    <string name="ChatTextFiltersRow__description">Adaugă filtre pentru această conversație pe acest dispozitiv.</string>
+    <string name="ChatTextFiltersRow__off">Dezactivat</string>
+    <plurals name="ChatTextFiltersRow__active_count">
+        <item quantity="one">%d filtru</item>
+        <item quantity="few">%d filtre</item>
+        <item quantity="other">%d de filtre</item>
+    </plurals>
+    <string name="ConversationTextFilters__reveal">Arată mesajul filtrat</string>
+    <string name="ConversationTextFilters__hide_again">Ascunde din nou</string>
+</resources>

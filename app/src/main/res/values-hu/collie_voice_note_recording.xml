@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceNoteRecording__pause">Felvétel szüneteltetése</string>
+    <string name="CollieVoiceNoteRecording__resume">Felvétel folytatása</string>
+    <string name="CollieVoiceNoteRecording__paused_badge">Szüneteltetve</string>
+    <string name="CollieVoiceNoteRecording__paused">Felvétel szüneteltetve</string>
+    <string name="CollieVoiceNoteRecording__recording">Hangüzenet rögzítése</string>
+</resources>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ColliePassphrasePrompt__recovery_guidance">Jos lukituksen avaaminen epäonnistuu jatkuvasti, tallenna vianetsintäloki tai ota yhteyttä tukeen.</string>
+</resources>

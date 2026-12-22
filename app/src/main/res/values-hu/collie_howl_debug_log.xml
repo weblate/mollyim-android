@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieHowlDebugLog__upload_action">Titkosított feltöltés</string>
+    <string name="CollieHowlDebugLog__dialog_title">Titkosított hibanapló feltöltése</string>
+    <string name="CollieHowlDebugLog__dialog_message">A személyes adatoktól megtisztított hibanaplódat az alkalmazás gzip-tömöríti és age v1 (X25519) titkosítással látja el ezen az eszközön, mielőtt feltöltené egy beállított Collie Howl gyűjtőhelyre (legfeljebb 5 MiB).</string>
+    <string name="CollieHowlDebugLog__endpoint_hint">Gyűjtőhely URL (HTTPS)</string>
+    <string name="CollieHowlDebugLog__recipient_hint">age címzett nyilvános kulcsa (age1…)</string>
+    <string name="CollieHowlDebugLog__key_id_hint">Kulcsazonosító (opcionális; alapértelmezetten a címzett)</string>
+    <string name="CollieHowlDebugLog__upload_confirm">Titkosítás és feltöltés</string>
+    <string name="CollieHowlDebugLog__receipt_title">Titkosított hibanapló feltöltve</string>
+    <string name="CollieHowlDebugLog__receipt_subtitle">Lejár: %1$s · %2$s</string>
+    <string name="CollieHowlDebugLog__copy_id">Azonosító másolása</string>
+    <string name="CollieHowlDebugLog__copy_receipt">Részletek másolása</string>
+    <string name="CollieHowlDebugLog__clipboard_id_label">Howl hibanapló nyugtaazonosító</string>
+    <string name="CollieHowlDebugLog__clipboard_details_label">Howl hibanapló nyugta</string>
+    <string name="CollieHowlDebugLog__error_invalid_config">Adj meg egy érvényes HTTPS gyűjtőhely URL-t, age1… címzett nyilvános kulcsot és kulcsazonosítót.</string>
+    <string name="CollieHowlDebugLog__error_too_large">A titkosított hibanapló meghaladja az 5 MiB-os feltöltési korlátot. Mentsd el vagy oszd meg inkább helyileg.</string>
+    <string name="CollieHowlDebugLog__error_redirect">A feltöltés elutasítva, mert a gyűjtőhely URL HTTP-átirányítást adott vissza.</string>
+    <string name="CollieHowlDebugLog__error_rate_limited">A gyűjtőhely korlátozta a feltöltések számát. Várj egy kicsit, majd próbáld újra.</string>
+    <string name="CollieHowlDebugLog__error_quota">A gyűjtőhely tárhelykvótája betelt. Mentsd el vagy oszd meg inkább helyileg a hibanaplót.</string>
+    <string name="CollieHowlDebugLog__error_network">Nem sikerült elérni a gyűjtőhelyet a Collie hálózati beállításaival. Próbáld újra.</string>
+    <string name="CollieHowlDebugLog__error_upload">A titkosított hibanapló feltöltése sikertelen. Ellenőrizd a gyűjtőhely adatait, és próbáld újra.</string>
+</resources>
