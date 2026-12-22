@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__privacy">தனியுரிமை</string>
+    <string name="GroupPrivacySettings__title">குழுக்கள்</string>
+    <string name="GroupPrivacySettings__summary">இச்சாதனத்தில் யாருடைய புதிய குழுச் சேர்க்கைக்கு ஆய்வு தேவை எனத் தேர்க.</string>
+    <string name="GroupPrivacySettings__who_can_add">ஆய்வின்றி என்னைச் சேர்க்கக்கூடியவர்?</string>
+    <string name="GroupPrivacySettings__signal_default">தற்போதைய Signal நடத்தை</string>
+    <string name="GroupPrivacySettings__signal_default_description">நம்பும் நபர்கள், குழுக்களுக்கான வழக்கமான Signal சரிபார்ப்பு.</string>
+    <string name="GroupPrivacySettings__contacts">இச்சாதனத் தொடர்புகள்</string>
+    <string name="GroupPrivacySettings__contacts_description">இச்சாதனத் தொடர்புகளில் உள்ளோர் சேர்க்கலாம். மற்றவைக்கு ஆய்வு தேவை.</string>
+    <string name="GroupPrivacySettings__selected">நான் தேர்ந்தெடுத்தோர் மட்டும்</string>
+    <string name="GroupPrivacySettings__selected_description">கீழே உள்ளோர் மட்டும் சேர்க்கலாம். மற்ற அனைவருக்கும் ஆய்வு தேவை.</string>
+    <string name="GroupPrivacySettings__ask">ஒவ்வொரு முறையும் கேள்</string>
+    <string name="GroupPrivacySettings__ask_description">இச்சாதனத்தில் பயன்படுத்தும் முன் ஒவ்வொரு புதிய குழுச் சேர்க்கையையும் ஆய்வுசெய்.</string>
+    <string name="GroupPrivacySettings__local_scope">இக்கட்டுப்பாடுகள் இந்த Collie நிறுவலுக்கு மட்டுமே. சேவையில் யாரேனும் உங்கள் கணக்கைச் சேர்ப்பதைத் தடுக்காது; இணைக்கப்பட்ட சாதனங்களின் செயல்பாட்டையும் மாற்றாது.</string>
+    <string name="GroupPrivacySettings__review_scope">அமைப்பை மாற்றினாலும் நிறுத்திவைக்கப்பட்ட குழுக்கள் அப்படியே இருக்கும். ஆய்வுசெய்யத் திறக்கவும். ஏற்பு தேவைப்படும் அழைப்பிதழ்களுக்கு இன்னும் ஒப்புதல் தேவை.</string>
+    <string name="GroupPrivacySettings__contacts_permission">தொடர்பு அனுமதி அணையில் உள்ளது. யார் சேமிக்கப்பட்டுள்ளனர் என Collie அறியாது; எனவே ஆய்வு தேவைப்படும். Android அமைப்புகளில் அனுமதிக்கலாம்.</string>
+    <string name="GroupPrivacySettings__unknown_actor">யார் சேர்த்தனர் என Collie-ஆல் அறிய முடியாவிட்டால் ஆய்வு தேவைப்படும். தேர்வுசெய்வது தடைகளை மீறாது.</string>
+    <string name="GroupPrivacySettings__chosen_people">தேர்ந்தெடுத்தோர்</string>
+    <string name="GroupPrivacySettings__choose_people">நபர்களைத் தேர்க</string>
+    <string name="GroupPrivacySettings__choose_people_description">தெரிந்த பதிவுசெய்த நபர்களைச் சேர்க்கவும். கீழே அகற்றலாம்.</string>
+    <string name="GroupPrivacySettings__empty_list">நபர்கள் இல்லை. புதிய குழுச் சேர்க்கைகளுக்கு ஆய்வு தேவைப்படும்.</string>
+    <string name="GroupPrivacySettings__unavailable_person">கிடைக்காத தொடர்பு</string>
+    <string name="GroupPrivacySettings__contact_details_unavailable">தொடர்பு விவரம் கிடைக்கவில்லை</string>
+    <string name="GroupPrivacySettings__person_ineligible">இப்போது தகுதியற்றவர். இவரது சேர்க்கைகளுக்கு ஆய்வு தேவை.</string>
+    <string name="GroupPrivacySettings__remove_person">தேர்ந்தெடுத்தோரிலிருந்து %1$s-ஐ அகற்று</string>
+    <string name="GroupPrivacySettings__loading">குழுக் கட்டுப்பாடுகள் ஏற்றப்படுகின்றன…</string>
+    <string name="GroupPrivacySettings__saving">சேமிக்கிறது…</string>
+    <string name="GroupPrivacySettings__load_failed">குழுக் கட்டுப்பாடுகளை ஏற்ற முடியவில்லை. மீண்டும் முயலவும்.</string>
+    <string name="GroupPrivacySettings__save_failed">சேமிக்க முடியவில்லை. முந்தைய அமைப்பே காட்டப்படுகிறது.</string>
+    <string name="GroupPrivacySettings__retry">மீண்டும் முயற்சிக்கவும்</string>
+    <string name="ChooseGroupPeople__description">“நான் தேர்ந்தெடுத்தோர் மட்டும்” தேர்வில் ஆய்வின்றிச் சேர்க்கக்கூடிய பதிவுசெய்த நபர்களைத் தேர்க. இது செய்தி அனுப்பாது.</string>
+    <string name="ChooseGroupPeople__add">நபர்களைச் சேர்</string>
+    <plurals name="ChooseGroupPeople__selected">
+        <item quantity="one">%1$d நபர் தேர்ந்தெடுக்கப்பட்டார்</item>
+        <item quantity="other">%1$d நபர்கள் தேர்வு</item>
+    </plurals>
+    <string name="ChooseGroupPeople__ineligible">தெரிந்த Signal அடையாளம் கொண்ட நபரைத் தேர்க. தடுத்தோர், மறைத்தோர், உங்கள் கணக்கு, குழுக்களைச் சேர்க்க முடியாது.</string>
+    <string name="ChooseGroupPeople__identity_changed">தேர்ந்தெடுத்தவரின் அடையாளம் மாறியது. பின் சென்று மீண்டும் தேர்க. யாரும் சேர்க்கப்படவில்லை.</string>
+    <string name="ChooseGroupPeople__save_failed">சேமித்ததை உறுதிப்படுத்த முடியவில்லை. மீண்டும் முயலும் முன் பின் சென்று பட்டியலைப் புதுப்பிக்கவும்.</string>
+</resources>

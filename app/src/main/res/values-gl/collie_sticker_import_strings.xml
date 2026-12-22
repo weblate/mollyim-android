@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StickerImport_create">Crear paquete de adhesivos</string>
+    <string name="StickerImport_title">Nome do paquete</string>
+    <string name="StickerImport_author">Autor</string>
+    <string name="StickerImport_emoji">Emoji para o adhesivo %1$d</string>
+    <string name="StickerImport_publish">Subir paquete</string>
+    <string name="StickerImport_uploading">Subindo paquete de adhesivos…</string>
+    <string name="StickerImport_created">Paquete de adhesivos subido.</string>
+    <string name="StickerImport_failed">Non se puido subir o paquete de adhesivos. Téntao de novo.</string>
+    <string name="StickerImport_invalid_selection">Non se puideron usar as imaxes seleccionadas. Escolle ata 200 imaxes fixas PNG ou WebP.</string>
+</resources>

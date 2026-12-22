@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ManageStorageSettings__expire_timer_notices">நேரமாற்ற அறிவிப்புகளைத் தானாக நீக்கு</string>
+    <string name="ManageStorageSettings__expire_timer_notices_description">இச்சாதனத்தில் புதிய அறிவிப்புகள் அறிவித்த நேரவரம்பில் முடியும். நேரவரம்பை அணைக்கும் அறிவிப்பு முந்தைய நேரத்தைப் பயன்படுத்தும். சாட் தோறும் மாற்றலாம்.</string>
+</resources>

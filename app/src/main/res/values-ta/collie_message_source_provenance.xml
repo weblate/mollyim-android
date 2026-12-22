@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MessageDetailsHeader__sending_device_id">அனுப்பும் சாதன ID</string>
+    <string name="MessageDetailsHeader__sending_device_primary">முதன்மைச் சாதனம் (%1$d)</string>
+    <string name="MessageDetailsHeader__sending_device_linked">இணைக்கப்பட்ட சாதனம் (%1$d)</string>
+    <string name="MessageDetailsHeader__copy_sending_device_id">அனுப்பும் சாதன ID-ஐ நகலெடு</string>
+    <string name="InternalMessageDetails__source_kind">மூல வகை</string>
+</resources>

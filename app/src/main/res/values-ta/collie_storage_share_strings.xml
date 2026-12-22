@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StorageShare_no_selected_items_can_be_shared">தேர்ந்தெடுத்த உருப்படிகள் எதையும் பகிர முடியாது.</string>
+    <string name="StorageShare_some_selected_items_can_be_shared">தேர்ந்தெடுத்த %2$d-இல் %1$d மட்டுமே பகிரலாம்.</string>
+    <string name="StorageShare_share">பகிர்</string>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceTranscription__model_busy">மாதிரி அமைப்பு நடக்கிறது. சிறிது நேரத்தில் முயலவும்.</string>
+    <string name="CollieVoiceTranscription__transcribe">குரல் குறிப்பை எழுத்தாக்கு</string>
+    <string name="CollieVoiceTranscription__transcribe_short">எழுத்தாக்கு</string>
+    <string name="CollieVoiceTranscription__install_model">எழுத்தாக்க மாதிரி நிறுவு</string>
+    <string name="CollieVoiceTranscription__install_model_short">மாதிரி நிறுவு</string>
+    <string name="CollieVoiceTranscription__install_model_description">குரல் குறிப்புகளை எழுத்தாக்க சாதன மாதிரியை நிறுவு</string>
+    <string name="CollieVoiceTranscription__model_sheet_title">சாதன எழுத்தாக்கங்கள்</string>
+    <string name="CollieVoiceTranscription__installing_model">மாதிரி நிறுவப்படுகிறது…</string>
+    <string name="CollieVoiceTranscription__activating_model">மாதிரி இயக்கப்படுகிறது…</string>
+    <string name="CollieVoiceTranscription__checking_model">மாதிரி சரிபார்க்கிறது…</string>
+    <string name="CollieVoiceTranscription__model_choice_description">மாதிரியைப் பதிவிறக்கவும் அல்லது பேச்சு மாதிரிக் கோப்பையும் குரல் செயல்பாட்டு மாதிரிக் கோப்பையும் தேர்ந்தெடுக்கவும்.</string>
+    <string name="CollieVoiceTranscription__model_attribution">பேச்சு அங்கீகாரம்: dkaraush மற்றும் பங்களிப்பாளர்களின் tinyasr, GPL-3.0-or-later. குரல் செயல்பாட்டுக் கண்டறிதல்: Silero VAD. மாதிரி அட்டை: https://huggingface.co/TelegramMessenger/TinyASR</string>
+    <string name="CollieVoiceTranscription__download_model">மாதிரி பதிவிறக்கு</string>
+    <string name="CollieVoiceTranscription__import_model">மாதிரிக் கோப்புகளைத் தேர்க</string>
+    <string name="CollieVoiceTranscription__model_paused">மாதிரி பதிவிறக்கம் நின்றது</string>
+    <string name="CollieVoiceTranscription__pause">நிறுத்து</string>
+    <string name="CollieVoiceTranscription__resume">தொடர்க</string>
+    <string name="CollieVoiceTranscription__cancel_model_install">மாதிரி நிறுவலை ரத்து செய்</string>
+    <string name="CollieVoiceTranscription__model_unavailable">எழுத்தாக்க மாதிரி கிடைக்கவில்லை.</string>
+    <string name="CollieVoiceTranscription__manage_model">மாதிரியை நிர்வகி</string>
+    <string name="CollieVoiceTranscription__transcribing">குரல் குறிப்பு எழுத்தாக்கப்படுகிறது…</string>
+    <string name="CollieVoiceTranscription__transcribing_short">எழுத்தாக்குகிறது…</string>
+    <string name="CollieVoiceTranscription__streaming_transcript">எழுத்தாக்கம் நடக்கிறது</string>
+    <string name="CollieVoiceTranscription__cancel">ரத்து</string>
+    <string name="CollieVoiceTranscription__failed">எழுத்தாக்கம் முடியவில்லை.</string>
+    <string name="CollieVoiceTranscription__retry">மீண்டும் முயற்சிக்கவும்</string>
+    <string name="CollieVoiceTranscription__transcript">எழுத்தாக்கம்</string>
+    <string name="CollieVoiceTranscription__time_markers">நேரக் குறியீடுகளை முன்னோட்டமிடு</string>
+    <string name="CollieVoiceTranscription__copy">நகலெடு</string>
+    <string name="CollieVoiceTranscription__copied">நகலெடுக்கப்பட்டது</string>
+    <string name="CollieVoiceTranscription__copy_transcript">முழு எழுத்தாக்கத்தை நகலெடு</string>
+    <string name="CollieVoiceTranscription__expand">எழுத்தாக்கத்தை விரி</string>
+    <string name="CollieVoiceTranscription__collapse">எழுத்தாக்கத்தைச் சுருக்கு</string>
+    <string name="CollieVoiceTranscription__show_more">முழு எழுத்தாக்கத்தைக் காட்டு</string>
+    <string name="CollieVoiceTranscription__show_more_short">மேலும்</string>
+    <string name="CollieVoiceTranscription__show_less_short">குறைவு</string>
+    <string name="CollieVoiceTranscription__seek_at">ஆடியோவை %1$s-க்கு நகர்த்து</string>
+    <string name="CollieVoiceTranscription__playing_segment">இப்போது இயங்குகிறது</string>
+    <string name="CollieVoiceTranscription__expanded_state">விரிந்தது</string>
+    <string name="CollieVoiceTranscription__collapsed_state">சுருங்கியது</string>
+    <string name="CollieVoiceTranscription__no_speech">பேச்சு எதுவும் இல்லை</string>
+</resources>

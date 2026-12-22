@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaOverviewScreen__remove_attachment">Eliminar adxunto e manter mensaxe</string>
+    <string name="MediaOverviewScreen__remove_files">Eliminar arquivos</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_title">
+        <item quantity="one">Eliminar adxunto?</item>
+        <item quantity="other">Eliminar adxuntos?</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_message">
+        <item quantity="one">Eliminar este adxunto da súa mensaxe neste dispositivo? A mensaxe, o texto e as reaccións manteranse, cunha marca de adxunto eliminado.\n\nIsto non se pode desfacer aquí. As copias doutros dispositivos, doutras mensaxes, do historial de edicións e das copias de seguranza existentes consérvanse.</item>
+        <item quantity="other">Eliminar estes %1$d adxuntos das súas mensaxes neste dispositivo? As mensaxes, o texto e as reaccións manteranse, con marcas de adxunto eliminado.\n\nIsto non se pode desfacer aquí. As copias doutros dispositivos, doutras mensaxes, do historial de edicións e das copias de seguranza existentes consérvanse.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_button">
+        <item quantity="one">Eliminar adxunto</item>
+        <item quantity="other">Eliminar adxuntos</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__removing_attachments">
+        <item quantity="one">Eliminando adxunto…</item>
+        <item quantity="other">Eliminando adxuntos…</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_complete">
+        <item quantity="one">Mensaxe mantida</item>
+        <item quantity="other">Mensaxes mantidas</item>
+    </plurals>
+    <string name="MediaOverviewScreen__remove_attachments_partial">Mantivéronse algúns adxuntos</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_error">
+        <item quantity="one">Non se puido eliminar o adxunto</item>
+        <item quantity="other">Non se puideron eliminar os adxuntos</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_result">
+        <item quantity="one">Eliminouse %1$d de %2$d adxunto. Mantívose a túa mensaxe e o texto.</item>
+        <item quantity="other">Elimináronse %1$d de %2$d adxuntos. Mantivéronse as túas mensaxes e o texto.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_skipped">
+        <item quantity="one">%1$d adxunto xa estaba eliminado ou xa non se pode eliminar. Non se puido eliminar %2$d. Podes seleccionar os arquivos restantes e tentalo de novo.</item>
+        <item quantity="other">%1$d adxuntos xa estaban eliminados ou xa non se poden eliminar. Non se puideron eliminar %2$d. Podes seleccionar os arquivos restantes e tentalo de novo.</item>
+    </plurals>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="network_privacy_inline__not_checked">இணைப்புச் சோதனை இன்னும் நடக்கவில்லை.</string>
+    <string name="network_privacy_inline__checking">இணைப்பைச் சரிபார்க்கிறது…</string>
+    <string name="network_privacy_inline__checking_through_proxy">பதிலி வழியே சரிபார்க்கிறது…</string>
+    <string name="network_privacy_inline__test_succeeded">இணைப்புச் சோதனை வெற்றி.</string>
+    <string name="network_privacy_inline__test_failed">இணைப்புச் சோதனை தோல்வி. பிணைய, பதிலி அமைப்புகளைப் பார்க்கவும்.</string>
+    <string name="network_privacy_inline__proxy_not_configured">பதிலி அமைக்கப்படவில்லை</string>
+    <string name="network_privacy_inline__proxy_orbot_configured">Orbot அமைக்கப்பட்டது</string>
+    <string name="network_privacy_inline__proxy_socks5_configured">%1$s:%2$d-இல் SOCKS5 அமைக்கப்பட்டது</string>
+</resources>

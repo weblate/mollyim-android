@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupHub__title">குழு மையங்கள்</string>
+    <string name="GroupHub__for_general">குழு மையம்</string>
+    <string name="GroupHub__new">புதிய மையம்</string>
+    <string name="GroupHub__edit_rooms">அறைகளைத் திருத்து</string>
+    <string name="GroupHub__edit_rooms_for">%1$s-இன் அறைகளைத் திருத்து</string>
+    <string name="GroupHub__only_on_this_device">இச்சாதனத்தில் மட்டும்</string>
+    <string name="GroupHub__empty_title">தொடர்புடைய குழுக்களை ஒழுங்குபடுத்து</string>
+    <string name="GroupHub__empty_body">விரைவாக மாற தொடர்புடைய சாட்களை ஒரு முதன்மைக் குழுவின் கீழ் இணைக்கவும்.</string>
+    <string name="GroupHub__empty_body_no_groups">குழு மையத்தை உருவாக்க ஒரு குழுவில் சேரவும்.</string>
+    <string name="GroupHub__general">பொது</string>
+    <string name="GroupHub__rooms">அறைகள்</string>
+    <string name="GroupHub__choose_general_hint">இம்மையத்தின் முதன்மைக் குழுவைத் தேர்க. இச்சாதனத்தில் மட்டும்.</string>
+    <string name="GroupHub__choose_rooms_hint">%1$s-இலிருந்து திறக்க அறைகளைத் தேர்க. இச்சாதனத்தில் மட்டும்.</string>
+    <string name="GroupHub__search_groups">குழுவைத் தேடு</string>
+    <string name="GroupHub__clear_search">தேடலை அழி</string>
+    <string name="GroupHub__no_search_matches">தேடலுக்குப் பொருந்தும் குழுக்கள் இல்லை.</string>
+    <string name="GroupHub__no_other_groups">இங்கு அறையாகச் சேர்க்க வேறொரு குழுவில் சேரவும்.</string>
+    <string name="GroupHub__next">அடுத்து</string>
+    <string name="GroupHub__no_rooms">அறைகள் இல்லை</string>
+    <string name="GroupHub__no_available_general">மையம் இல்லாத செயலில் உள்ள Signal குழுவைத் தேர்க.</string>
+    <string name="GroupHub__unnamed">பெயரிடப்படாத குழு</string>
+    <string name="GroupHub__group_unavailable">குழு கிடைக்கவில்லை</string>
+    <string name="GroupHub__general_unavailable">பொதுப் பிரிவு பகிர்வுக்குக் கிடைக்கவில்லை.</string>
+    <string name="GroupHub__save">சேமி</string>
+    <string name="GroupHub__remove">மையத்தை அகற்று</string>
+    <string name="GroupHub__remove_body">இச்சாதனத்திலிருந்து இம்மையத்தை அகற்றவா? குழுக்களும் செய்திகளும் சாட்ஸிலேயே இருக்கும்.</string>
+    <string name="GroupHub__back">பின்</string>
+    <string name="GroupHub__retry">மீண்டும் முயற்சி</string>
+    <string name="GroupHub__refresh_failed">குழு மையங்களைப் புதுப்பிக்க முடியவில்லை.</string>
+    <string name="GroupHub__error">குழு மையங்களை ஏற்றவோ புதுப்பிக்கவோ முடியவில்லை.</string>
+    <string name="GroupHub__share">பட்டியலைப் பகிர்</string>
+    <string name="GroupHub__destination">பொது சாட்: %1$s</string>
+    <string name="GroupHub__share_description">பொது சாட்டில் பகிர வேண்டிய குழுப் பெயர்களையும் இணைப்புகளையும் தேர்க. இணைப்பைப் பெறுவோர் குழுவின் சேர்க்கை அமைப்புகளின்படி பயன்படுத்தலாம்.</string>
+    <string name="GroupHub__include_link">அழைப்பு இணைப்பைச் சேர்</string>
+    <string name="GroupHub__no_link">செயலில் உள்ள இணைப்பு இல்லை</string>
+    <string name="GroupHub__preview">பட்டியலை முன்னோட்டமிடு</string>
+    <string name="GroupHub__directory_heading">குழுப் பட்டியல்</string>
+    <string name="GroupHub__send_description">இதைச் செய்தியாக அனுப்ப பொது சாட்டைத் திறக்கவும். பொது சாட்டின் காணாமல் போகும் செய்தி நேரவரம்பு பொருந்தும்.</string>
+    <string name="GroupHub__open_composer">பொது செய்திப் பெட்டியைத் திற</string>
+    <string name="GroupHub__edit_entries">உள்ளீடுகளைத் திருத்து</string>
+    <string name="GroupHub__draft_exists">பொது சாட்டில் ஏற்கனவே வரைவு உள்ளது. முதலில் அதை அனுப்பவும் அல்லது அழிக்கவும்.</string>
+    <string name="GroupHub__directory_changed">ஒரு குழு மாறியது. தற்போதைய பட்டியலைப் பார்க்க மீண்டும் தேர்ந்தெடுக்கவும்.</string>
+    <string name="GroupHub__unconfigured_subtitle">இச்சாதனத்தில் தொடர்புடைய குழுக்களை ஒழுங்குபடுத்து</string>
+    <plurals name="GroupHub__linked_rooms_subtitle">
+        <item quantity="one">இச்சாதனத்தில் %1$d இணைக்கப்பட்ட அறை</item>
+        <item quantity="other">இச்சாதனத்தில் %1$d இணைக்கப்பட்ட அறைகள்</item>
+    </plurals>
+    <string name="GroupHub__marked_unread">படிக்காதவை</string>
+    <plurals name="GroupHub__rooms_selected">
+        <item quantity="one">%d அறை தேர்வுசெய்யப்பட்டது</item>
+        <item quantity="other">%d அறைகள் தேர்வுசெய்யப்பட்டன</item>
+    </plurals>
+    <plurals name="GroupHub__room_count">
+        <item quantity="one">%d அறை</item>
+        <item quantity="other">%d அறைகள்</item>
+    </plurals>
+    <plurals name="GroupHub__unread_count">
+        <item quantity="one">%d படிக்காத செய்தி</item>
+        <item quantity="other">%d படிக்காத செய்திகள்</item>
+    </plurals>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ChatTextOnlyMode__title">Modo só texto</string>
+    <string name="ChatTextOnlyMode__description">Bloquea as descargas automáticas, pide confirmación antes de abrir contido multimedia e oculta os controis de adxuntos e notas de voz.</string>
+    <string name="ChatTextOnlyMode__composer_hint">Mensaxe só texto</string>
+    <string name="ChatTextOnlyMode__confirm_download_title">Descargar contido nunha conversa só texto?</string>
+    <string name="ChatTextOnlyMode__confirm_download_message">O modo só texto está activado para evitar descargar ou descodificar contido automaticamente. Descargar este adxunto igualmente?</string>
+    <string name="ChatTextOnlyMode__confirm_download_action">Descargar</string>
+    <string name="ChatTextOnlyMode__confirm_open_title">Abrir contido nunha conversa só texto?</string>
+    <string name="ChatTextOnlyMode__confirm_open_message">O modo só texto está activado para reducir a descodificación de contido. Abrir este arquivo igualmente?</string>
+    <string name="ChatTextOnlyMode__confirm_open_action">Abrir</string>
+    <string name="ChatTextOnlyMode__media_blocked_toast">O modo só texto está activado nesta conversa.</string>
+</resources>

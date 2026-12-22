@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="AvatarPickerEntry_could_not_open_selected_image">தேர்ந்தெடுத்த படத்தைத் திறக்க முடியவில்லை. மீண்டும் தேர்வு செய்யவும்.</string>
+</resources>

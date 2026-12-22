@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupFolderChange__changed">புதிய காப்புப்பிரதிகள் இக்கோப்புறையில் சேமிக்கப்படும். முந்தையவை பழைய கோப்புறையில் இருக்கும்.</string>
+    <string name="BackupFolderChange__changed_round_sync">புதிய காப்புப்பிரதிகள் இக்கோப்புறையில் சேமிக்கப்படும். முந்தையவை பழைய கோப்புறையில் இருக்கும். புதிய கோப்புறையிலிருந்து நகலெடுக்க Round Sync பணியைப் புதுப்பிக்கவும்.</string>
+    <string name="BackupFolderChange__failed">இக்கோப்புறையில் Collie-ஆல் சேமிக்க முடியவில்லை. காப்புப்பிரதிக் கோப்புறை மாறவில்லை.</string>
+</resources>

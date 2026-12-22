@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupQr__instructions">Collie Pack-இல் மறைகுறியாக்கப்பட்ட காப்புப்பிரதிகளைத் திறக்கவும். கணினியில் உள்ள QR குறியீட்டை ஸ்கேன் செய்யவும் அல்லது இணைப்பு அழைப்பை ஒட்டவும். நம்பும் கணினியுடன் மட்டும் இணையவும்.</string>
+    <string name="BarkupQr__scan">QR ஸ்கேன் செய்</string>
+    <string name="BarkupQr__stop">கேமராவை மூடு</string>
+    <string name="BarkupQr__camera">குறியீட்டை ஸ்கேன் செய்ய கேமரா அனுமதி வழங்கவும், அல்லது கீழே இணைப்பு அழைப்பை ஒட்டவும்.</string>
+    <string name="BarkupQr__restore">கணினியிலிருந்து மீட்டெடு</string>
+    <string name="BarkupQr__scan_restore">கணினியில் புதிய குறியீட்டை ஸ்கேன் செய்யவும். இயக்கப்பட்டிருந்தால் பொது அறிவிப்புத் தடத்தை மீட்டெடுப்பு பயன்படுத்தலாம். மீட்புக் குறியீட்டைத் தயாராக வைத்திருக்கவும்.</string>
+    <string name="BarkupQr__tunnel">வீட்டிற்கு வெளியே, மறைகுறியாக்கப்பட்ட காப்புப்பிரதிகள் %1$s வழியாகவும் செல்லலாம்.</string>
+</resources>

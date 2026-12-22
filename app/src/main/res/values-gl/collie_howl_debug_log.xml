@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieHowlDebugLog__upload_action">Subida cifrada</string>
+    <string name="CollieHowlDebugLog__dialog_title">Subida cifrada do rexistro de depuración</string>
+    <string name="CollieHowlDebugLog__dialog_message">O teu rexistro de depuración sen datos persoais comprímese con gzip e cífrase neste dispositivo con age v1 (X25519) antes de subilo a unha caixa de envío de Collie Howl configurada (máx. 5 MiB).</string>
+    <string name="CollieHowlDebugLog__endpoint_hint">URL da caixa de envío (HTTPS)</string>
+    <string name="CollieHowlDebugLog__recipient_hint">Clave pública do destinatario age (age1…)</string>
+    <string name="CollieHowlDebugLog__key_id_hint">ID da clave (opcional; por defecto, destinatario)</string>
+    <string name="CollieHowlDebugLog__upload_confirm">Cifrar e subir</string>
+    <string name="CollieHowlDebugLog__receipt_title">Rexistro de depuración cifrado subido</string>
+    <string name="CollieHowlDebugLog__receipt_subtitle">Caduca o %1$s · %2$s</string>
+    <string name="CollieHowlDebugLog__copy_id">Copiar ID</string>
+    <string name="CollieHowlDebugLog__copy_receipt">Copiar detalles</string>
+    <string name="CollieHowlDebugLog__clipboard_id_label">ID do recibo do rexistro de Howl</string>
+    <string name="CollieHowlDebugLog__clipboard_details_label">Recibo do rexistro de Howl</string>
+    <string name="CollieHowlDebugLog__error_invalid_config">Introduce un URL HTTPS válido de caixa de envío, unha clave pública age1… e un ID de clave.</string>
+    <string name="CollieHowlDebugLog__error_too_large">O rexistro cifrado supera o límite de 5 MiB. Gárdao ou compárteo localmente.</string>
+    <string name="CollieHowlDebugLog__error_redirect">Subida rexeitada porque o URL da caixa de envío devolveu unha redirección HTTP.</string>
+    <string name="CollieHowlDebugLog__error_rate_limited">A caixa de envío limitou esta subida. Agarda e téntao de novo.</string>
+    <string name="CollieHowlDebugLog__error_quota">A cota de almacenamento da caixa de envío está chea. Garda ou comparte o rexistro localmente.</string>
+    <string name="CollieHowlDebugLog__error_network">Non se puido conectar coa caixa de envío coa configuración de rede de Collie. Téntao de novo.</string>
+    <string name="CollieHowlDebugLog__error_upload">Fallou a subida cifrada do rexistro de depuración. Comproba os datos da caixa de envío e téntao de novo.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RecoveryPinGuard__enter_current_pin">தற்போதைய PIN-ஐ உள்ளிடவும்</string>
+    <string name="RecoveryPinGuard__incorrect_pin">தவறான PIN</string>
+    <string name="RecoveryPinGuard__no_pin">இச்சாதனத்தில் தற்போதைய PIN அமைக்கப்பட்டு இருக்க வேண்டும்.</string>
+</resources>

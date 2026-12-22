@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ManageStorageSettings__expire_timer_notices">Borrar automaticamente avisos de temporizador</string>
+    <string name="ManageStorageSettings__expire_timer_notices_description">Neste dispositivo, os novos avisos caducan tras o temporizador que anuncian. Os avisos que desactivan o temporizador usan o anterior. Podes cambiar isto en cada conversa.</string>
+</resources>

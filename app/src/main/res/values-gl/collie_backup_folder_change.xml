@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupFolderChange__changed">As novas copias de seguranza gardaranse neste cartafol. As anteriores quedan no cartafol antigo.</string>
+    <string name="BackupFolderChange__changed_round_sync">As novas copias de seguranza gardaranse neste cartafol. As anteriores quedan no cartafol antigo. Actualiza a túa tarefa de Round Sync para copiar desde o novo cartafol.</string>
+    <string name="BackupFolderChange__failed">Collie non pode gardar nese cartafol. O teu cartafol de copias non cambiou.</string>
+</resources>

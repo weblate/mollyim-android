@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="SettingsImport__prune">As mensaxes de máis de %1$s días purgaranse na vindeira limpeza.</string>
+    <string name="SettingsImport__direct">O tráfico conectarase directamente sen proxy.</string>
+    <string name="SettingsImport__orbot">O tráfico pasará de inmediato por Orbot. Comproba que estea en execución.</string>
+    <string name="SettingsImport__socks">O tráfico pasará de inmediato por %1$s:%2$s. Comproba que o teu proxy estea en execución.</string>
+    <string name="SettingsImport__delivery">A entrega de notificacións cambiará a %1$s. Comproba a túa conexión despois de importar.</string>
+    <string name="SettingsImport__round_sync">As copias activarán a tarefa de Round Sync deste teléfono.</string>
+    <string name="SettingsImport__round_sync_setup">Instala Round Sync e escolle unha tarefa local para comezar a sincronizar.</string>
+    <string name="SettingsImport__wipe_logs">Borraranse os rexistros de depuración existentes.</string>
+    <string name="SettingsImport__backup_auth">A clave de copia xa non requirirá o bloqueo de pantalla do teléfono.</string>
+    <string name="SettingsImport__biometrics">Desactivarase o bloqueo biométrico da pantalla.</string>
+    <string name="SettingsImport__dormant">Esta política permanecerá en espera ata que actives o bloqueo por frase de paso neste teléfono.</string>
+    <string name="SettingsImport__translation">A tradución compartirá o texto das conversas co provedor de tradución verificado neste teléfono.</string>
+    <string name="SettingsImport__on_demand">Cambia cando se inicia o motor de chamadas.</string>
+    <string name="SettingsImport__enable_calls">Reactiva as chamadas neste dispositivo. Confirma que queres levantar esta restrición.</string>
+    <string name="SettingsImport__allow_calls">Permite as chamadas entrantes e remata calquera chamada activa. Confirma que queres conceder este permiso.</string>
+    <string name="SettingsImport__end_call">Cambiar os permisos de chamada remata calquera chamada activa.</string>
+</resources>

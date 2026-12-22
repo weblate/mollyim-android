@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSmartTabs__other">மற்றவை</string>
+    <string name="CollieSmartTabs__edit_catch_all_tab">மற்றவை தாவலைத் திருத்து</string>
+    <string name="CollieSmartTabs__all_chats_organized">அனைத்து சாட்களும் ஒழுங்கமைக்கப்பட்டன — ஒவ்வொரு சாட்டும் ஒரு தாவலில் உள்ளது.</string>
+    <string name="CollieSmartTabs__catch_all_tab">மற்றவை தாவல்</string>
+    <string name="CollieSmartTabs__mode_all_title">அனைத்து சாட்கள்</string>
+    <string name="CollieSmartTabs__mode_all_description">எல்லா சாட்களுடனும் ஒரு தாவலை எப்போதும் காட்டு.</string>
+    <string name="CollieSmartTabs__mode_uncategorized_title">வகைப்படுத்தாதவை மட்டும்</string>
+    <string name="CollieSmartTabs__mode_uncategorized_description">“அனைத்து சாட்கள்” என்பதற்குப் பதிலாக பிற தாவல்களில் பொருந்தாத சாட்களைக் காட்டு.</string>
+    <string name="CollieSmartTabs__tab_name">தாவல் பெயர்</string>
+    <string name="CollieSmartTabs__tab_name_count">%1$d / %2$d</string>
+    <string name="CollieSmartTabs__clear_tab_name">தாவல் பெயரை அழி</string>
+    <string name="CollieSmartTabs__save_error">தாவலைச் சேமிக்க முடியவில்லை. மீண்டும் முயலவும்.</string>
+    <string name="CollieSmartTabs__hide_when_empty">காலியானால் மறை</string>
+    <string name="CollieSmartTabs__hide_when_empty_description">எல்லா சாட்களும் பிற தாவல்களில் இருந்தால் இத்தாவலைத் தானாக மறை.</string>
+    <string name="CollieSmartTabs__unread_only_note">படிக்காதவை மட்டும் தாவல்கள் வகைகளாகக் கருதப்படாது; படித்ததும் சாட்கள் மறையாது.</string>
+    <string name="CollieSmartTabs__shows_every_chat">எல்லா சாட்களையும் காட்டும்</string>
+    <string name="CollieSmartTabs__uncategorized_hides_when_empty">வகைப்படுத்தாத சாட்கள் · காலியானால் மறையும்</string>
+    <string name="CollieSmartTabs__uncategorized_chats">வகைப்படுத்தாத சாட்கள்</string>
+    <string name="CollieSmartTabs__hidden_zero">மறைந்தது (0)</string>
+    <string name="CollieSmartTabs__summary_separator">" · "</string>
+    <string name="CollieSmartTabs__summary_direct">நேரடிச் செய்திகள்</string>
+    <string name="CollieSmartTabs__summary_groups">குழுக்கள்</string>
+    <string name="CollieSmartTabs__summary_groups_max">குழுக்கள் (≤ %1$d)</string>
+    <string name="CollieSmartTabs__summary_groups_min">குழுக்கள் (%1$d+)</string>
+    <string name="CollieSmartTabs__summary_groups_range">குழுக்கள் (%1$d–%2$d)</string>
+    <string name="CollieSmartTabs__summary_included">+%1$d சேர்க்கப்பட்டது</string>
+    <string name="CollieSmartTabs__summary_excluded">−%1$d விலக்கப்பட்டது</string>
+    <string name="CollieSmartTabs__summary_unread_only">படிக்காதவை மட்டும்</string>
+    <string name="CollieSmartTabs__automatic_rules">தானியங்கி விதிகள்</string>
+    <string name="CollieSmartTabs__advanced_rules">மேம்பட்ட விதிகள்</string>
+    <string name="CollieSmartTabs__simple_rules">எளிய விதிகள்</string>
+    <string name="CollieSmartTabs__direct_messages">நேரடிச் செய்திகள்</string>
+    <string name="CollieSmartTabs__group_chats">குழு சாட்கள்</string>
+    <string name="CollieSmartTabs__groups_none">எதுவுமில்லை</string>
+    <string name="CollieSmartTabs__groups_all">எல்லா குழுக்களும்</string>
+    <string name="CollieSmartTabs__groups_small">சிறிய குழுக்கள்</string>
+    <string name="CollieSmartTabs__groups_large">பெரிய குழுக்கள்</string>
+    <string name="CollieSmartTabs__groups_custom">தனிப்பயன் வரம்பு</string>
+    <string name="CollieSmartTabs__up_to">அதிகபட்சம்</string>
+    <string name="CollieSmartTabs__members">உறுப்பினர்கள்</string>
+    <string name="CollieSmartTabs__or_more_members">அல்லது அதற்கு மேற்பட்ட உறுப்பினர்கள்</string>
+    <string name="CollieSmartTabs__min">குறை.</string>
+    <string name="CollieSmartTabs__max">அதி.</string>
+    <string name="CollieSmartTabs__error_below_minimum">2 அல்லது அதிக உறுப்பினர்கள் உள்ளிடவும்</string>
+    <string name="CollieSmartTabs__error_min_above_max">குறைந்தபட்சம் அதிகபட்சத்தை விடப் பெரிதாக இருக்கக்கூடாது</string>
+    <plurals name="CollieSmartTabs__matches_d_chats">
+        <item quantity="one">%1$d சாட் பொருந்துகிறது (நேரடி: %2$d, குழுக்கள்: %3$d)</item>
+        <item quantity="other">%1$d சாட்கள் பொருந்துகின்றன (நேரடி: %2$d, குழுக்கள்: %3$d)</item>
+    </plurals>
+    <string name="CollieSmartTabs__always_include">எப்போதும் சேர்</string>
+    <string name="CollieSmartTabs__always_include_description">மேலுள்ள விதிகளுடன் பொருந்தாவிட்டாலும் குறிப்பிட்ட சாட்களைச் சேர்.</string>
+    <string name="CollieSmartTabs__always_exclude">எப்போதும் விலக்கு</string>
+    <string name="CollieSmartTabs__always_exclude_description">மேலுள்ள விதிகளுடன் பொருந்தினாலும் குறிப்பிட்ட சாட்களை விலக்கு.</string>
+    <string name="CollieSmartTabs__filters">வடிகட்டிகள்</string>
+</resources>

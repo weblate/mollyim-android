@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupHub__title">Espazos de grupos</string>
+    <string name="GroupHub__for_general">Espazo de grupos</string>
+    <string name="GroupHub__new">Novo espazo</string>
+    <string name="GroupHub__edit_rooms">Editar salas</string>
+    <string name="GroupHub__edit_rooms_for">Editar salas de %1$s</string>
+    <string name="GroupHub__only_on_this_device">Só neste dispositivo</string>
+    <string name="GroupHub__empty_title">Organiza grupos relacionados</string>
+    <string name="GroupHub__empty_body">Agrupa conversas relacionadas baixo un grupo principal para cambiar rapidamente.</string>
+    <string name="GroupHub__empty_body_no_groups">Únete a un grupo para crear un espazo de grupos.</string>
+    <string name="GroupHub__general">Xeral</string>
+    <string name="GroupHub__rooms">Salas</string>
+    <string name="GroupHub__choose_general_hint">Escolle o grupo principal deste espazo. Só neste dispositivo.</string>
+    <string name="GroupHub__choose_rooms_hint">Escolle as salas para abrir desde %1$s. Só neste dispositivo.</string>
+    <string name="GroupHub__search_groups">Buscar un grupo</string>
+    <string name="GroupHub__clear_search">Borrar a busca</string>
+    <string name="GroupHub__no_search_matches">Non hai grupos que coincidan coa busca.</string>
+    <string name="GroupHub__no_other_groups">Únete a outro grupo para engadilo como sala aquí.</string>
+    <string name="GroupHub__next">Seguinte</string>
+    <string name="GroupHub__no_rooms">Sen salas engadidas</string>
+    <string name="GroupHub__no_available_general">Escolle un grupo activo de Signal sen espazo.</string>
+    <string name="GroupHub__unnamed">Grupo sen nome</string>
+    <string name="GroupHub__group_unavailable">Grupo non dispoñible</string>
+    <string name="GroupHub__general_unavailable">Xeral non está dispoñible para compartir.</string>
+    <string name="GroupHub__save">Gardar</string>
+    <string name="GroupHub__remove">Eliminar espazo</string>
+    <string name="GroupHub__remove_body">Eliminar este espazo do teu dispositivo? Os grupos e as súas mensaxes quedarán en Conversas.</string>
+    <string name="GroupHub__back">Volver</string>
+    <string name="GroupHub__retry">Tentar de novo</string>
+    <string name="GroupHub__refresh_failed">Non se actualizaron os espazos.</string>
+    <string name="GroupHub__error">Erro ao cargar ou actualizar os espazos.</string>
+    <string name="GroupHub__share">Compartir directorio</string>
+    <string name="GroupHub__destination">Grupo Xeral: %1$s</string>
+    <string name="GroupHub__share_description">Escolle que nomes e ligazóns de grupos compartir en Xeral. Quen reciba unha ligazón poderá usala segundo a configuración de entrada do grupo.</string>
+    <string name="GroupHub__include_link">Incluír ligazón de invitación</string>
+    <string name="GroupHub__no_link">Sen ligazón de invitación activa</string>
+    <string name="GroupHub__preview">Previsualizar directorio</string>
+    <string name="GroupHub__directory_heading">Directorio de grupos</string>
+    <string name="GroupHub__send_description">Abre Xeral para envialo como mensaxe. Aplícase o temporizador de desaparición de mensaxes de Xeral.</string>
+    <string name="GroupHub__open_composer">Abrir campo de mensaxe de Xeral</string>
+    <string name="GroupHub__edit_entries">Editar entradas</string>
+    <string name="GroupHub__draft_exists">Xeral xa ten un borrador. Envía ou borra ese borrador primeiro.</string>
+    <string name="GroupHub__directory_changed">Un grupo cambiou. Volve escoller as entradas para ver o directorio actual.</string>
+    <string name="GroupHub__unconfigured_subtitle">Organiza grupos relacionados neste dispositivo</string>
+    <plurals name="GroupHub__linked_rooms_subtitle">
+        <item quantity="one">%1$d sala vinculada neste dispositivo</item>
+        <item quantity="other">%1$d salas vinculadas neste dispositivo</item>
+    </plurals>
+    <string name="GroupHub__marked_unread">Sen ler</string>
+    <plurals name="GroupHub__rooms_selected">
+        <item quantity="one">%d sala seleccionada</item>
+        <item quantity="other">%d salas seleccionadas</item>
+    </plurals>
+    <plurals name="GroupHub__room_count">
+        <item quantity="one">%d sala</item>
+        <item quantity="other">%d salas</item>
+    </plurals>
+    <plurals name="GroupHub__unread_count">
+        <item quantity="one">%d mensaxe sen ler</item>
+        <item quantity="other">%d mensaxes sen ler</item>
+    </plurals>
+</resources>

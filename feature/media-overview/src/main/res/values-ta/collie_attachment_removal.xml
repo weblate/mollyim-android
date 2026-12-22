@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaOverviewScreen__remove_attachment">இணைப்பை அகற்று, செய்தியை வை</string>
+    <string name="MediaOverviewScreen__remove_files">கோப்புகளை அகற்று</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_title">
+        <item quantity="one">இணைப்பை அகற்றவா?</item>
+        <item quantity="other">இணைப்புகளை அகற்றவா?</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_message">
+        <item quantity="one">இந்தச் சாதனத்தில் இந்த இணைப்பைச் செய்தியிலிருந்து அகற்றவா? செய்தி, உரை மற்றும் எதிர்வினைகள் அகற்றப்பட்ட குறிப்புடன் இருக்கும்.\n\nஇதை இங்கு செயல்தவிர்க்க முடியாது. பிற சாதனங்கள், பிற செய்திகள், திருத்த வரலாறு மற்றும் உள்ள காப்புப்பிரதிகளில் உள்ள நகல்கள் பாதுகாக்கப்படும்.</item>
+        <item quantity="other">இந்தச் சாதனத்தில் இந்த %1$d இணைப்புகளை அவற்றின் செய்திகளிலிருந்து அகற்றவா? செய்திகள், உரை மற்றும் எதிர்வினைகள் அகற்றப்பட்ட குறிப்புகளுடன் இருக்கும்.\n\nஇதை இங்கு செயல்தவிர்க்க முடியாது. பிற சாதனங்கள், பிற செய்திகள், திருத்த வரலாறு மற்றும் உள்ள காப்புப்பிரதிகளில் உள்ள நகல்கள் பாதுகாக்கப்படும்.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_button">
+        <item quantity="one">இணைப்பை அகற்று</item>
+        <item quantity="other">இணைப்புகளை அகற்று</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__removing_attachments">
+        <item quantity="one">இணைப்பு அகற்றப்படுகிறது…</item>
+        <item quantity="other">இணைப்புகள் அகற்றப்படுகின்றன…</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_complete">
+        <item quantity="one">செய்தி வைக்கப்பட்டது</item>
+        <item quantity="other">செய்திகள் வைக்கப்பட்டன</item>
+    </plurals>
+    <string name="MediaOverviewScreen__remove_attachments_partial">சில இணைப்புகள் வைக்கப்பட்டன</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_error">
+        <item quantity="one">இணைப்பை அகற்ற முடியவில்லை</item>
+        <item quantity="other">இணைப்புகளை அகற்ற முடியவில்லை</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_result">
+        <item quantity="one">%2$d-இல் %1$d இணைப்பு அகற்றப்பட்டது. செய்தியும் உரையும் பாதுகாக்கப்பட்டன.</item>
+        <item quantity="other">%2$d-இல் %1$d இணைப்புகள் அகற்றப்பட்டன. செய்திகளும் உரையும் பாதுகாக்கப்பட்டன.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_skipped">
+        <item quantity="one">%1$d இணைப்பு ஏற்கனவே அகற்றப்பட்டது அல்லது தகுதியற்றது. %2$d அகற்ற முடியவில்லை. மீதமுள்ளவற்றைத் தேர்ந்தெடுத்து மீண்டும் முயலலாம்.</item>
+        <item quantity="other">%1$d இணைப்புகள் ஏற்கனவே அகற்றப்பட்டன அல்லது தகுதியற்றவை. %2$d அகற்ற முடியவில்லை. மீதமுள்ளவற்றைத் தேர்ந்தெடுத்து மீண்டும் முயலலாம்.</item>
+    </plurals>
+</resources>

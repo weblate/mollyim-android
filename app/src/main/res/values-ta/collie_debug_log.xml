@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieDebugLog__info_banner">பிழைத்திருத்தப் பதிவைச் சேமித்து, விரும்பினால் Collie ஆதரவுடன் பகிரலாம்.</string>
+    <string name="CollieDebugLog__open_support">Collie ஆதரவைத் திற</string>
+    <string name="CollieDebugLog__save_button">பிழைத்திருத்தப் பதிவைச் சேமி</string>
+    <string name="CollieDebugLog__share_button">பகிர்</string>
+    <string name="CollieDebugLog__saved_title">பதிவு சேமிக்கப்பட்டது</string>
+    <string name="CollieDebugLog__saved_subtitle">%1$s · %2$s</string>
+    <string name="CollieDebugLog__open_file">திற</string>
+    <string name="CollieDebugLog__copy_name">பெயரை நகலெடு</string>
+    <string name="CollieDebugLog__copied">நகலெடுக்கப்பட்டது</string>
+    <string name="CollieDebugLog__error_save">பதிவைச் சேமிக்க முடியவில்லை. மீண்டும் முயலவும்.</string>
+    <string name="CollieDebugLog__error_share">பதிவைப் பகிரத் தயார் செய்ய முடியவில்லை. மீண்டும் முயலவும்.</string>
+    <string name="CollieDebugLog__error_no_text_viewer">உரைக் கோப்புகளைத் திறக்கச் செயலி இல்லை.</string>
+    <string name="CollieDebugLog__error_no_browser">Collie ஆதரவைத் திறக்க உலாவி இல்லை.</string>
+    <string name="CollieDebugLog__dismiss_error">நிராகரி</string>
+    <string name="CollieDebugLog__share_chooser_title">பதிவைப் பகிர்</string>
+    <string name="CollieDebugLog__email_chooser_title">ஆதரவு மின்னஞ்சல் அனுப்பு</string>
+    <string name="CollieDebugLog__clipboard_label">பதிவு கோப்புப் பெயர்</string>
+    <string name="CollieDebugLog__self_verification_title">தானியங்கி குறியீடு சரிபார்ப்பு இப்போது இல்லை</string>
+    <string name="CollieDebugLog__self_verification_body">இச்சாதனத்தில் தானியங்கி குறியீடு சரிபார்ப்பு முடியவில்லை. விவரங்களைப் பார்க்க உள்ளூர் பிழைத்திருத்தப் பதிவைத் திறக்கவும் அல்லது Collie ஆதரவைத் தொடர்பு கொள்ளவும்.</string>
+    <string name="CollieDebugLog__open_debug_log">பதிவைத் திற</string>
+    <string name="CollieDebugLog__no_thanks">வேண்டாம், நன்றி</string>
+    <string name="CollieDebugLog__contact_support_title">பிழைத்திருத்தப் பதிவு</string>
+    <string name="CollieDebugLog__contact_support_body">பிழைத்திருத்தப் பதிவைச் சேமித்து, விரும்பினால் Collie ஆதரவுடன் பகிரலாம்.</string>
+    <string name="CollieDebugLog__help_include_local_log_note">நீங்கள் பகிரும் வரை பதிவு இச்சாதனத்திலேயே இருக்கும்.</string>
+    <string name="CollieDebugLog__help_email_debug_log_attached">இணைக்கப்பட்ட பதிவு: %1$s</string>
+    <string name="CollieDebugLog__help_could_not_prepare_log">பதிவைத் தயார் செய்ய முடியவில்லை. உதவி &gt; பிழைத்திருத்தப் பதிவு பகுதியிலிருந்து சேமிக்கவும்.</string>
+</resources>
