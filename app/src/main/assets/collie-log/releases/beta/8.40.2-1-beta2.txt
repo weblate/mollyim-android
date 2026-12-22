@@ -1,0 +1,15 @@
+version: 8.40.2-1-beta2
+date: 2026-12-22
+tag: trailblazer-v8.40.2-1-beta2
+
+topic: push
+pr: 609
+Collie can check that a pairing code belongs to your Signal account, ready for codes from a later CollieSocket.
+
+topic: notifications
+pr: 594
+Choose how you are notified about reactions, with separate settings for the emojis you pick.
+
+topic: privacy
+pr: 608
+Remote lock and erase keep working after you unlink Signal, and pair by scanning one code in Collie Pack.
