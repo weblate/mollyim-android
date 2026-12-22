@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceNoteRecording__pause">Παύση ηχογράφησης</string>
+    <string name="CollieVoiceNoteRecording__resume">Συνέχιση ηχογράφησης</string>
+    <string name="CollieVoiceNoteRecording__paused_badge">Σε παύση</string>
+    <string name="CollieVoiceNoteRecording__paused">Η ηχογράφηση είναι σε παύση</string>
+    <string name="CollieVoiceNoteRecording__recording">Ηχογράφηση μηνύματος φωνής</string>
+</resources>

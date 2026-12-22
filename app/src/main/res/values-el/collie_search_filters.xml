@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSearch__filters_content_description">Φίλτρα αναζήτησης μηνυμάτων</string>
+    <string name="CollieSearch__from_chip">Από</string>
+    <string name="CollieSearch__from_chip_active">Από: %1$s</string>
+    <string name="CollieSearch__from_author_title">Από αποστολέα</string>
+    <string name="CollieSearch__anyone">Οποιοσδήποτε</string>
+    <string name="CollieSearch__choose_person">Επιλογή ατόμου</string>
+    <string name="CollieSearch__date_chip">Ημερομηνία</string>
+    <string name="CollieSearch__date_range_active">%1$s – %2$s</string>
+    <string name="CollieSearch__date_from_active">Από %1$s</string>
+    <string name="CollieSearch__date_through_active">Έως %1$s</string>
+    <string name="CollieSearch__date_last_7_days">Τελευταίες 7 ημέρες</string>
+    <string name="CollieSearch__date_last_30_days">Τελευταίες 30 ημέρες</string>
+    <string name="CollieSearch__date_range_invalid">Η έναρξη πρέπει να είναι πριν ή ίδια με τη λήξη.</string>
+    <string name="CollieSearch__clear_chip">Εκκαθάριση</string>
+    <string name="CollieSearch__clear_start_date">Εκκαθάριση έναρξης</string>
+    <string name="CollieSearch__clear_end_date">Εκκαθάριση λήξης</string>
+    <string name="CollieSearch__clear_author">Εκκαθάριση αποστολέα</string>
+</resources>

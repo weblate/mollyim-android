@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__privacy">Απόρρητο</string>
+    <string name="GroupPrivacySettings__title">Ομάδες</string>
+    <string name="GroupPrivacySettings__summary">Επίλεξε ποιων οι νέες προσθήκες σε ομάδες χρειάζονται τον έλεγχό σου σε αυτή τη συσκευή.</string>
+    <string name="GroupPrivacySettings__who_can_add">Ποιος μπορεί να με προσθέτει χωρίς έλεγχο;</string>
+    <string name="GroupPrivacySettings__signal_default">Υπάρχουσα συμπεριφορά Signal</string>
+    <string name="GroupPrivacySettings__signal_default_description">Χρήση των συνηθισμένων ελέγχων του Signal για άτομα και ομάδες που εμπιστεύεσαι.</string>
+    <string name="GroupPrivacySettings__contacts">Επαφές σε αυτή τη συσκευή</string>
+    <string name="GroupPrivacySettings__contacts_description">Να επιτρέπονται προσθήκες από άτομα αποθηκευμένα στις επαφές αυτής της συσκευής. Άλλες προσθήκες χρειάζονται τον έλεγχό σου.</string>
+    <string name="GroupPrivacySettings__selected">Μόνο άτομα που επιλέγω</string>
+    <string name="GroupPrivacySettings__selected_description">Να επιτρέπονται προσθήκες μόνο από τα άτομα στη λίστα παρακάτω. Όλοι οι άλλοι χρειάζονται τον έλεγχό σου.</string>
+    <string name="GroupPrivacySettings__ask">Ερώτηση κάθε φορά</string>
+    <string name="GroupPrivacySettings__ask_description">Έλεγχος κάθε νέας προσθήκης σε ομάδα πριν χρησιμοποιήσεις την ομάδα σε αυτή τη συσκευή.</string>
+    <string name="GroupPrivacySettings__local_scope">Αυτές οι ρυθμίσεις ισχύουν μόνο για αυτή την εγκατάσταση του Collie. Δεν εμποδίζουν κάποιον να προσθέσει τον λογαριασμό σου στην υπηρεσία ούτε αλλάζουν τι κάνουν οι συνδεμένες συσκευές σου.</string>
+    <string name="GroupPrivacySettings__review_scope">Οι ομάδες σε αναμονή ελέγχου παραμένουν σε αναμονή όταν αλλάζεις αυτή τη ρύθμιση. Άνοιξε την ομάδα για να την ελέγξεις. Οι προσκλήσεις που απαιτούν ήδη Αποδοχή εξακολουθούν να χρειάζονται την έγκρισή σου, ακόμα και από κάποιον που επιλέγεις.</string>
+    <string name="GroupPrivacySettings__contacts_permission">Η πρόσβαση στις επαφές είναι ανενεργή. Το Collie δεν μπορεί να επαληθεύσει ποιος είναι αποθηκευμένος σε αυτή τη συσκευή, οπότε οι νέες προσθήκες θα χρειάζονται έλεγχο. Μπορείς να επιτρέψεις την πρόσβαση στις επαφές στα δικαιώματα εφαρμογών του Android.</string>
+    <string name="GroupPrivacySettings__unknown_actor">Αν το Collie δεν μπορεί να αναγνωρίσει ποιος σε πρόσθεσε, η ομάδα χρειάζεται τον έλεγχό σου. Η επιλογή κάποιου δεν παρακάμπτει ποτέ τον αποκλεισμό.</string>
+    <string name="GroupPrivacySettings__chosen_people">Επιλεγμένα άτομα</string>
+    <string name="GroupPrivacySettings__choose_people">Επιλογή ατόμων</string>
+    <string name="GroupPrivacySettings__choose_people_description">Πρόσθεσε εγγεγραμμένα άτομα που αναγνωρίζεις. Μπορείς να τα αφαιρέσεις παρακάτω.</string>
+    <string name="GroupPrivacySettings__empty_list">Δεν έχουν επιλεγεί άτομα. Οι νέες προσθήκες σε ομάδες θα χρειάζονται τον έλεγχό σου.</string>
+    <string name="GroupPrivacySettings__unavailable_person">Μη διαθέσιμη επαφή</string>
+    <string name="GroupPrivacySettings__contact_details_unavailable">Μη διαθέσιμα στοιχεία επαφής</string>
+    <string name="GroupPrivacySettings__person_ineligible">Δεν πληροί τα κριτήρια αυτή τη στιγμή. Οι προσθήκες από αυτό το άτομο χρειάζονται ακόμα έλεγχο.</string>
+    <string name="GroupPrivacySettings__remove_person">Αφαίρεση %1$s από τα επιλεγμένα άτομα</string>
+    <string name="GroupPrivacySettings__loading">Φόρτωση ρυθμίσεων ομάδων…</string>
+    <string name="GroupPrivacySettings__saving">Αποθήκευση…</string>
+    <string name="GroupPrivacySettings__load_failed">Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων ομάδων. Ξαναπροσπάθησε.</string>
+    <string name="GroupPrivacySettings__save_failed">Δεν ήταν δυνατή η αποθήκευση αυτής της αλλαγής. Εμφανίζεται ακόμα η προηγούμενη ρύθμισή σου.</string>
+    <string name="GroupPrivacySettings__retry">Ξαναπροσπάθησε</string>
+    <string name="ChooseGroupPeople__description">Επίλεξε εγγεγραμμένα άτομα που μπορούν να σε προσθέτουν χωρίς έλεγχο όταν είναι επιλεγμένο το «Μόνο άτομα που επιλέγω». Αυτό δεν τους στέλνει μήνυμα.</string>
+    <string name="ChooseGroupPeople__add">Προσθήκη ατόμων</string>
+    <plurals name="ChooseGroupPeople__selected">
+        <item quantity="one">%1$d επιλεγμένο άτομο</item>
+        <item quantity="other">%1$d επιλεγμένα άτομα</item>
+    </plurals>
+    <string name="ChooseGroupPeople__ineligible">Επίλεξε ένα εγγεγραμμένο άτομο με γνωστή ταυτότητα Signal. Αποκλεισμένα ή κρυμμένα άτομα, ο δικός σου λογαριασμός και ομάδες δεν μπορούν να προστεθούν.</string>
+    <string name="ChooseGroupPeople__identity_changed">Η ταυτότητα ή η διαθεσιμότητα ενός επιλεγμένου ατόμου άλλαξε. Πήγαινε πίσω και επίλεξέ το ξανά. Δεν προστέθηκαν άτομα.</string>
+    <string name="ChooseGroupPeople__save_failed">Δεν ήταν δυνατή η επιβεβαίωση αποθήκευσης αυτής της αλλαγής. Πήγαινε πίσω για να φορτώσεις ξανά τη λίστα πριν ξαναπροσπαθήσεις.</string>
+</resources>

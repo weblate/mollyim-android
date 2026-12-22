@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupSchedule__title">Πρόγραμμα και χρήση δεδομένων</string>
+    <string name="BarkupSchedule__chip_unmetered">Χωρίς όριο δεδομένων</string>
+    <string name="BarkupSchedule__chip_charging">Κατά τη φόρτιση</string>
+    <string name="BarkupSchedule__chip_hours">Ώρες αντιγράφων</string>
+    <string name="BarkupSchedule__advanced">Σύνθετες συνθήκες</string>
+    <string name="BarkupSchedule__start">Από %1$s</string>
+    <string name="BarkupSchedule__end">Μέχρι τις %1$s</string>
+    <string name="BarkupSchedule__local">Αναμονή για νέο τοπικό αντίγραφο</string>
+    <string name="BarkupSchedule__vpn">Να επιτρέπεται VPN με όριο δεδομένων μέσω Wi-Fi χωρίς όριο</string>
+    <string name="BarkupSchedule__manual">Τα χειροκίνητα αντίγραφα εξακολουθούν να ακολουθούν τα όρια δεδομένων σου και περιμένουν να ολοκληρωθούν τα τοπικά αντίγραφα.</string>
+    <string name="BarkupSchedule__waiting_window">Αναμονή για ώρες αντιγράφων</string>
+    <string name="BarkupSchedule__waiting_local">Αναμονή για τοπικό αντίγραφο</string>
+    <string name="BarkupSchedule__waiting_power">Αναμονή για τροφοδοσία</string>
+    <string name="BarkupSchedule__waiting_network">Αναμονή για σύνδεση</string>
+    <string name="BarkupSchedule__waiting_metered">Αναμονή για σύνδεση χωρίς όριο δεδομένων</string>
+</resources>

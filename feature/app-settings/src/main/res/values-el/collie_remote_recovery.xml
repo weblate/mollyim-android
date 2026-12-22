@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RemoteRecoverySettings__title">Απομακρυσμένο κλείδωμα και διαγραφή</string>
+    <string name="RemoteRecoverySettings__summary">Κλείδωσε το Collie ή διάγραψε τα δεδομένα του από τον υπολογιστή σου.</string>
+    <string name="RemoteRecoverySettings__description">Αν χάσεις αυτό το τηλέφωνο, χρησιμοποίησε το Collie Pack στον υπολογιστή σου για να κλειδώσεις το Collie ή να διαγράψεις όλα τα δεδομένα του. Αυτό συνεχίζει να λειτουργεί αφού αποσυνδέσεις το τηλέφωνο από το Signal.</string>
+    <string name="RemoteRecoverySettings__auth_prompt">Ξεκλείδωσε για αλλαγή απομακρυσμένου κλειδώματος και διαγραφής</string>
+    <string name="RemoteRecoverySettings__scan">Σκανάρισμα κωδικού από Collie Pack</string>
+    <string name="RemoteRecoverySettings__scan_summary">Στο Collie Pack, άνοιξε το «Απομακρυσμένο κλείδωμα και διαγραφή» και επίλεξε «Προσθήκη τηλεφώνου».</string>
+    <string name="RemoteRecoverySettings__enter_key">Εισαγωγή κωδικού αντ’ αυτού</string>
+    <string name="RemoteRecoverySettings__key_dialog_title">Κωδικός από Collie Pack</string>
+    <string name="RemoteRecoverySettings__key_dialog_label">Κωδικός</string>
+    <string name="RemoteRecoverySettings__invalid_key">Αυτός δεν είναι κωδικός από το Collie Pack.</string>
+    <string name="RemoteRecoverySettings__key_dialog_action">Σύζευξη</string>
+    <string name="RemoteRecoverySettings__old_pairing">Αυτό το τηλέφωνο χρησιμοποιεί ακόμα την παλαιότερη ρύθμιση. Κάνε ξανά σύζευξη για να την αντικαταστήσεις.</string>
+    <string name="RemoteRecoverySettings__status_choose">Έγινε σύζευξη. Επίλεξε τι μπορεί να κάνει ο υπολογιστής σου.</string>
+    <string name="RemoteRecoverySettings__status_address">Αναμονή διεύθυνσης από την εφαρμογή push σου.</string>
+    <string name="RemoteRecoverySettings__status_approve">Έγκρινε αυτό το τηλέφωνο στο Collie Pack. Έλεγξε ότι εμφανίζει τον ίδιο κωδικό τηλεφώνου.</string>
+    <string name="RemoteRecoverySettings__status_ready">Έτοιμο</string>
+    <string name="RemoteRecoverySettings__status_title">Κατάσταση</string>
+    <string name="RemoteRecoverySettings__phone_code">Κωδικός τηλεφώνου</string>
+    <string name="RemoteRecoverySettings__computer_code">Κωδικός υπολογιστή</string>
+    <string name="RemoteRecoverySettings__lock_title">Απομακρυσμένο κλείδωμα</string>
+    <string name="RemoteRecoverySettings__lock_summary">Κλείδωσε το Collie. Το συνθηματικό σου το ανοίγει ξανά.</string>
+    <string name="RemoteRecoverySettings__lock_requires_passphrase">Ενεργοποίησε πρώτα το κλείδωμα με συνθηματικό στις ρυθμίσεις Απορρήτου.</string>
+    <string name="RemoteRecoverySettings__erase_title">Απομακρυσμένη διαγραφή</string>
+    <string name="RemoteRecoverySettings__erase_summary">Μόνιμη διαγραφή όλων των δεδομένων του Collie σε αυτό το τηλέφωνο.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_title">Να επιτρέπεται η απομακρυσμένη διαγραφή;</string>
+    <string name="RemoteRecoverySettings__erase_confirm_body">Ο υπολογιστής σου θα μπορεί να διαγράψει όλα τα μηνύματα, τα κλειδιά και τις ρυθμίσεις του Collie σε αυτό το τηλέφωνο χωρίς ερώτηση εδώ. Αυτό δεν μπορεί να αναιρεθεί. Το αντίγραφο ασφαλείας Signal είναι ξεχωριστό και δεν δημιουργείται για σένα.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_action">Να επιτρέπεται</string>
+    <string name="RemoteRecoverySettings__copy_details">Αντιγραφή στοιχείων σύζευξης</string>
+    <string name="RemoteRecoverySettings__copy_details_summary">Επικόλλησέ τα στο Collie Pack αν το τηλέφωνο δεν εμφανίζεται εκεί.</string>
+    <string name="RemoteRecoverySettings__copied">Αντιγράφηκε</string>
+    <string name="RemoteRecoverySettings__remove">Αφαίρεση σύζευξης</string>
+    <string name="RemoteRecoverySettings__remove_confirm_title">Αφαίρεση σύζευξης;</string>
+    <string name="RemoteRecoverySettings__remove_confirm_body">Ο υπολογιστής σου δεν θα μπορεί πλέον να κλειδώσει το Collie ή να διαγράψει τα δεδομένα του σε αυτό το τηλέφωνο.</string>
+    <string name="RemoteRecoverySettings__remove_confirm_action">Αφαίρεση</string>
+    <string name="RemoteRecoverySettings__delivery_note">Οι εντολές φτάνουν όταν το τηλέφωνο είναι συνδεδεμένο. Το Collie Pack μπορεί να δείξει ότι στάλθηκε μια εντολή, αλλά όχι ότι το τηλέφωνο την εκτέλεσε. Μια διαγραφή που ακυρώνεις μπορεί ακόμα να εκτελεστεί για περίπου 6 ώρες αν είχε ήδη σταλεί.</string>
+    <string name="RemoteRecoverySettings__scan_instructions">Σκάναρε τον κωδικό που εμφανίζει το Collie Pack στο «Απομακρυσμένο κλείδωμα και διαγραφή».</string>
+    <string name="RemoteRecoverySettings__error_no_push">Ρύθμισε πρώτα τις ειδοποιήσεις push στο Collie.</string>
+    <string name="RemoteRecoverySettings__error_no_account">Κάνε πρώτα εγγραφή ή σύνδεση στο Signal σε αυτό το τηλέφωνο.</string>
+    <string name="RemoteRecoverySettings__error_save_failed">Δεν ήταν δυνατή η αποθήκευση της αλλαγής. Ξαναπροσπάθησε.</string>
+</resources>

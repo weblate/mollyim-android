@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupFolderChange__changed">Τα νέα αντίγραφα ασφαλείας θα αποθηκεύονται σε αυτόν τον φάκελο. Τα παλαιότερα παραμένουν στον παλιό φάκελο.</string>
+    <string name="BackupFolderChange__changed_round_sync">Τα νέα αντίγραφα ασφαλείας θα αποθηκεύονται σε αυτόν τον φάκελο. Τα παλαιότερα παραμένουν στον παλιό φάκελο. Ενημέρωσε την εργασία σου στο Round Sync ώστε να αντιγράφει από τον νέο φάκελο.</string>
+    <string name="BackupFolderChange__failed">Το Collie δεν μπορεί να αποθηκεύσει εκεί. Ο φάκελος αντιγράφων δεν άλλαξε.</string>
+</resources>

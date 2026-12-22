@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__text_filters">Φίλτρα κειμένου</string>
+    <string name="CollieSettings__text_filters_summary">Σύμπτυξη μηνυμάτων που ταιριάζουν με λέξεις ή φράσεις της επιλογής σου.</string>
+    <string name="CollieSettings__text_filters_off">Ανενεργό</string>
+    <plurals name="CollieSettings__text_filters_active_count">
+        <item quantity="one">%d φίλτρο</item>
+        <item quantity="other">%d φίλτρα</item>
+    </plurals>
+</resources>

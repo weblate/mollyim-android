@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ChatTextOnlyMode__title">Λειτουργία μόνο κειμένου</string>
+    <string name="ChatTextOnlyMode__description">Αποκλεισμός αυτόματων λήψεων πολυμέσων, επιβεβαίωση πριν το άνοιγμα πολυμέσων και απόκρυψη στοιχείων ελέγχου συνημμένων και φωνητικών σημειώσεων.</string>
+    <string name="ChatTextOnlyMode__composer_hint">Μήνυμα μόνο κειμένου</string>
+    <string name="ChatTextOnlyMode__confirm_download_title">Λήψη πολυμέσων σε συνομιλία μόνο κειμένου;</string>
+    <string name="ChatTextOnlyMode__confirm_download_message">Η λειτουργία μόνο κειμένου είναι ενεργή για αυτή τη συνομιλία ώστε να αποφεύγεται η αυτόματη λήψη ή αποκωδικοποίηση πολυμέσων. Να γίνει λήψη αυτού του συνημμένου ούτως ή άλλως;</string>
+    <string name="ChatTextOnlyMode__confirm_download_action">Λήψη</string>
+    <string name="ChatTextOnlyMode__confirm_open_title">Άνοιγμα πολυμέσων σε συνομιλία μόνο κειμένου;</string>
+    <string name="ChatTextOnlyMode__confirm_open_message">Η λειτουργία μόνο κειμένου μειώνει την αποκωδικοποίηση πολυμέσων. Να ανοίξει ούτως ή άλλως;</string>
+    <string name="ChatTextOnlyMode__confirm_open_action">Άνοιγμα</string>
+    <string name="ChatTextOnlyMode__media_blocked_toast">Ενεργή λειτουργία μόνο κειμένου.</string>
+</resources>

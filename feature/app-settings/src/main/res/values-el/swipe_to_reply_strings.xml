@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSwipeToReply__title">Σύρσιμο για απάντηση</string>
+    <string name="CollieSwipeToReply__left">Σύρσιμο αριστερά</string>
+    <string name="CollieSwipeToReply__right">Σύρσιμο δεξιά</string>
+    <string name="CollieSwipeToReply__left_short">Αριστερά</string>
+    <string name="CollieSwipeToReply__right_short">Δεξιά</string>
+</resources>

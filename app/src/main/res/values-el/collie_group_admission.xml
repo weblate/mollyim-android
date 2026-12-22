@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupAdmission__refresh_membership">Έλεγχος μελών</string>
+    <string name="MessageRequestBottomView_group_admission_checking">Οι ρυθμίσεις προσκλήσεων σε ομάδες κρατούν αυτή την ομάδα σε αναμονή μέχρι να ελεγχθούν τα μέλη της. Έλεγξε τα μέλη για να δεις ποιοι συμμετέχουν πριν μπεις.</string>
+    <string name="MessageRequestBottomView_group_admission_review">Οι ρυθμίσεις προσκλήσεων σε ομάδες κράτησαν αυτή την ομάδα σε αναμονή ελέγχου. Κάνε αποδοχή για να μπεις και να μοιραστείς το όνομα και τη φωτογραφία σου με τα μέλη της.</string>
+</resources>

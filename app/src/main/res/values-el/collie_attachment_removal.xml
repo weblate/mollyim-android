@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieAttachmentRemoval_action">Αφαίρεση συνημμένων, διατήρηση μηνυμάτων</string>
+    <string name="CollieAttachmentRemoval_short_action">Αφαίρεση αρχείων</string>
+    <string name="CollieAttachmentRemoval_confirm">Αφαίρεση συνημμένων;</string>
+    <plurals name="CollieAttachmentRemoval_confirmation">
+        <item quantity="one">Να αφαιρεθεί αυτό το συνημμένο από το μήνυμά του σε αυτή τη συσκευή; Το μήνυμα, το κείμενο και οι αντιδράσεις θα μείνουν, με μια ένδειξη αφαίρεσης συνημμένου.\n\nΑυτό δεν μπορεί να αναιρεθεί εδώ. Τα αντίγραφα σε άλλες συσκευές, σε άλλα μηνύματα, στο ιστορικό επεξεργασιών και σε υπάρχοντα αντίγραφα ασφαλείας διατηρούνται.</item>
+        <item quantity="other">Να αφαιρεθούν αυτά τα %1$d συνημμένα από τα μηνύματά τους σε αυτή τη συσκευή; Τα μηνύματα, το κείμενο και οι αντιδράσεις θα μείνουν, με ενδείξεις αφαίρεσης συνημμένου.\n\nΑυτό δεν μπορεί να αναιρεθεί εδώ. Τα αντίγραφα σε άλλες συσκευές, σε άλλα μηνύματα, στο ιστορικό επεξεργασιών και σε υπάρχοντα αντίγραφα ασφαλείας διατηρούνται.</item>
+    </plurals>
+    <string name="CollieAttachmentRemoval_remove">Αφαίρεση συνημμένων</string>
+    <string name="CollieAttachmentRemoval_progress">Αφαίρεση συνημμένων</string>
+    <string name="CollieAttachmentRemoval_complete">Τα μηνύματα διατηρήθηκαν</string>
+    <string name="CollieAttachmentRemoval_partial">Ορισμένα συνημμένα διατηρήθηκαν</string>
+    <string name="CollieAttachmentRemoval_error">Δεν ήταν δυνατή η αφαίρεση των συνημμένων</string>
+    <string name="CollieAttachmentRemoval_result">Αφαιρέθηκαν %1$d από %2$d συνημμένα. Τα μηνύματα και το κείμενό σου διατηρήθηκαν.</string>
+    <string name="CollieAttachmentRemoval_skipped">%1$d συνημμένα είχαν ήδη αφαιρεθεί ή δεν είναι πλέον επιλέξιμα. %2$d δεν ήταν δυνατό να αφαιρεθούν. Μπορείς να επιλέξεις τα υπόλοιπα αρχεία και να ξαναπροσπαθήσεις.</string>
+    <string name="CollieAttachmentRemoval_removed">Το συνημμένο αφαιρέθηκε</string>
+    <string name="CollieAttachmentRemoval_removed_short">Αφαιρέθηκε</string>
+    <string name="CollieAttachmentRemoval_interrupted">Η ενέργεια διακόπηκε</string>
+    <string name="CollieAttachmentRemoval_interrupted_message">Η ενέργεια σταμάτησε πριν εμφανιστεί το αποτέλεσμα. Ορισμένα στοιχεία μπορεί να έχουν ήδη αφαιρεθεί. Έλεγξε τα υπόλοιπα πολυμέσα πριν ξαναπροσπαθήσεις.</string>
+    <string name="CollieAttachmentRemoval_removed_explanation">Αυτό το συνημμένο αφαιρέθηκε από αυτό το μήνυμα σε αυτή τη συσκευή. Το μήνυμα και το κείμενό του διατηρήθηκαν.</string>
+    <string name="CollieAttachmentRemoval_unavailable">Αυτό το συνημμένο δεν μπορεί να αφαιρεθεί τώρα. Το μήνυμά του δεν έχει αλλάξει.</string>
+    <string name="CollieAttachmentRemoval_success">Το συνημμένο αφαιρέθηκε. Το μήνυμα και το κείμενο διατηρήθηκαν.</string>
+    <string name="CollieAttachmentRemoval_delete_error">Ορισμένα στοιχεία δεν ήταν δυνατό να διαγραφούν. Έλεγξε τα υπόλοιπα πολυμέσα πριν ξαναπροσπαθήσεις.</string>
+</resources>

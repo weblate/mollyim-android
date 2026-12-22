@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieCalls__title">Κλήσεις</string>
+    <string name="CollieCalls__summary">Επίλεξε ποιος μπορεί να σε καλέσει, έλεγξε την εκκίνηση κλήσεων ή απενεργοποίησε τις κλήσεις σε αυτή τη συσκευή.</string>
+    <string name="CollieCalls__local_description">Αυτές οι ρυθμίσεις ισχύουν μόνο για αυτή τη συσκευή. Είναι ξεχωριστές από τη σίγαση συνομιλιών και τις ρυθμίσεις ειδοποιήσεων. Η αλλαγή δικαιώματος κλήσης τερματίζει τυχόν τρέχουσα κλήση σε αυτή τη συσκευή.</string>
+    <string name="CollieCalls__device_restriction">Περιορισμός συσκευής</string>
+    <string name="CollieCalls__disable_all">Απενεργοποίηση όλων των κλήσεων σε αυτή τη συσκευή</string>
+    <string name="CollieCalls__disable_all_description">Σταματά τις εισερχόμενες και εξερχόμενες κλήσεις, τις ομαδικές κλήσεις και τους συνδέσμους κλήσεων. Οι εξαιρέσεις επαφών και ομάδων δεν μπορούν να το παρακάμψουν.</string>
+    <string name="CollieCalls__startup">Εκκίνηση κλήσεων</string>
+    <string name="CollieCalls__on_demand">Εκκίνηση κλήσεων κατ’ απαίτηση</string>
+    <string name="CollieCalls__on_demand_description">Εκκινεί τη μηχανή κλήσεων μόνο για επιτρεπόμενες κλήσεις και ενέργειες. Μειώνει τη δραστηριότητα κλήσεων στο παρασκήνιο, αλλά οι κλήσεις μπορεί να αργούν περισσότερο να συνδεθούν.</string>
+    <string name="CollieCalls__engine_lifetime">Μόλις ξεκινήσει, η μηχανή κλήσεων μένει στη μνήμη μέχρι να τερματιστεί η διεργασία της εφαρμογής. Αυτή η ρύθμιση δεν τερματίζει μια τρέχουσα κλήση ούτε αποφορτώνει τη μηχανή μετά τις κλήσεις. Η απενεργοποίηση όλων των κλήσεων εμποδίζει πάντα την εκκίνηση της μηχανής σε νέα διεργασία.</string>
+    <string name="CollieCalls__all_disabled">Όλες οι κλήσεις είναι απενεργοποιημένες σε αυτή τη συσκευή. Απενεργοποίησε τον περιορισμό συσκευής στο Ρυθμίσεις → Collie → Θωράκιση → Κλήσεις για να αλλάξεις δικαιώματα εισερχόμενων κλήσεων.</string>
+    <string name="CollieCalls__defaults">Προκαθορισμένα συσκευής</string>
+    <string name="CollieCalls__incoming">Εισερχόμενες κλήσεις</string>
+    <string name="CollieCalls__direct_default_description">Ισχύει για μεμονωμένες επαφές εκτός αν επιλέξεις διαφορετικό δικαίωμα στις ρυθμίσεις της συνομιλίας τους. Μπορείς ακόμα να καλέσεις μια επαφή της οποίας οι εισερχόμενες κλήσεις είναι αποκλεισμένες.</string>
+    <string name="CollieCalls__groups">Ομαδικές κλήσεις</string>
+    <string name="CollieCalls__group_default_description">Ισχύει για εισερχόμενες ομαδικές κλήσεις εκτός αν επιλέξεις διαφορετικό δικαίωμα στις ρυθμίσεις αυτής της ομάδας. Μπορείς ακόμα να συμμετάσχεις σε μια ομαδική κλήση. Το να επιτρέπεις μια ομάδα δεν επιτρέπει στα μέλη της να σε καλούν ιδιωτικά.</string>
+    <string name="CollieCalls__allow_incoming">Επιτρέπονται εισερχόμενες</string>
+    <string name="CollieCalls__block_incoming">Αποκλεισμός εισερχόμενων κλήσεων</string>
+    <string name="CollieCalls__allow_group">Επιτρέπονται ομαδικές</string>
+    <string name="CollieCalls__block_group">Αποκλεισμός ομαδικών κλήσεων</string>
+    <string name="CollieCalls__inherit">Χρήση προκαθορισμένου συσκευής</string>
+    <string name="CollieCalls__inherit_summary">Χρήση προκαθορισμένου συσκευής · %1$s</string>
+    <string name="CollieCalls__default_short">Προκαθορισμένο</string>
+    <string name="CollieCalls__allow_short">Να επιτρέπεται</string>
+    <string name="CollieCalls__block_short">Αποκλεισμός</string>
+    <string name="CollieCalls__direct_override_description">Επίλεξε αν αυτή η επαφή μπορεί να σε καλεί. Οι υπάρχοντες αποκλεισμοί και οι έλεγχοι ταυτότητας εξακολουθούν να ισχύουν. Ο αποκλεισμός εισερχόμενων κλήσεων δεν σε εμποδίζει να την καλείς. Η αλλαγή αυτού του δικαιώματος τερματίζει τυχόν τρέχουσα κλήση σε αυτή τη συσκευή.</string>
+    <string name="CollieCalls__group_override_description">Αυτό το δικαίωμα ισχύει μόνο για εισερχόμενες κλήσεις σε αυτή την ομάδα. Μπορείς ακόμα να συμμετάσχεις σε ομαδική κλήση. Δεν αλλάζει αν τα μέλη μπορούν να σε καλούν ιδιωτικά ούτε επιτρέπει κλήσεις σε άλλες ομάδες. Η αλλαγή αυτού του δικαιώματος τερματίζει τυχόν τρέχουσα κλήση σε αυτή τη συσκευή.</string>
+    <string name="CollieCalls__loading">Φόρτωση δικαιωμάτων κλήσεων…</string>
+    <string name="CollieCalls__unavailable">Τα δικαιώματα κλήσεων δεν είναι διαθέσιμα. Οι κλήσεις παραμένουν αποκλεισμένες μέχρι να διαβαστούν.</string>
+    <string name="CollieCalls__save_failed_title">Αποτυχία αποθήκευσης ρύθμισης</string>
+    <string name="CollieCalls__save_failed">Η αλλαγή δεν μπόρεσε να αποθηκευτεί. Έλεγξε την τρέχουσα ρύθμιση και ξαναπροσπάθησε.</string>
+    <string name="CollieCalls__try_again">Ξαναπροσπάθησε</string>
+    <string name="CollieCalls__saving">Αποθήκευση…</string>
+</resources>

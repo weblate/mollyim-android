@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StorageShare_no_selected_items_can_be_shared">Κανένα από τα επιλεγμένα στοιχεία δεν μπορεί να κοινοποιηθεί.</string>
+    <string name="StorageShare_some_selected_items_can_be_shared">Μόνο %1$d από τα %2$d επιλεγμένα στοιχεία μπορούν να κοινοποιηθούν.</string>
+    <string name="StorageShare_share">Μοιράσου</string>
+</resources>
