@@ -479,6 +479,14 @@ object RemoteRecoveryStore {
     }
   }
 
+  fun isPaired(context: Context): Boolean =
+    hasSealedState(context) && (snapshot(context) as? Snapshot.Loaded)?.state?.controllerPublicKey != null
+
+  /** The phone is paired the newer way, so the old enrollment must not accept anything any more. */
+  fun removeAfterReplacement(context: Context) {
+    if (isPaired(context)) revokeGrants(context)
+  }
+
   @JvmStatic
   fun onIdentityChanging() {
     if (!org.thoughtcrime.securesms.flags.CollieFlags.remoteRecovery || !org.thoughtcrime.securesms.dependencies.AppDependencies.isInitialized) {

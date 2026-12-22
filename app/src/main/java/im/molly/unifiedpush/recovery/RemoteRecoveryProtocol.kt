@@ -67,7 +67,7 @@ object RemoteRecoveryProtocol {
   )
 
   private val lenientMapper = ObjectMapper()
-  private val strictMapper = ObjectMapper(JsonFactory().enable(JsonParser.Feature.STRICT_DUPLICATE_DETECTION))
+  internal val strictMapper = ObjectMapper(JsonFactory().enable(JsonParser.Feature.STRICT_DUPLICATE_DETECTION))
 
   internal val conscryptEd25519Provider: Provider? by lazy {
     runCatching {
@@ -431,12 +431,12 @@ object RemoteRecoveryProtocol {
     return out.toByteArray()
   }
 
-  private sealed interface TranscriptDecode {
+  internal sealed interface TranscriptDecode {
     data class Ok(val command: Command) : TranscriptDecode
     data class Error(val code: String) : TranscriptDecode
   }
 
-  private fun decodeTranscript(data: ByteArray): TranscriptDecode {
+  internal fun decodeTranscript(data: ByteArray): TranscriptDecode {
     if (data.size < MAGIC.size + 1) return TranscriptDecode.Error("truncated")
     for (i in MAGIC.indices) {
       if (data[i] != MAGIC[i]) return TranscriptDecode.Error("bad_magic")
@@ -544,7 +544,7 @@ object RemoteRecoveryProtocol {
     }
   }
 
-  private fun decodeUtf8Strict(bytes: ByteArray, start: Int, end: Int): String? = try {
+  internal fun decodeUtf8Strict(bytes: ByteArray, start: Int, end: Int): String? = try {
     Charsets.UTF_8.newDecoder()
       .onMalformedInput(CodingErrorAction.REPORT)
       .onUnmappableCharacter(CodingErrorAction.REPORT)
@@ -563,7 +563,7 @@ object RemoteRecoveryProtocol {
     return uuid.toString()
   }
 
-  private fun uuidToBytes(value: String): ByteArray {
+  internal fun uuidToBytes(value: String): ByteArray {
     val uuid = UUID.fromString(value)
     return ByteBuffer.allocate(16).order(ByteOrder.BIG_ENDIAN)
       .putLong(uuid.mostSignificantBits)
@@ -574,9 +574,9 @@ object RemoteRecoveryProtocol {
   private fun readLongBigEndian(bytes: ByteArray, offset: Int): Long =
     ByteBuffer.wrap(bytes, offset, 8).order(ByteOrder.BIG_ENDIAN).getLong()
 
-  private fun u16BigEndian(value: Int): ByteArray =
+  internal fun u16BigEndian(value: Int): ByteArray =
     ByteBuffer.allocate(2).order(ByteOrder.BIG_ENDIAN).putShort(value.toShort()).array()
 
-  private fun u64BigEndian(value: Long): ByteArray =
+  internal fun u64BigEndian(value: Long): ByteArray =
     ByteBuffer.allocate(8).order(ByteOrder.BIG_ENDIAN).putLong(value).array()
 }

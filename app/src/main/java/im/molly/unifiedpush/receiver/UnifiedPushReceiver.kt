@@ -24,6 +24,7 @@ import im.molly.unifiedpush.enrollment.RelayDisclosure
 import im.molly.unifiedpush.lifecycle.UnifiedPushAccountTransition
 import im.molly.unifiedpush.lifecycle.UnifiedPushLifecycle
 import im.molly.unifiedpush.model.RegistrationStatus
+import im.molly.unifiedpush.recovery.RemoteErase
 import im.molly.unifiedpush.recovery.RemoteRecoveryHandler
 import org.signal.core.util.concurrent.SignalExecutors
 import org.signal.core.util.logging.Log
@@ -126,6 +127,7 @@ class UnifiedPushReceiver : MessagingReceiver() {
           UnifiedPushReceiver().onMessage(context, PushMessage(bytes, true), confirmation.instance)
         }
       }
+      RemoteErase.onUnlocked(context)
       publishAirGappedWarning(context)
       // Now that the app can read its state: make sure the server holds the current endpoint, and send an update
       // that was built but never confirmed again.
@@ -385,6 +387,10 @@ class UnifiedPushReceiver : MessagingReceiver() {
   }
 
   override fun onNewEndpoint(context: Context, endpoint: PushEndpoint, instance: String) {
+    if (RemoteErase.ownsInstance(instance)) {
+      RemoteErase.onNewEndpoint(context, endpoint)
+      return
+    }
     if (endpoint.temporary) return
     routeCandidateAcknowledgment(context, instance)
     Log.i(TAG, "onNewEndpoint($instance)")
@@ -709,6 +715,8 @@ class UnifiedPushReceiver : MessagingReceiver() {
   }
 
   override fun onRegistrationFailed(context: Context, reason: FailedReason, instance: String) {
+    // The next unlock registers it again.
+    if (RemoteErase.ownsInstance(instance)) return
     Log.w(TAG, "onRegistrationFailed($instance): $reason")
     if (PairingRegistrationGate.isPairingInstance(instance)) {
       val candidate = PairingRegistrationGate.current()?.binding?.takeIf { it.instance == instance }
@@ -761,6 +769,8 @@ class UnifiedPushReceiver : MessagingReceiver() {
   }
 
   override fun onUnregistered(context: Context, instance: String) {
+    // The next unlock registers it again.
+    if (RemoteErase.ownsInstance(instance)) return
     // called when this application is unregistered from receiving push messages
     // isPushAvailable becomes false => The websocket starts
     Log.i(TAG, "onUnregistered($instance)")
@@ -850,7 +860,7 @@ class UnifiedPushReceiver : MessagingReceiver() {
           if (committed.value.unregisteredInstance == instance &&
             UnifiedPushLifecycle.isCurrentGeneration(committed.generation) && LockedPushState.peekPending(context) == null &&
             UnifiedPush.getSavedDistributor(context) == ownerDistributor &&
-            UnifiedPush.getAckDistributor(context) == ownerDistributor) {
+            UnifiedPush.getAckDistributor(context) == ownerDistributor && !RemoteErase.needsDistributor()) {
             UnifiedPush.forceRemoveDistributor(context)
           }
         }
@@ -959,6 +969,10 @@ class UnifiedPushReceiver : MessagingReceiver() {
   }
 
   override fun onMessage(context: Context, message: PushMessage, instance: String) {
+    if (RemoteErase.ownsInstance(instance)) {
+      RemoteErase.onMessage(context, message)
+      return
+    }
     routeCandidateAcknowledgment(context, instance)
     if (org.thoughtcrime.securesms.flags.CollieFlags.remoteRecovery && RemoteRecoveryHandler.handleIncomingMessage(context, message, instance)) {
       return
