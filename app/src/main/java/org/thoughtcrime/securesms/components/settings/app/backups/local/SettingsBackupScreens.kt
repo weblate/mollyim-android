@@ -21,11 +21,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -48,7 +46,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
@@ -58,6 +55,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.signal.appsettings.asCollieSettingTitle
+import org.signal.core.ui.compose.CollieCheckboxRow
 import org.signal.core.ui.compose.Scaffolds
 import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.flags.CollieFlags
@@ -141,15 +139,15 @@ internal fun BackupHint(text: String) {
 
 @Composable
 internal fun CheckRow(checked: Boolean, toggle: (Boolean) -> Unit, content: @Composable ColumnScope.() -> Unit) {
-  Row(
-    modifier = Modifier.fillMaxWidth().toggleable(checked, role = Role.Checkbox, onValueChange = toggle)
-      .heightIn(min = 56.dp).padding(horizontal = 16.dp, vertical = 12.dp),
-    verticalAlignment = Alignment.CenterVertically,
-    horizontalArrangement = Arrangement.spacedBy(16.dp)
-  ) {
-    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp), content = content)
-    Checkbox(checked, onCheckedChange = null)
-  }
+  CollieCheckboxRow(
+    checked = checked,
+    onCheckedChange = toggle,
+    minHeight = 56.dp,
+    horizontalSpacing = 16.dp,
+    contentSpacing = 3.dp,
+    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+    content = content
+  )
 }
 
 @Composable

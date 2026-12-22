@@ -20,11 +20,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -45,6 +43,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -60,12 +59,14 @@ import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.compose.ui.unit.dp
 import org.signal.appsettings.AppSettingsLazyColumn
 import org.signal.appsettings.R
+import org.signal.core.ui.compose.CollieCheckboxRow
 import org.signal.core.ui.compose.DayNightPreviews
 import org.signal.core.ui.compose.Scaffolds
 import org.signal.core.ui.compose.SignalIcons
 import org.signal.core.ui.compose.SignalPreviewWrapper
 import org.signal.core.ui.compose.horizontalGutters
 import kotlin.math.roundToInt
+import org.signal.core.ui.R as CoreUiR
 
 /**
  * USB connection events that can trigger Collie's passphrase lock.
@@ -651,8 +652,8 @@ private fun UsbLockPresetCard(
 }
 
 /**
- * Checkbox row matching CollieCheckboxRow's 48dp minimum height, 16dp horizontal spacing, and 2dp text spacing
- * (from #599) so trailing checkboxes never sit flush against mode descriptions.
+ * Checkbox row using [CollieCheckboxRow] so trailing checkboxes preserve a 48dp minimum height,
+ * 16dp horizontal spacing, and 2dp text spacing while exposing passphrase-required semantics.
  */
 @Composable
 private fun UsbLockModeRow(
@@ -662,39 +663,28 @@ private fun UsbLockModeRow(
   requiresPassphraseText: String,
   onCheckedChange: (Boolean) -> Unit
 ) {
-  Row(
+  CollieCheckboxRow(
+    checked = checked,
+    onCheckedChange = onCheckedChange,
+    enabled = enabled,
+    trailingCheckbox = true,
+    horizontalSpacing = 16.dp,
+    contentSpacing = 2.dp,
+    contentPadding = PaddingValues(horizontal = dimensionResource(CoreUiR.dimen.gutter), vertical = 12.dp),
     modifier = Modifier
-      .fillMaxWidth()
-      .heightIn(min = 48.dp)
       .testTag(UsbLockSettingsTestTags.option(mode))
       .semantics {
         if (!enabled) {
           stateDescription = requiresPassphraseText
         }
       }
-      .toggleable(
-        value = checked,
-        enabled = enabled,
-        role = Role.Checkbox,
-        onValueChange = onCheckedChange
-      )
-      .horizontalGutters()
-      .padding(vertical = 12.dp),
-    verticalAlignment = Alignment.CenterVertically,
-    horizontalArrangement = Arrangement.spacedBy(16.dp)
   ) {
-    Column(
-      modifier = Modifier.weight(1f),
-      verticalArrangement = Arrangement.spacedBy(2.dp)
-    ) {
-      Text(stringResource(mode.title), style = MaterialTheme.typography.bodyLarge)
-      Text(
-        text = stringResource(mode.description),
-        style = MaterialTheme.typography.bodyMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant
-      )
-    }
-    Checkbox(checked = checked, enabled = enabled, onCheckedChange = null)
+    Text(stringResource(mode.title), style = MaterialTheme.typography.bodyLarge)
+    Text(
+      text = stringResource(mode.description),
+      style = MaterialTheme.typography.bodyMedium,
+      color = MaterialTheme.colorScheme.onSurfaceVariant
+    )
   }
 }
 
