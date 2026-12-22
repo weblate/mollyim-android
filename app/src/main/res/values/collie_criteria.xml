@@ -20,7 +20,7 @@
         <item quantity="one">%1$s, minus %2$d always excluded</item>
         <item quantity="other">%1$s, minus %2$d always excluded</item>
     </plurals>
-    <string name="CollieCriteria__list_separator">, </string>
+    <string name="CollieCriteria__list_separator">", "</string>
     <string name="CollieCriteria__unsupported_condition">an unsupported condition</string>
 
     <!-- Operators. %1$s is the field, %2$s and %3$s are values. -->
