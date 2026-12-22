@@ -121,6 +121,8 @@ def export(lang, out):
   en, tr, forms = signal("en"), signal(lang), plural_forms(lang)
   by_text = {}
   for name, text in en.items():
+    if re.search(r"payment|money|currency|donat|badge", name, re.I) or not PLACEHOLDER.sub("", text).strip(" ,."):
+      continue  # the same English often means something else there
     if name in tr and tr[name] != text and "Collie" not in text:
       by_text.setdefault(text, tr[name])
   parts = [[]]
