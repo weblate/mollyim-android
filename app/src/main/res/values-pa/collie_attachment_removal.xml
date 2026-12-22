@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieAttachmentRemoval_action">ਅਟੈਚਮੈਂਟ ਹਟਾਓ, ਸੁਨੇਹੇ ਰੱਖੋ</string>
+    <string name="CollieAttachmentRemoval_short_action">ਫ਼ਾਈਲਾਂ ਹਟਾਓ</string>
+    <string name="CollieAttachmentRemoval_confirm">ਅਟੈਚਮੈਂਟ ਹਟਾਉਣੇ ਹਨ?</string>
+    <plurals name="CollieAttachmentRemoval_confirmation">
+        <item quantity="one">ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਸੁਨੇਹੇ ਵਿੱਚੋਂ ਇਹ ਅਟੈਚਮੈਂਟ ਹਟਾਉਣਾ ਹੈ? ਸੁਨੇਹਾ, ਲਿਖਤ ਅਤੇ ਪ੍ਰਤੀਕਰਮ ਰਹਿਣਗੇ, ਅਤੇ ਅਟੈਚਮੈਂਟ ਹਟਾਏ ਜਾਣ ਦਾ ਚਿੰਨ੍ਹ ਦਿਸੇਗਾ।\n\nਇਸਨੂੰ ਇੱਥੇ ਵਾਪਸ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ। ਹੋਰ ਡਿਵਾਈਸਾਂ, ਹੋਰ ਸੁਨੇਹਿਆਂ, ਸੋਧ ਇਤਿਹਾਸ ਅਤੇ ਮੌਜੂਦਾ ਬੈਕਅੱਪਾਂ ਵਿਚਲੀਆਂ ਕਾਪੀਆਂ ਸੁਰੱਖਿਅਤ ਰਹਿਣਗੀਆਂ।</item>
+        <item quantity="other">ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਸੁਨੇਹਿਆਂ ਵਿੱਚੋਂ ਇਹ %1$d ਅਟੈਚਮੈਂਟ ਹਟਾਉਣੇ ਹਨ? ਸੁਨੇਹੇ, ਲਿਖਤ ਅਤੇ ਪ੍ਰਤੀਕਰਮ ਰਹਿਣਗੇ, ਅਤੇ ਅਟੈਚਮੈਂਟ ਹਟਾਏ ਜਾਣ ਦਾ ਚਿੰਨ੍ਹ ਦਿਸੇਗਾ।\n\nਇਸਨੂੰ ਇੱਥੇ ਵਾਪਸ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ। ਹੋਰ ਡਿਵਾਈਸਾਂ, ਹੋਰ ਸੁਨੇਹਿਆਂ, ਸੋਧ ਇਤਿਹਾਸ ਅਤੇ ਮੌਜੂਦਾ ਬੈਕਅੱਪਾਂ ਵਿਚਲੀਆਂ ਕਾਪੀਆਂ ਸੁਰੱਖਿਅਤ ਰਹਿਣਗੀਆਂ।</item>
+    </plurals>
+    <string name="CollieAttachmentRemoval_remove">ਅਟੈਚਮੈਂਟ ਹਟਾਓ</string>
+    <string name="CollieAttachmentRemoval_progress">ਅਟੈਚਮੈਂਟ ਹਟਾਏ ਜਾ ਰਹੇ ਹਨ</string>
+    <string name="CollieAttachmentRemoval_complete">ਸੁਨੇਹੇ ਰੱਖੇ ਗਏ</string>
+    <string name="CollieAttachmentRemoval_partial">ਕੁਝ ਅਟੈਚਮੈਂਟ ਰੱਖੇ ਗਏ</string>
+    <string name="CollieAttachmentRemoval_error">ਅਟੈਚਮੈਂਟ ਨਹੀਂ ਹਟਾਏ ਜਾ ਸਕੇ</string>
+    <string name="CollieAttachmentRemoval_result">%2$d ਵਿੱਚੋਂ %1$d ਅਟੈਚਮੈਂਟ ਹਟਾਏ ਗਏ। ਤੁਹਾਡੇ ਸੁਨੇਹੇ ਅਤੇ ਲਿਖਤ ਰੱਖੇ ਗਏ।</string>
+    <string name="CollieAttachmentRemoval_skipped">%1$d ਅਟੈਚਮੈਂਟ ਪਹਿਲਾਂ ਹੀ ਹਟਾਏ ਜਾ ਚੁੱਕੇ ਸਨ ਜਾਂ ਯੋਗ ਨਹੀਂ ਰਹੇ। %2$d ਨਹੀਂ ਹਟਾਏ ਜਾ ਸਕੇ। ਤੁਸੀਂ ਬਾਕੀ ਫ਼ਾਈਲਾਂ ਚੁਣ ਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰ ਸਕਦੇ ਹੋ।</string>
+    <string name="CollieAttachmentRemoval_removed">ਅਟੈਚਮੈਂਟ ਹਟਾਇਆ ਗਿਆ</string>
+    <string name="CollieAttachmentRemoval_removed_short">ਹਟਾਇਆ</string>
+    <string name="CollieAttachmentRemoval_interrupted">ਕਾਰਵਾਈ ਵਿੱਚ ਰੁਕਾਵਟ ਆਈ</string>
+    <string name="CollieAttachmentRemoval_interrupted_message">ਨਤੀਜਾ ਦਿਖਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਕਾਰਵਾਈ ਰੁਕ ਗਈ। ਕੁਝ ਆਈਟਮਾਂ ਸ਼ਾਇਦ ਪਹਿਲਾਂ ਹੀ ਹਟਾਈਆਂ ਜਾ ਚੁੱਕੀਆਂ ਹੋਣ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਬਾਕੀ ਮੀਡੀਆ ਵੇਖ ਲਓ।</string>
+    <string name="CollieAttachmentRemoval_removed_explanation">ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਇਸ ਸੁਨੇਹੇ ਵਿੱਚੋਂ ਇਹ ਅਟੈਚਮੈਂਟ ਹਟਾਇਆ ਗਿਆ ਸੀ। ਇਸਦਾ ਸੁਨੇਹਾ ਅਤੇ ਲਿਖਤ ਰੱਖੇ ਗਏ ਸਨ।</string>
+    <string name="CollieAttachmentRemoval_unavailable">ਇਹ ਅਟੈਚਮੈਂਟ ਹੁਣ ਨਹੀਂ ਹਟਾਇਆ ਜਾ ਸਕਦਾ। ਇਸਦਾ ਸੁਨੇਹਾ ਨਹੀਂ ਬਦਲਿਆ ਗਿਆ।</string>
+    <string name="CollieAttachmentRemoval_success">ਅਟੈਚਮੈਂਟ ਹਟਾਇਆ ਗਿਆ। ਸੁਨੇਹਾ ਅਤੇ ਲਿਖਤ ਰੱਖੇ ਗਏ।</string>
+    <string name="CollieAttachmentRemoval_delete_error">ਕੁਝ ਆਈਟਮਾਂ ਨਹੀਂ ਮਿਟਾਈਆਂ ਜਾ ਸਕੀਆਂ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਬਾਕੀ ਮੀਡੀਆ ਵੇਖ ਲਓ।</string>
+</resources>

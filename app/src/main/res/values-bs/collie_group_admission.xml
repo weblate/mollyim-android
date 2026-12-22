@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupAdmission__refresh_membership">Pregledaj članstvo</string>
+    <string name="MessageRequestBottomView_group_admission_checking">Vaše postavke za pozivnice u grupe zadržavaju ovu grupu dok se njeni članovi ne provjere. Pregledajte članstvo da vidite ko je u njoj prije nego se pridružite.</string>
+    <string name="MessageRequestBottomView_group_admission_review">Vaše postavke za pozivnice u grupe zadržale su ovu grupu na pregled. Prihvatite da se pridružite i podijelite svoje ime i sliku s njenim članovima.</string>
+</resources>

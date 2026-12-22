@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TextFiltersDialog__title">Filteri teksta</string>
+    <string name="TextFiltersDialog__description">Poruke koje se podudaraju skupljaju se u otvorenom razgovoru dok ih ne prikažete. Njihov tekst se i dalje može pojaviti u pretrazi, obavještenjima, pregledima chatova i odgovorima koji ih citiraju.</string>
+    <string name="TextFiltersDialog__add_label">Dodaj riječ ili frazu</string>
+    <string name="TextFiltersDialog__add_placeholder">npr. spojler</string>
+    <string name="TextFiltersDialog__add_button">Dodaj</string>
+    <string name="TextFiltersDialog__add_button_disabled_state">Prvo unesite riječ ili frazu</string>
+    <string name="TextFiltersDialog__duplicate_notice">Već dodano</string>
+    <plurals name="TextFiltersDialog__active_header">
+        <item quantity="one">Aktivni filter (%d)</item>
+        <item quantity="few">Aktivni filteri (%d)</item>
+        <item quantity="many">Aktivni filteri (%d)</item>
+        <item quantity="other">Aktivni filteri (%d)</item>
+    </plurals>
+    <string name="TextFiltersDialog__empty_state">Još nema filtera. Dodajte riječ ili frazu iznad.</string>
+    <string name="TextFiltersDialog__clear_all">Očisti sve</string>
+    <string name="TextFiltersDialog__remove_rule_cd">Ukloni filter %1$s</string>
+    <string name="TextFiltersDialog__remove_rule_action">Ukloni filter</string>
+    <string name="TextFiltersDialog__edit_as_plain_text">Uredi kao obični tekst</string>
+    <string name="TextFiltersDialog__plain_text_hint">Jedna riječ ili fraza po redu</string>
+    <string name="TextFiltersDialog__plain_text_expanded_state">Prošireno</string>
+    <string name="TextFiltersDialog__plain_text_collapsed_state">Skupljeno</string>
+    <string name="TextFiltersDialog__inherited_global_title">Također aktivno iz globalnih filtera</string>
+    <string name="TextFiltersDialog__inherited_global_description">Pravila samo za čitanje kojima se upravlja u Collie postavkama.</string>
+    <string name="TextFiltersDialog__inherited_rule_cd">Globalni filter %1$s (samo za čitanje)</string>
+    <string name="TextFiltersDialog__save">Pohrani</string>
+    <string name="TextFiltersDialog__rules">Riječi i fraze</string>
+    <string name="ChatTextFiltersRow__description">Dodajte filtere za ovaj chat na ovom uređaju.</string>
+    <string name="ChatTextFiltersRow__off">Isključeno</string>
+    <plurals name="ChatTextFiltersRow__active_count">
+        <item quantity="one">%d filter</item>
+        <item quantity="few">%d filtera</item>
+        <item quantity="many">%d filtera</item>
+        <item quantity="other">%d filtera</item>
+    </plurals>
+    <string name="ConversationTextFilters__reveal">Prikaži filtriranu poruku</string>
+    <string name="ConversationTextFilters__hide_again">Sakrij ponovo</string>
+</resources>

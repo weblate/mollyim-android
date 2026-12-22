@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupAdmission__refresh_membership">ਮੈਂਬਰਸ਼ਿਪ ਵੇਖੋ</string>
+    <string name="MessageRequestBottomView_group_admission_checking">ਤੁਹਾਡੀਆਂ ਗਰੁੱਪ ਸੱਦਾ ਸੈਟਿੰਗਾਂ ਨੇ ਮੈਂਬਰਾਂ ਦੀ ਜਾਂਚ ਤੱਕ ਇਹ ਗਰੁੱਪ ਰੋਕਿਆ ਹੈ। ਸ਼ਾਮਲ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਮੈਂਬਰ ਵੇਖੋ।</string>
+    <string name="MessageRequestBottomView_group_admission_review">ਤੁਹਾਡੀਆਂ ਗਰੁੱਪ ਸੱਦਾ ਸੈਟਿੰਗਾਂ ਨੇ ਇਹ ਗਰੁੱਪ ਜਾਂਚ ਲਈ ਰੋਕਿਆ ਹੈ। ਸ਼ਾਮਲ ਹੋਣ ਅਤੇ ਆਪਣਾ ਨਾਂ ਤੇ ਫੋਟੋ ਸਾਂਝਾ ਕਰਨ ਲਈ ਮਨਜ਼ੂਰ ਕਰੋ।</string>
+</resources>

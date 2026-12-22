@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ChatTextOnlyMode__title">ਸਿਰਫ਼-ਲਿਖਤ ਮੋਡ</string>
+    <string name="ChatTextOnlyMode__description">ਆਟੋਮੈਟਿਕ ਮੀਡੀਆ ਡਾਊਨਲੋਡ ਬਲਾਕ ਕਰੋ, ਖੋਲ੍ਹਣ ਤੋਂ ਪਹਿਲਾਂ ਪੁਸ਼ਟੀ ਲਓ, ਤੇ ਅਟੈਚਮੈਂਟ ਤੇ ਵੌਇਸ-ਨੋਟ ਬਟਨ ਲੁਕਾਓ।</string>
+    <string name="ChatTextOnlyMode__composer_hint">ਸਿਰਫ਼-ਲਿਖਤ ਸੁਨੇਹਾ</string>
+    <string name="ChatTextOnlyMode__confirm_download_title">ਸਿਰਫ਼-ਲਿਖਤ ਚੈਟ ਵਿੱਚ ਮੀਡੀਆ ਡਾਊਨਲੋਡ ਕਰਨਾ ਹੈ?</string>
+    <string name="ChatTextOnlyMode__confirm_download_message">ਆਟੋਮੈਟਿਕ ਮੀਡੀਆ ਡਾਊਨਲੋਡ ਜਾਂ ਡੀਕੋਡ ਤੋਂ ਬਚਣ ਲਈ ਸਿਰਫ਼-ਲਿਖਤ ਮੋਡ ਚਾਲੂ ਹੈ। ਫਿਰ ਵੀ ਇਹ ਅਟੈਚਮੈਂਟ ਡਾਊਨਲੋਡ ਕਰਨਾ ਹੈ?</string>
+    <string name="ChatTextOnlyMode__confirm_download_action">ਡਾਊਨਲੋਡ ਕਰੋ</string>
+    <string name="ChatTextOnlyMode__confirm_open_title">ਸਿਰਫ਼-ਲਿਖਤ ਚੈਟ ਵਿੱਚ ਮੀਡੀਆ ਖੋਲ੍ਹਣਾ ਹੈ?</string>
+    <string name="ChatTextOnlyMode__confirm_open_message">ਮੀਡੀਆ ਡੀਕੋਡਿੰਗ ਘਟਾਉਣ ਲਈ ਸਿਰਫ਼-ਲਿਖਤ ਮੋਡ ਚਾਲੂ ਹੈ। ਫਿਰ ਵੀ ਇਹ ਮੀਡੀਆ ਖੋਲ੍ਹਣਾ ਹੈ?</string>
+    <string name="ChatTextOnlyMode__confirm_open_action">ਖੋਲ੍ਹੋ</string>
+    <string name="ChatTextOnlyMode__media_blocked_toast">ਇਸ ਚੈਟ ਲਈ ਸਿਰਫ਼-ਲਿਖਤ ਮੋਡ ਚਾਲੂ ਹੈ।</string>
+</resources>

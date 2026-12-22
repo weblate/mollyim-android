@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieAttachmentRemoval_action">Уклони прилоге, задржи поруке</string>
+    <string name="CollieAttachmentRemoval_short_action">Уклони датотеке</string>
+    <string name="CollieAttachmentRemoval_confirm">Уклонити прилоге?</string>
+    <plurals name="CollieAttachmentRemoval_confirmation">
+        <item quantity="one">Уклонити %1$d прилог из поруке на овом уређају? Порука, текст и реакције остају, уз ознаку да је прилог уклоњен.\n\nОво се овде не може опозвати. Копије на другим уређајима, у другим порукама, у историји измена и у постојећим резервним копијама остају сачуване.</item>
+        <item quantity="few">Уклонити ова %1$d прилога из порука на овом уређају? Поруке, текст и реакције остају, уз ознаке да су прилози уклоњени.\n\nОво се овде не може опозвати. Копије на другим уређајима, у другим порукама, у историји измена и у постојећим резервним копијама остају сачуване.</item>
+        <item quantity="other">Уклонити ових %1$d прилога из порука на овом уређају? Поруке, текст и реакције остају, уз ознаке да су прилози уклоњени.\n\nОво се овде не може опозвати. Копије на другим уређајима, у другим порукама, у историји измена и у постојећим резервним копијама остају сачуване.</item>
+    </plurals>
+    <string name="CollieAttachmentRemoval_remove">Уклони прилоге</string>
+    <string name="CollieAttachmentRemoval_progress">Уклањање прилога</string>
+    <string name="CollieAttachmentRemoval_complete">Поруке су сачуване</string>
+    <string name="CollieAttachmentRemoval_partial">Неки прилози су задржани</string>
+    <string name="CollieAttachmentRemoval_error">Није могуће уклонити прилоге</string>
+    <string name="CollieAttachmentRemoval_result">Уклоњено прилога: %1$d од %2$d. Поруке и текст су сачувани.</string>
+    <string name="CollieAttachmentRemoval_skipped">Већ је уклоњено или више не испуњава услове: %1$d. Није успело уклањање: %2$d. Можете изабрати преостале датотеке и пробати поново.</string>
+    <string name="CollieAttachmentRemoval_removed">Прилог је уклоњен</string>
+    <string name="CollieAttachmentRemoval_removed_short">Уклоњено</string>
+    <string name="CollieAttachmentRemoval_interrupted">Радња је прекинута</string>
+    <string name="CollieAttachmentRemoval_interrupted_message">Радња је заустављена пре него што је резултат могао да се прикаже. Неке ставке су можда већ уклоњене. Проверите преостале медије пре него што пробате поново.</string>
+    <string name="CollieAttachmentRemoval_removed_explanation">Овај прилог је уклоњен из ове поруке на овом уређају. Порука и текст су сачувани.</string>
+    <string name="CollieAttachmentRemoval_unavailable">Овај прилог тренутно не може да се уклони. Порука није промењена.</string>
+    <string name="CollieAttachmentRemoval_success">Прилог је уклоњен. Порука и текст су сачувани.</string>
+    <string name="CollieAttachmentRemoval_delete_error">Неке ставке нису могле да се избришу. Проверите преостале медије пре него што пробате поново.</string>
+</resources>

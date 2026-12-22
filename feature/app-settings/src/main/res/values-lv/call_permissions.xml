@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieCalls__title">Zvani</string>
+    <string name="CollieCalls__summary">Izvēlieties, kas var jums zvanīt, pārvaldiet zvanīšanas palaišanu vai izslēdziet zvanus šajā ierīcē.</string>
+    <string name="CollieCalls__local_description">Šie iestatījumi attiecas tikai uz šo ierīci. Tie ir atsevišķi no sarunu klusināšanas un paziņojumu iestatījumiem. Mainot zvanu atļauju, tiek pārtraukts jebkurš aktīvais zvans šajā ierīcē.</string>
+    <string name="CollieCalls__device_restriction">Ierīces ierobežojums</string>
+    <string name="CollieCalls__disable_all">Izslēgt visus zvanus šajā ierīcē</string>
+    <string name="CollieCalls__disable_all_description">Aptur ienākošos un izejošos zvanus, grupu zvanus un zvanu saites. Kontaktu un grupu izņēmumi to nevar apiet.</string>
+    <string name="CollieCalls__startup">Zvanīšanas palaišana</string>
+    <string name="CollieCalls__on_demand">Palaist zvanīšanu pēc pieprasījuma</string>
+    <string name="CollieCalls__on_demand_description">Palaiž zvanīšanas dzinēju tikai atļautiem zvaniem un darbībām. Samazina darbību fonā, bet zvani var savienoties ilgāk.</string>
+    <string name="CollieCalls__engine_lifetime">Kad zvanīšanas dzinējs ir palaists, tas paliek atmiņā līdz lietotnes procesa beigām. Šis iestatījums nepārtrauc aktīvo zvanu un neizslēdz dzinēju pēc zvaniem. Visu zvanu izslēgšana vienmēr neļauj dzinējam startēt jaunā procesā.</string>
+    <string name="CollieCalls__all_disabled">Visi zvani šajā ierīcē ir izslēgti. Lai mainītu ienākošo zvanu atļaujas, izslēdziet ierīces ierobežojumu sadaļā Iestatījumi → Collie → Pastiprināta aizsardzība → Zvani.</string>
+    <string name="CollieCalls__defaults">Ierīces noklusējumi</string>
+    <string name="CollieCalls__incoming">Ienākošie zvani</string>
+    <string name="CollieCalls__direct_default_description">Attiecas uz atsevišķiem kontaktiem, ja vien sarunas iestatījumos neizvēlaties citu atļauju. Jūs joprojām varat piezvanīt kontaktam, kura ienākošie zvani ir bloķēti.</string>
+    <string name="CollieCalls__groups">Grupu zvani</string>
+    <string name="CollieCalls__group_default_description">Attiecas uz ienākošajiem grupu zvaniem, ja vien grupas iestatījumos neizvēlaties citu atļauju. Jūs joprojām varat pievienoties grupas zvanam. Grupas atļaušana neļauj tās dalībniekiem zvanīt jums privāti.</string>
+    <string name="CollieCalls__allow_incoming">Atļaut ienākošos zvanus</string>
+    <string name="CollieCalls__block_incoming">Bloķēt ienākošos zvanus</string>
+    <string name="CollieCalls__allow_group">Atļaut grupu zvanus</string>
+    <string name="CollieCalls__block_group">Bloķēt grupu zvanus</string>
+    <string name="CollieCalls__inherit">Izmantot ierīces noklusējumu</string>
+    <string name="CollieCalls__inherit_summary">Izmantot ierīces noklusējumu · %1$s</string>
+    <string name="CollieCalls__default_short">Noklusējuma</string>
+    <string name="CollieCalls__allow_short">Atļaut</string>
+    <string name="CollieCalls__block_short">Bloķēt</string>
+    <string name="CollieCalls__direct_override_description">Izvēlieties, vai šis kontakts drīkst jums zvanīt. Esošie bloķējumi un identitātes pārbaudes joprojām ir spēkā. Ienākošo zvanu bloķēšana neliedz jums zvanīt kontaktam. Mainot šo atļauju, tiek pārtraukts jebkurš aktīvais zvans šajā ierīcē.</string>
+    <string name="CollieCalls__group_override_description">Šī atļauja attiecas tikai uz ienākošajiem zvaniem šajā grupā. Jūs joprojām varat pievienoties grupas zvanam. Tā nemaina, vai dalībnieki drīkst zvanīt jums privāti, un neatļauj zvanus citās grupās. Mainot šo atļauju, tiek pārtraukts jebkurš aktīvais zvans šajā ierīcē.</string>
+    <string name="CollieCalls__loading">Ielādē zvanu atļaujas…</string>
+    <string name="CollieCalls__unavailable">Zvanu atļaujas nav pieejamas. Zvanīšana paliek bloķēta, līdz tās varēs nolasīt.</string>
+    <string name="CollieCalls__save_failed_title">Neizdevās saglabāt zvanu iestatījumu</string>
+    <string name="CollieCalls__save_failed">Izmaiņas neizdevās saglabāt. Pārskatiet pašreizējo iestatījumu un mēģiniet vēlreiz.</string>
+    <string name="CollieCalls__try_again">Mēģināt vēlreiz</string>
+    <string name="CollieCalls__saving">Saglabā…</string>
+</resources>

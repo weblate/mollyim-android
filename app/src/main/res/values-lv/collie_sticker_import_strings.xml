@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StickerImport_create">Izveidot uzlīmju paku</string>
+    <string name="StickerImport_title">Pakas nosaukums</string>
+    <string name="StickerImport_author">Autors</string>
+    <string name="StickerImport_emoji">Emocijzīme uzlīmei %1$d</string>
+    <string name="StickerImport_publish">Augšupielādēt paku</string>
+    <string name="StickerImport_uploading">Augšupielādē uzlīmju paku…</string>
+    <string name="StickerImport_created">Uzlīmju paka augšupielādēta.</string>
+    <string name="StickerImport_failed">Neizdevās augšupielādēt uzlīmju paku. Mēģiniet vēlreiz.</string>
+    <string name="StickerImport_invalid_selection">Neizdevās izmantot izvēlētos attēlus. Izvēlieties līdz 200 nekustīgiem PNG vai WebP attēliem.</string>
+</resources>

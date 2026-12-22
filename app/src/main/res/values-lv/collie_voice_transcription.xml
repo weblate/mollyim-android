@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceTranscription__model_busy">Notiek modeļa iestatīšana. Mēģiniet vēlreiz pēc brīža.</string>
+    <string name="CollieVoiceTranscription__transcribe">Atšifrēt balss piezīmi</string>
+    <string name="CollieVoiceTranscription__transcribe_short">Atšifrēt</string>
+    <string name="CollieVoiceTranscription__install_model">Instalēt atšifrēšanas modeli</string>
+    <string name="CollieVoiceTranscription__install_model_short">Instalēt modeli</string>
+    <string name="CollieVoiceTranscription__install_model_description">Instalējiet ierīces modeli, lai atšifrētu balss piezīmes</string>
+    <string name="CollieVoiceTranscription__model_sheet_title">Atšifrējumi ierīcē</string>
+    <string name="CollieVoiceTranscription__installing_model">Instalē modeli…</string>
+    <string name="CollieVoiceTranscription__activating_model">Aktivizē modeli…</string>
+    <string name="CollieVoiceTranscription__checking_model">Pārbauda modeli…</string>
+    <string name="CollieVoiceTranscription__model_choice_description">Lejupielādējiet modeli vai izvēlieties runas modeļa failu un pēc tam balss aktivitātes modeļa failu.</string>
+    <string name="CollieVoiceTranscription__model_attribution">Runas atpazīšana: tinyasr (dkaraush un līdzautori), GPL-3.0-or-later. Balss aktivitātes noteikšana: Silero VAD. Modeļa apraksts: https://huggingface.co/TelegramMessenger/TinyASR</string>
+    <string name="CollieVoiceTranscription__download_model">Lejupielādēt modeli</string>
+    <string name="CollieVoiceTranscription__import_model">Izvēlēties modeļa failus</string>
+    <string name="CollieVoiceTranscription__model_paused">Modeļa lejupielāde apturēta</string>
+    <string name="CollieVoiceTranscription__pause">Apturēt</string>
+    <string name="CollieVoiceTranscription__resume">Atsākt</string>
+    <string name="CollieVoiceTranscription__cancel_model_install">Atcelt modeļa instalēšanu</string>
+    <string name="CollieVoiceTranscription__model_unavailable">Atšifrēšanas modelis nav pieejams.</string>
+    <string name="CollieVoiceTranscription__manage_model">Pārvaldīt modeli</string>
+    <string name="CollieVoiceTranscription__transcribing">Atšifrē balss piezīmi…</string>
+    <string name="CollieVoiceTranscription__transcribing_short">Atšifrē…</string>
+    <string name="CollieVoiceTranscription__streaming_transcript">Notiek atšifrēšana</string>
+    <string name="CollieVoiceTranscription__cancel">Atcelt</string>
+    <string name="CollieVoiceTranscription__failed">Neizdevās pabeigt atšifrēšanu.</string>
+    <string name="CollieVoiceTranscription__retry">Mēģināt vēlreiz</string>
+    <string name="CollieVoiceTranscription__transcript">Atšifrējums</string>
+    <string name="CollieVoiceTranscription__time_markers">Priekšskatīt laika atzīmes</string>
+    <string name="CollieVoiceTranscription__copy">Kopēt</string>
+    <string name="CollieVoiceTranscription__copied">Nokopēts</string>
+    <string name="CollieVoiceTranscription__copy_transcript">Kopēt pilnu atšifrējumu</string>
+    <string name="CollieVoiceTranscription__expand">Izvērst atšifrējumu</string>
+    <string name="CollieVoiceTranscription__collapse">Sakļaut atšifrējumu</string>
+    <string name="CollieVoiceTranscription__show_more">Rādīt pilnu atšifrējumu</string>
+    <string name="CollieVoiceTranscription__show_more_short">Vēl</string>
+    <string name="CollieVoiceTranscription__show_less_short">Mazāk</string>
+    <string name="CollieVoiceTranscription__seek_at">Pārlēkt audio uz %1$s</string>
+    <string name="CollieVoiceTranscription__playing_segment">Pašlaik tiek atskaņots</string>
+    <string name="CollieVoiceTranscription__expanded_state">Izvērsts</string>
+    <string name="CollieVoiceTranscription__collapsed_state">Sakļauts</string>
+    <string name="CollieVoiceTranscription__no_speech">Runa netika konstatēta</string>
+</resources>

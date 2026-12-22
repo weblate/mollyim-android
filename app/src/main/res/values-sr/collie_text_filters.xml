@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TextFiltersDialog__title">Филтери текста</string>
+    <string name="TextFiltersDialog__description">Поруке које се поклапају скупљају се у отвореном разговору док их не прикажете. Њихов текст и даље може да се појави у претрази, обавештењима, прегледима ћаскања и одговорима који их цитирају.</string>
+    <string name="TextFiltersDialog__add_label">Додај реч или фразу</string>
+    <string name="TextFiltersDialog__add_placeholder">нпр. спојлер</string>
+    <string name="TextFiltersDialog__add_button">Додај</string>
+    <string name="TextFiltersDialog__add_button_disabled_state">Прво унесите реч или фразу</string>
+    <string name="TextFiltersDialog__duplicate_notice">Већ додато</string>
+    <plurals name="TextFiltersDialog__active_header">
+        <item quantity="one">Активан филтер (%d)</item>
+        <item quantity="few">Активни филтери (%d)</item>
+        <item quantity="other">Активни филтери (%d)</item>
+    </plurals>
+    <string name="TextFiltersDialog__empty_state">Још нема филтера. Додајте реч или фразу изнад.</string>
+    <string name="TextFiltersDialog__clear_all">Избриши све</string>
+    <string name="TextFiltersDialog__remove_rule_cd">Уклони филтер %1$s</string>
+    <string name="TextFiltersDialog__remove_rule_action">Уклони филтер</string>
+    <string name="TextFiltersDialog__edit_as_plain_text">Уреди као обичан текст</string>
+    <string name="TextFiltersDialog__plain_text_hint">Једна реч или фраза по реду</string>
+    <string name="TextFiltersDialog__plain_text_expanded_state">Проширено</string>
+    <string name="TextFiltersDialog__plain_text_collapsed_state">Скупљено</string>
+    <string name="TextFiltersDialog__inherited_global_title">Активно и из глобалних филтера</string>
+    <string name="TextFiltersDialog__inherited_global_description">Правила само за читање којима се управља у Collie подешавањима.</string>
+    <string name="TextFiltersDialog__inherited_rule_cd">Глобални филтер %1$s (само за читање)</string>
+    <string name="TextFiltersDialog__save">Сачувај</string>
+    <string name="TextFiltersDialog__rules">Речи и фразе</string>
+    <string name="ChatTextFiltersRow__description">Додајте филтере за ово ћаскање на овом уређају.</string>
+    <string name="ChatTextFiltersRow__off">Искључено</string>
+    <plurals name="ChatTextFiltersRow__active_count">
+        <item quantity="one">%d филтер</item>
+        <item quantity="few">%d филтера</item>
+        <item quantity="other">%d филтера</item>
+    </plurals>
+    <string name="ConversationTextFilters__reveal">Прикажи филтрирану поруку</string>
+    <string name="ConversationTextFilters__hide_again">Сакриј поново</string>
+</resources>

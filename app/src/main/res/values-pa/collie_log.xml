@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieLog__title">ਪ੍ਰੋਜੈਕਟ ਲਾਗ</string>
+    <string name="CollieWhatsNew__tab_this_update">ਇਹ ਅੱਪਡੇਟ</string>
+    <string name="CollieWhatsNew__tab_project_log">ਪ੍ਰੋਜੈਕਟ ਲਾਗ</string>
+    <string name="CollieWhatsNew__see_project_log">ਸਾਰੀਆਂ ਤਬਦੀਲੀਆਂ ਵੇਖੋ</string>
+    <string name="CollieLog__intro">ਇਸ ਐਪ ਵਿੱਚ ਤਬਦੀਲੀਆਂ, ਨਵੀਆਂ ਪਹਿਲਾਂ।</string>
+    <string name="CollieLog__development_build">ਵਿਕਾਸ ਬਿਲਡ</string>
+    <string name="CollieLog__unavailable">ਇਸ ਵਰਜ਼ਨ ਦੇ ਰਿਲੀਜ਼ ਨੋਟ ਉਪਲਬਧ ਨਹੀਂ ਹਨ।</string>
+    <string name="CollieLog__no_changes">ਇਸ ਬਿਲਡ ਲਈ ਕੋਈ ਤਬਦੀਲੀ ਸੂਚੀਬੱਧ ਨਹੀਂ ਹੈ।</string>
+    <string name="CollieLog__your_version">ਤੁਹਾਡਾ ਵਰਜ਼ਨ</string>
+    <plurals name="CollieLog__changes">
+        <item quantity="one">%1$d ਤਬਦੀਲੀ</item>
+        <item quantity="other">%1$d ਤਬਦੀਲੀਆਂ</item>
+    </plurals>
+    <string name="CollieLog__expand">ਤਬਦੀਲੀਆਂ ਦਿਖਾਓ</string>
+    <string name="CollieLog__collapse">ਤਬਦੀਲੀਆਂ ਲੁਕਾਓ</string>
+    <string name="CollieLog__details_on_github">GitHub \'ਤੇ ਵੇਰਵੇ</string>
+    <string name="CollieLog__links_note">ਵੇਰਵੇ ਤੁਹਾਡੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ GitHub \'ਤੇ ਖੁੱਲ੍ਹਦੇ ਹਨ, ਜੋ Collie ਦੀ ਪ੍ਰੌਕਸੀ ਨਹੀਂ ਵਰਤਦਾ।</string>
+    <string name="CollieLog__topic_setup">ਸੈੱਟਅੱਪ</string>
+    <string name="CollieLog__topic_push">ਪੁਸ਼</string>
+    <string name="CollieLog__topic_notifications">ਸੂਚਨਾਵਾਂ</string>
+    <string name="CollieLog__topic_backups">ਬੈਕਅੱਪ</string>
+    <string name="CollieLog__topic_privacy">ਪਰਦੇਦਾਰੀ</string>
+    <string name="CollieLog__topic_security">ਸੁਰੱਖਿਆ</string>
+    <string name="CollieLog__topic_updates">ਅੱਪਡੇਟ</string>
+    <string name="CollieLog__topic_settings">ਸੈਟਿੰਗਾਂ</string>
+    <string name="CollieLog__topic_devices">ਲਿੰਕ ਕੀਤੇ ਡਿਵਾਈਸ</string>
+    <string name="CollieLog__topic_look">ਦਿੱਖ</string>
+    <string name="CollieLog__topic_signal">Signal</string>
+    <string name="CollieLog__topic_fixes">ਸੁਧਾਰ</string>
+</resources>

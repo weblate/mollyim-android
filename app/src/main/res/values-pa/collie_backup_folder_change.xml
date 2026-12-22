@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupFolderChange__changed">ਨਵੇਂ ਬੈਕਅੱਪ ਇਸ ਫੋਲਡਰ ਵਿੱਚ ਸੰਭਾਲੇ ਜਾਣਗੇ। ਪੁਰਾਣੇ ਬੈਕਅੱਪ ਪੁਰਾਣੇ ਫੋਲਡਰ ਵਿੱਚ ਹੀ ਰਹਿਣਗੇ।</string>
+    <string name="BackupFolderChange__changed_round_sync">ਨਵੇਂ ਬੈਕਅੱਪ ਇਸ ਫੋਲਡਰ ਵਿੱਚ ਸੰਭਾਲੇ ਜਾਣਗੇ। ਪੁਰਾਣੇ ਬੈਕਅੱਪ ਪੁਰਾਣੇ ਫੋਲਡਰ ਵਿੱਚ ਹੀ ਰਹਿਣਗੇ। ਨਵੇਂ ਫੋਲਡਰ ਤੋਂ ਕਾਪੀ ਕਰਨ ਲਈ ਆਪਣਾ Round Sync ਟਾਸਕ ਅੱਪਡੇਟ ਕਰੋ।</string>
+    <string name="BackupFolderChange__failed">Collie ਉਸ ਫੋਲਡਰ ਵਿੱਚ ਸੰਭਾਲ ਨਹੀਂ ਸਕਦਾ। ਤੁਹਾਡਾ ਬੈਕਅੱਪ ਫੋਲਡਰ ਨਹੀਂ ਬਦਲਿਆ ਗਿਆ।</string>
+</resources>

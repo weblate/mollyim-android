@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__text_filters">Teksta filtri</string>
+    <string name="CollieSettings__text_filters_summary">Sakļaut ziņas ar jūsu izvēlētiem vārdiem vai frāzēm.</string>
+    <string name="CollieSettings__text_filters_off">Izslēgts</string>
+    <plurals name="CollieSettings__text_filters_active_count">
+        <item quantity="zero">%d filtru</item>
+        <item quantity="one">%d filtrs</item>
+        <item quantity="other">%d filtri</item>
+    </plurals>
+</resources>

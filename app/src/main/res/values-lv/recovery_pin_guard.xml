@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RecoveryPinGuard__enter_current_pin">Ievadiet pašreizējo PIN</string>
+    <string name="RecoveryPinGuard__incorrect_pin">Nepareizs PIN</string>
+    <string name="RecoveryPinGuard__no_pin">Šajā ierīcē jābūt iestatītam un pieejamam pašreizējam PIN.</string>
+</resources>

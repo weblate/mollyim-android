@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaOverviewScreen__remove_attachment">Уклони прилог, задржи поруку</string>
+    <string name="MediaOverviewScreen__remove_files">Уклони датотеке</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_title">
+        <item quantity="one">Уклонити прилог?</item>
+        <item quantity="few">Уклонити прилоге?</item>
+        <item quantity="other">Уклонити прилоге?</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_message">
+        <item quantity="one">Уклонити %1$d прилог из поруке на овом уређају? Порука, текст и реакције остају, уз ознаку да је прилог уклоњен.\n\nОво се овде не може опозвати. Копије на другим уређајима, у другим порукама, у историји измена и у постојећим резервним копијама остају сачуване.</item>
+        <item quantity="few">Уклонити ова %1$d прилога из порука на овом уређају? Поруке, текст и реакције остају, уз ознаке да су прилози уклоњени.\n\nОво се овде не може опозвати. Копије на другим уређајима, у другим порукама, у историји измена и у постојећим резервним копијама остају сачуване.</item>
+        <item quantity="other">Уклонити ових %1$d прилога из порука на овом уређају? Поруке, текст и реакције остају, уз ознаке да су прилози уклоњени.\n\nОво се овде не може опозвати. Копије на другим уређајима, у другим порукама, у историји измена и у постојећим резервним копијама остају сачуване.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_button">
+        <item quantity="one">Уклони прилог</item>
+        <item quantity="few">Уклони прилоге</item>
+        <item quantity="other">Уклони прилоге</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__removing_attachments">
+        <item quantity="one">Уклањање прилога…</item>
+        <item quantity="few">Уклањање прилога…</item>
+        <item quantity="other">Уклањање прилога…</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_complete">
+        <item quantity="one">Порука је сачувана</item>
+        <item quantity="few">Поруке су сачуване</item>
+        <item quantity="other">Поруке су сачуване</item>
+    </plurals>
+    <string name="MediaOverviewScreen__remove_attachments_partial">Неки прилози су задржани</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_error">
+        <item quantity="one">Није могуће уклонити прилог</item>
+        <item quantity="few">Није могуће уклонити прилоге</item>
+        <item quantity="other">Није могуће уклонити прилоге</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_result">
+        <item quantity="one">Уклоњен %1$d од %2$d прилога. Порука и текст су сачувани.</item>
+        <item quantity="few">Уклоњена %1$d од %2$d прилога. Поруке и текст су сачувани.</item>
+        <item quantity="other">Уклоњено %1$d од %2$d прилога. Поруке и текст су сачувани.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_skipped">
+        <item quantity="one">Већ је уклоњено или више не испуњава услове: %1$d. Није успело уклањање: %2$d. Можете изабрати преостале датотеке и пробати поново.</item>
+        <item quantity="few">Већ је уклоњено или више не испуњава услове: %1$d. Није успело уклањање: %2$d. Можете изабрати преостале датотеке и пробати поново.</item>
+        <item quantity="other">Већ је уклоњено или више не испуњава услове: %1$d. Није успело уклањање: %2$d. Можете изабрати преостале датотеке и пробати поново.</item>
+    </plurals>
+</resources>

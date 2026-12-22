@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="SettingsImport__prune">Ziņas, kas vecākas par %1$s dienām, tiks dzēstas nākamajā tīrīšanā.</string>
+    <string name="SettingsImport__direct">Datplūsma ies tieši, bez starpniekservera.</string>
+    <string name="SettingsImport__orbot">Datplūsma nekavējoties tiks novirzīta caur Orbot. Pārbaudiet, vai tas darbojas.</string>
+    <string name="SettingsImport__socks">Datplūsma nekavējoties tiks novirzīta caur %1$s:%2$s. Pārbaudiet, vai starpniekserveris darbojas.</string>
+    <string name="SettingsImport__delivery">Paziņojumu piegāde tiks pārslēgta uz %1$s. Pēc importēšanas pārbaudiet savienojumu.</string>
+    <string name="SettingsImport__round_sync">Rezerves kopijas palaidīs šī tālruņa Round Sync uzdevumu.</string>
+    <string name="SettingsImport__round_sync_setup">Instalējiet Round Sync un izvēlieties vietējo uzdevumu, lai sāktu sinhronizēšanu.</string>
+    <string name="SettingsImport__wipe_logs">Esošie atkļūdošanas žurnāli tiks dzēsti.</string>
+    <string name="SettingsImport__backup_auth">Rezerves kopijas atslēgai vairs nebūs nepieciešama tālruņa ekrāna bloķēšana.</string>
+    <string name="SettingsImport__biometrics">Biometriskā ekrāna bloķēšana tiks izslēgta.</string>
+    <string name="SettingsImport__dormant">Šī politika paliks gaidstāvē, līdz šajā tālrunī ieslēgsiet paroles vārdkopas bloķēšanu.</string>
+    <string name="SettingsImport__translation">Tulkošana kopīgos sarunas tekstu ar verificēto tulkošanas sniedzēju šajā tālrunī.</string>
+    <string name="SettingsImport__on_demand">Maina brīdi, kad tiek palaists zvanīšanas dzinējs.</string>
+    <string name="SettingsImport__enable_calls">Atkārtoti ieslēdz zvanīšanu šajā ierīcē. Apstipriniet, ka vēlaties noņemt zvanīšanas ierobežojumu.</string>
+    <string name="SettingsImport__allow_calls">Atļauj ienākošos zvanus un pārtrauc jebkuru aktīvo zvanu. Apstipriniet, ka vēlaties piešķirt šo atļauju.</string>
+    <string name="SettingsImport__end_call">Mainot zvanu atļaujas, tiek pārtraukts jebkurš aktīvais zvans.</string>
+</resources>

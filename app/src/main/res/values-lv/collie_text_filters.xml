@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TextFiltersDialog__title">Teksta filtri</string>
+    <string name="TextFiltersDialog__description">Atbilstošās ziņas atvērtajā sarunā tiek sakļautas, līdz tās atklājat. To teksts joprojām var parādīties meklēšanā, paziņojumos, sarunu priekšskatījumos un citētās atbildēs.</string>
+    <string name="TextFiltersDialog__add_label">Pievienot vārdu vai frāzi</string>
+    <string name="TextFiltersDialog__add_placeholder">piem., spoileris</string>
+    <string name="TextFiltersDialog__add_button">Pievienot</string>
+    <string name="TextFiltersDialog__add_button_disabled_state">Vispirms ievadiet vārdu vai frāzi</string>
+    <string name="TextFiltersDialog__duplicate_notice">Jau pievienots</string>
+    <plurals name="TextFiltersDialog__active_header">
+        <item quantity="zero">Aktīvi filtri (%d)</item>
+        <item quantity="one">Aktīvs filtrs (%d)</item>
+        <item quantity="other">Aktīvi filtri (%d)</item>
+    </plurals>
+    <string name="TextFiltersDialog__empty_state">Vēl nav filtru. Pievienojiet vārdu vai frāzi augstāk.</string>
+    <string name="TextFiltersDialog__clear_all">Notīrīt visu</string>
+    <string name="TextFiltersDialog__remove_rule_cd">Noņemt filtru %1$s</string>
+    <string name="TextFiltersDialog__remove_rule_action">Noņemt filtru</string>
+    <string name="TextFiltersDialog__edit_as_plain_text">Rediģēt kā vienkāršu tekstu</string>
+    <string name="TextFiltersDialog__plain_text_hint">Pa vienam vārdam vai frāzei rindā</string>
+    <string name="TextFiltersDialog__plain_text_expanded_state">Izvērsts</string>
+    <string name="TextFiltersDialog__plain_text_collapsed_state">Sakļauts</string>
+    <string name="TextFiltersDialog__inherited_global_title">Aktīvs arī no globālajiem filtriem</string>
+    <string name="TextFiltersDialog__inherited_global_description">Tikai lasāmi noteikumi no Collie iestatījumiem.</string>
+    <string name="TextFiltersDialog__inherited_rule_cd">Globālais filtrs %1$s (tikai lasāms)</string>
+    <string name="TextFiltersDialog__save">Saglabāt</string>
+    <string name="TextFiltersDialog__rules">Vārdi un frāzes</string>
+    <string name="ChatTextFiltersRow__description">Pievienojiet filtrus šai sarunai šajā ierīcē.</string>
+    <string name="ChatTextFiltersRow__off">Izslēgts</string>
+    <plurals name="ChatTextFiltersRow__active_count">
+        <item quantity="zero">%d filtru</item>
+        <item quantity="one">%d filtrs</item>
+        <item quantity="other">%d filtri</item>
+    </plurals>
+    <string name="ConversationTextFilters__reveal">Rādīt filtrēto ziņu</string>
+    <string name="ConversationTextFilters__hide_again">Paslēpt atkal</string>
+</resources>

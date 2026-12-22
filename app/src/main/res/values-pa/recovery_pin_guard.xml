@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RecoveryPinGuard__enter_current_pin">ਆਪਣਾ ਮੌਜੂਦਾ PIN ਦਰਜ ਕਰੋ</string>
+    <string name="RecoveryPinGuard__incorrect_pin">ਗਲਤ PIN</string>
+    <string name="RecoveryPinGuard__no_pin">ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਮੌਜੂਦਾ PIN ਸੈੱਟ ਅਤੇ ਉਪਲਬਧ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।</string>
+</resources>

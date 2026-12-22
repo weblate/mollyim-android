@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceNoteRecording__pause">Паузирај снимање</string>
+    <string name="CollieVoiceNoteRecording__resume">Настави снимање</string>
+    <string name="CollieVoiceNoteRecording__paused_badge">Паузирано</string>
+    <string name="CollieVoiceNoteRecording__paused">Снимање је паузирано</string>
+    <string name="CollieVoiceNoteRecording__recording">Снимање гласовне поруке</string>
+</resources>

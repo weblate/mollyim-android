@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ChatTextOnlyMode__title">Режим само текста</string>
+    <string name="ChatTextOnlyMode__description">Блокира аутоматско преузимање медија, тражи потврду пре отварања медија и скрива контроле за прилоге и гласовне белешке.</string>
+    <string name="ChatTextOnlyMode__composer_hint">Порука само са текстом</string>
+    <string name="ChatTextOnlyMode__confirm_download_title">Преузети медије у ћаскању само за текст?</string>
+    <string name="ChatTextOnlyMode__confirm_download_message">Режим само текста је укључен за ово ћаскање да би се избегло аутоматско преузимање или декодирање медија. Свеједно преузети овај прилог?</string>
+    <string name="ChatTextOnlyMode__confirm_download_action">Преузми</string>
+    <string name="ChatTextOnlyMode__confirm_open_title">Отворити медије у ћаскању само за текст?</string>
+    <string name="ChatTextOnlyMode__confirm_open_message">Режим само текста је укључен за ово ћаскање ради смањења декодирања медија. Свеједно отворити овај медиј?</string>
+    <string name="ChatTextOnlyMode__confirm_open_action">Отвори</string>
+    <string name="ChatTextOnlyMode__media_blocked_toast">Режим само текста је укључен за ово ћаскање.</string>
+</resources>

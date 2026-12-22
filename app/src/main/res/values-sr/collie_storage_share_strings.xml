@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StorageShare_no_selected_items_can_be_shared">Ниједна изабрана ставка не може да се подели.</string>
+    <string name="StorageShare_some_selected_items_can_be_shared">Само %1$d од %2$d изабраних ставки може да се подели.</string>
+    <string name="StorageShare_share">Поделите</string>
+</resources>

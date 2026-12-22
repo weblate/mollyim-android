@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StorageShare_no_selected_items_can_be_shared">Nijedna odabrana stavka ne može se podijeliti.</string>
+    <string name="StorageShare_some_selected_items_can_be_shared">Samo %1$d od %2$d odabranih stavki može se podijeliti.</string>
+    <string name="StorageShare_share">Dijeli</string>
+</resources>

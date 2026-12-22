@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieRegistrationDebugLog__title">Atkļūdošanas žurnāls</string>
+    <string name="CollieRegistrationDebugLog__body">Saglabājiet atkļūdošanas žurnāla kopiju. Ja vēlaties, varat to kopīgot ar Collie atbalstu.</string>
+    <string name="CollieRegistrationDebugLog__open_debug_log">Atvērt žurnālu</string>
+    <string name="CollieRegistrationDebugLog__open_collie_support">Atvērt Collie atbalstu</string>
+    <string name="CollieRegistrationDebugLog__no_thanks">Nē, paldies</string>
+</resources>

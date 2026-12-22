@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupSchedule__title">ਸਮਾਂ-ਸਾਰਣੀ ਅਤੇ ਡੇਟਾ ਵਰਤੋਂ</string>
+    <string name="BarkupSchedule__chip_unmetered">ਸਿਰਫ਼ ਅਨਮੀਟਰਡ</string>
+    <string name="BarkupSchedule__chip_charging">ਚਾਰਜਿੰਗ ਦੌਰਾਨ</string>
+    <string name="BarkupSchedule__chip_hours">ਬੈਕਅੱਪ ਘੰਟੇ</string>
+    <string name="BarkupSchedule__advanced">ਐਡਵਾਂਸਡ ਸ਼ਰਤਾਂ</string>
+    <string name="BarkupSchedule__start">%1$s ਤੋਂ</string>
+    <string name="BarkupSchedule__end">%1$s ਤੱਕ</string>
+    <string name="BarkupSchedule__local">ਨਵੇਂ ਡਿਵਾਈਸ ਬੈਕਅੱਪ ਦੀ ਉਡੀਕ ਕਰੋ</string>
+    <string name="BarkupSchedule__vpn">ਅਨਮੀਟਰਡ ਵਾਈ-ਫਾਈ \'ਤੇ ਮੀਟਰਡ VPN ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ</string>
+    <string name="BarkupSchedule__manual">ਮੈਨੂਅਲ ਬੈਕਅੱਪ ਵੀ ਤੁਹਾਡੀਆਂ ਡੇਟਾ ਸੀਮਾਵਾਂ ਮੰਨਣਗੇ ਅਤੇ ਡਿਵਾਈਸ ਬੈਕਅੱਪ ਪੂਰਾ ਹੋਣ ਦੀ ਉਡੀਕ ਕਰਨਗੇ।</string>
+    <string name="BarkupSchedule__waiting_window">ਬੈਕਅੱਪ ਸਮੇਂ ਦੀ ਉਡੀਕ</string>
+    <string name="BarkupSchedule__waiting_local">ਡਿਵਾਈਸ ਬੈਕਅੱਪ ਦੀ ਉਡੀਕ</string>
+    <string name="BarkupSchedule__waiting_power">ਚਾਰਜਿੰਗ ਦੀ ਉਡੀਕ</string>
+    <string name="BarkupSchedule__waiting_network">ਕਨੈਕਸ਼ਨ ਦੀ ਉਡੀਕ</string>
+    <string name="BarkupSchedule__waiting_metered">ਅਨਮੀਟਰਡ ਕਨੈਕਸ਼ਨ ਦੀ ਉਡੀਕ</string>
+</resources>

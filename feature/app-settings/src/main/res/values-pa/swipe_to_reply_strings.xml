@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSwipeToReply__title">ਜਵਾਬ ਲਈ ਸਵਾਈਪ</string>
+    <string name="CollieSwipeToReply__left">ਖੱਬੇ ਸਵਾਈਪ</string>
+    <string name="CollieSwipeToReply__right">ਸੱਜੇ ਸਵਾਈਪ</string>
+    <string name="CollieSwipeToReply__left_short">ਖੱਬੇ</string>
+    <string name="CollieSwipeToReply__right_short">ਸੱਜੇ</string>
+</resources>

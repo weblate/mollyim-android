@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupHub__title">Grupu centrmezgli</string>
+    <string name="GroupHub__for_general">Grupu centrmezgls</string>
+    <string name="GroupHub__new">Jauns centrmezgls</string>
+    <string name="GroupHub__edit_rooms">Rediģēt istabas</string>
+    <string name="GroupHub__edit_rooms_for">Rediģēt istabas: %1$s</string>
+    <string name="GroupHub__only_on_this_device">Tikai šajā ierīcē</string>
+    <string name="GroupHub__empty_title">Sakārtojiet saistītās grupas</string>
+    <string name="GroupHub__empty_body">Apvienojiet saistītās sarunas zem vienas galvenās grupas ērtai pārslēgšanai.</string>
+    <string name="GroupHub__empty_body_no_groups">Pievienojieties grupas sarunai, lai izveidotu grupu centrmezglu.</string>
+    <string name="GroupHub__general">Galvenā</string>
+    <string name="GroupHub__rooms">Istabas</string>
+    <string name="GroupHub__choose_general_hint">Izvēlieties šī centrmezgla galveno grupu. Tikai šajā ierīcē.</string>
+    <string name="GroupHub__choose_rooms_hint">Izvēlieties istabas, ko atvērt no %1$s. Tikai šajā ierīcē.</string>
+    <string name="GroupHub__search_groups">Atrast grupu</string>
+    <string name="GroupHub__clear_search">Notīrīt meklēšanu</string>
+    <string name="GroupHub__no_search_matches">Neviena grupa neatbilst meklēšanai.</string>
+    <string name="GroupHub__no_other_groups">Pievienojieties citai grupai, lai to pievienotu šeit kā istabu.</string>
+    <string name="GroupHub__next">Tālāk</string>
+    <string name="GroupHub__no_rooms">Nav pievienotu istabu</string>
+    <string name="GroupHub__no_available_general">Izvēlieties aktīvu Signal grupu bez centrmezgla.</string>
+    <string name="GroupHub__unnamed">Nenosaukta grupa</string>
+    <string name="GroupHub__group_unavailable">Grupa nav pieejama</string>
+    <string name="GroupHub__general_unavailable">Galvenā grupa nav pieejama kopīgošanai.</string>
+    <string name="GroupHub__save">Saglabāt</string>
+    <string name="GroupHub__remove">Noņemt centrmezglu</string>
+    <string name="GroupHub__remove_body">Noņemt šo centrmezglu no ierīces? Grupas un to ziņas paliks sadaļā Sarunas.</string>
+    <string name="GroupHub__back">Atpakaļ</string>
+    <string name="GroupHub__retry">Mēģināt vēlreiz</string>
+    <string name="GroupHub__refresh_failed">Neizdevās atsvaidzināt grupu centrmezglus.</string>
+    <string name="GroupHub__error">Neizdevās ielādēt vai atjaunināt grupu centrmezglus.</string>
+    <string name="GroupHub__share">Kopīgot sarakstu</string>
+    <string name="GroupHub__destination">Galvenā saruna: %1$s</string>
+    <string name="GroupHub__share_description">Izvēlieties, kurus grupu nosaukumus un saites kopīgot grupā „Galvenā“. Ikviens, kas saņems saiti, varēs to izmantot saskaņā ar grupas esošajiem pievienošanās iestatījumiem.</string>
+    <string name="GroupHub__include_link">Iekļaut uzaicinājuma saiti</string>
+    <string name="GroupHub__no_link">Nav aktīvas uzaicinājuma saites</string>
+    <string name="GroupHub__preview">Priekšskatīt sarakstu</string>
+    <string name="GroupHub__directory_heading">Grupu saraksts</string>
+    <string name="GroupHub__send_description">Atveriet grupu „Galvenā“, lai nosūtītu šo kā sarunas ziņu. Tiek piemērots grupas „Galvenā“ gaistošo ziņu taimeris.</string>
+    <string name="GroupHub__open_composer">Rakstīt grupā „Galvenā“</string>
+    <string name="GroupHub__edit_entries">Rediģēt ierakstus</string>
+    <string name="GroupHub__draft_exists">Grupā „Galvenā“ jau ir melnraksts. Vispirms nosūtiet vai notīriet to.</string>
+    <string name="GroupHub__directory_changed">Kāda grupa mainījās. Izvēlieties ierakstus vēlreiz, lai priekšskatītu pašreizējo sarakstu.</string>
+    <string name="GroupHub__unconfigured_subtitle">Sakārtojiet saistītās grupas šajā ierīcē</string>
+    <plurals name="GroupHub__linked_rooms_subtitle">
+        <item quantity="zero">%1$d piesaistītu istabu šajā ierīcē</item>
+        <item quantity="one">%1$d piesaistīta istaba šajā ierīcē</item>
+        <item quantity="other">%1$d piesaistītas istabas šajā ierīcē</item>
+    </plurals>
+    <string name="GroupHub__marked_unread">Nelasīta</string>
+    <plurals name="GroupHub__rooms_selected">
+        <item quantity="zero">Izvēlētas istabas: %d</item>
+        <item quantity="one">Izvēlēta %d istaba</item>
+        <item quantity="other">Izvēlētas %d istabas</item>
+    </plurals>
+    <plurals name="GroupHub__room_count">
+        <item quantity="zero">%d istabu</item>
+        <item quantity="one">%d istaba</item>
+        <item quantity="other">%d istabas</item>
+    </plurals>
+    <plurals name="GroupHub__unread_count">
+        <item quantity="zero">%d nelasītu ziņu</item>
+        <item quantity="one">%d nelasīta ziņa</item>
+        <item quantity="other">%d nelasītas ziņas</item>
+    </plurals>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ManageStorageSettings__expire_timer_notices">Automātiski dzēst paziņojumus par taimera maiņu</string>
+    <string name="ManageStorageSettings__expire_timer_notices_description">Šajā ierīcē jaunie paziņojumi beidzas pēc taimera, ko tie paziņo. Paziņojumi par taimera izslēgšanu izmanto iepriekšējo taimeri. Katrā sarunā to var mainīt atsevišķi.</string>
+</resources>

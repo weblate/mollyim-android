@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="PrivacySettingsScreen__screen_off_lock">Закључај кад се екран искључи</string>
+    <string name="PrivacySettingsScreen__app_inactivity_lock">Закључај после неактивности Collie-ја</string>
+    <string name="PrivacySettingsScreen__screen_off_timeout">Време до искључења екрана</string>
+    <string name="PrivacySettingsScreen__app_inactivity_timeout">Време неактивности апликације</string>
+    <string name="PrivacySettingsScreen__lock_immediately">Одмах</string>
+    <string name="PrivacySettingsScreen__seconds">Секунде</string>
+    <string name="PrivacySettingsScreen__timeout_seconds">%1$d s</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CallPermissions__calling_restricted">ਤੁਹਾਡੀਆਂ ਮੌਜੂਦਾ ਕਾਲ ਇਜਾਜ਼ਤਾਂ ਤਹਿਤ ਕਾਲਿੰਗ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਸੈਟਿੰਗਾਂ → Collie → ਸਖ਼ਤ ਸੁਰੱਖਿਆ → ਕਾਲਾਂ ਵੇਖੋ।</string>
+    <string name="CallPermissions__calling_disabled_on_device">ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਕਾਲਿੰਗ ਬੰਦ ਹੈ</string>
+    <string name="CallPermissions__starting_call">ਕਾਲ ਸ਼ੁਰੂ ਹੋ ਰਹੀ ਹੈ…</string>
+</resources>

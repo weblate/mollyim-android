@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieDebugLog__info_banner">Saglabājiet atkļūdošanas žurnāla kopiju. Ja vēlaties, varat to kopīgot ar Collie atbalstu.</string>
+    <string name="CollieDebugLog__open_support">Atvērt Collie atbalstu</string>
+    <string name="CollieDebugLog__save_button">Saglabāt žurnālu</string>
+    <string name="CollieDebugLog__share_button">Kopīgot</string>
+    <string name="CollieDebugLog__saved_title">Žurnāls saglabāts</string>
+    <string name="CollieDebugLog__saved_subtitle">%1$s · %2$s</string>
+    <string name="CollieDebugLog__open_file">Atvērt</string>
+    <string name="CollieDebugLog__copy_name">Kopēt nosaukumu</string>
+    <string name="CollieDebugLog__copied">Nokopēts</string>
+    <string name="CollieDebugLog__error_save">Neizdevās saglabāt atkļūdošanas žurnālu. Mēģiniet vēlreiz.</string>
+    <string name="CollieDebugLog__error_share">Neizdevās sagatavot atkļūdošanas žurnālu kopīgošanai. Mēģiniet vēlreiz.</string>
+    <string name="CollieDebugLog__error_no_text_viewer">Nav instalēta neviena lietotne teksta failu atvēršanai.</string>
+    <string name="CollieDebugLog__error_no_browser">Nav instalēta pārlūkprogramma Collie atbalsta atvēršanai.</string>
+    <string name="CollieDebugLog__dismiss_error">Nerādīt</string>
+    <string name="CollieDebugLog__share_chooser_title">Kopīgot atkļūdošanas žurnālu</string>
+    <string name="CollieDebugLog__email_chooser_title">Nosūtīt atbalsta e-pastu</string>
+    <string name="CollieDebugLog__clipboard_label">Žurnāla faila nosaukums</string>
+    <string name="CollieDebugLog__self_verification_title">Automātiskā atslēgu verifikācija pašlaik nav pieejama</string>
+    <string name="CollieDebugLog__self_verification_body">Šajā ierīcē neizdevās pabeigt automātisko atslēgu verifikāciju. Atveriet vietējo atkļūdošanas žurnālu, lai apskatītu diagnostikas datus, vai sazinieties ar Collie atbalstu.</string>
+    <string name="CollieDebugLog__open_debug_log">Atvērt žurnālu</string>
+    <string name="CollieDebugLog__no_thanks">Nē, paldies</string>
+    <string name="CollieDebugLog__contact_support_title">Atkļūdošanas žurnāls</string>
+    <string name="CollieDebugLog__contact_support_body">Saglabājiet atkļūdošanas žurnāla kopiju. Ja vēlaties, varat to kopīgot ar Collie atbalstu.</string>
+    <string name="CollieDebugLog__help_include_local_log_note">Atkļūdošanas žurnāls paliek šajā ierīcē, līdz to kopīgojat.</string>
+    <string name="CollieDebugLog__help_email_debug_log_attached">Pievienots atkļūdošanas žurnāls: %1$s</string>
+    <string name="CollieDebugLog__help_could_not_prepare_log">Neizdevās sagatavot atkļūdošanas žurnālu. Varat to saglabāt sadaļā Palīdzība &gt; Atkļūdošanas žurnāls.</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupMediaSelection__title">Odaberite medije za kopiju</string>
+    <string name="BackupMediaSelection__description">Tekst poruka, opisi, naljepnice i pozadine chatova bit će zadržani. Izuzeti prilozi poruka prikazivat će se kao nedostupni nakon vraćanja.</string>
+    <string name="BackupMediaSelection__none_selected">Sve navedene kategorije medijskih sadržaja iz poruka bit će izostavljene iz ove rezervne kopije.</string>
+    <string name="BackupMediaSelection__photos">Fotografije i pregledi slika</string>
+    <string name="BackupMediaSelection__videos">Videozapisi</string>
+    <string name="BackupMediaSelection__audio">Audio i glasovne poruke</string>
+    <string name="BackupMediaSelection__files">Ostale datoteke</string>
+    <string name="BackupMediaSelection__connection_changed">Barkup veza se promijenila. Ponovo otvorite Barkup da pokrenete izradu rezervne kopije.</string>
+    <string name="BackupMediaSelection__queueing">Priprema kopije…</string>
+    <string name="BackupMediaSelection__rotation_in_progress">Ključ za oporavak rezervne kopije se ažurira. Pokušajte ponovo kada se ažuriranje završi.</string>
+    <string name="BackupMediaSelection__queue_failed">Slanje kopije nije uspjelo. Pokušajte ponovo.</string>
+</resources>

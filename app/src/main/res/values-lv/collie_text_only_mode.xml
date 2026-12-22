@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ChatTextOnlyMode__title">Tikai teksta režīms</string>
+    <string name="ChatTextOnlyMode__description">Bloķēt automātisku multivides lejupielādi, prasīt apstiprinājumu pirms multivides atvēršanas un paslēpt pielikumu un balss piezīmju pogas.</string>
+    <string name="ChatTextOnlyMode__composer_hint">Tikai teksta ziņa</string>
+    <string name="ChatTextOnlyMode__confirm_download_title">Lejupielādēt multividi tikai teksta sarunā?</string>
+    <string name="ChatTextOnlyMode__confirm_download_message">Šai sarunai ir ieslēgts tikai teksta režīms, lai izvairītos no automātiskas multivides lejupielādes vai dekodēšanas. Vai tomēr lejupielādēt šo pielikumu?</string>
+    <string name="ChatTextOnlyMode__confirm_download_action">Lejupielādēt</string>
+    <string name="ChatTextOnlyMode__confirm_open_title">Atvērt multividi tikai teksta sarunā?</string>
+    <string name="ChatTextOnlyMode__confirm_open_message">Šai sarunai ir ieslēgts tikai teksta režīms, lai samazinātu multivides dekodēšanu. Vai tomēr atvērt šo failu?</string>
+    <string name="ChatTextOnlyMode__confirm_open_action">Atvērt</string>
+    <string name="ChatTextOnlyMode__media_blocked_toast">Šai sarunai ir ieslēgts tikai teksta režīms.</string>
+</resources>

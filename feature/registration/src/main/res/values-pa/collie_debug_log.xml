@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieRegistrationDebugLog__title">ਡੀਬੱਗ ਲਾਗ</string>
+    <string name="CollieRegistrationDebugLog__body">ਆਪਣੇ ਡੀਬੱਗ ਲਾਗ ਦੀ ਕਾਪੀ ਸੰਭਾਲੋ। ਚਾਹੋ ਤਾਂ ਇਸਨੂੰ Collie ਸਹਾਇਤਾ ਨਾਲ ਸਾਂਝਾ ਕਰ ਸਕਦੇ ਹੋ।</string>
+    <string name="CollieRegistrationDebugLog__open_debug_log">ਡੀਬੱਗ ਲਾਗ ਖੋਲ੍ਹੋ</string>
+    <string name="CollieRegistrationDebugLog__open_collie_support">Collie ਸਹਾਇਤਾ ਖੋਲ੍ਹੋ</string>
+    <string name="CollieRegistrationDebugLog__no_thanks">ਨਹੀਂ ਧੰਨਵਾਦ</string>
+</resources>

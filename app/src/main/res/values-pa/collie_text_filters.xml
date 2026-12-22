@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TextFiltersDialog__title">ਲਿਖਤ ਫਿਲਟਰ</string>
+    <string name="TextFiltersDialog__description">ਮੇਲ ਖਾਂਦੇ ਸੁਨੇਹੇ ਤੁਹਾਡੇ ਖੋਲ੍ਹਣ ਤੱਕ ਚੈਟ ਵਿੱਚ ਸਮੇਟੇ ਰਹਿੰਦੇ ਹਨ। ਉਹਨਾਂ ਦੀ ਲਿਖਤ ਖੋਜ, ਸੂਚਨਾਵਾਂ, ਝਲਕਾਂ ਤੇ ਹਵਾਲਾ ਜਵਾਬਾਂ ਵਿੱਚ ਦਿਸ ਸਕਦੀ ਹੈ।</string>
+    <string name="TextFiltersDialog__add_label">ਸ਼ਬਦ ਜਾਂ ਵਾਕਾਂਸ਼ ਜੋੜੋ</string>
+    <string name="TextFiltersDialog__add_placeholder">ਜਿਵੇਂ ਸਪੌਇਲਰ</string>
+    <string name="TextFiltersDialog__add_button">ਜੋੜੋ</string>
+    <string name="TextFiltersDialog__add_button_disabled_state">ਪਹਿਲਾਂ ਕੋਈ ਸ਼ਬਦ ਜਾਂ ਵਾਕਾਂਸ਼ ਦਰਜ ਕਰੋ</string>
+    <string name="TextFiltersDialog__duplicate_notice">ਪਹਿਲਾਂ ਹੀ ਜੋੜਿਆ</string>
+    <plurals name="TextFiltersDialog__active_header">
+        <item quantity="one">ਸਰਗਰਮ ਫਿਲਟਰ (%d)</item>
+        <item quantity="other">ਸਰਗਰਮ ਫਿਲਟਰ (%d)</item>
+    </plurals>
+    <string name="TextFiltersDialog__empty_state">ਹਾਲੇ ਕੋਈ ਫਿਲਟਰ ਨਹੀਂ। ਉੱਪਰ ਸ਼ਬਦ ਜਾਂ ਵਾਕਾਂਸ਼ ਜੋੜੋ।</string>
+    <string name="TextFiltersDialog__clear_all">ਸਭ ਸਾਫ਼ ਕਰੋ</string>
+    <string name="TextFiltersDialog__remove_rule_cd">ਫਿਲਟਰ %1$s ਹਟਾਓ</string>
+    <string name="TextFiltersDialog__remove_rule_action">ਫਿਲਟਰ ਹਟਾਓ</string>
+    <string name="TextFiltersDialog__edit_as_plain_text">ਸਾਦੀ ਲਿਖਤ ਵਜੋਂ ਸੋਧੋ</string>
+    <string name="TextFiltersDialog__plain_text_hint">ਹਰ ਲਾਈਨ \'ਤੇ ਇੱਕ ਸ਼ਬਦ ਜਾਂ ਵਾਕਾਂਸ਼</string>
+    <string name="TextFiltersDialog__plain_text_expanded_state">ਫੈਲਾਇਆ</string>
+    <string name="TextFiltersDialog__plain_text_collapsed_state">ਸਮੇਟਿਆ</string>
+    <string name="TextFiltersDialog__inherited_global_title">ਗਲੋਬਲ ਫਿਲਟਰਾਂ ਤੋਂ ਵੀ ਸਰਗਰਮ</string>
+    <string name="TextFiltersDialog__inherited_global_description">Collie ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਪ੍ਰਬੰਧਿਤ ਸਿਰਫ਼ ਪੜ੍ਹਨ ਲਈ ਨਿਯਮ।</string>
+    <string name="TextFiltersDialog__inherited_rule_cd">ਗਲੋਬਲ ਫਿਲਟਰ %1$s (ਸਿਰਫ਼ ਪੜ੍ਹਨ ਲਈ)</string>
+    <string name="TextFiltersDialog__save">ਸੰਭਾਲੋ</string>
+    <string name="TextFiltersDialog__rules">ਸ਼ਬਦ ਅਤੇ ਵਾਕਾਂਸ਼</string>
+    <string name="ChatTextFiltersRow__description">ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਇਸ ਚੈਟ ਲਈ ਫਿਲਟਰ ਜੋੜੋ।</string>
+    <string name="ChatTextFiltersRow__off">ਬੰਦ</string>
+    <plurals name="ChatTextFiltersRow__active_count">
+        <item quantity="one">%d ਫਿਲਟਰ</item>
+        <item quantity="other">%d ਫਿਲਟਰ</item>
+    </plurals>
+    <string name="ConversationTextFilters__reveal">ਫਿਲਟਰ ਕੀਤਾ ਸੁਨੇਹਾ ਦਿਖਾਓ</string>
+    <string name="ConversationTextFilters__hide_again">ਦੁਬਾਰਾ ਲੁਕਾਓ</string>
+</resources>

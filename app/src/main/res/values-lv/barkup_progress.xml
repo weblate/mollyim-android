@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupProgress__last">Pēdējā veiksmīgā rezerves kopija · %1$s</string>
+    <string name="BarkupProgress__reused_caption">%1$s jau saglabāts datorā</string>
+    <string name="BarkupProgress__increment">Jaunie multivides faili · %1$s no %2$s</string>
+    <string name="BarkupProgress__finishing">Pabeidz rezerves kopēšanu…</string>
+    <string name="BarkupProgress__offline">Nav sasniedzams</string>
+    <string name="BarkupProgress__online_short">Tiešsaistē</string>
+    <string name="BarkupProgress__online_via">Tiešsaistē caur %1$s</string>
+    <string name="BarkupProgress__missing">Rezerves kopēšana apturēta. Daži izvēlētie faili šajā tālrunī nav pieejami. Lejupielādējiet tos vai izvēlieties mazāk failu un mēģiniet vēlreiz.</string>
+</resources>

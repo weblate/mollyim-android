@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaOverviewScreen__remove_attachment">Ukloni prilog, zadrži poruku</string>
+    <string name="MediaOverviewScreen__remove_files">Ukloni datoteke</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_title">
+        <item quantity="one">Ukloniti prilog?</item>
+        <item quantity="few">Ukloniti priloge?</item>
+        <item quantity="many">Ukloniti priloge?</item>
+        <item quantity="other">Ukloniti priloge?</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_message">
+        <item quantity="one">Ukloniti %1$d prilog iz poruke na ovom uređaju? Poruka, tekst i reakcije ostat će uz oznaku da je prilog uklonjen.\n\nOva radnja se ovdje ne može poništiti. Kopije na drugim uređajima, u drugim porukama, u historiji izmjena i u postojećim rezervnim kopijama bit će zadržane.</item>
+        <item quantity="few">Ukloniti ova %1$d priloga iz njihovih poruka na ovom uređaju? Poruke, tekst i reakcije ostat će uz oznaku da je prilog uklonjen.\n\nOva radnja se ovdje ne može poništiti. Kopije na drugim uređajima, u drugim porukama, u historiji izmjena i u postojećim rezervnim kopijama bit će zadržane.</item>
+        <item quantity="many">Ukloniti ovih %1$d priloga iz njihovih poruka na ovom uređaju? Poruke, tekst i reakcije ostat će uz oznaku da je prilog uklonjen.\n\nOva radnja se ovdje ne može poništiti. Kopije na drugim uređajima, u drugim porukama, u historiji izmjena i u postojećim rezervnim kopijama bit će zadržane.</item>
+        <item quantity="other">Ukloniti ovih %1$d priloga iz njihovih poruka na ovom uređaju? Poruke, tekst i reakcije ostat će uz oznaku da je prilog uklonjen.\n\nOva radnja se ovdje ne može poništiti. Kopije na drugim uređajima, u drugim porukama, u historiji izmjena i u postojećim rezervnim kopijama bit će zadržane.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_button">
+        <item quantity="one">Ukloni prilog</item>
+        <item quantity="few">Ukloni priloge</item>
+        <item quantity="many">Ukloni priloge</item>
+        <item quantity="other">Ukloni priloge</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__removing_attachments">
+        <item quantity="one">Uklanjanje priloga…</item>
+        <item quantity="few">Uklanjanje priloga…</item>
+        <item quantity="many">Uklanjanje priloga…</item>
+        <item quantity="other">Uklanjanje priloga…</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_complete">
+        <item quantity="one">Poruka zadržana</item>
+        <item quantity="few">Poruke zadržane</item>
+        <item quantity="many">Poruke zadržane</item>
+        <item quantity="other">Poruke zadržane</item>
+    </plurals>
+    <string name="MediaOverviewScreen__remove_attachments_partial">Neki prilozi su zadržani</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_error">
+        <item quantity="one">Nije moguće ukloniti prilog</item>
+        <item quantity="few">Nije moguće ukloniti priloge</item>
+        <item quantity="many">Nije moguće ukloniti priloge</item>
+        <item quantity="other">Nije moguće ukloniti priloge</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_result">
+        <item quantity="one">Uklonjen %1$d od %2$d priloga. Vaša poruka i tekst su zadržani.</item>
+        <item quantity="few">Uklonjena %1$d od %2$d priloga. Vaše poruke i tekst su zadržani.</item>
+        <item quantity="many">Uklonjeno %1$d od %2$d priloga. Vaše poruke i tekst su zadržani.</item>
+        <item quantity="other">Uklonjeno %1$d od %2$d priloga. Vaše poruke i tekst su zadržani.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_skipped">
+        <item quantity="one">%1$d prilog je već uklonjen ili više ne ispunjava uslove. %2$d nije moglo biti uklonjeno. Možete odabrati preostale datoteke i pokušati ponovo.</item>
+        <item quantity="few">%1$d priloga su već uklonjena ili više ne ispunjavaju uslove. %2$d nije moglo biti uklonjeno. Možete odabrati preostale datoteke i pokušati ponovo.</item>
+        <item quantity="many">%1$d priloga je već uklonjeno ili više ne ispunjava uslove. %2$d nije moglo biti uklonjeno. Možete odabrati preostale datoteke i pokušati ponovo.</item>
+        <item quantity="other">%1$d priloga je već uklonjeno ili više ne ispunjava uslove. %2$d nije moglo biti uklonjeno. Možete odabrati preostale datoteke i pokušati ponovo.</item>
+    </plurals>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSwipeToReply__title">Превуци за одговор</string>
+    <string name="CollieSwipeToReply__left">Превуци налево</string>
+    <string name="CollieSwipeToReply__right">Превуци надесно</string>
+    <string name="CollieSwipeToReply__left_short">Лево</string>
+    <string name="CollieSwipeToReply__right_short">Десно</string>
+</resources>

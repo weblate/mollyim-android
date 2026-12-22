@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieCalls__title">Pozivi</string>
+    <string name="CollieCalls__summary">Odaberite ko vas može zvati, kontrolišite pokretanje pozivanja ili isključite pozivanje na ovom uređaju.</string>
+    <string name="CollieCalls__local_description">Ove postavke odnose se samo na ovaj uređaj. Odvojene su od utišavanja chatova i postavki obavještenja. Promjena dozvole za pozive završava svaki trenutni poziv na ovom uređaju.</string>
+    <string name="CollieCalls__device_restriction">Ograničenje uređaja</string>
+    <string name="CollieCalls__disable_all">Onemogući sve pozive na ovom uređaju</string>
+    <string name="CollieCalls__disable_all_description">Zaustavlja dolazne i odlazne pozive, grupne pozive i linkove za pozive. Izuzeci za kontakte i grupe ne mogu nadjačati ovu postavku.</string>
+    <string name="CollieCalls__startup">Pokretanje pozivanja</string>
+    <string name="CollieCalls__on_demand">Pokreni pozivanje na zahtjev</string>
+    <string name="CollieCalls__on_demand_description">Pokreće modul za pozive samo za dozvoljene pozive i radnje. Smanjuje pozadinsku aktivnost pozivanja, ali uspostava poziva može trajati duže.</string>
+    <string name="CollieCalls__engine_lifetime">Kad se pokrene, modul za pozive ostaje u memoriji dok se proces aplikacije ne završi. Ova postavka ne prekida trenutni poziv niti gasi modul nakon poziva. Onemogućavanje svih poziva uvijek sprječava pokretanje modula u novom procesu aplikacije.</string>
+    <string name="CollieCalls__all_disabled">Svi pozivi su onemogućeni na ovom uređaju. Isključite ograničenje uređaja u Postavke → Collie → Pojačana zaštita → Pozivi da promijenite dozvole za dolazne pozive.</string>
+    <string name="CollieCalls__defaults">Zadano na uređaju</string>
+    <string name="CollieCalls__incoming">Dolazni pozivi</string>
+    <string name="CollieCalls__direct_default_description">Primjenjuje se na pojedinačne kontakte osim ako ne odaberete drugu dozvolu u postavkama tog razgovora. I dalje možete pozvati kontakt čiji su dolazni pozivi blokirani.</string>
+    <string name="CollieCalls__groups">Grupni pozivi</string>
+    <string name="CollieCalls__group_default_description">Primjenjuje se na dolazne grupne pozive osim ako ne odaberete drugu dozvolu u postavkama te grupe. I dalje se možete pridružiti grupnom pozivu. Dozvoljavanje grupe ne dozvoljava njenim članovima da vas zovu privatno.</string>
+    <string name="CollieCalls__allow_incoming">Dozvoli dolazne pozive</string>
+    <string name="CollieCalls__block_incoming">Blokiraj dolazne pozive</string>
+    <string name="CollieCalls__allow_group">Dozvoli grupne pozive</string>
+    <string name="CollieCalls__block_group">Blokiraj grupne pozive</string>
+    <string name="CollieCalls__inherit">Koristi zadano za uređaj</string>
+    <string name="CollieCalls__inherit_summary">Koristi zadano za uređaj · %1$s</string>
+    <string name="CollieCalls__default_short">Zadano</string>
+    <string name="CollieCalls__allow_short">Dozvoli</string>
+    <string name="CollieCalls__block_short">Blokiraj</string>
+    <string name="CollieCalls__direct_override_description">Odaberite može li vas ovaj kontakt zvati. Postojeće blokade i provjere identiteta i dalje važe. Blokiranje dolaznih poziva ne sprječava vas da ga zovete. Promjena ove dozvole završava svaki trenutni poziv na ovom uređaju.</string>
+    <string name="CollieCalls__group_override_description">Ova dozvola odnosi se samo na dolazne pozive u ovoj grupi. I dalje se možete pridružiti grupnom pozivu. Ne mijenja mogu li vas članovi zvati privatno niti dozvoljava pozive u drugim grupama. Promjena ove dozvole završava svaki trenutni poziv na ovom uređaju.</string>
+    <string name="CollieCalls__loading">Učitavanje dozvola za pozive…</string>
+    <string name="CollieCalls__unavailable">Dozvole za pozive nisu dostupne. Pozivanje ostaje blokirano dok se ne mogu učitati.</string>
+    <string name="CollieCalls__save_failed_title">Nije moguće pohraniti postavku poziva</string>
+    <string name="CollieCalls__save_failed">Promjena se nije mogla pohraniti. Provjerite trenutnu postavku i pokušajte ponovo.</string>
+    <string name="CollieCalls__try_again">Pokušajte ponovo</string>
+    <string name="CollieCalls__saving">Pohranjivanje…</string>
+</resources>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieLog__title">Дневник пројекта</string>
+    <string name="CollieWhatsNew__tab_this_update">Ово ажурирање</string>
+    <string name="CollieWhatsNew__tab_project_log">Дневник пројекта</string>
+    <string name="CollieWhatsNew__see_project_log">Погледај све измене</string>
+    <string name="CollieLog__intro">Измене у овој апликацији, од најновијих.</string>
+    <string name="CollieLog__development_build">Развојно издање</string>
+    <string name="CollieLog__unavailable">Белешке о издању за ову верзију нису доступне.</string>
+    <string name="CollieLog__no_changes">За ово издање нису наведене измене.</string>
+    <string name="CollieLog__your_version">Ваша верзија</string>
+    <plurals name="CollieLog__changes">
+        <item quantity="one">%1$d измена</item>
+        <item quantity="few">%1$d измене</item>
+        <item quantity="other">%1$d измена</item>
+    </plurals>
+    <string name="CollieLog__expand">Прикажи измене</string>
+    <string name="CollieLog__collapse">Сакриј измене</string>
+    <string name="CollieLog__details_on_github">Детаљи на GitHub-у</string>
+    <string name="CollieLog__links_note">Детаљи се отварају на GitHub-у у вашем прегледачу, који не користи Collie-јев прокси сервер.</string>
+    <string name="CollieLog__topic_setup">Подешавање</string>
+    <string name="CollieLog__topic_push">Пуш</string>
+    <string name="CollieLog__topic_notifications">Обавештења</string>
+    <string name="CollieLog__topic_backups">Резервне копије</string>
+    <string name="CollieLog__topic_privacy">Приватност</string>
+    <string name="CollieLog__topic_security">Безбедност</string>
+    <string name="CollieLog__topic_updates">Ажурирања</string>
+    <string name="CollieLog__topic_settings">Подешавања</string>
+    <string name="CollieLog__topic_devices">Повезани уређаји</string>
+    <string name="CollieLog__topic_look">Изглед</string>
+    <string name="CollieLog__topic_signal">Signal</string>
+    <string name="CollieLog__topic_fixes">Исправке</string>
+</resources>

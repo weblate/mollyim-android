@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieLog__title">Projekta žurnāls</string>
+    <string name="CollieWhatsNew__tab_this_update">Šis atjauninājums</string>
+    <string name="CollieWhatsNew__tab_project_log">Projekta žurnāls</string>
+    <string name="CollieWhatsNew__see_project_log">Skatīt visas izmaiņas</string>
+    <string name="CollieLog__intro">Izmaiņas šajā lietotnē, jaunākās vispirms.</string>
+    <string name="CollieLog__development_build">Izstrādes laidiens</string>
+    <string name="CollieLog__unavailable">Šīs versijas izmaiņu apraksts nav pieejams.</string>
+    <string name="CollieLog__no_changes">Šim laidienam nav norādītas izmaiņas.</string>
+    <string name="CollieLog__your_version">Jūsu versija</string>
+    <plurals name="CollieLog__changes">
+        <item quantity="zero">%1$d izmaiņu</item>
+        <item quantity="one">%1$d izmaiņa</item>
+        <item quantity="other">%1$d izmaiņas</item>
+    </plurals>
+    <string name="CollieLog__expand">Rādīt izmaiņas</string>
+    <string name="CollieLog__collapse">Paslēpt izmaiņas</string>
+    <string name="CollieLog__details_on_github">Plašāk GitHub</string>
+    <string name="CollieLog__links_note">Plašāka informācija atveras GitHub pārlūkprogrammā, kas neizmanto Collie starpniekserveri.</string>
+    <string name="CollieLog__topic_setup">Iestatīšana</string>
+    <string name="CollieLog__topic_push">Pašpiegāde</string>
+    <string name="CollieLog__topic_notifications">Paziņojumi</string>
+    <string name="CollieLog__topic_backups">Rezerves kopijas</string>
+    <string name="CollieLog__topic_privacy">Privātums</string>
+    <string name="CollieLog__topic_security">Drošība</string>
+    <string name="CollieLog__topic_updates">Atjauninājumi</string>
+    <string name="CollieLog__topic_settings">Iestatījumi</string>
+    <string name="CollieLog__topic_devices">Saistītās ierīces</string>
+    <string name="CollieLog__topic_look">Izskats</string>
+    <string name="CollieLog__topic_signal">Signal</string>
+    <string name="CollieLog__topic_fixes">Labojumi</string>
+</resources>

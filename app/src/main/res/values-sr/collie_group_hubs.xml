@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupHub__title">Чворишта група</string>
+    <string name="GroupHub__for_general">Чвориште групе</string>
+    <string name="GroupHub__new">Ново чвориште</string>
+    <string name="GroupHub__edit_rooms">Уреди собе</string>
+    <string name="GroupHub__edit_rooms_for">Уреди собе за %1$s</string>
+    <string name="GroupHub__only_on_this_device">Само на овом уређају</string>
+    <string name="GroupHub__empty_title">Организујте сродне групе</string>
+    <string name="GroupHub__empty_body">Групишите сродна ћаскања испод једне главне групе ради брзог пребацивања.</string>
+    <string name="GroupHub__empty_body_no_groups">Придружите се групном ћаскању да бисте направили чвориште група.</string>
+    <string name="GroupHub__general">Опште</string>
+    <string name="GroupHub__rooms">Собе</string>
+    <string name="GroupHub__choose_general_hint">Изаберите главну групу за ово чвориште. Само на овом уређају.</string>
+    <string name="GroupHub__choose_rooms_hint">Изаберите собе за отварање из групе „%1$s“. Само на овом уређају.</string>
+    <string name="GroupHub__search_groups">Пронађи групу</string>
+    <string name="GroupHub__clear_search">Поништи претрагу</string>
+    <string name="GroupHub__no_search_matches">Ниједна група не одговара претрази.</string>
+    <string name="GroupHub__no_other_groups">Придружите се другој групи да бисте је овде додали као собу.</string>
+    <string name="GroupHub__next">Следеће</string>
+    <string name="GroupHub__no_rooms">Нема додатих соба</string>
+    <string name="GroupHub__no_available_general">Изаберите активну Signal групу без чворишта.</string>
+    <string name="GroupHub__unnamed">Група без назива</string>
+    <string name="GroupHub__group_unavailable">Група није доступна</string>
+    <string name="GroupHub__general_unavailable">Опште није доступно за дељење.</string>
+    <string name="GroupHub__save">Сачувај</string>
+    <string name="GroupHub__remove">Уклони чвориште</string>
+    <string name="GroupHub__remove_body">Уклонити ово чвориште са уређаја? Групе и њихове поруке остаће у Ћаскањима.</string>
+    <string name="GroupHub__back">Назад</string>
+    <string name="GroupHub__retry">Пробајте поново</string>
+    <string name="GroupHub__refresh_failed">Није могуће освежити чворишта група.</string>
+    <string name="GroupHub__error">Није могуће учитати или ажурирати чворишта група.</string>
+    <string name="GroupHub__share">Подели именик</string>
+    <string name="GroupHub__destination">Група Опште: %1$s</string>
+    <string name="GroupHub__share_description">Изаберите које називе група и линкове желите да поделите у групи Опште. Свако ко добије линк може да га користи у складу са постојећим подешавањима придруживања групе.</string>
+    <string name="GroupHub__include_link">Укључи линк за позив</string>
+    <string name="GroupHub__no_link">Нема активног линка за позив</string>
+    <string name="GroupHub__preview">Преглед именика</string>
+    <string name="GroupHub__directory_heading">Именик група</string>
+    <string name="GroupHub__send_description">Отворите групу Опште да бисте ово послали као поруку. Важи тајмер нестајућих порука групе Опште.</string>
+    <string name="GroupHub__open_composer">Пиши у групи Опште</string>
+    <string name="GroupHub__edit_entries">Уреди ставке</string>
+    <string name="GroupHub__draft_exists">Опште већ има нацрт поруке. Прво га пошаљите или обришите.</string>
+    <string name="GroupHub__directory_changed">Нека група је промењена. Поново изаберите ставке да видите тренутни именик.</string>
+    <string name="GroupHub__unconfigured_subtitle">Организујте сродне групе на овом уређају</string>
+    <plurals name="GroupHub__linked_rooms_subtitle">
+        <item quantity="one">%1$d повезана соба на овом уређају</item>
+        <item quantity="few">%1$d повезане собе на овом уређају</item>
+        <item quantity="other">%1$d повезаних соба на овом уређају</item>
+    </plurals>
+    <string name="GroupHub__marked_unread">Непрочитано</string>
+    <plurals name="GroupHub__rooms_selected">
+        <item quantity="one">Изабрана је %d соба</item>
+        <item quantity="few">Изабране су %d собе</item>
+        <item quantity="other">Изабрано је %d соба</item>
+    </plurals>
+    <plurals name="GroupHub__room_count">
+        <item quantity="one">%d соба</item>
+        <item quantity="few">%d собе</item>
+        <item quantity="other">%d соба</item>
+    </plurals>
+    <plurals name="GroupHub__unread_count">
+        <item quantity="one">%d непрочитана порука</item>
+        <item quantity="few">%d непрочитане поруке</item>
+        <item quantity="other">%d непрочитаних порука</item>
+    </plurals>
+</resources>

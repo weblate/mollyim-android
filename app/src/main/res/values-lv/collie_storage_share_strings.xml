@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StorageShare_no_selected_items_can_be_shared">Nevienu no izvēlētajiem vienumiem nevar kopīgot.</string>
+    <string name="StorageShare_some_selected_items_can_be_shared">Var kopīgot tikai %1$d no %2$d izvēlētajiem vienumiem.</string>
+    <string name="StorageShare_share">Kopīgot</string>
+</resources>

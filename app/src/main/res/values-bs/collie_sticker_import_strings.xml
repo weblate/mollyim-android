@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StickerImport_create">Kreiraj paket naljepnica</string>
+    <string name="StickerImport_title">Naziv paketa</string>
+    <string name="StickerImport_author">Autor</string>
+    <string name="StickerImport_emoji">Emotikon za naljepnicu %1$d</string>
+    <string name="StickerImport_publish">Otpremi paket</string>
+    <string name="StickerImport_uploading">Otpremanje paketa naljepnica…</string>
+    <string name="StickerImport_created">Paket naljepnica je otpremljen.</string>
+    <string name="StickerImport_failed">Nije moguće otpremiti paket naljepnica. Pokušajte ponovo.</string>
+    <string name="StickerImport_invalid_selection">Nije moguće koristiti odabrane slike. Odaberite do 200 statičnih PNG ili WebP slika.</string>
+</resources>
