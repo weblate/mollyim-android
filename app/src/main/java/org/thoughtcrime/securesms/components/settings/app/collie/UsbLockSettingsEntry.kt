@@ -34,11 +34,10 @@ fun UsbLockSettingsEntry(parentEventEmitter: (AppSettingsNavigationEvent) -> Uni
     onPauseOrDispose {}
   }
 
-  fun persistCustom(mask: Int) {
-    if (UsbLockPreset.forMask(mask) == null) {
-      SignalStore.molly.usbLockCustomModes = mask
-      savedCustomModes = mask
-    }
+  fun save(current: Int, updated: Int) {
+    val custom = listOf(updated, current).firstOrNull { UsbLockPreset.forMask(it) == null }
+    SignalStore.molly.saveUsbLockSelection(updated, custom)
+    custom?.let { savedCustomModes = it }
   }
 
   UsbLockSettingsScreen(
@@ -52,11 +51,7 @@ fun UsbLockSettingsEntry(parentEventEmitter: (AppSettingsNavigationEvent) -> Uni
       val requested = if (selected) current or mode.mask else current and mode.mask.inv()
       val updatedModes = if (hasPassphrase) requested else requested and current
       if (updatedModes != current) {
-        if (UsbLockPreset.forMask(current) == null && UsbLockPreset.forMask(updatedModes) != null) {
-          persistCustom(current)
-        }
-        SignalStore.molly.usbLockModes = updatedModes
-        persistCustom(updatedModes)
+        save(current, updatedModes)
       }
       selectedModes = SignalStore.molly.usbLockModes
     },
@@ -66,8 +61,7 @@ fun UsbLockSettingsEntry(parentEventEmitter: (AppSettingsNavigationEvent) -> Uni
       val current = SignalStore.molly.usbLockModes
       val updatedModes = if (hasPassphrase) presetMask else presetMask and current
       if (updatedModes != current) {
-        persistCustom(current)
-        SignalStore.molly.usbLockModes = updatedModes
+        save(current, updatedModes)
       }
       selectedModes = SignalStore.molly.usbLockModes
     },

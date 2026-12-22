@@ -41,7 +41,7 @@ class MollyValues internal constructor(store: KeyValueStore, private val context
     const val PASSPHRASE_LOCK_TIMEOUT = "pref_passphrase_lock_timeout"
     const val PASSPHRASE_LOCK_TRIGGER = "pref_passphrase_lock_trigger"
     const val USB_LOCK_CUSTOM_MODES = "collie.passphrase.usb_custom_modes"
-
+    private const val USB_LOCK_MODES = "collie.passphrase.usb_modes"
   }
 
   init {
@@ -61,7 +61,7 @@ class MollyValues internal constructor(store: KeyValueStore, private val context
   var appInactivityLockEnabled: Boolean by booleanValue("collie.passphrase.inactivity.enabled", false)
   var appInactivityLockTimeout: Long by longValue("collie.passphrase.inactivity.seconds", 300)
 
-  var usbLockModes: Int by integerValue("collie.passphrase.usb_modes", 0)
+  var usbLockModes: Int by integerValue(USB_LOCK_MODES, 0)
 
   var usbLockCustomModes: Int?
     get() = if (store.containsKey(USB_LOCK_CUSTOM_MODES)) getInteger(USB_LOCK_CUSTOM_MODES, 0) else null
@@ -72,6 +72,13 @@ class MollyValues internal constructor(store: KeyValueStore, private val context
         putInteger(USB_LOCK_CUSTOM_MODES, value)
       }
     }
+
+  /** Writes the enforced USB policy and the mask Custom recalls in one transaction. A null [customModes] keeps the stored one. */
+  fun saveUsbLockSelection(modes: Int, customModes: Int?) {
+    val writer = store.beginWrite().putInteger(USB_LOCK_MODES, modes)
+    customModes?.let { writer.putInteger(USB_LOCK_CUSTOM_MODES, it) }
+    writer.apply()
+  }
 
   var passphraseLockTimeout: Long by longValue(PASSPHRASE_LOCK_TIMEOUT, 0)
 
