@@ -16,6 +16,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import org.collie.translation.ipc.v1.CapabilitySnapshot
@@ -139,14 +140,13 @@ class InlineTranslationSettingTest {
     composeTestRule.setContent {
       SignalTheme {
         InlineTranslationPickerDialogContent(
-          selected = saved,
+          saved = saved,
           choices = ProviderChoices(
             status = CollieglotStatus.AUTHORIZATION_REQUIRED,
             setupAvailable = true
           ),
           locale = Locale.US,
-          onSelect = { if (it == null) turnedOff = true },
-          onSelectReady = {},
+          onSave = { direction, _ -> if (direction == null) turnedOff = true },
           onLaunchOnboarding = { launchedOnboarding = true },
           onRetry = {},
           onDismiss = {}
@@ -161,7 +161,7 @@ class InlineTranslationSettingTest {
     composeTestRule.onNodeWithText(context.getString(R.string.InlineTranslation__authorize_action)).performClick()
     assertTrue(launchedOnboarding)
 
-    composeTestRule.onNodeWithText(context.getString(R.string.InlineTranslation__off)).performClick()
+    composeTestRule.onNodeWithText(context.getString(R.string.InlineTranslation__menu_turn_off)).performScrollTo().performClick()
     assertTrue(turnedOff)
   }
 
@@ -172,14 +172,13 @@ class InlineTranslationSettingTest {
     composeTestRule.setContent {
       SignalTheme {
         InlineTranslationPickerDialogContent(
-          selected = null,
+          saved = null,
           choices = ProviderChoices(
             status = CollieglotStatus.NO_LANGUAGE_PACKS,
             setupAvailable = true
           ),
           locale = Locale.US,
-          onSelect = {},
-          onSelectReady = {},
+          onSave = { _, _ -> },
           onLaunchOnboarding = { launchedOnboarding = true },
           onRetry = {},
           onDismiss = {}
@@ -194,37 +193,81 @@ class InlineTranslationSettingTest {
   }
 
   @Test
-  fun pickerShowsSelectedDirectionRadioStateAndManageInCollieglotWhenReady() {
-    val esEn = TranslationDirection("es", "en")
-    val deEn = TranslationDirection("de", "en")
-    var chosen: TranslationDirection? = null
+  fun pickerKeepsChangesUntilOk() {
+    val saves = mutableListOf<Pair<TranslationDirection?, Set<String>>>()
     var managed = false
-
+    var dismissed = false
     composeTestRule.setContent {
       SignalTheme {
         InlineTranslationPickerDialogContent(
-          selected = esEn,
-          choices = ProviderChoices(
-            status = CollieglotStatus.READY,
-            ready = listOf(deEn, esEn),
-            setupAvailable = true
-          ),
+          saved = TranslationDirection("es", "en"),
+          choices = readyChoices,
           locale = Locale.US,
-          onSelect = { chosen = it },
-          onSelectReady = { chosen = it },
+          onSave = { direction, flags -> saves += direction to flags },
           onLaunchOnboarding = { managed = true },
+          onRetry = {},
+          onDismiss = { dismissed = true }
+        )
+      }
+    }
+
+    click(R.string.InlineTranslation__pair_from)
+    composeTestRule.onNodeWithText("Spanish").assertIsSelected()
+    composeTestRule.onNodeWithText("German").performClick()
+    click(R.string.InlineTranslation__preview)
+    assertTrue(saves.isEmpty())
+    click(R.string.InlineTranslation__manage_packs)
+    assertTrue(managed)
+    composeTestRule.onNodeWithText(context.getString(android.R.string.cancel)).performClick()
+    assertTrue(dismissed)
+    assertTrue(saves.isEmpty())
+
+    composeTestRule.onNodeWithText(context.getString(android.R.string.ok)).performClick()
+    assertEquals(listOf(TranslationDirection("de", "en") to setOf("preview")), saves)
+  }
+
+  @Test
+  fun pickerDetectsEveryInstalledLanguageAndTurnsOff() {
+    val saves = mutableListOf<Pair<TranslationDirection?, Set<String>>>()
+    composeTestRule.setContent {
+      SignalTheme {
+        InlineTranslationPickerDialogContent(
+          saved = TranslationDirection("es", "en"),
+          choices = readyChoices,
+          locale = Locale.US,
+          onSave = { direction, flags -> saves += direction to flags },
+          onLaunchOnboarding = {},
           onRetry = {},
           onDismiss = {}
         )
       }
     }
 
-    composeTestRule.onNodeWithText("Spanish → English").assertIsSelected()
-    composeTestRule.onNodeWithText("German → English").performClick()
-    assertEquals(deEn, chosen)
+    click(R.string.InlineTranslation__pair_from)
+    click(R.string.InlineTranslation__detect)
+    composeTestRule.onNodeWithText(context.getString(android.R.string.ok)).performClick()
+    click(R.string.InlineTranslation__enabled)
+    composeTestRule.onNodeWithText(context.getString(android.R.string.ok)).performClick()
+    assertEquals(listOf(TranslationDirection("es", "en") to setOf("auto", "source-de"), null to emptySet()), saves)
+  }
 
-    composeTestRule.onNodeWithText(context.getString(R.string.InlineTranslation__manage_collieglot)).performClick()
-    assertTrue(managed)
+  @Test
+  fun draftStartsWithTheDeviceLanguageAndPivotsOnlyWhenNeeded() {
+    val directions = setOf(TranslationDirection("es", "en"), TranslationDirection("en", "de"), TranslationDirection("fr", "de"), TranslationDirection("fr", "en"))
+    val pivot = InlineTranslationCapabilities(1, 1, 100, 100, 100, 100, directions, englishPivot = true)
+    val choices = ProviderChoices(CollieglotStatus.READY, directions.toList(), pivot = pivot)
+    assertEquals(TranslationMode.VIA_ENGLISH, choices.route("es", "de")?.mode)
+    assertEquals(TranslationMode.DIRECT, choices.route("fr", "de")?.mode)
+    assertEquals(null, choices.route("de", "es"))
+
+    val draft = requireNotNull(TranslationDraft.from(null, emptySet(), startEnabled = true, choices = choices, locale = Locale.GERMANY))
+    assertEquals("de", draft.target)
+    val auto = draft.copy(source = "fr", auto = true, sources = setOf("fr", "es"))
+    assertEquals(setOf("auto", "source-es", "via-es"), auto.flags(choices))
+    // Reopening the saved chat shows the same choices.
+    assertEquals(auto, TranslationDraft.from(auto.direction(choices), auto.flags(choices), startEnabled = false, choices = choices, locale = Locale.GERMANY))
+    // English cannot be both the source and the target.
+    assertEquals(setOf("fr", "es"), auto.copy(sources = setOf("fr", "es", "en")).withTarget("en", choices).sources)
   }
 
   @Test
@@ -256,11 +299,10 @@ class InlineTranslationSettingTest {
     composeTestRule.setContent {
       SignalTheme {
         InlineTranslationPickerDialogContent(
-          selected = null,
+          saved = null,
           choices = ProviderChoices(status = CollieglotStatus.INCOMPATIBLE_VERSION),
           locale = Locale.US,
-          onSelect = {},
-          onSelectReady = {},
+          onSave = { _, _ -> },
           onLaunchOnboarding = {},
           onRetry = {},
           onDismiss = {}
@@ -280,11 +322,10 @@ class InlineTranslationSettingTest {
     composeTestRule.setContent {
       SignalTheme {
         InlineTranslationPickerDialogContent(
-          selected = null,
+          saved = null,
           choices = ProviderChoices(status = CollieglotStatus.UNAVAILABLE),
           locale = Locale.US,
-          onSelect = {},
-          onSelectReady = {},
+          onSave = { _, _ -> },
           onLaunchOnboarding = {},
           onRetry = { retried = true },
           onDismiss = {}
@@ -296,6 +337,14 @@ class InlineTranslationSettingTest {
     composeTestRule.onNodeWithText(context.getString(R.string.InlineTranslation__retry)).performClick()
     assertTrue(retried)
   }
+
+  private val readyChoices = ProviderChoices(
+    status = CollieglotStatus.READY,
+    ready = listOf(TranslationDirection("de", "en"), TranslationDirection("es", "en")),
+    setupAvailable = true
+  )
+
+  private fun click(text: Int) = composeTestRule.onNodeWithText(context.getString(text)).performScrollTo().performClick()
 
   private fun capabilitySnapshot(
     statusCode: Int,
