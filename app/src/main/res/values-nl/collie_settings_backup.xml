@@ -109,7 +109,7 @@
     <string name="SettingsBackup__inactivity">Inactiviteitsslot</string>
     <string name="SettingsBackup__usb">USB-vergrendeling</string>
     <string name="SettingsBackup__policy">Wachtwoordzinvergrendeling</string>
-    <string name="SettingsBackup__biometric">Biometrie en vergrendelmeldingen</string>
+    <string name="SettingsBackup__biometric">Biometrie en meldingen bij vergrendeling</string>
     <string name="SettingsBackup__auth">Beveiliging back-upsleutel</string>
     <string name="SettingsBackup__network">Proxy en bezorging</string>
     <string name="SettingsBackup__retention">Bewaarperiode berichten</string>
@@ -124,7 +124,7 @@
     <string name="SettingsBackup__seconds">Time-out (seconden)</string>
     <string name="SettingsBackup__screenOff">Vergrendelen als scherm uitgaat</string>
     <string name="SettingsBackup__biometric_lock">Biometrische vergrendeling</string>
-    <string name="SettingsBackup__lockNotifications">Vergrendelmeldingen</string>
+    <string name="SettingsBackup__lockNotifications">Meldingen als Collie vergrendeld is</string>
     <string name="SettingsBackup__proxy">Proxy</string>
     <string name="SettingsBackup__delivery">Bezorging van meldingen</string>
     <string name="SettingsBackup__logging">Foutopsporingslog</string>

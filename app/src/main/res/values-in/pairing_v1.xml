@@ -40,7 +40,7 @@
     <string name="PairingV1__pairing_in_progress">Memasangkan…</string>
     <string name="PairingV1__status_connected">Terhubung</string>
     <string name="PairingV1__status_not_set_up">Belum disiapkan</string>
-    <string name="PairingV1__status_websocket">Memakai cadangan WebSocket</string>
+    <string name="PairingV1__status_websocket">Memakai WebSocket sebagai alternatif</string>
     <string name="PairingV1__notification_relay">CollieSocket atau MollySocket</string>
     <string name="PairingV1__scan_to_pair">Pindai kode QR untuk memasangkan</string>
     <string name="PairingV1__configured_manually">Diatur manual</string>

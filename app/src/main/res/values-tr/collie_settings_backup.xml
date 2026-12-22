@@ -109,7 +109,7 @@
     <string name="SettingsBackup__inactivity">Etkinliksizlik kilidi</string>
     <string name="SettingsBackup__usb">USB kilidi</string>
     <string name="SettingsBackup__policy">Parola kilidi</string>
-    <string name="SettingsBackup__biometric">Biyometri ve kilit bildirimleri</string>
+    <string name="SettingsBackup__biometric">Biyometri ve kilitliyken bildirimler</string>
     <string name="SettingsBackup__auth">Yedek anahtarı doğrulaması</string>
     <string name="SettingsBackup__network">Vekil sunucu ve iletim</string>
     <string name="SettingsBackup__retention">Mesaj saklama</string>
@@ -124,7 +124,7 @@
     <string name="SettingsBackup__seconds">Zaman aşımı (saniye)</string>
     <string name="SettingsBackup__screenOff">Ekran kapandığında kilitle</string>
     <string name="SettingsBackup__biometric_lock">Biyometrik kilit</string>
-    <string name="SettingsBackup__lockNotifications">Kilit bildirimleri</string>
+    <string name="SettingsBackup__lockNotifications">Collie kilitliyken bildirimler</string>
     <string name="SettingsBackup__proxy">Vekil sunucu</string>
     <string name="SettingsBackup__delivery">Bildirim iletimi</string>
     <string name="SettingsBackup__logging">Hata ayıklama günlüğü</string>

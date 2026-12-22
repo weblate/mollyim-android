@@ -109,7 +109,7 @@
     <string name="SettingsBackup__inactivity">Inaktivitetslås</string>
     <string name="SettingsBackup__usb">USB-lås</string>
     <string name="SettingsBackup__policy">Lösenfraslås</string>
-    <string name="SettingsBackup__biometric">Biometri och låsaviseringar</string>
+    <string name="SettingsBackup__biometric">Biometri och aviseringar vid låsning</string>
     <string name="SettingsBackup__auth">Nyckelautentisering</string>
     <string name="SettingsBackup__network">Proxy och leverans</string>
     <string name="SettingsBackup__retention">Lagringstid för meddelanden</string>
@@ -124,7 +124,7 @@
     <string name="SettingsBackup__seconds">Tidsgräns (sekunder)</string>
     <string name="SettingsBackup__screenOff">Lås när skärmen stängs av</string>
     <string name="SettingsBackup__biometric_lock">Biometriskt lås</string>
-    <string name="SettingsBackup__lockNotifications">Låsaviseringar</string>
+    <string name="SettingsBackup__lockNotifications">Aviseringar när Collie är låst</string>
     <string name="SettingsBackup__proxy">Proxy</string>
     <string name="SettingsBackup__delivery">Aviseringsleverans</string>
     <string name="SettingsBackup__logging">Felsökningsloggning</string>

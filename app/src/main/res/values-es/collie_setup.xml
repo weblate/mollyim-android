@@ -108,7 +108,7 @@
     <string name="CollieWhatsNew__stable_signal_body">Incluye correcciones de Signal.</string>
     <string name="CollieWhatsNew__settings_crash_fix_title">Las pantallas de ajustes vuelven a abrirse</string>
     <string name="CollieWhatsNew__settings_crash_fix_body">Se corrigieron cierres al abrir Notificaciones, Datos y almacenamiento o Dispositivos vinculados.</string>
-    <string name="CollieWhatsNew__round_sync_title">Copia respaldos con Round Sync</string>
+    <string name="CollieWhatsNew__round_sync_title">Lleva tus copias a otro sitio con Round Sync</string>
     <string name="CollieWhatsNew__round_sync_body">Elige una tarea de Round Sync en Copias de seguridad locales para copiar cada copia V2 correcta a tu destino.</string>
     <string name="CollieWhatsNew__chat_improvements_title">Chats más fáciles de usar</string>
     <string name="CollieWhatsNew__chat_improvements_body">Compartir una imagen conserva tu borrador, los lectores de pantalla acceden a más acciones y las encuestas conservan los votos tempranos.</string>

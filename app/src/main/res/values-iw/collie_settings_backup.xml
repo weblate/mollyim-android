@@ -109,7 +109,7 @@
     <string name="SettingsBackup__inactivity">נעילה בחוסר פעילות</string>
     <string name="SettingsBackup__usb">נעילת USB</string>
     <string name="SettingsBackup__policy">נעילה במשפט־סיסמה</string>
-    <string name="SettingsBackup__biometric">ביומטריה והתראות נעילה</string>
+    <string name="SettingsBackup__biometric">ביומטריה והתראות בזמן נעילה</string>
     <string name="SettingsBackup__auth">אימות מפתח גיבוי</string>
     <string name="SettingsBackup__network">יפוי כוח ומסירה</string>
     <string name="SettingsBackup__retention">שמירת הודעות</string>
@@ -124,7 +124,7 @@
     <string name="SettingsBackup__seconds">זמן המתנה (שניות)</string>
     <string name="SettingsBackup__screenOff">נעילה כשהמסך נכבה</string>
     <string name="SettingsBackup__biometric_lock">נעילה ביומטרית</string>
-    <string name="SettingsBackup__lockNotifications">התראות נעילה</string>
+    <string name="SettingsBackup__lockNotifications">התראות כש־Collie נעול</string>
     <string name="SettingsBackup__proxy">יפוי כוח</string>
     <string name="SettingsBackup__delivery">מסירת התראות</string>
     <string name="SettingsBackup__logging">רישום יומן ניפוי באגים</string>

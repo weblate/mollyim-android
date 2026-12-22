@@ -109,7 +109,7 @@
     <string name="SettingsBackup__inactivity">Sperre bei Inaktivität</string>
     <string name="SettingsBackup__usb">USB-Sperre</string>
     <string name="SettingsBackup__policy">Passphrasen-Sperre</string>
-    <string name="SettingsBackup__biometric">Biometrie und Sperrbenachrichtigungen</string>
+    <string name="SettingsBackup__biometric">Biometrie und Benachrichtigungen bei Sperre</string>
     <string name="SettingsBackup__auth">Schutz des Backup-Schlüssels</string>
     <string name="SettingsBackup__network">Proxy und Zustellung</string>
     <string name="SettingsBackup__retention">Nachrichtenaufbewahrung</string>
@@ -124,7 +124,7 @@
     <string name="SettingsBackup__seconds">Zeitlimit (Sekunden)</string>
     <string name="SettingsBackup__screenOff">Sperren, wenn Bildschirm ausgeht</string>
     <string name="SettingsBackup__biometric_lock">Biometrische Sperre</string>
-    <string name="SettingsBackup__lockNotifications">Sperrbenachrichtigungen</string>
+    <string name="SettingsBackup__lockNotifications">Benachrichtigungen bei gesperrtem Collie</string>
     <string name="SettingsBackup__proxy">Proxy</string>
     <string name="SettingsBackup__delivery">Benachrichtigungszustellung</string>
     <string name="SettingsBackup__logging">Diagnoseprotokollierung</string>

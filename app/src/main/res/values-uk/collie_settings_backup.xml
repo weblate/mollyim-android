@@ -109,7 +109,7 @@
     <string name="SettingsBackup__inactivity">Блокування за бездіяльності</string>
     <string name="SettingsBackup__usb">USB-блокування</string>
     <string name="SettingsBackup__policy">Блокування парольною фразою</string>
-    <string name="SettingsBackup__biometric">Біометрія й сповіщення блокування</string>
+    <string name="SettingsBackup__biometric">Біометрія й сповіщення під час блокування</string>
     <string name="SettingsBackup__auth">Автентифікація для ключа копії</string>
     <string name="SettingsBackup__network">Проксі й доставка</string>
     <string name="SettingsBackup__retention">Зберігання повідомлень</string>
@@ -124,7 +124,7 @@
     <string name="SettingsBackup__seconds">Час очікування (секунди)</string>
     <string name="SettingsBackup__screenOff">Блокувати при вимкненні екрана</string>
     <string name="SettingsBackup__biometric_lock">Біометричне блокування</string>
-    <string name="SettingsBackup__lockNotifications">Сповіщення при блокуванні</string>
+    <string name="SettingsBackup__lockNotifications">Сповіщення, коли Collie заблоковано</string>
     <string name="SettingsBackup__proxy">Проксі-сервер</string>
     <string name="SettingsBackup__delivery">Доставка сповіщень</string>
     <string name="SettingsBackup__logging">Журнал налагодження</string>

@@ -109,7 +109,7 @@
     <string name="SettingsBackup__inactivity">闲置锁定</string>
     <string name="SettingsBackup__usb">USB 锁定</string>
     <string name="SettingsBackup__policy">口令锁</string>
-    <string name="SettingsBackup__biometric">生物识别与锁屏通知</string>
+    <string name="SettingsBackup__biometric">生物识别与锁定时的通知</string>
     <string name="SettingsBackup__auth">备份密钥身份验证</string>
     <string name="SettingsBackup__network">代理与投递</string>
     <string name="SettingsBackup__retention">消息保留</string>
@@ -124,7 +124,7 @@
     <string name="SettingsBackup__seconds">超时（秒）</string>
     <string name="SettingsBackup__screenOff">息屏时锁定</string>
     <string name="SettingsBackup__biometric_lock">生物识别锁</string>
-    <string name="SettingsBackup__lockNotifications">锁定通知</string>
+    <string name="SettingsBackup__lockNotifications">Collie 锁定时的通知</string>
     <string name="SettingsBackup__proxy">代理</string>
     <string name="SettingsBackup__delivery">通知投递</string>
     <string name="SettingsBackup__logging">调试日志</string>

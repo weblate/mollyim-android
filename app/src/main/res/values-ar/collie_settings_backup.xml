@@ -109,7 +109,7 @@
     <string name="SettingsBackup__inactivity">القفل عند الخمول</string>
     <string name="SettingsBackup__usb">قفل USB</string>
     <string name="SettingsBackup__policy">القفل بعبارة المرور</string>
-    <string name="SettingsBackup__biometric">القياسات الحيوية وإشعارات القفل</string>
+    <string name="SettingsBackup__biometric">القياسات الحيوية والإشعارات أثناء القفل</string>
     <string name="SettingsBackup__auth">المصادقة لمفتاح النسخ الاحتياطي</string>
     <string name="SettingsBackup__network">البروكسي والتوصيل</string>
     <string name="SettingsBackup__retention">الاحتفاظ بالرسائل</string>
@@ -124,7 +124,7 @@
     <string name="SettingsBackup__seconds">المهلة (بالثواني)</string>
     <string name="SettingsBackup__screenOff">القفل عند إطفاء الشاشة</string>
     <string name="SettingsBackup__biometric_lock">القفل بالقياسات الحيوية</string>
-    <string name="SettingsBackup__lockNotifications">قفل الإشعارات</string>
+    <string name="SettingsBackup__lockNotifications">إشعارات أثناء قفل Collie</string>
     <string name="SettingsBackup__proxy">البروكسي</string>
     <string name="SettingsBackup__delivery">توصيل الإشعارات</string>
     <string name="SettingsBackup__logging">تسجيل الأخطاء</string>

@@ -40,7 +40,7 @@
     <string name="PairingV1__pairing_in_progress">Emparejando…</string>
     <string name="PairingV1__status_connected">Conectado</string>
     <string name="PairingV1__status_not_set_up">Sin configurar</string>
-    <string name="PairingV1__status_websocket">Usando respaldo WebSocket</string>
+    <string name="PairingV1__status_websocket">Usando WebSocket como alternativa</string>
     <string name="PairingV1__notification_relay">CollieSocket o MollySocket</string>
     <string name="PairingV1__scan_to_pair">Escanea un código QR para emparejar</string>
     <string name="PairingV1__configured_manually">Configurado manualmente</string>

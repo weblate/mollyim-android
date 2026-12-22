@@ -109,7 +109,7 @@
     <string name="SettingsBackup__inactivity">無操作ロック</string>
     <string name="SettingsBackup__usb">USBロック</string>
     <string name="SettingsBackup__policy">パスフレーズロック</string>
-    <string name="SettingsBackup__biometric">生体認証とロック画面通知</string>
+    <string name="SettingsBackup__biometric">生体認証とロック中の通知</string>
     <string name="SettingsBackup__auth">バックアップキー認証</string>
     <string name="SettingsBackup__network">プロキシと配信</string>
     <string name="SettingsBackup__retention">メッセージ保持</string>
@@ -124,7 +124,7 @@
     <string name="SettingsBackup__seconds">タイムアウト（秒）</string>
     <string name="SettingsBackup__screenOff">画面オフ時にロック</string>
     <string name="SettingsBackup__biometric_lock">生体認証ロック</string>
-    <string name="SettingsBackup__lockNotifications">ロック画面通知</string>
+    <string name="SettingsBackup__lockNotifications">Collieのロック中の通知</string>
     <string name="SettingsBackup__proxy">プロキシ</string>
     <string name="SettingsBackup__delivery">通知の配信</string>
     <string name="SettingsBackup__logging">デバッグログ</string>

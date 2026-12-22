@@ -109,7 +109,7 @@
     <string name="SettingsBackup__inactivity">Blocco per inattività</string>
     <string name="SettingsBackup__usb">Blocco USB</string>
     <string name="SettingsBackup__policy">Blocco con passphrase</string>
-    <string name="SettingsBackup__biometric">Biometria e notifiche blocco</string>
+    <string name="SettingsBackup__biometric">Biometria e notifiche con app bloccata</string>
     <string name="SettingsBackup__auth">Autenticazione chiave backup</string>
     <string name="SettingsBackup__network">Proxy e consegna</string>
     <string name="SettingsBackup__retention">Conservazione messaggi</string>
@@ -124,7 +124,7 @@
     <string name="SettingsBackup__seconds">Tempo di attesa (secondi)</string>
     <string name="SettingsBackup__screenOff">Blocca allo spegnimento schermo</string>
     <string name="SettingsBackup__biometric_lock">Blocco biometrico</string>
-    <string name="SettingsBackup__lockNotifications">Notifiche blocco</string>
+    <string name="SettingsBackup__lockNotifications">Notifiche con Collie bloccato</string>
     <string name="SettingsBackup__proxy">Proxy</string>
     <string name="SettingsBackup__delivery">Consegna notifiche</string>
     <string name="SettingsBackup__logging">Log di debug</string>

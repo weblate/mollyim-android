@@ -109,7 +109,7 @@
     <string name="SettingsBackup__inactivity">비활성 시 잠금</string>
     <string name="SettingsBackup__usb">USB 잠금</string>
     <string name="SettingsBackup__policy">암호 문구 잠금</string>
-    <string name="SettingsBackup__biometric">생체 인증 및 잠금 알림</string>
+    <string name="SettingsBackup__biometric">생체 인증 및 잠금 중 알림</string>
     <string name="SettingsBackup__auth">백업 키 인증</string>
     <string name="SettingsBackup__network">프록시 및 수신 방식</string>
     <string name="SettingsBackup__retention">메시지 보관 기간</string>
@@ -124,7 +124,7 @@
     <string name="SettingsBackup__seconds">시간 제한 (초)</string>
     <string name="SettingsBackup__screenOff">화면이 꺼질 때 잠금</string>
     <string name="SettingsBackup__biometric_lock">생체 인증 잠금</string>
-    <string name="SettingsBackup__lockNotifications">잠금 알림</string>
+    <string name="SettingsBackup__lockNotifications">Collie 잠금 중 알림</string>
     <string name="SettingsBackup__proxy">프록시</string>
     <string name="SettingsBackup__delivery">알림 수신 방식</string>
     <string name="SettingsBackup__logging">디버그 로그</string>

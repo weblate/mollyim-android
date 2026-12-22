@@ -40,7 +40,7 @@
     <string name="PairingV1__pairing_in_progress">מצמד…</string>
     <string name="PairingV1__status_connected">מחובר</string>
     <string name="PairingV1__status_not_set_up">לא מוגדר</string>
-    <string name="PairingV1__status_websocket">משתמש בגיבוי WebSocket</string>
+    <string name="PairingV1__status_websocket">נעשה שימוש ב־WebSocket כחלופה</string>
     <string name="PairingV1__notification_relay">CollieSocket או MollySocket</string>
     <string name="PairingV1__scan_to_pair">סריקת קוד QR לצימוד</string>
     <string name="PairingV1__configured_manually">הוגדר ידנית</string>

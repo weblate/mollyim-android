@@ -109,7 +109,7 @@
     <string name="SettingsBackup__inactivity">Verrouillage par inactivité</string>
     <string name="SettingsBackup__usb">Verrouillage USB</string>
     <string name="SettingsBackup__policy">Phrase secrète</string>
-    <string name="SettingsBackup__biometric">Biométrie et notifications de verrouillage</string>
+    <string name="SettingsBackup__biometric">Biométrie et notifications en mode verrouillé</string>
     <string name="SettingsBackup__auth">Authentification de la clé de sauvegarde</string>
     <string name="SettingsBackup__network">Proxy et distribution</string>
     <string name="SettingsBackup__retention">Conservation des messages</string>
@@ -124,7 +124,7 @@
     <string name="SettingsBackup__seconds">Délai (secondes)</string>
     <string name="SettingsBackup__screenOff">Verrouiller à l’extinction de l’écran</string>
     <string name="SettingsBackup__biometric_lock">Verrouillage biométrique</string>
-    <string name="SettingsBackup__lockNotifications">Notifications de verrouillage</string>
+    <string name="SettingsBackup__lockNotifications">Notifications quand Collie est verrouillé</string>
     <string name="SettingsBackup__proxy">Proxy</string>
     <string name="SettingsBackup__delivery">Réception des notifications</string>
     <string name="SettingsBackup__logging">Journalisation</string>

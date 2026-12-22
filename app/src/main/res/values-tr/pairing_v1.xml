@@ -40,7 +40,7 @@
     <string name="PairingV1__pairing_in_progress">Eşleştiriliyor…</string>
     <string name="PairingV1__status_connected">Bağlı</string>
     <string name="PairingV1__status_not_set_up">Kurulmadı</string>
-    <string name="PairingV1__status_websocket">WebSocket yedeği kullanılıyor</string>
+    <string name="PairingV1__status_websocket">Alternatif olarak WebSocket kullanılıyor</string>
     <string name="PairingV1__notification_relay">CollieSocket veya MollySocket</string>
     <string name="PairingV1__scan_to_pair">Eşleştirmek için bir QR kodu tara</string>
     <string name="PairingV1__configured_manually">Elle yapılandırıldı</string>

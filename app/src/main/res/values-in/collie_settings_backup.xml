@@ -109,7 +109,7 @@
     <string name="SettingsBackup__inactivity">Kunci tidak aktif</string>
     <string name="SettingsBackup__usb">Kunci USB</string>
     <string name="SettingsBackup__policy">Kunci frasa sandi</string>
-    <string name="SettingsBackup__biometric">Biometrik dan notifikasi kunci</string>
+    <string name="SettingsBackup__biometric">Biometrik dan notifikasi saat terkunci</string>
     <string name="SettingsBackup__auth">Autentikasi kunci cadangan</string>
     <string name="SettingsBackup__network">Proxy dan pengiriman</string>
     <string name="SettingsBackup__retention">Retensi pesan</string>
@@ -124,7 +124,7 @@
     <string name="SettingsBackup__seconds">Batas waktu (detik)</string>
     <string name="SettingsBackup__screenOff">Kunci saat layar mati</string>
     <string name="SettingsBackup__biometric_lock">Kunci biometrik</string>
-    <string name="SettingsBackup__lockNotifications">Notifikasi kunci</string>
+    <string name="SettingsBackup__lockNotifications">Notifikasi saat Collie terkunci</string>
     <string name="SettingsBackup__proxy">Proxy</string>
     <string name="SettingsBackup__delivery">Pengiriman notifikasi</string>
     <string name="SettingsBackup__logging">Pencatatan debug</string>
