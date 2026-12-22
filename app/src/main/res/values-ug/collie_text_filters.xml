@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TextFiltersDialog__title">تېكىست سۈزگۈچلىرى</string>
+    <string name="TextFiltersDialog__description">ماس كەلگەن ئۇچۇرلار سىز ئاچمىغۇچە ئوچۇق پاراڭدا يىغىلىپ تۇرىدۇ. ئۇلارنىڭ تېكىستى ئىزدەش، ئۇقتۇرۇش، پاراڭ ئالدىن كۆرۈنۈشى ۋە نەقىل ئېلىنغان جاۋابلاردا يەنىلا كۆرۈنۈشى مۇمكىن.</string>
+    <string name="TextFiltersDialog__add_label">سۆز ياكى ئىبارە قوش</string>
+    <string name="TextFiltersDialog__add_placeholder">مەسىلەن: ۋەقە ئاشكارا</string>
+    <string name="TextFiltersDialog__add_button">قوشۇش</string>
+    <string name="TextFiltersDialog__add_button_disabled_state">ئالدى بىلەن سۆز ياكى ئىبارە كىرگۈزۈڭ</string>
+    <string name="TextFiltersDialog__duplicate_notice">ئاللىقاچان قوشۇلغان</string>
+    <plurals name="TextFiltersDialog__active_header">
+        <item quantity="other">ئاكتىپ سۈزگۈچلەر (%d)</item>
+    </plurals>
+    <string name="TextFiltersDialog__empty_state">تېخى سۈزگۈچ يوق. يۇقىرىدا سۆز ياكى ئىبارە قوشۇڭ.</string>
+    <string name="TextFiltersDialog__clear_all">ھەممىنى تازىلا</string>
+    <string name="TextFiltersDialog__remove_rule_cd">%1$s سۈزگۈچىنى چىقىرىۋەت</string>
+    <string name="TextFiltersDialog__remove_rule_action">سۈزگۈچنى چىقىرىۋەت</string>
+    <string name="TextFiltersDialog__edit_as_plain_text">تېكىست سۈپىتىدە تەھرىرلە</string>
+    <string name="TextFiltersDialog__plain_text_hint">ھەر قۇرغا بىر سۆز ياكى ئىبارە</string>
+    <string name="TextFiltersDialog__plain_text_expanded_state">يېيىلغان</string>
+    <string name="TextFiltersDialog__plain_text_collapsed_state">يىغىلغان</string>
+    <string name="TextFiltersDialog__inherited_global_title">ئومۇمىي سۈزگۈچلەردىنمۇ ئاكتىپ</string>
+    <string name="TextFiltersDialog__inherited_global_description">Collie تەڭشىكىدىكى ئۆزگەرتىلمەيدىغان قائىدىلەر.</string>
+    <string name="TextFiltersDialog__inherited_rule_cd">ئومۇمىي سۈزگۈچ %1$s (پەقەت ئوقۇش)</string>
+    <string name="TextFiltersDialog__save">ساقلا</string>
+    <string name="TextFiltersDialog__rules">سۆز ۋە ئىبارىلەر</string>
+    <string name="ChatTextFiltersRow__description">بۇ ئۈسكۈنىدىكى بۇ پاراڭ ئۈچۈن سۈزگۈچ قوشۇڭ.</string>
+    <string name="ChatTextFiltersRow__off">تاقاق</string>
+    <plurals name="ChatTextFiltersRow__active_count">
+        <item quantity="other">%d سۈزگۈچ</item>
+    </plurals>
+    <string name="ConversationTextFilters__reveal">سۈزۈلگەن ئۇچۇرنى كۆرسەت</string>
+    <string name="ConversationTextFilters__hide_again">قايتا يوشۇر</string>
+</resources>

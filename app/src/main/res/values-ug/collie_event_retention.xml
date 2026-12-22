@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TimerNoticeRetention__title">ۋاقىت ئۆزگەرتىش ئۇقتۇرۇشلىرى</string>
+    <string name="TimerNoticeRetention__description">بۇ پەقەت بۇ ئۈسكۈنىدىكى يېڭى ئۇقتۇرۇشلارغا قوللىنىلىدۇ. ۋاقىت بەلگىسىنى تاقايدىغان ئۇقتۇرۇشتا ئالدىنقى ۋاقىت قوللىنىلىدۇ.</string>
+    <string name="TimerNoticeRetention__device_default">ئۈسكۈنە كۆڭۈلدىكىسىنى ئىشلەت</string>
+    <string name="TimerNoticeRetention__device_default_summary">ئۈسكۈنە كۆڭۈلدىكىسى · %1$s</string>
+    <string name="TimerNoticeRetention__device_default_short">كۆڭۈلدىكى</string>
+    <string name="TimerNoticeRetention__keep">ئۇقتۇرۇشلارنى ساقلا</string>
+    <string name="TimerNoticeRetention__keep_short">ساقلا</string>
+    <string name="TimerNoticeRetention__expire">ئۇقتۇرۇشلارنى ئۆزلۈكىدىن ئۆچۈر</string>
+    <string name="TimerNoticeRetention__expire_short">ۋاقتى توشسۇن</string>
+</resources>

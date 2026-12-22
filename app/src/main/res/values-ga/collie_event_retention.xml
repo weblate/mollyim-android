@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TimerNoticeRetention__title">Fógraí athraithe amadóra</string>
+    <string name="TimerNoticeRetention__description">Ní bhaineann sé seo ach le fógraí nua ar an ngléas seo. Úsáideann fógra a mhúchann an t-amadóir an t-amadóir roimhe sin.</string>
+    <string name="TimerNoticeRetention__device_default">Úsáid réamhshocrú an ghléis</string>
+    <string name="TimerNoticeRetention__device_default_summary">Úsáid réamhshocrú an ghléis · %1$s</string>
+    <string name="TimerNoticeRetention__device_default_short">Réamhshocrú</string>
+    <string name="TimerNoticeRetention__keep">Coinnigh fógraí</string>
+    <string name="TimerNoticeRetention__keep_short">Coinnigh</string>
+    <string name="TimerNoticeRetention__expire">Uath-scrios fógraí</string>
+    <string name="TimerNoticeRetention__expire_short">Dí-éag</string>
+</resources>

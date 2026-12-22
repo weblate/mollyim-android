@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieDebugLog__info_banner">سازلاش خاتىرىسىنىڭ بىر نۇسخىسىنى ساقلاڭ. خالىسىڭىز ئۇنى Collie ياردەم ئەترىتى بىلەن ھەمبەھىرلىيەلەيسىز.</string>
+    <string name="CollieDebugLog__open_support">Collie ياردىمىنى ئېچىش</string>
+    <string name="CollieDebugLog__save_button">سازلاش خاتىرىسىنى ساقلا</string>
+    <string name="CollieDebugLog__share_button">ھەمبەھىرلە</string>
+    <string name="CollieDebugLog__saved_title">سازلاش خاتىرىسى ساقلاندى</string>
+    <string name="CollieDebugLog__saved_subtitle">%1$s · %2$s</string>
+    <string name="CollieDebugLog__open_file">ئېچىش</string>
+    <string name="CollieDebugLog__copy_name">نامىنى كۆچۈر</string>
+    <string name="CollieDebugLog__copied">كۆپەيتىلدى</string>
+    <string name="CollieDebugLog__error_save">سازلاش خاتىرىسىنى ساقلىيالمىدى. قايتا سىناڭ.</string>
+    <string name="CollieDebugLog__error_share">سازلاش خاتىرىسىنى ھەمبەھىرلەشكە تەييارلىيالمىدى. قايتا سىناڭ.</string>
+    <string name="CollieDebugLog__error_no_text_viewer">تېكىست ھۆججەتلىرىنى ئاچىدىغان ئەپ ئورنىتىلمىغان.</string>
+    <string name="CollieDebugLog__error_no_browser">Collie ياردىمىنى ئاچىدىغان توركۆرگۈچ ئورنىتىلمىغان.</string>
+    <string name="CollieDebugLog__dismiss_error">ئېتىش</string>
+    <string name="CollieDebugLog__share_chooser_title">خاتىرىنى ھەمبەھىرلەش</string>
+    <string name="CollieDebugLog__email_chooser_title">ياردەم ئېلخېتى ئەۋەتىش</string>
+    <string name="CollieDebugLog__clipboard_label">سازلاش خاتىرىسى ھۆججەت نامى</string>
+    <string name="CollieDebugLog__self_verification_title">ئاپتوماتىك ئاچقۇچ دەلىللەشنى ھازىر ئىشلەتكىلى بولمايدۇ</string>
+    <string name="CollieDebugLog__self_verification_body">ئاپتوماتىك ئاچقۇچ دەلىللەشنى بۇ ئۈسكۈنىدە تاماملىغىلى بولمىدى. دىئاگنوز تەپسىلاتىنى كۆرۈش ئۈچۈن يەرلىك سازلاش خاتىرىسىنى ئېچىڭ ياكى ياردەم ئۈچۈن Collie ياردەم ئەترىتى بىلەن ئالاقىلىشىڭ.</string>
+    <string name="CollieDebugLog__open_debug_log">سازلاش خاتىرىسىنى ئېچىش</string>
+    <string name="CollieDebugLog__no_thanks">ياق، رەھمەت</string>
+    <string name="CollieDebugLog__contact_support_title">سازلاش خاتىرىسى</string>
+    <string name="CollieDebugLog__contact_support_body">سازلاش خاتىرىسىنىڭ بىر نۇسخىسىنى ساقلاڭ. خالىسىڭىز ئۇنى Collie ياردەم ئەترىتى بىلەن ھەمبەھىرلىيەلەيسىز.</string>
+    <string name="CollieDebugLog__help_include_local_log_note">ھەمبەھىرلىمىگۈچە سازلاش خاتىرىسى بۇ ئۈسكۈنىدە قالىدۇ.</string>
+    <string name="CollieDebugLog__help_email_debug_log_attached">سازلاش خاتىرىسى قوشۇلدى: %1$s</string>
+    <string name="CollieDebugLog__help_could_not_prepare_log">سازلاش خاتىرىسىنى تەييارلىيالمىدى. ئۇنى ياردەم &gt; سازلاش خاتىرىسى دىن ساقلىسىڭىز بولىدۇ.</string>
+</resources>

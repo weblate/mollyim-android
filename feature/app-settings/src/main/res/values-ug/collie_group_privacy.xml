@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__privacy">مەخپىيەتلىك</string>
+    <string name="GroupPrivacySettings__title">گۇرۇپپىلار</string>
+    <string name="GroupPrivacySettings__summary">بۇ ئۈسكۈنىدە كىملەرنىڭ يېڭى گۇرۇپپا قوشۇشلىرى تەكشۈرۈشىڭىزگە موھتاجلىقىنى تاللاڭ.</string>
+    <string name="GroupPrivacySettings__who_can_add">كىملەر مېنى تەكشۈرۈشسىز قوشالايدۇ؟</string>
+    <string name="GroupPrivacySettings__signal_default">مەۋجۇت Signal ھەرىكىتى</string>
+    <string name="GroupPrivacySettings__signal_default_description">ئىشىنىدىغان كىشىلەر ۋە گۇرۇپپىلار ئۈچۈن Signal نىڭ ئادەتتىكى تەكشۈرۈشلىرىنى ئىشلەت.</string>
+    <string name="GroupPrivacySettings__contacts">بۇ ئۈسكۈنىدىكى ئالاقەداشلار</string>
+    <string name="GroupPrivacySettings__contacts_description">بۇ ئۈسكۈنىنىڭ ئالاقەداشلىرىدا ساقلانغان كىشىلەرنىڭ قوشۇشىغا يول قوي. باشقا قوشۇشلار تەكشۈرۈشىڭىزنى تەلەپ قىلىدۇ.</string>
+    <string name="GroupPrivacySettings__selected">پەقەت مەن تاللىغان كىشىلەر</string>
+    <string name="GroupPrivacySettings__selected_description">پەقەت تۆۋەندە تىزىلغان كىشىلەرنىڭ قوشۇشىغىلا يول قوي. باشقا ھەممەيلەن تەكشۈرۈشىڭىزنى تەلەپ قىلىدۇ.</string>
+    <string name="GroupPrivacySettings__ask">ھەر قېتىم سورا</string>
+    <string name="GroupPrivacySettings__ask_description">بۇ ئۈسكۈنىدە گۇرۇپپىنى ئىشلىتىشتىن بۇرۇن ھەر بىر يېڭى گۇرۇپپا قوشۇشنى تەكشۈر.</string>
+    <string name="GroupPrivacySettings__local_scope">بۇ تەڭشەكلەر پەقەت مۇشۇ Collie قاچىلىمىسىغىلا قوللىنىلىدۇ. ئۇلار بىرەر كىشىنىڭ مۇلازىمەتتە ھېساباتىڭىزنى قوشۇشىنى توسمايدۇ ياكى باغلانغان ئۈسكۈنىلىرىڭىزنىڭ ھەرىكىتىنى ئۆزگەرتمەيدۇ.</string>
+    <string name="GroupPrivacySettings__review_scope">بۇ تەڭشەكنى ئۆزگەرتكەندە تەكشۈرۈش ئۈچۈن تۇتۇپ قېلىنغان گۇرۇپپىلار شۇ پېتى قالىدۇ. تەكشۈرۈش ئۈچۈن گۇرۇپپىنى ئېچىڭ. قوبۇل قىلىشنى تەلەپ قىلىدىغان تەكلىپلەر، سىز تاللىغان كىشىدىن بولسىمۇ، يەنىلا تەستىقىڭىزغا موھتاج.</string>
+    <string name="GroupPrivacySettings__contacts_permission">ئالاقەداش زىيارىتى تاقاق. Collie بۇ ئۈسكۈنىدە كىملەرنىڭ ساقلانغانلىقىنى دەلىللىيەلمەيدۇ، شۇڭا يېڭى قوشۇشلار تەكشۈرۈشىڭىزگە موھتاج بولىدۇ. Android نىڭ ئەپ ئىجازەتلىرىدە ئالاقەداش زىيارىتىگە يول قويالايسىز.</string>
+    <string name="GroupPrivacySettings__unknown_actor">ئەگەر Collie سىزنى كىمنىڭ قوشقانلىقىنى تونۇيالمىسا، گۇرۇپپا تەكشۈرۈشىڭىزنى تەلەپ قىلىدۇ. بىرەرسىنى تاللاش چەكلەشنى ھەرگىز بىكار قىلمايدۇ.</string>
+    <string name="GroupPrivacySettings__chosen_people">تاللانغان كىشىلەر</string>
+    <string name="GroupPrivacySettings__choose_people">كىشىلەرنى تاللا</string>
+    <string name="GroupPrivacySettings__choose_people_description">تونۇيدىغان تىزىملاتقان كىشىلەرنى قوشۇڭ. ئۇلارنى تۆۋەندە چىقىرىۋەتەلەيسىز.</string>
+    <string name="GroupPrivacySettings__empty_list">ھېچكىم تاللانمىغان. يېڭى گۇرۇپپا قوشۇشلىرى تەكشۈرۈشىڭىزگە موھتاج بولىدۇ.</string>
+    <string name="GroupPrivacySettings__unavailable_person">ئالاقەداشنى ئىشلەتكىلى بولمايدۇ</string>
+    <string name="GroupPrivacySettings__contact_details_unavailable">ئالاقەداش تەپسىلاتىنى ئىشلەتكىلى بولمايدۇ</string>
+    <string name="GroupPrivacySettings__person_ineligible">ھازىر لاياقەتلىك ئەمەس. بۇ كىشىنىڭ قوشۇشلىرى يەنىلا تەكشۈرۈشكە موھتاج.</string>
+    <string name="GroupPrivacySettings__remove_person">%1$s نى تاللانغان كىشىلەردىن چىقىرىۋەت</string>
+    <string name="GroupPrivacySettings__loading">گۇرۇپپا تەڭشەكلىرىنى يۈكلەۋاتىدۇ…</string>
+    <string name="GroupPrivacySettings__saving">ساقلاۋاتىدۇ…</string>
+    <string name="GroupPrivacySettings__load_failed">گۇرۇپپا تەڭشەكلىرىنى يۈكلىيەلمىدى. قايتا سىناڭ.</string>
+    <string name="GroupPrivacySettings__save_failed">بۇ ئۆزگىرىشنى ساقلىيالمىدى. ئالدىنقى تەڭشىكىڭىز يەنىلا كۆرۈنۈپ تۇرىدۇ.</string>
+    <string name="GroupPrivacySettings__retry">قايتا سىناڭ</string>
+    <string name="ChooseGroupPeople__description">«پەقەت مەن تاللىغان كىشىلەر» تاللانغاندا سىزنى تەكشۈرۈشسىز قوشالايدىغان تىزىملاتقان كىشىلەرنى تاللاڭ. بۇ ئۇلارغا ئۇچۇر ئەۋەتمەيدۇ.</string>
+    <string name="ChooseGroupPeople__add">كىشىلەرنى قوش</string>
+    <plurals name="ChooseGroupPeople__selected">
+        <item quantity="other">%1$d كىشى تاللاندى</item>
+    </plurals>
+    <string name="ChooseGroupPeople__ineligible">مەلۇم Signal كىملىكى بار تىزىملاتقان شەخسنى تاللاڭ. چەكلەنگەن ياكى يوشۇرۇن كىشىلەر، ئۆز ھېساباتىڭىز ۋە گۇرۇپپىلارنى قوشقىلى بولمايدۇ.</string>
+    <string name="ChooseGroupPeople__identity_changed">تاللانغان كىشىنىڭ كىملىكى ياكى ھالىتى ئۆزگەردى. كەينىگە قايتىپ قايتا تاللاڭ. ھېچكىم قوشۇلمىدى.</string>
+    <string name="ChooseGroupPeople__save_failed">بۇ ئۆزگىرىشنىڭ ساقلانغانلىقىنى جەزملىيەلمىدى. قايتا سىناشتىن بۇرۇن تىزىملىكنى قايتا يۈكلەش ئۈچۈن كەينىگە قايتىڭ.</string>
+</resources>

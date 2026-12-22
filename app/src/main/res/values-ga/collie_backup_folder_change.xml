@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupFolderChange__changed">Sábhálfar cúltacaí nua san fhillteán seo. Fanfaidh cúltacaí níos luaithe sa seanfhillteán.</string>
+    <string name="BackupFolderChange__changed_round_sync">Sábhálfar cúltacaí nua san fhillteán seo. Fanfaidh cúltacaí níos luaithe sa seanfhillteán. Nuashonraigh do thasc Round Sync chun cóipeáil ón bhfillteán nua.</string>
+    <string name="BackupFolderChange__failed">Ní féidir le Collie sábháil san fhillteán sin. Níor athraíodh d’fhillteán cúltacaí.</string>
+</resources>

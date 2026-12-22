@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaOverviewScreen__remove_attachment">قوشۇمچە ھۆججەتنى چىقىرىۋېتىپ، ئۇچۇرنى ساقلا</string>
+    <string name="MediaOverviewScreen__remove_files">ھۆججەتلەرنى چىقىرىۋەت</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_title">
+        <item quantity="other">قوشۇمچىلارنى چىقىرىۋېتەمسىز؟</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_message">
+        <item quantity="other">بۇ %1$d قوشۇمچە ھۆججەتنى بۇ ئۈسكۈنىدىكى ئۇچۇرلىرىدىن چىقىرىۋېتەمسىز؟ ئۇچۇرلار، تېكىست ۋە ئىنكاسلار «قوشۇمچە چىقىرىۋېتىلدى» بەلگىسى بىلەن ساقلىنىدۇ.\n\nبۇنى بۇ يەردە ئەسلىگە كەلتۈرگىلى بولمايدۇ. باشقا ئۈسكۈنىلەر، باشقا ئۇچۇرلار، تەھرىرلەش تارىخى ۋە مەۋجۇت زاپاسلاردىكى نۇسخىلار ساقلىنىدۇ.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_button">
+        <item quantity="other">قوشۇمچە ھۆججەتلەرنى چىقىرىۋەت</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__removing_attachments">
+        <item quantity="other">قوشۇمچىلار چىقىرىلىۋاتىدۇ…</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_complete">
+        <item quantity="other">ئۇچۇرلار ساقلاندى</item>
+    </plurals>
+    <string name="MediaOverviewScreen__remove_attachments_partial">بەزى قوشۇمچە ھۆججەتلەر ساقلاندى</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_error">
+        <item quantity="other">قوشۇمچە ھۆججەتلەرنى چىقىرىۋەتكىلى بولمىدى</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_result">
+        <item quantity="other">%2$d قوشۇمچە ھۆججەتتىن %1$d نى چىقىرىۋەتتى. ئۇچۇرلىرىڭىز ۋە تېكىستلەر ساقلاندى.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_skipped">
+        <item quantity="other">%1$d قوشۇمچە ھۆججەت بۇرۇن چىقىرىۋېتىلگەن ياكى ئەمدى ماس كەلمەيدۇ. %2$d نى چىقىرىۋەتكىلى بولمىدى. قالغان ھۆججەتلەرنى تاللاپ قايتا سىنىسىڭىز بولىدۇ.</item>
+    </plurals>
+</resources>

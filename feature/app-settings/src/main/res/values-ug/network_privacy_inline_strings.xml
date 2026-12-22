@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="network_privacy_inline__not_checked">تور باغلىنىش سىنىقى ئىجرا قىلىنمىدى.</string>
+    <string name="network_privacy_inline__checking">باغلىنىشنى تەكشۈرۈۋاتىدۇ…</string>
+    <string name="network_privacy_inline__checking_through_proxy">سەپلەنگەن ۋاكالەتچى ئارقىلىق تەكشۈرۈۋاتىدۇ…</string>
+    <string name="network_privacy_inline__test_succeeded">باغلىنىش سىنىقى مۇۋەپپەقىيەتلىك بولدى.</string>
+    <string name="network_privacy_inline__test_failed">باغلىنىش سىنىقى مەغلۇپ بولدى. تور ۋە ۋاكالەتچى تەڭشەكلىرىڭىزنى تەكشۈرۈڭ.</string>
+    <string name="network_privacy_inline__proxy_not_configured">ۋاكالەتچى سەپلەنمىگەن</string>
+    <string name="network_privacy_inline__proxy_orbot_configured">Orbot سەپلەنگەن</string>
+    <string name="network_privacy_inline__proxy_socks5_configured">SOCKS5 %1$s:%2$d دا سەپلەنگەن</string>
+</resources>

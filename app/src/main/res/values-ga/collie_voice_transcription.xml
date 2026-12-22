@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceTranscription__model_busy">Tá socrú na samhla gnóthach. Triail arís ar ball.</string>
+    <string name="CollieVoiceTranscription__transcribe">Tras-scríobh nóta gutha</string>
+    <string name="CollieVoiceTranscription__transcribe_short">Tras-scríobh</string>
+    <string name="CollieVoiceTranscription__install_model">Suiteáil samhail tras-scríofa</string>
+    <string name="CollieVoiceTranscription__install_model_short">Suiteáil samhail</string>
+    <string name="CollieVoiceTranscription__install_model_description">Suiteáil samhail ar an ngléas chun nótaí gutha a thras-scríobh</string>
+    <string name="CollieVoiceTranscription__model_sheet_title">Tras-scríbhinní ar an ngléas</string>
+    <string name="CollieVoiceTranscription__installing_model">Samhail á suiteáil…</string>
+    <string name="CollieVoiceTranscription__activating_model">Samhail á gníomhachtú…</string>
+    <string name="CollieVoiceTranscription__checking_model">Samhail á seiceáil…</string>
+    <string name="CollieVoiceTranscription__model_choice_description">Íoslódáil an tsamhail, nó roghnaigh comhad na samhla cainte agus ansin comhad na samhla gníomhaíochta gutha.</string>
+    <string name="CollieVoiceTranscription__model_attribution">Aithint cainte: tinyasr le dkaraush agus rannpháirtithe, GPL-3.0-or-later. Brath gníomhaíochta gutha: Silero VAD. Cárta samhla: https://huggingface.co/TelegramMessenger/TinyASR</string>
+    <string name="CollieVoiceTranscription__download_model">Íoslódáil samhail</string>
+    <string name="CollieVoiceTranscription__import_model">Roghnaigh comhaid samhla</string>
+    <string name="CollieVoiceTranscription__model_paused">Íoslódáil na samhla ar sos</string>
+    <string name="CollieVoiceTranscription__pause">Sos</string>
+    <string name="CollieVoiceTranscription__resume">Lean ar aghaidh</string>
+    <string name="CollieVoiceTranscription__cancel_model_install">Cuir suiteáil na samhla ar ceal</string>
+    <string name="CollieVoiceTranscription__model_unavailable">Níl an tsamhail tras-scríofa ar fáil.</string>
+    <string name="CollieVoiceTranscription__manage_model">Bainistigh an tsamhail</string>
+    <string name="CollieVoiceTranscription__transcribing">Nóta gutha á thras-scríobh…</string>
+    <string name="CollieVoiceTranscription__transcribing_short">Á thras-scríobh…</string>
+    <string name="CollieVoiceTranscription__streaming_transcript">Tras-scríobh ar siúl</string>
+    <string name="CollieVoiceTranscription__cancel">Cuir ar ceal</string>
+    <string name="CollieVoiceTranscription__failed">Níorbh fhéidir an tras-scríobh a chríochnú.</string>
+    <string name="CollieVoiceTranscription__retry">Triail arís</string>
+    <string name="CollieVoiceTranscription__transcript">Tras-scríbhinn</string>
+    <string name="CollieVoiceTranscription__time_markers">Réamhamharc marcanna ama</string>
+    <string name="CollieVoiceTranscription__copy">Cóipeáil</string>
+    <string name="CollieVoiceTranscription__copied">Cóipeáilte</string>
+    <string name="CollieVoiceTranscription__copy_transcript">Cóipeáil an tras-scríbhinn iomlán</string>
+    <string name="CollieVoiceTranscription__expand">Leathnaigh tras-scríbhinn</string>
+    <string name="CollieVoiceTranscription__collapse">Laghdaigh tras-scríbhinn</string>
+    <string name="CollieVoiceTranscription__show_more">Taispeáin an tras-scríbhinn iomlán</string>
+    <string name="CollieVoiceTranscription__show_more_short">Tuilleadh</string>
+    <string name="CollieVoiceTranscription__show_less_short">Níos lú</string>
+    <string name="CollieVoiceTranscription__seek_at">Bog an fhuaim go %1$s</string>
+    <string name="CollieVoiceTranscription__playing_segment">Á sheinm faoi láthair</string>
+    <string name="CollieVoiceTranscription__expanded_state">Leathnaithe</string>
+    <string name="CollieVoiceTranscription__collapsed_state">Laghdaithe</string>
+    <string name="CollieVoiceTranscription__no_speech">Níor braitheadh aon chaint</string>
+</resources>

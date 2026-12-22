@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CallPermissions__calling_restricted">Níl glaonna ar fáil faoi do cheadanna glaonna reatha. Féach ar Socruithe → Collie → Cosaint bhreise → Glaonna.</string>
+    <string name="CallPermissions__calling_disabled_on_device">Tá glaonna díchumasaithe ar an ngléas seo</string>
+    <string name="CallPermissions__starting_call">Glao á thosú…</string>
+</resources>

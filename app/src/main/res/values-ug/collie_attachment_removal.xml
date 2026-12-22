@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieAttachmentRemoval_action">قوشۇمچە ھۆججەتلەرنى چىقىرىۋېتىپ، ئۇچۇرنى ساقلا</string>
+    <string name="CollieAttachmentRemoval_short_action">ھۆججەتلەرنى چىقىرىۋەت</string>
+    <string name="CollieAttachmentRemoval_confirm">قوشۇمچىلارنى چىقىرىۋېتەمسىز؟</string>
+    <plurals name="CollieAttachmentRemoval_confirmation">
+        <item quantity="other">بۇ %1$d قوشۇمچە ھۆججەتنى بۇ ئۈسكۈنىدىكى ئۇچۇرلىرىدىن چىقىرىۋېتەمسىز؟ ئۇچۇرلار، تېكىست ۋە ئىنكاسلار «قوشۇمچە چىقىرىۋېتىلدى» بەلگىسى بىلەن ساقلىنىدۇ.\n\nبۇنى بۇ يەردە ئەسلىگە كەلتۈرگىلى بولمايدۇ. باشقا ئۈسكۈنىلەر، باشقا ئۇچۇرلار، تەھرىرلەش تارىخى ۋە مەۋجۇت زاپاسلاردىكى نۇسخىلار ساقلىنىدۇ.</item>
+    </plurals>
+    <string name="CollieAttachmentRemoval_remove">قوشۇمچە ھۆججەتلەرنى چىقىرىۋەت</string>
+    <string name="CollieAttachmentRemoval_progress">قوشۇمچىلار چىقىرىلىۋاتىدۇ</string>
+    <string name="CollieAttachmentRemoval_complete">ئۇچۇرلار ساقلاندى</string>
+    <string name="CollieAttachmentRemoval_partial">بەزى قوشۇمچە ھۆججەتلەر ساقلاندى</string>
+    <string name="CollieAttachmentRemoval_error">قوشۇمچە ھۆججەتلەرنى چىقىرىۋەتكىلى بولمىدى</string>
+    <string name="CollieAttachmentRemoval_result">%2$d قوشۇمچە ھۆججەتتىن %1$d نى چىقىرىۋەتتى. ئۇچۇرلىرىڭىز ۋە تېكىستلەر ساقلاندى.</string>
+    <string name="CollieAttachmentRemoval_skipped">%1$d قوشۇمچە ھۆججەت بۇرۇن چىقىرىۋېتىلگەن ياكى ئەمدى ماس كەلمەيدۇ. %2$d نى چىقىرىۋەتكىلى بولمىدى. قالغان ھۆججەتلەرنى تاللاپ قايتا سىنىسىڭىز بولىدۇ.</string>
+    <string name="CollieAttachmentRemoval_removed">قوشۇمچە ھۆججەت چىقىرىۋېتىلدى</string>
+    <string name="CollieAttachmentRemoval_removed_short">چىقىرىۋېتىلدى</string>
+    <string name="CollieAttachmentRemoval_interrupted">مەشغۇلات ئۈزۈلۈپ قالدى</string>
+    <string name="CollieAttachmentRemoval_interrupted_message">نەتىجىسى كۆرسىتىلىشتىن بۇرۇن مەشغۇلات توختىدى. بەزى تۈرلەر بۇرۇنلا چىقىرىۋېتىلگەن بولۇشى مۇمكىن. قايتا سىناشتىن بۇرۇن قالغان ۋاسىتىلەرنى تەكشۈرۈڭ.</string>
+    <string name="CollieAttachmentRemoval_removed_explanation">بۇ قوشۇمچە ھۆججەت بۇ ئۈسكۈنىدىكى بۇ ئۇچۇردىن چىقىرىۋېتىلگەن. ئۇنىڭ ئۇچۇرى ۋە تېكىستى ساقلاندى.</string>
+    <string name="CollieAttachmentRemoval_unavailable">بۇ قوشۇمچە ھۆججەتنى ھازىر چىقىرىۋەتكىلى بولمايدۇ. ئۇنىڭ ئۇچۇرى ئۆزگەرتىلمىدى.</string>
+    <string name="CollieAttachmentRemoval_success">قوشۇمچە ھۆججەت چىقىرىۋېتىلدى. ئۇچۇر ۋە تېكىست ساقلاندى.</string>
+    <string name="CollieAttachmentRemoval_delete_error">بەزى تۈرلەرنى ئۆچۈرگىلى بولمىدى. قايتا سىناشتىن بۇرۇن قالغان ۋاسىتىلەرنى تەكشۈرۈڭ.</string>
+</resources>

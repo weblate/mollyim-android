@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupAdmission__refresh_membership">ئەزالىقنى تەكشۈر</string>
+    <string name="MessageRequestBottomView_group_admission_checking">گۇرۇپپا تەكلىپ تەڭشەكلىرىڭىز ئەزالار تەكشۈرۈلگۈچە بۇ گۇرۇپپىنى تۇتۇپ تۇرىدۇ. قوشۇلۇشتىن بۇرۇن كىملەرنىڭ بارلىقىنى كۆرۈش ئۈچۈن ئەزالىقنى تەكشۈرۈڭ.</string>
+    <string name="MessageRequestBottomView_group_admission_review">گۇرۇپپا تەكلىپ تەڭشەكلىرىڭىز بۇ گۇرۇپپىنى تەكشۈرۈش ئۈچۈن تۇتۇپ قالدى. قوشۇلۇش ۋە ئەزالار بىلەن ئىسمىڭىز ھەم سۈرىتىڭىزنى ھەمبەھىرلەش ئۈچۈن قوبۇل قىلىڭ.</string>
+</resources>

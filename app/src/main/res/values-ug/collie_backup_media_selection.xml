@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupMediaSelection__title">بۇ زاپاس ئۈچۈن ۋاسىتىلەرنى تاللاڭ</string>
+    <string name="BackupMediaSelection__description">ئۇچۇر تېكىستى، ئىزاھلار، چاپلاق ئۇچۇرلىرى ۋە پاراڭ تام قەغەزلىرى ساقلىنىدۇ. كىرگۈزۈلمىگەن ئۇچۇر قوشۇمچە ھۆججەتلىرى ئەسلىگە كەلتۈرگەندىن كېيىن «ئىشلەتكىلى بولمايدۇ» دەپ كۆرۈنىدۇ.</string>
+    <string name="BackupMediaSelection__none_selected">تىزىمدىكى بارلىق ئۇچۇر ۋاسىتە تۈرلىرى بۇ زاپاسقا كىرگۈزۈلمەيدۇ.</string>
+    <string name="BackupMediaSelection__photos">سۈرەتلەر ۋە سۈرەت ئالدىن كۆرۈنۈشلىرى</string>
+    <string name="BackupMediaSelection__videos">سىنلەر</string>
+    <string name="BackupMediaSelection__audio">ئاۋاز ۋە ئۈن ئۇچۇرلار</string>
+    <string name="BackupMediaSelection__files">باشقا ھۆججەتلەر</string>
+    <string name="BackupMediaSelection__connection_changed">Barkup باغلىنىشى ئۆزگەردى. زاپاسلاشنى باشلاش ئۈچۈن Barkup نى قايتا ئېچىڭ.</string>
+    <string name="BackupMediaSelection__queueing">نۆۋەتكە قويۇۋاتىدۇ…</string>
+    <string name="BackupMediaSelection__rotation_in_progress">زاپاس ئەسلىگە كەلتۈرۈش ئاچقۇچى يېڭىلىنىۋاتىدۇ. يېڭىلاش تاماملانغاندىن كېيىن قايتا سىناڭ.</string>
+    <string name="BackupMediaSelection__queue_failed">زاپاسلاشنى نۆۋەتكە قويالمىدى. قايتا سىناڭ.</string>
+</resources>

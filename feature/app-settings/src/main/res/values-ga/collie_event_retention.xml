@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ManageStorageSettings__expire_timer_notices">Uath-scrios fógraí athraithe amadóra</string>
+    <string name="ManageStorageSettings__expire_timer_notices_description">Ar an ngléas seo, téann fógraí nua in éag tar éis an amadóra a fhógraíonn siad. Úsáideann fógraí a mhúchann an t-amadóir an t-amadóir roimhe sin. Is féidir leat é seo a shárú i ngach comhrá.</string>
+</resources>

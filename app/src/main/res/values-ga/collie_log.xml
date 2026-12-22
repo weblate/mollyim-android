@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieLog__title">Loga tionscadail</string>
+    <string name="CollieWhatsNew__tab_this_update">An nuashonrú seo</string>
+    <string name="CollieWhatsNew__tab_project_log">Loga tionscadail</string>
+    <string name="CollieWhatsNew__see_project_log">Féach gach athrú</string>
+    <string name="CollieLog__intro">Athruithe san aip seo, na cinn is nuaí ar dtús.</string>
+    <string name="CollieLog__development_build">Leagan forbartha</string>
+    <string name="CollieLog__unavailable">Níl nótaí eisiúna don leagan seo ar fáil.</string>
+    <string name="CollieLog__no_changes">Níl aon athruithe liostaithe don leagan seo.</string>
+    <string name="CollieLog__your_version">Do leagan</string>
+    <plurals name="CollieLog__changes">
+        <item quantity="one">%1$d athrú</item>
+        <item quantity="two">%1$d athrú</item>
+        <item quantity="few">%1$d athrú</item>
+        <item quantity="many">%1$d n-athrú</item>
+        <item quantity="other">%1$d athrú</item>
+    </plurals>
+    <string name="CollieLog__expand">Taispeáin athruithe</string>
+    <string name="CollieLog__collapse">Folaigh athruithe</string>
+    <string name="CollieLog__details_on_github">Sonraí ar GitHub</string>
+    <string name="CollieLog__links_note">Osclaítear sonraí ar GitHub i do bhrabhsálaí, nach n-úsáideann seachfhreastalaí Collie.</string>
+    <string name="CollieLog__topic_setup">Socrú</string>
+    <string name="CollieLog__topic_push">Brúfhógraí</string>
+    <string name="CollieLog__topic_notifications">Fógraí</string>
+    <string name="CollieLog__topic_backups">Cúltacaí</string>
+    <string name="CollieLog__topic_privacy">Príobháideachas</string>
+    <string name="CollieLog__topic_security">Slándáil</string>
+    <string name="CollieLog__topic_updates">Nuashonruithe</string>
+    <string name="CollieLog__topic_settings">Socruithe</string>
+    <string name="CollieLog__topic_devices">Gléasanna nasctha</string>
+    <string name="CollieLog__topic_look">Cuma</string>
+    <string name="CollieLog__topic_signal">Signal</string>
+    <string name="CollieLog__topic_fixes">Deisiúcháin</string>
+</resources>

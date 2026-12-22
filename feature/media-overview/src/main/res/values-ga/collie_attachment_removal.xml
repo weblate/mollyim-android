@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaOverviewScreen__remove_attachment">Bain ceangaltán, coinnigh teachtaireacht</string>
+    <string name="MediaOverviewScreen__remove_files">Bain comhaid</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_title">
+        <item quantity="one">Bain ceangaltán?</item>
+        <item quantity="two">Bain ceangaltáin?</item>
+        <item quantity="few">Bain ceangaltáin?</item>
+        <item quantity="many">Bain ceangaltáin?</item>
+        <item quantity="other">Bain ceangaltáin?</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_message">
+        <item quantity="one">Bain an ceangaltán seo as a theachtaireacht ar an ngléas seo? Fanfaidh an teachtaireacht, an téacs agus na freagairtí, le marc go bhfuil an ceangaltán bainte.\n\nNí féidir é seo a chealú anseo. Coinnítear cóipeanna ar ghléasanna eile, i dteachtaireachtaí eile, i stair eagarthóireachta agus i gcúltacaí reatha.</item>
+        <item quantity="two">Bain an %1$d cheangaltán seo as a gcuid teachtaireachtaí ar an ngléas seo? Fanfaidh na teachtaireachtaí, an téacs agus na freagairtí, le marcanna go bhfuil na ceangaltáin bainte.\n\nNí féidir é seo a chealú anseo. Coinnítear cóipeanna ar ghléasanna eile, i dteachtaireachtaí eile, i stair eagarthóireachta agus i gcúltacaí reatha.</item>
+        <item quantity="few">Bain na %1$d cheangaltán seo as a gcuid teachtaireachtaí ar an ngléas seo? Fanfaidh na teachtaireachtaí, an téacs agus na freagairtí, le marcanna go bhfuil na ceangaltáin bainte.\n\nNí féidir é seo a chealú anseo. Coinnítear cóipeanna ar ghléasanna eile, i dteachtaireachtaí eile, i stair eagarthóireachta agus i gcúltacaí reatha.</item>
+        <item quantity="many">Bain na %1$d gceangaltán seo as a gcuid teachtaireachtaí ar an ngléas seo? Fanfaidh na teachtaireachtaí, an téacs agus na freagairtí, le marcanna go bhfuil na ceangaltáin bainte.\n\nNí féidir é seo a chealú anseo. Coinnítear cóipeanna ar ghléasanna eile, i dteachtaireachtaí eile, i stair eagarthóireachta agus i gcúltacaí reatha.</item>
+        <item quantity="other">Bain na %1$d ceangaltán seo as a gcuid teachtaireachtaí ar an ngléas seo? Fanfaidh na teachtaireachtaí, an téacs agus na freagairtí, le marcanna go bhfuil na ceangaltáin bainte.\n\nNí féidir é seo a chealú anseo. Coinnítear cóipeanna ar ghléasanna eile, i dteachtaireachtaí eile, i stair eagarthóireachta agus i gcúltacaí reatha.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_button">
+        <item quantity="one">Bain ceangaltán</item>
+        <item quantity="two">Bain ceangaltáin</item>
+        <item quantity="few">Bain ceangaltáin</item>
+        <item quantity="many">Bain ceangaltáin</item>
+        <item quantity="other">Bain ceangaltáin</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__removing_attachments">
+        <item quantity="one">Ceangaltán á bhaint…</item>
+        <item quantity="two">Ceangaltáin á mbaint…</item>
+        <item quantity="few">Ceangaltáin á mbaint…</item>
+        <item quantity="many">Ceangaltáin á mbaint…</item>
+        <item quantity="other">Ceangaltáin á mbaint…</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_complete">
+        <item quantity="one">Teachtaireacht coinnithe</item>
+        <item quantity="two">Teachtaireachtaí coinnithe</item>
+        <item quantity="few">Teachtaireachtaí coinnithe</item>
+        <item quantity="many">Teachtaireachtaí coinnithe</item>
+        <item quantity="other">Teachtaireachtaí coinnithe</item>
+    </plurals>
+    <string name="MediaOverviewScreen__remove_attachments_partial">Coinníodh roinnt ceangaltán</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_error">
+        <item quantity="one">Níorbh fhéidir ceangaltán a bhaint</item>
+        <item quantity="two">Níorbh fhéidir ceangaltáin a bhaint</item>
+        <item quantity="few">Níorbh fhéidir ceangaltáin a bhaint</item>
+        <item quantity="many">Níorbh fhéidir ceangaltáin a bhaint</item>
+        <item quantity="other">Níorbh fhéidir ceangaltáin a bhaint</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_result">
+        <item quantity="one">Baineadh %1$d as %2$d cheangaltán. Coinníodh do theachtaireacht agus do théacs.</item>
+        <item quantity="two">Baineadh %1$d as %2$d cheangaltán. Coinníodh do theachtaireachtaí agus do théacs.</item>
+        <item quantity="few">Baineadh %1$d as %2$d cheangaltán. Coinníodh do theachtaireachtaí agus do théacs.</item>
+        <item quantity="many">Baineadh %1$d as %2$d gceangaltán. Coinníodh do theachtaireachtaí agus do théacs.</item>
+        <item quantity="other">Baineadh %1$d as %2$d ceangaltán. Coinníodh do theachtaireachtaí agus do théacs.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_skipped">
+        <item quantity="one">Baineadh %1$d cheangaltán cheana nó níl sé incháilithe a thuilleadh. Níorbh fhéidir %2$d a bhaint. Is féidir leat na comhaid atá fágtha a roghnú agus triail arís.</item>
+        <item quantity="two">Baineadh %1$d cheangaltán cheana nó níl siad incháilithe a thuilleadh. Níorbh fhéidir %2$d a bhaint. Is féidir leat na comhaid atá fágtha a roghnú agus triail arís.</item>
+        <item quantity="few">Baineadh %1$d cheangaltán cheana nó níl siad incháilithe a thuilleadh. Níorbh fhéidir %2$d a bhaint. Is féidir leat na comhaid atá fágtha a roghnú agus triail arís.</item>
+        <item quantity="many">Baineadh %1$d gceangaltán cheana nó níl siad incháilithe a thuilleadh. Níorbh fhéidir %2$d a bhaint. Is féidir leat na comhaid atá fágtha a roghnú agus triail arís.</item>
+        <item quantity="other">Baineadh %1$d ceangaltán cheana nó níl siad incháilithe a thuilleadh. Níorbh fhéidir %2$d a bhaint. Is féidir leat na comhaid atá fágtha a roghnú agus triail arís.</item>
+    </plurals>
+</resources>

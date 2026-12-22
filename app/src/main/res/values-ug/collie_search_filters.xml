@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSearch__filters_content_description">ئۇچۇر ئىزدەش سۈزگۈچلىرى</string>
+    <string name="CollieSearch__from_chip">ئەۋەتكۈچى</string>
+    <string name="CollieSearch__from_chip_active">ئەۋەتكۈچى: %1$s</string>
+    <string name="CollieSearch__from_author_title">ئەۋەتكۈچىدىن</string>
+    <string name="CollieSearch__anyone">ھەركىم</string>
+    <string name="CollieSearch__choose_person">ئادەم تاللا</string>
+    <string name="CollieSearch__date_chip">چېسلا</string>
+    <string name="CollieSearch__date_range_active">%1$s – %2$s</string>
+    <string name="CollieSearch__date_from_active">%1$s دىن باشلاپ</string>
+    <string name="CollieSearch__date_through_active">%1$s غىچە</string>
+    <string name="CollieSearch__date_last_7_days">ئاخىرقى 7 كۈن</string>
+    <string name="CollieSearch__date_last_30_days">ئاخىرقى 30 كۈن</string>
+    <string name="CollieSearch__date_range_invalid">باشلىنىش چېسلاسى ئاخىرقىدىن كېيىن بولماسلىقى كېرەك.</string>
+    <string name="CollieSearch__clear_chip">تازىلا</string>
+    <string name="CollieSearch__clear_start_date">باشلىنىش چېسلاسىنى تازىلا</string>
+    <string name="CollieSearch__clear_end_date">ئاخىرقى چېسلانى تازىلا</string>
+    <string name="CollieSearch__clear_author">ئەۋەتكۈچىنى تازىلا</string>
+</resources>

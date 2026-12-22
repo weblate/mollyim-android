@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSearch__filters_content_description">Scagairí cuardaigh teachtaireachtaí</string>
+    <string name="CollieSearch__from_chip">Ó</string>
+    <string name="CollieSearch__from_chip_active">Ó: %1$s</string>
+    <string name="CollieSearch__from_author_title">Ó údar</string>
+    <string name="CollieSearch__anyone">Aon duine</string>
+    <string name="CollieSearch__choose_person">Roghnaigh duine</string>
+    <string name="CollieSearch__date_chip">Dáta</string>
+    <string name="CollieSearch__date_range_active">%1$s – %2$s</string>
+    <string name="CollieSearch__date_from_active">Ó %1$s</string>
+    <string name="CollieSearch__date_through_active">Go dtí %1$s</string>
+    <string name="CollieSearch__date_last_7_days">7 lá anuas</string>
+    <string name="CollieSearch__date_last_30_days">30 lá anuas</string>
+    <string name="CollieSearch__date_range_invalid">Caithfidh an dáta tosaigh a bheith ar an dáta deiridh nó roimhe.</string>
+    <string name="CollieSearch__clear_chip">Glan</string>
+    <string name="CollieSearch__clear_start_date">Glan an dáta tosaigh</string>
+    <string name="CollieSearch__clear_end_date">Glan an dáta deiridh</string>
+    <string name="CollieSearch__clear_author">Glan an seoltóir</string>
+</resources>

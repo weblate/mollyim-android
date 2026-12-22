@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RemoteRecoverySettings__title">Glas agus scriosadh cianda</string>
+    <string name="RemoteRecoverySettings__summary">Cuir glas ar Collie nó scrios a chuid sonraí ó do ríomhaire.</string>
+    <string name="RemoteRecoverySettings__description">Má chailleann tú an guthán seo, úsáid Collie Pack ar do ríomhaire chun glas a chur ar Collie nó a chuid sonraí go léir a scriosadh. Leanann sé seo ag obair tar éis duit an guthán a dhínascadh ó Signal.</string>
+    <string name="RemoteRecoverySettings__auth_prompt">Díghlasáil chun glas agus scriosadh cianda a athrú</string>
+    <string name="RemoteRecoverySettings__scan">Scan cód ó Collie Pack</string>
+    <string name="RemoteRecoverySettings__scan_summary">I Collie Pack, oscail Glas agus scriosadh cianda agus roghnaigh Cuir guthán leis.</string>
+    <string name="RemoteRecoverySettings__enter_key">Cuir cód isteach ina ionad sin</string>
+    <string name="RemoteRecoverySettings__key_dialog_title">Cód ó Collie Pack</string>
+    <string name="RemoteRecoverySettings__key_dialog_label">Cód</string>
+    <string name="RemoteRecoverySettings__invalid_key">Ní cód ó Collie Pack é seo.</string>
+    <string name="RemoteRecoverySettings__key_dialog_action">Péireáil</string>
+    <string name="RemoteRecoverySettings__old_pairing">Úsáideann an guthán seo an seansocrú fós. Péireáil arís é chun an socrú sin a ionadú.</string>
+    <string name="RemoteRecoverySettings__status_choose">Péireáilte. Roghnaigh cad is féidir le do ríomhaire a dhéanamh.</string>
+    <string name="RemoteRecoverySettings__status_address">Ag fanacht le seoladh ó d’aip bhrú.</string>
+    <string name="RemoteRecoverySettings__status_approve">Faomh an guthán seo i Collie Pack. Seiceáil go dtaispeánann sé an cód gutháin céanna.</string>
+    <string name="RemoteRecoverySettings__status_ready">Réidh</string>
+    <string name="RemoteRecoverySettings__status_title">Stádas</string>
+    <string name="RemoteRecoverySettings__phone_code">Cód gutháin</string>
+    <string name="RemoteRecoverySettings__computer_code">Cód ríomhaire</string>
+    <string name="RemoteRecoverySettings__lock_title">Glas cianda</string>
+    <string name="RemoteRecoverySettings__lock_summary">Cuir glas ar Collie. Osclaíonn do phasfhocal arís é.</string>
+    <string name="RemoteRecoverySettings__lock_requires_passphrase">Cuir glas an phasfhocail ar siúl i socruithe Príobháideachais ar dtús.</string>
+    <string name="RemoteRecoverySettings__erase_title">Scriosadh cianda</string>
+    <string name="RemoteRecoverySettings__erase_summary">Scrios na sonraí Collie go léir ar an nguthán seo go buan.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_title">Ceadaigh scriosadh cianda?</string>
+    <string name="RemoteRecoverySettings__erase_confirm_body">Beidh do ríomhaire in ann gach teachtaireacht, eochair agus socrú Collie ar an nguthán seo a scriosadh gan ceist a chur anseo. Ní féidir é seo a chealú. Tá cúltaca Signal ar leithligh agus ní dhéantar duit é.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_action">Ceadaigh</string>
+    <string name="RemoteRecoverySettings__copy_details">Cóipeáil sonraí péireála</string>
+    <string name="RemoteRecoverySettings__copy_details_summary">Greamaigh isteach i Collie Pack iad mura dtaispeántar an guthán ansin.</string>
+    <string name="RemoteRecoverySettings__copied">Cóipeáilte</string>
+    <string name="RemoteRecoverySettings__remove">Bain péireáil</string>
+    <string name="RemoteRecoverySettings__remove_confirm_title">Bain péireáil?</string>
+    <string name="RemoteRecoverySettings__remove_confirm_body">Ní bheidh do ríomhaire in ann glas a chur ar Collie ná a chuid sonraí a scriosadh ar an nguthán seo a thuilleadh.</string>
+    <string name="RemoteRecoverySettings__remove_confirm_action">Bain</string>
+    <string name="RemoteRecoverySettings__delivery_note">Tagann orduithe nuair a bhíonn an guthán ar líne. Is féidir le Collie Pack a thaispeáint gur seoladh ordú, ach ní gur chuir an guthán i gcrích é. Is féidir le scriosadh a chealaíonn tú rith fós ar feadh timpeall 6 uair an chloig má seoladh cheana é.</string>
+    <string name="RemoteRecoverySettings__scan_instructions">Scan an cód a thaispeánann Collie Pack faoi Glas agus scriosadh cianda.</string>
+    <string name="RemoteRecoverySettings__error_no_push">Socraigh brúfhógraí i Collie ar dtús.</string>
+    <string name="RemoteRecoverySettings__error_no_account">Cláraigh nó nasc Signal ar an nguthán seo ar dtús.</string>
+    <string name="RemoteRecoverySettings__error_save_failed">Níorbh fhéidir an t-athrú a shábháil. Triail arís.</string>
+</resources>

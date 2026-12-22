@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSwipeToReply__title">Svaidhpeáil chun freagairt</string>
+    <string name="CollieSwipeToReply__left">Svaidhpeáil ar chlé</string>
+    <string name="CollieSwipeToReply__right">Svaidhpeáil ar dheis</string>
+    <string name="CollieSwipeToReply__left_short">Clé</string>
+    <string name="CollieSwipeToReply__right_short">Deas</string>
+</resources>

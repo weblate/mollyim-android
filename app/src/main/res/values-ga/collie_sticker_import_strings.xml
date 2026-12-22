@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StickerImport_create">Cruthaigh pacáiste greamán</string>
+    <string name="StickerImport_title">Ainm an phacáiste</string>
+    <string name="StickerImport_author">Údar</string>
+    <string name="StickerImport_emoji">Emoji don ghreamán %1$d</string>
+    <string name="StickerImport_publish">Uaslódáil pacáiste</string>
+    <string name="StickerImport_uploading">Pacáiste greamán á uaslódáil…</string>
+    <string name="StickerImport_created">Uaslódáladh an pacáiste greamán.</string>
+    <string name="StickerImport_failed">Níorbh fhéidir an pacáiste greamán a uaslódáil. Triail arís.</string>
+    <string name="StickerImport_invalid_selection">Níorbh fhéidir na híomhánna roghnaithe a úsáid. Roghnaigh suas le 200 íomhá statach PNG nó WebP.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RecoveryPinGuard__enter_current_pin">Cuir isteach do PIN reatha</string>
+    <string name="RecoveryPinGuard__incorrect_pin">PIN mícheart</string>
+    <string name="RecoveryPinGuard__no_pin">Caithfidh PIN reatha a bheith socraithe agus ar fáil ar an ngléas seo.</string>
+</resources>

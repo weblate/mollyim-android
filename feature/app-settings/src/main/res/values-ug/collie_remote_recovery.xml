@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RemoteRecoverySettings__title">يىراقتىن قۇلۇپلاش ۋە ئۆچۈرۈش</string>
+    <string name="RemoteRecoverySettings__summary">كومپيۇتېرىڭىزدىن Collie نى قۇلۇپلاڭ ياكى سانلىق مەلۇماتىنى ئۆچۈرۈڭ.</string>
+    <string name="RemoteRecoverySettings__description">ئەگەر بۇ تېلېفوننى يوقىتىپ قويسىڭىز، كومپيۇتېرىڭىزدىكى Collie Pack نى ئىشلىتىپ Collie نى قۇلۇپلاڭ ياكى بارلىق سانلىق مەلۇماتىنى ئۆچۈرۈڭ. تېلېفوننى Signal دىن ئۈزگەندىن كېيىنمۇ بۇ داۋاملىق ئىشلەيدۇ.</string>
+    <string name="RemoteRecoverySettings__auth_prompt">يىراقتىن قۇلۇپلاش ۋە ئۆچۈرۈشنى ئۆزگەرتىش ئۈچۈن قۇلۇپنى ئېچىڭ</string>
+    <string name="RemoteRecoverySettings__scan">Collie Pack دىن كود تاراڭ</string>
+    <string name="RemoteRecoverySettings__scan_summary">Collie Pack دا «يىراقتىن قۇلۇپلاش ۋە ئۆچۈرۈش» نى ئېچىپ «تېلېفون قوش» نى تاللاڭ.</string>
+    <string name="RemoteRecoverySettings__enter_key">ئۇنىڭ ئورنىغا كود كىرگۈز</string>
+    <string name="RemoteRecoverySettings__key_dialog_title">Collie Pack دىن كەلگەن كود</string>
+    <string name="RemoteRecoverySettings__key_dialog_label">كود</string>
+    <string name="RemoteRecoverySettings__invalid_key">بۇ Collie Pack نىڭ كودى ئەمەس.</string>
+    <string name="RemoteRecoverySettings__key_dialog_action">جۈپلە</string>
+    <string name="RemoteRecoverySettings__old_pairing">بۇ تېلېفون تېخىچە بۇرۇنقى تەڭشەكنى ئىشلىتىۋاتىدۇ. ئۇنى ئالماشتۇرۇش ئۈچۈن قايتا جۈپلەڭ.</string>
+    <string name="RemoteRecoverySettings__status_choose">جۈپلەندى. كومپيۇتېرىڭىزنىڭ نېمە قىلالايدىغانلىقىنى تاللاڭ.</string>
+    <string name="RemoteRecoverySettings__status_address">يەتكۈزۈش ئەپىڭىزدىن ئادرېس كۈتۈۋاتىدۇ.</string>
+    <string name="RemoteRecoverySettings__status_approve">Collie Pack دا بۇ تېلېفوننى تەستىقلاڭ. ئوخشاش تېلېفون كودىنىڭ كۆرۈنگەنلىكىنى تەكشۈرۈڭ.</string>
+    <string name="RemoteRecoverySettings__status_ready">تەييار</string>
+    <string name="RemoteRecoverySettings__status_title">ھالەت</string>
+    <string name="RemoteRecoverySettings__phone_code">تېلېفون كودى</string>
+    <string name="RemoteRecoverySettings__computer_code">كومپيۇتېر كودى</string>
+    <string name="RemoteRecoverySettings__lock_title">يىراقتىن قۇلۇپلاش</string>
+    <string name="RemoteRecoverySettings__lock_summary">Collie نى قۇلۇپلاڭ. ئىم ئىبارىڭىز ئۇنى قايتا ئاچىدۇ.</string>
+    <string name="RemoteRecoverySettings__lock_requires_passphrase">ئالدى بىلەن مەخپىيەتلىك تەڭشەكلىرىدە ئىم ئىبارە قۇلۇپىنى قوزغىتىڭ.</string>
+    <string name="RemoteRecoverySettings__erase_title">يىراقتىن ئۆچۈرۈش</string>
+    <string name="RemoteRecoverySettings__erase_summary">بۇ تېلېفوندىكى بارلىق Collie سانلىق مەلۇماتلىرىنى مەڭگۈلۈك ئۆچۈرىدۇ.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_title">يىراقتىن ئۆچۈرۈشكە رۇخسەتمۇ؟</string>
+    <string name="RemoteRecoverySettings__erase_confirm_body">كومپيۇتېرىڭىز بۇ يەردە سورىمايلا بۇ تېلېفوندىكى بارلىق Collie ئۇچۇرلىرى، ئاچقۇچلىرى ۋە تەڭشەكلىرىنى ئۆچۈرەلەيدۇ. بۇنى ئەسلىگە كەلتۈرگىلى بولمايدۇ. Signal زاپىسى ئايرىم بولۇپ، سىز ئۈچۈن ئاپتوماتىك قۇرۇلمايدۇ.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_action">رۇخسەت قىلىش</string>
+    <string name="RemoteRecoverySettings__copy_details">جۈپلەش تەپسىلاتىنى كۆچۈر</string>
+    <string name="RemoteRecoverySettings__copy_details_summary">ئەگەر تېلېفون ئۇ يەردە كۆرۈنمىسە ئۇلارنى Collie Pack قا چاپلاڭ.</string>
+    <string name="RemoteRecoverySettings__copied">كۆپەيتىلدى</string>
+    <string name="RemoteRecoverySettings__remove">جۈپلەشنى چىقىرىۋەت</string>
+    <string name="RemoteRecoverySettings__remove_confirm_title">جۈپلەشنى چىقىرىۋېتەمسىز؟</string>
+    <string name="RemoteRecoverySettings__remove_confirm_body">كومپيۇتېرىڭىز ئەمدى بۇ تېلېفوندا Collie نى قۇلۇپلىيالمايدۇ ياكى سانلىق مەلۇماتىنى ئۆچۈرەلمەيدۇ.</string>
+    <string name="RemoteRecoverySettings__remove_confirm_action">چىقىرىۋەت</string>
+    <string name="RemoteRecoverySettings__delivery_note">تېلېفون توردا بولغاندا بۇيرۇقلار يېتىپ كېلىدۇ. Collie Pack بۇيرۇقنىڭ ئەۋەتىلگەنلىكىنى كۆرسىتەلەيدۇ، ئەمما تېلېفوننىڭ ئىجرا قىلغانلىقىنى كۆرسىتەلمەيدۇ. بۇرۇن ئەۋەتىلگەن بولسا، سىز بىكار قىلغان ئۆچۈرۈش تەخمىنەن 6 سائەتقىچە يەنىلا ئىجرا بولۇشى مۇمكىن.</string>
+    <string name="RemoteRecoverySettings__scan_instructions">Collie Pack نىڭ «يىراقتىن قۇلۇپلاش ۋە ئۆچۈرۈش» بۆلىكىدە كۆرسەتكەن كودنى تاراڭ.</string>
+    <string name="RemoteRecoverySettings__error_no_push">ئالدى بىلەن Collie دا ئۇقتۇرۇش يەتكۈزۈشنى تەڭشەڭ.</string>
+    <string name="RemoteRecoverySettings__error_no_account">ئالدى بىلەن بۇ تېلېفوندا Signal نى تىزىملىتىڭ ياكى باغلاڭ.</string>
+    <string name="RemoteRecoverySettings__error_save_failed">ئۆزگىرىشنى ساقلىيالمىدى. قايتا سىناڭ.</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieHowlDebugLog__upload_action">Uaslódáil chriptithe</string>
+    <string name="CollieHowlDebugLog__dialog_title">Uaslódáil chriptithe an logchomhaid dífhabhtaithe</string>
+    <string name="CollieHowlDebugLog__dialog_message">Comhbhrúitear do logchomhad dífhabhtaithe glanta le gzip agus criptítear ar an ngléas seo é le age v1 (X25519) sula n-uaslódáiltear chuig bosca uaslódála cumraithe Collie Howl é (5 MiB ar a mhéad).</string>
+    <string name="CollieHowlDebugLog__endpoint_hint">URL an bhosca uaslódála (HTTPS)</string>
+    <string name="CollieHowlDebugLog__recipient_hint">Eochair phoiblí faighteora age (age1…)</string>
+    <string name="CollieHowlDebugLog__key_id_hint">Aitheantas eochrach (roghnach; faighteoir de réir réamhshocraithe)</string>
+    <string name="CollieHowlDebugLog__upload_confirm">Criptigh &amp; uaslódáil</string>
+    <string name="CollieHowlDebugLog__receipt_title">Uaslódáladh an logchomhad dífhabhtaithe criptithe</string>
+    <string name="CollieHowlDebugLog__receipt_subtitle">Téann in éag %1$s · %2$s</string>
+    <string name="CollieHowlDebugLog__copy_id">Cóipeáil aitheantas</string>
+    <string name="CollieHowlDebugLog__copy_receipt">Cóipeáil sonraí</string>
+    <string name="CollieHowlDebugLog__clipboard_id_label">Aitheantas admhála logchomhaid dífhabhtaithe Howl</string>
+    <string name="CollieHowlDebugLog__clipboard_details_label">Admháil logchomhaid dífhabhtaithe Howl</string>
+    <string name="CollieHowlDebugLog__error_invalid_config">Cuir isteach URL bailí HTTPS don bhosca uaslódála, eochair phoiblí faighteora age1…, agus aitheantas eochrach.</string>
+    <string name="CollieHowlDebugLog__error_too_large">Sáraíonn an logchomhad dífhabhtaithe criptithe an teorainn uaslódála 5 MiB. Sábháil nó comhroinn go háitiúil é ina ionad sin.</string>
+    <string name="CollieHowlDebugLog__error_redirect">Diúltaíodh don uaslódáil mar gur chuir URL an bhosca uaslódála atreorú HTTP ar ais.</string>
+    <string name="CollieHowlDebugLog__error_rate_limited">Chuir an bosca uaslódála teorainn ráta ar an uaslódáil seo. Fan agus triail arís.</string>
+    <string name="CollieHowlDebugLog__error_quota">Tá cuóta stórála an bhosca uaslódála lán. Sábháil nó comhroinn an logchomhad dífhabhtaithe go háitiúil ina ionad sin.</string>
+    <string name="CollieHowlDebugLog__error_network">Níorbh fhéidir an bosca uaslódála a shroicheadh le socruithe líonra Collie. Triail arís.</string>
+    <string name="CollieHowlDebugLog__error_upload">Theip ar uaslódáil chriptithe an logchomhaid dífhabhtaithe. Seiceáil sonraí an bhosca uaslódála agus triail arís.</string>
+</resources>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TextFiltersDialog__title">Scagairí téacs</string>
+    <string name="TextFiltersDialog__description">Laghdaítear teachtaireachtaí meaitseáilte sa chomhrá oscailte go dtí go dtaispeánann tú iad. Féadfaidh a dtéacs a bheith le feiceáil fós sa chuardach, i bhfógraí, i réamhamhairc comhrá agus i bhfreagraí a luann iad.</string>
+    <string name="TextFiltersDialog__add_label">Cuir focal nó frása leis</string>
+    <string name="TextFiltersDialog__add_placeholder">m.sh. millteoir</string>
+    <string name="TextFiltersDialog__add_button">Cuir leis</string>
+    <string name="TextFiltersDialog__add_button_disabled_state">Cuir focal nó frása isteach ar dtús</string>
+    <string name="TextFiltersDialog__duplicate_notice">Curtha leis cheana</string>
+    <plurals name="TextFiltersDialog__active_header">
+        <item quantity="one">Scagaire gníomhach (%d)</item>
+        <item quantity="two">Scagairí gníomhacha (%d)</item>
+        <item quantity="few">Scagairí gníomhacha (%d)</item>
+        <item quantity="many">Scagairí gníomhacha (%d)</item>
+        <item quantity="other">Scagairí gníomhacha (%d)</item>
+    </plurals>
+    <string name="TextFiltersDialog__empty_state">Níl aon scagaire ann fós. Cuir focal nó frása leis thuas.</string>
+    <string name="TextFiltersDialog__clear_all">Glan gach rud</string>
+    <string name="TextFiltersDialog__remove_rule_cd">Bain scagaire %1$s</string>
+    <string name="TextFiltersDialog__remove_rule_action">Bain scagaire</string>
+    <string name="TextFiltersDialog__edit_as_plain_text">Cuir in eagar mar ghnáth-théacs</string>
+    <string name="TextFiltersDialog__plain_text_hint">Focal nó frása amháin in aghaidh na líne</string>
+    <string name="TextFiltersDialog__plain_text_expanded_state">Leathnaithe</string>
+    <string name="TextFiltersDialog__plain_text_collapsed_state">Laghdaithe</string>
+    <string name="TextFiltersDialog__inherited_global_title">Gníomhach ó scagairí uilíocha freisin</string>
+    <string name="TextFiltersDialog__inherited_global_description">Rialacha inléite amháin a bhainistítear i socruithe Collie.</string>
+    <string name="TextFiltersDialog__inherited_rule_cd">Scagaire uilíoch %1$s (inléite amháin)</string>
+    <string name="TextFiltersDialog__save">Sábháil</string>
+    <string name="TextFiltersDialog__rules">Focail agus frásaí</string>
+    <string name="ChatTextFiltersRow__description">Cuir scagairí leis don chomhrá seo ar an ngléas seo.</string>
+    <string name="ChatTextFiltersRow__off">As</string>
+    <plurals name="ChatTextFiltersRow__active_count">
+        <item quantity="one">%d scagaire</item>
+        <item quantity="two">%d scagaire</item>
+        <item quantity="few">%d scagaire</item>
+        <item quantity="many">%d scagaire</item>
+        <item quantity="other">%d scagaire</item>
+    </plurals>
+    <string name="ConversationTextFilters__reveal">Taispeáin teachtaireacht scagtha</string>
+    <string name="ConversationTextFilters__hide_again">Folaigh arís</string>
+</resources>

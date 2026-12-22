@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieRegistrationDebugLog__title">سازلاش خاتىرىسى</string>
+    <string name="CollieRegistrationDebugLog__body">سازلاش خاتىرىسىنىڭ بىر نۇسخىسىنى ساقلاڭ. خالىسىڭىز ئۇنى Collie ياردەم ئەترىتى بىلەن ھەمبەھىرلىيەلەيسىز.</string>
+    <string name="CollieRegistrationDebugLog__open_debug_log">سازلاش خاتىرىسىنى ئېچىش</string>
+    <string name="CollieRegistrationDebugLog__open_collie_support">Collie ياردىمىنى ئېچىش</string>
+    <string name="CollieRegistrationDebugLog__no_thanks">ياق، رەھمەت</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupSchedule__title">Sceideal agus úsáid sonraí</string>
+    <string name="BarkupSchedule__chip_unmetered">Gan teorainn amháin</string>
+    <string name="BarkupSchedule__chip_charging">Ag luchtú</string>
+    <string name="BarkupSchedule__chip_hours">Uaireanta cúltaca</string>
+    <string name="BarkupSchedule__advanced">Ardkhoinníollacha</string>
+    <string name="BarkupSchedule__start">Ó %1$s</string>
+    <string name="BarkupSchedule__end">Go dtí %1$s</string>
+    <string name="BarkupSchedule__local">Fan le cúltaca áitiúil nua</string>
+    <string name="BarkupSchedule__vpn">Ceadaigh VPN le teorainn sonraí thar Wi-Fi gan teorainn</string>
+    <string name="BarkupSchedule__manual">Leanann cúltacaí láimhe do theorainneacha sonraí fós agus fanann siad go gcríochnóidh cúltacaí áitiúla.</string>
+    <string name="BarkupSchedule__waiting_window">Ag fanacht le huaireanta cúltaca</string>
+    <string name="BarkupSchedule__waiting_local">Ag fanacht le cúltaca áitiúil</string>
+    <string name="BarkupSchedule__waiting_power">Ag fanacht le cumhacht</string>
+    <string name="BarkupSchedule__waiting_network">Ag fanacht le nasc</string>
+    <string name="BarkupSchedule__waiting_metered">Ag fanacht le nasc gan teorainn sonraí</string>
+</resources>

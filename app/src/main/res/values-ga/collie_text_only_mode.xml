@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ChatTextOnlyMode__title">Mód téacs amháin</string>
+    <string name="ChatTextOnlyMode__description">Cuir bac ar íoslódálacha uathoibríocha meán, deimhnigh sula n-osclaíonn tú meáin, agus folaigh rialuithe ceangaltán agus nótaí gutha.</string>
+    <string name="ChatTextOnlyMode__composer_hint">Teachtaireacht téacs amháin</string>
+    <string name="ChatTextOnlyMode__confirm_download_title">Íoslódáil meáin i gcomhrá téacs amháin?</string>
+    <string name="ChatTextOnlyMode__confirm_download_message">Tá mód téacs amháin ar siúl don chomhrá seo chun íoslódáil nó díchódú uathoibríoch meán a sheachaint. Íoslódáil an ceangaltán seo mar sin féin?</string>
+    <string name="ChatTextOnlyMode__confirm_download_action">Íoslódáil</string>
+    <string name="ChatTextOnlyMode__confirm_open_title">Oscail meáin i gcomhrá téacs amháin?</string>
+    <string name="ChatTextOnlyMode__confirm_open_message">Tá mód téacs amháin ar siúl don chomhrá seo chun díchódú meán a laghdú. Oscail na meáin seo mar sin féin?</string>
+    <string name="ChatTextOnlyMode__confirm_open_action">Oscail</string>
+    <string name="ChatTextOnlyMode__media_blocked_toast">Tá mód téacs amháin ar siúl don chomhrá seo.</string>
+</resources>

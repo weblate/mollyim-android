@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceNoteRecording__pause">ئۈن ئېلىشنى توختات</string>
+    <string name="CollieVoiceNoteRecording__resume">ئۈن ئېلىشنى داۋاملاشتۇر</string>
+    <string name="CollieVoiceNoteRecording__paused_badge">توختىتىلدى</string>
+    <string name="CollieVoiceNoteRecording__paused">ئۈن ئېلىش توختىتىلدى</string>
+    <string name="CollieVoiceNoteRecording__recording">ئۈن ئۇچۇر ئېلىۋاتىدۇ</string>
+</resources>

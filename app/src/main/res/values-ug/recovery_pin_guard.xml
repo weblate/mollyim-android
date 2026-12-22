@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RecoveryPinGuard__enter_current_pin">نۆۋەتتىكى PIN نومۇرىڭىزنى كىرگۈزۈڭ</string>
+    <string name="RecoveryPinGuard__incorrect_pin">خاتا PIN</string>
+    <string name="RecoveryPinGuard__no_pin">بۇ ئۈسكۈنىدە نۆۋەتتىكى PIN بەلگىلەنگەن ۋە بار بولۇشى كېرەك.</string>
+</resources>

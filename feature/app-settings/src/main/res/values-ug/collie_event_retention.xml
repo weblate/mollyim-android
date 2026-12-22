@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ManageStorageSettings__expire_timer_notices">ۋاقىت ئۆزگەرتىش ئۇقتۇرۇشلىرىنى ئۆزلۈكىدىن ئۆچۈر</string>
+    <string name="ManageStorageSettings__expire_timer_notices_description">بۇ ئۈسكۈنىدە يېڭى ئۇقتۇرۇشلار ئېلان قىلغان ۋاقتى توشقاندا ئۆچۈپ كېتىدۇ. ۋاقىت بەلگىسىنى تاقايدىغان ئۇقتۇرۇشلاردا ئالدىنقى ۋاقىت قوللىنىلىدۇ. بۇنى ھەر بىر پاراڭدا ئايرىم ئۆزگەرتەلەيسىز.</string>
+</resources>

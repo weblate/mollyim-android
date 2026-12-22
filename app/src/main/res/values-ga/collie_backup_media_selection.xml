@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupMediaSelection__title">Roghnaigh meáin don chúltaca seo</string>
+    <string name="BackupMediaSelection__description">Coinnítear téacs teachtaireachtaí, fotheidil, greamáin agus páipéir bhalla comhráite. Beidh ceangaltáin teachtaireachtaí eisiata ar iarraidh tar éis aischurtha.</string>
+    <string name="BackupMediaSelection__none_selected">Fágfar na catagóirí meán teachtaireachtaí uile atá liostaithe as an gcúltaca seo.</string>
+    <string name="BackupMediaSelection__photos">Grianghraif agus réamhamhairc íomhánna</string>
+    <string name="BackupMediaSelection__videos">Físeáin</string>
+    <string name="BackupMediaSelection__audio">Fuaim agus glórphost</string>
+    <string name="BackupMediaSelection__files">Comhaid eile</string>
+    <string name="BackupMediaSelection__connection_changed">Athraíodh an nasc Barkup. Athoscail Barkup chun cúltaca a thosú.</string>
+    <string name="BackupMediaSelection__queueing">Ag scuaineáil cúltaca…</string>
+    <string name="BackupMediaSelection__rotation_in_progress">Tá eochair athshlánaithe an chúltaca á nuashonrú. Triail arís nuair a chríochnóidh an nuashonrú.</string>
+    <string name="BackupMediaSelection__queue_failed">Níorbh fhéidir an cúltaca a chur sa scuaine. Triail arís.</string>
+</resources>

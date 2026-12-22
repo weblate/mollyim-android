@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieLog__title">تۈر خاتىرىسى</string>
+    <string name="CollieWhatsNew__tab_this_update">بۇ يېڭىلاش</string>
+    <string name="CollieWhatsNew__tab_project_log">تۈر خاتىرىسى</string>
+    <string name="CollieWhatsNew__see_project_log">بارلىق ئۆزگىرىشلەرنى كۆرۈش</string>
+    <string name="CollieLog__intro">بۇ ئەپتىكى ئۆزگىرىشلەر، ئەڭ يېڭىسى ئالدىدا.</string>
+    <string name="CollieLog__development_build">ئېچىش قۇرۇلمىسى</string>
+    <string name="CollieLog__unavailable">بۇ نەشرىنىڭ ئېلان خاتىرىسىنى ئىشلەتكىلى بولمايدۇ.</string>
+    <string name="CollieLog__no_changes">بۇ قۇرۇلما ئۈچۈن ھېچقانداق ئۆزگىرىش تىزىلمىغان.</string>
+    <string name="CollieLog__your_version">نەشرىڭىز</string>
+    <plurals name="CollieLog__changes">
+        <item quantity="other">%1$d ئۆزگىرىش</item>
+    </plurals>
+    <string name="CollieLog__expand">ئۆزگىرىشلەرنى كۆرسەت</string>
+    <string name="CollieLog__collapse">ئۆزگىرىشلەرنى يوشۇر</string>
+    <string name="CollieLog__details_on_github">GitHub دىكى تەپسىلات</string>
+    <string name="CollieLog__links_note">تەپسىلاتلار توركۆرگۈچىڭىزدە GitHub دا ئېچىلىدۇ، ئۇ Collie نىڭ ۋاكالەتچىسىنى ئىشلەتمەيدۇ.</string>
+    <string name="CollieLog__topic_setup">تەڭشەش</string>
+    <string name="CollieLog__topic_push">يەتكۈزۈش</string>
+    <string name="CollieLog__topic_notifications">ئۇقتۇرۇشلار</string>
+    <string name="CollieLog__topic_backups">زاپاسلار</string>
+    <string name="CollieLog__topic_privacy">مەخپىيەتلىك</string>
+    <string name="CollieLog__topic_security">بىخەتەرلىك</string>
+    <string name="CollieLog__topic_updates">يېڭىلاشلار</string>
+    <string name="CollieLog__topic_settings">تەڭشەكلەر</string>
+    <string name="CollieLog__topic_devices">باغلانغان ئۈسكۈنىلەر</string>
+    <string name="CollieLog__topic_look">كۆرۈنۈش</string>
+    <string name="CollieLog__topic_signal">Signal</string>
+    <string name="CollieLog__topic_fixes">ئوڭشاشلار</string>
+</resources>

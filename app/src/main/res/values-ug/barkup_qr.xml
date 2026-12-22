@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupQr__instructions">Collie Pack دا «شىفىرلىق زاپاسلار» نى ئېچىڭ. كومپيۇتېرىڭىزدىكى كودنى تاراڭ ياكى جۈپلەش تەكلىپىنى چاپلاڭ. پەقەت ئىشىنىدىغان كومپيۇتېرغىلا ئۇلىنىڭ.</string>
+    <string name="BarkupQr__scan">QR كودى تارا</string>
+    <string name="BarkupQr__stop">كامېرانى تاقا</string>
+    <string name="BarkupQr__camera">كودنى تاراش ئۈچۈن كامېراغا رۇخسەت بېرىڭ ياكى تەكلىپنى تۆۋەنگە چاپلاڭ.</string>
+    <string name="BarkupQr__restore">كومپيۇتېردىن ئەسلىگە كەلتۈرۈش</string>
+    <string name="BarkupQr__scan_restore">كومپيۇتېرىڭىزدىكى يېڭى كودنى تاراڭ. قوزغىتىلغان بولسا، ئەسلىگە كەلتۈرۈشتە ئۇنىڭ ئاممىۋى ئۇقتۇرۇش قانىلىنى ئىشلىتەلەيدۇ. ئەسلىگە كەلتۈرۈش ئاچقۇچىڭىزنى يېنىڭىزدا ساقلاڭ.</string>
+    <string name="BarkupQr__tunnel">ئۆيدىن يىراقتا، شىفىرلىق زاپاسلار %1$s ئارقىلىقمۇ يوللىنالايدۇ.</string>
+</resources>
