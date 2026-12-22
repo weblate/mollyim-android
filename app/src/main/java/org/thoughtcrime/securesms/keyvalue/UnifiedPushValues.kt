@@ -59,6 +59,7 @@ class UnifiedPushValues(store: KeyValueStore) : SignalStoreValues(store) {
     private const val UNIFIEDPUSH_CONTROL_STATE = "up.control.state"
     private const val UNIFIEDPUSH_V4_RECEIVER_STATE = "up.v4.receiver.state"
     private const val UNIFIEDPUSH_V4_PENDING_RECEIVER_STATE = "up.v4.pendingReceiver.state"
+    private const val REMOTE_ERASE_PAIRING = "up.remoteErase.pairing"
     private val controlLock = Any()
     private const val UNIFIEDPUSH_HEALTH_FAILURES = "up.health.failures"
     private const val UNIFIEDPUSH_HEALTH_FALLBACK = "up.health.fallback"
@@ -628,6 +629,11 @@ class UnifiedPushValues(store: KeyValueStore) : SignalStoreValues(store) {
   var mollySocketUrl: String? by stringValue(MOLLYSOCKET_URL, null)
 
   var vapidPublicKey:  String? by stringValue(MOLLYSOCKET_VAPID, null)
+
+  /** Written durably: the locked-phone record and this pairing must not drift apart after a crash. */
+  var remoteErasePairing: String?
+    get() = getString(REMOTE_ERASE_PAIRING, null)
+    set(value) = store.beginWrite().putString(REMOTE_ERASE_PAIRING, value).commitAndWaitForPersistence()
 
   var vapidKeySynced: Boolean by booleanValue(MOLLYSOCKET_VAPID_SYNCED, true)
 

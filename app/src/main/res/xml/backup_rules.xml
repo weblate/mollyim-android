@@ -7,4 +7,5 @@
     <exclude domain="external" path="." />
     <exclude domain="device_sharedpref" path="collie_appearance.xml" />
     <exclude domain="sharedpref" path="inline_translation.xml" />
+    <exclude domain="sharedpref" path="collie_remote_recovery.xml" />
 </full-backup-content>

@@ -49,7 +49,11 @@ data class NotificationState(
 
   fun getSummaryChannelId(): String {
     return if (NotificationChannels.supported() && conversations.all { it.isReactionOnly }) {
-      NotificationChannels.REACTIONS
+      if (conversations.isNotEmpty() && conversations.all { it.reactionChannelId == NotificationChannels.REACTIONS_SILENT }) {
+        NotificationChannels.REACTIONS_SILENT
+      } else {
+        NotificationChannels.REACTIONS
+      }
     } else {
       NotificationChannels.getInstance().messagesChannel
     }

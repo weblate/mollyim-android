@@ -173,6 +173,9 @@ import im.molly.app.base.ApkInfo;
 import im.molly.app.base.ApplicationInstance;
 import im.molly.unifiedpush.UnifiedPushDistributor;
 import im.molly.unifiedpush.enrollment.EnrollmentExporter;
+import im.molly.unifiedpush.recovery.RemoteErase;
+import im.molly.unifiedpush.recovery.RemoteRecoveryHandler;
+import im.molly.unifiedpush.recovery.RemoteRecoveryStore;
 import im.molly.unifiedpush.receiver.UnifiedPushReceiver;
 import io.reactivex.rxjava3.exceptions.OnErrorNotImplementedException;
 import io.reactivex.rxjava3.exceptions.UndeliverableException;
@@ -223,6 +226,12 @@ public class ApplicationContext extends Application implements AppForegroundObse
     ScreenLockController.enableAutoLock(PlainTextKeyValueStore.getBiometricScreenLockEnabled());
     AppDependencies.installDependencyProviders();
 
+    if (CollieFlags.INSTANCE.getRemoteRecovery()) {
+      RemoteErase.resumePendingErase(this);
+      RemoteRecoveryHandler.resumePendingEraseIfAuthorized(this);
+      RemoteRecoveryHandler.registerConnectivityTrigger(this);
+      RemoteRecoveryHandler.checkPendingReconnectAsync(this);
+    }
     initializePassphraseLock();
     if (CollieFlags.INSTANCE.getUsbLock()) {
       UsbLockReceiver.register(this);
@@ -557,6 +566,9 @@ public class ApplicationContext extends Application implements AppForegroundObse
         KeyCachingService.setMasterSecret(MasterSecretUtil.getMasterSecret(this,
                 MasterSecretUtil.getUnencryptedPassphrase()));
         PlainTextKeyValueStore.setPassphraseLockEnabled(false);
+        if (CollieFlags.INSTANCE.getRemoteRecovery()) {
+          RemoteRecoveryStore.onPassphraseLockDisabled(this);
+        }
         onUnlock();
       } catch (InvalidPassphraseException | UnrecoverableKeyException e) {
         PlainTextKeyValueStore.setPassphraseLockEnabled(true);

@@ -37,7 +37,9 @@ import org.thoughtcrime.securesms.components.settings.app.notifications.profiles
 import org.thoughtcrime.securesms.components.settings.app.notifications.profiles.NotificationProfileCircleIconRow
 import org.thoughtcrime.securesms.components.settings.app.notifications.profiles.NotificationProfileRecipient
 import org.thoughtcrime.securesms.components.settings.app.notifications.profiles.models.NotificationProfileRow
+import org.thoughtcrime.securesms.components.settings.app.notifications.reactions.ProfileReactionRow
 import org.thoughtcrime.securesms.database.RecipientTable
+import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.notifications.profiles.NotificationProfile
 import org.thoughtcrime.securesms.notifications.profiles.NotificationProfileId
 import org.thoughtcrime.securesms.notifications.profiles.NotificationProfileSchedule
@@ -193,6 +195,14 @@ fun NotificationProfileDetailsScreen(
             .animateItem()
             .testTag(NotificationProfileDetailsTestTags.ROW_NOTIFY_FOR_ALL_MENTIONS)
         )
+      }
+
+      if (CollieFlags.reactionNotificationRules) {
+        item(key = "collie-profile-reactions") {
+          ProfileReactionRow(state.reactionOverride, Modifier.animateItem()) {
+            onEvent(NotificationProfileDetailsEvent.ReactionOverrideSelected(it))
+          }
+        }
       }
 
       item(key = "divider-delete") { Dividers.Default(modifier = Modifier.animateItem()) }

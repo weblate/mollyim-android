@@ -330,6 +330,12 @@ kind = "feature"
 about = "Android notification channel for message reactions"
 edition = "stable"
 
+[layers.reaction-notification-rules]
+kind = "feature"
+about = "Configurable reaction notification channels, emoji classes, and per-chat or per-profile overrides"
+edition = "beta"
+flag = "reactionNotificationRules"
+
 [layers.user-theming]
 kind = "feature"
 about = "Built-in color palettes: selection, persistence, generation and theme application"
@@ -677,3 +683,9 @@ kind = "feature"
 about = "Per-chat, device-local text-only and media-restriction mode"
 edition = "beta"
 flag = "textOnlyMode"
+
+[layers.remote-recovery]
+kind = "feature"
+about = "Owner-authorized remote lock and erase over encrypted UnifiedPush"
+edition = "beta"
+flag = "remoteRecovery"

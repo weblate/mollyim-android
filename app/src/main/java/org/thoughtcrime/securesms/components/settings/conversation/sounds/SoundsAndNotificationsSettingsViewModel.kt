@@ -12,6 +12,8 @@ import org.signal.core.models.recipients.RecipientId
 import org.thoughtcrime.securesms.database.RecipientTable.NotificationSetting
 import org.thoughtcrime.securesms.database.SignalDatabase
 import org.thoughtcrime.securesms.notifications.NotificationChannels
+import org.thoughtcrime.securesms.notifications.reactions.ChatReactionOverride
+import org.thoughtcrime.securesms.notifications.reactions.ReactionNotificationStore
 import org.thoughtcrime.securesms.recipients.Recipient
 import org.thoughtcrime.securesms.recipients.RecipientForeverObserver
 
@@ -46,7 +48,8 @@ class SoundsAndNotificationsSettingsViewModel(
         replyNotificationSetting = recipient.replyNotificationSetting,
         hasMentionsSupport = recipient.isPushV2Group,
         hasCustomNotificationSettings = recipient.notificationChannel != null || !NotificationChannels.supported(),
-        unreadReminders = recipient.unreadReminderSetting
+        unreadReminders = recipient.unreadReminderSetting,
+        reactionOverride = ReactionNotificationStore.getChatOverride(recipientId)
       )
     }
   }
@@ -62,6 +65,7 @@ class SoundsAndNotificationsSettingsViewModel(
       is SoundsAndNotificationsEvent.NavigateToCustomNotifications -> Unit // Navigation handled by UI
       is SoundsAndNotificationsEvent.NavigateToMutedNotifications -> Unit // Navigation handled by UI
       is SoundsAndNotificationsEvent.SetUnreadReminder -> applySetUnreadReminder(event.setting)
+      is SoundsAndNotificationsEvent.SetReactionOverride -> applySetReactionOverride(event.override)
     }
   }
 
@@ -74,6 +78,13 @@ class SoundsAndNotificationsSettingsViewModel(
   private fun applySetUnreadReminder(setting: NotificationSetting) {
     viewModelScope.launch(Dispatchers.Default) {
       SignalDatabase.recipients.setUnreadReminder(recipientId, setting)
+    }
+  }
+
+  private fun applySetReactionOverride(override: ChatReactionOverride) {
+    _state.update { it.copy(reactionOverride = override) }
+    viewModelScope.launch(Dispatchers.Default) {
+      ReactionNotificationStore.setChatOverride(recipientId, override)
     }
   }
 

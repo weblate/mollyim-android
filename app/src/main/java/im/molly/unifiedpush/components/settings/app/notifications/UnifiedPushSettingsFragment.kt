@@ -141,10 +141,11 @@ class UnifiedPushSettingsFragment : DSLSettingsFragment(
     val scan = try {
       viewModel.parsePairingScan(json)
     } catch (e: EnrollmentFile.Invalid) {
-      if (e.code == "bridge_is_this_device") {
+      if (e.code == "wrong_account" || e.code == "bridge_is_this_device") {
+        val message = if (e.code == "wrong_account") R.string.PairingV1__wrong_account else R.string.PairingV1__bridge_is_this_device
         pairingDialog = MaterialAlertDialogBuilder(requireContext())
           .setTitle(R.string.PairingV1__cannot_add_device)
-          .setMessage(R.string.PairingV1__bridge_is_this_device)
+          .setMessage(message)
           .setPositiveButton(android.R.string.ok, null)
           .show()
         return

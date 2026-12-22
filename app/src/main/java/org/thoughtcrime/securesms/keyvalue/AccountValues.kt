@@ -229,6 +229,10 @@ class AccountValues internal constructor(store: KeyValueStore, context: Context)
   fun setAci(aci: ACI) {
     val changed = this.aci != aci
     if (changed) {
+      if (this.aci != null) {
+        im.molly.unifiedpush.recovery.RemoteRecoveryStore.onIdentityChanging()
+      }
+      im.molly.unifiedpush.recovery.RemoteErase.onAccountChanging(aci.toString())
       org.thoughtcrime.securesms.calls.permissions.CallPermissions.onAccountRegistrationChanged()
     }
     putString(KEY_ACI, aci.toString())
@@ -537,6 +541,7 @@ class AccountValues internal constructor(store: KeyValueStore, context: Context)
     val previous = isRegistered
 
     if (previous != registered || isAciChanged) {
+      im.molly.unifiedpush.recovery.RemoteRecoveryStore.onRegistrationChanging(previous, registered, isAciChanged)
       org.thoughtcrime.securesms.calls.permissions.CallPermissions.onAccountRegistrationChanged()
     }
     putBoolean(KEY_IS_REGISTERED, registered)
@@ -578,6 +583,7 @@ class AccountValues internal constructor(store: KeyValueStore, context: Context)
       val previous = isUnauthorizedReceived
 
       if (previous != value) {
+        im.molly.unifiedpush.recovery.RemoteRecoveryStore.onUnauthorizedChanging(previous, value)
         org.thoughtcrime.securesms.calls.permissions.CallPermissions.onAccountRegistrationChanged()
       }
       putBoolean(KEY_IS_UNAUTHORIZED_RECEIVED, value)

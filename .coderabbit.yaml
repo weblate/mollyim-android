@@ -2,4 +2,4 @@ inheritance: true
 reviews:
   path_filters:
     - "!**/values-*/strings*.xml"
-    - "!**/values-*/collie_strings.xml"
+    - "!**/values-*/collie_*.xml"

@@ -9,6 +9,7 @@ import im.molly.unifiedpush.enrollment.CompactPairingOffer
 import im.molly.unifiedpush.enrollment.PairingTransport
 import im.molly.unifiedpush.enrollment.EnrollmentFile
 import im.molly.unifiedpush.model.MollySocket
+import im.molly.unifiedpush.recovery.RemoteRecoveryProtocol
 import io.reactivex.rxjava3.core.Single
 import io.reactivex.rxjava3.schedulers.Schedulers
 import okhttp3.HttpUrl.Companion.toHttpUrl
@@ -58,6 +59,12 @@ object MollySocketQrScanRepository {
     }
   }
 
+  /** Accepts only the public key that Collie Pack shows for remote lock and erase. */
+  fun lookupRemoteControlKey(data: String): Single<QrScanResult> {
+    val key = data.trim()
+    return Single.just(if (RemoteRecoveryProtocol.parseCanonicalPublicKey(key) != null) QrScanResult.Success(key) else QrScanResult.InvalidData)
+  }
+
   internal fun parsePairingOffer(
     data: String,
     nowSeconds: Long = System.currentTimeMillis() / 1000,
@@ -93,7 +100,7 @@ object MollySocketQrScanRepository {
       }.subscribeOn(Schedulers.io())
   }
 
-  fun scanImageUriForQrCode(context: Context, uri: Uri): Single<QrScanResult> {
+  fun scanImageUriForQrCode(context: Context, uri: Uri, lookup: (String) -> Single<QrScanResult>): Single<QrScanResult> {
     val loadBitmap = Glide.with(context)
       .asBitmap()
       .format(DecodeFormat.PREFER_ARGB_8888)
@@ -104,7 +111,7 @@ object MollySocketQrScanRepository {
       .map { QrProcessor().getScannedData(it).toOptional() }
       .flatMap {
         if (it.isPresent) {
-          lookupQrLink(it.get())
+          lookup(it.get())
         } else {
           Single.just(QrScanResult.QrNotFound)
         }

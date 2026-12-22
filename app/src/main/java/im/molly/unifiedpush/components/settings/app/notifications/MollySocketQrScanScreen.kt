@@ -70,6 +70,7 @@ fun MollySocketQrScanScreen(
   manualLookupInProgress: Boolean,
   hasCameraPermission: Boolean,
   modifier: Modifier = Modifier,
+  remoteControlKey: Boolean = false,
   onManualInputChanged: () -> Unit = {}
 ) {
   var showManualEntry by rememberSaveable { mutableStateOf(false) }
@@ -96,7 +97,9 @@ fun MollySocketQrScanScreen(
     QrScanResult.QrNotFound -> {
       QrScanResultDialog(
         title = stringResource(AppSettingsR.string.UsernameLinkSettings_qr_code_not_found),
-        message = stringResource(R.string.MollySocketLink_try_scanning_another_image_containing_a_mollysocket_qr_code),
+        message = stringResource(
+          if (remoteControlKey) AppSettingsR.string.RemoteRecoverySettings__scan_instructions else R.string.MollySocketLink_try_scanning_another_image_containing_a_mollysocket_qr_code
+        ),
         onDismiss = onQrResultHandled
       )
     }
@@ -136,7 +139,7 @@ fun MollySocketQrScanScreen(
           QrCrosshair(modifier = Modifier.fillMaxSize())
 
           Text(
-            text = stringResource(R.string.PairingV1__scan_instructions),
+            text = stringResource(if (remoteControlKey) AppSettingsR.string.RemoteRecoverySettings__scan_instructions else R.string.PairingV1__scan_instructions),
             style = MaterialTheme.typography.bodyMedium,
             color = Color.White,
             textAlign = TextAlign.Center,
@@ -176,12 +179,15 @@ fun MollySocketQrScanScreen(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically
       ) {
-        TextButton(onClick = {
-          manualLink = ""
-          onManualEntryStarted()
-          showManualEntry = true
-        }) {
-          Text(stringResource(R.string.MollySocketQrScan__enter_link), color = Color.White)
+        // The remote lock and erase screen has its own field for the key.
+        if (!remoteControlKey) {
+          TextButton(onClick = {
+            manualLink = ""
+            onManualEntryStarted()
+            showManualEntry = true
+          }) {
+            Text(stringResource(R.string.MollySocketQrScan__enter_link), color = Color.White)
+          }
         }
         FloatingActionButton(
           shape = CircleShape,

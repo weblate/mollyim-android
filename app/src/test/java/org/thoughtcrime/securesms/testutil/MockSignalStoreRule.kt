@@ -28,6 +28,7 @@ import org.thoughtcrime.securesms.keyvalue.AccountValues
 import org.thoughtcrime.securesms.keyvalue.BackupValues
 import org.thoughtcrime.securesms.keyvalue.CallPermissionValues
 import org.thoughtcrime.securesms.keyvalue.CollieChatFolderValues
+import org.thoughtcrime.securesms.keyvalue.CollieReactionNotificationValues
 import org.thoughtcrime.securesms.keyvalue.InAppPaymentValues
 import org.thoughtcrime.securesms.keyvalue.InternalValues
 import org.thoughtcrime.securesms.keyvalue.MiscellaneousValues
@@ -116,6 +117,10 @@ class MockSignalStoreRule(
   lateinit var collieChatFolders: CollieChatFolderValues
     private set
 
+  /** Real local reaction notification rules, starting from stock behavior. */
+  lateinit var collieReactionNotifications: CollieReactionNotificationValues
+    private set
+
   private var backingStore: SignalStore? = null
 
   fun stubUnifiedPush(values: org.thoughtcrime.securesms.keyvalue.UnifiedPushValues) {
@@ -165,6 +170,7 @@ class MockSignalStoreRule(
     remoteConfig = RemoteConfigValues(localStore)
     val groupAdmission = GroupAdmissionValues(localStore)
     collieChatFolders = CollieChatFolderValues(localStore)
+    collieReactionNotifications = CollieReactionNotificationValues(localStore)
 
     RemoteConfig.initDependencies(AppRemoteConfigDependencies)
     if (mockCompanion) {
@@ -190,6 +196,7 @@ class MockSignalStoreRule(
       every { SignalStore.callPermissions } returns callPermissions
       every { SignalStore.groupAdmission } returns groupAdmission
       every { SignalStore.collieChatFolders } returns collieChatFolders
+      every { SignalStore.collieReactionNotifications } returns collieReactionNotifications
     } else {
       val backing = mockk<SignalStore>(relaxed = false)
       every { backing.accountValues } returns account
@@ -212,6 +219,7 @@ class MockSignalStoreRule(
       every { backing.callPermissionValues } returns callPermissions
       every { backing.groupAdmissionValues } returns groupAdmission
       every { backing.collieChatFolderValues } returns collieChatFolders
+      every { backing.collieReactionNotificationValues } returns collieReactionNotifications
       backingStore = backing
       SignalStore.testInject(backing)
     }

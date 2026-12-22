@@ -28,6 +28,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
@@ -36,6 +37,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.test.core.app.ApplicationProvider
 import assertk.assertThat
 import assertk.assertions.containsExactly
+import assertk.assertions.isEmpty
 import assertk.assertions.isEqualTo
 import assertk.assertions.isFalse
 import assertk.assertions.isGreaterThan
@@ -393,6 +395,75 @@ class CollieSettingsScreenTest {
     scrollTo(tag)
     composeTestRule.onNodeWithTag(tag).performClick()
     assertThat(opened).isTrue()
+  }
+
+  @Test
+  fun `Remote recovery row is hidden unless gated on and opens its screen when enabled`() {
+    var opened = false
+    var showRemoteRecovery by mutableStateOf(false)
+    composeTestRule.setContent {
+      CollieSettingsScreen(
+        state = LabsSettingsState(),
+        onEvent = {},
+        showHardening = true,
+        showRemoteRecovery = showRemoteRecovery,
+        onRemoteRecoveryClicked = { opened = true },
+      )
+    }
+
+    val tag = CollieSettingsTestTags.ROW_REMOTE_RECOVERY
+    scrollTo(CollieSettingsTestTags.SECTION_HARDENING)
+    composeTestRule.onNodeWithTag(tag).assertDoesNotExist()
+    composeTestRule.runOnIdle { showRemoteRecovery = true }
+    scrollTo(tag)
+    composeTestRule.onNodeWithTag(tag).performClick()
+    assertThat(opened).isTrue()
+  }
+
+  @Test
+  fun `remote erase offers only pairing until the phone is paired`() {
+    val events = mutableListOf<RemoteRecoverySettingsEvent>()
+    composeTestRule.setContent {
+      RemoteRecoverySettingsScreen(
+        state = RemoteRecoverySettingsState(isLoading = false),
+        validateKey = { it == "good" },
+        onEvent = { events += it },
+      )
+    }
+
+    composeTestRule.onNodeWithTag(RemoteRecoverySettingsTestTags.ROW_LOCK_TOGGLE).assertDoesNotExist()
+    composeTestRule.onNodeWithTag(RemoteRecoverySettingsTestTags.ROW_REMOVE).assertDoesNotExist()
+    composeTestRule.onNodeWithTag(RemoteRecoverySettingsTestTags.ROW_ENTER_KEY).performClick()
+    composeTestRule.onNodeWithText("Pair").performClick()
+    composeTestRule.onNodeWithText("This is not a code from Collie Pack.").assertIsDisplayed()
+    composeTestRule.onNodeWithText("Code").performTextInput("good")
+    composeTestRule.onNodeWithText("Pair").performClick()
+    assertThat(events).containsExactly(RemoteRecoverySettingsEvent.KeySubmitted("good"))
+  }
+
+  @Test
+  fun `remote lock needs a passphrase and remote erase needs a confirmation`() {
+    val events = mutableListOf<RemoteRecoverySettingsEvent>()
+    composeTestRule.setContent {
+      RemoteRecoverySettingsScreen(
+        state = RemoteRecoverySettingsState(
+          isLoading = false,
+          status = RemoteRecoveryStatus.NEEDS_APPROVAL,
+          phoneFingerprint = "79B5 562E 8FE6 54F9",
+        ),
+        onEvent = { events += it },
+      )
+    }
+
+    composeTestRule.onNodeWithText("79B5 562E 8FE6 54F9").assertIsDisplayed()
+    val scroller = composeTestRule.onNodeWithTag(RemoteRecoverySettingsTestTags.SCROLLER)
+    scroller.performScrollToNode(hasTestTag(RemoteRecoverySettingsTestTags.ROW_LOCK_TOGGLE))
+    composeTestRule.onNodeWithTag(RemoteRecoverySettingsTestTags.ROW_LOCK_TOGGLE).assertIsNotEnabled()
+    scroller.performScrollToNode(hasTestTag(RemoteRecoverySettingsTestTags.ROW_ERASE_TOGGLE))
+    composeTestRule.onNodeWithTag(RemoteRecoverySettingsTestTags.ROW_ERASE_TOGGLE).performClick()
+    assertThat(events).isEmpty()
+    composeTestRule.onNodeWithText("Allow").performClick()
+    assertThat(events).containsExactly(RemoteRecoverySettingsEvent.EraseToggled(true))
   }
 
   @Test

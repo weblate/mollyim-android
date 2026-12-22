@@ -30,6 +30,7 @@ import org.signal.core.util.logging.Log;
 import org.signal.remoteconfig.RemoteConfig;
 import org.thoughtcrime.securesms.BuildConfig;
 import org.thoughtcrime.securesms.R;
+import org.thoughtcrime.securesms.flags.CollieFlags;
 import org.thoughtcrime.securesms.database.RecipientTable;
 import org.thoughtcrime.securesms.database.RecipientTable.VibrateState;
 import org.thoughtcrime.securesms.database.SignalDatabase;
@@ -78,6 +79,7 @@ public class NotificationChannels {
   public final String VOICE_NOTES                      = "voice_notes";
   public final String JOIN_EVENTS                      = "join_events";
   public static final String REACTIONS                 = "reactions";
+  public static final String REACTIONS_SILENT          = "reactions_silent";
   public static final String BACKGROUND                = "background_connection";
   public final String CALL_STATUS                      = "call_status";
   public final String APP_ALERTS                       = "app_alerts";
@@ -340,12 +342,16 @@ public class NotificationChannels {
   }
 
   public @NonNull Uri getReactionRingtone(@NonNull Recipient recipient) {
+    return getReactionRingtone(recipient, REACTIONS);
+  }
+
+  public @NonNull Uri getReactionRingtone(@NonNull Recipient recipient, @NonNull String channelId) {
     if (!supported() || !isMessagesChannelGroupEnabled()) {
       return Uri.EMPTY;
     }
 
     NotificationManager manager = ServiceUtil.getNotificationManager(context);
-    NotificationChannel reactions = manager.getNotificationChannel(REACTIONS);
+    NotificationChannel reactions = manager.getNotificationChannel(channelId);
     if (reactions == null || reactions.getImportance() < NotificationManager.IMPORTANCE_DEFAULT) {
       return Uri.EMPTY;
     }
@@ -555,7 +561,7 @@ public class NotificationChannels {
       Optional<NotificationChannel> channel = ServiceUtil.getNotificationManager(context)
                                                          .getNotificationChannels()
                                                          .stream()
-                                                         .filter(c -> !REACTIONS.equals(c.getParentChannelId()) && Objects.equals(shortcutId, c.getConversationId()))
+                                                         .filter(c -> !REACTIONS.equals(c.getParentChannelId()) && !REACTIONS_SILENT.equals(c.getParentChannelId()) && Objects.equals(shortcutId, c.getConversationId()))
                                                          .findFirst();
 
       if (channel.isPresent()) {
@@ -708,7 +714,23 @@ public class NotificationChannels {
     appAlerts.setShowBadge(false);
     callAlerts.setShowBadge(false);
 
-    notificationManager.createNotificationChannels(Arrays.asList(messages, reactions, calls, failures, backups, lockedStatus, other, voiceNotes, joinEvents, background, callStatus, appAlerts, additionalMessageNotifications, newLinkedDevice, unreadReminders, callAlerts));
+    List<NotificationChannel> channelsToCreate = new ArrayList<>(Arrays.asList(messages, reactions, calls, failures, backups, lockedStatus, other, voiceNotes, joinEvents, background, callStatus, appAlerts, additionalMessageNotifications, newLinkedDevice, unreadReminders, callAlerts));
+
+    if (CollieFlags.INSTANCE.getReactionNotificationRules()) {
+      NotificationChannel reactionsSilent = notificationManager.getNotificationChannel(REACTIONS_SILENT);
+      if (reactionsSilent == null) {
+        reactionsSilent = new NotificationChannel(REACTIONS_SILENT, context.getString(R.string.CollieNotificationChannel_reactions_silent), NotificationManager.IMPORTANCE_LOW);
+        reactionsSilent.setGroup(CATEGORY_MESSAGES);
+        reactionsSilent.setSound(null, null);
+        setVibrationEnabled(reactionsSilent, false);
+        reactionsSilent.setShowBadge(true);
+      } else {
+        reactionsSilent.setName(context.getString(R.string.CollieNotificationChannel_reactions_silent));
+      }
+      channelsToCreate.add(reactionsSilent);
+    }
+
+    notificationManager.createNotificationChannels(channelsToCreate);
 
     if (BuildConfig.MANAGE_COLLIE_UPDATES) {
       NotificationChannel appUpdates = new NotificationChannel(APP_UPDATES, context.getString(R.string.NotificationChannel_app_updates), NotificationManager.IMPORTANCE_DEFAULT);

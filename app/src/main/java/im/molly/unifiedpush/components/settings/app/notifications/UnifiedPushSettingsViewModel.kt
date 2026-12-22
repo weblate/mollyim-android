@@ -223,6 +223,7 @@ class UnifiedPushSettingsViewModel(private val application: Application) : ViewM
               "capacity_exceeded", "queue_full", "state_unavailable" -> R.string.PairingV1__server_busy
               "invalid_endpoint" -> R.string.PairingV1__server_endpoint_rejected
               "epoch_conflict", "idempotency_conflict" -> R.string.PairingV1__relay_conflict
+              "wrong_account" -> R.string.PairingV1__wrong_account
               else -> R.string.PairingV1__request_rejected
             }
             else -> R.string.PairingV1__receipt_invalid

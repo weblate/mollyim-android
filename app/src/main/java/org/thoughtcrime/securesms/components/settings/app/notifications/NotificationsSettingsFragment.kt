@@ -90,9 +90,11 @@ import org.signal.appsettings.R as AppSettingsR
 import org.thoughtcrime.securesms.components.PromptBatterySaverDialogFragment
 import org.thoughtcrime.securesms.components.compose.DataSaverNotificationBottomSheet
 import org.signal.appsettings.routes.AppSettingsRoute
+import org.thoughtcrime.securesms.components.settings.app.notifications.reactions.ReactionSettingsRow
 import org.thoughtcrime.securesms.components.settings.app.routes.AppSettingsRouter
 import org.thoughtcrime.securesms.components.settings.models.Banner
 import org.thoughtcrime.securesms.events.PushServiceEvent
+import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.gcm.FcmUtil
 import org.thoughtcrime.securesms.keyvalue.SettingsValues.NotificationDeliveryMethod
 import org.thoughtcrime.securesms.notifications.NotificationChannels
@@ -143,6 +145,10 @@ class NotificationsSettingsFragment : ComposeFragment() {
 
             AppSettingsRoute.NotificationsRoute.MutedNotifications -> {
               findNavController().safeNavigate(R.id.action_notificationsSettingsFragment_to_mutedNotificationsFragment)
+            }
+
+            AppSettingsRoute.NotificationsRoute.ReactionNotifications -> {
+              findNavController().safeNavigate(R.id.action_notificationsSettingsFragment_to_reactionNotificationsSettingsFragment)
             }
 
             else -> error("Unexpected route: ${it.javaClass.name}")
@@ -507,6 +513,10 @@ open class DefaultNotificationsSettingsCallbacks(
     appSettingsRouter.navigateTo(AppSettingsRoute.NotificationsRoute.MutedNotifications)
   }
 
+  override fun onReactionNotificationsClicked() {
+    appSettingsRouter.navigateTo(AppSettingsRoute.NotificationsRoute.ReactionNotifications)
+  }
+
   override fun setReactionNotificationEnabled(enabled: Boolean) {
     viewModel.setReactionNotificationEnabled(enabled)
   }
@@ -549,6 +559,7 @@ interface NotificationsSettingsCallbacks {
   fun onNavigationUnifiedPushSettings() = Unit
   fun onPlayServicesError(errorCode: Int) = Unit
   fun onMutedClicked() = Unit
+  fun onReactionNotificationsClicked() = Unit
   fun setReactionNotificationEnabled(enabled: Boolean) = Unit
   fun setUnreadReminderEnabled(enabled: Boolean) = Unit
   fun onReset() = Unit
@@ -646,13 +657,17 @@ fun NotificationsSettingsScreen(
       }
 
       item {
-        Rows.ToggleRow(
-          text = stringResource(AppSettingsR.string.preferences_notifications__reaction),
-          label = stringResource(AppSettingsR.string.preferences_notifications__notify_reaction),
-          enabled = state.messageNotificationsState.canEnableNotifications,
-          checked = state.messageNotificationsState.reactionNotificationEnabled,
-          onCheckChanged = callbacks::setReactionNotificationEnabled
-        )
+        if (CollieFlags.reactionNotificationRules) {
+          ReactionSettingsRow(state.messageNotificationsState, callbacks::onReactionNotificationsClicked)
+        } else {
+          Rows.ToggleRow(
+            text = stringResource(AppSettingsR.string.preferences_notifications__reaction),
+            label = stringResource(AppSettingsR.string.preferences_notifications__notify_reaction),
+            enabled = state.messageNotificationsState.canEnableNotifications,
+            checked = state.messageNotificationsState.reactionNotificationEnabled,
+            onCheckChanged = callbacks::setReactionNotificationEnabled
+          )
+        }
       }
 
       item {

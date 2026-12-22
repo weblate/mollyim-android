@@ -144,6 +144,9 @@ sealed interface AppSettingsRoute : Parcelable, DetailNavKey {
 
     @Serializable
     data object ChooseGroupPeople : CollieRoute
+
+    @Serializable
+    data object RemoteRecovery : CollieRoute
   }
 
   @Serializable
@@ -215,6 +218,9 @@ sealed interface AppSettingsRoute : Parcelable, DetailNavKey {
 
     @Serializable
     data object MutedNotifications : NotificationsRoute
+
+    @Serializable
+    data object ReactionNotifications : NotificationsRoute
 
     @Serializable
     data object NotificationProfiles : NotificationsRoute

@@ -1,5 +1,7 @@
 package org.thoughtcrime.securesms.components.settings.app.privacy
 
+import im.molly.unifiedpush.recovery.RemoteErase
+import im.molly.unifiedpush.recovery.RemoteRecoveryStore
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
 import org.signal.appsettings.privacy.PassphraseLockPolicy
@@ -11,6 +13,7 @@ import org.thoughtcrime.securesms.ScreenLockController
 import org.signal.remoteconfig.RemoteConfig
 import org.thoughtcrime.securesms.database.SignalDatabase
 import org.thoughtcrime.securesms.dependencies.AppDependencies
+import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.jobs.MultiDeviceConfigurationUpdateJob
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.net.ProxyType
@@ -71,6 +74,10 @@ object PrivacySettingsRepository {
 
   fun setPassphraseLockEnabled(enabled: Boolean) {
     PlainTextKeyValueStore.passphraseLockEnabled = enabled
+    if (!enabled && CollieFlags.remoteRecovery) {
+      RemoteRecoveryStore.onPassphraseLockDisabled(AppDependencies.application)
+      RemoteErase.onPassphraseDisabled(AppDependencies.application)
+    }
   }
 
   fun getPassphraseLockPolicy(trigger: PassphraseLockTrigger): PassphraseLockPolicy {

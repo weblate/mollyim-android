@@ -37,7 +37,8 @@ data class NotificationConversation(
   val recipient: Recipient,
   val thread: ConversationId,
   val notificationItems: List<NotificationItem>,
-  val canAlertForReactions: Boolean = true
+  val canAlertForReactions: Boolean = true,
+  val reactionChannelId: String = NotificationChannels.REACTIONS
 ) {
   val mostRecentNotification: NotificationItem = notificationItems.last()
   val notificationId: Int = NotificationIds.getNotificationIdForThread(thread)
@@ -117,7 +118,7 @@ data class NotificationConversation(
     return if (isOnlyContactJoinedEvent) {
       NotificationChannels.getInstance().JOIN_EVENTS
     } else if (isReactionOnly && recipient.notificationChannel == null && NotificationChannels.supported()) {
-      NotificationChannels.REACTIONS
+      reactionChannelId
     } else {
       recipient.notificationChannel ?: NotificationChannels.getInstance().messagesChannel
     }
@@ -130,6 +131,7 @@ data class NotificationConversation(
 
     return canAlertForReactions == other.canAlertForReactions &&
       isReactionOnly == other.isReactionOnly &&
+      reactionChannelId == other.reactionChannelId &&
       recipient.notificationChannel == other.recipient.notificationChannel &&
       messageCount == other.messageCount &&
       notificationItems.zip(other.notificationItems).all { (item, otherItem) -> item.hasSameContent(otherItem) }

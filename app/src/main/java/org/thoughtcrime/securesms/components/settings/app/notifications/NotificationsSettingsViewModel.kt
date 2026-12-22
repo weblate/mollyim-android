@@ -31,6 +31,7 @@ import org.signal.storage.keyvalue.PlainTextKeyValueStore
 import org.thoughtcrime.securesms.keyvalue.SettingsValues.NotificationDeliveryMethod
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.notifications.NotificationChannels
+import org.thoughtcrime.securesms.notifications.reactions.ReactionNotificationStore
 import org.thoughtcrime.securesms.preferences.widgets.NotificationPrivacyPreference
 import org.thoughtcrime.securesms.recipients.Recipient
 import org.thoughtcrime.securesms.recipients.RecipientForeverObserver
@@ -244,6 +245,7 @@ class NotificationsSettingsViewModel : ViewModel(), RecipientForeverObserver {
     // Per-chat
     viewModelScope.launch(SignalDispatchers.Default) {
       SignalDatabase.recipients.resetAllChatNotificationSettings()
+      ReactionNotificationStore.resetAll()
     }
 
     markSelfNeedsSync()
@@ -284,7 +286,8 @@ class NotificationsSettingsViewModel : ViewModel(), RecipientForeverObserver {
         unreadReminderEnabled = SignalStore.settings.unreadReminderEnabled,
         allowCallsWhileMuted = SignalStore.settings.allowCallsWhileMuted,
         allowMentionsWhileMuted = SignalStore.settings.allowMentionsWhileMuted,
-        allowRepliesWhileMuted = SignalStore.settings.allowRepliesWhileMuted
+        allowRepliesWhileMuted = SignalStore.settings.allowRepliesWhileMuted,
+        reactionNotificationRules = ReactionNotificationStore.getRules()
       ),
       callNotificationsState = CallNotificationsState(
         notificationsEnabled = SignalStore.settings.isCallNotificationsEnabled && canEnableNotifications(),

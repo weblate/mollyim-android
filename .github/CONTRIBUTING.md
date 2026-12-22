@@ -62,6 +62,10 @@ appropriate `Layer:` scope to the landed commit. While the existing Layer
 trailers check is still enforced on fork PRs, a maintainer will handle that
 check with you. The local Git hooks and preflight are maintainer tools.
 
+## Translate Collie
+
+Help translate Collie's strings on [Collie IM on Hosted Weblate](https://hosted.weblate.org/engage/collie-im/). Shared upstream Molly strings continue to come from Molly. For sibling projects, see [Related repositories](../README.md#related-repositories).
+
 ## What CI runs
 
 [PR checks](workflows/pr.yml) runs fast lint and Fastlane metadata checks.

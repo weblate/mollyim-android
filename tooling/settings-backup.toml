@@ -171,6 +171,36 @@ category = "smart_chat_tabs"
 keying = "chat_folder_uuid"
 runtime_effect = "folder_tabs"
 
+[settings."collie.reaction_notifications.rules.v1"]
+layer = "reaction-notification-rules"
+storage = "signal_store"
+owner = "account"
+v2_backup = true
+device_export = true
+category = "chats_and_ui"
+keying = "global"
+runtime_effect = "none"
+
+[settings."collie.reaction_notifications.per_chat.v1"]
+layer = "reaction-notification-rules"
+storage = "signal_store"
+owner = "account"
+v2_backup = true
+device_export = true
+category = "chats_and_ui"
+keying = "recipient_stable"
+runtime_effect = "none"
+
+[settings."collie.reaction_notifications.per_profile.v1"]
+layer = "reaction-notification-rules"
+storage = "signal_store"
+owner = "account"
+v2_backup = true
+device_export = true
+category = "chats_and_ui"
+keying = "global"
+runtime_effect = "none"
+
 [settings."misc.group_hubs"]
 layer = "group-hubs"
 storage = "signal_store"
@@ -503,3 +533,30 @@ category = "per_chat_overrides"
 keying = "recipient_stable"
 runtime_effect = "none"
 reason = "Automatic detection and consent to share unsent drafts with the local provider must be selected on this device"
+
+[settings."collie_remote_recovery"]
+layer = "remote-recovery"
+storage = "shared_prefs"
+owner = "installation"
+v2_backup = false
+device_export = false
+match_keys = ["collie_remote_recovery"]
+reason = "Owner-authorized remote recovery state sealed with Android Keystore: installation ID, generation, controller public key, replay IDs, clock high-water mark, and pending erase envelope; bound to this device install"
+
+[settings."collie-aux-state"]
+layer = "remote-recovery"
+storage = "no_backup_files"
+owner = "installation"
+v2_backup = false
+device_export = false
+match_keys = ["collie-aux-state"]
+reason = "Digests that recognize remote lock and erase commands, sealed with Android Keystore; bound to this device install"
+
+[settings."up.remoteErase.pairing"]
+layer = "remote-recovery"
+storage = "signal_store"
+owner = "installation"
+v2_backup = false
+device_export = false
+match_keys = ["up.remoteErase.pairing"]
+reason = "This phone's private pairing with the owner's computer; another install must pair on its own"
