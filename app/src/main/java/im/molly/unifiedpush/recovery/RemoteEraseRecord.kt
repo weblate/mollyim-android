@@ -1,0 +1,192 @@
+/*
+ * Copyright 2026 Collie contributors
+ * SPDX-License-Identifier: AGPL-3.0-only
+ */
+
+package im.molly.unifiedpush.recovery
+
+import android.content.Context
+import android.os.Build
+import android.security.keystore.KeyGenParameterSpec
+import android.security.keystore.KeyProperties
+import androidx.core.util.AtomicFile
+import org.signal.core.util.logging.Log
+import java.io.File
+import java.nio.ByteBuffer
+import java.security.KeyStore
+import java.security.SecureRandom
+import java.util.UUID
+import javax.crypto.Cipher
+import javax.crypto.KeyGenerator
+import javax.crypto.SecretKey
+import javax.crypto.spec.GCMParameterSpec
+
+/**
+ * The only remote lock and erase data kept outside the encrypted database, because a locked phone needs it.
+ *
+ * It always exists with the same size, filled with random digests when nothing is paired, so its presence says nothing.
+ * It holds no account, name, address, key or readable permission. It is sealed by a key of its own in Android's
+ * keystore, in the dedicated chip when the phone has one. Even without that seal a digest reveals nothing useful:
+ * the random secret it was made from is only in the encrypted database and in pushes from the owner's computer.
+ *
+ * Callers hold [RemoteErase]'s lock.
+ */
+class RemoteEraseRecord internal constructor(
+  val lockDigest: ByteArray,
+  val eraseDigest: ByteArray,
+  val clockHighWater: Long = 0,
+  val pendingEraseId: String? = null,
+  val pendingEraseUntil: Long = 0,
+  val handled: List<Handled> = emptyList(),
+) {
+  /** An erase that Android refused is tried again at start-up, but not after [pendingEraseUntil]. */
+  fun hasPendingErase(now: Long): Boolean = pendingEraseId != null && now < pendingEraseUntil
+
+  /** [forgetAfter] is when no push for this command can be accepted any more. */
+  data class Handled(val commandId: String, val forgetAfter: Long)
+
+  interface Sealer {
+    fun seal(plaintext: ByteArray): ByteArray
+    fun unseal(sealed: ByteArray): ByteArray
+    fun destroyKey()
+  }
+
+  fun digest(action: RemoteRecoveryProtocol.Action): ByteArray =
+    if (action == RemoteRecoveryProtocol.Action.LOCK) lockDigest else eraseDigest
+
+  fun copy(
+    lockDigest: ByteArray = this.lockDigest,
+    eraseDigest: ByteArray = this.eraseDigest,
+    clockHighWater: Long = this.clockHighWater,
+    pendingEraseId: String? = this.pendingEraseId,
+    pendingEraseUntil: Long = this.pendingEraseUntil,
+    handled: List<Handled> = this.handled,
+  ) = RemoteEraseRecord(lockDigest, eraseDigest, clockHighWater, pendingEraseId, pendingEraseUntil, handled)
+
+  internal fun encode(): ByteArray {
+    require(handled.size <= MAX_HANDLED && lockDigest.size == DIGEST && eraseDigest.size == DIGEST)
+    val out = ByteBuffer.allocate(SIZE)
+    out.put(VERSION).put(lockDigest).put(eraseDigest).putLong(clockHighWater)
+    out.putUuid(pendingEraseId).putLong(pendingEraseUntil)
+    handled.forEach { out.putUuid(it.commandId).putLong(it.forgetAfter) }
+    return out.array()
+  }
+
+  companion object {
+    private val TAG = Log.tag(RemoteEraseRecord::class.java)
+    const val FILE_NAME = "collie-aux-state"
+    const val MAX_HANDLED = 32
+    private const val DIGEST = RemoteEraseProtocol.COMMITMENT_BYTES
+    private const val VERSION: Byte = 1
+    internal const val SIZE = 1 + 2 * DIGEST + 8 + 16 + 8 + MAX_HANDLED * 24
+
+    fun randomDigest(): ByteArray = ByteArray(DIGEST).also(SecureRandom()::nextBytes)
+
+    fun unused() = RemoteEraseRecord(randomDigest(), randomDigest())
+
+    // Android never backs up or transfers this directory.
+    internal fun file(context: Context) = File(context.noBackupFilesDir, FILE_NAME)
+
+    fun exists(context: Context): Boolean = file(context).exists()
+
+    /** Null when the record is missing or cannot be opened. Commands are then refused. */
+    fun read(context: Context, sealer: Sealer = KeyStoreSealer): RemoteEraseRecord? = try {
+      if (exists(context)) decode(sealer.unseal(AtomicFile(file(context)).readFully())) else null
+    } catch (e: Exception) {
+      Log.w(TAG, "Remote lock and erase record is unreadable.", e)
+      null
+    }
+
+    fun write(context: Context, record: RemoteEraseRecord, sealer: Sealer = KeyStoreSealer): Boolean {
+      val target = AtomicFile(file(context))
+      return try {
+        val sealed = sealer.seal(record.encode())
+        val stream = target.startWrite()
+        try {
+          stream.write(sealed)
+          stream.fd.sync()
+          target.finishWrite(stream)
+        } catch (e: Exception) {
+          target.failWrite(stream)
+          throw e
+        }
+        // AtomicFile only logs a failed replacement and keeps the old file.
+        target.readFully().contentEquals(sealed)
+      } catch (e: Exception) {
+        Log.w(TAG, "Remote lock and erase record could not be saved.", e)
+        false
+      }
+    }
+
+    /** Makes every earlier copy of the record unreadable, then writes an unused one. */
+    fun reset(context: Context, sealer: Sealer = KeyStoreSealer): Boolean {
+      runCatching { sealer.destroyKey() }
+      if (write(context, unused(), sealer)) return true
+      return !exists(context) || file(context).delete()
+    }
+
+    internal fun decode(bytes: ByteArray): RemoteEraseRecord {
+      require(bytes.size == SIZE && bytes[0] == VERSION)
+      val input = ByteBuffer.wrap(bytes, 1, SIZE - 1)
+      val lock = ByteArray(DIGEST).also(input::get)
+      val erase = ByteArray(DIGEST).also(input::get)
+      val highWater = input.getLong()
+      val pending = input.getUuid()
+      val pendingUntil = input.getLong()
+      val handled = List(MAX_HANDLED) { input.getUuid() to input.getLong() }
+        .mapNotNull { (id, until) -> id?.let { Handled(it, until) } }
+      return RemoteEraseRecord(lock, erase, highWater, pending, pendingUntil, handled)
+    }
+
+    private fun ByteBuffer.putUuid(value: String?): ByteBuffer {
+      val uuid = value?.let(UUID::fromString) ?: UUID(0, 0)
+      return putLong(uuid.mostSignificantBits).putLong(uuid.leastSignificantBits)
+    }
+
+    private fun ByteBuffer.getUuid(): String? =
+      UUID(getLong(), getLong()).takeUnless { it.mostSignificantBits == 0L && it.leastSignificantBits == 0L }?.toString()
+  }
+
+  /** Must work while the phone is locked, so the key does not require an unlocked device or a fingerprint. */
+  object KeyStoreSealer : Sealer {
+    private const val PROVIDER = "AndroidKeyStore"
+    private const val ALIAS = "CollieAuxState"
+    private const val IV_BYTES = 12
+
+    override fun seal(plaintext: ByteArray): ByteArray {
+      val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+      cipher.init(Cipher.ENCRYPT_MODE, key() ?: createKey())
+      return cipher.iv.also { check(it.size == IV_BYTES) } + cipher.doFinal(plaintext)
+    }
+
+    override fun unseal(sealed: ByteArray): ByteArray {
+      require(sealed.size > IV_BYTES)
+      val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+      cipher.init(Cipher.DECRYPT_MODE, checkNotNull(key()), GCMParameterSpec(128, sealed, 0, IV_BYTES))
+      return cipher.doFinal(sealed, IV_BYTES, sealed.size - IV_BYTES)
+    }
+
+    override fun destroyKey() = keyStore().deleteEntry(ALIAS)
+
+    private fun keyStore(): KeyStore = KeyStore.getInstance(PROVIDER).apply { load(null) }
+
+    private fun key(): SecretKey? = keyStore().getKey(ALIAS, null) as SecretKey?
+
+    private fun createKey(): SecretKey {
+      if (Build.VERSION.SDK_INT >= 28) {
+        runCatching { return generate(strongBox = true) }
+      }
+      return generate(strongBox = false)
+    }
+
+    private fun generate(strongBox: Boolean): SecretKey {
+      val spec = KeyGenParameterSpec.Builder(ALIAS, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
+        .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
+        .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
+        .setKeySize(256)
+        .apply { if (strongBox && Build.VERSION.SDK_INT >= 28) setIsStrongBoxBacked(true) }
+        .build()
+      return KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, PROVIDER).apply { init(spec) }.generateKey()
+    }
+  }
+}

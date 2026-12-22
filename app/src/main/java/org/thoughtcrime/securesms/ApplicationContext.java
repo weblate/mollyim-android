@@ -173,6 +173,7 @@ import im.molly.app.base.ApkInfo;
 import im.molly.app.base.ApplicationInstance;
 import im.molly.unifiedpush.UnifiedPushDistributor;
 import im.molly.unifiedpush.enrollment.EnrollmentExporter;
+import im.molly.unifiedpush.recovery.RemoteErase;
 import im.molly.unifiedpush.recovery.RemoteRecoveryHandler;
 import im.molly.unifiedpush.recovery.RemoteRecoveryStore;
 import im.molly.unifiedpush.receiver.UnifiedPushReceiver;
@@ -226,6 +227,7 @@ public class ApplicationContext extends Application implements AppForegroundObse
     AppDependencies.installDependencyProviders();
 
     if (CollieFlags.INSTANCE.getRemoteRecovery()) {
+      RemoteErase.resumePendingErase(this);
       RemoteRecoveryHandler.resumePendingEraseIfAuthorized(this);
       RemoteRecoveryHandler.registerConnectivityTrigger(this);
       RemoteRecoveryHandler.checkPendingReconnectAsync(this);
