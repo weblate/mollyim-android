@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StorageShare_no_selected_items_can_be_shared">אף אחד מהפריטים שנבחרו אינו ניתן לשיתוף.</string>
+    <string name="StorageShare_some_selected_items_can_be_shared">רק %1$d מתוך %2$d פריטים שנבחרו ניתנים לשיתוף.</string>
+    <string name="StorageShare_share">שתף</string>
+</resources>

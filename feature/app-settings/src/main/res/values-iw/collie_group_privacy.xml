@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__privacy">פרטיות</string>
+    <string name="GroupPrivacySettings__title">קבוצות</string>
+    <string name="GroupPrivacySettings__summary">בחירה אילו צירופים חדשים לקבוצות דורשים בדיקה שלך במכשיר הזה.</string>
+    <string name="GroupPrivacySettings__who_can_add">מי יכול לצרף אותי ללא בדיקה?</string>
+    <string name="GroupPrivacySettings__signal_default">ההתנהגות הקיימת של Signal</string>
+    <string name="GroupPrivacySettings__signal_default_description">שימוש בבדיקות הרגילות של Signal עבור אנשים וקבוצות מהימנים.</string>
+    <string name="GroupPrivacySettings__contacts">אנשי קשר במכשיר הזה</string>
+    <string name="GroupPrivacySettings__contacts_description">לאפשר צירופים מאנשים ששמורים באנשי הקשר במכשיר הזה. צירופים אחרים ידרשו בדיקה שלך.</string>
+    <string name="GroupPrivacySettings__selected">רק אנשים שאבחר</string>
+    <string name="GroupPrivacySettings__selected_description">לאפשר צירופים רק מהאנשים שמופיעים ברשימה למטה. כל השאר ידרשו בדיקה שלך.</string>
+    <string name="GroupPrivacySettings__ask">לשאול בכל פעם</string>
+    <string name="GroupPrivacySettings__ask_description">בדיקה של כל צירוף חדש לקבוצה לפני השימוש בקבוצה במכשיר הזה.</string>
+    <string name="GroupPrivacySettings__local_scope">בקרות אלה חלות רק על התקנת Collie זו. הן לא מונעות מאדם לצרף את החשבון שלך בשירות ולא משנות את הפעילות של המכשירים המקושרים שלך.</string>
+    <string name="GroupPrivacySettings__review_scope">קבוצות שעוכבו לבדיקה נשארות מעוכבות גם כשההגדרה הזו משתנה. יש לפתוח את הקבוצה כדי לבדוק אותה. הזמנות שכבר דורשות אישור עדיין מצריכות את האישור שלך, גם ממי שבחרת.</string>
+    <string name="GroupPrivacySettings__contacts_permission">הגישה לאנשי קשר כבויה. Collie לא יכול לאמת מי שמור במכשיר הזה, כך שצירופים חדשים ידרשו בדיקה שלך. אפשר לאשר גישה לאנשי קשר בהרשאות האפליקציה של Android.</string>
+    <string name="GroupPrivacySettings__unknown_actor">אם Collie לא יכול לזהות מי צירף אותך, הקבוצה דורשת בדיקה שלך. בחירה באדם אף פעם לא עוקפת חסימה.</string>
+    <string name="GroupPrivacySettings__chosen_people">אנשים שנבחרו</string>
+    <string name="GroupPrivacySettings__choose_people">בחירת אנשים</string>
+    <string name="GroupPrivacySettings__choose_people_description">הוספת אנשים רשומים ומוכרים. אפשר להסיר אותם למטה.</string>
+    <string name="GroupPrivacySettings__empty_list">לא נבחרו אנשים. צירופים חדשים לקבוצות ידרשו בדיקה שלך.</string>
+    <string name="GroupPrivacySettings__unavailable_person">איש קשר לא זמין</string>
+    <string name="GroupPrivacySettings__contact_details_unavailable">פרטי איש הקשר לא זמינים</string>
+    <string name="GroupPrivacySettings__person_ineligible">לא זכאי כרגע. צירופים מאדם זה עדיין דורשים בדיקה.</string>
+    <string name="GroupPrivacySettings__remove_person">הסרת %1$s מהאנשים שנבחרו</string>
+    <string name="GroupPrivacySettings__loading">טוען בקרות קבוצה…</string>
+    <string name="GroupPrivacySettings__saving">שומר…</string>
+    <string name="GroupPrivacySettings__load_failed">לא ניתן היה לטעון את בקרות הקבוצה. יש לנסות שוב.</string>
+    <string name="GroupPrivacySettings__save_failed">לא ניתן היה לשמור את השינוי. ההגדרה הקודמת עדיין מוצגת.</string>
+    <string name="GroupPrivacySettings__retry">ניסיון חוזר</string>
+    <string name="ChooseGroupPeople__description">בחירת אנשים רשומים שרשאים לצרף אותך ללא בדיקה כשהאפשרות ״רק אנשים שאבחר״ מופעלת. לא תישלח להם הודעה.</string>
+    <string name="ChooseGroupPeople__add">הוספת אנשים</string>
+    <plurals name="ChooseGroupPeople__selected">
+        <item quantity="one">אדם %1$d נבחר</item>
+        <item quantity="two">נבחרו %1$d אנשים</item>
+        <item quantity="many">נבחרו %1$d אנשים</item>
+        <item quantity="other">נבחרו %1$d אנשים</item>
+    </plurals>
+    <string name="ChooseGroupPeople__ineligible">יש לבחור אדם רשום עם זהות Signal מוכרת. לא ניתן להוסיף אנשים חסומים או מוסתרים, את החשבון שלך או קבוצות.</string>
+    <string name="ChooseGroupPeople__identity_changed">הזהות או הזמינות של אדם שנבחר השתנו. יש לחזור ולבחור שוב. לא נוספו אנשים.</string>
+    <string name="ChooseGroupPeople__save_failed">לא ניתן היה לאשר שהשינוי נשמר. יש לחזור כדי לטעון את הרשימה מחדש לפני שמנסים שוב.</string>
+</resources>

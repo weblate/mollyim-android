@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieLog__title">יומן הפרויקט</string>
+    <string name="CollieWhatsNew__tab_this_update">העדכון הזה</string>
+    <string name="CollieWhatsNew__tab_project_log">יומן הפרויקט</string>
+    <string name="CollieWhatsNew__see_project_log">לכל השינויים</string>
+    <string name="CollieLog__intro">שינויים באפליקציה הזו, מהחדש לישן.</string>
+    <string name="CollieLog__development_build">גרסת פיתוח</string>
+    <string name="CollieLog__unavailable">הערות הגרסה עבור גרסה זו אינן זמינות.</string>
+    <string name="CollieLog__no_changes">לא פורטו שינויים עבור הגרסה הזו.</string>
+    <string name="CollieLog__your_version">הגרסה שלך</string>
+    <plurals name="CollieLog__changes">
+        <item quantity="one">שינוי %1$d</item>
+        <item quantity="two">%1$d שינויים</item>
+        <item quantity="many">%1$d שינויים</item>
+        <item quantity="other">%1$d שינויים</item>
+    </plurals>
+    <string name="CollieLog__expand">הצגת שינויים</string>
+    <string name="CollieLog__collapse">הסתרת שינויים</string>
+    <string name="CollieLog__details_on_github">פרטים ב־GitHub</string>
+    <string name="CollieLog__links_note">הפרטים נפתחים ב־GitHub בדפדפן שלך, שאינו משתמש ביפוי הכוח של Collie.</string>
+    <string name="CollieLog__topic_setup">הגדרה</string>
+    <string name="CollieLog__topic_push">דחיפה</string>
+    <string name="CollieLog__topic_notifications">התראות</string>
+    <string name="CollieLog__topic_backups">גיבויים</string>
+    <string name="CollieLog__topic_privacy">פרטיות</string>
+    <string name="CollieLog__topic_security">אבטחה</string>
+    <string name="CollieLog__topic_updates">עדכונים</string>
+    <string name="CollieLog__topic_settings">הגדרות</string>
+    <string name="CollieLog__topic_devices">מכשירים מקושרים</string>
+    <string name="CollieLog__topic_look">מראה</string>
+    <string name="CollieLog__topic_signal">Signal</string>
+    <string name="CollieLog__topic_fixes">תיקונים</string>
+</resources>

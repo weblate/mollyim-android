@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__text_filters">מסנני טקסט</string>
+    <string name="CollieSettings__text_filters_summary">כיווץ הודעות שמתאימות למילים או ביטויים שנבחרו.</string>
+    <string name="CollieSettings__text_filters_off">כבוי</string>
+    <plurals name="CollieSettings__text_filters_active_count">
+        <item quantity="one">מסנן %d</item>
+        <item quantity="two">%d מסננים</item>
+        <item quantity="many">%d מסננים</item>
+        <item quantity="other">%d מסננים</item>
+    </plurals>
+</resources>

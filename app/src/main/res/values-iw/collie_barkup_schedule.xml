@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupSchedule__title">לוח זמנים ושימוש בנתונים</string>
+    <string name="BarkupSchedule__chip_unmetered">לא מדוד בלבד</string>
+    <string name="BarkupSchedule__chip_charging">בזמן טעינה</string>
+    <string name="BarkupSchedule__chip_hours">שעות גיבוי</string>
+    <string name="BarkupSchedule__advanced">תנאים מתקדמים</string>
+    <string name="BarkupSchedule__start">מ־%1$s</string>
+    <string name="BarkupSchedule__end">עד %1$s</string>
+    <string name="BarkupSchedule__local">להמתין לגיבוי מקומי חדש</string>
+    <string name="BarkupSchedule__vpn">לאפשר VPN מדוד על גבי Wi-Fi לא מדוד</string>
+    <string name="BarkupSchedule__manual">גיבויים ידניים עדיין כפופים למגבלות הנתונים שלך וממתינים לסיום הגיבויים המקומיים.</string>
+    <string name="BarkupSchedule__waiting_window">ממתין לשעות הגיבוי</string>
+    <string name="BarkupSchedule__waiting_local">ממתין לגיבוי מקומי</string>
+    <string name="BarkupSchedule__waiting_power">ממתין לטעינה</string>
+    <string name="BarkupSchedule__waiting_network">ממתין לחיבור</string>
+    <string name="BarkupSchedule__waiting_metered">ממתין לחיבור לא מדוד</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupFolderChange__changed">גיבויים חדשים יישמרו בתיקייה הזו. גיבויים קודמים נשארים בתיקייה הישנה.</string>
+    <string name="BackupFolderChange__changed_round_sync">גיבויים חדשים יישמרו בתיקייה הזו. גיבויים קודמים נשארים בתיקייה הישנה. יש לעדכן את המשימה ב־Round Sync כדי להעתיק מהתיקייה החדשה.</string>
+    <string name="BackupFolderChange__failed">Collie לא יכול לשמור בתיקייה הזו. תיקיית הגיבוי שלך לא השתנתה.</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TimerNoticeRetention__title">הודעות על שינוי טיימר</string>
+    <string name="TimerNoticeRetention__description">חל רק על הודעות חדשות במכשיר הזה. הודעה שמכבה את הטיימר משתמשת בטיימר הקודם.</string>
+    <string name="TimerNoticeRetention__device_default">ברירת המחדל של המכשיר</string>
+    <string name="TimerNoticeRetention__device_default_summary">ברירת המחדל של המכשיר · %1$s</string>
+    <string name="TimerNoticeRetention__device_default_short">ברירת מחדל</string>
+    <string name="TimerNoticeRetention__keep">שמירת הודעות</string>
+    <string name="TimerNoticeRetention__keep_short">שמירה</string>
+    <string name="TimerNoticeRetention__expire">מחיקה אוטומטית של הודעות</string>
+    <string name="TimerNoticeRetention__expire_short">מחיקה</string>
+</resources>

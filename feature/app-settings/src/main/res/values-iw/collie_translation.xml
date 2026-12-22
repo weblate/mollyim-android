@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__offline_translation">תרגום לא מקוון</string>
+    <string name="CollieSettings__offline_translation_summary">תרגום הודעות נכנסות במכשיר הזה עם Collieglot.</string>
+</resources>

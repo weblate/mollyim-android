@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RemoteRecoverySettings__title">נעילה ומחיקה מרחוק</string>
+    <string name="RemoteRecoverySettings__summary">נעילת Collie או מחיקת הנתונים שלו מהמחשב שלך.</string>
+    <string name="RemoteRecoverySettings__description">אם הטלפון אובד, אפשר להשתמש ב־Collie Pack במחשב שלך כדי לנעול את Collie או למחוק את כל הנתונים שלו. זה ממשיך לעבוד גם לאחר ניתוק הטלפון מ־Signal.</string>
+    <string name="RemoteRecoverySettings__auth_prompt">יש לבטל נעילה כדי לשנות נעילה ומחיקה מרחוק</string>
+    <string name="RemoteRecoverySettings__scan">סריקת קוד מ־Collie Pack</string>
+    <string name="RemoteRecoverySettings__scan_summary">ב־Collie Pack, יש לפתוח את נעילה ומחיקה מרחוק ולבחור ״הוספת טלפון״.</string>
+    <string name="RemoteRecoverySettings__enter_key">הזנת קוד במקום זאת</string>
+    <string name="RemoteRecoverySettings__key_dialog_title">קוד מ־Collie Pack</string>
+    <string name="RemoteRecoverySettings__key_dialog_label">קוד</string>
+    <string name="RemoteRecoverySettings__invalid_key">זה אינו קוד מ־Collie Pack.</string>
+    <string name="RemoteRecoverySettings__key_dialog_action">צימוד</string>
+    <string name="RemoteRecoverySettings__old_pairing">הטלפון הזה עדיין משתמש בהגדרה הקודמת. יש לצמד אותו שוב כדי להחליף אותה.</string>
+    <string name="RemoteRecoverySettings__status_choose">מצומד. יש לבחור מה המחשב שלך יכול לעשות.</string>
+    <string name="RemoteRecoverySettings__status_address">ממתין לכתובת מאפליקציית הדחיפה שלך.</string>
+    <string name="RemoteRecoverySettings__status_approve">יש לאשר את הטלפון הזה ב־Collie Pack. יש לוודא שמופיע בו אותו קוד טלפון.</string>
+    <string name="RemoteRecoverySettings__status_ready">מוכן</string>
+    <string name="RemoteRecoverySettings__status_title">מצב</string>
+    <string name="RemoteRecoverySettings__phone_code">קוד טלפון</string>
+    <string name="RemoteRecoverySettings__computer_code">קוד מחשב</string>
+    <string name="RemoteRecoverySettings__lock_title">נעילה מרחוק</string>
+    <string name="RemoteRecoverySettings__lock_summary">נעילת Collie. משפט־הסיסמה שלך פותח אותו מחדש.</string>
+    <string name="RemoteRecoverySettings__lock_requires_passphrase">יש להפעיל קודם את הנעילה במשפט־סיסמה בהגדרות הפרטיות.</string>
+    <string name="RemoteRecoverySettings__erase_title">מחיקה מרחוק</string>
+    <string name="RemoteRecoverySettings__erase_summary">מחיקה לצמיתות של כל נתוני Collie בטלפון הזה.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_title">לאפשר מחיקה מרחוק?</string>
+    <string name="RemoteRecoverySettings__erase_confirm_body">המחשב שלך יוכל למחוק את כל ההודעות, המפתחות וההגדרות של Collie בטלפון הזה בלי לשאול כאן. לא ניתן לבטל פעולה זו. גיבוי Signal נפרד ואינו מתבצע עבורך.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_action">מתן הרשאה</string>
+    <string name="RemoteRecoverySettings__copy_details">העתקת פרטי צימוד</string>
+    <string name="RemoteRecoverySettings__copy_details_summary">להדביק ב־Collie Pack אם הטלפון לא מופיע שם.</string>
+    <string name="RemoteRecoverySettings__copied">הועתק</string>
+    <string name="RemoteRecoverySettings__remove">הסרת צימוד</string>
+    <string name="RemoteRecoverySettings__remove_confirm_title">להסיר צימוד?</string>
+    <string name="RemoteRecoverySettings__remove_confirm_body">המחשב שלך לא יוכל עוד לנעול את Collie או למחוק את הנתונים שלו בטלפון הזה.</string>
+    <string name="RemoteRecoverySettings__remove_confirm_action">הסרה</string>
+    <string name="RemoteRecoverySettings__delivery_note">פקודות מגיעות כשהטלפון מחובר לרשת. Collie Pack יכול להראות שפקודה נשלחה, אך לא שהטלפון ביצע אותה. מחיקה שבוטלה עדיין עשויה להתבצע במשך כ־6 שעות אם כבר נשלחה.</string>
+    <string name="RemoteRecoverySettings__scan_instructions">יש לסרוק את הקוד ש־Collie Pack מציג תחת נעילה ומחיקה מרחוק.</string>
+    <string name="RemoteRecoverySettings__error_no_push">יש להגדיר קודם התראות דחיפה ב־Collie.</string>
+    <string name="RemoteRecoverySettings__error_no_account">יש לרשום או לקשר קודם את Signal בטלפון הזה.</string>
+    <string name="RemoteRecoverySettings__error_save_failed">לא ניתן היה לשמור את השינוי. יש לנסות שוב.</string>
+</resources>

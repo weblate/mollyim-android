@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ChatTextOnlyMode__title">מצב טקסט בלבד</string>
+    <string name="ChatTextOnlyMode__description">חסימת הורדה אוטומטית של מדיה, בקשת אישור לפני פתיחת מדיה והסתרת פקדי צירוף קבצים והודעות קוליות.</string>
+    <string name="ChatTextOnlyMode__composer_hint">הודעת טקסט בלבד</string>
+    <string name="ChatTextOnlyMode__confirm_download_title">להוריד מדיה בצ׳אט טקסט בלבד?</string>
+    <string name="ChatTextOnlyMode__confirm_download_message">מצב טקסט בלבד מופעל בצ׳אט הזה כדי להימנע מהורדה או פענוח אוטומטיים של מדיה. להוריד את הקובץ המצורף הזה בכל זאת?</string>
+    <string name="ChatTextOnlyMode__confirm_download_action">הורד</string>
+    <string name="ChatTextOnlyMode__confirm_open_title">לפתוח מדיה בצ׳אט טקסט בלבד?</string>
+    <string name="ChatTextOnlyMode__confirm_open_message">מצב טקסט בלבד מופעל בצ׳אט הזה כדי לצמצם פענוח מדיה. לפתוח את המדיה הזו בכל זאת?</string>
+    <string name="ChatTextOnlyMode__confirm_open_action">פתיחה</string>
+    <string name="ChatTextOnlyMode__media_blocked_toast">מצב טקסט בלבד מופעל בצ׳אט הזה.</string>
+</resources>

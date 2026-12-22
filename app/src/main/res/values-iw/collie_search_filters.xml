@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSearch__filters_content_description">מסנני חיפוש הודעות</string>
+    <string name="CollieSearch__from_chip">מאת</string>
+    <string name="CollieSearch__from_chip_active">מאת: %1$s</string>
+    <string name="CollieSearch__from_author_title">מאת שולח</string>
+    <string name="CollieSearch__anyone">כל אחד</string>
+    <string name="CollieSearch__choose_person">בחירת איש קשר</string>
+    <string name="CollieSearch__date_chip">תאריך</string>
+    <string name="CollieSearch__date_range_active">%1$s – %2$s</string>
+    <string name="CollieSearch__date_from_active">מ־%1$s</string>
+    <string name="CollieSearch__date_through_active">עד %1$s</string>
+    <string name="CollieSearch__date_last_7_days">7 הימים האחרונים</string>
+    <string name="CollieSearch__date_last_30_days">30 הימים האחרונים</string>
+    <string name="CollieSearch__date_range_invalid">תאריך ההתחלה חייב להיות זהה או מוקדם מתאריך הסיום.</string>
+    <string name="CollieSearch__clear_chip">ניקוי</string>
+    <string name="CollieSearch__clear_start_date">ניקוי תאריך התחלה</string>
+    <string name="CollieSearch__clear_end_date">ניקוי תאריך סיום</string>
+    <string name="CollieSearch__clear_author">ניקוי שולח</string>
+</resources>

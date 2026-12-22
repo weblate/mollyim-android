@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieHowlDebugLog__upload_action">העלאה מוצפנת</string>
+    <string name="CollieHowlDebugLog__dialog_title">העלאת יומן ניפוי באגים מוצפן</string>
+    <string name="CollieHowlDebugLog__dialog_message">יומן ניפוי הבאגים המנוקה מפרטים אישיים נדחס ב־gzip ומוצפן במכשיר הזה באמצעות age v1 (X25519) לפני ההעלאה לתיבת העלאה מוגדרת של Collie Howl (עד 5 MiB).</string>
+    <string name="CollieHowlDebugLog__endpoint_hint">כתובת תיבת העלאה (HTTPS)</string>
+    <string name="CollieHowlDebugLog__recipient_hint">מפתח ציבורי של הנמען (age1…)</string>
+    <string name="CollieHowlDebugLog__key_id_hint">מזהה מפתח (אופציונלי; ברירת מחדל: הנמען)</string>
+    <string name="CollieHowlDebugLog__upload_confirm">הצפנה והעלאה</string>
+    <string name="CollieHowlDebugLog__receipt_title">יומן ניפוי הבאגים המוצפן הועלה</string>
+    <string name="CollieHowlDebugLog__receipt_subtitle">תפוגה: %1$s · %2$s</string>
+    <string name="CollieHowlDebugLog__copy_id">העתקת מזהה</string>
+    <string name="CollieHowlDebugLog__copy_receipt">העתקת פרטים</string>
+    <string name="CollieHowlDebugLog__clipboard_id_label">מזהה קבלה של יומן ניפוי באגים ב־Howl</string>
+    <string name="CollieHowlDebugLog__clipboard_details_label">קבלת יומן ניפוי באגים ב־Howl</string>
+    <string name="CollieHowlDebugLog__error_invalid_config">יש להזין כתובת תיבת העלאה תקינה ב־HTTPS, מפתח ציבורי age1… של הנמען ומזהה מפתח.</string>
+    <string name="CollieHowlDebugLog__error_too_large">יומן ניפוי הבאגים המוצפן חורג ממגבלת ההעלאה של 5 MiB. אפשר לשמור או לשתף אותו מקומית במקום זאת.</string>
+    <string name="CollieHowlDebugLog__error_redirect">ההעלאה נדחתה מכיוון שכתובת תיבת ההעלאה החזירה הפניית HTTP.</string>
+    <string name="CollieHowlDebugLog__error_rate_limited">תיבת ההעלאה הגבילה את קצב הבקשות. יש להמתין ולנסות שוב.</string>
+    <string name="CollieHowlDebugLog__error_quota">מכסת האחסון של תיבת ההעלאה מלאה. אפשר לשמור או לשתף את יומן ניפוי הבאגים מקומית במקום זאת.</string>
+    <string name="CollieHowlDebugLog__error_network">לא ניתן היה להגיע לתיבת ההעלאה עם הגדרות הרשת של Collie. יש לנסות שוב.</string>
+    <string name="CollieHowlDebugLog__error_upload">העלאת יומן ניפוי הבאגים המוצפן נכשלה. יש לבדוק את פרטי תיבת ההעלאה ולנסות שוב.</string>
+</resources>

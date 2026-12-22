@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TextFiltersDialog__title">מסנני טקסט</string>
+    <string name="TextFiltersDialog__description">הודעות תואמות יכווצו בשיחה הפתוחה עד לחשיפתן. הטקסט שלהן עדיין עשוי להופיע בחיפוש, בהתראות, בתצוגות מקדימות של צ׳אטים ובתגובות שמצטטות אותן.</string>
+    <string name="TextFiltersDialog__add_label">הוספת מילה או ביטוי</string>
+    <string name="TextFiltersDialog__add_placeholder">למשל: ספוילר</string>
+    <string name="TextFiltersDialog__add_button">הוסף</string>
+    <string name="TextFiltersDialog__add_button_disabled_state">יש להזין מילה או ביטוי קודם</string>
+    <string name="TextFiltersDialog__duplicate_notice">כבר נוסף</string>
+    <plurals name="TextFiltersDialog__active_header">
+        <item quantity="one">מסנן פעיל (%d)</item>
+        <item quantity="two">מסננים פעילים (%d)</item>
+        <item quantity="many">מסננים פעילים (%d)</item>
+        <item quantity="other">מסננים פעילים (%d)</item>
+    </plurals>
+    <string name="TextFiltersDialog__empty_state">אין מסננים עדיין. אפשר להוסיף מילה או ביטוי למעלה.</string>
+    <string name="TextFiltersDialog__clear_all">נקה הכול</string>
+    <string name="TextFiltersDialog__remove_rule_cd">הסרת המסנן %1$s</string>
+    <string name="TextFiltersDialog__remove_rule_action">הסרת מסנן</string>
+    <string name="TextFiltersDialog__edit_as_plain_text">עריכה כטקסט רגיל</string>
+    <string name="TextFiltersDialog__plain_text_hint">מילה או ביטוי אחד בכל שורה</string>
+    <string name="TextFiltersDialog__plain_text_expanded_state">מורחב</string>
+    <string name="TextFiltersDialog__plain_text_collapsed_state">מכווץ</string>
+    <string name="TextFiltersDialog__inherited_global_title">פעילים גם ממסננים גלובליים</string>
+    <string name="TextFiltersDialog__inherited_global_description">כללים לקריאה בלבד שמנוהלים בהגדרות Collie.</string>
+    <string name="TextFiltersDialog__inherited_rule_cd">מסנן גלובלי %1$s (לקריאה בלבד)</string>
+    <string name="TextFiltersDialog__save">שמור</string>
+    <string name="TextFiltersDialog__rules">מילים וביטויים</string>
+    <string name="ChatTextFiltersRow__description">הוספת מסננים לצ׳אט הזה במכשיר הזה.</string>
+    <string name="ChatTextFiltersRow__off">כבוי</string>
+    <plurals name="ChatTextFiltersRow__active_count">
+        <item quantity="one">מסנן %d</item>
+        <item quantity="two">%d מסננים</item>
+        <item quantity="many">%d מסננים</item>
+        <item quantity="other">%d מסננים</item>
+    </plurals>
+    <string name="ConversationTextFilters__reveal">הצגת הודעה מסוננת</string>
+    <string name="ConversationTextFilters__hide_again">הסתרה שוב</string>
+</resources>

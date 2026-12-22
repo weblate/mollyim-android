@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StickerImport_create">יצירת חבילת מדבקות</string>
+    <string name="StickerImport_title">שם החבילה</string>
+    <string name="StickerImport_author">יוצר</string>
+    <string name="StickerImport_emoji">אימוג׳י למדבקה %1$d</string>
+    <string name="StickerImport_publish">העלאת חבילה</string>
+    <string name="StickerImport_uploading">מעלה חבילת מדבקות…</string>
+    <string name="StickerImport_created">חבילת המדבקות הועלתה.</string>
+    <string name="StickerImport_failed">לא ניתן היה להעלות את חבילת המדבקות. יש לנסות שוב.</string>
+    <string name="StickerImport_invalid_selection">לא ניתן היה להשתמש בתמונות שנבחרו. יש לבחור עד 200 תמונות PNG או WebP סטטיות.</string>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceTranscription__model_busy">הגדרת המודל עסוקה. יש לנסות שוב בעוד רגע.</string>
+    <string name="CollieVoiceTranscription__transcribe">תמלול הודעה קולית</string>
+    <string name="CollieVoiceTranscription__transcribe_short">תמלול</string>
+    <string name="CollieVoiceTranscription__install_model">התקנת מודל תמלול</string>
+    <string name="CollieVoiceTranscription__install_model_short">התקנת מודל</string>
+    <string name="CollieVoiceTranscription__install_model_description">התקנת מודל במכשיר לתמלול הודעות קוליות</string>
+    <string name="CollieVoiceTranscription__model_sheet_title">תמלולים במכשיר</string>
+    <string name="CollieVoiceTranscription__installing_model">מתקין מודל…</string>
+    <string name="CollieVoiceTranscription__activating_model">מפעיל מודל…</string>
+    <string name="CollieVoiceTranscription__checking_model">בודק מודל…</string>
+    <string name="CollieVoiceTranscription__model_choice_description">אפשר להוריד את המודל, או לבחור את קובץ מודל הדיבור ולאחריו את קובץ מודל זיהוי הפעילות הקולית.</string>
+    <string name="CollieVoiceTranscription__model_attribution">זיהוי דיבור: tinyasr מאת dkaraush ותורמים, GPL-3.0-or-later. זיהוי פעילות קולית: Silero VAD. כרטיס המודל: https://huggingface.co/TelegramMessenger/TinyASR</string>
+    <string name="CollieVoiceTranscription__download_model">הורדת מודל</string>
+    <string name="CollieVoiceTranscription__import_model">בחירת קבצי מודל</string>
+    <string name="CollieVoiceTranscription__model_paused">הורדת המודל הושהתה</string>
+    <string name="CollieVoiceTranscription__pause">השהיה</string>
+    <string name="CollieVoiceTranscription__resume">חידוש</string>
+    <string name="CollieVoiceTranscription__cancel_model_install">ביטול התקנת מודל</string>
+    <string name="CollieVoiceTranscription__model_unavailable">מודל התמלול לא זמין.</string>
+    <string name="CollieVoiceTranscription__manage_model">ניהול מודל</string>
+    <string name="CollieVoiceTranscription__transcribing">מתמלל הודעה קולית…</string>
+    <string name="CollieVoiceTranscription__transcribing_short">מתמלל…</string>
+    <string name="CollieVoiceTranscription__streaming_transcript">תמלול בתהליך</string>
+    <string name="CollieVoiceTranscription__cancel">בטל</string>
+    <string name="CollieVoiceTranscription__failed">לא ניתן היה להשלים את התמלול.</string>
+    <string name="CollieVoiceTranscription__retry">ניסיון חוזר</string>
+    <string name="CollieVoiceTranscription__transcript">תמלול</string>
+    <string name="CollieVoiceTranscription__time_markers">תצוגה מקדימה של סמני זמן</string>
+    <string name="CollieVoiceTranscription__copy">העתק</string>
+    <string name="CollieVoiceTranscription__copied">הועתק</string>
+    <string name="CollieVoiceTranscription__copy_transcript">העתקת התמלול המלא</string>
+    <string name="CollieVoiceTranscription__expand">הרחבת תמלול</string>
+    <string name="CollieVoiceTranscription__collapse">כיווץ תמלול</string>
+    <string name="CollieVoiceTranscription__show_more">הצגת התמלול המלא</string>
+    <string name="CollieVoiceTranscription__show_more_short">עוד</string>
+    <string name="CollieVoiceTranscription__show_less_short">פחות</string>
+    <string name="CollieVoiceTranscription__seek_at">מעבר ל־%1$s בשמע</string>
+    <string name="CollieVoiceTranscription__playing_segment">מתנגן כעת</string>
+    <string name="CollieVoiceTranscription__expanded_state">מורחב</string>
+    <string name="CollieVoiceTranscription__collapsed_state">מכווץ</string>
+    <string name="CollieVoiceTranscription__no_speech">לא זוהה דיבור</string>
+</resources>
