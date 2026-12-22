@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StickerImport_create">Criar pacote de figurinhas</string>
+    <string name="StickerImport_title">Nome do pacote</string>
+    <string name="StickerImport_author">Autor</string>
+    <string name="StickerImport_emoji">Emoji da figurinha %1$d</string>
+    <string name="StickerImport_publish">Enviar pacote</string>
+    <string name="StickerImport_uploading">Enviando pacote de figurinhas…</string>
+    <string name="StickerImport_created">Pacote de figurinhas enviado.</string>
+    <string name="StickerImport_failed">Não foi possível enviar o pacote de figurinhas. Tente novamente.</string>
+    <string name="StickerImport_invalid_selection">Não foi possível usar as imagens selecionadas. Escolha até 200 imagens estáticas PNG ou WebP.</string>
+</resources>

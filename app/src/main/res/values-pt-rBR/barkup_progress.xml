@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupProgress__last">Último backup bem-sucedido · %1$s</string>
+    <string name="BarkupProgress__reused_caption">%1$s já salvo no computador</string>
+    <string name="BarkupProgress__increment">Mídia nova · %1$s de %2$s</string>
+    <string name="BarkupProgress__finishing">Concluindo backup…</string>
+    <string name="BarkupProgress__offline">Inacessível</string>
+    <string name="BarkupProgress__online_short">Online</string>
+    <string name="BarkupProgress__online_via">Online via %1$s</string>
+    <string name="BarkupProgress__missing">Backup interrompido. Parte da mídia selecionada não está disponível neste telefone. Baixe-a ou selecione menos mídias e tente novamente.</string>
+</resources>

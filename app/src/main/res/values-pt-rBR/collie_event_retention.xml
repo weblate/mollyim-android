@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TimerNoticeRetention__title">Avisos de mudança de prazo</string>
+    <string name="TimerNoticeRetention__description">Vale apenas para novos avisos neste dispositivo. Um aviso que desativa o prazo usa o prazo anterior.</string>
+    <string name="TimerNoticeRetention__device_default">Usar padrão do dispositivo</string>
+    <string name="TimerNoticeRetention__device_default_summary">Usar padrão do dispositivo · %1$s</string>
+    <string name="TimerNoticeRetention__device_default_short">Padrão</string>
+    <string name="TimerNoticeRetention__keep">Manter avisos</string>
+    <string name="TimerNoticeRetention__keep_short">Manter</string>
+    <string name="TimerNoticeRetention__expire">Excluir avisos automaticamente</string>
+    <string name="TimerNoticeRetention__expire_short">Expirar</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupMediaSelection__title">Escolha a mídia para este backup</string>
+    <string name="BackupMediaSelection__description">O texto das mensagens, legendas, figurinhas e papéis de parede das conversas são mantidos. Anexos não incluídos aparecerão como indisponíveis após a restauração.</string>
+    <string name="BackupMediaSelection__none_selected">Todas as categorias de mídia listadas ficarão fora deste backup.</string>
+    <string name="BackupMediaSelection__photos">Fotos e prévias de imagem</string>
+    <string name="BackupMediaSelection__videos">Vídeos</string>
+    <string name="BackupMediaSelection__audio">Áudios e mensagens de voz</string>
+    <string name="BackupMediaSelection__files">Outros arquivos</string>
+    <string name="BackupMediaSelection__connection_changed">A conexão do Barkup mudou. Reabra o Barkup para iniciar um backup.</string>
+    <string name="BackupMediaSelection__queueing">Colocando backup na fila…</string>
+    <string name="BackupMediaSelection__rotation_in_progress">A chave de recuperação do backup está sendo atualizada. Tente novamente quando terminar.</string>
+    <string name="BackupMediaSelection__queue_failed">Não foi possível colocar o backup na fila. Tente novamente.</string>
+</resources>

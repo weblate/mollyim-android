@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__privacy">Privacidade</string>
+    <string name="GroupPrivacySettings__title">Grupos</string>
+    <string name="GroupPrivacySettings__summary">Escolha de quem as adições em novos grupos precisam de revisão neste dispositivo.</string>
+    <string name="GroupPrivacySettings__who_can_add">Quem pode me adicionar sem revisão?</string>
+    <string name="GroupPrivacySettings__signal_default">Comportamento padrão do Signal</string>
+    <string name="GroupPrivacySettings__signal_default_description">Use as verificações habituais do Signal para pessoas e grupos em que você confia.</string>
+    <string name="GroupPrivacySettings__contacts">Contatos neste dispositivo</string>
+    <string name="GroupPrivacySettings__contacts_description">Permitir adições de pessoas salvas nos contatos deste dispositivo. Outras adições precisarão de revisão.</string>
+    <string name="GroupPrivacySettings__selected">Apenas pessoas que eu escolher</string>
+    <string name="GroupPrivacySettings__selected_description">Permitir adições apenas das pessoas listadas abaixo. Todas as outras precisarão de revisão.</string>
+    <string name="GroupPrivacySettings__ask">Perguntar sempre</string>
+    <string name="GroupPrivacySettings__ask_description">Revisar cada nova adição em grupo antes de usar o grupo neste dispositivo.</string>
+    <string name="GroupPrivacySettings__local_scope">Estes controles se aplicam apenas a esta instalação do Collie. Eles não impedem que alguém adicione sua conta no serviço nem mudam o comportamento dos dispositivos vinculados.</string>
+    <string name="GroupPrivacySettings__review_scope">Os grupos retidos para revisão continuam retidos ao mudar esta configuração. Abra o grupo para revisá-lo. Convites que já exigem Aceitar ainda precisam da sua aprovação, mesmo de alguém escolhido.</string>
+    <string name="GroupPrivacySettings__contacts_permission">O acesso aos contatos está desativado. O Collie não pode verificar quem está salvo neste dispositivo, então novas adições precisarão de revisão. Você pode permitir o acesso nas permissões do app no Android.</string>
+    <string name="GroupPrivacySettings__unknown_actor">Se o Collie não identificar quem adicionou você, o grupo precisará de revisão. Escolher alguém nunca anula um bloqueio.</string>
+    <string name="GroupPrivacySettings__chosen_people">Pessoas escolhidas</string>
+    <string name="GroupPrivacySettings__choose_people">Escolher pessoas</string>
+    <string name="GroupPrivacySettings__choose_people_description">Adicione pessoas registradas que você reconhece. Você pode removê-las abaixo.</string>
+    <string name="GroupPrivacySettings__empty_list">Nenhuma pessoa selecionada. Novas adições em grupo precisarão de revisão.</string>
+    <string name="GroupPrivacySettings__unavailable_person">Contato indisponível</string>
+    <string name="GroupPrivacySettings__contact_details_unavailable">Detalhes do contato indisponíveis</string>
+    <string name="GroupPrivacySettings__person_ineligible">Não elegível no momento. Adições desta pessoa ainda precisam de revisão.</string>
+    <string name="GroupPrivacySettings__remove_person">Remover %1$s das pessoas escolhidas</string>
+    <string name="GroupPrivacySettings__loading">Carregando controles de grupo…</string>
+    <string name="GroupPrivacySettings__saving">Salvando…</string>
+    <string name="GroupPrivacySettings__load_failed">Não foi possível carregar os controles de grupo. Tente novamente.</string>
+    <string name="GroupPrivacySettings__save_failed">Não foi possível salvar esta alteração. Sua configuração anterior continua exibida.</string>
+    <string name="GroupPrivacySettings__retry">Tentar novamente</string>
+    <string name="ChooseGroupPeople__description">Escolha pessoas registradas que podem adicionar você sem revisão quando “Apenas pessoas que eu escolher” estiver ativo. Isso não envia mensagem a elas.</string>
+    <string name="ChooseGroupPeople__add">Adicionar pessoas</string>
+    <plurals name="ChooseGroupPeople__selected">
+        <item quantity="one">%1$d pessoa selecionada</item>
+        <item quantity="other">%1$d pessoas selecionadas</item>
+    </plurals>
+    <string name="ChooseGroupPeople__ineligible">Escolha uma pessoa registrada com identidade conhecida no Signal. Contas bloqueadas ou ocultas, sua própria conta e grupos não podem ser adicionados.</string>
+    <string name="ChooseGroupPeople__identity_changed">A identidade ou disponibilidade de uma pessoa selecionada mudou. Volte e escolha novamente. Ninguém foi adicionado.</string>
+    <string name="ChooseGroupPeople__save_failed">Não foi possível confirmar se esta alteração foi salva. Volte para recarregar a lista antes de tentar novamente.</string>
+</resources>

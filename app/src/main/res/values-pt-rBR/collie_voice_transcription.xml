@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceTranscription__model_busy">Configuração ocupada. Tente em breve.</string>
+    <string name="CollieVoiceTranscription__transcribe">Transcrever mensagem de voz</string>
+    <string name="CollieVoiceTranscription__transcribe_short">Transcrever</string>
+    <string name="CollieVoiceTranscription__install_model">Instalar modelo de transcrição</string>
+    <string name="CollieVoiceTranscription__install_model_short">Instalar modelo</string>
+    <string name="CollieVoiceTranscription__install_model_description">Instale um modelo no dispositivo para transcrever mensagens de voz</string>
+    <string name="CollieVoiceTranscription__model_sheet_title">Transcrições no dispositivo</string>
+    <string name="CollieVoiceTranscription__installing_model">Instalando modelo…</string>
+    <string name="CollieVoiceTranscription__activating_model">Ativando modelo…</string>
+    <string name="CollieVoiceTranscription__checking_model">Verificando modelo…</string>
+    <string name="CollieVoiceTranscription__model_choice_description">Baixe o modelo ou selecione o arquivo do modelo de fala seguido pelo arquivo de detecção de voz.</string>
+    <string name="CollieVoiceTranscription__model_attribution">Reconhecimento de fala: tinyasr por dkaraush e colaboradores, GPL-3.0-or-later. Detecção de atividade de voz: Silero VAD. Ficha do modelo: https://huggingface.co/TelegramMessenger/TinyASR</string>
+    <string name="CollieVoiceTranscription__download_model">Baixar modelo</string>
+    <string name="CollieVoiceTranscription__import_model">Selecionar arquivos do modelo</string>
+    <string name="CollieVoiceTranscription__model_paused">Download do modelo pausado</string>
+    <string name="CollieVoiceTranscription__pause">Pausar</string>
+    <string name="CollieVoiceTranscription__resume">Continuar</string>
+    <string name="CollieVoiceTranscription__cancel_model_install">Cancelar instalação do modelo</string>
+    <string name="CollieVoiceTranscription__model_unavailable">O modelo de transcrição está indisponível.</string>
+    <string name="CollieVoiceTranscription__manage_model">Gerenciar modelo</string>
+    <string name="CollieVoiceTranscription__transcribing">Transcrevendo mensagem de voz…</string>
+    <string name="CollieVoiceTranscription__transcribing_short">Transcrevendo…</string>
+    <string name="CollieVoiceTranscription__streaming_transcript">Transcrição em andamento</string>
+    <string name="CollieVoiceTranscription__cancel">Cancelar</string>
+    <string name="CollieVoiceTranscription__failed">Não foi possível concluir a transcrição.</string>
+    <string name="CollieVoiceTranscription__retry">Tentar novamente</string>
+    <string name="CollieVoiceTranscription__transcript">Transcrição</string>
+    <string name="CollieVoiceTranscription__time_markers">Prévia dos marcadores de tempo</string>
+    <string name="CollieVoiceTranscription__copy">Copiar</string>
+    <string name="CollieVoiceTranscription__copied">Copiado</string>
+    <string name="CollieVoiceTranscription__copy_transcript">Copiar transcrição completa</string>
+    <string name="CollieVoiceTranscription__expand">Expandir transcrição</string>
+    <string name="CollieVoiceTranscription__collapse">Recolher transcrição</string>
+    <string name="CollieVoiceTranscription__show_more">Mostrar transcrição completa</string>
+    <string name="CollieVoiceTranscription__show_more_short">Mais</string>
+    <string name="CollieVoiceTranscription__show_less_short">Menos</string>
+    <string name="CollieVoiceTranscription__seek_at">Ir para %1$s no áudio</string>
+    <string name="CollieVoiceTranscription__playing_segment">Reproduzindo agora</string>
+    <string name="CollieVoiceTranscription__expanded_state">Expandida</string>
+    <string name="CollieVoiceTranscription__collapsed_state">Recolhida</string>
+    <string name="CollieVoiceTranscription__no_speech">Nenhuma fala detectada</string>
+</resources>

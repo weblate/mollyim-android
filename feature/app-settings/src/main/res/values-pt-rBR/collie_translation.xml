@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__offline_translation">Tradução offline</string>
+    <string name="CollieSettings__offline_translation_summary">Traduza mensagens recebidas neste dispositivo com o Collieglot.</string>
+</resources>
