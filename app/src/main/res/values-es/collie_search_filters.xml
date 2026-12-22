@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSearch__filters_content_description">Filtros de búsqueda de mensajes</string>
+    <string name="CollieSearch__from_chip">De</string>
+    <string name="CollieSearch__from_chip_active">De: %1$s</string>
+    <string name="CollieSearch__from_author_title">Por remitente</string>
+    <string name="CollieSearch__anyone">Cualquiera</string>
+    <string name="CollieSearch__choose_person">Elegir persona</string>
+    <string name="CollieSearch__date_chip">Fecha</string>
+    <string name="CollieSearch__date_range_active">%1$s – %2$s</string>
+    <string name="CollieSearch__date_from_active">Desde %1$s</string>
+    <string name="CollieSearch__date_through_active">Hasta %1$s</string>
+    <string name="CollieSearch__date_last_7_days">Últimos 7 días</string>
+    <string name="CollieSearch__date_last_30_days">Últimos 30 días</string>
+    <string name="CollieSearch__date_range_invalid">La fecha de inicio debe ser anterior o igual a la fecha de fin.</string>
+    <string name="CollieSearch__clear_chip">Borrar</string>
+    <string name="CollieSearch__clear_start_date">Borrar fecha de inicio</string>
+    <string name="CollieSearch__clear_end_date">Borrar fecha de fin</string>
+    <string name="CollieSearch__clear_author">Borrar remitente</string>
+</resources>

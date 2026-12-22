@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StickerImport_create">Создать набор стикеров</string>
+    <string name="StickerImport_title">Название набора</string>
+    <string name="StickerImport_author">Автор</string>
+    <string name="StickerImport_emoji">Эмодзи для стикера %1$d</string>
+    <string name="StickerImport_publish">Загрузить набор</string>
+    <string name="StickerImport_uploading">Загрузка набора стикеров…</string>
+    <string name="StickerImport_created">Набор стикеров загружен.</string>
+    <string name="StickerImport_failed">Не удалось загрузить набор стикеров. Попробуйте ещё раз.</string>
+    <string name="StickerImport_invalid_selection">Не удалось использовать выбранные изображения. Выберите до 200 статичных изображений PNG или WebP.</string>
+</resources>

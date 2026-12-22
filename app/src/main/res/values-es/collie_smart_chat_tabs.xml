@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSmartTabs__other">Otros</string>
+    <string name="CollieSmartTabs__edit_catch_all_tab">Editar pestaña comodín</string>
+    <string name="CollieSmartTabs__all_chats_organized">Todos los chats están organizados — cada conversación coincide con una de tus pestañas.</string>
+    <string name="CollieSmartTabs__catch_all_tab">Pestaña comodín</string>
+    <string name="CollieSmartTabs__mode_all_title">Todos los chats</string>
+    <string name="CollieSmartTabs__mode_all_description">Mostrar siempre una pestaña con todos los chats.</string>
+    <string name="CollieSmartTabs__mode_uncategorized_title">Solo chats sin categoría</string>
+    <string name="CollieSmartTabs__mode_uncategorized_description">Reemplaza “Todos los chats” por una pestaña para los chats que no coinciden con ninguna otra.</string>
+    <string name="CollieSmartTabs__tab_name">Nombre de la pestaña</string>
+    <string name="CollieSmartTabs__tab_name_count">%1$d / %2$d</string>
+    <string name="CollieSmartTabs__clear_tab_name">Borrar nombre de pestaña</string>
+    <string name="CollieSmartTabs__save_error">No se pudo guardar tu pestaña. Inténtalo de nuevo.</string>
+    <string name="CollieSmartTabs__hide_when_empty">Ocultar pestaña si está vacía</string>
+    <string name="CollieSmartTabs__hide_when_empty_description">Oculta esta pestaña automáticamente cuando todos los chats estén en tus otras pestañas.</string>
+    <string name="CollieSmartTabs__unread_only_note">Las pestañas de solo no leídos no cuentan como categorías, así que los chats no desaparecen al leerlos.</string>
+    <string name="CollieSmartTabs__shows_every_chat">Muestra todos los chats</string>
+    <string name="CollieSmartTabs__uncategorized_hides_when_empty">Sin categoría · Oculta si vacía</string>
+    <string name="CollieSmartTabs__uncategorized_chats">Chats sin categoría</string>
+    <string name="CollieSmartTabs__hidden_zero">Oculta (0)</string>
+    <string name="CollieSmartTabs__summary_separator">" · "</string>
+    <string name="CollieSmartTabs__summary_direct">Mensajes directos</string>
+    <string name="CollieSmartTabs__summary_groups">Grupos</string>
+    <string name="CollieSmartTabs__summary_groups_max">Grupos (≤ %1$d)</string>
+    <string name="CollieSmartTabs__summary_groups_min">Grupos (%1$d+)</string>
+    <string name="CollieSmartTabs__summary_groups_range">Grupos (%1$d–%2$d)</string>
+    <string name="CollieSmartTabs__summary_included">+%1$d incluidos</string>
+    <string name="CollieSmartTabs__summary_excluded">−%1$d excluidos</string>
+    <string name="CollieSmartTabs__summary_unread_only">Solo no leídos</string>
+    <string name="CollieSmartTabs__automatic_rules">Reglas automáticas</string>
+    <string name="CollieSmartTabs__advanced_rules">Reglas avanzadas</string>
+    <string name="CollieSmartTabs__simple_rules">Reglas simples</string>
+    <string name="CollieSmartTabs__direct_messages">Mensajes directos</string>
+    <string name="CollieSmartTabs__group_chats">Chats grupales</string>
+    <string name="CollieSmartTabs__groups_none">Ninguno</string>
+    <string name="CollieSmartTabs__groups_all">Todos los grupos</string>
+    <string name="CollieSmartTabs__groups_small">Grupos pequeños</string>
+    <string name="CollieSmartTabs__groups_large">Grupos grandes</string>
+    <string name="CollieSmartTabs__groups_custom">Rango personalizado</string>
+    <string name="CollieSmartTabs__up_to">Hasta</string>
+    <string name="CollieSmartTabs__members">miembros</string>
+    <string name="CollieSmartTabs__or_more_members">o más miembros</string>
+    <string name="CollieSmartTabs__min">Mín</string>
+    <string name="CollieSmartTabs__max">Máx</string>
+    <string name="CollieSmartTabs__error_below_minimum">Introduce 2 o más miembros</string>
+    <string name="CollieSmartTabs__error_min_above_max">El mínimo no puede superar al máximo</string>
+    <plurals name="CollieSmartTabs__matches_d_chats">
+        <item quantity="one">Coincide %1$d chat (directos: %2$d, grupos: %3$d)</item>
+        <item quantity="other">Coinciden %1$d chats (directos: %2$d, grupos: %3$d)</item>
+    </plurals>
+    <string name="CollieSmartTabs__always_include">Incluir siempre</string>
+    <string name="CollieSmartTabs__always_include_description">Incluye chats concretos aunque no cumplan las reglas anteriores.</string>
+    <string name="CollieSmartTabs__always_exclude">Excluir siempre</string>
+    <string name="CollieSmartTabs__always_exclude_description">Excluye chats concretos aunque cumplan las reglas anteriores.</string>
+    <string name="CollieSmartTabs__filters">Filtros</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TimerNoticeRetention__title">Avisos de cambio de temporizador</string>
+    <string name="TimerNoticeRetention__description">Esto solo se aplica a los avisos nuevos en este dispositivo. Un aviso que desactiva el temporizador usa el temporizador anterior.</string>
+    <string name="TimerNoticeRetention__device_default">Ajuste del dispositivo</string>
+    <string name="TimerNoticeRetention__device_default_summary">Ajuste del dispositivo · %1$s</string>
+    <string name="TimerNoticeRetention__device_default_short">Predeterminado</string>
+    <string name="TimerNoticeRetention__keep">Conservar avisos</string>
+    <string name="TimerNoticeRetention__keep_short">Conservar</string>
+    <string name="TimerNoticeRetention__expire">Eliminar avisos automáticamente</string>
+    <string name="TimerNoticeRetention__expire_short">Vencer</string>
+</resources>

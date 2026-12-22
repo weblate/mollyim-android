@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CallPermissions__calling_restricted">Las llamadas no están disponibles con tus permisos actuales. Revisa Ajustes → Collie → Protección reforzada → Llamadas.</string>
+    <string name="CallPermissions__calling_disabled_on_device">Las llamadas están desactivadas en este dispositivo</string>
+    <string name="CallPermissions__starting_call">Iniciando llamada…</string>
+</resources>

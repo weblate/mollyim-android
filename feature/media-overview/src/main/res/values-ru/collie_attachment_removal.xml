@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaOverviewScreen__remove_attachment">Удалить вложение, сохранить сообщение</string>
+    <string name="MediaOverviewScreen__remove_files">Удалить файлы</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_title">
+        <item quantity="one">Удалить вложение?</item>
+        <item quantity="few">Удалить вложения?</item>
+        <item quantity="many">Удалить вложения?</item>
+        <item quantity="other">Удалить вложения?</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_message">
+        <item quantity="one">Удалить это вложение (%1$d) из сообщения на этом устройстве? Само сообщение, текст и реакции сохранятся с отметкой об удалении вложения.\n\nЗдесь это действие нельзя отменить. Копии на других устройствах, в других сообщениях, в истории правок и в существующих резервных копиях сохранятся.</item>
+        <item quantity="few">Удалить эти %1$d вложения из сообщений на этом устройстве? Сами сообщения, текст и реакции сохранятся с отметками об удалении вложений.\n\nЗдесь это действие нельзя отменить. Копии на других устройствах, в других сообщениях, в истории правок и в существующих резервных копиях сохранятся.</item>
+        <item quantity="many">Удалить эти %1$d вложений из сообщений на этом устройстве? Сами сообщения, текст и реакции сохранятся с отметками об удалении вложений.\n\nЗдесь это действие нельзя отменить. Копии на других устройствах, в других сообщениях, в истории правок и в существующих резервных копиях сохранятся.</item>
+        <item quantity="other">Удалить эти %1$d вложения из сообщений на этом устройстве? Сами сообщения, текст и реакции сохранятся с отметками об удалении вложений.\n\nЗдесь это действие нельзя отменить. Копии на других устройствах, в других сообщениях, в истории правок и в существующих резервных копиях сохранятся.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_button">
+        <item quantity="one">Удалить вложение</item>
+        <item quantity="few">Удалить вложения</item>
+        <item quantity="many">Удалить вложения</item>
+        <item quantity="other">Удалить вложения</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__removing_attachments">
+        <item quantity="one">Удаление вложения…</item>
+        <item quantity="few">Удаление вложений…</item>
+        <item quantity="many">Удаление вложений…</item>
+        <item quantity="other">Удаление вложений…</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_complete">
+        <item quantity="one">Сообщение сохранено</item>
+        <item quantity="few">Сообщения сохранены</item>
+        <item quantity="many">Сообщения сохранены</item>
+        <item quantity="other">Сообщения сохранены</item>
+    </plurals>
+    <string name="MediaOverviewScreen__remove_attachments_partial">Часть вложений сохранена</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_error">
+        <item quantity="one">Не удалось удалить вложение</item>
+        <item quantity="few">Не удалось удалить вложения</item>
+        <item quantity="many">Не удалось удалить вложения</item>
+        <item quantity="other">Не удалось удалить вложения</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_result">
+        <item quantity="one">Удалено %1$d из %2$d вложения. Сообщение и текст сохранены.</item>
+        <item quantity="few">Удалено %1$d из %2$d вложений. Сообщения и текст сохранены.</item>
+        <item quantity="many">Удалено %1$d из %2$d вложений. Сообщения и текст сохранены.</item>
+        <item quantity="other">Удалено %1$d из %2$d вложений. Сообщения и текст сохранены.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_skipped">
+        <item quantity="one">Уже удалено или больше не подходит %1$d вложение. Не удалось удалить: %2$d. Вы можете выбрать оставшиеся файлы и попробовать ещё раз.</item>
+        <item quantity="few">Уже удалено или больше не подходит %1$d вложения. Не удалось удалить: %2$d. Вы можете выбрать оставшиеся файлы и попробовать ещё раз.</item>
+        <item quantity="many">Уже удалено или больше не подходит %1$d вложений. Не удалось удалить: %2$d. Вы можете выбрать оставшиеся файлы и попробовать ещё раз.</item>
+        <item quantity="other">Уже удалено или больше не подходит %1$d вложения. Не удалось удалить: %2$d. Вы можете выбрать оставшиеся файлы и попробовать ещё раз.</item>
+    </plurals>
+</resources>

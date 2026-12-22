@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceNoteRecording__pause">Пауза записи</string>
+    <string name="CollieVoiceNoteRecording__resume">Продолжить запись</string>
+    <string name="CollieVoiceNoteRecording__paused_badge">Пауза</string>
+    <string name="CollieVoiceNoteRecording__paused">Запись на паузе</string>
+    <string name="CollieVoiceNoteRecording__recording">Запись голосового сообщения</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieHowlDebugLog__upload_action">Зашифрованная загрузка</string>
+    <string name="CollieHowlDebugLog__dialog_title">Зашифрованная загрузка журнала</string>
+    <string name="CollieHowlDebugLog__dialog_message">Очищенный журнал отладки сжимается gzip и шифруется на этом устройстве с помощью age v1 (X25519) перед отправкой на настроенный приёмник Collie Howl (до 5 МиБ).</string>
+    <string name="CollieHowlDebugLog__endpoint_hint">URL приёмника (HTTPS)</string>
+    <string name="CollieHowlDebugLog__recipient_hint">Открытый ключ получателя age (age1…)</string>
+    <string name="CollieHowlDebugLog__key_id_hint">ID ключа (необязательно; по умолчанию — получатель)</string>
+    <string name="CollieHowlDebugLog__upload_confirm">Зашифровать и загрузить</string>
+    <string name="CollieHowlDebugLog__receipt_title">Зашифрованный журнал загружен</string>
+    <string name="CollieHowlDebugLog__receipt_subtitle">Истекает %1$s · %2$s</string>
+    <string name="CollieHowlDebugLog__copy_id">Копировать ID</string>
+    <string name="CollieHowlDebugLog__copy_receipt">Копировать данные</string>
+    <string name="CollieHowlDebugLog__clipboard_id_label">ID квитанции журнала Howl</string>
+    <string name="CollieHowlDebugLog__clipboard_details_label">Квитанция журнала Howl</string>
+    <string name="CollieHowlDebugLog__error_invalid_config">Введите корректный HTTPS-адрес приёмника, открытый ключ получателя age1… и ID ключа.</string>
+    <string name="CollieHowlDebugLog__error_too_large">Зашифрованный журнал отладки превышает лимит 5 МиБ. Сохраните его или поделитесь им локально.</string>
+    <string name="CollieHowlDebugLog__error_redirect">Загрузка отклонена: URL приёмника вернул HTTP-перенаправление.</string>
+    <string name="CollieHowlDebugLog__error_rate_limited">Приёмник ограничил частоту загрузок. Подождите и попробуйте ещё раз.</string>
+    <string name="CollieHowlDebugLog__error_quota">Квота хранилища приёмника заполнена. Сохраните журнал отладки или поделитесь им локально.</string>
+    <string name="CollieHowlDebugLog__error_network">Не удалось связаться с приёмником через настройки сети Collie. Попробуйте ещё раз.</string>
+    <string name="CollieHowlDebugLog__error_upload">Не удалось загрузить зашифрованный журнал отладки. Проверьте данные приёмника и попробуйте ещё раз.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupFolderChange__changed">Las nuevas copias se guardarán en esta carpeta. Las anteriores siguen en la carpeta antigua.</string>
+    <string name="BackupFolderChange__changed_round_sync">Las nuevas copias se guardarán en esta carpeta. Las anteriores siguen en la carpeta antigua. Actualiza tu tarea de Round Sync para copiar desde la nueva carpeta.</string>
+    <string name="BackupFolderChange__failed">Collie no puede guardar en esa carpeta. Tu carpeta de copias no ha cambiado.</string>
+</resources>

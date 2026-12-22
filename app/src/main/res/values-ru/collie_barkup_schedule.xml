@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupSchedule__title">Расписание и трафик</string>
+    <string name="BarkupSchedule__chip_unmetered">Безлимит</string>
+    <string name="BarkupSchedule__chip_charging">На зарядке</string>
+    <string name="BarkupSchedule__chip_hours">Часы копий</string>
+    <string name="BarkupSchedule__advanced">Дополнительные условия</string>
+    <string name="BarkupSchedule__start">С %1$s</string>
+    <string name="BarkupSchedule__end">До %1$s</string>
+    <string name="BarkupSchedule__local">Ждать новую локальную копию</string>
+    <string name="BarkupSchedule__vpn">Разрешить лимитный VPN по безлимитному Wi-Fi</string>
+    <string name="BarkupSchedule__manual">Ручные копии тоже соблюдают лимиты трафика и ждут завершения локальных копий.</string>
+    <string name="BarkupSchedule__waiting_window">Ожидание часов копирования</string>
+    <string name="BarkupSchedule__waiting_local">Ожидание локальной копии</string>
+    <string name="BarkupSchedule__waiting_power">Ожидание зарядки</string>
+    <string name="BarkupSchedule__waiting_network">Ожидание подключения</string>
+    <string name="BarkupSchedule__waiting_metered">Ожидание безлимитной сети</string>
+</resources>

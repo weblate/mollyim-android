@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupMediaSelection__title">Медиа для резервной копии</string>
+    <string name="BackupMediaSelection__description">Текст сообщений, подписи, стикеры и обои чатов сохраняются. Исключённые вложения после восстановления будут отмечены как недоступные.</string>
+    <string name="BackupMediaSelection__none_selected">Все перечисленные категории медиафайлов будут исключены из этой резервной копии.</string>
+    <string name="BackupMediaSelection__photos">Фото и превью изображений</string>
+    <string name="BackupMediaSelection__videos">Видео</string>
+    <string name="BackupMediaSelection__audio">Аудио и голосовые сообщения</string>
+    <string name="BackupMediaSelection__files">Другие файлы</string>
+    <string name="BackupMediaSelection__connection_changed">Подключение Barkup изменилось. Откройте Barkup снова, чтобы начать копирование.</string>
+    <string name="BackupMediaSelection__queueing">Добавление копии в очередь…</string>
+    <string name="BackupMediaSelection__rotation_in_progress">Ключ восстановления резервной копии обновляется. Повторите попытку после завершения.</string>
+    <string name="BackupMediaSelection__queue_failed">Не удалось добавить копию в очередь. Повторите.</string>
+</resources>

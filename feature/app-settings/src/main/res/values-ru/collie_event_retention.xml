@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ManageStorageSettings__expire_timer_notices">Автоудаление уведомлений о таймере</string>
+    <string name="ManageStorageSettings__expire_timer_notices_description">На этом устройстве новые уведомления истекают по указанному в них таймеру. Уведомления об отключении таймера используют предыдущий таймер. Это можно переопределить в каждом чате.</string>
+</resources>

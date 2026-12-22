@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__text_filters">Фильтры текста</string>
+    <string name="CollieSettings__text_filters_summary">Сворачивать сообщения с выбранными словами или фразами.</string>
+    <string name="CollieSettings__text_filters_off">Отключено</string>
+    <plurals name="CollieSettings__text_filters_active_count">
+        <item quantity="one">%d фильтр</item>
+        <item quantity="few">%d фильтра</item>
+        <item quantity="many">%d фильтров</item>
+        <item quantity="other">%d фильтра</item>
+    </plurals>
+</resources>

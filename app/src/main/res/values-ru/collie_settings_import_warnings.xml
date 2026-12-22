@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="SettingsImport__prune">Сообщения старше %1$s дн. будут удалены при следующей очистке.</string>
+    <string name="SettingsImport__direct">Трафик пойдёт напрямую без прокси.</string>
+    <string name="SettingsImport__orbot">Трафик сразу пойдёт через Orbot. Убедитесь, что он запущен.</string>
+    <string name="SettingsImport__socks">Трафик сразу пойдёт через %1$s:%2$s. Убедитесь, что прокси работает.</string>
+    <string name="SettingsImport__delivery">Доставка уведомлений переключится на %1$s. Проверьте подключение после импорта.</string>
+    <string name="SettingsImport__round_sync">После резервных копий будет запускаться задача Round Sync на этом телефоне.</string>
+    <string name="SettingsImport__round_sync_setup">Установите Round Sync и выберите локальную задачу для синхронизации.</string>
+    <string name="SettingsImport__wipe_logs">Существующие журналы отладки будут удалены.</string>
+    <string name="SettingsImport__backup_auth">Для ключа резервной копии больше не потребуется разблокировка экрана.</string>
+    <string name="SettingsImport__biometrics">Блокировка экрана биометрией будет отключена.</string>
+    <string name="SettingsImport__dormant">Эта политика останется неактивной, пока вы не включите блокировку парольной фразой на этом телефоне.</string>
+    <string name="SettingsImport__translation">При переводе текст чата будет передаваться проверенному сервису перевода на этом телефоне.</string>
+    <string name="SettingsImport__on_demand">Меняет момент запуска модуля звонков.</string>
+    <string name="SettingsImport__enable_calls">Снова включает звонки на этом устройстве. Подтвердите снятие ограничения.</string>
+    <string name="SettingsImport__allow_calls">Разрешает входящие звонки и завершает текущий звонок. Подтвердите выдачу этого разрешения.</string>
+    <string name="SettingsImport__end_call">Изменение разрешений звонков завершает текущий звонок.</string>
+</resources>

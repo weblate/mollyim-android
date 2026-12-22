@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ChatTextOnlyMode__title">Только текст</string>
+    <string name="ChatTextOnlyMode__description">Запретить автозагрузку медиа, спрашивать перед открытием медиа и скрыть кнопки вложений и голосовых заметок.</string>
+    <string name="ChatTextOnlyMode__composer_hint">Текстовое сообщение</string>
+    <string name="ChatTextOnlyMode__confirm_download_title">Скачать медиа в текстовом чате?</string>
+    <string name="ChatTextOnlyMode__confirm_download_message">Для этого чата включён режим «Только текст», чтобы избежать автозагрузки и декодирования медиа. Всё равно скачать вложение?</string>
+    <string name="ChatTextOnlyMode__confirm_download_action">Скачать</string>
+    <string name="ChatTextOnlyMode__confirm_open_title">Открыть медиа в текстовом чате?</string>
+    <string name="ChatTextOnlyMode__confirm_open_message">Для этого чата включён режим «Только текст», чтобы снизить декодирование медиа. Всё равно открыть?</string>
+    <string name="ChatTextOnlyMode__confirm_open_action">Открыть</string>
+    <string name="ChatTextOnlyMode__media_blocked_toast">Для этого чата включён режим «Только текст».</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="network_privacy_inline__not_checked">No se ha hecho ninguna prueba de conexión.</string>
+    <string name="network_privacy_inline__checking">Comprobando la conexión…</string>
+    <string name="network_privacy_inline__checking_through_proxy">Comprobando mediante el proxy configurado…</string>
+    <string name="network_privacy_inline__test_succeeded">Prueba de conexión correcta.</string>
+    <string name="network_privacy_inline__test_failed">Falló la prueba de conexión. Revisa tus ajustes de red y proxy.</string>
+    <string name="network_privacy_inline__proxy_not_configured">Sin proxy configurado</string>
+    <string name="network_privacy_inline__proxy_orbot_configured">Orbot configurado</string>
+    <string name="network_privacy_inline__proxy_socks5_configured">SOCKS5 configurado en %1$s:%2$d</string>
+</resources>

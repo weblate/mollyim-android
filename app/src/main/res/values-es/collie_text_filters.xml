@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TextFiltersDialog__title">Filtros de texto</string>
+    <string name="TextFiltersDialog__description">Los mensajes coincidentes se contraen en la conversación abierta hasta que los muestras. Su texto puede seguir apareciendo en búsquedas, notificaciones, vistas previas y respuestas que los citen.</string>
+    <string name="TextFiltersDialog__add_label">Añadir palabra o frase</string>
+    <string name="TextFiltersDialog__add_placeholder">p. ej., spoiler</string>
+    <string name="TextFiltersDialog__add_button">Añadir</string>
+    <string name="TextFiltersDialog__add_button_disabled_state">Introduce primero una palabra o frase</string>
+    <string name="TextFiltersDialog__duplicate_notice">Ya añadido</string>
+    <plurals name="TextFiltersDialog__active_header">
+        <item quantity="one">Filtro activo (%d)</item>
+        <item quantity="other">Filtros activos (%d)</item>
+    </plurals>
+    <string name="TextFiltersDialog__empty_state">Aún no hay filtros. Añade una palabra o frase arriba.</string>
+    <string name="TextFiltersDialog__clear_all">Borrar todo</string>
+    <string name="TextFiltersDialog__remove_rule_cd">Quitar filtro %1$s</string>
+    <string name="TextFiltersDialog__remove_rule_action">Quitar filtro</string>
+    <string name="TextFiltersDialog__edit_as_plain_text">Editar como texto sin formato</string>
+    <string name="TextFiltersDialog__plain_text_hint">Una palabra o frase por línea</string>
+    <string name="TextFiltersDialog__plain_text_expanded_state">Desplegado</string>
+    <string name="TextFiltersDialog__plain_text_collapsed_state">Contraído</string>
+    <string name="TextFiltersDialog__inherited_global_title">También activo por filtros globales</string>
+    <string name="TextFiltersDialog__inherited_global_description">Reglas de solo lectura gestionadas en los ajustes de Collie.</string>
+    <string name="TextFiltersDialog__inherited_rule_cd">Filtro global %1$s (solo lectura)</string>
+    <string name="TextFiltersDialog__save">Guardar</string>
+    <string name="TextFiltersDialog__rules">Palabras y frases</string>
+    <string name="ChatTextFiltersRow__description">Añade filtros para este chat en este dispositivo.</string>
+    <string name="ChatTextFiltersRow__off">Desactivado</string>
+    <plurals name="ChatTextFiltersRow__active_count">
+        <item quantity="one">%d filtro</item>
+        <item quantity="other">%d filtros</item>
+    </plurals>
+    <string name="ConversationTextFilters__reveal">Mostrar mensaje filtrado</string>
+    <string name="ConversationTextFilters__hide_again">Volver a ocultar</string>
+</resources>

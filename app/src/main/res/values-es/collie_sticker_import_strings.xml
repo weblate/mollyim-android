@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StickerImport_create">Crear paquete de stickers</string>
+    <string name="StickerImport_title">Nombre del paquete</string>
+    <string name="StickerImport_author">Autor</string>
+    <string name="StickerImport_emoji">Emoji para el sticker %1$d</string>
+    <string name="StickerImport_publish">Subir paquete</string>
+    <string name="StickerImport_uploading">Subiendo paquete de stickers…</string>
+    <string name="StickerImport_created">Paquete de stickers subido.</string>
+    <string name="StickerImport_failed">No se pudo subir el paquete de stickers. Inténtalo de nuevo.</string>
+    <string name="StickerImport_invalid_selection">No se pudieron usar las imágenes seleccionadas. Elige hasta 200 imágenes estáticas PNG o WebP.</string>
+</resources>

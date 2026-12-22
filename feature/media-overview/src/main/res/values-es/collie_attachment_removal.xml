@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaOverviewScreen__remove_attachment">Eliminar adjunto y conservar mensaje</string>
+    <string name="MediaOverviewScreen__remove_files">Eliminar archivos</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_title">
+        <item quantity="one">¿Eliminar adjunto?</item>
+        <item quantity="other">¿Eliminar adjuntos?</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_message">
+        <item quantity="one">¿Eliminar este adjunto de su mensaje en este dispositivo? Se conservarán el mensaje, el texto y las reacciones con una marca de adjunto eliminado.\n\nEsto no se puede deshacer aquí. Las copias en otros dispositivos, en otros mensajes, en el historial de ediciones y en copias de seguridad existentes se conservan.</item>
+        <item quantity="other">¿Eliminar estos %1$d adjuntos de sus mensajes en este dispositivo? Se conservarán los mensajes, el texto y las reacciones con marcas de adjunto eliminado.\n\nEsto no se puede deshacer aquí. Las copias en otros dispositivos, en otros mensajes, en el historial de ediciones y en copias de seguridad existentes se conservan.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_button">
+        <item quantity="one">Eliminar adjunto</item>
+        <item quantity="other">Eliminar adjuntos</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__removing_attachments">
+        <item quantity="one">Eliminando adjunto…</item>
+        <item quantity="other">Eliminando adjuntos…</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_complete">
+        <item quantity="one">Mensaje conservado</item>
+        <item quantity="other">Mensajes conservados</item>
+    </plurals>
+    <string name="MediaOverviewScreen__remove_attachments_partial">Se conservaron algunos adjuntos</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_error">
+        <item quantity="one">No se pudo eliminar el adjunto</item>
+        <item quantity="other">No se pudieron eliminar los adjuntos</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_result">
+        <item quantity="one">Se eliminó %1$d de %2$d adjunto. Tu mensaje y texto se conservaron.</item>
+        <item quantity="other">Se eliminaron %1$d de %2$d adjuntos. Tus mensajes y texto se conservaron.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_skipped">
+        <item quantity="one">%1$d adjunto ya se había eliminado o ya no cumple los requisitos. No se pudieron eliminar %2$d. Puedes seleccionar los archivos restantes e intentarlo de nuevo.</item>
+        <item quantity="other">%1$d adjuntos ya se habían eliminado o ya no cumplen los requisitos. No se pudieron eliminar %2$d. Puedes seleccionar los archivos restantes e intentarlo de nuevo.</item>
+    </plurals>
+</resources>

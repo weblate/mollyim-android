@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__privacy">Приватность</string>
+    <string name="GroupPrivacySettings__title">Группы</string>
+    <string name="GroupPrivacySettings__summary">Выберите, чьи добавления в новые группы требуют проверки на этом устройстве.</string>
+    <string name="GroupPrivacySettings__who_can_add">Кто может добавлять меня без проверки?</string>
+    <string name="GroupPrivacySettings__signal_default">Обычное поведение Signal</string>
+    <string name="GroupPrivacySettings__signal_default_description">Использовать стандартные проверки Signal для людей и групп, которым вы доверяете.</string>
+    <string name="GroupPrivacySettings__contacts">Контакты на этом устройстве</string>
+    <string name="GroupPrivacySettings__contacts_description">Разрешать добавления от людей из контактов этого устройства. Остальные добавления требуют проверки.</string>
+    <string name="GroupPrivacySettings__selected">Только выбранные люди</string>
+    <string name="GroupPrivacySettings__selected_description">Разрешать добавления только от людей из списка ниже. Остальные требуют проверки.</string>
+    <string name="GroupPrivacySettings__ask">Спрашивать каждый раз</string>
+    <string name="GroupPrivacySettings__ask_description">Проверять каждое новое добавление в группу перед её использованием на этом устройстве.</string>
+    <string name="GroupPrivacySettings__local_scope">Эти настройки действуют только для этой установки Collie. Они не мешают добавить ваш аккаунт на сервере и не влияют на другие привязанные устройства.</string>
+    <string name="GroupPrivacySettings__review_scope">Отложенные группы остаются на проверке при изменении этой настройки. Откройте группу, чтобы проверить её. Приглашения, уже требующие принятия, всё равно требуют вашего одобрения, даже от выбранных людей.</string>
+    <string name="GroupPrivacySettings__contacts_permission">Доступ к контактам выключен. Collie не может проверить, кто сохранён на этом устройстве, поэтому новые добавления потребуют проверки. Доступ можно выдать в разрешениях приложений Android.</string>
+    <string name="GroupPrivacySettings__unknown_actor">Если Collie не удастся определить, кто вас добавил, группа потребует проверки. Выбор человека никогда не отменяет блокировку.</string>
+    <string name="GroupPrivacySettings__chosen_people">Выбранные люди</string>
+    <string name="GroupPrivacySettings__choose_people">Выбрать людей</string>
+    <string name="GroupPrivacySettings__choose_people_description">Добавьте зарегистрированных людей, которых вы знаете. Их можно удалить ниже.</string>
+    <string name="GroupPrivacySettings__empty_list">Никто не выбран. Новые добавления в группы потребуют проверки.</string>
+    <string name="GroupPrivacySettings__unavailable_person">Недоступный контакт</string>
+    <string name="GroupPrivacySettings__contact_details_unavailable">Данные контакта недоступны</string>
+    <string name="GroupPrivacySettings__person_ineligible">Сейчас не подходит. Добавления от этого человека всё равно требуют проверки.</string>
+    <string name="GroupPrivacySettings__remove_person">Убрать %1$s из выбранных</string>
+    <string name="GroupPrivacySettings__loading">Загрузка настроек групп…</string>
+    <string name="GroupPrivacySettings__saving">Сохранение…</string>
+    <string name="GroupPrivacySettings__load_failed">Не удалось загрузить настройки групп. Попробуйте ещё раз.</string>
+    <string name="GroupPrivacySettings__save_failed">Не удалось сохранить изменение. Показывается прежняя настройка.</string>
+    <string name="GroupPrivacySettings__retry">Попробовать ещё раз</string>
+    <string name="ChooseGroupPeople__description">Выберите зарегистрированных людей, которые могут добавлять вас без проверки при выборе «Только выбранные люди». Сообщение им не отправляется.</string>
+    <string name="ChooseGroupPeople__add">Добавить людей</string>
+    <plurals name="ChooseGroupPeople__selected">
+        <item quantity="one">Выбран %1$d человек</item>
+        <item quantity="few">Выбраны %1$d человека</item>
+        <item quantity="many">Выбрано %1$d человек</item>
+        <item quantity="other">Выбрано %1$d человека</item>
+    </plurals>
+    <string name="ChooseGroupPeople__ineligible">Выберите зарегистрированного пользователя с известным идентификатором Signal. Заблокированные и скрытые пользователи, ваш собственный аккаунт и группы не подходят.</string>
+    <string name="ChooseGroupPeople__identity_changed">Идентификатор или доступность выбранного человека изменились. Вернитесь и выберите его снова. Никто не добавлен.</string>
+    <string name="ChooseGroupPeople__save_failed">Не удалось подтвердить сохранение. Вернитесь, чтобы обновить список перед повторной попыткой.</string>
+</resources>

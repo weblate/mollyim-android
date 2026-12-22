@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TextFiltersDialog__title">Фильтры текста</string>
+    <string name="TextFiltersDialog__description">Подходящие сообщения сворачиваются в открытом чате, пока вы их не раскроете. Их текст всё равно может показываться в поиске, уведомлениях, предпросмотре чата и цитатах в ответах.</string>
+    <string name="TextFiltersDialog__add_label">Добавить слово или фразу</string>
+    <string name="TextFiltersDialog__add_placeholder">напр., спойлер</string>
+    <string name="TextFiltersDialog__add_button">Добавить</string>
+    <string name="TextFiltersDialog__add_button_disabled_state">Сначала введите слово или фразу</string>
+    <string name="TextFiltersDialog__duplicate_notice">Уже добавлено</string>
+    <plurals name="TextFiltersDialog__active_header">
+        <item quantity="one">Активный фильтр (%d)</item>
+        <item quantity="few">Активные фильтры (%d)</item>
+        <item quantity="many">Активных фильтров (%d)</item>
+        <item quantity="other">Активные фильтры (%d)</item>
+    </plurals>
+    <string name="TextFiltersDialog__empty_state">Фильтров пока нет. Добавьте слово или фразу выше.</string>
+    <string name="TextFiltersDialog__clear_all">Очистить всё</string>
+    <string name="TextFiltersDialog__remove_rule_cd">Удалить фильтр «%1$s»</string>
+    <string name="TextFiltersDialog__remove_rule_action">Удалить фильтр</string>
+    <string name="TextFiltersDialog__edit_as_plain_text">Изменить как текст</string>
+    <string name="TextFiltersDialog__plain_text_hint">По одному слову или фразе на строку</string>
+    <string name="TextFiltersDialog__plain_text_expanded_state">Развёрнуто</string>
+    <string name="TextFiltersDialog__plain_text_collapsed_state">Свёрнуто</string>
+    <string name="TextFiltersDialog__inherited_global_title">Также действуют общие фильтры</string>
+    <string name="TextFiltersDialog__inherited_global_description">Правила только для чтения из настроек Collie.</string>
+    <string name="TextFiltersDialog__inherited_rule_cd">Общий фильтр «%1$s» (только чтение)</string>
+    <string name="TextFiltersDialog__save">Сохранить</string>
+    <string name="TextFiltersDialog__rules">Слова и фразы</string>
+    <string name="ChatTextFiltersRow__description">Добавьте фильтры для этого чата на этом устройстве.</string>
+    <string name="ChatTextFiltersRow__off">Отключено</string>
+    <plurals name="ChatTextFiltersRow__active_count">
+        <item quantity="one">%d фильтр</item>
+        <item quantity="few">%d фильтра</item>
+        <item quantity="many">%d фильтров</item>
+        <item quantity="other">%d фильтра</item>
+    </plurals>
+    <string name="ConversationTextFilters__reveal">Показать скрытое сообщение</string>
+    <string name="ConversationTextFilters__hide_again">Скрыть снова</string>
+</resources>

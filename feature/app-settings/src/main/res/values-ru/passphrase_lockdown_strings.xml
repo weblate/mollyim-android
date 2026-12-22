@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="PrivacySettingsScreen__screen_off_lock">Блокировать после выключения экрана</string>
+    <string name="PrivacySettingsScreen__app_inactivity_lock">Блокировать при бездействии Collie</string>
+    <string name="PrivacySettingsScreen__screen_off_timeout">После выключения экрана</string>
+    <string name="PrivacySettingsScreen__app_inactivity_timeout">Задержка при бездействии</string>
+    <string name="PrivacySettingsScreen__lock_immediately">Сразу</string>
+    <string name="PrivacySettingsScreen__seconds">Секунды</string>
+    <string name="PrivacySettingsScreen__timeout_seconds">%1$d с</string>
+</resources>
