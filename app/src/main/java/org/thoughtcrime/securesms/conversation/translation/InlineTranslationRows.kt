@@ -11,8 +11,11 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.SharedPreferences
 import android.graphics.Rect
+import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewTreeObserver
+import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.core.view.doOnNextLayout
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -30,10 +33,16 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import org.signal.core.models.recipients.RecipientId
+import org.signal.core.ui.util.ThemeUtil
+import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.database.SignalDatabase
 import org.thoughtcrime.securesms.database.model.MessageRecord
 import org.thoughtcrime.securesms.database.model.MmsMessageRecord
+import org.thoughtcrime.securesms.database.model.databaseprotos.BodyRangeList
+import org.thoughtcrime.securesms.databinding.CollieInlineTranslationBlockBinding
 import org.thoughtcrime.securesms.flags.CollieFlags
+import org.thoughtcrime.securesms.mms.ImageSlide
+import org.thoughtcrime.securesms.mms.VideoSlide
 import java.util.Collections
 
 internal data class InlineTranslationDismissKey(val id: Long, val revision: Long, val bodyHash: Int) {
@@ -71,6 +80,8 @@ internal class InlineTranslationRows(
   private var session: InlineTranslationSession? = null
   private val sessions = mutableMapOf<TranslationMode, InlineTranslationSession>()
   private val failedModes = mutableSetOf<TranslationMode>()
+  private var recoveries = 0
+  private var recovery: Job? = null
   private val cache = android.util.LruCache<InlineTranslationMessage, InlineTranslationUiState>(100)
   private val collapsed = mutableSetOf<InlineTranslationDismissKey>()
   private val languages = mutableMapOf<RecipientId, Pair<Long, String>>()
@@ -123,6 +134,13 @@ internal class InlineTranslationRows(
   @Volatile
   private var permitted = false
 
+  // A row bound during a fling waits for it to end, and the last fling frame may not draw again.
+  private val scrollListener = object : RecyclerView.OnScrollListener() {
+    override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
+      if (newState == RecyclerView.SCROLL_STATE_IDLE) recyclerView.invalidate()
+    }
+  }
+
   private val preferencesListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
     if (key == settings.key || key == null) {
       val updated = settings.flags()
@@ -133,6 +151,7 @@ internal class InlineTranslationRows(
       }
       flags = updated
       lastDirection = activeDirection()
+      recoveries = 0
       reset(clearDismissals = true)
       recycler.invalidate()
     }
@@ -141,6 +160,7 @@ internal class InlineTranslationRows(
   private val packageListener = object : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
       if (intent.data?.schemeSpecificPart != CollieglotIdentity.PACKAGE) return
+      recoveries = 0
       reset(clearDismissals = true)
       recycler.invalidate()
     }
@@ -164,6 +184,31 @@ internal class InlineTranslationRows(
     }
   }
 
+  /** Replies, link previews and captioned media use the upstream bubble, which gets its block on first use. */
+  fun bindMedia(root: View, record: MessageRecord, hasWallpaper: Boolean, canInteract: () -> Boolean, onInteractionBlocked: () -> Unit) {
+    var output = root.getTag(R.id.conversation_item_translation_container) as? InlineTranslationBlockViews
+    if (output == null) {
+      if (InlineTranslationMessage.from(record) == null) return
+      val body = root.findViewById<TextView>(R.id.conversation_item_body) ?: return
+      val bubble = body.parent as? LinearLayout ?: return
+      val block = CollieInlineTranslationBlockBinding.inflate(LayoutInflater.from(root.context), bubble, false)
+      bubble.addView(block.root, bubble.indexOfChild(body) + 1)
+      output = InlineTranslationBlockViews(block)
+      root.setTag(R.id.conversation_item_translation_container, output)
+    }
+    output.canInteract = canInteract
+    output.onInteractionBlocked = onInteractionBlocked
+    root.findViewById<TextView>(R.id.conversation_item_body)?.let { body ->
+      val bubbleColor = if (hasWallpaper) {
+        ContextCompat.getColor(root.context, R.color.conversation_item_recv_bubble_color_wallpaper)
+      } else {
+        ThemeUtil.getThemedColor(root.context, R.attr.conversation_item_recv_bubble_color_normal)
+      }
+      output.applyBubbleColors(body.currentTextColor, bubbleColor)
+    }
+    bind(root, output, record)
+  }
+
   fun canTranslate(record: MessageRecord): Boolean {
     val message = InlineTranslationMessage.from(record) ?: return false
     return activeDirection() != null && message.threadId == threadId && TranslationHints.hasWords(message.body) &&
@@ -184,7 +229,9 @@ internal class InlineTranslationRows(
   override fun onResume(owner: LifecycleOwner) {
     if (!isEnabled()) return
     resumed = true
+    recoveries = 0
     flags = settings.flags()
+    recycler.addOnScrollListener(scrollListener)
     settings.options.registerOnSharedPreferenceChangeListener(preferencesListener)
     settings.preferences.registerOnSharedPreferenceChangeListener(preferencesListener)
     ContextCompat.registerReceiver(
@@ -211,6 +258,7 @@ internal class InlineTranslationRows(
     settings.options.unregisterOnSharedPreferenceChangeListener(preferencesListener)
     settings.preferences.unregisterOnSharedPreferenceChangeListener(preferencesListener)
     context.unregisterReceiver(packageListener)
+    recycler.removeOnScrollListener(scrollListener)
     recycler.viewTreeObserver.removeOnPreDrawListener(this)
     recycler.viewTreeObserver.removeOnWindowFocusChangeListener(this)
     reset(clearDismissals = false)
@@ -269,9 +317,28 @@ internal class InlineTranslationRows(
     onReset()
     session = null
     failedModes.clear()
+    recovery?.cancel()
+    recovery = null
     val old = sessions.values.toList()
     sessions.clear()
     old.forEach { it.close() }
+  }
+
+  /** Collieglot can be slow to start or restart. Give it a few chances before leaving Retry to the user. */
+  private fun fail(mode: TranslationMode) {
+    failedModes.add(mode)
+    if (recoveries >= MAX_RECOVERIES || recovery?.isActive == true) return
+    recoveries++
+    recovery = scope.launch {
+      delay(RECOVERY_DELAY_MS * recoveries)
+      failedModes.clear()
+      retryFailedRows()
+    }
+  }
+
+  private fun retryFailedRows() {
+    synchronized(rows) { rows.values.toList() }.forEach { it.retryIfFailed() }
+    recycler.invalidate()
   }
 
   private suspend fun getSession(mode: TranslationMode): InlineTranslationSession? {
@@ -279,13 +346,13 @@ internal class InlineTranslationRows(
     if (mode in failedModes || !permitted) return null
     val endpoint = withContext(ioDispatcher) { identity.service() }
     if (!permitted || endpoint == null) {
-      if (permitted) failedModes.add(mode)
+      if (permitted) fail(mode)
       return null
     }
     val candidate = InlineTranslationSession(context, identity, endpoint, mode) { invalidated, refresh ->
       if (sessions[mode] === invalidated) {
         reset(clearDismissals = false)
-        if (!refresh) failedModes.add(mode)
+        if (!refresh) fail(mode)
         recycler.invalidate()
       }
     }
@@ -298,7 +365,7 @@ internal class InlineTranslationRows(
         candidate.close()
         if (sessions[mode] === candidate) {
           sessions.remove(mode)
-          if (permitted && kotlinx.coroutines.currentCoroutineContext().isActive) failedModes.add(mode)
+          if (permitted && kotlinx.coroutines.currentCoroutineContext().isActive) fail(mode)
         }
         if (session === candidate) session = null
       }
@@ -311,6 +378,7 @@ internal class InlineTranslationRows(
     private var job: Job? = null
     private var attempted = false
     private var manual = false
+    private var failed = false
 
     @Volatile
     private var visible = false
@@ -343,6 +411,7 @@ internal class InlineTranslationRows(
       }
       if (attempted || restore()) return
       attempted = true
+      failed = false
       if (!TranslationHints.hasWords(message.body)) {
         cache.put(message, InlineTranslationUiState.Hidden)
         return
@@ -391,15 +460,21 @@ internal class InlineTranslationRows(
         }
 
         val auto = !manual && "auto" in flags
-        val detected = if (auto) detect(message.body, direction, languages[sender]?.second) else direction.source
-        if (detected == null || detected == direction.target) {
+        val prior = languages[sender]?.second
+        val detected = if (auto) detect(message.body, direction, prior) else direction.source
+        val source = detected ?: TranslationHints.assumedSource(message.body, prior, direction)
+        if (source == null || source == direction.target) {
           complete(message.body, false)
           return@withLock
         }
-        if (sender != null && message.revision >= (languages[sender]?.first ?: 0L)) {
+        if (detected != null && sender != null && message.revision >= (languages[sender]?.first ?: 0L)) {
           languages[sender] = message.revision to detected
         }
-        val route = if (detected == direction.source) direction else TranslationDirection(detected, direction.target)
+        val route = when {
+          source == direction.source -> direction
+          "via-$source" in flags -> TranslationDirection(source, direction.target, TranslationMode.VIA_ENGLISH)
+          else -> TranslationDirection(source, direction.target)
+        }
         val remote = getSession(route.mode)
         if (remote == null) {
           showUnavailableIfStillEligible(direction, announceResult)
@@ -419,7 +494,7 @@ internal class InlineTranslationRows(
 
         val current = remote.revalidate(route) && withContext(ioDispatcher) { isCurrentInDb(message) }
         if (current && mayRender(direction) && dismissKey !in dismissedMessages && sessions[route.mode] === remote && remote.isCurrent()) {
-          complete(translated, announceResult, detected)
+          complete(translated, announceResult, source)
         } else {
           showUnavailableIfStillEligible(direction, announceResult)
         }
@@ -431,6 +506,7 @@ internal class InlineTranslationRows(
       job?.cancel()
       job = null
       attempted = false
+      failed = false
       val bound = rows[view]
       if (bound == null || bound === this) {
         output.render(InlineTranslationUiState.Hidden)
@@ -458,6 +534,12 @@ internal class InlineTranslationRows(
       retry()
     }
 
+    fun retryIfFailed() {
+      if (!failed) return
+      failed = false
+      attempted = false
+    }
+
     private fun retry() {
       if (rows[view] !== this) return
       dismissedMessages.remove(dismissKey)
@@ -467,6 +549,8 @@ internal class InlineTranslationRows(
         existing.close()
       }
       failedModes.clear()
+      recoveries = 0
+      recovery?.cancel()
       job?.cancel()
       job = null
       attempted = false
@@ -476,6 +560,7 @@ internal class InlineTranslationRows(
       } else {
         recycler.invalidate()
       }
+      retryFailedRows()
     }
 
     private suspend fun showUnavailableIfStillEligible(direction: TranslationDirection, announceResult: Boolean = false) {
@@ -485,6 +570,7 @@ internal class InlineTranslationRows(
       }
       val stillInDb = withContext(ioDispatcher) { isCurrentInDb(message) }
       if (stillInDb && mayRender(direction) && dismissKey !in dismissedMessages) {
+        failed = true
         renderState(InlineTranslationUiState.Unavailable, announceResult = announceResult)
       } else {
         renderState(InlineTranslationUiState.Hidden)
@@ -512,6 +598,11 @@ internal class InlineTranslationRows(
     private fun canSend(direction: TranslationDirection): Boolean =
       rows[view] === this && visible && permitted && activeDirection() == direction && dismissKey !in dismissedMessages
   }
+
+  private companion object {
+    const val MAX_RECOVERIES = 3
+    const val RECOVERY_DELAY_MS = 1_500L
+  }
 }
 
 internal data class InlineTranslationMessage(val id: Long, val threadId: Long, val revision: Long, val body: String) {
@@ -526,8 +617,8 @@ internal data class InlineTranslationMessage(val id: Long, val threadId: Long, v
         !record.isPush || !record.isSecure || record.isOutgoing || record.isUpdate ||
         record.isRemoteDelete || record.expiresIn != 0L || record.expireStarted != 0L || record.isViewOnce ||
         !record.isLatestRevision || record.isInMemoryMessageRecord || record.isMmsNotification ||
-        record.slideDeck.slides.isNotEmpty() || record.sharedContacts.isNotEmpty() ||
-        record.linkPreviews.isNotEmpty() || record.messageRanges != null || record.parentStoryId != null ||
+        !record.slideDeck.slides.all { it is ImageSlide || it is VideoSlide } || record.sharedContacts.isNotEmpty() ||
+        !record.messageRanges.isPlainFormatting() || record.parentStoryId != null ||
         record.storyType.isStory || record.giftBadge != null || record.payment != null || record.call != null || record.poll != null
       ) return null
 
@@ -535,5 +626,9 @@ internal data class InlineTranslationMessage(val id: Long, val threadId: Long, v
       if (body.isNullOrBlank() || body.length > org.collie.translation.ipc.v1.TranslationContract.MAX_INPUT_UTF16 || '\uFFFC' in body) return null
       return InlineTranslationMessage(record.id, record.threadId, record.dateSent, body)
     }
+
+    /** Bold and similar styles keep their meaning in plain text. A spoiler would be revealed. */
+    private fun BodyRangeList?.isPlainFormatting(): Boolean =
+      this == null || ranges.all { it.style != null && it.style != BodyRangeList.BodyRange.Style.SPOILER }
   }
 }

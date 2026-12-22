@@ -134,6 +134,15 @@ class InlineTranslationRowsStateTest {
   }
 
   @Test
+  fun unsureDetectionStillTranslatesFromTheLikeliestLanguage() {
+    val route = TranslationDirection("es", "en")
+    assertEquals("es", TranslationHints.assumedSource("Taxi", null, route))
+    assertEquals("fr", TranslationHints.assumedSource("Taxi", "fr", route))
+    assertEquals("es", TranslationHints.assumedSource("Taxi", "en", route))
+    assertEquals(null, TranslationHints.assumedSource("OK!", "fr", route))
+  }
+
+  @Test
   fun constrainedDetectionAndSuppression() {
     val data = appContext.assets.open("translation_profiles.txt").bufferedReader().useLines { lines ->
       lines.associate { line -> line.substringBefore(' ') to line.substringAfter(' ').split(' ').toSet() }

@@ -538,6 +538,7 @@ class ConversationAdapterV2(
 
       if (bindPayloadsIfAvailable()) {
         bindInlineVoiceRow?.invoke(itemView, model.conversationMessage.messageRecord)
+        bindInlineTranslation(model)
         return
       }
 
@@ -561,6 +562,17 @@ class ConversationAdapterV2(
       )
       bindable.setParentScrolling(isParentInScroll)
       bindInlineVoiceRow?.invoke(itemView, model.conversationMessage.messageRecord)
+      bindInlineTranslation(model)
+    }
+
+    private fun bindInlineTranslation(model: T) {
+      inlineTranslationRows?.bindMedia(
+        root = itemView,
+        record = model.conversationMessage.messageRecord,
+        hasWallpaper = hasWallpaper,
+        canInteract = { _selected.isEmpty() },
+        onInteractionBlocked = { clickListener.onItemClick(bindable.getMultiselectPartForLatestTouch()) }
+      )
     }
   }
 

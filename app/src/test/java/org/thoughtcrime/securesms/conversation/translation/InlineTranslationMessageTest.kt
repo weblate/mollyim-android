@@ -8,11 +8,17 @@ package org.thoughtcrime.securesms.conversation.translation
 import io.mockk.every
 import io.mockk.mockk
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Test
 import org.thoughtcrime.securesms.database.model.MmsMessageRecord
 import org.thoughtcrime.securesms.database.model.StoryType
+import org.thoughtcrime.securesms.database.model.databaseprotos.BodyRangeList
+import org.thoughtcrime.securesms.mms.DocumentSlide
+import org.thoughtcrime.securesms.mms.ImageSlide
+import org.thoughtcrime.securesms.mms.Slide
 import org.thoughtcrime.securesms.mms.SlideDeck
+import org.thoughtcrime.securesms.mms.VideoSlide
 
 class InlineTranslationMessageTest {
   @Test
@@ -36,6 +42,21 @@ class InlineTranslationMessageTest {
     assertNull(InlineTranslationMessage.from(incoming().also { every { it.isUpdate } returns true }))
     assertNull(InlineTranslationMessage.from(incoming().also { every { it.body } returns "\uFFFC" }))
     assertNull(InlineTranslationMessage.from(incoming().also { every { it.body } returns "a".repeat(8193) }))
+  }
+
+  @Test
+  fun repliesLinkPreviewsCaptionsAndPlainStylesAreEligible() {
+    fun styled(range: BodyRangeList.BodyRange) = incoming().also { every { it.messageRanges } returns BodyRangeList(listOf(range)) }
+    fun slides(vararg items: Slide) = incoming().also { record ->
+      every { record.slideDeck } returns SlideDeck().apply { items.forEach(::addSlide) }
+    }
+    assertNotNull(InlineTranslationMessage.from(incoming().also { every { it.quote } returns mockk() }))
+    assertNotNull(InlineTranslationMessage.from(incoming().also { every { it.linkPreviews } returns listOf(mockk()) }))
+    assertNotNull(InlineTranslationMessage.from(slides(mockk<ImageSlide>(), mockk<VideoSlide>())))
+    assertNull(InlineTranslationMessage.from(slides(mockk<DocumentSlide>())))
+    assertNotNull(InlineTranslationMessage.from(styled(BodyRangeList.BodyRange(length = 4, style = BodyRangeList.BodyRange.Style.BOLD))))
+    assertNull(InlineTranslationMessage.from(styled(BodyRangeList.BodyRange(length = 4, style = BodyRangeList.BodyRange.Style.SPOILER))))
+    assertNull(InlineTranslationMessage.from(styled(BodyRangeList.BodyRange(length = 1, mentionUuid = "someone"))))
   }
 
   private fun incoming(): MmsMessageRecord = mockk(relaxed = true) {

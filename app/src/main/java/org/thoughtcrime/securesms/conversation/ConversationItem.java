@@ -261,6 +261,7 @@ public final class ConversationItem extends RelativeLayout implements BindableCo
 
   private int     lastFooterDecisionLineWidth = -1;
   private boolean lastFooterWasCollapsed      = false;
+  private boolean lastTranslationVisible      = false;
 
   private final PassthroughClickListener        passthroughClickListener        = new PassthroughClickListener();
   private final AttachmentDownloadClickListener downloadClickListener           = new AttachmentDownloadClickListener();
@@ -587,6 +588,22 @@ public final class ConversationItem extends RelativeLayout implements BindableCo
 
     boolean needsMeasure = false;
 
+    // Collie: a translation sits between the body and footer, so the footer cannot share the body's last line.
+    View    translation        = bodyBubble.findViewById(R.id.conversation_item_translation_container);
+    boolean translationVisible = translation != null && translation.getVisibility() == VISIBLE;
+    if (translationVisible != lastTranslationVisible) {
+      lastTranslationVisible             = translationVisible;
+      bodyBubble.getLayoutParams().width = ViewGroup.LayoutParams.WRAP_CONTENT;
+      if (quoteView != null) {
+        quoteView.getLayoutParams().width = ViewGroup.LayoutParams.WRAP_CONTENT;
+      }
+      updatingFooter              = false;
+      lastFooterWasCollapsed      = false;
+      lastFooterDecisionLineWidth = -1;
+      measure(widthMeasureSpec, heightMeasureSpec);
+      return;
+    }
+
     if (hasQuote(messageRecord)) {
       if (quoteView == null) {
         throw new AssertionError();
@@ -605,6 +622,7 @@ public final class ConversationItem extends RelativeLayout implements BindableCo
     int collapsedBottomMargin = readDimen(R.dimen.message_bubble_collapsed_bottom_padding);
 
     if (!updatingFooter &&
+        !translationVisible &&
         getActiveFooter(messageRecord) == footer &&
         !hasAudio(messageRecord) &&
         !isStoryReaction(messageRecord) &&
