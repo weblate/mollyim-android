@@ -23,7 +23,7 @@ Collie is a private messenger for Android, built on Signal and Molly. It uses th
 - Technical names: WebSocket, SOCKS5, VPN, QR, PIN, USB, MTP, PTP, ADB, RNDIS, NCM, AOA, HTTPS, JSON, age, file names and web addresses.
 - Placeholders such as `%1$s` and `%d`. You may move numbered ones.
 - The pattern `^collie\.apk$`, with its backslash.
-- Line breaks, emoji, `·` and `→`. A path such as "Settings → Collie → Hardening → Calls" uses the translated names of those screens.
+- Line breaks, emoji, `·` and `→`. A path such as "Settings → Collie → Hardening → Calls" uses the translated names of those screens. In right-to-left languages (Arabic, Hebrew, Uyghur), write `←` instead of `→`, because this arrow does not flip by itself. `>` does flip, so keep it.
 
 ## Words that are easy to get wrong
 
