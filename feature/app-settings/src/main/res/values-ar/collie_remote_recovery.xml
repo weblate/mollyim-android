@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RemoteRecoverySettings__title">القفل والمسح عن بُعد</string>
+    <string name="RemoteRecoverySettings__summary">قفل Collie أو مسح بياناته من جهاز الكمبيوتر.</string>
+    <string name="RemoteRecoverySettings__description">إذا فقدت هذا الهاتف، استخدم Collie Pack على جهاز الكمبيوتر لقفل Collie أو مسح جميع بياناته. ويستمر هذا في العمل حتى بعد إلغاء ربط الهاتف من سيجنال.</string>
+    <string name="RemoteRecoverySettings__auth_prompt">افتح القفل لتغيير القفل والمسح عن بُعد</string>
+    <string name="RemoteRecoverySettings__scan">مسح الرمز من Collie Pack</string>
+    <string name="RemoteRecoverySettings__scan_summary">في Collie Pack، افتح القفل والمسح عن بُعد واختر إضافة هاتف.</string>
+    <string name="RemoteRecoverySettings__enter_key">إدخال الرمز بدلًا من ذلك</string>
+    <string name="RemoteRecoverySettings__key_dialog_title">رمز من Collie Pack</string>
+    <string name="RemoteRecoverySettings__key_dialog_label">الرمز</string>
+    <string name="RemoteRecoverySettings__invalid_key">هذا ليس رمزًا من Collie Pack.</string>
+    <string name="RemoteRecoverySettings__key_dialog_action">إقران</string>
+    <string name="RemoteRecoverySettings__old_pairing">لا يزال هذا الهاتف يستخدم الإعداد السابق. اقترن به مُجدَّدًا لاستبدال ذلك الإعداد.</string>
+    <string name="RemoteRecoverySettings__status_choose">تم الإقران. اختر ما يمكن لجهاز الكمبيوتر فعله.</string>
+    <string name="RemoteRecoverySettings__status_address">بانتظار عنوان من تطبيق الإشعارات.</string>
+    <string name="RemoteRecoverySettings__status_approve">وافق على هذا الهاتف في Collie Pack. تحقّق من أنه يعرض رمز الهاتف نفسه.</string>
+    <string name="RemoteRecoverySettings__status_ready">جاهز</string>
+    <string name="RemoteRecoverySettings__status_title">الحالة</string>
+    <string name="RemoteRecoverySettings__phone_code">رمز الهاتف</string>
+    <string name="RemoteRecoverySettings__computer_code">رمز الكمبيوتر</string>
+    <string name="RemoteRecoverySettings__lock_title">القفل عن بُعد</string>
+    <string name="RemoteRecoverySettings__lock_summary">قفل Collie. وتفتحه عبارة المرور مجددًا.</string>
+    <string name="RemoteRecoverySettings__lock_requires_passphrase">شغّل القفل بعبارة المرور في إعدادات الخصوصية أولًا.</string>
+    <string name="RemoteRecoverySettings__erase_title">المسح عن بُعد</string>
+    <string name="RemoteRecoverySettings__erase_summary">مسح جميع بيانات Collie نهائيًا على هذا الهاتف.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_title">السماح بالمسح عن بُعد؟</string>
+    <string name="RemoteRecoverySettings__erase_confirm_body">سيتمكن جهاز الكمبيوتر من مسح جميع رسائل Collie ومفاتيحه وإعداداته على هذا الهاتف دون طلب تأكيد هنا. لا يمكن التراجع عن هذا الإجراء. أمّا نسخة سيجنال الاحتياطية فمنفصلة ولا تُنشَأ لك.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_action">السماح</string>
+    <string name="RemoteRecoverySettings__copy_details">نسخ تفاصيل الإقران</string>
+    <string name="RemoteRecoverySettings__copy_details_summary">الصقها في Collie Pack إذا لم يظهر الهاتف هناك.</string>
+    <string name="RemoteRecoverySettings__copied">تمَّ النسخ</string>
+    <string name="RemoteRecoverySettings__remove">إزالة الإقران</string>
+    <string name="RemoteRecoverySettings__remove_confirm_title">إزالة الإقران؟</string>
+    <string name="RemoteRecoverySettings__remove_confirm_body">لن يتمكن جهاز الكمبيوتر بعد الآن من قفل Collie أو مسح بياناته على هذا الهاتف.</string>
+    <string name="RemoteRecoverySettings__remove_confirm_action">إزالة</string>
+    <string name="RemoteRecoverySettings__delivery_note">تصل الأوامر عندما يكون الهاتف متصلًا بالإنترنت. يستطيع Collie Pack إظهار أن أمرًا قد أُرسل، لكن لا يستطيع إظهار أن الهاتف نفّذه. وقد يستمر تنفيذ أمر مسح ألغيته لمدة تقارب 6 ساعات إذا كان قد أُرسل بالفعل.</string>
+    <string name="RemoteRecoverySettings__scan_instructions">امسح الرمز الذي يعرضه Collie Pack تحت القفل والمسح عن بُعد.</string>
+    <string name="RemoteRecoverySettings__error_no_push">أعِدّ الإشعارات الفورية في Collie أولًا.</string>
+    <string name="RemoteRecoverySettings__error_no_account">سجّل أو اربط سيجنال على هذا الهاتف أولًا.</string>
+    <string name="RemoteRecoverySettings__error_save_failed">تعذّر حفظ التغيير. حاوِل مُجدَّدًا.</string>
+</resources>

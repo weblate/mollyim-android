@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupAdmission__refresh_membership">مراجعة العضوية</string>
+    <string name="MessageRequestBottomView_group_admission_checking">تُعلِّق إعدادات دعوات المجموعات هذه المجموعة حتى يتم فحص أعضائها. راجع العضوية لمعرفة من فيها قبل الانضمام.</string>
+    <string name="MessageRequestBottomView_group_admission_review">علّقت إعدادات دعوات المجموعات هذه المجموعة للمراجعة. اقبل للانضمام ومشاركة اسمك وصورتك مع أعضائها.</string>
+</resources>

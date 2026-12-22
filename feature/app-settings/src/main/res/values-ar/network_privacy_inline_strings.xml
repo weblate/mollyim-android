@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="network_privacy_inline__not_checked">لم يُجرَ أي اختبار للاتصال.</string>
+    <string name="network_privacy_inline__checking">جارٍ فحص الاتصال…</string>
+    <string name="network_privacy_inline__checking_through_proxy">جارٍ الفحص عبر البروكسي المُعَدّ…</string>
+    <string name="network_privacy_inline__test_succeeded">نجح اختبار الاتصال.</string>
+    <string name="network_privacy_inline__test_failed">فشل اختبار الاتصال. راجع إعدادات الشبكة والبروكسي.</string>
+    <string name="network_privacy_inline__proxy_not_configured">لم يُعَدّ بروكسي</string>
+    <string name="network_privacy_inline__proxy_orbot_configured">Orbot مُعَدّ</string>
+    <string name="network_privacy_inline__proxy_socks5_configured">SOCKS5 مُعَدّ على %1$s:%2$d</string>
+</resources>

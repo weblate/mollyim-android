@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupFolderChange__changed">ستُحفَظ النسخ الاحتياطية الجديدة في هذا المجلد. تبقى النسخ السابقة في المجلد القديم.</string>
+    <string name="BackupFolderChange__changed_round_sync">ستُحفَظ النسخ الاحتياطية الجديدة في هذا المجلد. تبقى النسخ السابقة في المجلد القديم. حدّث مهمة Round Sync للنسخ من المجلد الجديد.</string>
+    <string name="BackupFolderChange__failed">لا يستطيع Collie الحفظ في ذلك المجلد. لم يتغيّر مجلد النسخ الاحتياطي.</string>
+</resources>

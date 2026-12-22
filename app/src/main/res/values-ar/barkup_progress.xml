@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupProgress__last">آخر نسخة احتياطية ناجحة · %1$s</string>
+    <string name="BarkupProgress__reused_caption">%1$s محفوظة بالفعل على الكمبيوتر</string>
+    <string name="BarkupProgress__increment">وسائط جديدة · %1$s من %2$s</string>
+    <string name="BarkupProgress__finishing">جارٍ إنهاء النسخ الاحتياطي…</string>
+    <string name="BarkupProgress__offline">يتعذّر الوصول</string>
+    <string name="BarkupProgress__online_short">متصل</string>
+    <string name="BarkupProgress__online_via">متصل عبر %1$s</string>
+    <string name="BarkupProgress__missing">توقّف النسخ الاحتياطي. بعض الوسائط المُحدَّدة غير متوفّرة على هذا الهاتف. نزّلها أو اختر وسائط أقل ثم حاوِل مُجدَّدًا.</string>
+</resources>

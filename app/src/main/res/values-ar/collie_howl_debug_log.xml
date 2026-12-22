@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieHowlDebugLog__upload_action">رفع مشفّر</string>
+    <string name="CollieHowlDebugLog__dialog_title">رفع مشفّر لسجل الأخطاء</string>
+    <string name="CollieHowlDebugLog__dialog_message">يُضغط سجل الأخطاء المنقّح باستخدام gzip ويُشفَّر على هذا الجهاز بـ age v1 (X25519) قبل رفعه إلى صندوق إيداع Collie Howl المُعَدّ (بحد أقصى 5 MiB).</string>
+    <string name="CollieHowlDebugLog__endpoint_hint">رابط صندوق الإيداع (HTTPS)</string>
+    <string name="CollieHowlDebugLog__recipient_hint">المفتاح العام لمستلم age (age1…)</string>
+    <string name="CollieHowlDebugLog__key_id_hint">معرّف المفتاح (اختياري؛ يعتمد المستلم افتراضيًا)</string>
+    <string name="CollieHowlDebugLog__upload_confirm">تشفير ورفع</string>
+    <string name="CollieHowlDebugLog__receipt_title">تم رفع سجل الأخطاء المشفّر</string>
+    <string name="CollieHowlDebugLog__receipt_subtitle">ينتهي في %1$s · %2$s</string>
+    <string name="CollieHowlDebugLog__copy_id">نسخ المعرّف</string>
+    <string name="CollieHowlDebugLog__copy_receipt">نسخ التفاصيل</string>
+    <string name="CollieHowlDebugLog__clipboard_id_label">معرّف إيصال سجل أخطاء Howl</string>
+    <string name="CollieHowlDebugLog__clipboard_details_label">إيصال سجل أخطاء Howl</string>
+    <string name="CollieHowlDebugLog__error_invalid_config">أدخل رابط HTTPS صالحًا لصندوق الإيداع، ومفتاحًا عامًا للمستلم (age1…)، ومعرّف مفتاح.</string>
+    <string name="CollieHowlDebugLog__error_too_large">يتجاوز سجل الأخطاء المشفّر حد الرفع البالغ 5 MiB. احفظه أو شاركه محليًا بدلًا من ذلك.</string>
+    <string name="CollieHowlDebugLog__error_redirect">رُفض الرفع لأن رابط صندوق الإيداع أعاد توجيه HTTP.</string>
+    <string name="CollieHowlDebugLog__error_rate_limited">قيّد صندوق الإيداع معدل هذا الرفع. يُرجى الانتظار والمحاولة مُجدَّدًا.</string>
+    <string name="CollieHowlDebugLog__error_quota">حصة التخزين في صندوق الإيداع ممتلئة. احفظ سجل الأخطاء أو شاركه محليًا بدلًا من ذلك.</string>
+    <string name="CollieHowlDebugLog__error_network">تعذّر الوصول إلى صندوق الإيداع باستخدام إعدادات شبكة Collie. يُرجى المحاولة مُجدَّدًا.</string>
+    <string name="CollieHowlDebugLog__error_upload">فشل رفع سجل الأخطاء المشفّر. يُرجى التحقق من تفاصيل صندوق الإيداع والمحاولة مُجدَّدًا.</string>
+</resources>

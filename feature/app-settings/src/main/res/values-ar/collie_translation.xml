@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__offline_translation">الترجمة دون اتصال</string>
+    <string name="CollieSettings__offline_translation_summary">ترجمة الرسائل الواردة على هذا الجهاز باستخدام Collieglot.</string>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceTranscription__model_busy">إعداد النموذج مشغول. حاوِل مُجدَّدًا بعد قليل.</string>
+    <string name="CollieVoiceTranscription__transcribe">تفريغ الرسالة الصوتية نصيًا</string>
+    <string name="CollieVoiceTranscription__transcribe_short">تفريغ</string>
+    <string name="CollieVoiceTranscription__install_model">تثبيت نموذج التفريغ</string>
+    <string name="CollieVoiceTranscription__install_model_short">تثبيت النموذج</string>
+    <string name="CollieVoiceTranscription__install_model_description">ثبّت نموذجًا على الجهاز لتفريغ الرسائل الصوتية نصيًا</string>
+    <string name="CollieVoiceTranscription__model_sheet_title">التفريغ النصي على الجهاز</string>
+    <string name="CollieVoiceTranscription__installing_model">جارٍ تثبيت النموذج…</string>
+    <string name="CollieVoiceTranscription__activating_model">جارٍ تفعيل النموذج…</string>
+    <string name="CollieVoiceTranscription__checking_model">جارٍ فحص النموذج…</string>
+    <string name="CollieVoiceTranscription__model_choice_description">نزّل النموذج، أو اختر ملف نموذج التعرّف على الكلام متبوعًا بملف نموذج نشاط الصوت.</string>
+    <string name="CollieVoiceTranscription__model_attribution">التعرّف على الكلام: tinyasr من dkaraush والمساهمين، برخصة GPL-3.0-or-later. اكتشاف نشاط الصوت: Silero VAD. بطاقة النموذج: https://huggingface.co/TelegramMessenger/TinyASR</string>
+    <string name="CollieVoiceTranscription__download_model">تنزيل النموذج</string>
+    <string name="CollieVoiceTranscription__import_model">اختيار ملفات النموذج</string>
+    <string name="CollieVoiceTranscription__model_paused">توقّف تنزيل النموذج مؤقتًا</string>
+    <string name="CollieVoiceTranscription__pause">إيقاف مؤقت</string>
+    <string name="CollieVoiceTranscription__resume">استئناف</string>
+    <string name="CollieVoiceTranscription__cancel_model_install">إلغاء تثبيت النموذج</string>
+    <string name="CollieVoiceTranscription__model_unavailable">نموذج التفريغ غير متاح.</string>
+    <string name="CollieVoiceTranscription__manage_model">إدارة النموذج</string>
+    <string name="CollieVoiceTranscription__transcribing">جارٍ تفريغ الرسالة الصوتية…</string>
+    <string name="CollieVoiceTranscription__transcribing_short">جارٍ التفريغ…</string>
+    <string name="CollieVoiceTranscription__streaming_transcript">جارٍ التفريغ النصي</string>
+    <string name="CollieVoiceTranscription__cancel">إلغاء</string>
+    <string name="CollieVoiceTranscription__failed">تعذّر إكمال التفريغ النصي.</string>
+    <string name="CollieVoiceTranscription__retry">حاوِل مُجدَّدًا</string>
+    <string name="CollieVoiceTranscription__transcript">النص المفرَّغ</string>
+    <string name="CollieVoiceTranscription__time_markers">معاينة العلامات الزمنية</string>
+    <string name="CollieVoiceTranscription__copy">نسخ</string>
+    <string name="CollieVoiceTranscription__copied">تمَّ النسخ</string>
+    <string name="CollieVoiceTranscription__copy_transcript">نسخ النص المفرَّغ بالكامل</string>
+    <string name="CollieVoiceTranscription__expand">توسيع النص المفرَّغ</string>
+    <string name="CollieVoiceTranscription__collapse">طي النص المفرَّغ</string>
+    <string name="CollieVoiceTranscription__show_more">إظهار النص المفرَّغ بالكامل</string>
+    <string name="CollieVoiceTranscription__show_more_short">المزيد</string>
+    <string name="CollieVoiceTranscription__show_less_short">أقل</string>
+    <string name="CollieVoiceTranscription__seek_at">الانتقال في الصوت إلى %1$s</string>
+    <string name="CollieVoiceTranscription__playing_segment">قيد التشغيل الآن</string>
+    <string name="CollieVoiceTranscription__expanded_state">موسَّع</string>
+    <string name="CollieVoiceTranscription__collapsed_state">مطوي</string>
+    <string name="CollieVoiceTranscription__no_speech">لم يُكتشف كلام</string>
+</resources>

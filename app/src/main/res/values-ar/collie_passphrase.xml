@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ColliePassphrasePrompt__recovery_guidance">إذا استمر فشل إلغاء القفل، احفظ سجل الأخطاء أو تواصل مع الدعم للمساعدة.</string>
+</resources>

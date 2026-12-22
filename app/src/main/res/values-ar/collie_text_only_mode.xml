@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ChatTextOnlyMode__title">الوضع النصي فقط</string>
+    <string name="ChatTextOnlyMode__description">حظر التنزيل التلقائي للوسائط، والتأكيد قبل فتح الوسائط، وإخفاء أدوات المرفقات والرسائل الصوتية.</string>
+    <string name="ChatTextOnlyMode__composer_hint">رسالة نصية فقط</string>
+    <string name="ChatTextOnlyMode__confirm_download_title">تنزيل الوسائط في دردشة نصية فقط؟</string>
+    <string name="ChatTextOnlyMode__confirm_download_message">الوضع النصي فقط مُفعَّل لهذه الدردشة لتجنّب التنزيل التلقائي للوسائط أو فك ترميزها. هل تريد تنزيل هذا المرفق على أي حال؟</string>
+    <string name="ChatTextOnlyMode__confirm_download_action">تنزيل</string>
+    <string name="ChatTextOnlyMode__confirm_open_title">فتح الوسائط في دردشة نصية فقط؟</string>
+    <string name="ChatTextOnlyMode__confirm_open_message">الوضع النصي فقط مُفعَّل لهذه الدردشة لتقليل فك ترميز الوسائط. هل تريد فتح هذه الوسائط على أي حال؟</string>
+    <string name="ChatTextOnlyMode__confirm_open_action">فتح</string>
+    <string name="ChatTextOnlyMode__media_blocked_toast">الوضع النصي فقط مُفعَّل لهذه الدردشة.</string>
+</resources>

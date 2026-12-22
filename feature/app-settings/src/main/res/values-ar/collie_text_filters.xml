@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__text_filters">المرشّحات النصية</string>
+    <string name="CollieSettings__text_filters_summary">طي الرسائل التي تطابق كلمات أو عبارات تختارها.</string>
+    <string name="CollieSettings__text_filters_off">مُعطَّل</string>
+    <plurals name="CollieSettings__text_filters_active_count">
+        <item quantity="zero">%d مرشّح</item>
+        <item quantity="one">مرشّح واحد</item>
+        <item quantity="two">مرشّحان</item>
+        <item quantity="few">%d مرشّحات</item>
+        <item quantity="many">%d مرشّحًا</item>
+        <item quantity="other">%d مرشّح</item>
+    </plurals>
+</resources>
