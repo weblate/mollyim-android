@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__privacy">Datenschutz</string>
+    <string name="GroupPrivacySettings__title">Gruppen</string>
+    <string name="GroupPrivacySettings__summary">Wähle, wessen neue Gruppenhinzufügungen auf diesem Gerät deine Prüfung benötigen.</string>
+    <string name="GroupPrivacySettings__who_can_add">Wer darf mich ohne Prüfung hinzufügen?</string>
+    <string name="GroupPrivacySettings__signal_default">Bestehendes Signal-Verhalten</string>
+    <string name="GroupPrivacySettings__signal_default_description">Nutze Signals übliche Prüfungen für Personen und Gruppen, denen du vertraust.</string>
+    <string name="GroupPrivacySettings__contacts">Kontakte auf diesem Gerät</string>
+    <string name="GroupPrivacySettings__contacts_description">Erlaube das Hinzufügen durch Personen in den Kontakten dieses Geräts. Alle anderen benötigen deine Prüfung.</string>
+    <string name="GroupPrivacySettings__selected">Nur ausgewählte Personen</string>
+    <string name="GroupPrivacySettings__selected_description">Erlaube das Hinzufügen nur durch die unten aufgeführten Personen. Alle anderen benötigen deine Prüfung.</string>
+    <string name="GroupPrivacySettings__ask">Jedes Mal fragen</string>
+    <string name="GroupPrivacySettings__ask_description">Prüfe jedes neue Hinzufügen zu einer Gruppe, bevor du die Gruppe auf diesem Gerät nutzt.</string>
+    <string name="GroupPrivacySettings__local_scope">Diese Einstellungen gelten nur für diese Collie-Installation. Sie hindern niemanden daran, dein Konto beim Dienst hinzuzufügen, und ändern nicht, was deine gekoppelten Geräte tun.</string>
+    <string name="GroupPrivacySettings__review_scope">Zur Prüfung zurückgestellte Gruppen bleiben zurückgestellt, wenn du diese Einstellung änderst. Öffne die Gruppe zur Prüfung. Einladungen, die bereits eine Annahme erfordern, brauchen weiter deine Zustimmung – auch von ausgewählten Personen.</string>
+    <string name="GroupPrivacySettings__contacts_permission">Der Kontaktzugriff ist ausgeschaltet. Collie kann nicht prüfen, wer auf diesem Gerät gespeichert ist; neue Hinzufügungen benötigen daher deine Prüfung. Du kannst den Kontaktzugriff in den Android-App-Berechtigungen erlauben.</string>
+    <string name="GroupPrivacySettings__unknown_actor">Wenn Collie nicht erkennen kann, wer dich hinzugefügt hat, muss die Gruppe geprüft werden. Jemanden auszuwählen hebt keine Blockierung auf.</string>
+    <string name="GroupPrivacySettings__chosen_people">Ausgewählte Personen</string>
+    <string name="GroupPrivacySettings__choose_people">Personen wählen</string>
+    <string name="GroupPrivacySettings__choose_people_description">Füge registrierte Personen hinzu, die du kennst. Du kannst sie unten wieder entfernen.</string>
+    <string name="GroupPrivacySettings__empty_list">Keine Personen ausgewählt. Neue Gruppenhinzufügungen benötigen deine Prüfung.</string>
+    <string name="GroupPrivacySettings__unavailable_person">Nicht verfügbarer Kontakt</string>
+    <string name="GroupPrivacySettings__contact_details_unavailable">Kontaktdaten nicht verfügbar</string>
+    <string name="GroupPrivacySettings__person_ineligible">Derzeit nicht geeignet. Hinzufügungen durch diese Person benötigen weiterhin eine Prüfung.</string>
+    <string name="GroupPrivacySettings__remove_person">%1$s aus ausgewählten Personen entfernen</string>
+    <string name="GroupPrivacySettings__loading">Gruppeneinstellungen werden geladen…</string>
+    <string name="GroupPrivacySettings__saving">Wird gespeichert…</string>
+    <string name="GroupPrivacySettings__load_failed">Gruppenoptionen nicht geladen. Erneut versuchen.</string>
+    <string name="GroupPrivacySettings__save_failed">Diese Änderung konnte nicht gespeichert werden. Deine vorherige Einstellung wird noch angezeigt.</string>
+    <string name="GroupPrivacySettings__retry">Erneut versuchen</string>
+    <string name="ChooseGroupPeople__description">Wähle registrierte Personen, die dich ohne Prüfung hinzufügen dürfen, wenn „Nur ausgewählte Personen“ aktiv ist. Ihnen wird keine Nachricht gesendet.</string>
+    <string name="ChooseGroupPeople__add">Personen hinzufügen</string>
+    <plurals name="ChooseGroupPeople__selected">
+        <item quantity="one">%1$d Person ausgewählt</item>
+        <item quantity="other">%1$d Personen ausgewählt</item>
+    </plurals>
+    <string name="ChooseGroupPeople__ineligible">Wähle eine registrierte Einzelperson mit bekannter Signal-Identität. Blockierte oder ausgeblendete Personen, dein eigenes Konto und Gruppen können nicht hinzugefügt werden.</string>
+    <string name="ChooseGroupPeople__identity_changed">Identität oder Verfügbarkeit einer ausgewählten Person hat sich geändert. Geh zurück und wähle sie erneut. Es wurden keine Personen hinzugefügt.</string>
+    <string name="ChooseGroupPeople__save_failed">Speichern nicht bestätigt. Geh zurück und lade die Liste neu, bevor du es erneut versuchst.</string>
+</resources>

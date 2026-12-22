@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieRegistrationDebugLog__title">Diagnoseprotokoll</string>
+    <string name="CollieRegistrationDebugLog__body">Speichere eine Kopie deines Diagnoseprotokolls. Du kannst sie auf Wunsch mit dem Collie-Support teilen.</string>
+    <string name="CollieRegistrationDebugLog__open_debug_log">Diagnoseprotokoll öffnen</string>
+    <string name="CollieRegistrationDebugLog__open_collie_support">Collie-Support öffnen</string>
+    <string name="CollieRegistrationDebugLog__no_thanks">Nein danke</string>
+</resources>

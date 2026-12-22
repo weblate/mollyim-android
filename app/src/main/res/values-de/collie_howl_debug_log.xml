@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieHowlDebugLog__upload_action">Verschlüsselter Upload</string>
+    <string name="CollieHowlDebugLog__dialog_title">Verschlüsselter Protokoll-Upload</string>
+    <string name="CollieHowlDebugLog__dialog_message">Dein bereinigtes Diagnoseprotokoll wird komprimiert (gzip) und auf diesem Gerät mit age v1 (X25519) verschlüsselt, bevor es an eine konfigurierte Collie-Howl-Ablage hochgeladen wird (max. 5 MiB).</string>
+    <string name="CollieHowlDebugLog__endpoint_hint">Ablage-URL (HTTPS)</string>
+    <string name="CollieHowlDebugLog__recipient_hint">Öffentlicher age-Empfängerschlüssel (age1…)</string>
+    <string name="CollieHowlDebugLog__key_id_hint">Schlüssel-ID (optional; standardmäßig Empfänger)</string>
+    <string name="CollieHowlDebugLog__upload_confirm">Verschlüsseln &amp; hochladen</string>
+    <string name="CollieHowlDebugLog__receipt_title">Verschlüsseltes Diagnoseprotokoll hochgeladen</string>
+    <string name="CollieHowlDebugLog__receipt_subtitle">Läuft ab am %1$s · %2$s</string>
+    <string name="CollieHowlDebugLog__copy_id">ID kopieren</string>
+    <string name="CollieHowlDebugLog__copy_receipt">Details kopieren</string>
+    <string name="CollieHowlDebugLog__clipboard_id_label">Howl-Protokoll-Quittungs-ID</string>
+    <string name="CollieHowlDebugLog__clipboard_details_label">Howl-Protokoll-Quittung</string>
+    <string name="CollieHowlDebugLog__error_invalid_config">Gib eine gültige HTTPS-Ablage-URL, einen öffentlichen age1…-Empfängerschlüssel und eine Schlüssel-ID ein.</string>
+    <string name="CollieHowlDebugLog__error_too_large">Das verschlüsselte Diagnoseprotokoll überschreitet das Upload-Limit von 5 MiB. Speichere oder teile es stattdessen lokal.</string>
+    <string name="CollieHowlDebugLog__error_redirect">Upload abgelehnt, weil die Ablage-URL eine HTTP-Weiterleitung zurückgegeben hat.</string>
+    <string name="CollieHowlDebugLog__error_rate_limited">Die Ablage hat diesen Upload begrenzt. Bitte warte kurz und versuche es erneut.</string>
+    <string name="CollieHowlDebugLog__error_quota">Der Speicherplatz der Ablage ist voll. Speichere oder teile das Diagnoseprotokoll stattdessen lokal.</string>
+    <string name="CollieHowlDebugLog__error_network">Die Ablage war mit den Netzwerkeinstellungen von Collie nicht erreichbar. Bitte versuche es erneut.</string>
+    <string name="CollieHowlDebugLog__error_upload">Upload des verschlüsselten Diagnoseprotokolls fehlgeschlagen. Prüfe die Ablage-Daten und versuche es erneut.</string>
+</resources>

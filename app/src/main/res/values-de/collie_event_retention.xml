@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TimerNoticeRetention__title">Hinweise zu Timer-Änderungen</string>
+    <string name="TimerNoticeRetention__description">Gilt nur für neue Hinweise auf diesem Gerät. Ein Hinweis, der den Timer ausschaltet, nutzt den vorherigen Timer.</string>
+    <string name="TimerNoticeRetention__device_default">Gerätestandard verwenden</string>
+    <string name="TimerNoticeRetention__device_default_summary">Gerätestandard verwenden · %1$s</string>
+    <string name="TimerNoticeRetention__device_default_short">Standard</string>
+    <string name="TimerNoticeRetention__keep">Hinweise behalten</string>
+    <string name="TimerNoticeRetention__keep_short">Behalten</string>
+    <string name="TimerNoticeRetention__expire">Hinweise automatisch löschen</string>
+    <string name="TimerNoticeRetention__expire_short">Ablaufen</string>
+</resources>

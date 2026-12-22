@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupSchedule__title">Zeitplan und Datenverbrauch</string>
+    <string name="BarkupSchedule__chip_unmetered">Nur ungetaktet</string>
+    <string name="BarkupSchedule__chip_charging">Beim Laden</string>
+    <string name="BarkupSchedule__chip_hours">Backup-Zeiten</string>
+    <string name="BarkupSchedule__advanced">Erweiterte Bedingungen</string>
+    <string name="BarkupSchedule__start">Ab %1$s</string>
+    <string name="BarkupSchedule__end">Bis %1$s</string>
+    <string name="BarkupSchedule__local">Auf ein neues lokales Backup warten</string>
+    <string name="BarkupSchedule__vpn">Getaktetes VPN über ungetaktetes WLAN erlauben</string>
+    <string name="BarkupSchedule__manual">Manuelle Backups beachten weiterhin deine Datenlimits und warten auf den Abschluss lokaler Backups.</string>
+    <string name="BarkupSchedule__waiting_window">Warten auf Backup-Zeiten</string>
+    <string name="BarkupSchedule__waiting_local">Warten auf ein lokales Backup</string>
+    <string name="BarkupSchedule__waiting_power">Warten auf Stromversorgung</string>
+    <string name="BarkupSchedule__waiting_network">Warten auf eine Verbindung</string>
+    <string name="BarkupSchedule__waiting_metered">Warten auf eine ungetaktete Verbindung</string>
+</resources>

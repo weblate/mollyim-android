@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupHub__title">Gruppen-Hubs</string>
+    <string name="GroupHub__for_general">Gruppen-Hub</string>
+    <string name="GroupHub__new">Neuer Hub</string>
+    <string name="GroupHub__edit_rooms">Räume bearbeiten</string>
+    <string name="GroupHub__edit_rooms_for">Räume für %1$s bearbeiten</string>
+    <string name="GroupHub__only_on_this_device">Nur auf diesem Gerät</string>
+    <string name="GroupHub__empty_title">Verwandte Gruppen ordnen</string>
+    <string name="GroupHub__empty_body">Ordne verwandte Chats unter einer Hauptgruppe für schnelles Wechseln an.</string>
+    <string name="GroupHub__empty_body_no_groups">Tritt einem Gruppenchat bei, um einen Gruppen-Hub zu erstellen.</string>
+    <string name="GroupHub__general">Allgemein</string>
+    <string name="GroupHub__rooms">Räume</string>
+    <string name="GroupHub__choose_general_hint">Wähle die Hauptgruppe für diesen Hub. Nur auf diesem Gerät.</string>
+    <string name="GroupHub__choose_rooms_hint">Wähle Räume zum Öffnen aus %1$s. Nur auf diesem Gerät.</string>
+    <string name="GroupHub__search_groups">Gruppe finden</string>
+    <string name="GroupHub__clear_search">Suche zurücksetzen</string>
+    <string name="GroupHub__no_search_matches">Keine Gruppen passen zu deiner Suche.</string>
+    <string name="GroupHub__no_other_groups">Tritt einer weiteren Gruppe bei, um sie hier als Raum hinzuzufügen.</string>
+    <string name="GroupHub__next">Weiter</string>
+    <string name="GroupHub__no_rooms">Keine Räume hinzugefügt</string>
+    <string name="GroupHub__no_available_general">Wähle eine aktive Signal-Gruppe ohne Hub.</string>
+    <string name="GroupHub__unnamed">Unbenannte Gruppe</string>
+    <string name="GroupHub__group_unavailable">Gruppe nicht verfügbar</string>
+    <string name="GroupHub__general_unavailable">„Allgemein“ ist zum Teilen nicht verfügbar.</string>
+    <string name="GroupHub__save">Speichern</string>
+    <string name="GroupHub__remove">Hub entfernen</string>
+    <string name="GroupHub__remove_body">Diesen Hub von deinem Gerät entfernen? Die Gruppen und ihre Nachrichten bleiben in Chats erhalten.</string>
+    <string name="GroupHub__back">Zurück</string>
+    <string name="GroupHub__retry">Erneut versuchen</string>
+    <string name="GroupHub__refresh_failed">Gruppen-Hubs nicht aktualisiert.</string>
+    <string name="GroupHub__error">Gruppen-Hubs nicht geladen/aktualisiert.</string>
+    <string name="GroupHub__share">Verzeichnis teilen</string>
+    <string name="GroupHub__destination">Chat „Allgemein“: %1$s</string>
+    <string name="GroupHub__share_description">Wähle, welche Gruppennamen und Links in „Allgemein“ geteilt werden. Wer einen Link erhält, kann ihn mit den bestehenden Beitrittseinstellungen der Gruppe nutzen.</string>
+    <string name="GroupHub__include_link">Einladungslink beifügen</string>
+    <string name="GroupHub__no_link">Kein aktiver Einladungslink</string>
+    <string name="GroupHub__preview">Verzeichnisvorschau</string>
+    <string name="GroupHub__directory_heading">Gruppenverzeichnis</string>
+    <string name="GroupHub__send_description">Öffne „Allgemein“, um dies als Nachricht zu senden. Es gilt der Timer für verschwindende Nachrichten von „Allgemein“.</string>
+    <string name="GroupHub__open_composer">Eingabefeld in „Allgemein“ öffnen</string>
+    <string name="GroupHub__edit_entries">Einträge bearbeiten</string>
+    <string name="GroupHub__draft_exists">In „Allgemein“ gibt es bereits einen Entwurf. Sende oder lösche ihn zuerst.</string>
+    <string name="GroupHub__directory_changed">Eine Gruppe hat sich geändert. Wähle die Einträge erneut, um das aktuelle Verzeichnis zu prüfen.</string>
+    <string name="GroupHub__unconfigured_subtitle">Verwandte Gruppen auf diesem Gerät ordnen</string>
+    <plurals name="GroupHub__linked_rooms_subtitle">
+        <item quantity="one">%1$d verknüpfter Raum auf diesem Gerät</item>
+        <item quantity="other">%1$d verknüpfte Räume auf diesem Gerät</item>
+    </plurals>
+    <string name="GroupHub__marked_unread">Ungelesen</string>
+    <plurals name="GroupHub__rooms_selected">
+        <item quantity="one">%d Raum ausgewählt</item>
+        <item quantity="other">%d Räume ausgewählt</item>
+    </plurals>
+    <plurals name="GroupHub__room_count">
+        <item quantity="one">%d Raum</item>
+        <item quantity="other">%d Räume</item>
+    </plurals>
+    <plurals name="GroupHub__unread_count">
+        <item quantity="one">%d ungelesene Nachricht</item>
+        <item quantity="other">%d ungelesene Nachrichten</item>
+    </plurals>
+</resources>

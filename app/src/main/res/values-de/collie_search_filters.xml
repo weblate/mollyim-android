@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSearch__filters_content_description">Nachrichtensuchfilter</string>
+    <string name="CollieSearch__from_chip">Von</string>
+    <string name="CollieSearch__from_chip_active">Von: %1$s</string>
+    <string name="CollieSearch__from_author_title">Von Absender</string>
+    <string name="CollieSearch__anyone">Jeder</string>
+    <string name="CollieSearch__choose_person">Person wählen</string>
+    <string name="CollieSearch__date_chip">Datum</string>
+    <string name="CollieSearch__date_range_active">%1$s – %2$s</string>
+    <string name="CollieSearch__date_from_active">Ab %1$s</string>
+    <string name="CollieSearch__date_through_active">Bis %1$s</string>
+    <string name="CollieSearch__date_last_7_days">Letzte 7 Tage</string>
+    <string name="CollieSearch__date_last_30_days">Letzte 30 Tage</string>
+    <string name="CollieSearch__date_range_invalid">Das Startdatum darf nicht nach dem Enddatum liegen.</string>
+    <string name="CollieSearch__clear_chip">Zurücksetzen</string>
+    <string name="CollieSearch__clear_start_date">Startdatum entfernen</string>
+    <string name="CollieSearch__clear_end_date">Enddatum entfernen</string>
+    <string name="CollieSearch__clear_author">Absender entfernen</string>
+</resources>

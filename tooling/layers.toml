@@ -433,6 +433,10 @@ about = "Retained runtime and browser evidence"
 kind = "infra"
 about = "Screenshot capture and retained screenshots"
 
+[layers.translations]
+kind = "infra"
+about = "Translated strings and the translation guide and tool"
+
 [layers.docs]
 kind = "infra"
 about = "Documentation"

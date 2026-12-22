@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ChatTextOnlyMode__title">Nur-Text-Modus</string>
+    <string name="ChatTextOnlyMode__description">Blockiert automatische Mediendownloads, fragt vor dem Öffnen von Medien nach und blendet Anhang- sowie Sprachnachrichten-Tasten aus.</string>
+    <string name="ChatTextOnlyMode__composer_hint">Nur-Text-Nachricht</string>
+    <string name="ChatTextOnlyMode__confirm_download_title">Medien im Nur-Text-Chat laden?</string>
+    <string name="ChatTextOnlyMode__confirm_download_message">Für diesen Chat ist der Nur-Text-Modus aktiv, um automatisches Herunterladen oder Dekodieren von Medien zu vermeiden. Diesen Anhang trotzdem herunterladen?</string>
+    <string name="ChatTextOnlyMode__confirm_download_action">Herunterladen</string>
+    <string name="ChatTextOnlyMode__confirm_open_title">Medien im Nur-Text-Chat öffnen?</string>
+    <string name="ChatTextOnlyMode__confirm_open_message">Für diesen Chat ist der Nur-Text-Modus aktiv, um weniger Medien zu dekodieren. Diese Medien trotzdem öffnen?</string>
+    <string name="ChatTextOnlyMode__confirm_open_action">Öffnen</string>
+    <string name="ChatTextOnlyMode__media_blocked_toast">Für diesen Chat ist der Nur-Text-Modus aktiv.</string>
+</resources>

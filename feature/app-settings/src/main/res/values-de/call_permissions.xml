@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieCalls__title">Anrufe</string>
+    <string name="CollieCalls__summary">Wähle, wer dich anrufen darf, steuere den Anrufstart oder deaktiviere Anrufe auf diesem Gerät.</string>
+    <string name="CollieCalls__local_description">Diese Einstellungen gelten nur für dieses Gerät. Sie sind unabhängig von stumm geschalteten Chats und Benachrichtigungen. Das Ändern einer Anrufberechtigung beendet laufende Anrufe auf diesem Gerät.</string>
+    <string name="CollieCalls__device_restriction">Gerätebeschränkung</string>
+    <string name="CollieCalls__disable_all">Alle Anrufe auf diesem Gerät deaktivieren</string>
+    <string name="CollieCalls__disable_all_description">Blockiert eingehende und ausgehende Anrufe, Gruppenanrufe und Anruflinks. Kontakt- und Gruppenausnahmen können dies nicht überschreiben.</string>
+    <string name="CollieCalls__startup">Anrufstart</string>
+    <string name="CollieCalls__on_demand">Anrufe bei Bedarf starten</string>
+    <string name="CollieCalls__on_demand_description">Startet die Anruf-Engine nur für erlaubte Anrufe und Aktionen. Reduziert Hintergrundaktivität, aber Anrufe verbinden ggf. langsamer.</string>
+    <string name="CollieCalls__engine_lifetime">Einmal gestartet, bleibt die Anruf-Engine im Speicher, bis der App-Prozess endet. Diese Einstellung beendet keinen laufenden Anruf und entlädt die Engine nach Anrufen nicht. Wenn alle Anrufe deaktiviert sind, startet die Engine in einem neuen App-Prozess nie.</string>
+    <string name="CollieCalls__all_disabled">Alle Anrufe sind auf diesem Gerät deaktiviert. Schalte die Gerätebeschränkung unter Einstellungen → Collie → Absicherung → Anrufe aus, um Berechtigungen für eingehende Anrufe zu ändern.</string>
+    <string name="CollieCalls__defaults">Gerätestandards</string>
+    <string name="CollieCalls__incoming">Eingehende Anrufe</string>
+    <string name="CollieCalls__direct_default_description">Gilt für einzelne Kontakte, sofern du in deren Chat-Einstellungen nichts anderes festlegst. Du kannst Kontakte weiterhin selbst anrufen, auch wenn ihre Anrufe blockiert sind.</string>
+    <string name="CollieCalls__groups">Gruppenanrufe</string>
+    <string name="CollieCalls__group_default_description">Gilt für eingehende Gruppenanrufe, sofern du in den Chat-Einstellungen der Gruppe nichts anderes festlegst. Du kannst Gruppenanrufen weiterhin beitreten. Das Erlauben einer Gruppe erlaubt ihren Mitgliedern nicht, dich privat anzurufen.</string>
+    <string name="CollieCalls__allow_incoming">Eingehende Anrufe zulassen</string>
+    <string name="CollieCalls__block_incoming">Eingehende Anrufe blockieren</string>
+    <string name="CollieCalls__allow_group">Gruppenanrufe zulassen</string>
+    <string name="CollieCalls__block_group">Gruppenanrufe blockieren</string>
+    <string name="CollieCalls__inherit">Gerätestandard verwenden</string>
+    <string name="CollieCalls__inherit_summary">Gerätestandard verwenden · %1$s</string>
+    <string name="CollieCalls__default_short">Standard</string>
+    <string name="CollieCalls__allow_short">Zulassen</string>
+    <string name="CollieCalls__block_short">Blockieren</string>
+    <string name="CollieCalls__direct_override_description">Wähle, ob dieser Kontakt dich anrufen darf. Bestehende Blockierungen und Identitätsprüfungen gelten weiterhin. Das Blockieren eingehender Anrufe hindert dich nicht daran, diesen Kontakt anzurufen. Das Ändern beendet laufende Anrufe auf diesem Gerät.</string>
+    <string name="CollieCalls__group_override_description">Diese Berechtigung gilt nur für eingehende Anrufe in dieser Gruppe. Du kannst Gruppenanrufen weiterhin beitreten. Sie ändert nicht, ob Mitglieder dich privat anrufen dürfen, und gilt nicht für andere Gruppen. Das Ändern beendet laufende Anrufe auf diesem Gerät.</string>
+    <string name="CollieCalls__loading">Anrufberechtigungen werden geladen…</string>
+    <string name="CollieCalls__unavailable">Anrufberechtigungen sind nicht verfügbar. Anrufe bleiben blockiert, bis sie gelesen werden können.</string>
+    <string name="CollieCalls__save_failed_title">Anrufeinstellung nicht gespeichert</string>
+    <string name="CollieCalls__save_failed">Die Änderung konnte nicht gespeichert werden. Prüfe die aktuelle Einstellung und versuche es erneut.</string>
+    <string name="CollieCalls__try_again">Erneut versuchen</string>
+    <string name="CollieCalls__saving">Wird gespeichert…</string>
+</resources>

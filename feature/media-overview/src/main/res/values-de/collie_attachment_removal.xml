@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaOverviewScreen__remove_attachment">Anhang entfernen, Nachricht behalten</string>
+    <string name="MediaOverviewScreen__remove_files">Dateien entfernen</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_title">
+        <item quantity="one">Anhang entfernen?</item>
+        <item quantity="other">Anhänge entfernen?</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_message">
+        <item quantity="one">Diesen Anhang aus der Nachricht auf diesem Gerät entfernen? Nachricht, Text und Reaktionen bleiben mit einem Hinweis auf den entfernten Anhang erhalten.\n\nDas lässt sich hier nicht rückgängig machen. Kopien auf anderen Geräten, in anderen Nachrichten, im Bearbeitungsverlauf und in bestehenden Backups bleiben erhalten.</item>
+        <item quantity="other">Diese %1$d Anhänge aus ihren Nachrichten auf diesem Gerät entfernen? Nachrichten, Text und Reaktionen bleiben mit Hinweisen auf die entfernten Anhänge erhalten.\n\nDas lässt sich hier nicht rückgängig machen. Kopien auf anderen Geräten, in anderen Nachrichten, im Bearbeitungsverlauf und in bestehenden Backups bleiben erhalten.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_button">
+        <item quantity="one">Anhang entfernen</item>
+        <item quantity="other">Anhänge entfernen</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__removing_attachments">
+        <item quantity="one">Anhang wird entfernt…</item>
+        <item quantity="other">Anhänge werden entfernt…</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_complete">
+        <item quantity="one">Nachricht behalten</item>
+        <item quantity="other">Nachrichten behalten</item>
+    </plurals>
+    <string name="MediaOverviewScreen__remove_attachments_partial">Einige Anhänge wurden behalten</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_error">
+        <item quantity="one">Anhang konnte nicht entfernt werden</item>
+        <item quantity="other">Anhänge konnten nicht entfernt werden</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_result">
+        <item quantity="one">%1$d von %2$d Anhang entfernt. Deine Nachricht und dein Text blieben erhalten.</item>
+        <item quantity="other">%1$d von %2$d Anhängen entfernt. Deine Nachrichten und Texte blieben erhalten.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_skipped">
+        <item quantity="one">%1$d Anhang wurde bereits entfernt oder ist nicht mehr geeignet. %2$d konnten nicht entfernt werden. Du kannst die übrigen Dateien auswählen und es erneut versuchen.</item>
+        <item quantity="other">%1$d Anhänge wurden bereits entfernt oder sind nicht mehr geeignet. %2$d konnten nicht entfernt werden. Du kannst die übrigen Dateien auswählen und es erneut versuchen.</item>
+    </plurals>
+</resources>

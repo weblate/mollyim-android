@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CallPermissions__calling_restricted">Anrufe sind mit deinen aktuellen Anrufberechtigungen nicht verfügbar. Prüfe Einstellungen → Collie → Absicherung → Anrufe.</string>
+    <string name="CallPermissions__calling_disabled_on_device">Anrufe sind auf diesem Gerät deaktiviert</string>
+    <string name="CallPermissions__starting_call">Anruf wird gestartet…</string>
+</resources>
