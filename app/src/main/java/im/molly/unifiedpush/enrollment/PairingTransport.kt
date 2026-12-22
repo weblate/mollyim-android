@@ -23,13 +23,28 @@ import java.net.InetAddress
 import java.net.InetSocketAddress
 import java.net.Proxy
 import java.net.Socket
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
+import java.security.MessageDigest
+import java.util.Base64
+import java.util.UUID
 import java.util.concurrent.TimeUnit
+import javax.crypto.Mac
+import javax.crypto.spec.SecretKeySpec
 
 /** Optional QR transport. Only the original pairing envelopes cross this connection. */
 internal object PairingTransport {
   private const val MAX_QR_BYTES = 4096
   /** colliesocket's Signal pairing transport interface v1: 1–64 characters from `A–Z a–z 0–9 - _ =`. */
   private val PROVISIONING_ADDRESS = Regex("[A-Za-z0-9_=-]{1,64}")
+  private val ACCOUNT_TAG_CONTEXT = "colliesocket-pairing-account-check-v1\u0000".toByteArray(Charsets.US_ASCII)
+  private const val ACCOUNT_TAG_BYTES = 16
+  private const val ACCOUNT_TAG_CHARS = 22
+  private const val SERVER_KEY_BYTES = 32
+  private val UNPADDED_BASE64URL = Regex("[A-Za-z0-9_-]+")
+  private val CANONICAL_UUID = Regex("[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
+  private val b64Encoder = Base64.getUrlEncoder().withoutPadding()
+  private val b64Decoder = Base64.getUrlDecoder()
   private const val MAX_RESPONSE_BYTES = 2048L
   private const val TIMEOUT_MS = 15_000
   private val mapper = ObjectMapper(JsonFactory().enable(JsonParser.Feature.STRICT_DUPLICATE_DETECTION))
@@ -43,8 +58,9 @@ internal object PairingTransport {
     .build()
 
   /**
-   * [signalProvisioningAddress] (transport 2, `pair_bridge` only) and [signalBridgeSubmit] (transport 2,
-   * `add_receiver` only) select delivery over Signal; see [PairingSignalTransport].
+   * [signalProvisioningAddress] (transport 2/3, `pair_bridge` only) and [signalBridgeSubmit] (transport 2/3,
+   * `add_receiver` only) select delivery over Signal; [accountTag] binds transport 3 `add_receiver` offers
+   * to a specific Signal account; see [PairingSignalTransport].
    */
   data class Scan(
     val offer: PairingV1.Offer,
@@ -52,6 +68,7 @@ internal object PairingTransport {
     val bridgeDeviceId: Int? = null,
     val signalProvisioningAddress: String? = null,
     val signalBridgeSubmit: Boolean = false,
+    val accountTag: String? = null,
   ) {
     val hasSignalRoute: Boolean get() = signalProvisioningAddress != null || signalBridgeSubmit
     override fun toString() = "PairingTransport.Scan(offer=$offer)"
@@ -81,6 +98,7 @@ internal object PairingTransport {
     return when (version.intValue()) {
       1 -> parseTransportV1(root, offerTime)
       2 -> parseTransportV2(root, offerTime)
+      3 -> parseTransportV3(root, offerTime)
       else -> invalid("invalid_offer")
     }
   }
@@ -103,18 +121,31 @@ internal object PairingTransport {
    * `signal_provisioning_uuid` (and an optional secondary `submit_url`); `add_receiver` carries only
    * `bridge_device_id` with `signal_bridge_submit: true`. Any other combination is rejected.
    */
-  private fun parseTransportV2(root: JsonNode, offerTime: Long): Scan {
-    val allowed = setOf("collie_pairing_transport", "signal_provisioning_uuid", "submit_url", "bridge_device_id", "signal_bridge_submit", "offer")
+  private fun parseTransportV2(root: JsonNode, offerTime: Long): Scan =
+    parseSignalTransport(root, offerTime, requireAccountTag = false)
+
+  private fun parseTransportV3(root: JsonNode, offerTime: Long): Scan =
+    parseSignalTransport(root, offerTime, requireAccountTag = true)
+
+  private fun parseSignalTransport(root: JsonNode, offerTime: Long, requireAccountTag: Boolean): Scan {
+    val allowed = if (requireAccountTag) {
+      setOf("collie_pairing_transport", "signal_provisioning_uuid", "submit_url", "bridge_device_id", "signal_bridge_submit", "account_tag", "offer")
+    } else {
+      setOf("collie_pairing_transport", "signal_provisioning_uuid", "submit_url", "bridge_device_id", "signal_bridge_submit", "offer")
+    }
     val offer = root["offer"]
     val address = root["signal_provisioning_uuid"]
     val url = root["submit_url"]
     val device = root["bridge_device_id"]
     val bridgeSubmit = root["signal_bridge_submit"]
+    val accountTag = root["account_tag"]
     if (root.fieldNames().asSequence().any { it !in allowed } || offer?.isObject != true) invalid("invalid_offer")
     val parsed = parseOffer(offer.toString(), offer, offerTime)
     return when (parsed.intent) {
       "pair_bridge" -> {
-        if (device != null || bridgeSubmit != null || address?.isTextual != true || url?.let { !it.isTextual } == true) invalid("invalid_offer")
+        if (device != null || bridgeSubmit != null || accountTag != null || address?.isTextual != true || url?.let { !it.isTextual } == true) {
+          invalid("invalid_offer")
+        }
         val provisioningAddress = address.textValue()
         if (!isSignalProvisioningAddress(provisioningAddress)) invalid("invalid_offer")
         Scan(parsed, url?.textValue()?.let(::parseSubmitUrl), signalProvisioningAddress = provisioningAddress)
@@ -122,10 +153,74 @@ internal object PairingTransport {
       "add_receiver" -> {
         if (address != null || url != null || bridgeSubmit?.isBoolean != true || !bridgeSubmit.booleanValue() ||
           device?.isIntegralNumber != true || !device.canConvertToInt() || device.intValue() < 2) invalid("invalid_offer")
-        Scan(parsed, null, bridgeDeviceId = device.intValue(), signalBridgeSubmit = true)
+        val validatedTag = if (requireAccountTag) {
+          if (accountTag?.isTextual != true) invalid("invalid_offer")
+          parseAccountTag(accountTag.textValue())
+        } else {
+          null
+        }
+        Scan(parsed, null, bridgeDeviceId = device.intValue(), signalBridgeSubmit = true, accountTag = validatedTag)
       }
       else -> invalid("invalid_offer")
     }
+  }
+
+  internal fun decodeBase64UrlExact(value: String, expectedBytes: Int): ByteArray? {
+    if (value.isEmpty() || !UNPADDED_BASE64URL.matches(value)) return null
+    val bytes = try {
+      b64Decoder.decode(value)
+    } catch (_: IllegalArgumentException) {
+      return null
+    }
+    if (bytes.size != expectedBytes || b64Encoder.encodeToString(bytes) != value) return null
+    return bytes
+  }
+
+  internal fun decodeAccountTagBytes(value: String): ByteArray? =
+    if (value.length == ACCOUNT_TAG_CHARS) decodeBase64UrlExact(value, ACCOUNT_TAG_BYTES) else null
+
+  internal fun parseAccountTag(value: String): String {
+    decodeAccountTagBytes(value) ?: invalid("invalid_offer")
+    return value
+  }
+
+  /** Computes the 16-byte account check tag encoded as 22-char canonical unpadded base64url. */
+  fun computeAccountTag(offer: PairingV1.Offer, bridgeDeviceId: Int, accountId: String): String =
+    b64Encoder.encodeToString(computeAccountTagBytes(offer, bridgeDeviceId, accountId))
+
+  /** Constant-time check that [scan]'s `account_tag` binds to [accountId] and `bridgeDeviceId`. */
+  fun matchesAccount(scan: Scan, accountId: String): Boolean {
+    val tag = scan.accountTag ?: return false
+    val bridgeDeviceId = scan.bridgeDeviceId?.takeIf { it >= 2 } ?: return false
+    if (!CANONICAL_UUID.matches(accountId)) return false
+    val actual = decodeAccountTagBytes(tag) ?: return false
+    val expected = try {
+      computeAccountTagBytes(scan.offer, bridgeDeviceId, accountId)
+    } catch (_: EnrollmentFile.Invalid) {
+      return false
+    }
+    return MessageDigest.isEqual(expected, actual)
+  }
+
+  private fun computeAccountTagBytes(offer: PairingV1.Offer, bridgeDeviceId: Int, accountId: String): ByteArray {
+    if (bridgeDeviceId < 2 || !CANONICAL_UUID.matches(offer.sessionId) || !CANONICAL_UUID.matches(accountId)) {
+      invalid("invalid_offer")
+    }
+    val serverPublicKey = decodeBase64UrlExact(offer.serverPublicKey, SERVER_KEY_BYTES) ?: invalid("invalid_key")
+    val sessionUuid = UUID.fromString(offer.sessionId)
+    val accountUuid = UUID.fromString(accountId)
+    val msg = ByteBuffer.allocate(ACCOUNT_TAG_CONTEXT.size + 16 + 4 + 16)
+      .order(ByteOrder.BIG_ENDIAN)
+      .put(ACCOUNT_TAG_CONTEXT)
+      .putLong(sessionUuid.mostSignificantBits)
+      .putLong(sessionUuid.leastSignificantBits)
+      .putInt(bridgeDeviceId)
+      .putLong(accountUuid.mostSignificantBits)
+      .putLong(accountUuid.leastSignificantBits)
+      .array()
+    val mac = Mac.getInstance("HmacSHA256")
+    mac.init(SecretKeySpec(serverPublicKey, "HmacSHA256"))
+    return mac.doFinal(msg).copyOf(ACCOUNT_TAG_BYTES)
   }
 
   /**

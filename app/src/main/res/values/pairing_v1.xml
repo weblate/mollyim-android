@@ -66,6 +66,7 @@
   <string name="MollySocketQrScan__expired_manual_offer">This pairing code expired. Generate a new one on your computer.</string>
   <string name="PairingV1__cannot_add_device">Cannot add this device to CollieSocket</string>
   <string name="PairingV1__bridge_is_this_device">The CollieSocket device number in this code matches this phone’s device number. Check that this phone and CollieSocket are linked to the same Signal account, then generate a new “Add linked device” code in CollieSocket.</string>
+  <string name="PairingV1__wrong_account">This code is for a different Signal account. Use a device signed into the matching Signal account, or generate a new “Add linked device” code in CollieSocket.</string>
   <string name="PairingV1__receiver_waiting">CollieSocket has not confirmed this device yet. Closing this dialog does not cancel the request. Check that this device and CollieSocket use the same Signal account. If the current code expires without confirmation, scan a new “Add linked device” code.</string>
   <string name="PairingV1__bridge_waiting">Check the pairing screen in CollieSocket on your computer. Collie will show Connected when it receives confirmation.</string>
   <string name="PairingV1__receiver_unreachable">Collie could not deliver the request. Check that this device and CollieSocket are linked to the same Signal account. If they match, share the request and paste it into the open CollieSocket pairing session.</string>

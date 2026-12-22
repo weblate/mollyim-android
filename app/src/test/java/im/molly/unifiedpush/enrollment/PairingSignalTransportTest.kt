@@ -189,4 +189,59 @@ class PairingSignalTransportTest {
     assertEquals(PairingTransport.Result.Offline, PairingSignalTransport.deliverWithFallback(PairingTransport.parse(offerJson, now), request, accountId, 1, network, http))
     assertTrue(network.puts.isEmpty() && network.sends.isEmpty())
   }
+
+  @Test
+  fun `transport 3 add_receiver sends for matching Account A and refuses Account B without calling network`() {
+    val accountA = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+    val accountB = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"
+    val tagForA = "2syt7TY6fhvqjNQC3i-gcQ"
+    val v3ReceiverJson = """{"collie_pairing_transport":3,"bridge_device_id":2,"signal_bridge_submit":true,"account_tag":"$tagForA","offer":$receiverOfferJson}"""
+    val v3Scan = PairingTransport.parse(v3ReceiverJson, now)
+
+    // Account B shares bridge_device_id 2 on its own account (e.g. localDeviceId = 2 or 3): refused before send.
+    for (localDeviceId in listOf(2, 3)) {
+      val networkB = FakeNetwork()
+      assertEquals(
+        PairingTransport.Result.Rejected("wrong_account"),
+        PairingSignalTransport.deliver(v3Scan, request, accountB, localDeviceId, networkB),
+      )
+      assertTrue(networkB.sends.isEmpty())
+      assertTrue(networkB.puts.isEmpty())
+    }
+
+    // deliverWithFallback does not swallow wrong_account or fall back to HTTP.
+    val httpCalls = mutableListOf<HttpUrl>()
+    val submitUrl = PairingTransport.parseSubmitUrl("https://relay.example/submit")
+    val networkFallback = FakeNetwork()
+    assertEquals(
+      PairingTransport.Result.Rejected("wrong_account"),
+      PairingSignalTransport.deliverWithFallback(v3Scan.copy(submitUrl = submitUrl), request, accountB, 3, networkFallback) {
+        httpCalls += it
+        PairingTransport.Result.Accepted
+      },
+    )
+    assertTrue(networkFallback.sends.isEmpty())
+    assertTrue(httpCalls.isEmpty())
+
+    // Account A accepts and sends the COLLIESOCKET-PAIR control message.
+    val networkA = FakeNetwork()
+    assertEquals(
+      PairingTransport.Result.AwaitingPush,
+      PairingSignalTransport.deliver(v3Scan, request, accountA, 3, networkA),
+    )
+    val (sentAccount, devices, frame) = networkA.sends.single()
+    assertEquals(accountA, sentAccount)
+    assertEquals(3 to 2, devices)
+    assertArrayEquals(PairingSignalTransport.FRAME_PREFIX + request.toByteArray(Charsets.UTF_8), frame)
+
+    // Legacy transport 2 compact and JSON offers still send cleanly.
+    val v2Compact = CompactPairingOffer.encodeFromScan(receiverScan)
+    val v2FromCompact = PairingTransport.parse(CompactPairingOffer.decodeToTransportJson(v2Compact), now)
+    val legacyNetwork = FakeNetwork()
+    assertEquals(
+      PairingTransport.Result.AwaitingPush,
+      PairingSignalTransport.deliver(v2FromCompact, request, accountB, 3, legacyNetwork),
+    )
+    assertEquals(1, legacyNetwork.sends.size)
+  }
 }
