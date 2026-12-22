@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ChatTextOnlyMode__title">Mode només text</string>
+    <string name="ChatTextOnlyMode__description">Bloqueja la baixada automàtica de fitxers, demana confirmació abans d\'obrir-los i amaga els controls d\'adjunts i notes de veu.</string>
+    <string name="ChatTextOnlyMode__composer_hint">Missatge només de text</string>
+    <string name="ChatTextOnlyMode__confirm_download_title">Vols baixar contingut en un xat només de text?</string>
+    <string name="ChatTextOnlyMode__confirm_download_message">El mode només text està activat en aquest xat per evitar baixar o descodificar contingut automàticament. Vols baixar aquest adjunt igualment?</string>
+    <string name="ChatTextOnlyMode__confirm_download_action">Baixa</string>
+    <string name="ChatTextOnlyMode__confirm_open_title">Vols obrir contingut en un xat només de text?</string>
+    <string name="ChatTextOnlyMode__confirm_open_message">El mode només text està activat en aquest xat per reduir la descodificació multimèdia. Vols obrir-lo igualment?</string>
+    <string name="ChatTextOnlyMode__confirm_open_action">Obre</string>
+    <string name="ChatTextOnlyMode__media_blocked_toast">El mode només text està activat en aquest xat.</string>
+</resources>

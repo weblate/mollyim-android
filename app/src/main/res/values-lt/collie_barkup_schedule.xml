@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupSchedule__title">Tvarkaraštis ir duomenys</string>
+    <string name="BarkupSchedule__chip_unmetered">Tik neribotu ryšiu</string>
+    <string name="BarkupSchedule__chip_charging">Kraunant</string>
+    <string name="BarkupSchedule__chip_hours">Kopijavimo valandos</string>
+    <string name="BarkupSchedule__advanced">Papildomos sąlygos</string>
+    <string name="BarkupSchedule__start">Nuo %1$s</string>
+    <string name="BarkupSchedule__end">Iki %1$s</string>
+    <string name="BarkupSchedule__local">Laukti naujos vietinės atsarginės kopijos</string>
+    <string name="BarkupSchedule__vpn">Leisti ribotą VPN per neribotą „Wi-Fi“</string>
+    <string name="BarkupSchedule__manual">Rankinės atsarginės kopijos vis tiek laikosi duomenų limitų ir laukia, kol baigsis vietinės kopijos.</string>
+    <string name="BarkupSchedule__waiting_window">Laukiama kopijavimo valandų</string>
+    <string name="BarkupSchedule__waiting_local">Laukiama vietinės atsarginės kopijos</string>
+    <string name="BarkupSchedule__waiting_power">Laukiama įkrovimo</string>
+    <string name="BarkupSchedule__waiting_network">Laukiama ryšio</string>
+    <string name="BarkupSchedule__waiting_metered">Laukiama neriboto ryšio</string>
+</resources>

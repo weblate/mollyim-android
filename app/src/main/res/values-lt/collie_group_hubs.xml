@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupHub__title">Grupių centrai</string>
+    <string name="GroupHub__for_general">Grupių centras</string>
+    <string name="GroupHub__new">Naujas centras</string>
+    <string name="GroupHub__edit_rooms">Redaguoti kambarius</string>
+    <string name="GroupHub__edit_rooms_for">Redaguoti %1$s kambarius</string>
+    <string name="GroupHub__only_on_this_device">Tik šiame įrenginyje</string>
+    <string name="GroupHub__empty_title">Tvarkykite susijusias grupes</string>
+    <string name="GroupHub__empty_body">Sujunkite susijusius pokalbius po viena pagrindine grupe, kad greičiau juos perjungtumėte.</string>
+    <string name="GroupHub__empty_body_no_groups">Prisijunkite prie grupės, kad sukurtumėte centrą.</string>
+    <string name="GroupHub__general">Bendroji</string>
+    <string name="GroupHub__rooms">Kambariai</string>
+    <string name="GroupHub__choose_general_hint">Pasirinkite pagrindinę šio centro grupę. Tik šiame įrenginyje.</string>
+    <string name="GroupHub__choose_rooms_hint">Pasirinkite kambarius, kuriuos atversite iš „%1$s“. Tik šiame įrenginyje.</string>
+    <string name="GroupHub__search_groups">Rasti grupę</string>
+    <string name="GroupHub__clear_search">Išvalyti paiešką</string>
+    <string name="GroupHub__no_search_matches">Nėra paiešką atitinkančių grupių.</string>
+    <string name="GroupHub__no_other_groups">Prisijunkite prie kitos grupės, kad pridėtumėte ją kaip kambarį.</string>
+    <string name="GroupHub__next">Toliau</string>
+    <string name="GroupHub__no_rooms">Kambarių nepridėta</string>
+    <string name="GroupHub__no_available_general">Pasirinkite aktyvią „Signal“ grupę be centro.</string>
+    <string name="GroupHub__unnamed">Be pavadinimo</string>
+    <string name="GroupHub__group_unavailable">Grupė nepasiekiama</string>
+    <string name="GroupHub__general_unavailable">„Bendroji“ nepasiekiama bendrinimui.</string>
+    <string name="GroupHub__save">Įrašyti</string>
+    <string name="GroupHub__remove">Šalinti centrą</string>
+    <string name="GroupHub__remove_body">Pašalinti šį centrą iš įrenginio? Grupės ir jų žinutės liks Pokalbiuose.</string>
+    <string name="GroupHub__back">Atgal</string>
+    <string name="GroupHub__retry">Bandyti dar kartą</string>
+    <string name="GroupHub__refresh_failed">Nepavyko atnaujinti grupių centrų.</string>
+    <string name="GroupHub__error">Nepavyko įkelti arba atnaujinti grupių centrų.</string>
+    <string name="GroupHub__share">Bendrinti katalogą</string>
+    <string name="GroupHub__destination">„Bendroji“: %1$s</string>
+    <string name="GroupHub__share_description">Pasirinkite, kuriuos grupių pavadinimus ir nuorodas bendrinti grupėje „Bendroji“. Kiekvienas, gavęs nuorodą, galės ja pasinaudoti pagal esamus grupės prisijungimo nustatymus.</string>
+    <string name="GroupHub__include_link">Įtraukti pakvietimo nuorodą</string>
+    <string name="GroupHub__no_link">Nėra aktyvios pakvietimo nuorodos</string>
+    <string name="GroupHub__preview">Peržiūrėti katalogą</string>
+    <string name="GroupHub__directory_heading">Grupių katalogas</string>
+    <string name="GroupHub__send_description">Atverkite grupę „Bendroji“, kad išsiųstumėte tai kaip žinutę. Taikomas jos išnykstančių žinučių laikmatis.</string>
+    <string name="GroupHub__open_composer">Atverti grupės „Bendroji“ rašymo lauką</string>
+    <string name="GroupHub__edit_entries">Redaguoti įrašus</string>
+    <string name="GroupHub__draft_exists">Grupėje „Bendroji“ jau yra juodraštis. Pirmiausia jį išsiųskite arba išvalykite.</string>
+    <string name="GroupHub__directory_changed">Grupė pasikeitė. Iš naujo pasirinkite įrašus, kad peržiūrėtumėte dabartinį katalogą.</string>
+    <string name="GroupHub__unconfigured_subtitle">Tvarkykite susijusias grupes šiame įrenginyje</string>
+    <plurals name="GroupHub__linked_rooms_subtitle">
+        <item quantity="one">%1$d susietas kambarys šiame įrenginyje</item>
+        <item quantity="few">%1$d susieti kambariai šiame įrenginyje</item>
+        <item quantity="many">%1$d susieto kambario šiame įrenginyje</item>
+        <item quantity="other">%1$d susietų kambarių šiame įrenginyje</item>
+    </plurals>
+    <string name="GroupHub__marked_unread">Neskaityta</string>
+    <plurals name="GroupHub__rooms_selected">
+        <item quantity="one">Pasirinktas %d kambarys</item>
+        <item quantity="few">Pasirinkti %d kambariai</item>
+        <item quantity="many">Pasirinkta %d kambario</item>
+        <item quantity="other">Pasirinkta %d kambarių</item>
+    </plurals>
+    <plurals name="GroupHub__room_count">
+        <item quantity="one">%d kambarys</item>
+        <item quantity="few">%d kambariai</item>
+        <item quantity="many">%d kambario</item>
+        <item quantity="other">%d kambarių</item>
+    </plurals>
+    <plurals name="GroupHub__unread_count">
+        <item quantity="one">%d neskaityta žinutė</item>
+        <item quantity="few">%d neskaitytos žinutės</item>
+        <item quantity="many">%d neskaitytos žinutės</item>
+        <item quantity="other">%d neskaitytų žinučių</item>
+    </plurals>
+</resources>

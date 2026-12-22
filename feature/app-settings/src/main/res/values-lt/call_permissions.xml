@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieCalls__title">Skambučiai</string>
+    <string name="CollieCalls__summary">Pasirinkite, kas gali jums skambinti, valdykite skambučių paleidimą arba išjunkite skambučius šiame įrenginyje.</string>
+    <string name="CollieCalls__local_description">Šie nustatymai galioja tik šiam įrenginiui. Jie atskiri nuo pokalbių nutildymo ir pranešimų nustatymų. Pakeitus skambučių leidimą, baigiamas bet kuris vykstantis skambutis šiame įrenginyje.</string>
+    <string name="CollieCalls__device_restriction">Įrenginio apribojimas</string>
+    <string name="CollieCalls__disable_all">Išjungti visus skambučius šiame įrenginyje</string>
+    <string name="CollieCalls__disable_all_description">Sustabdo gaunamus ir siunčiamus skambučius, grupinius skambučius ir skambučių nuorodas. Adresatų ir grupių išimtys negali to pakeisti.</string>
+    <string name="CollieCalls__startup">Skambučių paleidimas</string>
+    <string name="CollieCalls__on_demand">Paleisti skambučius pagal poreikį</string>
+    <string name="CollieCalls__on_demand_description">Skambučių modulis paleidžiamas tik leidžiamiems skambučiams ir veiksmams. Sumažina foninę skambučių veiklą, bet skambučiai gali jungtis ilgiau.</string>
+    <string name="CollieCalls__engine_lifetime">Kartą paleistas skambučių modulis lieka atmintyje, kol baigiasi programėlės procesas. Šis nustatymas nebaigia vykstančio skambučio ir neišjungia modulio po skambučių. Išjungus visus skambučius, modulis niekada nepasileidžia naujame programėlės procese.</string>
+    <string name="CollieCalls__all_disabled">Visi skambučiai šiame įrenginyje išjungti. Išjunkite įrenginio apribojimą per Nustatymai → Collie → Sustiprinta apsauga → Skambučiai, kad pakeistumėte gaunamų skambučių leidimus.</string>
+    <string name="CollieCalls__defaults">Įrenginio numatytieji</string>
+    <string name="CollieCalls__incoming">Gaunami skambučiai</string>
+    <string name="CollieCalls__direct_default_description">Taikoma atskiriems adresatams, nebent jų pokalbio nustatymuose pasirinktumėte kitą leidimą. Vis tiek galite skambinti adresatui, kurio gaunami skambučiai užblokuoti.</string>
+    <string name="CollieCalls__groups">Grupiniai skambučiai</string>
+    <string name="CollieCalls__group_default_description">Taikoma gaunamiems grupiniams skambučiams, nebent tos grupės pokalbio nustatymuose pasirinktumėte kitą leidimą. Vis tiek galite prisijungti prie grupinio skambučio. Leidimas grupei neleidžia jos nariams skambinti jums privačiai.</string>
+    <string name="CollieCalls__allow_incoming">Leisti gaunamus skambučius</string>
+    <string name="CollieCalls__block_incoming">Blokuoti gaunamus skambučius</string>
+    <string name="CollieCalls__allow_group">Leisti grupinius skambučius</string>
+    <string name="CollieCalls__block_group">Blokuoti grupinius skambučius</string>
+    <string name="CollieCalls__inherit">Naudoti įrenginio numatytąjį</string>
+    <string name="CollieCalls__inherit_summary">Naudoti įrenginio numatytąjį · %1$s</string>
+    <string name="CollieCalls__default_short">Numatyta</string>
+    <string name="CollieCalls__allow_short">Leisti</string>
+    <string name="CollieCalls__block_short">Užblokuoti</string>
+    <string name="CollieCalls__direct_override_description">Pasirinkite, ar šis adresatas gali jums skambinti. Esami blokavimai ir tapatybės patikros vis tiek galioja. Užblokavus gaunamus skambučius, vis tiek galite jam skambinti. Pakeitus šį leidimą, baigiamas bet kuris vykstantis skambutis šiame įrenginyje.</string>
+    <string name="CollieCalls__group_override_description">Šis leidimas taikomas tik gaunamiems skambučiams šioje grupėje. Vis tiek galite prisijungti prie grupinio skambučio. Jis nekeičia, ar nariai gali jums skambinti privačiai, ir neleidžia skambučių kitose grupėse. Pakeitus šį leidimą, baigiamas bet kuris vykstantis skambutis šiame įrenginyje.</string>
+    <string name="CollieCalls__loading">Įkeliami skambučių leidimai…</string>
+    <string name="CollieCalls__unavailable">Skambučių leidimai nepasiekiami. Skambučiai lieka užblokuoti, kol jų nepavyks perskaityti.</string>
+    <string name="CollieCalls__save_failed_title">Nepavyko įrašyti skambučių nustatymo</string>
+    <string name="CollieCalls__save_failed">Nepavyko įrašyti pakeitimo. Peržiūrėkite dabartinį nustatymą ir bandykite dar kartą.</string>
+    <string name="CollieCalls__try_again">Bandykite dar kartą</string>
+    <string name="CollieCalls__saving">Įrašoma…</string>
+</resources>

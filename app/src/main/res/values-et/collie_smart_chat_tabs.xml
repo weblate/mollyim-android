@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSmartTabs__other">Muu</string>
+    <string name="CollieSmartTabs__edit_catch_all_tab">Muuda koondvahekaarti</string>
+    <string name="CollieSmartTabs__all_chats_organized">Kõik vestlused on korrastatud – iga vestlus kuulub mõnele sinu vahekaardile.</string>
+    <string name="CollieSmartTabs__catch_all_tab">Koondvahekaart</string>
+    <string name="CollieSmartTabs__mode_all_title">Kõik vestlused</string>
+    <string name="CollieSmartTabs__mode_all_description">Näita alati vahekaarti kõigi vestlustega.</string>
+    <string name="CollieSmartTabs__mode_uncategorized_title">Ainult kategoriseerimata vestlused</string>
+    <string name="CollieSmartTabs__mode_uncategorized_description">Asenda „Kõik vestlused“ vahekaardiga vestlustele, mis ei kuulu ühelegi teisele vahekaardile.</string>
+    <string name="CollieSmartTabs__tab_name">Vahekaardi nimi</string>
+    <string name="CollieSmartTabs__tab_name_count">%1$d / %2$d</string>
+    <string name="CollieSmartTabs__clear_tab_name">Tühjenda vahekaardi nimi</string>
+    <string name="CollieSmartTabs__save_error">Vahekaarti ei saanud salvestada. Proovi uuesti.</string>
+    <string name="CollieSmartTabs__hide_when_empty">Peida tühi vahekaart</string>
+    <string name="CollieSmartTabs__hide_when_empty_description">Peida see vahekaart automaatselt, kui kõik vestlused on teiste vahekaartidega kaetud.</string>
+    <string name="CollieSmartTabs__unread_only_note">Ainult lugemata vestluste vahekaarte ei loeta kategooriateks, et vestlused ei kaoks pärast lugemist.</string>
+    <string name="CollieSmartTabs__shows_every_chat">Näitab iga vestlust</string>
+    <string name="CollieSmartTabs__uncategorized_hides_when_empty">Kategoriseerimata · Peidetakse tühjana</string>
+    <string name="CollieSmartTabs__uncategorized_chats">Kategoriseerimata vestlused</string>
+    <string name="CollieSmartTabs__hidden_zero">Peidetud (0)</string>
+    <string name="CollieSmartTabs__summary_separator">" · "</string>
+    <string name="CollieSmartTabs__summary_direct">Otsesõnumid</string>
+    <string name="CollieSmartTabs__summary_groups">Grupid</string>
+    <string name="CollieSmartTabs__summary_groups_max">Grupid (≤ %1$d)</string>
+    <string name="CollieSmartTabs__summary_groups_min">Grupid (%1$d+)</string>
+    <string name="CollieSmartTabs__summary_groups_range">Grupid (%1$d–%2$d)</string>
+    <string name="CollieSmartTabs__summary_included">+%1$d kaasatud</string>
+    <string name="CollieSmartTabs__summary_excluded">−%1$d välja jäetud</string>
+    <string name="CollieSmartTabs__summary_unread_only">Ainult lugemata</string>
+    <string name="CollieSmartTabs__automatic_rules">Automaatsed reeglid</string>
+    <string name="CollieSmartTabs__advanced_rules">Täpsemad reeglid</string>
+    <string name="CollieSmartTabs__simple_rules">Lihtsad reeglid</string>
+    <string name="CollieSmartTabs__direct_messages">Otsesõnumid</string>
+    <string name="CollieSmartTabs__group_chats">Grupivestlused</string>
+    <string name="CollieSmartTabs__groups_none">Puudub</string>
+    <string name="CollieSmartTabs__groups_all">Kõik grupid</string>
+    <string name="CollieSmartTabs__groups_small">Väikesed grupid</string>
+    <string name="CollieSmartTabs__groups_large">Suured grupid</string>
+    <string name="CollieSmartTabs__groups_custom">Kohandatud vahemik</string>
+    <string name="CollieSmartTabs__up_to">Kuni</string>
+    <string name="CollieSmartTabs__members">liiget</string>
+    <string name="CollieSmartTabs__or_more_members">või rohkem liiget</string>
+    <string name="CollieSmartTabs__min">Min</string>
+    <string name="CollieSmartTabs__max">Max</string>
+    <string name="CollieSmartTabs__error_below_minimum">Sisesta 2 või rohkem liiget</string>
+    <string name="CollieSmartTabs__error_min_above_max">Miinimum ei tohi olla suurem kui maksimum</string>
+    <plurals name="CollieSmartTabs__matches_d_chats">
+        <item quantity="one">Vastab %1$d vestlus (otsesõnumid: %2$d, grupid: %3$d)</item>
+        <item quantity="other">Vastab %1$d vestlust (otsesõnumid: %2$d, grupid: %3$d)</item>
+    </plurals>
+    <string name="CollieSmartTabs__always_include">Kaasa alati</string>
+    <string name="CollieSmartTabs__always_include_description">Kaasa kindlad vestlused ka siis, kui need ei vasta ülaltoodud reeglitele.</string>
+    <string name="CollieSmartTabs__always_exclude">Jäta alati välja</string>
+    <string name="CollieSmartTabs__always_exclude_description">Jäta kindlad vestlused välja ka siis, kui need vastavad ülaltoodud reeglitele.</string>
+    <string name="CollieSmartTabs__filters">Filtrid</string>
+</resources>

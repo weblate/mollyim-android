@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupHub__title">Grupikeskused</string>
+    <string name="GroupHub__for_general">Grupikeskus</string>
+    <string name="GroupHub__new">Uus keskus</string>
+    <string name="GroupHub__edit_rooms">Muuda tube</string>
+    <string name="GroupHub__edit_rooms_for">Muuda keskuse %1$s tube</string>
+    <string name="GroupHub__only_on_this_device">Ainult selles seadmes</string>
+    <string name="GroupHub__empty_title">Korralda seotud gruppe</string>
+    <string name="GroupHub__empty_body">Koonda seotud vestlused ühe põhigrupi alla, et nende vahel kiiresti liikuda.</string>
+    <string name="GroupHub__empty_body_no_groups">Grupikeskuse loomiseks liitu mõne grupivestlusega.</string>
+    <string name="GroupHub__general">Üldine</string>
+    <string name="GroupHub__rooms">Toad</string>
+    <string name="GroupHub__choose_general_hint">Vali selle keskuse põhigrupp. Ainult selles seadmes.</string>
+    <string name="GroupHub__choose_rooms_hint">Vali toad, mida grupist %1$s avada. Ainult selles seadmes.</string>
+    <string name="GroupHub__search_groups">Leia grupp</string>
+    <string name="GroupHub__clear_search">Tühjenda otsing</string>
+    <string name="GroupHub__no_search_matches">Ükski grupp ei vasta sinu otsingule.</string>
+    <string name="GroupHub__no_other_groups">Siia toana lisamiseks liitu veel mõne grupiga.</string>
+    <string name="GroupHub__next">Edasi</string>
+    <string name="GroupHub__no_rooms">Ühtegi tuba pole lisatud</string>
+    <string name="GroupHub__no_available_general">Vali aktiivne Signali grupp, millel pole veel keskust.</string>
+    <string name="GroupHub__unnamed">Nimeta grupp</string>
+    <string name="GroupHub__group_unavailable">Grupp pole saadaval</string>
+    <string name="GroupHub__general_unavailable">Üldine pole jagamiseks saadaval.</string>
+    <string name="GroupHub__save">Salvesta</string>
+    <string name="GroupHub__remove">Eemalda keskus</string>
+    <string name="GroupHub__remove_body">Kas eemaldada see keskus sellest seadmest? Grupid ja nende sõnumid jäävad Vestlustesse alles.</string>
+    <string name="GroupHub__back">Tagasi</string>
+    <string name="GroupHub__retry">Proovi uuesti</string>
+    <string name="GroupHub__refresh_failed">Grupikeskusi ei saanud värskendada.</string>
+    <string name="GroupHub__error">Grupikeskusi ei saanud laadida ega uuendada.</string>
+    <string name="GroupHub__share">Jaga loendit</string>
+    <string name="GroupHub__destination">Vestlus Üldine: %1$s</string>
+    <string name="GroupHub__share_description">Vali, millised grupinimed ja lingid vestluses Üldine jagada. Lingi saaja saab seda kasutada vastava grupi praeguste liitumissätete järgi.</string>
+    <string name="GroupHub__include_link">Lisa kutselink</string>
+    <string name="GroupHub__no_link">Aktiivne kutselink puudub</string>
+    <string name="GroupHub__preview">Loendi eelvaade</string>
+    <string name="GroupHub__directory_heading">Gruppide loend</string>
+    <string name="GroupHub__send_description">Ava Üldine, et saata see vestlussõnumina. Kehtib vestluse Üldine kaduvate sõnumite taimer.</string>
+    <string name="GroupHub__open_composer">Ava vestluse Üldine sõnumiväli</string>
+    <string name="GroupHub__edit_entries">Muuda kirjeid</string>
+    <string name="GroupHub__draft_exists">Vestlusel Üldine on juba mustand. Saada või kustuta see mustand esmalt.</string>
+    <string name="GroupHub__directory_changed">Üks grupp muutus. Praeguse loendi eelvaateks vali kirjed uuesti.</string>
+    <string name="GroupHub__unconfigured_subtitle">Korralda seotud gruppe selles seadmes</string>
+    <plurals name="GroupHub__linked_rooms_subtitle">
+        <item quantity="one">%1$d seotud tuba selles seadmes</item>
+        <item quantity="other">%1$d seotud tuba selles seadmes</item>
+    </plurals>
+    <string name="GroupHub__marked_unread">Lugemata</string>
+    <plurals name="GroupHub__rooms_selected">
+        <item quantity="one">%d tuba valitud</item>
+        <item quantity="other">%d tuba valitud</item>
+    </plurals>
+    <plurals name="GroupHub__room_count">
+        <item quantity="one">%d tuba</item>
+        <item quantity="other">%d tuba</item>
+    </plurals>
+    <plurals name="GroupHub__unread_count">
+        <item quantity="one">%d lugemata sõnum</item>
+        <item quantity="other">%d lugemata sõnumit</item>
+    </plurals>
+</resources>

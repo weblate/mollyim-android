@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupFolderChange__changed">As novas cópias de segurança serão guardadas nesta pasta. As anteriores ficam na pasta antiga.</string>
+    <string name="BackupFolderChange__changed_round_sync">As novas cópias de segurança serão guardadas nesta pasta. As anteriores ficam na pasta antiga. Atualize a tarefa do Round Sync para copiar da nova pasta.</string>
+    <string name="BackupFolderChange__failed">O Collie não consegue guardar nessa pasta. A pasta das cópias de segurança não foi alterada.</string>
+</resources>

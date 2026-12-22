@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieAttachmentRemoval_action">Pašalinti priedus, palikti žinutes</string>
+    <string name="CollieAttachmentRemoval_short_action">Šalinti failus</string>
+    <string name="CollieAttachmentRemoval_confirm">Pašalinti priedus?</string>
+    <plurals name="CollieAttachmentRemoval_confirmation">
+        <item quantity="one">Pašalinti %1$d priedą iš jo žinutės šiame įrenginyje? Žinutė, tekstas ir reakcijos liks su priedo pašalinimo žyma.\n\nČia to atšaukti negalima. Kopijos kituose įrenginiuose, kitose žinutėse, redagavimo istorijoje ir esamose atsarginėse kopijose išlieka.</item>
+        <item quantity="few">Pašalinti šiuos %1$d priedus iš jų žinučių šiame įrenginyje? Žinutės, tekstas ir reakcijos liks su priedo pašalinimo žymomis.\n\nČia to atšaukti negalima. Kopijos kituose įrenginiuose, kitose žinutėse, redagavimo istorijoje ir esamose atsarginėse kopijose išlieka.</item>
+        <item quantity="many">Pašalinti %1$d priedo iš jo žinutės šiame įrenginyje? Žinutės, tekstas ir reakcijos liks su priedo pašalinimo žymomis.\n\nČia to atšaukti negalima. Kopijos kituose įrenginiuose, kitose žinutėse, redagavimo istorijoje ir esamose atsarginėse kopijose išlieka.</item>
+        <item quantity="other">Pašalinti %1$d priedų iš jų žinučių šiame įrenginyje? Žinutės, tekstas ir reakcijos liks su priedo pašalinimo žymomis.\n\nČia to atšaukti negalima. Kopijos kituose įrenginiuose, kitose žinutėse, redagavimo istorijoje ir esamose atsarginėse kopijose išlieka.</item>
+    </plurals>
+    <string name="CollieAttachmentRemoval_remove">Šalinti priedus</string>
+    <string name="CollieAttachmentRemoval_progress">Šalinami priedai</string>
+    <string name="CollieAttachmentRemoval_complete">Žinutės paliktos</string>
+    <string name="CollieAttachmentRemoval_partial">Kai kurie priedai palikti</string>
+    <string name="CollieAttachmentRemoval_error">Nepavyko pašalinti priedų</string>
+    <string name="CollieAttachmentRemoval_result">Pašalinta %1$d iš %2$d priedų. Jūsų žinutės ir tekstas palikti.</string>
+    <string name="CollieAttachmentRemoval_skipped">%1$d priedų jau pašalinta arba jie nebetinkami. %2$d nepavyko pašalinti. Galite pasirinkti likusius failus ir bandyti dar kartą.</string>
+    <string name="CollieAttachmentRemoval_removed">Priedas pašalintas</string>
+    <string name="CollieAttachmentRemoval_removed_short">Pašalinta</string>
+    <string name="CollieAttachmentRemoval_interrupted">Veiksmas nutrauktas</string>
+    <string name="CollieAttachmentRemoval_interrupted_message">Veiksmas sustojo prieš parodant rezultatą. Kai kurie elementai jau galėjo būti pašalinti. Prieš bandydami dar kartą, patikrinkite likusius failus.</string>
+    <string name="CollieAttachmentRemoval_removed_explanation">Šis priedas pašalintas iš šios žinutės šiame įrenginyje. Žinutė ir tekstas palikti.</string>
+    <string name="CollieAttachmentRemoval_unavailable">Šio priedo dabar negalima pašalinti. Jo žinutė nepakeista.</string>
+    <string name="CollieAttachmentRemoval_success">Priedas pašalintas. Žinutė ir tekstas palikti.</string>
+    <string name="CollieAttachmentRemoval_delete_error">Kai kurių elementų nepavyko ištrinti. Prieš bandydami dar kartą, patikrinkite likusius failus.</string>
+</resources>

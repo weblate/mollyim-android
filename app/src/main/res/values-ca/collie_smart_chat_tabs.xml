@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSmartTabs__other">Altres</string>
+    <string name="CollieSmartTabs__edit_catch_all_tab">Edita la pestanya comodí</string>
+    <string name="CollieSmartTabs__all_chats_organized">Tots els xats estan organitzats: cada conversa coincideix amb una de les teves pestanyes.</string>
+    <string name="CollieSmartTabs__catch_all_tab">Pestanya comodí</string>
+    <string name="CollieSmartTabs__mode_all_title">Tots els xats</string>
+    <string name="CollieSmartTabs__mode_all_description">Mostra sempre una pestanya amb tots els xats.</string>
+    <string name="CollieSmartTabs__mode_uncategorized_title">Només xats sense categoria</string>
+    <string name="CollieSmartTabs__mode_uncategorized_description">Substitueix «Tots els xats» per una pestanya amb els xats que no coincideixen amb cap altra.</string>
+    <string name="CollieSmartTabs__tab_name">Nom de la pestanya</string>
+    <string name="CollieSmartTabs__tab_name_count">%1$d / %2$d</string>
+    <string name="CollieSmartTabs__clear_tab_name">Neteja el nom</string>
+    <string name="CollieSmartTabs__save_error">No s\'ha pogut desar la pestanya. Torna-ho a provar.</string>
+    <string name="CollieSmartTabs__hide_when_empty">Amaga la pestanya si és buida</string>
+    <string name="CollieSmartTabs__hide_when_empty_description">Amaga automàticament aquesta pestanya quan tots els xats estiguin coberts per les altres.</string>
+    <string name="CollieSmartTabs__unread_only_note">Les pestanyes de només per llegir no compten com a categories, així que els xats no desapareixeran en llegir-los.</string>
+    <string name="CollieSmartTabs__shows_every_chat">Mostra tots els xats</string>
+    <string name="CollieSmartTabs__uncategorized_hides_when_empty">Xats sense categoria · S\'amaga si és buida</string>
+    <string name="CollieSmartTabs__uncategorized_chats">Xats sense categoria</string>
+    <string name="CollieSmartTabs__hidden_zero">Amagada (0)</string>
+    <string name="CollieSmartTabs__summary_separator">" · "</string>
+    <string name="CollieSmartTabs__summary_direct">Missatges directes</string>
+    <string name="CollieSmartTabs__summary_groups">Grups</string>
+    <string name="CollieSmartTabs__summary_groups_max">Grups (≤ %1$d)</string>
+    <string name="CollieSmartTabs__summary_groups_min">Grups (%1$d+)</string>
+    <string name="CollieSmartTabs__summary_groups_range">Grups (%1$d–%2$d)</string>
+    <string name="CollieSmartTabs__summary_included">+%1$d inclosos</string>
+    <string name="CollieSmartTabs__summary_excluded">−%1$d exclosos</string>
+    <string name="CollieSmartTabs__summary_unread_only">Només per llegir</string>
+    <string name="CollieSmartTabs__automatic_rules">Regles automàtiques</string>
+    <string name="CollieSmartTabs__advanced_rules">Regles avançades</string>
+    <string name="CollieSmartTabs__simple_rules">Regles simples</string>
+    <string name="CollieSmartTabs__direct_messages">Missatges directes</string>
+    <string name="CollieSmartTabs__group_chats">Xats de grup</string>
+    <string name="CollieSmartTabs__groups_none">Cap</string>
+    <string name="CollieSmartTabs__groups_all">Tots els grups</string>
+    <string name="CollieSmartTabs__groups_small">Grups petits</string>
+    <string name="CollieSmartTabs__groups_large">Grups grans</string>
+    <string name="CollieSmartTabs__groups_custom">Interval personalitzat</string>
+    <string name="CollieSmartTabs__up_to">Fins a</string>
+    <string name="CollieSmartTabs__members">membres</string>
+    <string name="CollieSmartTabs__or_more_members">o més membres</string>
+    <string name="CollieSmartTabs__min">Mín.</string>
+    <string name="CollieSmartTabs__max">Màx.</string>
+    <string name="CollieSmartTabs__error_below_minimum">Introdueix 2 o més membres</string>
+    <string name="CollieSmartTabs__error_min_above_max">El mínim no pot superar el màxim</string>
+    <plurals name="CollieSmartTabs__matches_d_chats">
+        <item quantity="one">Coincideix amb %1$d xat (directes: %2$d, grups: %3$d)</item>
+        <item quantity="other">Coincideix amb %1$d xats (directes: %2$d, grups: %3$d)</item>
+    </plurals>
+    <string name="CollieSmartTabs__always_include">Inclou sempre</string>
+    <string name="CollieSmartTabs__always_include_description">Inclou xats concrets encara que no coincideixin amb les regles anteriors.</string>
+    <string name="CollieSmartTabs__always_exclude">Exclou sempre</string>
+    <string name="CollieSmartTabs__always_exclude_description">Exclou xats concrets encara que coincideixin amb les regles anteriors.</string>
+    <string name="CollieSmartTabs__filters">Filtres</string>
+</resources>

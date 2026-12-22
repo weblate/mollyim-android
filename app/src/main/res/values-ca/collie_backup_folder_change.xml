@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupFolderChange__changed">Les noves còpies de seguretat es desaran en aquesta carpeta. Les anteriors es queden a la carpeta antiga.</string>
+    <string name="BackupFolderChange__changed_round_sync">Les noves còpies de seguretat es desaran en aquesta carpeta. Les anteriors es queden a la carpeta antiga. Actualitza la tasca de Round Sync perquè copiï des de la carpeta nova.</string>
+    <string name="BackupFolderChange__failed">Collie no pot desar en aquesta carpeta. La carpeta de còpies no ha canviat.</string>
+</resources>

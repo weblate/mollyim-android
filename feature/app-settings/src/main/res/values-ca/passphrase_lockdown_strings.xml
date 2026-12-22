@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="PrivacySettingsScreen__screen_off_lock">Bloqueja en apagar la pantalla</string>
+    <string name="PrivacySettingsScreen__app_inactivity_lock">Bloqueja després d\'inactivitat de Collie</string>
+    <string name="PrivacySettingsScreen__screen_off_timeout">Temps amb pantalla apagada</string>
+    <string name="PrivacySettingsScreen__app_inactivity_timeout">Temps d\'inactivitat de l\'app</string>
+    <string name="PrivacySettingsScreen__lock_immediately">Immediat</string>
+    <string name="PrivacySettingsScreen__seconds">Segons</string>
+    <string name="PrivacySettingsScreen__timeout_seconds">%1$d segons</string>
+</resources>

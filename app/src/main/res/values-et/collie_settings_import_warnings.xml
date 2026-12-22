@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="SettingsImport__prune">Vanemad kui %1$s päeva sõnumid eemaldatakse järgmise automaatse puhastamise käigus.</string>
+    <string name="SettingsImport__direct">Liiklus ühendatakse otse, ilma puhverserverita.</string>
+    <string name="SettingsImport__orbot">Liiklus suunatakse kohe Orboti kaudu. Veendu, et see töötab.</string>
+    <string name="SettingsImport__socks">Liiklus suunatakse kohe aadressi %1$s:%2$s kaudu. Veendu, et sinu puhverserver töötab.</string>
+    <string name="SettingsImport__delivery">Teavituste kohalejõudmine lülitub teenusele %1$s. Kontrolli ühendust pärast importimist.</string>
+    <string name="SettingsImport__round_sync">Varukoopiad käivitavad selle telefoni Round Synci ülesande.</string>
+    <string name="SettingsImport__round_sync_setup">Sünkroonimise alustamiseks paigalda Round Sync ja vali kohalik ülesanne.</string>
+    <string name="SettingsImport__wipe_logs">Olemasolevad silumislogid kustutatakse.</string>
+    <string name="SettingsImport__backup_auth">Varukoopia taastevõti ei nõua enam telefoni ekraanilukku.</string>
+    <string name="SettingsImport__biometrics">Biomeetriline ekraanilukk lülitatakse välja.</string>
+    <string name="SettingsImport__dormant">See reegel jääb ootele, kuni lülitad selles telefonis salasõnaluku sisse.</string>
+    <string name="SettingsImport__translation">Tõlkimine jagab vestlusteksti selles telefonis kontrollitud tõlketeenuse pakkujaga.</string>
+    <string name="SettingsImport__on_demand">Muudab, millal kõnemootor käivitub.</string>
+    <string name="SettingsImport__enable_calls">Lülitab helistamise selles seadmes uuesti sisse. Kinnita, et soovid kõnepiirangu eemaldada.</string>
+    <string name="SettingsImport__allow_calls">Lubab sissetulevad kõned ja lõpetab käimasoleva kõne. Kinnita, et soovid selle loa anda.</string>
+    <string name="SettingsImport__end_call">Kõnelubade muutmine lõpetab käimasoleva kõne.</string>
+</resources>

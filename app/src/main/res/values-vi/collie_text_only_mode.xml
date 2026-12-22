@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ChatTextOnlyMode__title">Chế độ chỉ văn bản</string>
+    <string name="ChatTextOnlyMode__description">Chặn tự động tải tệp đa phương tiện, hỏi xác nhận trước khi mở và ẩn nút đính kèm, ghi âm thoại.</string>
+    <string name="ChatTextOnlyMode__composer_hint">Tin nhắn chỉ văn bản</string>
+    <string name="ChatTextOnlyMode__confirm_download_title">Tải tệp trong trò chuyện chỉ văn bản?</string>
+    <string name="ChatTextOnlyMode__confirm_download_message">Chế độ chỉ văn bản đang bật cho cuộc trò chuyện này để tránh tự động tải hoặc giải mã tệp. Vẫn tải tệp đính kèm này?</string>
+    <string name="ChatTextOnlyMode__confirm_download_action">Tải xuống</string>
+    <string name="ChatTextOnlyMode__confirm_open_title">Mở tệp trong trò chuyện chỉ văn bản?</string>
+    <string name="ChatTextOnlyMode__confirm_open_message">Chế độ chỉ văn bản đang bật cho cuộc trò chuyện này để giảm giải mã tệp. Vẫn mở tệp này?</string>
+    <string name="ChatTextOnlyMode__confirm_open_action">Mở</string>
+    <string name="ChatTextOnlyMode__media_blocked_toast">Chế độ chỉ văn bản đang bật cho cuộc trò chuyện này.</string>
+</resources>

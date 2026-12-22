@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSearch__filters_content_description">Bộ lọc tìm kiếm tin nhắn</string>
+    <string name="CollieSearch__from_chip">Từ</string>
+    <string name="CollieSearch__from_chip_active">Từ: %1$s</string>
+    <string name="CollieSearch__from_author_title">Từ người gửi</string>
+    <string name="CollieSearch__anyone">Bất cứ ai</string>
+    <string name="CollieSearch__choose_person">Chọn người</string>
+    <string name="CollieSearch__date_chip">Ngày</string>
+    <string name="CollieSearch__date_range_active">%1$s – %2$s</string>
+    <string name="CollieSearch__date_from_active">Từ %1$s</string>
+    <string name="CollieSearch__date_through_active">Đến hết %1$s</string>
+    <string name="CollieSearch__date_last_7_days">7 ngày qua</string>
+    <string name="CollieSearch__date_last_30_days">30 ngày qua</string>
+    <string name="CollieSearch__date_range_invalid">Ngày bắt đầu phải trước hoặc bằng ngày kết thúc.</string>
+    <string name="CollieSearch__clear_chip">Xóa</string>
+    <string name="CollieSearch__clear_start_date">Xóa ngày bắt đầu</string>
+    <string name="CollieSearch__clear_end_date">Xóa ngày kết thúc</string>
+    <string name="CollieSearch__clear_author">Xóa người gửi</string>
+</resources>

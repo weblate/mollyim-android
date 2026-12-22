@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceTranscription__model_busy">Model ocupat. Torna-ho a provar aviat.</string>
+    <string name="CollieVoiceTranscription__transcribe">Transcriu la nota de veu</string>
+    <string name="CollieVoiceTranscription__transcribe_short">Transcriu</string>
+    <string name="CollieVoiceTranscription__install_model">Instal·la el model de transcripció</string>
+    <string name="CollieVoiceTranscription__install_model_short">Instal·la el model</string>
+    <string name="CollieVoiceTranscription__install_model_description">Instal·la un model local per transcriure notes de veu</string>
+    <string name="CollieVoiceTranscription__model_sheet_title">Transcripcions locals</string>
+    <string name="CollieVoiceTranscription__installing_model">S\'està instal·lant el model…</string>
+    <string name="CollieVoiceTranscription__activating_model">S\'està activant el model…</string>
+    <string name="CollieVoiceTranscription__checking_model">S\'està comprovant el model…</string>
+    <string name="CollieVoiceTranscription__model_choice_description">Baixa el model, o selecciona el fitxer del model de veu seguit del fitxer d\'activitat de veu.</string>
+    <string name="CollieVoiceTranscription__model_attribution">Reconeixement de veu: tinyasr de dkaraush i col·laboradors, GPL-3.0-or-later. Detecció d\'activitat de veu: Silero VAD. Fitxa del model: https://huggingface.co/TelegramMessenger/TinyASR</string>
+    <string name="CollieVoiceTranscription__download_model">Baixa el model</string>
+    <string name="CollieVoiceTranscription__import_model">Tria els fitxers del model</string>
+    <string name="CollieVoiceTranscription__model_paused">Baixada del model en pausa</string>
+    <string name="CollieVoiceTranscription__pause">Pausa</string>
+    <string name="CollieVoiceTranscription__resume">Reprèn</string>
+    <string name="CollieVoiceTranscription__cancel_model_install">Cancel·la la instal·lació del model</string>
+    <string name="CollieVoiceTranscription__model_unavailable">El model de transcripció no està disponible.</string>
+    <string name="CollieVoiceTranscription__manage_model">Gestiona el model</string>
+    <string name="CollieVoiceTranscription__transcribing">S\'està transcrivint la nota de veu…</string>
+    <string name="CollieVoiceTranscription__transcribing_short">Transcrivint…</string>
+    <string name="CollieVoiceTranscription__streaming_transcript">Transcripció en curs</string>
+    <string name="CollieVoiceTranscription__cancel">Cancel·la</string>
+    <string name="CollieVoiceTranscription__failed">No s\'ha pogut completar la transcripció.</string>
+    <string name="CollieVoiceTranscription__retry">Torna-ho a provar</string>
+    <string name="CollieVoiceTranscription__transcript">Transcripció</string>
+    <string name="CollieVoiceTranscription__time_markers">Mostra marques de temps</string>
+    <string name="CollieVoiceTranscription__copy">Copia</string>
+    <string name="CollieVoiceTranscription__copied">Copiat</string>
+    <string name="CollieVoiceTranscription__copy_transcript">Copia la transcripció completa</string>
+    <string name="CollieVoiceTranscription__expand">Desplega la transcripció</string>
+    <string name="CollieVoiceTranscription__collapse">Replega la transcripció</string>
+    <string name="CollieVoiceTranscription__show_more">Mostra la transcripció completa</string>
+    <string name="CollieVoiceTranscription__show_more_short">Més</string>
+    <string name="CollieVoiceTranscription__show_less_short">Menys</string>
+    <string name="CollieVoiceTranscription__seek_at">Situa l\'àudio a %1$s</string>
+    <string name="CollieVoiceTranscription__playing_segment">En reproducció</string>
+    <string name="CollieVoiceTranscription__expanded_state">Desplegat</string>
+    <string name="CollieVoiceTranscription__collapsed_state">Replegat</string>
+    <string name="CollieVoiceTranscription__no_speech">No s\'ha detectat veu</string>
+</resources>

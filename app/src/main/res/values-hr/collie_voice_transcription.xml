@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceTranscription__model_busy">Postavljanje modela je zauzeto. Pokušajte uskoro.</string>
+    <string name="CollieVoiceTranscription__transcribe">Prepiši glasovnu poruku</string>
+    <string name="CollieVoiceTranscription__transcribe_short">Prepiši</string>
+    <string name="CollieVoiceTranscription__install_model">Instaliraj model prijepisa</string>
+    <string name="CollieVoiceTranscription__install_model_short">Instaliraj model</string>
+    <string name="CollieVoiceTranscription__install_model_description">Instalirajte model na uređaju za prepisivanje glasovnih poruka</string>
+    <string name="CollieVoiceTranscription__model_sheet_title">Prijepisi na uređaju</string>
+    <string name="CollieVoiceTranscription__installing_model">Instaliranje modela…</string>
+    <string name="CollieVoiceTranscription__activating_model">Aktiviranje modela…</string>
+    <string name="CollieVoiceTranscription__checking_model">Provjera modela…</string>
+    <string name="CollieVoiceTranscription__model_choice_description">Preuzmite model ili odaberite datoteku govornog modela pa datoteku modela za prepoznavanje glasa.</string>
+    <string name="CollieVoiceTranscription__model_attribution">Prepoznavanje govora: tinyasr (dkaraush i suradnici), GPL-3.0-or-later. Prepoznavanje govorne aktivnosti: Silero VAD. Kartica modela: https://huggingface.co/TelegramMessenger/TinyASR</string>
+    <string name="CollieVoiceTranscription__download_model">Preuzmi model</string>
+    <string name="CollieVoiceTranscription__import_model">Odaberi datoteke modela</string>
+    <string name="CollieVoiceTranscription__model_paused">Preuzimanje modela pauzirano</string>
+    <string name="CollieVoiceTranscription__pause">Pauza</string>
+    <string name="CollieVoiceTranscription__resume">Nastavi</string>
+    <string name="CollieVoiceTranscription__cancel_model_install">Poništi instalaciju modela</string>
+    <string name="CollieVoiceTranscription__model_unavailable">Model prijepisa nije dostupan.</string>
+    <string name="CollieVoiceTranscription__manage_model">Upravljaj modelom</string>
+    <string name="CollieVoiceTranscription__transcribing">Prepisivanje glasovne poruke…</string>
+    <string name="CollieVoiceTranscription__transcribing_short">Prepisivanje…</string>
+    <string name="CollieVoiceTranscription__streaming_transcript">Prepisivanje u tijeku</string>
+    <string name="CollieVoiceTranscription__cancel">Poništi</string>
+    <string name="CollieVoiceTranscription__failed">Prepisivanje nije dovršeno.</string>
+    <string name="CollieVoiceTranscription__retry">Pokušaj ponovno</string>
+    <string name="CollieVoiceTranscription__transcript">Prijepis</string>
+    <string name="CollieVoiceTranscription__time_markers">Pregledaj vremenske oznake</string>
+    <string name="CollieVoiceTranscription__copy">Kopiraj</string>
+    <string name="CollieVoiceTranscription__copied">Kopirano</string>
+    <string name="CollieVoiceTranscription__copy_transcript">Kopiraj cijeli prijepis</string>
+    <string name="CollieVoiceTranscription__expand">Proširi prijepis</string>
+    <string name="CollieVoiceTranscription__collapse">Sažmi prijepis</string>
+    <string name="CollieVoiceTranscription__show_more">Prikaži cijeli prijepis</string>
+    <string name="CollieVoiceTranscription__show_more_short">Više</string>
+    <string name="CollieVoiceTranscription__show_less_short">Manje</string>
+    <string name="CollieVoiceTranscription__seek_at">Premotaj zvuk na %1$s</string>
+    <string name="CollieVoiceTranscription__playing_segment">Trenutačno se reproducira</string>
+    <string name="CollieVoiceTranscription__expanded_state">Prošireno</string>
+    <string name="CollieVoiceTranscription__collapsed_state">Sažeto</string>
+    <string name="CollieVoiceTranscription__no_speech">Govor nije prepoznat</string>
+</resources>

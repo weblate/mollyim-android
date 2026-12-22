@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupQr__instructions">No Collie Pack, abra Cópias de segurança encriptadas. Leia o código no seu computador ou cole um convite de emparelhamento. Ligue-se apenas a um computador em que confia.</string>
+    <string name="BarkupQr__scan">Ler código QR</string>
+    <string name="BarkupQr__stop">Fechar câmara</string>
+    <string name="BarkupQr__camera">Permita o acesso à câmara para ler um código ou cole o convite abaixo.</string>
+    <string name="BarkupQr__restore">Restaurar do computador</string>
+    <string name="BarkupQr__scan_restore">Leia um novo código no seu computador. O restauro pode usar o túnel de notificações público se estiver ativado. Tenha a chave de recuperação à mão.</string>
+    <string name="BarkupQr__tunnel">Fora de casa, as cópias de segurança encriptadas também podem passar por %1$s.</string>
+</resources>

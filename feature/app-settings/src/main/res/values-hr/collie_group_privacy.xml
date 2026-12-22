@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__privacy">Privatnost</string>
+    <string name="GroupPrivacySettings__title">Grupe</string>
+    <string name="GroupPrivacySettings__summary">Odaberite čija nova dodavanja u grupe trebaju vaš pregled na ovom uređaju.</string>
+    <string name="GroupPrivacySettings__who_can_add">Tko me može dodati bez pregleda?</string>
+    <string name="GroupPrivacySettings__signal_default">Postojeće ponašanje Signala</string>
+    <string name="GroupPrivacySettings__signal_default_description">Koristi uobičajene provjere Signala za osobe i grupe kojima vjerujete.</string>
+    <string name="GroupPrivacySettings__contacts">Kontakti na ovom uređaju</string>
+    <string name="GroupPrivacySettings__contacts_description">Dopušta dodavanja od osoba spremljenih u kontaktima ovog uređaja. Ostala dodavanja traže vaš pregled.</string>
+    <string name="GroupPrivacySettings__selected">Samo osobe koje odaberem</string>
+    <string name="GroupPrivacySettings__selected_description">Dopušta dodavanja samo od dolje navedenih osoba. Svi ostali traže vaš pregled.</string>
+    <string name="GroupPrivacySettings__ask">Pitaj svaki put</string>
+    <string name="GroupPrivacySettings__ask_description">Zahtijeva pregled svakog novog dodavanja u grupu prije korištenja grupe na ovom uređaju.</string>
+    <string name="GroupPrivacySettings__local_scope">Ove kontrole primjenjuju se samo na ovu instalaciju aplikacije Collie. Ne sprječavaju nikoga da doda vaš račun na usluzi niti mijenjaju ponašanje povezanih uređaja.</string>
+    <string name="GroupPrivacySettings__review_scope">Grupe zadržane na pregled ostaju zadržane pri promjeni ove postavke. Otvorite grupu za pregled. Pozivnice koje već traže prihvaćanje i dalje trebaju vaše odobrenje, čak i od odabrane osobe.</string>
+    <string name="GroupPrivacySettings__contacts_permission">Pristup kontaktima je isključen. Collie ne može provjeriti tko je spremljen na uređaju pa će nova dodavanja trebati pregled. Pristup možete dopustiti u Androidovim dopuštenjima aplikacije.</string>
+    <string name="GroupPrivacySettings__unknown_actor">Ako Collie ne može prepoznati tko vas je dodao, grupa treba vaš pregled. Odabir osobe nikad ne zaobilazi blokiranje.</string>
+    <string name="GroupPrivacySettings__chosen_people">Odabrane osobe</string>
+    <string name="GroupPrivacySettings__choose_people">Odaberi osobe</string>
+    <string name="GroupPrivacySettings__choose_people_description">Dodajte registrirane osobe koje prepoznajete. Možete ih ukloniti ispod.</string>
+    <string name="GroupPrivacySettings__empty_list">Nema odabranih osoba. Nova dodavanja u grupe trebat će vaš pregled.</string>
+    <string name="GroupPrivacySettings__unavailable_person">Nedostupan kontakt</string>
+    <string name="GroupPrivacySettings__contact_details_unavailable">Pojedinosti kontakta nisu dostupne</string>
+    <string name="GroupPrivacySettings__person_ineligible">Trenutačno ne ispunjava uvjete. Dodavanja od ove osobe i dalje trebaju pregled.</string>
+    <string name="GroupPrivacySettings__remove_person">Ukloni %1$s iz odabranih osoba</string>
+    <string name="GroupPrivacySettings__loading">Učitavanje kontrola grupa…</string>
+    <string name="GroupPrivacySettings__saving">Spremanje…</string>
+    <string name="GroupPrivacySettings__load_failed">Učitavanje kontrola grupa nije uspjelo. Pokušajte ponovno.</string>
+    <string name="GroupPrivacySettings__save_failed">Spremanje promjene nije uspjelo. I dalje je prikazana prethodna postavka.</string>
+    <string name="GroupPrivacySettings__retry">Pokušaj ponovno</string>
+    <string name="ChooseGroupPeople__description">Odaberite registrirane osobe koje vas smiju dodati bez pregleda kad je uključeno „Samo osobe koje odaberem“. To im ne šalje poruku.</string>
+    <string name="ChooseGroupPeople__add">Dodaj osobe</string>
+    <plurals name="ChooseGroupPeople__selected">
+        <item quantity="one">Odabrana %1$d osoba</item>
+        <item quantity="few">Odabrane %1$d osobe</item>
+        <item quantity="many">Odabrano %1$d osoba</item>
+        <item quantity="other">Odabrano %1$d osoba</item>
+    </plurals>
+    <string name="ChooseGroupPeople__ineligible">Odaberite registriranu osobu s poznatim Signal identitetom. Blokirane ili skrivene osobe, vlastiti račun i grupe ne mogu se dodati.</string>
+    <string name="ChooseGroupPeople__identity_changed">Identitet ili dostupnost odabrane osobe su se promijenili. Vratite se i odaberite je ponovno. Nitko nije dodan.</string>
+    <string name="ChooseGroupPeople__save_failed">Spremanje promjene nije potvrđeno. Vratite se radi ponovnog učitavanja popisa prije novog pokušaja.</string>
+</resources>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaOverviewScreen__remove_attachment">Ukloni privitak, zadrži poruku</string>
+    <string name="MediaOverviewScreen__remove_files">Ukloni datoteke</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_title">
+        <item quantity="one">Ukloniti privitak?</item>
+        <item quantity="few">Ukloniti privitke?</item>
+        <item quantity="many">Ukloniti privitke?</item>
+        <item quantity="other">Ukloniti privitke?</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_message">
+        <item quantity="one">Ukloniti %1$d privitak iz poruke na ovom uređaju? Poruka, tekst i reakcije ostat će uz oznaku da je privitak uklonjen.\n\nOvo se ovdje ne može poništiti. Kopije na drugim uređajima, u drugim porukama, u povijesti uređivanja i postojećim sigurnosnim kopijama ostaju sačuvane.</item>
+        <item quantity="few">Ukloniti %1$d privitka iz poruka na ovom uređaju? Poruke, tekst i reakcije ostat će uz oznake da je privitak uklonjen.\n\nOvo se ovdje ne može poništiti. Kopije na drugim uređajima, u drugim porukama, u povijesti uređivanja i postojećim sigurnosnim kopijama ostaju sačuvane.</item>
+        <item quantity="many">Ukloniti %1$d privitaka iz poruka na ovom uređaju? Poruke, tekst i reakcije ostat će uz oznake da je privitak uklonjen.\n\nOvo se ovdje ne može poništiti. Kopije na drugim uređajima, u drugim porukama, u povijesti uređivanja i postojećim sigurnosnim kopijama ostaju sačuvane.</item>
+        <item quantity="other">Ukloniti %1$d privitaka iz poruka na ovom uređaju? Poruke, tekst i reakcije ostat će uz oznake da je privitak uklonjen.\n\nOvo se ovdje ne može poništiti. Kopije na drugim uređajima, u drugim porukama, u povijesti uređivanja i postojećim sigurnosnim kopijama ostaju sačuvane.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_button">
+        <item quantity="one">Ukloni privitak</item>
+        <item quantity="few">Ukloni privitke</item>
+        <item quantity="many">Ukloni privitke</item>
+        <item quantity="other">Ukloni privitke</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__removing_attachments">
+        <item quantity="one">Uklanjanje privitka…</item>
+        <item quantity="few">Uklanjanje privitaka…</item>
+        <item quantity="many">Uklanjanje privitaka…</item>
+        <item quantity="other">Uklanjanje privitaka…</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_complete">
+        <item quantity="one">Poruka zadržana</item>
+        <item quantity="few">Poruke zadržane</item>
+        <item quantity="many">Poruke zadržane</item>
+        <item quantity="other">Poruke zadržane</item>
+    </plurals>
+    <string name="MediaOverviewScreen__remove_attachments_partial">Neki privitci su zadržani</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_error">
+        <item quantity="one">Privitak nije moguće ukloniti</item>
+        <item quantity="few">Privitke nije moguće ukloniti</item>
+        <item quantity="many">Privitke nije moguće ukloniti</item>
+        <item quantity="other">Privitke nije moguće ukloniti</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_result">
+        <item quantity="one">Uklonjeno privitaka: %1$d od %2$d. Vaša poruka i tekst su zadržani.</item>
+        <item quantity="few">Uklonjeno privitaka: %1$d od %2$d. Vaše poruke i tekst su zadržani.</item>
+        <item quantity="many">Uklonjeno privitaka: %1$d od %2$d. Vaše poruke i tekst su zadržani.</item>
+        <item quantity="other">Uklonjeno privitaka: %1$d od %2$d. Vaše poruke i tekst su zadržani.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_skipped">
+        <item quantity="one">%1$d privitak već je uklonjen ili više ne ispunjava uvjete. %2$d nije bilo moguće ukloniti. Možete odabrati preostale datoteke i pokušati ponovno.</item>
+        <item quantity="few">%1$d privitka već su uklonjena ili više ne ispunjavaju uvjete. %2$d nije bilo moguće ukloniti. Možete odabrati preostale datoteke i pokušati ponovno.</item>
+        <item quantity="many">%1$d privitaka već je uklonjeno ili više ne ispunjava uvjete. %2$d nije bilo moguće ukloniti. Možete odabrati preostale datoteke i pokušati ponovno.</item>
+        <item quantity="other">%1$d privitaka već je uklonjeno ili više ne ispunjava uvjete. %2$d nije bilo moguće ukloniti. Možete odabrati preostale datoteke i pokušati ponovno.</item>
+    </plurals>
+</resources>

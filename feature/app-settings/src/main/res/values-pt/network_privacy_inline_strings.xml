@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="network_privacy_inline__not_checked">Ligação ainda não testada.</string>
+    <string name="network_privacy_inline__checking">A verificar a ligação…</string>
+    <string name="network_privacy_inline__checking_through_proxy">A verificar através do proxy configurado…</string>
+    <string name="network_privacy_inline__test_succeeded">Teste de ligação bem-sucedido.</string>
+    <string name="network_privacy_inline__test_failed">O teste de ligação falhou. Reveja as definições de rede e proxy.</string>
+    <string name="network_privacy_inline__proxy_not_configured">Nenhum proxy configurado</string>
+    <string name="network_privacy_inline__proxy_orbot_configured">Orbot configurado</string>
+    <string name="network_privacy_inline__proxy_socks5_configured">SOCKS5 configurado em %1$s:%2$d</string>
+</resources>

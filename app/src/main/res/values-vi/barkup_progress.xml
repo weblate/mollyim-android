@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupProgress__last">Lần sao lưu thành công gần nhất · %1$s</string>
+    <string name="BarkupProgress__reused_caption">%1$s đã lưu trên máy tính</string>
+    <string name="BarkupProgress__increment">Tệp đa phương tiện mới · %1$s/%2$s</string>
+    <string name="BarkupProgress__finishing">Đang hoàn tất sao lưu…</string>
+    <string name="BarkupProgress__offline">Không thể kết nối</string>
+    <string name="BarkupProgress__online_short">Trực tuyến</string>
+    <string name="BarkupProgress__online_via">Trực tuyến qua %1$s</string>
+    <string name="BarkupProgress__missing">Đã dừng sao lưu. Một số tệp đã chọn không có sẵn trên điện thoại này. Hãy tải xuống hoặc chọn ít tệp hơn rồi thử lại.</string>
+</resources>

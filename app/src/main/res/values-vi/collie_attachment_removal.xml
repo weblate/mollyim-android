@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieAttachmentRemoval_action">Gỡ tệp đính kèm, giữ tin nhắn</string>
+    <string name="CollieAttachmentRemoval_short_action">Gỡ tệp</string>
+    <string name="CollieAttachmentRemoval_confirm">Gỡ tệp đính kèm?</string>
+    <plurals name="CollieAttachmentRemoval_confirmation">
+        <item quantity="other">Gỡ %1$d tệp đính kèm này khỏi tin nhắn trên thiết bị này? Tin nhắn, văn bản và cảm xúc vẫn được giữ lại kèm dấu báo đã gỡ tệp đính kèm.\n\nKhông thể hoàn tác thao tác này tại đây. Các bản sao trên thiết bị khác, trong tin nhắn khác, trong lịch sử chỉnh sửa và trong các bản sao lưu hiện có vẫn được giữ nguyên.</item>
+    </plurals>
+    <string name="CollieAttachmentRemoval_remove">Gỡ tệp đính kèm</string>
+    <string name="CollieAttachmentRemoval_progress">Đang gỡ tệp đính kèm</string>
+    <string name="CollieAttachmentRemoval_complete">Đã giữ tin nhắn</string>
+    <string name="CollieAttachmentRemoval_partial">Một số tệp đính kèm đã được giữ lại</string>
+    <string name="CollieAttachmentRemoval_error">Không thể gỡ tệp đính kèm</string>
+    <string name="CollieAttachmentRemoval_result">Đã gỡ %1$d/%2$d tệp đính kèm. Tin nhắn và văn bản của bạn đã được giữ lại.</string>
+    <string name="CollieAttachmentRemoval_skipped">%1$d tệp đính kèm đã được gỡ trước đó hoặc không còn đủ điều kiện. Không thể gỡ %2$d tệp. Bạn có thể chọn các tệp còn lại rồi thử lại.</string>
+    <string name="CollieAttachmentRemoval_removed">Đã gỡ tệp đính kèm</string>
+    <string name="CollieAttachmentRemoval_removed_short">Đã gỡ</string>
+    <string name="CollieAttachmentRemoval_interrupted">Thao tác bị gián đoạn</string>
+    <string name="CollieAttachmentRemoval_interrupted_message">Thao tác đã dừng trước khi kịp hiển thị kết quả. Một số mục có thể đã được gỡ. Hãy kiểm tra các tệp còn lại trước khi thử lại.</string>
+    <string name="CollieAttachmentRemoval_removed_explanation">Tệp đính kèm này đã được gỡ khỏi tin nhắn này trên thiết bị này. Tin nhắn và văn bản vẫn được giữ lại.</string>
+    <string name="CollieAttachmentRemoval_unavailable">Hiện không thể gỡ tệp đính kèm này. Tin nhắn chưa bị thay đổi.</string>
+    <string name="CollieAttachmentRemoval_success">Đã gỡ tệp đính kèm. Đã giữ tin nhắn và văn bản.</string>
+    <string name="CollieAttachmentRemoval_delete_error">Không thể xóa một số mục. Hãy kiểm tra các tệp còn lại trước khi thử lại.</string>
+</resources>

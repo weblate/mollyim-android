@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__privacy">Privacitat</string>
+    <string name="GroupPrivacySettings__title">Grups</string>
+    <string name="GroupPrivacySettings__summary">Tria quines noves incorporacions a grups necessiten la teva revisió en aquest dispositiu.</string>
+    <string name="GroupPrivacySettings__who_can_add">Qui em pot afegir sense revisió?</string>
+    <string name="GroupPrivacySettings__signal_default">Comportament habitual de Signal</string>
+    <string name="GroupPrivacySettings__signal_default_description">Utilitza les comprovacions habituals de Signal per a persones i grups de confiança.</string>
+    <string name="GroupPrivacySettings__contacts">Contactes d\'aquest dispositiu</string>
+    <string name="GroupPrivacySettings__contacts_description">Permet incorporacions de persones desades als contactes d\'aquest dispositiu. La resta necessitaran revisió.</string>
+    <string name="GroupPrivacySettings__selected">Només persones que trio</string>
+    <string name="GroupPrivacySettings__selected_description">Permet incorporacions només de les persones llistades a sota. Tota la resta necessitaran revisió.</string>
+    <string name="GroupPrivacySettings__ask">Pregunta cada vegada</string>
+    <string name="GroupPrivacySettings__ask_description">Revisa cada nova incorporació a un grup abans d\'utilitzar-lo en aquest dispositiu.</string>
+    <string name="GroupPrivacySettings__local_scope">Aquests controls només s\'apliquen a aquesta instal·lació de Collie. No impedeixen que algú afegeixi el teu compte al servei ni canvien què fan els dispositius enllaçats.</string>
+    <string name="GroupPrivacySettings__review_scope">Els grups retinguts per revisar continuen retinguts quan canvies aquest ajust. Obre el grup per revisar-lo. Les invitacions que ja demanen Acceptar continuen necessitant aprovació, fins i tot de persones escollides.</string>
+    <string name="GroupPrivacySettings__contacts_permission">L\'accés als contactes està desactivat. Collie no pot verificar qui està desat en aquest dispositiu, així que les noves incorporacions necessitaran revisió. Pots permetre l\'accés als permisos de l\'app a Android.</string>
+    <string name="GroupPrivacySettings__unknown_actor">Si Collie no pot identificar qui t\'ha afegit, el grup necessitarà revisió. Escollir algú no anul·la mai un bloqueig.</string>
+    <string name="GroupPrivacySettings__chosen_people">Persones escollides</string>
+    <string name="GroupPrivacySettings__choose_people">Tria persones</string>
+    <string name="GroupPrivacySettings__choose_people_description">Afegeix persones registrades que reconeguis. Pots suprimir-les més avall.</string>
+    <string name="GroupPrivacySettings__empty_list">Cap persona seleccionada. Les noves incorporacions a grups necessitaran revisió.</string>
+    <string name="GroupPrivacySettings__unavailable_person">Contacte no disponible</string>
+    <string name="GroupPrivacySettings__contact_details_unavailable">Detalls de contacte no disponibles</string>
+    <string name="GroupPrivacySettings__person_ineligible">No elegible ara mateix. Les incorporacions d\'aquesta persona encara necessiten revisió.</string>
+    <string name="GroupPrivacySettings__remove_person">Suprimeix %1$s de les persones escollides</string>
+    <string name="GroupPrivacySettings__loading">Carregant controls…</string>
+    <string name="GroupPrivacySettings__saving">S\'està desant…</string>
+    <string name="GroupPrivacySettings__load_failed">No s\'han pogut carregar els controls de grups. Torna-ho a provar.</string>
+    <string name="GroupPrivacySettings__save_failed">No s\'ha pogut desar aquest canvi. Es continua mostrant l\'ajust anterior.</string>
+    <string name="GroupPrivacySettings__retry">Torna-ho a provar</string>
+    <string name="ChooseGroupPeople__description">Tria persones registrades que et puguin afegir sense revisió quan «Només persones que trio» estigui seleccionat. Això no els envia cap missatge.</string>
+    <string name="ChooseGroupPeople__add">Afegeix persones</string>
+    <plurals name="ChooseGroupPeople__selected">
+        <item quantity="one">%1$d persona seleccionada</item>
+        <item quantity="other">%1$d persones seleccionades</item>
+    </plurals>
+    <string name="ChooseGroupPeople__ineligible">Tria una persona registrada amb una identitat de Signal coneguda. No es poden afegir persones bloquejades o ocultes, el teu propi compte ni grups.</string>
+    <string name="ChooseGroupPeople__identity_changed">La identitat o disponibilitat d\'una persona seleccionada ha canviat. Torna enrere i torna-la a triar. No s\'ha afegit ningú.</string>
+    <string name="ChooseGroupPeople__save_failed">No s\'ha pogut confirmar que s\'hagi desat el canvi. Torna enrere per recarregar la llista abans de tornar-ho a provar.</string>
+</resources>

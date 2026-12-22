@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSmartTabs__other">Khác</string>
+    <string name="CollieSmartTabs__edit_catch_all_tab">Sửa thẻ gom chung</string>
+    <string name="CollieSmartTabs__all_chats_organized">Mọi cuộc trò chuyện đã được sắp xếp — tất cả đều khớp một trong các thẻ của bạn.</string>
+    <string name="CollieSmartTabs__catch_all_tab">Thẻ gom chung</string>
+    <string name="CollieSmartTabs__mode_all_title">Tất cả cuộc trò chuyện</string>
+    <string name="CollieSmartTabs__mode_all_description">Luôn hiện một thẻ chứa mọi cuộc trò chuyện.</string>
+    <string name="CollieSmartTabs__mode_uncategorized_title">Chỉ cuộc trò chuyện chưa phân loại</string>
+    <string name="CollieSmartTabs__mode_uncategorized_description">Thay “Tất cả cuộc trò chuyện” bằng thẻ cho các cuộc trò chuyện không khớp thẻ nào khác.</string>
+    <string name="CollieSmartTabs__tab_name">Tên thẻ</string>
+    <string name="CollieSmartTabs__tab_name_count">%1$d / %2$d</string>
+    <string name="CollieSmartTabs__clear_tab_name">Xóa tên thẻ</string>
+    <string name="CollieSmartTabs__save_error">Không thể lưu thẻ của bạn. Hãy thử lại.</string>
+    <string name="CollieSmartTabs__hide_when_empty">Ẩn thẻ khi trống</string>
+    <string name="CollieSmartTabs__hide_when_empty_description">Tự động ẩn thẻ này khi mọi cuộc trò chuyện đã thuộc các thẻ khác.</string>
+    <string name="CollieSmartTabs__unread_only_note">Thẻ chỉ hiện chưa đọc không tính là danh mục nên cuộc trò chuyện sẽ không biến mất sau khi bạn đọc.</string>
+    <string name="CollieSmartTabs__shows_every_chat">Hiện mọi cuộc trò chuyện</string>
+    <string name="CollieSmartTabs__uncategorized_hides_when_empty">Chưa phân loại · Ẩn khi trống</string>
+    <string name="CollieSmartTabs__uncategorized_chats">Cuộc trò chuyện chưa phân loại</string>
+    <string name="CollieSmartTabs__hidden_zero">Đang ẩn (0)</string>
+    <string name="CollieSmartTabs__summary_separator">" · "</string>
+    <string name="CollieSmartTabs__summary_direct">Tin nhắn trực tiếp</string>
+    <string name="CollieSmartTabs__summary_groups">Nhóm</string>
+    <string name="CollieSmartTabs__summary_groups_max">Nhóm (≤ %1$d)</string>
+    <string name="CollieSmartTabs__summary_groups_min">Nhóm (%1$d+)</string>
+    <string name="CollieSmartTabs__summary_groups_range">Nhóm (%1$d–%2$d)</string>
+    <string name="CollieSmartTabs__summary_included">+%1$d bao gồm</string>
+    <string name="CollieSmartTabs__summary_excluded">−%1$d loại trừ</string>
+    <string name="CollieSmartTabs__summary_unread_only">Chỉ chưa đọc</string>
+    <string name="CollieSmartTabs__automatic_rules">Quy tắc tự động</string>
+    <string name="CollieSmartTabs__advanced_rules">Quy tắc nâng cao</string>
+    <string name="CollieSmartTabs__simple_rules">Quy tắc đơn giản</string>
+    <string name="CollieSmartTabs__direct_messages">Tin nhắn trực tiếp</string>
+    <string name="CollieSmartTabs__group_chats">Trò chuyện nhóm</string>
+    <string name="CollieSmartTabs__groups_none">Không</string>
+    <string name="CollieSmartTabs__groups_all">Tất cả nhóm</string>
+    <string name="CollieSmartTabs__groups_small">Nhóm nhỏ</string>
+    <string name="CollieSmartTabs__groups_large">Nhóm lớn</string>
+    <string name="CollieSmartTabs__groups_custom">Phạm vi tùy chỉnh</string>
+    <string name="CollieSmartTabs__up_to">Tối đa</string>
+    <string name="CollieSmartTabs__members">thành viên</string>
+    <string name="CollieSmartTabs__or_more_members">thành viên trở lên</string>
+    <string name="CollieSmartTabs__min">Tối thiểu</string>
+    <string name="CollieSmartTabs__max">Tối đa</string>
+    <string name="CollieSmartTabs__error_below_minimum">Nhập từ 2 thành viên trở lên</string>
+    <string name="CollieSmartTabs__error_min_above_max">Giá trị tối thiểu không được lớn hơn tối đa</string>
+    <plurals name="CollieSmartTabs__matches_d_chats">
+        <item quantity="other">Khớp %1$d cuộc trò chuyện (trực tiếp: %2$d, nhóm: %3$d)</item>
+    </plurals>
+    <string name="CollieSmartTabs__always_include">Luôn bao gồm</string>
+    <string name="CollieSmartTabs__always_include_description">Bao gồm các cuộc trò chuyện cụ thể dù không khớp quy tắc ở trên.</string>
+    <string name="CollieSmartTabs__always_exclude">Luôn loại trừ</string>
+    <string name="CollieSmartTabs__always_exclude_description">Loại trừ các cuộc trò chuyện cụ thể dù khớp quy tắc ở trên.</string>
+    <string name="CollieSmartTabs__filters">Bộ lọc</string>
+</resources>

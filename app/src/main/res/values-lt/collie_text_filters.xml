@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TextFiltersDialog__title">Teksto filtrai</string>
+    <string name="TextFiltersDialog__description">Atitinkančios žinutės atvertame pokalbyje sutraukiamos, kol jų neparodote. Jų tekstas vis tiek gali pasirodyti paieškoje, pranešimuose, pokalbių peržiūrose ir atsakymuose su citata.</string>
+    <string name="TextFiltersDialog__add_label">Pridėti žodį ar frazę</string>
+    <string name="TextFiltersDialog__add_placeholder">pvz., atskleidimas</string>
+    <string name="TextFiltersDialog__add_button">Pridėti</string>
+    <string name="TextFiltersDialog__add_button_disabled_state">Pirmiausia įveskite žodį ar frazę</string>
+    <string name="TextFiltersDialog__duplicate_notice">Jau pridėta</string>
+    <plurals name="TextFiltersDialog__active_header">
+        <item quantity="one">Aktyvus filtras (%d)</item>
+        <item quantity="few">Aktyvūs filtrai (%d)</item>
+        <item quantity="many">Aktyvūs filtrai (%d)</item>
+        <item quantity="other">Aktyvūs filtrai (%d)</item>
+    </plurals>
+    <string name="TextFiltersDialog__empty_state">Filtrų dar nėra. Pridėkite žodį ar frazę viršuje.</string>
+    <string name="TextFiltersDialog__clear_all">Viską išvalyti</string>
+    <string name="TextFiltersDialog__remove_rule_cd">Šalinti filtrą „%1$s“</string>
+    <string name="TextFiltersDialog__remove_rule_action">Šalinti filtrą</string>
+    <string name="TextFiltersDialog__edit_as_plain_text">Redaguoti kaip paprastą tekstą</string>
+    <string name="TextFiltersDialog__plain_text_hint">Po vieną žodį ar frazę eilutėje</string>
+    <string name="TextFiltersDialog__plain_text_expanded_state">Išskleista</string>
+    <string name="TextFiltersDialog__plain_text_collapsed_state">Sutraukta</string>
+    <string name="TextFiltersDialog__inherited_global_title">Taip pat galioja iš visuotinių filtrų</string>
+    <string name="TextFiltersDialog__inherited_global_description">Tik skaitomos taisyklės, tvarkomos „Collie“ nustatymuose.</string>
+    <string name="TextFiltersDialog__inherited_rule_cd">Visuotinis filtras „%1$s“ (tik skaitomas)</string>
+    <string name="TextFiltersDialog__save">Įrašyti</string>
+    <string name="TextFiltersDialog__rules">Žodžiai ir frazės</string>
+    <string name="ChatTextFiltersRow__description">Pridėkite filtrų šiam pokalbiui šiame įrenginyje.</string>
+    <string name="ChatTextFiltersRow__off">Išjungta</string>
+    <plurals name="ChatTextFiltersRow__active_count">
+        <item quantity="one">%d filtras</item>
+        <item quantity="few">%d filtrai</item>
+        <item quantity="many">%d filtro</item>
+        <item quantity="other">%d filtrų</item>
+    </plurals>
+    <string name="ConversationTextFilters__reveal">Rodyti filtruotą žinutę</string>
+    <string name="ConversationTextFilters__hide_again">Vėl slėpti</string>
+</resources>

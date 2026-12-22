@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupAdmission__refresh_membership">Peržiūrėti narystę</string>
+    <string name="MessageRequestBottomView_group_admission_checking">Jūsų grupių kvietimų nustatymai sulaiko šią grupę, kol bus patikrinti jos nariai. Peržiūrėkite narystę, kad pamatytumėte, kas joje yra, prieš prisijungdami.</string>
+    <string name="MessageRequestBottomView_group_admission_review">Jūsų grupių kvietimų nustatymai sulaikė šią grupę peržiūrai. Priimkite, kad prisijungtumėte ir bendrintumėte savo vardą bei nuotrauką su jos nariais.</string>
+</resources>

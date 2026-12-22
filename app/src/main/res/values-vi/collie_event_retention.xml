@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TimerNoticeRetention__title">Thông báo đổi hẹn giờ</string>
+    <string name="TimerNoticeRetention__description">Chỉ áp dụng cho các thông báo mới trên thiết bị này. Thông báo tắt hẹn giờ sẽ dùng hẹn giờ trước đó.</string>
+    <string name="TimerNoticeRetention__device_default">Dùng mặc định thiết bị</string>
+    <string name="TimerNoticeRetention__device_default_summary">Dùng mặc định thiết bị · %1$s</string>
+    <string name="TimerNoticeRetention__device_default_short">Mặc định</string>
+    <string name="TimerNoticeRetention__keep">Giữ thông báo</string>
+    <string name="TimerNoticeRetention__keep_short">Giữ</string>
+    <string name="TimerNoticeRetention__expire">Tự xóa thông báo</string>
+    <string name="TimerNoticeRetention__expire_short">Tự xóa</string>
+</resources>

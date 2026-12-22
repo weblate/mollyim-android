@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieHowlDebugLog__upload_action">Šifruotas įkėlimas</string>
+    <string name="CollieHowlDebugLog__dialog_title">Šifruotas derinimo žurnalo įkėlimas</string>
+    <string name="CollieHowlDebugLog__dialog_message">Jūsų derinimo žurnalas be asmens duomenų šiame įrenginyje suglaudinamas gzip ir užšifruojamas su age v1 (X25519) prieš įkeliant į sukonfigūruotą „Collie Howl“ įkėlimo saugyklą (maks. 5 MiB).</string>
+    <string name="CollieHowlDebugLog__endpoint_hint">Įkėlimo saugyklos URL (HTTPS)</string>
+    <string name="CollieHowlDebugLog__recipient_hint">age gavėjo viešasis raktas (age1…)</string>
+    <string name="CollieHowlDebugLog__key_id_hint">Rakto ID (nebūtinas; numatytasis – gavėjas)</string>
+    <string name="CollieHowlDebugLog__upload_confirm">Šifruoti ir įkelti</string>
+    <string name="CollieHowlDebugLog__receipt_title">Šifruotas derinimo žurnalas įkeltas</string>
+    <string name="CollieHowlDebugLog__receipt_subtitle">Baigia galioti %1$s · %2$s</string>
+    <string name="CollieHowlDebugLog__copy_id">Kopijuoti ID</string>
+    <string name="CollieHowlDebugLog__copy_receipt">Kopijuoti duomenis</string>
+    <string name="CollieHowlDebugLog__clipboard_id_label">„Howl“ derinimo žurnalo kvito ID</string>
+    <string name="CollieHowlDebugLog__clipboard_details_label">„Howl“ derinimo žurnalo kvitas</string>
+    <string name="CollieHowlDebugLog__error_invalid_config">Įveskite tinkamą HTTPS įkėlimo saugyklos URL, age1… gavėjo viešąjį raktą ir rakto ID.</string>
+    <string name="CollieHowlDebugLog__error_too_large">Šifruotas derinimo žurnalas viršija 5 MiB įkėlimo limitą. Geriau jį įrašykite arba bendrinkite vietiškai.</string>
+    <string name="CollieHowlDebugLog__error_redirect">Įkėlimas atmestas, nes įkėlimo saugyklos URL grąžino HTTP peradresavimą.</string>
+    <string name="CollieHowlDebugLog__error_rate_limited">Įkėlimo saugykla apribojo šį įkėlimą. Palaukite ir bandykite dar kartą.</string>
+    <string name="CollieHowlDebugLog__error_quota">Įkėlimo saugyklos vieta pilna. Geriau įrašykite arba bendrinkite derinimo žurnalą vietiškai.</string>
+    <string name="CollieHowlDebugLog__error_network">Nepavyko pasiekti įkėlimo saugyklos naudojant „Collie“ tinklo nustatymus. Bandykite dar kartą.</string>
+    <string name="CollieHowlDebugLog__error_upload">Nepavyko įkelti šifruoto derinimo žurnalo. Patikrinkite įkėlimo saugyklos duomenis ir bandykite dar kartą.</string>
+</resources>

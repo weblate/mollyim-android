@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RecoveryPinGuard__enter_current_pin">Unesite trenutačni PIN</string>
+    <string name="RecoveryPinGuard__incorrect_pin">Nevažeći PIN</string>
+    <string name="RecoveryPinGuard__no_pin">Trenutačni PIN mora biti postavljen i dostupan na ovom uređaju.</string>
+</resources>

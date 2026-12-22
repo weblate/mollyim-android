@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSwipeToReply__title">Vuốt để trả lời</string>
+    <string name="CollieSwipeToReply__left">Vuốt sang trái</string>
+    <string name="CollieSwipeToReply__right">Vuốt sang phải</string>
+    <string name="CollieSwipeToReply__left_short">Trái</string>
+    <string name="CollieSwipeToReply__right_short">Phải</string>
+</resources>

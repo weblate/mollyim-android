@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RemoteRecoverySettings__title">Khóa và xóa từ xa</string>
+    <string name="RemoteRecoverySettings__summary">Khóa Collie hoặc xóa dữ liệu từ máy tính của bạn.</string>
+    <string name="RemoteRecoverySettings__description">Nếu mất điện thoại này, dùng Collie Pack trên máy tính của bạn để khóa Collie hoặc xóa toàn bộ dữ liệu. Tính năng này vẫn hoạt động sau khi bạn hủy liên kết điện thoại khỏi Signal.</string>
+    <string name="RemoteRecoverySettings__auth_prompt">Mở khóa để đổi khóa và xóa từ xa</string>
+    <string name="RemoteRecoverySettings__scan">Quét mã từ Collie Pack</string>
+    <string name="RemoteRecoverySettings__scan_summary">Trong Collie Pack, mở Khóa và xóa từ xa và chọn Thêm điện thoại.</string>
+    <string name="RemoteRecoverySettings__enter_key">Nhập mã thay thế</string>
+    <string name="RemoteRecoverySettings__key_dialog_title">Mã từ Collie Pack</string>
+    <string name="RemoteRecoverySettings__key_dialog_label">Mã</string>
+    <string name="RemoteRecoverySettings__invalid_key">Đây không phải mã từ Collie Pack.</string>
+    <string name="RemoteRecoverySettings__key_dialog_action">Ghép nối</string>
+    <string name="RemoteRecoverySettings__old_pairing">Điện thoại này vẫn dùng thiết lập cũ. Hãy ghép nối lại để thay thế.</string>
+    <string name="RemoteRecoverySettings__status_choose">Đã ghép nối. Chọn những gì máy tính của bạn có thể làm.</string>
+    <string name="RemoteRecoverySettings__status_address">Đang chờ địa chỉ từ ứng dụng đẩy.</string>
+    <string name="RemoteRecoverySettings__status_approve">Phê duyệt điện thoại này trong Collie Pack. Kiểm tra xem mã điện thoại hiển thị có trùng khớp không.</string>
+    <string name="RemoteRecoverySettings__status_ready">Sẵn sàng</string>
+    <string name="RemoteRecoverySettings__status_title">Trạng thái</string>
+    <string name="RemoteRecoverySettings__phone_code">Mã điện thoại</string>
+    <string name="RemoteRecoverySettings__computer_code">Mã máy tính</string>
+    <string name="RemoteRecoverySettings__lock_title">Khóa từ xa</string>
+    <string name="RemoteRecoverySettings__lock_summary">Khóa Collie. Cụm mật khẩu của bạn sẽ mở lại ứng dụng.</string>
+    <string name="RemoteRecoverySettings__lock_requires_passphrase">Hãy bật khóa cụm mật khẩu trong cài đặt Quyền riêng tư trước.</string>
+    <string name="RemoteRecoverySettings__erase_title">Xóa từ xa</string>
+    <string name="RemoteRecoverySettings__erase_summary">Xóa vĩnh viễn toàn bộ dữ liệu Collie trên điện thoại này.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_title">Cho phép xóa từ xa?</string>
+    <string name="RemoteRecoverySettings__erase_confirm_body">Máy tính của bạn sẽ có thể xóa toàn bộ tin nhắn, khóa và cài đặt Collie trên điện thoại này mà không cần hỏi lại tại đây. Không thể hoàn tác thao tác này. Bản sao lưu Signal là riêng biệt và không được tạo giúp bạn.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_action">Cho phép</string>
+    <string name="RemoteRecoverySettings__copy_details">Sao chép thông tin ghép nối</string>
+    <string name="RemoteRecoverySettings__copy_details_summary">Dán vào Collie Pack nếu điện thoại không xuất hiện ở đó.</string>
+    <string name="RemoteRecoverySettings__copied">Đã sao chép</string>
+    <string name="RemoteRecoverySettings__remove">Gỡ ghép nối</string>
+    <string name="RemoteRecoverySettings__remove_confirm_title">Gỡ ghép nối?</string>
+    <string name="RemoteRecoverySettings__remove_confirm_body">Máy tính của bạn sẽ không thể khóa Collie hoặc xóa dữ liệu trên điện thoại này nữa.</string>
+    <string name="RemoteRecoverySettings__remove_confirm_action">Gỡ</string>
+    <string name="RemoteRecoverySettings__delivery_note">Lệnh sẽ đến khi điện thoại trực tuyến. Collie Pack có thể cho biết lệnh đã được gửi, nhưng không biết điện thoại đã thực hiện chưa. Lệnh xóa đã hủy vẫn có thể chạy trong khoảng 6 giờ nếu đã được gửi đi.</string>
+    <string name="RemoteRecoverySettings__scan_instructions">Quét mã hiển thị trong Collie Pack tại mục Khóa và xóa từ xa.</string>
+    <string name="RemoteRecoverySettings__error_no_push">Hãy thiết lập thông báo đẩy trong Collie trước.</string>
+    <string name="RemoteRecoverySettings__error_no_account">Hãy đăng ký hoặc liên kết Signal trên điện thoại này trước.</string>
+    <string name="RemoteRecoverySettings__error_save_failed">Không thể lưu thay đổi. Hãy thử lại.</string>
+</resources>

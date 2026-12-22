@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="AvatarPickerEntry_could_not_open_selected_image">No s\'ha pogut obrir la imatge seleccionada. Torna a triar el fitxer.</string>
+</resources>

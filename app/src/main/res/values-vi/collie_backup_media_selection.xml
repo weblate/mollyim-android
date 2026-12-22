@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupMediaSelection__title">Chọn tệp đa phương tiện để sao lưu</string>
+    <string name="BackupMediaSelection__description">Nội dung tin nhắn, chú thích, nhãn dán và hình nền cuộc trò chuyện vẫn được giữ lại. Các tệp đính kèm bị loại trừ sẽ hiện là không khả dụng sau khi khôi phục.</string>
+    <string name="BackupMediaSelection__none_selected">Tất cả loại tệp đa phương tiện được liệt kê sẽ được loại trừ khỏi bản sao lưu này.</string>
+    <string name="BackupMediaSelection__photos">Ảnh và ảnh xem trước</string>
+    <string name="BackupMediaSelection__videos">Video</string>
+    <string name="BackupMediaSelection__audio">Âm thanh và tin nhắn thoại</string>
+    <string name="BackupMediaSelection__files">Tệp khác</string>
+    <string name="BackupMediaSelection__connection_changed">Kết nối Barkup đã thay đổi. Hãy mở lại Barkup để bắt đầu sao lưu.</string>
+    <string name="BackupMediaSelection__queueing">Đang xếp hàng sao lưu…</string>
+    <string name="BackupMediaSelection__rotation_in_progress">Mã khóa khôi phục sao lưu đang được cập nhật. Hãy thử lại khi hoàn tất.</string>
+    <string name="BackupMediaSelection__queue_failed">Không thể xếp hàng sao lưu. Hãy thử lại.</string>
+</resources>

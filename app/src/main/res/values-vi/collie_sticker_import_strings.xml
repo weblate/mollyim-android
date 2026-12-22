@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StickerImport_create">Tạo gói nhãn dán</string>
+    <string name="StickerImport_title">Tên gói</string>
+    <string name="StickerImport_author">Tác giả</string>
+    <string name="StickerImport_emoji">Emoji cho nhãn dán %1$d</string>
+    <string name="StickerImport_publish">Tải gói lên</string>
+    <string name="StickerImport_uploading">Đang tải gói nhãn dán lên…</string>
+    <string name="StickerImport_created">Đã tải gói nhãn dán lên.</string>
+    <string name="StickerImport_failed">Không thể tải gói nhãn dán lên. Hãy thử lại.</string>
+    <string name="StickerImport_invalid_selection">Không thể dùng các ảnh đã chọn. Hãy chọn tối đa 200 ảnh tĩnh PNG hoặc WebP.</string>
+</resources>

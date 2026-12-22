@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__text_filters">Bộ lọc văn bản</string>
+    <string name="CollieSettings__text_filters_summary">Thu gọn tin nhắn chứa từ hoặc cụm từ bạn chọn.</string>
+    <string name="CollieSettings__text_filters_off">Tắt</string>
+    <plurals name="CollieSettings__text_filters_active_count">
+        <item quantity="other">%d bộ lọc</item>
+    </plurals>
+</resources>

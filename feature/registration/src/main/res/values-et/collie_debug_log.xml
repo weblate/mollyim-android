@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieRegistrationDebugLog__title">Silumislogi</string>
+    <string name="CollieRegistrationDebugLog__body">Salvesta silumislogist koopia. Soovi korral saad seda Collie toega jagada.</string>
+    <string name="CollieRegistrationDebugLog__open_debug_log">Ava silumislogi</string>
+    <string name="CollieRegistrationDebugLog__open_collie_support">Ava Collie tugi</string>
+    <string name="CollieRegistrationDebugLog__no_thanks">Tänan, ei</string>
+</resources>

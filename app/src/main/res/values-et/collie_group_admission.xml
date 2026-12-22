@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupAdmission__refresh_membership">Vaata liikmed üle</string>
+    <string name="MessageRequestBottomView_group_admission_checking">Sinu grupikutsete sätted hoiavad seda gruppi ootel, kuni selle liikmed on kontrollitud. Enne liitumist vaata liikmed üle, et näha, kes grupis on.</string>
+    <string name="MessageRequestBottomView_group_admission_review">Sinu grupikutsete sätted hoidsid seda gruppi ülevaatamiseks ootel. Nõustu, et liituda ja jagada oma nime ning fotot selle liikmetega.</string>
+</resources>

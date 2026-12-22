@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSwipeToReply__title">Perbraukimas atsakyti</string>
+    <string name="CollieSwipeToReply__left">Perbraukti kairėn</string>
+    <string name="CollieSwipeToReply__right">Perbraukti dešinėn</string>
+    <string name="CollieSwipeToReply__left_short">Kairėn</string>
+    <string name="CollieSwipeToReply__right_short">Dešinėn</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupAdmission__refresh_membership">Revisa els membres</string>
+    <string name="MessageRequestBottomView_group_admission_checking">Els ajustos d\'invitacions a grups retenen aquest grup fins que se\'n revisin els membres. Revisa els membres per veure qui hi ha abans d\'unir-t\'hi.</string>
+    <string name="MessageRequestBottomView_group_admission_review">Els ajustos d\'invitacions a grups han retingut aquest grup per revisar-lo. Accepta per unir-t\'hi i compartir el nom i la foto amb els seus membres.</string>
+</resources>

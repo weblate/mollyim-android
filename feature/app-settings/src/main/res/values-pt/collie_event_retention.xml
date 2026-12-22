@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ManageStorageSettings__expire_timer_notices">Eliminar automaticamente avisos do temporizador</string>
+    <string name="ManageStorageSettings__expire_timer_notices_description">Neste dispositivo, os novos avisos expiram após o temporizador que anunciam. Os avisos que desativam o temporizador usam o temporizador anterior. Pode substituir isto em cada chat.</string>
+</resources>

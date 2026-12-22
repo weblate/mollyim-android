@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="network_privacy_inline__not_checked">Ühendustesti pole tehtud.</string>
+    <string name="network_privacy_inline__checking">Ühenduse kontrollimine…</string>
+    <string name="network_privacy_inline__checking_through_proxy">Kontrollimine seadistatud puhverserveri kaudu…</string>
+    <string name="network_privacy_inline__test_succeeded">Ühendustest õnnestus.</string>
+    <string name="network_privacy_inline__test_failed">Ühendustest ebaõnnestus. Vaata võrgu- ja puhverserveri sätted üle.</string>
+    <string name="network_privacy_inline__proxy_not_configured">Puhverserverit pole seadistatud</string>
+    <string name="network_privacy_inline__proxy_orbot_configured">Orbot on seadistatud</string>
+    <string name="network_privacy_inline__proxy_socks5_configured">SOCKS5 on seadistatud aadressil %1$s:%2$d</string>
+</resources>

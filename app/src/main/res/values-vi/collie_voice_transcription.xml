@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceTranscription__model_busy">Thiết lập mô hình đang bận. Hãy thử lại sau.</string>
+    <string name="CollieVoiceTranscription__transcribe">Chép lời ghi âm thoại</string>
+    <string name="CollieVoiceTranscription__transcribe_short">Chép lời</string>
+    <string name="CollieVoiceTranscription__install_model">Cài mô hình chép lời</string>
+    <string name="CollieVoiceTranscription__install_model_short">Cài mô hình</string>
+    <string name="CollieVoiceTranscription__install_model_description">Cài mô hình trên thiết bị để chép lời ghi âm thoại</string>
+    <string name="CollieVoiceTranscription__model_sheet_title">Chép lời trên thiết bị</string>
+    <string name="CollieVoiceTranscription__installing_model">Đang cài mô hình…</string>
+    <string name="CollieVoiceTranscription__activating_model">Đang kích hoạt mô hình…</string>
+    <string name="CollieVoiceTranscription__checking_model">Đang kiểm tra mô hình…</string>
+    <string name="CollieVoiceTranscription__model_choice_description">Tải mô hình, hoặc chọn tệp mô hình nhận dạng giọng nói rồi đến tệp mô hình phát hiện giọng nói.</string>
+    <string name="CollieVoiceTranscription__model_attribution">Nhận dạng giọng nói: tinyasr của dkaraush và cộng sự, GPL-3.0-or-later. Phát hiện giọng nói: Silero VAD. Thẻ mô hình: https://huggingface.co/TelegramMessenger/TinyASR</string>
+    <string name="CollieVoiceTranscription__download_model">Tải mô hình</string>
+    <string name="CollieVoiceTranscription__import_model">Chọn tệp mô hình</string>
+    <string name="CollieVoiceTranscription__model_paused">Đã tạm dừng tải mô hình</string>
+    <string name="CollieVoiceTranscription__pause">Tạm dừng</string>
+    <string name="CollieVoiceTranscription__resume">Tiếp tục</string>
+    <string name="CollieVoiceTranscription__cancel_model_install">Hủy cài mô hình</string>
+    <string name="CollieVoiceTranscription__model_unavailable">Mô hình chép lời không khả dụng.</string>
+    <string name="CollieVoiceTranscription__manage_model">Quản lý mô hình</string>
+    <string name="CollieVoiceTranscription__transcribing">Đang chép lời ghi âm thoại…</string>
+    <string name="CollieVoiceTranscription__transcribing_short">Đang chép lời…</string>
+    <string name="CollieVoiceTranscription__streaming_transcript">Đang chép lời</string>
+    <string name="CollieVoiceTranscription__cancel">Hủy</string>
+    <string name="CollieVoiceTranscription__failed">Không thể hoàn tất chép lời.</string>
+    <string name="CollieVoiceTranscription__retry">Thử lại</string>
+    <string name="CollieVoiceTranscription__transcript">Bản chép lời</string>
+    <string name="CollieVoiceTranscription__time_markers">Xem trước mốc thời gian</string>
+    <string name="CollieVoiceTranscription__copy">Sao chép</string>
+    <string name="CollieVoiceTranscription__copied">Đã sao chép</string>
+    <string name="CollieVoiceTranscription__copy_transcript">Sao chép toàn bộ bản chép lời</string>
+    <string name="CollieVoiceTranscription__expand">Mở rộng bản chép lời</string>
+    <string name="CollieVoiceTranscription__collapse">Thu gọn bản chép lời</string>
+    <string name="CollieVoiceTranscription__show_more">Hiện toàn bộ bản chép lời</string>
+    <string name="CollieVoiceTranscription__show_more_short">Thêm</string>
+    <string name="CollieVoiceTranscription__show_less_short">Bớt</string>
+    <string name="CollieVoiceTranscription__seek_at">Tua âm thanh đến %1$s</string>
+    <string name="CollieVoiceTranscription__playing_segment">Đang phát</string>
+    <string name="CollieVoiceTranscription__expanded_state">Đã mở rộng</string>
+    <string name="CollieVoiceTranscription__collapsed_state">Đã thu gọn</string>
+    <string name="CollieVoiceTranscription__no_speech">Không phát hiện giọng nói</string>
+</resources>

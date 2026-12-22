@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupAdmission__refresh_membership">Xem thành viên</string>
+    <string name="MessageRequestBottomView_group_admission_checking">Cài đặt lời mời nhóm đang tạm giữ nhóm này cho đến khi kiểm tra xong thành viên. Hãy xem thành viên để biết ai có mặt trước khi tham gia.</string>
+    <string name="MessageRequestBottomView_group_admission_review">Cài đặt lời mời nhóm đã tạm giữ nhóm này để bạn duyệt. Chấp nhận để tham gia và chia sẻ tên, ảnh đại diện với thành viên nhóm.</string>
+</resources>

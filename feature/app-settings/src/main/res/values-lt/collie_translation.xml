@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__offline_translation">Vertimas neprisijungus</string>
+    <string name="CollieSettings__offline_translation_summary">Versti gaunamas žinutes šiame įrenginyje su „Collieglot“.</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TimerNoticeRetention__title">Obavijesti o promjeni mjerača</string>
+    <string name="TimerNoticeRetention__description">Primjenjuje se samo na nove obavijesti na ovom uređaju. Obavijest koja isključuje mjerač koristi prethodni mjerač.</string>
+    <string name="TimerNoticeRetention__device_default">Koristi zadano za uređaj</string>
+    <string name="TimerNoticeRetention__device_default_summary">Koristi zadano za uređaj · %1$s</string>
+    <string name="TimerNoticeRetention__device_default_short">Zadano</string>
+    <string name="TimerNoticeRetention__keep">Zadrži obavijesti</string>
+    <string name="TimerNoticeRetention__keep_short">Zadrži</string>
+    <string name="TimerNoticeRetention__expire">Automatski izbriši obavijesti</string>
+    <string name="TimerNoticeRetention__expire_short">Istječe</string>
+</resources>

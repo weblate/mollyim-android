@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieDebugLog__info_banner">Lưu một bản sao nhật ký gỡ lỗi. Bạn có thể chia sẻ cho bộ phận hỗ trợ Collie nếu muốn.</string>
+    <string name="CollieDebugLog__open_support">Mở hỗ trợ Collie</string>
+    <string name="CollieDebugLog__save_button">Lưu nhật ký gỡ lỗi</string>
+    <string name="CollieDebugLog__share_button">Chia sẻ</string>
+    <string name="CollieDebugLog__saved_title">Đã lưu nhật ký gỡ lỗi</string>
+    <string name="CollieDebugLog__saved_subtitle">%1$s · %2$s</string>
+    <string name="CollieDebugLog__open_file">Mở</string>
+    <string name="CollieDebugLog__copy_name">Sao chép tên</string>
+    <string name="CollieDebugLog__copied">Đã sao chép</string>
+    <string name="CollieDebugLog__error_save">Không thể lưu nhật ký gỡ lỗi. Vui lòng thử lại.</string>
+    <string name="CollieDebugLog__error_share">Không thể chuẩn bị nhật ký gỡ lỗi để chia sẻ. Vui lòng thử lại.</string>
+    <string name="CollieDebugLog__error_no_text_viewer">Chưa cài ứng dụng nào để mở tệp văn bản.</string>
+    <string name="CollieDebugLog__error_no_browser">Chưa cài trình duyệt nào để mở hỗ trợ Collie.</string>
+    <string name="CollieDebugLog__dismiss_error">Bỏ qua</string>
+    <string name="CollieDebugLog__share_chooser_title">Chia sẻ nhật ký gỡ lỗi</string>
+    <string name="CollieDebugLog__email_chooser_title">Gửi email hỗ trợ</string>
+    <string name="CollieDebugLog__clipboard_label">Tên tệp nhật ký gỡ lỗi</string>
+    <string name="CollieDebugLog__self_verification_title">Tự động xác minh khóa hiện không khả dụng</string>
+    <string name="CollieDebugLog__self_verification_body">Không thể hoàn tất Tự động xác minh khóa trên thiết bị này. Mở nhật ký gỡ lỗi cục bộ để xem chi tiết chẩn đoán hoặc liên hệ bộ phận hỗ trợ Collie để được giúp đỡ.</string>
+    <string name="CollieDebugLog__open_debug_log">Mở nhật ký gỡ lỗi</string>
+    <string name="CollieDebugLog__no_thanks">Không, cảm ơn</string>
+    <string name="CollieDebugLog__contact_support_title">Nhật ký gỡ lỗi</string>
+    <string name="CollieDebugLog__contact_support_body">Lưu một bản sao nhật ký gỡ lỗi. Bạn có thể chia sẻ cho bộ phận hỗ trợ Collie nếu muốn.</string>
+    <string name="CollieDebugLog__help_include_local_log_note">Nhật ký gỡ lỗi chỉ nằm trên thiết bị này cho đến khi bạn chia sẻ.</string>
+    <string name="CollieDebugLog__help_email_debug_log_attached">Đã đính kèm nhật ký gỡ lỗi: %1$s</string>
+    <string name="CollieDebugLog__help_could_not_prepare_log">Không thể chuẩn bị nhật ký gỡ lỗi. Bạn có thể lưu từ Trợ giúp &gt; Nhật ký gỡ lỗi.</string>
+</resources>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TextFiltersDialog__title">Bộ lọc văn bản</string>
+    <string name="TextFiltersDialog__description">Tin nhắn khớp sẽ được thu gọn trong cuộc trò chuyện đang mở cho đến khi bạn mở xem. Văn bản vẫn có thể hiện trong tìm kiếm, thông báo, bản xem trước và tin nhắn trích dẫn.</string>
+    <string name="TextFiltersDialog__add_label">Thêm từ hoặc cụm từ</string>
+    <string name="TextFiltersDialog__add_placeholder">vd. spoiler</string>
+    <string name="TextFiltersDialog__add_button">Thêm</string>
+    <string name="TextFiltersDialog__add_button_disabled_state">Nhập từ hoặc cụm từ trước</string>
+    <string name="TextFiltersDialog__duplicate_notice">Đã thêm rồi</string>
+    <plurals name="TextFiltersDialog__active_header">
+        <item quantity="other">Bộ lọc đang bật (%d)</item>
+    </plurals>
+    <string name="TextFiltersDialog__empty_state">Chưa có bộ lọc nào. Thêm từ hoặc cụm từ ở trên.</string>
+    <string name="TextFiltersDialog__clear_all">Xóa hết</string>
+    <string name="TextFiltersDialog__remove_rule_cd">Gỡ bộ lọc %1$s</string>
+    <string name="TextFiltersDialog__remove_rule_action">Gỡ bộ lọc</string>
+    <string name="TextFiltersDialog__edit_as_plain_text">Sửa dạng văn bản thuần</string>
+    <string name="TextFiltersDialog__plain_text_hint">Mỗi dòng một từ hoặc cụm từ</string>
+    <string name="TextFiltersDialog__plain_text_expanded_state">Đã mở rộng</string>
+    <string name="TextFiltersDialog__plain_text_collapsed_state">Đã thu gọn</string>
+    <string name="TextFiltersDialog__inherited_global_title">Cũng áp dụng từ bộ lọc toàn cục</string>
+    <string name="TextFiltersDialog__inherited_global_description">Quy tắc chỉ đọc được quản lý trong cài đặt Collie.</string>
+    <string name="TextFiltersDialog__inherited_rule_cd">Bộ lọc toàn cục %1$s (chỉ đọc)</string>
+    <string name="TextFiltersDialog__save">Lưu</string>
+    <string name="TextFiltersDialog__rules">Từ và cụm từ</string>
+    <string name="ChatTextFiltersRow__description">Thêm bộ lọc cho cuộc trò chuyện này trên thiết bị này.</string>
+    <string name="ChatTextFiltersRow__off">Tắt</string>
+    <plurals name="ChatTextFiltersRow__active_count">
+        <item quantity="other">%d bộ lọc</item>
+    </plurals>
+    <string name="ConversationTextFilters__reveal">Hiện tin nhắn bị lọc</string>
+    <string name="ConversationTextFilters__hide_again">Ẩn lại</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TimerNoticeRetention__title">Laikmačio keitimo pranešimai</string>
+    <string name="TimerNoticeRetention__description">Taikoma tik naujiems pranešimams šiame įrenginyje. Pranešimas, išjungiantis laikmatį, naudoja ankstesnį laikmatį.</string>
+    <string name="TimerNoticeRetention__device_default">Naudoti įrenginio numatytąjį</string>
+    <string name="TimerNoticeRetention__device_default_summary">Naudoti įrenginio numatytąjį · %1$s</string>
+    <string name="TimerNoticeRetention__device_default_short">Numatyta</string>
+    <string name="TimerNoticeRetention__keep">Palikti pranešimus</string>
+    <string name="TimerNoticeRetention__keep_short">Palikti</string>
+    <string name="TimerNoticeRetention__expire">Ištrinti automatiškai</string>
+    <string name="TimerNoticeRetention__expire_short">Išnykti</string>
+</resources>

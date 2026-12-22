@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="SettingsImport__prune">Els missatges de més de %1$s dies s\'eliminaran a la propera neteja.</string>
+    <string name="SettingsImport__direct">El trànsit es connectarà directament sense servidor intermediari.</string>
+    <string name="SettingsImport__orbot">El trànsit passarà immediatament per Orbot. Verifica que estigui en marxa.</string>
+    <string name="SettingsImport__socks">El trànsit passarà immediatament per %1$s:%2$s. Verifica que el servidor intermediari estigui en marxa.</string>
+    <string name="SettingsImport__delivery">L\'entrega de notificacions canviarà a %1$s. Comprova la connexió després d\'importar.</string>
+    <string name="SettingsImport__round_sync">Les còpies activaran la tasca de Round Sync d\'aquest telèfon.</string>
+    <string name="SettingsImport__round_sync_setup">Instal·la Round Sync i selecciona una tasca local per començar a sincronitzar.</string>
+    <string name="SettingsImport__wipe_logs">S\'esborraran els registres de depuració existents.</string>
+    <string name="SettingsImport__backup_auth">La clau de còpia deixarà de requerir el bloqueig de pantalla del telèfon.</string>
+    <string name="SettingsImport__biometrics">El bloqueig biomètric de pantalla es desactivarà.</string>
+    <string name="SettingsImport__dormant">Aquesta política quedarà en espera fins que activis el bloqueig amb frase de pas en aquest telèfon.</string>
+    <string name="SettingsImport__translation">La traducció compartirà el text del xat amb el proveïdor de traducció verificat d\'aquest telèfon.</string>
+    <string name="SettingsImport__on_demand">Canvia quan s\'inicia el motor de trucades.</string>
+    <string name="SettingsImport__enable_calls">Torna a activar les trucades en aquest dispositiu. Confirma que vols aixecar la restricció.</string>
+    <string name="SettingsImport__allow_calls">Permet les trucades entrants i finalitza qualsevol trucada activa. Confirma que vols concedir aquest permís.</string>
+    <string name="SettingsImport__end_call">Canviar els permisos de trucada finalitza qualsevol trucada activa.</string>
+</resources>

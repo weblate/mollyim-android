@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupHub__title">Cụm nhóm</string>
+    <string name="GroupHub__for_general">Cụm nhóm</string>
+    <string name="GroupHub__new">Cụm nhóm mới</string>
+    <string name="GroupHub__edit_rooms">Sửa phòng</string>
+    <string name="GroupHub__edit_rooms_for">Sửa phòng cho %1$s</string>
+    <string name="GroupHub__only_on_this_device">Chỉ trên thiết bị này</string>
+    <string name="GroupHub__empty_title">Sắp xếp các nhóm liên quan</string>
+    <string name="GroupHub__empty_body">Gom các cuộc trò chuyện liên quan dưới một nhóm chính để chuyển nhanh.</string>
+    <string name="GroupHub__empty_body_no_groups">Tham gia một nhóm chat để tạo cụm nhóm.</string>
+    <string name="GroupHub__general">Chung</string>
+    <string name="GroupHub__rooms">Phòng</string>
+    <string name="GroupHub__choose_general_hint">Chọn nhóm chính cho cụm nhóm này. Chỉ trên thiết bị này.</string>
+    <string name="GroupHub__choose_rooms_hint">Chọn các phòng để mở từ %1$s. Chỉ trên thiết bị này.</string>
+    <string name="GroupHub__search_groups">Tìm nhóm</string>
+    <string name="GroupHub__clear_search">Xóa tìm kiếm</string>
+    <string name="GroupHub__no_search_matches">Không có nhóm nào khớp với tìm kiếm.</string>
+    <string name="GroupHub__no_other_groups">Tham gia một nhóm khác để thêm làm phòng tại đây.</string>
+    <string name="GroupHub__next">Tiếp</string>
+    <string name="GroupHub__no_rooms">Chưa thêm phòng nào</string>
+    <string name="GroupHub__no_available_general">Chọn một nhóm Signal đang hoạt động chưa thuộc cụm nào.</string>
+    <string name="GroupHub__unnamed">Nhóm chưa đặt tên</string>
+    <string name="GroupHub__group_unavailable">Nhóm không khả dụng</string>
+    <string name="GroupHub__general_unavailable">Nhóm Chung không khả dụng để chia sẻ.</string>
+    <string name="GroupHub__save">Lưu</string>
+    <string name="GroupHub__remove">Gỡ cụm nhóm</string>
+    <string name="GroupHub__remove_body">Gỡ cụm nhóm này khỏi thiết bị của bạn? Các nhóm và tin nhắn vẫn được giữ trong Trò chuyện.</string>
+    <string name="GroupHub__back">Trở lại</string>
+    <string name="GroupHub__retry">Thử lại</string>
+    <string name="GroupHub__refresh_failed">Không thể làm mới cụm nhóm.</string>
+    <string name="GroupHub__error">Không thể tải hoặc cập nhật cụm nhóm.</string>
+    <string name="GroupHub__share">Chia sẻ danh mục nhóm</string>
+    <string name="GroupHub__destination">Nhóm Chung: %1$s</string>
+    <string name="GroupHub__share_description">Chọn tên nhóm và liên kết muốn chia sẻ trong nhóm Chung. Bất kỳ ai nhận được liên kết đều có thể dùng theo cài đặt tham gia hiện có của nhóm.</string>
+    <string name="GroupHub__include_link">Kèm liên kết mời</string>
+    <string name="GroupHub__no_link">Không có liên kết mời hoạt động</string>
+    <string name="GroupHub__preview">Xem trước danh mục</string>
+    <string name="GroupHub__directory_heading">Danh mục nhóm</string>
+    <string name="GroupHub__send_description">Mở nhóm Chung để gửi dưới dạng tin nhắn trò chuyện. Hẹn giờ tin nhắn tự hủy của nhóm Chung sẽ được áp dụng.</string>
+    <string name="GroupHub__open_composer">Mở ô soạn tin nhóm Chung</string>
+    <string name="GroupHub__edit_entries">Sửa mục</string>
+    <string name="GroupHub__draft_exists">Nhóm Chung đang có bản nháp. Hãy gửi hoặc xóa bản nháp đó trước.</string>
+    <string name="GroupHub__directory_changed">Một nhóm đã thay đổi. Hãy chọn lại các mục để xem trước danh mục hiện tại.</string>
+    <string name="GroupHub__unconfigured_subtitle">Sắp xếp các nhóm liên quan trên thiết bị này</string>
+    <plurals name="GroupHub__linked_rooms_subtitle">
+        <item quantity="other">%1$d phòng được liên kết trên thiết bị này</item>
+    </plurals>
+    <string name="GroupHub__marked_unread">Chưa đọc</string>
+    <plurals name="GroupHub__rooms_selected">
+        <item quantity="other">Đã chọn %d phòng</item>
+    </plurals>
+    <plurals name="GroupHub__room_count">
+        <item quantity="other">%d phòng</item>
+    </plurals>
+    <plurals name="GroupHub__unread_count">
+        <item quantity="other">%d tin nhắn chưa đọc</item>
+    </plurals>
+</resources>

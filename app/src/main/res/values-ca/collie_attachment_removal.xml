@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieAttachmentRemoval_action">Suprimeix els adjunts i conserva els missatges</string>
+    <string name="CollieAttachmentRemoval_short_action">Suprimeix fitxers</string>
+    <string name="CollieAttachmentRemoval_confirm">Vols suprimir els adjunts?</string>
+    <plurals name="CollieAttachmentRemoval_confirmation">
+        <item quantity="one">Vols suprimir aquest fitxer adjunt del missatge en aquest dispositiu? El missatge, el text i les reaccions es conservaran amb una marca d\'adjunt suprimit.\n\nAixò no es pot desfer aquí. Les còpies en altres dispositius, en altres missatges, a l\'historial d\'edicions i en les còpies de seguretat existents es conserven.</item>
+        <item quantity="other">Vols suprimir aquests %1$d fitxers adjunts dels missatges en aquest dispositiu? Els missatges, el text i les reaccions es conservaran amb marques d\'adjunt suprimit.\n\nAixò no es pot desfer aquí. Les còpies en altres dispositius, en altres missatges, a l\'historial d\'edicions i en les còpies de seguretat existents es conserven.</item>
+    </plurals>
+    <string name="CollieAttachmentRemoval_remove">Suprimeix els adjunts</string>
+    <string name="CollieAttachmentRemoval_progress">S\'estan suprimint els adjunts</string>
+    <string name="CollieAttachmentRemoval_complete">Missatges conservats</string>
+    <string name="CollieAttachmentRemoval_partial">Alguns adjunts s\'han conservat</string>
+    <string name="CollieAttachmentRemoval_error">No s\'han pogut suprimir els adjunts</string>
+    <string name="CollieAttachmentRemoval_result">S\'han suprimit %1$d de %2$d adjunts. Els missatges i el text s\'han conservat.</string>
+    <string name="CollieAttachmentRemoval_skipped">%1$d adjunts ja s\'havien suprimit o ja no compleixen els requisits. %2$d no s\'han pogut suprimir. Pots seleccionar els fitxers restants i tornar-ho a provar.</string>
+    <string name="CollieAttachmentRemoval_removed">Adjunt suprimit</string>
+    <string name="CollieAttachmentRemoval_removed_short">Suprimit</string>
+    <string name="CollieAttachmentRemoval_interrupted">Operació interrompuda</string>
+    <string name="CollieAttachmentRemoval_interrupted_message">L\'operació s\'ha aturat abans de poder mostrar el resultat. És possible que alguns elements ja s\'hagin suprimit. Comprova el contingut restant abans de tornar-ho a provar.</string>
+    <string name="CollieAttachmentRemoval_removed_explanation">Aquest adjunt s\'ha suprimit d\'aquest missatge en aquest dispositiu. El missatge i el text s\'han conservat.</string>
+    <string name="CollieAttachmentRemoval_unavailable">Aquest adjunt no es pot suprimir ara. El missatge no s\'ha modificat.</string>
+    <string name="CollieAttachmentRemoval_success">Adjunt suprimit. Missatge i text conservats.</string>
+    <string name="CollieAttachmentRemoval_delete_error">Alguns elements no s\'han pogut esborrar. Comprova el contingut restant abans de tornar-ho a provar.</string>
+</resources>

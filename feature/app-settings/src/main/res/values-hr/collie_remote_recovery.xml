@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RemoteRecoverySettings__title">Daljinsko zaključavanje i brisanje</string>
+    <string name="RemoteRecoverySettings__summary">Zaključajte Collie ili izbrišite njegove podatke s računala.</string>
+    <string name="RemoteRecoverySettings__description">Ako izgubite telefon, koristite Collie Pack na računalu za zaključavanje aplikacije Collie ili brisanje svih podataka. To radi i nakon što odspojite telefon sa Signala.</string>
+    <string name="RemoteRecoverySettings__auth_prompt">Otključajte za promjenu daljinskog zaključavanja i brisanja</string>
+    <string name="RemoteRecoverySettings__scan">Skeniraj kôd iz Collie Packa</string>
+    <string name="RemoteRecoverySettings__scan_summary">U Collie Packu otvorite Daljinsko zaključavanje i brisanje pa odaberite Dodaj telefon.</string>
+    <string name="RemoteRecoverySettings__enter_key">Umjesto toga unesi kôd</string>
+    <string name="RemoteRecoverySettings__key_dialog_title">Kôd iz Collie Packa</string>
+    <string name="RemoteRecoverySettings__key_dialog_label">Kôd</string>
+    <string name="RemoteRecoverySettings__invalid_key">Ovo nije kôd iz Collie Packa.</string>
+    <string name="RemoteRecoverySettings__key_dialog_action">Upari</string>
+    <string name="RemoteRecoverySettings__old_pairing">Ovaj telefon još koristi raniju postavku. Ponovno ga uparite da je zamijenite.</string>
+    <string name="RemoteRecoverySettings__status_choose">Upareno. Odaberite što vaše računalo može učiniti.</string>
+    <string name="RemoteRecoverySettings__status_address">Čekanje adrese iz push aplikacije.</string>
+    <string name="RemoteRecoverySettings__status_approve">Odobrite ovaj telefon u Collie Packu. Provjerite prikazuje li isti kôd telefona.</string>
+    <string name="RemoteRecoverySettings__status_ready">Spremno</string>
+    <string name="RemoteRecoverySettings__status_title">Status</string>
+    <string name="RemoteRecoverySettings__phone_code">Kôd telefona</string>
+    <string name="RemoteRecoverySettings__computer_code">Kôd računala</string>
+    <string name="RemoteRecoverySettings__lock_title">Daljinsko zaključavanje</string>
+    <string name="RemoteRecoverySettings__lock_summary">Zaključajte Collie. Ponovno ga otvara vaša lozinka.</string>
+    <string name="RemoteRecoverySettings__lock_requires_passphrase">Prvo uključite zaključavanje lozinkom u postavkama Privatnost.</string>
+    <string name="RemoteRecoverySettings__erase_title">Daljinsko brisanje</string>
+    <string name="RemoteRecoverySettings__erase_summary">Trajno izbrišite sve Collie podatke s ovog telefona.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_title">Dopustiti daljinsko brisanje?</string>
+    <string name="RemoteRecoverySettings__erase_confirm_body">Vaše računalo moći će izbrisati sve Collie poruke, ključeve i postavke na ovom telefonu bez upita ovdje. Ovo se ne može poništiti. Signal sigurnosna kopija je zasebna i ne stvara se automatski.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_action">Dopusti</string>
+    <string name="RemoteRecoverySettings__copy_details">Kopiraj pojedinosti uparivanja</string>
+    <string name="RemoteRecoverySettings__copy_details_summary">Zalijepite ih u Collie Pack ako se telefon tamo ne prikaže.</string>
+    <string name="RemoteRecoverySettings__copied">Kopirano</string>
+    <string name="RemoteRecoverySettings__remove">Ukloni uparivanje</string>
+    <string name="RemoteRecoverySettings__remove_confirm_title">Ukloniti uparivanje?</string>
+    <string name="RemoteRecoverySettings__remove_confirm_body">Vaše računalo više neće moći zaključati Collie niti izbrisati njegove podatke na ovom telefonu.</string>
+    <string name="RemoteRecoverySettings__remove_confirm_action">Ukloni</string>
+    <string name="RemoteRecoverySettings__delivery_note">Naredbe stižu kad je telefon na mreži. Collie Pack može pokazati da je naredba poslana, ali ne i da ju je telefon izvršio. Otkazano brisanje može se i dalje izvršiti oko 6 sati ako je već poslano.</string>
+    <string name="RemoteRecoverySettings__scan_instructions">Skenirajte kôd koji Collie Pack prikazuje pod Daljinsko zaključavanje i brisanje.</string>
+    <string name="RemoteRecoverySettings__error_no_push">Prvo postavite push obavijesti u aplikaciji Collie.</string>
+    <string name="RemoteRecoverySettings__error_no_account">Prvo registrirajte ili povežite Signal na ovom telefonu.</string>
+    <string name="RemoteRecoverySettings__error_save_failed">Promjenu nije moguće spremiti. Pokušajte ponovno.</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="SettingsImport__prune">Senesnės nei %1$s d. žinutės bus išvalytos per kitą valymą.</string>
+    <string name="SettingsImport__direct">Srautas jungsis tiesiogiai be įgaliotojo serverio.</string>
+    <string name="SettingsImport__orbot">Srautas iškart bus nukreiptas per „Orbot“. Patikrinkite, ar jis veikia.</string>
+    <string name="SettingsImport__socks">Srautas iškart bus nukreiptas per %1$s:%2$s. Patikrinkite, ar įgaliotasis serveris veikia.</string>
+    <string name="SettingsImport__delivery">Pranešimų pristatymas persijungs į „%1$s“. Po importavimo patikrinkite ryšį.</string>
+    <string name="SettingsImport__round_sync">Atsarginės kopijos paleis šio telefono „Round Sync“ užduotį.</string>
+    <string name="SettingsImport__round_sync_setup">Įdiekite „Round Sync“ ir pasirinkite vietinę užduotį, kad pradėtumėte sinchronizavimą.</string>
+    <string name="SettingsImport__wipe_logs">Esami derinimo žurnalai bus ištrinti.</string>
+    <string name="SettingsImport__backup_auth">Atsarginių kopijų raktui nebereikės telefono ekrano užrakto.</string>
+    <string name="SettingsImport__biometrics">Biometrinis ekrano užraktas bus išjungtas.</string>
+    <string name="SettingsImport__dormant">Ši taisyklė liks neaktyvi, kol šiame telefone neįjungsite slaptafrazės užrakto.</string>
+    <string name="SettingsImport__translation">Vertimas bendrins pokalbių tekstą su patvirtintu vertimo teikėju šiame telefone.</string>
+    <string name="SettingsImport__on_demand">Pakeičia, kada paleidžiamas skambučių modulis.</string>
+    <string name="SettingsImport__enable_calls">Vėl įjungia skambučius šiame įrenginyje. Patvirtinkite, kad norite panaikinti skambučių apribojimą.</string>
+    <string name="SettingsImport__allow_calls">Leidžia gaunamus skambučius ir nutraukia bet kurį aktyvų skambutį. Patvirtinkite, kad norite suteikti šį leidimą.</string>
+    <string name="SettingsImport__end_call">Pakeitus skambučių leidimus, bet kuris aktyvus skambutis nutraukiamas.</string>
+</resources>

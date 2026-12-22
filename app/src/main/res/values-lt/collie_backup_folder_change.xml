@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupFolderChange__changed">Naujos atsarginės kopijos bus įrašomos šiame aplanke. Ankstesnės kopijos lieka sename aplanke.</string>
+    <string name="BackupFolderChange__changed_round_sync">Naujos atsarginės kopijos bus įrašomos šiame aplanke. Ankstesnės kopijos lieka sename aplanke. Atnaujinkite „Round Sync“ užduotį, kad kopijuotų iš naujo aplanko.</string>
+    <string name="BackupFolderChange__failed">„Collie“ negali įrašyti į šį aplanką. Atsarginių kopijų aplankas nepakeistas.</string>
+</resources>

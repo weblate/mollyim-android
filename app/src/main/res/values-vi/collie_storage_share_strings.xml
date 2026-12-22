@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StorageShare_no_selected_items_can_be_shared">Không thể chia sẻ mục nào trong số đã chọn.</string>
+    <string name="StorageShare_some_selected_items_can_be_shared">Chỉ %1$d/%2$d mục đã chọn có thể chia sẻ.</string>
+    <string name="StorageShare_share">Chia sẻ</string>
+</resources>

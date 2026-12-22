@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="AvatarPickerEntry_could_not_open_selected_image">Valitud pilti ei saanud avada. Vali fail uuesti.</string>
+</resources>

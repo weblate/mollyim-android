@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceNoteRecording__pause">Tạm dừng ghi âm</string>
+    <string name="CollieVoiceNoteRecording__resume">Tiếp tục ghi âm</string>
+    <string name="CollieVoiceNoteRecording__paused_badge">Đã tạm dừng</string>
+    <string name="CollieVoiceNoteRecording__paused">Đã tạm dừng ghi âm</string>
+    <string name="CollieVoiceNoteRecording__recording">Đang ghi âm tin nhắn thoại</string>
+</resources>

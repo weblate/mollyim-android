@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieCalls__title">Chamadas</string>
+    <string name="CollieCalls__summary">Escolha quem lhe pode ligar, controle o arranque das chamadas ou desative-as neste dispositivo.</string>
+    <string name="CollieCalls__local_description">Estas definições aplicam-se apenas a este dispositivo. São independentes do silêncio e das notificações de chat. Alterar uma permissão de chamada termina qualquer chamada ativa neste dispositivo.</string>
+    <string name="CollieCalls__device_restriction">Restrição do dispositivo</string>
+    <string name="CollieCalls__disable_all">Desativar todas as chamadas neste dispositivo</string>
+    <string name="CollieCalls__disable_all_description">Bloqueia chamadas recebidas e efetuadas, chamadas de grupo e links de chamada. As exceções de contacto ou grupo não podem sobrepor-se a esta definição.</string>
+    <string name="CollieCalls__startup">Arranque das chamadas</string>
+    <string name="CollieCalls__on_demand">Iniciar chamadas a pedido</string>
+    <string name="CollieCalls__on_demand_description">Arranca o motor de chamadas apenas para chamadas e ações permitidas. Reduz a atividade em segundo plano, mas as chamadas podem demorar mais a ligar.</string>
+    <string name="CollieCalls__engine_lifetime">Depois de iniciado, o motor de chamadas permanece em memória até o processo da aplicação terminar. Esta definição não termina uma chamada em curso nem descarrega o motor após as chamadas. Desativar todas as chamadas impede sempre que o motor arranque num novo processo.</string>
+    <string name="CollieCalls__all_disabled">Todas as chamadas estão desativadas neste dispositivo. Desative a restrição em Definições → Collie → Segurança reforçada → Chamadas para alterar as permissões de chamadas recebidas.</string>
+    <string name="CollieCalls__defaults">Predefinições</string>
+    <string name="CollieCalls__incoming">Chamadas recebidas</string>
+    <string name="CollieCalls__direct_default_description">Aplica-se a contactos individuais, salvo se escolher outra permissão nas definições da conversa. Pode continuar a ligar a um contacto cujas chamadas recebidas estejam bloqueadas.</string>
+    <string name="CollieCalls__groups">Chamadas de grupo</string>
+    <string name="CollieCalls__group_default_description">Aplica-se a chamadas de grupo recebidas, salvo se escolher outra permissão nas definições do grupo. Pode continuar a entrar numa chamada de grupo. Permitir um grupo não permite que os membros lhe liguem em privado.</string>
+    <string name="CollieCalls__allow_incoming">Permitir chamadas recebidas</string>
+    <string name="CollieCalls__block_incoming">Bloquear chamadas recebidas</string>
+    <string name="CollieCalls__allow_group">Permitir chamadas de grupo</string>
+    <string name="CollieCalls__block_group">Bloquear chamadas de grupo</string>
+    <string name="CollieCalls__inherit">Usar predefinição do dispositivo</string>
+    <string name="CollieCalls__inherit_summary">Usar predefinição do dispositivo · %1$s</string>
+    <string name="CollieCalls__default_short">Predefinição</string>
+    <string name="CollieCalls__allow_short">Permitir</string>
+    <string name="CollieCalls__block_short">Bloquear</string>
+    <string name="CollieCalls__direct_override_description">Escolha se este contacto lhe pode ligar. Os bloqueios existentes e as verificações de identidade continuam a aplicar-se. Bloquear chamadas recebidas não o impede de lhe ligar. Alterar esta permissão termina qualquer chamada ativa neste dispositivo.</string>
+    <string name="CollieCalls__group_override_description">Esta permissão aplica-se apenas a chamadas recebidas neste grupo. Pode continuar a entrar numa chamada de grupo. Não altera se os membros lhe podem ligar em privado nem permite chamadas noutros grupos. Alterar esta permissão termina qualquer chamada ativa neste dispositivo.</string>
+    <string name="CollieCalls__loading">A carregar permissões de chamada…</string>
+    <string name="CollieCalls__unavailable">As permissões de chamada estão indisponíveis. As chamadas permanecem bloqueadas até poderem ser lidas.</string>
+    <string name="CollieCalls__save_failed_title">Não foi possível guardar a definição</string>
+    <string name="CollieCalls__save_failed">Não foi possível guardar a alteração. Reveja a definição atual e tente novamente.</string>
+    <string name="CollieCalls__try_again">Tentar novamente</string>
+    <string name="CollieCalls__saving">A guardar…</string>
+</resources>

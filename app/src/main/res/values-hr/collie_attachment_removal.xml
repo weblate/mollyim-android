@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieAttachmentRemoval_action">Ukloni privitke, zadrži poruke</string>
+    <string name="CollieAttachmentRemoval_short_action">Ukloni datoteke</string>
+    <string name="CollieAttachmentRemoval_confirm">Ukloniti privitke?</string>
+    <plurals name="CollieAttachmentRemoval_confirmation">
+        <item quantity="one">Ukloniti %1$d privitak iz poruke na ovom uređaju? Poruka, tekst i reakcije ostat će uz oznaku da je privitak uklonjen.\n\nOvo se ovdje ne može poništiti. Kopije na drugim uređajima, u drugim porukama, u povijesti uređivanja i postojećim sigurnosnim kopijama ostaju sačuvane.</item>
+        <item quantity="few">Ukloniti %1$d privitka iz poruka na ovom uređaju? Poruke, tekst i reakcije ostat će uz oznake da je privitak uklonjen.\n\nOvo se ovdje ne može poništiti. Kopije na drugim uređajima, u drugim porukama, u povijesti uređivanja i postojećim sigurnosnim kopijama ostaju sačuvane.</item>
+        <item quantity="many">Ukloniti %1$d privitaka iz poruka na ovom uređaju? Poruke, tekst i reakcije ostat će uz oznake da je privitak uklonjen.\n\nOvo se ovdje ne može poništiti. Kopije na drugim uređajima, u drugim porukama, u povijesti uređivanja i postojećim sigurnosnim kopijama ostaju sačuvane.</item>
+        <item quantity="other">Ukloniti %1$d privitaka iz poruka na ovom uređaju? Poruke, tekst i reakcije ostat će uz oznake da je privitak uklonjen.\n\nOvo se ovdje ne može poništiti. Kopije na drugim uređajima, u drugim porukama, u povijesti uređivanja i postojećim sigurnosnim kopijama ostaju sačuvane.</item>
+    </plurals>
+    <string name="CollieAttachmentRemoval_remove">Ukloni privitke</string>
+    <string name="CollieAttachmentRemoval_progress">Uklanjanje privitaka</string>
+    <string name="CollieAttachmentRemoval_complete">Poruke zadržane</string>
+    <string name="CollieAttachmentRemoval_partial">Neki privitci su zadržani</string>
+    <string name="CollieAttachmentRemoval_error">Privitke nije bilo moguće ukloniti</string>
+    <string name="CollieAttachmentRemoval_result">Uklonjeno %1$d od %2$d privitaka. Vaše poruke i tekst su zadržani.</string>
+    <string name="CollieAttachmentRemoval_skipped">%1$d privitaka već je uklonjeno ili više ne ispunjava uvjete. %2$d nije bilo moguće ukloniti. Možete odabrati preostale datoteke i pokušati ponovno.</string>
+    <string name="CollieAttachmentRemoval_removed">Privitak uklonjen</string>
+    <string name="CollieAttachmentRemoval_removed_short">Uklonjeno</string>
+    <string name="CollieAttachmentRemoval_interrupted">Radnja prekinuta</string>
+    <string name="CollieAttachmentRemoval_interrupted_message">Radnja je stala prije prikaza rezultata. Neke su stavke možda već uklonjene. Provjerite preostale medije prije ponovnog pokušaja.</string>
+    <string name="CollieAttachmentRemoval_removed_explanation">Ovaj privitak uklonjen je iz ove poruke na ovom uređaju. Poruka i tekst su zadržani.</string>
+    <string name="CollieAttachmentRemoval_unavailable">Ovaj privitak trenutačno nije moguće ukloniti. Poruka nije promijenjena.</string>
+    <string name="CollieAttachmentRemoval_success">Privitak uklonjen. Poruka i tekst zadržani.</string>
+    <string name="CollieAttachmentRemoval_delete_error">Neke stavke nije bilo moguće izbrisati. Provjerite preostale medije prije ponovnog pokušaja.</string>
+</resources>

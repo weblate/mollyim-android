@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RecoveryPinGuard__enter_current_pin">Introdueix el PIN actual</string>
+    <string name="RecoveryPinGuard__incorrect_pin">PIN incorrecte</string>
+    <string name="RecoveryPinGuard__no_pin">Hi ha d\'haver un PIN actual definit i disponible en aquest dispositiu.</string>
+</resources>

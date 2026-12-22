@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieCalls__title">Trucades</string>
+    <string name="CollieCalls__summary">Tria qui et pot trucar, controla l\'inici de trucades o desactiva-les en aquest dispositiu.</string>
+    <string name="CollieCalls__local_description">Aquests ajustos només s\'apliquen a aquest dispositiu. Són independents de silenciar xats i notificacions. Canviar un permís de trucada finalitza qualsevol trucada activa en aquest dispositiu.</string>
+    <string name="CollieCalls__device_restriction">Restricció del dispositiu</string>
+    <string name="CollieCalls__disable_all">Desactiva totes les trucades en aquest dispositiu</string>
+    <string name="CollieCalls__disable_all_description">Atura les trucades entrants i sortints, de grup i els enllaços de trucada. Les excepcions de contacte o grup no poden anul·lar això.</string>
+    <string name="CollieCalls__startup">Inici de trucades</string>
+    <string name="CollieCalls__on_demand">Inicia les trucades sota demanda</string>
+    <string name="CollieCalls__on_demand_description">Inicia el motor de trucades només per a trucades i accions permeses. Redueix l\'activitat en segon pla, però pot fer que triguin més a connectar.</string>
+    <string name="CollieCalls__engine_lifetime">Un cop iniciat, el motor de trucades es manté en memòria fins que acaba el procés de l\'app. Aquest ajust no finalitza la trucada actual ni descarrega el motor després. Desactivar totes les trucades impedeix que s\'iniciï en un procés nou.</string>
+    <string name="CollieCalls__all_disabled">Totes les trucades estan desactivades en aquest dispositiu. Desactiva la restricció a Ajustos → Collie → Seguretat reforçada → Trucades per canviar els permisos de trucades entrants.</string>
+    <string name="CollieCalls__defaults">Per defecte del dispositiu</string>
+    <string name="CollieCalls__incoming">Trucades entrants</string>
+    <string name="CollieCalls__direct_default_description">S\'aplica a contactes individuals tret que triïs un altre permís als ajustos del xat. Pots continuar trucant a un contacte amb les trucades entrants bloquejades.</string>
+    <string name="CollieCalls__groups">Trucades de grup</string>
+    <string name="CollieCalls__group_default_description">S\'aplica a trucades entrants de grup tret que triïs un altre permís als ajustos del grup. Pots continuar unint-te a trucades de grup. Permetre un grup no permet que els seus membres et truquin en privat.</string>
+    <string name="CollieCalls__allow_incoming">Permet trucades entrants</string>
+    <string name="CollieCalls__block_incoming">Bloqueja trucades entrants</string>
+    <string name="CollieCalls__allow_group">Permet trucades de grup</string>
+    <string name="CollieCalls__block_group">Bloqueja trucades de grup</string>
+    <string name="CollieCalls__inherit">Per defecte del dispositiu</string>
+    <string name="CollieCalls__inherit_summary">Per defecte del dispositiu · %1$s</string>
+    <string name="CollieCalls__default_short">Per defecte</string>
+    <string name="CollieCalls__allow_short">Permet</string>
+    <string name="CollieCalls__block_short">Bloqueja</string>
+    <string name="CollieCalls__direct_override_description">Tria si aquest contacte et pot trucar. Els bloquejos i comprovacions d\'identitat existents continuen aplicant-se. Bloquejar trucades entrants no impedeix que hi truquis. Canviar aquest permís finalitza qualsevol trucada activa.</string>
+    <string name="CollieCalls__group_override_description">Aquest permís només s\'aplica a trucades entrants d\'aquest grup. Pots continuar unint-te a trucades de grup. No canvia si els membres et poden trucar en privat ni afecta altres grups. Canviar-lo finalitza qualsevol trucada activa.</string>
+    <string name="CollieCalls__loading">Carregant permisos…</string>
+    <string name="CollieCalls__unavailable">Els permisos de trucada no estan disponibles. Les trucades es mantenen bloquejades fins que es puguin llegir.</string>
+    <string name="CollieCalls__save_failed_title">No s\'ha pogut desar l\'ajust de trucada</string>
+    <string name="CollieCalls__save_failed">No s\'ha pogut desar el canvi. Revisa l\'ajust actual i torna-ho a provar.</string>
+    <string name="CollieCalls__try_again">Torna-ho a provar</string>
+    <string name="CollieCalls__saving">S\'està desant…</string>
+</resources>

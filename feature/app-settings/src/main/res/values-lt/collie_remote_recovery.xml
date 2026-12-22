@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RemoteRecoverySettings__title">Nuotolinis užrakinimas ir ištrynimas</string>
+    <string name="RemoteRecoverySettings__summary">Užrakinkite „Collie“ arba ištrinkite jos duomenis iš kompiuterio.</string>
+    <string name="RemoteRecoverySettings__description">Jei prarasite šį telefoną, per „Collie Pack“ kompiuteryje užrakinkite „Collie“ arba ištrinkite visus jos duomenis. Tai veikia ir atsiejus telefoną nuo „Signal“.</string>
+    <string name="RemoteRecoverySettings__auth_prompt">Atrakinkite nuotoliniams nustatymams keisti</string>
+    <string name="RemoteRecoverySettings__scan">Nuskaityti kodą iš „Collie Pack“</string>
+    <string name="RemoteRecoverySettings__scan_summary">„Collie Pack“ atverkite „Nuotolinis užrakinimas ir ištrynimas“ ir pasirinkite „Pridėti telefoną“.</string>
+    <string name="RemoteRecoverySettings__enter_key">Įvesti kodą ranka</string>
+    <string name="RemoteRecoverySettings__key_dialog_title">Kodas iš „Collie Pack“</string>
+    <string name="RemoteRecoverySettings__key_dialog_label">Kodas</string>
+    <string name="RemoteRecoverySettings__invalid_key">Tai ne kodas iš „Collie Pack“.</string>
+    <string name="RemoteRecoverySettings__key_dialog_action">Suporuoti</string>
+    <string name="RemoteRecoverySettings__old_pairing">Šis telefonas vis dar naudoja ankstesnę sąranką. Suporuokite jį dar kartą, kad ją pakeistumėte.</string>
+    <string name="RemoteRecoverySettings__status_choose">Suporuota. Pasirinkite, ką gali daryti jūsų kompiuteris.</string>
+    <string name="RemoteRecoverySettings__status_address">Laukiama adreso iš jūsų pranešimų programėlės.</string>
+    <string name="RemoteRecoverySettings__status_approve">Patvirtinkite šį telefoną „Collie Pack“. Patikrinkite, ar ten rodomas tas pats telefono kodas.</string>
+    <string name="RemoteRecoverySettings__status_ready">Paruošta</string>
+    <string name="RemoteRecoverySettings__status_title">Būsena</string>
+    <string name="RemoteRecoverySettings__phone_code">Telefono kodas</string>
+    <string name="RemoteRecoverySettings__computer_code">Kompiuterio kodas</string>
+    <string name="RemoteRecoverySettings__lock_title">Nuotolinis užrakinimas</string>
+    <string name="RemoteRecoverySettings__lock_summary">Užrakinti „Collie“. Ji vėl atrakinama slaptafraze.</string>
+    <string name="RemoteRecoverySettings__lock_requires_passphrase">Pirmiausia Privatumo nustatymuose įjunkite slaptafrazės užraktą.</string>
+    <string name="RemoteRecoverySettings__erase_title">Nuotolinis ištrynimas</string>
+    <string name="RemoteRecoverySettings__erase_summary">Visam laikui ištrinti visus „Collie“ duomenis šiame telefone.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_title">Leisti nuotolinį ištrynimą?</string>
+    <string name="RemoteRecoverySettings__erase_confirm_body">Jūsų kompiuteris galės ištrinti visas „Collie“ žinutes, raktus ir nustatymus šiame telefone čia neklausdamas. To negalima atšaukti. „Signal“ atsarginė kopija yra atskira ir už jus nekuriama.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_action">Leisti</string>
+    <string name="RemoteRecoverySettings__copy_details">Kopijuoti suporavimo duomenis</string>
+    <string name="RemoteRecoverySettings__copy_details_summary">Įklijuokite juos į „Collie Pack“, jei telefonas ten neatsiranda.</string>
+    <string name="RemoteRecoverySettings__copied">Nukopijuota</string>
+    <string name="RemoteRecoverySettings__remove">Šalinti suporavimą</string>
+    <string name="RemoteRecoverySettings__remove_confirm_title">Pašalinti suporavimą?</string>
+    <string name="RemoteRecoverySettings__remove_confirm_body">Jūsų kompiuteris nebegalės užrakinti „Collie“ ar ištrinti jos duomenų šiame telefone.</string>
+    <string name="RemoteRecoverySettings__remove_confirm_action">Šalinti</string>
+    <string name="RemoteRecoverySettings__delivery_note">Komandos pasiekia telefoną, kai jis prisijungęs prie interneto. „Collie Pack“ gali parodyti, kad komanda išsiųsta, bet ne tai, ar telefonas ją įvykdė. Atšauktas ištrynimas dar apie 6 valandas gali įvykti, jei jau buvo išsiųstas.</string>
+    <string name="RemoteRecoverySettings__scan_instructions">Nuskaitykite kodą, kurį „Collie Pack“ rodo skiltyje „Nuotolinis užrakinimas ir ištrynimas“.</string>
+    <string name="RemoteRecoverySettings__error_no_push">Pirmiausia „Collie“ nustatykite tiesioginius pranešimus.</string>
+    <string name="RemoteRecoverySettings__error_no_account">Pirmiausia šiame telefone užregistruokite arba susiekite „Signal“.</string>
+    <string name="RemoteRecoverySettings__error_save_failed">Nepavyko įrašyti pakeitimo. Bandykite dar kartą.</string>
+</resources>

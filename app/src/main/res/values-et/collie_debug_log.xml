@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieDebugLog__info_banner">Salvesta silumislogist koopia. Soovi korral saad seda Collie toega jagada.</string>
+    <string name="CollieDebugLog__open_support">Ava Collie tugi</string>
+    <string name="CollieDebugLog__save_button">Salvesta silumislogi</string>
+    <string name="CollieDebugLog__share_button">Jaga</string>
+    <string name="CollieDebugLog__saved_title">Silumislogi salvestatud</string>
+    <string name="CollieDebugLog__saved_subtitle">%1$s · %2$s</string>
+    <string name="CollieDebugLog__open_file">Ava</string>
+    <string name="CollieDebugLog__copy_name">Kopeeri nimi</string>
+    <string name="CollieDebugLog__copied">Kopeeritud</string>
+    <string name="CollieDebugLog__error_save">Silumislogi ei saanud salvestada. Palun proovi uuesti.</string>
+    <string name="CollieDebugLog__error_share">Silumislogi ei saanud jagamiseks ette valmistada. Palun proovi uuesti.</string>
+    <string name="CollieDebugLog__error_no_text_viewer">Tekstifailide avamiseks pole ühtegi rakendust paigaldatud.</string>
+    <string name="CollieDebugLog__error_no_browser">Collie toe avamiseks pole brauserit paigaldatud.</string>
+    <string name="CollieDebugLog__dismiss_error">Sulge</string>
+    <string name="CollieDebugLog__share_chooser_title">Jaga silumislogi</string>
+    <string name="CollieDebugLog__email_chooser_title">Saada tugikiri</string>
+    <string name="CollieDebugLog__clipboard_label">Silumislogi failinimi</string>
+    <string name="CollieDebugLog__self_verification_title">Automaatne võtmekinnitus pole praegu saadaval</string>
+    <string name="CollieDebugLog__self_verification_body">Automaatset võtmekinnitust ei saanud selles seadmes lõpule viia. Diagnostiliste üksikasjade vaatamiseks ava kohalik silumislogi või võta abi saamiseks ühendust Collie toega.</string>
+    <string name="CollieDebugLog__open_debug_log">Ava silumislogi</string>
+    <string name="CollieDebugLog__no_thanks">Tänan, ei</string>
+    <string name="CollieDebugLog__contact_support_title">Silumislogi</string>
+    <string name="CollieDebugLog__contact_support_body">Salvesta silumislogist koopia. Soovi korral saad seda Collie toega jagada.</string>
+    <string name="CollieDebugLog__help_include_local_log_note">Silumislogi jääb sellesse seadmesse, kuni sa seda jagad.</string>
+    <string name="CollieDebugLog__help_email_debug_log_attached">Silumislogi manustatud: %1$s</string>
+    <string name="CollieDebugLog__help_could_not_prepare_log">Silumislogi ei saanud ette valmistada. Saad selle salvestada menüüst Abi &gt; Silumislogi.</string>
+</resources>

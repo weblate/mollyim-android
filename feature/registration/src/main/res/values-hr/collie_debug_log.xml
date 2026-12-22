@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieRegistrationDebugLog__title">Zapisnik pogrešaka</string>
+    <string name="CollieRegistrationDebugLog__body">Spremite kopiju zapisnika otklanjanja pogrešaka. Možete je podijeliti s podrškom za Collie ako želite.</string>
+    <string name="CollieRegistrationDebugLog__open_debug_log">Otvori zapisnik</string>
+    <string name="CollieRegistrationDebugLog__open_collie_support">Otvori podršku za Collie</string>
+    <string name="CollieRegistrationDebugLog__no_thanks">Ne, hvala</string>
+</resources>

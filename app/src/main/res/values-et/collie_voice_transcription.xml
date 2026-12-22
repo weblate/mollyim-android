@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceTranscription__model_busy">Mudeli seadistamine on pooleli. Proovi varsti uuesti.</string>
+    <string name="CollieVoiceTranscription__transcribe">Transkribeeri häälsõnum</string>
+    <string name="CollieVoiceTranscription__transcribe_short">Transkribeeri</string>
+    <string name="CollieVoiceTranscription__install_model">Paigalda transkriptsioonimudel</string>
+    <string name="CollieVoiceTranscription__install_model_short">Paigalda mudel</string>
+    <string name="CollieVoiceTranscription__install_model_description">Paigalda häälsõnumite transkribeerimiseks seadmesisene mudel</string>
+    <string name="CollieVoiceTranscription__model_sheet_title">Seadmesisesed ärakirjad</string>
+    <string name="CollieVoiceTranscription__installing_model">Mudeli paigaldamine…</string>
+    <string name="CollieVoiceTranscription__activating_model">Mudeli aktiveerimine…</string>
+    <string name="CollieVoiceTranscription__checking_model">Mudeli kontrollimine…</string>
+    <string name="CollieVoiceTranscription__model_choice_description">Laadi mudel alla või vali esmalt kõnemudeli fail ja seejärel kõneaktiivsuse mudeli fail.</string>
+    <string name="CollieVoiceTranscription__model_attribution">Kõnetuvastus: tinyasr (dkaraush ja kaasautorid), GPL-3.0-or-later. Kõneaktiivsuse tuvastamine: Silero VAD. Mudelikaart: https://huggingface.co/TelegramMessenger/TinyASR</string>
+    <string name="CollieVoiceTranscription__download_model">Laadi mudel alla</string>
+    <string name="CollieVoiceTranscription__import_model">Vali mudelifailid</string>
+    <string name="CollieVoiceTranscription__model_paused">Mudeli allalaadimine peatatud</string>
+    <string name="CollieVoiceTranscription__pause">Peata</string>
+    <string name="CollieVoiceTranscription__resume">Jätka</string>
+    <string name="CollieVoiceTranscription__cancel_model_install">Loobu mudeli paigaldamisest</string>
+    <string name="CollieVoiceTranscription__model_unavailable">Transkriptsioonimudel pole saadaval.</string>
+    <string name="CollieVoiceTranscription__manage_model">Halda mudelit</string>
+    <string name="CollieVoiceTranscription__transcribing">Häälsõnumi transkribeerimine…</string>
+    <string name="CollieVoiceTranscription__transcribing_short">Transkribeerimine…</string>
+    <string name="CollieVoiceTranscription__streaming_transcript">Transkribeerimine käib</string>
+    <string name="CollieVoiceTranscription__cancel">Loobu</string>
+    <string name="CollieVoiceTranscription__failed">Transkribeerimist ei saanud lõpule viia.</string>
+    <string name="CollieVoiceTranscription__retry">Proovi uuesti</string>
+    <string name="CollieVoiceTranscription__transcript">Ärakiri</string>
+    <string name="CollieVoiceTranscription__time_markers">Ajamärkide eelvaade</string>
+    <string name="CollieVoiceTranscription__copy">Kopeeri</string>
+    <string name="CollieVoiceTranscription__copied">Kopeeritud</string>
+    <string name="CollieVoiceTranscription__copy_transcript">Kopeeri kogu ärakiri</string>
+    <string name="CollieVoiceTranscription__expand">Laienda ärakirja</string>
+    <string name="CollieVoiceTranscription__collapse">Ahenda ärakirja</string>
+    <string name="CollieVoiceTranscription__show_more">Näita kogu ärakirja</string>
+    <string name="CollieVoiceTranscription__show_more_short">Rohkem</string>
+    <string name="CollieVoiceTranscription__show_less_short">Vähem</string>
+    <string name="CollieVoiceTranscription__seek_at">Hüppa helis kohale %1$s</string>
+    <string name="CollieVoiceTranscription__playing_segment">Praegu mängib</string>
+    <string name="CollieVoiceTranscription__expanded_state">Laiendatud</string>
+    <string name="CollieVoiceTranscription__collapsed_state">Ahendatud</string>
+    <string name="CollieVoiceTranscription__no_speech">Kõnet ei tuvastatud</string>
+</resources>

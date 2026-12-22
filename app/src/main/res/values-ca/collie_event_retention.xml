@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TimerNoticeRetention__title">Avisos de canvi de temporitzador</string>
+    <string name="TimerNoticeRetention__description">Només s\'aplica als avisos nous en aquest dispositiu. Un avís que desactiva el temporitzador utilitza el temporitzador anterior.</string>
+    <string name="TimerNoticeRetention__device_default">Per defecte del dispositiu</string>
+    <string name="TimerNoticeRetention__device_default_summary">Per defecte del dispositiu · %1$s</string>
+    <string name="TimerNoticeRetention__device_default_short">Per defecte</string>
+    <string name="TimerNoticeRetention__keep">Conserva els avisos</string>
+    <string name="TimerNoticeRetention__keep_short">Conserva</string>
+    <string name="TimerNoticeRetention__expire">Caduca els avisos</string>
+    <string name="TimerNoticeRetention__expire_short">Caduca</string>
+</resources>

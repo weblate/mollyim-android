@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TextFiltersDialog__title">Tekstifiltrid</string>
+    <string name="TextFiltersDialog__description">Sobivad sõnumid ahendatakse avatud vestluses, kuni sa need avad. Nende tekst võib siiski ilmuda otsingus, teavitustes, vestluste eelvaadetes ja vastustes, mis neid tsiteerivad.</string>
+    <string name="TextFiltersDialog__add_label">Lisa sõna või fraas</string>
+    <string name="TextFiltersDialog__add_placeholder">nt spoiler</string>
+    <string name="TextFiltersDialog__add_button">Lisa</string>
+    <string name="TextFiltersDialog__add_button_disabled_state">Sisesta esmalt sõna või fraas</string>
+    <string name="TextFiltersDialog__duplicate_notice">Juba lisatud</string>
+    <plurals name="TextFiltersDialog__active_header">
+        <item quantity="one">Aktiivne filter (%d)</item>
+        <item quantity="other">Aktiivsed filtrid (%d)</item>
+    </plurals>
+    <string name="TextFiltersDialog__empty_state">Filtreid pole veel. Lisa ülal sõna või fraas.</string>
+    <string name="TextFiltersDialog__clear_all">Tühjenda kõik</string>
+    <string name="TextFiltersDialog__remove_rule_cd">Eemalda filter %1$s</string>
+    <string name="TextFiltersDialog__remove_rule_action">Eemalda filter</string>
+    <string name="TextFiltersDialog__edit_as_plain_text">Muuda lihttekstina</string>
+    <string name="TextFiltersDialog__plain_text_hint">Üks sõna või fraas rea kohta</string>
+    <string name="TextFiltersDialog__plain_text_expanded_state">Laiendatud</string>
+    <string name="TextFiltersDialog__plain_text_collapsed_state">Ahendatud</string>
+    <string name="TextFiltersDialog__inherited_global_title">Aktiivsed ka üldfiltritest</string>
+    <string name="TextFiltersDialog__inherited_global_description">Kirjutuskaitstud reeglid, mida hallatakse Collie sätetes.</string>
+    <string name="TextFiltersDialog__inherited_rule_cd">Üldfilter %1$s (kirjutuskaitstud)</string>
+    <string name="TextFiltersDialog__save">Salvesta</string>
+    <string name="TextFiltersDialog__rules">Sõnad ja fraasid</string>
+    <string name="ChatTextFiltersRow__description">Lisa filtrid sellele vestlusele selles seadmes.</string>
+    <string name="ChatTextFiltersRow__off">Väljas</string>
+    <plurals name="ChatTextFiltersRow__active_count">
+        <item quantity="one">%d filter</item>
+        <item quantity="other">%d filtrit</item>
+    </plurals>
+    <string name="ConversationTextFilters__reveal">Näita filtreeritud sõnumit</string>
+    <string name="ConversationTextFilters__hide_again">Peida uuesti</string>
+</resources>

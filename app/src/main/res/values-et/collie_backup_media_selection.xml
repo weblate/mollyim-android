@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupMediaSelection__title">Vali selle varukoopia meedia</string>
+    <string name="BackupMediaSelection__description">Sõnumite tekst, pealdised, kleepsusõnumid ja vestluste taustapildid jäävad alles. Välja jäetud manused kuvatakse pärast taastamist mittesaadavatena.</string>
+    <string name="BackupMediaSelection__none_selected">Kõik loetletud meediakategooriad jäetakse sellest varukoopiast välja.</string>
+    <string name="BackupMediaSelection__photos">Fotod ja pildi eelvaated</string>
+    <string name="BackupMediaSelection__videos">Videod</string>
+    <string name="BackupMediaSelection__audio">Heli- ja häälsõnumid</string>
+    <string name="BackupMediaSelection__files">Muud failid</string>
+    <string name="BackupMediaSelection__connection_changed">Barkupi ühendus muutus. Varundamise alustamiseks ava Barkup uuesti.</string>
+    <string name="BackupMediaSelection__queueing">Varukoopia järjekorda…</string>
+    <string name="BackupMediaSelection__rotation_in_progress">Varukoopia taastevõtit uuendatakse. Proovi uuesti, kui uuendamine on lõppenud.</string>
+    <string name="BackupMediaSelection__queue_failed">Varukoopiat ei saanud järjekorda panna. Proovi uuesti.</string>
+</resources>

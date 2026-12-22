@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieHowlDebugLog__upload_action">Tải lên được mã hóa</string>
+    <string name="CollieHowlDebugLog__dialog_title">Tải lên nhật ký gỡ lỗi được mã hóa</string>
+    <string name="CollieHowlDebugLog__dialog_message">Nhật ký gỡ lỗi đã lọc thông tin cá nhân của bạn sẽ được nén gzip và mã hóa trên thiết bị này bằng age v1 (X25519) trước khi tải lên hộp nhận Collie Howl đã cấu hình (tối đa 5 MiB).</string>
+    <string name="CollieHowlDebugLog__endpoint_hint">URL hộp nhận (HTTPS)</string>
+    <string name="CollieHowlDebugLog__recipient_hint">Khóa công khai age người nhận (age1…)</string>
+    <string name="CollieHowlDebugLog__key_id_hint">ID khóa (tùy chọn; mặc định theo người nhận)</string>
+    <string name="CollieHowlDebugLog__upload_confirm">Mã hóa &amp; tải lên</string>
+    <string name="CollieHowlDebugLog__receipt_title">Đã tải lên nhật ký gỡ lỗi được mã hóa</string>
+    <string name="CollieHowlDebugLog__receipt_subtitle">Hết hạn %1$s · %2$s</string>
+    <string name="CollieHowlDebugLog__copy_id">Sao chép ID</string>
+    <string name="CollieHowlDebugLog__copy_receipt">Sao chép chi tiết</string>
+    <string name="CollieHowlDebugLog__clipboard_id_label">ID biên nhận nhật ký gỡ lỗi Howl</string>
+    <string name="CollieHowlDebugLog__clipboard_details_label">Biên nhận nhật ký gỡ lỗi Howl</string>
+    <string name="CollieHowlDebugLog__error_invalid_config">Nhập URL hộp nhận HTTPS, khóa công khai age1… của người nhận và ID khóa hợp lệ.</string>
+    <string name="CollieHowlDebugLog__error_too_large">Nhật ký gỡ lỗi đã mã hóa vượt giới hạn tải lên 5 MiB. Hãy lưu hoặc chia sẻ cục bộ.</string>
+    <string name="CollieHowlDebugLog__error_redirect">Tải lên bị từ chối vì URL hộp nhận trả về chuyển hướng HTTP.</string>
+    <string name="CollieHowlDebugLog__error_rate_limited">Hộp nhận đang giới hạn tốc độ tải lên. Vui lòng đợi rồi thử lại.</string>
+    <string name="CollieHowlDebugLog__error_quota">Dung lượng hộp nhận đã đầy. Hãy lưu hoặc chia sẻ nhật ký gỡ lỗi cục bộ.</string>
+    <string name="CollieHowlDebugLog__error_network">Không thể kết nối hộp nhận bằng cài đặt mạng của Collie. Vui lòng thử lại.</string>
+    <string name="CollieHowlDebugLog__error_upload">Tải lên nhật ký gỡ lỗi được mã hóa thất bại. Vui lòng kiểm tra thông tin hộp nhận rồi thử lại.</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupMediaSelection__title">Pasirinkite kopijos failus</string>
+    <string name="BackupMediaSelection__description">Žinučių tekstas, prierašai, lipdukų žinutės ir pokalbių fonai išsaugomi. Neįtraukti žinučių priedai po atkūrimo bus rodomi kaip nepasiekiami.</string>
+    <string name="BackupMediaSelection__none_selected">Visos išvardytos žinučių medijos kategorijos nebus įtrauktos į šią atsarginę kopiją.</string>
+    <string name="BackupMediaSelection__photos">Nuotraukos ir vaizdų peržiūros</string>
+    <string name="BackupMediaSelection__videos">Vaizdo įrašai</string>
+    <string name="BackupMediaSelection__audio">Garso įrašai ir balso žinutės</string>
+    <string name="BackupMediaSelection__files">Kiti failai</string>
+    <string name="BackupMediaSelection__connection_changed">„Barkup“ ryšys pasikeitė. Iš naujo atverkite „Barkup“, kad pradėtumėte atsarginę kopiją.</string>
+    <string name="BackupMediaSelection__queueing">Pridedama į eilę…</string>
+    <string name="BackupMediaSelection__rotation_in_progress">Atsarginių kopijų atkūrimo raktas atnaujinamas. Bandykite dar kartą, kai atnaujinimas baigsis.</string>
+    <string name="BackupMediaSelection__queue_failed">Nepavyko suplanuoti kopijos. Bandykite dar kartą.</string>
+</resources>
