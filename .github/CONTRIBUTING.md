@@ -3,6 +3,10 @@
 Fork pull requests are welcome. This guide gets you from a local checkout to a
 debug APK and a pull request.
 
+Before starting a larger change, discuss it in the
+[Collie Matrix room](https://matrix.to/#/#collieim:worldethicaldataforum.org)
+or open an issue so we can align on scope early.
+
 ## Set up the build
 
 Install JDK 21 and point `JAVA_HOME` at it. If you use Android Studio, select
@@ -46,21 +50,26 @@ keep the other JVM flags. If memory is tight, try `--max-workers=2` as well.
 
 ## Open a pull request
 
+Keep pull requests well scoped—one feature or fix per PR. Stacked pull requests
+are welcome when breaking up larger work.
+
 1. Fork the repository, create a branch from `main`, and push your changes to
    your fork.
-2. Open a pull request against `0cwa/collieim-android:main`. Describe what
+2. Add a `Layer: <name>` trailer to each non-merge commit, naming an entry in
+   [tooling/layers.toml](../tooling/layers.toml) (for example, `Layer: docs` or
+   `Layer: settings`). The Layer trailers check runs on pull requests.
+3. Open a pull request against `0cwa/collieim-android:main`. Describe what
    changed and which tests you ran. Screenshots are welcome for UI changes and
    optional for outside contributors.
-3. GitHub Actions may wait for a maintainer to approve workflow runs from a
+4. GitHub Actions may wait for a maintainer to approve workflow runs from a
    first-time contributor. If the PR shows “Awaiting approval,” a maintainer
    can review the changes and approve the runs. See
    [GitHub's workflow approval guide](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/approve-runs-from-forks).
 
-You can submit a fork PR without GPG or SSH commit-signing keys or `Layer:`
-trailers. Maintainers handle GitHub-signed squash merges and add the
-appropriate `Layer:` scope to the landed commit. While the existing Layer
-trailers check is still enforced on fork PRs, a maintainer will handle that
-check with you. The local Git hooks and preflight are maintainer tools.
+You can submit a fork PR without GPG or SSH commit-signing keys; a maintainer
+can help if signing or `Layer:` trailers need adjustments. Maintainers land PRs
+with a merge commit (not squash or rebase) so every commit keeps its `Layer:`
+trailer. The local Git hooks and preflight script are maintainer tools.
 
 ## Translate Collie
 
