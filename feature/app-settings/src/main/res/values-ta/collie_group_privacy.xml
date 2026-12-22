@@ -13,7 +13,7 @@
     <string name="GroupPrivacySettings__ask">ஒவ்வொரு முறையும் கேள்</string>
     <string name="GroupPrivacySettings__ask_description">இச்சாதனத்தில் பயன்படுத்தும் முன் ஒவ்வொரு புதிய குழுச் சேர்க்கையையும் ஆய்வுசெய்.</string>
     <string name="GroupPrivacySettings__local_scope">இக்கட்டுப்பாடுகள் இந்த Collie நிறுவலுக்கு மட்டுமே. சேவையில் யாரேனும் உங்கள் கணக்கைச் சேர்ப்பதைத் தடுக்காது; இணைக்கப்பட்ட சாதனங்களின் செயல்பாட்டையும் மாற்றாது.</string>
-    <string name="GroupPrivacySettings__review_scope">அமைப்பை மாற்றினாலும் நிறுத்திவைக்கப்பட்ட குழுக்கள் அப்படியே இருக்கும். ஆய்வுசெய்யத் திறக்கவும். ஏற்பு தேவைப்படும் அழைப்பிதழ்களுக்கு இன்னும் ஒப்புதல் தேவை.</string>
+    <string name="GroupPrivacySettings__review_scope">இவ்வமைப்பை மாற்றினாலும் ஆய்வுக்கு நிறுத்திவைக்கப்பட்ட குழுக்கள் அப்படியே இருக்கும். ஆய்வுசெய்யக் குழுவைத் திறக்கவும். ஏற்கனவே ஏற்பு தேவைப்படும் அழைப்பிதழ்களுக்கு, நீங்கள் தேர்ந்தெடுத்தவரிடமிருந்து வந்தாலும், உங்கள் ஒப்புதல் இன்னும் தேவைப்படும்.</string>
     <string name="GroupPrivacySettings__contacts_permission">தொடர்பு அனுமதி அணையில் உள்ளது. யார் சேமிக்கப்பட்டுள்ளனர் என Collie அறியாது; எனவே ஆய்வு தேவைப்படும். Android அமைப்புகளில் அனுமதிக்கலாம்.</string>
     <string name="GroupPrivacySettings__unknown_actor">யார் சேர்த்தனர் என Collie-ஆல் அறிய முடியாவிட்டால் ஆய்வு தேவைப்படும். தேர்வுசெய்வது தடைகளை மீறாது.</string>
     <string name="GroupPrivacySettings__chosen_people">தேர்ந்தெடுத்தோர்</string>

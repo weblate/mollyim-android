@@ -26,7 +26,7 @@
     <string name="CollieCalls__allow_short">Tillat</string>
     <string name="CollieCalls__block_short">Blokker</string>
     <string name="CollieCalls__direct_override_description">Velg om denne kontakten kan ringe deg. Eksisterende blokkeringer og identitetskontroller gjelder fortsatt. Å blokkere innkommende anrop hindrer deg ikke i å ringe dem. Endring av denne tillatelsen avslutter pågående anrop på denne enheten.</string>
-    <string name="CollieCalls__group_override_description">Denne tillatelsen gjelder bare innkommende anrop i denne gruppen. Du kan fortsatt velge å bli med i et gruppeanrop. Den endrer ikke om medlemmer kan ringe deg privat, eller tillater anrop i andre grupper. Endring av denne tillatelsen avslutter pågående anrop på denne enheten.</string>
+    <string name="CollieCalls__group_override_description">Denne tillatelsen gjelder bare innkommende anrop i denne gruppen. Du kan fortsatt velge å bli med i et gruppeanrop. Den endrer ikke om medlemmer kan ringe deg privat, og tillater ikke anrop i andre grupper. Endring av denne tillatelsen avslutter pågående anrop på denne enheten.</string>
     <string name="CollieCalls__loading">Laster anropstillatelser…</string>
     <string name="CollieCalls__unavailable">Anropstillatelser er utilgjengelige. Anrop forblir blokkert til de kan leses.</string>
     <string name="CollieCalls__save_failed_title">Kunne ikke lagre anropsinnstilling</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="CollieCalls__title">Κλήσεις</string>
-    <string name="CollieCalls__summary">Επίλεξε ποιος μπορεί να σε καλέσει, έλεγξε την εκκίνηση κλήσεων ή απενεργοποίησε τις κλήσεις σε αυτή τη συσκευή.</string>
+    <string name="CollieCalls__summary">Επίλεξε ποιος μπορεί να σε καλέσει, ρύθμισε την εκκίνηση κλήσεων ή απενεργοποίησε τις κλήσεις σε αυτή τη συσκευή.</string>
     <string name="CollieCalls__local_description">Αυτές οι ρυθμίσεις ισχύουν μόνο για αυτή τη συσκευή. Είναι ξεχωριστές από τη σίγαση συνομιλιών και τις ρυθμίσεις ειδοποιήσεων. Η αλλαγή δικαιώματος κλήσης τερματίζει τυχόν τρέχουσα κλήση σε αυτή τη συσκευή.</string>
     <string name="CollieCalls__device_restriction">Περιορισμός συσκευής</string>
     <string name="CollieCalls__disable_all">Απενεργοποίηση όλων των κλήσεων σε αυτή τη συσκευή</string>

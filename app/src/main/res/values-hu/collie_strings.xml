@@ -77,8 +77,8 @@
     <string name="BarkupSettings__connect_to">Párosítod ezzel: %1$s?</string>
     <string name="BarkupSettings__pair_and_enable">Párosítás és bekapcsolás</string>
     <string name="BarkupSettings__connecting">Párosítás…</string>
-    <string name="BarkupSettings__pairing_failed">Nem sikerült megerősíteni a párosítást. Ellenőrizd a kiszolgáló-kapcsolatot, és kérj friss ajánlatot.</string>
-    <string name="BarkupSettings__offer_unavailable">Ez az ajánlat lejárt vagy már felhasználták. Kérj friss ajánlatot a Barkup-kiszolgálódtól.</string>
+    <string name="BarkupSettings__pairing_failed">Nem sikerült megerősíteni a párosítást. Ellenőrizd a kiszolgáló-kapcsolatot, és kérj friss párosítási kódot.</string>
+    <string name="BarkupSettings__offer_unavailable">Ez a párosítási kód lejárt vagy már felhasználták. Kérj friss kódot a Barkup-kiszolgálódtól.</string>
     <string name="BarkupSettings__backup_pending">Mentés folyamatban</string>
     <string name="BarkupSettings__backup_failed">A biztonsági mentés nem fejeződött be. Próbáld újra, ha a kiszolgáló elérhető.</string>
     <string name="BarkupSettings__no_backup">Még nincs mentés.</string>

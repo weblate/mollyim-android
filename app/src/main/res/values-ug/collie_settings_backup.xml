@@ -20,7 +20,7 @@
     <string name="SettingsBackup__included">V2 زاپاسىڭىزغا ئاللىقاچان كىرگۈزۈلگەن</string>
     <string name="SettingsBackup__export_help">ئايرىم .collie-settings ھۆججىتىدە ساقلايدىغانلارنى تاللاڭ. كېيىنكى قەدەمدە ئىم ئىبارە قۇرىسىز.</string>
     <string name="SettingsBackup__auto_help">ھەر بىر V2 زاپاس يېنىدا ئايرىم شىفىرلىق ھۆججەت ساقلاڭ. بۇ نۇسخىنى ئەسلىگە كەلتۈرۈش ئاچقۇچىڭىز قوغدايدۇ. ئەسلىگە كەلتۈرۈشتىن بۇرۇن بۇ تەڭشەكلەرنى تەكشۈرىسىز.</string>
-    <string name="SettingsBackup__auto_stop">كەلگۈسى نۇسخىلارنى توختىتىش ئۈچۈن بارلىق تۈرلەرنى تازىلاڭ. مەۋجۇت ھۆججەتلەر زاپاس قىسقۇچىدا قالىدۇ.</string>
+    <string name="SettingsBackup__auto_stop">كەلگۈسى نۇسخىلارنى توختىتىش ئۈچۈن بارلىق تۈرلەرنىڭ بەلگىسىنى ئېلىۋېتىڭ. مەۋجۇت ھۆججەتلەر زاپاس قىسقۇچىدا قالىدۇ.</string>
     <string name="SettingsBackup__auto_saved">ئاپتوماتىك نۇسخىلار يېڭىلاندى</string>
     <string name="SettingsBackup__auto_stopped">ئاپتوماتىك نۇسخىلار تاقالدى</string>
     <string name="SettingsBackup__auto_start">تاللاشنى ساقلا</string>

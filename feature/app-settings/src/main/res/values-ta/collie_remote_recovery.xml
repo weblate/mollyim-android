@@ -32,7 +32,7 @@
     <string name="RemoteRecoverySettings__copied">நகலெடுக்கப்பட்டது</string>
     <string name="RemoteRecoverySettings__remove">இணைப்பை அகற்று</string>
     <string name="RemoteRecoverySettings__remove_confirm_title">இணைப்பை அகற்றவா?</string>
-    <string name="RemoteRecoverySettings__remove_confirm_body">உங்கள் கணினியால் இனி Collie-ஐப் பூட்டவோ தரவை அழிக்கவோ முடியாது.</string>
+    <string name="RemoteRecoverySettings__remove_confirm_body">இத்தொலைபேசியில் உள்ள Collie-ஐப் பூட்டவோ அதன் தரவை அழிக்கவோ உங்கள் கணினியால் இனி முடியாது.</string>
     <string name="RemoteRecoverySettings__remove_confirm_action">அகற்று</string>
     <string name="RemoteRecoverySettings__delivery_note">தொலைபேசி இணைப்பில் இருக்கும்போது கட்டளைகள் வரும். அனுப்பப்பட்டதை Collie Pack காட்டும், ஆனால் செயல்பட்டதைக் காட்டாது. ரத்துசெய்த அழிப்பும் ஏற்கனவே அனுப்பியிருந்தால் சுமார் 6 மணிநேரம் வரை இயங்கலாம்.</string>
     <string name="RemoteRecoverySettings__scan_instructions">தொலை பூட்டும் அழிப்பும் கீழ் Collie Pack காட்டும் குறியீட்டை ஸ்கேன் செய்யவும்.</string>

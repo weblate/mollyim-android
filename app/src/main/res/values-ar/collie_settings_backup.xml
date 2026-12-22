@@ -20,7 +20,7 @@
     <string name="SettingsBackup__included">مُضمَّن بالفعل في نسختك الاحتياطية V2</string>
     <string name="SettingsBackup__export_help">اختر ما تريد حفظه في ملف .collie-settings منفصل. ستنشئ عبارة مرور في الخطوة التالية.</string>
     <string name="SettingsBackup__auto_help">احفظ ملفًا مشفّرًا منفصلًا بجانب كل نسخة احتياطية V2. يحمي مفتاح الاستعادة هذه النسخة. ستراجع هذه الإعدادات قبل استعادتها.</string>
-    <string name="SettingsBackup__auto_stop">امسح جميع الفئات لإيقاف النسخ المستقبلية. تبقى الملفات الحالية في مجلد النسخ الاحتياطي.</string>
+    <string name="SettingsBackup__auto_stop">ألغِ تحديد جميع الفئات لإيقاف النسخ المستقبلية. تبقى الملفات الحالية في مجلد النسخ الاحتياطي.</string>
     <string name="SettingsBackup__auto_saved">تم تحديث النسخ التلقائية</string>
     <string name="SettingsBackup__auto_stopped">تم إيقاف النسخ التلقائية</string>
     <string name="SettingsBackup__auto_start">حفظ التحديد</string>

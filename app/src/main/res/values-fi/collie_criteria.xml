@@ -4,12 +4,12 @@
     <string name="CollieCriteria__summary_stories_where">Tarinat: %1$s</string>
     <string name="CollieCriteria__summary_all_chats">Kaikki keskustelut</string>
     <string name="CollieCriteria__summary_all_stories">Kaikki tarinat</string>
-    <string name="CollieCriteria__summary_no_chats">Ei keskusteluja vielä</string>
-    <string name="CollieCriteria__summary_no_stories">Ei tarinoita vielä</string>
+    <string name="CollieCriteria__summary_no_chats">Ei vielä vastaavia keskusteluja</string>
+    <string name="CollieCriteria__summary_no_stories">Ei vielä vastaavia tarinoita</string>
     <string name="CollieCriteria__summary_and">%1$s ja %2$s</string>
     <string name="CollieCriteria__summary_or">%1$s tai %2$s</string>
     <string name="CollieCriteria__summary_or_short">%1$s tai %2$s</string>
-    <string name="CollieCriteria__summary_except">%1$s, paitsi kun %2$s</string>
+    <string name="CollieCriteria__summary_except">%1$s, paitsi: %2$s</string>
     <string name="CollieCriteria__summary_sentence">%1$s.</string>
     <plurals name="CollieCriteria__summary_plus_included">
         <item quantity="one">%1$s sekä %2$d aina mukana</item>
@@ -37,8 +37,8 @@
     <string name="CollieCriteria__op_not_contains">%1$s: ei sisällä ”%2$s”</string>
     <string name="CollieCriteria__op_within_area">sijainti enintään %1$s etäisyydellä pisteestä %2$s</string>
     <string name="CollieCriteria__op_within_area_fully">sijainti kokonaan enintään %1$s etäisyydellä pisteestä %2$s</string>
-    <string name="CollieCriteria__op_outside_area">sijainti ei ole %1$s etäisyydellä pisteestä %2$s</string>
-    <string name="CollieCriteria__op_outside_area_fully">sijainti ei ole kokonaan %1$s etäisyydellä pisteestä %2$s</string>
+    <string name="CollieCriteria__op_outside_area">sijainti ei ole enintään %1$s etäisyydellä pisteestä %2$s</string>
+    <string name="CollieCriteria__op_outside_area_fully">sijainti ei ole kokonaan enintään %1$s etäisyydellä pisteestä %2$s</string>
     <string name="CollieCriteria__distance_meters">%1$s m</string>
     <string name="CollieCriteria__distance_km">%1$s km</string>
     <string name="CollieCriteria__coordinates">%1$s, %2$s</string>
@@ -140,7 +140,7 @@
     <string name="CollieRuleBuilder__sort_alphabetical">Nimi</string>
     <string name="CollieRuleBuilder__sort_group_size">Ryhmän koko</string>
     <string name="CollieRuleBuilder__sort_newest">Uusin</string>
-    <string name="CollieRuleBuilder__sort_soonest_expiring">Vanhenee pian</string>
+    <string name="CollieRuleBuilder__sort_soonest_expiring">Vanhenee ensimmäisenä</string>
     <string name="CollieRuleBuilder__sort_most_friends_shared">Eniten ystävien jakamia</string>
     <string name="CollieRuleBuilder__sort_nearest_to_area">Lähimpänä aluetta</string>
     <plurals name="CollieRuleBuilder__matches_chats">

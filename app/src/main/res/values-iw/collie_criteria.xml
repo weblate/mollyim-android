@@ -25,11 +25,11 @@
     </plurals>
     <string name="CollieCriteria__list_separator">", "</string>
     <string name="CollieCriteria__unsupported_condition">תנאי שאינו נתמך</string>
-    <string name="CollieCriteria__op_has_any">%1$s: כוללים אחד מאלה – %2$s</string>
-    <string name="CollieCriteria__op_has_all">%1$s: כוללים את כל אלה – %2$s</string>
-    <string name="CollieCriteria__op_has_none">%1$s: לא כוללים אף אחד מאלה – %2$s</string>
+    <string name="CollieCriteria__op_has_any">%1$s: אחד מאלה – %2$s</string>
+    <string name="CollieCriteria__op_has_all">%1$s: כל אלה – %2$s</string>
+    <string name="CollieCriteria__op_has_none">%1$s: ללא אף אחד מאלה – %2$s</string>
     <string name="CollieCriteria__op_is_empty">אין %1$s</string>
-    <string name="CollieCriteria__op_is_not_empty">קיימים %1$s</string>
+    <string name="CollieCriteria__op_is_not_empty">יש %1$s</string>
     <string name="CollieCriteria__op_is">%1$s: %2$s</string>
     <string name="CollieCriteria__op_is_not">%1$s: לא %2$s</string>
     <string name="CollieCriteria__op_is_any_of">%1$s: אחד מאלה – %2$s</string>

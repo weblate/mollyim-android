@@ -16,7 +16,7 @@
     <string name="CollieHowlDebugLog__error_invalid_config">Anna kelvollinen vastaanottokansion HTTPS-URL, age1…-muotoinen vastaanottajan julkinen avain ja avaintunnus.</string>
     <string name="CollieHowlDebugLog__error_too_large">Salattu vianetsintäloki ylittää 5 MiB:n lähetysrajan. Tallenna tai jaa se paikallisesti.</string>
     <string name="CollieHowlDebugLog__error_redirect">Lähetys hylättiin, koska vastaanottokansion URL palautti HTTP-uudelleenohjauksen.</string>
-    <string name="CollieHowlDebugLog__error_rate_limited">Vastaanottokansio rajoitti tämän lähetyksen nopeutta. Odota hetki ja yritä uudelleen.</string>
+    <string name="CollieHowlDebugLog__error_rate_limited">Vastaanottokansio rajoitti tätä lähetystä. Odota hetki ja yritä uudelleen.</string>
     <string name="CollieHowlDebugLog__error_quota">Vastaanottokansion tallennustila on täynnä. Tallenna tai jaa vianetsintäloki paikallisesti.</string>
     <string name="CollieHowlDebugLog__error_network">Vastaanottokansioon ei saatu yhteyttä Collien verkkoasetuksilla. Yritä uudelleen.</string>
     <string name="CollieHowlDebugLog__error_upload">Salatun vianetsintälokin lähetys epäonnistui. Tarkista vastaanottokansion tiedot ja yritä uudelleen.</string>

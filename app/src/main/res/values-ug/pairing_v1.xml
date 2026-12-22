@@ -5,7 +5,7 @@
     <string name="PairingV1__consent_message">%1$s\nتارقاتقۇچى: %2$s\n%3$s\n\nبۇ CollieSocket قا Signal ھېساباتىڭىزغا باغلانغان ئۈسكۈنە زىيارىتى بېرىدۇ. پەقەت ئىشىنىدىغان CollieSocket مۇلازىمېتىرى بىلەنلا جۈپلىشىڭ.</string>
     <string name="PairingV1__submission_destination">%1$s غا ئەۋەت</string>
     <string name="PairingV1__signal_submission">Signal ئارقىلىق شىفىرلىق ئەۋەتىلدى</string>
-    <string name="PairingV1__signal_submission_with_fallback">Signal ئارقىلىق شىفىرلىق ئەۋەتىلدى، Signal مەغلۇپ بولسا %1$s غا ئەۋەتىلىدۇ</string>
+    <string name="PairingV1__signal_submission_with_fallback">Signal ئارقىلىق شىفىرلىق ئەۋەتىلىدۇ، Signal مەغلۇپ بولسا %1$s غا ئەۋەتىلىدۇ</string>
     <string name="PairingV1__manual_submission">بۇ QR كودى جۈپلەش تەلىپىنى كومپيۇتېرىڭىز بىلەن ھەمبەھىرلەشنى تەلەپ قىلىدۇ.</string>
     <string name="PairingV1__consent_confirm">جۈپلە</string>
     <string name="PairingV1__add_receiver_consent_title">بۇ ئۈسكۈنىنى «%1$s» غا قوشامسىز؟</string>
@@ -46,8 +46,8 @@
     <string name="PairingV1__configured_manually">قولدا سەپلەنگەن</string>
     <string name="PairingV1__relay_summary">%1$s · %2$s</string>
     <string name="PairingV1__offline_title">كومپيۇتېرىڭىزدا جۈپلەشنى تاماملاڭ</string>
-    <string name="PairingV1__offline_manual">جۈپلەش تەلىپىنى ھەمبەھىرلەپ، كومپيۇتېرىڭىزدىكى ئوچۇق جۈپلەش سۆزلىشىشىگە چاپلاڭ.</string>
-    <string name="PairingV1__offline_unreachable">CollieSocket قا ئۇلىنالمىدى. تەلەپنى ھەمبەھىرلەپ، كومپيۇتېرىڭىزدىكى ئوچۇق جۈپلەش سۆزلىشىشىگە چاپلاڭ.</string>
+    <string name="PairingV1__offline_manual">جۈپلەش تەلىپىنى ھەمبەھىرلەپ، كومپيۇتېرىڭىزدىكى ئوچۇق جۈپلەش جەريانىغا چاپلاڭ.</string>
+    <string name="PairingV1__offline_unreachable">CollieSocket قا ئۇلىنالمىدى. تەلەپنى ھەمبەھىرلەپ، كومپيۇتېرىڭىزدىكى ئوچۇق جۈپلەش جەريانىغا چاپلاڭ.</string>
     <string name="PairingV1__share_request">جۈپلەش تەلىپىنى ھەمبەھىرلە</string>
     <string name="PairingV1__advanced">ئالىي</string>
     <string name="PairingV1__copy_account">ھېسابات كىملىكىنى كۆچۈر</string>
@@ -70,5 +70,5 @@
     <string name="PairingV1__wrong_account">بۇ كود باشقا Signal ھېساباتى ئۈچۈن. ماس كېلىدىغان Signal ھېساباتىغا كىرگەن ئۈسكۈنىنى ئىشلىتىڭ ياكى CollieSocket دا يېڭى «باغلانغان ئۈسكۈنە قوش» كودىنى ھاسىل قىلىڭ.</string>
     <string name="PairingV1__receiver_waiting">CollieSocket بۇ ئۈسكۈنىنى تېخى جەزملىمىدى. بۇ كۆزنەكنى تاقاش تەلەپنى بىكار قىلمايدۇ. بۇ ئۈسكۈنە بىلەن CollieSocket نىڭ ئوخشاش Signal ھېساباتىنى ئىشلىتىدىغانلىقىنى تەكشۈرۈڭ. نۆۋەتتىكى كودنىڭ ۋاقتى جەزملەنمەي توشسا، يېڭى «باغلانغان ئۈسكۈنە قوش» كودىنى تاراڭ.</string>
     <string name="PairingV1__bridge_waiting">كومپيۇتېرىڭىزدىكى CollieSocket جۈپلەش ئېكرانىنى تەكشۈرۈڭ. جەزملەش كەلگەندە Collie «ئۇلاندى» دەپ كۆرسىتىدۇ.</string>
-    <string name="PairingV1__receiver_unreachable">Collie تەلەپنى يەتكۈزەلمىدى. بۇ ئۈسكۈنە ۋە CollieSocket نىڭ ئوخشاش Signal ھېساباتىغا باغلانغانلىقىنى تەكشۈرۈڭ. ئەگەر ماس كەلسە، تەلەپنى ھەمبەھىرلەپ ئوچۇق CollieSocket جۈپلەش سۆزلىشىشىگە چاپلاڭ.</string>
+    <string name="PairingV1__receiver_unreachable">Collie تەلەپنى يەتكۈزەلمىدى. بۇ ئۈسكۈنە ۋە CollieSocket نىڭ ئوخشاش Signal ھېساباتىغا باغلانغانلىقىنى تەكشۈرۈڭ. ئەگەر ماس كەلسە، تەلەپنى ھەمبەھىرلەپ ئوچۇق CollieSocket جۈپلەش جەريانىغا چاپلاڭ.</string>
 </resources>

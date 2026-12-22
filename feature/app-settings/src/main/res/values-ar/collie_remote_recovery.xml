@@ -11,7 +11,7 @@
     <string name="RemoteRecoverySettings__key_dialog_label">الرمز</string>
     <string name="RemoteRecoverySettings__invalid_key">هذا ليس رمزًا من Collie Pack.</string>
     <string name="RemoteRecoverySettings__key_dialog_action">إقران</string>
-    <string name="RemoteRecoverySettings__old_pairing">لا يزال هذا الهاتف يستخدم الإعداد السابق. اقترن به مُجدَّدًا لاستبدال ذلك الإعداد.</string>
+    <string name="RemoteRecoverySettings__old_pairing">لا يزال هذا الهاتف يستخدم الإعداد السابق. أعد إقرانه لاستبدال ذلك الإعداد.</string>
     <string name="RemoteRecoverySettings__status_choose">تم الإقران. اختر ما يمكن لجهاز الكمبيوتر فعله.</string>
     <string name="RemoteRecoverySettings__status_address">بانتظار عنوان من تطبيق الإشعارات.</string>
     <string name="RemoteRecoverySettings__status_approve">وافق على هذا الهاتف في Collie Pack. تحقّق من أنه يعرض رمز الهاتف نفسه.</string>

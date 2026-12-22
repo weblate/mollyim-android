@@ -9,7 +9,7 @@
     <string name="CollieCriteria__summary_and">%1$s und %2$s</string>
     <string name="CollieCriteria__summary_or">%1$s, oder %2$s</string>
     <string name="CollieCriteria__summary_or_short">%1$s oder %2$s</string>
-    <string name="CollieCriteria__summary_except">%1$s, außer wenn %2$s</string>
+    <string name="CollieCriteria__summary_except">%1$s, außer: %2$s</string>
     <string name="CollieCriteria__summary_sentence">%1$s.</string>
     <plurals name="CollieCriteria__summary_plus_included">
         <item quantity="one">%1$s, plus %2$d immer eingeschlossen</item>
@@ -34,7 +34,7 @@
     <string name="CollieCriteria__op_between">%1$s: zwischen %2$s und %3$s</string>
     <string name="CollieCriteria__op_eq">%1$s: genau %2$s</string>
     <string name="CollieCriteria__op_contains">%1$s enthält „%2$s“</string>
-    <string name="CollieCriteria__op_not_contains">%1$s enthält nicht „%2$s“</string>
+    <string name="CollieCriteria__op_not_contains">%1$s enthält „%2$s“ nicht</string>
     <string name="CollieCriteria__op_within_area">Standort liegt im Umkreis von %1$s um %2$s</string>
     <string name="CollieCriteria__op_within_area_fully">Standort liegt vollständig im Umkreis von %1$s um %2$s</string>
     <string name="CollieCriteria__op_outside_area">Standort liegt nicht im Umkreis von %1$s um %2$s</string>
@@ -94,7 +94,7 @@
     <string name="CollieCriteria__value_group">Gruppe</string>
     <string name="CollieCriteria__value_note_to_self">Notiz an mich</string>
     <string name="CollieCriteria__value_direct_friend">Kontakt</string>
-    <string name="CollieCriteria__value_source_group">eine Gruppe</string>
+    <string name="CollieCriteria__value_source_group">Gruppe</string>
     <string name="CollieCriteria__value_original">Original</string>
     <string name="CollieCriteria__value_repost">Repost</string>
     <string name="CollieCriteria__value_allow">Reposts erlaubt</string>

@@ -25,7 +25,7 @@
     <string name="CollieCriteria__op_has_all">%1$s: %2$s அனைத்தும் உள்ளவை</string>
     <string name="CollieCriteria__op_has_none">%1$s: %2$s எதுவுமில்லை</string>
     <string name="CollieCriteria__op_is_empty">%1$s இல்லை</string>
-    <string name="CollieCriteria__op_is_not_empty">%1$s உள்ளது</string>
+    <string name="CollieCriteria__op_is_not_empty">%1$s உள்ளன</string>
     <string name="CollieCriteria__op_is">%1$s: %2$s</string>
     <string name="CollieCriteria__op_is_not">%1$s: %2$s அல்ல</string>
     <string name="CollieCriteria__op_is_any_of">%1$s: %2$s-இல் ஏதேனும்</string>
@@ -112,7 +112,7 @@
     <string name="CollieRuleBuilder__except_when">இவற்றில் ஏதேனும் பொருந்தினால் தவிர</string>
     <string name="CollieRuleBuilder__add_condition">நிபந்தனை சேர்</string>
     <string name="CollieRuleBuilder__add_exception">விதிவிலக்கு சேர் (… தவிர)</string>
-    <string name="CollieRuleBuilder__or_match_another">மற்றொரு தொகுப்புடன் பொருத்து…</string>
+    <string name="CollieRuleBuilder__or_match_another">அல்லது மற்றொரு தொகுப்புடன் பொருத்து…</string>
     <string name="CollieRuleBuilder__or">அல்லது</string>
     <string name="CollieRuleBuilder__remove_condition">நிபந்தனையை அகற்று</string>
     <string name="CollieRuleBuilder__remove_set">தொகுப்பை அகற்று</string>
@@ -160,7 +160,7 @@
     <string name="CollieRuleBuilder__reason_always_included">எப்போதும் சேர்க்கப்பட்டது</string>
     <string name="CollieRuleBuilder__reason_except">விதிவிலக்கு %1$d-ஆல் விலக்கப்பட்டது: %2$s</string>
     <string name="CollieRuleBuilder__reason_group">தொகுப்பு %1$d-இன் எல்லா நிபந்தனைகளும் உண்மை</string>
-    <string name="CollieRuleBuilder__reason_no_group">எந்தத் தொகுப்பின் எல்லா நிபந்தனைகளும் உண்மை இல்லை</string>
+    <string name="CollieRuleBuilder__reason_no_group">எந்தத் தொகுப்பிலும் எல்லா நிபந்தனைகளும் உண்மையாக இல்லை</string>
     <string name="CollieRuleBuilder__set_number">தொகுப்பு %1$d</string>
     <string name="CollieRuleBuilder__clause_true">உண்மை</string>
     <string name="CollieRuleBuilder__clause_false">பொய்</string>

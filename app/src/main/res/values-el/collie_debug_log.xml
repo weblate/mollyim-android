@@ -25,5 +25,5 @@
     <string name="CollieDebugLog__contact_support_body">Αποθήκευσε αντίγραφο της καταγραφής αποσφαλμάτωσης. Μπορείς να το μοιραστείς με την υποστήριξη του Collie αν θέλεις.</string>
     <string name="CollieDebugLog__help_include_local_log_note">Η καταγραφή μένει στη συσκευή μέχρι να τη μοιραστείς.</string>
     <string name="CollieDebugLog__help_email_debug_log_attached">Επισυνάφθηκε αρχείο καταγραφής: %1$s</string>
-    <string name="CollieDebugLog__help_could_not_prepare_log">Αδυναμία προετοιμασίας. Αποθήκευσέ το από Βοήθεια &gt; Αρχείο καταγραφής.</string>
+    <string name="CollieDebugLog__help_could_not_prepare_log">Αδυναμία προετοιμασίας του αρχείου καταγραφής. Αποθήκευσέ το από Βοήθεια &gt; Αρχείο καταγραφής αποσφαλμάτωσης.</string>
 </resources>

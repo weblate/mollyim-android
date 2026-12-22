@@ -34,7 +34,7 @@
     <string name="RemoteRecoverySettings__remove_confirm_title">ਪੇਅਰਿੰਗ ਹਟਾਉਣੀ ਹੈ?</string>
     <string name="RemoteRecoverySettings__remove_confirm_body">ਤੁਹਾਡਾ ਕੰਪਿਊਟਰ ਹੁਣ ਇਸ ਫ਼ੋਨ \'ਤੇ Collie ਲੌਕ ਜਾਂ ਡੇਟਾ ਮਿਟਾ ਨਹੀਂ ਸਕੇਗਾ।</string>
     <string name="RemoteRecoverySettings__remove_confirm_action">ਹਟਾਓ</string>
-    <string name="RemoteRecoverySettings__delivery_note">ਕਮਾਂਡ ਫ਼ੋਨ ਆਨਲਾਈਨ ਹੋਣ \'ਤੇ ਪਹੁੰਚਦੇ ਹਨ। Collie Pack ਕਮਾਂਡ ਭੇਜੇ ਜਾਣ ਬਾਰੇ ਦੱਸਦਾ ਹੈ, ਪਰ ਇਹ ਨਹੀਂ ਕਿ ਫ਼ੋਨ ਨੇ ਉਸਨੂੰ ਲਾਗੂ ਕੀਤਾ। ਰੱਦ ਕੀਤਾ ਮਿਟਾਉਣਾ ਭੇਜੇ ਜਾਣ ਤੋਂ ਲਗਭਗ 6 ਘੰਟਿਆਂ ਤੱਕ ਚੱਲ ਸਕਦਾ ਹੈ।</string>
+    <string name="RemoteRecoverySettings__delivery_note">ਕਮਾਂਡ ਫ਼ੋਨ ਆਨਲਾਈਨ ਹੋਣ \'ਤੇ ਪਹੁੰਚਦੇ ਹਨ। Collie Pack ਕਮਾਂਡ ਭੇਜੇ ਜਾਣ ਬਾਰੇ ਦੱਸਦਾ ਹੈ, ਪਰ ਇਹ ਨਹੀਂ ਕਿ ਫ਼ੋਨ ਨੇ ਉਸਨੂੰ ਲਾਗੂ ਕੀਤਾ। ਜੇ ਇਹ ਪਹਿਲਾਂ ਹੀ ਭੇਜਿਆ ਜਾ ਚੁੱਕਾ ਹੋਵੇ, ਤਾਂ ਰੱਦ ਕੀਤਾ ਮਿਟਾਉਣਾ ਫਿਰ ਵੀ ਲਗਭਗ 6 ਘੰਟਿਆਂ ਤੱਕ ਚੱਲ ਸਕਦਾ ਹੈ।</string>
     <string name="RemoteRecoverySettings__scan_instructions">Collie Pack ਵਿੱਚ ਰਿਮੋਟ ਲੌਕ ਅਤੇ ਮਿਟਾਉਣਾ ਹੇਠ ਦਿਸਦਾ ਕੋਡ ਸਕੈਨ ਕਰੋ।</string>
     <string name="RemoteRecoverySettings__error_no_push">ਪਹਿਲਾਂ Collie ਵਿੱਚ ਪੁਸ਼ ਸੂਚਨਾਵਾਂ ਸੈੱਟਅੱਪ ਕਰੋ।</string>
     <string name="RemoteRecoverySettings__error_no_account">ਪਹਿਲਾਂ ਇਸ ਫ਼ੋਨ \'ਤੇ Signal ਰਜਿਸਟਰ ਜਾਂ ਲਿੰਕ ਕਰੋ।</string>

@@ -46,7 +46,7 @@
     <string name="UnifiedPushSettingsFragment__control_state_recovery_revocation_message">יש להסיר קודם את הגדרת הדחיפה של החשבון הזה מהממסר. האיפוס מנקה את הגדרת הדחיפה השמורה בטלפון הזה. כדי לשלול את גישת הממסר ל־Signal, יש לנתק אותו בטלפון הראשי.</string>
     <string name="UnifiedPushSettingsFragment__control_state_reset_failed">לא ניתן היה לאפס את הגדרת הדחיפה השמורה.</string>
     <string name="UnifiedPushSettingsFragment__control_state_recovery_confirm">הסרתי את הגדרת הממסר</string>
-    <string name="CollieUpdates__available_notification">Collie %1$s זמין. להקשה כדי לצפות בגרסה הרשמית בדפדפן.</string>
+    <string name="CollieUpdates__available_notification">Collie %1$s זמין. יש להקיש כדי לצפות בגרסה הרשמית בדפדפן.</string>
     <string name="CollieUpdates__checks_megaphone">Collie יכול להתריע כשיוצאת גרסה חדשה. הבחירה מתי לפתוח את דף הגרסה הרשמי היא שלך.</string>
     <string name="LinkDeviceCode__link_with_code">קישור עם קוד</string>
     <string name="LinkDeviceCode__scan_or_paste">יש לסרוק את קוד ה־QR במכשיר שרוצים לקשר, או להעתיק את קוד הקישור שלו ולהדביק כאן.</string>

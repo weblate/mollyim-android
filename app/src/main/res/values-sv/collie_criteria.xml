@@ -51,7 +51,7 @@
     <string name="CollieCriteria__field_source_group">källgrupp</string>
     <string name="CollieCriteria__field_sender_lists">avsändarens listor</string>
     <string name="CollieCriteria__field_origin">ursprung</string>
-    <string name="CollieCriteria__field_hop_count">antal hopp</string>
+    <string name="CollieCriteria__field_hop_count">antal vidaredelningar</string>
     <string name="CollieCriteria__field_friends_shared">vänner som delade den</string>
     <string name="CollieCriteria__field_sharing_preference">delningsinställning</string>
     <string name="CollieCriteria__field_location_precision">platsnoggrannhet</string>

@@ -11,7 +11,7 @@
     <string name="CollieSettings__deleted_message_cleanup_description">Bereinigt die Chat-Datenbank dieses Geräts früher, nachdem Nachrichten gelöscht wurden oder abgelaufen sind. Das garantiert keine vollständige Löschung und entfernt keine Kopien aus bestehenden Backups oder auf anderen Geräten.</string>
     <string name="UsbLockSettings__title">USB-Sperre</string>
     <string name="UsbLockSettings__summary">Wähle, welche USB-Verbindungen Collie sperren.</string>
-    <string name="UsbLockSettings__description">Wähle die Ereignisse, die Collie beim Start sperren sollen. Lasse alle Optionen abgewählt, um die USB-Sperre auszuschalten. Android meldet für ein Kabel möglicherweise mehrere Ereignisse, und die Unterstützung hängt vom Gerät ab.</string>
+    <string name="UsbLockSettings__description">Wähle die Ereignisse, die Collie sperren sollen, sobald sie auftreten. Lasse alle Optionen abgewählt, um die USB-Sperre auszuschalten. Android meldet für ein Kabel möglicherweise mehrere Ereignisse, und die Unterstützung hängt vom Gerät ab.</string>
     <string name="UsbLockSettings__requires_passphrase">Richte eine App-Passphrase in den Datenschutzeinstellungen ein, um die USB-Sperre zu nutzen.</string>
     <string name="UsbLockSettings__setup_passphrase_title">Passphrasen-Sperre erforderlich</string>
     <string name="UsbLockSettings__setup_passphrase_cta">Passphrasen-Sperre einrichten</string>

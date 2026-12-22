@@ -9,7 +9,7 @@
     <string name="CollieCriteria__summary_and">%1$s és %2$s</string>
     <string name="CollieCriteria__summary_or">%1$s, vagy %2$s</string>
     <string name="CollieCriteria__summary_or_short">%1$s vagy %2$s</string>
-    <string name="CollieCriteria__summary_except">%1$s, kivéve ha %2$s</string>
+    <string name="CollieCriteria__summary_except">%1$s, kivéve: %2$s</string>
     <string name="CollieCriteria__summary_sentence">%1$s.</string>
     <plurals name="CollieCriteria__summary_plus_included">
         <item quantity="one">%1$s, plusz %2$d mindig felvéve</item>
@@ -21,14 +21,14 @@
     </plurals>
     <string name="CollieCriteria__list_separator">", "</string>
     <string name="CollieCriteria__unsupported_condition">nem támogatott feltétel</string>
-    <string name="CollieCriteria__op_has_any">%1$s tartalmazza bármelyiket: %2$s</string>
-    <string name="CollieCriteria__op_has_all">%1$s tartalmazza mindet: %2$s</string>
-    <string name="CollieCriteria__op_has_none">%1$s egyiket sem tartalmazza: %2$s</string>
-    <string name="CollieCriteria__op_is_empty">nincs %1$s</string>
-    <string name="CollieCriteria__op_is_not_empty">van %1$s</string>
+    <string name="CollieCriteria__op_has_any">%1$s – bármelyik szerepel: %2$s</string>
+    <string name="CollieCriteria__op_has_all">%1$s – mind szerepel: %2$s</string>
+    <string name="CollieCriteria__op_has_none">%1$s – egyik sem szerepel: %2$s</string>
+    <string name="CollieCriteria__op_is_empty">%1$s: üres</string>
+    <string name="CollieCriteria__op_is_not_empty">%1$s: nem üres</string>
     <string name="CollieCriteria__op_is">%1$s: %2$s</string>
     <string name="CollieCriteria__op_is_not">%1$s nem %2$s</string>
-    <string name="CollieCriteria__op_is_any_of">%1$s bármelyike: %2$s</string>
+    <string name="CollieCriteria__op_is_any_of">%1$s ezek egyike: %2$s</string>
     <string name="CollieCriteria__op_gte">%1$s: legalább %2$s</string>
     <string name="CollieCriteria__op_lte">%1$s: legfeljebb %2$s</string>
     <string name="CollieCriteria__op_between">%1$s: %2$s–%3$s között</string>
@@ -111,8 +111,8 @@
     <string name="CollieRuleBuilder__match_any_short">Bármelyik</string>
     <string name="CollieRuleBuilder__except_when">Kivéve, ha BÁRMELYIK alábbi igaz</string>
     <string name="CollieRuleBuilder__add_condition">Feltétel hozzáadása</string>
-    <string name="CollieRuleBuilder__add_exception">Kivétel hozzáadása (kivéve ha…)</string>
-    <string name="CollieRuleBuilder__or_match_another">Vagy egyezés másik csoporttal…</string>
+    <string name="CollieRuleBuilder__add_exception">Kivétel hozzáadása (kivéve, ha…)</string>
+    <string name="CollieRuleBuilder__or_match_another">Vagy egyezés másik készlettel…</string>
     <string name="CollieRuleBuilder__or">VAGY</string>
     <string name="CollieRuleBuilder__remove_condition">Feltétel eltávolítása</string>
     <string name="CollieRuleBuilder__remove_set">Készlet eltávolítása</string>

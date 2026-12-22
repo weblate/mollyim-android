@@ -24,7 +24,7 @@
     <string name="CollieCriteria__op_has_any">%1$s inneholder minst én av: %2$s</string>
     <string name="CollieCriteria__op_has_all">%1$s inneholder alle av: %2$s</string>
     <string name="CollieCriteria__op_has_none">%1$s inneholder ingen av: %2$s</string>
-    <string name="CollieCriteria__op_is_empty">det ikke finnes %1$s</string>
+    <string name="CollieCriteria__op_is_empty">%1$s mangler</string>
     <string name="CollieCriteria__op_is_not_empty">det finnes %1$s</string>
     <string name="CollieCriteria__op_is">%1$s er %2$s</string>
     <string name="CollieCriteria__op_is_not">%1$s er ikke %2$s</string>

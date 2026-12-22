@@ -38,7 +38,7 @@
     <string name="SettingsBackup__pick">Επιλογή αρχείου</string>
     <string name="SettingsBackup__pick_note">Άνοιξε ένα αρχείο .collie-settings για να δεις πώς συγκρίνονται οι ρυθμίσεις του με αυτό το τηλέφωνο.</string>
     <string name="SettingsBackup__unlock">Ξεκλείδωμα ρυθμίσεων</string>
-    <string name="SettingsBackup__unlock_note">Εισήγαγε το συνθηματικό που δημιούργησες όταν εξήγαγες αυτό το αρχείο.</string>
+    <string name="SettingsBackup__unlock_note">Πληκτρολόγησε το συνθηματικό που δημιούργησες όταν εξήγαγες αυτό το αρχείο.</string>
     <string name="SettingsBackup__use_key">Χρήση κλειδιού ανάκτησης</string>
     <string name="SettingsBackup__use_key_note">Για αυτόματα αντίγραφα που δημιουργήθηκαν με το κλειδί ανάκτησης αυτού του λογαριασμού</string>
     <string name="SettingsBackup__preview">Προεπισκόπηση αλλαγών</string>
@@ -66,7 +66,7 @@
     <string name="SettingsBackup__connection">Έλεγχος σύνδεσης</string>
     <string name="SettingsBackup__notifications">Έλεγχος παράδοσης ειδοποιήσεων</string>
     <string name="SettingsBackup__done">Τέλος</string>
-    <string name="SettingsBackup__reenter_passphrase">Το Collie έκλεισε όσο επέλεγες πού θα γίνει η αποθήκευση. Εισήγαγε ξανά το συνθηματικό σου για να ολοκληρωθεί η αποθήκευση του αρχείου.</string>
+    <string name="SettingsBackup__reenter_passphrase">Το Collie έκλεισε όσο επέλεγες πού θα γίνει η αποθήκευση. Πληκτρολόγησε ξανά το συνθηματικό σου για να ολοκληρωθεί η αποθήκευση του αρχείου.</string>
     <string name="SettingsBackup__export_error">Δεν ήταν δυνατή η αποθήκευση του αρχείου. Έλεγξε τον προορισμό και ξαναπροσπάθησε.</string>
     <string name="SettingsBackup__open_error">Δεν ήταν δυνατό το ξεκλείδωμα του αρχείου. Έλεγξε το συνθηματικό ή το κλειδί ανάκτησης και ξαναπροσπάθησε.</string>
     <string name="SettingsBackup__apply_error">Δεν ήταν δυνατή η ολοκλήρωση της εισαγωγής. Άνοιξε ξανά το αρχείο για να ελέγξεις τις τρέχουσες ρυθμίσεις σου.</string>

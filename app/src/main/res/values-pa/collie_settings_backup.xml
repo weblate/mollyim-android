@@ -20,7 +20,7 @@
     <string name="SettingsBackup__included">ਤੁਹਾਡੇ V2 ਬੈਕਅੱਪ ਵਿੱਚ ਪਹਿਲਾਂ ਹੀ ਸ਼ਾਮਲ</string>
     <string name="SettingsBackup__export_help">ਚੁਣੋ ਕਿ ਵੱਖਰੀ .collie-settings ਫ਼ਾਈਲ ਵਿੱਚ ਕੀ ਸੰਭਾਲਣਾ ਹੈ। ਤੁਸੀਂ ਅੱਗੇ ਇੱਕ ਪਾਸਫਰੇਜ਼ ਬਣਾਓਗੇ।</string>
     <string name="SettingsBackup__auto_help">ਹਰ V2 ਬੈਕਅੱਪ ਦੇ ਨਾਲ ਇੱਕ ਵੱਖਰੀ ਇਨਕ੍ਰਿਪਟਡ ਫ਼ਾਈਲ ਸੰਭਾਲੋ। ਤੁਹਾਡੀ ਰਿਕਵਰੀ ਕੀ ਇਸਦੀ ਰਾਖੀ ਕਰਦੀ ਹੈ। ਰੀਸਟੋਰ ਤੋਂ ਪਹਿਲਾਂ ਤੁਸੀਂ ਸੈਟਿੰਗਾਂ ਵੇਖੋਗੇ।</string>
-    <string name="SettingsBackup__auto_stop">ਅਗਲੀਆਂ ਕਾਪੀਆਂ ਰੋਕਣ ਲਈ ਸਾਰੀਆਂ ਸ਼੍ਰੇਣੀਆਂ ਹਟਾਓ। ਮੌਜੂਦਾ ਫ਼ਾਈਲਾਂ ਬੈਕਅੱਪ ਫੋਲਡਰ ਵਿੱਚ ਰਹਿਣਗੀਆਂ।</string>
+    <string name="SettingsBackup__auto_stop">ਅਗਲੀਆਂ ਕਾਪੀਆਂ ਰੋਕਣ ਲਈ ਸਾਰੀਆਂ ਸ਼੍ਰੇਣੀਆਂ ਤੋਂ ਨਿਸ਼ਾਨ ਹਟਾਓ। ਮੌਜੂਦਾ ਫ਼ਾਈਲਾਂ ਬੈਕਅੱਪ ਫੋਲਡਰ ਵਿੱਚ ਰਹਿਣਗੀਆਂ।</string>
     <string name="SettingsBackup__auto_saved">ਆਟੋਮੈਟਿਕ ਕਾਪੀਆਂ ਅੱਪਡੇਟ ਹੋਈਆਂ</string>
     <string name="SettingsBackup__auto_stopped">ਆਟੋਮੈਟਿਕ ਕਾਪੀਆਂ ਬੰਦ</string>
     <string name="SettingsBackup__auto_start">ਚੋਣ ਸੰਭਾਲੋ</string>

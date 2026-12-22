@@ -20,7 +20,7 @@
     <string name="SettingsBackup__included">Allerede inkludert i V2-sikkerhetskopien</string>
     <string name="SettingsBackup__export_help">Velg hva som skal lagres i en egen .collie-settings-fil. Du lager en passordfrase i neste steg.</string>
     <string name="SettingsBackup__auto_help">Lagre en egen kryptert fil ved siden av hver V2-sikkerhetskopi. Sikkerhetskoden din beskytter denne kopien. Du ser over innstillingene før du gjenoppretter dem.</string>
-    <string name="SettingsBackup__auto_stop">Fjern alle kategorier for å stoppe fremtidige kopier. Eksisterende filer blir liggende i mappen for sikkerhetskopier.</string>
+    <string name="SettingsBackup__auto_stop">Fjern avhukingen for alle kategorier for å stoppe fremtidige kopier. Eksisterende filer blir liggende i mappen for sikkerhetskopier.</string>
     <string name="SettingsBackup__auto_saved">Automatiske kopier oppdatert</string>
     <string name="SettingsBackup__auto_stopped">Automatiske kopier er av</string>
     <string name="SettingsBackup__auto_start">Lagre utvalg</string>

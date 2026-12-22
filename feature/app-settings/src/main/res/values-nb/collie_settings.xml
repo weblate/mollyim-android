@@ -31,7 +31,7 @@
     <string name="UsbLockSettings__preset_computer_description">Lås ved feilsøking, fil- eller bildeoverføring og USB-internettdeling.</string>
     <string name="UsbLockSettings__preset_data_tick">Data</string>
     <string name="UsbLockSettings__preset_data">Datatilkoblinger</string>
-    <string name="UsbLockSettings__preset_data_description">Lås også for dokkingstasjoner og enheter uten lyd. Tillat ren lading og rene lydadaptere.</string>
+    <string name="UsbLockSettings__preset_data_description">Lås også for dokkingstasjoner og andre enheter enn lydenheter. Tillat ren lading og rene lydadaptere.</string>
     <string name="UsbLockSettings__preset_all_tick">Alle</string>
     <string name="UsbLockSettings__preset_all">Alle USB-hendelser</string>
     <string name="UsbLockSettings__preset_all_description">Lås for alle støttede USB-hendelser, inkludert lading og rene lydenheter.</string>

@@ -51,7 +51,7 @@
     <string name="CollieCriteria__field_source_group">ਸਰੋਤ ਗਰੁੱਪ</string>
     <string name="CollieCriteria__field_sender_lists">ਭੇਜਣ ਵਾਲੇ ਦੀਆਂ ਸੂਚੀਆਂ</string>
     <string name="CollieCriteria__field_origin">ਮੂਲ</string>
-    <string name="CollieCriteria__field_hop_count">ਹਾਪ ਗਿਣਤੀ</string>
+    <string name="CollieCriteria__field_hop_count">ਅੱਗੇ ਭੇਜਣ ਦੀ ਗਿਣਤੀ</string>
     <string name="CollieCriteria__field_friends_shared">ਸਾਂਝਾ ਕਰਨ ਵਾਲੇ ਦੋਸਤ</string>
     <string name="CollieCriteria__field_sharing_preference">ਸਾਂਝਾ ਕਰਨ ਦੀ ਤਰਜੀਹ</string>
     <string name="CollieCriteria__field_location_precision">ਟਿਕਾਣੇ ਦੀ ਸਟੀਕਤਾ</string>

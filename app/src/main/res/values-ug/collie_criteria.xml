@@ -137,7 +137,7 @@
     <string name="CollieRuleBuilder__sort_unread_first">ئوقۇلمىغانلار ئالدىدا</string>
     <string name="CollieRuleBuilder__sort_alphabetical">نامى</string>
     <string name="CollieRuleBuilder__sort_group_size">گۇرۇپپا چوڭلۇقى</string>
-    <string name="CollieRuleBuilder__sort_newest">يېڭى</string>
+    <string name="CollieRuleBuilder__sort_newest">ئەڭ يېڭى</string>
     <string name="CollieRuleBuilder__sort_soonest_expiring">ئەڭ بۇرۇن ۋاقتى توشىدىغان</string>
     <string name="CollieRuleBuilder__sort_most_friends_shared">ئەڭ كۆپ دوست ھەمبەھىرلىگەن</string>
     <string name="CollieRuleBuilder__sort_nearest_to_area">رايونغا ئەڭ يېقىن</string>

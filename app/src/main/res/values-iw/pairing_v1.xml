@@ -19,7 +19,7 @@
     <string name="PairingV1__invalid_offer">קוד ה־QR הזה לא תקין. יש ליצור קוד חדש במחשב שלך.</string>
     <string name="PairingV1__invalid_submit_url">לקוד ה־QR הזה יש כתובת שליחה לא בטוחה. יש ליצור קוד חדש במחשב שלך.</string>
     <string name="PairingV1__offer_changed">הצעת הצימוד השתנתה. יש לסרוק אותה שוב.</string>
-    <string name="PairingV1__offer_used">קוד ה־QR הזה כבר שימש. יש לבדוק את הצימוד במחשב שלך.</string>
+    <string name="PairingV1__offer_used">כבר נעשה שימוש בקוד ה־QR הזה. יש לבדוק את הצימוד במחשב שלך.</string>
     <string name="PairingV1__offer_expired">תוקף קוד ה־QR הזה פג. יש ליצור קוד חדש במחשב שלך.</string>
     <string name="PairingV1__endpoint_changed">הגדרות הדחיפה שלך השתנו. יש לסרוק את קוד ה־QR שוב.</string>
     <string name="PairingV1__endpoint_unavailable">הגדרת הדחיפה לא זמינה כרגע. יש לבטל את נעילת האפליקציה ולנסות שוב.</string>

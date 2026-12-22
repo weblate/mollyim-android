@@ -20,7 +20,7 @@
     <string name="SettingsBackup__included">Jo mukana V2-varmuuskopiossa</string>
     <string name="SettingsBackup__export_help">Valitse, mitä erilliseen .collie-settings-tiedostoon tallennetaan. Luot salalauseen seuraavaksi.</string>
     <string name="SettingsBackup__auto_help">Tallenna erillinen salattu tiedosto jokaisen V2-varmuuskopion rinnalle. Palautusavaimesi suojaa tätä kopiota. Tarkistat asetukset ennen niiden palauttamista.</string>
-    <string name="SettingsBackup__auto_stop">Tyhjennä kaikki luokat lopettaaksesi tulevat kopiot. Nykyiset tiedostot pysyvät varmuuskopiokansiossa.</string>
+    <string name="SettingsBackup__auto_stop">Poista kaikkien luokkien valinnat lopettaaksesi tulevat kopiot. Nykyiset tiedostot pysyvät varmuuskopiokansiossa.</string>
     <string name="SettingsBackup__auto_saved">Automaattiset kopiot päivitetty</string>
     <string name="SettingsBackup__auto_stopped">Automaattikopiot pois</string>
     <string name="SettingsBackup__auto_start">Tallenna valinta</string>

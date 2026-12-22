@@ -20,7 +20,7 @@
     <string name="SettingsBackup__included">ஏற்கனவே V2 காப்புப்பிரதியில் உள்ளது</string>
     <string name="SettingsBackup__export_help">தனி .collie-settings கோப்பில் சேமிப்பதைத் தேர்க. அடுத்து கடவுச்சொல் அமைப்பீர்கள்.</string>
     <string name="SettingsBackup__auto_help">ஒவ்வொரு V2 காப்புப்பிரதியுடனும் தனி மறைகுறியாக்கப்பட்ட கோப்பைச் சேமிக்கும். மீட்புக் குறியீடு இதைப் பாதுகாக்கும். மீட்டெடுக்கும் முன் இவற்றைப் பார்ப்பீர்கள்.</string>
-    <string name="SettingsBackup__auto_stop">எதிர்கால நகல்களை நிறுத்த எல்லா வகைகளையும் அழிக்கவும். உள்ள கோப்புகள் காப்புப்பிரதிக் கோப்புறையில் இருக்கும்.</string>
+    <string name="SettingsBackup__auto_stop">எதிர்கால நகல்களை நிறுத்த எல்லா வகைகளின் தேர்வையும் நீக்கவும். உள்ள கோப்புகள் காப்புப்பிரதிக் கோப்புறையில் இருக்கும்.</string>
     <string name="SettingsBackup__auto_saved">தானியங்கி நகல்கள் புதுப்பிக்கப்பட்டன</string>
     <string name="SettingsBackup__auto_stopped">தானியங்கி நகல்கள் அணைக்கப்பட்டன</string>
     <string name="SettingsBackup__auto_start">தேர்வைச் சேமி</string>

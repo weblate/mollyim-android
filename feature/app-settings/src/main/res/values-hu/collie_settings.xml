@@ -11,7 +11,7 @@
     <string name="CollieSettings__deleted_message_cleanup_description">Hamarabb megtisztítja az eszköz csevegés-adatbázisát az üzenetek törlése vagy lejárata után. Ez nem garantálja a végleges törlést, és nem távolítja el a meglévő mentésekben vagy más eszközökön lévő másolatokat.</string>
     <string name="UsbLockSettings__title">USB-zár</string>
     <string name="UsbLockSettings__summary">Válaszd ki, mely USB-csatlakozások zárolják a Collie-t.</string>
-    <string name="UsbLockSettings__description">Jelöld be az eseményeket, amelyek elinduláskor zárolják a Collie-t. Hagyd mindet bejelöletlenül az USB-zár kikapcsolásához. Az Android egy kábelnél több ilyen eseményt is jelenthet, és a támogatás eszközönként eltér.</string>
+    <string name="UsbLockSettings__description">Jelöld be az eseményeket, amelyek elindulásukkor zárolják a Collie-t. Hagyd mindet bejelöletlenül az USB-zár kikapcsolásához. Az Android egy kábelnél több ilyen eseményt is jelenthet, és a támogatás eszközönként eltér.</string>
     <string name="UsbLockSettings__requires_passphrase">Állíts be alkalmazás-jelmondatot az Adatvédelem beállításaiban az USB-zár használatához.</string>
     <string name="UsbLockSettings__setup_passphrase_title">Jelmondatzár szükséges</string>
     <string name="UsbLockSettings__setup_passphrase_cta">Jelmondatzár beállítása</string>
@@ -31,10 +31,10 @@
     <string name="UsbLockSettings__preset_computer_description">Zárolás hibakeresésnél, fájl- vagy fotóátvitelnél és USB-megosztásnál.</string>
     <string name="UsbLockSettings__preset_data_tick">Adat</string>
     <string name="UsbLockSettings__preset_data">Adatkapcsolatok</string>
-    <string name="UsbLockSettings__preset_data_description">Zárolás dokkolóknál és nem hangalapú eszközöknél is. A puszta töltés és a csak hangalapú adapterek engedélyezettek.</string>
+    <string name="UsbLockSettings__preset_data_description">Zárolás dokkolóknál és nem hangeszközöknél is. A puszta töltés és a csak hangra szolgáló adapterek engedélyezettek.</string>
     <string name="UsbLockSettings__preset_all_tick">Összes</string>
     <string name="UsbLockSettings__preset_all">Összes USB-esemény</string>
-    <string name="UsbLockSettings__preset_all_description">Zárolás minden támogatott USB-eseményre, beleértve a töltést és a csak hangalapú eszközöket.</string>
+    <string name="UsbLockSettings__preset_all_description">Zárolás minden támogatott USB-eseményre, beleértve a töltést és a csak hangra szolgáló eszközöket.</string>
     <string name="UsbLockSettings__events_heading">Collie zárolása észleléskor</string>
     <string name="UsbLockSettings__events_count">%1$d / %2$d</string>
     <string name="UsbLockSettings__footer_note">Az Android egy kábelnél több eseményt is jelenthet, és a támogatás eszközönként eltér. Bármelyik bejelölt esemény zárolhatja a Collie-t.</string>

@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="ColliePassphrasePrompt__recovery_guidance">Αν αποτυγχάνει συνέχεια, αποθήκευσε καταγραφή ή ζήτησε βοήθεια.</string>
+    <string name="ColliePassphrasePrompt__recovery_guidance">Αν το ξεκλείδωμα αποτυγχάνει συνέχεια, αποθήκευσε ένα αρχείο καταγραφής ή επικοινώνησε με την υποστήριξη για βοήθεια.</string>
 </resources>

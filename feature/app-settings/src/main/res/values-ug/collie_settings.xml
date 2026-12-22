@@ -6,7 +6,7 @@
     <string name="CollieSettings__swipe_to_archive_description">ئارخىپلانغان پاراڭلارغا يۆتكەش ئۈچۈن پاراڭ تىزىملىكىدىكى پاراڭنى سۈرۈڭ.</string>
     <string name="CollieSettings__hardening">كۈچەيتىش</string>
     <string name="CollieSettings__isolate_media_decoding">ۋاسىتە يېشىشنى يەكلەش</string>
-    <string name="CollieSettings__isolate_media_decoding_description">ھەرىكەتسىز سۈرەتلەرنى ئاساسىي ئەپ سىرتىدىكى يەكلەنگەن مۇھىت جەريانىدا يېشىدۇ. پاراڭ كىچىك سۈرەتلىرى، ئارخىپ سۈرەتلىرى ۋە Glide سۈرەت ئالدىن كۆرۈنۈشلىرىگە قوللىنىلىدۇ؛ تۇنجى يۈكلىگەندە ئازراق كېچىكىدۇ. ئوچۇق تۇرغاندا HEIC ۋە AVIF ئالدىن كۆرۈنۈشلىرى يۈكلەنمەيدۇ؛ پۈتۈن ئېكراندا چوڭايتىش، كارتونلار ۋە سىن ياكى ئاۋاز قويۇش يەنىلا ئۆلچەملىك يەشكۈچلەرنى ئىشلىتىدۇ.</string>
+    <string name="CollieSettings__isolate_media_decoding_description">ھەرىكەتسىز سۈرەتلەرنى ئاساسىي ئەپ سىرتىدىكى يەكلەنگەن مۇھىت جەريانىدا يېشىدۇ. پاراڭ كىچىك سۈرەتلىرى، ئارخىپ سۈرەتلىرى ۋە Glide سۈرەت ئالدىن كۆرۈنۈشلىرىگە قوللىنىلىدۇ؛ تۇنجى يۈكلىگەندە ئازراق كېچىكىدۇ. ئوچۇق تۇرغاندا HEIC ۋە AVIF ئالدىن كۆرۈنۈشلىرى يۈكلەنمەيدۇ؛ پۈتۈن ئېكراندا چوڭايتىش، جانلاندۇرمىلار ۋە سىن ياكى ئاۋاز قويۇش يەنىلا ئۆلچەملىك يەشكۈچلەرنى ئىشلىتىدۇ.</string>
     <string name="CollieSettings__deleted_message_cleanup">ئۆچۈرۈلگەن ئۇچۇر سانلىق مەلۇماتلىرىنى تازىلاش</string>
     <string name="CollieSettings__deleted_message_cleanup_description">ئۇچۇرلار ئۆچۈرۈلگەندىن ياكى ۋاقتى توشقاندىن كېيىن بۇ ئۈسكۈنىنىڭ پاراڭ ساندانىنى تېزرەك تازىلايدۇ. بۇ تولۇق ئۆچۈرۈلۈشكە كاپالەتلىك قىلمايدۇ ياكى مەۋجۇت زاپاسلار ۋە باشقا ئۈسكۈنىلەردىكى نۇسخىلارنى چىقىرىۋەتمەيدۇ.</string>
     <string name="UsbLockSettings__title">USB قۇلۇپى</string>
@@ -31,7 +31,7 @@
     <string name="UsbLockSettings__preset_computer_description">سازلاش، ھۆججەت ياكى سۈرەت يۆتكەش ۋە USB تور ھەمبەھىرلەش ئۈچۈن قۇلۇپلايدۇ.</string>
     <string name="UsbLockSettings__preset_data_tick">سانلىق مەلۇمات</string>
     <string name="UsbLockSettings__preset_data">سانلىق مەلۇمات باغلىنىشى</string>
-    <string name="UsbLockSettings__preset_data_description">تىرەك ۋە ئاۋازسىز ئۈسكۈنىلەر ئۈچۈنمۇ قۇلۇپلايدۇ. پەقەت توك قاچىلاش ۋە ئاۋاز ماسلاشتۇرغۇچلىرىغا يول قويىدۇ.</string>
+    <string name="UsbLockSettings__preset_data_description">تىرەك ۋە ئاۋاز ئۈسكۈنىسى بولمىغان ئۈسكۈنىلەر ئۈچۈنمۇ قۇلۇپلايدۇ. يالغۇز توك قاچىلاش ۋە پەقەت ئاۋاز ئۈچۈن بولغان ماسلاشتۇرغۇچلارغا يول قويىدۇ.</string>
     <string name="UsbLockSettings__preset_all_tick">ھەممىسى</string>
     <string name="UsbLockSettings__preset_all">بارلىق USB ھادىسىلىرى</string>
     <string name="UsbLockSettings__preset_all_description">توك قاچىلاش ۋە پەقەت ئاۋاز ئۈسكۈنىلىرىنى ئۆز ئىچىگە ئالغان قوللىنىدىغان بارلىق USB ھادىسىلىرى ئۈچۈن قۇلۇپلايدۇ.</string>

@@ -49,7 +49,7 @@
     <string name="UsbLockSettings__tethering">USB-jako (RNDIS tai NCM)</string>
     <string name="UsbLockSettings__tethering_description">Verkon jakaminen USB:n kautta</string>
     <string name="UsbLockSettings__accessory">USB-lisälaite</string>
-    <string name="UsbLockSettings__accessory_description">Yhteensopivat autosarjat ja telakat (AOA); eivät USB-C-äänisovittimet</string>
+    <string name="UsbLockSettings__accessory_description">Yhteensopivat autosarjat ja telakat (AOA); ei USB-C-äänisovittimia</string>
     <string name="UsbLockSettings__host_non_audio">Muut kuin ääni-oheislaitteet</string>
     <string name="UsbLockSettings__host_non_audio_description">Asemat, MIDI-laitteet, yhdistetyt äänisovittimet ja muut Androidin ilmoittamat isäntälaitteet. Android suodattaa erilliset USB-keskittimet sekä tavalliset käynnistysnäppäimistöt ja -hiiret USB-liitäntäilmoituksista, ohittaa pelkät USB-C-äänisovittimet eikä voi estää käyttöjärjestelmän ajurihaavoittuvuuksia tai välitöntä syötettä ennen lukitusta.</string>
     <string name="UsbLockSettings__host_audio">Vain äänilaitteet</string>

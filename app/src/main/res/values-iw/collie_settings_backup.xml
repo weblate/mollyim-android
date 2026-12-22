@@ -20,7 +20,7 @@
     <string name="SettingsBackup__included">כבר כלול בגיבוי V2 שלך</string>
     <string name="SettingsBackup__export_help">יש לבחור מה לשמור בקובץ ‎.collie-settings נפרד. בשלב הבא יוגדר משפט־סיסמה.</string>
     <string name="SettingsBackup__auto_help">שמירת קובץ מוצפן נפרד לצד כל גיבוי V2. מפתח השחזור שלך מגן על העותק הזה. תוצג לך סקירה של ההגדרות לפני השחזור.</string>
-    <string name="SettingsBackup__auto_stop">יש לנקות את כל הקטגוריות כדי להפסיק עותקים עתידיים. קבצים קיימים נשארים בתיקיית הגיבוי.</string>
+    <string name="SettingsBackup__auto_stop">יש לבטל את הסימון של כל הקטגוריות כדי להפסיק עותקים עתידיים. קבצים קיימים נשארים בתיקיית הגיבוי.</string>
     <string name="SettingsBackup__auto_saved">עותקים אוטומטיים עודכנו</string>
     <string name="SettingsBackup__auto_stopped">עותקים אוטומטיים כבויים</string>
     <string name="SettingsBackup__auto_start">שמירת בחירה</string>

@@ -20,7 +20,7 @@
     <string name="SettingsBackup__included">Bereits in deinem V2-Backup enthalten</string>
     <string name="SettingsBackup__export_help">Wähle, was in einer eigenen .collie-settings-Datei gespeichert werden soll. Als Nächstes legst du eine Passphrase fest.</string>
     <string name="SettingsBackup__auto_help">Speichert neben jedem V2-Backup eine separate verschlüsselte Datei. Dein Wiederherstellungsschlüssel schützt diese Kopie. Du prüfst die Einstellungen vor dem Wiederherstellen.</string>
-    <string name="SettingsBackup__auto_stop">Entferne alle Kategorien, um künftige Kopien zu stoppen. Vorhandene Dateien bleiben im Backup-Ordner.</string>
+    <string name="SettingsBackup__auto_stop">Wähle alle Kategorien ab, um künftige Kopien zu stoppen. Vorhandene Dateien bleiben im Backup-Ordner.</string>
     <string name="SettingsBackup__auto_saved">Automatische Kopien aktualisiert</string>
     <string name="SettingsBackup__auto_stopped">Automatische Kopien aus</string>
     <string name="SettingsBackup__auto_start">Auswahl speichern</string>

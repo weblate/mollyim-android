@@ -36,7 +36,7 @@
     <string name="UnifiedPushSettingsFragment__test_push_legacy_manual">இந்த ரிலே உங்கள் தொலைபேசியிலிருந்து சோதனையைத் தொடங்க முடியாது.</string>
     <string name="UnifiedPushSettingsFragment__test_push_legacy_wait">சோதிக்கும் முன் ரிலேவுடன் இணையவும்.</string>
     <string name="UnifiedPushSettingsFragment__push_warning_title">புஷ் இயங்கவில்லை</string>
-    <string name="UnifiedPushSettingsFragment__push_warning_summary">செய்திகள் தாமதமாக வருவதால் கூடுதல் மின்கலம் செலவழிக்கும் WebSocket முறைக்கு மாறியது. சரிசெய்த பின் புஷ் சோதனை இயக்கவும்.</string>
+    <string name="UnifiedPushSettingsFragment__push_warning_summary">செய்திகள் தாமதமாக வருவதால் இச்செயலி கூடுதல் மின்கலம் செலவழிக்கும் WebSocket முறைக்கு மாறியது. சிக்கலைச் சரிசெய்த பின் திரும்ப மாற, புஷ் சோதனை இயக்கவும்.</string>
     <string name="UnifiedPushSettingsFragment__registration_failed">விநியோகச் செயலியில் பதிவு தோல்வியடைந்தது</string>
     <string name="UnifiedPushSettingsFragment__retry_registration">மீண்டும் பதிவுசெய்</string>
     <string name="notification_delivery_service_unavailable">தேர்ந்தெடுத்த விநியோகச் சேவை கிடைக்கவில்லை</string>

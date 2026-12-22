@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="SettingsImport__prune">הודעות ישנות מ־%1$s ימים ינוקו בניקוי הבא.</string>
+    <string name="SettingsImport__prune">הודעות ישנות מ־%1$s ימים יימחקו בניקוי האוטומטי הבא.</string>
     <string name="SettingsImport__direct">התעבורה תתחבר ישירות ללא יפוי כוח.</string>
     <string name="SettingsImport__orbot">התעבורה תעבור מיד דרך Orbot. יש לוודא שהוא פועל.</string>
     <string name="SettingsImport__socks">התעבורה תעבור מיד דרך %1$s:%2$s. יש לוודא שיפוי הכוח פועל.</string>

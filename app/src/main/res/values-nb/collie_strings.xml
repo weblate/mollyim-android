@@ -77,8 +77,8 @@
     <string name="BarkupSettings__connect_to">Koble sammen med %1$s?</string>
     <string name="BarkupSettings__pair_and_enable">Koble sammen og slå på</string>
     <string name="BarkupSettings__connecting">Kobler sammen…</string>
-    <string name="BarkupSettings__pairing_failed">Kunne ikke bekrefte sammenkoblingen. Sjekk servertilkoblingen og hent et nytt tilbud.</string>
-    <string name="BarkupSettings__offer_unavailable">Dette tilbudet har utløpt eller er allerede brukt. Hent et nytt tilbud fra Barkup-serveren.</string>
+    <string name="BarkupSettings__pairing_failed">Kunne ikke bekrefte sammenkoblingen. Sjekk servertilkoblingen og hent en ny kode.</string>
+    <string name="BarkupSettings__offer_unavailable">Denne koden har utløpt eller er allerede brukt. Hent en ny kode fra Barkup-serveren.</string>
     <string name="BarkupSettings__backup_pending">Sikkerhetskopiering pågår</string>
     <string name="BarkupSettings__backup_failed">Sikkerhetskopieringen ble ikke fullført. Prøv igjen når serveren er tilgjengelig.</string>
     <string name="BarkupSettings__no_backup">Ingen sikkerhetskopi ennå.</string>

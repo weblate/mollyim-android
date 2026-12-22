@@ -7,7 +7,7 @@
     <string name="RelayDisclosureDialog__select_confirm">Εμπιστοσύνη και επιλογή</string>
     <string name="RelayDisclosureDialog__relay_address">Αναμεταδότης: %1$s\n\nΕπιλέγοντας αυτόν τον αναμεταδότη επιτρέπεις σε αυτή την εφαρμογή να του στείλει το διαπιστευτήριο που περιγράφεται παρακάτω.</string>
     <string name="RelayDisclosureDialog__manual_destination">Αυτός ο κωδικός QR δεν προσδιορίζει διακομιστή αναμεταδότη.</string>
-    <string name="RelayDisclosureDialog__trust_message">Ο διακομιστής MollySocket ή CollieSocket στον οποίο εγγράφεσαι λαμβάνει ένα επαναχρησιμοποιήσιμο διαπιστευτήριο συνδεμένης συσκευής Signal με δικαιώματα διαχείρισης λογαριασμού. Εμπιστεύσου τόσο τον διακομιστή όσο και τον διαχειριστή του.\n\nΗ εγγραφή δεν περιλαμβάνει ιδιωτικά κλειδιά αποκρυπτογράφησης μηνυμάτων Signal. Ένας ξεχωριστός πάροχος UnifiedPush αποτελεί διαφορετική σχέση εμπιστοσύνης.</string>
+    <string name="RelayDisclosureDialog__trust_message">Ο διακομιστής MollySocket ή CollieSocket στον οποίο εγγράφεσαι λαμβάνει ένα επαναχρησιμοποιήσιμο διαπιστευτήριο συνδεμένης συσκευής Signal με δικαιώματα διαχείρισης λογαριασμού. Βεβαιώσου ότι εμπιστεύεσαι τόσο τον διακομιστή όσο και τον διαχειριστή του.\n\nΗ εγγραφή δεν περιλαμβάνει ιδιωτικά κλειδιά αποκρυπτογράφησης μηνυμάτων Signal. Ένας ξεχωριστός πάροχος UnifiedPush αποτελεί διαφορετική σχέση εμπιστοσύνης.</string>
     <string name="UnifiedPushSettingsFragment__disclosure_stale">Ο λογαριασμός σου ή η ρύθμιση push άλλαξε. Άνοιξε ξανά αυτή την ενέργεια και έλεγξε τα τρέχοντα στοιχεία.</string>
     <string name="UnifiedPushSettingsFragment__relay_trust_title">Κοινοποίηση διαπιστευτηρίων</string>
     <string name="UnifiedPushSettingsFragment__relay_trust_summary">Οι υπάρχουσες ρυθμίσεις αναμεταδοτών συνεχίζουν να ανανεώνονται μετά από αυτή την ενημέρωση χωρίς νέα προτροπή. Οι νέες επιλογές αναμεταδοτών, οι αντιγραφές διαπιστευτηρίων και οι εξαγωγές εγγραφής ζητούν επιβεβαίωση.</string>
@@ -49,13 +49,13 @@
     <string name="CollieUpdates__available_notification">Το Collie %1$s είναι διαθέσιμο. Πάτα για να δεις την επίσημη έκδοση στον περιηγητή σου.</string>
     <string name="CollieUpdates__checks_megaphone">Το Collie μπορεί να σε ειδοποιεί όταν είναι διαθέσιμη μια νέα έκδοση. Εσύ επιλέγεις πότε θα ανοίξεις την επίσημη σελίδα έκδοσης.</string>
     <string name="LinkDeviceCode__link_with_code">Σύνδεση με κωδικό</string>
-    <string name="LinkDeviceCode__scan_or_paste">Σκάναρε τον κωδικό QR στη συσκευή που θέλεις να συνδέσεις ή αντέγραψε τον κωδικό σύνδεσής της και επικόλλησέ τον εδώ.</string>
-    <string name="LinkDeviceCode__paste_instructions">Στη συσκευή που θέλεις να συνδέσεις, άνοιξε το Collie και επίλεξε «Σύνδεση σε υπάρχουσα συσκευή». Πάτα «Αντιγραφή κωδικού σύνδεσης» και μετά επικόλλησέ τον παρακάτω. Κράτα εκείνη την οθόνη ανοιχτή.</string>
+    <string name="LinkDeviceCode__scan_or_paste">Σκάναρε τον κωδικό QR στη συσκευή που θέλεις να συνδέσεις ή αντίγραψε τον κωδικό σύνδεσής της και επικόλλησέ τον εδώ.</string>
+    <string name="LinkDeviceCode__paste_instructions">Στη συσκευή που θέλεις να συνδέσεις, άνοιξε το Collie και επίλεξε «Σύνδεση με υπάρχουσα συσκευή». Πάτα «Αντιγραφή κωδικού σύνδεσης» και μετά επικόλλησέ τον παρακάτω. Κράτα εκείνη την οθόνη ανοιχτή.</string>
     <string name="LinkDeviceCode__linking_code">Κωδικός σύνδεσης</string>
     <string name="LinkDeviceCode__paste_code">Επικόλληση κωδικού</string>
-    <string name="LinkDeviceCode__clipboard_empty">Αντέγραψε πρώτα έναν κωδικό σύνδεσης από τη συσκευή που θέλεις να συνδέσεις.</string>
-    <string name="LinkDeviceCode__invalid_code">Αυτός δεν είναι έγκυρος κωδικός σύνδεσης. Αντέγραψε τον πλήρη κωδικό από τη συσκευή που θέλεις να συνδέσεις.</string>
-    <string name="LinkDeviceCode__expired_code">Αυτός ο κωδικός σύνδεσης έληξε ή δεν είναι πλέον διαθέσιμος. Αντέγραψε έναν νέο κωδικό από τη συσκευή που θέλεις να συνδέσεις.</string>
+    <string name="LinkDeviceCode__clipboard_empty">Αντίγραψε πρώτα έναν κωδικό σύνδεσης από τη συσκευή που θέλεις να συνδέσεις.</string>
+    <string name="LinkDeviceCode__invalid_code">Αυτός δεν είναι έγκυρος κωδικός σύνδεσης. Αντίγραψε τον πλήρη κωδικό από τη συσκευή που θέλεις να συνδέσεις.</string>
+    <string name="LinkDeviceCode__expired_code">Αυτός ο κωδικός σύνδεσης έληξε ή δεν είναι πλέον διαθέσιμος. Αντίγραψε έναν νέο κωδικό από τη συσκευή που θέλεις να συνδέσεις.</string>
     <string name="LinkDeviceCode__only_link_your_devices">Να επικολλάς μόνο κωδικό από συσκευή που σου ανήκει και εμπιστεύεσαι.</string>
     <string name="RoundSyncBackup__title">Round Sync</string>
     <string name="RoundSyncBackup__off">Ανενεργό</string>

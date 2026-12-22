@@ -31,7 +31,7 @@
     <string name="UsbLockSettings__preset_computer_description">பிழைத்திருத்தம், கோப்பு/படப் பரிமாற்றம், USB டெதரிங் ஆகியவற்றுக்குப் பூட்டு.</string>
     <string name="UsbLockSettings__preset_data_tick">தரவு</string>
     <string name="UsbLockSettings__preset_data">தரவு இணைப்புகள்</string>
-    <string name="UsbLockSettings__preset_data_description">டாக்குகள் மற்றும் ஆடியோ அல்லாத சாதனங்களுக்கும் பூட்டு. சார்ஜிங் மற்றும் ஆடியோ அடாப்டர்களை அனுமதி.</string>
+    <string name="UsbLockSettings__preset_data_description">டாக்குகள் மற்றும் ஆடியோ அல்லாத சாதனங்களுக்கும் பூட்டு. சார்ஜிங் மட்டும் மற்றும் ஆடியோ-மட்டும் அடாப்டர்களை அனுமதி.</string>
     <string name="UsbLockSettings__preset_all_tick">அனைத்து</string>
     <string name="UsbLockSettings__preset_all">எல்லா USB நிகழ்வுகளும்</string>
     <string name="UsbLockSettings__preset_all_description">சார்ஜிங், ஆடியோ உட்பட ஆதரிக்கும் எல்லா USB நிகழ்வுகளுக்கும் பூட்டு.</string>
@@ -51,13 +51,13 @@
     <string name="UsbLockSettings__accessory">USB துணைக்கருவி</string>
     <string name="UsbLockSettings__accessory_description">பொருந்தும் கார் கிட், டாக் (AOA); USB-C ஆடியோ அடாப்டர் அல்ல</string>
     <string name="UsbLockSettings__host_non_audio">ஆடியோ அல்லாத புறக்கருவிகள்</string>
-    <string name="UsbLockSettings__host_non_audio_description">டிரைவ், MIDI, கலப்பு ஆடியோ அடாப்டர் மற்றும் பிற USB சாதனங்கள். தனி ஹப்கள், விசைப்பலகை, சுட்டியை Android வடிகட்டும்; தனி USB-C ஆடியோ அடாப்டர்களைத் தவிர்க்கும்; இயக்க முறைமைப் பிழை அல்லது பூட்டுக்கு முந்தைய உள்ளீட்டைத் தடுக்காது.</string>
+    <string name="UsbLockSettings__host_non_audio_description">டிரைவ், MIDI, கலப்பு ஆடியோ அடாப்டர்கள் மற்றும் Android அறிவிக்கும் பிற ஹோஸ்ட் சாதனங்கள். USB இணைப்பு அறிவிப்புகளிலிருந்து தனி ஹப்கள், வழக்கமான விசைப்பலகைகள், சுட்டிகளை Android வடிகட்டும்; தனி USB-C ஆடியோ அடாப்டர்களைத் தவிர்க்கும்; இயக்க முறைமை இயக்கிப் பாதிப்புச் சுரண்டல்கள் அல்லது பூட்டுக்கு முந்தைய உடனடி உள்ளீட்டைத் தடுக்க முடியாது.</string>
     <string name="UsbLockSettings__host_audio">ஆடியோ மட்டும் சாதனங்கள்</string>
     <string name="UsbLockSettings__host_audio_description">டிஜிட்டல் USB-C ஹெட்ஃபோன்கள், USB ஆடியோ அடாப்டர்கள். செயலற்ற அனலாக் அடாப்டர்களை Android அறிவிக்காது.</string>
     <string name="CollieSettings__protect_backup_key">காப்புப்பிரதி மீட்புக் குறியீட்டைப் பாதுகா</string>
     <string name="CollieSettings__protect_backup_key_description">மறைகுறியாக்கப்பட்ட காப்புப்பிரதிகளின் மீட்புக் குறியீட்டைக் காண அல்லது மாற்றத் தொலைபேசியின் திரைப் பூட்டு தேவை.</string>
     <string name="CollieSettings__recovery_pin_guard">மீட்பு மாற்றங்களுக்கு PIN தேவை</string>
-    <string name="CollieSettings__recovery_pin_guard_description">இச்செயலியில் PIN மாற்ற/அணைக்க மற்றும் இவ்வமைப்பை மாற்றத் தற்போதைய PIN தேவை. நினைவில் கொள்ளவும்: “PIN மறந்துவிட்டதா?” இதைத் தவிர்க்காது. PIN அணைத்தால் இதுவும் அணையும். இது இச்செயலிக்கு மட்டுமே; நகலெடுத்த மீட்புச் சான்றுகள் சேவையில் நேரடியாகப் பயன்படும்.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">இச்செயலியில் PIN மாற்ற/அணைக்க மற்றும் இவ்வமைப்பை மாற்றத் தற்போதைய PIN தேவை. நினைவில் கொள்ளவும்: “PIN மறந்துவிட்டதா?” இச்சரிபார்ப்பைத் தாண்ட முடியாது. PIN அணைத்தால் இதுவும் அணையும். இது இச்செயலிக்கு மட்டுமே; நகலெடுத்த மீட்புச் சான்றுகள் சேவையில் நேரடியாகப் பயன்படும்.</string>
     <string name="CollieSettings__labs">ஆய்வகம்</string>
     <string name="CollieSettings__labs_description">Signal-இன் பரிசோதனை அம்சங்களை முயலுங்கள். உருவாக்கத்தில் இவை மாறலாம்.</string>
     <string name="CollieSettings__story_archive">ஸ்டோரி காப்பகம்</string>

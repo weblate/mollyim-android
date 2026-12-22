@@ -9,7 +9,7 @@
     <string name="CollieCriteria__summary_and">%1$s و%2$s</string>
     <string name="CollieCriteria__summary_or">%1$s، أو %2$s</string>
     <string name="CollieCriteria__summary_or_short">%1$s أو %2$s</string>
-    <string name="CollieCriteria__summary_except">%1$s، إلا عندما %2$s</string>
+    <string name="CollieCriteria__summary_except">%1$s، ما عدا: %2$s</string>
     <string name="CollieCriteria__summary_sentence">%1$s.</string>
     <plurals name="CollieCriteria__summary_plus_included">
         <item quantity="zero">%1$s، بالإضافة إلى %2$d مُضمَّنة دائمًا</item>
@@ -35,14 +35,14 @@
     <string name="CollieCriteria__op_is_empty">%1$s: لا يوجد</string>
     <string name="CollieCriteria__op_is_not_empty">%1$s: موجود</string>
     <string name="CollieCriteria__op_is">%1$s: %2$s</string>
-    <string name="CollieCriteria__op_is_not">%1$s: غير %2$s</string>
+    <string name="CollieCriteria__op_is_not">%1$s: ليس %2$s</string>
     <string name="CollieCriteria__op_is_any_of">%1$s: أي من %2$s</string>
     <string name="CollieCriteria__op_gte">%1$s: %2$s على الأقل</string>
     <string name="CollieCriteria__op_lte">%1$s: %2$s على الأكثر</string>
     <string name="CollieCriteria__op_between">%1$s: بين %2$s و%3$s</string>
     <string name="CollieCriteria__op_eq">%1$s: %2$s بالضبط</string>
-    <string name="CollieCriteria__op_contains">تضمّن «%2$s» في %1$s</string>
-    <string name="CollieCriteria__op_not_contains">عدم تضمّن «%2$s» في %1$s</string>
+    <string name="CollieCriteria__op_contains">%1$s: يتضمّن «%2$s»</string>
+    <string name="CollieCriteria__op_not_contains">%1$s: لا يتضمّن «%2$s»</string>
     <string name="CollieCriteria__op_within_area">الموقع ضمن %1$s من %2$s</string>
     <string name="CollieCriteria__op_within_area_fully">الموقع بالكامل ضمن %1$s من %2$s</string>
     <string name="CollieCriteria__op_outside_area">الموقع ليس ضمن %1$s من %2$s</string>
@@ -153,16 +153,16 @@
     <string name="CollieRuleBuilder__sort_nearest_to_area">الأقرب إلى المنطقة</string>
     <plurals name="CollieRuleBuilder__matches_chats">
         <item quantity="zero">يطابق %1$d من %2$d دردشة</item>
-        <item quantity="one">يطابق دردشة واحدة من %2$d</item>
-        <item quantity="two">يطابق دردشتين من %2$d</item>
+        <item quantity="one">يطابق %1$d من %2$d دردشة</item>
+        <item quantity="two">يطابق %1$d من %2$d دردشة</item>
         <item quantity="few">يطابق %1$d من %2$d دردشات</item>
         <item quantity="many">يطابق %1$d من %2$d دردشة</item>
         <item quantity="other">يطابق %1$d من %2$d دردشة</item>
     </plurals>
     <plurals name="CollieRuleBuilder__matches_stories">
         <item quantity="zero">يطابق %1$d من %2$d قصة</item>
-        <item quantity="one">يطابق قصة واحدة من %2$d</item>
-        <item quantity="two">يطابق قصتين من %2$d</item>
+        <item quantity="one">يطابق %1$d من %2$d قصة</item>
+        <item quantity="two">يطابق %1$d من %2$d قصة</item>
         <item quantity="few">يطابق %1$d من %2$d قصص</item>
         <item quantity="many">يطابق %1$d من %2$d قصة</item>
         <item quantity="other">يطابق %1$d من %2$d قصة</item>

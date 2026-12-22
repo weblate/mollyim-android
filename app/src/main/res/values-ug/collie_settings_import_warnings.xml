@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="SettingsImport__prune">%1$s كۈندىن كونا ئۇچۇرلار كېيىنكى تازىلاشتا تازىلىنىدۇ.</string>
+    <string name="SettingsImport__prune">%1$s كۈندىن كونا ئۇچۇرلار كېيىنكى ئاپتوماتىك تازىلاشتا ئۆچۈرۈلىدۇ.</string>
     <string name="SettingsImport__direct">تور ئېقىمى ۋاكالەتچىسىز بىۋاسىتە ئۇلىنىدۇ.</string>
     <string name="SettingsImport__orbot">تور ئېقىمى دەرھال Orbot ئارقىلىق ماڭىدۇ. ئۇنىڭ ئىشلەۋاتقانلىقىنى جەزملەڭ.</string>
     <string name="SettingsImport__socks">تور ئېقىمى دەرھال %1$s:%2$s ئارقىلىق ماڭىدۇ. ۋاكالەتچىڭىزنىڭ ئىشلەۋاتقانلىقىنى جەزملەڭ.</string>

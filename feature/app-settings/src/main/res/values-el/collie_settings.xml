@@ -6,13 +6,13 @@
     <string name="CollieSettings__swipe_to_archive_description">Σύρε μια συνομιλία στη λίστα συνομιλιών για να τη μεταφέρεις στις Αρχειοθετημένες συνομιλίες.</string>
     <string name="CollieSettings__hardening">Θωράκιση</string>
     <string name="CollieSettings__isolate_media_decoding">Απομόνωση αποκωδικοποίησης πολυμέσων</string>
-    <string name="CollieSettings__isolate_media_decoding_description">Αποκωδικοποιεί τις στατικές εικόνες σε απομονωμένο περιβάλλον (sandbox) εκτός της κύριας εφαρμογής. Καλύπτει μικρογραφίες συνομιλιών, εικόνες προφίλ και προεπισκοπήσεις Glide, με μικρή καθυστέρηση στην πρώτη φόρτωση. Οι προεπισκοπήσεις HEIC και AVIF δεν φορτώνουν όσο είναι ενεργό· το ζουμ πλήρους οθόνης, τα κινούμενα σχέδια και η αναπαραγωγή βίντεο ή ήχου εξακολουθούν να χρησιμοποιούν τους τυπικούς αποκωδικοποιητές.</string>
+    <string name="CollieSettings__isolate_media_decoding_description">Αποκωδικοποιεί τις στατικές εικόνες σε απομονωμένο περιβάλλον (sandbox) εκτός της κύριας εφαρμογής. Καλύπτει μικρογραφίες συνομιλιών, εικόνες προφίλ και προεπισκοπήσεις Glide, με μικρή καθυστέρηση στην πρώτη φόρτωση. Οι προεπισκοπήσεις HEIC και AVIF δεν φορτώνουν όσο είναι ενεργό· το ζουμ πλήρους οθόνης, οι κινούμενες εικόνες και η αναπαραγωγή βίντεο ή ήχου εξακολουθούν να χρησιμοποιούν τους τυπικούς αποκωδικοποιητές.</string>
     <string name="CollieSettings__deleted_message_cleanup">Εκκαθάριση δεδομένων διαγραμμένων μηνυμάτων</string>
     <string name="CollieSettings__deleted_message_cleanup_description">Εκκαθαρίζει τη βάση δεδομένων συνομιλιών αυτής της συσκευής νωρίτερα μετά τη διαγραφή ή τη λήξη μηνυμάτων. Αυτό δεν εγγυάται την οριστική διαγραφή ούτε αφαιρεί αντίγραφα από υπάρχοντα αντίγραφα ασφαλείας ή άλλες συσκευές.</string>
     <string name="UsbLockSettings__title">Κλείδωμα USB</string>
     <string name="UsbLockSettings__summary">Επίλεξε ποιες συνδέσεις USB κλειδώνουν το Collie.</string>
     <string name="UsbLockSettings__description">Επίλεξε τα συμβάντα που πρέπει να κλειδώνουν το Collie όταν ξεκινούν. Άφησε κάθε επιλογή αποεπιλεγμένη για να απενεργοποιήσεις το κλείδωμα USB. Το Android μπορεί να αναφέρει πολλά από αυτά τα συμβάντα για ένα καλώδιο και η υποστήριξη διαφέρει ανά συσκευή.</string>
-    <string name="UsbLockSettings__requires_passphrase">Όρισε ένα συνθηματικό εφαρμογής στις ρυθμίσεις Απορρήτου για να χρησιμοποιήσεις το κλείδωμα USB.</string>
+    <string name="UsbLockSettings__requires_passphrase">Όρισε ένα συνθηματικό εφαρμογής στις ρυθμίσεις Ιδιωτικότητας για να χρησιμοποιήσεις το κλείδωμα USB.</string>
     <string name="UsbLockSettings__setup_passphrase_title">Απαιτείται κλείδωμα με συνθηματικό</string>
     <string name="UsbLockSettings__setup_passphrase_cta">Ρύθμιση κλειδώματος με συνθηματικό</string>
     <string name="UsbLockSettings__protection_preset">Προεπιλογή προστασίας</string>
@@ -57,7 +57,7 @@
     <string name="CollieSettings__protect_backup_key">Προστασία κλειδιού ανάκτησης αντιγράφων</string>
     <string name="CollieSettings__protect_backup_key_description">Απαίτηση του κλειδώματος οθόνης του τηλεφώνου για προβολή ή αλλαγή του κλειδιού ανάκτησης που χρησιμοποιούν τα κρυπτογραφημένα αντίγραφα.</string>
     <string name="CollieSettings__recovery_pin_guard">Απαίτηση PIN για αλλαγές ανάκτησης</string>
-    <string name="CollieSettings__recovery_pin_guard_description">Απαιτεί το τρέχον PIN σου για να το αλλάξεις ή να το απενεργοποιήσεις σε αυτή την εφαρμογή και για να ενεργοποιήσεις ή απενεργοποιήσεις αυτή τη ρύθμιση. Θυμήσου το PIN σου: η επιλογή «Ξέχασα το PIN» δεν μπορεί να παρακάμψει αυτόν τον έλεγχο. Η απενεργοποίηση του PIN απενεργοποιεί και αυτή τη ρύθμιση. Αυτό προστατεύει μόνο αυτή την εφαρμογή· αντεγραμμένα διαπιστευτήρια ανάκτησης μπορούν ακόμα να χρησιμοποιηθούν απευθείας στην υπηρεσία.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">Απαιτεί το τρέχον PIN σου για να το αλλάξεις ή να το απενεργοποιήσεις σε αυτή την εφαρμογή και για να ενεργοποιήσεις ή απενεργοποιήσεις αυτή τη ρύθμιση. Θυμήσου το PIN σου: η επιλογή «Ξέχασες το PIN;» δεν μπορεί να παρακάμψει αυτόν τον έλεγχο. Η απενεργοποίηση του PIN απενεργοποιεί και αυτή τη ρύθμιση. Αυτό προστατεύει μόνο αυτή την εφαρμογή· αντιγραμμένα διαπιστευτήρια ανάκτησης μπορούν ακόμα να χρησιμοποιηθούν απευθείας στην υπηρεσία.</string>
     <string name="CollieSettings__labs">Εργαστήριο</string>
     <string name="CollieSettings__labs_description">Δοκίμασε πειραματικές λειτουργίες από το Signal. Αυτές οι λειτουργίες μπορεί να αλλάξουν καθώς αναπτύσσονται.</string>
     <string name="CollieSettings__story_archive">Αρχείο ιστοριών</string>
