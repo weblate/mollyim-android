@@ -1,0 +1,3 @@
+- Collie can check that a pairing code belongs to your Signal account, ready for codes from a later CollieSocket.
+- Choose how you are notified about reactions, with separate settings for the emojis you pick.
+- Remote lock and erase keep working after you unlink Signal, and pair by scanning one code in Collie Pack.
