@@ -2,7 +2,7 @@
 <resources>
     <string name="RemoteRecoverySettings__title">Bloqueio e limpeza remotos</string>
     <string name="RemoteRecoverySettings__summary">Bloqueie o Collie ou apague os dados a partir do computador.</string>
-    <string name="RemoteRecoverySettings__description">Se perder este telemóvel, use o Collie Pack no seu computador para bloquear o Collie ou apagar todos os dados. Isto continua a funcionar depois de desassociar o telemóvel do Signal.</string>
+    <string name="RemoteRecoverySettings__description">Se perder este telemóvel, use o Collie Pack no seu computador para bloquear o Collie ou apagar todos os dados do Collie. Isto continua a funcionar depois de desassociar o telemóvel do Signal.</string>
     <string name="RemoteRecoverySettings__auth_prompt">Desbloqueie para alterar o bloqueio e limpeza remotos</string>
     <string name="RemoteRecoverySettings__scan">Ler código do Collie Pack</string>
     <string name="RemoteRecoverySettings__scan_summary">No Collie Pack, abra Bloqueio e limpeza remotos e escolha Adicionar telemóvel.</string>

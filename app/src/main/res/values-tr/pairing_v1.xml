@@ -5,7 +5,7 @@
     <string name="PairingV1__consent_message">%1$s\nDağıtıcı: %2$s\n%3$s\n\nBu işlem CollieSocket\'e Signal hesabın için bağlı cihaz erişimi verir. Yalnızca güvendiğin bir CollieSocket sunucusuyla eşleştir.</string>
     <string name="PairingV1__submission_destination">%1$s adresine gönder</string>
     <string name="PairingV1__signal_submission">Signal üzerinden şifreli gönderildi</string>
-    <string name="PairingV1__signal_submission_with_fallback">Signal üzerinden şifreli gönderildi; Signal başarısız olursa %1$s adresine gönderilir</string>
+    <string name="PairingV1__signal_submission_with_fallback">Signal üzerinden şifreli gönderilir; Signal başarısız olursa %1$s adresine gönderilir</string>
     <string name="PairingV1__manual_submission">Bu QR, eşleştirme isteğini bilgisayarınla paylaşmanı gerektirir.</string>
     <string name="PairingV1__consent_confirm">Eşleştir</string>
     <string name="PairingV1__add_receiver_consent_title">Bu cihaz “%1$s” sunucusuna eklensin mi?</string>

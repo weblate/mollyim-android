@@ -21,14 +21,14 @@
     </plurals>
     <string name="CollieCriteria__list_separator">", "</string>
     <string name="CollieCriteria__unsupported_condition">toetamata tingimus</string>
-    <string name="CollieCriteria__op_has_any">%1$s: mõni neist (%2$s)</string>
-    <string name="CollieCriteria__op_has_all">%1$s: kõik neist (%2$s)</string>
-    <string name="CollieCriteria__op_has_none">%1$s: mitte ükski (%2$s)</string>
-    <string name="CollieCriteria__op_is_empty">%1$s: puudub</string>
-    <string name="CollieCriteria__op_is_not_empty">%1$s: olemas</string>
+    <string name="CollieCriteria__op_has_any">%1$s sisaldavad mõnda neist (%2$s)</string>
+    <string name="CollieCriteria__op_has_all">%1$s sisaldavad kõiki neist (%2$s)</string>
+    <string name="CollieCriteria__op_has_none">%1$s ei sisalda ühtegi neist (%2$s)</string>
+    <string name="CollieCriteria__op_is_empty">%1$s puuduvad</string>
+    <string name="CollieCriteria__op_is_not_empty">%1$s on olemas</string>
     <string name="CollieCriteria__op_is">%1$s on %2$s</string>
     <string name="CollieCriteria__op_is_not">%1$s ei ole %2$s</string>
-    <string name="CollieCriteria__op_is_any_of">%1$s on üks neist: %2$s</string>
+    <string name="CollieCriteria__op_is_any_of">%1$s on üks neist (%2$s)</string>
     <string name="CollieCriteria__op_gte">%1$s on vähemalt %2$s</string>
     <string name="CollieCriteria__op_lte">%1$s on kõige rohkem %2$s</string>
     <string name="CollieCriteria__op_between">%1$s on vahemikus %2$s kuni %3$s</string>
@@ -52,7 +52,7 @@
     <string name="CollieCriteria__field_sender_lists">saatja loendid</string>
     <string name="CollieCriteria__field_origin">päritolu</string>
     <string name="CollieCriteria__field_hop_count">edasisaatmiste arv</string>
-    <string name="CollieCriteria__field_friends_shared">jaganud sõbrad</string>
+    <string name="CollieCriteria__field_friends_shared">jaganud sõprade arv</string>
     <string name="CollieCriteria__field_sharing_preference">jagamiseelistus</string>
     <string name="CollieCriteria__field_location_precision">asukoha täpsus</string>
     <string name="CollieCriteria__field_location">asukoht</string>

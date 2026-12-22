@@ -5,7 +5,7 @@
     <string name="CollieCriteria__summary_all_chats">Todos os chats</string>
     <string name="CollieCriteria__summary_all_stories">Todas as histórias</string>
     <string name="CollieCriteria__summary_no_chats">Ainda nenhum chat corresponde</string>
-    <string name="CollieCriteria__summary_no_stories">Nenhuma história corresponde</string>
+    <string name="CollieCriteria__summary_no_stories">Ainda nenhuma história corresponde</string>
     <string name="CollieCriteria__summary_and">%1$s e %2$s</string>
     <string name="CollieCriteria__summary_or">%1$s, ou %2$s</string>
     <string name="CollieCriteria__summary_or_short">%1$s ou %2$s</string>
@@ -21,14 +21,14 @@
     </plurals>
     <string name="CollieCriteria__list_separator">", "</string>
     <string name="CollieCriteria__unsupported_condition">uma condição não suportada</string>
-    <string name="CollieCriteria__op_has_any">%1$s: qualquer de %2$s</string>
-    <string name="CollieCriteria__op_has_all">%1$s: todos de %2$s</string>
+    <string name="CollieCriteria__op_has_any">%1$s: qualquer um de %2$s</string>
+    <string name="CollieCriteria__op_has_all">%1$s: inclui todos (%2$s)</string>
     <string name="CollieCriteria__op_has_none">%1$s: nenhum de %2$s</string>
     <string name="CollieCriteria__op_is_empty">sem %1$s</string>
     <string name="CollieCriteria__op_is_not_empty">com %1$s</string>
     <string name="CollieCriteria__op_is">%1$s: %2$s</string>
     <string name="CollieCriteria__op_is_not">%1$s: não é %2$s</string>
-    <string name="CollieCriteria__op_is_any_of">%1$s: qualquer de %2$s</string>
+    <string name="CollieCriteria__op_is_any_of">%1$s: qualquer um de %2$s</string>
     <string name="CollieCriteria__op_gte">%1$s: pelo menos %2$s</string>
     <string name="CollieCriteria__op_lte">%1$s: no máximo %2$s</string>
     <string name="CollieCriteria__op_between">%1$s: entre %2$s e %3$s</string>
@@ -151,7 +151,7 @@
         <item quantity="one">Corresponde a %1$d de %2$d história</item>
         <item quantity="other">Corresponde a %1$d de %2$d histórias</item>
     </plurals>
-    <string name="CollieRuleBuilder__why_title">Porque correspondeu ou não?</string>
+    <string name="CollieRuleBuilder__why_title">Porque é que correspondeu ou não?</string>
     <string name="CollieRuleBuilder__match">Corresponde</string>
     <string name="CollieRuleBuilder__skipped">Ignorado</string>
     <string name="CollieRuleBuilder__show_all_items">Mostrar todos (%1$d)</string>
@@ -171,14 +171,14 @@
     <string name="CollieRuleBuilder__clause_unknown_folder">Pasta não encontrada, logo falso</string>
     <string name="CollieRuleBuilder__hidden_unread_only">Oculto: este separador mostra apenas chats por ler</string>
     <string name="CollieRuleBuilder__hidden_muted">Oculto: este separador oculta chats silenciados</string>
-    <string name="CollieRuleBuilder__op_has_any">tem qualquer de</string>
-    <string name="CollieRuleBuilder__op_has_all">tem todos de</string>
+    <string name="CollieRuleBuilder__op_has_any">tem qualquer um de</string>
+    <string name="CollieRuleBuilder__op_has_all">inclui todos</string>
     <string name="CollieRuleBuilder__op_has_none">não tem nenhum de</string>
     <string name="CollieRuleBuilder__op_is_empty">está vazio</string>
     <string name="CollieRuleBuilder__op_is_not_empty">não está vazio</string>
     <string name="CollieRuleBuilder__op_is">é</string>
     <string name="CollieRuleBuilder__op_is_not">não é</string>
-    <string name="CollieRuleBuilder__op_is_any_of">é qualquer de</string>
+    <string name="CollieRuleBuilder__op_is_any_of">é qualquer um de</string>
     <string name="CollieRuleBuilder__op_gte">pelo menos</string>
     <string name="CollieRuleBuilder__op_lte">no máximo</string>
     <string name="CollieRuleBuilder__op_between">entre</string>

@@ -4,7 +4,7 @@
     <string name="CollieCriteria__summary_stories_where">Stories: %1$s</string>
     <string name="CollieCriteria__summary_all_chats">Todas as conversas</string>
     <string name="CollieCriteria__summary_all_stories">Todos os stories</string>
-    <string name="CollieCriteria__summary_no_chats">Nenhuma conversa ainda</string>
+    <string name="CollieCriteria__summary_no_chats">Nenhuma conversa corresponde ainda</string>
     <string name="CollieCriteria__summary_no_stories">Nenhum story corresponde ainda</string>
     <string name="CollieCriteria__summary_and">%1$s e %2$s</string>
     <string name="CollieCriteria__summary_or">%1$s, ou %2$s</string>
@@ -21,9 +21,9 @@
     </plurals>
     <string name="CollieCriteria__list_separator">", "</string>
     <string name="CollieCriteria__unsupported_condition">uma condição não compatível</string>
-    <string name="CollieCriteria__op_has_any">%1$s contém qualquer um de %2$s</string>
-    <string name="CollieCriteria__op_has_all">%1$s contém todos de %2$s</string>
-    <string name="CollieCriteria__op_has_none">%1$s não contém nenhum de %2$s</string>
+    <string name="CollieCriteria__op_has_any">%1$s contêm qualquer um de %2$s</string>
+    <string name="CollieCriteria__op_has_all">%1$s contêm todos (%2$s)</string>
+    <string name="CollieCriteria__op_has_none">%1$s não contêm nenhum de %2$s</string>
     <string name="CollieCriteria__op_is_empty">sem %1$s</string>
     <string name="CollieCriteria__op_is_not_empty">com %1$s</string>
     <string name="CollieCriteria__op_is">%1$s: %2$s</string>
@@ -37,7 +37,7 @@
     <string name="CollieCriteria__op_not_contains">%1$s não contém “%2$s”</string>
     <string name="CollieCriteria__op_within_area">localização a até %1$s de %2$s</string>
     <string name="CollieCriteria__op_within_area_fully">localização totalmente a até %1$s de %2$s</string>
-    <string name="CollieCriteria__op_outside_area">localização fora de %1$s de %2$s</string>
+    <string name="CollieCriteria__op_outside_area">localização fora do raio de %1$s de %2$s</string>
     <string name="CollieCriteria__op_outside_area_fully">localização não totalmente a até %1$s de %2$s</string>
     <string name="CollieCriteria__distance_meters">%1$s m</string>
     <string name="CollieCriteria__distance_km">%1$s km</string>
@@ -109,7 +109,7 @@
     <string name="CollieRuleBuilder__match_all">Corresponder quando TODAS forem verdadeiras</string>
     <string name="CollieRuleBuilder__match_all_short">Todas</string>
     <string name="CollieRuleBuilder__match_any_short">Qualquer</string>
-    <string name="CollieRuleBuilder__except_when">Exceto quando QUALQUER for verdadeira</string>
+    <string name="CollieRuleBuilder__except_when">Exceto quando QUALQUER uma for verdadeira</string>
     <string name="CollieRuleBuilder__add_condition">Adicionar condição</string>
     <string name="CollieRuleBuilder__add_exception">Adicionar exceção (Exceto quando…)</string>
     <string name="CollieRuleBuilder__or_match_another">Ou corresponder a outro conjunto…</string>
@@ -172,7 +172,7 @@
     <string name="CollieRuleBuilder__hidden_unread_only">Oculta: esta aba mostra apenas conversas não lidas</string>
     <string name="CollieRuleBuilder__hidden_muted">Oculta: esta aba oculta conversas silenciadas</string>
     <string name="CollieRuleBuilder__op_has_any">contém qualquer um de</string>
-    <string name="CollieRuleBuilder__op_has_all">contém todos de</string>
+    <string name="CollieRuleBuilder__op_has_all">contém todos</string>
     <string name="CollieRuleBuilder__op_has_none">não contém nenhum de</string>
     <string name="CollieRuleBuilder__op_is_empty">está vazio</string>
     <string name="CollieRuleBuilder__op_is_not_empty">não está vazio</string>

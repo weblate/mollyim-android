@@ -13,7 +13,7 @@
     <string name="UnifiedPushSettingsFragment__relay_trust_summary">Các cấu hình máy chủ chuyển tiếp hiện có tiếp tục làm mới sau bản cập nhật này mà không hỏi lại. Khi chọn máy chủ mới, sao chép thông tin xác thực hoặc xuất cấu hình đăng ký, bạn sẽ được hỏi xác nhận.</string>
     <string name="UnifiedPushSettingsFragment__remove_relay_access_title">Gỡ quyền máy chủ chuyển tiếp</string>
     <string name="UnifiedPushSettingsFragment__remove_relay_access_summary">Dùng Thiết bị được liên kết trên điện thoại chính</string>
-    <string name="UnifiedPushSettingsFragment__remove_relay_access_message">Hãy chuyển cách gửi thông báo sang WebSocket trước. Trên điện thoại chính, mở Cài đặt &gt; Thiết bị được liên kết và hủy liên kết máy chủ chuyển tiếp để thu hồi quyền truy cập.</string>
+    <string name="UnifiedPushSettingsFragment__remove_relay_access_message">Hãy chuyển phương thức nhận thông báo sang WebSocket trước. Trên điện thoại chính, mở Cài đặt &gt; Thiết bị được liên kết và hủy liên kết máy chủ chuyển tiếp để thu hồi quyền truy cập.</string>
     <string name="UnifiedPushSettingsFragment__remove_relay_access_linked_message">Để thu hồi quyền truy cập Signal của máy chủ chuyển tiếp, mở Cài đặt &gt; Thiết bị được liên kết trên điện thoại chính và hủy liên kết máy chủ.\n\nXóa thiết lập cục bộ chỉ xóa trạng thái máy chủ chuyển tiếp đã lưu trên thiết bị được liên kết này, chuyển sang WebSocket nếu cần và cho phép bạn ghép nối lại bằng mã QR mới.</string>
     <string name="UnifiedPushSettingsFragment__remove_relay_access_linked_confirm">Xóa thiết lập cục bộ</string>
     <string name="UnifiedPushSettingsFragment__remove_relay_access_linked_done">Đã xóa thiết lập máy chủ chuyển tiếp cục bộ. Giờ bạn có thể ghép nối bằng mã QR mới.</string>
@@ -25,12 +25,12 @@
     <string name="DonateMegaphone__collie_support_body">Nếu bạn thích Collie, hãy cân nhắc ủng hộ quá trình phát triển ứng dụng.</string>
     <string name="Megaphones_turn_on_stories">Bật tính năng \"Câu chuyện\"</string>
     <string name="UnifiedPushSettingsFragment__test_push">Kiểm tra thông báo đẩy</string>
-    <string name="UnifiedPushSettingsFragment__test_push_summary">Kiểm tra gửi mã hóa qua CollieSocket bằng Signal và nhà cung cấp đẩy của bạn, rồi báo bước bị lỗi</string>
+    <string name="UnifiedPushSettingsFragment__test_push_summary">Kiểm tra chuyển phát mã hóa qua CollieSocket bằng Signal và nhà cung cấp thông báo đẩy của bạn, rồi báo bước bị lỗi</string>
     <string name="UnifiedPushSettingsFragment__test_push_running">Đang kiểm tra… có thể mất tới một phút</string>
     <string name="UnifiedPushSettingsFragment__test_push_ok">Thông báo đẩy mã hóa hoạt động. Điện thoại của bạn đã nhận được xác nhận từ CollieSocket.</string>
     <string name="UnifiedPushSettingsFragment__test_push_failed_distributor">Bước lỗi: ứng dụng phân phối. Không có ứng dụng nào hoạt động hoặc chưa trả về địa chỉ nhận.</string>
     <string name="UnifiedPushSettingsFragment__test_push_failed_signal_send">Bước lỗi: gửi kiểm tra mã hóa tới CollieSocket qua Signal. Không thể gửi kiểm tra.</string>
-    <string name="UnifiedPushSettingsFragment__test_push_failed_colliesocket_or_provider">Bước lỗi: gửi mã hóa qua CollieSocket hoặc nhà cung cấp đẩy. Kiểm tra đã gửi qua Signal nhưng không có xác nhận nào đến trong vòng một phút.</string>
+    <string name="UnifiedPushSettingsFragment__test_push_failed_colliesocket_or_provider">Bước lỗi: chuyển phát mã hóa qua CollieSocket hoặc nhà cung cấp thông báo đẩy. Kiểm tra đã gửi qua Signal nhưng không có xác nhận nào đến trong vòng một phút.</string>
     <string name="UnifiedPushSettingsFragment__test_push_unavailable">Hoàn tất ghép nối và chờ xác nhận thông báo đẩy trước khi kiểm tra.</string>
     <string name="UnifiedPushSettingsFragment__test_push_try_again">Không thể chạy kiểm tra. Kiểm tra máy chủ chuyển tiếp rồi thử lại.</string>
     <string name="UnifiedPushSettingsFragment__test_push_legacy_manual">Máy chủ chuyển tiếp này không thể bắt đầu kiểm tra từ điện thoại của bạn.</string>
@@ -40,7 +40,7 @@
     <string name="UnifiedPushSettingsFragment__registration_failed">Đăng ký với ứng dụng phân phối thất bại</string>
     <string name="UnifiedPushSettingsFragment__retry_registration">Thử đăng ký lại</string>
     <string name="notification_delivery_service_unavailable">Dịch vụ gửi thông báo đã chọn không khả dụng</string>
-    <string name="UnifiedPushSettingsFragment__control_state_unavailable">Không đọc được thiết lập thông báo đẩy đã lưu. Cập nhật đẩy đã tạm dừng.</string>
+    <string name="UnifiedPushSettingsFragment__control_state_unavailable">Không đọc được thiết lập thông báo đẩy đã lưu. Cập nhật thông báo đẩy đã tạm dừng.</string>
     <string name="UnifiedPushSettingsFragment__control_state_recovery">Đặt lại thiết lập thông báo đẩy</string>
     <string name="UnifiedPushSettingsFragment__control_state_recovery_title">Đặt lại thiết lập đẩy đã lưu?</string>
     <string name="UnifiedPushSettingsFragment__control_state_recovery_revocation_message">Hãy gỡ thiết lập thông báo đẩy của tài khoản này trên máy chủ chuyển tiếp trước. Thao tác này xóa thiết lập đã lưu trên điện thoại này. Để thu hồi quyền truy cập Signal của máy chủ, hãy hủy liên kết máy chủ trên điện thoại chính.</string>

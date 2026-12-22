@@ -28,7 +28,7 @@
     <string name="UsbLockSettings__preset_debug_only_description">Bloqueia quando o Android relata depuração USB, mesmo antes de autorizar um computador.</string>
     <string name="UsbLockSettings__preset_computer_tick">PC</string>
     <string name="UsbLockSettings__preset_computer">Conexões com PC</string>
-    <string name="UsbLockSettings__preset_computer_description">Bloqueia para depuração, transferência de arquivos ou fotos e vínculo USB.</string>
+    <string name="UsbLockSettings__preset_computer_description">Bloqueia para depuração, transferência de arquivos ou fotos e ancoragem USB.</string>
     <string name="UsbLockSettings__preset_data_tick">Dados</string>
     <string name="UsbLockSettings__preset_data">Conexões de dados</string>
     <string name="UsbLockSettings__preset_data_description">Também bloqueia para docks e periféricos que não são de áudio. Permite apenas carregamento e adaptadores só de áudio.</string>
@@ -51,7 +51,7 @@
     <string name="UsbLockSettings__accessory">Acessório USB</string>
     <string name="UsbLockSettings__accessory_description">Kits automotivos e docks compatíveis (AOA); não inclui adaptadores de áudio USB-C</string>
     <string name="UsbLockSettings__host_non_audio">Periféricos não de áudio</string>
-    <string name="UsbLockSettings__host_non_audio_description">Pendrives, equipamentos MIDI, adaptadores de áudio mistos e outros dispositivos host relatados pelo Android. O Android filtra hubs independentes e teclados ou mouses padrão de inicialização; ignora adaptadores de áudio USB-C puros e não impede falhas de driver do sistema ou entrada instantânea antes do bloqueio.</string>
+    <string name="UsbLockSettings__host_non_audio_description">Pendrives, equipamentos MIDI, adaptadores de áudio mistos e outros dispositivos host relatados pelo Android. O Android filtra hubs independentes e teclados ou mouses padrão de inicialização dos avisos de conexão USB; ignora adaptadores de áudio USB-C puros e não impede exploração de falhas em drivers do sistema nem entrada instantânea antes do bloqueio.</string>
     <string name="UsbLockSettings__host_audio">Dispositivos só de áudio</string>
     <string name="UsbLockSettings__host_audio_description">Fones USB-C digitais e adaptadores de áudio USB. Adaptadores analógicos passivos não são relatados pelo Android.</string>
     <string name="CollieSettings__protect_backup_key">Proteger chave de recuperação do backup</string>

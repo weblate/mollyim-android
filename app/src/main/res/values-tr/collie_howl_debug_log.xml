@@ -16,7 +16,7 @@
     <string name="CollieHowlDebugLog__error_invalid_config">Geçerli bir HTTPS yükleme kutusu adresi, age1… alıcı açık anahtarı ve anahtar kimliği gir.</string>
     <string name="CollieHowlDebugLog__error_too_large">Şifreli hata ayıklama günlüğü 5 MiB yükleme sınırını aşıyor. Bunun yerine yerel olarak kaydet veya paylaş.</string>
     <string name="CollieHowlDebugLog__error_redirect">Yükleme kutusu adresi bir HTTP yönlendirmesi döndürdüğü için yükleme reddedildi.</string>
-    <string name="CollieHowlDebugLog__error_rate_limited">Yükleme kutusu bu yüklemeyi hız sınırına taktı. Lütfen bekleyip tekrar dene.</string>
+    <string name="CollieHowlDebugLog__error_rate_limited">Yükleme kutusu bu yüklemeyi istek sınırıyla kısıtladı. Lütfen bekleyip tekrar dene.</string>
     <string name="CollieHowlDebugLog__error_quota">Yükleme kutusunun depolama kotası dolu. Bunun yerine hata ayıklama günlüğünü yerel olarak kaydet veya paylaş.</string>
     <string name="CollieHowlDebugLog__error_network">Collie\'nin ağ ayarları kullanılarak yükleme kutusuna ulaşılamadı. Lütfen tekrar dene.</string>
     <string name="CollieHowlDebugLog__error_upload">Şifreli hata ayıklama günlüğü yüklenemedi. Lütfen yükleme kutusu ayrıntılarını kontrol edip tekrar dene.</string>

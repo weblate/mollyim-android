@@ -2,7 +2,7 @@
 <resources>
     <string name="CollieSettings__privacy">Privacidade</string>
     <string name="GroupPrivacySettings__title">Grupos</string>
-    <string name="GroupPrivacySettings__summary">Escolha de quem as adições em novos grupos precisam de revisão neste dispositivo.</string>
+    <string name="GroupPrivacySettings__summary">Escolha de quem as novas adições a grupos precisam de revisão neste dispositivo.</string>
     <string name="GroupPrivacySettings__who_can_add">Quem pode me adicionar sem revisão?</string>
     <string name="GroupPrivacySettings__signal_default">Comportamento padrão do Signal</string>
     <string name="GroupPrivacySettings__signal_default_description">Use as verificações habituais do Signal para pessoas e grupos em que você confia.</string>

@@ -16,7 +16,7 @@
     <string name="CollieHowlDebugLog__error_invalid_config">Sisesta kehtiv vastuvõtukausta HTTPS-URL, age1… saaja avalik võti ja võtme ID.</string>
     <string name="CollieHowlDebugLog__error_too_large">Krüptitud silumislogi ületab 5 MiB üleslaadimispiirangu. Salvesta või jaga seda hoopis kohalikult.</string>
     <string name="CollieHowlDebugLog__error_redirect">Üleslaadimine lükati tagasi, kuna vastuvõtukausta URL tagastas HTTP-ümbersuunamise.</string>
-    <string name="CollieHowlDebugLog__error_rate_limited">Vastuvõtukaust piiras selle üleslaadimise kiirust. Palun oota ja proovi uuesti.</string>
+    <string name="CollieHowlDebugLog__error_rate_limited">Vastuvõtukaust piiras üleslaadimiste sagedust. Palun oota ja proovi uuesti.</string>
     <string name="CollieHowlDebugLog__error_quota">Vastuvõtukausta salvestusruum on täis. Salvesta või jaga silumislogi hoopis kohalikult.</string>
     <string name="CollieHowlDebugLog__error_network">Vastuvõtukaustaga ei saanud Collie võrgusätete kaudu ühendust. Palun proovi uuesti.</string>
     <string name="CollieHowlDebugLog__error_upload">Silumislogi krüptitud üleslaadimine ebaõnnestus. Kontrolli vastuvõtukausta andmeid ja proovi uuesti.</string>

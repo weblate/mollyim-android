@@ -51,7 +51,7 @@
     <string name="UsbLockSettings__accessory">Phụ kiện USB</string>
     <string name="UsbLockSettings__accessory_description">Bộ kit xe hơi và đế kết nối tương thích (AOA); không gồm bộ chuyển âm thanh USB-C</string>
     <string name="UsbLockSettings__host_non_audio">Thiết bị ngoại vi không âm thanh</string>
-    <string name="UsbLockSettings__host_non_audio_description">Ổ lưu trữ, thiết bị MIDI, bộ chuyển âm thanh hỗn hợp và thiết bị USB chủ khác mà Android báo. Android lọc các hub rời và bàn phím/chuột tiêu chuẩn khỏi sự kiện cắm USB; bỏ qua bộ chuyển âm thanh USB-C thuần và không ngăn được lỗi trình điều khiển hệ điều hành hoặc thao tác nhập tức thời trước khi khóa.</string>
+    <string name="UsbLockSettings__host_non_audio_description">Ổ lưu trữ, thiết bị MIDI, bộ chuyển âm thanh hỗn hợp và thiết bị USB chủ khác mà Android báo. Android lọc các hub rời và bàn phím/chuột tiêu chuẩn khỏi sự kiện cắm USB; bỏ qua bộ chuyển âm thanh USB-C thuần và không ngăn được khai thác lỗ hổng trình điều khiển hệ điều hành hoặc thao tác nhập tức thời trước khi khóa.</string>
     <string name="UsbLockSettings__host_audio">Thiết bị chỉ âm thanh</string>
     <string name="UsbLockSettings__host_audio_description">Tai nghe USB-C kỹ thuật số và bộ chuyển âm thanh USB. Bộ chuyển analog thụ động không được Android báo.</string>
     <string name="CollieSettings__protect_backup_key">Bảo vệ mã khóa khôi phục sao lưu</string>

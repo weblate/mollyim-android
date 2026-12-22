@@ -2,7 +2,7 @@
 <resources>
     <string name="CollieCalls__title">Chamadas</string>
     <string name="CollieCalls__summary">Escolha quem lhe pode ligar, controle o arranque das chamadas ou desative-as neste dispositivo.</string>
-    <string name="CollieCalls__local_description">Estas definições aplicam-se apenas a este dispositivo. São independentes do silêncio e das notificações de chat. Alterar uma permissão de chamada termina qualquer chamada ativa neste dispositivo.</string>
+    <string name="CollieCalls__local_description">Estas definições aplicam-se apenas a este dispositivo. São independentes de silenciar chats e das definições de notificações. Alterar uma permissão de chamada termina qualquer chamada ativa neste dispositivo.</string>
     <string name="CollieCalls__device_restriction">Restrição do dispositivo</string>
     <string name="CollieCalls__disable_all">Desativar todas as chamadas neste dispositivo</string>
     <string name="CollieCalls__disable_all_description">Bloqueia chamadas recebidas e efetuadas, chamadas de grupo e links de chamada. As exceções de contacto ou grupo não podem sobrepor-se a esta definição.</string>

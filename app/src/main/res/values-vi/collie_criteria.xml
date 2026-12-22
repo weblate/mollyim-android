@@ -4,7 +4,7 @@
     <string name="CollieCriteria__summary_stories_where">Story: %1$s</string>
     <string name="CollieCriteria__summary_all_chats">Tất cả cuộc trò chuyện</string>
     <string name="CollieCriteria__summary_all_stories">Tất cả Story</string>
-    <string name="CollieCriteria__summary_no_chats">Chưa có trò chuyện nào khớp</string>
+    <string name="CollieCriteria__summary_no_chats">Chưa có cuộc trò chuyện nào khớp</string>
     <string name="CollieCriteria__summary_no_stories">Chưa có Story nào khớp</string>
     <string name="CollieCriteria__summary_and">%1$s và %2$s</string>
     <string name="CollieCriteria__summary_or">%1$s, hoặc %2$s</string>
@@ -50,7 +50,7 @@
     <string name="CollieCriteria__field_sender_lists">danh sách của người gửi</string>
     <string name="CollieCriteria__field_origin">nguồn gốc</string>
     <string name="CollieCriteria__field_hop_count">số lượt chuyển tiếp</string>
-    <string name="CollieCriteria__field_friends_shared">bạn bè đã chia sẻ</string>
+    <string name="CollieCriteria__field_friends_shared">số bạn bè đã chia sẻ</string>
     <string name="CollieCriteria__field_sharing_preference">tùy chọn chia sẻ</string>
     <string name="CollieCriteria__field_location_precision">độ chính xác vị trí</string>
     <string name="CollieCriteria__field_location">vị trí</string>
@@ -107,7 +107,7 @@
     <string name="CollieRuleBuilder__match_all">Khớp khi TẤT CẢ đều đúng</string>
     <string name="CollieRuleBuilder__match_all_short">Khớp tất cả</string>
     <string name="CollieRuleBuilder__match_any_short">Khớp bất kỳ</string>
-    <string name="CollieRuleBuilder__except_when">Trừ khi BẤT KỲ điều nào sau đúng</string>
+    <string name="CollieRuleBuilder__except_when">Trừ khi BẤT KỲ điều kiện nào đúng</string>
     <string name="CollieRuleBuilder__add_condition">Thêm điều kiện</string>
     <string name="CollieRuleBuilder__add_exception">Thêm ngoại lệ (Trừ khi…)</string>
     <string name="CollieRuleBuilder__or_match_another">Hoặc khớp bộ khác…</string>

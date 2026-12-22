@@ -16,7 +16,7 @@
     <string name="CollieHowlDebugLog__error_invalid_config">Introduza um URL HTTPS de caixa de entrega válido, a chave pública age1… do destinatário e o ID da chave.</string>
     <string name="CollieHowlDebugLog__error_too_large">O relatório de depuração encriptado excede o limite de 5 MiB. Guarde-o ou partilhe-o localmente.</string>
     <string name="CollieHowlDebugLog__error_redirect">Envio rejeitado porque o URL da caixa de entrega devolveu um redirecionamento HTTP.</string>
-    <string name="CollieHowlDebugLog__error_rate_limited">A caixa de entrega limitou a taxa deste envio. Aguarde e tente novamente.</string>
+    <string name="CollieHowlDebugLog__error_rate_limited">A caixa de entrega limitou temporariamente este envio. Aguarde e tente novamente.</string>
     <string name="CollieHowlDebugLog__error_quota">A quota de armazenamento da caixa de entrega está cheia. Guarde ou partilhe o relatório localmente.</string>
     <string name="CollieHowlDebugLog__error_network">Não foi possível aceder à caixa de entrega com as definições de rede do Collie. Tente novamente.</string>
     <string name="CollieHowlDebugLog__error_upload">Falha no envio encriptado do relatório de depuração. Verifique os dados da caixa de entrega e tente novamente.</string>

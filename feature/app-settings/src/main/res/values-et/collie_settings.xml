@@ -6,7 +6,7 @@
     <string name="CollieSettings__swipe_to_archive_description">Libista vestlust vestlusloendis, et see arhiivi liigutada.</string>
     <string name="CollieSettings__hardening">Lisakaitse</string>
     <string name="CollieSettings__isolate_media_decoding">Eralda meedia dekodeerimine</string>
-    <string name="CollieSettings__isolate_media_decoding_description">Dekodeeri staatilised pildid eraldatud liivakastiprotsessis väljaspool põhirakendust. Hõlmab vestluste pisipilte, avatare ja Glide’i pildi eelvaateid väikese viivitusega esmasel laadimisel. HEIC- ja AVIF-eelvaateid selle sisselülitamisel ei laadita; täisekraani suum, animatsioonid ning video või heli taasesitus kasutavad endiselt tavalisi dekoodereid.</string>
+    <string name="CollieSettings__isolate_media_decoding_description">Dekodeeri staatilised pildid eraldatud liivakastiprotsessis väljaspool põhirakendust. Hõlmab vestluste pisipilte, avatare ja Glide’i pildi eelvaateid väikese viivitusega esmasel laadimisel. HEIC- ja AVIF-eelvaateid ei laadita, kui see on sisse lülitatud; täisekraani suum, animatsioonid ning video või heli taasesitus kasutavad endiselt tavalisi dekoodereid.</string>
     <string name="CollieSettings__deleted_message_cleanup">Puhasta kustutatud sõnumite andmed</string>
     <string name="CollieSettings__deleted_message_cleanup_description">Puhasta selle seadme vestluste andmebaas kiiremini pärast sõnumite kustutamist või aegumist. See ei taga täielikku kustutamist ega eemalda koopiaid olemasolevatest varukoopiatest või teistest seadmetest.</string>
     <string name="UsbLockSettings__title">USB-lukk</string>
@@ -28,10 +28,10 @@
     <string name="UsbLockSettings__preset_debug_only_description">Lukusta, kui Android teatab USB-silumisest, isegi enne arvuti autoriseerimist.</string>
     <string name="UsbLockSettings__preset_computer_tick">Arvuti</string>
     <string name="UsbLockSettings__preset_computer">Arvutiühendused</string>
-    <string name="UsbLockSettings__preset_computer_description">Lukusta silumise, faili- või fotoedastuse ja USB-jagamise korral.</string>
+    <string name="UsbLockSettings__preset_computer_description">Lukusta silumise, faili- või fotoedastuse ja USB-võrgujagamise korral.</string>
     <string name="UsbLockSettings__preset_data_tick">Andmed</string>
     <string name="UsbLockSettings__preset_data">Andmeühendused</string>
-    <string name="UsbLockSettings__preset_data_description">Lukusta ka dokkide ja helita seadmete korral. Luba ainult laadimine ja ainult heli adapterid.</string>
+    <string name="UsbLockSettings__preset_data_description">Lukusta ka dokkide ja muude kui heliseadmete korral. Luba ainult laadimine ja ainult heli adapterid.</string>
     <string name="UsbLockSettings__preset_all_tick">Kõik</string>
     <string name="UsbLockSettings__preset_all">Kõik USB-sündmused</string>
     <string name="UsbLockSettings__preset_all_description">Lukusta iga toetatud USB-sündmuse korral, sh laadimine ja ainult heli seadmed.</string>
@@ -39,7 +39,7 @@
     <string name="UsbLockSettings__events_count">%1$d / %2$d</string>
     <string name="UsbLockSettings__footer_note">Android võib ühe kaabli kohta teatada mitmest sündmusest ja tugi erineb seadmeti. Iga märgitud sündmus võib Collie lukustada.</string>
     <string name="UsbLockSettings__power">USB-toide</string>
-    <string name="UsbLockSettings__power_description">Võib esineda ainult laadimiskaablitega ja koos andmeühendustega. Mõned laadijad teatatakse vahelduvvoolutoitena (AC).</string>
+    <string name="UsbLockSettings__power_description">Võib esineda ainult laadimiskaablitega ja koos andmeühendustega. Mõnest laadijast teatatakse kui vahelduvvoolutoitest (AC).</string>
     <string name="UsbLockSettings__mtp">Failiedastus (MTP)</string>
     <string name="UsbLockSettings__mtp_description">Failiedastus</string>
     <string name="UsbLockSettings__ptp">Fotoedastus (PTP)</string>

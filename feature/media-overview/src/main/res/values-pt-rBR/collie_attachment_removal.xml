@@ -33,6 +33,6 @@
     </plurals>
     <plurals name="MediaOverviewScreen__remove_attachments_skipped">
         <item quantity="one">%1$d anexo já tinha sido removido ou não pode mais ser removido. %2$d não pôde ser removido. Você pode selecionar os arquivos restantes e tentar novamente.</item>
-        <item quantity="other">%1$d anexos já tinham sido removidos ou não puderam mais ser removidos. %2$d não puderam ser removidos. Você pode selecionar os arquivos restantes e tentar novamente.</item>
+        <item quantity="other">%1$d anexos já tinham sido removidos ou não podem mais ser removidos. %2$d não puderam ser removidos. Você pode selecionar os arquivos restantes e tentar novamente.</item>
     </plurals>
 </resources>

@@ -36,7 +36,7 @@
     <string name="SettingsBackup__saved">Şifreli dosya kaydedildi</string>
     <string name="SettingsBackup__saved_note">Bu ayarları içe aktarmak için parolana ihtiyacın olacak.</string>
     <string name="SettingsBackup__pick">Dosya seç</string>
-    <string name="SettingsBackup__pick_note">Ayarlarının bu telefonla nasıl karşılaştırıldığını görmek için bir .collie-settings dosyası aç.</string>
+    <string name="SettingsBackup__pick_note">Ayarlarını bu telefondakilerle karşılaştırmak için bir .collie-settings dosyası aç.</string>
     <string name="SettingsBackup__unlock">Ayarların kilidini aç</string>
     <string name="SettingsBackup__unlock_note">Bu dosyayı dışa aktarırken oluşturduğun parolayı gir.</string>
     <string name="SettingsBackup__use_key">Kurtarma anahtarımı kullan</string>

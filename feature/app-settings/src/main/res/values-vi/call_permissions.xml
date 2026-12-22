@@ -26,7 +26,7 @@
     <string name="CollieCalls__allow_short">Cho phép</string>
     <string name="CollieCalls__block_short">Chặn</string>
     <string name="CollieCalls__direct_override_description">Chọn liên hệ này có được gọi cho bạn không. Các cài đặt chặn và kiểm tra danh tính hiện có vẫn áp dụng. Chặn cuộc gọi đến không ngăn bạn gọi cho họ. Thay đổi quyền này sẽ kết thúc mọi cuộc gọi đang diễn ra trên thiết bị này.</string>
-    <string name="CollieCalls__group_override_description">Quyền này chỉ áp dụng cho cuộc gọi đến trong nhóm này. Bạn vẫn có thể chủ động tham gia cuộc gọi nhóm. Nó không thay đổi việc thành viên có thể gọi riêng cho bạn hay không, hoặc cho phép cuộc gọi ở nhóm khác. Thay đổi quyền này sẽ kết thúc mọi cuộc gọi đang diễn ra trên thiết bị này.</string>
+    <string name="CollieCalls__group_override_description">Quyền này chỉ áp dụng cho cuộc gọi đến trong nhóm này. Bạn vẫn có thể chủ động tham gia cuộc gọi nhóm. Nó không thay đổi việc thành viên có thể gọi riêng cho bạn hay không, và cũng không cho phép cuộc gọi ở các nhóm khác. Thay đổi quyền này sẽ kết thúc mọi cuộc gọi đang diễn ra trên thiết bị này.</string>
     <string name="CollieCalls__loading">Đang tải quyền cuộc gọi…</string>
     <string name="CollieCalls__unavailable">Quyền cuộc gọi không khả dụng. Cuộc gọi tạm thời bị chặn cho đến khi đọc được cài đặt.</string>
     <string name="CollieCalls__save_failed_title">Không thể lưu cài đặt cuộc gọi</string>

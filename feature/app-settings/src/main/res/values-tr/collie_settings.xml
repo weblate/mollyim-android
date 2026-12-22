@@ -51,7 +51,7 @@
     <string name="UsbLockSettings__accessory">USB aksesuarı</string>
     <string name="UsbLockSettings__accessory_description">Uyumlu araç kitleri ve istasyonlar (AOA); USB-C ses bağdaştırıcıları değil</string>
     <string name="UsbLockSettings__host_non_audio">Ses dışı çevre birimleri</string>
-    <string name="UsbLockSettings__host_non_audio_description">Sürücüler, MIDI donanımları, karma ses bağdaştırıcıları ve Android\'in bildirdiği diğer ana cihazlar. Android bağımsız hub\'ları ve standart klavye veya fareleri USB bağlantı bildirimlerinden süzer; saf USB-C ses bağdaştırıcılarını atlar ve kilitlenmeden önce işletim sistemi sürücü açıklarını veya anlık girişi durduramaz.</string>
+    <string name="UsbLockSettings__host_non_audio_description">Depolama sürücüleri, MIDI donanımları, karma ses bağdaştırıcıları ve Android\'in bildirdiği diğer ana cihazlar. Android bağımsız hub\'ları ve standart klavye veya fareleri USB bağlantı bildirimlerinden süzer; saf USB-C ses bağdaştırıcılarını atlar ve kilitlenmeden önce işletim sistemi sürücü açıklarının istismarını veya anlık girişi durduramaz.</string>
     <string name="UsbLockSettings__host_audio">Yalnızca ses cihazları</string>
     <string name="UsbLockSettings__host_audio_description">Dijital USB-C kulaklıklar ve USB ses bağdaştırıcıları. Pasif analog bağdaştırıcılar Android tarafından bildirilmez.</string>
     <string name="CollieSettings__protect_backup_key">Yedek kurtarma anahtarını koru</string>

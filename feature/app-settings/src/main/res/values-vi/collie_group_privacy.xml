@@ -12,7 +12,7 @@
     <string name="GroupPrivacySettings__selected_description">Chỉ cho phép những người trong danh sách dưới thêm bạn. Mọi người khác cần bạn duyệt.</string>
     <string name="GroupPrivacySettings__ask">Hỏi mỗi lần</string>
     <string name="GroupPrivacySettings__ask_description">Duyệt từng lượt thêm vào nhóm mới trước khi dùng nhóm trên thiết bị này.</string>
-    <string name="GroupPrivacySettings__local_scope">Các điều khiển này chỉ áp dụng cho bản cài Collie này. Chúng không ngăn ai đó thêm tài khoản của bạn trên dịch vụ hoặc thay đổi thiết bị được liên kết.</string>
+    <string name="GroupPrivacySettings__local_scope">Các điều khiển này chỉ áp dụng cho bản cài Collie này. Chúng không ngăn ai đó thêm tài khoản của bạn trên dịch vụ hay thay đổi cách hoạt động của các thiết bị được liên kết.</string>
     <string name="GroupPrivacySettings__review_scope">Các nhóm đang chờ duyệt vẫn giữ nguyên khi bạn đổi cài đặt này. Mở nhóm để duyệt. Lời mời vốn yêu cầu Chấp nhận vẫn cần bạn đồng ý, kể cả từ người bạn đã chọn.</string>
     <string name="GroupPrivacySettings__contacts_permission">Quyền truy cập Danh bạ đang tắt. Collie không thể xác minh ai được lưu trên thiết bị này nên các lượt thêm mới đều cần bạn duyệt. Bạn có thể cấp quyền Danh bạ trong cài đặt ứng dụng Android.</string>
     <string name="GroupPrivacySettings__unknown_actor">Nếu Collie không xác định được ai đã thêm bạn, nhóm sẽ cần bạn duyệt. Việc chọn ai đó không bao giờ ghi đè danh sách chặn.</string>

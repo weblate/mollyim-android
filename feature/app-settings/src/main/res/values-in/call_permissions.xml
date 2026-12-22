@@ -26,7 +26,7 @@
     <string name="CollieCalls__allow_short">Izinkan</string>
     <string name="CollieCalls__block_short">Blokir</string>
     <string name="CollieCalls__direct_override_description">Pilih apakah kontak ini boleh menelepon Anda. Blokir dan pemeriksaan identitas yang ada tetap berlaku. Memblokir panggilan masuk tidak mencegah Anda menelepon mereka. Mengubah izin ini mengakhiri panggilan yang sedang berlangsung di perangkat ini.</string>
-    <string name="CollieCalls__group_override_description">Izin ini hanya berlaku untuk panggilan masuk di grup ini. Anda tetap dapat bergabung ke panggilan grup. Ini tidak mengubah apakah anggota boleh menelepon Anda secara pribadi, atau mengizinkan panggilan di grup lain. Mengubah izin ini mengakhiri panggilan yang sedang berlangsung di perangkat ini.</string>
+    <string name="CollieCalls__group_override_description">Izin ini hanya berlaku untuk panggilan masuk di grup ini. Anda tetap dapat bergabung ke panggilan grup. Ini tidak mengubah apakah anggota boleh menelepon Anda secara pribadi, maupun mengizinkan panggilan di grup lain. Mengubah izin ini mengakhiri panggilan yang sedang berlangsung di perangkat ini.</string>
     <string name="CollieCalls__loading">Memuat izin panggilan…</string>
     <string name="CollieCalls__unavailable">Izin panggilan tidak tersedia. Panggilan tetap diblokir sampai izin dapat dibaca.</string>
     <string name="CollieCalls__save_failed_title">Gagal menyimpan pengaturan</string>

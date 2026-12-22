@@ -23,7 +23,7 @@
     <string name="PairingV1__offer_expired">Mã QR này đã hết hạn. Hãy tạo mã mới trên máy tính của bạn.</string>
     <string name="PairingV1__endpoint_changed">Cài đặt thông báo đẩy đã thay đổi. Hãy quét lại mã QR.</string>
     <string name="PairingV1__endpoint_unavailable">Thiết lập thông báo đẩy hiện không khả dụng. Mở khóa ứng dụng rồi thử lại.</string>
-    <string name="PairingV1__vapid_registration_unavailable">Ứng dụng phân phối không thể dùng máy chủ đẩy này. Kiểm tra cài đặt của nó rồi thử lại.</string>
+    <string name="PairingV1__vapid_registration_unavailable">Ứng dụng phân phối không thể dùng máy chủ thông báo đẩy này. Kiểm tra cài đặt của nó rồi thử lại.</string>
     <string name="PairingV1__select_distributor_title">Chọn ứng dụng phân phối đẩy</string>
     <string name="PairingV1__select_distributor_first">Cài đặt hoặc bật một ứng dụng phân phối thông báo đẩy, sau đó quét lại mã QR.</string>
     <string name="PairingV1__provider_server_mismatch">Để ghép nối với “%1$s”, hãy đặt máy chủ của ứng dụng phân phối thành %2$s rồi quét lại.</string>
@@ -32,7 +32,7 @@
     <string name="PairingV1__request_rejected">CollieSocket đã từ chối yêu cầu. Kiểm tra màn hình ghép nối trên máy tính của bạn rồi thử lại.</string>
     <string name="PairingV1__session_unavailable">Mã QR này không còn khả dụng. Hãy tạo mã mới trên máy tính của bạn.</string>
     <string name="PairingV1__server_busy">CollieSocket đang bận. Hãy thử ghép nối lại sau giây lát.</string>
-    <string name="PairingV1__server_endpoint_rejected">CollieSocket đã từ chối máy chủ đẩy của bạn. Kiểm tra cài đặt ứng dụng phân phối rồi thử lại.</string>
+    <string name="PairingV1__server_endpoint_rejected">CollieSocket đã từ chối máy chủ thông báo đẩy của bạn. Kiểm tra cài đặt ứng dụng phân phối rồi thử lại.</string>
     <string name="PairingV1__receipt_invalid">Không thể xác minh phản hồi từ CollieSocket. Kiểm tra việc ghép nối trên máy tính của bạn.</string>
     <string name="PairingV1__paired">Đã ghép nối với %1$s</string>
     <string name="PairingV1__waiting_confirmation">Đang chờ xác nhận thông báo đẩy…</string>

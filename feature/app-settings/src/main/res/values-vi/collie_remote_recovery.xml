@@ -2,7 +2,7 @@
 <resources>
     <string name="RemoteRecoverySettings__title">Khóa và xóa từ xa</string>
     <string name="RemoteRecoverySettings__summary">Khóa Collie hoặc xóa dữ liệu từ máy tính của bạn.</string>
-    <string name="RemoteRecoverySettings__description">Nếu mất điện thoại này, dùng Collie Pack trên máy tính của bạn để khóa Collie hoặc xóa toàn bộ dữ liệu. Tính năng này vẫn hoạt động sau khi bạn hủy liên kết điện thoại khỏi Signal.</string>
+    <string name="RemoteRecoverySettings__description">Nếu mất điện thoại này, dùng Collie Pack trên máy tính của bạn để khóa Collie hoặc xóa toàn bộ dữ liệu của Collie. Tính năng này vẫn hoạt động sau khi bạn hủy liên kết điện thoại khỏi Signal.</string>
     <string name="RemoteRecoverySettings__auth_prompt">Mở khóa để đổi khóa và xóa từ xa</string>
     <string name="RemoteRecoverySettings__scan">Quét mã từ Collie Pack</string>
     <string name="RemoteRecoverySettings__scan_summary">Trong Collie Pack, mở Khóa và xóa từ xa và chọn Thêm điện thoại.</string>
@@ -32,7 +32,7 @@
     <string name="RemoteRecoverySettings__copied">Đã sao chép</string>
     <string name="RemoteRecoverySettings__remove">Gỡ ghép nối</string>
     <string name="RemoteRecoverySettings__remove_confirm_title">Gỡ ghép nối?</string>
-    <string name="RemoteRecoverySettings__remove_confirm_body">Máy tính của bạn sẽ không thể khóa Collie hoặc xóa dữ liệu trên điện thoại này nữa.</string>
+    <string name="RemoteRecoverySettings__remove_confirm_body">Máy tính của bạn sẽ không thể khóa Collie hoặc xóa dữ liệu của Collie trên điện thoại này nữa.</string>
     <string name="RemoteRecoverySettings__remove_confirm_action">Gỡ</string>
     <string name="RemoteRecoverySettings__delivery_note">Lệnh sẽ đến khi điện thoại trực tuyến. Collie Pack có thể cho biết lệnh đã được gửi, nhưng không biết điện thoại đã thực hiện chưa. Lệnh xóa đã hủy vẫn có thể chạy trong khoảng 6 giờ nếu đã được gửi đi.</string>
     <string name="RemoteRecoverySettings__scan_instructions">Quét mã hiển thị trong Collie Pack tại mục Khóa và xóa từ xa.</string>
