@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TimerNoticeRetention__title">Meldingen bij timerwijziging</string>
+    <string name="TimerNoticeRetention__description">Dit geldt alleen voor nieuwe meldingen op dit apparaat. Een melding die de timer uitschakelt, gebruikt de vorige timer.</string>
+    <string name="TimerNoticeRetention__device_default">Apparaatstandaard gebruiken</string>
+    <string name="TimerNoticeRetention__device_default_summary">Apparaatstandaard · %1$s</string>
+    <string name="TimerNoticeRetention__device_default_short">Standaard</string>
+    <string name="TimerNoticeRetention__keep">Meldingen bewaren</string>
+    <string name="TimerNoticeRetention__keep_short">Bewaren</string>
+    <string name="TimerNoticeRetention__expire">Automatisch verwijderen</string>
+    <string name="TimerNoticeRetention__expire_short">Verlopen</string>
+</resources>

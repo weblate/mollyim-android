@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupAdmission__refresh_membership">Перевірити склад</string>
+    <string name="MessageRequestBottomView_group_admission_checking">Ваші налаштування запрошень відкладають цю групу до перевірки учасників. Перевірте склад, щоб побачити, хто в ній, перш ніж приєднатися.</string>
+    <string name="MessageRequestBottomView_group_admission_review">Ваші налаштування запрошень відклали цю групу для перевірки. Прийміть запрошення, щоб приєднатися та поділитися іменем і фото з учасниками.</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StickerImport_create">Skapa dekalpaket</string>
+    <string name="StickerImport_title">Paketnamn</string>
+    <string name="StickerImport_author">Skapare</string>
+    <string name="StickerImport_emoji">Emoji för dekal %1$d</string>
+    <string name="StickerImport_publish">Ladda upp paket</string>
+    <string name="StickerImport_uploading">Laddar upp dekalpaket…</string>
+    <string name="StickerImport_created">Dekalpaket uppladdat.</string>
+    <string name="StickerImport_failed">Kunde inte ladda upp dekalpaketet. Försök igen.</string>
+    <string name="StickerImport_invalid_selection">Kunde inte använda valda bilder. Välj upp till 200 stillbilder i PNG- eller WebP-format.</string>
+</resources>

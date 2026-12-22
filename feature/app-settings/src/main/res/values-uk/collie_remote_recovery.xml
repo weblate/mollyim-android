@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RemoteRecoverySettings__title">Віддалене блокування й очищення</string>
+    <string name="RemoteRecoverySettings__summary">Заблокуйте Collie або видаліть дані з комп\'ютера.</string>
+    <string name="RemoteRecoverySettings__description">Якщо ви втратите телефон, скористайтеся Collie Pack на комп\'ютері, щоб заблокувати Collie або стерти всі його дані. Це працює навіть після відв\'язування телефона від Signal.</string>
+    <string name="RemoteRecoverySettings__auth_prompt">Розблокуйте, щоб змінити віддалене блокування й очищення</string>
+    <string name="RemoteRecoverySettings__scan">Зісканувати код із Collie Pack</string>
+    <string name="RemoteRecoverySettings__scan_summary">У Collie Pack відкрийте «Віддалене блокування й очищення» та виберіть «Додати телефон».</string>
+    <string name="RemoteRecoverySettings__enter_key">Ввести код вручну</string>
+    <string name="RemoteRecoverySettings__key_dialog_title">Код із Collie Pack</string>
+    <string name="RemoteRecoverySettings__key_dialog_label">Код</string>
+    <string name="RemoteRecoverySettings__invalid_key">Це не код із Collie Pack.</string>
+    <string name="RemoteRecoverySettings__key_dialog_action">Сполучити</string>
+    <string name="RemoteRecoverySettings__old_pairing">Цей телефон усе ще використовує старе налаштування. Сполучіть його знову, щоб замінити.</string>
+    <string name="RemoteRecoverySettings__status_choose">Сполучено. Виберіть, що може робити комп\'ютер.</string>
+    <string name="RemoteRecoverySettings__status_address">Очікування адреси від застосунку push-сповіщень.</string>
+    <string name="RemoteRecoverySettings__status_approve">Схваліть цей телефон у Collie Pack. Перевірте, що там показаний той самий код телефона.</string>
+    <string name="RemoteRecoverySettings__status_ready">Готово</string>
+    <string name="RemoteRecoverySettings__status_title">Стан</string>
+    <string name="RemoteRecoverySettings__phone_code">Код телефона</string>
+    <string name="RemoteRecoverySettings__computer_code">Код комп\'ютера</string>
+    <string name="RemoteRecoverySettings__lock_title">Віддалене блокування</string>
+    <string name="RemoteRecoverySettings__lock_summary">Заблокувати Collie. Його відкриває ваша парольна фраза.</string>
+    <string name="RemoteRecoverySettings__lock_requires_passphrase">Спершу ввімкніть блокування парольною фразою в налаштуваннях приватності.</string>
+    <string name="RemoteRecoverySettings__erase_title">Віддалене очищення</string>
+    <string name="RemoteRecoverySettings__erase_summary">Назавжди стерти всі дані Collie на цьому телефоні.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_title">Дозволити віддалене очищення?</string>
+    <string name="RemoteRecoverySettings__erase_confirm_body">Ваш комп\'ютер зможе стерти всі повідомлення, ключі й налаштування Collie на цьому телефоні без додаткового запиту. Це неможливо скасувати. Резервна копія Signal створюється окремо і не робиться автоматично.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_action">Дозволити</string>
+    <string name="RemoteRecoverySettings__copy_details">Копіювати дані сполучення</string>
+    <string name="RemoteRecoverySettings__copy_details_summary">Вставте їх у Collie Pack, якщо телефон там не з\'явився.</string>
+    <string name="RemoteRecoverySettings__copied">Скопійовано</string>
+    <string name="RemoteRecoverySettings__remove">Видалити сполучення</string>
+    <string name="RemoteRecoverySettings__remove_confirm_title">Видалити сполучення?</string>
+    <string name="RemoteRecoverySettings__remove_confirm_body">Ваш комп\'ютер більше не зможе блокувати Collie або стирати його дані на цьому телефоні.</string>
+    <string name="RemoteRecoverySettings__remove_confirm_action">Видалити</string>
+    <string name="RemoteRecoverySettings__delivery_note">Команди надходять, коли телефон у мережі. Collie Pack може показати, що команду надіслано, але не що її виконано. Скасоване очищення все одно може виконатися протягом приблизно 6 годин, якщо його вже надіслано.</string>
+    <string name="RemoteRecoverySettings__scan_instructions">Зіскануйте код, який Collie Pack показує в розділі «Віддалене блокування й очищення».</string>
+    <string name="RemoteRecoverySettings__error_no_push">Спершу налаштуйте push-сповіщення в Collie.</string>
+    <string name="RemoteRecoverySettings__error_no_account">Спершу зареєструйте або зв\'яжіть Signal на цьому телефоні.</string>
+    <string name="RemoteRecoverySettings__error_save_failed">Не вдалося зберегти зміну. Повторіть спробу.</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="SettingsImport__prune">Pesan yang lebih lama dari %1$s hari akan dipangkas pada pemangkasan berikutnya.</string>
+    <string name="SettingsImport__direct">Lalu lintas akan terhubung langsung tanpa proxy.</string>
+    <string name="SettingsImport__orbot">Lalu lintas akan langsung diarahkan melalui Orbot. Pastikan Orbot berjalan.</string>
+    <string name="SettingsImport__socks">Lalu lintas akan langsung diarahkan melalui %1$s:%2$s. Pastikan proxy Anda berjalan.</string>
+    <string name="SettingsImport__delivery">Pengiriman notifikasi akan beralih ke %1$s. Periksa koneksi Anda setelah mengimpor.</string>
+    <string name="SettingsImport__round_sync">Cadangan akan memicu tugas Round Sync ponsel ini.</string>
+    <string name="SettingsImport__round_sync_setup">Pasang Round Sync dan pilih tugas lokal untuk mulai menyinkronkan.</string>
+    <string name="SettingsImport__wipe_logs">Catatan debug yang ada akan dihapus.</string>
+    <string name="SettingsImport__backup_auth">Kunci cadangan tidak lagi memerlukan kunci layar ponsel.</string>
+    <string name="SettingsImport__biometrics">Kunci layar biometrik akan dinonaktifkan.</string>
+    <string name="SettingsImport__dormant">Kebijakan ini akan tetap nonaktif sementara hingga Anda mengaktifkan kunci frasa sandi di ponsel ini.</string>
+    <string name="SettingsImport__translation">Terjemahan akan membagikan teks obrolan ke penyedia terjemahan terverifikasi di ponsel ini.</string>
+    <string name="SettingsImport__on_demand">Mengubah kapan mesin panggilan mulai berjalan.</string>
+    <string name="SettingsImport__enable_calls">Mengaktifkan kembali panggilan di perangkat ini. Pastikan Anda ingin mencabut pembatasan panggilan.</string>
+    <string name="SettingsImport__allow_calls">Mengizinkan panggilan masuk dan mengakhiri panggilan yang sedang berlangsung. Pastikan Anda ingin memberikan izin ini.</string>
+    <string name="SettingsImport__end_call">Mengubah izin panggilan akan mengakhiri panggilan yang sedang berlangsung.</string>
+</resources>

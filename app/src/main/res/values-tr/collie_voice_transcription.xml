@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceTranscription__model_busy">Model kurulumu meşgul. Kısa süre sonra tekrar dene.</string>
+    <string name="CollieVoiceTranscription__transcribe">Sesli notu yazıya dök</string>
+    <string name="CollieVoiceTranscription__transcribe_short">Yazıya dök</string>
+    <string name="CollieVoiceTranscription__install_model">Döküm modelini yükle</string>
+    <string name="CollieVoiceTranscription__install_model_short">Model yükle</string>
+    <string name="CollieVoiceTranscription__install_model_description">Sesli notları yazıya dökmek için cihaz içi bir model yükle</string>
+    <string name="CollieVoiceTranscription__model_sheet_title">Cihaz içi dökümler</string>
+    <string name="CollieVoiceTranscription__installing_model">Model yükleniyor…</string>
+    <string name="CollieVoiceTranscription__activating_model">Model etkinleştiriliyor…</string>
+    <string name="CollieVoiceTranscription__checking_model">Model kontrol ediliyor…</string>
+    <string name="CollieVoiceTranscription__model_choice_description">Modeli indir veya önce konuşma modeli dosyasını, ardından ses etkinliği modeli dosyasını seç.</string>
+    <string name="CollieVoiceTranscription__model_attribution">Konuşma tanıma: dkaraush ve katkıda bulunanlar tarafından tinyasr, GPL-3.0-or-later. Ses etkinliği algılama: Silero VAD. Model kartı: https://huggingface.co/TelegramMessenger/TinyASR</string>
+    <string name="CollieVoiceTranscription__download_model">Modeli indir</string>
+    <string name="CollieVoiceTranscription__import_model">Model dosyalarını seç</string>
+    <string name="CollieVoiceTranscription__model_paused">Model indirme duraklatıldı</string>
+    <string name="CollieVoiceTranscription__pause">Duraklat</string>
+    <string name="CollieVoiceTranscription__resume">Sürdür</string>
+    <string name="CollieVoiceTranscription__cancel_model_install">Model kurulumunu iptal et</string>
+    <string name="CollieVoiceTranscription__model_unavailable">Yazıya dökme modeli kullanılamıyor.</string>
+    <string name="CollieVoiceTranscription__manage_model">Modeli yönet</string>
+    <string name="CollieVoiceTranscription__transcribing">Sesli not yazıya dökülüyor…</string>
+    <string name="CollieVoiceTranscription__transcribing_short">Yazıya dökülüyor…</string>
+    <string name="CollieVoiceTranscription__streaming_transcript">Yazıya dökme sürüyor</string>
+    <string name="CollieVoiceTranscription__cancel">İptal</string>
+    <string name="CollieVoiceTranscription__failed">Yazıya dökme tamamlanamadı.</string>
+    <string name="CollieVoiceTranscription__retry">Tekrar dene</string>
+    <string name="CollieVoiceTranscription__transcript">Döküm</string>
+    <string name="CollieVoiceTranscription__time_markers">Zaman işaretlerini önizle</string>
+    <string name="CollieVoiceTranscription__copy">Kopyala</string>
+    <string name="CollieVoiceTranscription__copied">Kopyalandı</string>
+    <string name="CollieVoiceTranscription__copy_transcript">Tam dökümü kopyala</string>
+    <string name="CollieVoiceTranscription__expand">Dökümü genişlet</string>
+    <string name="CollieVoiceTranscription__collapse">Dökümü daralt</string>
+    <string name="CollieVoiceTranscription__show_more">Tam dökümü göster</string>
+    <string name="CollieVoiceTranscription__show_more_short">Daha fazla</string>
+    <string name="CollieVoiceTranscription__show_less_short">Daha az</string>
+    <string name="CollieVoiceTranscription__seek_at">Seste %1$s anına atla</string>
+    <string name="CollieVoiceTranscription__playing_segment">Şu an çalınıyor</string>
+    <string name="CollieVoiceTranscription__expanded_state">Genişletildi</string>
+    <string name="CollieVoiceTranscription__collapsed_state">Daraltıldı</string>
+    <string name="CollieVoiceTranscription__no_speech">Konuşma algılanmadı</string>
+</resources>

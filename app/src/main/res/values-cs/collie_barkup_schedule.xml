@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupSchedule__title">Plán a spotřeba dat</string>
+    <string name="BarkupSchedule__chip_unmetered">Jen neměřené</string>
+    <string name="BarkupSchedule__chip_charging">Při nabíjení</string>
+    <string name="BarkupSchedule__chip_hours">Čas zálohování</string>
+    <string name="BarkupSchedule__advanced">Pokročilé podmínky</string>
+    <string name="BarkupSchedule__start">Od %1$s</string>
+    <string name="BarkupSchedule__end">Do %1$s</string>
+    <string name="BarkupSchedule__local">Čekat na novou místní zálohu</string>
+    <string name="BarkupSchedule__vpn">Povolit měřenou VPN přes neměřenou Wi-Fi</string>
+    <string name="BarkupSchedule__manual">Ruční zálohy stále respektují datové limity a čekají na dokončení místních záloh.</string>
+    <string name="BarkupSchedule__waiting_window">Čeká se na čas zálohování</string>
+    <string name="BarkupSchedule__waiting_local">Čeká se na místní zálohu</string>
+    <string name="BarkupSchedule__waiting_power">Čeká se na nabíjení</string>
+    <string name="BarkupSchedule__waiting_network">Čeká se na připojení</string>
+    <string name="BarkupSchedule__waiting_metered">Čeká se na neměřené připojení</string>
+</resources>

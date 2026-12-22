@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupAdmission__refresh_membership">Verifica membri</string>
+    <string name="MessageRequestBottomView_group_admission_checking">Le tue impostazioni sugli inviti ai gruppi tengono questo gruppo in sospeso finché i membri non vengono verificati. Verifica i membri per vedere chi ne fa parte prima di unirti.</string>
+    <string name="MessageRequestBottomView_group_admission_review">Le tue impostazioni sugli inviti ai gruppi hanno tenuto questo gruppo in sospeso. Accetta per unirti e condividere nome e foto con i membri.</string>
+</resources>

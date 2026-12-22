@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CallPermissions__calling_restricted">Volání není při vašem aktuálním oprávnění k volání dostupné. Zkontrolujte Nastavení → Collie → Zvýšená ochrana → Volání.</string>
+    <string name="CallPermissions__calling_disabled_on_device">Volání je v tomto zařízení vypnuto</string>
+    <string name="CallPermissions__starting_call">Zahajování hovoru…</string>
+</resources>

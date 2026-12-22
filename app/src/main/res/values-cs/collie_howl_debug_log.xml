@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieHowlDebugLog__upload_action">Šifrované nahrání</string>
+    <string name="CollieHowlDebugLog__dialog_title">Šifrované nahrání protokolu ladění</string>
+    <string name="CollieHowlDebugLog__dialog_message">Váš protokol ladění zbavený osobních údajů se v tomto zařízení zkomprimuje pomocí gzip a zašifruje pomocí age v1 (X25519) před nahráním do nastavené schránky Collie Howl (max. 5 MiB).</string>
+    <string name="CollieHowlDebugLog__endpoint_hint">Adresa schránky (HTTPS)</string>
+    <string name="CollieHowlDebugLog__recipient_hint">Veřejný klíč příjemce age (age1…)</string>
+    <string name="CollieHowlDebugLog__key_id_hint">ID klíče (volitelné; výchozí je příjemce)</string>
+    <string name="CollieHowlDebugLog__upload_confirm">Zašifrovat a nahrát</string>
+    <string name="CollieHowlDebugLog__receipt_title">Šifrovaný protokol ladění nahrán</string>
+    <string name="CollieHowlDebugLog__receipt_subtitle">Vyprší %1$s · %2$s</string>
+    <string name="CollieHowlDebugLog__copy_id">Kopírovat ID</string>
+    <string name="CollieHowlDebugLog__copy_receipt">Kopírovat podrobnosti</string>
+    <string name="CollieHowlDebugLog__clipboard_id_label">ID potvrzení protokolu ladění Howl</string>
+    <string name="CollieHowlDebugLog__clipboard_details_label">Potvrzení protokolu ladění Howl</string>
+    <string name="CollieHowlDebugLog__error_invalid_config">Zadejte platnou adresu schránky HTTPS, veřejný klíč příjemce age1… a ID klíče.</string>
+    <string name="CollieHowlDebugLog__error_too_large">Šifrovaný protokol ladění překračuje limit 5 MiB. Místo toho jej uložte nebo sdílejte lokálně.</string>
+    <string name="CollieHowlDebugLog__error_redirect">Nahrání bylo odmítnuto, protože adresa schránky vrátila přesměrování HTTP.</string>
+    <string name="CollieHowlDebugLog__error_rate_limited">Schránka toto nahrání omezila. Počkejte prosím a zkuste to znovu.</string>
+    <string name="CollieHowlDebugLog__error_quota">Úložná kvóta schránky je plná. Místo toho protokol ladění uložte nebo sdílejte lokálně.</string>
+    <string name="CollieHowlDebugLog__error_network">Schránku se s nastavením sítě v Collie nepodařilo kontaktovat. Zkuste to prosím znovu.</string>
+    <string name="CollieHowlDebugLog__error_upload">Šifrované nahrání protokolu ladění se nezdařilo. Zkontrolujte údaje o schránce a zkuste to znovu.</string>
+</resources>

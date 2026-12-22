@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="SettingsImport__prune">I messaggi più vecchi di %1$s giorni saranno rimossi alla prossima pulizia.</string>
+    <string name="SettingsImport__direct">Il traffico si collegherà direttamente senza proxy.</string>
+    <string name="SettingsImport__orbot">Il traffico passerà subito attraverso Orbot. Verifica che sia in esecuzione.</string>
+    <string name="SettingsImport__socks">Il traffico passerà subito attraverso %1$s:%2$s. Verifica che il proxy sia in esecuzione.</string>
+    <string name="SettingsImport__delivery">La consegna delle notifiche passerà a %1$s. Controlla la connessione dopo l’importazione.</string>
+    <string name="SettingsImport__round_sync">I backup avvieranno l’attività Round Sync di questo telefono.</string>
+    <string name="SettingsImport__round_sync_setup">Installa Round Sync e scegli un’attività locale per avviare la sincronizzazione.</string>
+    <string name="SettingsImport__wipe_logs">I log di debug esistenti saranno eliminati.</string>
+    <string name="SettingsImport__backup_auth">La chiave di backup non richiederà più lo sblocco del telefono.</string>
+    <string name="SettingsImport__biometrics">Il blocco schermo biometrico sarà disattivato.</string>
+    <string name="SettingsImport__dormant">Questa regola resterà inattiva finché non attivi il blocco con passphrase su questo telefono.</string>
+    <string name="SettingsImport__translation">La traduzione condividerà il testo delle chat con il fornitore di traduzione verificato su questo telefono.</string>
+    <string name="SettingsImport__on_demand">Cambia il momento in cui si avvia il motore di chiamata.</string>
+    <string name="SettingsImport__enable_calls">Riattiva le chiamate su questo dispositivo. Conferma che vuoi rimuovere il limite.</string>
+    <string name="SettingsImport__allow_calls">Consente le chiamate in arrivo e termina eventuali chiamate in corso. Conferma che vuoi concedere questo permesso.</string>
+    <string name="SettingsImport__end_call">Modificare i permessi di chiamata termina eventuali chiamate in corso.</string>
+</resources>

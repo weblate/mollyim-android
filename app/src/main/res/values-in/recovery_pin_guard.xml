@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RecoveryPinGuard__enter_current_pin">Masukkan PIN Anda saat ini</string>
+    <string name="RecoveryPinGuard__incorrect_pin">PIN salah</string>
+    <string name="RecoveryPinGuard__no_pin">PIN saat ini harus diatur dan tersedia di perangkat ini.</string>
+</resources>

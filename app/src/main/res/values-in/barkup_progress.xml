@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupProgress__last">Cadangan terakhir berhasil · %1$s</string>
+    <string name="BarkupProgress__reused_caption">%1$s sudah tersimpan di komputer</string>
+    <string name="BarkupProgress__increment">Media baru · %1$s dari %2$s</string>
+    <string name="BarkupProgress__finishing">Menyelesaikan cadangan…</string>
+    <string name="BarkupProgress__offline">Tidak terjangkau</string>
+    <string name="BarkupProgress__online_short">Daring</string>
+    <string name="BarkupProgress__online_via">Daring melalui %1$s</string>
+    <string name="BarkupProgress__missing">Cadangan berhenti. Sebagian media yang dipilih tidak tersedia di ponsel ini. Unduh terlebih dahulu atau kurangi pilihan media, lalu coba lagi.</string>
+</resources>

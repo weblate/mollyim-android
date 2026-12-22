@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSearch__filters_content_description">Filtri ricerca messaggi</string>
+    <string name="CollieSearch__from_chip">Da</string>
+    <string name="CollieSearch__from_chip_active">Da: %1$s</string>
+    <string name="CollieSearch__from_author_title">Mittente</string>
+    <string name="CollieSearch__anyone">Chiunque</string>
+    <string name="CollieSearch__choose_person">Scegli persona</string>
+    <string name="CollieSearch__date_chip">Data</string>
+    <string name="CollieSearch__date_range_active">%1$s – %2$s</string>
+    <string name="CollieSearch__date_from_active">Dal %1$s</string>
+    <string name="CollieSearch__date_through_active">Fino al %1$s</string>
+    <string name="CollieSearch__date_last_7_days">Ultimi 7 giorni</string>
+    <string name="CollieSearch__date_last_30_days">Ultimi 30 giorni</string>
+    <string name="CollieSearch__date_range_invalid">La data iniziale deve precedere o coincidere con quella finale.</string>
+    <string name="CollieSearch__clear_chip">Cancella</string>
+    <string name="CollieSearch__clear_start_date">Cancella data iniziale</string>
+    <string name="CollieSearch__clear_end_date">Cancella data finale</string>
+    <string name="CollieSearch__clear_author">Cancella mittente</string>
+</resources>

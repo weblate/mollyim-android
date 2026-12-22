@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupSchedule__title">Programmazione e uso dati</string>
+    <string name="BarkupSchedule__chip_unmetered">Solo senza limiti</string>
+    <string name="BarkupSchedule__chip_charging">In carica</string>
+    <string name="BarkupSchedule__chip_hours">Orari backup</string>
+    <string name="BarkupSchedule__advanced">Condizioni avanzate</string>
+    <string name="BarkupSchedule__start">Dalle %1$s</string>
+    <string name="BarkupSchedule__end">Fino alle %1$s</string>
+    <string name="BarkupSchedule__local">Attendi un nuovo backup locale</string>
+    <string name="BarkupSchedule__vpn">Consenti VPN a consumo su Wi-Fi senza limiti</string>
+    <string name="BarkupSchedule__manual">I backup manuali rispettano comunque i limiti dati e attendono la fine dei backup locali.</string>
+    <string name="BarkupSchedule__waiting_window">In attesa degli orari di backup</string>
+    <string name="BarkupSchedule__waiting_local">In attesa di un backup locale</string>
+    <string name="BarkupSchedule__waiting_power">In attesa di ricarica</string>
+    <string name="BarkupSchedule__waiting_network">In attesa di connessione</string>
+    <string name="BarkupSchedule__waiting_metered">In attesa di connessione senza limiti</string>
+</resources>

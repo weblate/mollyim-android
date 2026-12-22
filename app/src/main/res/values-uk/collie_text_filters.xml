@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TextFiltersDialog__title">Фільтри тексту</string>
+    <string name="TextFiltersDialog__description">Відповідні повідомлення згортаються у відкритому чаті, доки ви їх не розкриєте. Їхній текст усе ще може з\'являтися в пошуку, сповіщеннях, попередньому перегляді й цитатах.</string>
+    <string name="TextFiltersDialog__add_label">Додати слово або фразу</string>
+    <string name="TextFiltersDialog__add_placeholder">напр. спойлер</string>
+    <string name="TextFiltersDialog__add_button">Додати</string>
+    <string name="TextFiltersDialog__add_button_disabled_state">Спершу введіть слово або фразу</string>
+    <string name="TextFiltersDialog__duplicate_notice">Уже додано</string>
+    <plurals name="TextFiltersDialog__active_header">
+        <item quantity="one">Активний фільтр (%d)</item>
+        <item quantity="few">Активні фільтри (%d)</item>
+        <item quantity="many">Активних фільтрів (%d)</item>
+        <item quantity="other">Активного фільтра (%d)</item>
+    </plurals>
+    <string name="TextFiltersDialog__empty_state">Фільтрів ще немає. Додайте слово або фразу вище.</string>
+    <string name="TextFiltersDialog__clear_all">Очистити все</string>
+    <string name="TextFiltersDialog__remove_rule_cd">Видалити фільтр %1$s</string>
+    <string name="TextFiltersDialog__remove_rule_action">Видалити фільтр</string>
+    <string name="TextFiltersDialog__edit_as_plain_text">Редагувати як звичайний текст</string>
+    <string name="TextFiltersDialog__plain_text_hint">По одному слову або фразі на рядок</string>
+    <string name="TextFiltersDialog__plain_text_expanded_state">Розгорнуто</string>
+    <string name="TextFiltersDialog__plain_text_collapsed_state">Згорнуто</string>
+    <string name="TextFiltersDialog__inherited_global_title">Також діють глобальні фільтри</string>
+    <string name="TextFiltersDialog__inherited_global_description">Правила лише для читання з налаштувань Collie.</string>
+    <string name="TextFiltersDialog__inherited_rule_cd">Глобальний фільтр %1$s (лише читання)</string>
+    <string name="TextFiltersDialog__save">Зберегти</string>
+    <string name="TextFiltersDialog__rules">Слова й фрази</string>
+    <string name="ChatTextFiltersRow__description">Додайте фільтри для цього чату на цьому пристрої.</string>
+    <string name="ChatTextFiltersRow__off">Вимк.</string>
+    <plurals name="ChatTextFiltersRow__active_count">
+        <item quantity="one">%d фільтр</item>
+        <item quantity="few">%d фільтри</item>
+        <item quantity="many">%d фільтрів</item>
+        <item quantity="other">%d фільтра</item>
+    </plurals>
+    <string name="ConversationTextFilters__reveal">Показати повідомлення</string>
+    <string name="ConversationTextFilters__hide_again">Знову сховати</string>
+</resources>

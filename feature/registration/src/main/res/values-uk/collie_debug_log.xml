@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieRegistrationDebugLog__title">Журнал налагодження</string>
+    <string name="CollieRegistrationDebugLog__body">Збережіть копію журналу налагодження. За бажанням її можна надіслати в підтримку Collie.</string>
+    <string name="CollieRegistrationDebugLog__open_debug_log">Відкрити журнал</string>
+    <string name="CollieRegistrationDebugLog__open_collie_support">Відкрити підтримку Collie</string>
+    <string name="CollieRegistrationDebugLog__no_thanks">Ні, дякую</string>
+</resources>

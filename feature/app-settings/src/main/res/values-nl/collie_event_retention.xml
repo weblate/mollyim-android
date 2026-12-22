@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ManageStorageSettings__expire_timer_notices">Timermeldingen laten verlopen</string>
+    <string name="ManageStorageSettings__expire_timer_notices_description">Op dit apparaat verlopen nieuwe meldingen na de timer die ze aankondigen. Meldingen die de timer uitschakelen gebruiken de vorige timer. Je kunt dit per chat aanpassen.</string>
+</resources>

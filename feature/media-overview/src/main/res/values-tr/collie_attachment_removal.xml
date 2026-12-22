@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaOverviewScreen__remove_attachment">Eki kaldır, mesajı koru</string>
+    <string name="MediaOverviewScreen__remove_files">Dosyaları kaldır</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_title">
+        <item quantity="one">Ek kaldırılsın mı?</item>
+        <item quantity="other">Ekler kaldırılsın mı?</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_message">
+        <item quantity="one">Bu ek bu cihazdaki mesajından kaldırılsın mı? Mesaj, metin ve tepkiler, ek kaldırıldı işaretiyle kalacaktır.\n\nBu işlem burada geri alınamaz. Diğer cihazlardaki, diğer mesajlardaki, düzenleme geçmişindeki ve mevcut yedeklerdeki kopyalar korunur.</item>
+        <item quantity="other">Bu %1$d ek bu cihazdaki mesajlarından kaldırılsın mı? Mesajlar, metinler ve tepkiler, ek kaldırıldı işaretleriyle kalacaktır.\n\nBu işlem burada geri alınamaz. Diğer cihazlardaki, diğer mesajlardaki, düzenleme geçmişindeki ve mevcut yedeklerdeki kopyalar korunur.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_button">
+        <item quantity="one">Eki kaldır</item>
+        <item quantity="other">Ekleri kaldır</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__removing_attachments">
+        <item quantity="one">Ek kaldırılıyor…</item>
+        <item quantity="other">Ekler kaldırılıyor…</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_complete">
+        <item quantity="one">Mesaj korundu</item>
+        <item quantity="other">Mesajlar korundu</item>
+    </plurals>
+    <string name="MediaOverviewScreen__remove_attachments_partial">Bazı ekler korundu</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_error">
+        <item quantity="one">Ek kaldırılamadı</item>
+        <item quantity="other">Ekler kaldırılamadı</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_result">
+        <item quantity="one">%2$d ekten %1$d tanesi kaldırıldı. Mesajın ve metnin korundu.</item>
+        <item quantity="other">%2$d ekten %1$d tanesi kaldırıldı. Mesajların ve metinlerin korundu.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_skipped">
+        <item quantity="one">%1$d ek zaten kaldırılmış veya artık uygun değil. %2$d ek kaldırılamadı. Kalan dosyaları seçip tekrar deneyebilirsin.</item>
+        <item quantity="other">%1$d ek zaten kaldırılmış veya artık uygun değil. %2$d ek kaldırılamadı. Kalan dosyaları seçip tekrar deneyebilirsin.</item>
+    </plurals>
+</resources>

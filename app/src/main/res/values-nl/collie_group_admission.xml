@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupAdmission__refresh_membership">Lidmaatschap controleren</string>
+    <string name="MessageRequestBottomView_group_admission_checking">Je instellingen voor groepsuitnodigingen houden deze groep tegen totdat de leden zijn gecontroleerd. Controleer het lidmaatschap om te zien wie erin zit voordat je deelneemt.</string>
+    <string name="MessageRequestBottomView_group_admission_review">Je instellingen voor groepsuitnodigingen hebben deze groep tegengehouden ter controle. Accepteer om deel te nemen en je naam en foto met de leden te delen.</string>
+</resources>

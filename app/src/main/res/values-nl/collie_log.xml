@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieLog__title">Projectlogboek</string>
+    <string name="CollieWhatsNew__tab_this_update">Deze update</string>
+    <string name="CollieWhatsNew__tab_project_log">Projectlogboek</string>
+    <string name="CollieWhatsNew__see_project_log">Alle wijzigingen bekijken</string>
+    <string name="CollieLog__intro">Wijzigingen in deze app, nieuwste eerst.</string>
+    <string name="CollieLog__development_build">Ontwikkelversie</string>
+    <string name="CollieLog__unavailable">Releaseopmerkingen voor deze versie zijn niet beschikbaar.</string>
+    <string name="CollieLog__no_changes">Er zijn geen wijzigingen vermeld voor deze versie.</string>
+    <string name="CollieLog__your_version">Jouw versie</string>
+    <plurals name="CollieLog__changes">
+        <item quantity="one">%1$d wijziging</item>
+        <item quantity="other">%1$d wijzigingen</item>
+    </plurals>
+    <string name="CollieLog__expand">Wijzigingen tonen</string>
+    <string name="CollieLog__collapse">Wijzigingen verbergen</string>
+    <string name="CollieLog__details_on_github">Details op GitHub</string>
+    <string name="CollieLog__links_note">Details openen op GitHub in je browser, zonder de proxy van Collie.</string>
+    <string name="CollieLog__topic_setup">Instellen</string>
+    <string name="CollieLog__topic_push">Push</string>
+    <string name="CollieLog__topic_notifications">Meldingen</string>
+    <string name="CollieLog__topic_backups">Back-ups</string>
+    <string name="CollieLog__topic_privacy">Privacy</string>
+    <string name="CollieLog__topic_security">Beveiliging</string>
+    <string name="CollieLog__topic_updates">Updates</string>
+    <string name="CollieLog__topic_settings">Instellingen</string>
+    <string name="CollieLog__topic_devices">Gekoppelde apparaten</string>
+    <string name="CollieLog__topic_look">Uiterlijk</string>
+    <string name="CollieLog__topic_signal">Signal</string>
+    <string name="CollieLog__topic_fixes">Oplossingen</string>
+</resources>

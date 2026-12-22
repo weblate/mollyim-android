@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieAttachmentRemoval_action">Rimuovi allegati, mantieni i messaggi</string>
+    <string name="CollieAttachmentRemoval_short_action">Rimuovi file</string>
+    <string name="CollieAttachmentRemoval_confirm">Rimuovere gli allegati?</string>
+    <plurals name="CollieAttachmentRemoval_confirmation">
+        <item quantity="one">Vuoi rimuovere questo allegato dal messaggio su questo dispositivo? Il messaggio, il testo e le reazioni resteranno, con un avviso di allegato rimosso.\n\nQui non è possibile annullare l’azione. Le copie su altri dispositivi, in altri messaggi, nella cronologia modifiche e nei backup esistenti saranno mantenute.</item>
+        <item quantity="other">Vuoi rimuovere questi %1$d allegati dai messaggi su questo dispositivo? I messaggi, il testo e le reazioni resteranno, con un avviso di allegato rimosso.\n\nQui non è possibile annullare l’azione. Le copie su altri dispositivi, in altri messaggi, nella cronologia modifiche e nei backup esistenti saranno mantenute.</item>
+    </plurals>
+    <string name="CollieAttachmentRemoval_remove">Rimuovi allegati</string>
+    <string name="CollieAttachmentRemoval_progress">Rimozione allegati</string>
+    <string name="CollieAttachmentRemoval_complete">Messaggi mantenuti</string>
+    <string name="CollieAttachmentRemoval_partial">Alcuni allegati sono rimasti</string>
+    <string name="CollieAttachmentRemoval_error">Impossibile rimuovere gli allegati</string>
+    <string name="CollieAttachmentRemoval_result">Rimossi %1$d allegati su %2$d. I messaggi e il testo sono stati mantenuti.</string>
+    <string name="CollieAttachmentRemoval_skipped">%1$d allegati erano già stati rimossi o non sono più idonei. %2$d non sono stati rimossi. Puoi selezionare i file rimanenti e riprovare.</string>
+    <string name="CollieAttachmentRemoval_removed">Allegato rimosso</string>
+    <string name="CollieAttachmentRemoval_removed_short">Rimosso</string>
+    <string name="CollieAttachmentRemoval_interrupted">Operazione interrotta</string>
+    <string name="CollieAttachmentRemoval_interrupted_message">L’operazione si è fermata prima di mostrare il risultato. Alcuni elementi potrebbero essere già stati rimossi. Controlla i media rimanenti prima di riprovare.</string>
+    <string name="CollieAttachmentRemoval_removed_explanation">Questo allegato è stato rimosso dal messaggio su questo dispositivo. Il messaggio e il testo sono stati mantenuti.</string>
+    <string name="CollieAttachmentRemoval_unavailable">Questo allegato non può essere rimosso ora. Il messaggio non è stato modificato.</string>
+    <string name="CollieAttachmentRemoval_success">Allegato rimosso. Messaggio e testo mantenuti.</string>
+    <string name="CollieAttachmentRemoval_delete_error">Impossibile eliminare alcuni elementi. Controlla i media rimanenti prima di riprovare.</string>
+</resources>

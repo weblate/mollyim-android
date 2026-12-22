@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceTranscription__model_busy">Penyiapan model sedang sibuk. Coba lagi sebentar lagi.</string>
+    <string name="CollieVoiceTranscription__transcribe">Transkripsikan pesan suara</string>
+    <string name="CollieVoiceTranscription__transcribe_short">Transkripsi</string>
+    <string name="CollieVoiceTranscription__install_model">Pasang model transkripsi</string>
+    <string name="CollieVoiceTranscription__install_model_short">Pasang model</string>
+    <string name="CollieVoiceTranscription__install_model_description">Pasang model di perangkat untuk mentranskripsi pesan suara</string>
+    <string name="CollieVoiceTranscription__model_sheet_title">Transkrip di perangkat</string>
+    <string name="CollieVoiceTranscription__installing_model">Memasang model…</string>
+    <string name="CollieVoiceTranscription__activating_model">Mengaktifkan model…</string>
+    <string name="CollieVoiceTranscription__checking_model">Memeriksa model…</string>
+    <string name="CollieVoiceTranscription__model_choice_description">Unduh model, atau pilih file model suara lalu file model deteksi aktivitas suara.</string>
+    <string name="CollieVoiceTranscription__model_attribution">Pengenalan suara: tinyasr oleh dkaraush dan kontributor, GPL-3.0-or-later. Deteksi aktivitas suara: Silero VAD. Kartu model: https://huggingface.co/TelegramMessenger/TinyASR</string>
+    <string name="CollieVoiceTranscription__download_model">Unduh model</string>
+    <string name="CollieVoiceTranscription__import_model">Pilih file model</string>
+    <string name="CollieVoiceTranscription__model_paused">Unduhan model dijeda</string>
+    <string name="CollieVoiceTranscription__pause">Jeda</string>
+    <string name="CollieVoiceTranscription__resume">Lanjutkan</string>
+    <string name="CollieVoiceTranscription__cancel_model_install">Batalkan pemasangan model</string>
+    <string name="CollieVoiceTranscription__model_unavailable">Model transkripsi tidak tersedia.</string>
+    <string name="CollieVoiceTranscription__manage_model">Kelola model</string>
+    <string name="CollieVoiceTranscription__transcribing">Mentranskripsi pesan suara…</string>
+    <string name="CollieVoiceTranscription__transcribing_short">Mentranskripsi…</string>
+    <string name="CollieVoiceTranscription__streaming_transcript">Transkripsi sedang berjalan</string>
+    <string name="CollieVoiceTranscription__cancel">Batal</string>
+    <string name="CollieVoiceTranscription__failed">Transkripsi tidak dapat diselesaikan.</string>
+    <string name="CollieVoiceTranscription__retry">Coba lagi</string>
+    <string name="CollieVoiceTranscription__transcript">Transkrip</string>
+    <string name="CollieVoiceTranscription__time_markers">Pratinjau penanda waktu</string>
+    <string name="CollieVoiceTranscription__copy">Salin</string>
+    <string name="CollieVoiceTranscription__copied">Disalin</string>
+    <string name="CollieVoiceTranscription__copy_transcript">Salin transkrip lengkap</string>
+    <string name="CollieVoiceTranscription__expand">Bentangkan transkrip</string>
+    <string name="CollieVoiceTranscription__collapse">Ciutkan transkrip</string>
+    <string name="CollieVoiceTranscription__show_more">Tampilkan transkrip lengkap</string>
+    <string name="CollieVoiceTranscription__show_more_short">Selengkapnya</string>
+    <string name="CollieVoiceTranscription__show_less_short">Ringkas</string>
+    <string name="CollieVoiceTranscription__seek_at">Geser audio ke %1$s</string>
+    <string name="CollieVoiceTranscription__playing_segment">Sedang diputar</string>
+    <string name="CollieVoiceTranscription__expanded_state">Dibentangkan</string>
+    <string name="CollieVoiceTranscription__collapsed_state">Diciutkan</string>
+    <string name="CollieVoiceTranscription__no_speech">Ucapan tak terdeteksi</string>
+</resources>

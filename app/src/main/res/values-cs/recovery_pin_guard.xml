@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RecoveryPinGuard__enter_current_pin">Zadejte aktuální PIN</string>
+    <string name="RecoveryPinGuard__incorrect_pin">Nesprávný PIN</string>
+    <string name="RecoveryPinGuard__no_pin">V tomto zařízení musí být nastaven a dostupný aktuální PIN.</string>
+</resources>

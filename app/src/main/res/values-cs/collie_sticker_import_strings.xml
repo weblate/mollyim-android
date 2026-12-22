@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StickerImport_create">Vytvořit sadu nálepek</string>
+    <string name="StickerImport_title">Název sady</string>
+    <string name="StickerImport_author">Autor</string>
+    <string name="StickerImport_emoji">Emodži pro nálepku %1$d</string>
+    <string name="StickerImport_publish">Nahrát sadu</string>
+    <string name="StickerImport_uploading">Nahrávání sady nálepek…</string>
+    <string name="StickerImport_created">Sada nálepek nahrána.</string>
+    <string name="StickerImport_failed">Sadu nálepek se nepodařilo nahrát. Zkuste to znovu.</string>
+    <string name="StickerImport_invalid_selection">Vybrané obrázky nelze použít. Vyberte nejvýše 200 statických obrázků PNG nebo WebP.</string>
+</resources>

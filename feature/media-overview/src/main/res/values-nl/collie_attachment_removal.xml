@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaOverviewScreen__remove_attachment">Bijlage verwijderen, bericht bewaren</string>
+    <string name="MediaOverviewScreen__remove_files">Bestanden wissen</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_title">
+        <item quantity="one">Bijlage verwijderen?</item>
+        <item quantity="other">Bijlagen verwijderen?</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_message">
+        <item quantity="one">Deze bijlage uit het bericht op dit apparaat verwijderen? Het bericht, de tekst en reacties blijven staan, met de melding dat de bijlage is verwijderd.\n\nDit kan hier niet ongedaan worden gemaakt. Kopieën op andere apparaten, in andere berichten, in de bewerkingsgeschiedenis en in bestaande back-ups blijven bewaard.</item>
+        <item quantity="other">Deze %1$d bijlagen uit hun berichten op dit apparaat verwijderen? De berichten, tekst en reacties blijven staan, met de melding dat bijlagen zijn verwijderd.\n\nDit kan hier niet ongedaan worden gemaakt. Kopieën op andere apparaten, in andere berichten, in de bewerkingsgeschiedenis en in bestaande back-ups blijven bewaard.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_button">
+        <item quantity="one">Bijlage verwijderen</item>
+        <item quantity="other">Bijlagen verwijderen</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__removing_attachments">
+        <item quantity="one">Bijlage verwijderen…</item>
+        <item quantity="other">Bijlagen verwijderen…</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_complete">
+        <item quantity="one">Bericht bewaard</item>
+        <item quantity="other">Berichten bewaard</item>
+    </plurals>
+    <string name="MediaOverviewScreen__remove_attachments_partial">Sommige bijlagen zijn bewaard</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_error">
+        <item quantity="one">Kon bijlage niet verwijderen</item>
+        <item quantity="other">Kon bijlagen niet verwijderen</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_result">
+        <item quantity="one">%1$d van %2$d bijlage verwijderd. Je bericht en tekst zijn bewaard.</item>
+        <item quantity="other">%1$d van %2$d bijlagen verwijderd. Je berichten en tekst zijn bewaard.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_skipped">
+        <item quantity="one">%1$d bijlage was al verwijderd of komt niet meer in aanmerking. %2$d konden niet worden verwijderd. Je kunt de overige bestanden selecteren en het opnieuw proberen.</item>
+        <item quantity="other">%1$d bijlagen waren al verwijderd of komen niet meer in aanmerking. %2$d konden niet worden verwijderd. Je kunt de overige bestanden selecteren en het opnieuw proberen.</item>
+    </plurals>
+</resources>

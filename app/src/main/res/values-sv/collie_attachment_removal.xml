@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieAttachmentRemoval_action">Ta bort bilagor, behåll meddelanden</string>
+    <string name="CollieAttachmentRemoval_short_action">Ta bort filer</string>
+    <string name="CollieAttachmentRemoval_confirm">Ta bort bilagor?</string>
+    <plurals name="CollieAttachmentRemoval_confirmation">
+        <item quantity="one">Ta bort den här bilagan från sitt meddelande på den här enheten? Meddelandet, texten och reaktionerna behålls, med en markering om borttagen bilaga.\n\nDetta kan inte ångras här. Kopior på andra enheter, i andra meddelanden, i redigeringshistorik och i befintliga säkerhetskopior behålls.</item>
+        <item quantity="other">Ta bort dessa %1$d bilagor från sina meddelanden på den här enheten? Meddelandena, texten och reaktionerna behålls, med markeringar om borttagen bilaga.\n\nDetta kan inte ångras här. Kopior på andra enheter, i andra meddelanden, i redigeringshistorik och i befintliga säkerhetskopior behålls.</item>
+    </plurals>
+    <string name="CollieAttachmentRemoval_remove">Ta bort bilagor</string>
+    <string name="CollieAttachmentRemoval_progress">Tar bort bilagor</string>
+    <string name="CollieAttachmentRemoval_complete">Meddelanden behölls</string>
+    <string name="CollieAttachmentRemoval_partial">Vissa bilagor behölls</string>
+    <string name="CollieAttachmentRemoval_error">Kunde inte ta bort bilagor</string>
+    <string name="CollieAttachmentRemoval_result">Tog bort %1$d av %2$d bilagor. Dina meddelanden och din text behölls.</string>
+    <string name="CollieAttachmentRemoval_skipped">%1$d bilagor var redan borttagna eller kunde inte längre väljas. %2$d kunde inte tas bort. Du kan markera resterande filer och försöka igen.</string>
+    <string name="CollieAttachmentRemoval_removed">Bilaga borttagen</string>
+    <string name="CollieAttachmentRemoval_removed_short">Borttagen</string>
+    <string name="CollieAttachmentRemoval_interrupted">Åtgärden avbröts</string>
+    <string name="CollieAttachmentRemoval_interrupted_message">Åtgärden stoppades innan resultatet kunde visas. Vissa objekt kan redan ha tagits bort. Kontrollera kvarvarande media innan du försöker igen.</string>
+    <string name="CollieAttachmentRemoval_removed_explanation">Den här bilagan togs bort från det här meddelandet på den här enheten. Meddelandet och texten behölls.</string>
+    <string name="CollieAttachmentRemoval_unavailable">Den här bilagan kan inte tas bort just nu. Meddelandet har inte ändrats.</string>
+    <string name="CollieAttachmentRemoval_success">Bilaga borttagen. Meddelande och text behölls.</string>
+    <string name="CollieAttachmentRemoval_delete_error">Vissa objekt kunde inte tas bort. Kontrollera kvarvarande media innan du försöker igen.</string>
+</resources>

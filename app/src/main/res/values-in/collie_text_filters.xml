@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TextFiltersDialog__title">Filter teks</string>
+    <string name="TextFiltersDialog__description">Pesan yang cocok diciutkan di obrolan yang terbuka sampai Anda menampilkannya. Teksnya masih bisa muncul di pencarian, notifikasi, pratinjau obrolan, dan balasan yang mengutipnya.</string>
+    <string name="TextFiltersDialog__add_label">Tambah kata atau frasa</string>
+    <string name="TextFiltersDialog__add_placeholder">mis. spoiler</string>
+    <string name="TextFiltersDialog__add_button">Tambahkan</string>
+    <string name="TextFiltersDialog__add_button_disabled_state">Masukkan kata atau frasa dulu</string>
+    <string name="TextFiltersDialog__duplicate_notice">Sudah ditambahkan</string>
+    <plurals name="TextFiltersDialog__active_header">
+        <item quantity="other">Filter aktif (%d)</item>
+    </plurals>
+    <string name="TextFiltersDialog__empty_state">Belum ada filter. Tambahkan kata atau frasa di atas.</string>
+    <string name="TextFiltersDialog__clear_all">Hapus semua</string>
+    <string name="TextFiltersDialog__remove_rule_cd">Hapus filter %1$s</string>
+    <string name="TextFiltersDialog__remove_rule_action">Hapus filter</string>
+    <string name="TextFiltersDialog__edit_as_plain_text">Edit sebagai teks biasa</string>
+    <string name="TextFiltersDialog__plain_text_hint">Satu kata atau frasa per baris</string>
+    <string name="TextFiltersDialog__plain_text_expanded_state">Dibentangkan</string>
+    <string name="TextFiltersDialog__plain_text_collapsed_state">Diciutkan</string>
+    <string name="TextFiltersDialog__inherited_global_title">Juga aktif dari filter global</string>
+    <string name="TextFiltersDialog__inherited_global_description">Aturan baca-saja yang dikelola di pengaturan Collie.</string>
+    <string name="TextFiltersDialog__inherited_rule_cd">Filter global %1$s (baca-saja)</string>
+    <string name="TextFiltersDialog__save">Simpan</string>
+    <string name="TextFiltersDialog__rules">Kata dan frasa</string>
+    <string name="ChatTextFiltersRow__description">Tambahkan filter untuk obrolan ini di perangkat ini.</string>
+    <string name="ChatTextFiltersRow__off">Mati</string>
+    <plurals name="ChatTextFiltersRow__active_count">
+        <item quantity="other">%d filter</item>
+    </plurals>
+    <string name="ConversationTextFilters__reveal">Tampilkan pesan terfilter</string>
+    <string name="ConversationTextFilters__hide_again">Sembunyikan lagi</string>
+</resources>

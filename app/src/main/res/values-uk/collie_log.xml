@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieLog__title">Журнал проєкту</string>
+    <string name="CollieWhatsNew__tab_this_update">Це оновлення</string>
+    <string name="CollieWhatsNew__tab_project_log">Журнал проєкту</string>
+    <string name="CollieWhatsNew__see_project_log">Усі зміни</string>
+    <string name="CollieLog__intro">Зміни в цьому застосунку, спершу нові.</string>
+    <string name="CollieLog__development_build">Тестова збірка</string>
+    <string name="CollieLog__unavailable">Примітки до цієї версії недоступні.</string>
+    <string name="CollieLog__no_changes">Для цієї збірки змін не зазначено.</string>
+    <string name="CollieLog__your_version">Ваша версія</string>
+    <plurals name="CollieLog__changes">
+        <item quantity="one">%1$d зміна</item>
+        <item quantity="few">%1$d зміни</item>
+        <item quantity="many">%1$d змін</item>
+        <item quantity="other">%1$d зміни</item>
+    </plurals>
+    <string name="CollieLog__expand">Показати зміни</string>
+    <string name="CollieLog__collapse">Сховати зміни</string>
+    <string name="CollieLog__details_on_github">Деталі на GitHub</string>
+    <string name="CollieLog__links_note">Деталі відкриваються на GitHub у браузері без проксі-сервера Collie.</string>
+    <string name="CollieLog__topic_setup">Налаштування</string>
+    <string name="CollieLog__topic_push">Push</string>
+    <string name="CollieLog__topic_notifications">Сповіщення</string>
+    <string name="CollieLog__topic_backups">Резервні копії</string>
+    <string name="CollieLog__topic_privacy">Приватність</string>
+    <string name="CollieLog__topic_security">Безпека</string>
+    <string name="CollieLog__topic_updates">Оновлення</string>
+    <string name="CollieLog__topic_settings">Налаштування</string>
+    <string name="CollieLog__topic_devices">Зв\'язані пристрої</string>
+    <string name="CollieLog__topic_look">Вигляд</string>
+    <string name="CollieLog__topic_signal">Signal</string>
+    <string name="CollieLog__topic_fixes">Виправлення</string>
+</resources>

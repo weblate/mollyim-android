@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieDebugLog__info_banner">Sla een kopie van je foutopsporingslog op. Je kunt die delen met Collie-ondersteuning als je wilt.</string>
+    <string name="CollieDebugLog__open_support">Collie-ondersteuning openen</string>
+    <string name="CollieDebugLog__save_button">Foutopsporingslog opslaan</string>
+    <string name="CollieDebugLog__share_button">Delen</string>
+    <string name="CollieDebugLog__saved_title">Log opgeslagen</string>
+    <string name="CollieDebugLog__saved_subtitle">%1$s · %2$s</string>
+    <string name="CollieDebugLog__open_file">Openen</string>
+    <string name="CollieDebugLog__copy_name">Naam kopiëren</string>
+    <string name="CollieDebugLog__copied">Gekopieerd</string>
+    <string name="CollieDebugLog__error_save">Kon het foutopsporingslog niet opslaan. Probeer het opnieuw.</string>
+    <string name="CollieDebugLog__error_share">Kon het foutopsporingslog niet voorbereiden om te delen. Probeer het opnieuw.</string>
+    <string name="CollieDebugLog__error_no_text_viewer">Er is geen app geïnstalleerd om tekstbestanden te openen.</string>
+    <string name="CollieDebugLog__error_no_browser">Er is geen browser geïnstalleerd om Collie-ondersteuning te openen.</string>
+    <string name="CollieDebugLog__dismiss_error">Sluiten</string>
+    <string name="CollieDebugLog__share_chooser_title">Foutopsporingslog delen</string>
+    <string name="CollieDebugLog__email_chooser_title">Ondersteuningsmail sturen</string>
+    <string name="CollieDebugLog__clipboard_label">Bestandsnaam foutopsporingslog</string>
+    <string name="CollieDebugLog__self_verification_title">Automatische sleutelverificatie is momenteel niet beschikbaar</string>
+    <string name="CollieDebugLog__self_verification_body">Automatische sleutelverificatie kon op dit apparaat niet worden voltooid. Open je lokale foutopsporingslog voor diagnostische details, of neem contact op met Collie-ondersteuning voor hulp.</string>
+    <string name="CollieDebugLog__open_debug_log">Foutopsporingslog openen</string>
+    <string name="CollieDebugLog__no_thanks">Nee bedankt</string>
+    <string name="CollieDebugLog__contact_support_title">Foutopsporingslog</string>
+    <string name="CollieDebugLog__contact_support_body">Sla een kopie van je foutopsporingslog op. Je kunt die delen met Collie-ondersteuning als je wilt.</string>
+    <string name="CollieDebugLog__help_include_local_log_note">Het foutopsporingslog blijft op dit apparaat totdat je het deelt.</string>
+    <string name="CollieDebugLog__help_email_debug_log_attached">Foutopsporingslog bijgevoegd: %1$s</string>
+    <string name="CollieDebugLog__help_could_not_prepare_log">Kon het foutopsporingslog niet voorbereiden. Je kunt het opslaan via Hulp → Foutopsporingslog.</string>
+</resources>

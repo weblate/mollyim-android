@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieHowlDebugLog__upload_action">Şifreli yükleme</string>
+    <string name="CollieHowlDebugLog__dialog_title">Şifreli hata ayıklama günlüğü yükleme</string>
+    <string name="CollieHowlDebugLog__dialog_message">Arındırılmış hata ayıklama günlüğün gzip ile sıkıştırılır ve yapılandırılmış bir Collie Howl yükleme kutusuna gönderilmeden önce bu cihazda age v1 (X25519) ile şifrelenir (en fazla 5 MiB).</string>
+    <string name="CollieHowlDebugLog__endpoint_hint">Yükleme kutusu adresi (HTTPS)</string>
+    <string name="CollieHowlDebugLog__recipient_hint">age alıcı açık anahtarı (age1…)</string>
+    <string name="CollieHowlDebugLog__key_id_hint">Anahtar kimliği (isteğe bağlı; varsayılan: alıcı)</string>
+    <string name="CollieHowlDebugLog__upload_confirm">Şifrele ve yükle</string>
+    <string name="CollieHowlDebugLog__receipt_title">Şifreli hata ayıklama günlüğü yüklendi</string>
+    <string name="CollieHowlDebugLog__receipt_subtitle">Bitiş: %1$s · %2$s</string>
+    <string name="CollieHowlDebugLog__copy_id">Kimliği kopyala</string>
+    <string name="CollieHowlDebugLog__copy_receipt">Ayrıntıları kopyala</string>
+    <string name="CollieHowlDebugLog__clipboard_id_label">Howl günlük alındı kimliği</string>
+    <string name="CollieHowlDebugLog__clipboard_details_label">Howl hata ayıklama günlüğü alındısı</string>
+    <string name="CollieHowlDebugLog__error_invalid_config">Geçerli bir HTTPS yükleme kutusu adresi, age1… alıcı açık anahtarı ve anahtar kimliği gir.</string>
+    <string name="CollieHowlDebugLog__error_too_large">Şifreli hata ayıklama günlüğü 5 MiB yükleme sınırını aşıyor. Bunun yerine yerel olarak kaydet veya paylaş.</string>
+    <string name="CollieHowlDebugLog__error_redirect">Yükleme kutusu adresi bir HTTP yönlendirmesi döndürdüğü için yükleme reddedildi.</string>
+    <string name="CollieHowlDebugLog__error_rate_limited">Yükleme kutusu bu yüklemeyi hız sınırına taktı. Lütfen bekleyip tekrar dene.</string>
+    <string name="CollieHowlDebugLog__error_quota">Yükleme kutusunun depolama kotası dolu. Bunun yerine hata ayıklama günlüğünü yerel olarak kaydet veya paylaş.</string>
+    <string name="CollieHowlDebugLog__error_network">Collie\'nin ağ ayarları kullanılarak yükleme kutusuna ulaşılamadı. Lütfen tekrar dene.</string>
+    <string name="CollieHowlDebugLog__error_upload">Şifreli hata ayıklama günlüğü yüklenemedi. Lütfen yükleme kutusu ayrıntılarını kontrol edip tekrar dene.</string>
+</resources>

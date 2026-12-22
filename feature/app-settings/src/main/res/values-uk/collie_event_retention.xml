@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ManageStorageSettings__expire_timer_notices">Автовидалення сповіщень про зміну таймера</string>
+    <string name="ManageStorageSettings__expire_timer_notices_description">На цьому пристрої нові сповіщення зникають після оголошеного таймера. Сповіщення про вимкнення таймера використовують попередній таймер. Це можна змінити для кожного чату.</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupMediaSelection__title">Výběr médií pro tuto zálohu</string>
+    <string name="BackupMediaSelection__description">Text zpráv, popisky, nálepky a tapety chatů zůstanou zachovány. Vyloučené přílohy se po obnovení zobrazí jako nedostupné.</string>
+    <string name="BackupMediaSelection__none_selected">Všechny uvedené kategorie médií ze zpráv budou z této zálohy vynechány.</string>
+    <string name="BackupMediaSelection__photos">Fotky a náhledy obrázků</string>
+    <string name="BackupMediaSelection__videos">Videa</string>
+    <string name="BackupMediaSelection__audio">Zvuk a hlasové zprávy</string>
+    <string name="BackupMediaSelection__files">Ostatní soubory</string>
+    <string name="BackupMediaSelection__connection_changed">Připojení k Barkup se změnilo. Pro spuštění zálohy Barkup znovu otevřete.</string>
+    <string name="BackupMediaSelection__queueing">Zařazování zálohy…</string>
+    <string name="BackupMediaSelection__rotation_in_progress">Klíč pro obnovení záloh se právě aktualizuje. Zkuste to znovu po dokončení.</string>
+    <string name="BackupMediaSelection__queue_failed">Zálohu se nepodařilo zařadit. Zkuste to znovu.</string>
+</resources>

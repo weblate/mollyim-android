@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieAttachmentRemoval_action">Bijlagen verwijderen, berichten bewaren</string>
+    <string name="CollieAttachmentRemoval_short_action">Bestanden wissen</string>
+    <string name="CollieAttachmentRemoval_confirm">Bijlagen verwijderen?</string>
+    <plurals name="CollieAttachmentRemoval_confirmation">
+        <item quantity="one">Deze bijlage uit het bericht op dit apparaat verwijderen? Het bericht, de tekst en reacties blijven staan, met de melding dat de bijlage is verwijderd.\n\nDit kan hier niet ongedaan worden gemaakt. Kopieën op andere apparaten, in andere berichten, in de bewerkingsgeschiedenis en in bestaande back-ups blijven bewaard.</item>
+        <item quantity="other">Deze %1$d bijlagen uit hun berichten op dit apparaat verwijderen? De berichten, tekst en reacties blijven staan, met de melding dat bijlagen zijn verwijderd.\n\nDit kan hier niet ongedaan worden gemaakt. Kopieën op andere apparaten, in andere berichten, in de bewerkingsgeschiedenis en in bestaande back-ups blijven bewaard.</item>
+    </plurals>
+    <string name="CollieAttachmentRemoval_remove">Bijlagen verwijderen</string>
+    <string name="CollieAttachmentRemoval_progress">Bijlagen verwijderen</string>
+    <string name="CollieAttachmentRemoval_complete">Berichten bewaard</string>
+    <string name="CollieAttachmentRemoval_partial">Sommige bijlagen zijn bewaard</string>
+    <string name="CollieAttachmentRemoval_error">Kon bijlagen niet verwijderen</string>
+    <string name="CollieAttachmentRemoval_result">%1$d van %2$d bijlagen verwijderd. Je berichten en tekst zijn bewaard.</string>
+    <string name="CollieAttachmentRemoval_skipped">%1$d bijlagen waren al verwijderd of komen niet meer in aanmerking. %2$d konden niet worden verwijderd. Je kunt de overige bestanden selecteren en het opnieuw proberen.</string>
+    <string name="CollieAttachmentRemoval_removed">Bijlage verwijderd</string>
+    <string name="CollieAttachmentRemoval_removed_short">Verwijderd</string>
+    <string name="CollieAttachmentRemoval_interrupted">Bewerking onderbroken</string>
+    <string name="CollieAttachmentRemoval_interrupted_message">De bewerking stopte voordat het resultaat kon worden getoond. Sommige items zijn mogelijk al verwijderd. Controleer de overige media voordat je het opnieuw probeert.</string>
+    <string name="CollieAttachmentRemoval_removed_explanation">Deze bijlage is verwijderd uit dit bericht op dit apparaat. Het bericht en de tekst zijn bewaard.</string>
+    <string name="CollieAttachmentRemoval_unavailable">Deze bijlage kan nu niet worden verwijderd. Het bericht is niet gewijzigd.</string>
+    <string name="CollieAttachmentRemoval_success">Bijlage verwijderd. Bericht en tekst bewaard.</string>
+    <string name="CollieAttachmentRemoval_delete_error">Sommige items konden niet worden verwijderd. Controleer de overige media voordat je het opnieuw probeert.</string>
+</resources>

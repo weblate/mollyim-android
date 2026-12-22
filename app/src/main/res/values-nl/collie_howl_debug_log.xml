@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieHowlDebugLog__upload_action">Versleuteld uploaden</string>
+    <string name="CollieHowlDebugLog__dialog_title">Foutopsporingslog versleuteld uploaden</string>
+    <string name="CollieHowlDebugLog__dialog_message">Je geschoonde foutopsporingslog wordt met gzip gecomprimeerd en op dit apparaat versleuteld met age v1 (X25519) voordat het naar een ingestelde Collie Howl-dropbox (max. 5 MiB) wordt geüpload.</string>
+    <string name="CollieHowlDebugLog__endpoint_hint">Dropbox-URL (HTTPS)</string>
+    <string name="CollieHowlDebugLog__recipient_hint">Openbare age-sleutel ontvanger (age1…)</string>
+    <string name="CollieHowlDebugLog__key_id_hint">Sleutel-ID (optioneel; standaard ontvanger)</string>
+    <string name="CollieHowlDebugLog__upload_confirm">Versleutelen en uploaden</string>
+    <string name="CollieHowlDebugLog__receipt_title">Versleuteld foutopsporingslog geüpload</string>
+    <string name="CollieHowlDebugLog__receipt_subtitle">Verloopt %1$s · %2$s</string>
+    <string name="CollieHowlDebugLog__copy_id">ID kopiëren</string>
+    <string name="CollieHowlDebugLog__copy_receipt">Gegevens kopiëren</string>
+    <string name="CollieHowlDebugLog__clipboard_id_label">Ontvangst-ID Howl-foutopsporingslog</string>
+    <string name="CollieHowlDebugLog__clipboard_details_label">Howl-log ontvangstbewijs</string>
+    <string name="CollieHowlDebugLog__error_invalid_config">Vul een geldige HTTPS-dropbox-URL, openbare age1…-ontvangersleutel en sleutel-ID in.</string>
+    <string name="CollieHowlDebugLog__error_too_large">Het versleutelde foutopsporingslog is groter dan de limiet van 5 MiB. Sla het lokaal op of deel het.</string>
+    <string name="CollieHowlDebugLog__error_redirect">Upload geweigerd omdat de dropbox-URL een HTTP-omleiding teruggaf.</string>
+    <string name="CollieHowlDebugLog__error_rate_limited">De dropbox heeft deze upload tijdelijk beperkt. Wacht even en probeer het opnieuw.</string>
+    <string name="CollieHowlDebugLog__error_quota">De opslagruimte van de dropbox is vol. Sla het foutopsporingslog lokaal op of deel het.</string>
+    <string name="CollieHowlDebugLog__error_network">Kon de dropbox niet bereiken met de netwerkinstellingen van Collie. Probeer het opnieuw.</string>
+    <string name="CollieHowlDebugLog__error_upload">Versleuteld uploaden van het foutopsporingslog is mislukt. Controleer de dropbox-gegevens en probeer het opnieuw.</string>
+</resources>

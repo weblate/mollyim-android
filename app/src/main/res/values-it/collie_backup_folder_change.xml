@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupFolderChange__changed">I nuovi backup saranno salvati in questa cartella. I backup precedenti restano nella vecchia cartella.</string>
+    <string name="BackupFolderChange__changed_round_sync">I nuovi backup saranno salvati in questa cartella. Quelli precedenti restano nella vecchia. Aggiorna l’attività di Round Sync per copiare dalla nuova cartella.</string>
+    <string name="BackupFolderChange__failed">Collie non può salvare in quella cartella. La cartella di backup non è cambiata.</string>
+</resources>

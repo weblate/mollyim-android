@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupAdmission__refresh_membership">Üyeliği incele</string>
+    <string name="MessageRequestBottomView_group_admission_checking">Grup davet ayarların, üyeleri kontrol edilene kadar bu grubu bekletiyor. Katılmadan önce kimlerin olduğunu görmek için üyeliği incele.</string>
+    <string name="MessageRequestBottomView_group_admission_review">Grup davet ayarların bu grubu inceleme için bekletti. Katılmak ve adını ve fotoğrafını üyelerle paylaşmak için kabul et.</string>
+</resources>

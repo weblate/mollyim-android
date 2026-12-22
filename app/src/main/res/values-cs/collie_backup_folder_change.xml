@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupFolderChange__changed">Nové zálohy se budou ukládat do této složky. Dřívější zálohy zůstanou v původní složce.</string>
+    <string name="BackupFolderChange__changed_round_sync">Nové zálohy se budou ukládat do této složky. Dřívější zálohy zůstanou v původní složce. Upravte úlohu v Round Sync tak, aby kopírovala z nové složky.</string>
+    <string name="BackupFolderChange__failed">Collie nemůže do této složky ukládat. Složka pro zálohy se nezměnila.</string>
+</resources>

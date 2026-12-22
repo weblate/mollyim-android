@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MessageDetailsHeader__sending_device_id">ID van verzendend apparaat</string>
+    <string name="MessageDetailsHeader__sending_device_primary">Primair apparaat (%1$d)</string>
+    <string name="MessageDetailsHeader__sending_device_linked">Gekoppeld apparaat (%1$d)</string>
+    <string name="MessageDetailsHeader__copy_sending_device_id">Apparaat-ID kopiëren</string>
+    <string name="InternalMessageDetails__source_kind">Brontype</string>
+</resources>

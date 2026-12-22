@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TimerNoticeRetention__title">Notiser om timerändring</string>
+    <string name="TimerNoticeRetention__description">Detta gäller bara nya notiser på den här enheten. En notis som stänger av timern använder den föregående timern.</string>
+    <string name="TimerNoticeRetention__device_default">Använd enhetsstandard</string>
+    <string name="TimerNoticeRetention__device_default_summary">Använd enhetsstandard · %1$s</string>
+    <string name="TimerNoticeRetention__device_default_short">Standard</string>
+    <string name="TimerNoticeRetention__keep">Behåll notiser</string>
+    <string name="TimerNoticeRetention__keep_short">Behåll</string>
+    <string name="TimerNoticeRetention__expire">Ta bort notiser automatiskt</string>
+    <string name="TimerNoticeRetention__expire_short">Löper ut</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="SettingsImport__prune">Meddelanden äldre än %1$s dagar rensas bort vid nästa rensning.</string>
+    <string name="SettingsImport__direct">Trafiken ansluter direkt utan proxy.</string>
+    <string name="SettingsImport__orbot">Trafiken skickas omedelbart via Orbot. Kontrollera att den körs.</string>
+    <string name="SettingsImport__socks">Trafiken skickas omedelbart via %1$s:%2$s. Kontrollera att din proxy körs.</string>
+    <string name="SettingsImport__delivery">Aviseringsleveransen byter till %1$s. Kontrollera din anslutning efter importen.</string>
+    <string name="SettingsImport__round_sync">Säkerhetskopieringar aktiverar den här telefonens Round Sync-uppgift.</string>
+    <string name="SettingsImport__round_sync_setup">Installera Round Sync och välj en lokal uppgift för att börja synkronisera.</string>
+    <string name="SettingsImport__wipe_logs">Befintliga felsökningsloggar raderas.</string>
+    <string name="SettingsImport__backup_auth">Telefonens skärmlås krävs inte längre för säkerhetskopieringsnyckeln.</string>
+    <string name="SettingsImport__biometrics">Biometriskt skärmlås slås av.</string>
+    <string name="SettingsImport__dormant">Den här regeln förblir vilande tills du aktiverar lösenfraslås på den här telefonen.</string>
+    <string name="SettingsImport__translation">Översättning delar chatttext med den verifierade översättningsleverantören på den här telefonen.</string>
+    <string name="SettingsImport__on_demand">Ändrar när samtalsmotorn startar.</string>
+    <string name="SettingsImport__enable_calls">Aktiverar samtal igen på den här enheten. Bekräfta att du vill häva samtalsbegränsningen.</string>
+    <string name="SettingsImport__allow_calls">Tillåter inkommande samtal och avslutar eventuella pågående samtal. Bekräfta att du vill ge den här behörigheten.</string>
+    <string name="SettingsImport__end_call">Att ändra samtalsbehörigheter avslutar eventuella pågående samtal.</string>
+</resources>

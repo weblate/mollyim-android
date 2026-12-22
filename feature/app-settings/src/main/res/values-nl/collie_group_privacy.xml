@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__privacy">Privacy</string>
+    <string name="GroupPrivacySettings__title">Groepen</string>
+    <string name="GroupPrivacySettings__summary">Kies van wie nieuwe groepstoevoegingen op dit apparaat je controle nodig hebben.</string>
+    <string name="GroupPrivacySettings__who_can_add">Wie mag mij zonder controle toevoegen?</string>
+    <string name="GroupPrivacySettings__signal_default">Bestaand Signal-gedrag</string>
+    <string name="GroupPrivacySettings__signal_default_description">Gebruik de gebruikelijke controles van Signal voor mensen en groepen die je vertrouwt.</string>
+    <string name="GroupPrivacySettings__contacts">Contacten op dit apparaat</string>
+    <string name="GroupPrivacySettings__contacts_description">Sta toevoegingen toe van mensen in de contacten van dit apparaat. Andere toevoegingen vereisen je controle.</string>
+    <string name="GroupPrivacySettings__selected">Alleen mensen die ik kies</string>
+    <string name="GroupPrivacySettings__selected_description">Sta toevoegingen alleen toe van de mensen hieronder. Alle anderen vereisen je controle.</string>
+    <string name="GroupPrivacySettings__ask">Elke keer vragen</string>
+    <string name="GroupPrivacySettings__ask_description">Controleer elke nieuwe groepstoevoeging voordat je de groep op dit apparaat gebruikt.</string>
+    <string name="GroupPrivacySettings__local_scope">Deze instellingen gelden alleen voor deze Collie-installatie. Ze voorkomen niet dat iemand je account op de dienst toevoegt en veranderen niets aan wat je gekoppelde apparaten doen.</string>
+    <string name="GroupPrivacySettings__review_scope">Groepen die ter controle zijn tegengehouden, blijven tegengehouden als je deze instelling wijzigt. Open de groep om die te controleren. Uitnodigingen waarvoor je al op Accepteren moet tikken, vereisen nog steeds je goedkeuring, ook van iemand die je kiest.</string>
+    <string name="GroupPrivacySettings__contacts_permission">Toegang tot contacten staat uit. Collie kan niet controleren wie op dit apparaat is opgeslagen, dus nieuwe toevoegingen vereisen je controle. Je kunt toegang tot contacten toestaan in de app-rechten van Android.</string>
+    <string name="GroupPrivacySettings__unknown_actor">Als Collie niet kan vaststellen wie je heeft toegevoegd, vereist de groep je controle. Iemand kiezen heft een blokkade nooit op.</string>
+    <string name="GroupPrivacySettings__chosen_people">Gekozen mensen</string>
+    <string name="GroupPrivacySettings__choose_people">Mensen kiezen</string>
+    <string name="GroupPrivacySettings__choose_people_description">Voeg geregistreerde mensen toe die je herkent. Je kunt ze hieronder weer verwijderen.</string>
+    <string name="GroupPrivacySettings__empty_list">Niemand geselecteerd. Nieuwe groepstoevoegingen vereisen je controle.</string>
+    <string name="GroupPrivacySettings__unavailable_person">Niet-beschikbaar contact</string>
+    <string name="GroupPrivacySettings__contact_details_unavailable">Contactgegevens niet beschikbaar</string>
+    <string name="GroupPrivacySettings__person_ineligible">Momenteel niet geschikt. Toevoegingen van deze persoon vereisen nog steeds controle.</string>
+    <string name="GroupPrivacySettings__remove_person">%1$s verwijderen uit gekozen mensen</string>
+    <string name="GroupPrivacySettings__loading">Groepsinstellingen laden…</string>
+    <string name="GroupPrivacySettings__saving">Opslaan…</string>
+    <string name="GroupPrivacySettings__load_failed">Kon groepsinstellingen niet laden. Probeer het opnieuw.</string>
+    <string name="GroupPrivacySettings__save_failed">Kon deze wijziging niet opslaan. Je vorige instelling staat er nog.</string>
+    <string name="GroupPrivacySettings__retry">Opnieuw proberen</string>
+    <string name="ChooseGroupPeople__description">Kies geregistreerde mensen die je zonder controle mogen toevoegen bij “Alleen mensen die ik kies”. Dit stuurt hen geen bericht.</string>
+    <string name="ChooseGroupPeople__add">Mensen toevoegen</string>
+    <plurals name="ChooseGroupPeople__selected">
+        <item quantity="one">%1$d persoon geselecteerd</item>
+        <item quantity="other">%1$d personen geselecteerd</item>
+    </plurals>
+    <string name="ChooseGroupPeople__ineligible">Kies een geregistreerde persoon met een bekende Signal-identiteit. Geblokkeerde of verborgen mensen, je eigen account en groepen kunnen niet worden toegevoegd.</string>
+    <string name="ChooseGroupPeople__identity_changed">De identiteit of beschikbaarheid van een geselecteerde persoon is gewijzigd. Ga terug en kies die persoon opnieuw. Er zijn geen mensen toegevoegd.</string>
+    <string name="ChooseGroupPeople__save_failed">Kon niet bevestigen dat deze wijziging is opgeslagen. Ga terug om de lijst te herladen voordat je het opnieuw probeert.</string>
+</resources>

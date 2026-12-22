@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSmartTabs__other">Diğer</string>
+    <string name="CollieSmartTabs__edit_catch_all_tab">Kapsayıcı sekmeyi düzenle</string>
+    <string name="CollieSmartTabs__all_chats_organized">Tüm sohbetler düzenlendi — her konuşma sekmelerinden biriyle eşleşiyor.</string>
+    <string name="CollieSmartTabs__catch_all_tab">Kapsayıcı sekme</string>
+    <string name="CollieSmartTabs__mode_all_title">Tüm sohbetler</string>
+    <string name="CollieSmartTabs__mode_all_description">Her sohbetin yer aldığı bir sekmeyi her zaman göster.</string>
+    <string name="CollieSmartTabs__mode_uncategorized_title">Yalnızca kategorisiz sohbetler</string>
+    <string name="CollieSmartTabs__mode_uncategorized_description">“Tüm sohbetler” sekmesini, başka hiçbir sekmeyle eşleşmeyen sohbetler sekmesiyle değiştir.</string>
+    <string name="CollieSmartTabs__tab_name">Sekme adı</string>
+    <string name="CollieSmartTabs__tab_name_count">%1$d / %2$d</string>
+    <string name="CollieSmartTabs__clear_tab_name">Sekme adını temizle</string>
+    <string name="CollieSmartTabs__save_error">Sekmen kaydedilemedi. Tekrar dene.</string>
+    <string name="CollieSmartTabs__hide_when_empty">Boşken sekmeyi gizle</string>
+    <string name="CollieSmartTabs__hide_when_empty_description">Tüm sohbetler diğer sekmelerindeyse bu sekmeyi otomatik olarak gizle.</string>
+    <string name="CollieSmartTabs__unread_only_note">Yalnızca okunmamış sekmeler kategori sayılmaz, bu yüzden sohbetler okuduğunda kaybolmaz.</string>
+    <string name="CollieSmartTabs__shows_every_chat">Her sohbeti gösterir</string>
+    <string name="CollieSmartTabs__uncategorized_hides_when_empty">Kategorisiz sohbetler · Boşken gizlenir</string>
+    <string name="CollieSmartTabs__uncategorized_chats">Kategorisiz sohbetler</string>
+    <string name="CollieSmartTabs__hidden_zero">Gizli (0)</string>
+    <string name="CollieSmartTabs__summary_separator">" · "</string>
+    <string name="CollieSmartTabs__summary_direct">Birebir mesajlar</string>
+    <string name="CollieSmartTabs__summary_groups">Gruplar</string>
+    <string name="CollieSmartTabs__summary_groups_max">Gruplar (≤ %1$d)</string>
+    <string name="CollieSmartTabs__summary_groups_min">Gruplar (%1$d+)</string>
+    <string name="CollieSmartTabs__summary_groups_range">Gruplar (%1$d–%2$d)</string>
+    <string name="CollieSmartTabs__summary_included">+%1$d dahil</string>
+    <string name="CollieSmartTabs__summary_excluded">−%1$d hariç</string>
+    <string name="CollieSmartTabs__summary_unread_only">Yalnızca okunmamış</string>
+    <string name="CollieSmartTabs__automatic_rules">Otomatik kurallar</string>
+    <string name="CollieSmartTabs__advanced_rules">Gelişmiş kurallar</string>
+    <string name="CollieSmartTabs__simple_rules">Basit kurallar</string>
+    <string name="CollieSmartTabs__direct_messages">Birebir mesajlar</string>
+    <string name="CollieSmartTabs__group_chats">Grup sohbetleri</string>
+    <string name="CollieSmartTabs__groups_none">Hiçbiri</string>
+    <string name="CollieSmartTabs__groups_all">Tüm gruplar</string>
+    <string name="CollieSmartTabs__groups_small">Küçük gruplar</string>
+    <string name="CollieSmartTabs__groups_large">Büyük gruplar</string>
+    <string name="CollieSmartTabs__groups_custom">Özel aralık</string>
+    <string name="CollieSmartTabs__up_to">En fazla</string>
+    <string name="CollieSmartTabs__members">üye</string>
+    <string name="CollieSmartTabs__or_more_members">veya daha fazla üye</string>
+    <string name="CollieSmartTabs__min">En az</string>
+    <string name="CollieSmartTabs__max">En fazla</string>
+    <string name="CollieSmartTabs__error_below_minimum">2 veya daha fazla üye gir</string>
+    <string name="CollieSmartTabs__error_min_above_max">En az değer en fazla değerden büyük olamaz</string>
+    <plurals name="CollieSmartTabs__matches_d_chats">
+        <item quantity="one">%1$d sohbet eşleşiyor (birebir: %2$d, grup: %3$d)</item>
+        <item quantity="other">%1$d sohbet eşleşiyor (birebir: %2$d, grup: %3$d)</item>
+    </plurals>
+    <string name="CollieSmartTabs__always_include">Her zaman dahil et</string>
+    <string name="CollieSmartTabs__always_include_description">Yukarıdaki kurallarla eşleşmese bile belirli sohbetleri dahil et.</string>
+    <string name="CollieSmartTabs__always_exclude">Her zaman hariç tut</string>
+    <string name="CollieSmartTabs__always_exclude_description">Yukarıdaki kurallarla eşleşse bile belirli sohbetleri hariç tut.</string>
+    <string name="CollieSmartTabs__filters">Filtreler</string>
+</resources>

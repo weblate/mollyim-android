@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupQr__instructions">У Collie Pack відкрийте «Зашифровані резервні копії». Зіскануйте код на комп\'ютері або вставте код сполучення. Підключайтеся лише до комп\'ютера, якому довіряєте.</string>
+    <string name="BarkupQr__scan">Зісканувати QR-код</string>
+    <string name="BarkupQr__stop">Закрити камеру</string>
+    <string name="BarkupQr__camera">Надайте доступ до камери, щоб зісканувати код, або вставте код нижче.</string>
+    <string name="BarkupQr__restore">Відновити з комп\'ютера</string>
+    <string name="BarkupQr__scan_restore">Зіскануйте новий код на комп\'ютері. Відновлення може використовувати його публічний тунель сповіщень, якщо його ввімкнено. Тримайте ключ відновлення під рукою.</string>
+    <string name="BarkupQr__tunnel">Поза домом зашифровані резервні копії також можуть передаватися через %1$s.</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceNoteRecording__pause">Pausa inspelning</string>
+    <string name="CollieVoiceNoteRecording__resume">Återuppta inspelning</string>
+    <string name="CollieVoiceNoteRecording__paused_badge">Pausad</string>
+    <string name="CollieVoiceNoteRecording__paused">Inspelning pausad</string>
+    <string name="CollieVoiceNoteRecording__recording">Spelar in röstmeddelande</string>
+</resources>

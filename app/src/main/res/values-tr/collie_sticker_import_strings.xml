@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StickerImport_create">Çıkartma paketi oluştur</string>
+    <string name="StickerImport_title">Paket adı</string>
+    <string name="StickerImport_author">Oluşturan</string>
+    <string name="StickerImport_emoji">%1$d. çıkartma için emoji</string>
+    <string name="StickerImport_publish">Paketi yükle</string>
+    <string name="StickerImport_uploading">Çıkartma paketi yükleniyor…</string>
+    <string name="StickerImport_created">Çıkartma paketi yüklendi.</string>
+    <string name="StickerImport_failed">Çıkartma paketi yüklenemedi. Tekrar dene.</string>
+    <string name="StickerImport_invalid_selection">Seçilen görseller kullanılamadı. En fazla 200 hareketsiz PNG veya WebP görsel seç.</string>
+</resources>

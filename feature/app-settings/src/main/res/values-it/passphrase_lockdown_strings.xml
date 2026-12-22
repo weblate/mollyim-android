@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="PrivacySettingsScreen__screen_off_lock">Blocca allo spegnimento schermo</string>
+    <string name="PrivacySettingsScreen__app_inactivity_lock">Blocca per inattività di Collie</string>
+    <string name="PrivacySettingsScreen__screen_off_timeout">Attesa spegnimento schermo</string>
+    <string name="PrivacySettingsScreen__app_inactivity_timeout">Attesa inattività app</string>
+    <string name="PrivacySettingsScreen__lock_immediately">Immediato</string>
+    <string name="PrivacySettingsScreen__seconds">Secondi</string>
+    <string name="PrivacySettingsScreen__timeout_seconds">%1$d secondi</string>
+</resources>

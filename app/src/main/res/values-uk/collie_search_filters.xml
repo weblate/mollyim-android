@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSearch__filters_content_description">Фільтри пошуку повідомлень</string>
+    <string name="CollieSearch__from_chip">Від</string>
+    <string name="CollieSearch__from_chip_active">Від: %1$s</string>
+    <string name="CollieSearch__from_author_title">Від автора</string>
+    <string name="CollieSearch__anyone">Будь-хто</string>
+    <string name="CollieSearch__choose_person">Вибрати особу</string>
+    <string name="CollieSearch__date_chip">Дата</string>
+    <string name="CollieSearch__date_range_active">%1$s – %2$s</string>
+    <string name="CollieSearch__date_from_active">З %1$s</string>
+    <string name="CollieSearch__date_through_active">По %1$s</string>
+    <string name="CollieSearch__date_last_7_days">Останні 7 днів</string>
+    <string name="CollieSearch__date_last_30_days">Останні 30 днів</string>
+    <string name="CollieSearch__date_range_invalid">Початкова дата не може бути пізнішою за кінцеву.</string>
+    <string name="CollieSearch__clear_chip">Очистити</string>
+    <string name="CollieSearch__clear_start_date">Очистити початкову дату</string>
+    <string name="CollieSearch__clear_end_date">Очистити кінцеву дату</string>
+    <string name="CollieSearch__clear_author">Очистити відправника</string>
+</resources>

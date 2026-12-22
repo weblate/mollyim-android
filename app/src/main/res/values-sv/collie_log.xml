@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieLog__title">Projektlogg</string>
+    <string name="CollieWhatsNew__tab_this_update">Denna uppdatering</string>
+    <string name="CollieWhatsNew__tab_project_log">Projektlogg</string>
+    <string name="CollieWhatsNew__see_project_log">Se alla ändringar</string>
+    <string name="CollieLog__intro">Ändringar i appen, nyaste först.</string>
+    <string name="CollieLog__development_build">Utvecklingsbygge</string>
+    <string name="CollieLog__unavailable">Versionsinformation för den här versionen är inte tillgänglig.</string>
+    <string name="CollieLog__no_changes">Inga ändringar har listats för det här bygget.</string>
+    <string name="CollieLog__your_version">Din version</string>
+    <plurals name="CollieLog__changes">
+        <item quantity="one">%1$d ändring</item>
+        <item quantity="other">%1$d ändringar</item>
+    </plurals>
+    <string name="CollieLog__expand">Visa ändringar</string>
+    <string name="CollieLog__collapse">Dölj ändringar</string>
+    <string name="CollieLog__details_on_github">Detaljer på GitHub</string>
+    <string name="CollieLog__links_note">Detaljer öppnas på GitHub i din webbläsare, som inte använder Collies proxy.</string>
+    <string name="CollieLog__topic_setup">Konfiguration</string>
+    <string name="CollieLog__topic_push">Push</string>
+    <string name="CollieLog__topic_notifications">Aviseringar</string>
+    <string name="CollieLog__topic_backups">Säkerhetskopior</string>
+    <string name="CollieLog__topic_privacy">Integritet</string>
+    <string name="CollieLog__topic_security">Säkerhet</string>
+    <string name="CollieLog__topic_updates">Uppdateringar</string>
+    <string name="CollieLog__topic_settings">Inställningar</string>
+    <string name="CollieLog__topic_devices">Länkade enheter</string>
+    <string name="CollieLog__topic_look">Utseende</string>
+    <string name="CollieLog__topic_signal">Signal</string>
+    <string name="CollieLog__topic_fixes">Rättningar</string>
+</resources>

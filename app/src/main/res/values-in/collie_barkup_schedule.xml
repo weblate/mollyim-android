@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupSchedule__title">Jadwal dan penggunaan data</string>
+    <string name="BarkupSchedule__chip_unmetered">Tanpa kuota saja</string>
+    <string name="BarkupSchedule__chip_charging">Saat mengisi daya</string>
+    <string name="BarkupSchedule__chip_hours">Jam cadangan</string>
+    <string name="BarkupSchedule__advanced">Kondisi lanjutan</string>
+    <string name="BarkupSchedule__start">Mulai %1$s</string>
+    <string name="BarkupSchedule__end">Sampai %1$s</string>
+    <string name="BarkupSchedule__local">Tunggu cadangan lokal baru</string>
+    <string name="BarkupSchedule__vpn">Izinkan VPN berkuota di Wi-Fi tanpa kuota</string>
+    <string name="BarkupSchedule__manual">Cadangan manual tetap mengikuti batas data Anda dan menunggu cadangan lokal selesai.</string>
+    <string name="BarkupSchedule__waiting_window">Menunggu jam pencadangan</string>
+    <string name="BarkupSchedule__waiting_local">Menunggu cadangan lokal</string>
+    <string name="BarkupSchedule__waiting_power">Menunggu daya</string>
+    <string name="BarkupSchedule__waiting_network">Menunggu koneksi</string>
+    <string name="BarkupSchedule__waiting_metered">Menunggu koneksi tanpa kuota</string>
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieDebugLog__info_banner">Hata ayıklama günlüğünün bir kopyasını kaydet. İstersen Collie destek ekibiyle paylaşabilirsin.</string>
+    <string name="CollieDebugLog__open_support">Collie desteğini aç</string>
+    <string name="CollieDebugLog__save_button">Günlüğü kaydet</string>
+    <string name="CollieDebugLog__share_button">Paylaş</string>
+    <string name="CollieDebugLog__saved_title">Günlük kaydedildi</string>
+    <string name="CollieDebugLog__saved_subtitle">%1$s · %2$s</string>
+    <string name="CollieDebugLog__open_file">Aç</string>
+    <string name="CollieDebugLog__copy_name">Adı kopyala</string>
+    <string name="CollieDebugLog__copied">Kopyalandı</string>
+    <string name="CollieDebugLog__error_save">Hata ayıklama günlüğü kaydedilemedi. Lütfen tekrar dene.</string>
+    <string name="CollieDebugLog__error_share">Hata ayıklama günlüğü paylaşıma hazırlanamadı. Lütfen tekrar dene.</string>
+    <string name="CollieDebugLog__error_no_text_viewer">Metin dosyalarını açabilecek bir uygulama yüklü değil.</string>
+    <string name="CollieDebugLog__error_no_browser">Collie desteğini açabilecek bir tarayıcı yüklü değil.</string>
+    <string name="CollieDebugLog__dismiss_error">Kapat</string>
+    <string name="CollieDebugLog__share_chooser_title">Günlüğü paylaş</string>
+    <string name="CollieDebugLog__email_chooser_title">Destek e-postası gönder</string>
+    <string name="CollieDebugLog__clipboard_label">Günlük dosya adı</string>
+    <string name="CollieDebugLog__self_verification_title">Otomatik Anahtar Doğrulama şu anda kullanılamıyor</string>
+    <string name="CollieDebugLog__self_verification_body">Otomatik Anahtar Doğrulama bu cihazda tamamlanamadı. Tanılama ayrıntılarını görmek için yerel hata ayıklama günlüğünü aç veya yardım için Collie destek ekibiyle iletişime geç.</string>
+    <string name="CollieDebugLog__open_debug_log">Günlüğü aç</string>
+    <string name="CollieDebugLog__no_thanks">Hayır, teşekkürler</string>
+    <string name="CollieDebugLog__contact_support_title">Hata ayıklama günlüğü</string>
+    <string name="CollieDebugLog__contact_support_body">Hata ayıklama günlüğünün bir kopyasını kaydet. İstersen Collie destek ekibiyle paylaşabilirsin.</string>
+    <string name="CollieDebugLog__help_include_local_log_note">Hata ayıklama günlüğü sen paylaşana kadar bu cihazda kalır.</string>
+    <string name="CollieDebugLog__help_email_debug_log_attached">Eklenen hata ayıklama günlüğü: %1$s</string>
+    <string name="CollieDebugLog__help_could_not_prepare_log">Hata ayıklama günlüğü hazırlanamadı. Yardım &gt; Hata ayıklama günlüğü bölümünden kaydedebilirsin.</string>
+</resources>

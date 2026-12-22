@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupFolderChange__changed">Cadangan baru akan disimpan di folder ini. Cadangan sebelumnya tetap di folder lama.</string>
+    <string name="BackupFolderChange__changed_round_sync">Cadangan baru akan disimpan di folder ini. Cadangan sebelumnya tetap di folder lama. Perbarui tugas Round Sync Anda agar menyalin dari folder baru.</string>
+    <string name="BackupFolderChange__failed">Collie tidak dapat menyimpan ke folder tersebut. Folder cadangan Anda belum berubah.</string>
+</resources>

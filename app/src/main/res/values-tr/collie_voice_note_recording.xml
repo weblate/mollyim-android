@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceNoteRecording__pause">Kaydı duraklat</string>
+    <string name="CollieVoiceNoteRecording__resume">Kaydı sürdür</string>
+    <string name="CollieVoiceNoteRecording__paused_badge">Duraklatıldı</string>
+    <string name="CollieVoiceNoteRecording__paused">Kayıt duraklatıldı</string>
+    <string name="CollieVoiceNoteRecording__recording">Sesli mesaj kaydediliyor</string>
+</resources>

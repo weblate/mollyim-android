@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupHub__title">Centra skupin</string>
+    <string name="GroupHub__for_general">Centrum skupin</string>
+    <string name="GroupHub__new">Nové centrum</string>
+    <string name="GroupHub__edit_rooms">Upravit místnosti</string>
+    <string name="GroupHub__edit_rooms_for">Upravit místnosti pro %1$s</string>
+    <string name="GroupHub__only_on_this_device">Jen v tomto zařízení</string>
+    <string name="GroupHub__empty_title">Uspořádejte související skupiny</string>
+    <string name="GroupHub__empty_body">Seskupte související chaty pod jednu hlavní skupinu pro rychlé přepínání.</string>
+    <string name="GroupHub__empty_body_no_groups">Pro vytvoření centra se připojte ke skupině.</string>
+    <string name="GroupHub__general">Obecné</string>
+    <string name="GroupHub__rooms">Místnosti</string>
+    <string name="GroupHub__choose_general_hint">Vyberte hlavní skupinu pro toto centrum. Jen v tomto zařízení.</string>
+    <string name="GroupHub__choose_rooms_hint">Vyberte místnosti otevírané z %1$s. Jen v tomto zařízení.</string>
+    <string name="GroupHub__search_groups">Najít skupinu</string>
+    <string name="GroupHub__clear_search">Vymazat hledání</string>
+    <string name="GroupHub__no_search_matches">Hledání neodpovídají žádné skupiny.</string>
+    <string name="GroupHub__no_other_groups">Chcete-li sem přidat místnost, připojte se k další skupině.</string>
+    <string name="GroupHub__next">Další</string>
+    <string name="GroupHub__no_rooms">Žádné místnosti</string>
+    <string name="GroupHub__no_available_general">Vyberte aktivní skupinu Signal bez centra.</string>
+    <string name="GroupHub__unnamed">Skupina bez názvu</string>
+    <string name="GroupHub__group_unavailable">Skupina není dostupná</string>
+    <string name="GroupHub__general_unavailable">Obecné není pro sdílení dostupné.</string>
+    <string name="GroupHub__save">Uložit</string>
+    <string name="GroupHub__remove">Odebrat centrum</string>
+    <string name="GroupHub__remove_body">Odebrat toto centrum ze zařízení? Skupiny a jejich zprávy zůstanou v Chatech.</string>
+    <string name="GroupHub__back">Zpět</string>
+    <string name="GroupHub__retry">Zkusit znovu</string>
+    <string name="GroupHub__refresh_failed">Centra skupin se nepodařilo obnovit.</string>
+    <string name="GroupHub__error">Centra skupin se nepodařilo načíst nebo aktualizovat.</string>
+    <string name="GroupHub__share">Sdílet přehled</string>
+    <string name="GroupHub__destination">Hlavní chat (Obecné): %1$s</string>
+    <string name="GroupHub__share_description">Vyberte názvy skupin a odkazy, které chcete sdílet v Obecné. Každý, kdo odkaz dostane, jej může použít podle stávajících pravidel připojení skupiny.</string>
+    <string name="GroupHub__include_link">Zahrnout odkaz s pozvánkou</string>
+    <string name="GroupHub__no_link">Žádný aktivní odkaz s pozvánkou</string>
+    <string name="GroupHub__preview">Zobrazit náhled</string>
+    <string name="GroupHub__directory_heading">Přehled skupin</string>
+    <string name="GroupHub__send_description">Otevře Obecné pro odeslání jako zprávy do chatu. Platí časovač mizejících zpráv v Obecné.</string>
+    <string name="GroupHub__open_composer">Otevřít psaní zprávy v Obecné</string>
+    <string name="GroupHub__edit_entries">Upravit položky</string>
+    <string name="GroupHub__draft_exists">V Obecné již existuje koncept. Nejprve jej odešlete nebo vymažte.</string>
+    <string name="GroupHub__directory_changed">Některá skupina se změnila. Vyberte položky znovu pro zobrazení aktuálního přehledu.</string>
+    <string name="GroupHub__unconfigured_subtitle">Uspořádejte související skupiny v tomto zařízení</string>
+    <plurals name="GroupHub__linked_rooms_subtitle">
+        <item quantity="one">%1$d propojená místnost v tomto zařízení</item>
+        <item quantity="few">%1$d propojené místnosti v tomto zařízení</item>
+        <item quantity="many">%1$d propojené místnosti v tomto zařízení</item>
+        <item quantity="other">%1$d propojených místností v tomto zařízení</item>
+    </plurals>
+    <string name="GroupHub__marked_unread">Nepřečtené</string>
+    <plurals name="GroupHub__rooms_selected">
+        <item quantity="one">Vybrána %d místnost</item>
+        <item quantity="few">Vybrány %d místnosti</item>
+        <item quantity="many">Vybráno %d místnosti</item>
+        <item quantity="other">Vybráno %d místností</item>
+    </plurals>
+    <plurals name="GroupHub__room_count">
+        <item quantity="one">%d místnost</item>
+        <item quantity="few">%d místnosti</item>
+        <item quantity="many">%d místnosti</item>
+        <item quantity="other">%d místností</item>
+    </plurals>
+    <plurals name="GroupHub__unread_count">
+        <item quantity="one">%d nepřečtená zpráva</item>
+        <item quantity="few">%d nepřečtené zprávy</item>
+        <item quantity="many">%d nepřečtené zprávy</item>
+        <item quantity="other">%d nepřečtených zpráv</item>
+    </plurals>
+</resources>

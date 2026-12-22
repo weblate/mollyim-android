@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceNoteRecording__pause">Jeda rekaman</string>
+    <string name="CollieVoiceNoteRecording__resume">Lanjutkan rekaman</string>
+    <string name="CollieVoiceNoteRecording__paused_badge">Dijeda</string>
+    <string name="CollieVoiceNoteRecording__paused">Rekaman dijeda</string>
+    <string name="CollieVoiceNoteRecording__recording">Merekam pesan suara</string>
+</resources>

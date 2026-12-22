@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RemoteRecoverySettings__title">Kunci dan hapus jarak jauh</string>
+    <string name="RemoteRecoverySettings__summary">Kunci Collie atau hapus datanya dari komputer Anda.</string>
+    <string name="RemoteRecoverySettings__description">Jika ponsel ini hilang, gunakan Collie Pack di komputer Anda untuk mengunci Collie atau menghapus semua datanya. Ini tetap bekerja setelah Anda memutuskan tautan ponsel dari Signal.</string>
+    <string name="RemoteRecoverySettings__auth_prompt">Buka kunci untuk mengubah kunci dan hapus jarak jauh</string>
+    <string name="RemoteRecoverySettings__scan">Pindai kode dari Collie Pack</string>
+    <string name="RemoteRecoverySettings__scan_summary">Di Collie Pack, buka Kunci dan hapus jarak jauh lalu pilih Tambah ponsel.</string>
+    <string name="RemoteRecoverySettings__enter_key">Masukkan kode saja</string>
+    <string name="RemoteRecoverySettings__key_dialog_title">Kode dari Collie Pack</string>
+    <string name="RemoteRecoverySettings__key_dialog_label">Kode</string>
+    <string name="RemoteRecoverySettings__invalid_key">Ini bukan kode dari Collie Pack.</string>
+    <string name="RemoteRecoverySettings__key_dialog_action">Pasangkan</string>
+    <string name="RemoteRecoverySettings__old_pairing">Ponsel ini masih memakai penyiapan lama. Pasangkan ulang untuk mengganti penyiapan itu.</string>
+    <string name="RemoteRecoverySettings__status_choose">Terpasang. Pilih apa yang boleh dilakukan komputer Anda.</string>
+    <string name="RemoteRecoverySettings__status_address">Menunggu alamat dari aplikasi push Anda.</string>
+    <string name="RemoteRecoverySettings__status_approve">Setujui ponsel ini di Collie Pack. Pastikan kode ponsel yang tampil sama.</string>
+    <string name="RemoteRecoverySettings__status_ready">Siap</string>
+    <string name="RemoteRecoverySettings__status_title">Status</string>
+    <string name="RemoteRecoverySettings__phone_code">Kode ponsel</string>
+    <string name="RemoteRecoverySettings__computer_code">Kode komputer</string>
+    <string name="RemoteRecoverySettings__lock_title">Kunci jarak jauh</string>
+    <string name="RemoteRecoverySettings__lock_summary">Kunci Collie. Frasa sandi Anda membukanya lagi.</string>
+    <string name="RemoteRecoverySettings__lock_requires_passphrase">Aktifkan kunci frasa sandi di pengaturan Privasi terlebih dahulu.</string>
+    <string name="RemoteRecoverySettings__erase_title">Hapus jarak jauh</string>
+    <string name="RemoteRecoverySettings__erase_summary">Hapus permanen semua data Collie di ponsel ini.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_title">Izinkan hapus jarak jauh?</string>
+    <string name="RemoteRecoverySettings__erase_confirm_body">Komputer Anda akan dapat menghapus semua pesan, kunci, dan pengaturan Collie di ponsel ini tanpa meminta konfirmasi di sini. Tindakan ini tidak dapat dibatalkan. Cadangan Signal terpisah dan tidak dibuat otomatis untuk Anda.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_action">Izinkan</string>
+    <string name="RemoteRecoverySettings__copy_details">Salin detail pemasangan</string>
+    <string name="RemoteRecoverySettings__copy_details_summary">Tempel ke Collie Pack jika ponsel tidak muncul di sana.</string>
+    <string name="RemoteRecoverySettings__copied">Disalin</string>
+    <string name="RemoteRecoverySettings__remove">Hapus pemasangan</string>
+    <string name="RemoteRecoverySettings__remove_confirm_title">Hapus pemasangan?</string>
+    <string name="RemoteRecoverySettings__remove_confirm_body">Komputer Anda tidak lagi dapat mengunci Collie atau menghapus datanya di ponsel ini.</string>
+    <string name="RemoteRecoverySettings__remove_confirm_action">Hapus</string>
+    <string name="RemoteRecoverySettings__delivery_note">Perintah tiba saat ponsel daring. Collie Pack dapat menunjukkan bahwa perintah sudah dikirim, tetapi bukan bahwa ponsel sudah menjalankannya. Penghapusan yang Anda batalkan tetap dapat berjalan sekitar 6 jam jika sudah telanjur dikirim.</string>
+    <string name="RemoteRecoverySettings__scan_instructions">Pindai kode yang ditampilkan Collie Pack di bawah Kunci dan hapus jarak jauh.</string>
+    <string name="RemoteRecoverySettings__error_no_push">Siapkan notifikasi push di Collie terlebih dahulu.</string>
+    <string name="RemoteRecoverySettings__error_no_account">Daftar atau tautkan Signal di ponsel ini terlebih dahulu.</string>
+    <string name="RemoteRecoverySettings__error_save_failed">Perubahan tidak dapat disimpan. Coba lagi.</string>
+</resources>

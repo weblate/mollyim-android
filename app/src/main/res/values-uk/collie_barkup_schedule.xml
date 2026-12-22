@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupSchedule__title">Розклад і трафік</string>
+    <string name="BarkupSchedule__chip_unmetered">Лише безлімітна</string>
+    <string name="BarkupSchedule__chip_charging">Під час заряджання</string>
+    <string name="BarkupSchedule__chip_hours">Години копіювання</string>
+    <string name="BarkupSchedule__advanced">Додаткові умови</string>
+    <string name="BarkupSchedule__start">З %1$s</string>
+    <string name="BarkupSchedule__end">До %1$s</string>
+    <string name="BarkupSchedule__local">Чекати нової локальної копії</string>
+    <string name="BarkupSchedule__vpn">Дозволити лімітований VPN через безлімітний Wi-Fi</string>
+    <string name="BarkupSchedule__manual">Ручне копіювання також враховує обмеження трафіку та чекає завершення локальних копій.</string>
+    <string name="BarkupSchedule__waiting_window">Очікування годин копіювання</string>
+    <string name="BarkupSchedule__waiting_local">Очікування локальної копії</string>
+    <string name="BarkupSchedule__waiting_power">Очікування живлення</string>
+    <string name="BarkupSchedule__waiting_network">Очікування з\'єднання</string>
+    <string name="BarkupSchedule__waiting_metered">Очікування безлімітної мережі</string>
+</resources>

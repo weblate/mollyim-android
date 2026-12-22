@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSearch__filters_content_description">Filtry hledání zpráv</string>
+    <string name="CollieSearch__from_chip">Od</string>
+    <string name="CollieSearch__from_chip_active">Od: %1$s</string>
+    <string name="CollieSearch__from_author_title">Od autora</string>
+    <string name="CollieSearch__anyone">Kdokoli</string>
+    <string name="CollieSearch__choose_person">Vybrat osobu</string>
+    <string name="CollieSearch__date_chip">Datum</string>
+    <string name="CollieSearch__date_range_active">%1$s – %2$s</string>
+    <string name="CollieSearch__date_from_active">Od %1$s</string>
+    <string name="CollieSearch__date_through_active">Do %1$s</string>
+    <string name="CollieSearch__date_last_7_days">Posledních 7 dní</string>
+    <string name="CollieSearch__date_last_30_days">Posledních 30 dní</string>
+    <string name="CollieSearch__date_range_invalid">Počáteční datum musí být stejné nebo dřívější než koncové.</string>
+    <string name="CollieSearch__clear_chip">Vymazat</string>
+    <string name="CollieSearch__clear_start_date">Vymazat počáteční datum</string>
+    <string name="CollieSearch__clear_end_date">Vymazat koncové datum</string>
+    <string name="CollieSearch__clear_author">Vymazat odesílatele</string>
+</resources>

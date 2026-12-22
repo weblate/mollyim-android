@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TimerNoticeRetention__title">Avvisi cambio timer</string>
+    <string name="TimerNoticeRetention__description">Vale solo per i nuovi avvisi su questo dispositivo. Un avviso che disattiva il timer usa il timer precedente.</string>
+    <string name="TimerNoticeRetention__device_default">Predefinita dispositivo</string>
+    <string name="TimerNoticeRetention__device_default_summary">Predefinita dispositivo · %1$s</string>
+    <string name="TimerNoticeRetention__device_default_short">Predefinita</string>
+    <string name="TimerNoticeRetention__keep">Mantieni avvisi</string>
+    <string name="TimerNoticeRetention__keep_short">Mantieni</string>
+    <string name="TimerNoticeRetention__expire">Elimina avvisi automaticamente</string>
+    <string name="TimerNoticeRetention__expire_short">Scadenza</string>
+</resources>

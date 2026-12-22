@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSearch__filters_content_description">Filter pencarian pesan</string>
+    <string name="CollieSearch__from_chip">Dari</string>
+    <string name="CollieSearch__from_chip_active">Dari: %1$s</string>
+    <string name="CollieSearch__from_author_title">Dari pengirim</string>
+    <string name="CollieSearch__anyone">Siapa saja</string>
+    <string name="CollieSearch__choose_person">Pilih orang</string>
+    <string name="CollieSearch__date_chip">Tanggal</string>
+    <string name="CollieSearch__date_range_active">%1$s – %2$s</string>
+    <string name="CollieSearch__date_from_active">Mulai %1$s</string>
+    <string name="CollieSearch__date_through_active">Hingga %1$s</string>
+    <string name="CollieSearch__date_last_7_days">7 hari terakhir</string>
+    <string name="CollieSearch__date_last_30_days">30 hari terakhir</string>
+    <string name="CollieSearch__date_range_invalid">Tanggal mulai harus sama dengan atau sebelum tanggal akhir.</string>
+    <string name="CollieSearch__clear_chip">Hapus</string>
+    <string name="CollieSearch__clear_start_date">Hapus tanggal mulai</string>
+    <string name="CollieSearch__clear_end_date">Hapus tanggal akhir</string>
+    <string name="CollieSearch__clear_author">Hapus pengirim</string>
+</resources>

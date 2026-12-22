@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="network_privacy_inline__not_checked">Belum ada uji koneksi yang dijalankan.</string>
+    <string name="network_privacy_inline__checking">Memeriksa koneksi…</string>
+    <string name="network_privacy_inline__checking_through_proxy">Memeriksa lewat proxy yang diatur…</string>
+    <string name="network_privacy_inline__test_succeeded">Uji koneksi berhasil.</string>
+    <string name="network_privacy_inline__test_failed">Uji koneksi gagal. Periksa pengaturan jaringan dan proxy Anda.</string>
+    <string name="network_privacy_inline__proxy_not_configured">Tidak ada proxy diatur</string>
+    <string name="network_privacy_inline__proxy_orbot_configured">Orbot diatur</string>
+    <string name="network_privacy_inline__proxy_socks5_configured">SOCKS5 diatur di %1$s:%2$d</string>
+</resources>

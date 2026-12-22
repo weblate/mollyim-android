@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSwipeToReply__title">Svep för att svara</string>
+    <string name="CollieSwipeToReply__left">Svep åt vänster</string>
+    <string name="CollieSwipeToReply__right">Svep åt höger</string>
+    <string name="CollieSwipeToReply__left_short">Vänster</string>
+    <string name="CollieSwipeToReply__right_short">Höger</string>
+</resources>

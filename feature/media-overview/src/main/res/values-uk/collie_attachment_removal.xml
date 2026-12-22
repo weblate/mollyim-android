@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaOverviewScreen__remove_attachment">Видалити вкладення, зберегти повідомлення</string>
+    <string name="MediaOverviewScreen__remove_files">Видалити файли</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_title">
+        <item quantity="one">Видалити вкладення?</item>
+        <item quantity="few">Видалити вкладення?</item>
+        <item quantity="many">Видалити вкладення?</item>
+        <item quantity="other">Видалити вкладення?</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_message">
+        <item quantity="one">Видалити %1$d вкладення з повідомлення на цьому пристрої? Повідомлення, текст і реакції залишаться з позначкою про видалення вкладення.\n\nТут цю дію неможливо скасувати. Копії на інших пристроях, в інших повідомленнях, в історії редагувань і в наявних резервних копіях збережуться.</item>
+        <item quantity="few">Видалити ці %1$d вкладення з повідомлень на цьому пристрої? Повідомлення, текст і реакції залишаться з позначками про видалення вкладень.\n\nТут цю дію неможливо скасувати. Копії на інших пристроях, в інших повідомленнях, в історії редагувань і в наявних резервних копіях збережуться.</item>
+        <item quantity="many">Видалити ці %1$d вкладень із повідомлень на цьому пристрої? Повідомлення, текст і реакції залишаться з позначками про видалення вкладень.\n\nТут цю дію неможливо скасувати. Копії на інших пристроях, в інших повідомленнях, в історії редагувань і в наявних резервних копіях збережуться.</item>
+        <item quantity="other">Видалити ці %1$d вкладення з повідомлень на цьому пристрої? Повідомлення, текст і реакції залишаться з позначками про видалення вкладень.\n\nТут цю дію неможливо скасувати. Копії на інших пристроях, в інших повідомленнях, в історії редагувань і в наявних резервних копіях збережуться.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_button">
+        <item quantity="one">Видалити вкладення</item>
+        <item quantity="few">Видалити вкладення</item>
+        <item quantity="many">Видалити вкладення</item>
+        <item quantity="other">Видалити вкладення</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__removing_attachments">
+        <item quantity="one">Видалення вкладення…</item>
+        <item quantity="few">Видалення вкладень…</item>
+        <item quantity="many">Видалення вкладень…</item>
+        <item quantity="other">Видалення вкладень…</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_complete">
+        <item quantity="one">Повідомлення збережено</item>
+        <item quantity="few">Повідомлення збережено</item>
+        <item quantity="many">Повідомлення збережено</item>
+        <item quantity="other">Повідомлення збережено</item>
+    </plurals>
+    <string name="MediaOverviewScreen__remove_attachments_partial">Деякі вкладення збережено</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_error">
+        <item quantity="one">Не вдалося видалити вкладення</item>
+        <item quantity="few">Не вдалося видалити вкладення</item>
+        <item quantity="many">Не вдалося видалити вкладення</item>
+        <item quantity="other">Не вдалося видалити вкладення</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_result">
+        <item quantity="one">Видалено %1$d з %2$d вкладення. Ваше повідомлення і текст збережено.</item>
+        <item quantity="few">Видалено %1$d з %2$d вкладень. Ваші повідомлення і текст збережено.</item>
+        <item quantity="many">Видалено %1$d з %2$d вкладень. Ваші повідомлення і текст збережено.</item>
+        <item quantity="other">Видалено %1$d з %2$d вкладення. Ваші повідомлення і текст збережено.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_skipped">
+        <item quantity="one">%1$d вкладення вже було видалено або більше не підходить. %2$d не вдалося видалити. Ви можете вибрати решту файлів і повторити спробу.</item>
+        <item quantity="few">%1$d вкладення вже було видалено або вони більше не підходять. %2$d не вдалося видалити. Ви можете вибрати решту файлів і повторити спробу.</item>
+        <item quantity="many">%1$d вкладень уже було видалено або вони більше не підходять. %2$d не вдалося видалити. Ви можете вибрати решту файлів і повторити спробу.</item>
+        <item quantity="other">%1$d вкладення вже було видалено або вони більше не підходять. %2$d не вдалося видалити. Ви можете вибрати решту файлів і повторити спробу.</item>
+    </plurals>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieHowlDebugLog__upload_action">Unggah terenkripsi</string>
+    <string name="CollieHowlDebugLog__dialog_title">Unggah catatan debug terenkripsi</string>
+    <string name="CollieHowlDebugLog__dialog_message">Catatan debug Anda yang telah dibersihkan dari data pribadi dikompresi dengan gzip dan dienkripsi di perangkat ini dengan age v1 (X25519) sebelum diunggah ke kotak kirim Collie Howl yang diatur (maks. 5 MiB).</string>
+    <string name="CollieHowlDebugLog__endpoint_hint">URL kotak kirim (HTTPS)</string>
+    <string name="CollieHowlDebugLog__recipient_hint">Kunci publik penerima age (age1…)</string>
+    <string name="CollieHowlDebugLog__key_id_hint">ID kunci (opsional; default ke penerima)</string>
+    <string name="CollieHowlDebugLog__upload_confirm">Enkripsi &amp; unggah</string>
+    <string name="CollieHowlDebugLog__receipt_title">Catatan debug terenkripsi diunggah</string>
+    <string name="CollieHowlDebugLog__receipt_subtitle">Kedaluwarsa %1$s · %2$s</string>
+    <string name="CollieHowlDebugLog__copy_id">Salin ID</string>
+    <string name="CollieHowlDebugLog__copy_receipt">Salin detail</string>
+    <string name="CollieHowlDebugLog__clipboard_id_label">ID tanda terima catatan debug Howl</string>
+    <string name="CollieHowlDebugLog__clipboard_details_label">Tanda terima catatan debug Howl</string>
+    <string name="CollieHowlDebugLog__error_invalid_config">Masukkan URL kotak kirim HTTPS, kunci publik penerima age1…, dan ID kunci yang valid.</string>
+    <string name="CollieHowlDebugLog__error_too_large">Catatan debug terenkripsi melebihi batas unggah 5 MiB. Simpan atau bagikan secara lokal saja.</string>
+    <string name="CollieHowlDebugLog__error_redirect">Unggahan ditolak karena URL kotak kirim mengembalikan pengalihan HTTP.</string>
+    <string name="CollieHowlDebugLog__error_rate_limited">Kotak kirim membatasi laju unggahan ini. Harap tunggu dan coba lagi.</string>
+    <string name="CollieHowlDebugLog__error_quota">Kuota penyimpanan kotak kirim penuh. Simpan atau bagikan catatan debug secara lokal saja.</string>
+    <string name="CollieHowlDebugLog__error_network">Tidak dapat menjangkau kotak kirim dengan pengaturan jaringan Collie. Silakan coba lagi.</string>
+    <string name="CollieHowlDebugLog__error_upload">Gagal mengunggah catatan debug terenkripsi. Periksa detail kotak kirim lalu coba lagi.</string>
+</resources>

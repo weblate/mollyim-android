@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieDebugLog__info_banner">Uložte si kopii protokolu ladění. Pokud chcete, můžete ji sdílet s podporou Collie.</string>
+    <string name="CollieDebugLog__open_support">Otevřít podporu Collie</string>
+    <string name="CollieDebugLog__save_button">Uložit protokol ladění</string>
+    <string name="CollieDebugLog__share_button">Sdílet</string>
+    <string name="CollieDebugLog__saved_title">Protokol ladění uložen</string>
+    <string name="CollieDebugLog__saved_subtitle">%1$s · %2$s</string>
+    <string name="CollieDebugLog__open_file">Otevřít</string>
+    <string name="CollieDebugLog__copy_name">Kopírovat název</string>
+    <string name="CollieDebugLog__copied">Zkopírováno</string>
+    <string name="CollieDebugLog__error_save">Protokol ladění se nepodařilo uložit. Zkuste to znovu.</string>
+    <string name="CollieDebugLog__error_share">Protokol ladění se nepodařilo připravit ke sdílení. Zkuste to znovu.</string>
+    <string name="CollieDebugLog__error_no_text_viewer">Chybí aplikace pro textové soubory.</string>
+    <string name="CollieDebugLog__error_no_browser">Není nainstalován žádný prohlížeč pro otevření podpory Collie.</string>
+    <string name="CollieDebugLog__dismiss_error">Zavřít</string>
+    <string name="CollieDebugLog__share_chooser_title">Sdílet protokol ladění</string>
+    <string name="CollieDebugLog__email_chooser_title">Poslat e-mail podpoře</string>
+    <string name="CollieDebugLog__clipboard_label">Název souboru protokolu ladění</string>
+    <string name="CollieDebugLog__self_verification_title">Automatické ověření klíče momentálně není dostupné</string>
+    <string name="CollieDebugLog__self_verification_body">Automatické ověření klíče se v tomto zařízení nepodařilo dokončit. Otevřete místní protokol ladění a podívejte se na diagnostické údaje, nebo kontaktujte podporu Collie.</string>
+    <string name="CollieDebugLog__open_debug_log">Otevřít protokol ladění</string>
+    <string name="CollieDebugLog__no_thanks">Ne, díky</string>
+    <string name="CollieDebugLog__contact_support_title">Protokol ladění</string>
+    <string name="CollieDebugLog__contact_support_body">Uložte si kopii protokolu ladění. Pokud chcete, můžete ji sdílet s podporou Collie.</string>
+    <string name="CollieDebugLog__help_include_local_log_note">Protokol ladění zůstane v tomto zařízení, dokud jej nesdílíte.</string>
+    <string name="CollieDebugLog__help_email_debug_log_attached">Přiložen protokol ladění: %1$s</string>
+    <string name="CollieDebugLog__help_could_not_prepare_log">Protokol ladění se nepodařilo připravit. Můžete jej uložit v Nápověda &gt; Protokol ladění.</string>
+</resources>

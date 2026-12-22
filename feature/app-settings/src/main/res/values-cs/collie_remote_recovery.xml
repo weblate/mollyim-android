@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RemoteRecoverySettings__title">Vzdálené zamčení a smazání</string>
+    <string name="RemoteRecoverySettings__summary">Zamkněte Collie nebo smažte jeho data z počítače.</string>
+    <string name="RemoteRecoverySettings__description">Pokud telefon ztratíte, můžete pomocí Collie Pack v počítači zamknout Collie nebo smazat všechna jeho data. Funguje to i po odpojení telefonu od Signal.</string>
+    <string name="RemoteRecoverySettings__auth_prompt">Odemkněte pro změnu vzdáleného zamčení a smazání</string>
+    <string name="RemoteRecoverySettings__scan">Naskenovat kód z Collie Pack</string>
+    <string name="RemoteRecoverySettings__scan_summary">V Collie Pack otevřete Vzdálené zamčení a smazání a vyberte Přidat telefon.</string>
+    <string name="RemoteRecoverySettings__enter_key">Zadat kód ručně</string>
+    <string name="RemoteRecoverySettings__key_dialog_title">Kód z Collie Pack</string>
+    <string name="RemoteRecoverySettings__key_dialog_label">Kód</string>
+    <string name="RemoteRecoverySettings__invalid_key">Toto není kód z Collie Pack.</string>
+    <string name="RemoteRecoverySettings__key_dialog_action">Spárovat</string>
+    <string name="RemoteRecoverySettings__old_pairing">Tento telefon stále používá starší nastavení. Spárujte jej znovu, abyste ho nahradili.</string>
+    <string name="RemoteRecoverySettings__status_choose">Spárováno. Vyberte, co může počítač dělat.</string>
+    <string name="RemoteRecoverySettings__status_address">Čeká se na adresu z aplikace pro push.</string>
+    <string name="RemoteRecoverySettings__status_approve">Schvalte tento telefon v Collie Pack. Zkontrolujte, že zobrazuje stejný kód telefonu.</string>
+    <string name="RemoteRecoverySettings__status_ready">Připraveno</string>
+    <string name="RemoteRecoverySettings__status_title">Stav</string>
+    <string name="RemoteRecoverySettings__phone_code">Kód telefonu</string>
+    <string name="RemoteRecoverySettings__computer_code">Kód počítače</string>
+    <string name="RemoteRecoverySettings__lock_title">Vzdálené zamčení</string>
+    <string name="RemoteRecoverySettings__lock_summary">Zamkne Collie. Přístupová fráze jej znovu otevře.</string>
+    <string name="RemoteRecoverySettings__lock_requires_passphrase">Nejprve zapněte zámek přístupovou frází v nastavení Soukromí.</string>
+    <string name="RemoteRecoverySettings__erase_title">Vzdálené smazání</string>
+    <string name="RemoteRecoverySettings__erase_summary">Trvale smaže všechna data Collie v tomto telefonu.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_title">Povolit vzdálené smazání?</string>
+    <string name="RemoteRecoverySettings__erase_confirm_body">Váš počítač bude moci smazat všechny zprávy, klíče a nastavení Collie v tomto telefonu bez dotazu na telefonu. Tuto akci nelze vrátit zpět. Záloha Signal je oddělená a nevytváří se automaticky.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_action">Povolit</string>
+    <string name="RemoteRecoverySettings__copy_details">Kopírovat údaje párování</string>
+    <string name="RemoteRecoverySettings__copy_details_summary">Vložte je do Collie Pack, pokud se tam telefon nezobrazí.</string>
+    <string name="RemoteRecoverySettings__copied">Zkopírováno</string>
+    <string name="RemoteRecoverySettings__remove">Odebrat párování</string>
+    <string name="RemoteRecoverySettings__remove_confirm_title">Odebrat párování?</string>
+    <string name="RemoteRecoverySettings__remove_confirm_body">Váš počítač už nebude moci zamknout Collie ani smazat jeho data v tomto telefonu.</string>
+    <string name="RemoteRecoverySettings__remove_confirm_action">Odebrat</string>
+    <string name="RemoteRecoverySettings__delivery_note">Příkazy dorazí, když je telefon online. Collie Pack dokáže ukázat, že příkaz byl odeslán, ale ne že jej telefon vykonal. Zrušené smazání se může stále spustit přibližně do 6 hodin, pokud už bylo odesláno.</string>
+    <string name="RemoteRecoverySettings__scan_instructions">Naskenujte kód, který Collie Pack zobrazuje v části Vzdálené zamčení a smazání.</string>
+    <string name="RemoteRecoverySettings__error_no_push">Nejprve v Collie nastavte push oznámení.</string>
+    <string name="RemoteRecoverySettings__error_no_account">Nejprve v tomto telefonu zaregistrujte nebo propojte Signal.</string>
+    <string name="RemoteRecoverySettings__error_save_failed">Změnu se nepodařilo uložit. Zkuste to znovu.</string>
+</resources>

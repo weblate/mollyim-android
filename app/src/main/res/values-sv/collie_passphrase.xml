@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ColliePassphrasePrompt__recovery_guidance">Om upplåsningen fortsätter att misslyckas kan du spara en felsökningslogg eller kontakta support för hjälp.</string>
+</resources>

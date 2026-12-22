@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupMediaSelection__title">Scegli i media per questo backup</string>
+    <string name="BackupMediaSelection__description">Testo dei messaggi, didascalie, adesivi e sfondi delle chat restano inclusi. Gli allegati esclusi appariranno non disponibili dopo il ripristino.</string>
+    <string name="BackupMediaSelection__none_selected">Tutte le categorie di media elencate saranno escluse da questo backup.</string>
+    <string name="BackupMediaSelection__photos">Foto e anteprime immagini</string>
+    <string name="BackupMediaSelection__videos">Video</string>
+    <string name="BackupMediaSelection__audio">Audio e messaggi vocali</string>
+    <string name="BackupMediaSelection__files">Altri file</string>
+    <string name="BackupMediaSelection__connection_changed">Connessione a Barkup cambiata. Riapri Barkup per avviare un backup.</string>
+    <string name="BackupMediaSelection__queueing">Messa in coda del backup…</string>
+    <string name="BackupMediaSelection__rotation_in_progress">Aggiornamento della chiave di ripristino del backup in corso. Riprova al termine.</string>
+    <string name="BackupMediaSelection__queue_failed">Impossibile mettere in coda il backup. Riprova.</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupMediaSelection__title">Kies media voor deze back-up</string>
+    <string name="BackupMediaSelection__description">Berichttekst, bijschriften, stickerberichten en chatachtergronden blijven bewaard. Uitgesloten bijlagen zijn na het terugzetten niet beschikbaar.</string>
+    <string name="BackupMediaSelection__none_selected">Alle genoemde mediacategorieën worden weggelaten uit deze back-up.</string>
+    <string name="BackupMediaSelection__photos">Foto’s en afbeeldingsvoorbeelden</string>
+    <string name="BackupMediaSelection__videos">Video’s</string>
+    <string name="BackupMediaSelection__audio">Audio en spraakberichten</string>
+    <string name="BackupMediaSelection__files">Andere bestanden</string>
+    <string name="BackupMediaSelection__connection_changed">Barkup-verbinding gewijzigd. Open Barkup opnieuw om een back-up te starten.</string>
+    <string name="BackupMediaSelection__queueing">Back-up in wachtrij zetten…</string>
+    <string name="BackupMediaSelection__rotation_in_progress">De herstelsleutel voor back-ups wordt bijgewerkt. Probeer het opnieuw als dat klaar is.</string>
+    <string name="BackupMediaSelection__queue_failed">Back-up niet in wachtrij gezet. Probeer opnieuw.</string>
+</resources>

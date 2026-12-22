@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ManageStorageSettings__expire_timer_notices">Süre değişikliği bildirimlerini otomatik sil</string>
+    <string name="ManageStorageSettings__expire_timer_notices_description">Bu cihazda yeni bildirimler, duyurdukları sürenin ardından silinir. Zamanlayıcıyı kapatan bildirimler önceki zamanlayıcıyı kullanır. Bunu her sohbette geçersiz kılabilirsin.</string>
+</resources>

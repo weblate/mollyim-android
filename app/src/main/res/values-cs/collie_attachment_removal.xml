@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieAttachmentRemoval_action">Odebrat přílohy, ponechat zprávy</string>
+    <string name="CollieAttachmentRemoval_short_action">Odebrat soubory</string>
+    <string name="CollieAttachmentRemoval_confirm">Odebrat přílohy?</string>
+    <plurals name="CollieAttachmentRemoval_confirmation">
+        <item quantity="one">Odebrat tuto přílohu z její zprávy v tomto zařízení? Zpráva, text a reakce zůstanou zachovány se značkou odebrané přílohy.\n\nTuto akci nelze na tomto zařízení vrátit zpět. Kopie v jiných zařízeních, jiných zprávách, historii úprav a existujících zálohách zůstanou zachovány.</item>
+        <item quantity="few">Odebrat tyto %1$d přílohy z jejich zpráv v tomto zařízení? Zprávy, text a reakce zůstanou zachovány se značkami odebraných příloh.\n\nTuto akci nelze na tomto zařízení vrátit zpět. Kopie v jiných zařízeních, jiných zprávách, historii úprav a existujících zálohách zůstanou zachovány.</item>
+        <item quantity="many">Odebrat těchto %1$d přílohy z jejich zpráv v tomto zařízení? Zprávy, text a reakce zůstanou zachovány se značkami odebraných příloh.\n\nTuto akci nelze na tomto zařízení vrátit zpět. Kopie v jiných zařízeních, jiných zprávách, historii úprav a existujících zálohách zůstanou zachovány.</item>
+        <item quantity="other">Odebrat těchto %1$d příloh z jejich zpráv v tomto zařízení? Zprávy, text a reakce zůstanou zachovány se značkami odebraných příloh.\n\nTuto akci nelze na tomto zařízení vrátit zpět. Kopie v jiných zařízeních, jiných zprávách, historii úprav a existujících zálohách zůstanou zachovány.</item>
+    </plurals>
+    <string name="CollieAttachmentRemoval_remove">Odebrat přílohy</string>
+    <string name="CollieAttachmentRemoval_progress">Odebírání příloh</string>
+    <string name="CollieAttachmentRemoval_complete">Zprávy ponechány</string>
+    <string name="CollieAttachmentRemoval_partial">Některé přílohy zůstaly</string>
+    <string name="CollieAttachmentRemoval_error">Přílohy se nepodařilo odebrat</string>
+    <string name="CollieAttachmentRemoval_result">Odebráno %1$d z %2$d příloh. Vaše zprávy a text zůstaly zachovány.</string>
+    <string name="CollieAttachmentRemoval_skipped">Počet již odebraných nebo nezpůsobilých příloh: %1$d. Nepodařilo se odebrat: %2$d. Zbývající soubory můžete vybrat a zkusit to znovu.</string>
+    <string name="CollieAttachmentRemoval_removed">Příloha odebrána</string>
+    <string name="CollieAttachmentRemoval_removed_short">Odebráno</string>
+    <string name="CollieAttachmentRemoval_interrupted">Operace přerušena</string>
+    <string name="CollieAttachmentRemoval_interrupted_message">Operace se zastavila před zobrazením výsledku. Některé položky již mohly být odebrány. Než to zkusíte znovu, zkontrolujte zbývající média.</string>
+    <string name="CollieAttachmentRemoval_removed_explanation">Tato příloha byla ze zprávy v tomto zařízení odebrána. Zpráva i její text zůstaly zachovány.</string>
+    <string name="CollieAttachmentRemoval_unavailable">Tuto přílohu teď nelze odebrat. Zpráva nebyla změněna.</string>
+    <string name="CollieAttachmentRemoval_success">Příloha odebrána. Zpráva a text zůstaly.</string>
+    <string name="CollieAttachmentRemoval_delete_error">Některé položky se nepodařilo odstranit. Než to zkusíte znovu, zkontrolujte zbývající média.</string>
+</resources>

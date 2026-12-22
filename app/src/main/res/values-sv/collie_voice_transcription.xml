@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceTranscription__model_busy">Modellkonfigurationen är upptagen. Försök igen snart.</string>
+    <string name="CollieVoiceTranscription__transcribe">Transkribera röstmeddelande</string>
+    <string name="CollieVoiceTranscription__transcribe_short">Transkribera</string>
+    <string name="CollieVoiceTranscription__install_model">Installera transkriberingsmodell</string>
+    <string name="CollieVoiceTranscription__install_model_short">Installera modell</string>
+    <string name="CollieVoiceTranscription__install_model_description">Installera en modell på enheten för att transkribera röstmeddelanden</string>
+    <string name="CollieVoiceTranscription__model_sheet_title">Transkriberingar på enheten</string>
+    <string name="CollieVoiceTranscription__installing_model">Installerar modell…</string>
+    <string name="CollieVoiceTranscription__activating_model">Aktiverar modell…</string>
+    <string name="CollieVoiceTranscription__checking_model">Kontrollerar modell…</string>
+    <string name="CollieVoiceTranscription__model_choice_description">Hämta modellen, eller välj talmodellfilen följd av röstaktivitetsmodellfilen.</string>
+    <string name="CollieVoiceTranscription__model_attribution">Taligenkänning: tinyasr av dkaraush och medverkande, GPL-3.0-or-later. Röstaktivitetsdetektering: Silero VAD. Modellkort: https://huggingface.co/TelegramMessenger/TinyASR</string>
+    <string name="CollieVoiceTranscription__download_model">Hämta modell</string>
+    <string name="CollieVoiceTranscription__import_model">Välj modellfiler</string>
+    <string name="CollieVoiceTranscription__model_paused">Modellhämtning pausad</string>
+    <string name="CollieVoiceTranscription__pause">Pausa</string>
+    <string name="CollieVoiceTranscription__resume">Återuppta</string>
+    <string name="CollieVoiceTranscription__cancel_model_install">Avbryt modellinstallation</string>
+    <string name="CollieVoiceTranscription__model_unavailable">Transkriberingsmodellen är otillgänglig.</string>
+    <string name="CollieVoiceTranscription__manage_model">Hantera modell</string>
+    <string name="CollieVoiceTranscription__transcribing">Transkriberar röstmeddelande…</string>
+    <string name="CollieVoiceTranscription__transcribing_short">Transkriberar…</string>
+    <string name="CollieVoiceTranscription__streaming_transcript">Transkribering pågår</string>
+    <string name="CollieVoiceTranscription__cancel">Avbryt</string>
+    <string name="CollieVoiceTranscription__failed">Transkriberingen kunde inte slutföras.</string>
+    <string name="CollieVoiceTranscription__retry">Försök igen</string>
+    <string name="CollieVoiceTranscription__transcript">Transkribering</string>
+    <string name="CollieVoiceTranscription__time_markers">Förhandsgranska tidsmarkeringar</string>
+    <string name="CollieVoiceTranscription__copy">Kopiera</string>
+    <string name="CollieVoiceTranscription__copied">Kopierad</string>
+    <string name="CollieVoiceTranscription__copy_transcript">Kopiera hela transkriberingen</string>
+    <string name="CollieVoiceTranscription__expand">Fäll ut transkribering</string>
+    <string name="CollieVoiceTranscription__collapse">Fäll ihop transkribering</string>
+    <string name="CollieVoiceTranscription__show_more">Visa hela transkriberingen</string>
+    <string name="CollieVoiceTranscription__show_more_short">Mer</string>
+    <string name="CollieVoiceTranscription__show_less_short">Mindre</string>
+    <string name="CollieVoiceTranscription__seek_at">Hoppa i ljudet till %1$s</string>
+    <string name="CollieVoiceTranscription__playing_segment">Spelas upp just nu</string>
+    <string name="CollieVoiceTranscription__expanded_state">Utfälld</string>
+    <string name="CollieVoiceTranscription__collapsed_state">Ihopfälld</string>
+    <string name="CollieVoiceTranscription__no_speech">Inget tal upptäcktes</string>
+</resources>

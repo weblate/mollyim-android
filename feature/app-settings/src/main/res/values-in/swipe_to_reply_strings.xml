@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSwipeToReply__title">Geser untuk membalas</string>
+    <string name="CollieSwipeToReply__left">Geser kiri</string>
+    <string name="CollieSwipeToReply__right">Geser kanan</string>
+    <string name="CollieSwipeToReply__left_short">Kiri</string>
+    <string name="CollieSwipeToReply__right_short">Kanan</string>
+</resources>

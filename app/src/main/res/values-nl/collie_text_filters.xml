@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TextFiltersDialog__title">Tekstfilters</string>
+    <string name="TextFiltersDialog__description">Overeenkomende berichten worden in de open chat ingeklapt totdat je ze toont. De tekst kan wel nog verschijnen in zoeken, meldingen, chatvoorbeelden en antwoorden met een citaat.</string>
+    <string name="TextFiltersDialog__add_label">Woord of zin toevoegen</string>
+    <string name="TextFiltersDialog__add_placeholder">bijv. spoiler</string>
+    <string name="TextFiltersDialog__add_button">Toevoegen</string>
+    <string name="TextFiltersDialog__add_button_disabled_state">Vul eerst een woord of zin in</string>
+    <string name="TextFiltersDialog__duplicate_notice">Al toegevoegd</string>
+    <plurals name="TextFiltersDialog__active_header">
+        <item quantity="one">Actief filter (%d)</item>
+        <item quantity="other">Actieve filters (%d)</item>
+    </plurals>
+    <string name="TextFiltersDialog__empty_state">Nog geen filters. Voeg hierboven een woord of zin toe.</string>
+    <string name="TextFiltersDialog__clear_all">Alles wissen</string>
+    <string name="TextFiltersDialog__remove_rule_cd">Filter %1$s verwijderen</string>
+    <string name="TextFiltersDialog__remove_rule_action">Filter verwijderen</string>
+    <string name="TextFiltersDialog__edit_as_plain_text">Als platte tekst bewerken</string>
+    <string name="TextFiltersDialog__plain_text_hint">Eén woord of zin per regel</string>
+    <string name="TextFiltersDialog__plain_text_expanded_state">Uitgeklapt</string>
+    <string name="TextFiltersDialog__plain_text_collapsed_state">Ingeklapt</string>
+    <string name="TextFiltersDialog__inherited_global_title">Ook actief via algemene filters</string>
+    <string name="TextFiltersDialog__inherited_global_description">Alleen-lezen regels die in Collie-instellingen worden beheerd.</string>
+    <string name="TextFiltersDialog__inherited_rule_cd">Algemeen filter %1$s (alleen lezen)</string>
+    <string name="TextFiltersDialog__save">Opslaan</string>
+    <string name="TextFiltersDialog__rules">Woorden en zinnen</string>
+    <string name="ChatTextFiltersRow__description">Voeg filters voor deze chat op dit apparaat toe.</string>
+    <string name="ChatTextFiltersRow__off">Uitgeschakeld</string>
+    <plurals name="ChatTextFiltersRow__active_count">
+        <item quantity="one">%d filter</item>
+        <item quantity="other">%d filters</item>
+    </plurals>
+    <string name="ConversationTextFilters__reveal">Gefilterd bericht tonen</string>
+    <string name="ConversationTextFilters__hide_again">Weer verbergen</string>
+</resources>

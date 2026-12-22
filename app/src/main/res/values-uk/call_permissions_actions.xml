@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CallPermissions__calling_restricted">Виклики недоступні за поточними дозволами. Перевірте Налаштування → Collie → Посилений захист → Виклики.</string>
+    <string name="CallPermissions__calling_disabled_on_device">Виклики вимкнено на цьому пристрої</string>
+    <string name="CallPermissions__starting_call">Початок виклику…</string>
+</resources>

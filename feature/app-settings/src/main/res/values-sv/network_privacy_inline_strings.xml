@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="network_privacy_inline__not_checked">Inget anslutningstest har körts.</string>
+    <string name="network_privacy_inline__checking">Kontrollerar anslutningen…</string>
+    <string name="network_privacy_inline__checking_through_proxy">Kontrollerar via den konfigurerade proxyn…</string>
+    <string name="network_privacy_inline__test_succeeded">Anslutningstestet lyckades.</string>
+    <string name="network_privacy_inline__test_failed">Anslutningstestet misslyckades. Kontrollera dina nätverks- och proxyinställningar.</string>
+    <string name="network_privacy_inline__proxy_not_configured">Ingen proxy konfigurerad</string>
+    <string name="network_privacy_inline__proxy_orbot_configured">Orbot konfigurerad</string>
+    <string name="network_privacy_inline__proxy_socks5_configured">SOCKS5 konfigurerad på %1$s:%2$d</string>
+</resources>

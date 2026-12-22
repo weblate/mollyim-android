@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StorageShare_no_selected_items_can_be_shared">Žádnou z vybraných položek nelze sdílet.</string>
+    <string name="StorageShare_some_selected_items_can_be_shared">Sdílet lze jen %1$d z %2$d vybraných položek.</string>
+    <string name="StorageShare_share">Sdílet</string>
+</resources>

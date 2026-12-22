@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupQr__instructions">Di Collie Pack, buka Cadangan terenkripsi. Pindai kode di komputer Anda atau tempel kode pemasangan. Hubungkan hanya ke komputer yang Anda percaya.</string>
+    <string name="BarkupQr__scan">Pindai kode QR</string>
+    <string name="BarkupQr__stop">Tutup kamera</string>
+    <string name="BarkupQr__camera">Izinkan akses kamera untuk memindai kode, atau tempel kode di bawah.</string>
+    <string name="BarkupQr__restore">Pulihkan dari komputer</string>
+    <string name="BarkupQr__scan_restore">Pindai kode baru di komputer Anda. Pemulihan dapat memakai terowongan notifikasi publiknya jika aktif. Siapkan kunci pemulihan Anda.</string>
+    <string name="BarkupQr__tunnel">Saat di luar rumah, cadangan terenkripsi juga dapat dikirim melalui %1$s.</string>
+</resources>

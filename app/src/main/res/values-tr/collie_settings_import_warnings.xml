@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="SettingsImport__prune">%1$s günden eski mesajlar bir sonraki temizlemede silinecek.</string>
+    <string name="SettingsImport__direct">Trafik vekil sunucu olmadan doğrudan bağlanacak.</string>
+    <string name="SettingsImport__orbot">Trafik hemen Orbot üzerinden yönlendirilecek. Çalıştığını doğrula.</string>
+    <string name="SettingsImport__socks">Trafik hemen %1$s:%2$s üzerinden yönlendirilecek. Vekil sunucunun çalıştığını doğrula.</string>
+    <string name="SettingsImport__delivery">Bildirim iletimi %1$s olarak değişecek. İçe aktardıktan sonra bağlantını kontrol et.</string>
+    <string name="SettingsImport__round_sync">Yedekler bu telefonun Round Sync görevini tetikleyecek.</string>
+    <string name="SettingsImport__round_sync_setup">Eşitlemeyi başlatmak için Round Sync\'i yükle ve yerel bir görev seç.</string>
+    <string name="SettingsImport__wipe_logs">Mevcut hata ayıklama günlükleri silinecek.</string>
+    <string name="SettingsImport__backup_auth">Yedek anahtarı için artık telefonun ekran kilidi istenmeyecek.</string>
+    <string name="SettingsImport__biometrics">Biyometrik ekran kilidi kapatılacak.</string>
+    <string name="SettingsImport__dormant">Bu politika, bu telefonda parola kilidini açana kadar beklemede kalacak.</string>
+    <string name="SettingsImport__translation">Çeviri, sohbet metnini bu telefondaki doğrulanmış çeviri sağlayıcısıyla paylaşacak.</string>
+    <string name="SettingsImport__on_demand">Arama motorunun ne zaman başlayacağını değiştirir.</string>
+    <string name="SettingsImport__enable_calls">Bu cihazda aramayı yeniden açar. Arama kısıtlamasını kaldırmak istediğini onayla.</string>
+    <string name="SettingsImport__allow_calls">Gelen aramalara izin verir ve etkin bir aramayı sonlandırır. Bu izni vermek istediğini onayla.</string>
+    <string name="SettingsImport__end_call">Arama izinlerini değiştirmek etkin bir aramayı sonlandırır.</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StickerImport_create">Buat paket stiker</string>
+    <string name="StickerImport_title">Nama paket</string>
+    <string name="StickerImport_author">Pembuat</string>
+    <string name="StickerImport_emoji">Emoji untuk stiker %1$d</string>
+    <string name="StickerImport_publish">Unggah paket</string>
+    <string name="StickerImport_uploading">Mengunggah paket stiker…</string>
+    <string name="StickerImport_created">Paket stiker diunggah.</string>
+    <string name="StickerImport_failed">Tidak dapat mengunggah paket stiker. Coba lagi.</string>
+    <string name="StickerImport_invalid_selection">Tidak dapat memakai gambar yang dipilih. Pilih hingga 200 gambar diam PNG atau WebP.</string>
+</resources>

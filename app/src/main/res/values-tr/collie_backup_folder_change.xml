@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupFolderChange__changed">Yeni yedekler bu klasöre kaydedilecek. Önceki yedekler eski klasörde kalır.</string>
+    <string name="BackupFolderChange__changed_round_sync">Yeni yedekler bu klasöre kaydedilecek. Önceki yedekler eski klasörde kalır. Round Sync görevini yeni klasörden kopyalayacak şekilde güncelle.</string>
+    <string name="BackupFolderChange__failed">Collie bu klasöre kaydedemiyor. Yedek klasörün değişmedi.</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ChatTextOnlyMode__title">Mode teks saja</string>
+    <string name="ChatTextOnlyMode__description">Blokir unduhan media otomatis, konfirmasi sebelum membuka media, dan sembunyikan kontrol lampiran dan pesan suara.</string>
+    <string name="ChatTextOnlyMode__composer_hint">Pesan teks saja</string>
+    <string name="ChatTextOnlyMode__confirm_download_title">Unduh media di obrolan teks saja?</string>
+    <string name="ChatTextOnlyMode__confirm_download_message">Mode teks saja aktif di obrolan ini untuk menghindari pengunduhan atau dekode media otomatis. Tetap unduh lampiran ini?</string>
+    <string name="ChatTextOnlyMode__confirm_download_action">Unduh</string>
+    <string name="ChatTextOnlyMode__confirm_open_title">Buka media di obrolan teks saja?</string>
+    <string name="ChatTextOnlyMode__confirm_open_message">Mode teks saja aktif di obrolan ini untuk mengurangi dekode media. Tetap buka media ini?</string>
+    <string name="ChatTextOnlyMode__confirm_open_action">Buka</string>
+    <string name="ChatTextOnlyMode__media_blocked_toast">Mode teks saja aktif untuk obrolan ini.</string>
+</resources>

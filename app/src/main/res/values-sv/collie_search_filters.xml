@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSearch__filters_content_description">Filter för meddelandesökning</string>
+    <string name="CollieSearch__from_chip">Från</string>
+    <string name="CollieSearch__from_chip_active">Från: %1$s</string>
+    <string name="CollieSearch__from_author_title">Från avsändare</string>
+    <string name="CollieSearch__anyone">Någon</string>
+    <string name="CollieSearch__choose_person">Välj person</string>
+    <string name="CollieSearch__date_chip">Datum</string>
+    <string name="CollieSearch__date_range_active">%1$s – %2$s</string>
+    <string name="CollieSearch__date_from_active">Från %1$s</string>
+    <string name="CollieSearch__date_through_active">T.o.m. %1$s</string>
+    <string name="CollieSearch__date_last_7_days">Senaste 7 dagarna</string>
+    <string name="CollieSearch__date_last_30_days">Senaste 30 dagarna</string>
+    <string name="CollieSearch__date_range_invalid">Startdatumet måste vara samma dag eller före slutdatumet.</string>
+    <string name="CollieSearch__clear_chip">Rensa</string>
+    <string name="CollieSearch__clear_start_date">Rensa startdatum</string>
+    <string name="CollieSearch__clear_end_date">Rensa slutdatum</string>
+    <string name="CollieSearch__clear_author">Rensa avsändare</string>
+</resources>

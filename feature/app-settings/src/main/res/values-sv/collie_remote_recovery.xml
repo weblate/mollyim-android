@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RemoteRecoverySettings__title">Fjärrlåsning och radering</string>
+    <string name="RemoteRecoverySettings__summary">Lås Collie eller radera dess data från din dator.</string>
+    <string name="RemoteRecoverySettings__description">Om du tappar bort den här telefonen kan du använda Collie Pack på din dator för att låsa Collie eller radera all dess data. Detta fortsätter fungera efter att du avlänkat telefonen från Signal.</string>
+    <string name="RemoteRecoverySettings__auth_prompt">Lås upp för att ändra fjärrlåsning och radering</string>
+    <string name="RemoteRecoverySettings__scan">Skanna kod från Collie Pack</string>
+    <string name="RemoteRecoverySettings__scan_summary">Öppna Fjärrlåsning och radering i Collie Pack och välj Lägg till telefon.</string>
+    <string name="RemoteRecoverySettings__enter_key">Ange kod i stället</string>
+    <string name="RemoteRecoverySettings__key_dialog_title">Kod från Collie Pack</string>
+    <string name="RemoteRecoverySettings__key_dialog_label">Kod</string>
+    <string name="RemoteRecoverySettings__invalid_key">Det här är inte en kod från Collie Pack.</string>
+    <string name="RemoteRecoverySettings__key_dialog_action">Parkoppla</string>
+    <string name="RemoteRecoverySettings__old_pairing">Den här telefonen använder fortfarande den tidigare konfigurationen. Parkoppla den igen för att ersätta den.</string>
+    <string name="RemoteRecoverySettings__status_choose">Parkopplad. Välj vad din dator får göra.</string>
+    <string name="RemoteRecoverySettings__status_address">Väntar på en adress från din pushapp.</string>
+    <string name="RemoteRecoverySettings__status_approve">Godkänn den här telefonen i Collie Pack. Kontrollera att den visar samma telefonkod.</string>
+    <string name="RemoteRecoverySettings__status_ready">Redo</string>
+    <string name="RemoteRecoverySettings__status_title">Status</string>
+    <string name="RemoteRecoverySettings__phone_code">Telefonkod</string>
+    <string name="RemoteRecoverySettings__computer_code">Datorkod</string>
+    <string name="RemoteRecoverySettings__lock_title">Fjärrlås</string>
+    <string name="RemoteRecoverySettings__lock_summary">Lås Collie. Din lösenfras låser upp appen igen.</string>
+    <string name="RemoteRecoverySettings__lock_requires_passphrase">Aktivera lösenfraslåset i Integritetsinställningar först.</string>
+    <string name="RemoteRecoverySettings__erase_title">Fjärrradering</string>
+    <string name="RemoteRecoverySettings__erase_summary">Radera all Collie-data permanent på den här telefonen.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_title">Tillåt fjärrradering?</string>
+    <string name="RemoteRecoverySettings__erase_confirm_body">Din dator kommer att kunna radera alla Collies meddelanden, nycklar och inställningar på den här telefonen utan att fråga här. Detta kan inte ångras. En Signal-säkerhetskopia är separat och skapas inte åt dig.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_action">Tillåt</string>
+    <string name="RemoteRecoverySettings__copy_details">Kopiera parkopplingsuppgifter</string>
+    <string name="RemoteRecoverySettings__copy_details_summary">Klistra in dem i Collie Pack om telefonen inte visas där.</string>
+    <string name="RemoteRecoverySettings__copied">Kopierad</string>
+    <string name="RemoteRecoverySettings__remove">Ta bort parkoppling</string>
+    <string name="RemoteRecoverySettings__remove_confirm_title">Ta bort parkoppling?</string>
+    <string name="RemoteRecoverySettings__remove_confirm_body">Din dator kommer inte längre att kunna låsa Collie eller radera dess data på den här telefonen.</string>
+    <string name="RemoteRecoverySettings__remove_confirm_action">Ta bort</string>
+    <string name="RemoteRecoverySettings__delivery_note">Kommandon kommer fram när telefonen är online. Collie Pack kan visa att ett kommando skickades, men inte att telefonen utförde det. En radering som du avbryter kan fortfarande köras i ungefär 6 timmar om den redan hade skickats.</string>
+    <string name="RemoteRecoverySettings__scan_instructions">Skanna koden som Collie Pack visar under Fjärrlåsning och radering.</string>
+    <string name="RemoteRecoverySettings__error_no_push">Konfigurera pushaviseringar i Collie först.</string>
+    <string name="RemoteRecoverySettings__error_no_account">Registrera eller länka Signal på den här telefonen först.</string>
+    <string name="RemoteRecoverySettings__error_save_failed">Ändringen kunde inte sparas. Försök igen.</string>
+</resources>

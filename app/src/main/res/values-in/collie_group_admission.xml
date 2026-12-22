@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupAdmission__refresh_membership">Tinjau keanggotaan</string>
+    <string name="MessageRequestBottomView_group_admission_checking">Pengaturan undangan grup Anda menahan grup ini hingga anggotanya diperiksa. Tinjau keanggotaan untuk melihat siapa saja di dalamnya sebelum bergabung.</string>
+    <string name="MessageRequestBottomView_group_admission_review">Pengaturan undangan grup Anda menahan grup ini untuk ditinjau. Terima untuk bergabung dan membagikan nama serta foto Anda ke anggotanya.</string>
+</resources>

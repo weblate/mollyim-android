@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupFolderChange__changed">Nya säkerhetskopior sparas i den här mappen. Tidigare säkerhetskopior ligger kvar i den gamla mappen.</string>
+    <string name="BackupFolderChange__changed_round_sync">Nya säkerhetskopior sparas i den här mappen. Tidigare säkerhetskopior ligger kvar i den gamla mappen. Uppdatera din Round Sync-uppgift så att den kopierar från den nya mappen.</string>
+    <string name="BackupFolderChange__failed">Collie kan inte spara i den mappen. Din mapp för säkerhetskopior har inte ändrats.</string>
+</resources>

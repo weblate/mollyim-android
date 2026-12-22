@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupMediaSelection__title">Välj media för denna säkerhetskopia</string>
+    <string name="BackupMediaSelection__description">Meddelandetext, bildtexter, dekalmeddelanden och chattbakgrunder behålls. Uteslutna bilagor visas som otillgängliga efter återställning.</string>
+    <string name="BackupMediaSelection__none_selected">Alla listade mediakategorier utelämnas från den här säkerhetskopian.</string>
+    <string name="BackupMediaSelection__photos">Foton och bildförhandsgranskningar</string>
+    <string name="BackupMediaSelection__videos">Videor</string>
+    <string name="BackupMediaSelection__audio">Ljud och röstmeddelanden</string>
+    <string name="BackupMediaSelection__files">Övriga filer</string>
+    <string name="BackupMediaSelection__connection_changed">Barkup-anslutningen har ändrats. Öppna Barkup igen för att starta en säkerhetskopiering.</string>
+    <string name="BackupMediaSelection__queueing">Lägger säkerhetskopia i kö…</string>
+    <string name="BackupMediaSelection__rotation_in_progress">Återställningsnyckeln för säkerhetskopior uppdateras. Försök igen när uppdateringen är klar.</string>
+    <string name="BackupMediaSelection__queue_failed">Kunde inte köa säkerhetskopian. Försök igen.</string>
+</resources>

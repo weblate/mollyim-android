@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieDebugLog__info_banner">Simpan salinan catatan debug Anda. Anda dapat membagikannya ke dukungan Collie jika mau.</string>
+    <string name="CollieDebugLog__open_support">Buka dukungan Collie</string>
+    <string name="CollieDebugLog__save_button">Simpan catatan debug</string>
+    <string name="CollieDebugLog__share_button">Bagikan</string>
+    <string name="CollieDebugLog__saved_title">Catatan debug disimpan</string>
+    <string name="CollieDebugLog__saved_subtitle">%1$s · %2$s</string>
+    <string name="CollieDebugLog__open_file">Buka</string>
+    <string name="CollieDebugLog__copy_name">Salin nama</string>
+    <string name="CollieDebugLog__copied">Disalin</string>
+    <string name="CollieDebugLog__error_save">Tidak dapat menyimpan catatan debug. Silakan coba lagi.</string>
+    <string name="CollieDebugLog__error_share">Tidak dapat menyiapkan catatan debug untuk dibagikan. Silakan coba lagi.</string>
+    <string name="CollieDebugLog__error_no_text_viewer">Tidak ada aplikasi terpasang untuk membuka file teks.</string>
+    <string name="CollieDebugLog__error_no_browser">Tidak ada browser terpasang untuk membuka dukungan Collie.</string>
+    <string name="CollieDebugLog__dismiss_error">Tutup</string>
+    <string name="CollieDebugLog__share_chooser_title">Bagikan catatan debug</string>
+    <string name="CollieDebugLog__email_chooser_title">Kirim email dukungan</string>
+    <string name="CollieDebugLog__clipboard_label">Nama file catatan debug</string>
+    <string name="CollieDebugLog__self_verification_title">Verifikasi Kunci Otomatis saat ini tidak tersedia</string>
+    <string name="CollieDebugLog__self_verification_body">Verifikasi Kunci Otomatis tidak dapat diselesaikan di perangkat ini. Buka catatan debug lokal untuk melihat detail diagnostik, atau hubungi dukungan Collie untuk bantuan.</string>
+    <string name="CollieDebugLog__open_debug_log">Buka catatan debug</string>
+    <string name="CollieDebugLog__no_thanks">Tidak, terima kasih</string>
+    <string name="CollieDebugLog__contact_support_title">Catatan debug</string>
+    <string name="CollieDebugLog__contact_support_body">Simpan salinan catatan debug Anda. Anda dapat membagikannya ke dukungan Collie jika mau.</string>
+    <string name="CollieDebugLog__help_include_local_log_note">Catatan debug tetap berada di perangkat ini sampai Anda membagikannya.</string>
+    <string name="CollieDebugLog__help_email_debug_log_attached">Catatan debug terlampir: %1$s</string>
+    <string name="CollieDebugLog__help_could_not_prepare_log">Tidak dapat menyiapkan catatan debug. Anda dapat menyimpannya dari Bantuan &gt; Catatan debug.</string>
+</resources>

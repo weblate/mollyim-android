@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="network_privacy_inline__not_checked">Перевірку з\'єднання не запускали.</string>
+    <string name="network_privacy_inline__checking">Перевірка з\'єднання…</string>
+    <string name="network_privacy_inline__checking_through_proxy">Перевірка через налаштований проксі-сервер…</string>
+    <string name="network_privacy_inline__test_succeeded">Перевірка з\'єднання успішна.</string>
+    <string name="network_privacy_inline__test_failed">Помилка перевірки з\'єднання. Перевірте налаштування мережі та проксі-сервера.</string>
+    <string name="network_privacy_inline__proxy_not_configured">Проксі-сервер не налаштовано</string>
+    <string name="network_privacy_inline__proxy_orbot_configured">Orbot налаштовано</string>
+    <string name="network_privacy_inline__proxy_socks5_configured">SOCKS5 налаштовано на %1$s:%2$d</string>
+</resources>

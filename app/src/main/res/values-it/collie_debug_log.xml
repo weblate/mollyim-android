@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieDebugLog__info_banner">Salva una copia del log di debug. Puoi condividerla con il supporto Collie se vuoi.</string>
+    <string name="CollieDebugLog__open_support">Apri supporto Collie</string>
+    <string name="CollieDebugLog__save_button">Salva log di debug</string>
+    <string name="CollieDebugLog__share_button">Condividi</string>
+    <string name="CollieDebugLog__saved_title">Log di debug salvato</string>
+    <string name="CollieDebugLog__saved_subtitle">%1$s · %2$s</string>
+    <string name="CollieDebugLog__open_file">Apri</string>
+    <string name="CollieDebugLog__copy_name">Copia nome</string>
+    <string name="CollieDebugLog__copied">Copiato</string>
+    <string name="CollieDebugLog__error_save">Impossibile salvare il log di debug. Riprova.</string>
+    <string name="CollieDebugLog__error_share">Impossibile preparare il log di debug per la condivisione. Riprova.</string>
+    <string name="CollieDebugLog__error_no_text_viewer">Non ci sono app installate per aprire file di testo.</string>
+    <string name="CollieDebugLog__error_no_browser">Non ci sono browser installati per aprire il supporto Collie.</string>
+    <string name="CollieDebugLog__dismiss_error">Chiudi</string>
+    <string name="CollieDebugLog__share_chooser_title">Condividi log di debug</string>
+    <string name="CollieDebugLog__email_chooser_title">Invia email di supporto</string>
+    <string name="CollieDebugLog__clipboard_label">Nome file log di debug</string>
+    <string name="CollieDebugLog__self_verification_title">La verifica automatica della chiave non è disponibile</string>
+    <string name="CollieDebugLog__self_verification_body">Impossibile completare la verifica automatica della chiave su questo dispositivo. Apri il log di debug locale per i dettagli diagnostici o contatta il supporto Collie.</string>
+    <string name="CollieDebugLog__open_debug_log">Apri log di debug</string>
+    <string name="CollieDebugLog__no_thanks">No grazie</string>
+    <string name="CollieDebugLog__contact_support_title">Log di debug</string>
+    <string name="CollieDebugLog__contact_support_body">Salva una copia del log di debug. Puoi condividerla con il supporto Collie se vuoi.</string>
+    <string name="CollieDebugLog__help_include_local_log_note">Il log di debug resta su questo dispositivo finché non lo condividi.</string>
+    <string name="CollieDebugLog__help_email_debug_log_attached">Log di debug allegato: %1$s</string>
+    <string name="CollieDebugLog__help_could_not_prepare_log">Impossibile preparare il log di debug. Puoi salvarlo da Aiuto &gt; Log di debug.</string>
+</resources>

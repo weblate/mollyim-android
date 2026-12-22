@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MessageDetailsHeader__sending_device_id">ID perangkat pengirim</string>
+    <string name="MessageDetailsHeader__sending_device_primary">Perangkat utama (%1$d)</string>
+    <string name="MessageDetailsHeader__sending_device_linked">Perangkat terhubung (%1$d)</string>
+    <string name="MessageDetailsHeader__copy_sending_device_id">Salin ID perangkat pengirim</string>
+    <string name="InternalMessageDetails__source_kind">Jenis sumber</string>
+</resources>

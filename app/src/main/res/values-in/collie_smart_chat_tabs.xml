@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSmartTabs__other">Lainnya</string>
+    <string name="CollieSmartTabs__edit_catch_all_tab">Edit tab penampung</string>
+    <string name="CollieSmartTabs__all_chats_organized">Semua obrolan sudah rapi — setiap percakapan cocok dengan salah satu tab Anda.</string>
+    <string name="CollieSmartTabs__catch_all_tab">Tab penampung</string>
+    <string name="CollieSmartTabs__mode_all_title">Semua obrolan</string>
+    <string name="CollieSmartTabs__mode_all_description">Selalu tampilkan tab berisi semua obrolan.</string>
+    <string name="CollieSmartTabs__mode_uncategorized_title">Obrolan belum terkategori saja</string>
+    <string name="CollieSmartTabs__mode_uncategorized_description">Ganti “Semua obrolan” dengan tab untuk obrolan yang tidak cocok dengan tab lain mana pun.</string>
+    <string name="CollieSmartTabs__tab_name">Nama tab</string>
+    <string name="CollieSmartTabs__tab_name_count">%1$d / %2$d</string>
+    <string name="CollieSmartTabs__clear_tab_name">Hapus nama tab</string>
+    <string name="CollieSmartTabs__save_error">Tidak dapat menyimpan tab Anda. Coba lagi.</string>
+    <string name="CollieSmartTabs__hide_when_empty">Sembunyikan tab saat kosong</string>
+    <string name="CollieSmartTabs__hide_when_empty_description">Sembunyikan tab ini otomatis saat semua obrolan sudah tercakup tab lain.</string>
+    <string name="CollieSmartTabs__unread_only_note">Tab belum dibaca saja tidak dihitung sebagai kategori, sehingga obrolan tidak hilang setelah Anda baca.</string>
+    <string name="CollieSmartTabs__shows_every_chat">Menampilkan semua obrolan</string>
+    <string name="CollieSmartTabs__uncategorized_hides_when_empty">Obrolan belum terkategori · Disembunyikan saat kosong</string>
+    <string name="CollieSmartTabs__uncategorized_chats">Obrolan belum terkategori</string>
+    <string name="CollieSmartTabs__hidden_zero">Tersembunyi (0)</string>
+    <string name="CollieSmartTabs__summary_separator">" · "</string>
+    <string name="CollieSmartTabs__summary_direct">Pesan langsung</string>
+    <string name="CollieSmartTabs__summary_groups">Grup</string>
+    <string name="CollieSmartTabs__summary_groups_max">Grup (≤ %1$d)</string>
+    <string name="CollieSmartTabs__summary_groups_min">Grup (%1$d+)</string>
+    <string name="CollieSmartTabs__summary_groups_range">Grup (%1$d–%2$d)</string>
+    <string name="CollieSmartTabs__summary_included">+%1$d disertakan</string>
+    <string name="CollieSmartTabs__summary_excluded">−%1$d dikecualikan</string>
+    <string name="CollieSmartTabs__summary_unread_only">Belum dibaca saja</string>
+    <string name="CollieSmartTabs__automatic_rules">Aturan otomatis</string>
+    <string name="CollieSmartTabs__advanced_rules">Aturan lanjutan</string>
+    <string name="CollieSmartTabs__simple_rules">Aturan sederhana</string>
+    <string name="CollieSmartTabs__direct_messages">Pesan langsung</string>
+    <string name="CollieSmartTabs__group_chats">Obrolan grup</string>
+    <string name="CollieSmartTabs__groups_none">Tidak ada</string>
+    <string name="CollieSmartTabs__groups_all">Semua grup</string>
+    <string name="CollieSmartTabs__groups_small">Grup kecil</string>
+    <string name="CollieSmartTabs__groups_large">Grup besar</string>
+    <string name="CollieSmartTabs__groups_custom">Rentang kustom</string>
+    <string name="CollieSmartTabs__up_to">Hingga</string>
+    <string name="CollieSmartTabs__members">anggota</string>
+    <string name="CollieSmartTabs__or_more_members">anggota atau lebih</string>
+    <string name="CollieSmartTabs__min">Min</string>
+    <string name="CollieSmartTabs__max">Maks</string>
+    <string name="CollieSmartTabs__error_below_minimum">Masukkan 2 anggota atau lebih</string>
+    <string name="CollieSmartTabs__error_min_above_max">Minimum tidak boleh lebih besar dari maksimum</string>
+    <plurals name="CollieSmartTabs__matches_d_chats">
+        <item quantity="other">Cocok dengan %1$d obrolan (langsung: %2$d, grup: %3$d)</item>
+    </plurals>
+    <string name="CollieSmartTabs__always_include">Selalu sertakan</string>
+    <string name="CollieSmartTabs__always_include_description">Sertakan obrolan tertentu meski tidak cocok dengan aturan di atas.</string>
+    <string name="CollieSmartTabs__always_exclude">Selalu kecualikan</string>
+    <string name="CollieSmartTabs__always_exclude_description">Kecualikan obrolan tertentu meski cocok dengan aturan di atas.</string>
+    <string name="CollieSmartTabs__filters">Filter</string>
+</resources>
