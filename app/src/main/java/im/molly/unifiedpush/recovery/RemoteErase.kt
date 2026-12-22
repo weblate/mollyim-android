@@ -125,13 +125,14 @@ object RemoteErase {
 
   /** Stops accepting commands at once, then tells the computer when that is still possible. */
   fun remove(context: Context): Boolean = synchronized(lock) {
-    val stopped = RemoteEraseRecord.reset(context, sealer)
+    // The pairing stays visible after a failure, so the user can try again.
+    if (!RemoteEraseRecord.reset(context, sealer)) return false
     val current = host.pairing
     val farewell = current?.withPermissions(lock = false, erase = false)?.copy(removed = true)
     host.pairing = farewell?.takeIf { it.isWorthSending }
     if (host.pairing != null) host.sendOffer()
     host.unregister(context)
-    stopped
+    true
   }
 
   // App events.
@@ -216,8 +217,8 @@ object RemoteErase {
     }
   }
 
-  /** While true, the app must not drop the push distributor. */
-  fun needsDistributor(): Boolean = pairing() != null
+  /** While true, the app must not drop the push distributor. A locked app cannot tell, so it keeps it. */
+  fun needsDistributor(): Boolean = CollieFlags.remoteRecovery && synchronized(lock) { !host.isUnlocked() || pairing() != null }
 
   // Push callbacks for [INSTANCE].
 
@@ -290,11 +291,13 @@ object RemoteErase {
     if (!isErase && !host.isPassphraseReady(context)) return "passphrase_lock_disabled"
 
     val forgetAfter = (if (command.expiresAt == 0L) now + 2 * RemoteEraseProtocol.FRESH_SECONDS else command.expiresAt) + 2 * tolerance
+    // A new erase replaces one that Android refused. That one never ran, so it may still count when it is sent again.
+    val done = if (isErase) known.filter { it.commandId != record.pendingEraseId } else known
     val updated = record.copy(
       clockHighWater = maxOf(record.clockHighWater, now),
       pendingEraseId = if (isErase) command.commandId else record.pendingEraseId,
       pendingEraseUntil = if (isErase) accepted.usableUntil else record.pendingEraseUntil,
-      handled = (known + RemoteEraseRecord.Handled(command.commandId, forgetAfter))
+      handled = (done + RemoteEraseRecord.Handled(command.commandId, forgetAfter))
         .sortedBy { it.forgetAfter }.takeLast(RemoteEraseRecord.MAX_HANDLED),
     )
     val saved = RemoteEraseRecord.write(context, updated, sealer)

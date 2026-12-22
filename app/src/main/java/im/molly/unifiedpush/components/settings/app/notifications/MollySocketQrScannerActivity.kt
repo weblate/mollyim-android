@@ -94,6 +94,7 @@ class MollySocketQrScannerActivity : AppCompatActivity() {
       SignalTheme(isDarkMode = DynamicTheme.isDarkTheme(LocalContext.current)) {
         Content(
           state = state,
+          remoteControlKey = viewModel.remoteControlKey,
           cameraState = cameraState,
           cameraEmitter = cameraViewModel::onEvent,
           galleryPermissionsState = galleryPermissionState,
@@ -193,7 +194,8 @@ fun Content(
   onManualDataSubmitted: (String) -> Unit,
   manualLookupError: QrScanResult?,
   manualLookupInProgress: Boolean,
-  onBackNavigationPressed: () -> Unit
+  onBackNavigationPressed: () -> Unit,
+  remoteControlKey: Boolean = false
 ) {
   Scaffold(
     topBar = {
@@ -227,6 +229,7 @@ fun Content(
       manualLookupError = manualLookupError,
       manualLookupInProgress = manualLookupInProgress,
       hasCameraPermission = cameraPermissionState.status.isGranted,
+      remoteControlKey = remoteControlKey,
       modifier = Modifier.padding(contentPadding)
     )
 

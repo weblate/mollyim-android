@@ -276,6 +276,39 @@ class RemoteEraseTest {
   }
 
   @Test
+  fun `refused erase can be sent again after a newer one replaced it`() {
+    pairWith(erase = true)
+    phone.eraseWorks = false
+    val first = UUID.randomUUID().toString()
+    RemoteErase.onCommand(context, command(RemoteRecoveryProtocol.Action.ERASE, first, untilCancelled = true))
+    RemoteErase.onCommand(context, command(RemoteRecoveryProtocol.Action.ERASE))
+    phone.eraseWorks = true
+    assertEquals("erased", RemoteErase.onCommand(context, command(RemoteRecoveryProtocol.Action.ERASE, first, untilCancelled = true)))
+  }
+
+  @Test
+  fun `failed removal keeps the pairing so it can be tried again`() {
+    pairWith(erase = true)
+    val file = RemoteEraseRecord.file(context)
+    file.delete()
+    assertTrue(java.io.File(file, "blocker").mkdirs())
+    assertFalse(RemoteErase.remove(context))
+    assertNotNull(RemoteErase.pairing())
+    file.deleteRecursively()
+    assertTrue(RemoteErase.remove(context))
+    assertNull(RemoteErase.pairing())
+  }
+
+  @Test
+  fun `push distributor is kept while the database is locked`() {
+    assertFalse(RemoteErase.needsDistributor())
+    phone.unlocked = false
+    assertTrue(RemoteErase.needsDistributor())
+    every { CollieFlags.remoteRecovery } returns false
+    assertFalse(RemoteErase.needsDistributor())
+  }
+
+  @Test
   fun `record that cannot be replaced is reported as not saved`() {
     pairWith(erase = true)
     val file = RemoteEraseRecord.file(context)
