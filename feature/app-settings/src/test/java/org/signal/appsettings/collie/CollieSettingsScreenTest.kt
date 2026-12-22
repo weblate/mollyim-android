@@ -12,9 +12,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.isToggleable
@@ -26,6 +29,8 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.unit.LayoutDirection
@@ -487,6 +492,270 @@ class CollieSettingsScreenTest {
     option(UsbLockMode.PTP).performClick().assertIsOn()
     option(UsbLockMode.MTP).performClick().assertIsOff()
     option(UsbLockMode.PTP).assertIsOn()
+  }
+
+  @Test
+  fun `USB lock shows passphrase CTA card when unconfigured and hides it once configured`() {
+    var passphraseConfigured by mutableStateOf(false)
+    var setupClicked = 0
+    composeTestRule.setContent {
+      UsbLockSettingsScreen(
+        selectedModes = 0,
+        passphraseConfigured = passphraseConfigured,
+        onModeChanged = { _, _ -> },
+        onPresetSelected = {},
+        onSetupPassphraseClick = { setupClicked++ },
+        onBack = {}
+      )
+    }
+
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.SCROLLER)
+      .performScrollToNode(hasTestTag(UsbLockSettingsTestTags.PASSPHRASE_CARD))
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.PASSPHRASE_CARD).assertIsDisplayed()
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.PASSPHRASE_CTA).assertIsEnabled().performClick()
+    assertThat(setupClicked).isEqualTo(1)
+
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.SCROLLER)
+      .performScrollToNode(hasTestTag(UsbLockSettingsTestTags.PRESET_SLIDER))
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.PRESET_SLIDER).assertIsNotEnabled()
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.CUSTOM_BUTTON).assertIsNotEnabled()
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.preset(UsbLockPreset.OFF)).assertIsSelected().assertIsNotEnabled()
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.preset(UsbLockPreset.DEBUG_ONLY)).assertIsNotSelected().assertIsNotEnabled()
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.preset(UsbLockPreset.COMPUTER_CONNECTIONS)).assertIsNotSelected().assertIsNotEnabled()
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.preset(UsbLockPreset.DATA_CONNECTIONS)).assertIsNotSelected().assertIsNotEnabled()
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.preset(UsbLockPreset.ALL)).assertIsNotSelected().assertIsNotEnabled()
+
+    composeTestRule.runOnIdle { passphraseConfigured = true }
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.PASSPHRASE_CARD).assertDoesNotExist()
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.PRESET_SLIDER).assertIsEnabled()
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.CUSTOM_BUTTON).assertIsEnabled()
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.preset(UsbLockPreset.DATA_CONNECTIONS)).assertIsEnabled()
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.preset(UsbLockPreset.ALL)).assertIsEnabled()
+  }
+
+  @Test
+  fun `USB lock five slider presets, Custom recall, and exact-preset matching work end to end`() {
+    var selectedModes by mutableStateOf(0)
+    var savedCustomModes by mutableStateOf<Int?>(null)
+    val context = ApplicationProvider.getApplicationContext<Application>()
+    composeTestRule.setContent {
+      UsbLockSettingsScreen(
+        selectedModes = selectedModes,
+        passphraseConfigured = true,
+        savedCustomModes = savedCustomModes,
+        onModeChanged = { mode, selected ->
+          val updated = if (selected) selectedModes or mode.mask else selectedModes and mode.mask.inv()
+          selectedModes = updated
+          if (UsbLockPreset.forMask(updated) == null) {
+            savedCustomModes = updated
+          }
+        },
+        onPresetSelected = { selectedModes = it },
+        onBack = {}
+      )
+    }
+
+    fun preset(preset: UsbLockPreset) = composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.preset(preset))
+    fun option(mode: UsbLockMode) = composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.option(mode))
+
+    preset(UsbLockPreset.OFF).assertIsSelected()
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.EVENTS_COUNT)
+      .assertIsDisplayed()
+
+    preset(UsbLockPreset.DEBUG_ONLY).performClick()
+    assertThat(selectedModes).isEqualTo(UsbLockMode.ADB.mask)
+    preset(UsbLockPreset.DEBUG_ONLY).assertIsSelected()
+
+    preset(UsbLockPreset.COMPUTER_CONNECTIONS).performClick()
+    assertThat(selectedModes).isEqualTo(
+      UsbLockMode.ADB.mask or
+        UsbLockMode.MTP.mask or
+        UsbLockMode.PTP.mask or
+        UsbLockMode.TETHERING.mask
+    )
+    assertThat(selectedModes and UsbLockMode.ACCESSORY.mask).isEqualTo(0)
+    assertThat(selectedModes and UsbLockMode.HOST_NON_AUDIO.mask).isEqualTo(0)
+    assertThat(selectedModes and UsbLockMode.POWER.mask).isEqualTo(0)
+    assertThat(selectedModes and UsbLockMode.HOST_AUDIO.mask).isEqualTo(0)
+    preset(UsbLockPreset.COMPUTER_CONNECTIONS).assertIsSelected()
+
+    preset(UsbLockPreset.DATA_CONNECTIONS).performClick()
+    assertThat(selectedModes).isEqualTo(
+      UsbLockMode.ADB.mask or
+        UsbLockMode.MTP.mask or
+        UsbLockMode.PTP.mask or
+        UsbLockMode.TETHERING.mask or
+        UsbLockMode.ACCESSORY.mask or
+        UsbLockMode.HOST_NON_AUDIO.mask
+    )
+    assertThat(selectedModes and UsbLockMode.POWER.mask).isEqualTo(0)
+    assertThat(selectedModes and UsbLockMode.HOST_AUDIO.mask).isEqualTo(0)
+    preset(UsbLockPreset.DATA_CONNECTIONS).assertIsSelected()
+
+    // Start from Computer, add USB power to form a custom combination.
+    preset(UsbLockPreset.COMPUTER_CONNECTIONS).performClick()
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.SCROLLER)
+      .performScrollToNode(hasTestTag(UsbLockSettingsTestTags.option(UsbLockMode.POWER)))
+    option(UsbLockMode.POWER).performClick().assertIsOn()
+    val customMask = UsbLockPreset.COMPUTER_CONNECTIONS.mask or UsbLockMode.POWER.mask
+    assertThat(selectedModes).isEqualTo(customMask)
+
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.SCROLLER)
+      .performScrollToNode(hasTestTag(UsbLockSettingsTestTags.PRESETS_CARD))
+    UsbLockPreset.entries.forEach { preset(it).assertIsNotSelected() }
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.CUSTOM_BUTTON).assertIsSelected()
+    composeTestRule.onNodeWithText(context.getString(R.string.UsbLockSettings__preset_custom)).assertIsDisplayed()
+
+    // Switch to All, then tap Custom to recall the saved custom combination.
+    preset(UsbLockPreset.ALL).performClick()
+    assertThat(selectedModes).isEqualTo(UsbLockMode.entries.fold(0) { acc, mode -> acc or mode.mask })
+    preset(UsbLockPreset.ALL).assertIsSelected()
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.CUSTOM_BUTTON).assertIsNotSelected()
+
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.CUSTOM_BUTTON).performClick()
+    assertThat(selectedModes).isEqualTo(customMask)
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.CUSTOM_BUTTON).assertIsSelected()
+    UsbLockPreset.entries.forEach { preset(it).assertIsNotSelected() }
+
+    // Unchecking USB power returns to exact Computer connections preset automatically.
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.SCROLLER)
+      .performScrollToNode(hasTestTag(UsbLockSettingsTestTags.option(UsbLockMode.POWER)))
+    option(UsbLockMode.POWER).performClick().assertIsOff()
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.SCROLLER)
+      .performScrollToNode(hasTestTag(UsbLockSettingsTestTags.PRESETS_CARD))
+    preset(UsbLockPreset.COMPUTER_CONNECTIONS).assertIsSelected()
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.CUSTOM_BUTTON).assertIsNotSelected()
+  }
+
+  @Test
+  fun `USB lock slider drag previews stops without applying intermediate masks until release`() {
+    var selectedModes by mutableStateOf(0)
+    val committedMasks = mutableListOf<Int>()
+    val context = ApplicationProvider.getApplicationContext<Application>()
+    composeTestRule.setContent {
+      UsbLockSettingsScreen(
+        selectedModes = selectedModes,
+        passphraseConfigured = true,
+        onModeChanged = { _, _ -> },
+        onPresetSelected = { mask ->
+          committedMasks.add(mask)
+          selectedModes = mask
+        },
+        onBack = {}
+      )
+    }
+
+    val slider = composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.PRESET_SLIDER)
+    slider.performTouchInput {
+      val y = centerY
+      down(Offset(left + 16f, y))
+      for (step in 1..16) {
+        val x = left + 16f + (width - 32f) * (step / 20f)
+        moveTo(Offset(x, y))
+      }
+    }
+    composeTestRule.waitForIdle()
+
+    // No intermediate presets applied while finger is still down.
+    assertThat(committedMasks).isEqualTo(emptyList())
+    assertThat(selectedModes).isEqualTo(0)
+    val previewTitle = composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.PRESET_TITLE)
+      .fetchSemanticsNode().config[SemanticsProperties.Text].joinToString("")
+    assertThat(previewTitle).isEqualTo(context.getString(R.string.UsbLockSettings__preset_data))
+
+    slider.performTouchInput {
+      moveTo(Offset(right - 4f, centerY))
+      up()
+    }
+    composeTestRule.waitForIdle()
+
+    assertThat(committedMasks).containsExactly(UsbLockPreset.ALL.mask)
+    assertThat(selectedModes).isEqualTo(UsbLockPreset.ALL.mask)
+  }
+
+  @Test
+  fun `USB lock preserves unknown high bits in Custom mode and round-trips them via Custom recall`() {
+    val legacyMaskWithHighBit = UsbLockPreset.COMPUTER_CONNECTIONS.mask or (1 shl 31)
+    var selectedModes by mutableStateOf(legacyMaskWithHighBit)
+    var savedCustomModes by mutableStateOf<Int?>(null)
+    composeTestRule.setContent {
+      UsbLockSettingsScreen(
+        selectedModes = selectedModes,
+        passphraseConfigured = true,
+        savedCustomModes = savedCustomModes,
+        onModeChanged = { _, _ -> },
+        onPresetSelected = { mask ->
+          if (UsbLockPreset.forMask(selectedModes) == null) {
+            savedCustomModes = selectedModes
+          }
+          selectedModes = mask
+        },
+        onBack = {}
+      )
+    }
+
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.CUSTOM_BUTTON).assertIsSelected()
+    UsbLockPreset.entries.forEach {
+      composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.preset(it)).assertIsNotSelected()
+    }
+
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.preset(UsbLockPreset.ALL)).performClick()
+    assertThat(selectedModes).isEqualTo(UsbLockPreset.ALL.mask)
+
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.CUSTOM_BUTTON).performClick()
+    assertThat(selectedModes).isEqualTo(legacyMaskWithHighBit)
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.CUSTOM_BUTTON).assertIsSelected()
+  }
+
+  @Test
+  fun `USB lock preserves existing custom mask, displays subtitles, and allows clearing legacy modes without passphrase`() {
+    var selectedModes by mutableStateOf(UsbLockMode.MTP.mask or UsbLockMode.PTP.mask)
+    val context = ApplicationProvider.getApplicationContext<Application>()
+    composeTestRule.setContent {
+      UsbLockSettingsScreen(
+        selectedModes = selectedModes,
+        passphraseConfigured = false,
+        onModeChanged = { mode, selected ->
+          selectedModes = if (selected) selectedModes or mode.mask else selectedModes and mode.mask.inv()
+        },
+        onPresetSelected = { selectedModes = it },
+        onBack = {}
+      )
+    }
+
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.SCROLLER)
+      .performScrollToNode(hasTestTag(UsbLockSettingsTestTags.PRESETS_CARD))
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.CUSTOM_BUTTON).assertIsSelected().assertIsNotEnabled()
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.PRESET_SLIDER).assertIsNotEnabled()
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.preset(UsbLockPreset.OFF)).assertIsEnabled()
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.preset(UsbLockPreset.DATA_CONNECTIONS)).assertIsNotEnabled()
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.preset(UsbLockPreset.ALL)).assertIsNotEnabled()
+
+    val disabledReason = context.getString(R.string.UsbLockSettings__requires_passphrase)
+    val dataNode = composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.preset(UsbLockPreset.DATA_CONNECTIONS)).fetchSemanticsNode()
+    assertThat(dataNode.config[SemanticsProperties.StateDescription]).isEqualTo(disabledReason)
+
+    val expectedSubtitles = listOf(
+      UsbLockMode.ADB to R.string.UsbLockSettings__adb_description,
+      UsbLockMode.MTP to R.string.UsbLockSettings__mtp_description,
+      UsbLockMode.PTP to R.string.UsbLockSettings__ptp_description,
+      UsbLockMode.TETHERING to R.string.UsbLockSettings__tethering_description,
+      UsbLockMode.ACCESSORY to R.string.UsbLockSettings__accessory_description,
+      UsbLockMode.HOST_NON_AUDIO to R.string.UsbLockSettings__host_non_audio_description,
+      UsbLockMode.POWER to R.string.UsbLockSettings__power_description,
+      UsbLockMode.HOST_AUDIO to R.string.UsbLockSettings__host_audio_description
+    )
+    expectedSubtitles.forEach { (mode, descRes) ->
+      composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.SCROLLER)
+        .performScrollToNode(hasTestTag(UsbLockSettingsTestTags.option(mode)))
+      composeTestRule.onNodeWithText(context.getString(descRes)).assertIsDisplayed()
+    }
+
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.SCROLLER)
+      .performScrollToNode(hasTestTag(UsbLockSettingsTestTags.PRESETS_ROW))
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.preset(UsbLockPreset.OFF)).performClick()
+    assertThat(selectedModes).isEqualTo(0)
+    composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.preset(UsbLockPreset.OFF)).assertIsSelected().assertIsNotEnabled()
   }
 
   @Test

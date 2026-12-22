@@ -7,6 +7,9 @@ package org.thoughtcrime.securesms.keyvalue
 
 import android.app.Application
 import androidx.test.core.app.ApplicationProvider
+import io.mockk.clearMocks
+import io.mockk.spyk
+import io.mockk.verify
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -138,6 +141,24 @@ class MollyValuesTest {
     assertEquals(existingTriggers.triggers, restored.passphraseLockTrigger.triggers)
     assertEquals(Long.MAX_VALUE, restored.passphraseLockTimeout)
     assertEquals(setOf("future-trigger"), restored.passphraseLockTrigger.withScreenOffTimeoutEnabled(false).triggers)
+  }
+
+  @Test
+  fun `USB policy and Custom recall mask are written in one transaction`() {
+    val storage = spyk(MockKeyValuePersistentStorage.withDataSet(KeyValueDataSet()))
+    val values = MollyValues(KeyValueStore(storage, DirectExecutor()), context)
+    clearMocks(storage, answers = false)
+
+    values.saveUsbLockSelection(modes = 5, customModes = 9)
+
+    verify(exactly = 1) { storage.writeDataSet(any(), any()) }
+    assertEquals(5, values.usbLockModes)
+    assertEquals(9, values.usbLockCustomModes)
+
+    values.saveUsbLockSelection(modes = 0, customModes = null)
+
+    assertEquals(0, values.usbLockModes)
+    assertEquals(9, values.usbLockCustomModes)
   }
 
   @Test
