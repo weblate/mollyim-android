@@ -2,7 +2,7 @@
 <resources>
     <string name="RemoteRecoverySettings__title">Fernsperre und -löschung</string>
     <string name="RemoteRecoverySettings__summary">Collie vom Computer aus sperren oder Daten löschen.</string>
-    <string name="RemoteRecoverySettings__description">Wenn du dieses Telefon verlierst, kannst du mit Collie Pack auf deinem Computer Collie sperren oder alle Daten löschen. Das funktioniert auch weiter, nachdem du das Telefon von Signal entkoppelt hast.</string>
+    <string name="RemoteRecoverySettings__description">Wenn du dieses Telefon verlierst, kannst du mit Collie Pack auf deinem Computer Collie sperren oder alle Collie-Daten löschen. Das funktioniert auch weiter, nachdem du das Telefon von Signal entkoppelt hast.</string>
     <string name="RemoteRecoverySettings__auth_prompt">Entsperren, um Fernsperre und -löschung zu ändern</string>
     <string name="RemoteRecoverySettings__scan">Code aus Collie Pack scannen</string>
     <string name="RemoteRecoverySettings__scan_summary">Öffne in Collie Pack „Fernsperre und -löschung“ und wähle „Telefon hinzufügen“.</string>

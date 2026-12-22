@@ -2,7 +2,7 @@
 <resources>
     <string name="RemoteRecoverySettings__title">Bloqueio e apagamento remotos</string>
     <string name="RemoteRecoverySettings__summary">Bloqueie o Collie ou apague seus dados pelo computador.</string>
-    <string name="RemoteRecoverySettings__description">Se perder este telefone, use o Collie Pack no seu computador para bloquear o Collie ou apagar todos os seus dados. Isso continua funcionando depois que você desvincular o telefone do Signal.</string>
+    <string name="RemoteRecoverySettings__description">Se perder este telefone, use o Collie Pack no seu computador para bloquear o Collie ou apagar todos os dados do Collie. Isso continua funcionando depois que você desvincular o telefone do Signal.</string>
     <string name="RemoteRecoverySettings__auth_prompt">Desbloqueie para alterar o bloqueio e apagamento remotos</string>
     <string name="RemoteRecoverySettings__scan">Escanear código do Collie Pack</string>
     <string name="RemoteRecoverySettings__scan_summary">No Collie Pack, abra Bloqueio e apagamento remotos e escolha Adicionar telefone.</string>
@@ -32,7 +32,7 @@
     <string name="RemoteRecoverySettings__copied">Copiado</string>
     <string name="RemoteRecoverySettings__remove">Remover pareamento</string>
     <string name="RemoteRecoverySettings__remove_confirm_title">Remover pareamento?</string>
-    <string name="RemoteRecoverySettings__remove_confirm_body">Seu computador não poderá mais bloquear o Collie nem apagar seus dados neste telefone.</string>
+    <string name="RemoteRecoverySettings__remove_confirm_body">Seu computador não poderá mais bloquear o Collie nem apagar os dados do Collie neste telefone.</string>
     <string name="RemoteRecoverySettings__remove_confirm_action">Remover</string>
     <string name="RemoteRecoverySettings__delivery_note">Os comandos chegam quando o telefone está online. O Collie Pack pode mostrar que um comando foi enviado, mas não que o telefone o executou. Um apagamento cancelado ainda pode ocorrer por cerca de 6 horas se já tiver sido enviado.</string>
     <string name="RemoteRecoverySettings__scan_instructions">Escaneie o código que o Collie Pack mostra em Bloqueio e apagamento remotos.</string>

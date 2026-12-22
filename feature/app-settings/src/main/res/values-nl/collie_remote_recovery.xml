@@ -2,7 +2,7 @@
 <resources>
     <string name="RemoteRecoverySettings__title">Vergrendelen en wissen op afstand</string>
     <string name="RemoteRecoverySettings__summary">Vergrendel Collie of wis de gegevens vanaf je computer.</string>
-    <string name="RemoteRecoverySettings__description">Als je deze telefoon kwijtraakt, gebruik je Collie Pack op je computer om Collie te vergrendelen of alle gegevens te wissen. Dit blijft werken nadat je de telefoon van Signal hebt ontkoppeld.</string>
+    <string name="RemoteRecoverySettings__description">Als je deze telefoon kwijtraakt, gebruik je Collie Pack op je computer om Collie te vergrendelen of alle gegevens van Collie te wissen. Dit blijft werken nadat je de telefoon van Signal hebt ontkoppeld.</string>
     <string name="RemoteRecoverySettings__auth_prompt">Ontgrendel om vergrendelen en wissen op afstand te wijzigen</string>
     <string name="RemoteRecoverySettings__scan">Code uit Collie Pack scannen</string>
     <string name="RemoteRecoverySettings__scan_summary">Open in Collie Pack “Vergrendelen en wissen op afstand” en kies “Telefoon toevoegen”.</string>
@@ -32,7 +32,7 @@
     <string name="RemoteRecoverySettings__copied">Gekopieerd</string>
     <string name="RemoteRecoverySettings__remove">Koppeling verwijderen</string>
     <string name="RemoteRecoverySettings__remove_confirm_title">Koppeling verwijderen?</string>
-    <string name="RemoteRecoverySettings__remove_confirm_body">Je computer kan Collie dan niet meer vergrendelen of de gegevens op deze telefoon wissen.</string>
+    <string name="RemoteRecoverySettings__remove_confirm_body">Je computer kan Collie dan niet meer vergrendelen of de gegevens van Collie op deze telefoon wissen.</string>
     <string name="RemoteRecoverySettings__remove_confirm_action">Verwijderen</string>
     <string name="RemoteRecoverySettings__delivery_note">Opdrachten komen aan zodra de telefoon online is. Collie Pack kan tonen dat een opdracht is verstuurd, maar niet dat de telefoon die heeft uitgevoerd. Een wisopdracht die je annuleert, kan nog ongeveer 6 uur worden uitgevoerd als die al was verstuurd.</string>
     <string name="RemoteRecoverySettings__scan_instructions">Scan de code die Collie Pack toont onder Vergrendelen en wissen op afstand.</string>

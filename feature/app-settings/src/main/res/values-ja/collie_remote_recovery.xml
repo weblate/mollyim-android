@@ -2,7 +2,7 @@
 <resources>
     <string name="RemoteRecoverySettings__title">リモートロックと消去</string>
     <string name="RemoteRecoverySettings__summary">パソコンからCollieをロックまたはデータ消去します。</string>
-    <string name="RemoteRecoverySettings__description">この端末を紛失した場合、パソコンのCollie PackからCollieをロックしたり、データをすべて消去したりできます。Signalからリンクを解除した後も動作します。</string>
+    <string name="RemoteRecoverySettings__description">この端末を紛失した場合、パソコンのCollie PackからCollieをロックしたり、Collieのデータをすべて消去したりできます。Signalからリンクを解除した後も動作します。</string>
     <string name="RemoteRecoverySettings__auth_prompt">リモートロックと消去を変更するにはロックを解除してください</string>
     <string name="RemoteRecoverySettings__scan">Collie Packのコードをスキャン</string>
     <string name="RemoteRecoverySettings__scan_summary">Collie Packで「リモートロックと消去」を開き、「端末を追加」を選んでください。</string>
@@ -32,7 +32,7 @@
     <string name="RemoteRecoverySettings__copied">コピーしました</string>
     <string name="RemoteRecoverySettings__remove">ペアリングを削除</string>
     <string name="RemoteRecoverySettings__remove_confirm_title">ペアリングを削除しますか？</string>
-    <string name="RemoteRecoverySettings__remove_confirm_body">パソコンからこの端末のCollieをロックしたりデータを消去したりできなくなります。</string>
+    <string name="RemoteRecoverySettings__remove_confirm_body">パソコンからこの端末のCollieをロックしたりCollieのデータを消去したりできなくなります。</string>
     <string name="RemoteRecoverySettings__remove_confirm_action">削除</string>
     <string name="RemoteRecoverySettings__delivery_note">コマンドは端末がオンラインになると届きます。Collie Packではコマンドの送信までは確認できますが、端末での実行完了は確認できません。キャンセルした消去でも、すでに送信済みであれば約6時間は実行される場合があります。</string>
     <string name="RemoteRecoverySettings__scan_instructions">Collie Packの「リモートロックと消去」に表示されているコードをスキャンしてください。</string>

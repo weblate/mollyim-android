@@ -2,7 +2,7 @@
 <resources>
     <string name="RemoteRecoverySettings__title">Fjernlås og sletting</string>
     <string name="RemoteRecoverySettings__summary">Lås Collie eller slett dataene fra datamaskinen.</string>
-    <string name="RemoteRecoverySettings__description">Hvis du mister denne telefonen, bruker du Collie Pack på datamaskinen til å låse Collie eller slette alle dataene. Dette fortsetter å virke etter at du kobler telefonen fra Signal.</string>
+    <string name="RemoteRecoverySettings__description">Hvis du mister denne telefonen, bruker du Collie Pack på datamaskinen til å låse Collie eller slette alle Collie-dataene. Dette fortsetter å virke etter at du kobler telefonen fra Signal.</string>
     <string name="RemoteRecoverySettings__auth_prompt">Lås opp for å endre fjernlås og sletting</string>
     <string name="RemoteRecoverySettings__scan">Skann kode fra Collie Pack</string>
     <string name="RemoteRecoverySettings__scan_summary">Åpne Fjernlås og sletting i Collie Pack og velg Legg til telefon.</string>
@@ -32,7 +32,7 @@
     <string name="RemoteRecoverySettings__copied">Kopiert</string>
     <string name="RemoteRecoverySettings__remove">Fjern sammenkobling</string>
     <string name="RemoteRecoverySettings__remove_confirm_title">Fjerne sammenkobling?</string>
-    <string name="RemoteRecoverySettings__remove_confirm_body">Datamaskinen din vil ikke lenger kunne låse Collie eller slette dataene på denne telefonen.</string>
+    <string name="RemoteRecoverySettings__remove_confirm_body">Datamaskinen din vil ikke lenger kunne låse Collie eller slette Collie-dataene på denne telefonen.</string>
     <string name="RemoteRecoverySettings__remove_confirm_action">Fjern</string>
     <string name="RemoteRecoverySettings__delivery_note">Kommandoer kommer frem når telefonen er på nett. Collie Pack kan vise at en kommando ble sendt, men ikke at telefonen utførte den. En sletting du avbryter kan fortsatt utføres i løpet av rundt 6 timer hvis den allerede er sendt.</string>
     <string name="RemoteRecoverySettings__scan_instructions">Skann koden som Collie Pack viser under Fjernlås og sletting.</string>

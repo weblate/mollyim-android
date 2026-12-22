@@ -2,7 +2,7 @@
 <resources>
     <string name="RemoteRecoverySettings__title">ਰਿਮੋਟ ਲੌਕ ਅਤੇ ਮਿਟਾਉਣਾ</string>
     <string name="RemoteRecoverySettings__summary">ਕੰਪਿਊਟਰ ਤੋਂ Collie ਲੌਕ ਕਰੋ ਜਾਂ ਡੇਟਾ ਮਿਟਾਓ।</string>
-    <string name="RemoteRecoverySettings__description">ਫ਼ੋਨ ਗੁਆਚਣ \'ਤੇ, ਕੰਪਿਊਟਰ ਦੇ Collie Pack ਨਾਲ Collie ਲੌਕ ਕਰੋ ਜਾਂ ਸਾਰਾ ਡੇਟਾ ਮਿਟਾਓ। Signal ਤੋਂ ਅਨਲਿੰਕ ਕਰਨ ਤੋਂ ਬਾਅਦ ਵੀ ਇਹ ਕੰਮ ਕਰਦਾ ਹੈ।</string>
+    <string name="RemoteRecoverySettings__description">ਫ਼ੋਨ ਗੁਆਚਣ \'ਤੇ, ਕੰਪਿਊਟਰ ਦੇ Collie Pack ਨਾਲ Collie ਲੌਕ ਕਰੋ ਜਾਂ ਇਸਦਾ ਸਾਰਾ ਡੇਟਾ ਮਿਟਾਓ। Signal ਤੋਂ ਅਨਲਿੰਕ ਕਰਨ ਤੋਂ ਬਾਅਦ ਵੀ ਇਹ ਕੰਮ ਕਰਦਾ ਹੈ।</string>
     <string name="RemoteRecoverySettings__auth_prompt">ਰਿਮੋਟ ਲੌਕ ਤੇ ਮਿਟਾਉਣਾ ਬਦਲਣ ਲਈ ਅਨਲੌਕ ਕਰੋ</string>
     <string name="RemoteRecoverySettings__scan">Collie Pack ਤੋਂ ਕੋਡ ਸਕੈਨ ਕਰੋ</string>
     <string name="RemoteRecoverySettings__scan_summary">Collie Pack ਵਿੱਚ, ਰਿਮੋਟ ਲੌਕ ਅਤੇ ਮਿਟਾਉਣਾ ਖੋਲ੍ਹ ਕੇ ਫ਼ੋਨ ਜੋੜੋ ਚੁਣੋ।</string>
@@ -32,7 +32,7 @@
     <string name="RemoteRecoverySettings__copied">ਕਾਪੀ ਕੀਤਾ ਗਿਆ</string>
     <string name="RemoteRecoverySettings__remove">ਪੇਅਰਿੰਗ ਹਟਾਓ</string>
     <string name="RemoteRecoverySettings__remove_confirm_title">ਪੇਅਰਿੰਗ ਹਟਾਉਣੀ ਹੈ?</string>
-    <string name="RemoteRecoverySettings__remove_confirm_body">ਤੁਹਾਡਾ ਕੰਪਿਊਟਰ ਹੁਣ ਇਸ ਫ਼ੋਨ \'ਤੇ Collie ਲੌਕ ਜਾਂ ਡੇਟਾ ਮਿਟਾ ਨਹੀਂ ਸਕੇਗਾ।</string>
+    <string name="RemoteRecoverySettings__remove_confirm_body">ਤੁਹਾਡਾ ਕੰਪਿਊਟਰ ਹੁਣ ਇਸ ਫ਼ੋਨ \'ਤੇ Collie ਲੌਕ ਜਾਂ ਇਸਦਾ ਡੇਟਾ ਮਿਟਾ ਨਹੀਂ ਸਕੇਗਾ।</string>
     <string name="RemoteRecoverySettings__remove_confirm_action">ਹਟਾਓ</string>
     <string name="RemoteRecoverySettings__delivery_note">ਕਮਾਂਡ ਫ਼ੋਨ ਆਨਲਾਈਨ ਹੋਣ \'ਤੇ ਪਹੁੰਚਦੇ ਹਨ। Collie Pack ਕਮਾਂਡ ਭੇਜੇ ਜਾਣ ਬਾਰੇ ਦੱਸਦਾ ਹੈ, ਪਰ ਇਹ ਨਹੀਂ ਕਿ ਫ਼ੋਨ ਨੇ ਉਸਨੂੰ ਲਾਗੂ ਕੀਤਾ। ਜੇ ਇਹ ਪਹਿਲਾਂ ਹੀ ਭੇਜਿਆ ਜਾ ਚੁੱਕਾ ਹੋਵੇ, ਤਾਂ ਰੱਦ ਕੀਤਾ ਮਿਟਾਉਣਾ ਫਿਰ ਵੀ ਲਗਭਗ 6 ਘੰਟਿਆਂ ਤੱਕ ਚੱਲ ਸਕਦਾ ਹੈ।</string>
     <string name="RemoteRecoverySettings__scan_instructions">Collie Pack ਵਿੱਚ ਰਿਮੋਟ ਲੌਕ ਅਤੇ ਮਿਟਾਉਣਾ ਹੇਠ ਦਿਸਦਾ ਕੋਡ ਸਕੈਨ ਕਰੋ।</string>

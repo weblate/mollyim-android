@@ -2,7 +2,7 @@
 <resources>
     <string name="RemoteRecoverySettings__title">தொலை பூட்டும் அழிப்பும்</string>
     <string name="RemoteRecoverySettings__summary">கணினியிலிருந்து Collie-ஐப் பூட்டவும் அல்லது தரவை அழிக்கவும்.</string>
-    <string name="RemoteRecoverySettings__description">இத்தொலைபேசி தொலைந்தால், கணினியின் Collie Pack மூலம் Collie-ஐப் பூட்டலாம் அல்லது தரவை அழிக்கலாம். Signal-இலிருந்து இணைப்பை நீக்கிய பின்னும் இது இயங்கும்.</string>
+    <string name="RemoteRecoverySettings__description">இத்தொலைபேசி தொலைந்தால், கணினியின் Collie Pack மூலம் Collie-ஐப் பூட்டலாம் அல்லது அதன் எல்லாத் தரவையும் அழிக்கலாம். Signal-இலிருந்து இணைப்பை நீக்கிய பின்னும் இது இயங்கும்.</string>
     <string name="RemoteRecoverySettings__auth_prompt">தொலை பூட்டும் அழிப்பும் மாற்றத் திறக்கவும்</string>
     <string name="RemoteRecoverySettings__scan">Collie Pack குறியீட்டை ஸ்கேன் செய்</string>
     <string name="RemoteRecoverySettings__scan_summary">Collie Pack-இல் தொலை பூட்டும் அழிப்பும் திறந்து தொலைபேசி சேர் தேர்க.</string>
