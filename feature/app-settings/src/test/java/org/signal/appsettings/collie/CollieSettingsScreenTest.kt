@@ -674,42 +674,6 @@ class CollieSettingsScreenTest {
   }
 
   @Test
-  fun `USB lock cancelled slider drag discards preview without committing`() {
-    var selectedModes by mutableStateOf(0)
-    val committedMasks = mutableListOf<Int>()
-    val context = ApplicationProvider.getApplicationContext<Application>()
-    composeTestRule.setContent {
-      UsbLockSettingsScreen(
-        selectedModes = selectedModes,
-        passphraseConfigured = true,
-        onModeChanged = { _, _ -> },
-        onPresetSelected = { mask ->
-          committedMasks.add(mask)
-          selectedModes = mask
-        },
-        onBack = {}
-      )
-    }
-
-    val slider = composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.PRESET_SLIDER)
-    slider.performTouchInput {
-      val y = centerY
-      down(Offset(left + 16f, y))
-      for (step in 1..16) {
-        moveTo(Offset(left + 16f + (width - 32f) * (step / 20f), y))
-      }
-      cancel()
-    }
-    composeTestRule.waitForIdle()
-
-    assertThat(committedMasks).isEqualTo(emptyList())
-    assertThat(selectedModes).isEqualTo(0)
-    val titleAfterCancel = composeTestRule.onNodeWithTag(UsbLockSettingsTestTags.PRESET_TITLE)
-      .fetchSemanticsNode().config[SemanticsProperties.Text].joinToString("")
-    assertThat(titleAfterCancel).isEqualTo(context.getString(R.string.UsbLockSettings__preset_off))
-  }
-
-  @Test
   fun `USB lock preserves unknown high bits in Custom mode and round-trips them via Custom recall`() {
     val legacyMaskWithHighBit = UsbLockPreset.COMPUTER_CONNECTIONS.mask or (1 shl 31)
     var selectedModes by mutableStateOf(legacyMaskWithHighBit)

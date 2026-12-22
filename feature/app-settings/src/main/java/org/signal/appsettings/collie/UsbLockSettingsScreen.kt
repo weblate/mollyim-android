@@ -9,6 +9,7 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.DragInteraction
+import androidx.compose.foundation.interaction.Interaction
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -416,17 +417,7 @@ private fun UsbLockPresetCard(
     stringResource(activePreset.description)
   }
 
-  val interactionSource = remember { MutableInteractionSource() }
-  var dragCancelled by remember { mutableStateOf(false) }
-  LaunchedEffect(interactionSource) {
-    interactionSource.interactions.collect { interaction ->
-      when (interaction) {
-        is DragInteraction.Start -> dragCancelled = false
-        is DragInteraction.Cancel -> dragCancelled = true
-        is DragInteraction.Stop -> dragCancelled = false
-      }
-    }
-  }
+  val interactionSource = remember { SliderInteractionSource() }
   val sliderColors = if (isCustomActive) {
     val neutralTrack = MaterialTheme.colorScheme.surfaceContainerHighest
     val neutralTick = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
@@ -566,8 +557,7 @@ private fun UsbLockPresetCard(
           onDragPreview(index)
         },
         onValueChangeFinished = {
-          onDragFinished(dragCancelled)
-          dragCancelled = false
+          onDragFinished(interactionSource.consumeDragCancelled())
         },
         valueRange = 0f..UsbLockPreset.entries.lastIndex.toFloat(),
         steps = UsbLockPreset.entries.size - 2,
@@ -647,6 +637,35 @@ private fun UsbLockPresetCard(
           }
         }
       }
+    }
+  }
+}
+
+/**
+ * Records a cancelled drag while the interaction is being emitted. The slider calls `onValueChangeFinished` straight
+ * after emitting, before a coroutine collecting [interactions] would resume.
+ */
+private class SliderInteractionSource(
+  private val delegate: MutableInteractionSource = MutableInteractionSource()
+) : MutableInteractionSource by delegate {
+  private var dragCancelled = false
+
+  override suspend fun emit(interaction: Interaction) {
+    record(interaction)
+    delegate.emit(interaction)
+  }
+
+  override fun tryEmit(interaction: Interaction): Boolean {
+    record(interaction)
+    return delegate.tryEmit(interaction)
+  }
+
+  fun consumeDragCancelled(): Boolean = dragCancelled.also { dragCancelled = false }
+
+  private fun record(interaction: Interaction) {
+    when (interaction) {
+      is DragInteraction.Start -> dragCancelled = false
+      is DragInteraction.Cancel -> dragCancelled = true
     }
   }
 }
