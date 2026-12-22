@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupAdmission__refresh_membership">Vérifier les membres</string>
+    <string name="MessageRequestBottomView_group_admission_checking">Vos paramètres d’invitation de groupe mettent ce groupe en attente jusqu’à la vérification de ses membres. Vérifiez la liste des membres avant de le rejoindre.</string>
+    <string name="MessageRequestBottomView_group_admission_review">Vos paramètres d’invitation de groupe ont mis ce groupe en attente de vérification. Acceptez pour le rejoindre et partager votre nom et votre photo avec ses membres.</string>
+</resources>

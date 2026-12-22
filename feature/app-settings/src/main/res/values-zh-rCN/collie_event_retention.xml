@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ManageStorageSettings__expire_timer_notices">自动删除计时器变更提示</string>
+    <string name="ManageStorageSettings__expire_timer_notices_description">在此设备上，新提示会在其所宣布的计时器到期后自动删除。关闭计时器的提示将沿用之前的计时器。您可以在每个聊天中单独覆盖此设置。</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CallPermissions__calling_restricted">根据您当前的通话权限，无法发起通话。请检查“设置 → Collie → 安全强化 → 通话”。</string>
+    <string name="CallPermissions__calling_disabled_on_device">此设备已禁用通话</string>
+    <string name="CallPermissions__starting_call">正在发起通话…</string>
+</resources>

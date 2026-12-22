@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieHowlDebugLog__upload_action">Envoi chiffré</string>
+    <string name="CollieHowlDebugLog__dialog_title">Envoi chiffré du journal de débogage</string>
+    <string name="CollieHowlDebugLog__dialog_message">Votre journal de débogage épuré est compressé (gzip) et chiffré sur cet appareil avec age v1 (X25519) avant d’être envoyé à une boîte de dépôt Collie Howl configurée (5 Mio max.).</string>
+    <string name="CollieHowlDebugLog__endpoint_hint">URL de la boîte de dépôt (HTTPS)</string>
+    <string name="CollieHowlDebugLog__recipient_hint">Clé publique age du destinataire (age1…)</string>
+    <string name="CollieHowlDebugLog__key_id_hint">ID de clé (facultatif ; destinataire par défaut)</string>
+    <string name="CollieHowlDebugLog__upload_confirm">Chiffrer et envoyer</string>
+    <string name="CollieHowlDebugLog__receipt_title">Journal de débogage chiffré envoyé</string>
+    <string name="CollieHowlDebugLog__receipt_subtitle">Expire le %1$s · %2$s</string>
+    <string name="CollieHowlDebugLog__copy_id">Copier l’ID</string>
+    <string name="CollieHowlDebugLog__copy_receipt">Copier les détails</string>
+    <string name="CollieHowlDebugLog__clipboard_id_label">ID de reçu du journal Howl</string>
+    <string name="CollieHowlDebugLog__clipboard_details_label">Reçu du journal Howl</string>
+    <string name="CollieHowlDebugLog__error_invalid_config">Saisissez une URL HTTPS valide de boîte de dépôt, une clé publique age1… et un ID de clé.</string>
+    <string name="CollieHowlDebugLog__error_too_large">Le journal chiffré dépasse la limite de 5 Mio. Enregistrez-le ou partagez-le localement.</string>
+    <string name="CollieHowlDebugLog__error_redirect">Envoi refusé : l’URL de la boîte de dépôt a renvoyé une redirection HTTP.</string>
+    <string name="CollieHowlDebugLog__error_rate_limited">La boîte de dépôt a limité la fréquence de cet envoi. Patientez puis réessayez.</string>
+    <string name="CollieHowlDebugLog__error_quota">Le quota de stockage de la boîte de dépôt est plein. Enregistrez ou partagez le journal localement.</string>
+    <string name="CollieHowlDebugLog__error_network">Impossible de joindre la boîte de dépôt avec les paramètres réseau de Collie. Veuillez réessayer.</string>
+    <string name="CollieHowlDebugLog__error_upload">Échec de l’envoi chiffré du journal. Vérifiez les informations de la boîte de dépôt et réessayez.</string>
+</resources>

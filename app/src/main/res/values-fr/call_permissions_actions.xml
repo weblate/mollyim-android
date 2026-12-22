@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CallPermissions__calling_restricted">Les appels sont indisponibles selon vos autorisations d’appel actuelles. Vérifiez Paramètres → Collie → Sécurité renforcée → Appels.</string>
+    <string name="CallPermissions__calling_disabled_on_device">Les appels sont désactivés sur cet appareil</string>
+    <string name="CallPermissions__starting_call">Lancement de l’appel…</string>
+</resources>

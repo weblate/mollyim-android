@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupMediaSelection__title">选择此备份包含的媒体</string>
+    <string name="BackupMediaSelection__description">消息文字、配文、贴纸消息和聊天壁纸都会保留。排除的消息附件在恢复后会显示为不可用。</string>
+    <string name="BackupMediaSelection__none_selected">此备份将不包含下列任何消息媒体类别。</string>
+    <string name="BackupMediaSelection__photos">照片和图片预览</string>
+    <string name="BackupMediaSelection__videos">视频</string>
+    <string name="BackupMediaSelection__audio">音频和语音消息</string>
+    <string name="BackupMediaSelection__files">其他文件</string>
+    <string name="BackupMediaSelection__connection_changed">Barkup 连接已变更，请重新打开 Barkup 以开始备份。</string>
+    <string name="BackupMediaSelection__queueing">正在将备份加入队列…</string>
+    <string name="BackupMediaSelection__rotation_in_progress">正在更新备份恢复密钥，请在更新完成后重试。</string>
+    <string name="BackupMediaSelection__queue_failed">无法将备份加入队列，请重试。</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieRegistrationDebugLog__title">Journal de débogage</string>
+    <string name="CollieRegistrationDebugLog__body">Enregistrez une copie de votre journal de débogage. Vous pourrez la partager avec l’assistance Collie si vous le souhaitez.</string>
+    <string name="CollieRegistrationDebugLog__open_debug_log">Ouvrir le journal</string>
+    <string name="CollieRegistrationDebugLog__open_collie_support">Ouvrir l’assistance Collie</string>
+    <string name="CollieRegistrationDebugLog__no_thanks">Non merci</string>
+</resources>

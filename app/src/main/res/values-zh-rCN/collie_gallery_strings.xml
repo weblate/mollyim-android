@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ConversationGallery_could_not_open_selected_media">无法打开所选媒体，请重新选择文件。</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StickerImport_create">创建贴纸包</string>
+    <string name="StickerImport_title">贴纸包名称</string>
+    <string name="StickerImport_author">作者</string>
+    <string name="StickerImport_emoji">贴纸 %1$d 对应的表情</string>
+    <string name="StickerImport_publish">上传贴纸包</string>
+    <string name="StickerImport_uploading">正在上传贴纸包…</string>
+    <string name="StickerImport_created">贴纸包已上传。</string>
+    <string name="StickerImport_failed">无法上传贴纸包，请重试。</string>
+    <string name="StickerImport_invalid_selection">无法使用所选图片。请选择最多 200 张静态 PNG 或 WebP 图片。</string>
+</resources>

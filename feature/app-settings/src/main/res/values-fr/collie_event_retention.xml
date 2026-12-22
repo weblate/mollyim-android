@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ManageStorageSettings__expire_timer_notices">Supprimer les avis de délai éphémère</string>
+    <string name="ManageStorageSettings__expire_timer_notices_description">Sur cet appareil, les nouveaux avis expirent après le délai annoncé. Ceux qui désactivent le délai utilisent le délai précédent. Modifiable par conversation.</string>
+</resources>

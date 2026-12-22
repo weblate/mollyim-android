@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaOverviewScreen__remove_attachment">移除附件，保留消息</string>
+    <string name="MediaOverviewScreen__remove_files">移除文件</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_title">
+        <item quantity="other">移除附件？</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_message">
+        <item quantity="other">要从此设备上的消息中移除这 %1$d 个附件吗？消息、文字和表情回应都会保留，并显示“附件已移除”标记。\n\n此操作在此设备上无法撤销。其他设备、其他消息、编辑历史和现有备份中的副本都会保留。</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_button">
+        <item quantity="other">移除附件</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__removing_attachments">
+        <item quantity="other">正在移除附件…</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_complete">
+        <item quantity="other">消息已保留</item>
+    </plurals>
+    <string name="MediaOverviewScreen__remove_attachments_partial">部分附件已保留</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_error">
+        <item quantity="other">无法移除附件</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_result">
+        <item quantity="other">已移除 %1$d / %2$d 个附件。您的消息和文字已保留。</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_skipped">
+        <item quantity="other">%1$d 个附件已被移除或不再符合条件，%2$d 个无法移除。您可以选择其余文件后重试。</item>
+    </plurals>
+</resources>

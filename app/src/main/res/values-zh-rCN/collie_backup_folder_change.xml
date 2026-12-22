@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupFolderChange__changed">新备份将保存至此文件夹，之前的备份仍保留在原文件夹中。</string>
+    <string name="BackupFolderChange__changed_round_sync">新备份将保存至此文件夹，之前的备份仍保留在原文件夹中。请更新您的 Round Sync 任务以从新文件夹复制。</string>
+    <string name="BackupFolderChange__failed">Collie 无法保存到该文件夹，您的备份文件夹未更改。</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSwipeToReply__title">Glisser pour répondre</string>
+    <string name="CollieSwipeToReply__left">Glisser à gauche</string>
+    <string name="CollieSwipeToReply__right">Glisser à droite</string>
+    <string name="CollieSwipeToReply__left_short">Gauche</string>
+    <string name="CollieSwipeToReply__right_short">Droite</string>
+</resources>

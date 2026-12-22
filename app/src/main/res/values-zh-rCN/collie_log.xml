@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieLog__title">项目日志</string>
+    <string name="CollieWhatsNew__tab_this_update">本次更新</string>
+    <string name="CollieWhatsNew__tab_project_log">项目日志</string>
+    <string name="CollieWhatsNew__see_project_log">查看全部变更</string>
+    <string name="CollieLog__intro">本应用的变更记录，按最新顺序排列。</string>
+    <string name="CollieLog__development_build">开发构建</string>
+    <string name="CollieLog__unavailable">此版本的发行说明不可用。</string>
+    <string name="CollieLog__no_changes">此构建暂无变更记录。</string>
+    <string name="CollieLog__your_version">您的版本</string>
+    <plurals name="CollieLog__changes">
+        <item quantity="other">%1$d 项变更</item>
+    </plurals>
+    <string name="CollieLog__expand">显示变更</string>
+    <string name="CollieLog__collapse">隐藏变更</string>
+    <string name="CollieLog__details_on_github">在 GitHub 查看详情</string>
+    <string name="CollieLog__links_note">详情将在您的浏览器中打开 GitHub 页面，不会使用 Collie 的代理。</string>
+    <string name="CollieLog__topic_setup">设置</string>
+    <string name="CollieLog__topic_push">推送</string>
+    <string name="CollieLog__topic_notifications">通知</string>
+    <string name="CollieLog__topic_backups">备份</string>
+    <string name="CollieLog__topic_privacy">隐私</string>
+    <string name="CollieLog__topic_security">安全</string>
+    <string name="CollieLog__topic_updates">更新</string>
+    <string name="CollieLog__topic_settings">设置</string>
+    <string name="CollieLog__topic_devices">已关联设备</string>
+    <string name="CollieLog__topic_look">外观</string>
+    <string name="CollieLog__topic_signal">Signal</string>
+    <string name="CollieLog__topic_fixes">修复</string>
+</resources>

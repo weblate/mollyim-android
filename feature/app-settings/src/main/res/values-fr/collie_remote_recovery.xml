@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RemoteRecoverySettings__title">Verrouillage et effacement à distance</string>
+    <string name="RemoteRecoverySettings__summary">Verrouillez Collie ou effacez ses données depuis votre ordinateur.</string>
+    <string name="RemoteRecoverySettings__description">Si vous perdez ce téléphone, utilisez Collie Pack sur votre ordinateur pour verrouiller Collie ou effacer toutes ses données. Cela fonctionne même après avoir dissocié ce téléphone de Signal.</string>
+    <string name="RemoteRecoverySettings__auth_prompt">Déverrouiller pour modifier ce réglage</string>
+    <string name="RemoteRecoverySettings__scan">Scanner le code de Collie Pack</string>
+    <string name="RemoteRecoverySettings__scan_summary">Dans Collie Pack, ouvrez Verrouillage et effacement à distance puis choisissez Ajouter un téléphone.</string>
+    <string name="RemoteRecoverySettings__enter_key">Saisir le code</string>
+    <string name="RemoteRecoverySettings__key_dialog_title">Code de Collie Pack</string>
+    <string name="RemoteRecoverySettings__key_dialog_label">Code</string>
+    <string name="RemoteRecoverySettings__invalid_key">Ce code ne vient pas de Collie Pack.</string>
+    <string name="RemoteRecoverySettings__key_dialog_action">Jumeler</string>
+    <string name="RemoteRecoverySettings__old_pairing">Ce téléphone utilise encore l’ancienne configuration. Jumelez-le de nouveau pour la remplacer.</string>
+    <string name="RemoteRecoverySettings__status_choose">Jumelé. Choisissez ce que votre ordinateur peut faire.</string>
+    <string name="RemoteRecoverySettings__status_address">En attente d’une adresse de votre appli push.</string>
+    <string name="RemoteRecoverySettings__status_approve">Approuvez ce téléphone dans Collie Pack. Vérifiez qu’il affiche le même code téléphone.</string>
+    <string name="RemoteRecoverySettings__status_ready">Prêt</string>
+    <string name="RemoteRecoverySettings__status_title">État</string>
+    <string name="RemoteRecoverySettings__phone_code">Code téléphone</string>
+    <string name="RemoteRecoverySettings__computer_code">Code ordinateur</string>
+    <string name="RemoteRecoverySettings__lock_title">Verrouillage à distance</string>
+    <string name="RemoteRecoverySettings__lock_summary">Verrouiller Collie. Votre phrase secrète le rouvre.</string>
+    <string name="RemoteRecoverySettings__lock_requires_passphrase">Activez d’abord le verrouillage par phrase secrète dans Confidentialité.</string>
+    <string name="RemoteRecoverySettings__erase_title">Effacement à distance</string>
+    <string name="RemoteRecoverySettings__erase_summary">Effacer définitivement toutes les données Collie de ce téléphone.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_title">Autoriser l’effacement à distance ?</string>
+    <string name="RemoteRecoverySettings__erase_confirm_body">Votre ordinateur pourra effacer tous les messages, clés et paramètres Collie de ce téléphone sans demander confirmation ici. Cette action est irréversible. Les sauvegardes Signal sont séparées et ne sont pas créées automatiquement.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_action">Autoriser</string>
+    <string name="RemoteRecoverySettings__copy_details">Copier les détails de jumelage</string>
+    <string name="RemoteRecoverySettings__copy_details_summary">Collez-les dans Collie Pack si le téléphone n’y apparaît pas.</string>
+    <string name="RemoteRecoverySettings__copied">Copié</string>
+    <string name="RemoteRecoverySettings__remove">Supprimer le jumelage</string>
+    <string name="RemoteRecoverySettings__remove_confirm_title">Supprimer le jumelage ?</string>
+    <string name="RemoteRecoverySettings__remove_confirm_body">Votre ordinateur ne pourra plus verrouiller Collie ni effacer ses données sur ce téléphone.</string>
+    <string name="RemoteRecoverySettings__remove_confirm_action">Retirer</string>
+    <string name="RemoteRecoverySettings__delivery_note">Les commandes arrivent lorsque le téléphone est en ligne. Collie Pack peut indiquer qu’une commande a été envoyée, mais pas qu’elle a été exécutée. Un effacement annulé peut encore s’exécuter pendant environ 6 heures s’il avait déjà été envoyé.</string>
+    <string name="RemoteRecoverySettings__scan_instructions">Scannez le code affiché par Collie Pack sous Verrouillage et effacement à distance.</string>
+    <string name="RemoteRecoverySettings__error_no_push">Configurez d’abord les notifications push dans Collie.</string>
+    <string name="RemoteRecoverySettings__error_no_account">Inscrivez ou associez d’abord Signal sur ce téléphone.</string>
+    <string name="RemoteRecoverySettings__error_save_failed">La modification n’a pas pu être enregistrée. Réessayez.</string>
+</resources>

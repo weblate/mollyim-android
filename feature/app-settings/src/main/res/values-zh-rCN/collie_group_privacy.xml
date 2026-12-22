@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__privacy">隐私</string>
+    <string name="GroupPrivacySettings__title">群组</string>
+    <string name="GroupPrivacySettings__summary">选择谁将您加入新群组时需要在此设备上由您审核。</string>
+    <string name="GroupPrivacySettings__who_can_add">谁可以无需审核直接添加我？</string>
+    <string name="GroupPrivacySettings__signal_default">保持 Signal 默认行为</string>
+    <string name="GroupPrivacySettings__signal_default_description">对您信任的人和群组沿用 Signal 的常规检查。</string>
+    <string name="GroupPrivacySettings__contacts">此设备上的联系人</string>
+    <string name="GroupPrivacySettings__contacts_description">允许保存在此设备通讯录中的人直接添加您，其他人需经您审核。</string>
+    <string name="GroupPrivacySettings__selected">仅我选择的人</string>
+    <string name="GroupPrivacySettings__selected_description">仅允许下方列出的人直接添加您，其他所有人都需经您审核。</string>
+    <string name="GroupPrivacySettings__ask">每次询问</string>
+    <string name="GroupPrivacySettings__ask_description">在此设备上使用新群组前，先审核每次新的入群添加。</string>
+    <string name="GroupPrivacySettings__local_scope">这些控制仅适用于此 Collie 安装。它们无法阻止别人在服务端添加您的账号，也不会改变您其他已关联设备的行为。</string>
+    <string name="GroupPrivacySettings__review_scope">更改此设置后，已暂缓待审核的群组仍会保持暂缓。请打开群组进行审核。原本就需要您“接受”的邀请，即使来自您选择的人，也仍需您批准。</string>
+    <string name="GroupPrivacySettings__contacts_permission">通讯录权限已关闭。Collie 无法验证谁保存在此设备上，因此新的入群添加都需要您审核。您可以在 Android 应用权限中允许访问通讯录。</string>
+    <string name="GroupPrivacySettings__unknown_actor">如果 Collie 无法识别是谁添加了您，该群组将需要您审核。选择某人绝不会覆盖屏蔽设置。</string>
+    <string name="GroupPrivacySettings__chosen_people">已选人员</string>
+    <string name="GroupPrivacySettings__choose_people">选择人员</string>
+    <string name="GroupPrivacySettings__choose_people_description">添加您认识的已注册用户。您可以在下方移除。</string>
+    <string name="GroupPrivacySettings__empty_list">未选择任何人。新的入群添加都需要您审核。</string>
+    <string name="GroupPrivacySettings__unavailable_person">不可用的联系人</string>
+    <string name="GroupPrivacySettings__contact_details_unavailable">联系人详情不可用</string>
+    <string name="GroupPrivacySettings__person_ineligible">当前不符合条件，此人的入群添加仍需审核。</string>
+    <string name="GroupPrivacySettings__remove_person">从已选人员中移除 %1$s</string>
+    <string name="GroupPrivacySettings__loading">正在加载群组控制…</string>
+    <string name="GroupPrivacySettings__saving">正在保存…</string>
+    <string name="GroupPrivacySettings__load_failed">无法加载群组控制，请重试。</string>
+    <string name="GroupPrivacySettings__save_failed">无法保存此更改，页面仍显示之前的设置。</string>
+    <string name="GroupPrivacySettings__retry">重试</string>
+    <string name="ChooseGroupPeople__description">选择当开启“仅我选择的人”时可无需审核直接添加您的已注册用户。这不会向对方发送消息。</string>
+    <string name="ChooseGroupPeople__add">添加人员</string>
+    <plurals name="ChooseGroupPeople__selected">
+        <item quantity="other">已选择 %1$d 人</item>
+    </plurals>
+    <string name="ChooseGroupPeople__ineligible">请选择具有已知 Signal 身份的已注册个人。已屏蔽或隐藏的用户、您自己的账号以及群组无法添加。</string>
+    <string name="ChooseGroupPeople__identity_changed">某个所选人员的身份或状态已变更。请返回并重新选择。未添加任何人。</string>
+    <string name="ChooseGroupPeople__save_failed">无法确认此更改是否已保存。请返回重新加载列表后再重试。</string>
+</resources>

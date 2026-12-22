@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupSchedule__title">计划与流量使用</string>
+    <string name="BarkupSchedule__chip_unmetered">仅不计流量</string>
+    <string name="BarkupSchedule__chip_charging">充电时</string>
+    <string name="BarkupSchedule__chip_hours">备份时段</string>
+    <string name="BarkupSchedule__advanced">高级条件</string>
+    <string name="BarkupSchedule__start">自 %1$s</string>
+    <string name="BarkupSchedule__end">至 %1$s</string>
+    <string name="BarkupSchedule__local">等待新的本地备份</string>
+    <string name="BarkupSchedule__vpn">允许通过不计流量 Wi-Fi 使用计流量 VPN</string>
+    <string name="BarkupSchedule__manual">手动备份仍会遵守您的流量限制，并等待本地备份完成。</string>
+    <string name="BarkupSchedule__waiting_window">等待进入备份时段</string>
+    <string name="BarkupSchedule__waiting_local">等待本地备份完成</string>
+    <string name="BarkupSchedule__waiting_power">等待充电</string>
+    <string name="BarkupSchedule__waiting_network">等待网络连接</string>
+    <string name="BarkupSchedule__waiting_metered">等待不计流量连接</string>
+</resources>

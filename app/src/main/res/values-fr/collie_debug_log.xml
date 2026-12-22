@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieDebugLog__info_banner">Enregistrez une copie de votre journal de débogage. Vous pourrez la partager avec l’assistance Collie si vous le souhaitez.</string>
+    <string name="CollieDebugLog__open_support">Ouvrir l’assistance Collie</string>
+    <string name="CollieDebugLog__save_button">Enregistrer le journal</string>
+    <string name="CollieDebugLog__share_button">Partager</string>
+    <string name="CollieDebugLog__saved_title">Journal enregistré</string>
+    <string name="CollieDebugLog__saved_subtitle">%1$s · %2$s</string>
+    <string name="CollieDebugLog__open_file">Ouvrir</string>
+    <string name="CollieDebugLog__copy_name">Copier le nom</string>
+    <string name="CollieDebugLog__copied">Copié</string>
+    <string name="CollieDebugLog__error_save">Impossible d’enregistrer le journal de débogage. Veuillez réessayer.</string>
+    <string name="CollieDebugLog__error_share">Impossible de préparer le journal de débogage pour le partage. Veuillez réessayer.</string>
+    <string name="CollieDebugLog__error_no_text_viewer">Aucune appli installée pour ouvrir les fichiers texte.</string>
+    <string name="CollieDebugLog__error_no_browser">Aucun navigateur installé pour ouvrir l’assistance Collie.</string>
+    <string name="CollieDebugLog__dismiss_error">Ignorer</string>
+    <string name="CollieDebugLog__share_chooser_title">Partager le journal de débogage</string>
+    <string name="CollieDebugLog__email_chooser_title">Envoyer un e-mail d’assistance</string>
+    <string name="CollieDebugLog__clipboard_label">Nom du journal de débogage</string>
+    <string name="CollieDebugLog__self_verification_title">Vérification automatique des clés indisponible</string>
+    <string name="CollieDebugLog__self_verification_body">La vérification automatique des clés n’a pas pu aboutir sur cet appareil. Ouvrez votre journal de débogage local pour consulter les détails ou contactez l’assistance Collie.</string>
+    <string name="CollieDebugLog__open_debug_log">Ouvrir le journal</string>
+    <string name="CollieDebugLog__no_thanks">Non merci</string>
+    <string name="CollieDebugLog__contact_support_title">Journal de débogage</string>
+    <string name="CollieDebugLog__contact_support_body">Enregistrez une copie de votre journal de débogage. Vous pourrez la partager avec l’assistance Collie si vous le souhaitez.</string>
+    <string name="CollieDebugLog__help_include_local_log_note">Le journal de débogage reste sur cet appareil tant que vous ne le partagez pas.</string>
+    <string name="CollieDebugLog__help_email_debug_log_attached">Journal de débogage joint : %1$s</string>
+    <string name="CollieDebugLog__help_could_not_prepare_log">Impossible de préparer le journal de débogage. Vous pouvez l’enregistrer depuis Aide → Journal de débogage.</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="SettingsImport__prune">Les messages de plus de %1$s jours seront supprimés lors du prochain nettoyage.</string>
+    <string name="SettingsImport__direct">Le trafic se connectera directement sans proxy.</string>
+    <string name="SettingsImport__orbot">Le trafic passera immédiatement par Orbot. Vérifiez qu’il est actif.</string>
+    <string name="SettingsImport__socks">Le trafic passera immédiatement par %1$s:%2$s. Vérifiez que votre proxy est actif.</string>
+    <string name="SettingsImport__delivery">La réception des notifications passera à %1$s. Vérifiez votre connexion après l’importation.</string>
+    <string name="SettingsImport__round_sync">Les sauvegardes déclencheront la tâche Round Sync de ce téléphone.</string>
+    <string name="SettingsImport__round_sync_setup">Installez Round Sync et sélectionnez une tâche locale pour démarrer la synchronisation.</string>
+    <string name="SettingsImport__wipe_logs">Les journaux de débogage existants seront supprimés.</string>
+    <string name="SettingsImport__backup_auth">Le verrouillage de l’écran ne sera plus demandé pour accéder à la clé de sauvegarde.</string>
+    <string name="SettingsImport__biometrics">Le verrouillage biométrique sera désactivé.</string>
+    <string name="SettingsImport__dormant">Cette règle restera en veille jusqu’à ce que vous activiez le verrouillage par phrase secrète sur ce téléphone.</string>
+    <string name="SettingsImport__translation">La traduction partagera le texte des conversations avec le fournisseur de traduction vérifié sur ce téléphone.</string>
+    <string name="SettingsImport__on_demand">Modifie le moment où le moteur d’appel démarre.</string>
+    <string name="SettingsImport__enable_calls">Réactive les appels sur cet appareil. Confirmez que vous voulez lever la restriction.</string>
+    <string name="SettingsImport__allow_calls">Autorise les appels entrants et met fin à tout appel en cours. Confirmez que vous voulez accorder cette autorisation.</string>
+    <string name="SettingsImport__end_call">Modifier les autorisations d’appel met fin à tout appel en cours.</string>
+</resources>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupHub__title">Hubs de groupes</string>
+    <string name="GroupHub__for_general">Hub de groupes</string>
+    <string name="GroupHub__new">Nouveau hub</string>
+    <string name="GroupHub__edit_rooms">Modifier les salons</string>
+    <string name="GroupHub__edit_rooms_for">Modifier les salons de %1$s</string>
+    <string name="GroupHub__only_on_this_device">Sur cet appareil uniquement</string>
+    <string name="GroupHub__empty_title">Organisez vos groupes liés</string>
+    <string name="GroupHub__empty_body">Regroupez des conversations liées sous un groupe principal.</string>
+    <string name="GroupHub__empty_body_no_groups">Rejoignez un groupe pour créer un hub.</string>
+    <string name="GroupHub__general">Général</string>
+    <string name="GroupHub__rooms">Salons</string>
+    <string name="GroupHub__choose_general_hint">Choisissez le groupe principal de ce hub. Sur cet appareil uniquement.</string>
+    <string name="GroupHub__choose_rooms_hint">Choisissez les salons à ouvrir depuis %1$s. Sur cet appareil uniquement.</string>
+    <string name="GroupHub__search_groups">Trouver un groupe</string>
+    <string name="GroupHub__clear_search">Effacer la recherche</string>
+    <string name="GroupHub__no_search_matches">Aucun groupe trouvé.</string>
+    <string name="GroupHub__no_other_groups">Rejoignez un autre groupe pour l’ajouter ici comme salon.</string>
+    <string name="GroupHub__next">Suivant</string>
+    <string name="GroupHub__no_rooms">Aucun salon ajouté</string>
+    <string name="GroupHub__no_available_general">Choisissez un groupe Signal actif sans hub.</string>
+    <string name="GroupHub__unnamed">Groupe sans nom</string>
+    <string name="GroupHub__group_unavailable">Groupe indisponible</string>
+    <string name="GroupHub__general_unavailable">Général n’est pas disponible pour le partage.</string>
+    <string name="GroupHub__save">Enregistrer</string>
+    <string name="GroupHub__remove">Retirer le hub</string>
+    <string name="GroupHub__remove_body">Retirer ce hub de votre appareil ? Les groupes et leurs messages resteront dans Conversations.</string>
+    <string name="GroupHub__back">Retour</string>
+    <string name="GroupHub__retry">Réessayer</string>
+    <string name="GroupHub__refresh_failed">Impossible d’actualiser les hubs de groupes.</string>
+    <string name="GroupHub__error">Impossible de charger ou modifier les hubs.</string>
+    <string name="GroupHub__share">Partager l’annuaire</string>
+    <string name="GroupHub__destination">Groupe Général : %1$s</string>
+    <string name="GroupHub__share_description">Choisissez les noms de groupes et liens à partager dans Général. Toute personne recevant un lien peut l’utiliser selon les paramètres d’accès du groupe.</string>
+    <string name="GroupHub__include_link">Inclure le lien d’invitation</string>
+    <string name="GroupHub__no_link">Aucun lien d’invitation actif</string>
+    <string name="GroupHub__preview">Aperçu de l’annuaire</string>
+    <string name="GroupHub__directory_heading">Annuaire des groupes</string>
+    <string name="GroupHub__send_description">Ouvrez Général pour envoyer ceci en message. Le délai des messages éphémères de Général s’applique.</string>
+    <string name="GroupHub__open_composer">Ouvrir la zone de saisie</string>
+    <string name="GroupHub__edit_entries">Modifier les entrées</string>
+    <string name="GroupHub__draft_exists">Général a déjà un brouillon. Envoyez-le ou effacez-le d’abord.</string>
+    <string name="GroupHub__directory_changed">Un groupe a changé. Choisissez de nouveau les entrées pour afficher l’annuaire à jour.</string>
+    <string name="GroupHub__unconfigured_subtitle">Organiser les groupes liés sur cet appareil</string>
+    <plurals name="GroupHub__linked_rooms_subtitle">
+        <item quantity="one">%1$d salon associé sur cet appareil</item>
+        <item quantity="other">%1$d salons associés sur cet appareil</item>
+    </plurals>
+    <string name="GroupHub__marked_unread">Non lus</string>
+    <plurals name="GroupHub__rooms_selected">
+        <item quantity="one">%d salon sélectionné</item>
+        <item quantity="other">%d salons sélectionnés</item>
+    </plurals>
+    <plurals name="GroupHub__room_count">
+        <item quantity="one">%d salon</item>
+        <item quantity="other">%d salons</item>
+    </plurals>
+    <plurals name="GroupHub__unread_count">
+        <item quantity="one">%d message non lu</item>
+        <item quantity="other">%d messages non lus</item>
+    </plurals>
+</resources>

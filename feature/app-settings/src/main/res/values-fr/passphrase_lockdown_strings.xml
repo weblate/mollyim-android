@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="PrivacySettingsScreen__screen_off_lock">Verrouiller à l’extinction de l’écran</string>
+    <string name="PrivacySettingsScreen__app_inactivity_lock">Verrouiller après inactivité de Collie</string>
+    <string name="PrivacySettingsScreen__screen_off_timeout">Délai après extinction</string>
+    <string name="PrivacySettingsScreen__app_inactivity_timeout">Délai d’inactivité</string>
+    <string name="PrivacySettingsScreen__lock_immediately">Immédiat</string>
+    <string name="PrivacySettingsScreen__seconds">Secondes</string>
+    <string name="PrivacySettingsScreen__timeout_seconds">%1$d secondes</string>
+</resources>

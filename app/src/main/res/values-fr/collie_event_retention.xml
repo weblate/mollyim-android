@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TimerNoticeRetention__title">Avis de changement de délai</string>
+    <string name="TimerNoticeRetention__description">S’applique uniquement aux nouveaux avis sur cet appareil. Un avis qui désactive le délai utilise le délai précédent.</string>
+    <string name="TimerNoticeRetention__device_default">Défaut de l’appareil</string>
+    <string name="TimerNoticeRetention__device_default_summary">Défaut de l’appareil · %1$s</string>
+    <string name="TimerNoticeRetention__device_default_short">Par défaut</string>
+    <string name="TimerNoticeRetention__keep">Conserver les avis</string>
+    <string name="TimerNoticeRetention__keep_short">Conserver</string>
+    <string name="TimerNoticeRetention__expire">Supprimer automatiquement</string>
+    <string name="TimerNoticeRetention__expire_short">Expirer</string>
+</resources>

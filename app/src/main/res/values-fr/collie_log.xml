@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieLog__title">Journal du projet</string>
+    <string name="CollieWhatsNew__tab_this_update">Cette mise à jour</string>
+    <string name="CollieWhatsNew__tab_project_log">Journal du projet</string>
+    <string name="CollieWhatsNew__see_project_log">Voir tous les changements</string>
+    <string name="CollieLog__intro">Changements récents en premier.</string>
+    <string name="CollieLog__development_build">Build de développement</string>
+    <string name="CollieLog__unavailable">Les notes de version de cette version sont indisponibles.</string>
+    <string name="CollieLog__no_changes">Aucun changement n’a été listé pour cette build.</string>
+    <string name="CollieLog__your_version">Votre version</string>
+    <plurals name="CollieLog__changes">
+        <item quantity="one">%1$d changement</item>
+        <item quantity="other">%1$d changements</item>
+    </plurals>
+    <string name="CollieLog__expand">Afficher les changements</string>
+    <string name="CollieLog__collapse">Masquer les changements</string>
+    <string name="CollieLog__details_on_github">Détails sur GitHub</string>
+    <string name="CollieLog__links_note">Les détails s’ouvrent sur GitHub dans votre navigateur, qui n’utilise pas le proxy de Collie.</string>
+    <string name="CollieLog__topic_setup">Configuration</string>
+    <string name="CollieLog__topic_push">Push</string>
+    <string name="CollieLog__topic_notifications">Notifications</string>
+    <string name="CollieLog__topic_backups">Sauvegardes</string>
+    <string name="CollieLog__topic_privacy">Confidentialité</string>
+    <string name="CollieLog__topic_security">Sécurité</string>
+    <string name="CollieLog__topic_updates">Mises à jour</string>
+    <string name="CollieLog__topic_settings">Paramètres</string>
+    <string name="CollieLog__topic_devices">Appareils associés</string>
+    <string name="CollieLog__topic_look">Apparence</string>
+    <string name="CollieLog__topic_signal">Signal</string>
+    <string name="CollieLog__topic_fixes">Correctifs</string>
+</resources>

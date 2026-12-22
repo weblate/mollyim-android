@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupSchedule__title">Planification et données</string>
+    <string name="BarkupSchedule__chip_unmetered">Non limitée</string>
+    <string name="BarkupSchedule__chip_charging">En charge</string>
+    <string name="BarkupSchedule__chip_hours">Plage horaire</string>
+    <string name="BarkupSchedule__advanced">Conditions avancées</string>
+    <string name="BarkupSchedule__start">De %1$s</string>
+    <string name="BarkupSchedule__end">Jusqu’à %1$s</string>
+    <string name="BarkupSchedule__local">Attendre une nouvelle sauvegarde locale</string>
+    <string name="BarkupSchedule__vpn">Autoriser un VPN limité sur Wi-Fi illimité</string>
+    <string name="BarkupSchedule__manual">Les sauvegardes manuelles respectent vos limites de données et attendent la fin des sauvegardes locales.</string>
+    <string name="BarkupSchedule__waiting_window">En attente de la plage horaire</string>
+    <string name="BarkupSchedule__waiting_local">En attente d’une sauvegarde locale</string>
+    <string name="BarkupSchedule__waiting_power">En attente d’alimentation</string>
+    <string name="BarkupSchedule__waiting_network">En attente d’une connexion</string>
+    <string name="BarkupSchedule__waiting_metered">En attente d’une connexion non limitée</string>
+</resources>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RemoteRecoverySettings__title">远程锁定与擦除</string>
+    <string name="RemoteRecoverySettings__summary">从您的电脑锁定 Collie 或擦除其数据。</string>
+    <string name="RemoteRecoverySettings__description">如果此手机丢失，您可以使用电脑上的 Collie Pack 锁定 Collie 或擦除其全部数据。即使在 Signal 中取消关联此手机后，此功能仍可继续工作。</string>
+    <string name="RemoteRecoverySettings__auth_prompt">解锁以更改远程锁定与擦除</string>
+    <string name="RemoteRecoverySettings__scan">扫描 Collie Pack 中的二维码</string>
+    <string name="RemoteRecoverySettings__scan_summary">在 Collie Pack 中打开“远程锁定与擦除”，选择“添加手机”。</string>
+    <string name="RemoteRecoverySettings__enter_key">改为输入代码</string>
+    <string name="RemoteRecoverySettings__key_dialog_title">来自 Collie Pack 的代码</string>
+    <string name="RemoteRecoverySettings__key_dialog_label">代码</string>
+    <string name="RemoteRecoverySettings__invalid_key">这不是来自 Collie Pack 的代码。</string>
+    <string name="RemoteRecoverySettings__key_dialog_action">配对</string>
+    <string name="RemoteRecoverySettings__old_pairing">此手机仍在使用旧设置，请重新配对以替换。</string>
+    <string name="RemoteRecoverySettings__status_choose">已配对。请选择电脑可以执行的操作。</string>
+    <string name="RemoteRecoverySettings__status_address">正在等待推送应用提供地址。</string>
+    <string name="RemoteRecoverySettings__status_approve">请在 Collie Pack 中批准此手机，并确认两端显示相同的手机代码。</string>
+    <string name="RemoteRecoverySettings__status_ready">就绪</string>
+    <string name="RemoteRecoverySettings__status_title">状态</string>
+    <string name="RemoteRecoverySettings__phone_code">手机代码</string>
+    <string name="RemoteRecoverySettings__computer_code">电脑代码</string>
+    <string name="RemoteRecoverySettings__lock_title">远程锁定</string>
+    <string name="RemoteRecoverySettings__lock_summary">锁定 Collie。使用您的口令可重新打开。</string>
+    <string name="RemoteRecoverySettings__lock_requires_passphrase">请先在隐私设置中开启口令锁。</string>
+    <string name="RemoteRecoverySettings__erase_title">远程擦除</string>
+    <string name="RemoteRecoverySettings__erase_summary">永久擦除此手机上的所有 Collie 数据。</string>
+    <string name="RemoteRecoverySettings__erase_confirm_title">允许远程擦除？</string>
+    <string name="RemoteRecoverySettings__erase_confirm_body">您的电脑将可在不经本机确认的情况下擦除此手机上的所有 Collie 消息、密钥和设置。此操作无法撤销。Signal 备份属于独立功能，不会自动为您创建。</string>
+    <string name="RemoteRecoverySettings__erase_confirm_action">允许</string>
+    <string name="RemoteRecoverySettings__copy_details">复制配对详情</string>
+    <string name="RemoteRecoverySettings__copy_details_summary">如果此手机未出现在 Collie Pack 中，请将详情粘贴过去。</string>
+    <string name="RemoteRecoverySettings__copied">已复制</string>
+    <string name="RemoteRecoverySettings__remove">移除配对</string>
+    <string name="RemoteRecoverySettings__remove_confirm_title">移除配对？</string>
+    <string name="RemoteRecoverySettings__remove_confirm_body">您的电脑将无法再锁定 Collie 或擦除此手机上的数据。</string>
+    <string name="RemoteRecoverySettings__remove_confirm_action">移除</string>
+    <string name="RemoteRecoverySettings__delivery_note">指令会在手机联网时送达。Collie Pack 只能显示指令已发送，无法确认手机是否已执行。已发送的擦除指令即使被取消，仍可能在约 6 小时内执行。</string>
+    <string name="RemoteRecoverySettings__scan_instructions">扫描 Collie Pack 在“远程锁定与擦除”下显示的二维码。</string>
+    <string name="RemoteRecoverySettings__error_no_push">请先在 Collie 中设置推送通知。</string>
+    <string name="RemoteRecoverySettings__error_no_account">请先在此手机上注册或关联 Signal。</string>
+    <string name="RemoteRecoverySettings__error_save_failed">无法保存更改，请重试。</string>
+</resources>

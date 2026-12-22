@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupQr__instructions">在 Collie Pack 中打开“加密备份”，扫描电脑上的二维码或粘贴配对码。请仅连接到您信任的电脑。</string>
+    <string name="BarkupQr__scan">扫描二维码</string>
+    <string name="BarkupQr__stop">关闭相机</string>
+    <string name="BarkupQr__camera">请允许相机权限以扫描二维码，或在下方粘贴配对码。</string>
+    <string name="BarkupQr__restore">从电脑恢复</string>
+    <string name="BarkupQr__scan_restore">扫描电脑上的新二维码。若已开启，恢复可使用其公共通知隧道。请备好您的恢复密钥。</string>
+    <string name="BarkupQr__tunnel">出门在外时，加密备份也可通过 %1$s 传输。</string>
+</resources>

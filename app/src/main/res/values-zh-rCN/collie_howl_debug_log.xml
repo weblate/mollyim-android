@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieHowlDebugLog__upload_action">加密上传</string>
+    <string name="CollieHowlDebugLog__dialog_title">加密上传调试日志</string>
+    <string name="CollieHowlDebugLog__dialog_message">您的脱敏调试日志会先在此设备上使用 gzip 压缩并以 age v1（X25519）加密，然后再上传至已配置的 Collie Howl 投递箱（最大 5 MiB）。</string>
+    <string name="CollieHowlDebugLog__endpoint_hint">投递箱 URL（HTTPS）</string>
+    <string name="CollieHowlDebugLog__recipient_hint">Age 接收方公钥（age1…）</string>
+    <string name="CollieHowlDebugLog__key_id_hint">密钥 ID（可选；默认为接收方）</string>
+    <string name="CollieHowlDebugLog__upload_confirm">加密并上传</string>
+    <string name="CollieHowlDebugLog__receipt_title">加密调试日志已上传</string>
+    <string name="CollieHowlDebugLog__receipt_subtitle">过期时间：%1$s · %2$s</string>
+    <string name="CollieHowlDebugLog__copy_id">复制 ID</string>
+    <string name="CollieHowlDebugLog__copy_receipt">复制详情</string>
+    <string name="CollieHowlDebugLog__clipboard_id_label">Howl 调试日志回执 ID</string>
+    <string name="CollieHowlDebugLog__clipboard_details_label">Howl 调试日志回执</string>
+    <string name="CollieHowlDebugLog__error_invalid_config">请输入有效的 HTTPS 投递箱 URL、age1… 接收方公钥和密钥 ID。</string>
+    <string name="CollieHowlDebugLog__error_too_large">加密调试日志超过 5 MiB 上传限制。请改为本地保存或分享。</string>
+    <string name="CollieHowlDebugLog__error_redirect">由于投递箱 URL 返回了 HTTP 重定向，上传已被拒绝。</string>
+    <string name="CollieHowlDebugLog__error_rate_limited">投递箱限制了此次上传频率。请稍后重试。</string>
+    <string name="CollieHowlDebugLog__error_quota">投递箱存储空间已满。请改为本地保存或分享调试日志。</string>
+    <string name="CollieHowlDebugLog__error_network">无法使用 Collie 的网络设置连接到投递箱，请重试。</string>
+    <string name="CollieHowlDebugLog__error_upload">加密调试日志上传失败，请检查投递箱信息后重试。</string>
+</resources>
