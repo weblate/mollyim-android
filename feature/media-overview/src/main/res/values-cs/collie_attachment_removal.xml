@@ -40,8 +40,8 @@
         <item quantity="other">Přílohy se nepodařilo odebrat</item>
     </plurals>
     <plurals name="MediaOverviewScreen__remove_attachments_result">
-        <item quantity="one">Odebrána %1$d z %2$d přílohy. Vaše zpráva a text zůstaly zachovány.</item>
-        <item quantity="few">Odebrány %1$d z %2$d příloh. Vaše zprávy a text zůstaly zachovány.</item>
+        <item quantity="one">Odebráno %1$d z %2$d přílohy. Vaše zpráva a text zůstaly zachovány.</item>
+        <item quantity="few">Odebráno %1$d z %2$d příloh. Vaše zprávy a text zůstaly zachovány.</item>
         <item quantity="many">Odebráno %1$d z %2$d přílohy. Vaše zprávy a text zůstaly zachovány.</item>
         <item quantity="other">Odebráno %1$d z %2$d příloh. Vaše zprávy a text zůstaly zachovány.</item>
     </plurals>

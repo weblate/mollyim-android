@@ -14,7 +14,7 @@
     <string name="PairingV1__push_server">Serveur push : %1$s</string>
     <string name="PairingV1__distributor_server">Serveur de votre distributeur (%1$s)</string>
     <string name="PairingV1__distributor_server_unknown">Serveur de votre distributeur</string>
-    <string name="PairingV1__unsupported_add_receiver">Le jumelage d’un appareil associé est indisponible dans cette build. Générez un code QR de passerelle sur votre ordinateur.</string>
+    <string name="PairingV1__unsupported_add_receiver">Le jumelage d’un appareil associé est indisponible dans cette version. Générez un code QR de passerelle sur votre ordinateur.</string>
     <string name="PairingV1__linked_device_requires_add_receiver">Ceci est un appareil associé. Jumelez d’abord votre téléphone principal, puis scannez un code QR « Ajouter un appareil associé ».</string>
     <string name="PairingV1__invalid_offer">Ce code QR est invalide. Générez-en un nouveau sur votre ordinateur.</string>
     <string name="PairingV1__invalid_submit_url">Ce code QR contient une adresse d’envoi non sécurisée. Générez-en un nouveau sur votre ordinateur.</string>

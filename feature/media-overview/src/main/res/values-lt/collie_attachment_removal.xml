@@ -40,8 +40,8 @@
         <item quantity="other">Nepavyko pašalinti priedų</item>
     </plurals>
     <plurals name="MediaOverviewScreen__remove_attachments_result">
-        <item quantity="one">Pašalintas %1$d iš %2$d priedo. Jūsų žinutė ir tekstas palikti.</item>
-        <item quantity="few">Pašalinti %1$d iš %2$d priedų. Jūsų žinutės ir tekstas palikti.</item>
+        <item quantity="one">Pašalinta %1$d iš %2$d priedo. Jūsų žinutė ir tekstas palikti.</item>
+        <item quantity="few">Pašalinta %1$d iš %2$d priedų. Jūsų žinutės ir tekstas palikti.</item>
         <item quantity="many">Pašalinta %1$d iš %2$d priedo. Jūsų žinutės ir tekstas palikti.</item>
         <item quantity="other">Pašalinta %1$d iš %2$d priedų. Jūsų žinutės ir tekstas palikti.</item>
     </plurals>

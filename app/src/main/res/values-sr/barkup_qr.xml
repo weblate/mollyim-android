@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="BarkupQr__instructions">У апликацији Collie Pack отворите „Шифроване резервне копије“. Скенирајте код на рачунару или налепите понуду за упаривање. Повежите се само са рачунаром коме верујете.</string>
+    <string name="BarkupQr__instructions">У апликацији Collie Pack отворите „Шифроване резервне копије“. Скенирајте код на рачунару или налепите код за упаривање. Повежите се само са рачунаром коме верујете.</string>
     <string name="BarkupQr__scan">Скенирајте QR код</string>
     <string name="BarkupQr__stop">Затвори камеру</string>
-    <string name="BarkupQr__camera">Дозволите приступ камери да бисте скенирали код или налепите понуду испод.</string>
+    <string name="BarkupQr__camera">Дозволите приступ камери да бисте скенирали код или налепите код за упаривање испод.</string>
     <string name="BarkupQr__restore">Врати са рачунара</string>
     <string name="BarkupQr__scan_restore">Скенирајте нови код на рачунару. Враћање може да користи јавни тунел за обавештења ако је укључен. Нека вам кључ за опоравак буде при руци.</string>
     <string name="BarkupQr__tunnel">Када нисте код куће, шифроване резервне копије могу да пролазе и преко %1$s.</string>

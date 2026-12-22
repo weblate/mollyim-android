@@ -27,7 +27,7 @@
     <string name="CollieCriteria__unsupported_condition">непідтримувана умова</string>
     <string name="CollieCriteria__op_has_any">%1$s: містять щось із %2$s</string>
     <string name="CollieCriteria__op_has_all">%1$s: містять усе з %2$s</string>
-    <string name="CollieCriteria__op_has_none">%1$s: не містять %2$s</string>
+    <string name="CollieCriteria__op_has_none">%1$s: не містять жодного з %2$s</string>
     <string name="CollieCriteria__op_is_empty">немає: %1$s</string>
     <string name="CollieCriteria__op_is_not_empty">є: %1$s</string>
     <string name="CollieCriteria__op_is">%1$s: %2$s</string>
@@ -104,8 +104,8 @@
     <string name="CollieCriteria__value_allow">репости дозволено</string>
     <string name="CollieCriteria__value_unspecified">не вказано</string>
     <string name="CollieCriteria__value_request_not_to">прохання не робити репост</string>
-    <string name="CollieCriteria__value_exact">точно</string>
-    <string name="CollieCriteria__value_approximate">приблизно</string>
+    <string name="CollieCriteria__value_exact">точна</string>
+    <string name="CollieCriteria__value_approximate">приблизна</string>
     <string name="CollieCriteria__value_photo">фото</string>
     <string name="CollieCriteria__value_video">відео</string>
     <string name="CollieCriteria__value_text">текст</string>
@@ -148,16 +148,16 @@
     <string name="CollieRuleBuilder__sort_most_friends_shared">Найбільше друзів поділилися</string>
     <string name="CollieRuleBuilder__sort_nearest_to_area">Найближче до області</string>
     <plurals name="CollieRuleBuilder__matches_chats">
-        <item quantity="one">Підходить %1$d чат із %2$d</item>
-        <item quantity="few">Підходять %1$d чати з %2$d</item>
-        <item quantity="many">Підходить %1$d чатів із %2$d</item>
-        <item quantity="other">Підходить %1$d чату з %2$d</item>
+        <item quantity="one">Підходить %1$d із %2$d чату</item>
+        <item quantity="few">Підходить %1$d із %2$d чатів</item>
+        <item quantity="many">Підходить %1$d із %2$d чатів</item>
+        <item quantity="other">Підходить %1$d із %2$d чатів</item>
     </plurals>
     <plurals name="CollieRuleBuilder__matches_stories">
-        <item quantity="one">Підходить %1$d історія з %2$d</item>
-        <item quantity="few">Підходять %1$d історії з %2$d</item>
-        <item quantity="many">Підходить %1$d історій із %2$d</item>
-        <item quantity="other">Підходить %1$d історії з %2$d</item>
+        <item quantity="one">Підходить %1$d із %2$d історії</item>
+        <item quantity="few">Підходить %1$d із %2$d історій</item>
+        <item quantity="many">Підходить %1$d із %2$d історій</item>
+        <item quantity="other">Підходить %1$d із %2$d історій</item>
     </plurals>
     <string name="CollieRuleBuilder__why_title">Чому це підійшло або ні?</string>
     <string name="CollieRuleBuilder__match">Збіг</string>
@@ -181,7 +181,7 @@
     <string name="CollieRuleBuilder__hidden_muted">Приховано: ця вкладка ховає чати без звуку</string>
     <string name="CollieRuleBuilder__op_has_any">містить щось із</string>
     <string name="CollieRuleBuilder__op_has_all">містить усе з</string>
-    <string name="CollieRuleBuilder__op_has_none">не містить</string>
+    <string name="CollieRuleBuilder__op_has_none">не містить жодного з</string>
     <string name="CollieRuleBuilder__op_is_empty">порожнє</string>
     <string name="CollieRuleBuilder__op_is_not_empty">не порожнє</string>
     <string name="CollieRuleBuilder__op_is">дорівнює</string>

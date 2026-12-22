@@ -14,7 +14,7 @@
     <string name="PairingV1__push_server">Server push: %1$s</string>
     <string name="PairingV1__distributor_server">Uso del server del distributore (%1$s)</string>
     <string name="PairingV1__distributor_server_unknown">Uso del server del distributore</string>
-    <string name="PairingV1__unsupported_add_receiver">L’abbinamento di dispositivi collegati non è disponibile in questa build. Genera un codice QR bridge sul computer.</string>
+    <string name="PairingV1__unsupported_add_receiver">L’abbinamento di dispositivi collegati non è disponibile in questa versione. Genera un codice QR bridge sul computer.</string>
     <string name="PairingV1__linked_device_requires_add_receiver">Questo è un dispositivo collegato. Abbina prima il telefono principale, poi scansiona un codice QR “Aggiungi dispositivo collegato”.</string>
     <string name="PairingV1__invalid_offer">Questo codice QR non è valido. Generane uno nuovo sul computer.</string>
     <string name="PairingV1__invalid_submit_url">Questo codice QR contiene un indirizzo di invio non sicuro. Generane uno nuovo sul computer.</string>

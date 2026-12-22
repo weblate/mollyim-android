@@ -24,7 +24,7 @@
     <string name="CollieCriteria__list_separator">", "</string>
     <string name="CollieCriteria__unsupported_condition">neatbalstīts nosacījums</string>
     <string name="CollieCriteria__op_has_any">%1$s satur jebkuru no %2$s</string>
-    <string name="CollieCriteria__op_has_all">%1$s satur visus no %2$s</string>
+    <string name="CollieCriteria__op_has_all">%1$s satur visu no %2$s</string>
     <string name="CollieCriteria__op_has_none">%1$s nesatur nevienu no %2$s</string>
     <string name="CollieCriteria__op_is_empty">nav: %1$s</string>
     <string name="CollieCriteria__op_is_not_empty">ir: %1$s</string>
@@ -88,10 +88,10 @@
     <string name="CollieCriteria__bool_disappearing_false">gaistošās ziņas ir izslēgtas</string>
     <string name="CollieCriteria__bool_collie_true">tajā ir Collie informācija</string>
     <string name="CollieCriteria__bool_collie_false">tajā nav Collie informācijas</string>
-    <string name="CollieCriteria__bool_location_true">tai ir atrašanās vieta</string>
-    <string name="CollieCriteria__bool_location_false">tai nav atrašanās vietas</string>
-    <string name="CollieCriteria__bool_arrow_true">tai ir virziena bultiņa</string>
-    <string name="CollieCriteria__bool_arrow_false">tai nav virziena bultiņas</string>
+    <string name="CollieCriteria__bool_location_true">tam ir atrašanās vieta</string>
+    <string name="CollieCriteria__bool_location_false">tam nav atrašanās vietas</string>
+    <string name="CollieCriteria__bool_arrow_true">tam ir virziena bultiņa</string>
+    <string name="CollieCriteria__bool_arrow_false">tam nav virziena bultiņas</string>
     <string name="CollieCriteria__value_direct">privāta</string>
     <string name="CollieCriteria__value_group">grupa</string>
     <string name="CollieCriteria__value_note_to_self">Piezīme sev</string>
@@ -176,7 +176,7 @@
     <string name="CollieRuleBuilder__hidden_unread_only">Slēpts: šī cilne rāda tikai nelasītās sarunas</string>
     <string name="CollieRuleBuilder__hidden_muted">Slēpts: šī cilne slēpj klusinātās sarunas</string>
     <string name="CollieRuleBuilder__op_has_any">satur jebkuru no</string>
-    <string name="CollieRuleBuilder__op_has_all">satur visus no</string>
+    <string name="CollieRuleBuilder__op_has_all">satur visu no</string>
     <string name="CollieRuleBuilder__op_has_none">nesatur nevienu no</string>
     <string name="CollieRuleBuilder__op_is_empty">ir tukšs</string>
     <string name="CollieRuleBuilder__op_is_not_empty">nav tukšs</string>

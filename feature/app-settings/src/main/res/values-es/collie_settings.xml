@@ -11,7 +11,7 @@
     <string name="CollieSettings__deleted_message_cleanup_description">Limpia antes la base de datos de chats de este dispositivo tras eliminar o vencer mensajes. Esto no garantiza el borrado total ni elimina copias en copias de seguridad existentes u otros dispositivos.</string>
     <string name="UsbLockSettings__title">Bloqueo USB</string>
     <string name="UsbLockSettings__summary">Elige qué conexiones USB bloquean Collie.</string>
-    <string name="UsbLockSettings__description">Selecciona los eventos que bloquean Collie al iniciarse. Desmarca todas las opciones para desactivar el bloqueo USB. Android puede informar varios eventos por un solo cable y la compatibilidad varía según el dispositivo.</string>
+    <string name="UsbLockSettings__description">Selecciona los eventos que deben bloquear Collie cuando comiencen. Desmarca todas las opciones para desactivar el bloqueo USB. Android puede informar varios eventos por un solo cable y la compatibilidad varía según el dispositivo.</string>
     <string name="UsbLockSettings__requires_passphrase">Configura una frase de contraseña en Privacidad para usar el bloqueo USB.</string>
     <string name="UsbLockSettings__setup_passphrase_title">Frase de contraseña necesaria</string>
     <string name="UsbLockSettings__setup_passphrase_cta">Configurar bloqueo</string>
@@ -31,10 +31,10 @@
     <string name="UsbLockSettings__preset_computer_description">Bloquea por depuración, transferencia de archivos o fotos y anclaje USB.</string>
     <string name="UsbLockSettings__preset_data_tick">Datos</string>
     <string name="UsbLockSettings__preset_data">Conexiones de datos</string>
-    <string name="UsbLockSettings__preset_data_description">También bloquea bases y dispositivos no de audio. Permite solo carga y adaptadores de audio.</string>
+    <string name="UsbLockSettings__preset_data_description">Bloquea también ante bases y dispositivos que no sean de audio. Permite solo carga y adaptadores solo de audio.</string>
     <string name="UsbLockSettings__preset_all_tick">Todo</string>
     <string name="UsbLockSettings__preset_all">Todos los eventos USB</string>
-    <string name="UsbLockSettings__preset_all_description">Bloquea todos los eventos USB compatibles, incluidos carga y dispositivos de audio.</string>
+    <string name="UsbLockSettings__preset_all_description">Bloquea ante todos los eventos USB compatibles, incluidos carga y dispositivos solo de audio.</string>
     <string name="UsbLockSettings__events_heading">Bloquear Collie al detectar</string>
     <string name="UsbLockSettings__events_count">%1$d de %2$d</string>
     <string name="UsbLockSettings__footer_note">Android puede informar varios eventos por un solo cable y la compatibilidad varía según el dispositivo. Cualquier evento marcado puede bloquear Collie.</string>

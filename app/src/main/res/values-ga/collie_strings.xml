@@ -2,7 +2,7 @@
 <resources>
     <string name="NotificationsSettingsFragment__qr_setup_description">Scan cód QR d’athsheoltóra.\n\nCriptíonn CollieSocket brúfhógraí agus nuashonraíonn sé an nasc go huathoibríoch. Seolann MollySocket múscailtí neamhchriptithe agus d’fhéadfadh socrú láimhe a bheith de dhíth arís.</string>
     <string name="NotificationsSettingsFragment__qr_setup_title">Socraigh UnifiedPush</string>
-    <string name="PairingV1__scan_to_switch_distributor">Scan cód QR péireála chun dáiletóir a athrú. Fanann do dháiletóir reatha ceangailte go dtí go n-éiríonn leis an bpéireáil.</string>
+    <string name="PairingV1__scan_to_switch_distributor">Scan cód QR péireála chun dáileoir a athrú. Fanann do dháileoir reatha ceangailte go dtí go n-éiríonn leis an bpéireáil.</string>
     <string name="RelayDisclosureDialog__select_title">Cuir muinín san athsheoltóir?</string>
     <string name="RelayDisclosureDialog__select_confirm">Cuir muinín ann &amp; roghnaigh</string>
     <string name="RelayDisclosureDialog__relay_address">Athsheoltóir: %1$s\n\nMá roghnaíonn tú an t-athsheoltóir seo, ceadaítear don aip seo an dintiúr a chuirtear síos air thíos a sheoladh chuige.</string>
@@ -28,7 +28,7 @@
     <string name="UnifiedPushSettingsFragment__test_push_summary">Tástálann sé seachadadh criptithe CollieSocket trí Signal agus trí do sholáthraí brúfhógraí, ansin ainmníonn sé an chéim a theipeann</string>
     <string name="UnifiedPushSettingsFragment__test_push_running">Á thástáil… tógann sé seo suas le nóiméad</string>
     <string name="UnifiedPushSettingsFragment__test_push_ok">Tá brúfhógraí criptithe ag obair. Fuair do ghuthán deimhniú ó CollieSocket.</string>
-    <string name="UnifiedPushSettingsFragment__test_push_failed_distributor">An chéim a theip: an aip dháiletóra. Níl aon cheann gníomhach nó níor thug sí críochphointe ar bith.</string>
+    <string name="UnifiedPushSettingsFragment__test_push_failed_distributor">An chéim a theip: an aip dháileora. Níl aon cheann gníomhach nó níor thug sí críochphointe ar bith.</string>
     <string name="UnifiedPushSettingsFragment__test_push_failed_signal_send">An chéim a theip: tástáil chriptithe a sheoladh chuig CollieSocket trí Signal. Níorbh fhéidir an tástáil a sheoladh.</string>
     <string name="UnifiedPushSettingsFragment__test_push_failed_colliesocket_or_provider">An chéim a theip: seachadadh criptithe CollieSocket nó an soláthraí brúfhógraí. Seoladh an tástáil trí Signal ach níor tháinig aon deimhniú laistigh de nóiméad.</string>
     <string name="UnifiedPushSettingsFragment__test_push_unavailable">Críochnaigh an phéireáil agus fan le deimhniú brúfhógraí sula dtástálann tú.</string>

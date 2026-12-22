@@ -34,9 +34,9 @@
         <item quantity="other">Није могуће уклонити прилоге</item>
     </plurals>
     <plurals name="MediaOverviewScreen__remove_attachments_result">
-        <item quantity="one">Уклоњен %1$d од %2$d прилога. Порука и текст су сачувани.</item>
-        <item quantity="few">Уклоњена %1$d од %2$d прилога. Поруке и текст су сачувани.</item>
-        <item quantity="other">Уклоњено %1$d од %2$d прилога. Поруке и текст су сачувани.</item>
+        <item quantity="one">Уклоњено прилога: %1$d од %2$d. Порука и текст су сачувани.</item>
+        <item quantity="few">Уклоњено прилога: %1$d од %2$d. Поруке и текст су сачувани.</item>
+        <item quantity="other">Уклоњено прилога: %1$d од %2$d. Поруке и текст су сачувани.</item>
     </plurals>
     <plurals name="MediaOverviewScreen__remove_attachments_skipped">
         <item quantity="one">Већ је уклоњено или више не испуњава услове: %1$d. Није успело уклањање: %2$d. Можете изабрати преостале датотеке и пробати поново.</item>

@@ -11,7 +11,7 @@
     <string name="CollieSettings__deleted_message_cleanup_description">Limpa antes a base de datos de conversas deste dispositivo despois de borrar ou caducar mensaxes. Isto non garante o borrado nin elimina copias existentes noutros dispositivos ou copias de seguranza.</string>
     <string name="UsbLockSettings__title">Bloqueo USB</string>
     <string name="UsbLockSettings__summary">Escolle que conexións USB bloquean Collie.</string>
-    <string name="UsbLockSettings__description">Selecciona os eventos que deben bloquear Collie ao comezar. Deixa todas as opcións desmarcadas para desactivar o bloqueo USB. Android pode informar de varios eventos para un mesmo cable, e a compatibilidade varía segundo o dispositivo.</string>
+    <string name="UsbLockSettings__description">Selecciona os eventos que deben bloquear Collie cando comecen. Deixa todas as opcións desmarcadas para desactivar o bloqueo USB. Android pode informar de varios eventos para un mesmo cable, e a compatibilidade varía segundo o dispositivo.</string>
     <string name="UsbLockSettings__requires_passphrase">Configura unha frase de paso na configuración de Privacidade para usar o bloqueo USB.</string>
     <string name="UsbLockSettings__setup_passphrase_title">Requírese bloqueo por frase de paso</string>
     <string name="UsbLockSettings__setup_passphrase_cta">Configurar frase de paso</string>

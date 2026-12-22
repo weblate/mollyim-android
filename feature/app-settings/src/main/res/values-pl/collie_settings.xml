@@ -31,7 +31,7 @@
     <string name="UsbLockSettings__preset_computer_description">Blokuj przy debugowaniu, przesyłaniu plików lub zdjęć oraz tetheringu USB.</string>
     <string name="UsbLockSettings__preset_data_tick">Dane</string>
     <string name="UsbLockSettings__preset_data">Połączenia danych</string>
-    <string name="UsbLockSettings__preset_data_description">Blokuj też dla stacji dokujących i urządzeń innych niż audio. Zezwalaj na samo ładowanie i adaptery audio.</string>
+    <string name="UsbLockSettings__preset_data_description">Blokuj też dla stacji dokujących i urządzeń innych niż audio. Zezwalaj na samo ładowanie i adaptery tylko audio.</string>
     <string name="UsbLockSettings__preset_all_tick">Wszystko</string>
     <string name="UsbLockSettings__preset_all">Wszystkie zdarzenia USB</string>
     <string name="UsbLockSettings__preset_all_description">Blokuj przy każdym obsługiwanym zdarzeniu USB, w tym ładowaniu i urządzeniach audio.</string>
@@ -57,7 +57,7 @@
     <string name="CollieSettings__protect_backup_key">Chroń kod odzyskiwania kopii</string>
     <string name="CollieSettings__protect_backup_key_description">Wymagaj blokady ekranu telefonu, aby wyświetlić lub zmienić kod odzyskiwania szyfrowanych kopii.</string>
     <string name="CollieSettings__recovery_pin_guard">Wymagaj PIN do zmian odzyskiwania</string>
-    <string name="CollieSettings__recovery_pin_guard_description">Wymagaj obecnego PIN do jego zmiany lub wyłączenia w aplikacji oraz do zmiany tego ustawienia. Pamiętaj swój PIN: „Nie pamiętam PIN” nie omija tej kontroli. Wyłączenie PIN wyłącza też to ustawienie. Chroni to tylko tę aplikację; skopiowane dane odzyskiwania mogą nadal działać bezpośrednio w usłudze.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">Wymagaj obecnego PIN-u do jego zmiany lub wyłączenia w tej aplikacji oraz do włączenia lub wyłączenia tego ustawienia. Pamiętaj swój PIN: „Nie pamiętasz PIN-u?” nie omija tej kontroli. Wyłączenie PIN-u wyłącza też to ustawienie. Chroni to tylko tę aplikację; skopiowane dane odzyskiwania mogą nadal działać bezpośrednio w usłudze.</string>
     <string name="CollieSettings__labs">Laboratorium</string>
     <string name="CollieSettings__labs_description">Wypróbuj eksperymentalne funkcje z Signal. Mogą się zmieniać w trakcie prac.</string>
     <string name="CollieSettings__story_archive">Archiwum relacji</string>

@@ -26,7 +26,7 @@
     <string name="CollieCalls__allow_short">Zezwól</string>
     <string name="CollieCalls__block_short">Zablokuj</string>
     <string name="CollieCalls__direct_override_description">Wybierz, czy ten kontakt może do Ciebie dzwonić. Istniejące blokady i weryfikacje tożsamości nadal obowiązują. Blokowanie połączeń przychodzących nie uniemożliwia oddzwonienia. Zmiana tego uprawnienia kończy aktywne połączenie na tym urządzeniu.</string>
-    <string name="CollieCalls__group_override_description">To uprawnienie dotyczy tylko połączeń przychodzących w tej grupie. Nadal możesz dołączyć do połączenia grupowego. Nie zmienia to możliwości dzwonienia prywatnego przez członków ani innych grup. Zmiana tego uprawnienia kończy aktywne połączenie na tym urządzeniu.</string>
+    <string name="CollieCalls__group_override_description">To uprawnienie dotyczy tylko połączeń przychodzących w tej grupie. Nadal możesz dołączyć do połączenia grupowego. Nie zmienia to, czy członkowie mogą dzwonić do Ciebie prywatnie, ani nie zezwala na połączenia w innych grupach. Zmiana tego uprawnienia kończy aktywne połączenie na tym urządzeniu.</string>
     <string name="CollieCalls__loading">Ładowanie uprawnień połączeń…</string>
     <string name="CollieCalls__unavailable">Uprawnienia połączeń są niedostępne. Połączenia pozostają zablokowane do czasu ich odczytania.</string>
     <string name="CollieCalls__save_failed_title">Nie udało się zapisać ustawienia</string>

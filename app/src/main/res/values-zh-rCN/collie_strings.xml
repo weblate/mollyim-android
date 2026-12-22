@@ -10,7 +10,7 @@
     <string name="RelayDisclosureDialog__trust_message">您注册的 MollySocket 或 CollieSocket 主机会收到一个可重复使用的 Signal 已关联设备凭证，该凭证拥有账号管理权限。请同时信任该主机及其管理员。\n\n注册不包含用于解密 Signal 消息的私钥。独立的 UnifiedPush 提供商属于另一层信任关系。</string>
     <string name="UnifiedPushSettingsFragment__disclosure_stale">您的账号或推送配置已更改。请重新打开此操作并检查当前详情。</string>
     <string name="UnifiedPushSettingsFragment__relay_trust_title">凭证共享</string>
-    <string name="UnifiedPushSettingsFragment__relay_trust_summary">本次更新后，现有的中继配置会继续刷新而不再提示。新建中继选择、复制凭证和导出注册信息时仍会请求确认。</string>
+    <string name="UnifiedPushSettingsFragment__relay_trust_summary">本次更新后，现有的中继配置会继续刷新而不再提示。选择新中继、复制凭证和导出注册信息时仍会请求确认。</string>
     <string name="UnifiedPushSettingsFragment__remove_relay_access_title">移除中继访问权限</string>
     <string name="UnifiedPushSettingsFragment__remove_relay_access_summary">请在主手机的“已关联设备”中操作</string>
     <string name="UnifiedPushSettingsFragment__remove_relay_access_message">请先将投递方式切换为 WebSocket。然后在主手机上打开“设置 &gt; 已关联设备”，取消关联该中继服务器以撤销其访问权限。</string>

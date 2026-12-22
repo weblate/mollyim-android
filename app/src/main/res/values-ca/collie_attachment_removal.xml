@@ -13,7 +13,7 @@
     <string name="CollieAttachmentRemoval_partial">Alguns adjunts s\'han conservat</string>
     <string name="CollieAttachmentRemoval_error">No s\'han pogut suprimir els adjunts</string>
     <string name="CollieAttachmentRemoval_result">S\'han suprimit %1$d de %2$d adjunts. Els missatges i el text s\'han conservat.</string>
-    <string name="CollieAttachmentRemoval_skipped">%1$d adjunts ja s\'havien suprimit o ja no compleixen els requisits. %2$d no s\'han pogut suprimir. Pots seleccionar els fitxers restants i tornar-ho a provar.</string>
+    <string name="CollieAttachmentRemoval_skipped">%1$d adjunts ja s\'havien suprimit o ja no compleixen els requisits. No ha estat possible suprimir-ne %2$d. Pots seleccionar els fitxers restants i tornar-ho a provar.</string>
     <string name="CollieAttachmentRemoval_removed">Adjunt suprimit</string>
     <string name="CollieAttachmentRemoval_removed_short">Suprimit</string>
     <string name="CollieAttachmentRemoval_interrupted">Operació interrompuda</string>

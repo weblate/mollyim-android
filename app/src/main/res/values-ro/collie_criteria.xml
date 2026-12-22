@@ -4,8 +4,8 @@
     <string name="CollieCriteria__summary_stories_where">Povești: %1$s</string>
     <string name="CollieCriteria__summary_all_chats">Toate conversațiile</string>
     <string name="CollieCriteria__summary_all_stories">Toate poveștile</string>
-    <string name="CollieCriteria__summary_no_chats">Nicio conversație</string>
-    <string name="CollieCriteria__summary_no_stories">Nicio poveste încă</string>
+    <string name="CollieCriteria__summary_no_chats">Nicio conversație nu se potrivește încă</string>
+    <string name="CollieCriteria__summary_no_stories">Nicio poveste nu se potrivește încă</string>
     <string name="CollieCriteria__summary_and">%1$s și %2$s</string>
     <string name="CollieCriteria__summary_or">%1$s, sau %2$s</string>
     <string name="CollieCriteria__summary_or_short">%1$s sau %2$s</string>
@@ -24,7 +24,7 @@
     <string name="CollieCriteria__list_separator">", "</string>
     <string name="CollieCriteria__unsupported_condition">o condiție neacceptată</string>
     <string name="CollieCriteria__op_has_any">%1$s: oricare dintre %2$s</string>
-    <string name="CollieCriteria__op_has_all">%1$s: toate dintre %2$s</string>
+    <string name="CollieCriteria__op_has_all">%1$s: include toate acestea (%2$s)</string>
     <string name="CollieCriteria__op_has_none">%1$s: niciuna dintre %2$s</string>
     <string name="CollieCriteria__op_is_empty">fără %1$s</string>
     <string name="CollieCriteria__op_is_not_empty">are %1$s</string>
@@ -176,7 +176,7 @@
     <string name="CollieRuleBuilder__hidden_unread_only">Ascunsă: această filă arată doar conversațiile necitite</string>
     <string name="CollieRuleBuilder__hidden_muted">Ascunsă: fără conversații cu sunet oprit</string>
     <string name="CollieRuleBuilder__op_has_any">are oricare dintre</string>
-    <string name="CollieRuleBuilder__op_has_all">are toate dintre</string>
+    <string name="CollieRuleBuilder__op_has_all">include toate</string>
     <string name="CollieRuleBuilder__op_has_none">nu are niciuna dintre</string>
     <string name="CollieRuleBuilder__op_is_empty">este gol</string>
     <string name="CollieRuleBuilder__op_is_not_empty">nu este gol</string>

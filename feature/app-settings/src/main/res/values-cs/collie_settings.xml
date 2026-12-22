@@ -11,7 +11,7 @@
     <string name="CollieSettings__deleted_message_cleanup_description">Dříve vyčistí databázi chatů v tomto zařízení po smazání nebo vypršení zpráv. Nezaručuje to úplné vymazání ani neodstraní kopie z existujících záloh nebo jiných zařízení.</string>
     <string name="UsbLockSettings__title">Zámek USB</string>
     <string name="UsbLockSettings__summary">Vyberte, která připojení USB zamknou Collie.</string>
-    <string name="UsbLockSettings__description">Vyberte události, které mají po spuštění zamknout Collie. Pokud nic nezaškrtnete, zámek USB se vypne. Android může pro jeden kabel nahlásit více událostí a podpora se liší podle zařízení.</string>
+    <string name="UsbLockSettings__description">Vyberte události, které mají zamknout Collie, když nastanou. Pokud nic nezaškrtnete, zámek USB se vypne. Android může pro jeden kabel nahlásit více událostí a podpora se liší podle zařízení.</string>
     <string name="UsbLockSettings__requires_passphrase">Pro použití zámku USB nastavte přístupovou frázi aplikace v nastavení Soukromí.</string>
     <string name="UsbLockSettings__setup_passphrase_title">Vyžadován zámek přístupovou frází</string>
     <string name="UsbLockSettings__setup_passphrase_cta">Nastavit zámek přístupovou frází</string>
@@ -31,7 +31,7 @@
     <string name="UsbLockSettings__preset_computer_description">Zamkne při ladění, přenosu souborů nebo fotek a USB tetheringu.</string>
     <string name="UsbLockSettings__preset_data_tick">Data</string>
     <string name="UsbLockSettings__preset_data">Datová připojení</string>
-    <string name="UsbLockSettings__preset_data_description">Zamkne také pro doky a nezvuková zařízení. Povolí samotné nabíjení a pouze zvukové adaptéry.</string>
+    <string name="UsbLockSettings__preset_data_description">Zamkne také pro doky a nezvuková zařízení. Povolí samotné nabíjení a čistě zvukové adaptéry.</string>
     <string name="UsbLockSettings__preset_all_tick">Vše</string>
     <string name="UsbLockSettings__preset_all">Všechny události USB</string>
     <string name="UsbLockSettings__preset_all_description">Zamkne pro každou podporovanou událost USB, včetně nabíjení a čistě zvukových zařízení.</string>
@@ -57,7 +57,7 @@
     <string name="CollieSettings__protect_backup_key">Chránit klíč pro obnovení záloh</string>
     <string name="CollieSettings__protect_backup_key_description">Vyžadovat zámek obrazovky telefonu pro zobrazení nebo změnu klíče pro obnovení šifrovaných záloh.</string>
     <string name="CollieSettings__recovery_pin_guard">Vyžadovat PIN pro změny obnovení</string>
-    <string name="CollieSettings__recovery_pin_guard_description">Vyžaduje aktuální PIN pro jeho změnu nebo vypnutí v této aplikaci a pro zapnutí či vypnutí tohoto nastavení. PIN si zapamatujte: Zapomenutý PIN tuto kontrolu neobejde. Vypnutím PIN se vypne i toto nastavení. Chrání to jen tuto aplikaci; zkopírované údaje pro obnovení lze dál použít přímo se službou.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">Vyžaduje aktuální PIN pro jeho změnu nebo vypnutí v této aplikaci a pro zapnutí či vypnutí tohoto nastavení. PIN si zapamatujte: možnost „Zapomněli jste PIN?“ tuto kontrolu neobejde. Vypnutím PIN se vypne i toto nastavení. Chrání to jen tuto aplikaci; zkopírované údaje pro obnovení lze dál použít přímo se službou.</string>
     <string name="CollieSettings__labs">Laboratoř</string>
     <string name="CollieSettings__labs_description">Vyzkoušejte experimentální funkce ze Signal. Během vývoje se mohou měnit.</string>
     <string name="CollieSettings__story_archive">Archiv příběhů</string>

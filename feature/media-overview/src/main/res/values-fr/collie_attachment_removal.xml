@@ -28,11 +28,11 @@
         <item quantity="other">Impossible de retirer les pièces jointes</item>
     </plurals>
     <plurals name="MediaOverviewScreen__remove_attachments_result">
-        <item quantity="one">%1$d pièce jointe retirée sur %2$d. Votre message et son texte ont été conservés.</item>
-        <item quantity="other">%1$d pièces jointes retirées sur %2$d. Vos messages et leur texte ont été conservés.</item>
+        <item quantity="one">Retiré : %1$d sur %2$d pièce jointe. Votre message et son texte ont été conservés.</item>
+        <item quantity="other">Retiré : %1$d sur %2$d pièces jointes. Vos messages et leur texte ont été conservés.</item>
     </plurals>
     <plurals name="MediaOverviewScreen__remove_attachments_skipped">
-        <item quantity="one">%1$d pièce jointe était déjà retirée ou n’est plus éligible. %2$d n’a pas pu être retirée. Vous pouvez sélectionner les fichiers restants et réessayer.</item>
-        <item quantity="other">%1$d pièces jointes étaient déjà retirées ou ne sont plus éligibles. %2$d n’ont pas pu être retirées. Vous pouvez sélectionner les fichiers restants et réessayer.</item>
+        <item quantity="one">%1$d pièce jointe était déjà retirée ou n’est plus éligible. Impossible d’en retirer %2$d. Vous pouvez sélectionner les fichiers restants et réessayer.</item>
+        <item quantity="other">%1$d pièces jointes étaient déjà retirées ou ne sont plus éligibles. Impossible d’en retirer %2$d. Vous pouvez sélectionner les fichiers restants et réessayer.</item>
     </plurals>
 </resources>

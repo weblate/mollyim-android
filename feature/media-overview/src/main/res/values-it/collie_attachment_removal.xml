@@ -28,11 +28,11 @@
         <item quantity="other">Impossibile rimuovere gli allegati</item>
     </plurals>
     <plurals name="MediaOverviewScreen__remove_attachments_result">
-        <item quantity="one">Rimosso %1$d allegato su %2$d. Il messaggio e il testo sono stati mantenuti.</item>
-        <item quantity="other">Rimossi %1$d allegati su %2$d. I messaggi e il testo sono stati mantenuti.</item>
+        <item quantity="one">Rimozione completata: %1$d su %2$d allegato. Il messaggio e il testo sono stati mantenuti.</item>
+        <item quantity="other">Rimozione completata: %1$d su %2$d allegati. I messaggi e il testo sono stati mantenuti.</item>
     </plurals>
     <plurals name="MediaOverviewScreen__remove_attachments_skipped">
-        <item quantity="one">%1$d allegato era già stato rimosso o non è più idoneo. %2$d non sono stati rimossi. Puoi selezionare i file rimanenti e riprovare.</item>
-        <item quantity="other">%1$d allegati erano già stati rimossi o non sono più idonei. %2$d non sono stati rimossi. Puoi selezionare i file rimanenti e riprovare.</item>
+        <item quantity="one">%1$d allegato era già stato rimosso o non è più idoneo. Non è stato possibile rimuoverne %2$d. Puoi selezionare i file rimanenti e riprovare.</item>
+        <item quantity="other">%1$d allegati erano già stati rimossi o non sono più idonei. Non è stato possibile rimuoverne %2$d. Puoi selezionare i file rimanenti e riprovare.</item>
     </plurals>
 </resources>

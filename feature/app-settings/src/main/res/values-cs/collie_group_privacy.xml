@@ -22,7 +22,7 @@
     <string name="GroupPrivacySettings__empty_list">Nikdo není vybrán. Nová přidání do skupin budou vyžadovat vaši kontrolu.</string>
     <string name="GroupPrivacySettings__unavailable_person">Nedostupný kontakt</string>
     <string name="GroupPrivacySettings__contact_details_unavailable">Podrobnosti kontaktu nejsou dostupné</string>
-    <string name="GroupPrivacySettings__person_ineligible">Momentálně nezpůsobilé. Přidání od této osoby stále vyžaduje kontrolu.</string>
+    <string name="GroupPrivacySettings__person_ineligible">Momentálně nesplňuje podmínky. Přidání od této osoby stále vyžaduje kontrolu.</string>
     <string name="GroupPrivacySettings__remove_person">Odebrat %1$s z vybraných lidí</string>
     <string name="GroupPrivacySettings__loading">Načítání ovládání skupin…</string>
     <string name="GroupPrivacySettings__saving">Ukládání…</string>

@@ -47,7 +47,7 @@
     <string name="UnifiedPushSettingsFragment__control_state_reset_failed">Nie udało się zresetować zapisanej konfiguracji push.</string>
     <string name="UnifiedPushSettingsFragment__control_state_recovery_confirm">Usunięto konfigurację przekaźnika</string>
     <string name="CollieUpdates__available_notification">Dostępne jest Collie %1$s. Dotknij, aby otworzyć oficjalne wydanie w przeglądarce.</string>
-    <string name="CollieUpdates__checks_megaphone">Collie może powiadamiać o nowych wydaniach. Sam decydujesz, kiedy otworzyć stronę wydania.</string>
+    <string name="CollieUpdates__checks_megaphone">Collie może powiadamiać o nowych wydaniach. To Ty decydujesz, kiedy otworzyć oficjalną stronę wydania.</string>
     <string name="LinkDeviceCode__link_with_code">Połącz kodem</string>
     <string name="LinkDeviceCode__scan_or_paste">Zeskanuj kod QR na urządzeniu, które chcesz połączyć, albo skopiuj i wklej jego kod łączenia.</string>
     <string name="LinkDeviceCode__paste_instructions">Na łączonym urządzeniu otwórz Collie i wybierz „Połącz z istniejącym urządzeniem”. Dotknij „Kopiuj kod łączenia” i wklej go poniżej. Nie zamykaj tamtego ekranu.</string>

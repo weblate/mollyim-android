@@ -22,8 +22,8 @@
     <string name="CollieCriteria__list_separator">", "</string>
     <string name="CollieCriteria__unsupported_condition">unha condición non compatible</string>
     <string name="CollieCriteria__op_has_any">%1$s: calquera de %2$s</string>
-    <string name="CollieCriteria__op_has_all">%1$s: todas de %2$s</string>
-    <string name="CollieCriteria__op_has_none">%1$s: ningunha de %2$s</string>
+    <string name="CollieCriteria__op_has_all">%1$s: inclúe todos os elementos de %2$s</string>
+    <string name="CollieCriteria__op_has_none">%1$s: non inclúe ningún elemento de %2$s</string>
     <string name="CollieCriteria__op_is_empty">sen %1$s</string>
     <string name="CollieCriteria__op_is_not_empty">con %1$s</string>
     <string name="CollieCriteria__op_is">%1$s: %2$s</string>
@@ -70,7 +70,7 @@
     <string name="CollieCriteria__field_direction_arrow">frecha de dirección</string>
     <string name="CollieCriteria__scope_original_only">etiquetas orixinais</string>
     <string name="CollieCriteria__scope_original_and_sender">etiquetas orixinais e do remitente</string>
-    <string name="CollieCriteria__scope_all_shared">todas as compartidas</string>
+    <string name="CollieCriteria__scope_all_shared">todas as etiquetas compartidas</string>
     <string name="CollieCriteria__scope_private_only">as miñas etiquetas privadas</string>
     <string name="CollieCriteria__bool_unread_true">está sen ler</string>
     <string name="CollieCriteria__bool_unread_false">está lida</string>
@@ -144,12 +144,12 @@
     <string name="CollieRuleBuilder__sort_most_friends_shared">Compartida por máis amizades</string>
     <string name="CollieRuleBuilder__sort_nearest_to_area">Máis preto da zona</string>
     <plurals name="CollieRuleBuilder__matches_chats">
-        <item quantity="one">Coincide %1$d de %2$d conversa</item>
-        <item quantity="other">Coinciden %1$d de %2$d conversas</item>
+        <item quantity="one">Coincide con %1$d de %2$d conversa</item>
+        <item quantity="other">Coincide con %1$d de %2$d conversas</item>
     </plurals>
     <plurals name="CollieRuleBuilder__matches_stories">
-        <item quantity="one">Coincide %1$d de %2$d historia</item>
-        <item quantity="other">Coinciden %1$d de %2$d historias</item>
+        <item quantity="one">Coincide con %1$d de %2$d historia</item>
+        <item quantity="other">Coincide con %1$d de %2$d historias</item>
     </plurals>
     <string name="CollieRuleBuilder__why_title">Por que coincidiu ou non?</string>
     <string name="CollieRuleBuilder__match">Coincide</string>
@@ -172,7 +172,7 @@
     <string name="CollieRuleBuilder__hidden_unread_only">Oculta: esta lapela mostra só conversas sen ler</string>
     <string name="CollieRuleBuilder__hidden_muted">Oculta: esta lapela oculta conversas silenciadas</string>
     <string name="CollieRuleBuilder__op_has_any">ten calquera de</string>
-    <string name="CollieRuleBuilder__op_has_all">ten todas de</string>
+    <string name="CollieRuleBuilder__op_has_all">ten todos</string>
     <string name="CollieRuleBuilder__op_has_none">non ten ningunha de</string>
     <string name="CollieRuleBuilder__op_is_empty">está baleiro</string>
     <string name="CollieRuleBuilder__op_is_not_empty">non está baleiro</string>

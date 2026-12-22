@@ -144,12 +144,12 @@
     <string name="CollieRuleBuilder__sort_most_friends_shared">Más compartidas por amistades</string>
     <string name="CollieRuleBuilder__sort_nearest_to_area">Más cercana a la zona</string>
     <plurals name="CollieRuleBuilder__matches_chats">
-        <item quantity="one">Coincide %1$d de %2$d chat</item>
-        <item quantity="other">Coinciden %1$d de %2$d chats</item>
+        <item quantity="one">Coincide con %1$d de %2$d chat</item>
+        <item quantity="other">Coincide con %1$d de %2$d chats</item>
     </plurals>
     <plurals name="CollieRuleBuilder__matches_stories">
-        <item quantity="one">Coincide %1$d de %2$d historia</item>
-        <item quantity="other">Coinciden %1$d de %2$d historias</item>
+        <item quantity="one">Coincide con %1$d de %2$d historia</item>
+        <item quantity="other">Coincide con %1$d de %2$d historias</item>
     </plurals>
     <string name="CollieRuleBuilder__why_title">¿Por qué coincidió o no?</string>
     <string name="CollieRuleBuilder__match">Coincide</string>
@@ -172,7 +172,7 @@
     <string name="CollieRuleBuilder__hidden_unread_only">Oculto: esta pestaña solo muestra chats sin leer</string>
     <string name="CollieRuleBuilder__hidden_muted">Oculto: esta pestaña oculta los chats silenciados</string>
     <string name="CollieRuleBuilder__op_has_any">incluye alguna de</string>
-    <string name="CollieRuleBuilder__op_has_all">incluye todas de</string>
+    <string name="CollieRuleBuilder__op_has_all">incluye todas</string>
     <string name="CollieRuleBuilder__op_has_none">no incluye ninguna de</string>
     <string name="CollieRuleBuilder__op_is_empty">está vacío</string>
     <string name="CollieRuleBuilder__op_is_not_empty">no está vacío</string>

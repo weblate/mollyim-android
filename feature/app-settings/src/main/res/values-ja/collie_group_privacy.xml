@@ -36,5 +36,5 @@
     </plurals>
     <string name="ChooseGroupPeople__ineligible">Signalの身元が確認された登録済みの個人を選んでください。ブロック中や非表示の相手、自分のアカウント、グループは追加できません。</string>
     <string name="ChooseGroupPeople__identity_changed">選択した相手の身元または状態が変わりました。戻って選び直してください。誰も追加されませんでした。</string>
-    <string name="ChooseGroupPeople__save_failed">変更が保存されたか確認できませんでした。戻る前に再読み込みしてください。</string>
+    <string name="ChooseGroupPeople__save_failed">変更が保存されたか確認できませんでした。戻ってリストを再読み込みしてからもう一度お試しください。</string>
 </resources>

@@ -13,7 +13,7 @@
     <string name="CollieAttachmentRemoval_partial">Se conservaron algunos adjuntos</string>
     <string name="CollieAttachmentRemoval_error">No se pudieron eliminar los adjuntos</string>
     <string name="CollieAttachmentRemoval_result">Se eliminaron %1$d de %2$d adjuntos. Tus mensajes y texto se conservaron.</string>
-    <string name="CollieAttachmentRemoval_skipped">%1$d adjuntos ya se habían eliminado o ya no cumplen los requisitos. No se pudieron eliminar %2$d. Puedes seleccionar los archivos restantes e intentarlo de nuevo.</string>
+    <string name="CollieAttachmentRemoval_skipped">%1$d adjuntos ya se habían eliminado o ya no cumplen los requisitos. No fue posible eliminar %2$d. Puedes seleccionar los archivos restantes e intentarlo de nuevo.</string>
     <string name="CollieAttachmentRemoval_removed">Adjunto eliminado</string>
     <string name="CollieAttachmentRemoval_removed_short">Eliminado</string>
     <string name="CollieAttachmentRemoval_interrupted">Operación interrumpida</string>

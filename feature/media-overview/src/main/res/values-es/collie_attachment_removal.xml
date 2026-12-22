@@ -28,11 +28,11 @@
         <item quantity="other">No se pudieron eliminar los adjuntos</item>
     </plurals>
     <plurals name="MediaOverviewScreen__remove_attachments_result">
-        <item quantity="one">Se eliminó %1$d de %2$d adjunto. Tu mensaje y texto se conservaron.</item>
-        <item quantity="other">Se eliminaron %1$d de %2$d adjuntos. Tus mensajes y texto se conservaron.</item>
+        <item quantity="one">Eliminaste %1$d de %2$d adjunto. Tu mensaje y texto se conservaron.</item>
+        <item quantity="other">Eliminaste %1$d de %2$d adjuntos. Tus mensajes y texto se conservaron.</item>
     </plurals>
     <plurals name="MediaOverviewScreen__remove_attachments_skipped">
-        <item quantity="one">%1$d adjunto ya se había eliminado o ya no cumple los requisitos. No se pudieron eliminar %2$d. Puedes seleccionar los archivos restantes e intentarlo de nuevo.</item>
-        <item quantity="other">%1$d adjuntos ya se habían eliminado o ya no cumplen los requisitos. No se pudieron eliminar %2$d. Puedes seleccionar los archivos restantes e intentarlo de nuevo.</item>
+        <item quantity="one">%1$d adjunto ya se había eliminado o ya no cumple los requisitos. No fue posible eliminar %2$d. Puedes seleccionar los archivos restantes e intentarlo de nuevo.</item>
+        <item quantity="other">%1$d adjuntos ya se habían eliminado o ya no cumplen los requisitos. No fue posible eliminar %2$d. Puedes seleccionar los archivos restantes e intentarlo de nuevo.</item>
     </plurals>
 </resources>

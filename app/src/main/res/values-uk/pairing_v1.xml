@@ -68,7 +68,7 @@
     <string name="PairingV1__cannot_add_device">Неможливо додати цей пристрій до CollieSocket</string>
     <string name="PairingV1__bridge_is_this_device">Номер пристрою CollieSocket у цьому коді збігається з номером цього телефона. Перевірте, що обидва зв\'язані з тим самим акаунтом Signal, і створіть новий код «Додати зв\'язаний пристрій» у CollieSocket.</string>
     <string name="PairingV1__wrong_account">Цей код для іншого акаунта Signal. Використайте пристрій із тим самим акаунтом Signal або створіть новий код «Додати зв\'язаний пристрій» у CollieSocket.</string>
-    <string name="PairingV1__receiver_waiting">CollieSocket ще не підтвердив цей пристрій. Закриття цього вікна не скасовує запит. Перевірте, що цей пристрій і CollieSocket використовують той самий акаунт Signal. Якщо код сплине без підтвердження, зіскануйте новий код «Додати зв\'язаний пристрій».</string>
+    <string name="PairingV1__receiver_waiting">CollieSocket ще не підтвердив цей пристрій. Закриття цього вікна не скасовує запит. Перевірте, що цей пристрій і CollieSocket використовують той самий акаунт Signal. Якщо термін дії коду мине без підтвердження, зіскануйте новий код «Додати зв\'язаний пристрій».</string>
     <string name="PairingV1__bridge_waiting">Перевірте екран сполучення в CollieSocket на комп\'ютері. Collie покаже «Підключено», коли отримає підтвердження.</string>
     <string name="PairingV1__receiver_unreachable">Collie не вдалося доставити запит. Перевірте, що цей пристрій і CollieSocket зв\'язані з тим самим акаунтом Signal. Якщо так, поділіться запитом і вставте його у відкритий сеанс сполучення CollieSocket.</string>
 </resources>

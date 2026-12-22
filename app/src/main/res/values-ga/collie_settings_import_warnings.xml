@@ -8,7 +8,7 @@
     <string name="SettingsImport__round_sync">Cuirfidh cúltacaí tasc Round Sync an ghutháin seo i ngníomh.</string>
     <string name="SettingsImport__round_sync_setup">Suiteáil Round Sync agus roghnaigh tasc áitiúil chun tosú ag sioncronú.</string>
     <string name="SettingsImport__wipe_logs">Scriosfar na logchomhaid dífhabhtaithe reatha.</string>
-    <string name="SettingsImport__backup_auth">Ní bheidh glas scáile an ghutháin ag teastáil don eochair chúltaca a thuilleadh.</string>
+    <string name="SettingsImport__backup_auth">Ní bheidh glas scáileáin an ghutháin ag teastáil don eochair chúltaca a thuilleadh.</string>
     <string name="SettingsImport__biometrics">Múchfar glas bithmhéadrach an scáileáin.</string>
     <string name="SettingsImport__dormant">Fanfaidh an polasaí seo neamhghníomhach go dtí go gcumasóidh tú glas pasfhocail ar an nguthán seo.</string>
     <string name="SettingsImport__translation">Comhroinnfidh aistriúchán téacs comhrá leis an soláthraí aistriúcháin fíoraithe ar an nguthán seo.</string>

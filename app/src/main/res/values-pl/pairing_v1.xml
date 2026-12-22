@@ -5,7 +5,7 @@
     <string name="PairingV1__consent_message">%1$s\nDystrybutor: %2$s\n%3$s\n\nTo daje CollieSocket dostęp połączonego urządzenia do Twojego konta Signal. Paruj tylko z serwerem CollieSocket, któremu ufasz.</string>
     <string name="PairingV1__submission_destination">Wyślij do %1$s</string>
     <string name="PairingV1__signal_submission">Wysłano szyfrowane przez Signal</string>
-    <string name="PairingV1__signal_submission_with_fallback">Wysłano szyfrowane przez Signal lub do %1$s, jeśli Signal zawiedzie</string>
+    <string name="PairingV1__signal_submission_with_fallback">Wysyłane zaszyfrowane przez Signal lub do %1$s, jeśli Signal zawiedzie</string>
     <string name="PairingV1__manual_submission">Ten kod QR wymaga udostępnienia żądania parowania na komputer.</string>
     <string name="PairingV1__consent_confirm">Sparuj</string>
     <string name="PairingV1__add_receiver_consent_title">Dodać to urządzenie do „%1$s”?</string>

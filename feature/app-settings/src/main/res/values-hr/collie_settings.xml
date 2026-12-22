@@ -11,7 +11,7 @@
     <string name="CollieSettings__deleted_message_cleanup_description">Čisti bazu podataka razgovora ovog uređaja brže nakon brisanja ili isteka poruka. To ne jamči brisanje niti uklanja kopije iz postojećih sigurnosnih kopija ili s drugih uređaja.</string>
     <string name="UsbLockSettings__title">USB zaključavanje</string>
     <string name="UsbLockSettings__summary">Odaberite koje USB veze zaključavaju Collie.</string>
-    <string name="UsbLockSettings__description">Odaberite događaje koji zaključavaju Collie pri pokretanju. Ostavite sve neoznačeno za isključivanje USB zaključavanja. Android može prijaviti više događaja za jedan kabel, a podrška ovisi o uređaju.</string>
+    <string name="UsbLockSettings__description">Odaberite događaje koji trebaju zaključati Collie kad započnu. Ostavite sve neoznačeno za isključivanje USB zaključavanja. Android može prijaviti više događaja za jedan kabel, a podrška ovisi o uređaju.</string>
     <string name="UsbLockSettings__requires_passphrase">Postavite lozinku aplikacije u postavkama Privatnost za USB zaključavanje.</string>
     <string name="UsbLockSettings__setup_passphrase_title">Potrebno zaključavanje lozinkom</string>
     <string name="UsbLockSettings__setup_passphrase_cta">Postavi zaključavanje lozinkom</string>
@@ -31,7 +31,7 @@
     <string name="UsbLockSettings__preset_computer_description">Zaključava pri debugiranju, prijenosu datoteka ili fotografija i USB dijeljenju mreže.</string>
     <string name="UsbLockSettings__preset_data_tick">Podaci</string>
     <string name="UsbLockSettings__preset_data">Podatkovne veze</string>
-    <string name="UsbLockSettings__preset_data_description">Zaključava i za priključne stanice i ne-audiouređaje. Dopušta samo punjenje i audioadaptere.</string>
+    <string name="UsbLockSettings__preset_data_description">Zaključava i za priključne stanice i ne-audiouređaje. Dopušta punjenje bez prijenosa podataka i adaptere samo za zvuk.</string>
     <string name="UsbLockSettings__preset_all_tick">Sve</string>
     <string name="UsbLockSettings__preset_all">Svi USB događaji</string>
     <string name="UsbLockSettings__preset_all_description">Zaključava za svaki podržani USB događaj, uključujući punjenje i samo audiouređaje.</string>
@@ -57,7 +57,7 @@
     <string name="CollieSettings__protect_backup_key">Zaštiti ključ za oporavak kopije</string>
     <string name="CollieSettings__protect_backup_key_description">Zahtijeva zaključavanje zaslona telefona za pregled ili promjenu ključa za oporavak šifriranih sigurnosnih kopija.</string>
     <string name="CollieSettings__recovery_pin_guard">Zahtijevaj PIN za promjene oporavka</string>
-    <string name="CollieSettings__recovery_pin_guard_description">Zahtijeva trenutačni PIN za njegovu promjenu ili isključivanje te za uključivanje ili isključivanje ove postavke. Zapamtite PIN: opcija Zaboravljen PIN ne zaobilazi ovu provjeru. Isključivanje PIN-a isključuje i ovu postavku. Štiti samo ovu aplikaciju; kopirane vjerodajnice za oporavak i dalje se mogu koristiti izravno na usluzi.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">Zahtijeva trenutačni PIN za njegovu promjenu ili isključivanje u ovoj aplikaciji te za uključivanje ili isključivanje ove postavke. Zapamtite PIN: opcija „Zaboravili ste PIN?“ ne zaobilazi ovu provjeru. Isključivanje PIN-a isključuje i ovu postavku. Štiti samo ovu aplikaciju; kopirane vjerodajnice za oporavak i dalje se mogu koristiti izravno na usluzi.</string>
     <string name="CollieSettings__labs">Laboratorij</string>
     <string name="CollieSettings__labs_description">Isprobajte eksperimentalne značajke iz Signala. Mogu se mijenjati tijekom razvoja.</string>
     <string name="CollieSettings__story_archive">Arhiva priča</string>

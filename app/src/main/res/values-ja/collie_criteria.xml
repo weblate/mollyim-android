@@ -35,8 +35,8 @@
     <string name="CollieCriteria__op_not_contains">%1$s: 「%2$s」を含まない</string>
     <string name="CollieCriteria__op_within_area">位置情報が %2$s から %1$s 以内</string>
     <string name="CollieCriteria__op_within_area_fully">位置情報全体が %2$s から %1$s 以内</string>
-    <string name="CollieCriteria__op_outside_area">位置情報が %2$s から %1$s 外</string>
-    <string name="CollieCriteria__op_outside_area_fully">位置情報全体が %2$s から %1$s 外</string>
+    <string name="CollieCriteria__op_outside_area">位置情報が %2$s から %1$s 以内ではない</string>
+    <string name="CollieCriteria__op_outside_area_fully">位置情報が完全には %2$s から %1$s 以内ではない</string>
     <string name="CollieCriteria__distance_meters">%1$s m</string>
     <string name="CollieCriteria__distance_km">%1$s km</string>
     <string name="CollieCriteria__coordinates">%1$s, %2$s</string>
@@ -110,7 +110,7 @@
     <string name="CollieRuleBuilder__except_when">次のいずれかを満たす場合を除く</string>
     <string name="CollieRuleBuilder__add_condition">条件を追加</string>
     <string name="CollieRuleBuilder__add_exception">例外を追加（次を除く…）</string>
-    <string name="CollieRuleBuilder__or_match_another">別のセットにも一致…</string>
+    <string name="CollieRuleBuilder__or_match_another">または別のセットに一致…</string>
     <string name="CollieRuleBuilder__or">または</string>
     <string name="CollieRuleBuilder__remove_condition">条件を削除</string>
     <string name="CollieRuleBuilder__remove_set">このセットを削除</string>

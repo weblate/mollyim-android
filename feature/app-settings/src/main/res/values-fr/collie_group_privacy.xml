@@ -7,7 +7,7 @@
     <string name="GroupPrivacySettings__signal_default">Comportement habituel de Signal</string>
     <string name="GroupPrivacySettings__signal_default_description">Utiliser les vérifications habituelles de Signal pour les personnes et groupes de confiance.</string>
     <string name="GroupPrivacySettings__contacts">Contacts de cet appareil</string>
-    <string name="GroupPrivacySettings__contacts_description">Autoriser les ajouts par des personnes enregistrées sur cet appareil. Les autres demandent votre vérification.</string>
+    <string name="GroupPrivacySettings__contacts_description">Autoriser les ajouts par des personnes enregistrées dans les contacts de cet appareil. Les autres demandent votre vérification.</string>
     <string name="GroupPrivacySettings__selected">Seulement les personnes choisies</string>
     <string name="GroupPrivacySettings__selected_description">Autoriser uniquement les ajouts des personnes ci-dessous. Toutes les autres demandent votre vérification.</string>
     <string name="GroupPrivacySettings__ask">Demander à chaque fois</string>

@@ -104,8 +104,8 @@
     <string name="CollieCriteria__value_allow">репосты разрешены</string>
     <string name="CollieCriteria__value_unspecified">не задано</string>
     <string name="CollieCriteria__value_request_not_to">пожалуйста, не репостите</string>
-    <string name="CollieCriteria__value_exact">точное</string>
-    <string name="CollieCriteria__value_approximate">примерное</string>
+    <string name="CollieCriteria__value_exact">точная</string>
+    <string name="CollieCriteria__value_approximate">примерная</string>
     <string name="CollieCriteria__value_photo">фото</string>
     <string name="CollieCriteria__value_video">видео</string>
     <string name="CollieCriteria__value_text">текст</string>
@@ -149,15 +149,15 @@
     <string name="CollieRuleBuilder__sort_nearest_to_area">Ближе к области</string>
     <plurals name="CollieRuleBuilder__matches_chats">
         <item quantity="one">Подходит %1$d из %2$d чата</item>
-        <item quantity="few">Подходят %1$d из %2$d чатов</item>
-        <item quantity="many">Подходят %1$d из %2$d чатов</item>
-        <item quantity="other">Подходят %1$d из %2$d чатов</item>
+        <item quantity="few">Подходит %1$d из %2$d чатов</item>
+        <item quantity="many">Подходит %1$d из %2$d чатов</item>
+        <item quantity="other">Подходит %1$d из %2$d чатов</item>
     </plurals>
     <plurals name="CollieRuleBuilder__matches_stories">
         <item quantity="one">Подходит %1$d из %2$d истории</item>
-        <item quantity="few">Подходят %1$d из %2$d историй</item>
-        <item quantity="many">Подходят %1$d из %2$d историй</item>
-        <item quantity="other">Подходят %1$d из %2$d историй</item>
+        <item quantity="few">Подходит %1$d из %2$d историй</item>
+        <item quantity="many">Подходит %1$d из %2$d историй</item>
+        <item quantity="other">Подходит %1$d из %2$d историй</item>
     </plurals>
     <string name="CollieRuleBuilder__why_title">Почему совпало или нет?</string>
     <string name="CollieRuleBuilder__match">Совпадение</string>

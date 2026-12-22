@@ -11,7 +11,7 @@
     <string name="CollieSettings__deleted_message_cleanup_description">Pulisce prima il database chat di questo dispositivo dopo eliminazione o scadenza dei messaggi. Non garantisce la cancellazione né rimuove copie da backup esistenti o altri dispositivi.</string>
     <string name="UsbLockSettings__title">Blocco USB</string>
     <string name="UsbLockSettings__summary">Scegli quali connessioni USB bloccano Collie.</string>
-    <string name="UsbLockSettings__description">Seleziona gli eventi che bloccano Collie all’avvio. Lascia tutto deselezionato per disattivare il blocco USB. Android può segnalare più eventi per lo stesso cavo e il supporto varia per dispositivo.</string>
+    <string name="UsbLockSettings__description">Seleziona gli eventi che devono bloccare Collie quando iniziano. Lascia tutto deselezionato per disattivare il blocco USB. Android può segnalare più eventi per lo stesso cavo e il supporto varia per dispositivo.</string>
     <string name="UsbLockSettings__requires_passphrase">Imposta una passphrase app nelle impostazioni Privacy per usare il blocco USB.</string>
     <string name="UsbLockSettings__setup_passphrase_title">Blocco con passphrase richiesto</string>
     <string name="UsbLockSettings__setup_passphrase_cta">Imposta blocco con passphrase</string>

@@ -28,11 +28,11 @@
         <item quantity="other">Non se puideron eliminar os adxuntos</item>
     </plurals>
     <plurals name="MediaOverviewScreen__remove_attachments_result">
-        <item quantity="one">Eliminouse %1$d de %2$d adxunto. Mantívose a túa mensaxe e o texto.</item>
-        <item quantity="other">Elimináronse %1$d de %2$d adxuntos. Mantivéronse as túas mensaxes e o texto.</item>
+        <item quantity="one">Eliminaches %1$d de %2$d adxunto. Mantívose a túa mensaxe e o texto.</item>
+        <item quantity="other">Eliminaches %1$d de %2$d adxuntos. Mantivéronse as túas mensaxes e o texto.</item>
     </plurals>
     <plurals name="MediaOverviewScreen__remove_attachments_skipped">
-        <item quantity="one">%1$d adxunto xa estaba eliminado ou xa non se pode eliminar. Non se puido eliminar %2$d. Podes seleccionar os arquivos restantes e tentalo de novo.</item>
-        <item quantity="other">%1$d adxuntos xa estaban eliminados ou xa non se poden eliminar. Non se puideron eliminar %2$d. Podes seleccionar os arquivos restantes e tentalo de novo.</item>
+        <item quantity="one">%1$d adxunto xa estaba eliminado ou xa non se pode eliminar. Non foi posible eliminar %2$d. Podes seleccionar os arquivos restantes e tentalo de novo.</item>
+        <item quantity="other">%1$d adxuntos xa estaban eliminados ou xa non se poden eliminar. Non foi posible eliminar %2$d. Podes seleccionar os arquivos restantes e tentalo de novo.</item>
     </plurals>
 </resources>

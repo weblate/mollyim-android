@@ -34,13 +34,13 @@
         <item quantity="other">Nu s-au putut elimina atașamentele</item>
     </plurals>
     <plurals name="MediaOverviewScreen__remove_attachments_result">
-        <item quantity="one">S-a eliminat %1$d din %2$d atașament. Mesajul și textul au fost păstrate.</item>
-        <item quantity="few">S-au eliminat %1$d din %2$d atașamente. Mesajele și textul au fost păstrate.</item>
-        <item quantity="other">S-au eliminat %1$d din %2$d de atașamente. Mesajele și textul au fost păstrate.</item>
+        <item quantity="one">Ai eliminat %1$d din %2$d atașament. Mesajul și textul au fost păstrate.</item>
+        <item quantity="few">Ai eliminat %1$d din %2$d atașamente. Mesajele și textul au fost păstrate.</item>
+        <item quantity="other">Ai eliminat %1$d din %2$d de atașamente. Mesajele și textul au fost păstrate.</item>
     </plurals>
     <plurals name="MediaOverviewScreen__remove_attachments_skipped">
-        <item quantity="one">%1$d atașament era deja eliminat sau nu mai este eligibil. %2$d nu a putut fi eliminat. Poți selecta fișierele rămase și încerca din nou.</item>
-        <item quantity="few">%1$d atașamente erau deja eliminate sau nu mai sunt eligibile. %2$d nu au putut fi eliminate. Poți selecta fișierele rămase și încerca din nou.</item>
-        <item quantity="other">%1$d de atașamente erau deja eliminate sau nu mai sunt eligibile. %2$d nu au putut fi eliminate. Poți selecta fișierele rămase și încerca din nou.</item>
+        <item quantity="one">%1$d atașament era deja eliminat sau nu mai este eligibil. Eliminarea a eșuat pentru %2$d. Poți selecta fișierele rămase și încerca din nou.</item>
+        <item quantity="few">%1$d atașamente erau deja eliminate sau nu mai sunt eligibile. Eliminarea a eșuat pentru %2$d. Poți selecta fișierele rămase și încerca din nou.</item>
+        <item quantity="other">%1$d de atașamente erau deja eliminate sau nu mai sunt eligibile. Eliminarea a eșuat pentru %2$d. Poți selecta fișierele rămase și încerca din nou.</item>
     </plurals>
 </resources>

@@ -2,7 +2,7 @@
 <resources>
     <string name="PairingV1__scan_instructions">Escaneja un codi de vinculació de CollieSocket o un enllaç de MollySocket.</string>
     <string name="PairingV1__consent_title">Vols vincular amb «%1$s»?</string>
-    <string name="PairingV1__consent_message">%1$s\nDistribuïdor: %2$s\n%3$s\n\nAixò dona a CollieSocket accés de dispositiu enllaçat al teu compte de Signal. Vincula només amb un servidor CollieSocket en qui confiïs.</string>
+    <string name="PairingV1__consent_message">%1$s\nDistribuïdor: %2$s\n%3$s\n\nAixò dona a CollieSocket accés de dispositiu enllaçat al teu compte de Signal. Vincula només amb un servidor CollieSocket de confiança.</string>
     <string name="PairingV1__submission_destination">Envia a %1$s</string>
     <string name="PairingV1__signal_submission">Enviat encriptat a través de Signal</string>
     <string name="PairingV1__signal_submission_with_fallback">Enviat encriptat a través de Signal, o a %1$s si Signal falla</string>
@@ -52,7 +52,7 @@
     <string name="PairingV1__advanced">Avançat</string>
     <string name="PairingV1__copy_account">Copia l\'ID del compte</string>
     <string name="PairingV1__replace_setup_title">Vols substituir la configuració push per «%1$s»?</string>
-    <string name="PairingV1__replace_setup_message">%1$s\nDistribuïdor: %2$s\n%3$s\n\nComparteix l\'accés de dispositiu enllaçat només amb un servidor CollieSocket en qui confiïs. La configuració actual es manté fins que es verifiqui la vinculació.</string>
+    <string name="PairingV1__replace_setup_message">%1$s\nDistribuïdor: %2$s\n%3$s\n\nComparteix l\'accés de dispositiu enllaçat només amb un servidor CollieSocket de confiança. La configuració actual es manté fins que es verifiqui la vinculació.</string>
     <string name="PairingV1__replace_setup_confirm">Substitueix configuració</string>
     <string name="PairingV1__share_failed">No s\'ha pogut compartir la sol·licitud de vinculació. Escaneja un codi QR nou i torna-ho a provar.</string>
     <string name="PairingV1__close_request">Tanca</string>

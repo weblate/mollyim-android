@@ -77,8 +77,8 @@
     <string name="BarkupSettings__connect_to">Upariti s %1$s?</string>
     <string name="BarkupSettings__pair_and_enable">Upari i uključi</string>
     <string name="BarkupSettings__connecting">Uparivanje…</string>
-    <string name="BarkupSettings__pairing_failed">Nije moguće potvrditi uparivanje. Provjerite vezu sa serverom i preuzmite novu ponudu.</string>
-    <string name="BarkupSettings__offer_unavailable">Ova ponuda je istekla ili je već iskorištena. Preuzmite novu ponudu sa svog Barkup servera.</string>
+    <string name="BarkupSettings__pairing_failed">Nije moguće potvrditi uparivanje. Provjerite vezu sa serverom i preuzmite novi kod za uparivanje.</string>
+    <string name="BarkupSettings__offer_unavailable">Ovaj kod je istekao ili je već iskorišten. Preuzmite novi kod sa svog Barkup servera.</string>
     <string name="BarkupSettings__backup_pending">Kopiranje u toku</string>
     <string name="BarkupSettings__backup_failed">Kreiranje rezervne kopije nije završeno. Pokušajte ponovo kad server bude dostupan.</string>
     <string name="BarkupSettings__no_backup">Nema rezervne kopije.</string>

@@ -6,12 +6,12 @@
     <string name="CollieSettings__swipe_to_archive_description">Проведіть по чату в списку, щоб перемістити його в архів.</string>
     <string name="CollieSettings__hardening">Посилений захист</string>
     <string name="CollieSettings__isolate_media_decoding">Ізолювати декодування медіа</string>
-    <string name="CollieSettings__isolate_media_decoding_description">Декодувати статичні зображення в ізольованій пісочниці поза основним застосунком. Охоплює мініатюри чатів, аватари й перегляд Glide із невеликою затримкою першого завантаження. Перегляд HEIC і AVIF не працює; повноекранне масштабування, анімація, відео й аудіо використовують стандартні декодери.</string>
+    <string name="CollieSettings__isolate_media_decoding_description">Декодувати статичні зображення в ізольованій пісочниці поза основним застосунком. Охоплює мініатюри чатів, аватари й попередній перегляд зображень Glide із невеликою затримкою першого завантаження. Попередній перегляд HEIC і AVIF не завантажується, поки це ввімкнено; повноекранне масштабування, анімація, відео й аудіо все одно використовують стандартні декодери.</string>
     <string name="CollieSettings__deleted_message_cleanup">Очищати дані видалених повідомлень</string>
     <string name="CollieSettings__deleted_message_cleanup_description">Очищати базу чатів цього пристрою швидше після видалення чи зникнення повідомлень. Це не гарантує повного стирання і не видаляє копії з резервних копій чи інших пристроїв.</string>
     <string name="UsbLockSettings__title">USB-блокування</string>
     <string name="UsbLockSettings__summary">Виберіть, які USB-підключення блокують Collie.</string>
-    <string name="UsbLockSettings__description">Позначте події, які блокують Collie при запуску. Зніміть усі позначки, щоб вимкнути USB-блокування. Android може повідомляти про кілька подій для одного кабелю; підтримка залежить від пристрою.</string>
+    <string name="UsbLockSettings__description">Позначте події, які мають блокувати Collie, коли вони починаються. Зніміть усі позначки, щоб вимкнути USB-блокування. Android може повідомляти про кілька подій для одного кабелю; підтримка залежить від пристрою.</string>
     <string name="UsbLockSettings__requires_passphrase">Установіть парольну фразу в налаштуваннях приватності, щоб використовувати USB-блокування.</string>
     <string name="UsbLockSettings__setup_passphrase_title">Потрібне блокування парольною фразою</string>
     <string name="UsbLockSettings__setup_passphrase_cta">Налаштувати парольну фразу</string>
@@ -31,7 +31,7 @@
     <string name="UsbLockSettings__preset_computer_description">Блокувати при налагодженні, передаванні файлів чи фото і USB-модемі.</string>
     <string name="UsbLockSettings__preset_data_tick">Дані</string>
     <string name="UsbLockSettings__preset_data">Передавання даних</string>
-    <string name="UsbLockSettings__preset_data_description">Також блокувати для док-станцій і неаудіопристроїв. Дозволяти лише заряджання й аудіоадаптери.</string>
+    <string name="UsbLockSettings__preset_data_description">Також блокувати для док-станцій і неаудіопристроїв. Дозволяти лише заряджання та адаптери тільки для аудіо.</string>
     <string name="UsbLockSettings__preset_all_tick">Усі</string>
     <string name="UsbLockSettings__preset_all">Усі події USB</string>
     <string name="UsbLockSettings__preset_all_description">Блокувати при будь-якій підтримуваній події USB, включно із заряджанням та аудіопристроями.</string>

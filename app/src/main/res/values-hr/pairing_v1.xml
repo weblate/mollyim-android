@@ -5,7 +5,7 @@
     <string name="PairingV1__consent_message">%1$s\nDistributer: %2$s\n%3$s\n\nOvo daje CollieSocketu pristup vašem Signal računu kao povezanom uređaju. Uparujte se samo s CollieSocket poslužiteljem kojem vjerujete.</string>
     <string name="PairingV1__submission_destination">Pošalji na %1$s</string>
     <string name="PairingV1__signal_submission">Poslano šifrirano putem Signala</string>
-    <string name="PairingV1__signal_submission_with_fallback">Poslano šifrirano putem Signala, ili na %1$s ako Signal ne uspije</string>
+    <string name="PairingV1__signal_submission_with_fallback">Šalje se šifrirano putem Signala ili na %1$s ako Signal ne uspije</string>
     <string name="PairingV1__manual_submission">Ovaj QR zahtijeva dijeljenje zahtjeva za uparivanje s računalom.</string>
     <string name="PairingV1__consent_confirm">Upari</string>
     <string name="PairingV1__add_receiver_consent_title">Dodati ovaj uređaj u „%1$s“?</string>

@@ -28,11 +28,11 @@
         <item quantity="other">No s\'han pogut suprimir els adjunts</item>
     </plurals>
     <plurals name="MediaOverviewScreen__remove_attachments_result">
-        <item quantity="one">S\'ha suprimit %1$d de %2$d adjunt. El missatge i el text s\'han conservat.</item>
-        <item quantity="other">S\'han suprimit %1$d de %2$d adjunts. Els missatges i el text s\'han conservat.</item>
+        <item quantity="one">Has suprimit %1$d de %2$d adjunt. El missatge i el text s\'han conservat.</item>
+        <item quantity="other">Has suprimit %1$d de %2$d adjunts. Els missatges i el text s\'han conservat.</item>
     </plurals>
     <plurals name="MediaOverviewScreen__remove_attachments_skipped">
-        <item quantity="one">%1$d adjunt ja s\'havia suprimit o ja no compleix els requisits. %2$d no s\'han pogut suprimir. Pots seleccionar els fitxers restants i tornar-ho a provar.</item>
-        <item quantity="other">%1$d adjunts ja s\'havien suprimit o ja no compleixen els requisits. %2$d no s\'han pogut suprimir. Pots seleccionar els fitxers restants i tornar-ho a provar.</item>
+        <item quantity="one">%1$d adjunt ja s\'havia suprimit o ja no compleix els requisits. No ha estat possible suprimir-ne %2$d. Pots seleccionar els fitxers restants i tornar-ho a provar.</item>
+        <item quantity="other">%1$d adjunts ja s\'havien suprimit o ja no compleixen els requisits. No ha estat possible suprimir-ne %2$d. Pots seleccionar els fitxers restants i tornar-ho a provar.</item>
     </plurals>
 </resources>

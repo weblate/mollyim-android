@@ -4,11 +4,11 @@
     <string name="SettingsImport__direct">프록시 없이 직접 연결합니다.</string>
     <string name="SettingsImport__orbot">트래픽이 즉시 Orbot을 통해 전송됩니다. Orbot이 실행 중인지 확인하세요.</string>
     <string name="SettingsImport__socks">트래픽이 즉시 %1$s:%2$s 프록시를 통해 전송됩니다. 프록시가 실행 중인지 확인하세요.</string>
-    <string name="SettingsImport__delivery">알림 수신 방식이 %1$s 서비스로 전환됩니다. 가져오기 후 연결 상태를 확인하세요.</string>
+    <string name="SettingsImport__delivery">알림 수신 방식이 %1$s(으)로 전환됩니다. 가져오기 후 연결 상태를 확인하세요.</string>
     <string name="SettingsImport__round_sync">백업 시 이 휴대폰의 Round Sync 작업이 실행됩니다.</string>
     <string name="SettingsImport__round_sync_setup">동기화를 시작하려면 Round Sync를 설치하고 로컬 작업을 선택하세요.</string>
     <string name="SettingsImport__wipe_logs">기존 디버그 로그가 삭제됩니다.</string>
-    <string name="SettingsImport__backup_auth">이제 백업 키를 볼 때 휴대폰 화면 잠금 해제를 요구하지 않습니다.</string>
+    <string name="SettingsImport__backup_auth">이제 백업 키에 휴대폰 화면 잠금 해제를 요구하지 않습니다.</string>
     <string name="SettingsImport__biometrics">생체 인증 화면 잠금이 꺼집니다.</string>
     <string name="SettingsImport__dormant">이 휴대폰에서 암호 문구 잠금을 켤 때까지 이 정책은 대기 상태로 유지됩니다.</string>
     <string name="SettingsImport__translation">번역 시 대화 텍스트가 이 휴대폰의 확인된 번역 제공자와 공유됩니다.</string>

@@ -9,7 +9,7 @@
     <string name="PairingV1__manual_submission">Este QR require compartir a solicitude de emparellamento co teu ordenador.</string>
     <string name="PairingV1__consent_confirm">Emparellar</string>
     <string name="PairingV1__add_receiver_consent_title">Engadir este dispositivo a “%1$s”?</string>
-    <string name="PairingV1__add_receiver_consent_message">%1$s\nDistribuidor: %2$s\n%3$s\n\nUsa este código nun dispositivo vinculado á mesma conta de Signal ca CollieSocket. Configura as notificacións para este dispositivo.</string>
+    <string name="PairingV1__add_receiver_consent_message">%1$s\nDistribuidor: %2$s\n%3$s\n\nUsa este código nun dispositivo vinculado á mesma conta de Signal que CollieSocket. Configura as notificacións para este dispositivo.</string>
     <string name="PairingV1__add_receiver_consent_confirm">Engadir dispositivo</string>
     <string name="PairingV1__push_server">Servidor push: %1$s</string>
     <string name="PairingV1__distributor_server">Usando o servidor do teu distribuidor (%1$s)</string>

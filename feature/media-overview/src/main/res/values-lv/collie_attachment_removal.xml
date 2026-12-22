@@ -35,8 +35,8 @@
     </plurals>
     <plurals name="MediaOverviewScreen__remove_attachments_result">
         <item quantity="zero">Noņemti pielikumi: %1$d no %2$d. Jūsu ziņas un teksts tika paturēti.</item>
-        <item quantity="one">Noņemts %1$d pielikums no %2$d. Jūsu ziņa un teksts tika paturēti.</item>
-        <item quantity="other">Noņemti %1$d pielikumi no %2$d. Jūsu ziņas un teksts tika paturēti.</item>
+        <item quantity="one">Noņemti pielikumi: %1$d no %2$d. Jūsu ziņa un teksts tika paturēti.</item>
+        <item quantity="other">Noņemti pielikumi: %1$d no %2$d. Jūsu ziņas un teksts tika paturēti.</item>
     </plurals>
     <plurals name="MediaOverviewScreen__remove_attachments_skipped">
         <item quantity="zero">Jau noņemti vai neatbilstoši pielikumi: %1$d. Neizdevās noņemt: %2$d. Varat izvēlēties atlikušos failus un mēģināt vēlreiz.</item>

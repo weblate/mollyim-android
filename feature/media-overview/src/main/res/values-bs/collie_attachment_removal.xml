@@ -40,8 +40,8 @@
         <item quantity="other">Nije moguće ukloniti priloge</item>
     </plurals>
     <plurals name="MediaOverviewScreen__remove_attachments_result">
-        <item quantity="one">Uklonjen %1$d od %2$d priloga. Vaša poruka i tekst su zadržani.</item>
-        <item quantity="few">Uklonjena %1$d od %2$d priloga. Vaše poruke i tekst su zadržani.</item>
+        <item quantity="one">Uklonjeno %1$d od %2$d priloga. Vaša poruka i tekst su zadržani.</item>
+        <item quantity="few">Uklonjeno %1$d od %2$d priloga. Vaše poruke i tekst su zadržani.</item>
         <item quantity="many">Uklonjeno %1$d od %2$d priloga. Vaše poruke i tekst su zadržani.</item>
         <item quantity="other">Uklonjeno %1$d od %2$d priloga. Vaše poruke i tekst su zadržani.</item>
     </plurals>

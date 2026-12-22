@@ -13,7 +13,7 @@
     <string name="GroupPrivacySettings__ask">Chiedi ogni volta</string>
     <string name="GroupPrivacySettings__ask_description">Verifica ogni nuova aggiunta a un gruppo prima di usarlo su questo dispositivo.</string>
     <string name="GroupPrivacySettings__local_scope">Questi controlli valgono solo per questa installazione di Collie. Non impediscono di aggiungere il tuo account sul servizio né cambiano i dispositivi collegati.</string>
-    <string name="GroupPrivacySettings__review_scope">I gruppi in sospeso restano in sospeso se cambi questa impostazione. Apri il gruppo per verificarlo. Gli inviti che già richiedono Accetta hanno comunque bisogno della tua approvazione.</string>
+    <string name="GroupPrivacySettings__review_scope">I gruppi in sospeso restano in sospeso se cambi questa impostazione. Apri il gruppo per verificarlo. Gli inviti che già richiedono Accetta hanno comunque bisogno della tua approvazione, anche se provengono da una persona che hai scelto.</string>
     <string name="GroupPrivacySettings__contacts_permission">L’accesso ai contatti è disattivo. Collie non può verificare chi è salvato sul dispositivo, quindi le nuove aggiunte richiederanno verifica. Puoi abilitarlo nei permessi app di Android.</string>
     <string name="GroupPrivacySettings__unknown_actor">Se Collie non riesce a identificare chi ti ha aggiunto, il gruppo richiede verifica. Scegliere una persona non annulla mai un blocco.</string>
     <string name="GroupPrivacySettings__chosen_people">Persone scelte</string>

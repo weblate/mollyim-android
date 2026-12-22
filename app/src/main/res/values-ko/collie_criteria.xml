@@ -36,7 +36,7 @@
     <string name="CollieCriteria__op_within_area">위치: %2$s에서 %1$s 이내</string>
     <string name="CollieCriteria__op_within_area_fully">위치: %2$s에서 %1$s 이내에 완전히 포함</string>
     <string name="CollieCriteria__op_outside_area">위치: %2$s에서 %1$s 이내 아님</string>
-    <string name="CollieCriteria__op_outside_area_fully">위치: %2$s에서 %1$s 이내에 완전히 포함되지 않음</string>
+    <string name="CollieCriteria__op_outside_area_fully">위치: %2$s에서 %1$s 이내에 완전히 포함되지는 않음</string>
     <string name="CollieCriteria__distance_meters">%1$s m</string>
     <string name="CollieCriteria__distance_km">%1$s km</string>
     <string name="CollieCriteria__coordinates">%1$s, %2$s</string>

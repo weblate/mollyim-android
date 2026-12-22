@@ -2,14 +2,14 @@
 <resources>
     <string name="PairingV1__scan_instructions">Scan cód péireála CollieSocket nó nasc MollySocket.</string>
     <string name="PairingV1__consent_title">Péireáil le “%1$s”?</string>
-    <string name="PairingV1__consent_message">%1$s\nDáiletóir: %2$s\n%3$s\n\nTugann sé seo rochtain gléis nasctha do CollieSocket ar do chuntas Signal. Ná péireáil ach le freastalaí CollieSocket a bhfuil muinín agat as.</string>
+    <string name="PairingV1__consent_message">%1$s\nDáileoir: %2$s\n%3$s\n\nTugann sé seo rochtain gléis nasctha do CollieSocket ar do chuntas Signal. Ná péireáil ach le freastalaí CollieSocket a bhfuil muinín agat as.</string>
     <string name="PairingV1__submission_destination">Seol chuig %1$s</string>
     <string name="PairingV1__signal_submission">Seolta criptithe trí Signal</string>
     <string name="PairingV1__signal_submission_with_fallback">Seolta criptithe trí Signal, nó chuig %1$s má theipeann ar Signal</string>
     <string name="PairingV1__manual_submission">Éilíonn an cód QR seo an t-iarratas péireála a chomhroinnt le do ríomhaire.</string>
     <string name="PairingV1__consent_confirm">Péireáil</string>
     <string name="PairingV1__add_receiver_consent_title">Cuir an gléas seo le “%1$s”?</string>
-    <string name="PairingV1__add_receiver_consent_message">%1$s\nDáiletóir: %2$s\n%3$s\n\nÚsáid an cód seo ar ghléas atá nasctha leis an gcuntas Signal céanna le CollieSocket. Socraíonn sé fógraí don ghléas seo.</string>
+    <string name="PairingV1__add_receiver_consent_message">%1$s\nDáileoir: %2$s\n%3$s\n\nÚsáid an cód seo ar ghléas atá nasctha leis an gcuntas Signal céanna le CollieSocket. Socraíonn sé fógraí don ghléas seo.</string>
     <string name="PairingV1__add_receiver_consent_confirm">Cuir gléas leis</string>
     <string name="PairingV1__push_server">Freastalaí brúfhógraí: %1$s</string>
     <string name="PairingV1__distributor_server">Ag úsáid freastalaí do dháiletóra (%1$s)</string>
@@ -23,16 +23,16 @@
     <string name="PairingV1__offer_expired">Chuaigh an cód QR seo in éag. Gin ceann nua ar do ríomhaire.</string>
     <string name="PairingV1__endpoint_changed">D’athraigh do shocruithe brúfhógraí. Scan an cód QR arís.</string>
     <string name="PairingV1__endpoint_unavailable">Níl socrú brúfhógraí ar fáil faoi láthair. Díghlasáil an aip agus triail arís.</string>
-    <string name="PairingV1__vapid_registration_unavailable">Níorbh fhéidir leis an dáiletóir an freastalaí brúfhógraí seo a úsáid. Seiceáil a shocruithe agus triail arís.</string>
+    <string name="PairingV1__vapid_registration_unavailable">Níorbh fhéidir leis an dáileoir an freastalaí brúfhógraí seo a úsáid. Seiceáil a shocruithe agus triail arís.</string>
     <string name="PairingV1__select_distributor_title">Roghnaigh dáiletóir brúfhógraí</string>
-    <string name="PairingV1__select_distributor_first">Suiteáil nó cumasaigh dáiletóir brúfhógraí, ansin scan an cód QR arís.</string>
-    <string name="PairingV1__provider_server_mismatch">Chun péireáil le “%1$s”, socraigh freastalaí do dháiletóra go %2$s, ansin scan arís.</string>
-    <string name="PairingV1__registration_failed">Níorbh fhéidir clárú leis an dáiletóir. Seiceáil socruithe a fhreastalaí agus triail arís.</string>
+    <string name="PairingV1__select_distributor_first">Suiteáil nó cumasaigh dáileoir brúfhógraí, ansin scan an cód QR arís.</string>
+    <string name="PairingV1__provider_server_mismatch">Chun péireáil le “%1$s”, socraigh freastalaí do dháileora go %2$s, ansin scan arís.</string>
+    <string name="PairingV1__registration_failed">Níorbh fhéidir clárú leis an dáileoir. Seiceáil socruithe a fhreastalaí agus triail arís.</string>
     <string name="PairingV1__request_failed">Níorbh fhéidir an t-iarratas péireála criptithe a chruthú.</string>
     <string name="PairingV1__request_rejected">Dhiúltaigh CollieSocket don iarratas. Seiceáil scáileán na péireála ar do ríomhaire agus triail arís.</string>
     <string name="PairingV1__session_unavailable">Níl an cód QR seo ar fáil a thuilleadh. Gin ceann nua ar do ríomhaire.</string>
     <string name="PairingV1__server_busy">Tá CollieSocket gnóthach. Triail péireáil arís i gceann nóiméid.</string>
-    <string name="PairingV1__server_endpoint_rejected">Dhiúltaigh CollieSocket do d’fhreastalaí brúfhógraí. Seiceáil socruithe an dáiletóra agus triail arís.</string>
+    <string name="PairingV1__server_endpoint_rejected">Dhiúltaigh CollieSocket do d’fhreastalaí brúfhógraí. Seiceáil socruithe an dáileora agus triail arís.</string>
     <string name="PairingV1__receipt_invalid">Níorbh fhéidir an freagra ó CollieSocket a fhíorú. Seiceáil an phéireáil ar do ríomhaire.</string>
     <string name="PairingV1__paired">Péireáilte le %1$s</string>
     <string name="PairingV1__waiting_confirmation">Ag fanacht le deimhniú brúfhógraí…</string>
@@ -52,7 +52,7 @@
     <string name="PairingV1__advanced">Ardroghanna</string>
     <string name="PairingV1__copy_account">Cóipeáil ID cuntais</string>
     <string name="PairingV1__replace_setup_title">Ionadaigh an socrú brúfhógraí le “%1$s”?</string>
-    <string name="PairingV1__replace_setup_message">%1$s\nDáiletóir: %2$s\n%3$s\n\nNá comhroinn rochtain gléis nasctha ach le freastalaí CollieSocket a bhfuil muinín agat as. Fanann do shocrú reatha i bhfeidhm go dtí go bhfíoraítear an phéireáil.</string>
+    <string name="PairingV1__replace_setup_message">%1$s\nDáileoir: %2$s\n%3$s\n\nNá comhroinn rochtain gléis nasctha ach le freastalaí CollieSocket a bhfuil muinín agat as. Fanann do shocrú reatha i bhfeidhm go dtí go bhfíoraítear an phéireáil.</string>
     <string name="PairingV1__replace_setup_confirm">Ionadaigh an socrú brúfhógraí</string>
     <string name="PairingV1__share_failed">Níorbh fhéidir an t-iarratas péireála a chomhroinnt. Scan cód QR nua agus triail arís.</string>
     <string name="PairingV1__close_request">Dún</string>

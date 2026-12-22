@@ -13,7 +13,7 @@
     <string name="GroupPrivacySettings__ask">Питати щоразу</string>
     <string name="GroupPrivacySettings__ask_description">Перевіряти кожне нове додавання до групи перед її використанням на цьому пристрої.</string>
     <string name="GroupPrivacySettings__local_scope">Ці обмеження діють лише для цього встановлення Collie. Вони не заважають додати ваш акаунт на сервері та не впливають на зв\'язані пристрої.</string>
-    <string name="GroupPrivacySettings__review_scope">Відкладені групи залишаються відкладеними після зміни цього параметра. Відкрийте групу для перевірки. Запрошення, які вже потребують прийняття, усе одно чекають вашого схвалення.</string>
+    <string name="GroupPrivacySettings__review_scope">Відкладені групи залишаються відкладеними після зміни цього параметра. Відкрийте групу для перевірки. Запрошення, які вже потребують прийняття, усе одно потребують вашого схвалення, навіть від вибраних вами людей.</string>
     <string name="GroupPrivacySettings__contacts_permission">Доступ до контактів вимкнено. Collie не може перевірити, кого збережено на пристрої, тож нові додавання потребуватимуть перевірки. Дозвіл можна надати в налаштуваннях Android.</string>
     <string name="GroupPrivacySettings__unknown_actor">Якщо Collie не може визначити, хто вас додав, група потребує перевірки. Вибір особи ніколи не скасовує блокування.</string>
     <string name="GroupPrivacySettings__chosen_people">Вибрані люди</string>

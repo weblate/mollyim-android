@@ -43,7 +43,7 @@
     <string name="UnifiedPushSettingsFragment__control_state_unavailable">Uložené nastavení push nelze přečíst. Aktualizace push jsou pozastaveny.</string>
     <string name="UnifiedPushSettingsFragment__control_state_recovery">Obnovit uložené nastavení push</string>
     <string name="UnifiedPushSettingsFragment__control_state_recovery_title">Obnovit uložené nastavení push?</string>
-    <string name="UnifiedPushSettingsFragment__control_state_recovery_revocation_message">Nejprve odeberte nastavení push tohoto účtu ze zprostředkovacího serveru. Toto obnovení vymaže uložené nastavení push v tomto telefonu. Pro zrušení přístupu serveru k Signal jej odpojte v hlavním telefonu.</string>
+    <string name="UnifiedPushSettingsFragment__control_state_recovery_revocation_message">Nejprve odeberte nastavení push tohoto účtu ze zprostředkovacího serveru. Tento reset vymaže uložené nastavení push v tomto telefonu. Pro zrušení přístupu serveru k Signal jej odpojte v hlavním telefonu.</string>
     <string name="UnifiedPushSettingsFragment__control_state_reset_failed">Uložené nastavení push se nepodařilo obnovit.</string>
     <string name="UnifiedPushSettingsFragment__control_state_recovery_confirm">Nastavení na serveru bylo odebráno</string>
     <string name="CollieUpdates__available_notification">Je dostupná verze Collie %1$s. Klepnutím otevřete oficiální vydání v prohlížeči.</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="CollieCalls__title">Pozivi</string>
-    <string name="CollieCalls__summary">Odaberite tko vas može zvati, pokretanje poziva ili isključite pozive na ovom uređaju.</string>
+    <string name="CollieCalls__summary">Odaberite tko vas može zvati, upravljajte pokretanjem poziva ili isključite pozive na ovom uređaju.</string>
     <string name="CollieCalls__local_description">Ove se postavke primjenjuju samo na ovaj uređaj. Odvojene su od utišavanja razgovora i obavijesti. Promjena dopuštenja prekida svaki trenutačni poziv na ovom uređaju.</string>
     <string name="CollieCalls__device_restriction">Ograničenje uređaja</string>
     <string name="CollieCalls__disable_all">Onemogući sve pozive na ovom uređaju</string>

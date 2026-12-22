@@ -31,7 +31,7 @@
     <string name="UsbLockSettings__preset_computer_description">Закључај за отклањање грешака, пренос датотека или фотографија и USB дељење везе.</string>
     <string name="UsbLockSettings__preset_data_tick">Подаци</string>
     <string name="UsbLockSettings__preset_data">Везе за податке</string>
-    <string name="UsbLockSettings__preset_data_description">Закључај и за прикључне станице и неаудио уређаје. Дозволи само пуњење и аудио адаптере.</string>
+    <string name="UsbLockSettings__preset_data_description">Закључај и за прикључне станице и неаудио уређаје. Дозволи пуњење без преноса података и искључиво аудио адаптере.</string>
     <string name="UsbLockSettings__preset_all_tick">Све</string>
     <string name="UsbLockSettings__preset_all">Сви USB догађаји</string>
     <string name="UsbLockSettings__preset_all_description">Закључај за сваки подржани USB догађај, укључујући пуњење и искључиво аудио уређаје.</string>
@@ -57,7 +57,7 @@
     <string name="CollieSettings__protect_backup_key">Заштити кључ за опоравак копије</string>
     <string name="CollieSettings__protect_backup_key_description">Захтева закључавање екрана телефона за преглед или измену кључа за опоравак који користе шифроване резервне копије.</string>
     <string name="CollieSettings__recovery_pin_guard">Захтевај PIN за измене опоравка</string>
-    <string name="CollieSettings__recovery_pin_guard_description">Захтева тренутни PIN за измену или искључивање PIN-а у овој апликацији и за укључивање или искључивање овог подешавања. Запамтите свој PIN: „Заборављен PIN“ не може да заобиђе ову проверу. Искључивање PIN-а такође искључује ово подешавање. Ово штити само ову апликацију; копирани акредитиви за опоравак и даље могу да се користе директно на сервису.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">Захтева тренутни PIN за измену или искључивање PIN-а у овој апликацији и за укључивање или искључивање овог подешавања. Запамтите свој PIN: „Заборавили сте PIN?“ не може да заобиђе ову проверу. Искључивање PIN-а такође искључује ово подешавање. Ово штити само ову апликацију; копирани акредитиви за опоравак и даље могу да се користе директно на сервису.</string>
     <string name="CollieSettings__labs">Лабораторија</string>
     <string name="CollieSettings__labs_description">Испробајте експерименталне функције из Signal-а. Ове функције могу да се мењају током развоја.</string>
     <string name="CollieSettings__story_archive">Архива прича</string>

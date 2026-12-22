@@ -4,7 +4,7 @@
     <string name="CollieCriteria__summary_stories_where">Stories : %1$s</string>
     <string name="CollieCriteria__summary_all_chats">Toutes les conversations</string>
     <string name="CollieCriteria__summary_all_stories">Toutes les stories</string>
-    <string name="CollieCriteria__summary_no_chats">Aucune conversation</string>
+    <string name="CollieCriteria__summary_no_chats">Aucune conversation ne correspond encore</string>
     <string name="CollieCriteria__summary_no_stories">Aucune story correspondante</string>
     <string name="CollieCriteria__summary_and">%1$s et %2$s</string>
     <string name="CollieCriteria__summary_or">%1$s, ou %2$s</string>
@@ -22,7 +22,7 @@
     <string name="CollieCriteria__list_separator">", "</string>
     <string name="CollieCriteria__unsupported_condition">une condition non prise en charge</string>
     <string name="CollieCriteria__op_has_any">%1$s : au moins un parmi %2$s</string>
-    <string name="CollieCriteria__op_has_all">%1$s : tous parmi %2$s</string>
+    <string name="CollieCriteria__op_has_all">%1$s : inclut tous ces éléments (%2$s)</string>
     <string name="CollieCriteria__op_has_none">%1$s : aucun parmi %2$s</string>
     <string name="CollieCriteria__op_is_empty">sans %1$s</string>
     <string name="CollieCriteria__op_is_not_empty">avec %1$s</string>
@@ -84,18 +84,18 @@
     <string name="CollieCriteria__bool_contacts_false">pas dans mes contacts</string>
     <string name="CollieCriteria__bool_disappearing_true">messages éphémères activés</string>
     <string name="CollieCriteria__bool_disappearing_false">messages éphémères désactivés</string>
-    <string name="CollieCriteria__bool_collie_true">a des détails Collie</string>
+    <string name="CollieCriteria__bool_collie_true">avec des détails Collie</string>
     <string name="CollieCriteria__bool_collie_false">sans détails Collie</string>
-    <string name="CollieCriteria__bool_location_true">a un lieu</string>
+    <string name="CollieCriteria__bool_location_true">avec un lieu</string>
     <string name="CollieCriteria__bool_location_false">sans lieu</string>
-    <string name="CollieCriteria__bool_arrow_true">a une flèche de direction</string>
+    <string name="CollieCriteria__bool_arrow_true">avec une flèche de direction</string>
     <string name="CollieCriteria__bool_arrow_false">sans flèche de direction</string>
     <string name="CollieCriteria__value_direct">direct</string>
     <string name="CollieCriteria__value_group">groupe</string>
     <string name="CollieCriteria__value_note_to_self">Notes perso</string>
     <string name="CollieCriteria__value_direct_friend">un contact</string>
     <string name="CollieCriteria__value_source_group">un groupe</string>
-    <string name="CollieCriteria__value_original">d’origine</string>
+    <string name="CollieCriteria__value_original">original</string>
     <string name="CollieCriteria__value_repost">republication</string>
     <string name="CollieCriteria__value_allow">republications autorisées</string>
     <string name="CollieCriteria__value_unspecified">non défini</string>
@@ -144,12 +144,12 @@
     <string name="CollieRuleBuilder__sort_most_friends_shared">Le plus partagé par des amis</string>
     <string name="CollieRuleBuilder__sort_nearest_to_area">Plus proche de la zone</string>
     <plurals name="CollieRuleBuilder__matches_chats">
-        <item quantity="one">Correspond à %1$d conversation sur %2$d</item>
-        <item quantity="other">Correspond à %1$d conversations sur %2$d</item>
+        <item quantity="one">Correspond à %1$d sur %2$d conversation</item>
+        <item quantity="other">Correspond à %1$d sur %2$d conversations</item>
     </plurals>
     <plurals name="CollieRuleBuilder__matches_stories">
-        <item quantity="one">Correspond à %1$d story sur %2$d</item>
-        <item quantity="other">Correspond à %1$d stories sur %2$d</item>
+        <item quantity="one">Correspond à %1$d sur %2$d story</item>
+        <item quantity="other">Correspond à %1$d sur %2$d stories</item>
     </plurals>
     <string name="CollieRuleBuilder__why_title">Pourquoi y a-t-il ou non correspondance ?</string>
     <string name="CollieRuleBuilder__match">Correspond</string>

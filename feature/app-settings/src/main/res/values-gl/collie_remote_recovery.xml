@@ -28,7 +28,7 @@
     <string name="RemoteRecoverySettings__erase_confirm_body">O teu ordenador poderá borrar todas as mensaxes, claves e axustes de Collie neste teléfono sen preguntar aquí. Isto non se pode desfacer. As copias de Signal van á parte e non se fan automaticamente.</string>
     <string name="RemoteRecoverySettings__erase_confirm_action">Permitir</string>
     <string name="RemoteRecoverySettings__copy_details">Copiar emparellamento</string>
-    <string name="RemoteRecoverySettings__copy_details_summary">Pégaos en Collie Pack se o teléfono non aparece alí.</string>
+    <string name="RemoteRecoverySettings__copy_details_summary">Pega os datos en Collie Pack se o teléfono non aparece alí.</string>
     <string name="RemoteRecoverySettings__copied">Copiado</string>
     <string name="RemoteRecoverySettings__remove">Eliminar emparellamento</string>
     <string name="RemoteRecoverySettings__remove_confirm_title">Eliminar emparellamento?</string>

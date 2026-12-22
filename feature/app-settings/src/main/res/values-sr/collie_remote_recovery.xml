@@ -2,7 +2,7 @@
 <resources>
     <string name="RemoteRecoverySettings__title">Даљинско закључавање и брисање</string>
     <string name="RemoteRecoverySettings__summary">Закључајте Collie или обришите његове податке са рачунара.</string>
-    <string name="RemoteRecoverySettings__description">Ако изгубите овај телефон, користите Collie Pack на рачунару да закључате Collie или обришете све његове податке. Ово остаје да ради и после одвезивања телефона од Signal-а.</string>
+    <string name="RemoteRecoverySettings__description">Ако изгубите овај телефон, користите Collie Pack на рачунару да закључате Collie или обришете све његове податке. Ово наставља да ради и после одвезивања телефона од Signal-а.</string>
     <string name="RemoteRecoverySettings__auth_prompt">Откључајте да измените даљинско закључавање и брисање</string>
     <string name="RemoteRecoverySettings__scan">Скенирајте код из Collie Pack-а</string>
     <string name="RemoteRecoverySettings__scan_summary">У Collie Pack-у отворите „Даљинско закључавање и брисање“ и изаберите „Додај телефон“.</string>

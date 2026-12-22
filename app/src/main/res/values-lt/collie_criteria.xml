@@ -25,9 +25,9 @@
     </plurals>
     <string name="CollieCriteria__list_separator">", "</string>
     <string name="CollieCriteria__unsupported_condition">nepalaikoma sąlyga</string>
-    <string name="CollieCriteria__op_has_any">%1$s: bet kuri iš %2$s</string>
-    <string name="CollieCriteria__op_has_all">%1$s: visos iš %2$s</string>
-    <string name="CollieCriteria__op_has_none">%1$s: nė vienos iš %2$s</string>
+    <string name="CollieCriteria__op_has_any">%1$s: bent viena reikšmė iš %2$s</string>
+    <string name="CollieCriteria__op_has_all">%1$s: visos reikšmės iš %2$s</string>
+    <string name="CollieCriteria__op_has_none">%1$s: nė vienos reikšmės iš %2$s</string>
     <string name="CollieCriteria__op_is_empty">%1$s: nėra</string>
     <string name="CollieCriteria__op_is_not_empty">%1$s: yra</string>
     <string name="CollieCriteria__op_is">%1$s: %2$s</string>
@@ -56,7 +56,7 @@
     <string name="CollieCriteria__field_sender_lists">siuntėjo sąrašai</string>
     <string name="CollieCriteria__field_origin">kilmė</string>
     <string name="CollieCriteria__field_hop_count">perdavimų skaičius</string>
-    <string name="CollieCriteria__field_friends_shared">pasidalijusių draugų</string>
+    <string name="CollieCriteria__field_friends_shared">pasidalijusių draugų skaičius</string>
     <string name="CollieCriteria__field_sharing_preference">bendrinimo nuostata</string>
     <string name="CollieCriteria__field_location_precision">vietos tikslumas</string>
     <string name="CollieCriteria__field_location">vieta</string>
@@ -104,8 +104,8 @@
     <string name="CollieCriteria__value_allow">leisti perpublikuoti</string>
     <string name="CollieCriteria__value_unspecified">nenustatyta</string>
     <string name="CollieCriteria__value_request_not_to">prašome neperpublikuoti</string>
-    <string name="CollieCriteria__value_exact">tiksli</string>
-    <string name="CollieCriteria__value_approximate">apytikslė</string>
+    <string name="CollieCriteria__value_exact">tikslus</string>
+    <string name="CollieCriteria__value_approximate">apytikslis</string>
     <string name="CollieCriteria__value_photo">nuotrauka</string>
     <string name="CollieCriteria__value_video">vaizdo įrašas</string>
     <string name="CollieCriteria__value_text">tekstas</string>
@@ -179,9 +179,9 @@
     <string name="CollieRuleBuilder__clause_unknown_folder">Aplankas nerastas, todėl netiesa</string>
     <string name="CollieRuleBuilder__hidden_unread_only">Paslėpta: ši kortelė rodo tik neskaitytus pokalbius</string>
     <string name="CollieRuleBuilder__hidden_muted">Paslėpta: ši kortelė slepia nutildytus pokalbius</string>
-    <string name="CollieRuleBuilder__op_has_any">turi bet kurią iš</string>
-    <string name="CollieRuleBuilder__op_has_all">turi visas iš</string>
-    <string name="CollieRuleBuilder__op_has_none">neturi nė vienos iš</string>
+    <string name="CollieRuleBuilder__op_has_any">turi bent vieną iš</string>
+    <string name="CollieRuleBuilder__op_has_all">turi viską iš</string>
+    <string name="CollieRuleBuilder__op_has_none">neturi nieko iš</string>
     <string name="CollieRuleBuilder__op_is_empty">tuščia</string>
     <string name="CollieRuleBuilder__op_is_not_empty">netuščia</string>
     <string name="CollieRuleBuilder__op_is">yra</string>
