@@ -72,7 +72,9 @@ object RemoteErase {
       runCatching { UnifiedPush.unregisterApp(context, INSTANCE) }
     }
 
-    override fun removeOldVersion(context: Context) = RemoteRecoveryStore.removeAfterReplacement(context)
+    override fun removeOldVersion(context: Context) {
+      if (!RemoteRecoveryStore.removeAfterReplacement(context)) Log.w(TAG, "The earlier pairing is still active. Trying again at the next unlock.")
+    }
   }
 
   @VisibleForTesting
@@ -103,9 +105,14 @@ object RemoteErase {
     PairResult.PAIRED
   }
 
-  /** False if the change was not saved or Collie has no passphrase to lock with. */
-  fun setAllowed(context: Context, lock: Boolean, erase: Boolean): Boolean = synchronized(this.lock) {
+  /** Null leaves that permission as it is. False if the change was not saved or Collie has no passphrase to lock with. */
+  fun setAllowed(context: Context, lock: Boolean? = null, erase: Boolean? = null): Boolean = synchronized(this.lock) {
     val current = host.pairing?.takeUnless { it.removed } ?: return false
+    @Suppress("NAME_SHADOWING")
+    val lock = lock ?: current.lockAllowed
+
+    @Suppress("NAME_SHADOWING")
+    val erase = erase ?: current.eraseAllowed
     if (lock == current.lockAllowed && erase == current.eraseAllowed) return true
     if (lock && !current.lockAllowed && !host.isPassphraseReady(context)) return false
     val updated = current.withPermissions(lock, erase)
@@ -152,13 +159,16 @@ object RemoteErase {
         return
       }
       if (current.lockAllowed && !host.isPassphraseReady(context)) {
-        setAllowed(context, lock = false, erase = current.eraseAllowed)
+        setAllowed(context, lock = false)
       }
       val repaired = repairRecord(context, host.pairing ?: return)
       // Finds out whether the push address changed while the phone was locked or the user switched distributors.
       host.register(context)
       offerIfNeeded(context, repaired)
+      if (!repaired.isConfirmed) return
     }
+    // Repeated here in case the app stopped, or saving failed, right after the confirmation.
+    host.removeOldVersion(context)
   }
 
   /** Runs without the database. Retries an erase that Android refused or that was interrupted. */
@@ -167,9 +177,23 @@ object RemoteErase {
     if (!CollieFlags.remoteRecovery || !RemoteEraseRecord.exists(context)) return
     SignalExecutors.BOUNDED_IO.execute {
       synchronized(lock) {
-        if (RemoteRecoveryHandler.isDirectBootLocked(context)) return@execute
-        if (RemoteEraseRecord.read(context, sealer)?.pendingEraseId != null) eraseOrLock(context)
+        if (!RemoteRecoveryHandler.isDirectBootLocked(context)) retryPendingErase(context)
       }
+    }
+  }
+
+  @VisibleForTesting
+  internal fun retryPendingErase(context: Context) {
+    val record = RemoteEraseRecord.read(context, sealer) ?: return
+    if (record.pendingEraseId == null) return
+    val now = host.now()
+    if (record.hasPendingErase(now) && record.clockHighWater <= now + RemoteRecoveryProtocol.CLOCK_TOLERANCE_SECONDS) {
+      eraseOrLock(context)
+    } else {
+      // The owner may have cancelled it since. If not, the computer sends it again.
+      Log.i(TAG, "Dropped an erase that is too old to try again.")
+      val handled = record.handled.filter { it.commandId != record.pendingEraseId }
+      RemoteEraseRecord.write(context, record.copy(pendingEraseId = null, pendingEraseUntil = 0, handled = handled), sealer)
     }
   }
 
@@ -178,7 +202,7 @@ object RemoteErase {
     synchronized(lock) {
       if (!host.isUnlocked()) return
       val current = host.pairing ?: return
-      if (current.lockAllowed) setAllowed(context, lock = false, erase = current.eraseAllowed)
+      if (current.lockAllowed) setAllowed(context, lock = false)
     }
   }
 
@@ -245,17 +269,22 @@ object RemoteErase {
   private fun decide(context: Context, body: ByteArray): String {
     val record = RemoteEraseRecord.read(context, sealer) ?: return "record_unavailable"
     val now = host.now()
-    val command = when (val decision = RemoteEraseProtocol.verify(body, record::digest, now)) {
-      is RemoteEraseProtocol.Decision.Accepted -> decision.command
+    val accepted = when (val decision = RemoteEraseProtocol.verify(body, record::digest, now)) {
+      is RemoteEraseProtocol.Decision.Accepted -> decision
       is RemoteEraseProtocol.Decision.Rejected -> return decision.reason
     }
+    val command = accepted.command
     if (command.product != RemoteRecoveryProtocol.expectedProduct()) return "product_mismatch"
     val tolerance = RemoteRecoveryProtocol.CLOCK_TOLERANCE_SECONDS
     if (record.clockHighWater > now + tolerance) return "clock_rollback"
 
     val isErase = command.action == RemoteRecoveryProtocol.Action.ERASE
     // The computer repeats an erase until it is cancelled. That is a reason to try again, not a replay.
-    if (isErase && record.pendingEraseId == command.commandId) return eraseOrLock(context)
+    if (isErase && record.pendingEraseId == command.commandId) {
+      val until = maxOf(record.pendingEraseUntil, accepted.usableUntil)
+      RemoteEraseRecord.write(context, record.copy(clockHighWater = maxOf(record.clockHighWater, now), pendingEraseUntil = until), sealer)
+      return eraseOrLock(context)
+    }
     val known = record.handled.filter { it.forgetAfter > now }
     if (known.any { it.commandId == command.commandId }) return "replay"
     if (!isErase && !host.isPassphraseReady(context)) return "passphrase_lock_disabled"
@@ -264,6 +293,7 @@ object RemoteErase {
     val updated = record.copy(
       clockHighWater = maxOf(record.clockHighWater, now),
       pendingEraseId = if (isErase) command.commandId else record.pendingEraseId,
+      pendingEraseUntil = if (isErase) accepted.usableUntil else record.pendingEraseUntil,
       handled = (known + RemoteEraseRecord.Handled(command.commandId, forgetAfter))
         .sortedBy { it.forgetAfter }.takeLast(RemoteEraseRecord.MAX_HANDLED),
     )

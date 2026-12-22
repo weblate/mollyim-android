@@ -89,11 +89,11 @@ fun RemoteRecoverySettingsEntry(parentEventEmitter: (AppSettingsNavigationEvent)
     }
   }
 
-  fun allow(lock: Boolean, erase: Boolean) = change {
+  fun allow(lock: Boolean? = null, erase: Boolean? = null) = change {
     if (RemoteErase.setAllowed(context, lock, erase)) null else AppSettingsR.string.RemoteRecoverySettings__error_save_failed
   }
 
-  val scanner = rememberLauncherForActivityResult(MollySocketQrScannerActivity.Contract()) { data ->
+  val scanner = rememberLauncherForActivityResult(MollySocketQrScannerActivity.RemoteControlKeyContract()) { data ->
     if (data != null) pair(data)
   }
 
@@ -105,16 +105,17 @@ fun RemoteRecoverySettingsEntry(parentEventEmitter: (AppSettingsNavigationEvent)
         RemoteRecoverySettingsEvent.NavigateBackClicked -> parentEventEmitter.navigateBack()
         RemoteRecoverySettingsEvent.ScanClicked -> scanner.launch(Unit)
         is RemoteRecoverySettingsEvent.KeySubmitted -> pair(event.key)
-        is RemoteRecoverySettingsEvent.LockToggled -> allow(event.enabled, uiState.eraseAllowed)
-        is RemoteRecoverySettingsEvent.EraseToggled -> allow(uiState.lockAllowed, event.enabled)
+        is RemoteRecoverySettingsEvent.LockToggled -> allow(lock = event.enabled)
+        is RemoteRecoverySettingsEvent.EraseToggled -> allow(erase = event.enabled)
         RemoteRecoverySettingsEvent.CopyDetailsClicked -> authenticate {
           scope.launch {
             withContext(Dispatchers.IO) { RemoteErase.pairing()?.signedOffer() }?.let { copyPrivately(context, it) }
           }
         }
         RemoteRecoverySettingsEvent.RemoveConfirmed -> change {
-          RemoteRecoveryStore.removeAfterReplacement(context)
-          if (RemoteErase.remove(context)) null else AppSettingsR.string.RemoteRecoverySettings__error_save_failed
+          val oldRemoved = RemoteRecoveryStore.removeAfterReplacement(context)
+          val removed = RemoteErase.remove(context)
+          if (oldRemoved && removed) null else AppSettingsR.string.RemoteRecoverySettings__error_save_failed
         }
         RemoteRecoverySettingsEvent.DismissError -> uiState = uiState.copy(errorMessage = null)
       }

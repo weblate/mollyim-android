@@ -84,4 +84,13 @@ class MollySocketQrScanRepositoryTest {
       MollySocketQrScanRepository.parsePairingOffer(compact, nowSeconds = now + 1, allowExpiredForRouting = false),
     )
   }
+
+  @Test
+  fun `remote control scan accepts only a public key`() {
+    val key = "iojj3XQJ8ZX9UtstPLpdcspnCb8dlBIb83SIAbQPb1w"
+    assertEquals(key, (MollySocketQrScanRepository.lookupRemoteControlKey(" $key\n").blockingGet() as QrScanResult.Success).data)
+    for (other in listOf("", "https://example.org", key.dropLast(1), """{"pairing_version":1}""")) {
+      assertEquals(QrScanResult.InvalidData, MollySocketQrScanRepository.lookupRemoteControlKey(other).blockingGet())
+    }
+  }
 }

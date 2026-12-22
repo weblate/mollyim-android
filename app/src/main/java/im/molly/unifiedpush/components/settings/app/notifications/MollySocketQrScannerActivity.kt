@@ -62,6 +62,7 @@ class MollySocketQrScannerActivity : AppCompatActivity() {
   override fun onCreate(savedInstanceState: Bundle?) {
     theme.onCreate(this)
     super.onCreate(savedInstanceState)
+    viewModel.remoteControlKey = intent.getBooleanExtra(EXTRA_REMOTE_CONTROL_KEY, false)
 
     val galleryLauncher = registerForActivityResult(QrImageSelectionActivity.Contract()) { uri ->
       if (uri != null) {
@@ -145,6 +146,18 @@ class MollySocketQrScannerActivity : AppCompatActivity() {
   override fun onResume() {
     super.onResume()
     theme.onResume(this)
+  }
+
+  companion object {
+    private const val EXTRA_REMOTE_CONTROL_KEY = "im.molly.unifiedpush.REMOTE_CONTROL_KEY"
+  }
+
+  /** Scans the key that Collie Pack shows for remote lock and erase, and accepts nothing else. */
+  class RemoteControlKeyContract : ActivityResultContract<Unit, String?>() {
+    override fun createIntent(context: Context, input: Unit): Intent =
+      Contract().createIntent(context, input).putExtra(EXTRA_REMOTE_CONTROL_KEY, true)
+
+    override fun parseResult(resultCode: Int, intent: Intent?): String? = Contract().parseResult(resultCode, intent)
   }
 
   class Contract : ActivityResultContract<Unit, String?>() {

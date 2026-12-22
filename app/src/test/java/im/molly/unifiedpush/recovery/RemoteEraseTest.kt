@@ -252,7 +252,65 @@ class RemoteEraseTest {
     assertEquals(listOf("erase", "lock", "erase"), phone.actions)
   }
 
+  @Test
+  fun `refused erase is tried again at start-up only while its push is still fresh`() {
+    pairWith(erase = true)
+    phone.eraseWorks = false
+    val id = UUID.randomUUID().toString()
+    RemoteErase.onCommand(context, command(RemoteRecoveryProtocol.Action.ERASE, id, untilCancelled = true))
+    phone.actions.clear()
+
+    phone.time += RemoteEraseProtocol.FRESH_SECONDS - 60
+    RemoteErase.retryPendingErase(context)
+    assertEquals(listOf("erase", "lock"), phone.actions)
+
+    phone.actions.clear()
+    phone.time += 120
+    RemoteErase.retryPendingErase(context)
+    assertEquals(emptyList<String>(), phone.actions)
+    assertNull(RemoteEraseRecord.read(context, TestSealer)!!.pendingEraseId)
+
+    // The owner did not cancel, so the computer sends the same erase again.
+    phone.eraseWorks = true
+    assertEquals("erased", RemoteErase.onCommand(context, command(RemoteRecoveryProtocol.Action.ERASE, id, untilCancelled = true)))
+  }
+
+  @Test
+  fun `record that cannot be replaced is reported as not saved`() {
+    pairWith(erase = true)
+    val file = RemoteEraseRecord.file(context)
+    file.delete()
+    // A directory with content cannot be replaced by the new file.
+    assertTrue(java.io.File(file, "blocker").mkdirs())
+    try {
+      assertFalse(RemoteEraseRecord.write(context, RemoteEraseRecord.unused(), TestSealer))
+    } finally {
+      file.deleteRecursively()
+    }
+  }
+
   // Pairing.
+
+  @Test
+  fun `changing one permission keeps the stored value of the other`() {
+    pairWith(lock = true, erase = true)
+    assertTrue(RemoteErase.setAllowed(context, erase = false))
+    assertTrue(phone.pairing!!.lockAllowed)
+    assertTrue(RemoteErase.setAllowed(context, lock = false))
+    assertFalse(phone.pairing!!.eraseAllowed)
+  }
+
+  @Test
+  fun `earlier pairing is removed again at unlock if the first attempt was interrupted`() {
+    pairWith(erase = true)
+    phone.actions.clear()
+    RemoteErase.onUnlocked(context)
+    assertFalse("remove-v1" in phone.actions)
+    confirm(phone.pairing!!)
+    phone.actions.clear()
+    RemoteErase.onUnlocked(context)
+    assertTrue("remove-v1" in phone.actions)
+  }
 
   @Test
   fun `offer is sent when something is allowed and an address exists, and again until confirmed`() {

@@ -36,8 +36,12 @@ class RemoteEraseRecord internal constructor(
   val eraseDigest: ByteArray,
   val clockHighWater: Long = 0,
   val pendingEraseId: String? = null,
+  val pendingEraseUntil: Long = 0,
   val handled: List<Handled> = emptyList(),
 ) {
+  /** An erase that Android refused is tried again at start-up, but not after [pendingEraseUntil]. */
+  fun hasPendingErase(now: Long): Boolean = pendingEraseId != null && now < pendingEraseUntil
+
   /** [forgetAfter] is when no push for this command can be accepted any more. */
   data class Handled(val commandId: String, val forgetAfter: Long)
 
@@ -55,14 +59,15 @@ class RemoteEraseRecord internal constructor(
     eraseDigest: ByteArray = this.eraseDigest,
     clockHighWater: Long = this.clockHighWater,
     pendingEraseId: String? = this.pendingEraseId,
+    pendingEraseUntil: Long = this.pendingEraseUntil,
     handled: List<Handled> = this.handled,
-  ) = RemoteEraseRecord(lockDigest, eraseDigest, clockHighWater, pendingEraseId, handled)
+  ) = RemoteEraseRecord(lockDigest, eraseDigest, clockHighWater, pendingEraseId, pendingEraseUntil, handled)
 
   internal fun encode(): ByteArray {
     require(handled.size <= MAX_HANDLED && lockDigest.size == DIGEST && eraseDigest.size == DIGEST)
     val out = ByteBuffer.allocate(SIZE)
     out.put(VERSION).put(lockDigest).put(eraseDigest).putLong(clockHighWater)
-    out.putUuid(pendingEraseId)
+    out.putUuid(pendingEraseId).putLong(pendingEraseUntil)
     handled.forEach { out.putUuid(it.commandId).putLong(it.forgetAfter) }
     return out.array()
   }
@@ -73,7 +78,7 @@ class RemoteEraseRecord internal constructor(
     const val MAX_HANDLED = 32
     private const val DIGEST = RemoteEraseProtocol.COMMITMENT_BYTES
     private const val VERSION: Byte = 1
-    internal const val SIZE = 1 + 2 * DIGEST + 8 + 16 + MAX_HANDLED * 24
+    internal const val SIZE = 1 + 2 * DIGEST + 8 + 16 + 8 + MAX_HANDLED * 24
 
     fun randomDigest(): ByteArray = ByteArray(DIGEST).also(SecureRandom()::nextBytes)
 
@@ -99,12 +104,14 @@ class RemoteEraseRecord internal constructor(
         val stream = target.startWrite()
         try {
           stream.write(sealed)
+          stream.fd.sync()
           target.finishWrite(stream)
         } catch (e: Exception) {
           target.failWrite(stream)
           throw e
         }
-        true
+        // AtomicFile only logs a failed replacement and keeps the old file.
+        target.readFully().contentEquals(sealed)
       } catch (e: Exception) {
         Log.w(TAG, "Remote lock and erase record could not be saved.", e)
         false
@@ -125,9 +132,10 @@ class RemoteEraseRecord internal constructor(
       val erase = ByteArray(DIGEST).also(input::get)
       val highWater = input.getLong()
       val pending = input.getUuid()
+      val pendingUntil = input.getLong()
       val handled = List(MAX_HANDLED) { input.getUuid() to input.getLong() }
         .mapNotNull { (id, until) -> id?.let { Handled(it, until) } }
-      return RemoteEraseRecord(lock, erase, highWater, pending, handled)
+      return RemoteEraseRecord(lock, erase, highWater, pending, pendingUntil, handled)
     }
 
     private fun ByteBuffer.putUuid(value: String?): ByteBuffer {
