@@ -108,6 +108,7 @@
     <!-- Helper text for the always include section -->
     <string name="CollieSmartTabs__always_include_description">Include specific chats even if they don\'t match the rules above.</string>
     <!-- Section header for chats a folder never shows -->
+    <!-- Leave these chats out of the tab. Nothing is deleted. -->
     <string name="CollieSmartTabs__always_exclude">Always exclude</string>
     <!-- Helper text for the always exclude section -->
     <string name="CollieSmartTabs__always_exclude_description">Exclude specific chats even if they match the rules above.</string>

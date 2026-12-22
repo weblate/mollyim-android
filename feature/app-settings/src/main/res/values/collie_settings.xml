@@ -56,6 +56,7 @@
     <string name="UsbLockSettings__host_audio">Audio-only devices</string>
     <string name="UsbLockSettings__host_audio_description">Digital USB-C headphones and USB audio adapters. Passive analog adapters are not reported by Android.</string>
     <string name="CollieSettings__protect_backup_key">Protect backup recovery key</string>
+    <!-- Phone authentication: unlocking with this phone's fingerprint, face or screen lock. Not a call or text message. -->
     <string name="CollieSettings__protect_backup_key_description">Require phone authentication to view or change the recovery key used by encrypted backups.</string>
     <string name="CollieSettings__recovery_pin_guard">Require PIN for recovery changes</string>
     <string name="CollieSettings__recovery_pin_guard_description">Require your current PIN to change or disable it in this app, and to turn this setting on or off. Remember your PIN: Forgot PIN cannot bypass this check. Disabling the PIN also turns off this setting. This protects only this app; copied recovery credentials can still be used directly with the service.</string>

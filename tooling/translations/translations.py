@@ -41,8 +41,8 @@ PLACEHOLDER = re.compile(r"%(?:\d+\$)?[-#+ 0,(]*\d*(?:\.\d+)?[a-zA-Z%]")
 STOPS = (".", "。", "।", "۔", "．")
 # In these languages the "one" and "two" forms name the number themselves.
 NUMBER_OPTIONAL = {"ar", "iw", "ga"}
-# In these languages "one" also covers other numbers, such as 0 or 21.
-ONE_COVERS_MORE = {"bs", "fr", "hr", "lt", "lv", "pa", "pt-rBR", "ru", "sr", "uk"}
+# In these languages "one" also covers other numbers, such as 21.
+ONE_COVERS_MORE = {"bs", "hr", "lt", "lv", "ru", "sr", "uk"}
 
 
 def sources():

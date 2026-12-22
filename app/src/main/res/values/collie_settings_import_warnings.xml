@@ -8,6 +8,7 @@
     <string name="SettingsImport__round_sync">Backups will trigger this phone’s Round Sync task.</string>
     <string name="SettingsImport__round_sync_setup">Install Round Sync and select a local task to start syncing.</string>
     <string name="SettingsImport__wipe_logs">Existing debug logs will be deleted.</string>
+    <!-- Phone authentication: unlocking with this phone's fingerprint, face or screen lock. Not a call or text message. -->
     <string name="SettingsImport__backup_auth">The backup key will no longer require phone authentication.</string>
     <string name="SettingsImport__biometrics">Biometric screen lock will be turned off.</string>
     <string name="SettingsImport__dormant">This policy will stay dormant until you enable passphrase lock on this phone.</string>
