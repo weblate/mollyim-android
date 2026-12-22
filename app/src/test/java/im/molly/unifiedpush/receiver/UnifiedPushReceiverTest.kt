@@ -925,6 +925,36 @@ class UnifiedPushReceiverTest {
   }
 
   @Test
+  fun `transport 3 add_receiver checks wrong_account before bridge_is_this_device`() {
+    val accountA = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+    val accountB = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"
+    val now = 1_799_999_999L
+    val offerNode = ObjectMapper().readTree(
+      checkNotNull(javaClass.getResourceAsStream("/colliesocket-pairing-v1/fixtures/sealed-vectors.json")).use { it.readBytes() },
+    )[0]["offer"].deepCopy<com.fasterxml.jackson.databind.node.ObjectNode>()
+      .put("intent", "add_receiver")
+    val tagForA = "2syt7TY6fhvqjNQC3i-gcQ"
+    val wrapper = """{"collie_pairing_transport":3,"bridge_device_id":2,"signal_bridge_submit":true,"account_tag":"$tagForA","offer":$offerNode}"""
+    val coordinator = PairingV1Coordinator(context)
+
+    // Account B also has deviceId == 2: must fail with wrong_account, NOT bridge_is_this_device.
+    fakeAccount(accountB)
+    every { SignalStore.account.deviceId } returns 2
+    val errB = org.junit.Assert.assertThrows(EnrollmentFile.Invalid::class.java) { coordinator.parseScan(wrapper, now) }
+    assertEquals("wrong_account", errB.code)
+
+    // Account A with deviceId == 2 gets bridge_is_this_device; Account A with deviceId == 3 succeeds.
+    fakeAccount(accountA)
+    every { SignalStore.account.deviceId } returns 2
+    val errSameDevice = org.junit.Assert.assertThrows(EnrollmentFile.Invalid::class.java) { coordinator.parseScan(wrapper, now) }
+    assertEquals("bridge_is_this_device", errSameDevice.code)
+
+    every { SignalStore.account.deviceId } returns 3
+    val parsed = coordinator.parseScan(wrapper, now)
+    assertEquals(tagForA, parsed.accountTag)
+  }
+
+  @Test
   fun `the observer claims linked wake demand without a local bridge credential`() {
     fakeAccount()
     every { SignalStore.account.isLinkedDevice } returns true

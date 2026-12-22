@@ -84,7 +84,7 @@ internal object PairingSignalTransport {
     val address = scan.signalProvisioningAddress
     return try {
       when {
-        address != null && scan.offer.intent == "pair_bridge" && !scan.signalBridgeSubmit && scan.bridgeDeviceId == null -> {
+        address != null && scan.offer.intent == "pair_bridge" && !scan.signalBridgeSubmit && scan.bridgeDeviceId == null && scan.accountTag == null -> {
           if (!PairingTransport.isSignalProvisioningAddress(address)) return PairingTransport.Result.Offline
           val request = requestBytes(requestJson) ?: return PairingTransport.Result.Offline
           // The address alphabet is A–Z a–z 0–9 - _ =, so this percent-encodes only `=` (as %3D).
@@ -93,7 +93,11 @@ internal object PairingSignalTransport {
         }
         address == null && scan.signalBridgeSubmit && scan.offer.intent == "add_receiver" -> {
           val bridge = scan.bridgeDeviceId ?: return PairingTransport.Result.Offline
-          if (bridge < 2 || bridge == localDeviceId || !OWN_ACCOUNT.matches(accountId)) return PairingTransport.Result.Offline
+          if (!OWN_ACCOUNT.matches(accountId)) return PairingTransport.Result.Offline
+          if (scan.accountTag != null && !PairingTransport.matchesAccount(scan, accountId)) {
+            return PairingTransport.Result.Rejected("wrong_account")
+          }
+          if (bridge < 2 || bridge == localDeviceId) return PairingTransport.Result.Offline
           val frame = frame(requestJson) ?: return PairingTransport.Result.Offline
           network.sendToOwnDevice(accountId, localDeviceId, bridge, frame)
           PairingTransport.Result.AwaitingPush

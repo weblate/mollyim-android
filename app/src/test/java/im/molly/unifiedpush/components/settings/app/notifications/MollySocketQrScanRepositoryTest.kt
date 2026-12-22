@@ -84,4 +84,40 @@ class MollySocketQrScanRepositoryTest {
       MollySocketQrScanRepository.parsePairingOffer(compact, nowSeconds = now + 1, allowExpiredForRouting = false),
     )
   }
+
+  @Test
+  fun `transport v3 and compact collie-pair-3 offers decode cleanly and reject invalid tags`() {
+    val receiverOffer = mapper.readTree(offerJson).deepCopy<ObjectNode>().put("intent", "add_receiver")
+    val tag = "2syt7TY6fhvqjNQC3i-gcQ"
+    val v3Receiver = """{"collie_pairing_transport":3,"bridge_device_id":2,"signal_bridge_submit":true,"account_tag":"$tag","offer":$receiverOffer}"""
+    val v3Pair = """{"collie_pairing_transport":3,"signal_provisioning_uuid":"q-_9Zz0aB1cD2eF3gH4iJw==","offer":$offerJson}"""
+
+    for (payload in listOf(v3Receiver, v3Pair)) {
+      val ok = MollySocketQrScanRepository.parsePairingOffer(payload, nowSeconds = now, allowExpiredForRouting = false)
+      assertTrue("Expected Success for transport v3 payload", ok is QrScanResult.Success)
+      assertEquals(payload, (ok as QrScanResult.Success).data)
+    }
+
+    val compactV3 = CompactPairingOffer.encodeFromScan(PairingTransport.parse(v3Receiver, now))
+    assertTrue(compactV3.startsWith(CompactPairingOffer.PREFIX_V3))
+    val okCompact = MollySocketQrScanRepository.parsePairingOffer(compactV3, nowSeconds = now, allowExpiredForRouting = false)
+    assertTrue(okCompact is QrScanResult.Success)
+    assertEquals(
+      PairingTransport.parse(v3Receiver, now),
+      PairingTransport.parse((okCompact as QrScanResult.Success).data, now),
+    )
+    assertEquals(
+      QrScanResult.ExpiredPairingOffer,
+      MollySocketQrScanRepository.parsePairingOffer(compactV3, nowSeconds = now + 1, allowExpiredForRouting = false),
+    )
+
+    val missingTag = """{"collie_pairing_transport":3,"bridge_device_id":2,"signal_bridge_submit":true,"offer":$receiverOffer}"""
+    val truncatedCompactV3 = compactV3.dropLast(4)
+    for (invalid in listOf(missingTag, truncatedCompactV3)) {
+      assertEquals(
+        QrScanResult.InvalidData,
+        MollySocketQrScanRepository.parsePairingOffer(invalid, nowSeconds = now, allowExpiredForRouting = false),
+      )
+    }
+  }
 }

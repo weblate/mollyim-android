@@ -83,7 +83,7 @@ class PairingTransportTest {
     assertEquals("session_expired", assertThrows(EnrollmentFile.Invalid::class.java) { PairingTransport.parse(wrapper, now + 1) }.code)
     for (invalid in listOf(
       wrapper.replace(":2,", ":2.0,"),
-      wrapper.replace(":2,", ":3,"),
+      wrapper.replace(":2,", ":4,"),
       wrapper.replace(":2,", ":\"2\","),
       wrapper.replace("\"signal_provisioning_uuid\":\"$address\",", ""),
       wrapper.replace("\"$address\"", "null"),
@@ -301,6 +301,69 @@ class PairingTransportTest {
     val unreachable = PairingTransport.parseSubmitUrl("http://127.0.0.1:$port/")
     assertEquals(PairingTransport.Result.Offline, PairingTransport.submit(null, "{}") { error("Unexpected receipt") })
     assertEquals(PairingTransport.Result.Offline, PairingTransport.submit(unreachable, "{}") { error("Unexpected receipt") })
+  }
+
+  @Test
+  fun `transport 3 account tag computation, verification, and strict parsing`() {
+    val receiverOffer = ObjectMapper().readTree(offerJson).deepCopy<com.fasterxml.jackson.databind.node.ObjectNode>().put("intent", "add_receiver")
+    val parsedOffer = PairingTransport.parse(offerJson, now).offer
+    val accountA = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+    val accountB = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"
+    val expectedTag = "2syt7TY6fhvqjNQC3i-gcQ"
+
+    assertEquals(expectedTag, PairingTransport.computeAccountTag(parsedOffer, 2, accountA))
+    // Cross-checked CollieSocket synthetic test vector.
+    assertEquals(
+      "vvchh2DxEwEcYMDjA-pAtQ",
+      PairingTransport.computeAccountTag(
+        parsedOffer.copy(
+          sessionId = "11111111-2222-4333-8444-555555555555",
+          serverPublicKey = "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+        ),
+        2,
+        accountA,
+      ),
+    )
+
+    val v3Receiver = """{"collie_pairing_transport":3,"bridge_device_id":2,"signal_bridge_submit":true,"account_tag":"$expectedTag","offer":$receiverOffer}"""
+    val parsedV3 = PairingTransport.parse(v3Receiver, now)
+    assertEquals(2, parsedV3.bridgeDeviceId)
+    assertTrue(parsedV3.signalBridgeSubmit)
+    assertEquals(expectedTag, parsedV3.accountTag)
+    assertFalse(parsedV3.toString().contains(expectedTag))
+    assertTrue(PairingTransport.matchesAccount(parsedV3, accountA))
+    assertFalse(PairingTransport.matchesAccount(parsedV3, accountB))
+    assertFalse(PairingTransport.matchesAccount(parsedV3, "not-a-uuid"))
+    assertFalse(PairingTransport.matchesAccount(parsedV3, accountA.uppercase()))
+
+    // Transport 3 pair_bridge allows no account_tag and stays valid.
+    val address = "q-_9Zz0aB1cD2eF3gH4iJw=="
+    val v3Pair = """{"collie_pairing_transport":3,"signal_provisioning_uuid":"$address","offer":$offerJson}"""
+    val parsedV3Pair = PairingTransport.parse(v3Pair, now)
+    assertNull(parsedV3Pair.accountTag)
+    assertEquals(address, parsedV3Pair.signalProvisioningAddress)
+    assertFalse(PairingTransport.matchesAccount(parsedV3Pair, accountA))
+
+    // Non-canonical trailing bits in 22nd char (last char must have 4 low bits zero: A, Q, g, w; 'R' has low bit set).
+    val nonCanonicalTag = expectedTag.dropLast(1) + "R"
+    for (invalid in listOf(
+      // Transport 3 add_receiver missing or malformed account_tag.
+      """{"collie_pairing_transport":3,"bridge_device_id":2,"signal_bridge_submit":true,"offer":$receiverOffer}""",
+      v3Receiver.replace(expectedTag, "${expectedTag}=="),
+      v3Receiver.replace(expectedTag, nonCanonicalTag),
+      v3Receiver.replace(expectedTag, expectedTag.dropLast(1)),
+      v3Receiver.replace(expectedTag, "${expectedTag}A"),
+      v3Receiver.replace("\"$expectedTag\"", "null"),
+      v3Receiver.replace("\"$expectedTag\"", "123"),
+      // Transport 3 pair_bridge must reject account_tag (even null).
+      v3Pair.replace("\"offer\":", "\"account_tag\":\"$expectedTag\",\"offer\":"),
+      v3Pair.replace("\"offer\":", "\"account_tag\":null,\"offer\":"),
+      // Transport 2 must reject account_tag.
+      """{"collie_pairing_transport":2,"bridge_device_id":2,"signal_bridge_submit":true,"account_tag":"$expectedTag","offer":$receiverOffer}""",
+      """{"collie_pairing_transport":2,"signal_provisioning_uuid":"$address","account_tag":"$expectedTag","offer":$offerJson}""",
+    )) {
+      assertThrows(invalid, EnrollmentFile.Invalid::class.java) { PairingTransport.parse(invalid, now) }
+    }
   }
 
   private fun withServer(block: (HttpServer) -> Unit) {
