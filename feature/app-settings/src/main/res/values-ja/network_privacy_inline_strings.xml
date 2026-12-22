@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="network_privacy_inline__not_checked">接続テストはまだ実行されていません。</string>
+    <string name="network_privacy_inline__checking">接続を確認中…</string>
+    <string name="network_privacy_inline__checking_through_proxy">設定済みプロキシ経由で確認中…</string>
+    <string name="network_privacy_inline__test_succeeded">接続テストに成功しました。</string>
+    <string name="network_privacy_inline__test_failed">接続テストに失敗しました。ネットワークとプロキシ設定を確認してください。</string>
+    <string name="network_privacy_inline__proxy_not_configured">プロキシ未設定</string>
+    <string name="network_privacy_inline__proxy_orbot_configured">Orbot設定済み</string>
+    <string name="network_privacy_inline__proxy_socks5_configured">%1$s:%2$dでSOCKS5設定済み</string>
+</resources>

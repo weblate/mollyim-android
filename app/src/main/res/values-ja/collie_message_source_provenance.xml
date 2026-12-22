@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MessageDetailsHeader__sending_device_id">送信端末ID</string>
+    <string name="MessageDetailsHeader__sending_device_primary">メイン端末（%1$d）</string>
+    <string name="MessageDetailsHeader__sending_device_linked">リンク済み端末（%1$d）</string>
+    <string name="MessageDetailsHeader__copy_sending_device_id">送信端末IDをコピー</string>
+    <string name="InternalMessageDetails__source_kind">ソース種別</string>
+</resources>

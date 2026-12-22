@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StorageShare_no_selected_items_can_be_shared">選択した項目はいずれも共有できません。</string>
+    <string name="StorageShare_some_selected_items_can_be_shared">選択した%2$d件中%1$d件のみ共有できます。</string>
+    <string name="StorageShare_share">共有</string>
+</resources>

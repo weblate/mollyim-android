@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CallPermissions__calling_restricted">現在の通話権限では通話できません。設定 → Collie → セキュリティ強化 → 通話を確認してください。</string>
+    <string name="CallPermissions__calling_disabled_on_device">この端末では通話が無効です</string>
+    <string name="CallPermissions__starting_call">通話を開始しています…</string>
+</resources>

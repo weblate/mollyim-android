@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="SettingsImport__prune">次回の整理時に、%1$s日以上前のメッセージが削除されます。</string>
+    <string name="SettingsImport__direct">通信はプロキシを通さず直接接続します。</string>
+    <string name="SettingsImport__orbot">通信はすぐにOrbot経由になります。Orbotが起動しているか確認してください。</string>
+    <string name="SettingsImport__socks">通信はすぐに%1$s:%2$s経由になります。プロキシが起動しているか確認してください。</string>
+    <string name="SettingsImport__delivery">通知の配信が%1$sに切り替わります。インポート後に接続を確認してください。</string>
+    <string name="SettingsImport__round_sync">バックアップ後にこの端末のRound Syncタスクを実行します。</string>
+    <string name="SettingsImport__round_sync_setup">同期を始めるには、Round Syncをインストールしてローカルタスクを選択してください。</string>
+    <string name="SettingsImport__wipe_logs">既存のデバッグログが消去されます。</string>
+    <string name="SettingsImport__backup_auth">バックアップキーの表示に端末認証が不要になります。</string>
+    <string name="SettingsImport__biometrics">生体認証による画面ロックが無効になります。</string>
+    <string name="SettingsImport__dormant">このポリシーは、この端末でパスフレーズロックを有効にするまで休止状態になります。</string>
+    <string name="SettingsImport__translation">翻訳では、チャット本文をこの端末の承認済み翻訳プロバイダーと共有します。</string>
+    <string name="SettingsImport__on_demand">通話エンジンの起動タイミングが変わります。</string>
+    <string name="SettingsImport__enable_calls">この端末の通話を再び有効にします。通話制限を解除する場合は確認してください。</string>
+    <string name="SettingsImport__allow_calls">着信通話を許可し、通話中の通話は終了します。この権限を許可する場合は確認してください。</string>
+    <string name="SettingsImport__end_call">通話権限を変更すると、通話中の通話は終了します。</string>
+</resources>

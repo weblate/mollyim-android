@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupMediaSelection__title">このバックアップに含めるメディア</string>
+    <string name="BackupMediaSelection__description">メッセージの本文、キャプション、ステッカー、チャットの壁紙は保存されます。除外した添付ファイルは復元後に利用不可として表示されます。</string>
+    <string name="BackupMediaSelection__none_selected">一覧のメディア種別はすべて今回のバックアップから除外されます。</string>
+    <string name="BackupMediaSelection__photos">写真と画像プレビュー</string>
+    <string name="BackupMediaSelection__videos">動画</string>
+    <string name="BackupMediaSelection__audio">オーディオと音声メッセージ</string>
+    <string name="BackupMediaSelection__files">その他のファイル</string>
+    <string name="BackupMediaSelection__connection_changed">Barkupの接続が変更されました。バックアップを開始するにはBarkupを開き直してください。</string>
+    <string name="BackupMediaSelection__queueing">バックアップを予約しています…</string>
+    <string name="BackupMediaSelection__rotation_in_progress">バックアップの回復キーを更新中です。更新が終わってからもう一度お試しください。</string>
+    <string name="BackupMediaSelection__queue_failed">バックアップを予約できませんでした。もう一度お試しください。</string>
+</resources>

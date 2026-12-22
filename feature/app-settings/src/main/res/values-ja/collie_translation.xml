@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__offline_translation">オフライン翻訳</string>
+    <string name="CollieSettings__offline_translation_summary">Collieglotを使ってこの端末で受信メッセージを翻訳します。</string>
+</resources>

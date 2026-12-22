@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieLog__title">プロジェクトログ</string>
+    <string name="CollieWhatsNew__tab_this_update">今回の更新</string>
+    <string name="CollieWhatsNew__tab_project_log">プロジェクトログ</string>
+    <string name="CollieWhatsNew__see_project_log">すべての変更を見る</string>
+    <string name="CollieLog__intro">このアプリの変更点（新しい順）。</string>
+    <string name="CollieLog__development_build">開発ビルド</string>
+    <string name="CollieLog__unavailable">このバージョンのリリースノートは利用できません。</string>
+    <string name="CollieLog__no_changes">このビルドの変更点は記載されていません。</string>
+    <string name="CollieLog__your_version">お使いのバージョン</string>
+    <plurals name="CollieLog__changes">
+        <item quantity="other">%1$d件の変更</item>
+    </plurals>
+    <string name="CollieLog__expand">変更を表示</string>
+    <string name="CollieLog__collapse">変更を隠す</string>
+    <string name="CollieLog__details_on_github">GitHubで詳細を見る</string>
+    <string name="CollieLog__links_note">詳細はブラウザでGitHubが開きます。Collieのプロキシは使用されません。</string>
+    <string name="CollieLog__topic_setup">セットアップ</string>
+    <string name="CollieLog__topic_push">プッシュ</string>
+    <string name="CollieLog__topic_notifications">通知</string>
+    <string name="CollieLog__topic_backups">バックアップ</string>
+    <string name="CollieLog__topic_privacy">プライバシー</string>
+    <string name="CollieLog__topic_security">セキュリティ</string>
+    <string name="CollieLog__topic_updates">アップデート</string>
+    <string name="CollieLog__topic_settings">設定</string>
+    <string name="CollieLog__topic_devices">リンク済み端末</string>
+    <string name="CollieLog__topic_look">外観</string>
+    <string name="CollieLog__topic_signal">Signal</string>
+    <string name="CollieLog__topic_fixes">修正</string>
+</resources>

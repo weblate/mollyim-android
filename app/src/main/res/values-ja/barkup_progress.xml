@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupProgress__last">前回のバックアップ成功 · %1$s</string>
+    <string name="BarkupProgress__reused_caption">%1$sはパソコンに保存済み</string>
+    <string name="BarkupProgress__increment">新しいメディア · %1$s / %2$s</string>
+    <string name="BarkupProgress__finishing">バックアップを完了しています…</string>
+    <string name="BarkupProgress__offline">接続できません</string>
+    <string name="BarkupProgress__online_short">オンライン</string>
+    <string name="BarkupProgress__online_via">%1$s経由でオンライン</string>
+    <string name="BarkupProgress__missing">バックアップを停止しました。選択したメディアの一部がこの端末にありません。ダウンロードするか、選択を減らしてもう一度お試しください。</string>
+</resources>

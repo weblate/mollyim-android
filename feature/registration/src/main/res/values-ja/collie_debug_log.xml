@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieRegistrationDebugLog__title">デバッグログ</string>
+    <string name="CollieRegistrationDebugLog__body">デバッグログのコピーを保存します。ご希望の場合はCollieサポートに共有できます。</string>
+    <string name="CollieRegistrationDebugLog__open_debug_log">デバッグログを開く</string>
+    <string name="CollieRegistrationDebugLog__open_collie_support">Collieサポートを開く</string>
+    <string name="CollieRegistrationDebugLog__no_thanks">今はしない</string>
+</resources>

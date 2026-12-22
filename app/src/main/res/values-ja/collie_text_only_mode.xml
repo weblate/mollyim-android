@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ChatTextOnlyMode__title">テキスト専用モード</string>
+    <string name="ChatTextOnlyMode__description">メディアの自動ダウンロードを防ぎ、開く前に確認し、添付ファイルと音声メッセージのボタンを非表示にします。</string>
+    <string name="ChatTextOnlyMode__composer_hint">テキスト専用メッセージ</string>
+    <string name="ChatTextOnlyMode__confirm_download_title">テキスト専用チャットでメディアをダウンロードしますか？</string>
+    <string name="ChatTextOnlyMode__confirm_download_message">このチャットでは、メディアの自動ダウンロードやデコードを避けるためテキスト専用モードが有効です。それでもこの添付ファイルをダウンロードしますか？</string>
+    <string name="ChatTextOnlyMode__confirm_download_action">ダウンロード</string>
+    <string name="ChatTextOnlyMode__confirm_open_title">テキスト専用チャットでメディアを開きますか？</string>
+    <string name="ChatTextOnlyMode__confirm_open_message">このチャットでは、メディアのデコードを減らすためテキスト専用モードが有効です。それでもこのメディアを開きますか？</string>
+    <string name="ChatTextOnlyMode__confirm_open_action">開く</string>
+    <string name="ChatTextOnlyMode__media_blocked_toast">このチャットはテキスト専用モードです。</string>
+</resources>

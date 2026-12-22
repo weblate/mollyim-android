@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupHub__title">グループハブ</string>
+    <string name="GroupHub__for_general">グループハブ</string>
+    <string name="GroupHub__new">新しいハブ</string>
+    <string name="GroupHub__edit_rooms">ルームを編集</string>
+    <string name="GroupHub__edit_rooms_for">%1$sのルームを編集</string>
+    <string name="GroupHub__only_on_this_device">この端末のみ</string>
+    <string name="GroupHub__empty_title">関連グループを整理</string>
+    <string name="GroupHub__empty_body">関連するチャットを1つのメイングループにまとめて、すばやく切り替えられます。</string>
+    <string name="GroupHub__empty_body_no_groups">グループチャットに参加するとグループハブを作成できます。</string>
+    <string name="GroupHub__general">一般</string>
+    <string name="GroupHub__rooms">ルーム</string>
+    <string name="GroupHub__choose_general_hint">このハブのメイングループを選択してください。この端末にのみ適用されます。</string>
+    <string name="GroupHub__choose_rooms_hint">%1$sから開くルームを選択してください。この端末にのみ適用されます。</string>
+    <string name="GroupHub__search_groups">グループを検索</string>
+    <string name="GroupHub__clear_search">検索テキストを消去</string>
+    <string name="GroupHub__no_search_matches">一致するグループが見つかりません。</string>
+    <string name="GroupHub__no_other_groups">ここにルームとして追加するには、別のグループに参加してください。</string>
+    <string name="GroupHub__next">次へ</string>
+    <string name="GroupHub__no_rooms">ルームは追加されていません</string>
+    <string name="GroupHub__no_available_general">ハブに属していない有効なSignalグループを選択してください。</string>
+    <string name="GroupHub__unnamed">名前のないグループ</string>
+    <string name="GroupHub__group_unavailable">グループを利用できません</string>
+    <string name="GroupHub__general_unavailable">一般は共有に利用できません。</string>
+    <string name="GroupHub__save">保存</string>
+    <string name="GroupHub__remove">ハブを削除</string>
+    <string name="GroupHub__remove_body">この端末からハブを削除しますか？グループとメッセージはチャットに残ります。</string>
+    <string name="GroupHub__back">戻る</string>
+    <string name="GroupHub__retry">再試行</string>
+    <string name="GroupHub__refresh_failed">グループハブを更新できませんでした。</string>
+    <string name="GroupHub__error">グループハブを読み込むか更新できませんでした。</string>
+    <string name="GroupHub__share">一覧を共有</string>
+    <string name="GroupHub__destination">一般チャット: %1$s</string>
+    <string name="GroupHub__share_description">一般で共有するグループ名とリンクを選択してください。リンクを受け取った人は、各グループの既存の参加設定に従って利用できます。</string>
+    <string name="GroupHub__include_link">招待リンクを含める</string>
+    <string name="GroupHub__no_link">有効な招待リンクがありません</string>
+    <string name="GroupHub__preview">一覧をプレビュー</string>
+    <string name="GroupHub__directory_heading">グループ一覧</string>
+    <string name="GroupHub__send_description">一般を開いてチャットメッセージとして送信します。一般の消えるメッセージのタイマーが適用されます。</string>
+    <string name="GroupHub__open_composer">一般の入力欄を開く</string>
+    <string name="GroupHub__edit_entries">項目を編集</string>
+    <string name="GroupHub__draft_exists">一般にはすでに下書きがあります。先に送信するか削除してください。</string>
+    <string name="GroupHub__directory_changed">グループが変更されました。最新の一覧をプレビューするには項目を選び直してください。</string>
+    <string name="GroupHub__unconfigured_subtitle">この端末で関連グループを整理</string>
+    <plurals name="GroupHub__linked_rooms_subtitle">
+        <item quantity="other">この端末の関連ルーム: %1$d件</item>
+    </plurals>
+    <string name="GroupHub__marked_unread">未読</string>
+    <plurals name="GroupHub__rooms_selected">
+        <item quantity="other">%d件のルームを選択中</item>
+    </plurals>
+    <plurals name="GroupHub__room_count">
+        <item quantity="other">%d件のルーム</item>
+    </plurals>
+    <plurals name="GroupHub__unread_count">
+        <item quantity="other">%d件の未読メッセージ</item>
+    </plurals>
+</resources>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__privacy">プライバシー</string>
+    <string name="GroupPrivacySettings__title">グループ</string>
+    <string name="GroupPrivacySettings__summary">この端末で確認が必要なグループへの追加元を選択します。</string>
+    <string name="GroupPrivacySettings__who_can_add">確認なしで追加できる相手</string>
+    <string name="GroupPrivacySettings__signal_default">従来のSignalの動作</string>
+    <string name="GroupPrivacySettings__signal_default_description">信頼している人やグループに対するSignal標準の確認を使います。</string>
+    <string name="GroupPrivacySettings__contacts">この端末の連絡先</string>
+    <string name="GroupPrivacySettings__contacts_description">この端末の連絡先に保存されている相手からの追加を許可します。それ以外は確認が必要です。</string>
+    <string name="GroupPrivacySettings__selected">選択した相手のみ</string>
+    <string name="GroupPrivacySettings__selected_description">下で選んだ相手からの追加のみ許可します。それ以外は確認が必要です。</string>
+    <string name="GroupPrivacySettings__ask">毎回確認する</string>
+    <string name="GroupPrivacySettings__ask_description">この端末でグループを使う前に、新しいグループへの追加を毎回確認します。</string>
+    <string name="GroupPrivacySettings__local_scope">これらの設定はこの端末のCollieにのみ適用されます。サービス上でアカウントが追加されることや、他のリンク済み端末の動作は変わりません。</string>
+    <string name="GroupPrivacySettings__review_scope">この設定を変更しても、確認待ちで保留中のグループは保留のままです。グループを開いて確認してください。すでに承諾が必要な招待は、選んだ相手からでも承認が必要です。</string>
+    <string name="GroupPrivacySettings__contacts_permission">連絡先へのアクセスが無効です。Collieはこの端末に保存されている相手を確認できないため、新しい追加には確認が必要です。Androidのアプリ権限で許可できます。</string>
+    <string name="GroupPrivacySettings__unknown_actor">Collieが追加した相手を特定できない場合、そのグループは確認が必要です。相手を選んでもブロック設定より優先されることはありません。</string>
+    <string name="GroupPrivacySettings__chosen_people">選択した相手</string>
+    <string name="GroupPrivacySettings__choose_people">相手を選択</string>
+    <string name="GroupPrivacySettings__choose_people_description">知っている登録済みの相手を追加してください。下から削除できます。</string>
+    <string name="GroupPrivacySettings__empty_list">相手が選ばれていません。新しいグループへの追加には確認が必要です。</string>
+    <string name="GroupPrivacySettings__unavailable_person">利用できない連絡先</string>
+    <string name="GroupPrivacySettings__contact_details_unavailable">連絡先の詳細を利用できません</string>
+    <string name="GroupPrivacySettings__person_ineligible">現在は対象外です。この相手からの追加には確認が必要です。</string>
+    <string name="GroupPrivacySettings__remove_person">%1$sを選択した相手から削除</string>
+    <string name="GroupPrivacySettings__loading">グループ制御を読み込み中…</string>
+    <string name="GroupPrivacySettings__saving">保存中…</string>
+    <string name="GroupPrivacySettings__load_failed">グループ制御を読み込めませんでした。もう一度お試しください。</string>
+    <string name="GroupPrivacySettings__save_failed">変更を保存できませんでした。以前の設定がそのまま表示されています。</string>
+    <string name="GroupPrivacySettings__retry">もう一度試す</string>
+    <string name="ChooseGroupPeople__description">「選択した相手のみ」を選んでいるときに、確認なしで追加できる登録済みの相手を選びます。相手にメッセージは送信されません。</string>
+    <string name="ChooseGroupPeople__add">相手を追加</string>
+    <plurals name="ChooseGroupPeople__selected">
+        <item quantity="other">%1$d人を選択中</item>
+    </plurals>
+    <string name="ChooseGroupPeople__ineligible">Signalの身元が確認された登録済みの個人を選んでください。ブロック中や非表示の相手、自分のアカウント、グループは追加できません。</string>
+    <string name="ChooseGroupPeople__identity_changed">選択した相手の身元または状態が変わりました。戻って選び直してください。誰も追加されませんでした。</string>
+    <string name="ChooseGroupPeople__save_failed">変更が保存されたか確認できませんでした。戻る前に再読み込みしてください。</string>
+</resources>

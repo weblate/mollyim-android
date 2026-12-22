@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieAttachmentRemoval_action">添付ファイルを削除してメッセージを残す</string>
+    <string name="CollieAttachmentRemoval_short_action">ファイルを削除</string>
+    <string name="CollieAttachmentRemoval_confirm">添付ファイルを削除しますか？</string>
+    <plurals name="CollieAttachmentRemoval_confirmation">
+        <item quantity="other">この端末のメッセージから%1$d件の添付ファイルを削除しますか？メッセージ本体、テキスト、リアクションは残り、添付ファイル削除済みの印が表示されます。\n\nここでの操作は取り消せません。他の端末、他のメッセージ、編集履歴、既存のバックアップ内のコピーは残ります。</item>
+    </plurals>
+    <string name="CollieAttachmentRemoval_remove">添付ファイルを削除</string>
+    <string name="CollieAttachmentRemoval_progress">添付ファイルを削除しています</string>
+    <string name="CollieAttachmentRemoval_complete">メッセージを残しました</string>
+    <string name="CollieAttachmentRemoval_partial">一部の添付ファイルが残りました</string>
+    <string name="CollieAttachmentRemoval_error">添付ファイルを削除できませんでした</string>
+    <string name="CollieAttachmentRemoval_result">%2$d件中%1$d件の添付ファイルを削除しました。メッセージとテキストは残っています。</string>
+    <string name="CollieAttachmentRemoval_skipped">%1$d件の添付ファイルは削除済みか対象外です。%2$d件は削除できませんでした。残りのファイルを選んで再試行できます。</string>
+    <string name="CollieAttachmentRemoval_removed">添付ファイル削除済み</string>
+    <string name="CollieAttachmentRemoval_removed_short">削除済み</string>
+    <string name="CollieAttachmentRemoval_interrupted">操作が中断されました</string>
+    <string name="CollieAttachmentRemoval_interrupted_message">結果を表示する前に操作が停止しました。一部の項目はすでに削除されている可能性があります。再試行する前に残りのメディアを確認してください。</string>
+    <string name="CollieAttachmentRemoval_removed_explanation">この添付ファイルは、この端末のこのメッセージから削除されました。メッセージとテキストは残っています。</string>
+    <string name="CollieAttachmentRemoval_unavailable">この添付ファイルは現在削除できません。メッセージは変更されていません。</string>
+    <string name="CollieAttachmentRemoval_success">添付ファイルを削除しました。メッセージとテキストは残っています。</string>
+    <string name="CollieAttachmentRemoval_delete_error">一部の項目を消去できませんでした。再試行する前に残りのメディアを確認してください。</string>
+</resources>
