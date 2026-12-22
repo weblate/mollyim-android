@@ -548,12 +548,12 @@ object RemoteRecoveryHandler {
     return UnifiedPushAccountTransition.captureContextLocked() != null
   }
 
-  private fun clearApplicationUserData(context: Context): Boolean {
+  internal fun clearApplicationUserData(context: Context): Boolean {
     val activityManager = ContextCompat.getSystemService(context, ActivityManager::class.java)
     return activityManager != null && activityManager.clearApplicationUserData()
   }
 
-  private fun triggerAppLock(context: Context) {
+  internal fun triggerAppLock(context: Context) {
     if (KeyCachingService.isLocked()) {
       Log.d(TAG, "App is already locked; remote lock validated and recorded.")
       return

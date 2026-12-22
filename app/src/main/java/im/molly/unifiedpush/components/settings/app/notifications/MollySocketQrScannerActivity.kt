@@ -62,6 +62,7 @@ class MollySocketQrScannerActivity : AppCompatActivity() {
   override fun onCreate(savedInstanceState: Bundle?) {
     theme.onCreate(this)
     super.onCreate(savedInstanceState)
+    viewModel.remoteControlKey = intent.getBooleanExtra(EXTRA_REMOTE_CONTROL_KEY, false)
 
     val galleryLauncher = registerForActivityResult(QrImageSelectionActivity.Contract()) { uri ->
       if (uri != null) {
@@ -93,6 +94,7 @@ class MollySocketQrScannerActivity : AppCompatActivity() {
       SignalTheme(isDarkMode = DynamicTheme.isDarkTheme(LocalContext.current)) {
         Content(
           state = state,
+          remoteControlKey = viewModel.remoteControlKey,
           cameraState = cameraState,
           cameraEmitter = cameraViewModel::onEvent,
           galleryPermissionsState = galleryPermissionState,
@@ -147,6 +149,18 @@ class MollySocketQrScannerActivity : AppCompatActivity() {
     theme.onResume(this)
   }
 
+  companion object {
+    private const val EXTRA_REMOTE_CONTROL_KEY = "im.molly.unifiedpush.REMOTE_CONTROL_KEY"
+  }
+
+  /** Scans the key that Collie Pack shows for remote lock and erase, and accepts nothing else. */
+  class RemoteControlKeyContract : ActivityResultContract<Unit, String?>() {
+    override fun createIntent(context: Context, input: Unit): Intent =
+      Contract().createIntent(context, input).putExtra(EXTRA_REMOTE_CONTROL_KEY, true)
+
+    override fun parseResult(resultCode: Int, intent: Intent?): String? = Contract().parseResult(resultCode, intent)
+  }
+
   class Contract : ActivityResultContract<Unit, String?>() {
     override fun createIntent(context: Context, input: Unit): Intent {
       return Intent(context, MollySocketQrScannerActivity::class.java)
@@ -180,7 +194,8 @@ fun Content(
   onManualDataSubmitted: (String) -> Unit,
   manualLookupError: QrScanResult?,
   manualLookupInProgress: Boolean,
-  onBackNavigationPressed: () -> Unit
+  onBackNavigationPressed: () -> Unit,
+  remoteControlKey: Boolean = false
 ) {
   Scaffold(
     topBar = {
@@ -214,6 +229,7 @@ fun Content(
       manualLookupError = manualLookupError,
       manualLookupInProgress = manualLookupInProgress,
       hasCameraPermission = cameraPermissionState.status.isGranted,
+      remoteControlKey = remoteControlKey,
       modifier = Modifier.padding(contentPadding)
     )
 

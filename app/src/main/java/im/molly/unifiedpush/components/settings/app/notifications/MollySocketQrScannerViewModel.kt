@@ -6,6 +6,7 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
+import io.reactivex.rxjava3.core.Single
 import io.reactivex.rxjava3.disposables.CompositeDisposable
 import io.reactivex.rxjava3.disposables.Disposable
 import io.reactivex.rxjava3.kotlin.plusAssign
@@ -17,6 +18,9 @@ class MollySocketQrScannerViewModel : ViewModel() {
   val state: State<ScannerState> = _state
 
   private val disposables = CompositeDisposable()
+  /** Set when the scanner was opened to pair remote lock and erase. */
+  var remoteControlKey = false
+
   private var requestGeneration = 0L
   private var manualEntryOwnsScanner = false
   private var manualLookupDisposable: Disposable? = null
@@ -56,7 +60,7 @@ class MollySocketQrScannerViewModel : ViewModel() {
     val generation = ++requestGeneration
     _state.value = state.value.copy(indeterminateProgress = true)
 
-    disposables += MollySocketQrScanRepository.lookupQrLink(data)
+    disposables += lookup(data)
       .observeOn(AndroidSchedulers.mainThread())
       .subscribe { result ->
         if (generation != requestGeneration || manualEntryOwnsScanner) return@subscribe
@@ -75,7 +79,7 @@ class MollySocketQrScannerViewModel : ViewModel() {
       manualLookupInProgress = true
     )
 
-    manualLookupDisposable = MollySocketQrScanRepository.lookupQrLink(data, allowExpiredForRouting = false)
+    manualLookupDisposable = lookup(data, allowExpiredForRouting = false)
       .observeOn(AndroidSchedulers.mainThread())
       .subscribe { result ->
         if (generation != requestGeneration || !manualEntryOwnsScanner) return@subscribe
@@ -89,6 +93,15 @@ class MollySocketQrScannerViewModel : ViewModel() {
     disposables += checkNotNull(manualLookupDisposable)
   }
 
+  private fun lookup(data: String): Single<QrScanResult> = lookup(data, allowExpiredForRouting = true)
+
+  private fun lookup(data: String, allowExpiredForRouting: Boolean): Single<QrScanResult> =
+    if (remoteControlKey) {
+      MollySocketQrScanRepository.lookupRemoteControlKey(data)
+    } else {
+      MollySocketQrScanRepository.lookupQrLink(data, allowExpiredForRouting)
+    }
+
   private fun cancelManualLookup() {
     manualLookupDisposable?.dispose()
     manualLookupDisposable = null
@@ -99,7 +112,7 @@ class MollySocketQrScannerViewModel : ViewModel() {
     val generation = ++requestGeneration
     _state.value = state.value.copy(indeterminateProgress = true)
 
-    disposables += MollySocketQrScanRepository.scanImageUriForQrCode(context, uri)
+    disposables += MollySocketQrScanRepository.scanImageUriForQrCode(context, uri, ::lookup)
       .observeOn(AndroidSchedulers.mainThread())
       .subscribeBy { result ->
         if (generation != requestGeneration || manualEntryOwnsScanner) return@subscribeBy

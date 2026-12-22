@@ -25,12 +25,14 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.test.core.app.ApplicationProvider
 import assertk.assertThat
 import assertk.assertions.containsExactly
+import assertk.assertions.isEmpty
 import assertk.assertions.isEqualTo
 import assertk.assertions.isFalse
 import assertk.assertions.isGreaterThan
@@ -414,80 +416,49 @@ class CollieSettingsScreenTest {
   }
 
   @Test
-  fun `Remote recovery screen displays product, installationId, generation, fingerprint, and gates lock on passphrase`() {
+  fun `remote erase offers only pairing until the phone is paired`() {
     val events = mutableListOf<RemoteRecoverySettingsEvent>()
     composeTestRule.setContent {
       RemoteRecoverySettingsScreen(
-        state = RemoteRecoverySettingsState(
-          isLoading = false,
-          lockEnabled = false,
-          eraseEnabled = false,
-          passphraseLockReady = false,
-          product = "collieim-android-trailblazer",
-          installationId = "11111111-2222-4333-8444-555555555555",
-          enrollmentGeneration = 3L,
-          hasControllerKey = true,
-          controllerLabel = "Desktop",
-          controllerKeyFingerprint = "79B5 562E 8FE6 54F9",
-        ),
+        state = RemoteRecoverySettingsState(isLoading = false),
+        validateKey = { it == "good" },
         onEvent = { events += it },
       )
     }
 
-    composeTestRule.onNodeWithTag(RemoteRecoverySettingsTestTags.SCROLLER)
-      .performScrollToNode(hasTestTag(RemoteRecoverySettingsTestTags.ROW_LOCK_TOGGLE))
-    composeTestRule.onNodeWithTag(RemoteRecoverySettingsTestTags.ROW_LOCK_TOGGLE).assertIsNotEnabled()
-
-    composeTestRule.onNodeWithTag(RemoteRecoverySettingsTestTags.SCROLLER)
-      .performScrollToNode(hasTestTag(RemoteRecoverySettingsTestTags.ROW_FINGERPRINT))
-    composeTestRule.onNodeWithText("collieim-android-trailblazer").assertIsDisplayed()
-    composeTestRule.onNodeWithText("11111111-2222-4333-8444-555555555555").assertIsDisplayed()
-    composeTestRule.onNodeWithText("3").assertIsDisplayed()
-    composeTestRule.onNodeWithText("79B5 562E 8FE6 54F9").assertIsDisplayed()
+    composeTestRule.onNodeWithTag(RemoteRecoverySettingsTestTags.ROW_LOCK_TOGGLE).assertDoesNotExist()
+    composeTestRule.onNodeWithTag(RemoteRecoverySettingsTestTags.ROW_REMOVE).assertDoesNotExist()
+    composeTestRule.onNodeWithTag(RemoteRecoverySettingsTestTags.ROW_ENTER_KEY).performClick()
+    composeTestRule.onNodeWithText("Pair").performClick()
+    composeTestRule.onNodeWithText("This is not a code from Collie Pack.").assertIsDisplayed()
+    composeTestRule.onNodeWithText("Code").performTextInput("good")
+    composeTestRule.onNodeWithText("Pair").performClick()
+    assertThat(events).containsExactly(RemoteRecoverySettingsEvent.KeySubmitted("good"))
   }
 
   @Test
-  fun `Remote recovery post-unlink erase consent toggle is enabled only when eraseEnabled is true`() {
+  fun `remote lock needs a passphrase and remote erase needs a confirmation`() {
     val events = mutableListOf<RemoteRecoverySettingsEvent>()
-    var eraseEnabled by mutableStateOf(false)
-    var eraseAfterUnlinkConsented by mutableStateOf(false)
     composeTestRule.setContent {
       RemoteRecoverySettingsScreen(
         state = RemoteRecoverySettingsState(
           isLoading = false,
-          lockEnabled = false,
-          eraseEnabled = eraseEnabled,
-          eraseAfterUnlinkConsented = eraseAfterUnlinkConsented,
-          passphraseLockReady = true,
-          product = "collieim-android-trailblazer",
-          installationId = "11111111-2222-4333-8444-555555555555",
-          enrollmentGeneration = 1L,
-          hasControllerKey = true,
-          controllerLabel = "Desktop",
-          controllerKeyFingerprint = "79B5 562E 8FE6 54F9",
+          status = RemoteRecoveryStatus.NEEDS_APPROVAL,
+          phoneFingerprint = "79B5 562E 8FE6 54F9",
         ),
         onEvent = { events += it },
       )
     }
 
-    composeTestRule.onNodeWithTag(RemoteRecoverySettingsTestTags.SCROLLER)
-      .performScrollToNode(hasTestTag(RemoteRecoverySettingsTestTags.ROW_ERASE_AFTER_UNLINK_TOGGLE))
-    composeTestRule.onNodeWithTag(RemoteRecoverySettingsTestTags.ROW_ERASE_AFTER_UNLINK_TOGGLE)
-      .assertIsNotEnabled()
-    switchIn(RemoteRecoverySettingsTestTags.ROW_ERASE_AFTER_UNLINK_TOGGLE).assertIsOff()
-
-    composeTestRule.runOnIdle { eraseEnabled = true }
-    composeTestRule.onNodeWithTag(RemoteRecoverySettingsTestTags.ROW_ERASE_AFTER_UNLINK_TOGGLE).performClick()
-    composeTestRule.onNodeWithText("Keep erase after unlink").performClick()
-    assertThat(events).containsExactly(RemoteRecoverySettingsEvent.EraseAfterUnlinkConsentedToggled(true))
-
-    composeTestRule.runOnIdle { eraseAfterUnlinkConsented = true }
-    switchIn(RemoteRecoverySettingsTestTags.ROW_ERASE_AFTER_UNLINK_TOGGLE).assertIsOn()
-    composeTestRule.onNodeWithTag(RemoteRecoverySettingsTestTags.ROW_ERASE_AFTER_UNLINK_TOGGLE).performClick()
-    assertThat(events).containsExactly(
-      RemoteRecoverySettingsEvent.EraseAfterUnlinkConsentedToggled(true),
-      RemoteRecoverySettingsEvent.EraseAfterUnlinkConsentedToggled(false),
-    )
+    composeTestRule.onNodeWithText("79B5 562E 8FE6 54F9").assertIsDisplayed()
+    val scroller = composeTestRule.onNodeWithTag(RemoteRecoverySettingsTestTags.SCROLLER)
+    scroller.performScrollToNode(hasTestTag(RemoteRecoverySettingsTestTags.ROW_LOCK_TOGGLE))
+    composeTestRule.onNodeWithTag(RemoteRecoverySettingsTestTags.ROW_LOCK_TOGGLE).assertIsNotEnabled()
+    scroller.performScrollToNode(hasTestTag(RemoteRecoverySettingsTestTags.ROW_ERASE_TOGGLE))
+    composeTestRule.onNodeWithTag(RemoteRecoverySettingsTestTags.ROW_ERASE_TOGGLE).performClick()
+    assertThat(events).isEmpty()
+    composeTestRule.onNodeWithText("Allow").performClick()
+    assertThat(events).containsExactly(RemoteRecoverySettingsEvent.EraseToggled(true))
   }
 
   @Test

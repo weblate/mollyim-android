@@ -232,6 +232,7 @@ class AccountValues internal constructor(store: KeyValueStore, context: Context)
       if (this.aci != null) {
         im.molly.unifiedpush.recovery.RemoteRecoveryStore.onIdentityChanging()
       }
+      im.molly.unifiedpush.recovery.RemoteErase.onAccountChanging(aci.toString())
       org.thoughtcrime.securesms.calls.permissions.CallPermissions.onAccountRegistrationChanged()
     }
     putString(KEY_ACI, aci.toString())

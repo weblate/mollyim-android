@@ -86,6 +86,15 @@ class MollySocketQrScanRepositoryTest {
   }
 
   @Test
+  fun `remote control scan accepts only a public key`() {
+    val key = "iojj3XQJ8ZX9UtstPLpdcspnCb8dlBIb83SIAbQPb1w"
+    assertEquals(key, (MollySocketQrScanRepository.lookupRemoteControlKey(" $key\n").blockingGet() as QrScanResult.Success).data)
+    for (other in listOf("", "https://example.org", key.dropLast(1), """{"pairing_version":1}""")) {
+      assertEquals(QrScanResult.InvalidData, MollySocketQrScanRepository.lookupRemoteControlKey(other).blockingGet())
+    }
+  }
+
+  @Test
   fun `transport v3 and compact collie-pair-3 offers decode cleanly and reject invalid tags`() {
     val receiverOffer = mapper.readTree(offerJson).deepCopy<ObjectNode>().put("intent", "add_receiver")
     val tag = "2syt7TY6fhvqjNQC3i-gcQ"

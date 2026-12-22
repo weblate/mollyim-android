@@ -479,6 +479,19 @@ object RemoteRecoveryStore {
     }
   }
 
+  fun isPaired(context: Context): Boolean =
+    hasSealedState(context) && (snapshot(context) as? Snapshot.Loaded)?.state?.controllerPublicKey != null
+
+  /** The phone is paired the newer way, so the old enrollment must not accept anything any more. False if that failed. */
+  fun removeAfterReplacement(context: Context, sealer: Sealer = KeyStoreSealer): Boolean = synchronized(UnifiedPushLifecycle.monitor) {
+    when (val snap = readSnapshotLocked(context, sealer)) {
+      is Snapshot.Uninitialized -> true
+      is Snapshot.Loaded -> snap.state.controllerPublicKey == null || revokeGrants(context, sealer = sealer) is MutationResult.Updated
+      // It may become readable again with its permissions intact, so it is deleted.
+      is Snapshot.Corrupt -> runCatching { clearSealedStateFailClosedLocked(context) }.isSuccess
+    }
+  }
+
   @JvmStatic
   fun onIdentityChanging() {
     if (!org.thoughtcrime.securesms.flags.CollieFlags.remoteRecovery || !org.thoughtcrime.securesms.dependencies.AppDependencies.isInitialized) {

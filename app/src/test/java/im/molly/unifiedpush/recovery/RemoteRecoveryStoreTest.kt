@@ -816,6 +816,19 @@ class RemoteRecoveryStoreTest {
   }
 
   @Test
+  fun `replaced enrollment that cannot be read is deleted, not reported as absent`() {
+    val product = RemoteRecoveryProtocol.PRODUCT_TRAILBLAZER
+    val key = "iojj3XQJ8ZX9UtstPLpdcspnCb8dlBIb83SIAbQPb1w"
+    assertTrue(RemoteRecoveryStore.pairControllerKey(context, key, null, product, testSealer) is RemoteRecoveryStore.MutationResult.Updated)
+    val unreadable = object : RemoteRecoveryStore.Sealer by testSealer {
+      override fun unseal(serialized: String): ByteArray = error("keystore unavailable")
+    }
+    assertTrue(RemoteRecoveryStore.removeAfterReplacement(context, unreadable))
+    // Readable again: nothing of the old enrollment may come back.
+    assertTrue(RemoteRecoveryStore.snapshot(context, testSealer).let { (it as? RemoteRecoveryStore.Snapshot.Loaded)?.state?.controllerPublicKey == null })
+  }
+
+  @Test
   fun `temporary corrupt keystore read on reset still clears sealed recovery prefs fail-closed`() {
     val (pubB64, _priv) = generateEd25519KeyPair()
     val product = RemoteRecoveryProtocol.PRODUCT_TRAILBLAZER

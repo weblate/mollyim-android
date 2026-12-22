@@ -191,6 +191,7 @@ public final class JobManagerFactories {
       put(UnifiedPushRefreshJob.KEY,                   new UnifiedPushRefreshJob.Factory());  // MOLLY
       put(UnifiedPushControlJob.KEY,                   new UnifiedPushControlJob.Factory());  // MOLLY
       put(UnifiedPushHealthJob.KEY,                    new UnifiedPushHealthJob.Factory());  // MOLLY
+      put(RemoteEraseOfferJob.KEY,                     new RemoteEraseOfferJob.Factory());  // MOLLY
       put(FetchRemoteMegaphoneImageJob.KEY,            new FetchRemoteMegaphoneImageJob.Factory());
       put(FontDownloaderJob.KEY,                       new FontDownloaderJob.Factory());
       put(ForceUpdateGroupV2Job.KEY,                   new ForceUpdateGroupV2Job.Factory());
