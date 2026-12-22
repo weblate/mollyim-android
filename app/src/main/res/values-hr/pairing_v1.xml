@@ -4,7 +4,7 @@
     <string name="PairingV1__consent_title">Upariti s „%1$s“?</string>
     <string name="PairingV1__consent_message">%1$s\nDistributer: %2$s\n%3$s\n\nOvo daje CollieSocketu pristup vašem Signal računu kao povezanom uređaju. Uparujte se samo s CollieSocket poslužiteljem kojem vjerujete.</string>
     <string name="PairingV1__submission_destination">Pošalji na %1$s</string>
-    <string name="PairingV1__signal_submission">Poslano šifrirano putem Signala</string>
+    <string name="PairingV1__signal_submission">Šalje se šifrirano putem Signala</string>
     <string name="PairingV1__signal_submission_with_fallback">Šalje se šifrirano putem Signala ili na %1$s ako Signal ne uspije</string>
     <string name="PairingV1__manual_submission">Ovaj QR zahtijeva dijeljenje zahtjeva za uparivanje s računalom.</string>
     <string name="PairingV1__consent_confirm">Upari</string>
@@ -18,7 +18,7 @@
     <string name="PairingV1__linked_device_requires_add_receiver">Ovo je povezani uređaj. Prvo uparite glavni telefon, pa skenirajte QR kôd „Dodaj povezani uređaj“.</string>
     <string name="PairingV1__invalid_offer">Ovaj QR kôd nije valjan. Stvorite novi na računalu.</string>
     <string name="PairingV1__invalid_submit_url">Ovaj QR kôd sadrži nesigurnu adresu slanja. Stvorite novi na računalu.</string>
-    <string name="PairingV1__offer_changed">Ponuda za uparivanje se promijenila. Skenirajte je ponovno.</string>
+    <string name="PairingV1__offer_changed">Kôd za uparivanje se promijenio. Skenirajte ga ponovno.</string>
     <string name="PairingV1__offer_used">Ovaj QR kôd već je iskorišten. Provjerite uparivanje na računalu.</string>
     <string name="PairingV1__offer_expired">Ovaj QR kôd je istekao. Stvorite novi na računalu.</string>
     <string name="PairingV1__endpoint_changed">Postavke pusha su se promijenile. Ponovno skenirajte QR kôd.</string>

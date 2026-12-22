@@ -72,13 +72,13 @@
     <string name="RoundSyncBackup__failed">No s\'ha pogut iniciar la tasca de Round Sync.</string>
     <string name="BarkupSettings__title">Còpia a l\'ordinador</string>
     <string name="BarkupSettings__not_connected">No connectat</string>
-    <string name="BarkupSettings__pairing_offer">Oferta de vinculació</string>
-    <string name="BarkupSettings__invalid_offer">Escaneja un codi nou o enganxa l\'oferta de vinculació completa.</string>
+    <string name="BarkupSettings__pairing_offer">Codi de vinculació</string>
+    <string name="BarkupSettings__invalid_offer">Escaneja un codi nou o enganxa el codi de vinculació complet.</string>
     <string name="BarkupSettings__connect_to">Vols vincular amb %1$s?</string>
     <string name="BarkupSettings__pair_and_enable">Vincula i activa</string>
     <string name="BarkupSettings__connecting">S\'està vinculant…</string>
-    <string name="BarkupSettings__pairing_failed">No s\'ha pogut confirmar la vinculació. Comprova la connexió amb el servidor i obtén una oferta nova.</string>
-    <string name="BarkupSettings__offer_unavailable">Aquesta oferta ha caducat o ja s\'ha utilitzat. Obtén-ne una de nova al servidor Barkup.</string>
+    <string name="BarkupSettings__pairing_failed">No s\'ha pogut confirmar la vinculació. Comprova la connexió amb el servidor i obtén un codi nou.</string>
+    <string name="BarkupSettings__offer_unavailable">Aquest codi ha caducat o ja s\'ha utilitzat. Obtén-ne un de nou al servidor Barkup.</string>
     <string name="BarkupSettings__backup_pending">Còpia en curs</string>
     <string name="BarkupSettings__backup_failed">La còpia no ha acabat. Torna-ho a provar quan el servidor estigui disponible.</string>
     <string name="BarkupSettings__no_backup">Encara no s\'ha desat cap còpia.</string>

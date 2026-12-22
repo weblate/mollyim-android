@@ -72,13 +72,13 @@
     <string name="RoundSyncBackup__failed">Nepavyko paleisti „Round Sync“ užduoties.</string>
     <string name="BarkupSettings__title">Atsarginė kopija į kompiuterį</string>
     <string name="BarkupSettings__not_connected">Neprijungta</string>
-    <string name="BarkupSettings__pairing_offer">Suporavimo pasiūlymas</string>
-    <string name="BarkupSettings__invalid_offer">Nuskaitykite naują kodą arba įklijuokite visą suporavimo pasiūlymą.</string>
+    <string name="BarkupSettings__pairing_offer">Suporavimo kodas</string>
+    <string name="BarkupSettings__invalid_offer">Nuskaitykite naują kodą arba įklijuokite visą suporavimo kodą.</string>
     <string name="BarkupSettings__connect_to">Suporuoti su %1$s?</string>
     <string name="BarkupSettings__pair_and_enable">Suporuoti ir įjungti</string>
     <string name="BarkupSettings__connecting">Suporuojama…</string>
-    <string name="BarkupSettings__pairing_failed">Nepavyko patvirtinti suporavimo. Patikrinkite ryšį su serveriu ir gaukite naują pasiūlymą.</string>
-    <string name="BarkupSettings__offer_unavailable">Šis pasiūlymas baigė galioti arba jau panaudotas. Gaukite naują pasiūlymą iš „Barkup“ serverio.</string>
+    <string name="BarkupSettings__pairing_failed">Nepavyko patvirtinti suporavimo. Patikrinkite ryšį su serveriu ir gaukite naują kodą.</string>
+    <string name="BarkupSettings__offer_unavailable">Šis kodas nebegalioja arba jau panaudotas. Gaukite naują kodą iš „Barkup“ serverio.</string>
     <string name="BarkupSettings__backup_pending">Kuriama atsarginė kopija</string>
     <string name="BarkupSettings__backup_failed">Atsarginės kopijos kūrimas nebaigtas. Bandykite dar kartą, kai serveris bus pasiekiamas.</string>
     <string name="BarkupSettings__no_backup">Atsarginė kopija dar neįrašyta.</string>

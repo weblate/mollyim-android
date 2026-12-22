@@ -72,13 +72,13 @@
     <string name="RoundSyncBackup__failed">Nu s-a putut porni sarcina Round Sync.</string>
     <string name="BarkupSettings__title">Backup pe computer</string>
     <string name="BarkupSettings__not_connected">Neconectat</string>
-    <string name="BarkupSettings__pairing_offer">Ofertă de împerechere</string>
-    <string name="BarkupSettings__invalid_offer">Scanează un cod nou sau lipește oferta completă de împerechere.</string>
+    <string name="BarkupSettings__pairing_offer">Cod de împerechere</string>
+    <string name="BarkupSettings__invalid_offer">Scanează un cod nou sau lipește codul complet de împerechere.</string>
     <string name="BarkupSettings__connect_to">Împerechezi cu %1$s?</string>
     <string name="BarkupSettings__pair_and_enable">Împerechează și activează</string>
     <string name="BarkupSettings__connecting">Se împerechează…</string>
-    <string name="BarkupSettings__pairing_failed">Nu s-a putut confirma împerecherea. Verifică conexiunea la server și obține o ofertă nouă.</string>
-    <string name="BarkupSettings__offer_unavailable">Această ofertă a expirat sau a fost deja folosită. Obține o ofertă nouă de la serverul Barkup.</string>
+    <string name="BarkupSettings__pairing_failed">Nu s-a putut confirma împerecherea. Verifică conexiunea la server și obține un cod nou.</string>
+    <string name="BarkupSettings__offer_unavailable">Acest cod a expirat sau a fost deja folosit. Obține un cod nou de la serverul Barkup.</string>
     <string name="BarkupSettings__backup_pending">Backup în desfășurare</string>
     <string name="BarkupSettings__backup_failed">Backup-ul nu s-a finalizat. Încearcă din nou când serverul este disponibil.</string>
     <string name="BarkupSettings__no_backup">Niciun backup salvat încă.</string>

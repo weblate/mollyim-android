@@ -72,13 +72,13 @@
     <string name="RoundSyncBackup__failed">לא ניתן היה להפעיל את המשימה ב־Round Sync.</string>
     <string name="BarkupSettings__title">גיבוי למחשב שלי</string>
     <string name="BarkupSettings__not_connected">לא מחובר</string>
-    <string name="BarkupSettings__pairing_offer">הצעת צימוד</string>
-    <string name="BarkupSettings__invalid_offer">יש לסרוק קוד חדש או להדביק את הצעת הצימוד המלאה.</string>
+    <string name="BarkupSettings__pairing_offer">קוד צימוד</string>
+    <string name="BarkupSettings__invalid_offer">יש לסרוק קוד חדש או להדביק את קוד הצימוד המלא.</string>
     <string name="BarkupSettings__connect_to">לצמד עם %1$s?</string>
     <string name="BarkupSettings__pair_and_enable">צימוד והפעלה</string>
     <string name="BarkupSettings__connecting">מצמד…</string>
-    <string name="BarkupSettings__pairing_failed">לא ניתן היה לאשר את הצימוד. יש לבדוק את החיבור לשרת ולקבל הצעה חדשה.</string>
-    <string name="BarkupSettings__offer_unavailable">תוקף ההצעה הזו פג או שכבר נעשה בה שימוש. יש לקבל הצעה חדשה משרת ה־Barkup.</string>
+    <string name="BarkupSettings__pairing_failed">לא ניתן היה לאשר את הצימוד. יש לבדוק את החיבור לשרת ולקבל קוד חדש.</string>
+    <string name="BarkupSettings__offer_unavailable">תוקף הקוד הזה פג או שכבר נעשה בו שימוש. יש לקבל קוד חדש משרת ה־Barkup.</string>
     <string name="BarkupSettings__backup_pending">גיבוי בתהליך</string>
     <string name="BarkupSettings__backup_failed">הגיבוי לא הסתיים. יש לנסות שוב כשהשרת זמין.</string>
     <string name="BarkupSettings__no_backup">עדיין לא נשמר גיבוי.</string>

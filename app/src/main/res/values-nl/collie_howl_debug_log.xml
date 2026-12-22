@@ -3,7 +3,7 @@
     <string name="CollieHowlDebugLog__upload_action">Versleuteld uploaden</string>
     <string name="CollieHowlDebugLog__dialog_title">Foutopsporingslog versleuteld uploaden</string>
     <string name="CollieHowlDebugLog__dialog_message">Je geschoonde foutopsporingslog wordt met gzip gecomprimeerd en op dit apparaat versleuteld met age v1 (X25519) voordat het naar een ingestelde Collie Howl-uploadmap (max. 5 MiB) wordt geüpload.</string>
-    <string name="CollieHowlDebugLog__endpoint_hint">Dropbox-URL (HTTPS)</string>
+    <string name="CollieHowlDebugLog__endpoint_hint">URL van uploadmap (HTTPS)</string>
     <string name="CollieHowlDebugLog__recipient_hint">Openbare age-sleutel ontvanger (age1…)</string>
     <string name="CollieHowlDebugLog__key_id_hint">Sleutel-ID (optioneel; standaard ontvanger)</string>
     <string name="CollieHowlDebugLog__upload_confirm">Versleutelen en uploaden</string>

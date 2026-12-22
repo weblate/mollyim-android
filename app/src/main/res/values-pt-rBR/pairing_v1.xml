@@ -4,8 +4,8 @@
     <string name="PairingV1__consent_title">Parear com “%1$s”?</string>
     <string name="PairingV1__consent_message">%1$s\nDistribuidor: %2$s\n%3$s\n\nIsso dá ao CollieSocket acesso de dispositivo vinculado à sua conta do Signal. Pareie apenas com um servidor CollieSocket em que você confie.</string>
     <string name="PairingV1__submission_destination">Enviar para %1$s</string>
-    <string name="PairingV1__signal_submission">Enviado criptografado pelo Signal</string>
-    <string name="PairingV1__signal_submission_with_fallback">Enviado criptografado pelo Signal, ou para %1$s se o Signal falhar</string>
+    <string name="PairingV1__signal_submission">É enviado criptografado pelo Signal</string>
+    <string name="PairingV1__signal_submission_with_fallback">É enviado criptografado pelo Signal, ou para %1$s se o Signal falhar</string>
     <string name="PairingV1__manual_submission">Este QR exige compartilhar a solicitação de pareamento com seu computador.</string>
     <string name="PairingV1__consent_confirm">Parear</string>
     <string name="PairingV1__add_receiver_consent_title">Adicionar este dispositivo a “%1$s”?</string>

@@ -20,7 +20,7 @@
     <string name="SettingsBackup__included">Sudah disertakan di cadangan V2 Anda</string>
     <string name="SettingsBackup__export_help">Pilih hal yang disimpan dalam file .collie-settings terpisah. Anda akan membuat frasa sandi berikutnya.</string>
     <string name="SettingsBackup__auto_help">Simpan file terenkripsi terpisah bersama setiap cadangan V2. Kunci pemulihan melindungi salinan ini. Anda akan meninjau pengaturan ini sebelum memulihkannya.</string>
-    <string name="SettingsBackup__auto_stop">Kosongkan semua kategori untuk menghentikan salinan berikutnya. File yang ada tetap di folder cadangan.</string>
+    <string name="SettingsBackup__auto_stop">Batalkan pilihan semua kategori untuk menghentikan salinan berikutnya. File yang ada tetap di folder cadangan.</string>
     <string name="SettingsBackup__auto_saved">Salinan otomatis diperbarui</string>
     <string name="SettingsBackup__auto_stopped">Salinan otomatis mati</string>
     <string name="SettingsBackup__auto_start">Simpan pilihan</string>

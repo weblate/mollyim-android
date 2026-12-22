@@ -18,7 +18,7 @@
     <string name="PairingV1__linked_device_requires_add_receiver">Ово је повезани уређај. Прво упарите главни телефон, па скенирајте QR код „Додај повезани уређај“.</string>
     <string name="PairingV1__invalid_offer">Овај QR код је неважећи. Направите нови на рачунару.</string>
     <string name="PairingV1__invalid_submit_url">Овај QR код има небезбедну адресу за слање. Направите нови на рачунару.</string>
-    <string name="PairingV1__offer_changed">Понуда за упаривање се променила. Скенирајте је поново.</string>
+    <string name="PairingV1__offer_changed">Код за упаривање се променио. Скенирајте га поново.</string>
     <string name="PairingV1__offer_used">Овај QR код је већ искоришћен. Проверите упаривање на рачунару.</string>
     <string name="PairingV1__offer_expired">Овај QR код је истекао. Направите нови на рачунару.</string>
     <string name="PairingV1__endpoint_changed">Подешавања пуша су промењена. Скенирајте QR код поново.</string>

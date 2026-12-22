@@ -4,8 +4,8 @@
     <string name="PairingV1__consent_title">Emparelhar com «%1$s»?</string>
     <string name="PairingV1__consent_message">%1$s\nDistribuidor: %2$s\n%3$s\n\nIsto dá ao CollieSocket acesso de dispositivo associado à sua conta Signal. Emparelhe apenas com um servidor CollieSocket em que confia.</string>
     <string name="PairingV1__submission_destination">Enviar para %1$s</string>
-    <string name="PairingV1__signal_submission">Enviado encriptado pelo Signal</string>
-    <string name="PairingV1__signal_submission_with_fallback">Enviado encriptado pelo Signal, ou para %1$s se o Signal falhar</string>
+    <string name="PairingV1__signal_submission">É enviado encriptado pelo Signal</string>
+    <string name="PairingV1__signal_submission_with_fallback">É enviado encriptado pelo Signal, ou para %1$s se o Signal falhar</string>
     <string name="PairingV1__manual_submission">Este código QR requer a partilha do pedido de emparelhamento com o seu computador.</string>
     <string name="PairingV1__consent_confirm">Emparelhar</string>
     <string name="PairingV1__add_receiver_consent_title">Adicionar este dispositivo a «%1$s»?</string>

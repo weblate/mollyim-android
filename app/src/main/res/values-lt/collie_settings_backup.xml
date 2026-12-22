@@ -20,7 +20,7 @@
     <string name="SettingsBackup__included">Jau įtraukta į jūsų V2 atsarginę kopiją</string>
     <string name="SettingsBackup__export_help">Pasirinkite, ką įrašyti į atskirą .collie-settings failą. Toliau sukursite slaptafrazę.</string>
     <string name="SettingsBackup__auto_help">Įrašykite atskirą šifruotą failą šalia kiekvienos V2 atsarginės kopijos. Šią kopiją saugo jūsų atkūrimo raktas. Prieš atkurdami peržiūrėsite šiuos nustatymus.</string>
-    <string name="SettingsBackup__auto_stop">Išvalykite visas kategorijas, kad sustabdytumėte būsimas kopijas. Esami failai lieka atsarginių kopijų aplanke.</string>
+    <string name="SettingsBackup__auto_stop">Atžymėkite visas kategorijas, kad sustabdytumėte būsimas kopijas. Esami failai lieka atsarginių kopijų aplanke.</string>
     <string name="SettingsBackup__auto_saved">Automatinės kopijos atnaujintos</string>
     <string name="SettingsBackup__auto_stopped">Automatinės kopijos išjungtos</string>
     <string name="SettingsBackup__auto_start">Įrašyti pasirinkimą</string>

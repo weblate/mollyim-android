@@ -18,7 +18,7 @@
     <string name="PairingV1__linked_device_requires_add_receiver">Αυτή είναι συνδεμένη συσκευή. Κάνε πρώτα σύζευξη στο κύριο τηλέφωνό σου και μετά σκάναρε έναν κωδικό QR «Προσθήκη συνδεμένης συσκευής».</string>
     <string name="PairingV1__invalid_offer">Αυτός ο κωδικός QR δεν είναι έγκυρος. Δημιούργησε έναν νέο στον υπολογιστή σου.</string>
     <string name="PairingV1__invalid_submit_url">Αυτός ο κωδικός QR έχει μη ασφαλή διεύθυνση αποστολής. Δημιούργησε έναν νέο στον υπολογιστή σου.</string>
-    <string name="PairingV1__offer_changed">Η πρόταση σύζευξης άλλαξε. Σκάναρέ την ξανά.</string>
+    <string name="PairingV1__offer_changed">Ο κωδικός σύζευξης άλλαξε. Σκάναρέ τον ξανά.</string>
     <string name="PairingV1__offer_used">Αυτός ο κωδικός QR έχει ήδη χρησιμοποιηθεί. Έλεγξε τη σύζευξη στον υπολογιστή σου.</string>
     <string name="PairingV1__offer_expired">Αυτός ο κωδικός QR έληξε. Δημιούργησε έναν νέο στον υπολογιστή σου.</string>
     <string name="PairingV1__endpoint_changed">Οι ρυθμίσεις push σου άλλαξαν. Σκάναρε ξανά τον κωδικό QR.</string>

@@ -4,8 +4,8 @@
     <string name="PairingV1__consent_title">Mit „%1$s“ koppeln?</string>
     <string name="PairingV1__consent_message">%1$s\nDistributor: %2$s\n%3$s\n\nDadurch erhält CollieSocket Zugriff als gekoppeltes Gerät auf dein Signal-Konto. Kopple nur mit einem CollieSocket-Server, dem du vertraust.</string>
     <string name="PairingV1__submission_destination">An %1$s senden</string>
-    <string name="PairingV1__signal_submission">Verschlüsselt über Signal gesendet</string>
-    <string name="PairingV1__signal_submission_with_fallback">Verschlüsselt über Signal gesendet, oder an %1$s, falls Signal fehlschlägt</string>
+    <string name="PairingV1__signal_submission">Wird verschlüsselt über Signal gesendet</string>
+    <string name="PairingV1__signal_submission_with_fallback">Wird verschlüsselt über Signal gesendet, oder an %1$s, falls Signal fehlschlägt</string>
     <string name="PairingV1__manual_submission">Für diesen QR-Code muss die Kopplungsanfrage mit deinem Computer geteilt werden.</string>
     <string name="PairingV1__consent_confirm">Koppeln</string>
     <string name="PairingV1__add_receiver_consent_title">Dieses Gerät zu „%1$s“ hinzufügen?</string>

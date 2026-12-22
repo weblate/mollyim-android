@@ -4,7 +4,7 @@
     <string name="PairingV1__consent_title">“%1$s” ਨਾਲ ਪੇਅਰ ਕਰਨਾ ਹੈ?</string>
     <string name="PairingV1__consent_message">%1$s\nਡਿਸਟ੍ਰੀਬਿਊਟਰ: %2$s\n%3$s\n\nਇਸ ਨਾਲ CollieSocket ਨੂੰ ਤੁਹਾਡੇ Signal ਖਾਤੇ ਦੀ ਲਿੰਕ ਕੀਤੇ ਡਿਵਾਈਸ ਵਜੋਂ ਪਹੁੰਚ ਮਿਲਦੀ ਹੈ। ਸਿਰਫ਼ ਭਰੋਸੇਯੋਗ CollieSocket ਸਰਵਰ ਨਾਲ ਹੀ ਪੇਅਰ ਕਰੋ।</string>
     <string name="PairingV1__submission_destination">%1$s ਨੂੰ ਭੇਜੋ</string>
-    <string name="PairingV1__signal_submission">Signal ਰਾਹੀਂ ਇਨਕ੍ਰਿਪਟ ਕਰਕੇ ਭੇਜਿਆ</string>
+    <string name="PairingV1__signal_submission">Signal ਰਾਹੀਂ ਇਨਕ੍ਰਿਪਟ ਕਰਕੇ ਭੇਜਿਆ ਜਾਵੇਗਾ</string>
     <string name="PairingV1__signal_submission_with_fallback">Signal ਰਾਹੀਂ ਇਨਕ੍ਰਿਪਟ ਕਰਕੇ ਭੇਜਿਆ ਜਾਵੇਗਾ, ਜਾਂ Signal ਅਸਫ਼ਲ ਹੋਣ \'ਤੇ %1$s ਨੂੰ</string>
     <string name="PairingV1__manual_submission">ਇਸ QR ਲਈ ਪੇਅਰਿੰਗ ਬੇਨਤੀ ਆਪਣੇ ਕੰਪਿਊਟਰ ਨਾਲ ਸਾਂਝੀ ਕਰਨੀ ਪਵੇਗੀ।</string>
     <string name="PairingV1__consent_confirm">ਪੇਅਰ ਕਰੋ</string>

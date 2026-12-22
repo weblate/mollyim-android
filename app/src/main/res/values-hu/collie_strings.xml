@@ -72,8 +72,8 @@
     <string name="RoundSyncBackup__failed">Nem sikerült elindítani a Round Sync-feladatot.</string>
     <string name="BarkupSettings__title">Biztonsági mentés számítógépre</string>
     <string name="BarkupSettings__not_connected">Nincs csatlakoztatva</string>
-    <string name="BarkupSettings__pairing_offer">Párosítási ajánlat</string>
-    <string name="BarkupSettings__invalid_offer">Olvass be egy friss kódot, vagy illeszd be a teljes párosítási ajánlatot.</string>
+    <string name="BarkupSettings__pairing_offer">Párosítási kód</string>
+    <string name="BarkupSettings__invalid_offer">Olvass be egy friss kódot, vagy illeszd be a teljes párosítási kódot.</string>
     <string name="BarkupSettings__connect_to">Párosítod ezzel: %1$s?</string>
     <string name="BarkupSettings__pair_and_enable">Párosítás és bekapcsolás</string>
     <string name="BarkupSettings__connecting">Párosítás…</string>

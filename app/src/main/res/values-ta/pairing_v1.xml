@@ -4,7 +4,7 @@
     <string name="PairingV1__consent_title">“%1$s”-உடன் இணைக்கவா?</string>
     <string name="PairingV1__consent_message">%1$s\nவிநியோகச் செயலி: %2$s\n%3$s\n\nஇது உங்கள் Signal கணக்கில் CollieSocket-க்கு இணைக்கப்பட்ட சாதன அணுகலைத் தரும். நம்பும் CollieSocket சேவையகத்துடன் மட்டும் இணைக்கவும்.</string>
     <string name="PairingV1__submission_destination">%1$s-க்கு அனுப்பு</string>
-    <string name="PairingV1__signal_submission">Signal வழியே மறைகுறியாக்கி அனுப்பப்பட்டது</string>
+    <string name="PairingV1__signal_submission">Signal வழியே மறைகுறியாக்கி அனுப்பப்படும்</string>
     <string name="PairingV1__signal_submission_with_fallback">Signal வழியே மறைகுறியாக்கி அனுப்பப்படும், தோல்வியுற்றால் %1$s-க்கு அனுப்பப்படும்</string>
     <string name="PairingV1__manual_submission">இந்த QR இணைப்புக் கோரிக்கையை உங்கள் கணினியுடன் பகிர வேண்டும்.</string>
     <string name="PairingV1__consent_confirm">இணை</string>

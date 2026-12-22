@@ -18,7 +18,7 @@
     <string name="PairingV1__linked_device_requires_add_receiver">Este es un dispositivo vinculado. Empareja primero tu teléfono principal y luego escanea un código QR de “Añadir dispositivo vinculado”.</string>
     <string name="PairingV1__invalid_offer">Este código QR no es válido. Genera uno nuevo en tu computadora.</string>
     <string name="PairingV1__invalid_submit_url">Este código QR tiene una dirección de envío no segura. Genera uno nuevo en tu computadora.</string>
-    <string name="PairingV1__offer_changed">La oferta de emparejamiento cambió. Escanéala de nuevo.</string>
+    <string name="PairingV1__offer_changed">El código de emparejamiento cambió. Escanéalo de nuevo.</string>
     <string name="PairingV1__offer_used">Este código QR ya se usó. Revisa el emparejamiento en tu computadora.</string>
     <string name="PairingV1__offer_expired">Este código QR caducó. Genera uno nuevo en tu computadora.</string>
     <string name="PairingV1__endpoint_changed">Tus ajustes push cambiaron. Escanea el código QR de nuevo.</string>

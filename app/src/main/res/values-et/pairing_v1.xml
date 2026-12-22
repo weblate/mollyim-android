@@ -18,7 +18,7 @@
     <string name="PairingV1__linked_device_requires_add_receiver">See on ühendatud seade. Seo esmalt põhitelefon ja skanni seejärel „Lisa ühendatud seade“ QR-kood.</string>
     <string name="PairingV1__invalid_offer">See QR-kood on kehtetu. Loo arvutis uus.</string>
     <string name="PairingV1__invalid_submit_url">Sellel QR-koodil on ebaturvaline saatmisaadress. Loo arvutis uus.</string>
-    <string name="PairingV1__offer_changed">Sidumispakkumine muutus. Skanni see uuesti.</string>
+    <string name="PairingV1__offer_changed">Sidumiskood muutus. Skanni see uuesti.</string>
     <string name="PairingV1__offer_used">Seda QR-koodi on juba kasutatud. Kontrolli sidumist arvutis.</string>
     <string name="PairingV1__offer_expired">See QR-kood on aegunud. Loo arvutis uus.</string>
     <string name="PairingV1__endpoint_changed">Sinu tõuketeavituste sätted muutusid. Skanni QR-kood uuesti.</string>

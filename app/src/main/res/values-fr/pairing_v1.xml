@@ -4,8 +4,8 @@
     <string name="PairingV1__consent_title">Jumeler avec « %1$s » ?</string>
     <string name="PairingV1__consent_message">%1$s\nDistributeur : %2$s\n%3$s\n\nCela donne à CollieSocket un accès d’appareil associé à votre compte Signal. Ne jumelez qu’avec un serveur CollieSocket de confiance.</string>
     <string name="PairingV1__submission_destination">Envoyer à %1$s</string>
-    <string name="PairingV1__signal_submission">Envoyé chiffré via Signal</string>
-    <string name="PairingV1__signal_submission_with_fallback">Envoyé chiffré via Signal, ou à %1$s en cas d’échec</string>
+    <string name="PairingV1__signal_submission">Envoi chiffré via Signal</string>
+    <string name="PairingV1__signal_submission_with_fallback">Envoi chiffré via Signal, ou à %1$s en cas d’échec</string>
     <string name="PairingV1__manual_submission">Ce code QR nécessite de partager la demande de jumelage avec votre ordinateur.</string>
     <string name="PairingV1__consent_confirm">Jumeler</string>
     <string name="PairingV1__add_receiver_consent_title">Ajouter cet appareil à « %1$s » ?</string>
@@ -18,7 +18,7 @@
     <string name="PairingV1__linked_device_requires_add_receiver">Ceci est un appareil associé. Jumelez d’abord votre téléphone principal, puis scannez un code QR « Ajouter un appareil associé ».</string>
     <string name="PairingV1__invalid_offer">Ce code QR est invalide. Générez-en un nouveau sur votre ordinateur.</string>
     <string name="PairingV1__invalid_submit_url">Ce code QR contient une adresse d’envoi non sécurisée. Générez-en un nouveau sur votre ordinateur.</string>
-    <string name="PairingV1__offer_changed">L’offre de jumelage a changé. Scannez-la de nouveau.</string>
+    <string name="PairingV1__offer_changed">Le code de jumelage a changé. Scannez-le de nouveau.</string>
     <string name="PairingV1__offer_used">Ce code QR a déjà été utilisé. Vérifiez le jumelage sur votre ordinateur.</string>
     <string name="PairingV1__offer_expired">Ce code QR a expiré. Générez-en un nouveau sur votre ordinateur.</string>
     <string name="PairingV1__endpoint_changed">Vos paramètres push ont changé. Scannez de nouveau le code QR.</string>

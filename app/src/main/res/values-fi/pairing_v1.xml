@@ -4,8 +4,8 @@
     <string name="PairingV1__consent_title">Paritetaanko: ”%1$s”?</string>
     <string name="PairingV1__consent_message">%1$s\nJakelija: %2$s\n%3$s\n\nTämä antaa CollieSocketille yhdistetyn laitteen pääsyn Signal-tiliisi. Parita vain luotettavan CollieSocket-palvelimen kanssa.</string>
     <string name="PairingV1__submission_destination">Lähetä kohteeseen %1$s</string>
-    <string name="PairingV1__signal_submission">Lähetetty salattuna Signalin kautta</string>
-    <string name="PairingV1__signal_submission_with_fallback">Lähetetty salattuna Signalin kautta tai kohteeseen %1$s, jos Signal epäonnistuu</string>
+    <string name="PairingV1__signal_submission">Lähetetään salattuna Signalin kautta</string>
+    <string name="PairingV1__signal_submission_with_fallback">Lähetetään salattuna Signalin kautta tai kohteeseen %1$s, jos Signal epäonnistuu</string>
     <string name="PairingV1__manual_submission">Tämä QR-koodi edellyttää parituspyynnön jakamista tietokoneellesi.</string>
     <string name="PairingV1__consent_confirm">Parita</string>
     <string name="PairingV1__add_receiver_consent_title">Lisätäänkö tämä laite kohteeseen ”%1$s”?</string>

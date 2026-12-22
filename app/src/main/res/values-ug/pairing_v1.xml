@@ -4,7 +4,7 @@
     <string name="PairingV1__consent_title">«%1$s» بىلەن جۈپلەمسىز؟</string>
     <string name="PairingV1__consent_message">%1$s\nتارقاتقۇچى: %2$s\n%3$s\n\nبۇ CollieSocket قا Signal ھېساباتىڭىزغا باغلانغان ئۈسكۈنە زىيارىتى بېرىدۇ. پەقەت ئىشىنىدىغان CollieSocket مۇلازىمېتىرى بىلەنلا جۈپلىشىڭ.</string>
     <string name="PairingV1__submission_destination">%1$s غا ئەۋەت</string>
-    <string name="PairingV1__signal_submission">Signal ئارقىلىق شىفىرلىق ئەۋەتىلدى</string>
+    <string name="PairingV1__signal_submission">Signal ئارقىلىق شىفىرلىق ئەۋەتىلىدۇ</string>
     <string name="PairingV1__signal_submission_with_fallback">Signal ئارقىلىق شىفىرلىق ئەۋەتىلىدۇ، Signal مەغلۇپ بولسا %1$s غا ئەۋەتىلىدۇ</string>
     <string name="PairingV1__manual_submission">بۇ QR كودى جۈپلەش تەلىپىنى كومپيۇتېرىڭىز بىلەن ھەمبەھىرلەشنى تەلەپ قىلىدۇ.</string>
     <string name="PairingV1__consent_confirm">جۈپلە</string>

@@ -101,7 +101,7 @@
     <string name="CollieWhatsNew__stable_updates_title">Nuashonruithe aipe i socruithe Collie</string>
     <string name="CollieWhatsNew__stable_updates_body">Faigh seiceálacha nuashonraithe ag barr Socruithe → Collie.</string>
     <string name="CollieWhatsNew__stable_controls_title">Rialuithe cosanta breise</string>
-    <string name="CollieWhatsNew__stable_controls_body">Is féidir leat glas scáile an ghutháin a éileamh chun rochtain a fháil ar d’eochair athshlánaithe cúltaca agus do PIN reatha chun socruithe PIN athshlánaithe a athrú.</string>
+    <string name="CollieWhatsNew__stable_controls_body">Is féidir leat glas scáileáin an ghutháin a éileamh chun rochtain a fháil ar d’eochair athshlánaithe cúltaca agus do PIN reatha chun socruithe PIN athshlánaithe a athrú.</string>
     <string name="CollieWhatsNew__stable_unifiedpush_title">Socrú níos simplí do UnifiedPush</string>
     <string name="CollieWhatsNew__stable_unifiedpush_body">Péireáil le scanadh QR amháin, lena n-áirítear brúfhógraí gléasanna nasctha.</string>
     <string name="CollieWhatsNew__stable_signal_title">Bunaithe ar Signal 8.36.3</string>

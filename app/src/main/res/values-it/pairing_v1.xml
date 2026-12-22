@@ -4,8 +4,8 @@
     <string name="PairingV1__consent_title">Abbinare con “%1$s”?</string>
     <string name="PairingV1__consent_message">%1$s\nDistributore: %2$s\n%3$s\n\nQuesto concede a CollieSocket l’accesso da dispositivo collegato al tuo account Signal. Abbina solo con un server CollieSocket di cui ti fidi.</string>
     <string name="PairingV1__submission_destination">Invia a %1$s</string>
-    <string name="PairingV1__signal_submission">Inviato crittografato tramite Signal</string>
-    <string name="PairingV1__signal_submission_with_fallback">Inviato crittografato tramite Signal, oppure a %1$s se Signal non riesce</string>
+    <string name="PairingV1__signal_submission">Viene inviato crittografato tramite Signal</string>
+    <string name="PairingV1__signal_submission_with_fallback">Viene inviato crittografato tramite Signal, oppure a %1$s se Signal non riesce</string>
     <string name="PairingV1__manual_submission">Questo codice QR richiede di condividere la richiesta di abbinamento con il computer.</string>
     <string name="PairingV1__consent_confirm">Abbina</string>
     <string name="PairingV1__add_receiver_consent_title">Aggiungere questo dispositivo a “%1$s”?</string>

@@ -72,8 +72,8 @@
     <string name="RoundSyncBackup__failed">Није могуће покренути Round Sync задатак.</string>
     <string name="BarkupSettings__title">Резервна копија на рачунару</string>
     <string name="BarkupSettings__not_connected">Није повезано</string>
-    <string name="BarkupSettings__pairing_offer">Понуда за упаривање</string>
-    <string name="BarkupSettings__invalid_offer">Скенирајте нови код или налепите целу понуду за упаривање.</string>
+    <string name="BarkupSettings__pairing_offer">Код за упаривање</string>
+    <string name="BarkupSettings__invalid_offer">Скенирајте нови код или налепите цео код за упаривање.</string>
     <string name="BarkupSettings__connect_to">Упарити са %1$s?</string>
     <string name="BarkupSettings__pair_and_enable">Упари и укључи</string>
     <string name="BarkupSettings__connecting">Упаривање…</string>

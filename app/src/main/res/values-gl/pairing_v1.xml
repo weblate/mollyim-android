@@ -4,8 +4,8 @@
     <string name="PairingV1__consent_title">Emparellar con “%1$s”?</string>
     <string name="PairingV1__consent_message">%1$s\nDistribuidor: %2$s\n%3$s\n\nIsto dálle a CollieSocket acceso de dispositivo vinculado á túa conta de Signal. Emparella só cun servidor CollieSocket da túa confianza.</string>
     <string name="PairingV1__submission_destination">Enviar a %1$s</string>
-    <string name="PairingV1__signal_submission">Enviado cifrado a través de Signal</string>
-    <string name="PairingV1__signal_submission_with_fallback">Enviado cifrado a través de Signal, ou a %1$s se falla Signal</string>
+    <string name="PairingV1__signal_submission">Envíase cifrado a través de Signal</string>
+    <string name="PairingV1__signal_submission_with_fallback">Envíase cifrado a través de Signal, ou a %1$s se falla Signal</string>
     <string name="PairingV1__manual_submission">Este QR require compartir a solicitude de emparellamento co teu ordenador.</string>
     <string name="PairingV1__consent_confirm">Emparellar</string>
     <string name="PairingV1__add_receiver_consent_title">Engadir este dispositivo a “%1$s”?</string>
@@ -18,7 +18,7 @@
     <string name="PairingV1__linked_device_requires_add_receiver">Este é un dispositivo vinculado. Emparella primeiro o teléfono principal e logo escanea un código QR de “Engadir dispositivo vinculado”.</string>
     <string name="PairingV1__invalid_offer">Este código QR non é válido. Xera un novo no ordenador.</string>
     <string name="PairingV1__invalid_submit_url">Este código QR ten un enderezo de envío inseguro. Xera un novo no ordenador.</string>
-    <string name="PairingV1__offer_changed">A oferta de emparellamento cambiou. Escanéaa de novo.</string>
+    <string name="PairingV1__offer_changed">O código de emparellamento cambiou. Escanéao de novo.</string>
     <string name="PairingV1__offer_used">Este código QR xa se usou. Comproba o emparellamento no ordenador.</string>
     <string name="PairingV1__offer_expired">Este código QR caducou. Xera un novo no ordenador.</string>
     <string name="PairingV1__endpoint_changed">A túa configuración push cambiou. Escanea o código QR de novo.</string>

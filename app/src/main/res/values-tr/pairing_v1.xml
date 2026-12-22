@@ -4,7 +4,7 @@
     <string name="PairingV1__consent_title">“%1$s” ile eşleştirilsin mi?</string>
     <string name="PairingV1__consent_message">%1$s\nDağıtıcı: %2$s\n%3$s\n\nBu işlem CollieSocket\'e Signal hesabın için bağlı cihaz erişimi verir. Yalnızca güvendiğin bir CollieSocket sunucusuyla eşleştir.</string>
     <string name="PairingV1__submission_destination">%1$s adresine gönder</string>
-    <string name="PairingV1__signal_submission">Signal üzerinden şifreli gönderildi</string>
+    <string name="PairingV1__signal_submission">Signal üzerinden şifreli gönderilir</string>
     <string name="PairingV1__signal_submission_with_fallback">Signal üzerinden şifreli gönderilir; Signal başarısız olursa %1$s adresine gönderilir</string>
     <string name="PairingV1__manual_submission">Bu QR, eşleştirme isteğini bilgisayarınla paylaşmanı gerektirir.</string>
     <string name="PairingV1__consent_confirm">Eşleştir</string>
@@ -18,7 +18,7 @@
     <string name="PairingV1__linked_device_requires_add_receiver">Bu bir bağlı cihazdır. Önce birincil telefonunu eşleştir, ardından bir “Bağlı cihaz ekle” QR kodu tara.</string>
     <string name="PairingV1__invalid_offer">Bu QR kodu geçersiz. Bilgisayarında yeni bir tane oluştur.</string>
     <string name="PairingV1__invalid_submit_url">Bu QR kodunda güvenli olmayan bir gönderim adresi var. Bilgisayarında yeni bir tane oluştur.</string>
-    <string name="PairingV1__offer_changed">Eşleştirme teklifi değişti. Tekrar tara.</string>
+    <string name="PairingV1__offer_changed">Eşleştirme kodu değişti. Tekrar tara.</string>
     <string name="PairingV1__offer_used">Bu QR kodu zaten kullanıldı. Bilgisayarındaki eşleştirmeyi kontrol et.</string>
     <string name="PairingV1__offer_expired">Bu QR kodunun süresi doldu. Bilgisayarında yeni bir tane oluştur.</string>
     <string name="PairingV1__endpoint_changed">Anlık bildirim ayarların değişti. QR kodunu tekrar tara.</string>

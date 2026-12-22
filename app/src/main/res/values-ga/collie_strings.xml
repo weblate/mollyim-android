@@ -37,7 +37,7 @@
     <string name="UnifiedPushSettingsFragment__test_push_legacy_wait">Ceangail le d’athsheoltóir sula dtástálann tú.</string>
     <string name="UnifiedPushSettingsFragment__push_warning_title">Níl brúfhógraí ag obair</string>
     <string name="UnifiedPushSettingsFragment__push_warning_summary">Tá moill ar theachtaireachtaí, mar sin d’athraigh an aip seo go mód WebSocket, a úsáideann níos mó ceallraí. Rith Tástáil mo bhrúfhógraí tar éis duit an fhadhb a dheisiú chun athrú ar ais.</string>
-    <string name="UnifiedPushSettingsFragment__registration_failed">Theip ar an gclárú leis an dáiletóir</string>
+    <string name="UnifiedPushSettingsFragment__registration_failed">Theip ar an gclárú leis an dáileoir</string>
     <string name="UnifiedPushSettingsFragment__retry_registration">Triail an clárú arís</string>
     <string name="notification_delivery_service_unavailable">Níl an tseirbhís seachadta roghnaithe ar fáil</string>
     <string name="UnifiedPushSettingsFragment__control_state_unavailable">Ní féidir an socrú brúfhógraí sábháilte a léamh. Tá nuashonruithe brúfhógraí ar sos.</string>
@@ -72,13 +72,13 @@
     <string name="RoundSyncBackup__failed">Níorbh fhéidir tasc Round Sync a thosú.</string>
     <string name="BarkupSettings__title">Déan cúltaca ar mo ríomhaire</string>
     <string name="BarkupSettings__not_connected">Gan ceangal</string>
-    <string name="BarkupSettings__pairing_offer">Tairiscint phéireála</string>
-    <string name="BarkupSettings__invalid_offer">Scan cód nua nó greamaigh an tairiscint phéireála iomlán.</string>
+    <string name="BarkupSettings__pairing_offer">Cód péireála</string>
+    <string name="BarkupSettings__invalid_offer">Scan cód nua nó greamaigh an cód péireála iomlán.</string>
     <string name="BarkupSettings__connect_to">Péireáil le %1$s?</string>
     <string name="BarkupSettings__pair_and_enable">Péireáil agus cumasaigh</string>
     <string name="BarkupSettings__connecting">Ag péireáil…</string>
-    <string name="BarkupSettings__pairing_failed">Níorbh fhéidir an phéireáil a dheimhniú. Seiceáil nasc an fhreastalaí agus faigh tairiscint nua.</string>
-    <string name="BarkupSettings__offer_unavailable">Tá an tairiscint seo imithe in éag nó úsáideadh cheana í. Faigh tairiscint nua ó d’fhreastalaí Barkup.</string>
+    <string name="BarkupSettings__pairing_failed">Níorbh fhéidir an phéireáil a dheimhniú. Seiceáil nasc an fhreastalaí agus faigh cód nua.</string>
+    <string name="BarkupSettings__offer_unavailable">Tá an cód seo imithe in éag nó úsáideadh cheana é. Faigh cód nua ó d’fhreastalaí Barkup.</string>
     <string name="BarkupSettings__backup_pending">Cúltaca ar siúl</string>
     <string name="BarkupSettings__backup_failed">Níor chríochnaigh an cúltaca. Triail arís nuair a bheidh an freastalaí ar fáil.</string>
     <string name="BarkupSettings__no_backup">Níl aon chúltaca sábháilte fós.</string>

@@ -72,13 +72,13 @@
     <string name="RoundSyncBackup__failed">Round Sync görevi başlatılamadı.</string>
     <string name="BarkupSettings__title">Bilgisayarıma yedekle</string>
     <string name="BarkupSettings__not_connected">Bağlı değil</string>
-    <string name="BarkupSettings__pairing_offer">Eşleştirme teklifi</string>
-    <string name="BarkupSettings__invalid_offer">Yeni bir kod tara veya tam eşleştirme teklifini yapıştır.</string>
+    <string name="BarkupSettings__pairing_offer">Eşleştirme kodu</string>
+    <string name="BarkupSettings__invalid_offer">Yeni bir kod tara veya tam eşleştirme kodunu yapıştır.</string>
     <string name="BarkupSettings__connect_to">%1$s ile eşleştirilsin mi?</string>
     <string name="BarkupSettings__pair_and_enable">Eşleştir ve aç</string>
     <string name="BarkupSettings__connecting">Eşleştiriliyor…</string>
-    <string name="BarkupSettings__pairing_failed">Eşleştirme doğrulanamadı. Sunucu bağlantısını kontrol et ve yeni bir teklif al.</string>
-    <string name="BarkupSettings__offer_unavailable">Bu teklifin süresi doldu veya zaten kullanıldı. Barkup sunucundan yeni bir teklif al.</string>
+    <string name="BarkupSettings__pairing_failed">Eşleştirme doğrulanamadı. Sunucu bağlantısını kontrol et ve yeni bir kod al.</string>
+    <string name="BarkupSettings__offer_unavailable">Bu kodun süresi doldu veya zaten kullanıldı. Barkup sunucundan yeni bir kod al.</string>
     <string name="BarkupSettings__backup_pending">Yedekleme sürüyor</string>
     <string name="BarkupSettings__backup_failed">Yedekleme tamamlanamadı. Sunucu erişilebilir olduğunda tekrar dene.</string>
     <string name="BarkupSettings__no_backup">Henüz yedek kaydedilmedi.</string>

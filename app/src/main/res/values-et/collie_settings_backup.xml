@@ -20,7 +20,7 @@
     <string name="SettingsBackup__included">Juba lisatud sinu V2 varukoopiasse</string>
     <string name="SettingsBackup__export_help">Vali, mida salvestada eraldi faili (.collie-settings). Järgmiseks lood salasõna.</string>
     <string name="SettingsBackup__auto_help">Salvesta iga V2 varukoopia kõrvale eraldi krüptitud fail. Seda koopiat kaitseb sinu taastevõti. Enne taastamist vaatad need sätted üle.</string>
-    <string name="SettingsBackup__auto_stop">Edasiste koopiate peatamiseks tühjenda kõik kategooriad. Olemasolevad failid jäävad varukoopiate kausta.</string>
+    <string name="SettingsBackup__auto_stop">Edasiste koopiate peatamiseks eemalda kõigi kategooriate valik. Olemasolevad failid jäävad varukoopiate kausta.</string>
     <string name="SettingsBackup__auto_saved">Automaatsed koopiad uuendatud</string>
     <string name="SettingsBackup__auto_stopped">Automaatsed koopiad väljas</string>
     <string name="SettingsBackup__auto_start">Salvesta valik</string>

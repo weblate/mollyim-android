@@ -4,8 +4,8 @@
     <string name="PairingV1__consent_title">Koble sammen med «%1$s»?</string>
     <string name="PairingV1__consent_message">%1$s\nDistributør: %2$s\n%3$s\n\nDette gir CollieSocket tilgang til Signal-kontoen din som en tilkoblet enhet. Koble bare sammen med en CollieSocket-server du stoler på.</string>
     <string name="PairingV1__submission_destination">Send til %1$s</string>
-    <string name="PairingV1__signal_submission">Sendt kryptert gjennom Signal</string>
-    <string name="PairingV1__signal_submission_with_fallback">Sendt kryptert gjennom Signal, eller til %1$s hvis Signal mislykkes</string>
+    <string name="PairingV1__signal_submission">Sendes kryptert gjennom Signal</string>
+    <string name="PairingV1__signal_submission_with_fallback">Sendes kryptert gjennom Signal, eller til %1$s hvis Signal mislykkes</string>
     <string name="PairingV1__manual_submission">Denne QR-koden krever at du deler sammenkoblingsforespørselen med datamaskinen.</string>
     <string name="PairingV1__consent_confirm">Koble sammen</string>
     <string name="PairingV1__add_receiver_consent_title">Legge til denne enheten i «%1$s»?</string>
@@ -18,7 +18,7 @@
     <string name="PairingV1__linked_device_requires_add_receiver">Dette er en tilkoblet enhet. Koble sammen hovedtelefonen først, og skann deretter en QR-kode for «Legg til tilkoblet enhet».</string>
     <string name="PairingV1__invalid_offer">Denne QR-koden er ugyldig. Lag en ny på datamaskinen.</string>
     <string name="PairingV1__invalid_submit_url">Denne QR-koden har en usikker innsendingsadresse. Lag en ny på datamaskinen.</string>
-    <string name="PairingV1__offer_changed">Sammenkoblingstilbudet ble endret. Skann det på nytt.</string>
+    <string name="PairingV1__offer_changed">Sammenkoblingskoden ble endret. Skann den på nytt.</string>
     <string name="PairingV1__offer_used">Denne QR-koden er allerede brukt. Sjekk sammenkoblingen på datamaskinen.</string>
     <string name="PairingV1__offer_expired">Denne QR-koden har utløpt. Lag en ny på datamaskinen.</string>
     <string name="PairingV1__endpoint_changed">Push-innstillingene dine ble endret. Skann QR-koden på nytt.</string>

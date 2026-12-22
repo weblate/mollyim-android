@@ -4,8 +4,8 @@
     <string name="PairingV1__consent_title">Vols vincular amb «%1$s»?</string>
     <string name="PairingV1__consent_message">%1$s\nDistribuïdor: %2$s\n%3$s\n\nAixò dona a CollieSocket accés de dispositiu enllaçat al teu compte de Signal. Vincula només amb un servidor CollieSocket de confiança.</string>
     <string name="PairingV1__submission_destination">Envia a %1$s</string>
-    <string name="PairingV1__signal_submission">Enviat encriptat a través de Signal</string>
-    <string name="PairingV1__signal_submission_with_fallback">Enviat encriptat a través de Signal, o a %1$s si Signal falla</string>
+    <string name="PairingV1__signal_submission">S\'envia encriptat a través de Signal</string>
+    <string name="PairingV1__signal_submission_with_fallback">S\'envia encriptat a través de Signal, o a %1$s si Signal falla</string>
     <string name="PairingV1__manual_submission">Aquest QR requereix compartir la sol·licitud de vinculació amb l\'ordinador.</string>
     <string name="PairingV1__consent_confirm">Vincula</string>
     <string name="PairingV1__add_receiver_consent_title">Vols afegir aquest dispositiu a «%1$s»?</string>
@@ -18,7 +18,7 @@
     <string name="PairingV1__linked_device_requires_add_receiver">Aquest és un dispositiu enllaçat. Vincula primer el telèfon principal i després escaneja un codi QR «Afegeix un dispositiu enllaçat».</string>
     <string name="PairingV1__invalid_offer">Aquest codi QR no és vàlid. Genera\'n un de nou a l\'ordinador.</string>
     <string name="PairingV1__invalid_submit_url">Aquest codi QR té una adreça d\'enviament no segura. Genera\'n un de nou a l\'ordinador.</string>
-    <string name="PairingV1__offer_changed">L\'oferta de vinculació ha canviat. Torna-la a escanejar.</string>
+    <string name="PairingV1__offer_changed">El codi de vinculació ha canviat. Torna\'l a escanejar.</string>
     <string name="PairingV1__offer_used">Aquest codi QR ja s\'ha utilitzat. Comprova la vinculació a l\'ordinador.</string>
     <string name="PairingV1__offer_expired">Aquest codi QR ha caducat. Genera\'n un de nou a l\'ordinador.</string>
     <string name="PairingV1__endpoint_changed">Els ajustos push han canviat. Torna a escanejar el codi QR.</string>

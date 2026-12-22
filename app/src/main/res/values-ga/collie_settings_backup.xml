@@ -20,7 +20,7 @@
     <string name="SettingsBackup__included">San áireamh i do chúltaca V2 cheana</string>
     <string name="SettingsBackup__export_help">Roghnaigh cad le sábháil i gcomhad ar leith .collie-settings. Cruthóidh tú pasfhocal ina dhiaidh seo.</string>
     <string name="SettingsBackup__auto_help">Sábháil comhad criptithe ar leith in éineacht le gach cúltaca V2. Cosnaíonn d’eochair athshlánaithe an chóip seo. Athbhreithneoidh tú na socruithe seo sula n-aischuireann tú iad.</string>
-    <string name="SettingsBackup__auto_stop">Glan gach catagóir chun cóipeanna amach anseo a stopadh. Fanann comhaid reatha san fhillteán cúltacaí.</string>
+    <string name="SettingsBackup__auto_stop">Díroghnaigh gach catagóir chun cóipeanna amach anseo a stopadh. Fanann comhaid reatha san fhillteán cúltacaí.</string>
     <string name="SettingsBackup__auto_saved">Nuashonraíodh na cóipeanna uathoibríocha</string>
     <string name="SettingsBackup__auto_stopped">Cóipeanna uathoibríocha as</string>
     <string name="SettingsBackup__auto_start">Sábháil roghnú</string>

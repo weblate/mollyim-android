@@ -4,8 +4,8 @@
     <string name="PairingV1__consent_title">Koppelen met “%1$s”?</string>
     <string name="PairingV1__consent_message">%1$s\nPush-app: %2$s\n%3$s\n\nDit geeft CollieSocket toegang als gekoppeld apparaat tot je Signal-account. Koppel alleen met een CollieSocket-server die je vertrouwt.</string>
     <string name="PairingV1__submission_destination">Sturen naar %1$s</string>
-    <string name="PairingV1__signal_submission">Versleuteld verzonden via Signal</string>
-    <string name="PairingV1__signal_submission_with_fallback">Versleuteld verzonden via Signal, of naar %1$s als Signal mislukt</string>
+    <string name="PairingV1__signal_submission">Wordt versleuteld verzonden via Signal</string>
+    <string name="PairingV1__signal_submission_with_fallback">Wordt versleuteld verzonden via Signal, of naar %1$s als Signal mislukt</string>
     <string name="PairingV1__manual_submission">Voor deze QR-code moet je het koppelverzoek met je computer delen.</string>
     <string name="PairingV1__consent_confirm">Koppelen</string>
     <string name="PairingV1__add_receiver_consent_title">Dit apparaat toevoegen aan “%1$s”?</string>

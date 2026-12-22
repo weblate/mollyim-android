@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="BarkupQr__instructions">في Collie Pack، افتح النسخ الاحتياطية المشفّرة. امسح الرمز الظاهر على جهاز الكمبيوتر أو الصق عرض الإقران. اتصل فقط بجهاز كمبيوتر تثق به.</string>
+    <string name="BarkupQr__instructions">في Collie Pack، افتح النسخ الاحتياطية المشفّرة. امسح الرمز الظاهر على جهاز الكمبيوتر أو الصق رمز الإقران. اتصل فقط بجهاز كمبيوتر تثق به.</string>
     <string name="BarkupQr__scan">مسح كود الـ QR</string>
     <string name="BarkupQr__stop">إغلاق الكاميرا</string>
-    <string name="BarkupQr__camera">اسمح بالوصول إلى الكاميرا لمسح الرمز، أو الصق العرض أدناه.</string>
+    <string name="BarkupQr__camera">اسمح بالوصول إلى الكاميرا لمسح الرمز، أو الصق رمز الإقران أدناه.</string>
     <string name="BarkupQr__restore">استعادة من الكمبيوتر</string>
     <string name="BarkupQr__scan_restore">امسح رمزًا جديدًا على جهاز الكمبيوتر. قد تستخدم الاستعادة نفق الإشعارات العام إذا كان مُفعَّلًا. أبقِ مفتاح الاستعادة في متناول يدك.</string>
     <string name="BarkupQr__tunnel">خارج المنزل، يمكن للنسخ الاحتياطية المشفّرة أن تنتقل أيضًا عبر %1$s.</string>

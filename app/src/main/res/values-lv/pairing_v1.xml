@@ -4,8 +4,8 @@
     <string name="PairingV1__consent_title">Savienot pārī ar „%1$s“?</string>
     <string name="PairingV1__consent_message">%1$s\nIzplatītājs: %2$s\n%3$s\n\nTas piešķir CollieSocket saistītās ierīces piekļuvi jūsu Signal kontam. Savienojiet pārī tikai ar uzticamu CollieSocket serveri.</string>
     <string name="PairingV1__submission_destination">Nosūtīt uz %1$s</string>
-    <string name="PairingV1__signal_submission">Nosūtīts šifrētā veidā caur Signal</string>
-    <string name="PairingV1__signal_submission_with_fallback">Nosūtīts šifrētā veidā caur Signal vai uz %1$s, ja Signal neizdodas</string>
+    <string name="PairingV1__signal_submission">Tiek nosūtīts šifrētā veidā caur Signal</string>
+    <string name="PairingV1__signal_submission_with_fallback">Tiek nosūtīts šifrētā veidā caur Signal vai uz %1$s, ja Signal neizdodas</string>
     <string name="PairingV1__manual_submission">Šim QR kodam nepieciešams kopīgot savienošanas pieprasījumu ar datoru.</string>
     <string name="PairingV1__consent_confirm">Savienot pārī</string>
     <string name="PairingV1__add_receiver_consent_title">Pievienot šo ierīci pie „%1$s“?</string>

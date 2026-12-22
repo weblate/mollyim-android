@@ -72,8 +72,8 @@
     <string name="RoundSyncBackup__failed">Kunne ikke starte Round Sync-oppgaven.</string>
     <string name="BarkupSettings__title">Sikkerhetskopier til datamaskinen</string>
     <string name="BarkupSettings__not_connected">Ikke tilkoblet</string>
-    <string name="BarkupSettings__pairing_offer">Sammenkoblingstilbud</string>
-    <string name="BarkupSettings__invalid_offer">Skann en ny kode eller lim inn hele sammenkoblingstilbudet.</string>
+    <string name="BarkupSettings__pairing_offer">Sammenkoblingskode</string>
+    <string name="BarkupSettings__invalid_offer">Skann en ny kode eller lim inn hele sammenkoblingskoden.</string>
     <string name="BarkupSettings__connect_to">Koble sammen med %1$s?</string>
     <string name="BarkupSettings__pair_and_enable">Koble sammen og slå på</string>
     <string name="BarkupSettings__connecting">Kobler sammen…</string>

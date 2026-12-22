@@ -4,7 +4,7 @@
     <string name="PairingV1__consent_title">Spárovat s „%1$s“?</string>
     <string name="PairingV1__consent_message">%1$s\nDistributor: %2$s\n%3$s\n\nTím poskytnete CollieSocket přístup propojeného zařízení k vašemu účtu Signal. Párujte jen se serverem CollieSocket, kterému důvěřujete.</string>
     <string name="PairingV1__submission_destination">Odeslat do %1$s</string>
-    <string name="PairingV1__signal_submission">Odesláno šifrovaně přes Signal</string>
+    <string name="PairingV1__signal_submission">Odešle se šifrovaně přes Signal</string>
     <string name="PairingV1__signal_submission_with_fallback">Odešle se šifrovaně přes Signal, nebo na %1$s při selhání Signal</string>
     <string name="PairingV1__manual_submission">Tento QR kód vyžaduje sdílení žádosti o párování s počítačem.</string>
     <string name="PairingV1__consent_confirm">Spárovat</string>

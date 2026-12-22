@@ -72,8 +72,8 @@
     <string name="RoundSyncBackup__failed">Pokretanje zadatka u Round Syncu nije uspjelo.</string>
     <string name="BarkupSettings__title">Sigurnosno kopiraj na računalo</string>
     <string name="BarkupSettings__not_connected">Nije povezano</string>
-    <string name="BarkupSettings__pairing_offer">Ponuda za uparivanje</string>
-    <string name="BarkupSettings__invalid_offer">Skenirajte novi kôd ili zalijepite cijelu ponudu za uparivanje.</string>
+    <string name="BarkupSettings__pairing_offer">Kôd za uparivanje</string>
+    <string name="BarkupSettings__invalid_offer">Skenirajte novi kôd ili zalijepite cijeli kôd za uparivanje.</string>
     <string name="BarkupSettings__connect_to">Upariti s %1$s?</string>
     <string name="BarkupSettings__pair_and_enable">Upari i uključi</string>
     <string name="BarkupSettings__connecting">Uparivanje…</string>

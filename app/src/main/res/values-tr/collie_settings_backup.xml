@@ -20,7 +20,7 @@
     <string name="SettingsBackup__included">V2 yedeğinde zaten mevcut</string>
     <string name="SettingsBackup__export_help">Ayrı bir .collie-settings dosyasına nelerin kaydedileceğini seç. Sonraki adımda bir parola oluşturacaksın.</string>
     <string name="SettingsBackup__auto_help">Her V2 yedeğinin yanında ayrı bir şifreli dosya kaydet. Bu kopyayı kurtarma anahtarın korur. Geri yüklemeden önce bu ayarları inceleyeceksin.</string>
-    <string name="SettingsBackup__auto_stop">Gelecekteki kopyaları durdurmak için tüm kategorileri temizle. Mevcut dosyalar yedek klasöründe kalır.</string>
+    <string name="SettingsBackup__auto_stop">Gelecekteki kopyaları durdurmak için tüm kategorilerin seçimini kaldır. Mevcut dosyalar yedek klasöründe kalır.</string>
     <string name="SettingsBackup__auto_saved">Otomatik kopyalar güncellendi</string>
     <string name="SettingsBackup__auto_stopped">Otomatik kopyalar kapalı</string>
     <string name="SettingsBackup__auto_start">Seçimi kaydet</string>

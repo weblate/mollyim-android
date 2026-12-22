@@ -72,13 +72,13 @@
     <string name="RoundSyncBackup__failed">Impossible de lancer la tâche Round Sync.</string>
     <string name="BarkupSettings__title">Sauvegarder sur mon ordinateur</string>
     <string name="BarkupSettings__not_connected">Non connecté</string>
-    <string name="BarkupSettings__pairing_offer">Offre de jumelage</string>
-    <string name="BarkupSettings__invalid_offer">Scannez un nouveau code ou collez l’offre de jumelage complète.</string>
+    <string name="BarkupSettings__pairing_offer">Code de jumelage</string>
+    <string name="BarkupSettings__invalid_offer">Scannez un nouveau code ou collez le code de jumelage complet.</string>
     <string name="BarkupSettings__connect_to">Jumeler avec %1$s ?</string>
     <string name="BarkupSettings__pair_and_enable">Jumeler et activer</string>
     <string name="BarkupSettings__connecting">Jumelage…</string>
-    <string name="BarkupSettings__pairing_failed">Impossible de confirmer le jumelage. Vérifiez la connexion au serveur et obtenez une nouvelle offre.</string>
-    <string name="BarkupSettings__offer_unavailable">Cette offre a expiré ou a déjà été utilisée. Obtenez une nouvelle offre depuis votre serveur Barkup.</string>
+    <string name="BarkupSettings__pairing_failed">Impossible de confirmer le jumelage. Vérifiez la connexion au serveur et obtenez un nouveau code.</string>
+    <string name="BarkupSettings__offer_unavailable">Ce code a expiré ou a déjà été utilisé. Obtenez un nouveau code depuis votre serveur Barkup.</string>
     <string name="BarkupSettings__backup_pending">Sauvegarde en cours</string>
     <string name="BarkupSettings__backup_failed">La sauvegarde ne s’est pas terminée. Réessayez lorsque le serveur est disponible.</string>
     <string name="BarkupSettings__no_backup">Aucune sauvegarde enregistrée.</string>

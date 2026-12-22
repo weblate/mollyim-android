@@ -18,7 +18,7 @@
     <string name="PairingV1__linked_device_requires_add_receiver">Tai susietas įrenginys. Pirmiausia suporuokite pagrindinį telefoną, tada nuskaitykite „Pridėti susietą įrenginį“ QR kodą.</string>
     <string name="PairingV1__invalid_offer">Šis QR kodas netinkamas. Sukurkite naują kompiuteryje.</string>
     <string name="PairingV1__invalid_submit_url">Šiame QR kode yra nesaugus siuntimo adresas. Sukurkite naują kompiuteryje.</string>
-    <string name="PairingV1__offer_changed">Suporavimo pasiūlymas pasikeitė. Nuskaitykite jį dar kartą.</string>
+    <string name="PairingV1__offer_changed">Suporavimo kodas pasikeitė. Nuskaitykite jį dar kartą.</string>
     <string name="PairingV1__offer_used">Šis QR kodas jau panaudotas. Patikrinkite suporavimą kompiuteryje.</string>
     <string name="PairingV1__offer_expired">Šis QR kodas baigė galioti. Sukurkite naują kompiuteryje.</string>
     <string name="PairingV1__endpoint_changed">Pasikeitė tiesioginių pranešimų nustatymai. Nuskaitykite QR kodą dar kartą.</string>

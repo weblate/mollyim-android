@@ -4,8 +4,8 @@
     <string name="PairingV1__consent_title">Párosítod ezzel: „%1$s”?</string>
     <string name="PairingV1__consent_message">%1$s\nElosztó: %2$s\n%3$s\n\nEz társított eszköz hozzáférést ad a CollieSocketnek a Signal-fiókodhoz. Csak olyan CollieSocket-kiszolgálóval párosíts, amelyben megbízol.</string>
     <string name="PairingV1__submission_destination">Küldés ide: %1$s</string>
-    <string name="PairingV1__signal_submission">Titkosítva elküldve a Signalon keresztül</string>
-    <string name="PairingV1__signal_submission_with_fallback">Titkosítva elküldve a Signalon keresztül, vagy ide, ha a Signal hibázik: %1$s</string>
+    <string name="PairingV1__signal_submission">Titkosított küldés a Signalon keresztül</string>
+    <string name="PairingV1__signal_submission_with_fallback">Titkosított küldés a Signalon keresztül, vagy ide, ha a Signal hibázik: %1$s</string>
     <string name="PairingV1__manual_submission">Ehhez a QR-kódhoz meg kell osztanod a párosítási kérelmet a számítógépeddel.</string>
     <string name="PairingV1__consent_confirm">Párosítás</string>
     <string name="PairingV1__add_receiver_consent_title">Hozzáadod ezt az eszközt ehhez: „%1$s”?</string>
@@ -18,7 +18,7 @@
     <string name="PairingV1__linked_device_requires_add_receiver">Ez egy társított eszköz. Előbb párosítsd az elsődleges telefonodat, majd olvass be egy „Társított eszköz hozzáadása” QR-kódot.</string>
     <string name="PairingV1__invalid_offer">Ez a QR-kód érvénytelen. Készíts újat a számítógépeden.</string>
     <string name="PairingV1__invalid_submit_url">Ez a QR-kód nem biztonságos beküldési címet tartalmaz. Készíts újat a számítógépeden.</string>
-    <string name="PairingV1__offer_changed">A párosítási ajánlat megváltozott. Olvasd be újra.</string>
+    <string name="PairingV1__offer_changed">A párosítási kód megváltozott. Olvasd be újra.</string>
     <string name="PairingV1__offer_used">Ezt a QR-kódot már felhasználták. Ellenőrizd a párosítást a számítógépeden.</string>
     <string name="PairingV1__offer_expired">Ez a QR-kód lejárt. Készíts újat a számítógépeden.</string>
     <string name="PairingV1__endpoint_changed">A push-beállításaid megváltoztak. Olvasd be újra a QR-kódot.</string>

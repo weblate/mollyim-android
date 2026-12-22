@@ -20,7 +20,7 @@
     <string name="SettingsBackup__included">Već uključeno u vašu V2 rezervnu kopiju</string>
     <string name="SettingsBackup__export_help">Odaberite šta želite pohraniti u posebnu .collie-settings datoteku. Zatim ćete kreirati lozinku.</string>
     <string name="SettingsBackup__auto_help">Pohranite posebnu šifrovanu datoteku uz svaku V2 rezervnu kopiju. Vaš ključ za oporavak štiti ovu kopiju. Pregledat ćete ove postavke prije njihovog vraćanja.</string>
-    <string name="SettingsBackup__auto_stop">Uklonite sve kategorije da zaustavite buduće kopije. Postojeće datoteke ostaju u folderu rezervnih kopija.</string>
+    <string name="SettingsBackup__auto_stop">Poništite odabir svih kategorija da zaustavite buduće kopije. Postojeće datoteke ostaju u folderu rezervnih kopija.</string>
     <string name="SettingsBackup__auto_saved">Automatske kopije ažurirane</string>
     <string name="SettingsBackup__auto_stopped">Automatske kopije isključene</string>
     <string name="SettingsBackup__auto_start">Pohrani izbor</string>

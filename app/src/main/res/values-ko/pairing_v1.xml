@@ -4,7 +4,7 @@
     <string name="PairingV1__consent_title">“%1$s” 서버와 페어링할까요?</string>
     <string name="PairingV1__consent_message">%1$s\n배포 앱: %2$s\n%3$s\n\n이 작업은 CollieSocket에 Signal 계정의 연동 기기 접근 권한을 부여합니다. 신뢰하는 CollieSocket 서버와만 페어링하세요.</string>
     <string name="PairingV1__submission_destination">%1$s 주소로 전송</string>
-    <string name="PairingV1__signal_submission">Signal을 통해 암호화하여 전송됨</string>
+    <string name="PairingV1__signal_submission">Signal을 통해 암호화하여 전송</string>
     <string name="PairingV1__signal_submission_with_fallback">Signal을 통해 암호화하여 전송 (실패 시 %1$s 주소로 전송)</string>
     <string name="PairingV1__manual_submission">이 QR 코드는 페어링 요청을 컴퓨터와 직접 공유해야 합니다.</string>
     <string name="PairingV1__consent_confirm">페어링</string>

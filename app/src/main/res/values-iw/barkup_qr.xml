@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="BarkupQr__instructions">ב־Collie Pack, יש לפתוח את גיבויים מוצפנים. אפשר לסרוק את הקוד במחשב שלך או להדביק הצעת צימוד. יש להתחבר רק למחשב מהימן.</string>
+    <string name="BarkupQr__instructions">ב־Collie Pack, יש לפתוח את גיבויים מוצפנים. אפשר לסרוק את הקוד במחשב שלך או להדביק קוד צימוד. יש להתחבר רק למחשב מהימן.</string>
     <string name="BarkupQr__scan">סריקת קוד QR</string>
     <string name="BarkupQr__stop">סגירת מצלמה</string>
-    <string name="BarkupQr__camera">יש לאפשר גישה למצלמה כדי לסרוק קוד, או להדביק את ההצעה למטה.</string>
+    <string name="BarkupQr__camera">יש לאפשר גישה למצלמה כדי לסרוק קוד, או להדביק את הקוד למטה.</string>
     <string name="BarkupQr__restore">שחזור ממחשב</string>
     <string name="BarkupQr__scan_restore">יש לסרוק קוד חדש במחשב שלך. השחזור יכול להשתמש במנהרת ההתראות הציבורית שלו אם היא מופעלת. כדאי להכין את מפתח השחזור בהישג יד.</string>
     <string name="BarkupQr__tunnel">מחוץ לבית, גיבויים מוצפנים יכולים לעבור גם דרך %1$s.</string>

@@ -72,13 +72,13 @@
     <string name="RoundSyncBackup__failed">Δεν ήταν δυνατή η έναρξη της εργασίας Round Sync.</string>
     <string name="BarkupSettings__title">Αντίγραφο στον υπολογιστή μου</string>
     <string name="BarkupSettings__not_connected">Μη συνδεδεμένο</string>
-    <string name="BarkupSettings__pairing_offer">Πρόταση σύζευξης</string>
-    <string name="BarkupSettings__invalid_offer">Σκάναρε έναν νέο κωδικό ή επικόλλησε την πλήρη πρόταση σύζευξης.</string>
+    <string name="BarkupSettings__pairing_offer">Κωδικός σύζευξης</string>
+    <string name="BarkupSettings__invalid_offer">Σκάναρε έναν νέο κωδικό ή επικόλλησε τον πλήρη κωδικό σύζευξης.</string>
     <string name="BarkupSettings__connect_to">Σύζευξη με %1$s;</string>
     <string name="BarkupSettings__pair_and_enable">Σύζευξη και ενεργοποίηση</string>
     <string name="BarkupSettings__connecting">Σύζευξη…</string>
-    <string name="BarkupSettings__pairing_failed">Δεν ήταν δυνατή η επιβεβαίωση της σύζευξης. Έλεγξε τη σύνδεση με τον διακομιστή και πάρε νέα πρόταση.</string>
-    <string name="BarkupSettings__offer_unavailable">Αυτή η πρόταση έληξε ή έχει ήδη χρησιμοποιηθεί. Πάρε νέα πρόταση από τον διακομιστή Barkup σου.</string>
+    <string name="BarkupSettings__pairing_failed">Δεν ήταν δυνατή η επιβεβαίωση της σύζευξης. Έλεγξε τη σύνδεση με τον διακομιστή και πάρε νέο κωδικό.</string>
+    <string name="BarkupSettings__offer_unavailable">Αυτός ο κωδικός έληξε ή έχει ήδη χρησιμοποιηθεί. Πάρε νέο κωδικό από τον διακομιστή Barkup σου.</string>
     <string name="BarkupSettings__backup_pending">Αντίγραφο σε εξέλιξη</string>
     <string name="BarkupSettings__backup_failed">Το αντίγραφο ασφαλείας δεν ολοκληρώθηκε. Ξαναπροσπάθησε όταν ο διακομιστής είναι διαθέσιμος.</string>
     <string name="BarkupSettings__no_backup">Κανένα αντίγραφο ακόμα.</string>

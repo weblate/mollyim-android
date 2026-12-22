@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="BarkupQr__instructions">I Collie Pack, oscail Cúltacaí criptithe. Scan an cód ar do ríomhaire nó greamaigh tairiscint phéireála. Ná ceangail ach le ríomhaire a bhfuil muinín agat as.</string>
+    <string name="BarkupQr__instructions">I Collie Pack, oscail Cúltacaí criptithe. Scan an cód ar do ríomhaire nó greamaigh cód péireála. Ná ceangail ach le ríomhaire a bhfuil muinín agat as.</string>
     <string name="BarkupQr__scan">Scan cód QR</string>
     <string name="BarkupQr__stop">Dún an ceamara</string>
-    <string name="BarkupQr__camera">Ceadaigh rochtain ar an gceamara chun cód a scanadh, nó greamaigh an tairiscint thíos.</string>
+    <string name="BarkupQr__camera">Ceadaigh rochtain ar an gceamara chun cód a scanadh, nó greamaigh an cód thíos.</string>
     <string name="BarkupQr__restore">Aischuir ó ríomhaire</string>
     <string name="BarkupQr__scan_restore">Scan cód nua ar do ríomhaire. Is féidir leis an aischur úsáid a bhaint as a thollán poiblí fógraí má tá sé cumasaithe. Coinnigh d’eochair athshlánaithe in aice láimhe.</string>
     <string name="BarkupQr__tunnel">As baile, is féidir le cúltacaí criptithe taisteal trí %1$s freisin.</string>

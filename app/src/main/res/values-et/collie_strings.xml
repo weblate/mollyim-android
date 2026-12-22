@@ -72,13 +72,13 @@
     <string name="RoundSyncBackup__failed">Round Synci ülesannet ei saanud käivitada.</string>
     <string name="BarkupSettings__title">Varunda minu arvutisse</string>
     <string name="BarkupSettings__not_connected">Pole ühendatud</string>
-    <string name="BarkupSettings__pairing_offer">Sidumispakkumine</string>
-    <string name="BarkupSettings__invalid_offer">Skanni uus kood või kleebi kogu sidumispakkumine.</string>
+    <string name="BarkupSettings__pairing_offer">Sidumiskood</string>
+    <string name="BarkupSettings__invalid_offer">Skanni uus kood või kleebi kogu sidumiskood.</string>
     <string name="BarkupSettings__connect_to">Kas siduda serveriga %1$s?</string>
     <string name="BarkupSettings__pair_and_enable">Seo ja luba</string>
     <string name="BarkupSettings__connecting">Sidumine…</string>
-    <string name="BarkupSettings__pairing_failed">Sidumist ei saanud kinnitada. Kontrolli serveriühendust ja hangi uus pakkumine.</string>
-    <string name="BarkupSettings__offer_unavailable">See pakkumine on aegunud või juba kasutatud. Hangi oma Barkupi serverist uus pakkumine.</string>
+    <string name="BarkupSettings__pairing_failed">Sidumist ei saanud kinnitada. Kontrolli serveriühendust ja hangi uus kood.</string>
+    <string name="BarkupSettings__offer_unavailable">See kood on aegunud või juba kasutatud. Hangi oma Barkupi serverist uus kood.</string>
     <string name="BarkupSettings__backup_pending">Varundamine käib</string>
     <string name="BarkupSettings__backup_failed">Varundamine ei lõppenud. Proovi uuesti, kui server on saadaval.</string>
     <string name="BarkupSettings__no_backup">Varukoopiaid pole veel.</string>

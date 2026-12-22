@@ -18,7 +18,7 @@
     <string name="PairingV1__linked_device_requires_add_receiver">Ovo je uvezani uređaj. Prvo uparite primarni telefon, zatim skenirajte QR kod „Dodaj uvezani uređaj“.</string>
     <string name="PairingV1__invalid_offer">Ovaj QR kod nije važeći. Generišite novi na računaru.</string>
     <string name="PairingV1__invalid_submit_url">Ovaj QR kod ima nesigurnu adresu za slanje. Generišite novi na računaru.</string>
-    <string name="PairingV1__offer_changed">Ponuda za uparivanje se promijenila. Skenirajte je ponovo.</string>
+    <string name="PairingV1__offer_changed">Kod za uparivanje se promijenio. Skenirajte ga ponovo.</string>
     <string name="PairingV1__offer_used">Ovaj QR kod je već iskorišten. Provjerite uparivanje na računaru.</string>
     <string name="PairingV1__offer_expired">Ovaj QR kod je istekao. Generišite novi na računaru.</string>
     <string name="PairingV1__endpoint_changed">Vaše postavke pusha su se promijenile. Ponovo skenirajte QR kod.</string>

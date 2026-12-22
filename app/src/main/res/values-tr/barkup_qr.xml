@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="BarkupQr__instructions">Collie Pack\'te Şifreli yedekler bölümünü aç. Bilgisayarındaki kodu tara veya bir eşleştirme teklifi yapıştır. Yalnızca güvendiğin bir bilgisayara bağlan.</string>
+    <string name="BarkupQr__instructions">Collie Pack\'te Şifreli yedekler bölümünü aç. Bilgisayarındaki kodu tara veya bir eşleştirme kodu yapıştır. Yalnızca güvendiğin bir bilgisayara bağlan.</string>
     <string name="BarkupQr__scan">QR kodunu tara</string>
     <string name="BarkupQr__stop">Kamerayı kapat</string>
-    <string name="BarkupQr__camera">Kod taramak için kamera erişimine izin ver veya teklifi aşağıya yapıştır.</string>
+    <string name="BarkupQr__camera">Kod taramak için kamera erişimine izin ver veya kodu aşağıya yapıştır.</string>
     <string name="BarkupQr__restore">Bilgisayardan geri yükle</string>
     <string name="BarkupQr__scan_restore">Bilgisayarındaki yeni kodu tara. Etkinse geri yükleme, bilgisayarın herkese açık bildirim tünelini kullanabilir. Kurtarma anahtarını yanında bulundur.</string>
     <string name="BarkupQr__tunnel">Ev dışındayken şifreli yedekler %1$s üzerinden de iletilebilir.</string>

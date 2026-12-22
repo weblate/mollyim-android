@@ -72,13 +72,13 @@
     <string name="RoundSyncBackup__failed">تعذّر تشغيل مهمة Round Sync.</string>
     <string name="BarkupSettings__title">النسخ الاحتياطي إلى الكمبيوتر</string>
     <string name="BarkupSettings__not_connected">غير متصل</string>
-    <string name="BarkupSettings__pairing_offer">عرض الإقران</string>
-    <string name="BarkupSettings__invalid_offer">امسح رمزًا جديدًا أو الصق عرض الإقران كاملًا.</string>
+    <string name="BarkupSettings__pairing_offer">رمز الإقران</string>
+    <string name="BarkupSettings__invalid_offer">امسح رمزًا جديدًا أو الصق رمز الإقران كاملًا.</string>
     <string name="BarkupSettings__connect_to">هل تريد الإقران مع %1$s؟</string>
     <string name="BarkupSettings__pair_and_enable">الإقران والتفعيل</string>
     <string name="BarkupSettings__connecting">جارٍ الإقران…</string>
-    <string name="BarkupSettings__pairing_failed">تعذّر تأكيد الإقران. تحقّق من الاتصال بالخادم واحصل على عرض جديد.</string>
-    <string name="BarkupSettings__offer_unavailable">انتهت صلاحية هذا العرض أو استُخدم بالفعل. احصل على عرض جديد من خادم Barkup.</string>
+    <string name="BarkupSettings__pairing_failed">تعذّر تأكيد الإقران. تحقّق من الاتصال بالخادم واحصل على رمز جديد.</string>
+    <string name="BarkupSettings__offer_unavailable">انتهت صلاحية هذا الرمز أو استُخدم بالفعل. احصل على رمز جديد من خادم Barkup.</string>
     <string name="BarkupSettings__backup_pending">جارٍ النسخ الاحتياطي</string>
     <string name="BarkupSettings__backup_failed">لم يكتمل النسخ الاحتياطي. حاوِل مُجدَّدًا عندما يكون الخادم متاحًا.</string>
     <string name="BarkupSettings__no_backup">لم تُحفَظ أي نسخة احتياطية بعد.</string>

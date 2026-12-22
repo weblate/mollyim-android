@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="BarkupQr__instructions">„Collie Pack“ atverkite „Šifruotos atsarginės kopijos“. Nuskaitykite kodą kompiuteryje arba įklijuokite suporavimo pasiūlymą. Junkitės tik prie kompiuterio, kuriuo pasitikite.</string>
+    <string name="BarkupQr__instructions">„Collie Pack“ atverkite „Šifruotos atsarginės kopijos“. Nuskaitykite kodą kompiuteryje arba įklijuokite suporavimo kodą. Junkitės tik prie kompiuterio, kuriuo pasitikite.</string>
     <string name="BarkupQr__scan">Skenuoti QR kodą</string>
     <string name="BarkupQr__stop">Užverti kamerą</string>
-    <string name="BarkupQr__camera">Leiskite pasiekti kamerą, kad nuskaitytumėte kodą, arba įklijuokite pasiūlymą žemiau.</string>
+    <string name="BarkupQr__camera">Leiskite pasiekti kamerą, kad nuskaitytumėte kodą, arba įklijuokite jį žemiau.</string>
     <string name="BarkupQr__restore">Atkurti iš kompiuterio</string>
     <string name="BarkupQr__scan_restore">Nuskaitykite naują kodą kompiuteryje. Atkuriant galima naudoti jo viešą pranešimų tunelį, jei jis įjungtas. Turėkite po ranka atkūrimo raktą.</string>
     <string name="BarkupQr__tunnel">Esant ne namuose, šifruotos atsarginės kopijos gali būti siunčiamos ir per %1$s.</string>

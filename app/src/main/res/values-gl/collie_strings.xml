@@ -72,13 +72,13 @@
     <string name="RoundSyncBackup__failed">Non se puido iniciar a tarefa de Round Sync.</string>
     <string name="BarkupSettings__title">Copia de seguranza no ordenador</string>
     <string name="BarkupSettings__not_connected">Sen conexión</string>
-    <string name="BarkupSettings__pairing_offer">Oferta de emparellamento</string>
-    <string name="BarkupSettings__invalid_offer">Escanea un código novo ou pega a oferta de emparellamento completa.</string>
+    <string name="BarkupSettings__pairing_offer">Código de emparellamento</string>
+    <string name="BarkupSettings__invalid_offer">Escanea un código novo ou pega o código de emparellamento completo.</string>
     <string name="BarkupSettings__connect_to">Emparellar con %1$s?</string>
     <string name="BarkupSettings__pair_and_enable">Emparellar e activar</string>
     <string name="BarkupSettings__connecting">Emparellando…</string>
-    <string name="BarkupSettings__pairing_failed">Non se puido confirmar o emparellamento. Comproba a conexión co servidor e obtén unha nova oferta.</string>
-    <string name="BarkupSettings__offer_unavailable">Esta oferta caducou ou xa se usou. Obtén unha nova oferta no teu servidor Barkup.</string>
+    <string name="BarkupSettings__pairing_failed">Non se puido confirmar o emparellamento. Comproba a conexión co servidor e obtén un novo código.</string>
+    <string name="BarkupSettings__offer_unavailable">Este código caducou ou xa se usou. Obtén un novo código no teu servidor Barkup.</string>
     <string name="BarkupSettings__backup_pending">Copia en curso</string>
     <string name="BarkupSettings__backup_failed">A copia non rematou. Téntao de novo cando o servidor estea dispoñible.</string>
     <string name="BarkupSettings__no_backup">Aínda sen copias.</string>
