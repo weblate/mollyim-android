@@ -51,6 +51,7 @@ Collie is a private messenger for Android, built on Signal and Molly. It uses th
 | directory | A list of groups. Not a file folder. |
 | composer | The field where you write a message. |
 | catch-all tab | The tab for chats that no other tab shows. |
+| exclude, excluded | Leave out of a tab or backup. Must not sound like deleting. |
 | direct (chat, message, call) | One to one, between two people. |
 | noisy / silent | A notification with or without sound. |
 | bucket | One of the lists: noisy, silent or off. |
@@ -89,7 +90,7 @@ If a normal sentence would be wrong for some pieces, use a neutral form such as 
 
 ## Plurals
 
-Give every plural form your language uses. Each form must work for every number it covers: in Russian and Ukrainian, "one" also covers 21 and 31, so keep the number in it. Where "one" only ever means 1, you can leave the number out if the English does.
+Give every plural form your language uses. Each form must work for every number it covers: in Russian and Ukrainian, "one" also covers 21 and 31, and in French and Brazilian Portuguese it covers 0, so keep the number in it. Where "one" only ever means 1, you can leave the number out if the English does.
 
 ## For agents
 
