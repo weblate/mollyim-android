@@ -20,6 +20,7 @@
     <string name="SettingsBackup__included">Already included in your V2 backup</string>
     <string name="SettingsBackup__export_help">Choose what to save in a separate .collie-settings file. You’ll create a passphrase next.</string>
     <string name="SettingsBackup__auto_help">Save a separate encrypted file alongside each V2 backup. Your recovery key protects this copy. You’ll review these settings before restoring them.</string>
+    <!-- "Clear" means untick every category. Nothing is deleted. -->
     <string name="SettingsBackup__auto_stop">Clear all categories to stop future copies. Existing files stay in the backup folder.</string>
     <string name="SettingsBackup__auto_saved">Automatic copies updated</string>
     <string name="SettingsBackup__auto_stopped">Automatic copies off</string>

@@ -10,7 +10,7 @@ Collie is a private messenger for Android, built on Signal and Molly. It uses th
 
 - Calm, plain and brief. Write what a native speaker would expect in a well-made phone app, not a word-for-word copy.
 - Follow Signal's existing translation in your language for formality (German "du", French "vous"), script and common terms. Settings and features must have the same name everywhere.
-- Say who does what as clearly as the English does. In warnings, consent text and errors, keep every condition, limit and consequence. Do not soften "cannot be undone", and do not turn "may" into "will".
+- Say who does what as clearly as the English does. In warnings, consent text and errors, keep every condition, limit and consequence. Do not soften "cannot be undone", and do not turn "may" into "will". Keep short limits such as "on this device", "only" and "even from someone you choose".
 - Keep "on this device", "on your computer" and "on your primary phone" distinct. They tell people what a setting affects.
 - Match the length of the English or go shorter. Buttons, tabs, chips and names ending in `_short`, `_tiny`, `_tick` or starting with `chip_` have very little room.
 - Avoid gendered forms for the reader where the language allows it.
@@ -36,7 +36,7 @@ Collie is a private messenger for Android, built on Signal and Molly. It uses th
 | fallback | The second choice, used when the first doesn't work. Not a backup copy. |
 | endpoint | The address pushes are sent to. |
 | pair, pairing | Connect two devices or a device and a server. |
-| pairing offer | The code that starts pairing. Not a discount. |
+| pairing offer | The code that starts pairing. Say "pairing code", not a sales offer. |
 | enroll, enrollment | Register with a relay. |
 | linked device / primary phone | Signal's terms for a second device and for the main phone. |
 | Barkup | The product that backs up to a computer. Not a spelling mistake for "backup". |
@@ -61,6 +61,10 @@ Collie is a private messenger for Android, built on Signal and Molly. It uses th
 | Fix (button) | Repair the problem. |
 | From, Through (search) | "From" in `from_chip` and `from_chip_active` is the sender. In `date_from_active` it is a start date. "Through" is an end date, inclusive. |
 | Clear (search, filters) | Remove the filter or empty the field. |
+| Clear all categories | Untick every checkbox. Nothing is deleted. |
+| rate-limited | Too many requests in a short time. Not a slower upload. |
+| group additions | Someone adding you to a group. Not an add-on. |
+| audio-only, non-audio | Devices that only carry sound, and devices that are not for sound. Not silent devices. Keep "only", because mixed adapters are treated differently. |
 | still images | Pictures that don't move. |
 | drop box | A server folder that accepts uploads. Not the Dropbox service. |
 | time markers | Times shown in a transcript. |
@@ -92,6 +96,8 @@ If a normal sentence would be wrong for some pieces, use a neutral form such as 
 ## Plurals
 
 Give every plural form your language uses. Each form must work for every number it covers: in Russian and Ukrainian, "one" also covers 21 and 31, and in French and Brazilian Portuguese it covers 0, so keep the number in it. Where "one" only ever means 1, you can leave the number out if the English does.
+
+Some strings have two numbers but only one picks the form. In `CollieRuleBuilder__matches_*` and `MediaOverviewScreen__remove_attachments_result` the total (`%2$d`) picks it, so "one" can be 0 of 1. Keep both numbers, and word it so the first number needs no agreement, such as "Removed: %1$d of %2$d attachments".
 
 ## For agents
 

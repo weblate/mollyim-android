@@ -12,6 +12,7 @@
     <string name="CollieSettings__deleted_message_cleanup_description">Clean up this device’s chat database sooner after messages are deleted or expire. This does not guarantee erasure or remove copies from existing backups or other devices.</string>
     <string name="UsbLockSettings__title">USB lock</string>
     <string name="UsbLockSettings__summary">Choose which USB connections lock Collie.</string>
+    <!-- "They" are the USB events. This does not lock Collie when Collie starts. -->
     <string name="UsbLockSettings__description">Select the events that should lock Collie when they start. Leave every option unchecked to turn USB lock off. Android may report several of these events for one cable, and support varies by device.</string>
     <string name="UsbLockSettings__requires_passphrase">Set up an app passphrase in Privacy settings to use USB lock.</string>
     <string name="UsbLockSettings__setup_passphrase_title">Passphrase lock required</string>
