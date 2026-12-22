@@ -33,6 +33,7 @@ Collie is a private messenger for Android, built on Signal and Molly. It uses th
 | push, pushes | Push notifications and their delivery. Not pressing something. |
 | relay | A server that passes notifications on. |
 | provider | The service that delivers pushes, or the app that translates. |
+| fallback | The second choice, used when the first doesn't work. Not a backup copy. |
 | endpoint | The address pushes are sent to. |
 | pair, pairing | Connect two devices or a device and a server. |
 | pairing offer | The code that starts pairing. Not a discount. |

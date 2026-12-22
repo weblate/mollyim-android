@@ -39,6 +39,7 @@
   <string name="PairingV1__pairing_in_progress">Pairing…</string>
   <string name="PairingV1__status_connected">Connected</string>
   <string name="PairingV1__status_not_set_up">Not set up</string>
+  <!-- WebSocket is the second choice, used when push is not available. Not a backup copy. -->
   <string name="PairingV1__status_websocket">Using WebSocket fallback</string>
   <string name="PairingV1__notification_relay">CollieSocket or MollySocket</string>
   <string name="PairingV1__scan_to_pair">Scan a QR code to pair</string>
