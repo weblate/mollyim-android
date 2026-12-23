@@ -64,252 +64,233 @@
       <figcaption class="suite-head">
         <div class="suite-head-copy">
           <h2 id="suite-title">How the apps fit together</h2>
-          <p>Use Collie IM and Collie Desktop directly with Signal. Add CollieSocket (standalone or in Collie Pack) for Google-free push alerts.</p>
+          <p>Chats go straight through Signal. Select any item below to see what it does.</p>
         </div>
         <div class="suite-legend" aria-label="Diagram key">
-          <span class="suite-key is-live">Works today</span>
+          <span class="suite-key is-direct">Direct Signal</span>
+          <span class="suite-key is-push">Push &amp; wake</span>
+          <span class="suite-key is-backup">Backups</span>
           <span class="suite-key is-planned">Planned</span>
         </div>
       </figcaption>
 
-      <div class="suite-stage">
-        <div class="suite-highway" aria-label="Direct connection">
-          <div class="suite-highway-node" aria-hidden="true">
-            <span class="suite-node-dot"></span>
+      <div class="arch" data-arch-diagram>
+        <svg class="arch-wires" aria-hidden="true" focusable="false"></svg>
+
+        <div class="arch-mobile-direct" aria-hidden="true">
+          <span>Direct messages &amp; calls: Signal ↔ Collie IM &amp; Collie Desktop</span>
+        </div>
+
+        <div class="arch-grid">
+          <div class="arch-col arch-col-signal">
+            <button type="button" class="arch-cloud arch-pick" data-node="signal" aria-controls="arch-info-signal" aria-expanded="false">
+              <svg class="arch-cloud-shape" viewBox="0 0 220 132" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M52 122H170C195 122 212 106 212 85C212 67 198 52 178 49C172 25 147 10 116 10C87 10 63 26 56 49C31 52 10 68 10 88C10 107 28 122 52 122Z"/>
+              </svg>
+              <span class="arch-cloud-inner">
+                <span class="arch-signal-glyph" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2"/><path d="M16 8a5.7 5.7 0 0 1 0 8M8 16a5.7 5.7 0 0 1 0-8M19 5a9.9 9.9 0 0 1 0 14M5 19a9.9 9.9 0 0 1 0-14"/></svg>
+                </span>
+                <span class="arch-node-title">Signal’s servers</span>
+                <span class="arch-node-sub">External network</span>
+              </span>
+            </button>
           </div>
-          <div class="suite-highway-copy">
-            <strong>Direct Signal path</strong>
-            <span>Encrypted messages and calls go straight between Signal’s servers and your apps. No self-hosted server required.</span>
+
+          <div class="arch-col arch-col-mid">
+            <div class="arch-pack" data-node="pack">
+              <button type="button" class="arch-pack-head arch-pick" data-node="pack" aria-controls="arch-info-pack" aria-expanded="false">
+                <span class="arch-icon is-md"><img src="../assets/apps/pack-icon.webp" alt="" width="38" height="38"></span>
+                <span class="arch-pack-meta">
+                  <span class="arch-title-line">
+                    <span class="arch-node-title">Collie Pack</span>
+                    <span class="arch-sub-inline">Optional bundle</span>
+                  </span>
+                  <span class="arch-node-sub">Linux · macOS · Windows · Docker · Android</span>
+                </span>
+              </button>
+
+              <div class="arch-pack-grid">
+                <button type="button" class="arch-pill is-socket arch-pick" data-node="socket" aria-controls="arch-info-socket" aria-expanded="false">
+                  <span class="arch-ring is-accent" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 12h10M12 7l5 5-5 5M4 6v12M20 6v12"/></svg></span>
+                  <span class="arch-pill-copy">
+                    <span class="arch-node-title">CollieSocket</span>
+                    <span class="arch-node-sub is-accent">Pack or standalone</span>
+                    <span class="arch-node-sub">No message keys</span>
+                  </span>
+                </button>
+
+                <button type="button" class="arch-pill is-barkup arch-pick" data-node="barkup" aria-controls="arch-info-barkup" aria-expanded="false">
+                  <span class="arch-ring is-moss" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/></svg></span>
+                  <span class="arch-pill-copy">
+                    <span class="arch-node-title">Collie Barkup</span>
+                    <span class="arch-node-sub">Experimental</span>
+                  </span>
+                </button>
+
+                <button type="button" class="arch-pill is-whistle arch-pick" data-node="whistle" aria-controls="arch-info-whistle" aria-expanded="false">
+                  <span class="arch-ring" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+                  <span class="arch-pill-copy">
+                    <span class="arch-node-title">Collie Whistle</span>
+                    <span class="arch-node-sub">Rust ntfy.sh alt.</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <div class="arch-mobile-or" aria-hidden="true"><span>or outside Collie Pack</span></div>
+
+            <button type="button" class="arch-public-up arch-pick" data-node="public-up" aria-controls="arch-info-public-up" aria-expanded="false">
+              <span class="arch-ring is-dashed" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+              <span class="arch-pill-copy">
+                <span class="arch-node-title">External UnifiedPush server</span>
+                <span class="arch-node-sub">ntfy.sh or public endpoint</span>
+              </span>
+            </button>
           </div>
-          <div class="suite-highway-rail" aria-hidden="true">
-            <svg class="suite-rail-svg ico-dir" viewBox="0 0 220 20" preserveAspectRatio="none">
-              <path d="M10 10H210" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M16 4.5L9 10L16 15.5M204 4.5L211 10L204 15.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+
+          <div class="arch-col arch-col-apps">
+            <div class="arch-im-shell" data-node="im">
+              <button type="button" class="arch-app is-im arch-pick" data-node="im" aria-controls="arch-info-im" aria-expanded="false">
+                <span class="arch-icon is-lg"><img src="../assets/collie-icon.svg" alt="" width="60" height="60"></span>
+                <span class="arch-pill-copy">
+                  <span class="arch-node-title is-hero">Collie IM</span>
+                  <span class="arch-node-sub">Android · Main app</span>
+                </span>
+              </button>
+              <div class="arch-satellites" aria-label="Offline companions on Android">
+                <button type="button" class="arch-sat arch-pick" data-node="collieglot" aria-controls="arch-info-collieglot" aria-expanded="false">
+                  <span class="arch-icon is-sm"><img src="../assets/apps/collieglot-icon.webp" alt="" width="26" height="26"></span>
+                  <span class="arch-sat-name">Collieglot</span>
+                </button>
+                <button type="button" class="arch-sat is-planned arch-pick" data-node="speechdog" aria-controls="arch-info-speechdog" aria-expanded="false">
+                  <span class="arch-ring is-xs" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12v0M8 8.5v7M12 5v14M16 8.5v7M20 12v0"/></svg></span>
+                  <span class="arch-sat-name">SpeechDog</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="arch-mobile-step" aria-hidden="true">↑ Wakes Collie IM</div>
+
+            <button type="button" class="arch-up-app arch-pick" data-node="up-app" aria-controls="arch-info-up-app" aria-expanded="false">
+              <span class="arch-ring is-accent is-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></span>
+              <span class="arch-pill-copy">
+                <span class="arch-node-title">UnifiedPush app</span>
+                <span class="arch-node-sub">ntfy · Collie Fetch planned</span>
+              </span>
+            </button>
+
+            <button type="button" class="arch-app is-desktop arch-pick" data-node="desktop" aria-controls="arch-info-desktop" aria-expanded="false">
+              <span class="arch-icon is-lg"><img src="../assets/collie-icon.svg" alt="" width="60" height="60"></span>
+              <span class="arch-pill-copy">
+                <span class="arch-node-title is-hero">Collie Desktop</span>
+                <span class="arch-node-sub">Windows · macOS · Linux · Alpha</span>
+              </span>
+            </button>
           </div>
         </div>
 
-        <div class="suite-canvas">
-          <section class="suite-col suite-signal" aria-labelledby="suite-signal-title">
-            <div class="suite-kicker">External network</div>
-            <div class="suite-signal-top">
-              <div class="suite-glyph suite-glyph-signal" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/></svg>
-              </div>
-              <h3 id="suite-signal-title">Signal’s servers</h3>
-            </div>
-            <p>Run by Signal, not Collie. End-to-end encrypted messages and calls.</p>
-
-            <div class="suite-signal-ports">
-              <div class="suite-signal-out is-direct">
-                <span class="suite-port-dot is-forest" aria-hidden="true"></span>
-                <div>
-                  <h4>Direct to apps</h4>
-                  <p>Messages and calls to Collie IM and Collie Desktop.</p>
-                </div>
-              </div>
-              <div class="suite-signal-out is-socket">
-                <span class="suite-port-dot" aria-hidden="true"></span>
-                <div>
-                  <h4>To CollieSocket</h4>
-                  <p>New-message notice only; no message keys.</p>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <div class="suite-lane suite-lane-left" aria-label="From Signal to CollieSocket">
-            <div class="suite-wire is-to-right">
-              <div class="suite-flow-tag">
-                <div class="suite-flow-arrow" aria-hidden="true">
-                  <svg class="ico-dir" viewBox="0 0 36 16"><path d="M2 8h30M26 3l6 5-6 5"/></svg>
-                </div>
-                <p>Message notice</p>
-              </div>
-            </div>
-          </div>
-
-          <section class="suite-col suite-users" aria-labelledby="suite-users-title">
-            <div class="suite-kicker">Apps you use</div>
-            <h3 id="suite-users-title" class="suite-sr">Apps you use</h3>
-
-            <article class="suite-hero suite-hero-phone">
-              <div class="suite-hero-head">
-                <div class="suite-app-icon is-lg">
-                  <img src="../assets/collie-icon.svg" alt="" width="56" height="56">
-                </div>
-                <div class="suite-hero-titles">
-                  <div class="suite-hero-name-row">
-                    <h4><a class="suite-card-link" href="../">Collie IM</a></h4>
-                    <span class="status-badge status-released">Released</span>
-                  </div>
-                  <p class="suite-device-tag">Android · Main hub</p>
-                </div>
-              </div>
-              <p class="suite-hero-desc">Private Android messenger. Works standalone with Signal, or wakes via UnifiedPush.</p>
-
-              <div class="suite-tray" aria-label="Offline companion apps on the same phone">
-                <p class="suite-tray-label">Offline phone companions</p>
-                <div class="suite-tray-list">
-                  <article class="suite-mini">
-                    <div class="suite-app-icon is-sm"><img src="../assets/apps/collieglot-icon.webp" alt="" width="34" height="34"></div>
-                    <div class="suite-mini-body">
-                      <div class="suite-mini-title-wrap">
-                        <h5><a class="suite-card-link" href="collieglot/">Collieglot</a></h5>
-                        <span class="status-badge status-released">Released</span>
-                      </div>
-                      <p class="suite-mini-desc">Offline translation (TrailBlazer Beta).</p>
-                    </div>
-                  </article>
-
-                  <article class="suite-mini is-planned">
-                    <div class="suite-glyph is-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12v0M8 8.5v7M12 5v14M16 8.5v7M20 12v0"/></svg></div>
-                    <div class="suite-mini-body">
-                      <div class="suite-mini-title-wrap">
-                        <h5><a class="suite-card-link" href="speechdog/">SpeechDog</a></h5>
-                        <span class="status-badge status-coming">Coming</span>
-                      </div>
-                      <p class="suite-mini-desc">Offline voice-to-text.</p>
-                    </div>
-                  </article>
-                </div>
-              </div>
-
-              <div class="suite-wake-link">
-                <svg viewBox="0 0 16 18" aria-hidden="true"><path d="M8 16V3M3.5 7.5L8 3l4.5 4.5"/></svg>
-                <span>Wakes Collie IM</span>
-              </div>
-
-              <article class="suite-mini suite-mini-push">
-                <div class="suite-glyph is-sm is-push" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
-                <div class="suite-mini-body">
-                  <div class="suite-mini-title-wrap">
-                    <h5>UnifiedPush app</h5>
-                  </div>
-                  <p class="suite-mini-desc">ntfy today · Collie Fetch planned.</p>
-                </div>
-              </article>
-            </article>
-
-            <article class="suite-hero suite-hero-desktop">
-              <div class="suite-window-bar" aria-hidden="true">
-                <span></span><span></span><span></span>
-              </div>
-              <div class="suite-hero-head">
-                <div class="suite-app-icon is-lg">
-                  <img src="../assets/collie-icon.svg" alt="" width="56" height="56">
-                </div>
-                <div class="suite-hero-titles">
-                  <div class="suite-hero-name-row">
-                    <h4><a class="suite-card-link" href="desktop/">Collie Desktop</a></h4>
-                    <span class="status-badge status-alpha">Alpha</span>
-                  </div>
-                  <p class="suite-device-tag">Windows, macOS, Linux · Linked</p>
-                </div>
-              </div>
-              <p class="suite-hero-desc">Same chats on desktop, synced directly over Signal.</p>
-              <div class="suite-future-dock">
-                <span class="status-badge status-coming">Planned</span>
-                <p>UnifiedPush alerts and Collie Pack features.</p>
-              </div>
-            </article>
-          </section>
-
-          <div class="suite-lane suite-lane-right" aria-label="Between push server, backups, and your apps">
-            <div class="suite-wire is-push">
-              <div class="suite-flow-tag is-push">
-                <div class="suite-flow-arrow" aria-hidden="true">
-                  <svg class="ico-dir" viewBox="0 0 36 16"><path d="M2 8h30M26 3l6 5-6 5"/></svg>
-                </div>
-                <p>Encrypted push</p>
-              </div>
-            </div>
-            <div class="suite-wire is-backup">
-              <div class="suite-flow-tag is-backup">
-                <div class="suite-flow-arrow" aria-hidden="true">
-                  <svg class="ico-dir" viewBox="0 0 36 16"><path d="M34 8H4M10 3L4 8l6 5"/></svg>
-                </div>
-                <p>Encrypted backups</p>
-              </div>
-            </div>
-            <div class="suite-wire is-planned">
-              <div class="suite-flow-tag is-planned">
-                <div class="suite-flow-arrow" aria-hidden="true">
-                  <svg class="ico-dir" viewBox="0 0 36 16"><path d="M2 8h30" stroke-dasharray="4 3"/><path d="M26 3l6 5-6 5"/></svg>
-                </div>
-                <p>Planned: UnifiedPush &amp; Pack</p>
-              </div>
-            </div>
-          </div>
-
-          <section class="suite-col suite-pack" aria-labelledby="suite-pack-title">
-            <div class="suite-kicker">Optional self-hosted bridge</div>
-            <div class="suite-pack-head">
-              <div class="suite-app-icon">
-                <img src="../assets/apps/pack-icon.webp" alt="" width="48" height="48">
-              </div>
-              <div class="suite-hero-titles">
-                <div class="suite-hero-name-row">
-                  <h3 id="suite-pack-title"><a class="suite-pack-link" href="pack/">Collie Pack</a></h3>
-                  <span class="status-badge status-released">Released</span>
-                </div>
-                <p class="suite-device-tag">Linux, macOS, Windows, Docker, Android</p>
-              </div>
-            </div>
-            <p class="suite-pack-intro">Bundles all three services, or run CollieSocket and Whistle standalone.</p>
-
-            <div class="suite-pipeline">
-              <article class="suite-svc is-socket-hero">
-                <div class="suite-svc-head">
-                  <span class="suite-glyph is-xs is-accent" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 12h10M12 7l5 5-5 5M4 6v12M20 6v12"/></svg></span>
-                  <h4>CollieSocket</h4>
-                  <span class="status-badge suite-endpoint-badge">Standalone or Pack</span>
-                </div>
-                <p>Watches Signal without message keys and sends encrypted alerts.</p>
-              </article>
-
-              <div class="suite-pipe-step">
-                <svg viewBox="0 0 16 20" aria-hidden="true"><path d="M8 2v15M3.5 12.5L8 17l4.5-4.5"/></svg>
-                <span>Encrypted alert</span>
-              </div>
-
-              <article class="suite-svc is-endpoint">
-                <div class="suite-svc-head">
-                  <span class="suite-glyph is-xs" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
-                  <h4>UnifiedPush server</h4>
-                  <span class="status-badge suite-endpoint-badge">Public endpoint</span>
-                </div>
-                <div class="suite-up-choices">
-                  <div class="suite-up-item is-whistle">
-                    <strong>Collie Whistle</strong>
-                    <span>Minimal Rust ntfy.sh alternative (Pack or standalone).</span>
-                  </div>
-                  <div class="suite-up-item is-alt">
-                    <span>Or ntfy.sh / any UnifiedPush server.</span>
-                  </div>
-                </div>
-              </article>
-
-              <article class="suite-svc is-barkup">
-                <div class="suite-svc-head">
-                  <span class="suite-glyph is-xs" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/></svg></span>
-                  <h4>Collie Barkup</h4>
-                  <span class="status-badge status-experimental">Experimental</span>
-                </div>
-                <p>Encrypted backups for TrailBlazer Beta.</p>
-              </article>
-            </div>
-          </section>
+        <div class="arch-labels" aria-label="Connections between apps">
+          <span class="arch-edge-label is-direct" data-edge-label="direct-im">Messages &amp; calls</span>
+          <span class="arch-edge-label is-direct" data-edge-label="direct-desktop">Messages &amp; calls</span>
+          <span class="arch-edge-label is-push" data-edge-label="notice">New-message notice</span>
+          <span class="arch-edge-label is-push" data-edge-label="alert">Encrypted alert</span>
+          <span class="arch-edge-label is-or" data-edge-label="or-branch">or</span>
+          <span class="arch-edge-label is-push" data-edge-label="push">Encrypted push</span>
+          <span class="arch-edge-label is-push" data-edge-label="wake">Wakes Collie IM</span>
+          <span class="arch-edge-label is-backup" data-edge-label="backup">Encrypted backups</span>
+          <span class="arch-edge-label is-planned" data-edge-label="planned">Planned: UnifiedPush &amp; Pack</span>
         </div>
 
-        <aside class="suite-howl" aria-labelledby="suite-howl-title">
-          <div class="suite-howl-id">
-            <span class="suite-glyph is-xs" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></svg></span>
-            <h3 id="suite-howl-title">Collie Howl</h3>
-            <span class="status-badge status-coming">Coming</span>
+        <div class="arch-drawer">
+          <div class="arch-inspector" data-arch-inspector aria-live="polite">
+            <p class="arch-inspector-hint">Select any app or service above to highlight its connections and see what it does.</p>
+            <div class="arch-inspector-body">
+              <div class="arch-inspector-slot" data-arch-slot></div>
+              <button type="button" class="arch-inspector-clear" data-arch-clear aria-label="Clear selection">Clear</button>
+            </div>
           </div>
-          <p>Optional developer drop box for encrypted debug logs sent from Collie IM.</p>
-        </aside>
+
+          <details class="arch-guide" data-arch-guide>
+            <summary>Read what each part does</summary>
+            <div class="arch-glossary">
+              <div class="arch-group">
+                <h3 class="arch-group-title">Everyday apps</h3>
+                <dl class="arch-group-list">
+                  <div class="arch-detail" id="arch-info-im" data-detail="im">
+                    <dt>Collie IM <span class="status-badge status-released">Released</span></dt>
+                    <dd>Your main Android messenger. Chats and calls go directly through Signal; an optional UnifiedPush app wakes Collie IM when new messages arrive. <a href="../">Explore Collie IM</a></dd>
+                  </div>
+                  <div class="arch-detail" id="arch-info-desktop" data-detail="desktop">
+                    <dt>Collie Desktop <span class="status-badge status-alpha">Alpha</span></dt>
+                    <dd>The same chats on Windows, macOS, and Linux, linked to your phone over Signal. UnifiedPush alerts and Collie Pack features for Desktop are planned. <a href="desktop/">Read about Collie Desktop</a></dd>
+                  </div>
+                  <div class="arch-detail" id="arch-info-collieglot" data-detail="collieglot">
+                    <dt>Collieglot <span class="status-badge status-released">Released</span></dt>
+                    <dd>Translates messages completely offline on your Android phone, in-chat with Collie IM TrailBlazer Beta or standalone. <a href="collieglot/">Read about Collieglot</a></dd>
+                  </div>
+                  <div class="arch-detail" id="arch-info-speechdog" data-detail="speechdog">
+                    <dt>SpeechDog <span class="status-badge status-coming">Coming</span></dt>
+                    <dd>Planned offline speech-to-text companion on Android that transcribes Collie IM voice messages on your phone. <a href="speechdog/">Read about SpeechDog</a></dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="arch-group">
+                <h3 class="arch-group-title">Push &amp; self-hosting</h3>
+                <dl class="arch-group-list">
+                  <div class="arch-detail" id="arch-info-socket" data-detail="socket">
+                    <dt>CollieSocket <span class="status-badge status-released">Released</span></dt>
+                    <dd>The key piece for Google-free push. Watches Signal with no message keys and sends encrypted wake alerts to your UnifiedPush server. Runs inside Collie Pack or standalone.</dd>
+                  </div>
+                  <div class="arch-detail" id="arch-info-whistle" data-detail="whistle">
+                    <dt>Collie Whistle <span class="status-badge status-released">Released</span></dt>
+                    <dd>Minimal Rust ntfy.sh alternative acting as a publicly accessible UnifiedPush endpoint. Runs inside Collie Pack or standalone.</dd>
+                  </div>
+                  <div class="arch-detail" id="arch-info-pack" data-detail="pack">
+                    <dt>Collie Pack <span class="status-badge status-released">Released</span></dt>
+                    <dd>Optional all-in-one bundle for Linux, macOS, Windows, Docker, and spare Android phones. Runs CollieSocket, Collie Whistle, and optional Collie Barkup together. <a href="pack/">Read about Collie Pack</a></dd>
+                  </div>
+                  <div class="arch-detail" id="arch-info-barkup" data-detail="barkup">
+                    <dt>Collie Barkup <span class="status-badge status-experimental">Experimental</span></dt>
+                    <dd>Stores encrypted phone backups from Collie IM TrailBlazer Beta. Optional sidecar in Collie Pack or standalone.</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="arch-group">
+                <h3 class="arch-group-title">Network &amp; tools</h3>
+                <dl class="arch-group-list">
+                  <div class="arch-detail" id="arch-info-signal" data-detail="signal">
+                    <dt>Signal’s servers</dt>
+                    <dd>External network run by Signal, not Collie. Carries your end-to-end encrypted messages and calls directly to your apps, and notifies CollieSocket when a message is waiting.</dd>
+                  </div>
+                  <div class="arch-detail" id="arch-info-public-up" data-detail="public-up">
+                    <dt>External UnifiedPush server</dt>
+                    <dd>Any public UnifiedPush server outside Collie Pack, such as ntfy.sh or your own ntfy host. Only sees encrypted alerts from CollieSocket, never your messages.</dd>
+                  </div>
+                  <div class="arch-detail" id="arch-info-up-app" data-detail="up-app">
+                    <dt>UnifiedPush app</dt>
+                    <dd>Runs on your phone to receive encrypted alerts from your UnifiedPush server and wake Collie IM without Google. Use ntfy today; Collie Fetch is planned.</dd>
+                  </div>
+                  <div class="arch-detail" id="arch-info-howl" data-detail="howl">
+                    <dt>Collie Howl <span class="status-badge status-coming">Coming</span></dt>
+                    <dd>Standalone write-only encrypted drop box for debug logs from Collie IM and Collie Desktop, sent only when you choose.</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </details>
+
+          <div class="arch-howl">
+            <button type="button" class="arch-howl-btn arch-pick" data-node="howl" aria-controls="arch-info-howl" aria-expanded="false">
+              <span class="arch-ring is-xs" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></svg></span>
+              <span class="arch-howl-name">Collie Howl</span>
+              <span class="status-badge status-coming">Coming</span>
+              <span class="arch-howl-sub">Standalone developer debug-log drop box</span>
+            </button>
+          </div>
+        </div>
       </div>
     </figure>
   </section>
@@ -492,6 +473,200 @@
     if (!event.target.closest('.site-header')) close();
   });
   matchMedia('(min-width: 1081px)').addEventListener('change', close);
+
+  const arch = document.querySelector('[data-arch-diagram]');
+  if (arch) {
+    const svg = arch.querySelector('.arch-wires');
+    const NS = 'http://www.w3.org/2000/svg';
+    const mq = matchMedia('(min-width: 1080px)');
+    const el = (tag, attrs) => {
+      const node = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+      return node;
+    };
+    const cubic = (p0, p1, p2, p3, t) => {
+      const u = 1 - t;
+      return {
+        x: u * u * u * p0.x + 3 * u * u * t * p1.x + 3 * u * t * t * p2.x + t * t * t * p3.x,
+        y: u * u * u * p0.y + 3 * u * u * t * p1.y + 3 * u * t * t * p2.y + t * t * t * p3.y,
+      };
+    };
+    const wire = () => {
+      if (!mq.matches) {
+        arch.classList.remove('is-wired');
+        svg.replaceChildren();
+        arch.querySelectorAll('[data-edge-label]').forEach(l => { l.style.left = ''; l.style.top = ''; });
+        return;
+      }
+      arch.classList.add('is-wired');
+      const box = arch.getBoundingClientRect();
+      const rtl = getComputedStyle(arch).direction === 'rtl';
+      const dir = rtl ? -1 : 1;
+      const get = name => {
+        const n = arch.querySelector(`[data-node="${name}"]`);
+        const r = n.getBoundingClientRect();
+        return {
+          start: { x: (rtl ? r.right : r.left) - box.left, y: r.top + r.height / 2 - box.top },
+          end: { x: (rtl ? r.left : r.right) - box.left, y: r.top + r.height / 2 - box.top },
+          top: { x: r.left + r.width / 2 - box.left, y: r.top - box.top },
+          bottom: { x: r.left + r.width / 2 - box.left, y: r.bottom - box.top },
+          r: { left: r.left - box.left, right: r.right - box.left, top: r.top - box.top, bottom: r.bottom - box.top, w: r.width, h: r.height },
+        };
+      };
+      const sig = get('signal');
+      const pack = get('pack');
+      const sock = get('socket');
+      const bark = get('barkup');
+      const whis = get('whistle');
+      const pub = get('public-up');
+      const im = get('im');
+      const up = get('up-app');
+      const desk = get('desktop');
+
+      svg.setAttribute('viewBox', `0 0 ${Math.round(box.width)} ${Math.round(box.height)}`);
+      svg.replaceChildren();
+      const defs = el('defs', {});
+      for (const kind of ['direct', 'push', 'backup', 'planned']) {
+        const m = el('marker', {
+          id: `arch-arr-${kind}`, viewBox: '0 0 10 10', refX: '8.5', refY: '5',
+          markerWidth: '6.5', markerHeight: '6.5', orient: 'auto-start-reverse',
+        });
+        m.appendChild(el('path', { d: 'M1 1.5L9 5L1 8.5', class: `arch-head is-${kind}` }));
+        defs.appendChild(m);
+      }
+      svg.appendChild(defs);
+
+      const addPath = (d, kind, nodes, both = false) => {
+        const attrs = { d, class: `arch-path is-${kind}`, 'data-nodes': nodes, 'marker-end': `url(#arch-arr-${kind})` };
+        if (both) attrs['marker-start'] = `url(#arch-arr-${kind})`;
+        svg.appendChild(el('path', attrs));
+      };
+      const place = (key, pt) => {
+        const l = arch.querySelector(`[data-edge-label="${key}"]`);
+        if (l) { l.style.left = `${pt.x}px`; l.style.top = `${pt.y}px`; }
+      };
+
+      // 1. Overhead direct Signal <-> Collie IM arch (clears Collie Pack cleanly)
+      const topY = Math.min(sig.r.top, pack.r.top, im.r.top) - 52;
+      const pTop0 = { x: sig.top.x, y: sig.r.top + 6 };
+      const pTop1 = { x: sig.top.x, y: topY };
+      const pTop2 = { x: im.top.x, y: topY };
+      const pTop3 = { x: im.top.x, y: im.r.top - 5 };
+      addPath(`M${pTop0.x} ${pTop0.y} C${pTop1.x} ${pTop1.y} ${pTop2.x} ${pTop2.y} ${pTop3.x} ${pTop3.y}`, 'direct', 'signal im', true);
+      place('direct-im', cubic(pTop0, pTop1, pTop2, pTop3, 0.5));
+
+      // 2. Under-arch direct Signal <-> Collie Desktop
+      const botY = Math.max(sig.r.bottom, pub.r.bottom, desk.r.bottom) + 46;
+      const pBot0 = { x: sig.bottom.x, y: sig.r.bottom - 6 };
+      const pBot1 = { x: sig.bottom.x, y: botY };
+      const pBot2 = { x: desk.bottom.x, y: botY };
+      const pBot3 = { x: desk.bottom.x, y: desk.r.bottom + 5 };
+      addPath(`M${pBot0.x} ${pBot0.y} C${pBot1.x} ${pBot1.y} ${pBot2.x} ${pBot2.y} ${pBot3.x} ${pBot3.y}`, 'direct', 'signal desktop', true);
+      place('direct-desktop', cubic(pBot0, pBot1, pBot2, pBot3, 0.5));
+
+      // 3. Signal -> CollieSocket (new-message notice)
+      const s0 = { x: sig.end.x - 4 * dir, y: sig.end.y };
+      const s3 = { x: sock.start.x - 4 * dir, y: sock.start.y };
+      const smx = (s0.x + s3.x) / 2;
+      addPath(`M${s0.x} ${s0.y} C${smx} ${s0.y} ${smx} ${s3.y} ${s3.x} ${s3.y}`, 'push', 'signal socket');
+      place('notice', { x: smx + 4 * dir, y: (s0.y + s3.y) / 2 - 24 });
+
+      // 4. CollieSocket -> Collie Whistle (inside Pack) + fork down -> External UP server (outside Pack)
+      const f0 = { x: sock.end.x + 2 * dir, y: sock.end.y + 10 };
+      const f3 = { x: whis.start.x - 4 * dir, y: whis.start.y };
+      const fmx = (f0.x + f3.x) / 2;
+      addPath(`M${f0.x} ${f0.y} C${fmx} ${f0.y} ${fmx} ${f3.y} ${f3.x} ${f3.y}`, 'push', 'socket whistle');
+      place('alert', { x: fmx + 2 * dir, y: f0.y - 20 });
+
+      const o0 = { x: sock.bottom.x, y: sock.r.bottom + 2 };
+      const o3 = { x: pub.top.x - 36 * dir, y: pub.r.top - 4 };
+      const o1 = { x: o0.x, y: (o0.y + o3.y) / 2 + 12 };
+      const o2 = { x: o3.x, y: (o0.y + o3.y) / 2 - 12 };
+      addPath(`M${o0.x} ${o0.y} C${o1.x} ${o1.y} ${o2.x} ${o2.y} ${o3.x} ${o3.y}`, 'push', 'socket public-up');
+      place('or-branch', cubic(o0, o1, o2, o3, 0.56));
+
+      // 5. Symmetrical merge junction J (Whistle & External UP approach strictly from left; Planned branches right)
+      const railX = rtl ? Math.min(whis.end.x, pub.end.x) : Math.max(whis.end.x, pub.end.x);
+      const jX = railX + (up.start.x - railX) * 0.36;
+      const jY = up.start.y;
+      const w0 = { x: whis.end.x + 2 * dir, y: whis.end.y };
+      const wmx = (w0.x + jX) / 2;
+      svg.appendChild(el('path', { d: `M${w0.x} ${w0.y} C${wmx} ${w0.y} ${wmx} ${jY} ${jX} ${jY}`, class: 'arch-path is-push', 'data-nodes': 'whistle up-app' }));
+
+      const u0 = { x: pub.end.x + 2 * dir, y: pub.end.y };
+      const umx = (u0.x + jX) / 2;
+      svg.appendChild(el('path', { d: `M${u0.x} ${u0.y} C${umx + 6 * dir} ${u0.y} ${jX - 8 * dir} ${jY + 26} ${jX} ${jY}`, class: 'arch-path is-push', 'data-nodes': 'public-up up-app' }));
+
+      svg.appendChild(el('circle', { cx: jX, cy: jY, r: '4.5', class: 'arch-junction' }));
+      const upIn = { x: up.start.x - 4 * dir, y: jY };
+      addPath(`M${jX} ${jY} L${upIn.x} ${upIn.y}`, 'push', 'whistle public-up up-app');
+      place('push', { x: (railX + up.start.x) / 2 + 2 * dir, y: jY - 22 });
+
+      // 6. UnifiedPush app -> wakes Collie IM
+      const wk0 = { x: up.top.x, y: up.r.top - 2 };
+      const wk1 = { x: im.bottom.x, y: im.r.bottom + 5 };
+      addPath(`M${wk0.x} ${wk0.y} L${wk1.x} ${wk1.y}`, 'push', 'up-app im');
+      place('wake', { x: wk0.x + 56 * dir, y: (wk0.y + wk1.y) / 2 });
+
+      // 7. Collie IM <-> Collie Barkup (encrypted backups)
+      const b0 = { x: bark.end.x + 4 * dir, y: bark.end.y };
+      const b3 = { x: im.start.x - 4 * dir, y: Math.min(Math.max(bark.end.y, im.r.top + 30), im.r.bottom - 30) };
+      const bmx = (b0.x + b3.x) / 2;
+      addPath(`M${b0.x} ${b0.y} C${bmx} ${b0.y} ${bmx} ${b3.y} ${b3.x} ${b3.y}`, 'backup', 'barkup im', true);
+      place('backup', { x: bmx, y: (b0.y + b3.y) / 2 - 22 });
+
+      // 8. Planned dashed route: branches cleanly rightward from J into Collie Desktop (zero hug with External UP)
+      const d0 = { x: jX, y: jY + 5 };
+      const d3 = { x: desk.start.x - 5 * dir, y: desk.start.y };
+      const d1 = { x: jX + 18 * dir, y: jY + 26 };
+      const d2 = { x: jX + 12 * dir, y: d3.y };
+      addPath(`M${d0.x} ${d0.y} C${d1.x} ${d1.y} ${d2.x} ${d2.y} ${d3.x} ${d3.y}`, 'planned', 'whistle public-up pack desktop');
+      place('planned', { x: jX + 14 * dir, y: d3.y + 30 });
+    };
+
+    const ro = new ResizeObserver(() => requestAnimationFrame(wire));
+    ro.observe(arch);
+    const slot = arch.querySelector('[data-arch-slot]');
+    const inspector = arch.querySelector('[data-arch-inspector]');
+    const clearBtn = arch.querySelector('[data-arch-clear]');
+    let selected = null;
+    const selectNode = name => {
+      selected = !name || selected === name ? null : name;
+      arch.querySelectorAll('.arch-pick').forEach(btn => {
+        const active = btn.dataset.node === selected;
+        btn.setAttribute('aria-expanded', String(active));
+        btn.classList.toggle('is-selected', active);
+      });
+      if (selected) {
+        arch.setAttribute('data-selected', selected);
+        const src = arch.querySelector(`[data-detail="${selected}"]`);
+        if (src && slot) {
+          slot.replaceChildren(src.cloneNode(true));
+          slot.firstElementChild.removeAttribute('id');
+          inspector.classList.add('has-selection');
+        }
+      } else {
+        arch.removeAttribute('data-selected');
+        if (slot) slot.replaceChildren();
+        inspector.classList.remove('has-selection');
+      }
+      requestAnimationFrame(wire);
+    };
+
+    if (clearBtn) clearBtn.addEventListener('click', () => selectNode(null));
+
+    arch.querySelectorAll('.arch-pick').forEach(btn => {
+      ro.observe(btn);
+      const name = btn.dataset.node;
+      btn.addEventListener('click', () => selectNode(name));
+      btn.addEventListener('mouseenter', () => arch.setAttribute('data-hover', name));
+      btn.addEventListener('mouseleave', () => arch.removeAttribute('data-hover'));
+    });
+    arch.querySelectorAll('[data-node]').forEach(n => ro.observe(n));
+    mq.addEventListener('change', wire);
+    document.fonts && document.fonts.ready.then(wire);
+    requestAnimationFrame(wire);
+  }
 })();
 </script>
 </body>
