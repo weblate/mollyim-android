@@ -1070,6 +1070,9 @@
     padding: 22px;
     border-radius: 20px;
   }
+  .apps-main .ways li > div {
+    flex: initial;
+  }
   .apps-main .ways .button {
     min-width: 0;
     width: 100%;
@@ -1887,7 +1890,7 @@
 .arch-canvas.is-wired .arch-grid {
   grid-template-columns: minmax(136px, .62fr) minmax(0, .90fr) minmax(0, .88fr) minmax(0, 1.56fr);
   grid-template-rows: auto auto auto;
-  column-gap: clamp(74px, 6.2vw, 88px);
+  column-gap: clamp(74px, 7.6%, 88px);
   row-gap: 44px;
   align-items: center;
 }

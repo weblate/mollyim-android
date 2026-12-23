@@ -1440,6 +1440,21 @@
     ro.observe(previewViewport);
     if (modalViewport) ro.observe(modalViewport);
 
+    window.addEventListener('resize', () => {
+      requestAnimationFrame(() => {
+        if (mq.matches) {
+          wire();
+          if (selected && !card.hidden) placeCard(selected);
+        } else if (modal && modal.open) {
+          view.fitScale = computeFitScale();
+          clampPan();
+          applyTransform();
+        } else {
+          syncPreviewScale();
+        }
+      });
+    });
+
     mq.addEventListener('change', syncMode);
     document.fonts && document.fonts.ready.then(() => { syncMode(); if (selected && !card.hidden) placeCard(selected); });
     requestAnimationFrame(syncMode);

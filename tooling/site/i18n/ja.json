@@ -101,7 +101,7 @@
   "Text filters, media, and local backups": "テキストフィルター・メディア・ローカルバックアップ",
   "Hide messages containing chosen words until you reveal them, remove local attachments without losing text, preview links without images, set a local message age limit, pause and resume voice notes, and choose which folder and media types local backups use.": "指定した語句を含むメッセージを表示するまで隠す機能、本文を残して添付ファイルだけを削除する機能、画像なしのリンクプレビュー、ローカルのメッセージ保存期限、音声メッセージの一時停止と再開、ローカルバックアップの保存先とメディア種別の選択に対応しています。",
   "Passphrase lock and offline translation": "パスフレーズロックとオフライン翻訳",
-  "You can lock the local database with a startup passphrase on Linux when KDE Wallet is available, and translate selected messages offline on Linux. Both features are limited to Linux in this alpha.": "LinuxでKDE Walletが使える環境では、起動時のパスフレーズでローカルデータベースをロックでき、選択したメッセージのオフライン翻訳も利用できます。このAlpha版では、どちらもLinuxのみ対応しています。",
+  "You can lock the local database with a startup passphrase on Linux when KDE Wallet is available, and translate selected messages offline on Linux. Both features are limited to Linux in this alpha.": "Linuxでは、KDE Walletが使える環境なら起動時のパスフレーズでローカルデータベースをロックでき、選択したメッセージのオフライン翻訳もLinux上で利用できます。このAlpha版では、どちらもLinuxのみ対応しています。",
   "Before you install": "インストール前に",
   "Collie Desktop is an early alpha pre-release. Keep these current limits in mind before choosing it.": "Collie Desktopは初期のAlphaプレリリースです。選ぶ前に、現在の制限事項をご確認ください。",
   "Unsigned macOS and Windows packages": "未署名のmacOS・Windowsパッケージ",
