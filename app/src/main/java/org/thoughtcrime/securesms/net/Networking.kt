@@ -104,11 +104,13 @@ object Networking {
     if (proxy == DUMMY_PROXY) throw IOException("Proxy socket address not available yet")
   }
 
-  private class DnsProxyAware : Dns {
-    private val cloudflare: Dns = DohClient("https://1.1.1.1/dns-query", socketFactory, proxySelectorForSocks)
-    private val quad9: Dns = DohClient("https://9.9.9.9/dns-query", socketFactory, proxySelectorForSocks)
-
-    private val systemDnsResolver: Dns = SequentialDns(Dns.SYSTEM, cloudflare, quad9)
+  /** Resolver injection lets the policy be verified without making external DNS requests. */
+  internal class DnsProxyAware(
+    systemDns: Dns = Dns.SYSTEM,
+    cloudflare: Dns = DohClient("https://1.1.1.1/dns-query", socketFactory, proxySelectorForSocks),
+    quad9: Dns = DohClient("https://9.9.9.9/dns-query", socketFactory, proxySelectorForSocks)
+  ) : Dns {
+    private val systemDnsResolver: Dns = SequentialDns(systemDns, cloudflare, quad9)
     private val dohDnsResolver: Dns = SequentialDns(cloudflare, quad9)
 
     override fun lookup(hostname: String): List<InetAddress> {
