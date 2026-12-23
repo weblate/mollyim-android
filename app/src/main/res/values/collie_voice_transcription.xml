@@ -42,4 +42,16 @@
     <string name="CollieVoiceTranscription__expanded_state">Expanded</string>
     <string name="CollieVoiceTranscription__collapsed_state">Collapsed</string>
     <string name="CollieVoiceTranscription__no_speech">No speech detected</string>
+    <string name="CollieVoiceTranscription__open_speechdog">Open SpeechDog</string>
+    <string name="CollieVoiceTranscription__open_speechdog_description">Open SpeechDog to add a transcription model</string>
+    <string name="CollieVoiceTranscription__model_missing">Add a model in SpeechDog to transcribe voice notes.</string>
+    <string name="CollieVoiceTranscription__update_speechdog">Update SpeechDog</string>
+    <string name="CollieVoiceTranscription__update_speechdog_description">Update SpeechDog to transcribe voice notes.</string>
+    <string name="CollieVoiceTranscription__wrong_key_inline">SpeechDog signing key not recognized.</string>
+    <string name="CollieVoiceTranscription__wrong_key_review">Review</string>
+    <string name="CollieVoiceTranscription__wrong_key_title">This copy of SpeechDog isn\'t from the Collie project</string>
+    <string name="CollieVoiceTranscription__wrong_key_body">It was signed with a different key. If you use it, it will receive your voice notes and could keep or share them. Continue only if you built it yourself or trust whoever did.</string>
+    <string name="CollieVoiceTranscription__wrong_key_dont_use">Don\'t use</string>
+    <string name="CollieVoiceTranscription__wrong_key_use_anyway">Use anyway</string>
+    <string name="CollieVoiceTranscription__wrong_key_blocked">This signing key is blocked and cannot be used.</string>
 </resources>

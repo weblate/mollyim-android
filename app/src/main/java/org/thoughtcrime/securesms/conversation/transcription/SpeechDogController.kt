@@ -2,26 +2,31 @@
 package org.thoughtcrime.securesms.conversation.transcription
 
 import android.content.Context
-import android.net.Uri
 import java.util.concurrent.Executor
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
 import java.util.concurrent.atomic.AtomicReference
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import org.thoughtcrime.securesms.modelpacks.ModelDelivery
 import org.signal.core.util.concurrent.SignalExecutors
+import org.thoughtcrime.securesms.service.KeyCachingService
 
 internal data class SpeechDogSegment(val startMs: Long, val endMs: Long, val text: String)
-internal enum class SpeechDogInstallPhase { NETWORK, IMPORT, ACTIVATING }
 
 internal sealed interface SpeechDogState {
+  data object NotInstalled : SpeechDogState
+  data class UpdateRequired(val installedVersion: Long, val minimumVersion: Long) : SpeechDogState
+  data class WrongKey(
+    val packageName: String,
+    val certificateSha256: String,
+    val firstInstallTime: Long,
+    val revoked: Boolean = false
+  ) : SpeechDogState
   data object Unavailable : SpeechDogState
   data object Connecting : SpeechDogState
   data object NeedsModel : SpeechDogState
   data object Ready : SpeechDogState
   data object Busy : SpeechDogState
-  data class Installing(val phase: SpeechDogInstallPhase, val artifactId: String, val bytes: Long, val total: Long) : SpeechDogState
   data class Transcribing(val source: VoiceNoteSource, val segments: List<SpeechDogSegment>) : SpeechDogState
   data class Result(val source: VoiceNoteSource, val text: String, val segments: List<SpeechDogSegment>) : SpeechDogState
   data object Error : SpeechDogState
@@ -32,8 +37,8 @@ internal class SpeechDogController(
   context: Context,
   private val executor: Executor,
   private val callbackExecutor: Executor = SignalExecutors.BOUNDED,
+  private val identity: SpeechDogIdentity = SpeechDogIdentity(context, SpeechDogPolicy.configured()),
   private val bindingFactory: ((SpeechDogBinding.Listener) -> SpeechDogBinding)? = null,
-  private val delivery: ModelDelivery = ModelDelivery(context),
   private val terminalExecutor: Executor = SignalExecutors.BOUNDED
 ) : AutoCloseable {
   private data class Request(val source: VoiceNoteSource, val epoch: Long, val session: AtomicLong = AtomicLong())
@@ -47,10 +52,13 @@ internal class SpeechDogController(
   private val callbacks = SerialExecutor(callbackExecutor)
   private lateinit var binding: SpeechDogBinding
   internal val listener = object : SpeechDogBinding.Listener {
-    override fun onReady() {
+    override fun onReady(info: SpeechDogServiceInfo) {
       if (!TranscriptionSessions.registerClear(binding, this@SpeechDogController, ::clear)) return
-      refresh()
+      publish(epoch.get()) {
+        stateValue.value = if (info.modelReady) SpeechDogState.Ready else SpeechDogState.NeedsModel
+      }
     }
+
     override fun onResultAvailable(sessionId: Long) {
       val request = current.get() ?: return
       if (!matches(request, sessionId)) return
@@ -67,6 +75,7 @@ internal class SpeechDogController(
         }
       }
     }
+
     override fun onSegment(sessionId: Long, startMs: Long, endMs: Long, text: String, acknowledge: () -> Unit) {
       val request = current.get() ?: return
       if (!matches(request, sessionId)) return
@@ -75,25 +84,75 @@ internal class SpeechDogController(
           if (!runCatching { request.source.isCurrent() }.getOrDefault(false)) { cancel(); return@execute }
           publish(request.epoch) {
             val prior = stateValue.value as? SpeechDogState.Transcribing
-            if (current.get() === request && prior?.source == request.source) stateValue.value = prior.copy(segments = prior.segments + SpeechDogSegment(startMs, endMs, text))
+            if (current.get() === request && prior?.source == request.source) {
+              stateValue.value = prior.copy(segments = prior.segments + SpeechDogSegment(startMs, endMs, text))
+            }
           }
         } finally { acknowledge() }
       }
     }
-    override fun onError(sessionId: Long, code: Int) { current.get()?.let { if (matches(it, sessionId)) terminalExecutor.execute { fail(it.epoch) } } }
+
+    override fun onError(sessionId: Long, code: Int) {
+      current.get()?.let { request ->
+        if (matches(request, sessionId)) {
+          terminalExecutor.execute {
+            when (code) {
+              SpeechDogContract.ERROR_NO_MODEL -> publish(request.epoch) {
+                current.set(null)
+                callbacks.clear()
+                stateValue.value = SpeechDogState.NeedsModel
+              }
+              SpeechDogContract.ERROR_BUSY -> publish(request.epoch) {
+                current.set(null)
+                callbacks.clear()
+                stateValue.value = SpeechDogState.Busy
+              }
+              else -> fail(request.epoch)
+            }
+          }
+        }
+      }
+    }
+
     override fun onDisconnected() { clear() }
   }
-  private val provisioner: SpeechDogModelProvisioner
 
   init {
-    binding = bindingFactory?.invoke(listener) ?: SpeechDogBinding(context, SpeechDogIdentity(context, SpeechDogPolicy.configured()), executor, listener)
-    provisioner = SpeechDogModelProvisioner(binding, delivery)
+    binding = bindingFactory?.invoke(listener) ?: SpeechDogBinding(context, identity, executor, listener)
   }
 
   fun bind() {
     if (closed.get() || !started.compareAndSet(false, true)) return
+    val operation = epoch.get()
     publicationGuard.run { if (!closed.get()) stateValue.value = SpeechDogState.Connecting }
-    executor.execute { if (!binding.bind()) clear() }
+    executor.execute {
+      if (closed.get() || epoch.get() != operation) return@execute
+      when (val status = identity.status()) {
+        SpeechDogInstallStatus.NotInstalled -> publishPreBind(operation, SpeechDogState.NotInstalled)
+        is SpeechDogInstallStatus.UpdateRequired -> publishPreBind(
+          operation,
+          SpeechDogState.UpdateRequired(status.installedVersion, status.minimumVersion)
+        )
+        is SpeechDogInstallStatus.WrongKey -> publishPreBind(
+          operation,
+          SpeechDogState.WrongKey(status.packageName, status.certificateSha256, status.firstInstallTime, status.revoked)
+        )
+        is SpeechDogInstallStatus.Verified -> {
+          if (!binding.bind()) clear()
+        }
+      }
+    }
+  }
+
+  fun allowUnofficial(wrongKey: SpeechDogState.WrongKey): Boolean {
+    return identity.allowUnofficial(
+      SpeechDogInstallStatus.WrongKey(
+        packageName = wrongKey.packageName,
+        certificateSha256 = wrongKey.certificateSha256,
+        firstInstallTime = wrongKey.firstInstallTime,
+        revoked = wrongKey.revoked
+      )
+    )
   }
 
   fun transcribe(source: VoiceNoteSource) {
@@ -116,37 +175,18 @@ internal class SpeechDogController(
     }
   }
 
-  fun installNetwork() = install(SpeechDogInstallPhase.NETWORK) { activating, progress -> provisioner.installNetwork(activating, progress) }
-  fun installOffline(asr: Uri, vad: Uri) = install(SpeechDogInstallPhase.IMPORT) { activating, progress -> provisioner.installOffline(asr, vad, activating, progress) }
-
-  private fun install(phase: SpeechDogInstallPhase, action: (() -> Unit, (String, Long, Long) -> Unit) -> Boolean) {
-    var operation = 0L
-    publish(epoch.get()) {
-      if (stateValue.value is SpeechDogState.NeedsModel) { operation = epoch.incrementAndGet(); stateValue.value = SpeechDogState.Installing(phase, "", 0, 0) }
-    }
-    if (operation == 0L) return
-    executor.execute {
-      try {
-        if (closed.get() || epoch.get() != operation) return@execute
-        val success = action(
-          { publish(operation) { stateValue.value = SpeechDogState.Installing(SpeechDogInstallPhase.ACTIVATING, "", 0, 0) } },
-          { id, bytes, total -> publish(operation) { stateValue.value = SpeechDogState.Installing(phase, id, bytes, total) } }
-        )
-        publish(operation) { stateValue.value = if (success) SpeechDogState.Ready else SpeechDogState.Error }
-      } catch (_: SpeechDogProvisioningBusyException) { busy(operation) }
-      catch (_: Exception) { fail(operation) }
-    }
-  }
-
   fun cancel() {
     close()
   }
 
-  /** Recheck the companion after a busy result; retained sources are reconciled on success. */
+  /** Recheck SpeechDog service info after Busy or NeedsModel (e.g., returning from SpeechDog). */
   fun retry() {
     var operation = 0L
     publish(epoch.get()) {
-      if (stateValue.value is SpeechDogState.Busy) { operation = epoch.incrementAndGet(); stateValue.value = SpeechDogState.Connecting }
+      if (stateValue.value is SpeechDogState.Busy || stateValue.value is SpeechDogState.NeedsModel) {
+        operation = epoch.incrementAndGet()
+        stateValue.value = SpeechDogState.Connecting
+      }
     }
     if (operation != 0L) refresh(operation)
   }
@@ -154,10 +194,15 @@ internal class SpeechDogController(
   private fun refresh(operation: Long = epoch.get()) {
     executor.execute {
       try {
-        val installed = provisioner.modelState() == 1
-        publish(operation) { stateValue.value = if (installed) SpeechDogState.Ready else SpeechDogState.NeedsModel }
-      } catch (_: SpeechDogProvisioningBusyException) { busy(operation) }
-      catch (_: Exception) { fail(operation) }
+        val info = binding.queryServiceInfo()
+        if (info == null) {
+          fail(operation)
+        } else {
+          publish(operation) {
+            stateValue.value = if (info.modelReady) SpeechDogState.Ready else SpeechDogState.NeedsModel
+          }
+        }
+      } catch (_: Exception) { fail(operation) }
     }
   }
 
@@ -170,8 +215,15 @@ internal class SpeechDogController(
     TranscriptionSessions.publish(binding) { publicationGuard.run { if (!closed.get() && epoch.get() == operation) action() } }
   }
 
+  private fun publishPreBind(operation: Long, next: SpeechDogState) {
+    publicationGuard.run {
+      if (!closed.get() && !KeyCachingService.isLocked() && epoch.get() == operation) {
+        stateValue.value = next
+      }
+    }
+  }
+
   private fun fail(operation: Long) = publish(operation) { current.set(null); callbacks.clear(); stateValue.value = SpeechDogState.Error }
-  private fun busy(operation: Long) = publish(operation) { stateValue.value = SpeechDogState.Busy }
 
   private fun clear() = publicationGuard.run { epoch.incrementAndGet(); current.set(null); callbacks.clear(); stateValue.value = SpeechDogState.Unavailable }
 

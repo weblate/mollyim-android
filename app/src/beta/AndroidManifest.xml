@@ -11,6 +11,6 @@
 
     <queries>
         <package android:name="${collieglotProviderPackage}" />
-        <package android:name="org.speechdog.offline" />
+        <package android:name="im.collie.speechdog" />
     </queries>
 </manifest>

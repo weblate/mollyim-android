@@ -2,16 +2,17 @@
 package org.thoughtcrime.securesms.conversation.transcription
 
 import android.content.ComponentName
+import android.os.Bundle
 import android.os.ParcelFileDescriptor
 import android.os.Process
 import android.os.SystemClock
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import org.speechdog.ipc.v1.ITranscriptionCallback
-import org.speechdog.ipc.v1.ITranscriptionService
+import im.collie.speechdog.ipc.v1.ITranscriptionCallback
+import im.collie.speechdog.ipc.v1.ITranscriptionService
+import org.junit.After
 import org.junit.Assert.*
 import org.junit.Test
-import org.junit.After
 import org.junit.runner.RunWith
 import java.io.ByteArrayInputStream
 import java.io.InputStream
@@ -28,29 +29,30 @@ class SpeechDogBindingRaceTest {
   }
 
   private abstract class Broker : ITranscriptionService.Stub() {
-    override fun handshake(challenge: Long, callback: ITranscriptionCallback?): Long = 1
-    override fun confirmHandshake(challenge: Long, generation: Long, callback: ITranscriptionCallback?) { }
-    override fun closeHandshake(generation: Long, callback: ITranscriptionCallback?) { }
-    override fun cancel(generation: Long, id: Long, callback: ITranscriptionCallback?) { }
-    override fun getModelState(generation: Long, packId: String?, callback: ITranscriptionCallback?) = 0
-    override fun installModel(generation: Long, packId: String?, asr: ParcelFileDescriptor?, vad: ParcelFileDescriptor?, callback: ITranscriptionCallback?) = 0
-    override fun transcribeSegments(generation: Long, id: Long, audio: ParcelFileDescriptor?, mime: String?, callback: ITranscriptionCallback?) = transcribe(generation, id, audio, mime, callback)
-    override fun ackSegment(generation: Long, id: Long, sequence: Long, callback: ITranscriptionCallback?) { }
+    override fun getServiceInfo(): Bundle = Bundle().apply {
+      putInt(SpeechDogContract.INFO_API_VERSION, SpeechDogContract.API_VERSION_V1)
+      putBoolean(SpeechDogContract.INFO_MODEL_READY, true)
+    }
+    override fun cancel(id: Long, callback: ITranscriptionCallback?) { }
+    override fun ackSegment(id: Long, sequence: Long, callback: ITranscriptionCallback?) { }
   }
 
   private fun binding(broker: ITranscriptionService, errors: AtomicInteger = AtomicInteger()): SpeechDogBinding {
     val context = InstrumentationRegistry.getInstrumentation().targetContext
+    val verified = SpeechDogInstallStatus.Verified(ComponentName(context, SpeechDogBindingRaceTest::class.java), Process.myUid())
     val listener = object : SpeechDogBinding.Listener {
-      override fun onReady() { }
+      override fun onReady(info: SpeechDogServiceInfo) { }
       override fun onResultAvailable(sessionId: Long) { }
       override fun onError(sessionId: Long, code: Int) { errors.incrementAndGet() }
       override fun onDisconnected() { }
     }
-    val result = SpeechDogBinding(context, SpeechDogIdentity(context, SpeechDogPolicy("", emptySet(), 0)), { it.run() }, listener)
+    val identity = object : SpeechDogIdentity(context, SpeechDogPolicy("")) {
+      override fun service(): SpeechDogInstallStatus.Verified = verified
+    }
+    val result = SpeechDogBinding(context, identity, { it.run() }, listener)
     fun field(name: String) = SpeechDogBinding::class.java.getDeclaredField(name).apply { isAccessible = true }
     field("remote").set(result, broker)
-    field("generation").setLong(result, 1)
-    field("expected").set(result, VerifiedSpeechDog(ComponentName(context, SpeechDogBindingRaceTest::class.java), Process.myUid()))
+    field("expected").set(result, verified)
     (field("ready").get(result) as AtomicBoolean).set(true)
     return result
   }
@@ -61,10 +63,10 @@ class SpeechDogBindingRaceTest {
     val remoteCancels = AtomicInteger()
     val attempts = AtomicInteger()
     val broker = object : Broker() {
-      override fun transcribe(generation: Long, id: Long, audio: ParcelFileDescriptor?, mime: String?, callback: ITranscriptionCallback?): Long {
+      override fun transcribe(id: Long, audio: ParcelFileDescriptor?, mime: String?, options: Bundle?, callback: ITranscriptionCallback?): Long {
         attempts.incrementAndGet(); entered.countDown(); release.await(30, TimeUnit.SECONDS); return 0
       }
-      override fun cancel(generation: Long, id: Long, callback: ITranscriptionCallback?) { remoteCancels.incrementAndGet() }
+      override fun cancel(id: Long, callback: ITranscriptionCallback?) { remoteCancels.incrementAndGet() }
     }
     val binding = binding(broker)
     val submitted = AtomicReference<Long>()
@@ -96,18 +98,18 @@ class SpeechDogBindingRaceTest {
     val callback = AtomicReference<ITranscriptionCallback>()
     val errors = AtomicInteger()
     val broker = object : Broker() {
-      override fun transcribe(generation: Long, id: Long, audio: ParcelFileDescriptor?, mime: String?, listener: ITranscriptionCallback?): Long {
+      override fun transcribe(id: Long, audio: ParcelFileDescriptor?, mime: String?, options: Bundle?, listener: ITranscriptionCallback?): Long {
         callback.set(listener); return id
       }
     }
-    for (errorCode in listOf(1, 3)) {
+    for (errorCode in listOf(SpeechDogContract.ERROR_FAILED, SpeechDogContract.ERROR_TEARDOWN_UNCONFIRMED)) {
       val binding = binding(broker, errors)
       try {
         val id = binding.transcribe(ByteArrayInputStream(byteArrayOf()))
         assertTrue(id > 0)
-        callback.get().onError(2, id, 3)
-        assertEquals("stale callback was delivered", 0, errors.get())
-        callback.get().onError(1, id, errorCode)
+        callback.get().onError(id + 1, SpeechDogContract.ERROR_TEARDOWN_UNCONFIRMED)
+        assertEquals("mismatched session callback was delivered", 0, errors.get())
+        callback.get().onError(id, errorCode)
         assertEquals(1, errors.get())
         assertFalse(binding.cancel())
         assertFalse(binding.cancel())
@@ -122,8 +124,8 @@ class SpeechDogBindingRaceTest {
     val allowClose = CountDownLatch(1)
     val remoteCancels = AtomicInteger()
     val broker = object : Broker() {
-      override fun transcribe(generation: Long, id: Long, audio: ParcelFileDescriptor?, mime: String?, callback: ITranscriptionCallback?): Long = 0
-      override fun cancel(generation: Long, id: Long, callback: ITranscriptionCallback?) { remoteCancels.incrementAndGet() }
+      override fun transcribe(id: Long, audio: ParcelFileDescriptor?, mime: String?, options: Bundle?, callback: ITranscriptionCallback?): Long = 0
+      override fun cancel(id: Long, callback: ITranscriptionCallback?) { remoteCancels.incrementAndGet() }
     }
     val binding = binding(broker)
     val source = object : InputStream() {
@@ -143,10 +145,10 @@ class SpeechDogBindingRaceTest {
     val remoteCancels = AtomicInteger()
     val cancelCalled = CountDownLatch(1)
     val broker = object : Broker() {
-      override fun transcribe(generation: Long, id: Long, audio: ParcelFileDescriptor?, mime: String?, callback: ITranscriptionCallback?): Long {
+      override fun transcribe(id: Long, audio: ParcelFileDescriptor?, mime: String?, options: Bundle?, callback: ITranscriptionCallback?): Long {
         throw android.os.RemoteException("reply lost")
       }
-      override fun cancel(generation: Long, id: Long, callback: ITranscriptionCallback?) {
+      override fun cancel(id: Long, callback: ITranscriptionCallback?) {
         remoteCancels.incrementAndGet()
         cancelCalled.countDown()
         throw IllegalStateException("unknown teardown")

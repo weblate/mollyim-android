@@ -12,19 +12,48 @@ import android.content.IntentFilter
 import android.content.ServiceConnection
 import android.os.Binder
 import android.os.Build
+import android.os.Bundle
 import android.os.IBinder
-import android.os.ParcelFileDescriptor
+import im.collie.speechdog.ipc.v1.ITranscriptionCallback
+import im.collie.speechdog.ipc.v1.ITranscriptionService
 import java.io.InputStream
-import org.speechdog.ipc.v1.ITranscriptionCallback
-import org.speechdog.ipc.v1.ITranscriptionService
-import java.security.SecureRandom
-import java.util.concurrent.Executor
 import java.util.concurrent.CountDownLatch
+import java.util.concurrent.Executor
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicReference
 
-/** A binding is usable only after the companion proves the UID of its callback. */
+internal data class SpeechDogServiceInfo(
+  val apiVersion: Int,
+  val modelReady: Boolean,
+  val modelName: String = "",
+  val languages: List<String> = emptyList(),
+  val features: Set<String> = emptySet(),
+  val maxAudioBytes: Int = SpeechDogContract.DEFAULT_MAX_AUDIO_BYTES,
+  val maxAudioSeconds: Int = SpeechDogContract.DEFAULT_MAX_AUDIO_SECONDS
+) {
+  companion object {
+    fun fromBundle(bundle: Bundle?): SpeechDogServiceInfo? {
+      if (bundle == null) return null
+      val apiVersion = bundle.getInt(SpeechDogContract.INFO_API_VERSION, 0)
+      if (apiVersion != SpeechDogContract.API_VERSION_V1) return null
+      return SpeechDogServiceInfo(
+        apiVersion = apiVersion,
+        modelReady = bundle.getBoolean(SpeechDogContract.INFO_MODEL_READY, false),
+        modelName = bundle.getString(SpeechDogContract.INFO_MODEL_NAME).orEmpty(),
+        languages = bundle.getStringArrayList(SpeechDogContract.INFO_LANGUAGES).orEmpty(),
+        features = bundle.getStringArrayList(SpeechDogContract.INFO_FEATURES).orEmpty().toSet(),
+        maxAudioBytes = bundle.getInt(SpeechDogContract.INFO_MAX_AUDIO_BYTES, SpeechDogContract.DEFAULT_MAX_AUDIO_BYTES),
+        maxAudioSeconds = bundle.getInt(SpeechDogContract.INFO_MAX_AUDIO_SECONDS, SpeechDogContract.DEFAULT_MAX_AUDIO_SECONDS)
+      )
+    }
+  }
+}
+
+/**
+ * A binding verifies SpeechDog identity before binding, after connecting, and before sending audio,
+ * and rejects any Binder callback whose calling UID does not match the verified companion UID.
+ */
 internal class SpeechDogBinding(
   context: Context,
   private val identity: SpeechDogIdentity,
@@ -36,7 +65,7 @@ internal class SpeechDogBinding(
   private val beforeTeardown: () -> Unit = {}
 ) : AutoCloseable {
   interface Listener {
-    fun onReady()
+    fun onReady(info: SpeechDogServiceInfo)
     fun onResultAvailable(sessionId: Long)
     fun onError(sessionId: Long, code: Int)
     fun onDisconnected()
@@ -49,22 +78,19 @@ internal class SpeechDogBinding(
   private val teardownFinished = CountDownLatch(1)
   @Volatile private var remoteCancelReturnedFor = 0L
   private var teardownReservation: SpeechDogTeardownSlots.Reservation? = null
-  private var handshakeStarted = false
   private val localReleased = AtomicBoolean()
   private val ready = AtomicBoolean()
   private sealed interface Publication { val id: Long }
   private data class Pending(override val id: Long) : Publication
   private data class Available(override val id: Long, val text: String) : Publication
   private val result = AtomicReference<Publication?>(null)
-  private val challenge = SecureRandom().nextLong()
-  private val handshakeReturned = CountDownLatch(1)
   private val lock = Any()
   private var binding = false
   private var bound = false
   private var receiverRegistered = false
-  @Volatile private var expected: VerifiedSpeechDog? = null
+  @Volatile private var expected: SpeechDogInstallStatus.Verified? = null
   @Volatile private var remote: ITranscriptionService? = null
-  @Volatile private var generation = 0L
+  @Volatile private var serviceInfo: SpeechDogServiceInfo? = null
   private var remoteBinder: IBinder? = null
   private val death = IBinder.DeathRecipient { scheduleClose() }
   @Volatile private var audio: RevocableAudio? = null
@@ -79,73 +105,59 @@ internal class SpeechDogBinding(
   private var cancellation: Cancellation? = null
 
   private val callback = object : ITranscriptionCallback.Stub() {
-    override fun onReady(value: Long) {
-      val verified = expected ?: return
-      if (closed.get() || Binder.getCallingUid() != verified.uid || value != challenge) return
-      executor.execute {
-        val returned = try { handshakeReturned.await(10, TimeUnit.SECONDS) } catch (_: InterruptedException) { Thread.currentThread().interrupt(); false }
-        if (!returned) { scheduleClose(); return@execute }
-        val service = remote ?: return@execute
-        if (closed.get() || identity.service() != verified) { scheduleClose(); return@execute }
-        try {
-          val currentGeneration = generation
-          if (currentGeneration <= 0) { scheduleClose(); return@execute }
-          service.confirmHandshake(challenge, currentGeneration, this)
-          if (!closed.get() && ready.compareAndSet(false, true)) listener.onReady()
-        } catch (_: Exception) { scheduleClose() }
+    override fun onSegment(sessionId: Long, sequence: Long, startMs: Long, endMs: Long, text: String?) {
+      if (Binder.getCallingUid() != expected?.uid) return
+      val segmentText = text ?: return
+      TranscriptionSessions.publish(this@SpeechDogBinding) {
+        val accepted = synchronized(lock) {
+          audio != null && streamingRequest && request.matches(sessionId) && previews.accept(sequence) && segments.accept(startMs, endMs, segmentText)
+        }
+        if (!closed.get() && ready.get() && accepted) {
+          listener.onSegment(sessionId, startMs, endMs, segmentText) { acknowledgeSegment(sessionId, sequence) }
+        }
       }
     }
 
-    override fun onResult(generation: Long, sessionId: Long, transcript: String) {
-      if (Binder.getCallingUid() != expected?.uid || generation != this@SpeechDogBinding.generation) return
-      if (transcript.length > 256 * 1024) { scheduleClose(); return }
+    override fun onResult(sessionId: Long, transcript: String?) {
+      if (Binder.getCallingUid() != expected?.uid) return
+      val resultText = transcript ?: ""
+      if (resultText.length > 256 * 1024) { scheduleClose(); return }
       if (!finishAudio(sessionId) || closed.get() || !ready.get()) return
       val pending = result.get() as? Pending ?: return
       if (pending.id != sessionId) return
       var published = false
-      TranscriptionSessions.publish(this@SpeechDogBinding) { published = result.compareAndSet(pending, Available(sessionId, transcript)) }
+      TranscriptionSessions.publish(this@SpeechDogBinding) { published = result.compareAndSet(pending, Available(sessionId, resultText)) }
       if (published) listener.onResultAvailable(sessionId)
     }
 
-    override fun onError(generation: Long, sessionId: Long, error: Int) {
-      if (Binder.getCallingUid() != expected?.uid || generation != this@SpeechDogBinding.generation) return
+    override fun onError(sessionId: Long, error: Int) {
+      if (Binder.getCallingUid() != expected?.uid) return
       if (!finishAudio(sessionId, teardownMayBeUnconfirmed(error)) || closed.get() || !ready.get()) return
       val pending = result.get() as? Pending ?: return
       if (pending.id == sessionId && result.compareAndSet(pending, null)) listener.onError(sessionId, error)
     }
-
-    override fun onSegment(generation: Long, sessionId: Long, sequence: Long, startMs: Long, endMs: Long, text: String) {
-      if (Binder.getCallingUid() != expected?.uid || generation != this@SpeechDogBinding.generation) return
-      TranscriptionSessions.publish(this@SpeechDogBinding) {
-        val accepted = synchronized(lock) {
-          audio != null && streamingRequest && request.matches(sessionId) && previews.accept(sequence) && segments.accept(startMs, endMs, text)
-        }
-        if (!closed.get() && ready.get() && accepted) {
-          listener.onSegment(sessionId, startMs, endMs, text) { acknowledgeSegment(generation, sessionId, sequence) }
-        }
-      }
-    }
   }
 
-  private fun acknowledgeSegment(expectedGeneration: Long, sessionId: Long, sequence: Long) {
+  private fun acknowledgeSegment(sessionId: Long, sequence: Long) {
     val task = Runnable {
       val allowed = synchronized(lock) {
-        !closed.get() && ready.get() && audio != null && generation == expectedGeneration && request.matches(sessionId) && previews.acknowledge(sessionId, sequence)
+        !closed.get() && ready.get() && audio != null && request.matches(sessionId) && previews.acknowledge(sessionId, sequence)
       }
-      if (allowed) runCatching { remote?.ackSegment(expectedGeneration, sessionId, sequence, callback) }
+      if (allowed) runCatching { remote?.ackSegment(sessionId, sequence, callback) }
     }
     schedulePreviewAcknowledgement(task)
   }
 
-  /** Blocking operations; call off the main thread. A Binder failure is an ambiguous result. */
-  fun modelState(packId: String): Int {
-    check(!closed.get() && ready.get())
-    return requireNotNull(remote).getModelState(generation, packId, callback)
-  }
-
-  fun installModel(packId: String, asr: ParcelFileDescriptor, vad: ParcelFileDescriptor): Int {
-    check(!closed.get() && ready.get())
-    return requireNotNull(remote).installModel(generation, packId, asr, vad, callback)
+  /** Blocking operation; call off the main thread. Re-verifies companion identity before querying. */
+  fun queryServiceInfo(): SpeechDogServiceInfo? {
+    val service = remote
+    val verified = expected
+    if (closed.get() || !ready.get() || service == null || verified == null) return null
+    if (identity.service() != verified) { scheduleClose(); return null }
+    val info = SpeechDogServiceInfo.fromBundle(service.getServiceInfo())
+    if (info == null) { scheduleClose(); return null }
+    serviceInfo = info
+    return info
   }
 
   internal fun isUsable(): Boolean = !closed.get() && ready.get()
@@ -167,9 +179,16 @@ internal class SpeechDogBinding(
   }
 
   /** Submit from a background thread. The source is consumed once and owned by this binding. */
-  fun transcribe(input: InputStream, mimeType: String = "audio/aac", streaming: Boolean = false): Long {
+  fun transcribe(
+    input: InputStream,
+    mimeType: String = "audio/aac",
+    streaming: Boolean = false,
+    languageHint: String? = null
+  ): Long {
     val service = remote
-    if (closed.get() || !ready.get() || service == null) { input.close(); return 0L }
+    val verified = expected
+    if (closed.get() || !ready.get() || service == null || verified == null) { input.close(); return 0L }
+    if (identity.service() != verified) { input.close(); scheduleClose(); return 0L }
     val transfer = revocableAudio(input)
     val submitted = Submission()
     val requestId = synchronized(lock) {
@@ -186,10 +205,13 @@ internal class SpeechDogBinding(
       id
     }
     if (requestId == 0L) { transfer.close(); return 0L }
+    val options = Bundle().apply {
+      putBoolean(SpeechDogContract.OPTION_STREAMING, streaming)
+      if (!languageHint.isNullOrBlank()) putString(SpeechDogContract.OPTION_LANGUAGE_HINT, languageHint)
+    }
     var ambiguous = false
     val id = try {
-      if (streaming) service.transcribeSegments(generation, requestId, transfer.readEnd, mimeType, callback)
-      else service.transcribe(generation, requestId, transfer.readEnd, mimeType, callback)
+      service.transcribe(requestId, transfer.readEnd, mimeType, options, callback)
     } catch (_: Exception) { ambiguous = true; 0L }
     submitted.accepted = id == requestId || ambiguous
     var shouldCancel = false
@@ -227,7 +249,7 @@ internal class SpeechDogBinding(
       transfer.close()
       if (shouldClose) close()
       val cancelId = if (ambiguous && shouldCancel) requestId else if (id > 0 && shouldCancel) id else 0L
-      if (cancelId > 0) SpeechDogCleanupDispatcher.submit(Runnable { runCatching { service.cancel(generation, cancelId, callback) } })
+      if (cancelId > 0) SpeechDogCleanupDispatcher.submit(Runnable { runCatching { service.cancel(cancelId, callback) } })
     }
     return if (id == requestId) id else 0L
   }
@@ -243,14 +265,22 @@ internal class SpeechDogBinding(
           binder.linkToDeath(death, 0)
           remoteBinder = binder
           remote = service
-          handshakeStarted = true
         }
         executor.execute {
-          try { if (!closed.get()) generation = service.handshake(challenge, callback) }
-          catch (_: Exception) { scheduleClose() }
-          finally { handshakeReturned.countDown() }
+          try {
+            if (closed.get()) return@execute
+            if (identity.service() != verified) { scheduleClose(); return@execute }
+            val info = SpeechDogServiceInfo.fromBundle(service.getServiceInfo())
+            if (info == null || closed.get() || identity.service() != verified) { scheduleClose(); return@execute }
+            serviceInfo = info
+            if (!closed.get() && ready.compareAndSet(false, true)) listener.onReady(info)
+          } catch (_: Exception) {
+            scheduleClose()
+          }
         }
-      } catch (_: Exception) { handshakeReturned.countDown(); scheduleClose() }
+      } catch (_: Exception) {
+        scheduleClose()
+      }
     }
     override fun onServiceDisconnected(name: ComponentName) { scheduleClose() }
     override fun onBindingDied(name: ComponentName) { scheduleClose() }
@@ -263,7 +293,7 @@ internal class SpeechDogBinding(
     }
   }
 
-  /** Call off the main thread: this hashes the installed companion APK. */
+  /** Call off the main thread: verifies companion signing identity before binding. */
   fun bind(): Boolean {
     if (!TranscriptionSessions.register(this)) return false
     val verified = identity.service() ?: run { TranscriptionSessions.remove(this); return false }
@@ -280,7 +310,11 @@ internal class SpeechDogBinding(
     var boundSuccessfully = false
     var bindAttempted = false
     try {
-      val filter = IntentFilter(Intent.ACTION_PACKAGE_REPLACED).apply { addDataScheme("package") }
+      val filter = IntentFilter().apply {
+        addAction(Intent.ACTION_PACKAGE_REPLACED)
+        addAction(Intent.ACTION_PACKAGE_REMOVED)
+        addDataScheme("package")
+      }
       if (Build.VERSION.SDK_INT >= 33) app.registerReceiver(replaced, filter, Context.RECEIVER_NOT_EXPORTED)
       else @Suppress("DEPRECATION") app.registerReceiver(replaced, filter)
       val receiverClaimed = synchronized(lock) {
@@ -288,7 +322,8 @@ internal class SpeechDogBinding(
       }
       if (!receiverClaimed) { app.unregisterReceiver(replaced); return false }
       bindAttempted = true
-      val acquired = app.bindService(Intent().setComponent(verified.component), connection, Context.BIND_AUTO_CREATE or Context.BIND_IMPORTANT)
+      val intent = Intent(SpeechDogIdentity.ACTION_TRANSCRIBE).setComponent(verified.component)
+      val acquired = app.bindService(intent, connection, Context.BIND_AUTO_CREATE or Context.BIND_IMPORTANT)
       boundSuccessfully = synchronized(lock) {
         if (acquired && !closed.get()) { bound = true; true } else false
       }
@@ -345,7 +380,7 @@ internal class SpeechDogBinding(
         val finished = if (waitForSubmission) { state.done.await(); true } else state.done.await(20, TimeUnit.SECONDS)
         if (finished && waitForSubmission && state.abandoned) {
           state.pending?.done?.await()
-          if (state.pending?.accepted == true && state.id > 0) runCatching { requireNotNull(remote).cancel(generation, state.id, callback); remoteCancelReturnedFor = state.id }
+          if (state.pending?.accepted == true && state.id > 0) runCatching { requireNotNull(remote).cancel(state.id, callback); remoteCancelReturnedFor = state.id }
         }
         finished && state.success
       } catch (_: InterruptedException) { Thread.currentThread().interrupt(); false }
@@ -361,9 +396,9 @@ internal class SpeechDogBinding(
           pending != null && pending!!.done.count == 0L && pending!!.accepted && id > 0
         }
         if (synchronized(lock) { teardownReservation != null }) close()
-        else if (lateReply) SpeechDogCleanupDispatcher.submit(Runnable { runCatching { remote?.cancel(generation, id, callback) } })
+        else if (lateReply) SpeechDogCleanupDispatcher.submit(Runnable { runCatching { remote?.cancel(id, callback) } })
       }
-      state.success = submitted && (!needsRemote || runCatching { requireNotNull(remote).cancel(generation, id, callback); remoteCancelReturnedFor = id }.isSuccess) && synchronized(lock) { !teardownUnconfirmed }
+      state.success = submitted && (!needsRemote || runCatching { requireNotNull(remote).cancel(id, callback); remoteCancelReturnedFor = id }.isSuccess) && synchronized(lock) { !teardownUnconfirmed }
       return state.success
     } finally {
       state.done.countDown()
@@ -396,10 +431,7 @@ internal class SpeechDogBinding(
     reservation.submit {
       try {
         beforeTeardown()
-        val waitForHandshake = synchronized(lock) { handshakeStarted }
-        if (waitForHandshake) handshakeReturned.await()
         cancel(true)
-        runCatching { remote?.closeHandshake(generation, callback) }
       } finally { teardownFinished.countDown() }
     }
   }

@@ -47,16 +47,19 @@ require(!collieReleasePrepared.get() || !betaInstrumentation) {
 val collieglotDevSigner = providers.gradleProperty("collieglotDevSignerSha256").getOrElse("")
 val sha256 = Regex("[0-9a-f]{64}")
 val speechDogDevSigner = providers.gradleProperty("speechDogDevSignerSha256").getOrElse("")
-val speechDogDevApk = providers.gradleProperty("speechDogDevApkSha256").getOrElse("")
 val speechDogDevVersion = providers.gradleProperty("speechDogDevMinimumVersion").getOrElse("")
 val speechDogReleaseText = providers.fileContents(rootProject.layout.projectDirectory.file("tooling/speechdog/release-pins.properties")).asText.orElse("").get()
 val speechDogReleasePins = SpeechDogPins.parse(speechDogReleaseText)
-if (speechDogDevSigner.isNotEmpty() || speechDogDevApk.isNotEmpty() || speechDogDevVersion.isNotEmpty()) {
-  require(betaInstrumentation && sha256.matches(speechDogDevSigner) && sha256.matches(speechDogDevApk) && (speechDogDevVersion.toLongOrNull() ?: 0L) > 0) {
-    "SpeechDog development pins require collieBetaInstrumentation=true, signer and APK SHA-256 pins, and a positive minimum version"
+if (speechDogDevSigner.isNotEmpty() || speechDogDevVersion.isNotEmpty()) {
+  require(
+    betaInstrumentation &&
+      sha256.matches(speechDogDevSigner) &&
+      (speechDogDevVersion.isEmpty() || (speechDogDevVersion.toLongOrNull() ?: -1L) >= 0L)
+  ) {
+    "SpeechDog development pins require collieBetaInstrumentation=true, a signer SHA-256 pin, and an optional non-negative minimum version"
   }
 }
-val speechDogDevPins = SpeechDogPins.development(speechDogDevSigner, speechDogDevApk, speechDogDevVersion)
+val speechDogDevPins = SpeechDogPins.development(speechDogDevSigner, speechDogDevVersion)
 val speechDogBetaPins = SpeechDogPins.select(beta = true, instrumentation = betaInstrumentation, release = speechDogReleasePins, development = speechDogDevPins)
 if (collieglotDevSigner.isNotEmpty()) {
   require(betaInstrumentation && sha256.matches(collieglotDevSigner)) {
@@ -78,7 +81,6 @@ pluginManager.withPlugin("com.android.application") {
     android.defaultConfig.buildConfigField("String", "COLLIEGLOT_PACKAGE", "\"\"")
     android.defaultConfig.buildConfigField("String", "COLLIEGLOT_SIGNER_SHA256", "\"\"")
     android.defaultConfig.buildConfigField("String", "SPEECHDOG_SIGNER_SHA256", "\"\"")
-    android.defaultConfig.buildConfigField("String", "SPEECHDOG_APK_SHA256", "\"\"")
     android.defaultConfig.buildConfigField("long", "SPEECHDOG_MINIMUM_VERSION", "0L")
     android.productFlavors.getByName("store").buildConfigField("boolean", "MANAGE_COLLIE_UPDATES", "false")
     android.productFlavors.getByName("website").buildConfigField("boolean", "MANAGE_COLLIE_UPDATES", "true")
@@ -102,7 +104,6 @@ pluginManager.withPlugin("com.android.application") {
       buildConfigField("String", "COLLIEGLOT_PACKAGE", "\"$collieglotPackage\"")
       buildConfigField("String", "COLLIEGLOT_SIGNER_SHA256", "\"$collieglotSigner\"")
       buildConfigField("String", "SPEECHDOG_SIGNER_SHA256", "\"${speechDogBetaPins.signer}\"")
-      buildConfigField("String", "SPEECHDOG_APK_SHA256", "\"${speechDogBetaPins.apk}\"")
       buildConfigField("long", "SPEECHDOG_MINIMUM_VERSION", "${speechDogBetaPins.minimumVersion}L")
     }
     android.defaultConfig.apply {

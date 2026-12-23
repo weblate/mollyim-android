@@ -560,3 +560,12 @@ v2_backup = false
 device_export = false
 match_keys = ["up.remoteErase.pairing"]
 reason = "This phone's private pairing with the owner's computer; another install must pair on its own"
+
+[settings."collie_speechdog_unofficial_approval"]
+layer = "voice-transcription"
+storage = "shared_prefs"
+owner = "installation"
+v2_backup = false
+device_export = false
+match_keys = ["collie_speechdog_unofficial_approval"]
+reason = "Device-local explicit consent to use an unofficially signed SpeechDog APK, bound to this installation's package name, signing certificate digest, and firstInstallTime"
