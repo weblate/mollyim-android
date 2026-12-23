@@ -87,9 +87,8 @@ class AttachmentTableTest_removeLocally {
   fun restoreEditionFlag() = unmockkObject(CollieFlags)
 
   @Test
-  fun `Stable rejects local removal without changing the row`() {
-    assumeFalse(BuildConfig.TRAILBLAZER_BETA)
-    unmockkObject(CollieFlags)
+  fun `disabled attachmentRemoval flag rejects local removal without changing the row`() {
+    every { CollieFlags.attachmentRemoval } returns false
     val id = attachment(message())
     val before = row(AttachmentTable.TABLE_NAME, id.id)
 

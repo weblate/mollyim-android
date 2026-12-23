@@ -123,7 +123,7 @@ class GroupAdmissionValuesTest {
 
   @Test
   fun `restored restrictive policy stays enforced in either edition`() {
-    assertThat(CollieFlags.groupAdmission).isEqualTo(BuildConfig.TRAILBLAZER_BETA)
+    assertThat(CollieFlags.groupAdmission).isTrue()
     values().update(account) {
       it.copy(settings = GroupAdmissionSettings(GroupAdmissionMode.ASK_EVERY_TIME))
     }

@@ -218,11 +218,17 @@ class SettingsValuesAppearanceTest {
   @Test
   @Config(sdk = [35])
   fun `custom seed falls back to Collie when customAppearanceColor is false`() {
-    ThemePalettes.setStoredId(context, "custom:6750a4")
+    mockkObject(CollieFlags)
+    every { CollieFlags.customAppearanceColor } returns false
+    try {
+      ThemePalettes.setStoredId(context, "custom:6750a4")
 
-    assertFalse(CollieFlags.customAppearanceColor)
-    assertFalse(ThemePalettes.isSelectable("custom:6750a4"))
-    assertEquals(ThemePalettes.COLLIE, ThemePalettes.selectedId(context))
+      assertFalse(CollieFlags.customAppearanceColor)
+      assertFalse(ThemePalettes.isSelectable("custom:6750a4"))
+      assertEquals(ThemePalettes.COLLIE, ThemePalettes.selectedId(context))
+    } finally {
+      unmockkObject(CollieFlags)
+    }
   }
 
   @Test
