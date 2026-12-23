@@ -1,0 +1,5 @@
+- Offline voice-note transcription via SpeechDog companion app (IPC v1).
+- Translate replies, link previews, and captions; rebuilt From/To/OK menu.
+- Remote backup offer prompts and 5-stop USB lock presets with host triggers.
+- Promoted 20 TrailBlazer features to Stable, including expanded reaction trays.
+- UnifiedPush startup recovery, verified SOCKS DNS policy, and 37-language & plural updates.

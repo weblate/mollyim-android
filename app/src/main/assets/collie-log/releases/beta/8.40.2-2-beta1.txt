@@ -1,0 +1,51 @@
+version: 8.40.2-2-beta1
+date: 2026-12-23
+tag: trailblazer-v8.40.2-2-beta1
+
+topic: setup
+pr: 621
+Connect the SpeechDog companion app (im.collie.speechdog) over IPC v1 for offline voice-note transcription.
+
+topic: push
+pr: 611
+Recover UnifiedPush setup automatically on startup if Collie was killed mid-change.
+
+topic: backups
+pr: 616
+Let a paired computer prompt you to start a remote backup on your phone.
+
+topic: privacy
+pr: 619
+Verify and document the SOCKS proxy-aware DNS policy.
+
+topic: security
+pr: 590
+Configure USB lock with a 5-stop preset slider, Custom recall, passphrase prompt, and host-mode triggers.
+
+topic: settings
+pr: 627
+Promote 20 verified TrailBlazer Beta features to Stable, including tabs, filters, backups, and privacy controls.
+
+topic: settings
+pr: 613
+Translate replies, link previews, and captioned media, with a rebuilt From/To/OK inline translation menu.
+
+topic: look
+pr: 622
+Show expanded multi-row message reaction trays with the sender's reaction highlighted.
+
+topic: fixes
+pr: 632
+Update Swedish translations for settings backups.
+
+topic: fixes
+pr: 615
+Translate Collie's remaining strings and correct misleading labels across languages.
+
+topic: fixes
+pr: 614
+Use plural forms for count labels and clarify "Notifications while locked" wording.
+
+topic: fixes
+pr: 612
+Update Collie translations across 37 languages.
