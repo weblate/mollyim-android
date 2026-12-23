@@ -6,9 +6,9 @@
     <string name="HelpSettingsFragment__molly_im_website">Collie.im ਵੈੱਬਸਾਈਟ</string>
     <string name="preferences__enable_debug_log">ਡੀਬੱਗ ਲਾਗ ਸਮਰੱਥ ਕਰੋ</string>
     <string name="preferences__block_unknown">ਅਣਪਛਾਤਿਆਂ ਉੱਤੇ ਰੋਕ ਲਾਓ</string>
-    <string name="preferences__block_users_youve_never_been_in_contact_with_and_who_are_not_saved_in_your_contacts">ਪਾਬੰਦੀਸ਼ੁਦਾ ਵਰਤੋਂਕਾਰ, ਜਿੰਨਾਂ ਨਾਲ ਤੁਸੀਂ ਕਦੇ ਸੰਪਰਕ ਨਹੀਂ ਕੀਤਾ ਹੈ ਅਤੇ ਸੰਪਰਕਾਂ ਵਿੱਚ ਸੰਭਾਲੇ ਨਹੀਂ ਹੋਏ ਹਨ।</string>
+    <string name="preferences__block_users_youve_never_been_in_contact_with_and_who_are_not_saved_in_your_contacts">ਉਨ੍ਹਾਂ ਵਰਤੋਂਕਾਰਾਂ \'ਤੇ ਪਾਬੰਦੀ ਲਗਾਓ ਜਿਨ੍ਹਾਂ ਨਾਲ ਤੁਸੀਂ ਕਦੇ ਸੰਪਰਕ ਨਹੀਂ ਕੀਤਾ ਹੈ ਅਤੇ ਜੋ ਤੁਹਾਡੇ ਸੰਪਰਕਾਂ ਵਿੱਚ ਸੰਭਾਲੇ ਨਹੀਂ ਹੋਏ ਹਨ।</string>
     <string name="preferences__passphrase_lock">ਡਾਟਾਬੇਸ ਇਨਕਰਿਪਸ਼ਨ</string>
-    <string name="preferences__protect_molly_database_with_a_passphrase">ਮੋਲੀ(Collie) ਦੇ ਡਾਟਾਬੇਸ ਨੂੰ ਵਾਕ ਨਾਲ ਸੁਰੱਖਿਅਤ ਕਰੋ</string>
+    <string name="preferences__protect_molly_database_with_a_passphrase">Collie ਦੇ ਡਾਟਾਬੇਸ ਨੂੰ ਵਾਕ ਨਾਲ ਸੁਰੱਖਿਅਤ ਕਰੋ</string>
     <string name="preferences__automatic_lockdown">ਆਪਣੇ-ਆਪ ਤਾਲਾਬੰਦੀ</string>
     <string name="preferences__device_lock_timeout">ਡਿਵਾਈਸ ਲਾਕ ਟਾਈਮ-ਆਉਟ</string>
     <string name="PrivacySettingsFragment_data_at_rest">ਸਥਿਰ ਰੂਪ ਵਿੱਚ ਡਾਟਾ</string>
@@ -18,7 +18,7 @@
     <!-- Collie -->
     <string name="preferences_appearance__navigation_bar">ਨੇਵੀਗੇਸ਼ਨ ਪੱਟੀ</string>
     <string name="HelpSettingsFragment_for_updates_please_check_your_app_store">ਅੱਪਡੇਟ ਲਈ, ਆਪਣੇ ਐਪ ਸਟੋਰ ਨੂੰ ਵੇਖੋ। ਇਹ ਵਰਜ਼ਨ ਵਿੱਚ ਇਨ-ਐਪ ਅੱਪਡੇਟਰ ਮੌਜੂਦ ਨਹੀਂ ਹੈ।</string>
-    <string name="EnableAppUpdatesMegaphone_check_for_updates">ਅੱਪਡੇਟ ਲਈ ਜਾਂਚਕ ਰੋ</string>
+    <string name="EnableAppUpdatesMegaphone_check_for_updates">ਅੱਪਡੇਟ ਲਈ ਜਾਂਚ ਕਰੋ</string>
     <string name="AppUpdatesSettingsFragment__last_checked_s">ਆਖਰੀ ਜਾਂਚ: %s</string>
     <string name="preferences_network__check_connection">ਕਨੈਕਸ਼ਨ ਦੀ ਜਾਂਚ ਕਰੋ</string>
 </resources>

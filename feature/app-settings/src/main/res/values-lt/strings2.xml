@@ -5,7 +5,7 @@
     <string name="preferences__network">Tinklas</string>
     <string name="preferences__block_unknown">Blokuoti nepažįstamus</string>
     <string name="preferences__block_users_youve_never_been_in_contact_with_and_who_are_not_saved_in_your_contacts">Blokuoti naudotojus, su kuriais niekada nebendravote, ir tuos, kurie nėra išsaugoti kaip adresatai.</string>
-    <string name="preferences__passphrase_lock">Duombazės užkodavimas</string>
+    <string name="preferences__passphrase_lock">Duomenų bazės šifravimas</string>
     <string name="preferences__protect_molly_database_with_a_passphrase">Apsaugokite Collie duombazę su slaptafraze</string>
     <string name="preferences__automatic_lockdown">Automatinis užrakinimas</string>
     <string name="preferences__device_lock_timeout">Įrenginio užrakinimo laikas</string>

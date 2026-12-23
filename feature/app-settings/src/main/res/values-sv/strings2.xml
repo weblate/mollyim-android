@@ -18,7 +18,7 @@
     <string name="PrivacySettingsFragment__please_first_setup_your_biometrics_in_android_settings">Ange dina biometrimarkörer i Android-inställningar först</string>
     <!-- Collie -->
     <string name="preferences_appearance__navigation_bar">Navigeringsfält</string>
-    <string name="HelpSettingsFragment_for_updates_please_check_your_app_store">Den här versionen av Collie stödjer inte automatiska uppdateringar, kolla efter uppdateringar pp din app-platform.</string>
+    <string name="HelpSettingsFragment_for_updates_please_check_your_app_store">Den här versionen av Collie stödjer inte automatiska uppdateringar, kolla efter uppdateringar på din app-plattform.</string>
     <string name="EnableAppUpdatesMegaphone_check_for_updates">Kontrollera uppdateringar</string>
     <string name="AppUpdatesSettingsFragment__last_checked_s">Senast kontrollerat: %s</string>
     <string name="preferences_network__check_connection">Kontrollera anslutningen</string>

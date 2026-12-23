@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="ChangePassphraseDialogFragment_generating_keys_this_may_take_a_while">Gerando chaves. Isso pode levar algum tempo…</string>
-    <string name="ChangePassphraseDialogFragment_please_choose_a_passphrase_that_will_be_used_to_locally_encrypt_your_data_this_should_be_a_strong_passphrase">Por favor, escolha uma frase de recuperação que será usada para criptografar seus dados localmente.\n\nEla deve ser uma frase de recuperação forte.</string>
-    <string name="ChangePassphraseDialogFragment_passphrase">Frase de recuperação</string>
+    <string name="ChangePassphraseDialogFragment_please_choose_a_passphrase_that_will_be_used_to_locally_encrypt_your_data_this_should_be_a_strong_passphrase">Por favor, escolha uma frase-senha que será usada para criptografar seus dados localmente.\n\nEla deve ser uma frase-senha forte.</string>
+    <string name="ChangePassphraseDialogFragment_passphrase">Frase-senha</string>
     <string name="ChangePassphraseDialogFragment_estimated_time_to_crack_suggestion">%1$s\n\nTempo estimado para quebrar: %2$s.\n\nSugestão: %3$s</string>
-    <string name="ChangePassphraseDialogFragment_weak_passphrase">Frase de recuperação fraca!</string>
+    <string name="ChangePassphraseDialogFragment_weak_passphrase">Frase-senha fraca!</string>
     <string name="PassphraseCreateActivity_turn_on_database_encryption">Ativar a criptografia do banco de dados</string>
-    <string name="PassphraseCreateActivity_require_passphrase_to_unlock_molly">Exigir frase de recuperação para desbloquear o Collie?</string>
-    <string name="PassphraseCreateActivity_now_you_can_set_a_passphrase_to_encrypt_the_database">Agora você pode definir uma frase de recuperação para criptografar o banco de dados. Enquanto ele não for desbloqueado, o Collie não poderá receber notificações nem chamadas. Isso ajuda a proteger os dados em caso de perda ou roubo do dispositivo.</string>
+    <string name="PassphraseCreateActivity_require_passphrase_to_unlock_molly">Exigir frase-senha para desbloquear o Collie?</string>
+    <string name="PassphraseCreateActivity_now_you_can_set_a_passphrase_to_encrypt_the_database">Agora você pode definir uma frase-senha para criptografar o banco de dados. Enquanto ele não for desbloqueado, o Collie não poderá receber notificações nem chamadas. Isso ajuda a proteger os dados em caso de perda ou roubo do dispositivo.</string>
     <string name="WipeMemoryService_secure_wipe_in_progress">Limpeza segura em andamento</string>
-    <string name="preferences__passphrase_changed">Frase de recuperação alterada</string>
+    <string name="preferences__passphrase_changed">Frase-senha alterada</string>
     <string name="arrays__on_inactivity_timeout">Se você ficar um certo tempo sem desbloquear seu dispositivo</string>
     <string name="DonateMegaphone_molly_is_free_software">Molly é um software livre</string>
     <string name="prompt_passphrase_activity__molly_is_locked">Collie está bloqueado</string>
@@ -74,8 +74,8 @@
     <string name="TimeDurationPickerDialog_single_letter_second_abbreviation">s</string>
     <string name="AppUpdatesSettingsFragment__last_checked_s">Última verificação: %s</string>
     <string name="LinkDeviceFragment__once_linked_new_messages_sync_across_devices">Depois de vinculado, novas mensagens serão sincronizadas entre os dispositivos, mas o histórico de mensagens anterior não será transferido.</string>
-    <string name="LinkDeviceFragment__molly_supports_linking_to_other_android_devices">O Collie permite vincular outros dispositivos Android que usam Collie, além de desktops e iPads que rodam Signal.</string>
-    <string name="LinkDeviceFragment__for_android_devices_visit_s_to_install_molly">Para dispositivos Android: acesse %s para instalar o Collie.</string>
+    <string name="LinkDeviceFragment__molly_supports_linking_to_other_android_devices">O Collie permite vincular outros dispositivos Android que usam Collie ou Molly, além de desktops e iPads que rodam Signal.</string>
+    <string name="LinkDeviceFragment__for_android_devices_visit_s_to_install_molly">Para dispositivos Android: acesse %s para instalar o Molly.</string>
     <string name="GcmRefreshJob_unable_to_register_with_Google_Play_Services">Não foi possível registrar com o Play Services</string>
     <plurals name="BioTextPreference_n_linked_devices">
         <item quantity="one">%d dispositivo vinculado</item>
@@ -84,7 +84,7 @@
     </plurals>
     <string name="NotificationsSettingsFragment__receive_notifications_for_messages_or_missed_calls_when_the_app_is_locked">Receber notificações de mensagens ou chamadas perdidas quando o aplicativo estiver bloqueado.</string>
     <string name="NotificationsSettingsFragment__push_notifications">Notificações push</string>
-    <string name="NotificationsSettingsFragment__mollysocket_server">Servidor MollySocket</string>
+    <string name="NotificationsSettingsFragment__mollysocket_server">Servidor MollySocket ou CollieSocket</string>
     <string name="UnifiedPushSettingsFragment__tap_to_copy_to_clipboard">Toque para copiar para a área de transferência</string>
     <string name="UnifiedPushSettingsFragment__server_parameters">Parâmetros do servidor</string>
     <string name="UnifiedPushSettingsFragment__account_id">ID da conta</string>
@@ -99,14 +99,14 @@
     <string name="MollySocketLink_mollysocket_server_not_found_at_s">Servidor MollySocket não encontrado em \'%s\'</string>
     <string name="MollySocketLink_experienced_a_network_error_please_try_again">Ocorreu um erro de rede. Tente novamente.</string>
     <string name="MollySocketLink_try_scanning_another_image_containing_a_mollysocket_qr_code">Tente escanear outra imagem que contenha um código QR do MollySocket.</string>
-    <string name="NotificationsSettingsFragment__to_use_unifiedpush_you_need_access_to_a_mollysocket_server">Para usar o UnifiedPush, você precisa de acesso a um servidor MollySocket para vincular sua conta do Signal.\n\nComece escaneando o código QR fornecido pelo seu servidor.</string>
+    <string name="NotificationsSettingsFragment__to_use_unifiedpush_you_need_access_to_a_mollysocket_server">Para usar o UnifiedPush, escolha um servidor MollySocket ou CollieSocket em que você confia. O MollySocket padrão usa atualizações manuais de endpoint; registros do CollieSocket com chave são atualizados automaticamente. Escaneie o código QR do servidor e revise o que você vai compartilhar.</string>
     <string name="UnifiedPushSettingsFragment__status_summary_bad_response">Resposta inválida do servidor</string>
     <string name="UnifiedPushSettingsFragment__status_summary_forbidden_uuid">O ID da conta foi recusado pelo servidor</string>
     <string name="UnifiedPushSettingsFragment__status_summary_distributor_not_selected">Nenhum aplicativo distribuidor selecionado</string>
-    <string name="UnifiedPushNotificationBuilder__endpoint_changed_air_gapped">Seu endpoint do UnifiedPush foi alterado. Você precisa atualizar sua conexão no MollySocket.</string>
+    <string name="UnifiedPushNotificationBuilder__endpoint_changed_air_gapped">Seu endpoint do UnifiedPush foi alterado. Você precisa atualizar a conexão manualmente no seu servidor MollySocket padrão.</string>
     <string name="UnifiedPushNotificationBuilder__mollysocket_forbidden_endpoint">Seu servidor de push foi recusado pelo servidor MollySocket. Verifique os endpoints permitidos na configuração do servidor.</string>
     <string name="UnifiedPushNotificationBuilder__this_is_a_test_notification">Esta é uma notificação de teste do servidor MollySocket.</string>
-    <string name="UnifiedPushSettingsFragment__mollysocket_server">Servidor MollySocket</string>
+    <string name="UnifiedPushSettingsFragment__mollysocket_server">Servidor MollySocket ou CollieSocket</string>
     <string name="NotificationsSettingsFragment__delivery_service">Serviço de entrega</string>
     <string name="NotificationsSettingsFragment__an_error_occurred_while_registering_for_push_notifications_s">Ocorreu um erro ao registrar para notificações push. %s</string>
     <string name="GcmRefreshJob_switch_to_an_alternative_push_service_in_settings_notifications">Troque para um serviço de push alternativo em Configurações &gt; Notificações ou corrija o problema com o Play Services.</string>

@@ -3866,7 +3866,7 @@
     <!-- Preference label for stories -->
     <string name="preferences__stories">Stāsti</string>
     <string name="preferences__payments">Maksājumi</string>
-    <string name="preferences__linked_devices">Piesaistās ierīces</string>
+    <string name="preferences__linked_devices">Piesaistītās ierīces</string>
     <string name="preferences__submit_debug_log">Iesniegt kļūdas labošanas ierakstu.</string>
 
     <!-- Option in settings to turn on unread reminders -->

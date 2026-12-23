@@ -67,7 +67,7 @@
     <!-- Menu option to use a proxy -->
     <string name="RegistrationActivity_use_proxy">ۋاكالەتچى ئىشلىتىش</string>
     <!-- Menu option to link this as a device -->
-    <string name="RegistrationActivity_link_device">ئۈسكىنە باغلا</string>
+    <string name="RegistrationActivity_link_device">ئۈسكۈنە باغلا</string>
     <!-- Clickable text that opens a corresponding URL -->
     <string name="RegistrationActivity_learn_more">تەپسىلاتى</string>
     <!-- Dialog message shown when the server rejects the user\'s captcha response during registration -->

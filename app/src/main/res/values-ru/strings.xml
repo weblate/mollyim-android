@@ -3758,7 +3758,7 @@
     <string name="GroupUtil_group_name_is_now">Группа теперь называется «%1$s».</string>
 
     <!-- prompt_passphrase_activity -->
-    <string name="prompt_passphrase_activity__unlock">Открыть</string>
+    <string name="prompt_passphrase_activity__unlock">Разблокировать</string>
 
     <!-- BadDecryptLearnMoreDialog -->
     <string name="BadDecryptLearnMoreDialog_delivery_issue">Ошибка доставки</string>

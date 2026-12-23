@@ -3487,7 +3487,7 @@
 
     <!-- country_selection_fragment -->
 
-    <string name="device_list_fragment__link_new_device">புதுக் கருவியை இனைக்க</string>
+    <string name="device_list_fragment__link_new_device">புதுக் கருவியை இணைக்க</string>
 
     <!-- unverified safety numbers -->
     <string name="IdentityUtil_unverified_banner_one">%1$s உடன் உங்கள் பாதுகாப்பு எண் மாறிவிட்டது, இனி சரிபார்க்கப்படாது</string>

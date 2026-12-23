@@ -20,7 +20,7 @@
     <string name="ChangePassphraseDialogFragment_generating_keys_this_may_take_a_while">Raktai generuojami. Tai gali užtrukti…</string>
     <string name="ChangePassphraseDialogFragment_please_choose_a_passphrase_that_will_be_used_to_locally_encrypt_your_data_this_should_be_a_strong_passphrase">Pasirinkite slaptažodį, kuris bus naudojamas vietiniam duomenų šifravimui.\n\nTai turėtų būti stipri slaptažodžio frazė.</string>
     <string name="ChangePassphraseDialogFragment_passphrase">Slaptažodžio frazė</string>
-    <string name="ChangePassphraseDialogFragment_estimated_time_to_crack_suggestion">%1$s\n\nNumatomas laikas iki iššifravimo: %2$s.\n\nSiūlymas: %3$s</string>
+    <string name="ChangePassphraseDialogFragment_estimated_time_to_crack_suggestion">%1$s\n\nNumatomas laikas iki nulaužimo: %2$s.\n\nSiūlymas: %3$s</string>
     <string name="ChangePassphraseDialogFragment_weak_passphrase">Per silpna slaptažodžio frazė!</string>
     <string name="PassphraseCreateActivity_turn_on_database_encryption">Įjungti duomenų bazės šifravimą</string>
     <string name="PassphraseCreateActivity_now_you_can_set_a_passphrase_to_encrypt_the_database">Dabar galite nustatyti prieigos frazę duomenų bazei užšifruoti. Kol ji neatrakinta, Collie negali gauti pranešimų ar skambučių. Tai padeda apsaugoti pamestų ar pavogtų prietaisų duomenis.</string>
