@@ -95,4 +95,13 @@
     <string name="ConversationSettings__collie_section_footer">These settings apply only to this chat on this device.</string>
     <string name="CollieStarredMessages__unstar">Unstar</string>
     <string name="collie_asset_statements" translatable="false">[{\"include\": \"https://collie.im/.well-known/assetlinks.json\"}]</string>
+
+    <string name="Conversation_history_scrubber">Conversation history position</string>
+    <string name="PassphrasePromptActivity_device_must_be_unlocked">Unlock your device, then try again.</string>
+    <string name="PassphrasePromptActivity_key_unavailable">Could not access the passphrase key. Try again.</string>
+    <string name="PassphrasePromptActivity_persistence_uncertain">Collie could not confirm the passphrase state. Close and reopen the app before trying again.</string>
+    <string name="PassphrasePromptActivity_persistence_failed">Collie could not save the passphrase change. Your previous passphrase setting is unchanged; try again.</string>
+    <string name="CollieNotificationChannel_reactions">Reactions</string>
+    <string name="ChatColorSelectionFragment__system">System</string>
+    <string name="AvatarPickerFragment__file">Files</string>
 </resources>

@@ -500,14 +500,6 @@
 
     <!-- Title for the screen that shows a QR code the user scans with their existing primary device to link this device as a secondary -->
     <string name="LinkAccountScreen__scan_this_code_to_link_your_account">Scan this code to link your account</string>
-    <!-- Title for linking this device with either a QR code or a copied linking code. -->
-    <string name="LinkAccountScreen__link_this_device">Link this device</string>
-    <!-- Copies the same temporary linking information shown in the QR code. -->
-    <string name="LinkAccountScreen__copy_linking_code">Copy linking code</string>
-    <string name="LinkAccountScreen__code_copied">Code copied</string>
-    <!-- The quoted labels match the primary phone's existing Linked devices flow. -->
-    <string name="LinkAccountScreen__paste_linking_code_instructions">To paste instead of scanning, open Collie Settings on your primary phone, then “Linked devices” → “Link a new device” → “Link with code”.</string>
-    <string name="LinkAccountScreen__keep_linking_code_open">Keep this screen open. Codes expire, so copy a fresh one if needed. Only use this code to link your own device.</string>
     <!-- Step in the link-account instructions: open Signal on the user\'s existing phone -->
     <string mollyify="true" name="LinkAccountScreen__open_signal_on_your_phone">Open Collie on your phone</string>
     <!-- Step in the link-account instructions: tap profile picture to open Signal Settings -->
@@ -850,13 +842,4 @@
     <string name="PasskeyVerificationScreen__cancel">Cancel</string>
     <!-- Dialog message shown when a passkey verification attempt fails for a reason the user can\'t act on -->
     <string name="PasskeyVerificationScreen__something_went_wrong_with_your_passkey">Something went wrong with your passkey. Please try again.</string>
-    <string name="LinkAccountScreen__mirror">Show QR on computer</string>
-    <string name="LinkAccountScreen__mirror_scan">Scan the temporary code in Collie Pack on your own trusted computer. This sends your linking code to that computer.</string>
-    <string name="LinkAccountScreen__mirror_permission">Allow camera access to scan the temporary code in Collie Pack.</string>
-    <string name="LinkAccountScreen__mirror_failed">Couldn’t show the code. Check that both devices are on the same Wi-Fi and scan a fresh Collie Pack code.</string>
-    <string name="LinkAccountScreen__mirror_sending">Sending linking code…</string>
-    <string name="LinkAccountScreen__mirror_sent">Check that Collie Pack shows %1$s. If it matches, open Molly or Signal on this phone and scan the new QR under Linked devices. Then return to Collie.</string>
-    <string name="LinkAccountScreen__open_primary_app">Open Molly, Signal or Collie on your primary phone.</string>
-    <string name="LinkAccountScreen__open_primary_settings">Tap your profile picture to open Settings.</string>
-    <string name="LinkAccountScreen__scan_from_primary">Under “Linked devices”, tap + and scan the QR code. On this same phone, use “Show QR on computer” first.</string>
 </resources>

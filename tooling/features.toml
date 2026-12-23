@@ -261,6 +261,7 @@ shared_paths = [
   "app/src/main/java/org/thoughtcrime/securesms/linkpreview/LinkPreviewRepository.java",
   "app/src/main/java/org/thoughtcrime/securesms/linkpreview/LinkPreviewViewModel*",
   "feature/app-settings/src/main/res/values/strings.xml",
+  "feature/app-settings/src/main/res/values/collie_settings.xml",
 ]
 
 [features.signal-donation-removal]
@@ -348,7 +349,7 @@ shared_paths = [
   "app/src/main/java/org/thoughtcrime/securesms/mediaoverview/MediaOverviewContextMenu.kt",
   "app/src/main/java/org/thoughtcrime/securesms/mediaoverview/MediaOverviewPageFragment.java",
   "app/src/main/java/org/thoughtcrime/securesms/mediaviewer/MediaViewer*.kt",
-  "feature/media-viewer/src/main/res/values/strings.xml",
+  "feature/media-viewer/src/main/res/values/collie_attachment_removal.xml",
 ]
 
 [features.setup]
