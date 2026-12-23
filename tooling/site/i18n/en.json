@@ -250,7 +250,7 @@
   "Current status": "Current status",
   "SpeechDog is still an unreleased prototype and is not ready for everyday use.": "SpeechDog is still an unreleased prototype and is not ready for everyday use.",
   "Security testing is still in progress": "Security testing is still in progress",
-  "Cancellation, lock handling, callback checks, and package-replacement checks still need further adversarial verification before a public release.": "Cancellation, lock handling, callback checks, and package-replacement checks still need further adversarial verification before a public release.",
+  "Cancellation, lock handling, callback checks, and package-replacement checks still need more testing against attacks before a public release.": "Cancellation, lock handling, callback checks, and package-replacement checks still need more testing against attacks before a public release.",
   "No public download yet": "No public download yet",
   "SpeechDog does not have a public download or public repository yet. Follow the Collie forum or Matrix room for release news.": "SpeechDog does not have a public download or public repository yet. Follow the Collie forum or Matrix room for release news.",
   "Follow development": "Follow development",
