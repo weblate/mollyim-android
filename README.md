@@ -120,6 +120,7 @@ Help translate Collie's strings on [Collie IM on Hosted Weblate](https://hosted.
 
 - [Collie Desktop](https://github.com/0cwa/Collie-Desktop) — Desktop messenger client for Windows, macOS, and Linux
 - [Collieglot](https://github.com/0cwa/Collieglot) — On-device offline translation for Android
+- [SpeechDog](https://github.com/0cwa/SpeechDog) — On-device offline speech-to-text and voice-note transcription for Android
 - [CollieSocket](https://github.com/0cwa/colliesocket) — UnifiedPush notification bridge for Collie and Molly
 - [Collie Pack](https://github.com/0cwa/collie-pack) — Self-hosted UnifiedPush and Mollysocket bundle
 - [Collie Whistle](https://github.com/0cwa/collie-whistle) — Self-hosted ntfy-compatible UnifiedPush server
