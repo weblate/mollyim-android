@@ -1,6 +1,6 @@
 """Exercise the local pre-push preflight summary and failure paths."""
 
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 import importlib.util
 import io
 import os
@@ -47,9 +47,13 @@ class PreflightTests(unittest.TestCase):
             elif "check_upstream_hotspots.py" in command[1]:
                 check = "hotspots"
                 self.assertEqual(command[2:], ["--base", expected_base, "--head", "HEAD"])
+            elif "rebase_grade.py" in command[1]:
+                check = "rebase_grade"
+                self.assertEqual(command[2:], ["--base", expected_base, "--head", "HEAD"])
             else:
                 check = "metadata"
-            return subprocess.CompletedProcess(command, outcomes.get(check, 0), outcomes.get(f"{check}_output", ""), "")
+            return subprocess.CompletedProcess(command, outcomes.get(check, 0), outcomes.get(f"{check}_output", ""),
+                                               outcomes.get(f"{check}_stderr", ""))
 
         output = io.StringIO()
         with patch.object(preflight.subprocess, "run", side_effect=run), redirect_stdout(output):
@@ -79,6 +83,14 @@ class PreflightTests(unittest.TestCase):
         self.assertIn("WARN: Busy upstream files over budget", output)
         registered = sum(line.startswith(("PASS: ", "FAIL: ")) for line in output.splitlines())
         self.assertIn(f"Preflight PASSED ({registered}/{registered} checks)", output)
+
+    def test_grader_failure_is_visible_without_failing_preflight(self):
+        errors = io.StringIO()
+        with redirect_stderr(errors):
+            result, output = self.invoke({"rebase_grade": 1, "rebase_grade_stderr": "ImportError: broken grader"})
+        self.assertEqual(result, 0)
+        self.assertIn("Rebase burden: ? (advisory unavailable)", output)
+        self.assertIn("ImportError: broken grader", errors.getvalue())
 
     def test_canonical_remote_wins_over_upstream_and_fork_origin(self):
         for url in (

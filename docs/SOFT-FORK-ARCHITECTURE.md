@@ -65,16 +65,29 @@ recent historical upstream ownership, counts non-restoring modifications,
 churn in the preceding 180 days, and distinct recorded conflict-bearing
 upgrades (up to six per lineage). It computes each lineage separately and
 applies the same ceilings to the union of impacted paths. Counts of recorded
-conflicts are not counts of keyword-matched follow-up fixes. Exact restoration
-of an upstream tree entry is credited; a smaller but non-identical rewrite
-still incurs review cost. Changed-path divergence before/after is shown
-separately, in files and added+deleted text lines against identical baselines.
+conflicts are not counts of keyword-matched follow-up fixes.
+
+Removing fork edits is credited per path and lineage:
+
+- **Exact:** the file now matches that upstream.
+- **Partial:** some fork edits are gone and every remaining one is unchanged.
+  A shorter rewrite does not qualify and still incurs review cost.
+- **Converging:** the change is exact or partial for one upstream and leaves
+  fewer changed lines against the other. This matters where Signal and Molly
+  differ, because no file can match both.
+
+A credited path adds nothing to that lineage's grade. The overall grade credits
+it only if every lineage that has the file does.
+
+Changed-path divergence before/after is shown separately, in files and
+added+deleted text lines against identical baselines.
 Binary text deltas are unknown. Generated files are flagged for regeneration;
-localization has its own volume ceilings but still contributes to scatter.
+localization has its own volume ceilings but still contributes to scatter, which
+the report names separately from source rewrites.
 
 | Grade | Example interpretation |
 | --- | --- |
-| S | No measured added upstream edits or exact restorations only; no detected new runtime or generated-file surface |
+| S | No measured added upstream edits or credited removals of fork edits only; no detected new runtime or generated-file surface |
 | A+ | One tiny insertion on a low-churn path, or Collie-owned runtime work with no measured upstream delta |
 | A | A few small hooks or minor replacement |
 | B | Busy or previously conflicted path, or moderate spread |
@@ -87,8 +100,9 @@ A ceiling cannot be compensated for by many small changes elsewhere. Full
 thresholds are in `tooling/ci/rebase_grade.py` and have not yet been calibrated
 for merge gating. S is **not** a promise of future compatibility. Copy detection
 only recognizes identical source blobs, not rewritten clones; semantic API
-coupling and future overlapping lines are not measured. Confidence is lower
-when history is sparse or the branch is behind its target. The report deliberately
+coupling and future overlapping lines are not measured. Confidence is low when
+the branch is behind its target or either upstream has fewer than three recorded
+upgrades; the report states which applies. The report deliberately
 makes no behavioral claim based on a successful text merge.
 
 Use `python3 tooling/ci/rebase_grade.py --base origin/main --head HEAD --json`

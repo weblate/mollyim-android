@@ -213,6 +213,8 @@ def report_soft_fork_advisories(base):
     result = subprocess.run([sys.executable, "tooling/ci/rebase_grade.py", "--base", base, "--head", "HEAD"],
                             text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     print(result.stdout.strip() if result.returncode == 0 else "Rebase burden: ? (advisory unavailable)")
+    if result.stderr:
+        print(result.stderr.strip(), file=sys.stderr)
 
 
 def report_busy_upstream_files(base):

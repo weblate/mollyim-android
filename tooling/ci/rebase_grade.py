@@ -5,14 +5,31 @@ import argparse
 from collections import Counter
 import json
 import re
-import subprocess
+import sys
+import traceback
 
 import check_upstream_hotspots as hot
 
 GRADES = ("S", "A+", "A", "B", "C", "D", "F")
 HISTORY_UPGRADES = 6
+MIN_CONFIDENT_UPGRADES = 3
 RUBRIC = "shadow-v1"
+UNAVAILABLE = "Grade unavailable; see the log for the cause"
+SHALLOW = ("Shallow history; fetch the full history first: "
+           "`git fetch --unshallow --filter=blob:none origin`")
 LOCALIZATION_PATH = re.compile(r"/res/values[^/]*/(?:strings|plurals)[0-9]*\.xml$")
+
+
+# Exceeding any limit applies the ceiling: paths, hunks, changed source lines,
+# and replaced or deleted source lines.
+SPREAD_CEILINGS = (
+    ("A", 1, 1, 3, 0, "More than a single tiny insertion or replacement of upstream behavior"),
+    ("B", 3, 4, 12, 3, "Multiple seams or changed upstream behavior"),
+    ("C", 6, 10, 40, 12, "Scattered edits or substantial upstream divergence"),
+    ("D", 15, 30, 120, 50, "Broad integration surface or rewrite"),
+)
+LOCALIZATION_SPREAD = "Edits spread across upstream localization resources"
+COMBINED_SPREAD = "Combined spread of source and localization edits"
 
 
 def grade_rows(rows, owned_runtime=0, generated=0):
@@ -27,6 +44,7 @@ def grade_rows(rows, owned_runtime=0, generated=0):
     # scatter: a localization batch can still have mechanical conflicts.
     source = [r for r in active if not r["localization"]]
     hunks = sum(r["hunks"] for r in active)
+    source_hunks = sum(r["hunks"] for r in source)
     lines = sum(r["lines"] for r in source)
     replacements = sum(r["replaced"] + r["deleted"] for r in source)
     localization_lines = sum(r["lines"] for r in active if r["localization"])
@@ -36,14 +54,12 @@ def grade_rows(rows, owned_runtime=0, generated=0):
         cap("A+", "Generated paths changed; regeneration/validation still required")
     if active:
         cap("A+", "Non-restoring upstream edits")
-    if len(active) > 1 or hunks > 1 or lines > 3 or replacements:
-        cap("A", "More than a single tiny insertion or replacement of upstream behavior")
-    if len(active) > 3 or hunks > 4 or lines > 12 or replacements > 3:
-        cap("B", "Multiple seams or changed upstream behavior")
-    if len(active) > 6 or hunks > 10 or lines > 40 or replacements > 12:
-        cap("C", "Scattered edits or substantial upstream divergence")
-    if len(active) > 15 or hunks > 30 or lines > 120 or replacements > 50:
-        cap("D", "Broad integration surface or rewrite")
+    for ceiling, max_paths, max_hunks, max_lines, max_replacements, reason in SPREAD_CEILINGS:
+        if len(source) > max_paths or source_hunks > max_hunks or lines > max_lines or replacements > max_replacements:
+            cap(ceiling, reason)
+        elif len(active) > max_paths or hunks > max_hunks:
+            # Do not describe a translation batch as a source rewrite.
+            cap(ceiling, COMBINED_SPREAD if source else LOCALIZATION_SPREAD)
     for limit, ceiling in ((20, "A"), (100, "B"), (300, "C"), (1500, "D")):
         if localization_lines > limit:
             cap(ceiling, "Volume of edits in upstream localization resources")
@@ -78,7 +94,7 @@ def analyze(fp, base, head, cache=None):
     origin = fp.git("merge-base", base, head).decode().strip()
     hot.REPO_DIR = fp.REPO
     if hot.git("rev-parse", "--is-shallow-repository").strip() == "true":
-        return {"grade": "?", "reason": "Shallow history", "base": base, "head": head}
+        return {"grade": "?", "reason": SHALLOW, "base": base, "head": head}
     if hot.range_has_upstream_merge(origin, head):
         return {"grade": "?", "reason": "Upstream integration PR; evaluate actual resolutions separately",
                 "base": base, "head": head}
@@ -132,38 +148,25 @@ def analyze(fp, base, head, cache=None):
             if path not in historical[kind] and not copied:
                 continue
             is_generated = bool(hot.GENERATED_PATH_RE.match(path))
-            # No numerical credit for a partially reduced diff unless the
-            # resulting blob is exactly the upstream blob (or deletion).
-            restored = (not copied and before.get(path) != upstream[kind].get(path)
-                        and after.get(path) == upstream[kind].get(path))
+            entries = (before.get(path), after.get(path), upstream[kind].get(path))
+            restoration, delta = (None, None) if copied else path_restoration(fp, origin, head, ref, path, *entries)
             if path not in edits:
                 edits[path] = hot.file_edit(origin, origin, head, path)
             edit = edits[path]
             row = {"path": path, "hunks": edit.hunks, "lines": edit.replaced + edit.inserted + edit.deleted,
                    "replaced": edit.replaced, "deleted": edit.deleted, "churn": churn.get(path, 0),
-                   "prior_conflicts": occurrences[path], "restored": restored, "generated": is_generated,
+                   "prior_conflicts": occurrences[path], "restored": bool(restoration), "restoration": restoration,
+                   "text_delta": delta, "generated": is_generated,
                    "localization": bool(LOCALIZATION_PATH.search(path)),
                    "opaque": not edit.hunks, "copied": copied,
                    "deleted_file": path in before and path not in after}
             rows.append(row)
         rows_by_kind[kind] = rows
+    credit_convergence(rows_by_kind)
 
     lineage = {kind: grade_rows(rows, owned_runtime, generated) for kind, rows in rows_by_kind.items()}
-    # Overall union adds breadth spanning both lineages. A restoration in one
-    # lineage never hides a new divergence in the other.
-    union = {}
-    for rows in rows_by_kind.values():
-        for row in rows:
-            path = row["path"]
-            if path not in union:
-                union[path] = dict(row)
-                continue
-            prior = union[path]
-            for field in ("opaque", "copied", "deleted_file"):
-                prior[field] |= row[field]
-            for field in ("churn", "prior_conflicts"):
-                prior[field] = max(prior[field], row[field])
-            prior["restored"] &= row["restored"]
+    # Overall union adds breadth spanning both lineages.
+    union = combine_lineages(rows_by_kind)
     total = grade_rows(list(union.values()), owned_runtime, generated)
     drivers = []
     for path, row in union.items():
@@ -180,9 +183,93 @@ def analyze(fp, base, head, cache=None):
                       "after": sum(after.get(p) != t.get(p) for p in touched),
                       "before_text_lines": text_delta(fp, refs[kind], origin, touched, origin),
                       "after_text_lines": text_delta(fp, refs[kind], head, touched, origin)}
+    notes = []
+    if base != origin:
+        notes.append("branch is behind its target")
+    for kind in ("signal", "molly"):
+        merges = histories[kind]
+        if len(merges) < MIN_CONFIDENT_UPGRADES:
+            notes.append(f"{len(merges)} recorded {kind.capitalize()} "
+                         f"{'upgrade' if len(merges) == 1 else 'upgrades'}, {MIN_CONFIDENT_UPGRADES} needed")
     return {**total, "base": base, "head": head, "origin": origin, "rubric": RUBRIC,
             "lineages": lineage, "upstreams": refs, "debt": debt, "owned_runtime": owned_runtime,
-            "rows": rows_by_kind, "drivers": drivers, "confidence": "low" if base != origin or any(len(m) < 3 for m in histories.values()) else "moderate"}
+            "rows": rows_by_kind, "drivers": drivers, "confidence": "low" if notes else "moderate",
+            "confidence_notes": notes}
+
+
+def divergence_hunks(fp, upstream, revision, path, attr_source):
+    """Return the fork's edits to one upstream file, keyed by upstream position.
+
+    None means Git could not compare the file as text.
+    """
+    raw = fp.git(f"--attr-source={attr_source}", "--literal-pathspecs", "diff", "--no-ext-diff", "--no-textconv",
+                 "--no-color", "--no-renames", "--unified=0", "--inter-hunk-context=0", upstream, revision, "--", path)
+    hunks = Counter()
+    position, added = None, []
+    lines = raw.split(b"\n")
+    for line in lines:
+        match = re.match(rb"^@@ -(\d+)(?:,(\d+))? \+\d+(?:,(\d+))? @@", line)
+        if match:
+            if position:
+                hunks[(*position, tuple(added))] += 1
+            position, added = (int(match[1]), int(match[2] or 1), int(match[3] or 1)), []
+        elif position and line.startswith((b"+", b"\\")):
+            added.append(line)
+    if position:
+        hunks[(*position, tuple(added))] += 1
+    return hunks or None
+
+
+def path_restoration(fp, origin, head, upstream, path, before, after, target):
+    """Classify how a change moves one path towards an upstream snapshot.
+
+    "exact" means the tree entry now matches upstream. "partial" means the change
+    only removed fork edits: every remaining edit existed before, unchanged. The
+    second value is the text divergence (before, after), or None if unmeasured.
+    """
+    if before == target:
+        return None, None
+    if after == target:
+        return "exact", None
+    if None in (before, after, target) or after[0] not in (before[0], target[0]):
+        return None, None
+    old, new = (divergence_hunks(fp, upstream, revision, path, origin) for revision in (origin, head))
+    if old is None or new is None:
+        return None, None
+    # Hunks are keyed by upstream position, so a subset reproduces the file by
+    # applying fewer of the same edits. A shorter rewrite does not qualify.
+    delta = tuple(sum((removed + added) * count for (_, removed, added, _), count in hunks.items())
+                  for hunks in (old, new))
+    return ("partial" if new < old else None), delta
+
+
+def credit_convergence(rows_by_kind):
+    """Credit a restoration in one lineage that also shrinks the other's divergence.
+
+    Where Signal and Molly differ, restoring one cannot match the other. Without
+    this, removing fork code would grade like adding it. Growth still counts.
+    """
+    restored = {row["path"] for rows in rows_by_kind.values() for row in rows if row["restored"]}
+    for rows in rows_by_kind.values():
+        for row in rows:
+            delta = row["text_delta"]
+            if not row["restored"] and row["path"] in restored and delta and delta[1] < delta[0]:
+                row["restored"], row["restoration"] = True, "converging"
+
+
+def combine_lineages(rows_by_kind):
+    """Merge rows per path, ignoring evidence from a lineage where it was restored."""
+    grouped = {}
+    for rows in rows_by_kind.values():
+        for row in rows:
+            grouped.setdefault(row["path"], []).append(row)
+    union = {}
+    for path, rows in grouped.items():
+        live = [row for row in rows if not row["restored"]] or rows
+        union[path] = {**live[0],
+                       **{field: any(row[field] for row in live) for field in ("opaque", "copied", "deleted_file")},
+                       **{field: max(row[field] for row in live) for field in ("churn", "prior_conflicts")}}
+    return union
 
 
 def tree_entries(fp, ref):
@@ -226,12 +313,14 @@ def merge_message_section(fp, merge, cache):
 
 def render(report, inline_code=None):
     if report["grade"] == "?":
-        return [f"## Rebase burden: ? (advisory)", "", report["reason"], ""]
+        return ["## Rebase burden: ? (advisory)", "", report["reason"] + ".", ""]
     lineage = report["lineages"]
     debt = report["debt"]
-    lines = [f"## Rebase burden: {report['grade']} (advisory; {report['confidence']} confidence)", "",
+    notes = f": {'; '.join(report['confidence_notes'])}" if report["confidence_notes"] else ""
+    lines = [f"## Rebase burden: {report['grade']} (advisory)", "",
+            f"- Confidence: {report['confidence']}{notes}.",
             f"- Signal: **{lineage['signal']['grade']}** · Molly: **{lineage['molly']['grade']}**",
-            f"- {report['paths']} non-restoring upstream paths, {report['hunks']} hunks; {report['restored']} restored, "
+            f"- {report['paths']} non-restoring upstream paths, {report['hunks']} hunks; {report['restored']} restored towards upstream, "
             f"{report['generated']} generated, {report['localization']} localization paths.",
             "- Changed-path cumulative divergence (files): " + "; ".join(
                 f"{kind} {d['before']} → {d['after']}" for kind, d in debt.items()) + ".",
@@ -254,8 +343,26 @@ def render(report, inline_code=None):
 def safe_analyze(fp, base, head):
     try:
         return analyze(fp, base, head)
-    except (OSError, ValueError, subprocess.CalledProcessError):
-        return {"grade": "?", "reason": "Grade unavailable: incomplete Git evidence", "base": base, "head": head}
+    except Exception as error:
+        log_failure(error)
+        return {"grade": "?", "reason": UNAVAILABLE, "base": base, "head": head}
+
+
+def log_failure(error):
+    """Keep the cause in the log. repr() stops PR-controlled text from forging log lines."""
+    details = "".join(traceback.format_tb(error.__traceback__))
+    print(f"Rebase burden grade failed:\n{details}{error!r}", file=sys.stderr)
+    if getattr(error, "stderr", None):
+        print(f"stderr: {error.stderr!r}", file=sys.stderr)
+
+
+def report_lines(fp, base, head):
+    """Render the advisory grade; a grader fault must never lose the surrounding report."""
+    try:
+        return render(safe_analyze(fp, base, head), fp.inline_code)
+    except Exception as error:
+        log_failure(error)
+        return render({"grade": "?", "reason": UNAVAILABLE})
 
 
 def main():
@@ -265,8 +372,10 @@ def main():
     parser.add_argument("--head", default="HEAD")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
-    report = safe_analyze(fp, args.base, args.head)
-    print(json.dumps(report, ensure_ascii=True) if args.json else "\n".join(render(report, fp.inline_code)))
+    if args.json:
+        print(json.dumps(safe_analyze(fp, args.base, args.head), ensure_ascii=True))
+    else:
+        print("\n".join(report_lines(fp, args.base, args.head)))
 
 
 if __name__ == "__main__":

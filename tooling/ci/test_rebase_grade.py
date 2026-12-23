@@ -13,7 +13,7 @@ import backtest_rebase_grade as backtest
 def row(**changes):
     return {**dict(path="A.kt", restored=False, generated=False, localization=False, hunks=1,
                    lines=2, replaced=0, deleted=0, churn=0, prior_conflicts=0, opaque=False,
-                   copied=False, deleted_file=False), **changes}
+                   copied=False, deleted_file=False, restoration=None, text_delta=None), **changes}
 
 
 class GradeCeilings(unittest.TestCase):
@@ -43,6 +43,31 @@ class GradeCeilings(unittest.TestCase):
     def test_restoration_is_not_new_debt(self):
         self.assertEqual(grade.grade_rows([row(restored=True, lines=1000, prior_conflicts=4)])["grade"], "S")
         self.assertEqual(grade.grade_rows([row(restored=True), row(prior_conflicts=2)])["grade"], "C")
+
+
+    def test_localization_spread_is_not_called_a_rewrite(self):
+        result = grade.grade_rows([row(localization=True, lines=10)] * 20)
+        self.assertEqual((result["grade"], result["reasons"]), ("D", [grade.LOCALIZATION_SPREAD]))
+        result = grade.grade_rows([row(localization=True, lines=10)] * 20 + [row()])
+        self.assertEqual((result["grade"], result["reasons"]), ("D", [grade.COMBINED_SPREAD]))
+        result = grade.grade_rows([row()] * 20)
+        self.assertEqual((result["grade"], result["reasons"]), ("D", ["Broad integration surface or rewrite"]))
+
+    def test_union_ignores_history_of_the_restored_lineage(self):
+        rows = {"signal": [row(restored=True, prior_conflicts=2, churn=40)], "molly": [row(prior_conflicts=1)]}
+        union = grade.combine_lineages(rows)
+        self.assertEqual(grade.grade_rows(list(union.values()))["grade"], "B")
+        self.assertEqual(grade.grade_rows(rows["molly"])["grade"], "B")
+        rows["signal"][0]["restored"] = False
+        self.assertEqual(grade.grade_rows(list(grade.combine_lineages(rows).values()))["grade"], "C")
+
+    def test_convergence_needs_a_restoration_and_a_measured_reduction(self):
+        for restored, delta, expected in ((True, (9, 4), True), (True, (4, 4), False), (True, (3, 8), False),
+                                          (True, None, False), (False, (9, 4), False)):
+            with self.subTest(restored=restored, delta=delta):
+                rows = {"signal": [row(restored=restored)], "molly": [row(text_delta=delta)]}
+                grade.credit_convergence(rows)
+                self.assertEqual(rows["molly"][0]["restored"], expected)
 
 
 class GitFixture(unittest.TestCase):
@@ -106,6 +131,81 @@ class GitFixture(unittest.TestCase):
         self.write("NewSignal.kt", "class Signal {}\n")
         result = grade.analyze(fp, self.base, self.commit("copy"))
         self.assertIn(result["grade"], ("C", "D", "F"))
+
+    def lineage_file(self, signal, molly):
+        """Give both upstreams their own version of one file and return the new fork base."""
+        for branch, repository, content in (("signal", "signalapp/Signal-Android", signal),
+                                            ("molly", "mollyim/mollyim-android", molly)):
+            self.git("switch", branch)
+            self.write("Seam.kt", content)
+            self.commit(f"{branch} seam")
+            self.git("switch", "main")
+            self.git("merge", "--no-ff", "-X", "theirs", branch, "-m", f"{branch} release\n\nUpstream: {repository} v2")
+
+    def test_restoring_signal_is_credited_only_if_molly_also_gets_closer(self):
+        upstream = "".join(f"line {n}\n" for n in range(20))
+        molly = upstream.replace("line 3\n", "molly 3\n")
+        self.lineage_file(upstream, molly)
+        self.write("Seam.kt", "".join(f"fork {n}\n" for n in range(20)))
+        rewritten = self.commit("fork rewrite")
+        self.write("Seam.kt", upstream)
+        restored = self.commit("restore signal")
+        result = grade.analyze(fp, rewritten, restored)
+        self.assertEqual((result["grade"], result["restored"], result["paths"]), ("S", 1, 0))
+        self.assertEqual({kind: rows[0]["restoration"] for kind, rows in result["rows"].items()},
+                         {"signal": "exact", "molly": "converging"})
+        # Dropping Molly's version for Signal's adds divergence from Molly.
+        self.write("Seam.kt", molly)
+        inherited = self.commit("molly version")
+        self.write("Seam.kt", upstream)
+        result = grade.analyze(fp, inherited, self.commit("signal version"))
+        self.assertEqual(result["lineages"]["signal"]["grade"], "S")
+        self.assertNotEqual(result["lineages"]["molly"]["grade"], "S")
+        self.assertNotEqual(result["grade"], "S")
+
+    def test_removing_one_of_several_fork_edits_is_credited_but_a_shorter_rewrite_is_not(self):
+        lines = [f"line {n}\n" for n in range(20)]
+        self.lineage_file("".join(lines), "".join(lines))
+        self.write("Seam.kt", "".join(lines[:5] + ["hook a\n", "hook b\n"] + lines[5:15] + ["hook c\n"] + lines[15:]))
+        hooked = self.commit("two hooks")
+        self.write("Seam.kt", "".join(lines[:5] + ["hook a\n", "hook b\n"] + lines[5:]))
+        result = grade.analyze(fp, hooked, self.commit("remove one hook"))
+        self.assertEqual(result["grade"], "S")
+        self.assertEqual(result["rows"]["signal"][0]["restoration"], "partial")
+        self.write("Seam.kt", "".join(lines[:5] + ["hook ab\n"] + lines[5:]))
+        result = grade.analyze(fp, hooked, self.commit("shorter rewrite"))
+        self.assertNotEqual(result["grade"], "S")
+        self.assertIsNone(result["rows"]["signal"][0]["restoration"])
+
+    def test_mode_or_binary_changes_are_not_credited(self):
+        self.write("A.kt", "one\nhook\ntwo\nthree\n")
+        hooked = self.commit("hook")
+        self.git("update-index", "--chmod=+x", "A.kt")
+        self.git("commit", "-m", "mode")
+        self.assertEqual(grade.analyze(fp, hooked, "HEAD")["grade"], "D")
+        self.write("A.kt", "one\0two\n")
+        self.assertEqual(grade.analyze(fp, hooked, self.commit("binary"))["grade"], "D")
+
+    def test_confidence_reasons_are_reported(self):
+        self.write("Own.kt", "class Own {}\n")
+        head = self.commit("own")
+        result = grade.analyze(fp, self.base, head)
+        self.assertEqual(result["confidence_notes"], ["1 recorded Signal upgrade, 3 needed", "1 recorded Molly upgrade, 3 needed"])
+        self.assertIn("- Confidence: low: 1 recorded Signal upgrade", "\n".join(grade.render(result)))
+        self.git("switch", "-c", "ahead", self.base)
+        self.write("Other.kt", "class Other {}\n")
+        result = grade.analyze(fp, self.commit("target moved"), head)
+        self.assertIn("branch is behind its target", result["confidence_notes"])
+        with patch.object(grade, "MIN_CONFIDENT_UPGRADES", 1):
+            self.assertEqual(grade.analyze(fp, self.base, head)["confidence"], "moderate")
+
+    def test_shallow_history_says_how_to_recover(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            subprocess.run(["git", "clone", "-q", "--depth=1", self.repo.as_uri(), tmp], check=True)
+            with patch.object(fp, "REPO", Path(tmp)):
+                result = grade.analyze(fp, "HEAD", "HEAD")
+        self.assertEqual(result["grade"], "?")
+        self.assertIn("git fetch --unshallow", result["reason"])
 
     def test_replay_distinguishes_inherited_from_added_conflict(self):
         self.git("switch", "-c", "future", "signal")

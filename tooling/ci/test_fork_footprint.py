@@ -371,6 +371,32 @@ class ForkFootprintTests(unittest.TestCase):
         self.assertIn("Base: `base-full-sha` · Head: `head-full-sha`", body)
 
     @patch.object(fp, "target_policy_matches", return_value=True)
+    def test_grader_fault_keeps_the_footprint_report(self, matches):
+        import rebase_grade
+        report = {"base": "base-full-sha", "head": "head-full-sha", "upgrade_conflict_recurrence": [],
+                  "drift_intersection": []}
+        for target in ("analyze", "render"):
+            real, calls = getattr(rebase_grade, target), []
+
+            def fail_once(*args):
+                calls.append(args)
+                if len(calls) == 1:
+                    raise KeyError("::error::forged\nline")
+                return real(*args)
+
+            errors = io.StringIO()
+            with self.subTest(target), patch.object(rebase_grade, target, side_effect=fail_once), \
+                    patch.object(fp, "upstream_merges", return_value=[]), \
+                    patch.object(fp, "paths_between", return_value=[]), \
+                    patch("check_upstream_hotspots.range_has_upstream_merge", return_value=True), \
+                    contextlib.redirect_stderr(errors):
+                body = fp.pr_markdown(report)
+            self.assertIn("Rebase burden: ?", body)
+            self.assertIn("Upstream merge is exempt from edit limits", body)
+            self.assertIn("KeyError", errors.getvalue())
+            self.assertFalse(any(line.startswith("::") for line in errors.getvalue().splitlines()))
+
+    @patch.object(fp, "target_policy_matches", return_value=True)
     def test_pr_reports_only_upstream_edits_and_ranks_replacements_first(self, matches):
         import check_upstream_hotspots as busy
         report = {"base": "base", "head": "head", "delta_base": "ancestor",
