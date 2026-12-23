@@ -1,5 +1,6 @@
 package org.thoughtcrime.securesms.jobs
 
+import org.signal.core.models.ServiceId.PNI
 import org.signal.core.util.Base64
 import org.signal.core.util.logging.Log
 import org.thoughtcrime.securesms.dependencies.AppDependencies
@@ -28,7 +29,9 @@ class AccountConsistencyWorkerJob private constructor(parameters: Parameters) : 
 
     @JvmStatic
     fun enqueueIfNecessary() {
-      if (SignalStore.account.isPrimaryDevice && System.currentTimeMillis() - SignalStore.misc.lastConsistencyCheckTime > 3.days.inWholeMilliseconds) {
+      if (SignalStore.account.isRegistered && SignalStore.unifiedpush.hasIncompleteAccountTransition) {
+        AppDependencies.jobManager.add(AccountConsistencyWorkerJob())
+      } else if (SignalStore.account.isPrimaryDevice && System.currentTimeMillis() - SignalStore.misc.lastConsistencyCheckTime > 3.days.inWholeMilliseconds) {
         AppDependencies.jobManager.add(AccountConsistencyWorkerJob())
       }
     }
@@ -57,8 +60,11 @@ class AccountConsistencyWorkerJob private constructor(parameters: Parameters) : 
     val lease = UnifiedPushAccountTransition.acquireLease()
     if (lease == null) {
       val registered = synchronized(UnifiedPushLifecycle.monitor) { UnifiedPushAccountTransition.isRegisteredLocked() }
-      if (registered) throw IOException("UnifiedPush account context is transitioning")
-      Log.i(TAG, "Not yet registered, skipping.")
+      if (!registered) {
+        Log.i(TAG, "Not yet registered, skipping.")
+        return
+      }
+      if (!recoverInterruptedTransition()) throw IOException("UnifiedPush account context is transitioning")
       return
     }
 
@@ -70,24 +76,11 @@ class AccountConsistencyWorkerJob private constructor(parameters: Parameters) : 
         return
       }
 
-      val aciProfile: SignalServiceProfile = ProfileUtil.retrieveProfileSync(context, Recipient.self(), SignalServiceProfile.RequestType.PROFILE, false).profile
-      val encodedAciPublicKey = Base64.encodeWithPadding(SignalStore.account.aciIdentityKey.publicKey.serialize())
-      if (aciProfile.identityKey != encodedAciPublicKey) {
-        Log.w(TAG, "ACI identity key on profile differed from the one we have locally! Marking ourselves unregistered.")
-        mismatched = true
-      } else if (SignalStore.account.pni == null) {
-        Log.i(TAG, "Phonenumberless account, skipping the rest.")
+      if (identityKeysMatchServer()) {
         complete = true
       } else {
-        val pniProfile: SignalServiceProfile = ProfileUtil.retrieveProfileSync(SignalStore.account.pni!!, SignalServiceProfile.RequestType.PROFILE).profile
-        val encodedPniPublicKey = Base64.encodeWithPadding(SignalStore.account.pniIdentityKey.publicKey.serialize())
-        if (pniProfile.identityKey != encodedPniPublicKey) {
-          Log.w(TAG, "PNI identity key on profile differed from the one we have locally! Marking ourselves unregistered.")
-          mismatched = true
-        } else {
-          Log.i(TAG, "Everything matched.")
-          complete = true
-        }
+        Log.w(TAG, "Marking ourselves unregistered.")
+        mismatched = true
       }
 
       if (complete) SignalStore.misc.lastConsistencyCheckTime = System.currentTimeMillis()
@@ -108,6 +101,59 @@ class AccountConsistencyWorkerJob private constructor(parameters: Parameters) : 
         Log.i(TAG, "Account changed during the consistency check; ignoring its stale result.")
       }
     }
+  }
+
+  /** Compares our public identity keys with the ones on our server profile. */
+  private fun identityKeysMatchServer(): Boolean {
+    val aciProfile: SignalServiceProfile = ProfileUtil.retrieveProfileSync(context, Recipient.self(), SignalServiceProfile.RequestType.PROFILE, false).profile
+    val encodedAciPublicKey = Base64.encodeWithPadding(SignalStore.account.aciIdentityKey.publicKey.serialize())
+    if (aciProfile.identityKey != encodedAciPublicKey) {
+      Log.w(TAG, "ACI identity key on profile differed from the one we have locally!")
+      return false
+    }
+
+    val pni = SignalStore.account.pni
+    if (pni == null) {
+      Log.i(TAG, "Phonenumberless account, skipping the rest.")
+      return true
+    }
+
+    val pniProfile: SignalServiceProfile = ProfileUtil.retrieveProfileSync(pni, SignalServiceProfile.RequestType.PROFILE).profile
+    val encodedPniPublicKey = Base64.encodeWithPadding(SignalStore.account.pniIdentityKey.publicKey.serialize())
+    if (pniProfile.identityKey != encodedPniPublicKey) {
+      Log.w(TAG, "PNI identity key on profile differed from the one we have locally!")
+      return false
+    }
+
+    Log.i(TAG, "Everything matched.")
+    return true
+  }
+
+  /**
+   * An app killed during any UnifiedPush change leaves push disabled until the account is known to be coherent. Ask the
+   * server: the authenticated request proves our credentials, and the profiles prove our identity keys.
+   */
+  private fun recoverInterruptedTransition(): Boolean {
+    val interrupted = UnifiedPushAccountTransition.captureInterruptedTransition() ?: return false
+    val whoAmI = AppDependencies.accountApi.whoAmI().successOrThrow()
+    val pni = SignalStore.account.pni
+    val sameAccount = whoAmI.aci == interrupted.account.accountId && (whoAmI.pni == null) == (pni == null) && PNI.parseOrNull(whoAmI.pni) == pni
+    if (!sameAccount || !identityKeysMatchServer()) {
+      Log.w(TAG, "The server does not confirm our account. Keeping UnifiedPush disabled.")
+      return false
+    }
+
+    try {
+      UnifiedPushAccountTransition.completeInterruptedTransition(interrupted)
+    } catch (_: StaleLifecycleGenerationException) {
+      Log.i(TAG, "Account changed while recovering UnifiedPush. Will check again.")
+      return false
+    }
+
+    Log.i(TAG, "Recovered UnifiedPush from an interrupted change.")
+    SignalStore.misc.lastConsistencyCheckTime = System.currentTimeMillis()
+    if (SignalStore.unifiedpush.enabled || SignalStore.unifiedpush.pendingRelayCleanup != null) AppDependencies.jobManager.add(UnifiedPushRefreshJob())
+    return true
   }
 
   /** Marks the account unregistered so the user is prompted to re-register. */
