@@ -1,6 +1,7 @@
 package org.thoughtcrime.securesms
 
 import android.app.Application
+import android.app.KeyguardManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -216,10 +217,19 @@ class PassphrasePromptActivityRecoveryTest {
     activity.showPassphraseFailure(UnrecoverableKeyException())
     assertEquals(View.VISIBLE, recoveryContainer.visibility)
 
+    val keyguard = shadowOf(activity.getSystemService(KeyguardManager::class.java))
+    keyguard.setIsDeviceLocked(true)
     activity.showPassphraseFailure(DeviceLockedException())
     assertEquals(View.GONE, recoveryContainer.visibility)
     assertEquals(
       activity.getString(R.string.PassphrasePromptActivity_device_must_be_unlocked),
+      passphraseLayout.error.toString()
+    )
+
+    keyguard.setIsDeviceLocked(false)
+    activity.showPassphraseFailure(DeviceLockedException())
+    assertEquals(
+      activity.getString(R.string.PassphrasePromptActivity_device_must_be_unlocked_again),
       passphraseLayout.error.toString()
     )
   }

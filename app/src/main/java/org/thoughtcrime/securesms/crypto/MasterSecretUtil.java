@@ -22,6 +22,7 @@ import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.app.KeyguardManager;
 import android.security.KeyStoreException;
+import android.security.keystore.UserNotAuthenticatedException;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -500,12 +501,12 @@ public class MasterSecretUtil {
   }
 
   static boolean requiresDeviceUnlock(Throwable failure) {
-    if (failure == null || Build.VERSION.SDK_INT < 33) {
-      return false;
-    }
-
     for (Throwable cause = failure; cause != null; cause = cause.getCause()) {
-      if (cause instanceof KeyStoreException && ((KeyStoreException) cause).requiresUserAuthentication()) {
+      // Android may report a locked Keystore as this exception alone, without a KeyStoreException cause.
+      if (cause instanceof UserNotAuthenticatedException) {
+        return true;
+      }
+      if (Build.VERSION.SDK_INT >= 33 && cause instanceof KeyStoreException && ((KeyStoreException) cause).requiresUserAuthentication()) {
         return true;
       }
     }
@@ -517,7 +518,7 @@ public class MasterSecretUtil {
     return Build.VERSION.SDK_INT >= 35;
   }
 
-  private static boolean isDeviceLocked(Context context) {
+  static boolean isDeviceLocked(Context context) {
     KeyguardManager keyguardManager = context.getSystemService(KeyguardManager.class);
     return keyguardManager != null && keyguardManager.isDeviceLocked();
   }

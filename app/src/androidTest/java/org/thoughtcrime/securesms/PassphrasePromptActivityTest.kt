@@ -57,7 +57,7 @@ class PassphrasePromptActivityTest {
         activity.showPassphraseFailure(DeviceLockedException())
         val layout = activity.findViewById<TextInputLayout>(R.id.passphrase_layout)
         assertEquals(
-          activity.getString(R.string.PassphrasePromptActivity_device_must_be_unlocked),
+          activity.getString(DeviceLockedException.getUserMessage(activity)),
           layout.error.toString()
         )
         assertTrue("The passphrase form should be enabled for retry", layout.isEnabled)

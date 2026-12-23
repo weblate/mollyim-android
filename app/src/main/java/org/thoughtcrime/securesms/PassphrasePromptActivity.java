@@ -606,7 +606,7 @@ public class PassphrasePromptActivity extends PassphraseActivity {
     clearRecoveryState();
     passphraseInput.setText("");
     enableInputAndShowKeyboard();
-    passphraseLayout.setError(getString(R.string.PassphrasePromptActivity_device_must_be_unlocked));
+    passphraseLayout.setError(getString(DeviceLockedException.getUserMessage(this)));
   }
 
   private void showKeyUnavailableAndEnableInput() {
