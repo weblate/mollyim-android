@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="LinkAccountScreen__link_this_device">ربط هذا الجهاز</string>
+    <string name="LinkAccountScreen__copy_linking_code">نسخ رمز الربط</string>
+    <string name="LinkAccountScreen__code_copied">تم نسخ الرمز</string>
+    <string name="LinkAccountScreen__paste_linking_code_instructions">للصق الرمز بدلًا من المسح، افتح إعدادات Collie على هاتفك الأساسي، ثم «الأجهزة المُرتبِطة» ← «ربط جهاز جديد» ← «الربط برمز».</string>
+    <string name="LinkAccountScreen__keep_linking_code_open">أبقِ هذه الشاشة مفتوحة. تنتهي صلاحية الرموز، لذا انسخ رمزًا جديدًا عند الحاجة. لا تستخدم هذا الرمز إلا لربط جهازك الخاص.</string>
+    <string name="LinkAccountScreen__mirror">عرض رمز QR على الكمبيوتر</string>
+    <string name="LinkAccountScreen__mirror_scan">امسح الرمز المؤقت في Collie Pack على جهاز الكمبيوتر الموثوق الخاص بك. يرسل هذا رمز الربط إلى ذلك الكمبيوتر.</string>
+    <string name="LinkAccountScreen__mirror_permission">اسمح بالوصول إلى الكاميرا لمسح الرمز المؤقت في Collie Pack.</string>
+    <string name="LinkAccountScreen__mirror_failed">تعذّر عرض الرمز. تأكد من أن الجهازين متصلان بشبكة Wi-Fi نفسها وامسح رمزًا جديدًا من Collie Pack.</string>
+    <string name="LinkAccountScreen__mirror_sending">جارٍ إرسال رمز الربط…</string>
+    <string name="LinkAccountScreen__mirror_sent">تأكد من أن Collie Pack يعرض %1$s. إذا كان مطابقًا، فافتح Molly أو سيجنال على هذا الهاتف وامسح رمز QR الجديد ضمن الأجهزة المُرتبِطة. ثم عُد إلى Collie.</string>
+    <string name="LinkAccountScreen__open_primary_app">افتح Molly أو سيجنال أو Collie على هاتفك الأساسي.</string>
+    <string name="LinkAccountScreen__open_primary_settings">انقر على صورة ملفك الشخصي لفتح الإعدادات.</string>
+    <string name="LinkAccountScreen__scan_from_primary">ضمن «الأجهزة المُرتبِطة»، انقر على + وامسح رمز QR. على هذا الهاتف نفسه، استخدم «عرض رمز QR على الكمبيوتر» أولًا.</string>
+</resources>

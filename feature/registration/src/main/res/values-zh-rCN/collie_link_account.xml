@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="LinkAccountScreen__link_this_device">关联此设备</string>
+    <string name="LinkAccountScreen__copy_linking_code">复制关联码</string>
+    <string name="LinkAccountScreen__code_copied">关联码已复制</string>
+    <string name="LinkAccountScreen__paste_linking_code_instructions">如需粘贴而非扫描，请在主手机上打开 Collie 设置，然后依次进入“已关联设备” → “关联新设备” → “使用关联码关联”。</string>
+    <string name="LinkAccountScreen__keep_linking_code_open">请保持此页面处于打开状态。关联码会过期，如有需要请重新复制。请仅使用此关联码关联您自己的设备。</string>
+    <string name="LinkAccountScreen__mirror">在电脑上显示二维码</string>
+    <string name="LinkAccountScreen__mirror_scan">请扫描您信任的电脑上 Collie Pack 中显示的临时二维码。这会将您的关联码发送到该电脑。</string>
+    <string name="LinkAccountScreen__mirror_permission">允许访问相机以扫描 Collie Pack 中的临时二维码。</string>
+    <string name="LinkAccountScreen__mirror_failed">无法显示二维码。请确认两台设备在同一 Wi-Fi 下，并扫描新的 Collie Pack 二维码。</string>
+    <string name="LinkAccountScreen__mirror_sending">正在发送关联码…</string>
+    <string name="LinkAccountScreen__mirror_sent">请确认 Collie Pack 显示 %1$s。如果一致，请在这部手机上打开 Molly 或 Signal，在“已关联设备”下扫描新的二维码，然后返回 Collie。</string>
+    <string name="LinkAccountScreen__open_primary_app">在主手机上打开 Molly、Signal 或 Collie。</string>
+    <string name="LinkAccountScreen__open_primary_settings">点按您的头像打开设置。</string>
+    <string name="LinkAccountScreen__scan_from_primary">在“已关联设备”下点按 + 并扫描二维码。如果就在这部手机上操作，请先使用“在电脑上显示二维码”。</string>
+</resources>

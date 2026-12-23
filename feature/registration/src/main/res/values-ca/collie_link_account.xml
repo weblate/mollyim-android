@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="LinkAccountScreen__link_this_device">Enllaça aquest dispositiu</string>
+    <string name="LinkAccountScreen__copy_linking_code">Copia el codi d\'enllaç</string>
+    <string name="LinkAccountScreen__code_copied">Codi copiat</string>
+    <string name="LinkAccountScreen__paste_linking_code_instructions">Per enganxar en lloc d\'escanejar, obre els Ajustos de Collie al telèfon principal i ves a «Dispositius enllaçats» → «Enllaça un dispositiu nou» → «Enllaça amb un codi».</string>
+    <string name="LinkAccountScreen__keep_linking_code_open">Mantén aquesta pantalla oberta. Els codis caduquen, així que copia\'n un de nou si cal. Fes servir aquest codi només per enllaçar el teu propi dispositiu.</string>
+    <string name="LinkAccountScreen__mirror">Mostra el QR a l\'ordinador</string>
+    <string name="LinkAccountScreen__mirror_scan">Escaneja el codi temporal a Collie Pack al teu ordinador de confiança. Això envia el teu codi d\'enllaç a aquell ordinador.</string>
+    <string name="LinkAccountScreen__mirror_permission">Permet l\'accés a la càmera per escanejar el codi temporal a Collie Pack.</string>
+    <string name="LinkAccountScreen__mirror_failed">No s\'ha pogut mostrar el codi. Comprova que tots dos dispositius siguin a la mateixa xarxa Wi-Fi i escaneja un codi nou de Collie Pack.</string>
+    <string name="LinkAccountScreen__mirror_sending">S\'està enviant el codi d\'enllaç…</string>
+    <string name="LinkAccountScreen__mirror_sent">Comprova que Collie Pack mostri %1$s. Si coincideix, obre Molly o Signal en aquest telèfon i escaneja el nou QR a Dispositius enllaçats. Després torna a Collie.</string>
+    <string name="LinkAccountScreen__open_primary_app">Obre Molly, Signal o Collie al telèfon principal.</string>
+    <string name="LinkAccountScreen__open_primary_settings">Toca la teva foto de perfil per obrir Ajustos.</string>
+    <string name="LinkAccountScreen__scan_from_primary">A «Dispositius enllaçats», toca + i escaneja el codi QR. En aquest mateix telèfon, primer usa «Mostra el QR a l\'ordinador».</string>
+</resources>

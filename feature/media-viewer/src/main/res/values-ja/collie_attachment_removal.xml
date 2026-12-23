@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaViewerScreen__remove_attachment">添付ファイルを削除し、メッセージを残す</string>
+    <string name="MediaViewerScreen__remove_attachment_title">添付ファイルを削除しますか？</string>
+    <string name="MediaViewerScreen__remove_attachment_message">この端末上のメッセージからこの添付ファイルを削除しますか？メッセージ、テキスト、リアクションは残り、添付ファイル削除済みの表示が付きます。\n\nここでの操作は取り消せません。他の端末、他のメッセージ、編集履歴、既存のバックアップにあるコピーは保持されます。</string>
+    <string name="MediaViewerScreen__remove">添付ファイルを削除</string>
+    <string name="MediaViewerScreen__removing_attachment">添付ファイルを削除中</string>
+</resources>

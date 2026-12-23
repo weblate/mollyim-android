@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="LinkAccountScreen__link_this_device">بۇ ئۈسكۈنىنى باغلا</string>
+    <string name="LinkAccountScreen__copy_linking_code">باغلاش كودىنى كۆچۈر</string>
+    <string name="LinkAccountScreen__code_copied">كود كۆچۈرۈلدى</string>
+    <string name="LinkAccountScreen__paste_linking_code_instructions">تاراشنىڭ ئورنىغا چاپلاش ئۈچۈن، ئاساسلىق تېلېفونىڭىزدا Collie تەڭشەكلىرىنى ئېچىڭ، ئاندىن «باغلانغان ئۈسكۈنىلەر» ← «يېڭى ئۈسكۈنە باغلاش» ← «كود بىلەن باغلا».</string>
+    <string name="LinkAccountScreen__keep_linking_code_open">بۇ ئېكراننى ئوچۇق تۇتۇڭ. كودلارنىڭ ۋاقتى توشىدۇ، شۇڭا لازىم بولسا يېڭىسىنى كۆچۈرۈڭ. بۇ كودنى پەقەت ئۆزىڭىزنىڭ ئۈسكۈنىسىنى باغلاش ئۈچۈنلا ئىشلىتىڭ.</string>
+    <string name="LinkAccountScreen__mirror">كومپيۇتېردا QR كۆرسەت</string>
+    <string name="LinkAccountScreen__mirror_scan">ئۆزىڭىزنىڭ ئىشەنچلىك كومپيۇتېرىدىكى Collie Pack تىكى ۋاقىتلىق كودنى تاراڭ. بۇ باغلاش كودىڭىزنى شۇ كومپيۇتېرغا ئەۋەتىدۇ.</string>
+    <string name="LinkAccountScreen__mirror_permission">Collie Pack تىكى ۋاقىتلىق كودنى تاراش ئۈچۈن كامېرا زىيارىتىگە يول قويۇڭ.</string>
+    <string name="LinkAccountScreen__mirror_failed">كودنى كۆرسەتكىلى بولمىدى. ئىككى ئۈسكۈنىنىڭ ئوخشاش Wi-Fi تورىدا ئىكەنلىكىنى تەكشۈرۈپ، يېڭى Collie Pack كودىنى تاراڭ.</string>
+    <string name="LinkAccountScreen__mirror_sending">باغلاش كودى ئەۋەتىلىۋاتىدۇ…</string>
+    <string name="LinkAccountScreen__mirror_sent">Collie Pack نىڭ %1$s كۆرسىتىۋاتقانلىقىنى تەكشۈرۈڭ. ئەگەر ماس كەلسە، بۇ تېلېفوندا Molly ياكى Signal نى ئېچىپ باغلانغان ئۈسكۈنىلەر ئاستىدىكى يېڭى QR نى تاراڭ. ئاندىن Collie غا قايتىڭ.</string>
+    <string name="LinkAccountScreen__open_primary_app">ئاساسلىق تېلېفونىڭىزدا Molly، Signal ياكى Collie نى ئېچىڭ.</string>
+    <string name="LinkAccountScreen__open_primary_settings">تەڭشەكلەرنى ئېچىش ئۈچۈن باش سۈرىتىڭىزنى چېكىڭ.</string>
+    <string name="LinkAccountScreen__scan_from_primary">«باغلانغان ئۈسكۈنىلەر» ئاستىدا + نى چېكىپ QR كودىنى تاراڭ. مۇشۇ تېلېفوننىڭ ئۆزىدە، ئالدى بىلەن «كومپيۇتېردا QR كۆرسەت» نى ئىشلىتىڭ.</string>
+</resources>

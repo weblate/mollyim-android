@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="LinkAccountScreen__link_this_device">இந்தச் சாதனத்தை இணை</string>
+    <string name="LinkAccountScreen__copy_linking_code">இணைப்புக் குறியீட்டை நகலெடு</string>
+    <string name="LinkAccountScreen__code_copied">குறியீடு நகலெடுக்கப்பட்டது</string>
+    <string name="LinkAccountScreen__paste_linking_code_instructions">ஸ்கேன் செய்வதற்குப் பதிலாக ஒட்ட, உங்கள் முதன்மைத் தொலைபேசியில் Collie அமைப்புகளைத் திறந்து, “இணைக்கப்பட்ட சாதனங்கள்” → “புதிய சாதனத்தை இணை” → “குறியீட்டில் இணை” என்பதைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="LinkAccountScreen__keep_linking_code_open">இந்தத் திரையைத் திறந்து வைக்கவும். குறியீடுகள் காலாவதியாகும், எனவே தேவைப்பட்டால் புதிய குறியீட்டை நகலெடுக்கவும். உங்கள் சொந்த சாதனத்தை இணைக்க மட்டுமே இந்தக் குறியீட்டைப் பயன்படுத்தவும்.</string>
+    <string name="LinkAccountScreen__mirror">கணினியில் QR-ஐக் காட்டு</string>
+    <string name="LinkAccountScreen__mirror_scan">உங்கள் நம்பகமான கணினியில் உள்ள Collie Pack-இல் தற்காலிகக் குறியீட்டை ஸ்கேன் செய்யவும். இது உங்கள் இணைப்புக் குறியீட்டை அந்தக் கணினிக்கு அனுப்பும்.</string>
+    <string name="LinkAccountScreen__mirror_permission">Collie Pack-இல் உள்ள தற்காலிகக் குறியீட்டை ஸ்கேன் செய்ய கேமரா அணுகலை அனுமதிக்கவும்.</string>
+    <string name="LinkAccountScreen__mirror_failed">குறியீட்டைக் காட்ட முடியவில்லை. இரண்டு சாதனங்களும் ஒரே Wi-Fi-இல் உள்ளனவா என்று சரிபார்த்து, புதிய Collie Pack குறியீட்டை ஸ்கேன் செய்யவும்.</string>
+    <string name="LinkAccountScreen__mirror_sending">இணைப்புக் குறியீடு அனுப்பப்படுகிறது…</string>
+    <string name="LinkAccountScreen__mirror_sent">Collie Pack %1$s-ஐக் காட்டுகிறதா என்று சரிபார்க்கவும். பொருந்தினால், இந்தத் தொலைபேசியில் Molly அல்லது Signal-ஐத் திறந்து இணைக்கப்பட்ட சாதனங்கள் கீழ் உள்ள புதிய QR-ஐ ஸ்கேன் செய்யவும். பின்னர் Collie-க்குத் திரும்பவும்.</string>
+    <string name="LinkAccountScreen__open_primary_app">உங்கள் முதன்மைத் தொலைபேசியில் Molly, Signal அல்லது Collie-ஐத் திறக்கவும்.</string>
+    <string name="LinkAccountScreen__open_primary_settings">அமைப்புகளைத் திறக்க உங்கள் சுயவிவரப் படத்தைத் தட்டவும்.</string>
+    <string name="LinkAccountScreen__scan_from_primary">“இணைக்கப்பட்ட சாதனங்கள்” கீழ், + என்பதைத் தட்டி QR குறியீட்டை ஸ்கேன் செய்யவும். இதே தொலைபேசியில், முதலில் “கணினியில் QR-ஐக் காட்டு” என்பதைப் பயன்படுத்தவும்.</string>
+</resources>

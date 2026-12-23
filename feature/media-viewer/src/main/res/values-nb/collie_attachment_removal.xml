@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaViewerScreen__remove_attachment">Fjern vedlegg, behold melding</string>
+    <string name="MediaViewerScreen__remove_attachment_title">Fjerne vedlegg?</string>
+    <string name="MediaViewerScreen__remove_attachment_message">Fjerne dette vedlegget fra meldingen på denne enheten? Meldingen, teksten og reaksjonene blir værende, med en markering om at vedlegget er fjernet.\n\nDette kan ikke angres her. Kopier på andre enheter, i andre meldinger, i redigeringshistorikken og i eksisterende sikkerhetskopier beholdes.</string>
+    <string name="MediaViewerScreen__remove">Fjern vedlegg</string>
+    <string name="MediaViewerScreen__removing_attachment">Fjerner vedlegg</string>
+</resources>

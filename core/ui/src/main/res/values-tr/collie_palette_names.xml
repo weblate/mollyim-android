@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="user_palette_name_blue_tonal_spot">Mavi</string>
+    <string name="user_palette_name_teal_vibrant">Turkuaz</string>
+    <string name="user_palette_name_plum_expressive">Mürdüm</string>
+    <string name="user_palette_name_slate_neutral">Kurşuni</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="LinkAccountScreen__link_this_device">Dit apparaat koppelen</string>
+    <string name="LinkAccountScreen__copy_linking_code">Koppelingscode kopiëren</string>
+    <string name="LinkAccountScreen__code_copied">Code gekopieerd</string>
+    <string name="LinkAccountScreen__paste_linking_code_instructions">Om te plakken in plaats van te scannen, open je op je primaire telefoon de Collie-instellingen en kies je “Gekoppelde apparaten” → “Een nieuw apparaat koppelen” → “Koppelen met code”.</string>
+    <string name="LinkAccountScreen__keep_linking_code_open">Houd dit scherm open. Codes verlopen, dus kopieer zo nodig een nieuwe. Gebruik deze code alleen om je eigen apparaat te koppelen.</string>
+    <string name="LinkAccountScreen__mirror">QR op computer tonen</string>
+    <string name="LinkAccountScreen__mirror_scan">Scan de tijdelijke code in Collie Pack op je eigen vertrouwde computer. Hiermee stuur je je koppelingscode naar die computer.</string>
+    <string name="LinkAccountScreen__mirror_permission">Geef cameratoegang om de tijdelijke code in Collie Pack te scannen.</string>
+    <string name="LinkAccountScreen__mirror_failed">Kon de code niet tonen. Controleer of beide apparaten op dezelfde wifi zitten en scan een nieuwe Collie Pack-code.</string>
+    <string name="LinkAccountScreen__mirror_sending">Koppelingscode verzenden…</string>
+    <string name="LinkAccountScreen__mirror_sent">Controleer of Collie Pack %1$s toont. Als het overeenkomt, open je Molly of Signal op deze telefoon en scan je de nieuwe QR-code onder Gekoppelde apparaten. Keer daarna terug naar Collie.</string>
+    <string name="LinkAccountScreen__open_primary_app">Open Molly, Signal of Collie op je primaire telefoon.</string>
+    <string name="LinkAccountScreen__open_primary_settings">Tik op je profielfoto om Instellingen te openen.</string>
+    <string name="LinkAccountScreen__scan_from_primary">Tik onder “Gekoppelde apparaten” op + en scan de QR-code. Gebruik op dezelfde telefoon eerst “QR op computer tonen”.</string>
+</resources>

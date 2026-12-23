@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="LinkAccountScreen__link_this_device">Yhdistä tämä laite</string>
+    <string name="LinkAccountScreen__copy_linking_code">Kopioi yhdistämiskoodi</string>
+    <string name="LinkAccountScreen__code_copied">Koodi kopioitu</string>
+    <string name="LinkAccountScreen__paste_linking_code_instructions">Jos haluat liittää skannaamisen sijaan, avaa pääpuhelimessasi Collien asetukset ja siirry kohtaan ”Yhdistetyt laitteet” → ”Yhdistä uusi laite” → ”Yhdistä koodilla”.</string>
+    <string name="LinkAccountScreen__keep_linking_code_open">Pidä tämä näyttö auki. Koodit vanhenevat, joten kopioi uusi tarvittaessa. Käytä tätä koodia vain oman laitteesi yhdistämiseen.</string>
+    <string name="LinkAccountScreen__mirror">Näytä QR tietokoneella</string>
+    <string name="LinkAccountScreen__mirror_scan">Skannaa väliaikainen koodi Collie Packissa omalla luotetulla tietokoneellasi. Tämä lähettää yhdistämiskoodisi kyseiselle tietokoneelle.</string>
+    <string name="LinkAccountScreen__mirror_permission">Salli kameran käyttö skannataksesi väliaikaisen koodin Collie Packissa.</string>
+    <string name="LinkAccountScreen__mirror_failed">Koodia ei voitu näyttää. Tarkista, että molemmat laitteet ovat samassa Wi-Fi-verkossa, ja skannaa uusi Collie Pack -koodi.</string>
+    <string name="LinkAccountScreen__mirror_sending">Lähetetään yhdistämiskoodia…</string>
+    <string name="LinkAccountScreen__mirror_sent">Varmista, että Collie Pack näyttää %1$s. Jos se täsmää, avaa Molly tai Signal tässä puhelimessa ja skannaa uusi QR-koodi kohdasta Yhdistetyt laitteet. Palaa sitten Collieen.</string>
+    <string name="LinkAccountScreen__open_primary_app">Avaa Molly, Signal tai Collie pääpuhelimellasi.</string>
+    <string name="LinkAccountScreen__open_primary_settings">Avaa Asetukset napauttamalla profiilikuvaasi.</string>
+    <string name="LinkAccountScreen__scan_from_primary">Napauta kohdassa ”Yhdistetyt laitteet” + ja skannaa QR-koodi. Käytä tässä samassa puhelimessa ensin ”Näytä QR tietokoneella”.</string>
+</resources>

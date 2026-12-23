@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="user_palette_name_blue_tonal_spot">青</string>
+    <string name="user_palette_name_teal_vibrant">青緑</string>
+    <string name="user_palette_name_plum_expressive">プラム</string>
+    <string name="user_palette_name_slate_neutral">スレート</string>
+</resources>

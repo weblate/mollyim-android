@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaViewerScreen__remove_attachment">Удалить вложение, оставить сообщение</string>
+    <string name="MediaViewerScreen__remove_attachment_title">Удалить вложение?</string>
+    <string name="MediaViewerScreen__remove_attachment_message">Удалить это вложение из сообщения на этом устройстве? Само сообщение, текст и реакции сохранятся с пометкой об удалённом вложении.\n\nЭто действие нельзя отменить здесь. Копии на других устройствах, в других сообщениях, в истории изменений и в существующих резервных копиях сохранятся.</string>
+    <string name="MediaViewerScreen__remove">Удалить вложение</string>
+    <string name="MediaViewerScreen__removing_attachment">Удаление вложения</string>
+</resources>

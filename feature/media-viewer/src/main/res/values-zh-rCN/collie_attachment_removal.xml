@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaViewerScreen__remove_attachment">删除附件，保留消息</string>
+    <string name="MediaViewerScreen__remove_attachment_title">删除附件？</string>
+    <string name="MediaViewerScreen__remove_attachment_message">要从此设备上的消息中删除此附件吗？消息、文本和回应将会保留，并显示附件已删除的标记。\n\n此操作在此处无法撤销。其他设备、其他消息、编辑历史记录以及现有备份中的副本将予以保留。</string>
+    <string name="MediaViewerScreen__remove">删除附件</string>
+    <string name="MediaViewerScreen__removing_attachment">正在删除附件</string>
+</resources>

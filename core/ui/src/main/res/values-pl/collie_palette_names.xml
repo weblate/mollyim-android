@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="user_palette_name_blue_tonal_spot">Niebieski</string>
+    <string name="user_palette_name_teal_vibrant">Turkusowy</string>
+    <string name="user_palette_name_plum_expressive">Śliwkowy</string>
+    <string name="user_palette_name_slate_neutral">Łupkowy</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaViewerScreen__remove_attachment">Quitar archivo adjunto y mantener el mensaje</string>
+    <string name="MediaViewerScreen__remove_attachment_title">¿Quitar archivo adjunto?</string>
+    <string name="MediaViewerScreen__remove_attachment_message">¿Quitar este archivo adjunto de su mensaje en este dispositivo? El mensaje, el texto y las reacciones se mantendrán, con un marcador que indica que se quitó el adjunto.\n\nEsta acción no se puede deshacer aquí. Se conservan las copias en otros dispositivos, en otros mensajes, en el historial de ediciones y en las copias de seguridad existentes.</string>
+    <string name="MediaViewerScreen__remove">Quitar archivo adjunto</string>
+    <string name="MediaViewerScreen__removing_attachment">Quitando archivo adjunto</string>
+</resources>

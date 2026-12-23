@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="LinkAccountScreen__link_this_device">ਇਸ ਡਿਵਾਈਸ ਨੂੰ ਲਿੰਕ ਕਰੋ</string>
+    <string name="LinkAccountScreen__copy_linking_code">ਲਿੰਕਿੰਗ ਕੋਡ ਕਾਪੀ ਕਰੋ</string>
+    <string name="LinkAccountScreen__code_copied">ਕੋਡ ਕਾਪੀ ਹੋ ਗਿਆ</string>
+    <string name="LinkAccountScreen__paste_linking_code_instructions">ਸਕੈਨ ਕਰਨ ਦੀ ਬਜਾਏ ਪੇਸਟ ਕਰਨ ਲਈ, ਆਪਣੇ ਮੁੱਖ ਫ਼ੋਨ \'ਤੇ Collie ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ, ਫਿਰ “ਲਿੰਕ ਕੀਤੀਆਂ ਡਿਵਾਈਸਾਂ” → “ਨਵਾਂ ਡਿਵਾਈਸ ਲਿੰਕ ਕਰੋ” → “ਕੋਡ ਨਾਲ ਲਿੰਕ ਕਰੋ”।</string>
+    <string name="LinkAccountScreen__keep_linking_code_open">ਇਹ ਸਕ੍ਰੀਨ ਖੁੱਲ੍ਹੀ ਰੱਖੋ। ਕੋਡ ਦੀ ਮਿਆਦ ਪੁੱਗ ਜਾਂਦੀ ਹੈ, ਇਸ ਲਈ ਲੋੜ ਪੈਣ \'ਤੇ ਨਵਾਂ ਕੋਡ ਕਾਪੀ ਕਰੋ। ਇਸ ਕੋਡ ਦੀ ਵਰਤੋਂ ਸਿਰਫ਼ ਆਪਣੇ ਹੀ ਡਿਵਾਈਸ ਨੂੰ ਲਿੰਕ ਕਰਨ ਲਈ ਕਰੋ।</string>
+    <string name="LinkAccountScreen__mirror">ਕੰਪਿਊਟਰ \'ਤੇ QR ਦਿਖਾਓ</string>
+    <string name="LinkAccountScreen__mirror_scan">ਆਪਣੇ ਭਰੋਸੇਯੋਗ ਕੰਪਿਊਟਰ \'ਤੇ Collie Pack ਵਿੱਚ ਅਸਥਾਈ ਕੋਡ ਸਕੈਨ ਕਰੋ। ਇਹ ਤੁਹਾਡਾ ਲਿੰਕਿੰਗ ਕੋਡ ਉਸ ਕੰਪਿਊਟਰ ਨੂੰ ਭੇਜਦਾ ਹੈ।</string>
+    <string name="LinkAccountScreen__mirror_permission">Collie Pack ਵਿੱਚ ਅਸਥਾਈ ਕੋਡ ਸਕੈਨ ਕਰਨ ਲਈ ਕੈਮਰੇ ਦੀ ਪਹੁੰਚ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ।</string>
+    <string name="LinkAccountScreen__mirror_failed">ਕੋਡ ਦਿਖਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਜਾਂਚ ਕਰੋ ਕਿ ਦੋਵੇਂ ਡਿਵਾਈਸ ਇੱਕੋ Wi-Fi \'ਤੇ ਹਨ ਅਤੇ ਨਵਾਂ Collie Pack ਕੋਡ ਸਕੈਨ ਕਰੋ।</string>
+    <string name="LinkAccountScreen__mirror_sending">ਲਿੰਕਿੰਗ ਕੋਡ ਭੇਜਿਆ ਜਾ ਰਿਹਾ ਹੈ…</string>
+    <string name="LinkAccountScreen__mirror_sent">ਜਾਂਚ ਕਰੋ ਕਿ Collie Pack %1$s ਦਿਖਾਉਂਦਾ ਹੈ। ਜੇਕਰ ਇਹ ਮੇਲ ਖਾਂਦਾ ਹੈ, ਤਾਂ ਇਸ ਫ਼ੋਨ \'ਤੇ Molly ਜਾਂ Signal ਖੋਲ੍ਹੋ ਅਤੇ ਲਿੰਕ ਕੀਤੀਆਂ ਡਿਵਾਈਸਾਂ ਦੇ ਹੇਠਾਂ ਨਵਾਂ QR ਸਕੈਨ ਕਰੋ। ਫਿਰ Collie \'ਤੇ ਵਾਪਸ ਆਓ।</string>
+    <string name="LinkAccountScreen__open_primary_app">ਆਪਣੇ ਮੁੱਖ ਫ਼ੋਨ \'ਤੇ Molly, Signal ਜਾਂ Collie ਖੋਲ੍ਹੋ।</string>
+    <string name="LinkAccountScreen__open_primary_settings">ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹਣ ਲਈ ਆਪਣੀ ਪ੍ਰੋਫਾਈਲ ਤਸਵੀਰ \'ਤੇ ਟੈਪ ਕਰੋ।</string>
+    <string name="LinkAccountScreen__scan_from_primary">“ਲਿੰਕ ਕੀਤੀਆਂ ਡਿਵਾਈਸਾਂ” ਦੇ ਹੇਠਾਂ, + \'ਤੇ ਟੈਪ ਕਰੋ ਅਤੇ QR ਕੋਡ ਸਕੈਨ ਕਰੋ। ਇਸੇ ਫ਼ੋਨ \'ਤੇ, ਪਹਿਲਾਂ “ਕੰਪਿਊਟਰ \'ਤੇ QR ਦਿਖਾਓ” ਵਰਤੋ।</string>
+</resources>

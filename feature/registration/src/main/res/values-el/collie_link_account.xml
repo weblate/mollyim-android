@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="LinkAccountScreen__link_this_device">Σύνδεση αυτής της συσκευής</string>
+    <string name="LinkAccountScreen__copy_linking_code">Αντιγραφή κωδικού σύνδεσης</string>
+    <string name="LinkAccountScreen__code_copied">Ο κωδικός αντιγράφηκε</string>
+    <string name="LinkAccountScreen__paste_linking_code_instructions">Για να επικολλήσεις αντί να σαρώσεις, άνοιξε τις Ρυθμίσεις του Collie στο κύριο τηλέφωνό σου και μετά «Συνδεμένες συσκευές» → «Σύνδεση νέας συσκευής» → «Σύνδεση με κωδικό».</string>
+    <string name="LinkAccountScreen__keep_linking_code_open">Κράτα αυτή την οθόνη ανοιχτή. Οι κωδικοί λήγουν, οπότε αντίγραψε έναν νέο αν χρειαστεί. Χρησιμοποίησε αυτόν τον κωδικό μόνο για να συνδέσεις τη δική σου συσκευή.</string>
+    <string name="LinkAccountScreen__mirror">Εμφάνιση QR στον υπολογιστή</string>
+    <string name="LinkAccountScreen__mirror_scan">Σάρωσε τον προσωρινό κωδικό στο Collie Pack στον δικό σου αξιόπιστο υπολογιστή. Αυτό στέλνει τον κωδικό σύνδεσής σου σε αυτόν τον υπολογιστή.</string>
+    <string name="LinkAccountScreen__mirror_permission">Επίτρεψε την πρόσβαση στην κάμερα για να σαρώσεις τον προσωρινό κωδικό στο Collie Pack.</string>
+    <string name="LinkAccountScreen__mirror_failed">Δεν ήταν δυνατή η εμφάνιση του κωδικού. Έλεγξε ότι και οι δύο συσκευές βρίσκονται στο ίδιο Wi-Fi και σάρωσε έναν νέο κωδικό Collie Pack.</string>
+    <string name="LinkAccountScreen__mirror_sending">Αποστολή κωδικού σύνδεσης…</string>
+    <string name="LinkAccountScreen__mirror_sent">Έλεγξε ότι το Collie Pack εμφανίζει %1$s. Αν ταιριάζει, άνοιξε το Molly ή το Signal σε αυτό το τηλέφωνο και σάρωσε το νέο QR στις Συνδεμένες συσκευές. Μετά επέστρεψε στο Collie.</string>
+    <string name="LinkAccountScreen__open_primary_app">Άνοιξε το Molly, το Signal ή το Collie στο κύριο τηλέφωνό σου.</string>
+    <string name="LinkAccountScreen__open_primary_settings">Πάτα τη φωτογραφία προφίλ σου για να ανοίξεις τις Ρυθμίσεις.</string>
+    <string name="LinkAccountScreen__scan_from_primary">Στις «Συνδεμένες συσκευές», πάτα + και σάρωσε τον κωδικό QR. Σε αυτό το ίδιο τηλέφωνο, χρησιμοποίησε πρώτα «Εμφάνιση QR στον υπολογιστή».</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaViewerScreen__remove_attachment">הסרת קובץ מצורף, השארת ההודעה</string>
+    <string name="MediaViewerScreen__remove_attachment_title">להסיר את הקובץ המצורף?</string>
+    <string name="MediaViewerScreen__remove_attachment_message">להסיר את הקובץ המצורף מההודעה שלו במכשיר הזה? ההודעה, הטקסט והתגובות יישארו, עם סימון שהקובץ המצורף הוסר.\n\nלא ניתן לבטל פעולה זו כאן. עותקים במכשירים אחרים, בהודעות אחרות, בהיסטוריית העריכה ובגיבויים קיימים יישמרו.</string>
+    <string name="MediaViewerScreen__remove">הסרת קובץ מצורף</string>
+    <string name="MediaViewerScreen__removing_attachment">מסיר קובץ מצורף</string>
+</resources>

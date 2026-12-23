@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="LinkAccountScreen__link_this_device">Länka den här enheten</string>
+    <string name="LinkAccountScreen__copy_linking_code">Kopiera länkningskod</string>
+    <string name="LinkAccountScreen__code_copied">Kod kopierad</string>
+    <string name="LinkAccountScreen__paste_linking_code_instructions">För att klistra in i stället för att skanna öppnar du Collies inställningar på din primära telefon och går till ”Länkade enheter” → ”Länka en ny enhet” → ”Länka med kod”.</string>
+    <string name="LinkAccountScreen__keep_linking_code_open">Håll den här skärmen öppen. Koder löper ut, så kopiera en ny vid behov. Använd bara den här koden för att länka din egen enhet.</string>
+    <string name="LinkAccountScreen__mirror">Visa QR på dator</string>
+    <string name="LinkAccountScreen__mirror_scan">Skanna den tillfälliga koden i Collie Pack på din egen betrodda dator. Det här skickar din länkningskod till den datorn.</string>
+    <string name="LinkAccountScreen__mirror_permission">Tillåt kameraåtkomst för att skanna den tillfälliga koden i Collie Pack.</string>
+    <string name="LinkAccountScreen__mirror_failed">Kunde inte visa koden. Kontrollera att båda enheterna är på samma Wi-Fi och skanna en ny Collie Pack-kod.</string>
+    <string name="LinkAccountScreen__mirror_sending">Skickar länkningskod…</string>
+    <string name="LinkAccountScreen__mirror_sent">Kontrollera att Collie Pack visar %1$s. Om det stämmer öppnar du Molly eller Signal på den här telefonen och skannar den nya QR-koden under Länkade enheter. Återvänd sedan till Collie.</string>
+    <string name="LinkAccountScreen__open_primary_app">Öppna Molly, Signal eller Collie på din primära telefon.</string>
+    <string name="LinkAccountScreen__open_primary_settings">Tryck på din profilbild för att öppna Inställningar.</string>
+    <string name="LinkAccountScreen__scan_from_primary">Tryck på + under ”Länkade enheter” och skanna QR-koden. På samma telefon använder du ”Visa QR på dator” först.</string>
+</resources>

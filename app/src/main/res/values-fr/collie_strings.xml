@@ -90,4 +90,12 @@
     <string name="ConversationSettings__collie_section_title">Collie</string>
     <string name="ConversationSettings__collie_section_footer">Ces paramètres s’appliquent uniquement à cette conversation sur cet appareil.</string>
     <string name="CollieStarredMessages__unstar">Retirer des favoris</string>
+    <string name="Conversation_history_scrubber">Position dans l’historique de la conversation</string>
+    <string name="PassphrasePromptActivity_device_must_be_unlocked">Déverrouillez votre appareil, puis réessayez.</string>
+    <string name="PassphrasePromptActivity_key_unavailable">Impossible d’accéder à la clé de la phrase secrète. Réessayez.</string>
+    <string name="PassphrasePromptActivity_persistence_uncertain">Collie n’a pas pu confirmer l’état de la phrase secrète. Fermez puis rouvrez l’application avant de réessayer.</string>
+    <string name="PassphrasePromptActivity_persistence_failed">Collie n’a pas pu enregistrer la modification de la phrase secrète. Votre paramètre précédent est inchangé ; réessayez.</string>
+    <string name="CollieNotificationChannel_reactions">Réactions</string>
+    <string name="ChatColorSelectionFragment__system">Système</string>
+    <string name="AvatarPickerFragment__file">Fichiers</string>
 </resources>

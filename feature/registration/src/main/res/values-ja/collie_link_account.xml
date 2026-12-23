@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="LinkAccountScreen__link_this_device">この端末をリンク</string>
+    <string name="LinkAccountScreen__copy_linking_code">リンクコードをコピー</string>
+    <string name="LinkAccountScreen__code_copied">コードをコピーしました</string>
+    <string name="LinkAccountScreen__paste_linking_code_instructions">スキャンせずに貼り付ける場合は、メインのスマートフォンでCollieの設定を開き、「リンク済み端末」→「新しい端末をリンク」→「コードでリンク」を選択してください。</string>
+    <string name="LinkAccountScreen__keep_linking_code_open">この画面を開いたままにしてください。コードには有効期限があるため、必要であれば新しいコードをコピーしてください。このコードは自分の端末をリンクする場合のみ使用してください。</string>
+    <string name="LinkAccountScreen__mirror">パソコンにQRを表示</string>
+    <string name="LinkAccountScreen__mirror_scan">信頼できるご自身のパソコン上のCollie Packに表示された一時コードをスキャンしてください。これにより、リンクコードがそのパソコンに送信されます。</string>
+    <string name="LinkAccountScreen__mirror_permission">Collie Packの一時コードをスキャンするため、カメラへのアクセスを許可してください。</string>
+    <string name="LinkAccountScreen__mirror_failed">コードを表示できませんでした。両方の端末が同じWi-Fiに接続されていることを確認し、Collie Packの新しいコードをスキャンしてください。</string>
+    <string name="LinkAccountScreen__mirror_sending">リンクコードを送信中…</string>
+    <string name="LinkAccountScreen__mirror_sent">Collie Packに%1$sが表示されていることを確認してください。一致している場合は、このスマートフォンでMollyまたはSignalを開き、「リンク済み端末」から新しいQRコードをスキャンして、Collieに戻ってください。</string>
+    <string name="LinkAccountScreen__open_primary_app">メインのスマートフォンでMolly、Signal、またはCollieを開いてください。</string>
+    <string name="LinkAccountScreen__open_primary_settings">プロフィール写真をタップして設定を開いてください。</string>
+    <string name="LinkAccountScreen__scan_from_primary">「リンク済み端末」で+をタップし、QRコードをスキャンしてください。このスマートフォン自身でリンクする場合は、先に「パソコンにQRを表示」を使用してください。</string>
+</resources>

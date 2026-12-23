@@ -90,4 +90,12 @@
     <string name="ConversationSettings__collie_section_title">Collie</string>
     <string name="ConversationSettings__collie_section_footer">Queste impostazioni valgono solo per questa chat su questo dispositivo.</string>
     <string name="CollieStarredMessages__unstar">Rimuovi stella</string>
+    <string name="Conversation_history_scrubber">Posizione nella cronologia della conversazione</string>
+    <string name="PassphrasePromptActivity_device_must_be_unlocked">Sblocca il dispositivo e riprova.</string>
+    <string name="PassphrasePromptActivity_key_unavailable">Impossibile accedere alla chiave della frase d\'accesso. Riprova.</string>
+    <string name="PassphrasePromptActivity_persistence_uncertain">Collie non è riuscito a confermare lo stato della frase d\'accesso. Chiudi e riapri l\'app prima di riprovare.</string>
+    <string name="PassphrasePromptActivity_persistence_failed">Collie non è riuscito a salvare la modifica della frase d\'accesso. L\'impostazione precedente non è cambiata; riprova.</string>
+    <string name="CollieNotificationChannel_reactions">Reazioni</string>
+    <string name="ChatColorSelectionFragment__system">Sistema</string>
+    <string name="AvatarPickerFragment__file">File</string>
 </resources>

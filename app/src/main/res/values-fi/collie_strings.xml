@@ -90,4 +90,12 @@
     <string name="ConversationSettings__collie_section_title">Collie</string>
     <string name="ConversationSettings__collie_section_footer">Nämä asetukset koskevat vain tätä keskustelua tässä laitteessa.</string>
     <string name="CollieStarredMessages__unstar">Poista tähti</string>
+    <string name="Conversation_history_scrubber">Keskusteluhistorian sijainti</string>
+    <string name="PassphrasePromptActivity_device_must_be_unlocked">Avaa laitteen lukitus ja yritä uudelleen.</string>
+    <string name="PassphrasePromptActivity_key_unavailable">Tunnuslauseen avainta ei voitu käyttää. Yritä uudelleen.</string>
+    <string name="PassphrasePromptActivity_persistence_uncertain">Collie ei voinut vahvistaa tunnuslauseen tilaa. Sulje sovellus ja avaa se uudelleen ennen kuin yrität uudelleen.</string>
+    <string name="PassphrasePromptActivity_persistence_failed">Collie ei voinut tallentaa tunnuslauseen muutosta. Aiempi tunnuslauseasetus ei muuttunut; yritä uudelleen.</string>
+    <string name="CollieNotificationChannel_reactions">Reaktiot</string>
+    <string name="ChatColorSelectionFragment__system">Järjestelmä</string>
+    <string name="AvatarPickerFragment__file">Tiedostot</string>
 </resources>

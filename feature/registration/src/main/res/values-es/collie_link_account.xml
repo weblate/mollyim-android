@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="LinkAccountScreen__link_this_device">Vincular este dispositivo</string>
+    <string name="LinkAccountScreen__copy_linking_code">Copiar código de vinculación</string>
+    <string name="LinkAccountScreen__code_copied">Código copiado</string>
+    <string name="LinkAccountScreen__paste_linking_code_instructions">Para pegar en lugar de escanear, abre los Ajustes de Collie en tu teléfono principal y ve a “Dispositivos vinculados” → “Vincular un nuevo dispositivo” → “Vincular con código”.</string>
+    <string name="LinkAccountScreen__keep_linking_code_open">Mantén esta pantalla abierta. Los códigos caducan, así que copia uno nuevo si hace falta. Usa este código solo para vincular tu propio dispositivo.</string>
+    <string name="LinkAccountScreen__mirror">Mostrar QR en el ordenador</string>
+    <string name="LinkAccountScreen__mirror_scan">Escanea el código temporal en Collie Pack en tu ordenador de confianza. Esto envía tu código de vinculación a ese ordenador.</string>
+    <string name="LinkAccountScreen__mirror_permission">Permite el acceso a la cámara para escanear el código temporal en Collie Pack.</string>
+    <string name="LinkAccountScreen__mirror_failed">No se ha podido mostrar el código. Comprueba que ambos dispositivos estén en la misma red Wi-Fi y escanea un código nuevo de Collie Pack.</string>
+    <string name="LinkAccountScreen__mirror_sending">Enviando código de vinculación…</string>
+    <string name="LinkAccountScreen__mirror_sent">Comprueba que Collie Pack muestre %1$s. Si coincide, abre Molly o Signal en este teléfono y escanea el nuevo QR en Dispositivos vinculados. Después vuelve a Collie.</string>
+    <string name="LinkAccountScreen__open_primary_app">Abre Molly, Signal o Collie en tu teléfono principal.</string>
+    <string name="LinkAccountScreen__open_primary_settings">Toca tu foto de perfil para abrir Ajustes.</string>
+    <string name="LinkAccountScreen__scan_from_primary">En “Dispositivos vinculados”, toca + y escanea el código QR. En este mismo teléfono, usa primero “Mostrar QR en el ordenador”.</string>
+</resources>

@@ -90,4 +90,12 @@
     <string name="ConversationSettings__collie_section_title">Collie</string>
     <string name="ConversationSettings__collie_section_footer">Te ustawienia dotyczą tylko tego czatu na tym urządzeniu.</string>
     <string name="CollieStarredMessages__unstar">Usuń gwiazdkę</string>
+    <string name="Conversation_history_scrubber">Pozycja w historii rozmowy</string>
+    <string name="PassphrasePromptActivity_device_must_be_unlocked">Odblokuj urządzenie, a następnie spróbuj ponownie.</string>
+    <string name="PassphrasePromptActivity_key_unavailable">Nie udało się uzyskać dostępu do klucza hasła. Spróbuj ponownie.</string>
+    <string name="PassphrasePromptActivity_persistence_uncertain">Collie nie może potwierdzić stanu hasła. Zamknij i ponownie otwórz aplikację przed kolejną próbą.</string>
+    <string name="PassphrasePromptActivity_persistence_failed">Collie nie może zapisać zmiany hasła. Poprzednie ustawienie hasła nie zostało zmienione; spróbuj ponownie.</string>
+    <string name="CollieNotificationChannel_reactions">Reakcje</string>
+    <string name="ChatColorSelectionFragment__system">Systemowy</string>
+    <string name="AvatarPickerFragment__file">Pliki</string>
 </resources>

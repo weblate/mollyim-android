@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaViewerScreen__remove_attachment">Bain an ceangaltán, coinnigh an teachtaireacht</string>
+    <string name="MediaViewerScreen__remove_attachment_title">An ceangaltán a bhaint?</string>
+    <string name="MediaViewerScreen__remove_attachment_message">An ceangaltán seo a bhaint óna theachtaireacht ar an ngléas seo? Fanfaidh an teachtaireacht, an téacs agus na himoibrithe, le marcóir gur baineadh an ceangaltán.\n\nNí féidir é seo a chealú anseo. Coimeádtar cóipeanna ar ghléasanna eile, i dteachtaireachtaí eile, i stair eagarthóireachta agus i gcúltacaí atá ann cheana.</string>
+    <string name="MediaViewerScreen__remove">Bain an ceangaltán</string>
+    <string name="MediaViewerScreen__removing_attachment">An ceangaltán á bhaint</string>
+</resources>

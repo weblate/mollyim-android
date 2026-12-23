@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="user_palette_name_blue_tonal_spot">Blauw</string>
+    <string name="user_palette_name_teal_vibrant">Blauwgroen</string>
+    <string name="user_palette_name_plum_expressive">Pruim</string>
+    <string name="user_palette_name_slate_neutral">Leisteen</string>
+</resources>

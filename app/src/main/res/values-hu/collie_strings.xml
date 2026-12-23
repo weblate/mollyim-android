@@ -90,4 +90,12 @@
     <string name="ConversationSettings__collie_section_title">Collie</string>
     <string name="ConversationSettings__collie_section_footer">Ezek a beállítások csak erre a csevegésre vonatkoznak ezen az eszközön.</string>
     <string name="CollieStarredMessages__unstar">Csillag törlése</string>
+    <string name="Conversation_history_scrubber">Csevegési előzmények pozíciója</string>
+    <string name="PassphrasePromptActivity_device_must_be_unlocked">Oldd fel az eszközödet, majd próbáld újra.</string>
+    <string name="PassphrasePromptActivity_key_unavailable">Nem sikerült hozzáférni a jelmondat kulcsához. Próbáld újra.</string>
+    <string name="PassphrasePromptActivity_persistence_uncertain">A Collie nem tudta megerősíteni a jelmondat állapotát. Zárd be, majd nyisd meg újra az alkalmazást, mielőtt újra próbálod.</string>
+    <string name="PassphrasePromptActivity_persistence_failed">A Collie nem tudta menteni a jelmondat módosítását. A korábbi jelmondat-beállítás változatlan maradt; próbáld újra.</string>
+    <string name="CollieNotificationChannel_reactions">Reakciók</string>
+    <string name="ChatColorSelectionFragment__system">Rendszer</string>
+    <string name="AvatarPickerFragment__file">Fájlok</string>
 </resources>

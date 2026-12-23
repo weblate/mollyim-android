@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="LinkAccountScreen__link_this_device">Ühenda see seade</string>
+    <string name="LinkAccountScreen__copy_linking_code">Kopeeri ühendamiskood</string>
+    <string name="LinkAccountScreen__code_copied">Kood kopeeritud</string>
+    <string name="LinkAccountScreen__paste_linking_code_instructions">Skannimise asemel kleepimiseks ava põhitelefonis Collie sätted ja vali „Ühendatud seadmed“ → „Ühenda uus seade“ → „Ühenda koodiga“.</string>
+    <string name="LinkAccountScreen__keep_linking_code_open">Hoia see ekraan lahti. Koodid aeguvad, nii et kopeeri vajadusel uus. Kasuta seda koodi ainult oma seadme ühendamiseks.</string>
+    <string name="LinkAccountScreen__mirror">Kuva QR arvutis</string>
+    <string name="LinkAccountScreen__mirror_scan">Skanni Collie Packi ajutine kood oma usaldusväärses arvutis. See saadab sinu ühendamiskoodi sellesse arvutisse.</string>
+    <string name="LinkAccountScreen__mirror_permission">Luba kaamerale juurdepääs, et skannida Collie Packi ajutist koodi.</string>
+    <string name="LinkAccountScreen__mirror_failed">Koodi ei saanud kuvada. Kontrolli, et mõlemad seadmed oleksid samas Wi-Fi-võrgus, ja skanni uus Collie Packi kood.</string>
+    <string name="LinkAccountScreen__mirror_sending">Ühendamiskoodi saatmine…</string>
+    <string name="LinkAccountScreen__mirror_sent">Kontrolli, et Collie Pack kuvab %1$s. Kui see klapib, ava selles telefonis Molly või Signal ja skanni uus QR-kood jaotises Ühendatud seadmed. Seejärel naase Collie’sse.</string>
+    <string name="LinkAccountScreen__open_primary_app">Ava põhitelefonis Molly, Signal või Collie.</string>
+    <string name="LinkAccountScreen__open_primary_settings">Puuduta oma profiilipilti, et avada Sätted.</string>
+    <string name="LinkAccountScreen__scan_from_primary">Puuduta jaotises „Ühendatud seadmed“ + ja skanni QR-kood. Samas telefonis kasuta esmalt „Kuva QR arvutis“.</string>
+</resources>
