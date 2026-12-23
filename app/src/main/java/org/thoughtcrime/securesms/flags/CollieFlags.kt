@@ -185,9 +185,9 @@ object CollieFlags {
   val multipleAccounts: Boolean
     get() = BuildConfig.TRAILBLAZER_BETA
 
-  /** Gates expanded multi-row message reactions and message-sender pill highlighting in TrailBlazer Beta. */
+  /** Enables expanded multi-row message reactions and message-sender pill highlighting in both Collie editions. */
   val expandedMessageReactions: Boolean
-    get() = BuildConfig.TRAILBLAZER_BETA
+    get() = true
 
   /** Gates configurable reaction notification channels, emoji classes, and per-chat/profile overrides in TrailBlazer Beta. */
   val reactionNotificationRules: Boolean
