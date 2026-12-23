@@ -41,10 +41,25 @@ class InviZiblePreferenceTest {
     assertEquals(0, settings().preferenceCount)
 
     installInviZible()
-    assertEquals(InviZiblePreference.PACKAGE, settings().getPreference(0).intent!!.component!!.packageName)
+    settings().getPreference(0).performClick()
+    assertEquals(InviZiblePreference.PACKAGE, shadowOf(application).nextStartedActivity.component!!.packageName)
 
     every { CollieFlags.inviZibleProxy } returns false
     assertEquals(0, settings().preferenceCount)
+  }
+
+  @Test
+  fun `tapping the shortcut after InviZible is uninstalled removes it`() {
+    mockkObject(CollieFlags)
+    every { CollieFlags.inviZibleProxy } returns true
+    installInviZible()
+    val settings = settings()
+
+    shadowOf(application.packageManager).removePackage(InviZiblePreference.PACKAGE)
+    shadowOf(application).checkActivities(true)
+    settings.getPreference(0).performClick()
+
+    assertEquals(0, settings.preferenceCount)
   }
 
   private fun settings(): PreferenceScreen {

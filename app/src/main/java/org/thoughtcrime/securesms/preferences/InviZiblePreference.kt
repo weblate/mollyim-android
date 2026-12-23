@@ -5,6 +5,7 @@
 
 package org.thoughtcrime.securesms.preferences
 
+import android.content.ActivityNotFoundException
 import android.graphics.Typeface
 import android.text.SpannableString
 import android.text.style.StyleSpan
@@ -36,7 +37,15 @@ object InviZiblePreference {
         isPersistent = false
         title = SpannableString(label).apply { setSpan(StyleSpan(Typeface.ITALIC), 0, length, 0) }
         setSummary(R.string.CollieInviZible__open_summary)
-        intent = launchIntent
+        setOnPreferenceClickListener { row ->
+          try {
+            context.startActivity(launchIntent)
+          } catch (_: ActivityNotFoundException) {
+            // InviZible was uninstalled while this screen was open.
+            group.removePreference(row)
+          }
+          true
+        }
       }
     )
   }
