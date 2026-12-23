@@ -1953,7 +1953,7 @@
   grid-column: 4;
   grid-row: 1;
   align-self: center;
-  grid-template-columns: minmax(0, 1.44fr) minmax(0, .86fr);
+  grid-template-columns: minmax(0, 1.24fr) minmax(126px, .96fr);
 }
 
 .arch-canvas.is-wired .arch-im-shell .arch-satellites {
