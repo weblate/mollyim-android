@@ -304,18 +304,17 @@ def build(out: Path, tag: str, repo: str, roadmap: list[dict] | None = None, don
         page.write_text(rendered, encoding="utf-8")
 
     # Every local file the page or stylesheet points at must exist.
-    css = (out / "assets" / "site.css").read_text(encoding="utf-8")
-    refs = [(out / "assets" / ref).resolve() for ref in re.findall(r"url\(([^)\"']+)\)", css)]
-    for page in out.rglob("*.html"):
-        for ref in re.findall(r'(?:href|src)="((?![a-zA-Z][a-zA-Z0-9+.-]*:|#)[^"]+)"', page.read_text(encoding="utf-8")):
-            target = ref.split("#", 1)[0].split("?", 1)[0]
-            if target:
-                refs.append((page.parent / target).resolve())
-    missing = [
-        os.path.relpath(ref, out)
-        for ref in refs
-        if (ref != out and out not in ref.parents) or (not ref.is_file() and not (ref / "index.html").is_file())
-    ]
+    refs = []
+    for source in [*(out / "assets").rglob("*.css"), *out.rglob("*.html")]:
+        text = source.read_text(encoding="utf-8")
+        found = [ref for _, ref in re.findall(r"url\((['\"]?)([^)'\"]+)\1\)", text)] if source.suffix == ".css" else re.findall(r'(?:href|src)="([^"]+)"', text)
+        for ref in found:
+            target = re.split("[?#]", ref.strip(), maxsplit=1)[0]
+            if target and not re.match(r"[a-zA-Z][a-zA-Z0-9+.-]*:", target):
+                refs.append((source.parent / target).resolve())
+    root = out.resolve()
+    missing = [os.path.relpath(ref, root) for ref in refs
+               if (ref != root and root not in ref.parents) or not (ref.is_file() or (ref / "index.html").is_file())]
     if missing:
         raise SystemExit(f"missing local files: {missing}")
     report_behind(pipeline.build(out, published=published))
