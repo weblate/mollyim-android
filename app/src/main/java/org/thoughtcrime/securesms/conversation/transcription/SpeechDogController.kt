@@ -128,7 +128,8 @@ internal class SpeechDogController(
     if (!matches(request, sessionId)) return
     callbacks.execute {
       try {
-        if (binding !== target || !runCatching { request.source.isCurrent() }.getOrDefault(false)) { cancel(); return@execute }
+        if (binding !== target || !matches(request, sessionId)) return@execute
+        if (!runCatching { request.source.isCurrent() }.getOrDefault(false)) { cancel(); return@execute }
         publish(target, request.epoch) {
           val prior = stateValue.value as? SpeechDogState.Transcribing
           if (binding === target && current.get() === request && prior?.source == request.source) {
