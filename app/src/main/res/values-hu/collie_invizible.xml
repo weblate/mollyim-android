@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieInviZible__open">InviZible megnyitása</string>
+    <string name="CollieInviZible__open_summary">Indítsd el ott a Tort, majd térj vissza, és ellenőrizd a kapcsolatot. Az InviZible alapértelmezett portja a 9050.</string>
+</resources>

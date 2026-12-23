@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieInviZible__open">InviZible-ஐத் திற</string>
+    <string name="CollieInviZible__open_summary">அங்கே Tor-ஐத் தொடங்கி, பின்னர் திரும்பி வந்து இணைப்பைச் சரிபார்க்கவும். InviZible-இன் இயல்புநிலை போர்ட் 9050.</string>
+</resources>

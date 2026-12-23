@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieInviZible__open">Buka InviZible</string>
+    <string name="CollieInviZible__open_summary">Mulai Tor di sana, lalu kembali dan periksa koneksi. Port default InviZible adalah 9050.</string>
+</resources>

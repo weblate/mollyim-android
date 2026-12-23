@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieInviZible__open">פתיחת InviZible</string>
+    <string name="CollieInviZible__open_summary">יש להפעיל שם את Tor, ואז לחזור ולבדוק את החיבור. הפתחה שמוגדרת כברירת מחדל ב־InviZible היא 9050.</string>
+</resources>

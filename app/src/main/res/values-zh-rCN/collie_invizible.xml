@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieInviZible__open">打开 InviZible</string>
+    <string name="CollieInviZible__open_summary">在 InviZible 中启动 Tor，然后返回此处检查连接。InviZible 的默认端口是 9050。</string>
+</resources>

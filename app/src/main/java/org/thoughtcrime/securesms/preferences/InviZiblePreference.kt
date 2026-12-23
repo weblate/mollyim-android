@@ -28,14 +28,14 @@ object InviZiblePreference {
     if (!CollieFlags.inviZibleProxy) return
     val context = group.context
     val launchIntent = context.packageManager.getLaunchIntentForPackage(PACKAGE) ?: return
-    val label = context.getString(R.string.NetworkPreferenceFragment_open_invizible)
+    val label = context.getString(R.string.CollieInviZible__open)
 
     group.addPreference(
       Preference(context).apply {
         key = "open_invizible"
         isPersistent = false
         title = SpannableString(label).apply { setSpan(StyleSpan(Typeface.ITALIC), 0, length, 0) }
-        setSummary(R.string.NetworkPreferenceFragment_open_invizible_summary)
+        setSummary(R.string.CollieInviZible__open_summary)
         intent = launchIntent
       }
     )

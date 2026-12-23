@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieInviZible__open">InviZible 열기</string>
+    <string name="CollieInviZible__open_summary">InviZible에서 Tor를 시작한 다음 돌아와서 연결을 확인하세요. InviZible의 기본 포트는 9050입니다.</string>
+</resources>

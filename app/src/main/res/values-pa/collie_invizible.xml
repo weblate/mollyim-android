@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieInviZible__open">InviZible ਖੋਲ੍ਹੋ</string>
+    <string name="CollieInviZible__open_summary">ਉੱਥੇ Tor ਸ਼ੁਰੂ ਕਰੋ, ਫਿਰ ਵਾਪਸ ਆ ਕੇ ਕਨੈਕਸ਼ਨ ਦੀ ਜਾਂਚ ਕਰੋ। InviZible ਦਾ ਡਿਫਾਲਟ ਪੋਰਟ 9050 ਹੈ।</string>
+</resources>

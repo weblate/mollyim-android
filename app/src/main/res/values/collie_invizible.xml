@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright 2026 Collie contributors
+  ~ SPDX-License-Identifier: AGPL-3.0-only
+  -->
+<resources>
+    <!-- A row in the SOCKS5 proxy settings that opens the InviZible app. InviZible is a product name; keep it as is. -->
+    <string name="CollieInviZible__open">Open InviZible</string>
+    <!-- Shown under "Open InviZible". "There" is the InviZible app. The connection is checked in Collie. -->
+    <string name="CollieInviZible__open_summary">Start Tor there, then come back and check the connection. InviZible\'s default port is 9050.</string>
+</resources>

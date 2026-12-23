@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieInviZible__open">InviZible\'ı aç</string>
+    <string name="CollieInviZible__open_summary">Tor\'u orada başlatın, sonra geri dönüp bağlantıyı kontrol edin. InviZible\'ın varsayılan bağlantı noktası 9050\'dir.</string>
+</resources>
