@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieInviZible__open">Abrir InviZible</string>
+    <string name="CollieInviZible__open_summary">Inicia Tor allí y luego vuelve y comprueba la conexión. El puerto predeterminado de InviZible es 9050.</string>
+</resources>

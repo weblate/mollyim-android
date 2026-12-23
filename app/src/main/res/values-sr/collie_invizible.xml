@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieInviZible__open">Отвори InviZible</string>
+    <string name="CollieInviZible__open_summary">Тамо покрените Tor, затим се вратите и проверите везу. Подразумевани порт за InviZible је 9050.</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieInviZible__open">Άνοιγμα InviZible</string>
+    <string name="CollieInviZible__open_summary">Ξεκίνησε εκεί το Tor, μετά επίστρεψε και έλεγξε τη σύνδεση. Η προεπιλεγμένη θύρα του InviZible είναι η 9050.</string>
+</resources>

@@ -78,6 +78,7 @@
 
     <queries>
         <package android:name="de.felixnuesse.extract" />
+        <package android:name="pan.alexander.tordnscrypt.stable" />
         <intent>
             <action android:name="android.intent.action.VIEW" />
             <data android:scheme="unifiedpush" />

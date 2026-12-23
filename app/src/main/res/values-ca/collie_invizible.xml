@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieInviZible__open">Obre InviZible</string>
+    <string name="CollieInviZible__open_summary">Inicia Tor allà, després torna i comprova la connexió. El port per defecte d\'InviZible és el 9050.</string>
+</resources>

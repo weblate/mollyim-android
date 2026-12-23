@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieInviZible__open">Відкрити InviZible</string>
+    <string name="CollieInviZible__open_summary">Запустіть там Tor, а потім поверніться й перевірте з\'єднання. Типовий порт InviZible — 9050.</string>
+</resources>

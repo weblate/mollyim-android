@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieInviZible__open">Avaa InviZible</string>
+    <string name="CollieInviZible__open_summary">Käynnistä Tor siellä, palaa sitten takaisin ja tarkista yhteys. InviZiblen oletusportti on 9050.</string>
+</resources>

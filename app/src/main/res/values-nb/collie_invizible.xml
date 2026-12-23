@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieInviZible__open">Åpne InviZible</string>
+    <string name="CollieInviZible__open_summary">Start Tor der, kom så tilbake og sjekk tilkoblingen. Standardporten til InviZible er 9050.</string>
+</resources>

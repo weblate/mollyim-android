@@ -159,6 +159,8 @@ public class NetworkPreferenceFragment extends PreferenceFragmentCompat {
       clearTestResult(networkState);
       return false;
     }));
+
+    InviZiblePreference.addTo(Objects.requireNonNull(socksPort.getParent()));
   }
 
   @Override

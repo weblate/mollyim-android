@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieInviZible__open">Mở InviZible</string>
+    <string name="CollieInviZible__open_summary">Khởi động Tor ở đó, rồi quay lại và kiểm tra kết nối. Cổng mặc định của InviZible là 9050.</string>
+</resources>

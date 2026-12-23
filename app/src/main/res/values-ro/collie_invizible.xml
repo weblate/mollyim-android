@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieInviZible__open">Deschide InviZible</string>
+    <string name="CollieInviZible__open_summary">Pornește Tor acolo, apoi revino și verifică conexiunea. Portul implicit al InviZible este 9050.</string>
+</resources>

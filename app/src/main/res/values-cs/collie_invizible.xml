@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieInviZible__open">Otevřít InviZible</string>
+    <string name="CollieInviZible__open_summary">Spusťte tam Tor, pak se vraťte a zkontrolujte připojení. Výchozí port InviZible je 9050.</string>
+</resources>

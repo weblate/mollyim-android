@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieInviZible__open">Atvērt InviZible</string>
+    <string name="CollieInviZible__open_summary">Palaidiet tur Tor, pēc tam atgriezieties un pārbaudiet savienojumu. InviZible noklusējuma ports ir 9050.</string>
+</resources>
