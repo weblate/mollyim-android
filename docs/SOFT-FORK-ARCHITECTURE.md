@@ -115,6 +115,7 @@ It distinguishes newly conflicted, removed, and shared conflicting paths;
 shared conflicts touched by the PR are compared for changed or additional textual
 conflict regions (non-text/missing evidence remains unknown). It does not execute
 candidate code or change refs. A clean textual replay is not evidence of
-semantic correctness. Record follow-up semantic repairs separately and hold
+semantic correctness. A summary of outcomes per lineage grade goes to stderr.
+The command exits nonzero if it found no samples or any replay failed. Record follow-up semantic repairs separately and hold
 out complete upgrade windows when tuning thresholds. Missing or failed replay
 is not a passing result.

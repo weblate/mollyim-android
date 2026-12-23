@@ -1,4 +1,7 @@
 """Grade ceilings and reproducible, side-effect-free Git replay fixtures."""
+from contextlib import redirect_stderr, redirect_stdout
+import io
+import json
 import subprocess
 import tempfile
 import unittest
@@ -206,6 +209,35 @@ class GitFixture(unittest.TestCase):
                 result = grade.analyze(fp, "HEAD", "HEAD")
         self.assertEqual(result["grade"], "?")
         self.assertIn("git fetch --unshallow", result["reason"])
+
+    def run_backtest(self, history):
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            status = backtest.main(["--history", history])
+        return status, [json.loads(line) for line in out.getvalue().splitlines()], err.getvalue()
+
+    def test_backtest_fails_without_samples_or_with_a_failed_replay(self):
+        status, results, errors = self.run_backtest(self.base)
+        self.assertEqual((status, results), (1, []))
+        self.assertIn("not a pass", errors)
+        self.git("switch", "-c", "feature")
+        self.write("B.kt", "fork\n")
+        self.commit("feature")
+        self.git("switch", "main")
+        self.git("merge", "--no-ff", "feature", "-m", "Merge pull request #7 from fork/feature")
+        self.git("switch", "signal")
+        self.write("B.kt", "upstream\n")
+        self.commit("signal v2")
+        self.git("switch", "main")
+        self.git("merge", "--no-ff", "-X", "ours", "signal", "-m", "Signal v2\n\nUpstream: signalapp/Signal-Android v2")
+        status, results, errors = self.run_backtest("main")
+        self.assertEqual(status, 0)
+        self.assertEqual([(r["pr"], r["lineage"], r["added"]) for r in results], [(7, "signal", ["B.kt"])])
+        self.assertIn('"added_conflicts": 1', errors)
+        with patch.object(backtest, "replay", side_effect=ValueError("broken replay")):
+            status, results, errors = self.run_backtest("main")
+        self.assertEqual((status, results[0]["error"]), (1, "broken replay"))
+        self.assertIn('"failed": 1', errors)
 
     def test_replay_distinguishes_inherited_from_added_conflict(self):
         self.git("switch", "-c", "future", "signal")

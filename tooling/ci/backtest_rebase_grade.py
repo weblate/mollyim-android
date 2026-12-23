@@ -20,7 +20,8 @@ def replay(base, upstream):
     # --no-messages removes the informational block so NUL records are only
     # the result tree and conflict names. The exit status distinguishes a
     # successful merge, a conflicted merge, and a real invocation error.
-    result = subprocess.run(["git", "-c", "core.hooksPath=/dev/null", "-c", "core.fsmonitor=false",
+    # Attributes come from the replayed revision, not the current checkout.
+    result = subprocess.run(["git", f"--attr-source={base}", "-c", "core.hooksPath=/dev/null", "-c", "core.fsmonitor=false",
                              "-c", "merge.conflictStyle=merge", "merge-tree", "--write-tree", "--name-only", "--no-messages", "-z", base, upstream],
                             cwd=fp.REPO, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     if result.returncode not in (0, 1):
@@ -122,15 +123,31 @@ def samples(history, per_window, windows):
             break
 
 
-def main():
+def summarize(results):
+    """Count outcomes per lineage grade. Only textual evidence, never a pass rate."""
+    grades = {}
+    for result in results:
+        if "error" in result:
+            continue
+        row = grades.setdefault(result["lineage_grade"], Counter(pairs=0, added_conflicts=0, changed_regions=0, unknown_regions=0))
+        row["pairs"] += 1
+        row["added_conflicts"] += bool(result["added"])
+        row["changed_regions"] += bool(result["shared_regions_changed"])
+        row["unknown_regions"] += bool(result["shared_regions_unknown"])
+    return {"pairs": len(results), "failed": sum("error" in result for result in results),
+            "ungraded": grades.get("?", Counter())["pairs"],
+            "by_lineage_grade": {g: dict(grades[g]) for g in (*grade.GRADES, "?") if g in grades}}
+
+
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--history", default="HEAD")
     parser.add_argument("--per-window", type=int, default=6)
     parser.add_argument("--windows", type=int, default=2)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if not (1 <= args.per_window <= 50 and 1 <= args.windows <= 10):
         parser.error("sample bounds exceeded")
-    cache = {}
+    cache, results = {}, []
     for sample in samples(fp.resolve(args.history), args.per_window, args.windows):
         print(f"PR #{sample['pr']} ({sample['lineage']}): predicting", file=sys.stderr, flush=True)
         try:
@@ -143,12 +160,18 @@ def main():
             outcome = compare(before, after)
             outcome["shared_touched"] = sorted((before & after) & set(fp.paths_between(sample["base"], sample["accepted"])))
             outcome.update(shared_region_outcomes(before_tree, after_tree, outcome["shared_touched"]))
-            print(json.dumps({**sample, "grade": report["grade"],
-                              "lineage_grade": report.get("lineages", {}).get(sample["lineage"], {}).get("grade", "?"),
-                              **outcome}, ensure_ascii=True), flush=True)
+            results.append({**sample, "grade": report["grade"],
+                            "lineage_grade": report.get("lineages", {}).get(sample["lineage"], {}).get("grade", "?"),
+                            **outcome})
         except (OSError, ValueError, subprocess.CalledProcessError) as error:
-            print(json.dumps({**sample, "error": str(error)}, ensure_ascii=True), flush=True)
+            results.append({**sample, "error": str(error)})
+        print(json.dumps(results[-1], ensure_ascii=True), flush=True)
+    summary = summarize(results)
+    print(json.dumps({"summary": summary}, ensure_ascii=True), file=sys.stderr)
+    if not results:
+        print("No replayable pull requests found; this is not a pass.", file=sys.stderr)
+    return 1 if not results or summary["failed"] else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
