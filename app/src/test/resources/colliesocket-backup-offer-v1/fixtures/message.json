@@ -1,0 +1,11 @@
+{
+  "protocol": "backup-offer/v1",
+  "offer_id": "77777777-7777-4777-8777-777777777777",
+  "receiver_id": "f0000000-0000-4000-8000-000000000002",
+  "instance": "second-instance",
+  "subscription_epoch": 1,
+  "import_id": "f0000000-0000-4000-8000-000000000003",
+  "issued_at": 1797991577,
+  "expires_at": 1797992167,
+  "offer": "{\"certificate\":\"MIIBoDCCASagAwIBAgIUPJEIfIE2kzcD/PlT+1uvCrSpteowCgYIKoZIzj0EAwMwITEfMB0GA1UEAwwWcmNnZW4gc2VsZiBzaWduZWQgY2VydDAgFw03NTAxMDEwMDAwMDBaGA80MDk2MDEwMTAwMDAwMFowITEfMB0GA1UEAwwWcmNnZW4gc2VsZiBzaWduZWQgY2VydDB2MBAGByqGSM49AgEGBSuBBAAiA2IABFVDe4E3RuEkMJCMBK47lmjikDKqBxSsDDxpnwxfi/8GjDvygVmbSFyzDOhYJB4tQJVmLKo5w9oIOOLwhyDd4XNtkQArnEDgw0kHWfGdNN6mKKsrvZlT8hs4VAe1eOyNe6MdMBswGQYDVR0RBBIwEIIOYmFya3VwLmludmFsaWQwCgYIKoZIzj0EAwMDaAAwZQIwE92MxYBMnMwRG0KQFC9C2DNGQXGp05C+6GL+8V+vd4P3K6KU61Z1MFoFiQEfXvANAjEAiFIPmihKmii4KSSOYap/IPoIUJWsftOguFo6UWhuIFOxDKowBStTwQDN5eqXLHbP\",\"collie_barkup_pairing\":1,\"expires_at\":\"2026-12-23T02:16:07Z\",\"routes\":[\"https://100.127.255.241:18083\",\"https://100.127.255.242:18083\",\"https://100.127.255.243:18083\",\"https://100.127.255.244:18083\",\"https://100.127.255.245:18083\",\"https://100.127.255.246:18083\",\"https://100.127.255.247:18083\",\"https://100.127.255.248:18083\"],\"token\":\"3uRSp1pKZO65ekxJUPuVuyC0TCa9h22M\",\"url\":\"https://100.127.255.241:18083\"}"
+}

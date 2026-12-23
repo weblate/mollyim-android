@@ -1,0 +1,44 @@
+{
+  "manifest_version": 1,
+  "contract_version": "backup-offer/v1",
+  "source_repository": "0cwa/colliesocket",
+  "source_revision": "dc29be4ee6e872a8863a518b0b69e66231ab2c1b",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "9b40e682431559dd46879eaffae578072978feb9cebeea7c76087b3522f7397a"
+    },
+    {
+      "path": "fixtures/confirmation-codes.json",
+      "sha256": "0f0878a412fa3e3461c7843d35860ee64a1a96b6ada216e3ada904e569f81c1f"
+    },
+    {
+      "path": "fixtures/message-cases.json",
+      "sha256": "7a5594869049a256db741e327295588c3063bd880aa3b63073f946277c7f6f59"
+    },
+    {
+      "path": "fixtures/message.json",
+      "sha256": "c676d70e6ebdae2b41d420c3a6e60582de1c0f8be6bf8f544900acc8e4ba292e"
+    },
+    {
+      "path": "fixtures/offer-cases.json",
+      "sha256": "919e6f7a8379164d58827ca2495e490b05fdf0fbeff333209fb965d3919e6f27"
+    },
+    {
+      "path": "fixtures/offer.json",
+      "sha256": "bbcc2245de25a502e1fab6ad5d94c14c4f270ffd9b5dd0e14b32d7fb3c3fbfcd"
+    },
+    {
+      "path": "message.schema.json",
+      "sha256": "c27b3af79ac7279e18dfdbdfecd66fd16c54f9d579b0d25704f8f7c7e13108b6"
+    },
+    {
+      "path": "offer.schema.json",
+      "sha256": "d349cf61ced4aaaac0828d1507aeb09931ed58d9f1855a42939dc33ac8bba0d4"
+    },
+    {
+      "path": "tools/conformance.py",
+      "sha256": "72bc27cbd403ca2491e0414990ef7eb78d2e37a334c3a18cf3b7f9a636d26f10"
+    }
+  ]
+}
