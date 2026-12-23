@@ -23,6 +23,7 @@ import zlib
 from urllib.parse import quote
 from pathlib import Path
 
+import i18n
 from qrcodegen import QrCode
 from receipt import pipeline
 
@@ -161,19 +162,20 @@ def fetch_roadmap(repo: str) -> list[dict]:
         cursor = page["endCursor"]
 
 
-def render_roadmap(nodes: list[dict], repo: str) -> str:
+def render_roadmap(nodes: list[dict], repo: str, t=lambda text: text) -> str:
+    """Plan titles come from the forum in English; only the labels around them are translated."""
     planned = [node for node in nodes if node["category"]["slug"] == ROADMAP_CATEGORY]
     planned.sort(key=lambda node: (
         not is_priority(node),
         -int(node["number"]),
     ))
     if not planned:
-        return "<li>No upcoming features are listed right now. Share an idea in our forum.</li>"
+        return f'<li>{html.escape(t("No upcoming features are listed right now. Share an idea in our forum."), quote=False)}</li>'
     items = []
     for node in planned:
         priority = is_priority(node)
         item_class = ' class="priority-plan"' if priority else ""
-        badge = '<span class="plan-badge">Priority</span>' if priority else ""
+        badge = f'<span class="plan-badge">{html.escape(t("Priority"))}</span>' if priority else ""
         title = html.escape(display_roadmap_title(node))
         items.append(f'<li{item_class}>{badge}<a href="https://github.com/{repo}/discussions/{int(node["number"])}">{title}</a></li>')
     return "\n      ".join(items)
@@ -263,7 +265,7 @@ def build(out: Path, tag: str, repo: str, roadmap: list[dict] | None = None, don
         raise SystemExit(f"unexpected release tag: {tag!r}")
     if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repo):
         raise SystemExit("unexpected repository name")
-    upcoming = render_roadmap(fetch_roadmap(repo) if roadmap is None else roadmap, repo)
+    plans = fetch_roadmap(repo) if roadmap is None else roadmap
     donation = load_donation(donation_json)
     if out.exists():
         shutil.rmtree(out)
@@ -271,7 +273,6 @@ def build(out: Path, tag: str, repo: str, roadmap: list[dict] | None = None, don
     values = {
         "RELEASE_TAG": tag,
         "APK_URL": f"https://github.com/{repo}/releases/latest/download/{APK_NAME}",
-        "UPCOMING_FEATURES": upcoming,
         "OBTAINIUM_URL": "obtainium://app/" + quote(
             json.dumps(json.loads(Path(__file__).with_name("obtainium.json").read_text(encoding="utf-8")), separators=(",", ":")),
             safe="",
@@ -290,18 +291,26 @@ def build(out: Path, tag: str, repo: str, roadmap: list[dict] | None = None, don
             "DONATION_QR_THUMB": str(modules * 3),
             "DONATION_QR_LARGE": str(modules * 8),
         })
-    for page in out.rglob("*.html"):
-        rendered = page.read_text(encoding="utf-8")
-        if donation:
-            rendered = DONATION_MARKER_RE.sub("", rendered)
-        else:
-            rendered = DONATION_BLOCK_RE.sub("", rendered)
-        for key, value in values.items():
-            rendered = rendered.replace("{{" + key + "}}", value)
-        left = re.findall(r"\{\{[A-Z_]+\}\}", rendered)
-        if left:
-            raise SystemExit(f"unfilled placeholders in {page.name}: {sorted(set(left))}")
-        page.write_text(rendered, encoding="utf-8")
+    pages, languages = i18n.source_pages(SOURCE), i18n.available()
+    folders = {i18n.address(page, "en") for page in pages}
+    for language in languages:
+        strings = i18n.load(language)
+        values["UPCOMING_FEATURES"] = render_roadmap(plans, repo, lambda text: strings.get(text) or text)
+        if language != "en":
+            if donation:
+                values["DONATION_QR"] = "../" + DONATION_QR.as_posix()
+            values["UPCOMING_FEATURES"] = values["UPCOMING_FEATURES"].replace("<a ", '<a lang="en" ')
+        for page in pages:
+            rendered = i18n.localize((SOURCE / page).read_text(encoding="utf-8"), page, language, languages, folders, strings)
+            rendered = (DONATION_MARKER_RE if donation else DONATION_BLOCK_RE).sub("", rendered)
+            for key, value in values.items():
+                rendered = rendered.replace("{{" + key + "}}", value)
+            left = re.findall(r"\{\{[A-Z_]+\}\}", rendered)
+            if left:
+                raise SystemExit(f"unfilled placeholders in {language} {page}: {sorted(set(left))}")
+            target = out / i18n.address(page, language) / page.name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(rendered, encoding="utf-8")
 
     # Every local file the page or stylesheet points at must exist.
     refs = []

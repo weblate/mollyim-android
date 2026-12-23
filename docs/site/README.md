@@ -83,6 +83,32 @@ Run `python3 -m unittest discover -s tooling/site -p 'test_*.py' -v` to check
 category filtering, priority ordering, title escaping, API pagination/failures,
 output-directory safety and the built page.
 
+## Translations
+
+The build makes a copy of every page for each language in `tooling/site/i18n/`,
+for example `/de/features/`, and lists the languages at the bottom of each page.
+The English pages in this folder stay the source. Text without a translation is
+shown in English, and the reviewed patch and release pages are English only.
+
+After you change English text, run:
+
+```sh
+python3 tooling/site/i18n.py --write   # updates tooling/site/i18n/en.json
+```
+
+The tests fail when `en.json` is out of date, or when a translation has lost a
+link or a placeholder. In the JSON files a link or bold word is written as
+`<1>…</1>`. A new language needs its JSON file and its name in `LANGUAGES` in
+`tooling/site/i18n.py`. [How to translate Collie](../translation/TRANSLATING.md)
+explains the tone and the words that are easy to get wrong.
+
+A language model wrote the first translations and no native speaker has checked
+them. A person's correction always wins over them.
+
+The drawing on the Apps page that shows how the apps fit together is plain HTML
+and CSS (`.suite` in `apps/index.html` and `assets/apps.css`), so its text is
+translated like the rest. Update it when an app or a connection changes.
+
 ## Crypto donation
 
 The Donate row can offer one cryptocurrency, set in `tooling/site/donation.json`
