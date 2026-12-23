@@ -76,209 +76,262 @@
       </figcaption>
 
       <div class="arch" data-arch-diagram>
-        <svg class="arch-wires" aria-hidden="true" focusable="false"></svg>
+        <div class="arch-preview" data-arch-preview>
+          <div class="arch-preview-viewport" data-arch-preview-viewport>
+            <div class="arch-canvas" data-arch-canvas>
+              <svg class="arch-wires" aria-hidden="true" focusable="false"></svg>
 
-        <div class="arch-mobile-direct" aria-hidden="true">
-          <span>Messages &amp; calls: Signal ↔ Collie IM &amp; Collie Desktop</span>
+              <div class="arch-mobile-direct" aria-hidden="true">
+                <span>Messages &amp; calls: Signal ↔ Collie IM &amp; Collie Desktop</span>
+              </div>
+
+              <div class="arch-grid">
+                <div class="arch-im-shell" data-node="im">
+                  <button type="button" class="arch-app is-im arch-pick" data-node="im" data-im-main aria-controls="arch-card" aria-expanded="false">
+                    <span class="arch-icon is-lg"><img src="../assets/collie-icon.svg" alt="" width="50" height="50"></span>
+                    <span class="arch-pill-copy">
+                      <span class="arch-node-title is-hero">Collie IM</span>
+                      <span class="arch-node-sub">Android · Main app</span>
+                    </span>
+                  </button>
+                  <div class="arch-satellites" aria-label="Offline companions on Android">
+                    <button type="button" class="arch-sat arch-pick" data-node="collieglot" aria-controls="arch-card" aria-expanded="false">
+                      <span class="arch-icon is-sm"><img src="../assets/apps/collieglot-icon.webp" alt="" width="26" height="26"></span>
+                      <span class="arch-sat-name">Collieglot</span>
+                    </button>
+                    <button type="button" class="arch-sat is-planned arch-pick" data-node="speechdog" aria-controls="arch-card" aria-expanded="false">
+                      <span class="arch-ring is-xs" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12v0M8 8.5v7M12 5v14M16 8.5v7M20 12v0"/></svg></span>
+                      <span class="arch-sat-name">SpeechDog</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="arch-mobile-step" aria-hidden="true">↑ Wakes Collie IM</div>
+
+                <button type="button" class="arch-up-app arch-pick" data-node="up-app" aria-controls="arch-card" aria-expanded="false">
+                  <span class="arch-ring is-ext is-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17.5 8.8a5.5 5.5 0 0 0-11 0c0 5.6-2.2 7.4-2.2 7.4h15.4s-2.2-1.8-2.2-7.4M13.6 19.8a1.9 1.9 0 0 1-3.2 0"/><path d="M4.2 5.4A8.5 8.5 0 0 0 2.7 9.5M19.8 5.4a8.5 8.5 0 0 1 1.5 4.1"/></svg></span>
+                  <span class="arch-pill-copy">
+                    <span class="arch-node-title">UnifiedPush app</span>
+                    <span class="arch-node-sub">ntfy or other</span>
+                    <span class="arch-node-sub is-quiet">Collie Fetch planned</span>
+                  </span>
+                </button>
+
+                <button type="button" class="arch-app is-desktop arch-pick" data-node="desktop" aria-controls="arch-card" aria-expanded="false">
+                  <span class="arch-icon is-lg"><img src="../assets/collie-icon.svg" alt="" width="50" height="50"></span>
+                  <span class="arch-pill-copy">
+                    <span class="arch-title-line">
+                      <span class="arch-node-title is-hero">Collie Desktop</span>
+                      <span class="arch-alpha-pill">Alpha</span>
+                    </span>
+                    <span class="arch-node-sub">Windows · macOS · Linux</span>
+                  </span>
+                </button>
+
+                <div class="arch-pack" data-node="pack">
+                  <button type="button" class="arch-pack-head arch-pick" data-node="pack" aria-controls="arch-card" aria-expanded="false">
+                    <span class="arch-icon is-pack"><img src="../assets/apps/pack-icon.webp" alt="" width="54" height="54"></span>
+                    <span class="arch-pack-meta">
+                      <span class="arch-title-line">
+                        <span class="arch-node-title is-pack">Collie Pack</span>
+                        <span class="arch-sub-inline">Optional</span>
+                      </span>
+                      <span class="arch-node-sub is-pack">Linux, macOS, Windows, Docker, Android</span>
+                    </span>
+                  </button>
+
+                  <button type="button" class="arch-pill is-barkup arch-pick" data-node="barkup" aria-controls="arch-card" aria-expanded="false">
+                    <span class="arch-ring is-moss" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/></svg></span>
+                    <span class="arch-pill-copy">
+                      <span class="arch-node-title">Collie Barkup</span>
+                      <span class="arch-node-sub">Experimental</span>
+                    </span>
+                  </button>
+
+                  <button type="button" class="arch-pill is-socket arch-pick" data-node="socket" aria-controls="arch-card" aria-expanded="false">
+                    <span class="arch-ring is-accent" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 12h10M12 7l5 5-5 5M4 6v12M20 6v12"/></svg></span>
+                    <span class="arch-pill-copy">
+                      <span class="arch-node-title">CollieSocket</span>
+                      <span class="arch-node-sub is-accent">Pack or standalone</span>
+                      <span class="arch-node-sub">No message keys</span>
+                    </span>
+                  </button>
+
+                  <button type="button" class="arch-pill is-whistle arch-pick" data-node="whistle" aria-controls="arch-card" aria-expanded="false">
+                    <span class="arch-ring is-whistle-ring" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.2 11.4h6.8l1.2 1.8 2.1-1.8h2.6a4.5 4.5 0 1 1-4.2 6.1l-2.3-2.5H4.1a1.1 1.1 0 0 1-.9-1.1v-2.5Z"/><circle cx="15.8" cy="15.8" r="1.4"/><path d="M11.6 7V4.6M15.3 7.8l1.5-1.7M8.1 7.8L6.6 6.1"/></svg></span>
+                    <span class="arch-pill-copy">
+                      <span class="arch-node-title">Collie Whistle</span>
+                      <span class="arch-node-sub">Rust ntfy.sh alt.</span>
+                    </span>
+                  </button>
+                </div>
+
+                <div class="arch-mobile-or" aria-hidden="true"><span>or outside Collie Pack</span></div>
+
+                <button type="button" class="arch-public-up arch-pick" data-node="public-up" aria-controls="arch-card" aria-expanded="false">
+                  <span class="arch-ring is-ext is-dashed" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 18V7.2M8.4 10.8L12 7l3.6 3.8"/><path d="M5.6 13.6a7.8 7.8 0 0 1 0-7.8M18.4 5.8a7.8 7.8 0 0 1 0 7.8"/><path d="M7.5 19.6h9"/></svg></span>
+                  <span class="arch-pill-copy">
+                    <span class="arch-node-title">External UnifiedPush</span>
+                    <span class="arch-node-sub">ntfy.sh or public server</span>
+                  </span>
+                </button>
+
+                <button type="button" class="arch-cloud arch-pick" data-node="signal" aria-controls="arch-card" aria-expanded="false">
+                  <svg class="arch-cloud-shape" viewBox="0 0 220 132" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M52 122H170C195 122 212 106 212 85C212 67 198 52 178 49C172 25 147 10 116 10C87 10 63 26 56 49C31 52 10 68 10 88C10 107 28 122 52 122Z"/>
+                  </svg>
+                  <span class="arch-cloud-inner">
+                    <span class="arch-signal-glyph" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6" stroke-dasharray="2.5 2.4" stroke-width="1.6"/><path class="arch-signal-bubble" d="M12 6.2a5.8 5.8 0 0 1 0 11.6c-1.1 0-2.1-.3-3-.8l-2.4.7.7-2.3a5.8 5.8 0 0 1 4.7-9.2Z"/></svg>
+                    </span>
+                    <span class="arch-node-title">Signal’s servers</span>
+                    <span class="arch-node-sub">External network</span>
+                  </span>
+                </button>
+              </div>
+
+              <div class="arch-labels" aria-label="Connections between apps">
+                <span class="arch-edge-label is-direct" data-edge-label="direct-im" data-nodes="signal im">Messages &amp; calls</span>
+                <span class="arch-edge-label is-direct" data-edge-label="direct-desktop" data-nodes="signal desktop">Messages &amp; calls</span>
+                <span class="arch-edge-label is-push" data-edge-label="notice" data-nodes="signal socket">Message notice</span>
+                <span class="arch-edge-label is-push" data-edge-label="alert" data-nodes="socket whistle">Encrypted alert</span>
+                <span class="arch-edge-label is-or" data-edge-label="or-branch" data-nodes="socket public-up">or</span>
+                <span class="arch-edge-label is-push" data-edge-label="alert-ext" data-nodes="socket public-up">Encrypted alert</span>
+                <span class="arch-edge-label is-push" data-edge-label="push" data-nodes="whistle up-app">Encrypted push</span>
+                <span class="arch-edge-label is-push" data-edge-label="push-ext" data-nodes="public-up up-app">Encrypted push</span>
+                <span class="arch-edge-label is-push" data-edge-label="wake" data-nodes="up-app im">Wakes Collie IM</span>
+                <span class="arch-edge-label is-backup" data-edge-label="backup" data-nodes="barkup im">Encrypted backups</span>
+                <span class="arch-edge-label is-planned" data-edge-label="planned" data-nodes="whistle public-up pack desktop">Planned: UnifiedPush &amp; Pack</span>
+              </div>
+            </div>
+            <div class="arch-preview-hit" data-arch-open aria-hidden="true"></div>
+          </div>
+          <div class="arch-preview-bar" data-arch-preview-bar>
+            <span class="arch-preview-hint">Pinch or tap to zoom and inspect</span>
+            <button type="button" class="arch-preview-btn" data-arch-open>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+              Explore diagram
+            </button>
+          </div>
         </div>
 
-        <div class="arch-grid">
-          <div class="arch-im-shell" data-node="im">
-            <button type="button" class="arch-app is-im arch-pick" data-node="im" aria-controls="arch-info-im" aria-expanded="false">
-              <span class="arch-icon is-lg"><img src="../assets/collie-icon.svg" alt="" width="56" height="56"></span>
-              <span class="arch-pill-copy">
-                <span class="arch-node-title is-hero">Collie IM</span>
-                <span class="arch-node-sub">Android · Main app</span>
-              </span>
+        <div class="arch-scrim" data-arch-scrim hidden></div>
+
+        <div class="arch-card" id="arch-card" data-arch-card role="region" aria-labelledby="arch-card-title" tabindex="-1" hidden>
+          <div class="arch-card-head">
+            <div class="arch-card-icon" data-arch-card-icon aria-hidden="true"></div>
+            <div class="arch-card-heading">
+              <div class="arch-card-eyebrow" data-arch-card-eyebrow></div>
+              <div class="arch-card-title-row">
+                <h3 class="arch-card-title" id="arch-card-title" data-arch-card-title></h3>
+                <div class="arch-card-badge" data-arch-card-badge></div>
+              </div>
+            </div>
+            <button type="button" class="arch-card-close" data-arch-close aria-label="Close details">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
             </button>
-            <div class="arch-satellites" aria-label="Offline companions on Android">
-              <button type="button" class="arch-sat arch-pick" data-node="collieglot" aria-controls="arch-info-collieglot" aria-expanded="false">
-                <span class="arch-icon is-sm"><img src="../assets/apps/collieglot-icon.webp" alt="" width="26" height="26"></span>
-                <span class="arch-sat-name">Collieglot</span>
+          </div>
+
+          <div class="arch-card-desc" data-arch-card-desc></div>
+
+          <div class="arch-card-links" data-arch-card-links hidden>
+            <div class="arch-card-links-label">Connects with</div>
+            <div class="arch-chip-list" data-arch-chip-list></div>
+          </div>
+
+          <div class="arch-card-foot">
+            <div class="arch-card-nav">
+              <button type="button" class="arch-card-step" data-arch-step="-1" aria-label="Previous item">
+                <svg class="ico ico-dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
               </button>
-              <button type="button" class="arch-sat is-planned arch-pick" data-node="speechdog" aria-controls="arch-info-speechdog" aria-expanded="false">
-                <span class="arch-ring is-xs" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12v0M8 8.5v7M12 5v14M16 8.5v7M20 12v0"/></svg></span>
-                <span class="arch-sat-name">SpeechDog</span>
+              <span class="arch-card-pos" data-arch-card-pos aria-hidden="true"></span>
+              <button type="button" class="arch-card-step" data-arch-step="1" aria-label="Next item">
+                <svg class="ico ico-dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
               </button>
             </div>
+            <button type="button" class="arch-card-list-btn" data-arch-show-list>Show in list</button>
           </div>
-
-          <div class="arch-mobile-step" aria-hidden="true">↑ Wakes Collie IM</div>
-
-          <button type="button" class="arch-up-app arch-pick" data-node="up-app" aria-controls="arch-info-up-app" aria-expanded="false">
-            <span class="arch-ring is-accent is-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></span>
-            <span class="arch-pill-copy">
-              <span class="arch-node-title">UnifiedPush app</span>
-              <span class="arch-node-sub">ntfy · Collie Fetch planned</span>
-            </span>
-          </button>
-
-          <button type="button" class="arch-app is-desktop arch-pick" data-node="desktop" aria-controls="arch-info-desktop" aria-expanded="false">
-            <span class="arch-icon is-lg"><img src="../assets/collie-icon.svg" alt="" width="56" height="56"></span>
-            <span class="arch-pill-copy">
-              <span class="arch-title-line">
-                <span class="arch-node-title is-hero">Collie Desktop</span>
-                <span class="arch-alpha-pill">Alpha</span>
-              </span>
-              <span class="arch-node-sub">Windows · macOS · Linux</span>
-            </span>
-          </button>
-
-          <div class="arch-pack" data-node="pack">
-            <button type="button" class="arch-pack-head arch-pick" data-node="pack" aria-controls="arch-info-pack" aria-expanded="false">
-              <span class="arch-icon is-md"><img src="../assets/apps/pack-icon.webp" alt="" width="36" height="36"></span>
-              <span class="arch-pack-meta">
-                <span class="arch-title-line">
-                  <span class="arch-node-title">Collie Pack</span>
-                  <span class="arch-sub-inline">Optional</span>
-                </span>
-                <span class="arch-node-sub">Linux, macOS, Windows, Docker, Android</span>
-              </span>
-            </button>
-
-            <button type="button" class="arch-pill is-barkup arch-pick" data-node="barkup" aria-controls="arch-info-barkup" aria-expanded="false">
-              <span class="arch-ring is-moss" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/></svg></span>
-              <span class="arch-pill-copy">
-                <span class="arch-node-title">Collie Barkup</span>
-                <span class="arch-node-sub">Experimental</span>
-              </span>
-            </button>
-
-            <button type="button" class="arch-pill is-socket arch-pick" data-node="socket" aria-controls="arch-info-socket" aria-expanded="false">
-              <span class="arch-ring is-accent" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 12h10M12 7l5 5-5 5M4 6v12M20 6v12"/></svg></span>
-              <span class="arch-pill-copy">
-                <span class="arch-node-title">CollieSocket</span>
-                <span class="arch-node-sub is-accent">Pack or standalone</span>
-                <span class="arch-node-sub">No message keys</span>
-              </span>
-            </button>
-
-            <button type="button" class="arch-pill is-whistle arch-pick" data-node="whistle" aria-controls="arch-info-whistle" aria-expanded="false">
-              <span class="arch-ring" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
-              <span class="arch-pill-copy">
-                <span class="arch-node-title">Collie Whistle</span>
-                <span class="arch-node-sub">Rust ntfy.sh alt.</span>
-              </span>
-            </button>
-          </div>
-
-          <div class="arch-mobile-or" aria-hidden="true"><span>or outside Collie Pack</span></div>
-
-          <button type="button" class="arch-public-up arch-pick" data-node="public-up" aria-controls="arch-info-public-up" aria-expanded="false">
-            <span class="arch-ring is-dashed" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
-            <span class="arch-pill-copy">
-              <span class="arch-node-title">External UnifiedPush</span>
-              <span class="arch-node-sub">ntfy.sh or public server</span>
-            </span>
-          </button>
-
-          <button type="button" class="arch-cloud arch-pick" data-node="signal" aria-controls="arch-info-signal" aria-expanded="false">
-            <svg class="arch-cloud-shape" viewBox="0 0 220 132" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M52 122H170C195 122 212 106 212 85C212 67 198 52 178 49C172 25 147 10 116 10C87 10 63 26 56 49C31 52 10 68 10 88C10 107 28 122 52 122Z"/>
-            </svg>
-            <span class="arch-cloud-inner">
-              <span class="arch-signal-glyph" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2"/><path d="M16 8a5.7 5.7 0 0 1 0 8M8 16a5.7 5.7 0 0 1 0-8M19 5a9.9 9.9 0 0 1 0 14M5 19a9.9 9.9 0 0 1 0-14"/></svg>
-              </span>
-              <span class="arch-node-title">Signal’s servers</span>
-              <span class="arch-node-sub">External network</span>
-            </span>
-          </button>
         </div>
 
-        <div class="arch-labels" aria-label="Connections between apps">
-          <span class="arch-edge-label is-direct" data-edge-label="direct-im" data-nodes="signal im">Messages &amp; calls</span>
-          <span class="arch-edge-label is-direct" data-edge-label="direct-desktop" data-nodes="signal desktop">Messages &amp; calls</span>
-          <span class="arch-edge-label is-push" data-edge-label="notice" data-nodes="signal socket">Message notice</span>
-          <span class="arch-edge-label is-push" data-edge-label="alert" data-nodes="socket whistle public-up">Encrypted alert</span>
-          <span class="arch-edge-label is-or" data-edge-label="or-branch" data-nodes="socket public-up">or</span>
-          <span class="arch-edge-label is-push" data-edge-label="push" data-nodes="whistle public-up up-app">Encrypted push</span>
-          <span class="arch-edge-label is-push" data-edge-label="wake" data-nodes="up-app im">Wakes Collie IM</span>
-          <span class="arch-edge-label is-backup" data-edge-label="backup" data-nodes="barkup im">Encrypted backups</span>
-          <span class="arch-edge-label is-planned" data-edge-label="planned" data-nodes="whistle public-up pack desktop">Planned: UnifiedPush &amp; Pack</span>
-        </div>
-
-        <div class="arch-drawer">
-          <div class="arch-inspector" data-arch-inspector aria-live="polite">
-            <div class="arch-inspector-body">
-              <div class="arch-inspector-slot" data-arch-slot></div>
-              <button type="button" class="arch-inspector-clear" data-arch-clear aria-label="Clear selection">Close</button>
-            </div>
-          </div>
-
+        <div class="arch-footer" data-arch-footer>
           <details class="arch-guide" data-arch-guide>
-            <summary>What each part does</summary>
-            <div class="arch-glossary">
-              <div class="arch-group">
-                <h3 class="arch-group-title">Everyday apps</h3>
-                <dl class="arch-group-list">
-                  <div class="arch-detail" id="arch-info-im" data-detail="im">
-                    <dt>Collie IM <span class="status-badge status-released">Released</span></dt>
-                    <dd>Your main Android messenger. Chats and calls go directly through Signal; an optional UnifiedPush app wakes Collie IM when new messages arrive. <a href="../">Explore Collie IM</a></dd>
-                  </div>
-                  <div class="arch-detail" id="arch-info-desktop" data-detail="desktop">
-                    <dt>Collie Desktop <span class="status-badge status-alpha">Alpha</span></dt>
-                    <dd>The same chats on Windows, macOS, and Linux, linked to your phone over Signal. UnifiedPush alerts and Collie Pack features for Desktop are planned. <a href="desktop/">Read about Collie Desktop</a></dd>
-                  </div>
-                  <div class="arch-detail" id="arch-info-collieglot" data-detail="collieglot">
-                    <dt>Collieglot <span class="status-badge status-released">Released</span></dt>
-                    <dd>Translates messages completely offline on your Android phone, in-chat with Collie IM TrailBlazer Beta or standalone. <a href="collieglot/">Read about Collieglot</a></dd>
-                  </div>
-                  <div class="arch-detail" id="arch-info-speechdog" data-detail="speechdog">
-                    <dt>SpeechDog <span class="status-badge status-coming">Coming</span></dt>
-                    <dd>Planned offline speech-to-text companion on Android that transcribes Collie IM voice messages on your phone. <a href="speechdog/">Read about SpeechDog</a></dd>
-                  </div>
-                </dl>
+            <summary class="arch-guide-summary" data-arch-summary>What each part does</summary>
+            <div class="arch-guide-body">
+              <div class="arch-filters" data-arch-filters hidden>
+                <button type="button" class="arch-filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
               </div>
+              <div class="arch-glossary" data-arch-glossary>
+                <div class="arch-group">
+                  <h3 class="arch-group-title">Everyday apps</h3>
+                  <dl class="arch-group-list">
+                    <div class="arch-detail" id="arch-info-im" data-detail="im">
+                      <dt>Collie IM <span class="status-badge status-released">Released</span></dt>
+                      <dd>Your main Android messenger. Chats and calls go directly through Signal; an optional UnifiedPush app wakes Collie IM when new messages arrive. <a href="../">Explore Collie IM</a></dd>
+                    </div>
+                    <div class="arch-detail" id="arch-info-desktop" data-detail="desktop">
+                      <dt>Collie Desktop <span class="status-badge status-alpha">Alpha</span></dt>
+                      <dd>The same chats on Windows, macOS, and Linux, linked to your phone over Signal. UnifiedPush alerts and Collie Pack features for Desktop are planned. <a href="desktop/">Read about Collie Desktop</a></dd>
+                    </div>
+                    <div class="arch-detail" id="arch-info-collieglot" data-detail="collieglot">
+                      <dt>Collieglot <span class="status-badge status-released">Released</span></dt>
+                      <dd>Translates messages completely offline on your Android phone, in-chat with Collie IM TrailBlazer Beta or standalone. <a href="collieglot/">Read about Collieglot</a></dd>
+                    </div>
+                    <div class="arch-detail" id="arch-info-speechdog" data-detail="speechdog">
+                      <dt>SpeechDog <span class="status-badge status-coming">Coming</span></dt>
+                      <dd>Planned offline speech-to-text companion on Android that transcribes Collie IM voice messages on your phone. <a href="speechdog/">Read about SpeechDog</a></dd>
+                    </div>
+                  </dl>
+                </div>
 
-              <div class="arch-group">
-                <h3 class="arch-group-title">Push &amp; self-hosting</h3>
-                <dl class="arch-group-list">
-                  <div class="arch-detail" id="arch-info-socket" data-detail="socket">
-                    <dt>CollieSocket <span class="status-badge status-released">Released</span></dt>
-                    <dd>The key piece for Google-free push. Watches Signal with no message keys and sends encrypted wake alerts to your UnifiedPush server. Runs inside Collie Pack or standalone.</dd>
-                  </div>
-                  <div class="arch-detail" id="arch-info-whistle" data-detail="whistle">
-                    <dt>Collie Whistle <span class="status-badge status-released">Released</span></dt>
-                    <dd>Minimal Rust ntfy.sh alternative acting as a publicly accessible UnifiedPush endpoint. Runs inside Collie Pack or standalone.</dd>
-                  </div>
-                  <div class="arch-detail" id="arch-info-pack" data-detail="pack">
-                    <dt>Collie Pack <span class="status-badge status-released">Released</span></dt>
-                    <dd>Optional all-in-one bundle for Linux, macOS, Windows, Docker, and spare Android phones. Runs CollieSocket, Collie Whistle, and optional Collie Barkup together. <a href="pack/">Read about Collie Pack</a></dd>
-                  </div>
-                  <div class="arch-detail" id="arch-info-barkup" data-detail="barkup">
-                    <dt>Collie Barkup <span class="status-badge status-experimental">Experimental</span></dt>
-                    <dd>Stores encrypted phone backups from Collie IM TrailBlazer Beta. Optional sidecar in Collie Pack or standalone.</dd>
-                  </div>
-                </dl>
-              </div>
+                <div class="arch-group">
+                  <h3 class="arch-group-title">Push &amp; self-hosting</h3>
+                  <dl class="arch-group-list">
+                    <div class="arch-detail" id="arch-info-socket" data-detail="socket">
+                      <dt>CollieSocket <span class="status-badge status-released">Released</span></dt>
+                      <dd>The key piece for Google-free push. Watches Signal with no message keys and sends encrypted wake alerts to your UnifiedPush server. Runs inside Collie Pack or standalone.</dd>
+                    </div>
+                    <div class="arch-detail" id="arch-info-whistle" data-detail="whistle">
+                      <dt>Collie Whistle <span class="status-badge status-released">Released</span></dt>
+                      <dd>Minimal Rust ntfy.sh alternative acting as a publicly accessible UnifiedPush endpoint. Runs inside Collie Pack or standalone.</dd>
+                    </div>
+                    <div class="arch-detail" id="arch-info-pack" data-detail="pack">
+                      <dt>Collie Pack <span class="status-badge status-released">Released</span></dt>
+                      <dd>Optional all-in-one bundle for Linux, macOS, Windows, Docker, and spare Android phones. Runs CollieSocket, Collie Whistle, and optional Collie Barkup together. <a href="pack/">Read about Collie Pack</a></dd>
+                    </div>
+                    <div class="arch-detail" id="arch-info-barkup" data-detail="barkup">
+                      <dt>Collie Barkup <span class="status-badge status-experimental">Experimental</span></dt>
+                      <dd>Stores encrypted phone backups from Collie IM TrailBlazer Beta. Optional sidecar in Collie Pack or standalone.</dd>
+                    </div>
+                  </dl>
+                </div>
 
-              <div class="arch-group">
-                <h3 class="arch-group-title">Network &amp; tools</h3>
-                <dl class="arch-group-list">
-                  <div class="arch-detail" id="arch-info-signal" data-detail="signal">
-                    <dt>Signal’s servers</dt>
-                    <dd>External network run by Signal, not Collie. Carries your end-to-end encrypted messages and calls directly to your apps, and notifies CollieSocket when a message is waiting.</dd>
-                  </div>
-                  <div class="arch-detail" id="arch-info-public-up" data-detail="public-up">
-                    <dt>External UnifiedPush</dt>
-                    <dd>Any public UnifiedPush server outside Collie Pack, such as ntfy.sh or your own ntfy host. Only sees encrypted alerts from CollieSocket, never your messages.</dd>
-                  </div>
-                  <div class="arch-detail" id="arch-info-up-app" data-detail="up-app">
-                    <dt>UnifiedPush app</dt>
-                    <dd>Runs on your phone to receive encrypted alerts from your UnifiedPush server and wake Collie IM without Google. Use ntfy today; Collie Fetch is planned.</dd>
-                  </div>
-                  <div class="arch-detail" id="arch-info-howl" data-detail="howl">
-                    <dt>Collie Howl <span class="status-badge status-coming">Coming</span></dt>
-                    <dd>Standalone write-only encrypted drop box for debug logs from Collie IM and Collie Desktop, sent only when you choose.</dd>
-                  </div>
-                </dl>
+                <div class="arch-group">
+                  <h3 class="arch-group-title">Network &amp; tools</h3>
+                  <dl class="arch-group-list">
+                    <div class="arch-detail" id="arch-info-signal" data-detail="signal">
+                      <dt>Signal’s servers</dt>
+                      <dd>External network run by Signal, not Collie. Carries your end-to-end encrypted messages and calls directly to your apps, and notifies CollieSocket when a message is waiting.</dd>
+                    </div>
+                    <div class="arch-detail" id="arch-info-public-up" data-detail="public-up">
+                      <dt>External UnifiedPush</dt>
+                      <dd>Any public UnifiedPush server outside Collie Pack, such as ntfy.sh or your own ntfy host. Only sees encrypted alerts from CollieSocket, never your messages.</dd>
+                    </div>
+                    <div class="arch-detail" id="arch-info-up-app" data-detail="up-app">
+                      <dt>UnifiedPush app</dt>
+                      <dd>Runs on your phone to receive encrypted alerts from your UnifiedPush server and wake Collie IM without Google. Use ntfy or another UnifiedPush app today; Collie Fetch is planned.</dd>
+                    </div>
+                    <div class="arch-detail" id="arch-info-howl" data-detail="howl">
+                      <dt>Collie Howl <span class="status-badge status-coming">Coming</span></dt>
+                      <dd>Standalone write-only encrypted drop box for debug logs from Collie IM and Collie Desktop, sent only when you choose.</dd>
+                    </div>
+                  </dl>
+                </div>
               </div>
             </div>
           </details>
 
           <div class="arch-howl">
-            <button type="button" class="arch-howl-btn arch-pick" data-node="howl" aria-controls="arch-info-howl" aria-expanded="false">
+            <button type="button" class="arch-howl-btn arch-pick" data-node="howl" aria-controls="arch-card" aria-expanded="false">
               <span class="arch-ring is-xs" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></svg></span>
               <span class="arch-howl-name">Collie Howl</span>
               <span class="status-badge status-coming">Coming</span>
@@ -286,6 +339,22 @@
             </button>
           </div>
         </div>
+
+        <dialog class="arch-modal" data-arch-modal aria-labelledby="arch-modal-title">
+          <div class="arch-modal-head">
+            <span class="arch-modal-title" id="arch-modal-title">How the apps fit together</span>
+            <div class="arch-modal-actions">
+              <div class="arch-zoom-group" role="group" aria-label="Zoom controls">
+                <button type="button" class="arch-zoom-btn" data-arch-zoom="out" aria-label="Zoom out">−</button>
+                <button type="button" class="arch-zoom-level" data-arch-zoom="reset" aria-label="Fit entire diagram">100%</button>
+                <button type="button" class="arch-zoom-btn" data-arch-zoom="in" aria-label="Zoom in">+</button>
+              </div>
+              <button type="button" class="arch-modal-close" data-arch-modal-close aria-label="Close diagram">Close</button>
+            </div>
+          </div>
+          <div class="arch-modal-viewport" data-arch-modal-viewport></div>
+          <div class="arch-modal-inspector" data-arch-modal-inspector></div>
+        </dialog>
       </div>
     </figure>
   </section>
@@ -471,57 +540,131 @@
 
   const arch = document.querySelector('[data-arch-diagram]');
   if (arch) {
-    const svg = arch.querySelector('.arch-wires');
+    const canvas = arch.querySelector('[data-arch-canvas]');
+    const svg = canvas.querySelector('.arch-wires');
+    const previewViewport = arch.querySelector('[data-arch-preview-viewport]');
+    const card = arch.querySelector('[data-arch-card]');
+    const scrim = arch.querySelector('[data-arch-scrim]');
+    const guide = arch.querySelector('[data-arch-guide]');
+    const summary = arch.querySelector('[data-arch-summary]');
+    const glossary = arch.querySelector('[data-arch-glossary]');
+    const filtersBar = arch.querySelector('[data-arch-filters]');
+    const cardIcon = arch.querySelector('[data-arch-card-icon]');
+    const cardEyebrow = arch.querySelector('[data-arch-card-eyebrow]');
+    const cardTitle = arch.querySelector('[data-arch-card-title]');
+    const cardBadge = arch.querySelector('[data-arch-card-badge]');
+    const cardDesc = arch.querySelector('[data-arch-card-desc]');
+    const cardLinks = arch.querySelector('[data-arch-card-links]');
+    const chipList = arch.querySelector('[data-arch-chip-list]');
+    const cardPos = arch.querySelector('[data-arch-card-pos]');
+    const closeCardBtn = arch.querySelector('[data-arch-close]');
+    const showListBtn = arch.querySelector('[data-arch-show-list]');
+    const modal = arch.querySelector('[data-arch-modal]');
+    const modalViewport = arch.querySelector('[data-arch-modal-viewport]');
+    const modalInspector = arch.querySelector('[data-arch-modal-inspector]');
+    const modalCloseBtn = arch.querySelector('[data-arch-modal-close]');
+    const zoomLevel = arch.querySelector('[data-arch-zoom="reset"]');
+
     const NS = 'http://www.w3.org/2000/svg';
     const mq = matchMedia('(min-width: 1080px)');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const MAX_SCALE = 2.4;
+    const DRAG_THRESHOLD = 6;
+
+    const TONE = {
+      im: 'direct', desktop: 'direct', signal: 'direct', collieglot: 'direct',
+      pack: 'push', socket: 'push', whistle: 'push', 'public-up': 'push', 'up-app': 'push',
+      barkup: 'backup',
+      speechdog: 'planned', howl: 'planned',
+    };
+
+    const EDGES = {
+      im: ['signal', 'up-app', 'barkup', 'collieglot', 'speechdog'],
+      collieglot: ['im'],
+      speechdog: ['im'],
+      desktop: ['signal', 'pack'],
+      'up-app': ['whistle', 'public-up', 'im'],
+      pack: ['socket', 'whistle', 'barkup', 'desktop'],
+      barkup: ['im', 'pack'],
+      socket: ['signal', 'whistle', 'public-up'],
+      whistle: ['socket', 'up-app'],
+      'public-up': ['socket', 'up-app'],
+      signal: ['im', 'desktop', 'socket'],
+      howl: [],
+    };
+
+    const PREFER_SIDE = {
+      signal: ['bottom', 'end', 'top'],
+      pack: ['bottom', 'top', 'end'],
+      socket: ['bottom', 'top', 'start'],
+      barkup: ['top', 'bottom', 'start'],
+      whistle: ['top', 'bottom', 'end'],
+      'public-up': ['start', 'top', 'bottom'],
+      im: ['start', 'bottom', 'top'],
+      collieglot: ['start', 'bottom', 'top'],
+      speechdog: ['start', 'bottom', 'top'],
+      'up-app': ['start', 'bottom', 'top'],
+      desktop: ['start', 'top', 'bottom'],
+      howl: ['top', 'start'],
+    };
+
     const el = (tag, attrs) => {
       const node = document.createElementNS(NS, tag);
       for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
       return node;
     };
+
     const roundedPath = (pts, radius) => {
       if (pts.length < 2) return '';
       let d = `M${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
       for (let i = 1; i < pts.length - 1; i++) {
-        const prev = pts[i - 1];
-        const curr = pts[i];
-        const next = pts[i + 1];
+        const prev = pts[i - 1], curr = pts[i], next = pts[i + 1];
         const v1x = prev.x - curr.x, v1y = prev.y - curr.y;
         const v2x = next.x - curr.x, v2y = next.y - curr.y;
-        const l1 = Math.hypot(v1x, v1y);
-        const l2 = Math.hypot(v2x, v2y);
+        const l1 = Math.hypot(v1x, v1y), l2 = Math.hypot(v2x, v2y);
         if (l1 < 0.5 || l2 < 0.5) continue;
         const r = Math.min(radius, l1 / 2, l2 / 2);
-        const p1x = curr.x + (v1x / l1) * r;
-        const p1y = curr.y + (v1y / l1) * r;
-        const p2x = curr.x + (v2x / l2) * r;
-        const p2y = curr.y + (v2y / l2) * r;
+        const p1x = curr.x + (v1x / l1) * r, p1y = curr.y + (v1y / l1) * r;
+        const p2x = curr.x + (v2x / l2) * r, p2y = curr.y + (v2y / l2) * r;
         d += ` L${p1x.toFixed(1)} ${p1y.toFixed(1)} Q${curr.x.toFixed(1)} ${curr.y.toFixed(1)} ${p2x.toFixed(1)} ${p2y.toFixed(1)}`;
       }
       const last = pts[pts.length - 1];
-      d += ` L${last.x.toFixed(1)} ${last.y.toFixed(1)}`;
-      return d;
+      return `${d} L${last.x.toFixed(1)} ${last.y.toFixed(1)}`;
     };
+
+    const getLocalBox = elNode => {
+      const box = canvas.getBoundingClientRect();
+      const w = canvas.offsetWidth || 1;
+      const h = canvas.offsetHeight || 1;
+      const sx = box.width > 0 ? box.width / w : 1;
+      const sy = box.height > 0 ? box.height / h : 1;
+      const r = elNode.getBoundingClientRect();
+      return {
+        left: (r.left - box.left) / sx,
+        right: (r.right - box.left) / sx,
+        top: (r.top - box.top) / sy,
+        bottom: (r.bottom - box.top) / sy,
+        w: r.width / sx,
+        h: r.height / sy,
+      };
+    };
+
     const wire = () => {
-      if (!mq.matches) {
-        arch.classList.remove('is-wired');
-        svg.replaceChildren();
-        arch.querySelectorAll('[data-edge-label]').forEach(l => { l.style.left = ''; l.style.top = ''; });
-        return;
-      }
-      arch.classList.add('is-wired');
-      const box = arch.getBoundingClientRect();
-      const rtl = getComputedStyle(arch).direction === 'rtl';
+      canvas.classList.add('is-wired');
+      const w = canvas.offsetWidth;
+      const h = canvas.offsetHeight;
+      if (!w || !h) return;
+      const rtl = getComputedStyle(canvas).direction === 'rtl';
       const dir = rtl ? -1 : 1;
       const get = name => {
-        const n = arch.querySelector(`[data-node="${name}"]`);
-        const r = n.getBoundingClientRect();
+        const n = canvas.querySelector(`[data-node="${name}"]`);
+        const r = getLocalBox(n);
         return {
-          start: { x: (rtl ? r.right : r.left) - box.left, y: r.top + r.height / 2 - box.top },
-          end: { x: (rtl ? r.left : r.right) - box.left, y: r.top + r.height / 2 - box.top },
-          top: { x: r.left + r.width / 2 - box.left, y: r.top - box.top },
-          bottom: { x: r.left + r.width / 2 - box.left, y: r.bottom - box.top },
-          r: { left: r.left - box.left, right: r.right - box.left, top: r.top - box.top, bottom: r.bottom - box.top, w: r.width, h: r.height },
+          start: { x: rtl ? r.right : r.left, y: r.top + r.h / 2 },
+          end: { x: rtl ? r.left : r.right, y: r.top + r.h / 2 },
+          top: { x: r.left + r.w / 2, y: r.top },
+          bottom: { x: r.left + r.w / 2, y: r.bottom },
+          r,
         };
       };
       const sig = get('signal');
@@ -531,10 +674,13 @@
       const whis = get('whistle');
       const pub = get('public-up');
       const im = get('im');
+      const imMainEl = canvas.querySelector('[data-im-main]');
+      const imMainR = imMainEl ? getLocalBox(imMainEl) : im.r;
+      const imMainCx = imMainR.left + imMainR.w / 2;
       const up = get('up-app');
       const desk = get('desktop');
 
-      svg.setAttribute('viewBox', `0 0 ${Math.round(box.width)} ${Math.round(box.height)}`);
+      svg.setAttribute('viewBox', `0 0 ${Math.round(w)} ${Math.round(h)}`);
       svg.replaceChildren();
       const defs = el('defs', {});
       for (const kind of ['direct', 'push', 'backup', 'planned']) {
@@ -549,19 +695,14 @@
       svg.appendChild(defs);
 
       const addPath = (d, kind, nodes, both = false, arrowEnd = true, halo = false) => {
-        if (halo) {
-          svg.appendChild(el('path', { d, class: 'arch-halo', 'data-nodes': nodes }));
-        }
+        if (halo) svg.appendChild(el('path', { d, class: 'arch-halo', 'data-nodes': nodes }));
         const attrs = { d, class: `arch-path is-${kind}`, 'data-nodes': nodes };
         if (arrowEnd) attrs['marker-end'] = `url(#arch-arr-${kind})`;
         if (both) attrs['marker-start'] = `url(#arch-arr-${kind})`;
         svg.appendChild(el('path', attrs));
       };
-      const addDot = (x, y, kind, nodes) => {
-        svg.appendChild(el('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: '3.2', class: `arch-dot is-${kind}`, 'data-nodes': nodes }));
-      };
       const place = (key, pt) => {
-        const l = arch.querySelector(`[data-edge-label="${key}"]`);
+        const l = canvas.querySelector(`[data-edge-label="${key}"]`);
         if (l) { l.style.left = `${pt.x.toFixed(1)}px`; l.style.top = `${pt.y.toFixed(1)}px`; }
       };
 
@@ -569,25 +710,25 @@
       const packStart = rtl ? pack.r.right : pack.r.left;
       const packEnd = rtl ? pack.r.left : pack.r.right;
 
-      // 1. Top direct Signal <-> Collie IM highway (clean rounded orthogonal rail)
+      // 1. Top direct Signal <-> Collie IM highway (anchored cleanly to Collie IM's left half)
       const topY = Math.min(pack.r.top, im.r.top) - 42;
       addPath(roundedPath([
         { x: sig.top.x, y: sig.r.top + 6 },
         { x: sig.top.x, y: topY },
-        { x: im.top.x, y: topY },
-        { x: im.top.x, y: im.r.top - 5 },
+        { x: imMainCx, y: topY },
+        { x: imMainCx, y: im.r.top - 5 },
       ], 22), 'direct', 'signal im', true);
-      place('direct-im', { x: (sig.top.x + im.top.x) / 2, y: topY });
+      place('direct-im', { x: (sig.top.x + imMainCx) / 2, y: topY - 14 });
 
-      // 2. Bottom direct Signal <-> Collie Desktop highway (exact mirror rail with room for Planned label)
-      const botY = Math.max(pub.r.bottom, desk.r.bottom) + 52;
+      // 2. Bottom direct Signal <-> Collie Desktop highway (label cleanly below rail)
+      const botY = Math.max(pub.r.bottom, desk.r.bottom) + 48;
       addPath(roundedPath([
         { x: sig.bottom.x, y: sig.r.bottom - 6 },
         { x: sig.bottom.x, y: botY },
         { x: desk.bottom.x, y: botY },
         { x: desk.bottom.x, y: desk.r.bottom + 5 },
       ], 22), 'direct', 'signal desktop', true);
-      place('direct-desktop', { x: (sig.bottom.x + desk.bottom.x) / 2, y: botY });
+      place('direct-desktop', { x: (sig.bottom.x + desk.bottom.x) / 2, y: botY + 15 });
 
       // 3. Straight horizontal push spine: Signal -> CollieSocket
       const s0x = sig.end.x - 4 * dir;
@@ -599,17 +740,17 @@
       const f0x = sock.end.x + 2 * dir;
       const f1x = whis.start.x - 5 * dir;
       addPath(roundedPath([{ x: f0x, y: spineY }, { x: f1x, y: spineY }], 0), 'push', 'socket whistle');
-      place('alert', { x: (f0x + f1x) / 2, y: spineY - 22 });
+      place('alert', { x: (f0x + f1x) / 2, y: spineY - 21 });
 
-      // 5. Orthogonal metro bypass: fork from push spine -> External UnifiedPush (outside Pack)
-      const forkX = f0x + (f1x - f0x) * 0.44;
+      // 5. Direct connection from CollieSocket bottom -> External UnifiedPush
+      const extOutX = sock.bottom.x;
       addPath(roundedPath([
-        { x: forkX, y: spineY },
-        { x: forkX, y: pub.start.y },
+        { x: extOutX, y: sock.r.bottom + 2 },
+        { x: extOutX, y: pub.start.y },
         { x: pub.start.x - 5 * dir, y: pub.start.y },
-      ], 14), 'push', 'socket public-up');
-      addDot(forkX, spineY, 'push', 'socket whistle public-up');
-      place('or-branch', { x: forkX, y: pack.r.bottom });
+      ], 16), 'push', 'socket public-up');
+      place('or-branch', { x: extOutX, y: pack.r.bottom });
+      place('alert-ext', { x: (extOutX + pub.start.x) / 2 + 12 * dir, y: pub.start.y - 14 });
 
       // 6. Planned orthogonal dashed route (clean 90° underpass beneath foreground orange push arrow)
       const gapR = up.start.x - packEnd;
@@ -622,12 +763,10 @@
         { x: planX, y: desk.start.y },
         { x: desk.start.x - 5 * dir, y: desk.start.y },
       ], 14), 'planned', 'whistle public-up pack desktop');
-      place('planned', { x: planX, y: Math.max(pub.r.bottom, desk.r.bottom) + 17 });
+      place('planned', { x: desk.start.x + 78 * dir, y: (up.r.bottom + desk.r.top) / 2 + 2 });
 
-      // 7. Two distinct, independent push arrows directly into UnifiedPush app:
-      //    a) Collie Whistle -> center-left of UnifiedPush app (unbroken straight horizontal spine)
-      //    b) External UnifiedPush -> lower-left of UnifiedPush app (clean rounded orthogonal with halo)
-      const extInY = Math.min(up.r.bottom - 11, spineY + 14);
+      // 7. Two independent push arrows into UnifiedPush app
+      const extInY = Math.min(up.r.bottom - 12, spineY + 15);
       addPath(roundedPath([
         { x: whis.end.x + 2 * dir, y: spineY },
         { x: up.start.x - 5 * dir, y: spineY },
@@ -639,13 +778,15 @@
         { x: up.start.x - 5 * dir, y: extInY },
       ], 14), 'push', 'public-up up-app', false, true, true);
       place('push', { x: packEnd + gapR * 0.46, y: spineY - 21 });
+      place('push-ext', { x: (pub.end.x + extX) / 2 + 8 * dir, y: pub.r.bottom + 14 });
 
-      // 8. Straight vertical wake: UnifiedPush app -> Collie IM
+      // 8. Straight vertical wake: UnifiedPush app -> squarely into Collie IM's left half (never Collieglot/SpeechDog)
+      const wakeX = Math.max(up.r.left + 28, Math.min(up.r.right - 28, imMainCx));
       addPath(roundedPath([
-        { x: up.top.x, y: up.r.top - 2 },
-        { x: up.top.x, y: im.r.bottom + 5 },
+        { x: wakeX, y: up.r.top - 2 },
+        { x: wakeX, y: im.r.bottom + 5 },
       ], 0), 'push', 'up-app im');
-      place('wake', { x: up.top.x + 56 * dir, y: (up.r.top + im.r.bottom) / 2 });
+      place('wake', { x: wakeX + 56 * dir, y: (up.r.top + im.r.bottom) / 2 });
 
       // 9. Straight horizontal two-way backups: Collie Barkup <-> Collie IM
       const barkY = bark.end.y;
@@ -656,51 +797,652 @@
       place('backup', { x: (packEnd + im.start.x) / 2 - 2 * dir, y: barkY - 21 });
     };
 
-    const ro = new ResizeObserver(() => requestAnimationFrame(wire));
-    ro.observe(arch);
-    const slot = arch.querySelector('[data-arch-slot]');
-    const inspector = arch.querySelector('[data-arch-inspector]');
-    const clearBtn = arch.querySelector('[data-arch-clear]');
-    let selected = null;
-    const selectNode = name => {
-      selected = !name || selected === name ? null : name;
-      arch.querySelectorAll('.arch-pick').forEach(btn => {
-        const active = btn.dataset.node === selected;
-        btn.setAttribute('aria-expanded', String(active));
-        btn.classList.toggle('is-selected', active);
+    // --- Directory, filters, and card/sheet disclosure ---
+    const detailItems = [...arch.querySelectorAll('[data-detail]')];
+    const order = detailItems.map(item => item.dataset.detail);
+    const groups = [...arch.querySelectorAll('.arch-group')];
+    const headerClearance = () =>
+      parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-clearance')) || 72;
+
+    if (summary) summary.setAttribute('data-count', String(order.length));
+
+    const applyFilter = filter => {
+      groups.forEach((g, idx) => { g.hidden = filter !== 'all' && filter !== String(idx); });
+      glossary.classList.toggle('is-filtered', filter !== 'all');
+      filtersBar.querySelectorAll('[data-filter]').forEach(btn => {
+        const on = btn.dataset.filter === filter;
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-pressed', String(on));
       });
-      if (selected) {
-        arch.setAttribute('data-selected', selected);
-        const src = arch.querySelector(`[data-detail="${selected}"]`);
-        if (src && slot) {
-          slot.replaceChildren(src.cloneNode(true));
-          slot.firstElementChild.removeAttribute('id');
-          inspector.classList.add('has-selection');
-        }
-      } else {
-        arch.removeAttribute('data-selected');
-        if (slot) slot.replaceChildren();
-        inspector.classList.remove('has-selection');
+    };
+    if (filtersBar && groups.length > 1) {
+      groups.forEach((group, idx) => {
+        const h3 = group.querySelector('.arch-group-title');
+        if (!h3) return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'arch-filter-btn';
+        btn.dataset.filter = String(idx);
+        btn.setAttribute('aria-pressed', 'false');
+        btn.textContent = h3.textContent.trim();
+        filtersBar.appendChild(btn);
+      });
+      filtersBar.hidden = false;
+      filtersBar.addEventListener('click', event => {
+        const btn = event.target.closest('[data-filter]');
+        if (btn) applyFilter(btn.dataset.filter);
+      });
+    }
+
+    detailItems.forEach(item => {
+      const dt = item.querySelector('dt');
+      const name = item.dataset.detail;
+      if (!dt || !name) return;
+      const firstText = [...dt.childNodes].find(n => n.nodeType === Node.TEXT_NODE && n.textContent.trim());
+      if (firstText) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'arch-detail-btn';
+        btn.textContent = firstText.textContent.trim();
+        btn.addEventListener('click', () => selectNode(name, { fromDirectory: true }));
+        firstText.replaceWith(btn);
       }
-      requestAnimationFrame(wire);
+      item.addEventListener('click', event => {
+        if (event.target.closest('a, button')) return;
+        selectNode(name, { fromDirectory: true });
+      });
+    });
+
+    const getTrigger = name =>
+      canvas.querySelector(`.arch-pick[data-node="${name}"]`) || arch.querySelector(`.arch-pick[data-node="${name}"]`);
+
+    const getNodeTitle = name => {
+      const trig = getTrigger(name);
+      const label = trig && trig.querySelector('.arch-node-title, .arch-sat-name, .arch-howl-name');
+      if (label) return label.textContent.trim();
+      const dtBtn = arch.querySelector(`[data-detail="${name}"] .arch-detail-btn`);
+      return dtBtn ? dtBtn.textContent.trim() : name;
     };
 
-    if (clearBtn) clearBtn.addEventListener('click', () => selectNode(null));
+    const isDetailVisible = name => {
+      if (modal && modal.open) return false;
+      if (!guide || !guide.open) return false;
+      const item = arch.querySelector(`[data-detail="${name}"]`);
+      if (!item || item.closest('[hidden]')) return false;
+      const r = item.getBoundingClientRect();
+      return r.height > 0 && r.top >= headerClearance() && r.bottom <= window.innerHeight - 12;
+    };
+
+    const overlapArea = (a, b) => {
+      const ix = Math.max(0, Math.min(a.x + a.w, b.right) - Math.max(a.x, b.left));
+      const iy = Math.max(0, Math.min(a.y + a.h, b.bottom) - Math.max(a.y, b.top));
+      return ix * iy;
+    };
+
+    const placeCard = name => {
+      if (!card || card.hidden || !name) return;
+      if (!mq.matches || (modal && modal.open)) {
+        card.style.left = '';
+        card.style.top = '';
+        card.style.removeProperty('--caret-x');
+        card.style.removeProperty('--caret-y');
+        card.removeAttribute('data-side');
+        return;
+      }
+      const trigger = getTrigger(name);
+      if (!trigger) return;
+
+      card.style.visibility = 'hidden';
+      const cardW = card.offsetWidth;
+      const cardH = card.offsetHeight;
+      const archRect = arch.getBoundingClientRect();
+      const tr = trigger.getBoundingClientRect();
+      const rtl = getComputedStyle(arch).direction === 'rtl';
+      const GAP = 14;
+      const PAD = 8;
+
+      const t = {
+        left: tr.left - archRect.left,
+        right: tr.right - archRect.left,
+        top: tr.top - archRect.top,
+        bottom: tr.bottom - archRect.top,
+        cx: tr.left + tr.width / 2 - archRect.left,
+        cy: tr.top + tr.height / 2 - archRect.top,
+      };
+
+      const minX = Math.max(PAD, 12 - archRect.left);
+      const maxX = Math.min(archRect.width - cardW - PAD, window.innerWidth - 12 - archRect.left - cardW);
+      const clampX = x => maxX >= minX ? Math.max(minX, Math.min(maxX, x)) : minX;
+
+      const logicalToPhysical = side => {
+        if (side === 'start') return rtl ? 'right' : 'left';
+        if (side === 'end') return rtl ? 'left' : 'right';
+        return side;
+      };
+
+      const rawPref = (PREFER_SIDE[name] || ['bottom', 'top', 'end', 'start']).map(logicalToPhysical);
+      const dirs = [...new Set([...rawPref, 'bottom', 'top', 'right', 'left'])];
+      const neighbors = (EDGES[name] || []).map(getTrigger).filter(Boolean).map(n => {
+        const r = n.getBoundingClientRect();
+        return { left: r.left - archRect.left, right: r.right - archRect.left, top: r.top - archRect.top, bottom: r.bottom - archRect.top };
+      });
+      const hClear = headerClearance();
+
+      let best = null;
+      dirs.forEach((side, idx) => {
+        let x, y;
+        if (side === 'bottom') { x = clampX(t.cx - cardW / 2); y = t.bottom + GAP; }
+        else if (side === 'top') { x = clampX(t.cx - cardW / 2); y = t.top - cardH - GAP; }
+        else if (side === 'right') { x = clampX(t.right + GAP); y = t.cy - cardH / 2; }
+        else { x = clampX(t.left - cardW - GAP); y = t.cy - cardH / 2; }
+
+        const box = { x, y, w: cardW, h: cardH };
+        let score = idx * 18;
+        if (overlapArea(box, t) > 0) score += 1000;
+        neighbors.forEach(nr => { if (overlapArea(box, nr) > 120) score += 240; });
+        if (y < 0) score += 700;
+        const vTop = y + archRect.top;
+        const vBot = vTop + cardH;
+        if (vTop < hClear) score += 450;
+        if (vBot > window.innerHeight - 12) score += 420;
+        if (!best || score < best.score) best = { side, x, y, score };
+      });
+
+      const finalY = Math.max(4, best.y);
+      card.style.left = `${best.x.toFixed(1)}px`;
+      card.style.top = `${finalY.toFixed(1)}px`;
+      card.dataset.side = best.side;
+      const caretX = Math.max(22, Math.min(cardW - 22, t.cx - best.x));
+      const caretY = Math.max(22, Math.min(cardH - 22, t.cy - finalY));
+      card.style.setProperty('--caret-x', `${caretX.toFixed(1)}px`);
+      card.style.setProperty('--caret-y', `${caretY.toFixed(1)}px`);
+      card.style.visibility = '';
+    };
+
+    const populateCard = name => {
+      const trigger = getTrigger(name);
+      const src = arch.querySelector(`[data-detail="${name}"]`);
+      if (!src) return false;
+
+      card.dataset.tone = TONE[name] || 'push';
+
+      const mark = trigger && trigger.querySelector('.arch-icon, .arch-ring, .arch-signal-glyph');
+      cardIcon.replaceChildren(mark ? mark.cloneNode(true) : '');
+
+      const groupTitle = src.closest('.arch-group')?.querySelector('.arch-group-title');
+      cardEyebrow.textContent = groupTitle ? groupTitle.textContent.trim() : '';
+
+      cardTitle.textContent = getNodeTitle(name);
+
+      const badge = src.querySelector('dt .status-badge');
+      cardBadge.replaceChildren(badge ? badge.cloneNode(true) : '');
+
+      const dd = src.querySelector('dd');
+      cardDesc.replaceChildren(...(dd ? [...dd.childNodes].map(n => n.cloneNode(true)) : []));
+
+      const linked = EDGES[name] || [];
+      chipList.replaceChildren();
+      linked.forEach(peer => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'arch-chip';
+        chip.dataset.tone = TONE[peer] || 'push';
+        chip.textContent = getNodeTitle(peer);
+        chip.addEventListener('click', () => selectNode(peer, { forceCard: true, focusCard: true }));
+        chipList.appendChild(chip);
+      });
+      cardLinks.hidden = linked.length === 0;
+
+      const idx = order.indexOf(name);
+      cardPos.textContent = `${idx + 1} / ${order.length}`;
+      return true;
+    };
+
+    let selected = null;
+    let lastTrigger = null;
+
+    const closeCard = (restoreFocus = false) => {
+      if (card) card.hidden = true;
+      if (scrim) scrim.hidden = true;
+      arch.querySelectorAll('.arch-pick').forEach(btn => btn.setAttribute('aria-expanded', 'false'));
+      canvas.querySelectorAll('.arch-pick').forEach(btn => btn.setAttribute('aria-expanded', 'false'));
+      if (restoreFocus && lastTrigger) lastTrigger.focus();
+    };
+
+    const pulseItem = name => {
+      const item = arch.querySelector(`[data-detail="${name}"]`);
+      if (!item) return;
+      item.classList.remove('is-pulse');
+      void item.offsetWidth;
+      item.classList.add('is-pulse');
+    };
+
+    // --- Mobile scaled preview & native <dialog> pan/zoom explorer ---
+    const view = { scale: 1, tx: 0, ty: 0, fitScale: 0.35 };
+    let lastOpener = null;
+
+    const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+    const computeFitScale = () => {
+      const vw = modalViewport.clientWidth - 24;
+      const vh = modalViewport.clientHeight - 24;
+      const cw = canvas.offsetWidth || 1080;
+      const ch = canvas.offsetHeight || 620;
+      return clamp(Math.min(vw / cw, vh / ch), 0.22, 1.2);
+    };
+
+    const clampPan = () => {
+      const vw = modalViewport.clientWidth;
+      const vh = modalViewport.clientHeight;
+      const sw = canvas.offsetWidth * view.scale;
+      const sh = canvas.offsetHeight * view.scale;
+      const pad = 20;
+      if (sw <= vw - pad * 2) view.tx = (vw - sw) / 2;
+      else view.tx = clamp(view.tx, vw - sw - pad, pad);
+      if (sh <= vh - pad * 2) view.ty = (vh - sh) / 2;
+      else view.ty = clamp(view.ty, vh - sh - pad, pad);
+    };
+
+    const applyTransform = () => {
+      canvas.style.transform = `translate3d(${view.tx.toFixed(1)}px, ${view.ty.toFixed(1)}px, 0) scale(${view.scale.toFixed(4)})`;
+      if (zoomLevel) zoomLevel.textContent = `${Math.round(view.scale * 100)}%`;
+    };
+
+    const panNodeIntoView = name => {
+      if (!modal || !modal.open || !name) return;
+      const trig = canvas.querySelector(`.arch-pick[data-node="${name}"]`);
+      if (!trig) return;
+      const r = getLocalBox(trig);
+      const vw = modalViewport.clientWidth;
+      const vh = modalViewport.clientHeight;
+      const cx = (r.left + r.w / 2) * view.scale;
+      const cy = (r.top + r.h / 2) * view.scale;
+      view.tx = vw / 2 - cx;
+      view.ty = vh / 2 - cy;
+      clampPan();
+      applyTransform();
+    };
+
+    const zoomAround = (nextScale, anchorX, anchorY) => {
+      const minScale = Math.min(view.fitScale, 0.3);
+      const s = clamp(nextScale, minScale, MAX_SCALE);
+      const cx = (anchorX - view.tx) / view.scale;
+      const cy = (anchorY - view.ty) / view.scale;
+      view.scale = s;
+      view.tx = anchorX - cx * s;
+      view.ty = anchorY - cy * s;
+      clampPan();
+      applyTransform();
+    };
+
+    const syncPreviewScale = () => {
+      if (mq.matches || (modal && modal.open)) return;
+      const vw = previewViewport.clientWidth;
+      const cw = canvas.offsetWidth || 1080;
+      const ch = canvas.offsetHeight || 620;
+      if (!vw || !ch) return;
+      const fit = Math.min(1, vw / cw);
+      canvas.style.transform = `translate3d(0, 0, 0) scale(${fit.toFixed(4)})`;
+      const nextH = `${Math.ceil(ch * fit)}px`;
+      if (previewViewport.style.height !== nextH) previewViewport.style.height = nextH;
+    };
+
+    const syncMode = () => {
+      if (mq.matches) {
+        if (modal && modal.open) closeModal(false);
+        arch.classList.remove('is-preview');
+        canvas.classList.remove('is-scaled');
+        canvas.classList.add('is-wired');
+        canvas.style.transform = '';
+        previewViewport.style.height = '';
+        canvas.inert = false;
+        wire();
+        if (selected && !card.hidden) {
+          scrim.hidden = true;
+          placeCard(selected);
+        }
+      } else {
+        arch.classList.add('is-preview');
+        canvas.classList.add('is-wired', 'is-scaled');
+        if (!modal || !modal.open) {
+          canvas.inert = true;
+          wire();
+          syncPreviewScale();
+          if (selected && !card.hidden) {
+            scrim.hidden = false;
+            placeCard(selected);
+          }
+        } else {
+          canvas.inert = false;
+          view.fitScale = computeFitScale();
+          clampPan();
+          applyTransform();
+        }
+      }
+    };
+
+    const openModal = opener => {
+      if (!modal || mq.matches || modal.open) return;
+      lastOpener = opener || document.activeElement;
+      const lockH = previewViewport.getBoundingClientRect().height;
+      if (lockH > 0) previewViewport.style.height = `${Math.ceil(lockH)}px`;
+      modalViewport.append(canvas);
+      modalInspector.append(card);
+      canvas.inert = false;
+      canvas.removeAttribute('data-hover');
+      document.documentElement.classList.add('has-arch-modal');
+      modal.showModal();
+      requestAnimationFrame(() => {
+        wire();
+        view.fitScale = computeFitScale();
+        const readable = Math.min(0.86, (modalViewport.clientHeight - 24) / (canvas.offsetHeight || 620));
+        view.scale = Math.max(view.fitScale, readable);
+        view.tx = (modalViewport.clientWidth - canvas.offsetWidth * view.scale) / 2;
+        view.ty = (modalViewport.clientHeight - canvas.offsetHeight * view.scale) / 2;
+        clampPan();
+        applyTransform();
+        if (selected && !card.hidden) {
+          scrim.hidden = true;
+          placeCard(selected);
+          panNodeIntoView(selected);
+        }
+      });
+    };
+
+    const closeModal = (restoreFocus = true) => {
+      if (!modal || !modal.open) return;
+      previewViewport.prepend(canvas);
+      scrim.after(card);
+      document.documentElement.classList.remove('has-arch-modal');
+      canvas.removeAttribute('data-hover');
+      closeCard(false);
+      selected = null;
+      canvas.removeAttribute('data-selected');
+      arch.querySelectorAll('.arch-pick').forEach(btn => btn.classList.remove('is-selected'));
+      canvas.querySelectorAll('.arch-pick').forEach(btn => btn.classList.remove('is-selected'));
+      detailItems.forEach(item => { item.classList.remove('is-active'); item.removeAttribute('aria-current'); });
+      modal.close();
+      syncMode();
+      if (restoreFocus && lastOpener && lastOpener.focus) lastOpener.focus();
+    };
+
+    const selectNode = (name, opts = {}) => {
+      const { fromDirectory = false, forceCard = false, focusCard = false, restoreFocus = false } = opts;
+      const next = !name || (!forceCard && !fromDirectory && selected === name) ? null : name;
+      selected = next;
+
+      [...arch.querySelectorAll('.arch-pick'), ...canvas.querySelectorAll('.arch-pick')].forEach(btn => {
+        btn.classList.toggle('is-selected', btn.dataset.node === selected);
+        btn.setAttribute('aria-expanded', 'false');
+      });
+      detailItems.forEach(item => {
+        const on = item.dataset.detail === selected;
+        item.classList.toggle('is-active', on);
+        if (on) item.setAttribute('aria-current', 'true');
+        else item.removeAttribute('aria-current');
+      });
+
+      if (!selected) {
+        canvas.removeAttribute('data-selected');
+        closeCard(restoreFocus);
+        if (modal && modal.open) requestAnimationFrame(() => { view.fitScale = computeFitScale(); clampPan(); applyTransform(); });
+        return;
+      }
+
+      canvas.setAttribute('data-selected', selected);
+      lastTrigger = getTrigger(selected) || lastTrigger;
+
+      const showCard = !fromDirectory && (forceCard || !isDetailVisible(selected));
+      if (showCard && populateCard(selected)) {
+        card.hidden = false;
+        scrim.hidden = mq.matches || (modal && modal.open);
+        if (lastTrigger) lastTrigger.setAttribute('aria-expanded', 'true');
+        placeCard(selected);
+        if (modal && modal.open) {
+          requestAnimationFrame(() => {
+            view.fitScale = computeFitScale();
+            panNodeIntoView(selected);
+          });
+        }
+        if (focusCard) card.focus({ preventScroll: true });
+      } else {
+        closeCard(false);
+        if (!fromDirectory) pulseItem(selected);
+      }
+    };
+
+    const stepNode = delta => {
+      const idx = Math.max(0, order.indexOf(selected));
+      const next = order[(idx + delta + order.length) % order.length];
+      selectNode(next, { forceCard: true, focusCard: true });
+    };
+
+    card.querySelectorAll('[data-arch-step]').forEach(btn => {
+      btn.addEventListener('click', () => stepNode(Number(btn.dataset.archStep)));
+    });
+    closeCardBtn.addEventListener('click', () => selectNode(null, { restoreFocus: true }));
+    scrim.addEventListener('click', () => selectNode(null, { restoreFocus: true }));
+    showListBtn.addEventListener('click', () => {
+      const target = selected;
+      if (!target) return;
+      if (modal && modal.open) closeModal(false);
+      if (guide) guide.open = true;
+      const item = arch.querySelector(`[data-detail="${target}"]`);
+      if (item && item.closest('[hidden]')) applyFilter('all');
+      selectNode(target, { fromDirectory: true });
+      if (item) {
+        item.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'nearest' });
+        pulseItem(target);
+        const btn = item.querySelector('.arch-detail-btn');
+        if (btn) btn.focus({ preventScroll: true });
+      }
+    });
+
+    if (guide) {
+      const syncGuide = () => {
+        arch.toggleAttribute('data-guide-open', guide.open);
+        if (guide.open && selected && !card.hidden && isDetailVisible(selected)) {
+          closeCard(false);
+          pulseItem(selected);
+        }
+      };
+      guide.addEventListener('toggle', syncGuide);
+      syncGuide();
+    }
+
+    arch.querySelectorAll('[data-arch-open]').forEach(elOpen => {
+      elOpen.addEventListener('click', () => openModal(elOpen.tagName === 'BUTTON' ? elOpen : arch.querySelector('.arch-preview-btn')));
+    });
+
+    if (modal) {
+      modalCloseBtn.addEventListener('click', () => closeModal(true));
+      modal.addEventListener('cancel', event => {
+        event.preventDefault();
+        if (selected && !card.hidden) selectNode(null, { restoreFocus: false });
+        else closeModal(true);
+      });
+      modal.querySelectorAll('[data-arch-zoom]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const action = btn.dataset.archZoom;
+          const cx = modalViewport.clientWidth / 2;
+          const cy = modalViewport.clientHeight / 2;
+          if (action === 'in') zoomAround(view.scale * 1.25, cx, cy);
+          else if (action === 'out') zoomAround(view.scale / 1.25, cx, cy);
+          else {
+            view.scale = view.fitScale;
+            clampPan();
+            applyTransform();
+          }
+        });
+      });
+
+      // Pointer Events: single-finger drag-pan + two-finger pinch-zoom (never blocks node taps)
+      const pointers = new Map();
+      let dragStart = null;
+      let didDrag = false;
+      let suppressClick = false;
+      let pinchPrev = null;
+
+      const getPinch = () => {
+        const pts = [...pointers.values()];
+        const rect = modalViewport.getBoundingClientRect();
+        return {
+          dist: Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1,
+          mid: { x: (pts[0].x + pts[1].x) / 2 - rect.left, y: (pts[0].y + pts[1].y) / 2 - rect.top },
+        };
+      };
+
+      modalViewport.addEventListener('pointerdown', e => {
+        if (e.button > 0) return;
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (pointers.size === 1) {
+          dragStart = { x: e.clientX, y: e.clientY, lastX: e.clientX, lastY: e.clientY };
+          didDrag = false;
+          suppressClick = false;
+          pinchPrev = null;
+        } else if (pointers.size === 2) {
+          suppressClick = true;
+          didDrag = true;
+          for (const id of pointers.keys()) {
+            try { modalViewport.setPointerCapture(id); } catch {}
+          }
+          pinchPrev = getPinch();
+        }
+      });
+
+      modalViewport.addEventListener('pointermove', e => {
+        if (!pointers.has(e.pointerId)) return;
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (pointers.size === 1 && dragStart) {
+          const dist = Math.hypot(e.clientX - dragStart.x, e.clientY - dragStart.y);
+          if (!didDrag && dist > DRAG_THRESHOLD) {
+            didDrag = true;
+            suppressClick = true;
+            try { modalViewport.setPointerCapture(e.pointerId); } catch {}
+            modalViewport.classList.add('is-dragging');
+          }
+          if (didDrag) {
+            view.tx += e.clientX - dragStart.lastX;
+            view.ty += e.clientY - dragStart.lastY;
+            dragStart.lastX = e.clientX;
+            dragStart.lastY = e.clientY;
+            clampPan();
+            applyTransform();
+          }
+        } else if (pointers.size === 2 && pinchPrev) {
+          const next = getPinch();
+          const cx = (pinchPrev.mid.x - view.tx) / view.scale;
+          const cy = (pinchPrev.mid.y - view.ty) / view.scale;
+          const minScale = Math.min(view.fitScale, 0.3);
+          view.scale = clamp(view.scale * (next.dist / pinchPrev.dist), minScale, MAX_SCALE);
+          view.tx = next.mid.x - cx * view.scale;
+          view.ty = next.mid.y - cy * view.scale;
+          pinchPrev = next;
+          clampPan();
+          applyTransform();
+        }
+      });
+
+      const endPointer = e => {
+        pointers.delete(e.pointerId);
+        if (pointers.size === 1) {
+          const rem = [...pointers.values()][0];
+          dragStart = { x: rem.x, y: rem.y, lastX: rem.x, lastY: rem.y };
+          pinchPrev = null;
+        } else if (pointers.size === 0) {
+          dragStart = null;
+          pinchPrev = null;
+          modalViewport.classList.remove('is-dragging');
+        }
+      };
+      modalViewport.addEventListener('pointerup', endPointer);
+      modalViewport.addEventListener('pointercancel', endPointer);
+      modalViewport.addEventListener('click', e => {
+        if (suppressClick) {
+          e.preventDefault();
+          e.stopPropagation();
+          suppressClick = false;
+        }
+      }, true);
+
+      modalViewport.addEventListener('wheel', e => {
+        e.preventDefault();
+        const rect = modalViewport.getBoundingClientRect();
+        if (e.ctrlKey || e.metaKey) {
+          const factor = Math.exp(-e.deltaY * 0.008);
+          zoomAround(view.scale * factor, e.clientX - rect.left, e.clientY - rect.top);
+        } else {
+          view.tx -= e.deltaX;
+          view.ty -= e.deltaY;
+          clampPan();
+          applyTransform();
+        }
+      }, { passive: false });
+
+      modalViewport.addEventListener('dblclick', e => {
+        if (e.target.closest('.arch-pick, button')) return;
+        const rect = modalViewport.getBoundingClientRect();
+        const target = view.scale > view.fitScale * 1.15 ? view.fitScale : Math.min(MAX_SCALE, Math.max(1.0, view.fitScale * 1.8));
+        zoomAround(target, e.clientX - rect.left, e.clientY - rect.top);
+      });
+    }
+
+    card.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        const rtl = getComputedStyle(arch).direction === 'rtl';
+        const forward = rtl ? event.key === 'ArrowLeft' : event.key === 'ArrowRight';
+        event.preventDefault();
+        stepNode(forward ? 1 : -1);
+      }
+    });
+
     document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && selected) selectNode(null);
+      if (event.key !== 'Escape') return;
+      if (modal && modal.open) return;
+      if (toggle.getAttribute('aria-expanded') === 'true') return;
+      if (selected) selectNode(null, { restoreFocus: !card.hidden });
+    });
+
+    document.addEventListener('click', event => {
+      if (!selected || card.hidden) return;
+      const path = event.composedPath();
+      if (path.includes(card)) return;
+      if (event.target.closest('.arch-pick, .arch-detail, .arch-zoom-group, .arch-modal-close')) return;
+      selectNode(null);
     });
 
     arch.querySelectorAll('.arch-pick').forEach(btn => {
-      ro.observe(btn);
       const name = btn.dataset.node;
-      btn.addEventListener('click', () => selectNode(name));
-      btn.addEventListener('mouseenter', () => arch.setAttribute('data-hover', name));
-      btn.addEventListener('mouseleave', () => arch.removeAttribute('data-hover'));
+      btn.addEventListener('click', () => selectNode(name, { focusCard: true }));
+      btn.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') canvas.setAttribute('data-hover', name); });
+      btn.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') canvas.removeAttribute('data-hover'); });
     });
-    arch.querySelectorAll('[data-node]').forEach(n => ro.observe(n));
-    mq.addEventListener('change', wire);
-    document.fonts && document.fonts.ready.then(wire);
-    requestAnimationFrame(wire);
+
+    let lastPreviewW = 0;
+    let lastCanvasW = 0;
+    const ro = new ResizeObserver(() => {
+      requestAnimationFrame(() => {
+        if (mq.matches) {
+          const cw = canvas.offsetWidth;
+          if (cw !== lastCanvasW) { lastCanvasW = cw; wire(); }
+          if (selected && !card.hidden) placeCard(selected);
+        } else if (modal && modal.open) {
+          view.fitScale = computeFitScale();
+          clampPan();
+          applyTransform();
+        } else {
+          const pw = previewViewport.clientWidth;
+          if (pw !== lastPreviewW) { lastPreviewW = pw; syncPreviewScale(); }
+        }
+      });
+    });
+    ro.observe(arch);
+    ro.observe(previewViewport);
+    if (modalViewport) ro.observe(modalViewport);
+
+    mq.addEventListener('change', syncMode);
+    document.fonts && document.fonts.ready.then(() => { syncMode(); if (selected && !card.hidden) placeCard(selected); });
+    requestAnimationFrame(syncMode);
   }
 })();
 </script>
