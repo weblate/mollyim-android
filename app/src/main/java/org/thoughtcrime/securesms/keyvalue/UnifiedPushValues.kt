@@ -3,6 +3,7 @@ package org.thoughtcrime.securesms.keyvalue
 import im.molly.unifiedpush.control.ControlState
 import im.molly.unifiedpush.control.ControlStateRead
 import im.molly.unifiedpush.control.CorruptControlStateException
+import im.molly.unifiedpush.control.ReceiverControlState
 import im.molly.unifiedpush.health.PushHealth
 import im.molly.unifiedpush.model.MollySocketDevice
 import im.molly.unifiedpush.model.RegistrationStatus
@@ -15,6 +16,8 @@ import org.signal.storage.keyvalue.SignalStoreValues
 import org.signal.storage.keyvalue.booleanValue
 import org.signal.storage.keyvalue.longValue
 import org.signal.storage.keyvalue.stringValue
+import org.thoughtcrime.securesms.backup.v2.barkup.offer.BackupOffers
+import org.thoughtcrime.securesms.flags.CollieFlags
 
 class UnifiedPushValues(store: KeyValueStore) : SignalStoreValues(store) {
 
@@ -54,6 +57,7 @@ class UnifiedPushValues(store: KeyValueStore) : SignalStoreValues(store) {
     private const val UNIFIEDPUSH_ENROLLMENT_EPOCH = "up.enrollment.epoch"
     private const val UNIFIEDPUSH_PENDING_EPOCH = "up.enrollment.pendingEpoch"
     private const val UNIFIEDPUSH_REPLAY_STATE = "up.enrollment.replay"
+    private const val UNIFIEDPUSH_SEEN_BACKUP_OFFERS = "up.backupOffers.seen"
     private const val MAX_ENROLLMENT_EPOCH = 9007199254740991L
     private const val UNIFIEDPUSH_STATUS_CODE = "up.enrollment.statusCode"
     private const val UNIFIEDPUSH_CONTROL_STATE = "up.control.state"
@@ -201,7 +205,9 @@ class UnifiedPushValues(store: KeyValueStore) : SignalStoreValues(store) {
 
   var endpointAuth: String? by stringValue(UNIFIEDPUSH_ENDPOINT_AUTH, null)
 
-  var endpointInstance: String? by stringValue(UNIFIEDPUSH_ENDPOINT_INSTANCE, null)
+  var endpointInstance: String?
+    get() = getString(UNIFIEDPUSH_ENDPOINT_INSTANCE, null)
+    set(value) = endingBackupOfferIfReceiverChanges { putString(UNIFIEDPUSH_ENDPOINT_INSTANCE, value) }
 
   /** Pairing-created routes stay isolated from any previously configured legacy relay across restarts. */
   data class PairingEndpointBinding(
@@ -249,7 +255,7 @@ class UnifiedPushValues(store: KeyValueStore) : SignalStoreValues(store) {
     }
 
   /** Publishes one connector route tuple so readers never combine a new URL with old key material or instance. */
-  fun setEndpointRegistration(endpoint: String?, p256dh: String?, auth: String?, instance: String?) {
+  fun setEndpointRegistration(endpoint: String?, p256dh: String?, auth: String?, instance: String?) = endingBackupOfferIfReceiverChanges {
     store.beginWrite()
       .putString(UNIFIEDPUSH_ENDPOINT, endpoint)
       .putString(UNIFIEDPUSH_ENDPOINT_P256DH, p256dh)
@@ -271,7 +277,7 @@ class UnifiedPushValues(store: KeyValueStore) : SignalStoreValues(store) {
 
   fun setPairingEndpointRegistration(
     endpoint: String?, p256dh: String?, auth: String?, binding: PairingEndpointBinding,
-  ) {
+  ) = endingBackupOfferIfReceiverChanges {
     store.beginWrite()
       .putString(UNIFIEDPUSH_ENDPOINT, endpoint)
       .putString(UNIFIEDPUSH_ENDPOINT_P256DH, p256dh)
@@ -321,7 +327,46 @@ class UnifiedPushValues(store: KeyValueStore) : SignalStoreValues(store) {
   var replayState: String? by stringValue(UNIFIEDPUSH_REPLAY_STATE, null)
 
   /** Sealed receiver identity and retryable receiver-specific control frame; stored in encrypted key-value state. */
-  var v4ReceiverState: String? by stringValue(UNIFIEDPUSH_V4_RECEIVER_STATE, null)
+  var v4ReceiverState: String?
+    get() = getString(UNIFIEDPUSH_V4_RECEIVER_STATE, null)
+    set(value) = endingBackupOfferIfReceiverChanges { putString(UNIFIEDPUSH_V4_RECEIVER_STATE, value) }
+
+  /** Backup offers this phone already told its owner about, in the format of [replayState] but separate from ordinary events. */
+  val seenBackupOffers: String? get() = getString(UNIFIEDPUSH_SEEN_BACKUP_OFFERS, null)
+
+  /** Stores the offer list and the raised clock mark in one acknowledged write. */
+  @Throws(KeyValuePersistenceException::class)
+  fun commitSeenBackupOffers(replay: String, seenBackupOffers: String) {
+    synchronized(UnifiedPushLifecycle.monitor) {
+      synchronized(controlLock) {
+        store.beginWrite()
+          .putString(UNIFIEDPUSH_REPLAY_STATE, replay)
+          .putString(UNIFIEDPUSH_SEEN_BACKUP_OFFERS, seenBackupOffers)
+          .commitAndWaitForPersistence()
+      }
+    }
+  }
+
+  /**
+   * Every write of the active receiver goes through here. If it changed the receiver, its import or its connector instance,
+   * a waiting backup request and its pairing end before anyone else can take the lock.
+   */
+  private inline fun <T> endingBackupOfferIfReceiverChanges(write: () -> T): T {
+    if (!CollieFlags.barkupRemoteBackup) return write()
+    return synchronized(UnifiedPushLifecycle.monitor) {
+      val before = receiverIdentity()
+      try {
+        write()
+      } finally {
+        if (receiverIdentity() != before) BackupOffers.cancelAll()
+      }
+    }
+  }
+
+  private fun receiverIdentity(): List<Any?> {
+    val receiver = ReceiverControlState.parse(v4ReceiverState)
+    return listOf(endpointInstance, receiver?.receiverId, receiver?.importId, receiver?.accountId, receiver?.instance, receiver?.epoch, receiver?.confirmed)
+  }
 
   /** Replacement candidate is separate so cancellation cannot remove the currently active v4 receiver. */
   var v4PendingReceiverState: String? by stringValue(UNIFIEDPUSH_V4_PENDING_RECEIVER_STATE, null)
@@ -401,7 +446,9 @@ class UnifiedPushValues(store: KeyValueStore) : SignalStoreValues(store) {
   /** Persist the active receiver and any exact frame that its control job will retry. */
   fun commitV4ReceiverState(receiverState: String?) {
     synchronized(UnifiedPushLifecycle.monitor) {
-      store.beginWrite().putString(UNIFIEDPUSH_V4_RECEIVER_STATE, receiverState).commitAndWaitForPersistence()
+      endingBackupOfferIfReceiverChanges {
+        store.beginWrite().putString(UNIFIEDPUSH_V4_RECEIVER_STATE, receiverState).commitAndWaitForPersistence()
+      }
     }
   }
 
@@ -428,7 +475,7 @@ class UnifiedPushValues(store: KeyValueStore) : SignalStoreValues(store) {
       val write = store.beginWrite().putString(UNIFIEDPUSH_V4_RECEIVER_STATE, active)
       if (pending == null) write.remove(UNIFIEDPUSH_V4_PENDING_RECEIVER_STATE)
       else write.putString(UNIFIEDPUSH_V4_PENDING_RECEIVER_STATE, pending)
-      write.commitAndWaitForPersistence()
+      endingBackupOfferIfReceiverChanges { write.commitAndWaitForPersistence() }
     }
   }
 
@@ -484,7 +531,7 @@ class UnifiedPushValues(store: KeyValueStore) : SignalStoreValues(store) {
           SettingsValues.writeNotificationDeliveryMethod(write, SettingsValues.NotificationDeliveryMethod.UNIFIEDPUSH)
         }
       }
-      write.commitAndWaitForPersistence()
+      endingBackupOfferIfReceiverChanges { write.commitAndWaitForPersistence() }
       return next
     }
   }
@@ -575,7 +622,7 @@ class UnifiedPushValues(store: KeyValueStore) : SignalStoreValues(store) {
           SettingsValues.writeNotificationDeliveryMethod(write, SettingsValues.NotificationDeliveryMethod.WEBSOCKET)
         }
 
-        write.commitAndWaitForPersistence()
+        endingBackupOfferIfReceiverChanges { write.commitAndWaitForPersistence() }
       }
     }
   }
@@ -614,7 +661,7 @@ class UnifiedPushValues(store: KeyValueStore) : SignalStoreValues(store) {
       .remove(UNIFIEDPUSH_ENROLLMENT_EPOCH)
       .remove(UNIFIEDPUSH_PENDING_EPOCH)
     if (clearV4Receivers) write.remove(UNIFIEDPUSH_V4_RECEIVER_STATE).remove(UNIFIEDPUSH_V4_PENDING_RECEIVER_STATE)
-    write.commitAndWaitForPersistence()
+    endingBackupOfferIfReceiverChanges { write.commitAndWaitForPersistence() }
   }
 
   /** Last generic status code the server reported in an accepted encrypted push status event. */

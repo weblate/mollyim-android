@@ -1,0 +1,31 @@
+<resources>
+    <string name="BarkupOffer__title">Back up this phone?</string>
+    <string name="BarkupOffer__notification_text">A computer offered to back up this phone. Tap to look at the request.</string>
+    <string name="BarkupOffer__warning">Only continue if you just asked for this in Collie Pack. The request came through this phone\'s notification server, which cannot prove who sent it.</string>
+    <string name="BarkupOffer__computer">Computer</string>
+    <string name="BarkupOffer__tunnel">Away from home, this computer is reached over the internet through %1$s.</string>
+    <string name="BarkupOffer__replaces">This phone already backs up to %1$s. Connecting replaces that computer. Backups saved there stay there.</string>
+    <string name="BarkupOffer__number">Enter the number shown on your computer</string>
+    <plurals name="BarkupOffer__wrong_number">
+        <item quantity="one">That is not the number on your computer. You have %1$d try left.</item>
+        <item quantity="other">That is not the number on your computer. You have %1$d tries left.</item>
+    </plurals>
+    <string name="BarkupOffer__connect">Connect</string>
+    <string name="BarkupOffer__connecting">Connecting…</string>
+    <string name="BarkupOffer__not_now">Not now</string>
+    <string name="BarkupOffer__close">Close</string>
+
+    <string name="BarkupOffer__first_register">This phone is not connected to Signal. Register it again first, then send a new request from Collie Pack.</string>
+    <string name="BarkupOffer__first_update">This version of Collie is too old to back up. Update Collie first, then send a new request from Collie Pack.</string>
+    <string name="BarkupOffer__first_new_format">This phone still uses the old on-device backups. In Settings, open Backups and update them first. Then send a new request from Collie Pack.</string>
+
+    <string name="BarkupOffer__wrong_numbers">The number was wrong three times, so this request was closed. Send a new one from Collie Pack.</string>
+    <string name="BarkupOffer__expired">This request has expired. Send a new one from Collie Pack.</string>
+    <string name="BarkupOffer__gone">This request is no longer available. If you still want to connect, send a new one from Collie Pack.</string>
+    <string name="BarkupOffer__used">The computer refused this request because it has expired or was already used. If you did not use it, check in Collie Pack for a phone you do not know. Then send a new request.</string>
+    <string name="BarkupOffer__unreachable">Could not reach the computer. Check that it is on and that this phone is on the same network, then send a new request from Collie Pack.</string>
+    <string name="BarkupOffer__failed">Could not confirm the connection to this computer. Nothing was changed on this phone. Send a new request from Collie Pack.</string>
+
+    <string name="BarkupOffer__allow">Allow requests from my computer</string>
+    <string name="BarkupOffer__allow_info">Collie Pack can ask this phone to connect. You always confirm with a number.</string>
+</resources>

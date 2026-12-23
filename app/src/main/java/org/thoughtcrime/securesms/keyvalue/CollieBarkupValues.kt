@@ -8,6 +8,7 @@ import okhttp3.HttpUrl
 import org.signal.network.util.JsonUtil
 import org.signal.storage.keyvalue.KeyValueStore
 import org.signal.storage.keyvalue.SignalStoreValues
+import org.signal.storage.keyvalue.booleanValue
 import org.thoughtcrime.securesms.backup.v2.barkup.BarkupCredentials
 import org.thoughtcrime.securesms.backup.v2.barkup.BarkupPrivateRoutes
 import org.thoughtcrime.securesms.backup.v2.barkup.barkupApi
@@ -23,6 +24,7 @@ class CollieBarkupValues(store: KeyValueStore, private val nowMs: () -> Long = S
     const val STATUS = "collie.barkup.status"
     const val LAST_SUCCESS = "collie.barkup.last_success"
     const val WORKING_SINCE = "collie.barkup.working_since"
+    const val OFFERS_ALLOWED = "collie.barkup.offers_allowed"
   }
 
   override fun onFirstEverAppLaunch() = Unit
@@ -41,6 +43,9 @@ class CollieBarkupValues(store: KeyValueStore, private val nowMs: () -> Long = S
     if (barkupJson(record).path("id").textValue() != id) return
     store.beginWrite().putString("collie.barkup.schedule", "$id:${schedule.encode()}").apply()
   }
+
+  /** Whether a computer may ask this phone to connect. It is the owner's choice, so disconnecting does not reset it. */
+  internal var offersAllowed: Boolean by booleanValue(OFFERS_ALLOWED, true)
 
   private var pairingGeneration = 0L
 
@@ -74,7 +79,9 @@ class CollieBarkupValues(store: KeyValueStore, private val nowMs: () -> Long = S
   internal fun enable(attempt: PairingAttempt, api: HttpUrl, credentials: BarkupCredentials, currentAccount: () -> String?): Boolean {
     if (attempt.generation != pairingGeneration || currentAccount() != attempt.account) return false
     pairingGeneration++
-    val fields = mutableMapOf<String, Any>("account" to attempt.account, "id" to UUID.randomUUID().toString(), "api" to api.toString(), "token" to credentials.token, "device_id" to credentials.deviceId)
+    val id = UUID.randomUUID().toString()
+    val replaced = enrollment(attempt.account)
+    val fields = mutableMapOf<String, Any>("account" to attempt.account, "id" to id, "api" to api.toString(), "token" to credentials.token, "device_id" to credentials.deviceId)
     credentials.privateRoutes?.let { routes ->
       fields["routes"] = routes.origins.map { "https://${it.host}:${it.port}" }
       fields["certificate"] = routes.certificate
@@ -82,12 +89,14 @@ class CollieBarkupValues(store: KeyValueStore, private val nowMs: () -> Long = S
     }
     val record = JsonUtil.toJson(fields)
     check(record.isNotEmpty())
-    store.beginWrite()
+    val write = store.beginWrite()
       .putString(ENROLLMENT, record)
       .remove(STATUS)
       .remove(LAST_SUCCESS)
       .remove(WORKING_SINCE)
-      .commitAndWaitForPersistence()
+    // A new server for the same account keeps the times and conditions its owner chose.
+    if (replaced != null) write.putString("collie.barkup.schedule", "$id:${schedule(replaced.id).encode()}")
+    write.commitAndWaitForPersistence()
     return true
   }
 

@@ -38,6 +38,7 @@ object NotificationIds {
   const val DONOR_BADGE_FAILURE: Int = 200
   /** MOLLY: FCM failure alert posted by the fork's FcmRefreshJob. */
   const val FCM_FAILURE: Int = 210
+  const val BACKUP_OFFER: Int = 220
 
   const val PENDING_MESSAGES: Int = 1111
   const val MANUAL_BACKUP_NOT_CREATED: Int = 120502

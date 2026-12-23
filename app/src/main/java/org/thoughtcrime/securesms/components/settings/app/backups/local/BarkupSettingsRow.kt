@@ -13,10 +13,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -33,6 +35,7 @@ import androidx.compose.material3.SheetValue
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -49,6 +52,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -61,24 +65,22 @@ import androidx.lifecycle.LifecycleRegistry
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.signal.appsettings.asCollieSettingTitle
 import org.signal.core.ui.compose.Rows
 import org.signal.qr.QrScannerView
 import org.thoughtcrime.securesms.R
-import org.thoughtcrime.securesms.backup.v2.barkup.BarkupClient
 import org.thoughtcrime.securesms.backup.v2.barkup.BarkupHttpException
 import org.thoughtcrime.securesms.backup.v2.barkup.BarkupOffer
+import org.thoughtcrime.securesms.backup.v2.barkup.BarkupPairing
+import org.thoughtcrime.securesms.backup.v2.barkup.offer.BackupOffers
 import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.jobs.CollieRemoteArchiveJob
 import org.thoughtcrime.securesms.jobs.CollieRemoteArchiveJob.ManualEnqueueResult
 import org.thoughtcrime.securesms.keyvalue.CollieBarkupValues
 import org.thoughtcrime.securesms.keyvalue.SignalStore
-import org.thoughtcrime.securesms.service.LocalBackupListener
 import java.io.IOException
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -92,7 +94,7 @@ internal fun BarkupSettingsRow(
 
   val context = LocalContext.current
   val scope = rememberCoroutineScope()
-  var visible by remember { mutableStateOf(false) }
+  var visible by remember { mutableStateOf(BackupOffers.takeShowBarkup()) }
   var offerText by remember { mutableStateOf("") }
   var busy by remember { mutableStateOf(false) }
   var error by remember { mutableStateOf<Int?>(null) }
@@ -302,15 +304,7 @@ internal fun BarkupSettingsRow(
                 offerText = ""
                 error = null
                 try {
-                  val credentials = BarkupClient(code.api, privateRoutes = code.privateRoutes).redeemCancellable(code)
-                  withContext(Dispatchers.IO) {
-                    currentCoroutineContext().ensureActive()
-                    if (!SignalStore.collieBarkup.enable(attempt, code.api, credentials) { CollieRemoteArchiveJob.account() }) {
-                      throw IOException("Barkup pairing was interrupted")
-                    }
-                    CollieRemoteArchiveJob.enqueue()
-                    LocalBackupListener.schedule(context.applicationContext)
-                  }
+                  BarkupPairing.connect(context, code, attempt)
                   summary = currentSummary()
                   onEnrollmentChanged()
                 } catch (failure: IOException) {
@@ -328,6 +322,9 @@ internal fun BarkupSettingsRow(
             Text(stringResource(if (busy) R.string.BarkupSettings__connecting else R.string.BarkupSettings__pair_and_enable))
           }
         }
+
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        AllowRequests()
       } else {
         BarkupProgressPanel(
           current = current,
@@ -363,6 +360,8 @@ internal fun BarkupSettingsRow(
         }
 
         BarkupScheduleSettings(current.enrollmentId)
+
+        AllowRequests()
 
         error?.let {
           Text(
@@ -430,6 +429,32 @@ internal fun BarkupSettingsRow(
         }
       }
     )
+  }
+}
+
+@Composable
+private fun AllowRequests() {
+  var allowed by remember { mutableStateOf(SignalStore.collieBarkup.offersAllowed) }
+  Row(
+    modifier = Modifier
+      .fillMaxWidth()
+      .heightIn(min = 48.dp)
+      .toggleable(value = allowed, role = Role.Switch) {
+        allowed = it
+        BackupOffers.setAllowed(it)
+      },
+    horizontalArrangement = Arrangement.spacedBy(12.dp),
+    verticalAlignment = Alignment.CenterVertically
+  ) {
+    Column(modifier = Modifier.weight(1f)) {
+      Text(text = stringResource(R.string.BarkupOffer__allow), style = MaterialTheme.typography.bodyMedium)
+      Text(
+        text = stringResource(R.string.BarkupOffer__allow_info),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant
+      )
+    }
+    Switch(checked = allowed, onCheckedChange = null)
   }
 }
 

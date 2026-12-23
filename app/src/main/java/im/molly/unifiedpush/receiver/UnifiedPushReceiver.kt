@@ -30,6 +30,7 @@ import org.signal.core.util.concurrent.SignalExecutors
 import org.signal.core.util.logging.Log
 import org.signal.core.util.eventbus.EventBus
 import org.signal.storage.keyvalue.KeyValuePersistenceException
+import org.thoughtcrime.securesms.backup.v2.barkup.offer.BackupOffers
 import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.thoughtcrime.securesms.events.PushServiceEvent
 import org.thoughtcrime.securesms.gcm.FcmFetchManager
@@ -974,6 +975,7 @@ class UnifiedPushReceiver : MessagingReceiver() {
       return
     }
     routeCandidateAcknowledgment(context, instance)
+    if (BackupOffers.handleIncomingMessage(message, instance)) return
     if (org.thoughtcrime.securesms.flags.CollieFlags.remoteRecovery && RemoteRecoveryHandler.handleIncomingMessage(context, message, instance)) {
       return
     }

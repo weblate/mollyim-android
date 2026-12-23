@@ -43,6 +43,7 @@ import org.signal.locale.AppLocale;
 import org.signal.storage.keyvalue.PlainTextKeyValueStore;
 import org.thoughtcrime.securesms.BuildConfig;
 import org.thoughtcrime.securesms.DummyActivity;
+import org.thoughtcrime.securesms.backup.v2.barkup.offer.BackupOffers;
 import org.thoughtcrime.securesms.flags.CollieFlags;
 import org.thoughtcrime.securesms.glide.isolated.IsolatedThumbnailDecoder;
 import org.thoughtcrime.securesms.MainActivity;
@@ -268,7 +269,7 @@ public class KeyCachingService extends Service {
       activeService.inactivityHandler.removeCallbacks(activeService.inactivityExpiration);
     }
     org.thoughtcrime.securesms.conversation.transcription.TranscriptionSessions.cancelAll();
-    KeyCachingService.locking = true;
+    BackupOffers.whileLockingApp(() -> KeyCachingService.locking = true);
     lockGeneration.incrementAndGet();
     if (CollieFlags.INSTANCE.getIsolatedImageThumbnails()) {
       IsolatedThumbnailDecoder.onVaultLocked();
