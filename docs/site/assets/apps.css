@@ -1086,9 +1086,10 @@
   }
 }
 
-/* How the Collie apps fit together — open architectural diagram (anti-card-soup).
+/* How the Collie apps fit together — open architectural diagram.
  * All visible text is real HTML so tooling/site/i18n.py translates every string and RTL mirrors cleanly.
- * On wide screens, a lightweight ResizeObserver draws true SVG Bezier curves between live DOM anchors.
+ * On wide screens, a 2D subgrid aligns all primary tracks horizontally/vertically, and a lightweight
+ * ResizeObserver draws precision rounded-orthogonal SVG routes with filled dart arrowheads.
  */
 .suite {
   margin-block: clamp(28px, 4.5vw, 56px);
@@ -1099,16 +1100,24 @@
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 12px 24px;
-  margin-block-end: 20px;
+  gap: 14px 28px;
+  margin-block-end: 22px;
 }
 
 .suite-head-copy {
   max-width: 40rem;
 }
 
-.suite-head-copy p {
-  margin-block-start: 6px;
+.suite-takeaway {
+  margin-block-start: 10px;
+  font: 500 clamp(1.06rem, 1.35vw, 1.18rem)/1.4 Manrope, system-ui, sans-serif;
+  color: var(--ink);
+  letter-spacing: -.01em;
+}
+
+.suite-cue {
+  margin-block-start: 3px;
+  font: 400 .88rem/1.45 Manrope, system-ui, sans-serif;
   color: var(--ink-2);
 }
 
@@ -1117,7 +1126,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 18px;
-  font-size: .82rem;
+  font-size: .81rem;
   font-weight: 600;
   color: var(--ink-2);
 }
@@ -1132,12 +1141,13 @@
   content: "";
   width: 20px;
   height: 0;
-  border-block-start: 2.5px solid var(--collie);
+  border-block-start: 2px solid var(--collie);
   flex: none;
 }
 
 .suite-key.is-direct::before {
   border-color: var(--forest);
+  border-block-start-width: 2.2px;
 }
 
 .suite-key.is-backup::before {
@@ -1161,7 +1171,7 @@
   --arch-push: var(--collie);
   --arch-backup: var(--moss);
   --arch-planned: var(--ink-2);
-  --arch-pack-line: rgba(150, 57, 12, .45);
+  --arch-pack-line: rgba(150, 57, 12, .42);
   --arch-pack-bg: rgba(216, 91, 9, .035);
   position: relative;
   padding-block: 8px 0;
@@ -1172,8 +1182,8 @@
     --arch-direct: var(--lichen);
     --arch-push: var(--gold-2);
     --arch-backup: #9CB48A;
-    --arch-planned: rgba(237, 242, 228, .64);
-    --arch-pack-line: rgba(242, 152, 43, .45);
+    --arch-planned: rgba(237, 242, 228, .62);
+    --arch-pack-line: rgba(242, 152, 43, .42);
     --arch-pack-bg: rgba(242, 152, 43, .045);
   }
 }
@@ -1199,35 +1209,50 @@
 
 .arch-path {
   fill: none;
-  stroke-width: 2.2;
+  stroke-width: 1.9;
   stroke-linecap: round;
+  stroke-linejoin: round;
   transition: opacity .2s, stroke-width .2s;
 }
 
-.arch-path.is-direct { stroke: var(--arch-direct); stroke-width: 2.5; }
-.arch-path.is-push { stroke: var(--arch-push); }
-.arch-path.is-backup { stroke: var(--arch-backup); stroke-width: 1.9; }
-.arch-path.is-planned { stroke: var(--arch-planned); stroke-dasharray: 5 5; stroke-width: 1.9; }
-
-.arch-head {
+.arch-halo {
   fill: none;
-  stroke-width: 2;
+  stroke: var(--page);
+  stroke-width: 7;
   stroke-linecap: round;
   stroke-linejoin: round;
+  transition: opacity .2s;
 }
-.arch-head.is-direct { stroke: var(--arch-direct); }
-.arch-head.is-push { stroke: var(--arch-push); }
-.arch-head.is-backup { stroke: var(--arch-backup); }
-.arch-head.is-planned { stroke: var(--arch-planned); }
 
-.arch-junction {
-  fill: var(--arch-push);
-  stroke: var(--page);
-  stroke-width: 2;
+.arch-path.is-direct { stroke: var(--arch-direct); stroke-width: 2.1; }
+.arch-path.is-push { stroke: var(--arch-push); stroke-width: 2; }
+.arch-path.is-backup { stroke: var(--arch-backup); stroke-width: 1.85; }
+.arch-path.is-planned { stroke: var(--arch-planned); stroke-dasharray: 5 4.5; stroke-width: 1.8; }
+
+.arch-head {
+  stroke: none;
 }
+.arch-head.is-direct { fill: var(--arch-direct); }
+.arch-head.is-push { fill: var(--arch-push); }
+.arch-head.is-backup { fill: var(--arch-backup); }
+.arch-head.is-planned { fill: var(--arch-planned); }
+
+.arch-dot {
+  stroke: var(--page);
+  stroke-width: 1.8;
+  transition: opacity .2s;
+}
+.arch-dot.is-push { fill: var(--arch-push); }
+.arch-dot.is-planned { fill: var(--arch-planned); }
 
 .arch[data-hover] .arch-path,
-.arch[data-selected] .arch-path { opacity: .2; }
+.arch[data-selected] .arch-path,
+.arch[data-hover] .arch-dot,
+.arch[data-selected] .arch-dot,
+.arch[data-hover] .arch-halo,
+.arch[data-selected] .arch-halo,
+.arch[data-hover] .arch-edge-label,
+.arch[data-selected] .arch-edge-label { opacity: .2; }
 .arch[data-hover="signal"] .arch-path[data-nodes~="signal"],
 .arch[data-hover="socket"] .arch-path[data-nodes~="socket"],
 .arch[data-hover="whistle"] .arch-path[data-nodes~="whistle"],
@@ -1247,7 +1272,41 @@
 .arch[data-selected="up-app"] .arch-path[data-nodes~="up-app"],
 .arch[data-selected="desktop"] .arch-path[data-nodes~="desktop"] {
   opacity: 1;
-  stroke-width: 2.8;
+  stroke-width: 2.5;
+}
+.arch[data-hover="signal"] .arch-edge-label[data-nodes~="signal"],
+.arch[data-hover="socket"] .arch-edge-label[data-nodes~="socket"],
+.arch[data-hover="whistle"] .arch-edge-label[data-nodes~="whistle"],
+.arch[data-hover="public-up"] .arch-edge-label[data-nodes~="public-up"],
+.arch[data-hover="barkup"] .arch-edge-label[data-nodes~="barkup"],
+.arch[data-hover="pack"] .arch-edge-label[data-nodes~="pack"],
+.arch[data-hover="im"] .arch-edge-label[data-nodes~="im"],
+.arch[data-hover="up-app"] .arch-edge-label[data-nodes~="up-app"],
+.arch[data-hover="desktop"] .arch-edge-label[data-nodes~="desktop"],
+.arch[data-selected="signal"] .arch-edge-label[data-nodes~="signal"],
+.arch[data-selected="socket"] .arch-edge-label[data-nodes~="socket"],
+.arch[data-selected="whistle"] .arch-edge-label[data-nodes~="whistle"],
+.arch[data-selected="public-up"] .arch-edge-label[data-nodes~="public-up"],
+.arch[data-selected="barkup"] .arch-edge-label[data-nodes~="barkup"],
+.arch[data-selected="pack"] .arch-edge-label[data-nodes~="pack"],
+.arch[data-selected="im"] .arch-edge-label[data-nodes~="im"],
+.arch[data-selected="up-app"] .arch-edge-label[data-nodes~="up-app"],
+.arch[data-selected="desktop"] .arch-edge-label[data-nodes~="desktop"],
+.arch[data-hover="public-up"] .arch-halo[data-nodes~="public-up"],
+.arch[data-hover="up-app"] .arch-halo[data-nodes~="up-app"],
+.arch[data-selected="public-up"] .arch-halo[data-nodes~="public-up"],
+.arch[data-selected="up-app"] .arch-halo[data-nodes~="up-app"],
+.arch[data-hover="socket"] .arch-dot[data-nodes~="socket"],
+.arch[data-hover="whistle"] .arch-dot[data-nodes~="whistle"],
+.arch[data-hover="public-up"] .arch-dot[data-nodes~="public-up"],
+.arch[data-hover="pack"] .arch-dot[data-nodes~="pack"],
+.arch[data-hover="desktop"] .arch-dot[data-nodes~="desktop"],
+.arch[data-selected="socket"] .arch-dot[data-nodes~="socket"],
+.arch[data-selected="whistle"] .arch-dot[data-nodes~="whistle"],
+.arch[data-selected="public-up"] .arch-dot[data-nodes~="public-up"],
+.arch[data-selected="pack"] .arch-dot[data-nodes~="pack"],
+.arch[data-selected="desktop"] .arch-dot[data-nodes~="desktop"] {
+  opacity: 1;
 }
 
 .arch-pick {
@@ -1268,19 +1327,19 @@
 }
 
 .arch-node-title {
-  font: 600 .95rem/1.22 Sora, system-ui, sans-serif;
+  font: 600 .91rem/1.22 Sora, system-ui, sans-serif;
   color: var(--ink);
   display: block;
 }
 
 .arch-node-title.is-hero {
-  font-size: 1.2rem;
+  font-size: 1.03rem;
   font-weight: 500;
   letter-spacing: -.015em;
 }
 
 .arch-node-sub {
-  font-size: .77rem;
+  font-size: .76rem;
   line-height: 1.32;
   color: var(--ink-2);
   display: block;
@@ -1297,9 +1356,21 @@
 }
 
 .arch-sub-inline {
-  font-size: .75rem;
+  font-size: .74rem;
   font-weight: 500;
   color: var(--ink-2);
+}
+
+.arch-alpha-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--st-alpha-line);
+  background: var(--st-alpha-bg);
+  color: var(--st-alpha-ink);
+  font: 600 .67rem/1.4 Manrope, system-ui, sans-serif;
+  letter-spacing: .01em;
 }
 
 .arch-pill-copy {
@@ -1321,7 +1392,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-block: 10px;
+  margin-block: -2px;
   font: 600 .78rem/1.2 Manrope, system-ui, sans-serif;
   color: var(--ink-2);
 }
@@ -1336,35 +1407,28 @@
 .arch-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 20px;
+  gap: 16px;
   position: relative;
   z-index: 2;
 }
 
-.arch-col {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  min-width: 0;
-}
-
-/* Icons & minimal open rings (not heavy boxed glyphs) */
+/* Icons & minimal open rings */
 .arch-icon {
   display: block;
   flex: none;
-  border-radius: 15px;
+  border-radius: 14px;
   overflow: hidden;
   box-shadow: 0 10px 22px -10px rgba(24, 10, 4, .42), 0 0 0 1px rgba(255, 248, 240, .18);
 }
 
-.arch-icon.is-lg { width: 58px; height: 58px; border-radius: 16px; }
-.arch-icon.is-md { width: 40px; height: 40px; border-radius: 11px; }
-.arch-icon.is-sm { width: 30px; height: 30px; border-radius: 8px; box-shadow: 0 4px 10px -6px rgba(24, 10, 4, .4); }
+.arch-icon.is-lg { width: 50px; height: 50px; border-radius: 14px; }
+.arch-icon.is-md { width: 36px; height: 36px; border-radius: 10px; }
+.arch-icon.is-sm { width: 28px; height: 28px; border-radius: 8px; box-shadow: 0 4px 10px -6px rgba(24, 10, 4, .4); }
 .arch-icon img { width: 100%; height: 100%; object-fit: cover; }
 
 .arch-ring {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   flex: none;
   display: grid;
@@ -1374,8 +1438,8 @@
 }
 
 .arch-ring svg {
-  width: 17px;
-  height: 17px;
+  width: 16px;
+  height: 16px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.85;
@@ -1399,10 +1463,10 @@
   border-color: var(--rule);
 }
 
-.arch-ring.is-sm { width: 30px; height: 30px; }
+.arch-ring.is-sm { width: 29px; height: 29px; }
 .arch-ring.is-sm svg { width: 15px; height: 15px; }
-.arch-ring.is-xs { width: 26px; height: 26px; }
-.arch-ring.is-xs svg { width: 14px; height: 14px; }
+.arch-ring.is-xs { width: 25px; height: 25px; }
+.arch-ring.is-xs svg { width: 13px; height: 13px; }
 
 .arch-title-line {
   display: flex;
@@ -1412,40 +1476,11 @@
   min-width: 0;
 }
 
-.arch-link {
-  color: inherit;
-  text-decoration-color: rgba(104, 126, 89, .45);
-}
-
-.arch-link:hover {
-  text-decoration-color: currentColor;
-}
-
-.arch-sub {
-  font-size: .8rem;
-  color: var(--ink-2);
-  margin-block-start: 2px;
-}
-
-.arch-tag {
-  font: 600 .72rem/1.3 Manrope, system-ui, sans-serif;
-  color: var(--copper);
-  letter-spacing: .01em;
-}
-
-@media (prefers-color-scheme: dark) {
-  .arch-tag { color: var(--gold-2); }
-}
-
-.arch-tag.is-quiet {
-  color: var(--ink-2);
-}
-
 /* Signal's servers: organic cloud silhouette, NOT a card */
 .arch-cloud {
   position: relative;
-  padding: 28px 20px 20px;
-  max-width: 225px;
+  padding: 26px 18px 18px;
+  max-width: 220px;
   width: 100%;
   margin-inline: auto;
   text-align: center;
@@ -1469,7 +1504,7 @@
   height: 100%;
   fill: var(--page);
   stroke: var(--rule);
-  stroke-width: 1.6;
+  stroke-width: 1.5;
   stroke-dasharray: 5 4;
   z-index: 0;
   transition: stroke .15s;
@@ -1491,8 +1526,8 @@
 }
 
 .arch-signal-glyph svg {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
@@ -1502,19 +1537,21 @@
 /* Collie Pack: ONE airy dashed grouping contour */
 .arch-pack {
   border: 1.5px dashed var(--arch-pack-line);
-  border-radius: 24px;
+  border-radius: 22px;
   padding: 16px 18px 18px;
   background: var(--arch-pack-bg);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
 }
 
 .arch-pack-head {
   display: flex;
-  align-items: center;
-  gap: 11px;
-  margin-block-end: 16px;
+  align-items: flex-start;
+  gap: 10px;
   width: 100%;
   padding: 4px 6px;
-  margin-inline: -6px;
+  margin: -4px -6px 2px;
   border-radius: 12px;
   transition: background-color .15s;
 }
@@ -1531,10 +1568,8 @@
   flex: 1 1 0;
 }
 
-.arch-pack-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
+.arch-pack-meta .arch-node-sub {
+  text-wrap: balance;
 }
 
 /* Lean icon + name nodes inside Pack */
@@ -1575,16 +1610,17 @@
   box-shadow: 0 0 0 2.5px var(--arch-push);
 }
 
-/* External UnifiedPush server — unmistakably OUTSIDE Collie Pack on bare --page */
+/* External UnifiedPush — unmistakably OUTSIDE Collie Pack on bare --page */
 .arch-public-up {
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 10px 14px;
-  border-radius: 15px;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
   border: 1.5px dashed var(--rule);
   background: var(--page);
   width: 100%;
+  min-width: 0;
   transition: border-color .15s, transform .15s var(--ease);
 }
 
@@ -1593,7 +1629,7 @@
   border-color: var(--arch-push);
 }
 
-/* Hero Everyday Apps (Right stage — bold icons & names, zero prose clutter) */
+/* Hero Everyday Apps (Right stage) */
 .arch-im-shell {
   border-radius: 20px;
   background: linear-gradient(150deg, #2F4F3A 0%, #203929 100%);
@@ -1610,10 +1646,10 @@
 .arch-app {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   width: 100%;
   border-radius: 20px;
-  padding: 16px 18px;
+  padding: 14px 15px;
   min-width: 0;
   transition: transform .15s var(--ease), box-shadow .15s;
 }
@@ -1624,7 +1660,7 @@
 
 .arch-app.is-im {
   border-radius: 0;
-  padding-block-end: 13px;
+  padding-block-end: 12px;
 }
 
 .arch-app.is-im:hover {
@@ -1649,8 +1685,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 12px;
-  padding: 9px 16px 11px;
+  gap: 6px 10px;
+  padding: 8px 14px 10px;
   border-block-start: 1px solid rgba(183, 197, 151, .2);
   background: rgba(15, 27, 19, .28);
 }
@@ -1658,7 +1694,7 @@
 .arch-sat {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   padding: 3px 8px 3px 3px;
   border-radius: 999px;
   transition: background-color .15s;
@@ -1674,7 +1710,7 @@
 }
 
 .arch-sat-name {
-  font: 600 .8rem/1.2 Sora, system-ui, sans-serif;
+  font: 600 .78rem/1.2 Sora, system-ui, sans-serif;
   color: #EDF2E4;
 }
 
@@ -1692,7 +1728,7 @@
   text-align: center;
   font: 600 .76rem/1.2 Manrope, system-ui, sans-serif;
   color: var(--arch-push);
-  margin-block: -8px;
+  margin-block: -6px;
 }
 
 /* UnifiedPush app node */
@@ -1717,7 +1753,7 @@
   .arch-up-app { border-color: rgba(242, 152, 43, .45); }
 }
 
-/* Edge labels: transparent in open air; knockout box ONLY where label sits on a curve */
+/* Edge labels: crisp open-air typography, subtle pill knockout only on highway rails & "or" */
 .arch-labels {
   display: none;
 }
@@ -1731,19 +1767,27 @@
   transform: translate(-50%, -50%);
   z-index: 3;
   background: transparent;
-  padding: 1px 4px;
-  border-radius: 4px;
-  font: 600 .71rem/1.2 Manrope, system-ui, sans-serif;
+  padding: 0 2px;
+  border-radius: 999px;
+  font: 600 .68rem/1.16 Manrope, system-ui, sans-serif;
+  letter-spacing: .005em;
   white-space: nowrap;
   text-align: center;
   pointer-events: none;
+  transition: opacity .2s;
 }
 
 .arch.is-wired .arch-edge-label[data-edge-label="direct-im"],
-.arch.is-wired .arch-edge-label[data-edge-label="direct-desktop"],
+.arch.is-wired .arch-edge-label[data-edge-label="direct-desktop"] {
+  background: var(--page);
+  padding: 2px 11px;
+  border: 1px solid var(--card-line);
+}
+
 .arch.is-wired .arch-edge-label[data-edge-label="or-branch"] {
   background: var(--page);
   padding: 1px 8px;
+  border: 1px solid var(--arch-pack-line);
 }
 
 .arch.is-wired .arch-edge-label[data-edge-label="notice"],
@@ -1751,12 +1795,11 @@
 .arch.is-wired .arch-edge-label[data-edge-label="push"],
 .arch.is-wired .arch-edge-label[data-edge-label="backup"] {
   white-space: normal;
-  max-width: 82px;
+  max-width: 66px;
 }
 
 .arch.is-wired .arch-edge-label[data-edge-label="planned"] {
-  white-space: normal;
-  max-width: 96px;
+  white-space: nowrap;
 }
 
 .arch-edge-label.is-direct { color: var(--arch-direct); }
@@ -1769,7 +1812,7 @@
   font-weight: 700;
 }
 
-/* Unified structured drawer below the diagram (inspector + grouped disclosure + developer footnote) */
+/* Unified structured drawer below the diagram (inspector reveals on select; zero empty nag chrome) */
 .arch-drawer {
   margin-block-start: 22px;
   border: 1px solid var(--card-line);
@@ -1779,34 +1822,22 @@
 }
 
 .arch-inspector {
-  padding: 14px 18px;
-  border-block-end: 1px solid var(--card-line);
   display: none;
+  padding: 15px 18px;
+  border-block-end: 1px solid var(--card-line);
+  border-inline-start: 3px solid var(--arch-push);
+  background: var(--page);
 }
 
-.arch.is-wired .arch-inspector,
 .arch-inspector.has-selection {
   display: block;
 }
 
 .arch-inspector-body {
-  display: none;
+  display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
-}
-
-.arch-inspector.has-selection .arch-inspector-hint {
-  display: none;
-}
-
-.arch-inspector.has-selection .arch-inspector-body {
-  display: flex;
-}
-
-.arch-inspector-hint {
-  font-size: .86rem;
-  color: var(--ink-2);
 }
 
 .arch-inspector-slot {
@@ -1825,7 +1856,7 @@
   background: transparent;
   border: 1px solid var(--card-line);
   border-radius: 999px;
-  padding: 4px 11px;
+  padding: 4px 12px;
   font: 600 .76rem/1.3 Manrope, system-ui, sans-serif;
   color: var(--ink-2);
   cursor: pointer;
@@ -1838,7 +1869,7 @@
 }
 
 .arch-guide {
-  padding: 12px 18px;
+  padding: 13px 18px;
 }
 
 .arch-guide summary {
@@ -1994,17 +2025,10 @@
   }
 }
 
-/* Mobile reading order: everyday apps first, then optional bridge, then Signal cloud */
-@media (max-width: 1079px) {
-  .arch-col-apps { order: 1; }
-  .arch-col-mid { order: 2; }
-  .arch-col-signal { order: 3; }
-}
-
-/* Desktop panoramic canvas with true DOM-anchored Bezier curves (0 crossings) */
+/* Desktop panoramic canvas: 4x3 CSS Grid with 2D subgrid so every primary track is mathematically straight */
 @media (min-width: 1080px) {
   .arch.is-wired {
-    padding-block: 74px 0;
+    padding-block: 76px 0;
   }
   .arch.is-wired .arch-mobile-direct,
   .arch.is-wired .arch-mobile-or,
@@ -2012,52 +2036,86 @@
     display: none;
   }
   .arch.is-wired .arch-drawer {
-    margin-block-start: 76px;
+    margin-block-start: 86px;
   }
 
   .arch-grid {
-    grid-template-columns: minmax(154px, .45fr) minmax(0, 1.64fr) minmax(0, .95fr);
-    column-gap: clamp(64px, 6.4vw, 94px);
+    grid-template-columns: minmax(144px, .68fr) minmax(0, 1.00fr) minmax(0, .96fr) minmax(0, 1.38fr);
+    grid-template-rows: auto auto auto;
+    column-gap: clamp(78px, 6.6vw, 92px);
+    row-gap: 44px;
     align-items: center;
-  }
-
-  .arch-col-signal {
-    align-items: center;
-    justify-content: center;
   }
 
   .arch-cloud {
+    grid-column: 1;
+    grid-row: 2;
     margin-inline: 0;
-    max-width: 194px;
+    max-width: none;
   }
 
-  .arch-col-mid {
-    gap: 36px;
-  }
-
-  /* Inside Collie Pack: Socket left-middle, Barkup top-right (faces IM), Whistle bottom-right (faces UP app) */
-  .arch-pack-grid {
-    grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
-    grid-template-areas:
-      "socket barkup"
-      "socket whistle";
-    column-gap: clamp(68px, 6vw, 84px);
-    row-gap: 20px;
+  .arch-pack {
+    grid-column: 2 / 4;
+    grid-row: 1 / 3;
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-template-rows: subgrid;
+    column-gap: inherit;
+    row-gap: inherit;
+    padding: 16px 14px;
+    margin: -16px -14px;
     align-items: center;
+    align-self: stretch;
   }
-  .arch-pill.is-socket { grid-area: socket; }
-  .arch-pill.is-barkup { grid-area: barkup; }
-  .arch-pill.is-whistle { grid-area: whistle; }
 
-  /* Align External UP server's right edge with Collie Whistle's right edge for symmetrical push merge */
+  .arch-pack-head {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    margin: 0;
+    padding: 4px 6px;
+  }
+
+  .arch-pill.is-barkup {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+  }
+
+  .arch-pill.is-socket {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: center;
+  }
+
+  .arch-pill.is-whistle {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: center;
+  }
+
   .arch-public-up {
-    width: calc(74% - 18px);
-    margin-inline-start: auto;
-    margin-inline-end: 18px;
+    grid-column: 3;
+    grid-row: 3;
+    align-self: center;
   }
 
-  .arch-col-apps {
-    gap: 34px;
+  .arch-im-shell {
+    grid-column: 4;
+    grid-row: 1;
+    align-self: center;
+  }
+
+  .arch-up-app {
+    grid-column: 4;
+    grid-row: 2;
+    align-self: center;
+  }
+
+  .arch-app.is-desktop {
+    grid-column: 4;
+    grid-row: 3;
+    align-self: center;
   }
 }
 
@@ -2071,8 +2129,11 @@
     border: 1px solid CanvasText;
   }
   .arch-path,
-  .arch-head,
   .arch-cloud-shape {
     stroke: CanvasText;
+  }
+  .arch-head,
+  .arch-dot {
+    fill: CanvasText;
   }
 }

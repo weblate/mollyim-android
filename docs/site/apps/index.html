@@ -64,7 +64,8 @@
       <figcaption class="suite-head">
         <div class="suite-head-copy">
           <h2 id="suite-title">How the apps fit together</h2>
-          <p>Chats go straight through Signal. Select any item below to see what it does.</p>
+          <p class="suite-takeaway">Chats go straight through Signal.</p>
+          <p class="suite-cue">Select any item below to see what it does.</p>
         </div>
         <div class="suite-legend" aria-label="Diagram key">
           <span class="suite-key is-direct">Direct Signal</span>
@@ -78,141 +79,135 @@
         <svg class="arch-wires" aria-hidden="true" focusable="false"></svg>
 
         <div class="arch-mobile-direct" aria-hidden="true">
-          <span>Direct messages &amp; calls: Signal ↔ Collie IM &amp; Collie Desktop</span>
+          <span>Messages &amp; calls: Signal ↔ Collie IM &amp; Collie Desktop</span>
         </div>
 
         <div class="arch-grid">
-          <div class="arch-col arch-col-signal">
-            <button type="button" class="arch-cloud arch-pick" data-node="signal" aria-controls="arch-info-signal" aria-expanded="false">
-              <svg class="arch-cloud-shape" viewBox="0 0 220 132" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M52 122H170C195 122 212 106 212 85C212 67 198 52 178 49C172 25 147 10 116 10C87 10 63 26 56 49C31 52 10 68 10 88C10 107 28 122 52 122Z"/>
-              </svg>
-              <span class="arch-cloud-inner">
-                <span class="arch-signal-glyph" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2"/><path d="M16 8a5.7 5.7 0 0 1 0 8M8 16a5.7 5.7 0 0 1 0-8M19 5a9.9 9.9 0 0 1 0 14M5 19a9.9 9.9 0 0 1 0-14"/></svg>
-                </span>
-                <span class="arch-node-title">Signal’s servers</span>
-                <span class="arch-node-sub">External network</span>
+          <div class="arch-im-shell" data-node="im">
+            <button type="button" class="arch-app is-im arch-pick" data-node="im" aria-controls="arch-info-im" aria-expanded="false">
+              <span class="arch-icon is-lg"><img src="../assets/collie-icon.svg" alt="" width="56" height="56"></span>
+              <span class="arch-pill-copy">
+                <span class="arch-node-title is-hero">Collie IM</span>
+                <span class="arch-node-sub">Android · Main app</span>
               </span>
             </button>
+            <div class="arch-satellites" aria-label="Offline companions on Android">
+              <button type="button" class="arch-sat arch-pick" data-node="collieglot" aria-controls="arch-info-collieglot" aria-expanded="false">
+                <span class="arch-icon is-sm"><img src="../assets/apps/collieglot-icon.webp" alt="" width="26" height="26"></span>
+                <span class="arch-sat-name">Collieglot</span>
+              </button>
+              <button type="button" class="arch-sat is-planned arch-pick" data-node="speechdog" aria-controls="arch-info-speechdog" aria-expanded="false">
+                <span class="arch-ring is-xs" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12v0M8 8.5v7M12 5v14M16 8.5v7M20 12v0"/></svg></span>
+                <span class="arch-sat-name">SpeechDog</span>
+              </button>
+            </div>
           </div>
 
-          <div class="arch-col arch-col-mid">
-            <div class="arch-pack" data-node="pack">
-              <button type="button" class="arch-pack-head arch-pick" data-node="pack" aria-controls="arch-info-pack" aria-expanded="false">
-                <span class="arch-icon is-md"><img src="../assets/apps/pack-icon.webp" alt="" width="38" height="38"></span>
-                <span class="arch-pack-meta">
-                  <span class="arch-title-line">
-                    <span class="arch-node-title">Collie Pack</span>
-                    <span class="arch-sub-inline">Optional bundle</span>
-                  </span>
-                  <span class="arch-node-sub">Linux · macOS · Windows · Docker · Android</span>
-                </span>
-              </button>
+          <div class="arch-mobile-step" aria-hidden="true">↑ Wakes Collie IM</div>
 
-              <div class="arch-pack-grid">
-                <button type="button" class="arch-pill is-socket arch-pick" data-node="socket" aria-controls="arch-info-socket" aria-expanded="false">
-                  <span class="arch-ring is-accent" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 12h10M12 7l5 5-5 5M4 6v12M20 6v12"/></svg></span>
-                  <span class="arch-pill-copy">
-                    <span class="arch-node-title">CollieSocket</span>
-                    <span class="arch-node-sub is-accent">Pack or standalone</span>
-                    <span class="arch-node-sub">No message keys</span>
-                  </span>
-                </button>
+          <button type="button" class="arch-up-app arch-pick" data-node="up-app" aria-controls="arch-info-up-app" aria-expanded="false">
+            <span class="arch-ring is-accent is-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></span>
+            <span class="arch-pill-copy">
+              <span class="arch-node-title">UnifiedPush app</span>
+              <span class="arch-node-sub">ntfy · Collie Fetch planned</span>
+            </span>
+          </button>
 
-                <button type="button" class="arch-pill is-barkup arch-pick" data-node="barkup" aria-controls="arch-info-barkup" aria-expanded="false">
-                  <span class="arch-ring is-moss" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/></svg></span>
-                  <span class="arch-pill-copy">
-                    <span class="arch-node-title">Collie Barkup</span>
-                    <span class="arch-node-sub">Experimental</span>
-                  </span>
-                </button>
-
-                <button type="button" class="arch-pill is-whistle arch-pick" data-node="whistle" aria-controls="arch-info-whistle" aria-expanded="false">
-                  <span class="arch-ring" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
-                  <span class="arch-pill-copy">
-                    <span class="arch-node-title">Collie Whistle</span>
-                    <span class="arch-node-sub">Rust ntfy.sh alt.</span>
-                  </span>
-                </button>
-              </div>
-            </div>
-
-            <div class="arch-mobile-or" aria-hidden="true"><span>or outside Collie Pack</span></div>
-
-            <button type="button" class="arch-public-up arch-pick" data-node="public-up" aria-controls="arch-info-public-up" aria-expanded="false">
-              <span class="arch-ring is-dashed" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
-              <span class="arch-pill-copy">
-                <span class="arch-node-title">External UnifiedPush server</span>
-                <span class="arch-node-sub">ntfy.sh or public endpoint</span>
-              </span>
-            </button>
-          </div>
-
-          <div class="arch-col arch-col-apps">
-            <div class="arch-im-shell" data-node="im">
-              <button type="button" class="arch-app is-im arch-pick" data-node="im" aria-controls="arch-info-im" aria-expanded="false">
-                <span class="arch-icon is-lg"><img src="../assets/collie-icon.svg" alt="" width="60" height="60"></span>
-                <span class="arch-pill-copy">
-                  <span class="arch-node-title is-hero">Collie IM</span>
-                  <span class="arch-node-sub">Android · Main app</span>
-                </span>
-              </button>
-              <div class="arch-satellites" aria-label="Offline companions on Android">
-                <button type="button" class="arch-sat arch-pick" data-node="collieglot" aria-controls="arch-info-collieglot" aria-expanded="false">
-                  <span class="arch-icon is-sm"><img src="../assets/apps/collieglot-icon.webp" alt="" width="26" height="26"></span>
-                  <span class="arch-sat-name">Collieglot</span>
-                </button>
-                <button type="button" class="arch-sat is-planned arch-pick" data-node="speechdog" aria-controls="arch-info-speechdog" aria-expanded="false">
-                  <span class="arch-ring is-xs" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12v0M8 8.5v7M12 5v14M16 8.5v7M20 12v0"/></svg></span>
-                  <span class="arch-sat-name">SpeechDog</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="arch-mobile-step" aria-hidden="true">↑ Wakes Collie IM</div>
-
-            <button type="button" class="arch-up-app arch-pick" data-node="up-app" aria-controls="arch-info-up-app" aria-expanded="false">
-              <span class="arch-ring is-accent is-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></span>
-              <span class="arch-pill-copy">
-                <span class="arch-node-title">UnifiedPush app</span>
-                <span class="arch-node-sub">ntfy · Collie Fetch planned</span>
-              </span>
-            </button>
-
-            <button type="button" class="arch-app is-desktop arch-pick" data-node="desktop" aria-controls="arch-info-desktop" aria-expanded="false">
-              <span class="arch-icon is-lg"><img src="../assets/collie-icon.svg" alt="" width="60" height="60"></span>
-              <span class="arch-pill-copy">
+          <button type="button" class="arch-app is-desktop arch-pick" data-node="desktop" aria-controls="arch-info-desktop" aria-expanded="false">
+            <span class="arch-icon is-lg"><img src="../assets/collie-icon.svg" alt="" width="56" height="56"></span>
+            <span class="arch-pill-copy">
+              <span class="arch-title-line">
                 <span class="arch-node-title is-hero">Collie Desktop</span>
-                <span class="arch-node-sub">Windows · macOS · Linux · Alpha</span>
+                <span class="arch-alpha-pill">Alpha</span>
+              </span>
+              <span class="arch-node-sub">Windows · macOS · Linux</span>
+            </span>
+          </button>
+
+          <div class="arch-pack" data-node="pack">
+            <button type="button" class="arch-pack-head arch-pick" data-node="pack" aria-controls="arch-info-pack" aria-expanded="false">
+              <span class="arch-icon is-md"><img src="../assets/apps/pack-icon.webp" alt="" width="36" height="36"></span>
+              <span class="arch-pack-meta">
+                <span class="arch-title-line">
+                  <span class="arch-node-title">Collie Pack</span>
+                  <span class="arch-sub-inline">Optional</span>
+                </span>
+                <span class="arch-node-sub">Linux, macOS, Windows, Docker, Android</span>
+              </span>
+            </button>
+
+            <button type="button" class="arch-pill is-barkup arch-pick" data-node="barkup" aria-controls="arch-info-barkup" aria-expanded="false">
+              <span class="arch-ring is-moss" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/></svg></span>
+              <span class="arch-pill-copy">
+                <span class="arch-node-title">Collie Barkup</span>
+                <span class="arch-node-sub">Experimental</span>
+              </span>
+            </button>
+
+            <button type="button" class="arch-pill is-socket arch-pick" data-node="socket" aria-controls="arch-info-socket" aria-expanded="false">
+              <span class="arch-ring is-accent" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 12h10M12 7l5 5-5 5M4 6v12M20 6v12"/></svg></span>
+              <span class="arch-pill-copy">
+                <span class="arch-node-title">CollieSocket</span>
+                <span class="arch-node-sub is-accent">Pack or standalone</span>
+                <span class="arch-node-sub">No message keys</span>
+              </span>
+            </button>
+
+            <button type="button" class="arch-pill is-whistle arch-pick" data-node="whistle" aria-controls="arch-info-whistle" aria-expanded="false">
+              <span class="arch-ring" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+              <span class="arch-pill-copy">
+                <span class="arch-node-title">Collie Whistle</span>
+                <span class="arch-node-sub">Rust ntfy.sh alt.</span>
               </span>
             </button>
           </div>
+
+          <div class="arch-mobile-or" aria-hidden="true"><span>or outside Collie Pack</span></div>
+
+          <button type="button" class="arch-public-up arch-pick" data-node="public-up" aria-controls="arch-info-public-up" aria-expanded="false">
+            <span class="arch-ring is-dashed" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+            <span class="arch-pill-copy">
+              <span class="arch-node-title">External UnifiedPush</span>
+              <span class="arch-node-sub">ntfy.sh or public server</span>
+            </span>
+          </button>
+
+          <button type="button" class="arch-cloud arch-pick" data-node="signal" aria-controls="arch-info-signal" aria-expanded="false">
+            <svg class="arch-cloud-shape" viewBox="0 0 220 132" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M52 122H170C195 122 212 106 212 85C212 67 198 52 178 49C172 25 147 10 116 10C87 10 63 26 56 49C31 52 10 68 10 88C10 107 28 122 52 122Z"/>
+            </svg>
+            <span class="arch-cloud-inner">
+              <span class="arch-signal-glyph" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2"/><path d="M16 8a5.7 5.7 0 0 1 0 8M8 16a5.7 5.7 0 0 1 0-8M19 5a9.9 9.9 0 0 1 0 14M5 19a9.9 9.9 0 0 1 0-14"/></svg>
+              </span>
+              <span class="arch-node-title">Signal’s servers</span>
+              <span class="arch-node-sub">External network</span>
+            </span>
+          </button>
         </div>
 
         <div class="arch-labels" aria-label="Connections between apps">
-          <span class="arch-edge-label is-direct" data-edge-label="direct-im">Messages &amp; calls</span>
-          <span class="arch-edge-label is-direct" data-edge-label="direct-desktop">Messages &amp; calls</span>
-          <span class="arch-edge-label is-push" data-edge-label="notice">New-message notice</span>
-          <span class="arch-edge-label is-push" data-edge-label="alert">Encrypted alert</span>
-          <span class="arch-edge-label is-or" data-edge-label="or-branch">or</span>
-          <span class="arch-edge-label is-push" data-edge-label="push">Encrypted push</span>
-          <span class="arch-edge-label is-push" data-edge-label="wake">Wakes Collie IM</span>
-          <span class="arch-edge-label is-backup" data-edge-label="backup">Encrypted backups</span>
-          <span class="arch-edge-label is-planned" data-edge-label="planned">Planned: UnifiedPush &amp; Pack</span>
+          <span class="arch-edge-label is-direct" data-edge-label="direct-im" data-nodes="signal im">Messages &amp; calls</span>
+          <span class="arch-edge-label is-direct" data-edge-label="direct-desktop" data-nodes="signal desktop">Messages &amp; calls</span>
+          <span class="arch-edge-label is-push" data-edge-label="notice" data-nodes="signal socket">Message notice</span>
+          <span class="arch-edge-label is-push" data-edge-label="alert" data-nodes="socket whistle public-up">Encrypted alert</span>
+          <span class="arch-edge-label is-or" data-edge-label="or-branch" data-nodes="socket public-up">or</span>
+          <span class="arch-edge-label is-push" data-edge-label="push" data-nodes="whistle public-up up-app">Encrypted push</span>
+          <span class="arch-edge-label is-push" data-edge-label="wake" data-nodes="up-app im">Wakes Collie IM</span>
+          <span class="arch-edge-label is-backup" data-edge-label="backup" data-nodes="barkup im">Encrypted backups</span>
+          <span class="arch-edge-label is-planned" data-edge-label="planned" data-nodes="whistle public-up pack desktop">Planned: UnifiedPush &amp; Pack</span>
         </div>
 
         <div class="arch-drawer">
           <div class="arch-inspector" data-arch-inspector aria-live="polite">
-            <p class="arch-inspector-hint">Select any app or service above to highlight its connections and see what it does.</p>
             <div class="arch-inspector-body">
               <div class="arch-inspector-slot" data-arch-slot></div>
-              <button type="button" class="arch-inspector-clear" data-arch-clear aria-label="Clear selection">Clear</button>
+              <button type="button" class="arch-inspector-clear" data-arch-clear aria-label="Clear selection">Close</button>
             </div>
           </div>
 
           <details class="arch-guide" data-arch-guide>
-            <summary>Read what each part does</summary>
+            <summary>What each part does</summary>
             <div class="arch-glossary">
               <div class="arch-group">
                 <h3 class="arch-group-title">Everyday apps</h3>
@@ -266,7 +261,7 @@
                     <dd>External network run by Signal, not Collie. Carries your end-to-end encrypted messages and calls directly to your apps, and notifies CollieSocket when a message is waiting.</dd>
                   </div>
                   <div class="arch-detail" id="arch-info-public-up" data-detail="public-up">
-                    <dt>External UnifiedPush server</dt>
+                    <dt>External UnifiedPush</dt>
                     <dd>Any public UnifiedPush server outside Collie Pack, such as ntfy.sh or your own ntfy host. Only sees encrypted alerts from CollieSocket, never your messages.</dd>
                   </div>
                   <div class="arch-detail" id="arch-info-up-app" data-detail="up-app">
@@ -287,7 +282,7 @@
               <span class="arch-ring is-xs" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></svg></span>
               <span class="arch-howl-name">Collie Howl</span>
               <span class="status-badge status-coming">Coming</span>
-              <span class="arch-howl-sub">Standalone developer debug-log drop box</span>
+              <span class="arch-howl-sub">Debug-log drop box for developers</span>
             </button>
           </div>
         </div>
@@ -484,12 +479,28 @@
       for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
       return node;
     };
-    const cubic = (p0, p1, p2, p3, t) => {
-      const u = 1 - t;
-      return {
-        x: u * u * u * p0.x + 3 * u * u * t * p1.x + 3 * u * t * t * p2.x + t * t * t * p3.x,
-        y: u * u * u * p0.y + 3 * u * u * t * p1.y + 3 * u * t * t * p2.y + t * t * t * p3.y,
-      };
+    const roundedPath = (pts, radius) => {
+      if (pts.length < 2) return '';
+      let d = `M${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+      for (let i = 1; i < pts.length - 1; i++) {
+        const prev = pts[i - 1];
+        const curr = pts[i];
+        const next = pts[i + 1];
+        const v1x = prev.x - curr.x, v1y = prev.y - curr.y;
+        const v2x = next.x - curr.x, v2y = next.y - curr.y;
+        const l1 = Math.hypot(v1x, v1y);
+        const l2 = Math.hypot(v2x, v2y);
+        if (l1 < 0.5 || l2 < 0.5) continue;
+        const r = Math.min(radius, l1 / 2, l2 / 2);
+        const p1x = curr.x + (v1x / l1) * r;
+        const p1y = curr.y + (v1y / l1) * r;
+        const p2x = curr.x + (v2x / l2) * r;
+        const p2y = curr.y + (v2y / l2) * r;
+        d += ` L${p1x.toFixed(1)} ${p1y.toFixed(1)} Q${curr.x.toFixed(1)} ${curr.y.toFixed(1)} ${p2x.toFixed(1)} ${p2y.toFixed(1)}`;
+      }
+      const last = pts[pts.length - 1];
+      d += ` L${last.x.toFixed(1)} ${last.y.toFixed(1)}`;
+      return d;
     };
     const wire = () => {
       if (!mq.matches) {
@@ -528,100 +539,121 @@
       const defs = el('defs', {});
       for (const kind of ['direct', 'push', 'backup', 'planned']) {
         const m = el('marker', {
-          id: `arch-arr-${kind}`, viewBox: '0 0 10 10', refX: '8.5', refY: '5',
-          markerWidth: '6.5', markerHeight: '6.5', orient: 'auto-start-reverse',
+          id: `arch-arr-${kind}`, viewBox: '0 0 10 10', refX: '7.8', refY: '5',
+          markerWidth: '6.2', markerHeight: '6.2', orient: 'auto-start-reverse',
+          markerUnits: 'userSpaceOnUse',
         });
-        m.appendChild(el('path', { d: 'M1 1.5L9 5L1 8.5', class: `arch-head is-${kind}` }));
+        m.appendChild(el('path', { d: 'M1.2 1.4L9 5L1.2 8.6L3.1 5Z', class: `arch-head is-${kind}` }));
         defs.appendChild(m);
       }
       svg.appendChild(defs);
 
-      const addPath = (d, kind, nodes, both = false) => {
-        const attrs = { d, class: `arch-path is-${kind}`, 'data-nodes': nodes, 'marker-end': `url(#arch-arr-${kind})` };
+      const addPath = (d, kind, nodes, both = false, arrowEnd = true, halo = false) => {
+        if (halo) {
+          svg.appendChild(el('path', { d, class: 'arch-halo', 'data-nodes': nodes }));
+        }
+        const attrs = { d, class: `arch-path is-${kind}`, 'data-nodes': nodes };
+        if (arrowEnd) attrs['marker-end'] = `url(#arch-arr-${kind})`;
         if (both) attrs['marker-start'] = `url(#arch-arr-${kind})`;
         svg.appendChild(el('path', attrs));
       };
+      const addDot = (x, y, kind, nodes) => {
+        svg.appendChild(el('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: '3.2', class: `arch-dot is-${kind}`, 'data-nodes': nodes }));
+      };
       const place = (key, pt) => {
         const l = arch.querySelector(`[data-edge-label="${key}"]`);
-        if (l) { l.style.left = `${pt.x}px`; l.style.top = `${pt.y}px`; }
+        if (l) { l.style.left = `${pt.x.toFixed(1)}px`; l.style.top = `${pt.y.toFixed(1)}px`; }
       };
 
-      // 1. Overhead direct Signal <-> Collie IM arch (clears Collie Pack cleanly)
-      const topY = Math.min(sig.r.top, pack.r.top, im.r.top) - 52;
-      const pTop0 = { x: sig.top.x, y: sig.r.top + 6 };
-      const pTop1 = { x: sig.top.x, y: topY };
-      const pTop2 = { x: im.top.x, y: topY };
-      const pTop3 = { x: im.top.x, y: im.r.top - 5 };
-      addPath(`M${pTop0.x} ${pTop0.y} C${pTop1.x} ${pTop1.y} ${pTop2.x} ${pTop2.y} ${pTop3.x} ${pTop3.y}`, 'direct', 'signal im', true);
-      place('direct-im', cubic(pTop0, pTop1, pTop2, pTop3, 0.5));
+      const spineY = sock.end.y;
+      const packStart = rtl ? pack.r.right : pack.r.left;
+      const packEnd = rtl ? pack.r.left : pack.r.right;
 
-      // 2. Under-arch direct Signal <-> Collie Desktop
-      const botY = Math.max(sig.r.bottom, pub.r.bottom, desk.r.bottom) + 46;
-      const pBot0 = { x: sig.bottom.x, y: sig.r.bottom - 6 };
-      const pBot1 = { x: sig.bottom.x, y: botY };
-      const pBot2 = { x: desk.bottom.x, y: botY };
-      const pBot3 = { x: desk.bottom.x, y: desk.r.bottom + 5 };
-      addPath(`M${pBot0.x} ${pBot0.y} C${pBot1.x} ${pBot1.y} ${pBot2.x} ${pBot2.y} ${pBot3.x} ${pBot3.y}`, 'direct', 'signal desktop', true);
-      place('direct-desktop', cubic(pBot0, pBot1, pBot2, pBot3, 0.5));
+      // 1. Top direct Signal <-> Collie IM highway (clean rounded orthogonal rail)
+      const topY = Math.min(pack.r.top, im.r.top) - 42;
+      addPath(roundedPath([
+        { x: sig.top.x, y: sig.r.top + 6 },
+        { x: sig.top.x, y: topY },
+        { x: im.top.x, y: topY },
+        { x: im.top.x, y: im.r.top - 5 },
+      ], 22), 'direct', 'signal im', true);
+      place('direct-im', { x: (sig.top.x + im.top.x) / 2, y: topY });
 
-      // 3. Signal -> CollieSocket (new-message notice)
-      const s0 = { x: sig.end.x - 4 * dir, y: sig.end.y };
-      const s3 = { x: sock.start.x - 4 * dir, y: sock.start.y };
-      const smx = (s0.x + s3.x) / 2;
-      addPath(`M${s0.x} ${s0.y} C${smx} ${s0.y} ${smx} ${s3.y} ${s3.x} ${s3.y}`, 'push', 'signal socket');
-      place('notice', { x: smx + 4 * dir, y: (s0.y + s3.y) / 2 - 24 });
+      // 2. Bottom direct Signal <-> Collie Desktop highway (exact mirror rail with room for Planned label)
+      const botY = Math.max(pub.r.bottom, desk.r.bottom) + 52;
+      addPath(roundedPath([
+        { x: sig.bottom.x, y: sig.r.bottom - 6 },
+        { x: sig.bottom.x, y: botY },
+        { x: desk.bottom.x, y: botY },
+        { x: desk.bottom.x, y: desk.r.bottom + 5 },
+      ], 22), 'direct', 'signal desktop', true);
+      place('direct-desktop', { x: (sig.bottom.x + desk.bottom.x) / 2, y: botY });
 
-      // 4. CollieSocket -> Collie Whistle (inside Pack) + fork down -> External UP server (outside Pack)
-      const f0 = { x: sock.end.x + 2 * dir, y: sock.end.y + 10 };
-      const f3 = { x: whis.start.x - 4 * dir, y: whis.start.y };
-      const fmx = (f0.x + f3.x) / 2;
-      addPath(`M${f0.x} ${f0.y} C${fmx} ${f0.y} ${fmx} ${f3.y} ${f3.x} ${f3.y}`, 'push', 'socket whistle');
-      place('alert', { x: fmx + 2 * dir, y: f0.y - 20 });
+      // 3. Straight horizontal push spine: Signal -> CollieSocket
+      const s0x = sig.end.x - 4 * dir;
+      const s1x = sock.start.x - 5 * dir;
+      addPath(roundedPath([{ x: s0x, y: spineY }, { x: s1x, y: spineY }], 0), 'push', 'signal socket');
+      place('notice', { x: (s0x + packStart) / 2 + 4 * dir, y: spineY - 21 });
 
-      const o0 = { x: sock.bottom.x, y: sock.r.bottom + 2 };
-      const o3 = { x: pub.top.x - 36 * dir, y: pub.r.top - 4 };
-      const o1 = { x: o0.x, y: (o0.y + o3.y) / 2 + 12 };
-      const o2 = { x: o3.x, y: (o0.y + o3.y) / 2 - 12 };
-      addPath(`M${o0.x} ${o0.y} C${o1.x} ${o1.y} ${o2.x} ${o2.y} ${o3.x} ${o3.y}`, 'push', 'socket public-up');
-      place('or-branch', cubic(o0, o1, o2, o3, 0.56));
+      // 4. Straight horizontal push spine: CollieSocket -> Collie Whistle
+      const f0x = sock.end.x + 2 * dir;
+      const f1x = whis.start.x - 5 * dir;
+      addPath(roundedPath([{ x: f0x, y: spineY }, { x: f1x, y: spineY }], 0), 'push', 'socket whistle');
+      place('alert', { x: (f0x + f1x) / 2, y: spineY - 22 });
 
-      // 5. Symmetrical merge junction J (Whistle & External UP approach strictly from left; Planned branches right)
-      const railX = rtl ? Math.min(whis.end.x, pub.end.x) : Math.max(whis.end.x, pub.end.x);
-      const jX = railX + (up.start.x - railX) * 0.36;
-      const jY = up.start.y;
-      const w0 = { x: whis.end.x + 2 * dir, y: whis.end.y };
-      const wmx = (w0.x + jX) / 2;
-      svg.appendChild(el('path', { d: `M${w0.x} ${w0.y} C${wmx} ${w0.y} ${wmx} ${jY} ${jX} ${jY}`, class: 'arch-path is-push', 'data-nodes': 'whistle up-app' }));
+      // 5. Orthogonal metro bypass: fork from push spine -> External UnifiedPush (outside Pack)
+      const forkX = f0x + (f1x - f0x) * 0.44;
+      addPath(roundedPath([
+        { x: forkX, y: spineY },
+        { x: forkX, y: pub.start.y },
+        { x: pub.start.x - 5 * dir, y: pub.start.y },
+      ], 14), 'push', 'socket public-up');
+      addDot(forkX, spineY, 'push', 'socket whistle public-up');
+      place('or-branch', { x: forkX, y: pack.r.bottom });
 
-      const u0 = { x: pub.end.x + 2 * dir, y: pub.end.y };
-      const umx = (u0.x + jX) / 2;
-      svg.appendChild(el('path', { d: `M${u0.x} ${u0.y} C${umx + 6 * dir} ${u0.y} ${jX - 8 * dir} ${jY + 26} ${jX} ${jY}`, class: 'arch-path is-push', 'data-nodes': 'public-up up-app' }));
+      // 6. Planned orthogonal dashed route (clean 90° underpass beneath foreground orange push arrow)
+      const gapR = up.start.x - packEnd;
+      const extX = packEnd + gapR * 0.30;
+      const planX = packEnd + gapR * 0.68;
+      const planStartY = Math.min(pack.r.bottom - 10, up.r.bottom + 14);
+      addPath(roundedPath([
+        { x: packEnd + 1 * dir, y: planStartY },
+        { x: planX, y: planStartY },
+        { x: planX, y: desk.start.y },
+        { x: desk.start.x - 5 * dir, y: desk.start.y },
+      ], 14), 'planned', 'whistle public-up pack desktop');
+      place('planned', { x: planX, y: Math.max(pub.r.bottom, desk.r.bottom) + 17 });
 
-      svg.appendChild(el('circle', { cx: jX, cy: jY, r: '4.5', class: 'arch-junction' }));
-      const upIn = { x: up.start.x - 4 * dir, y: jY };
-      addPath(`M${jX} ${jY} L${upIn.x} ${upIn.y}`, 'push', 'whistle public-up up-app');
-      place('push', { x: (railX + up.start.x) / 2 + 2 * dir, y: jY - 22 });
+      // 7. Two distinct, independent push arrows directly into UnifiedPush app:
+      //    a) Collie Whistle -> center-left of UnifiedPush app (unbroken straight horizontal spine)
+      //    b) External UnifiedPush -> lower-left of UnifiedPush app (clean rounded orthogonal with halo)
+      const extInY = Math.min(up.r.bottom - 11, spineY + 14);
+      addPath(roundedPath([
+        { x: whis.end.x + 2 * dir, y: spineY },
+        { x: up.start.x - 5 * dir, y: spineY },
+      ], 0), 'push', 'whistle up-app');
+      addPath(roundedPath([
+        { x: pub.end.x + 2 * dir, y: pub.end.y },
+        { x: extX, y: pub.end.y },
+        { x: extX, y: extInY },
+        { x: up.start.x - 5 * dir, y: extInY },
+      ], 14), 'push', 'public-up up-app', false, true, true);
+      place('push', { x: packEnd + gapR * 0.46, y: spineY - 21 });
 
-      // 6. UnifiedPush app -> wakes Collie IM
-      const wk0 = { x: up.top.x, y: up.r.top - 2 };
-      const wk1 = { x: im.bottom.x, y: im.r.bottom + 5 };
-      addPath(`M${wk0.x} ${wk0.y} L${wk1.x} ${wk1.y}`, 'push', 'up-app im');
-      place('wake', { x: wk0.x + 56 * dir, y: (wk0.y + wk1.y) / 2 });
+      // 8. Straight vertical wake: UnifiedPush app -> Collie IM
+      addPath(roundedPath([
+        { x: up.top.x, y: up.r.top - 2 },
+        { x: up.top.x, y: im.r.bottom + 5 },
+      ], 0), 'push', 'up-app im');
+      place('wake', { x: up.top.x + 56 * dir, y: (up.r.top + im.r.bottom) / 2 });
 
-      // 7. Collie IM <-> Collie Barkup (encrypted backups)
-      const b0 = { x: bark.end.x + 4 * dir, y: bark.end.y };
-      const b3 = { x: im.start.x - 4 * dir, y: Math.min(Math.max(bark.end.y, im.r.top + 30), im.r.bottom - 30) };
-      const bmx = (b0.x + b3.x) / 2;
-      addPath(`M${b0.x} ${b0.y} C${bmx} ${b0.y} ${bmx} ${b3.y} ${b3.x} ${b3.y}`, 'backup', 'barkup im', true);
-      place('backup', { x: bmx, y: (b0.y + b3.y) / 2 - 22 });
-
-      // 8. Planned dashed route: branches cleanly rightward from J into Collie Desktop (zero hug with External UP)
-      const d0 = { x: jX, y: jY + 5 };
-      const d3 = { x: desk.start.x - 5 * dir, y: desk.start.y };
-      const d1 = { x: jX + 18 * dir, y: jY + 26 };
-      const d2 = { x: jX + 12 * dir, y: d3.y };
-      addPath(`M${d0.x} ${d0.y} C${d1.x} ${d1.y} ${d2.x} ${d2.y} ${d3.x} ${d3.y}`, 'planned', 'whistle public-up pack desktop');
-      place('planned', { x: jX + 14 * dir, y: d3.y + 30 });
+      // 9. Straight horizontal two-way backups: Collie Barkup <-> Collie IM
+      const barkY = bark.end.y;
+      addPath(roundedPath([
+        { x: bark.end.x + 5 * dir, y: barkY },
+        { x: im.start.x - 5 * dir, y: barkY },
+      ], 0), 'backup', 'barkup im', true);
+      place('backup', { x: (packEnd + im.start.x) / 2 - 2 * dir, y: barkY - 21 });
     };
 
     const ro = new ResizeObserver(() => requestAnimationFrame(wire));
@@ -654,6 +686,9 @@
     };
 
     if (clearBtn) clearBtn.addEventListener('click', () => selectNode(null));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && selected) selectNode(null);
+    });
 
     arch.querySelectorAll('.arch-pick').forEach(btn => {
       ro.observe(btn);
