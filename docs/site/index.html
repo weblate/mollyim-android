@@ -171,32 +171,32 @@ FORM: User-pinned direction (palette, fonts, dark hero with lichen cards), no ro
       </div>
 
       <div class="feature-rows">
-        <article class="feature-row" data-layers="smart-chat-tabs collie-criteria-engine group-hubs">
+        <article class="feature-row" data-layers="smart-chat-tabs collie-criteria-engine">
           <svg class="ico" aria-hidden="true"><use href="#i-folders"/></svg>
           <div class="feature-row-copy">
-            <h4>Smart chat tabs and group hubs <span class="status-tag is-beta">In beta</span></h4>
-            <p>Sort chats into custom tabs using simple rules with live previews, and organize related Signal groups into one shared directory.</p>
+            <h4>Smart chat tabs and rule builder <span class="status-tag is-stable">Stable</span></h4>
+            <p>Sort chats into custom tabs using rules with live match previews and an optional Other tab, with the same rule builder available for stories.</p>
           </div>
         </article>
-        <article class="feature-row" data-layers="call-safety group-admission-policy text-only-mode">
+        <article class="feature-row" data-layers="call-safety">
           <svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>
           <div class="feature-row-copy">
-            <h4>Control calls, group invites, and media <span class="status-tag is-beta">In beta</span></h4>
-            <p>Choose who can call you or add you to groups automatically on this phone, and turn on text-only mode to stop automatic media downloads in chosen chats.</p>
+            <h4>Control who can call you <span class="status-tag is-stable">Stable</span></h4>
+            <p>Choose who can call you by default or per chat on this phone, disable calling completely, or load calling support only when needed.</p>
           </div>
         </article>
-        <article class="feature-row" data-layers="backup backup-round-sync">
+        <article class="feature-row" data-layers="backup backup-round-sync settings-backup backup-media-selection backup-folder-change">
           <svg class="ico" aria-hidden="true"><use href="#i-backup"/></svg>
           <div class="feature-row-copy">
             <h4>Scheduled encrypted local backups <span class="status-tag is-stable">Stable</span></h4>
             <p>Create scheduled encrypted backups on your phone and copy them automatically to your chosen storage with Round Sync.</p>
           </div>
         </article>
-        <article class="feature-row" data-layers="barkup-remote-backup settings-backup backup-media-selection backup-folder-change">
+        <article class="feature-row" data-layers="barkup-remote-backup">
           <svg class="ico" aria-hidden="true"><use href="#i-backup"/></svg>
           <div class="feature-row-copy">
-            <h4>Computer backups and settings export <span class="status-tag is-beta">In beta</span></h4>
-            <p>Schedule encrypted backups to a paired computer with Collie Pack, back up or export Collie settings, choose manual backup media, or change backup folders.</p>
+            <h4>Back up to your own computer or server <span class="status-tag is-beta">In beta</span></h4>
+            <p>Schedule encrypted backups to a paired computer running Collie Pack, restore during setup, and optionally prune old local media afterward.</p>
           </div>
         </article>
         <article class="feature-row" data-layers="user-theming chat-colors">
@@ -220,11 +220,11 @@ FORM: User-pinned direction (palette, fonts, dark hero with lichen cards), no ro
             <p>Pause and resume locked voice-note recordings before sending, and save expanded contact or group photos to your phone.</p>
           </div>
         </article>
-        <article class="feature-row" data-layers="usb-lock image-preview-isolation deleted-message-cleanup">
+        <article class="feature-row" data-layers="usb-lock">
           <svg class="ico" aria-hidden="true"><use href="#i-usb"/></svg>
           <div class="feature-row-copy">
-            <h4>Extra device hardening <span class="status-tag is-beta">In beta</span></h4>
-            <p>Lock Collie on chosen USB connections, decode image previews in an isolated process, and clean up leftover deleted-message data sooner.</p>
+            <h4>Lock on USB connection <span class="status-tag is-beta">In beta</span></h4>
+            <p>Lock Collie automatically when chosen USB connections start, such as debugging, file transfer, or data accessories, when a passphrase is set.</p>
           </div>
         </article>
       </div>
@@ -252,36 +252,36 @@ FORM: User-pinned direction (palette, fonts, dark hero with lichen cards), no ro
           <dt>Sending device and unknown contacts <span class="status-tag is-stable quiet">Stable</span></dt>
           <dd>See which device sent a message in Message Details, and block unknown contacts.</dd>
         </div>
-        <div class="qol-item" data-layers="reaction-notification-rules expanded-message-reactions">
-          <dt>Custom reaction alerts and rows <span class="status-tag is-beta quiet">In beta</span></dt>
-          <dd>Set noisy or silent rules per emoji, and show every reaction across multiple rows.</dd>
+        <div class="qol-item" data-layers="expanded-message-reactions">
+          <dt>Expanded message reactions <span class="status-tag is-stable quiet">Stable</span></dt>
+          <dd>Display every reaction across multiple rows without collapsing them, and highlight when the message sender reacted.</dd>
         </div>
         <div class="qol-item" data-layers="attachment-removal">
-          <dt>Delete attachments, keep chats <span class="status-tag is-beta quiet">In beta</span></dt>
+          <dt>Delete attachments, keep chats <span class="status-tag is-stable quiet">Stable</span></dt>
           <dd>Free storage by removing downloaded photos and files without losing messages or reactions.</dd>
         </div>
         <div class="qol-item" data-layers="text-filters">
-          <dt>Word and phrase filters <span class="status-tag is-beta quiet">In beta</span></dt>
+          <dt>Word and phrase filters <span class="status-tag is-stable quiet">Stable</span></dt>
           <dd>Hide messages containing chosen words until you tap to read them.</dd>
         </div>
         <div class="qol-item" data-layers="still-image-sticker-import">
-          <dt>Custom sticker packs <span class="status-tag is-beta quiet">In beta</span></dt>
+          <dt>Custom sticker packs <span class="status-tag is-stable quiet">Stable</span></dt>
           <dd>Turn up to 200 PNG or WebP images from your phone into a sticker pack.</dd>
         </div>
         <div class="qol-item" data-layers="conversation-history-scrubber swipe-to-reply conversation-list-archive-gesture">
           <dt>Quick-jump scrollbar and gestures <span class="status-tag is-beta quiet">In beta</span></dt>
           <dd>Drag through long chats by date, choose reply swipe direction, or turn off swipe-to-archive.</dd>
         </div>
-        <div class="qol-item" data-layers="custom-message-retention event-retention">
-          <dt>Custom expiry and cleaner notices <span class="status-tag is-beta quiet">In beta</span></dt>
-          <dd>Keep messages for any exact number of days and expire timer notices automatically.</dd>
+        <div class="qol-item" data-layers="custom-message-retention">
+          <dt>Custom message expiry <span class="status-tag is-stable quiet">Stable</span></dt>
+          <dd>Choose any exact number of days to keep messages on your phone.</dd>
         </div>
         <div class="qol-item" data-layers="voice-note-recording voice-note-recording-focus">
-          <dt>Bluetooth mic and background audio <span class="status-tag is-beta quiet">In beta</span></dt>
+          <dt>Bluetooth mic and background audio <span class="status-tag is-stable quiet">Stable</span></dt>
           <dd>Record voice notes with a Bluetooth headset and keep music playing while recording.</dd>
         </div>
         <div class="qol-item" data-layers="external-chat-gallery external-avatar-picker share-selected-storage-media custom-appearance-color system-chat-color">
-          <dt>System picker and custom theme colors <span class="status-tag is-beta quiet">In beta</span></dt>
+          <dt>System picker and custom theme colors <span class="status-tag is-stable quiet">Stable</span></dt>
           <dd>Pick media through Android’s file picker, share saved files together, and pick any theme color.</dd>
         </div>
       </dl>

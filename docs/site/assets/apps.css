@@ -1861,7 +1861,9 @@
 .arch-canvas.is-wired .arch-edge-label[data-edge-label="push"],
 .arch-canvas.is-wired .arch-edge-label[data-edge-label="backup"] {
   white-space: normal;
-  max-width: 68px;
+  max-width: 72px;
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 .arch-canvas.is-wired .arch-edge-label[data-edge-label="alert-ext"],
