@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="LinkAccountScreen__link_this_device">Зв\'язати цей пристрій</string>
+    <string name="LinkAccountScreen__copy_linking_code">Копіювати код зв\'язування</string>
+    <string name="LinkAccountScreen__code_copied">Код скопійовано</string>
+    <string name="LinkAccountScreen__paste_linking_code_instructions">Щоб вставити код замість сканування, відкрийте налаштування Collie на основному телефоні, далі «Зв\'язані пристрої» → «Зв\'язати новий пристрій» → «Зв\'язати за кодом».</string>
+    <string name="LinkAccountScreen__keep_linking_code_open">Не закривайте цей екран. Коди втрачають чинність, тож за потреби скопіюйте новий. Використовуйте цей код лише для зв\'язування власного пристрою.</string>
+    <string name="LinkAccountScreen__mirror">Показати QR на комп\'ютері</string>
+    <string name="LinkAccountScreen__mirror_scan">Відскануйте тимчасовий код у Collie Pack на своєму довіреному комп\'ютері. Це надішле ваш код зв\'язування на цей комп\'ютер.</string>
+    <string name="LinkAccountScreen__mirror_permission">Надайте доступ до камери, щоб відсканувати тимчасовий код у Collie Pack.</string>
+    <string name="LinkAccountScreen__mirror_failed">Не вдалося показати код. Переконайтеся, що обидва пристрої підключено до однієї мережі Wi-Fi, і відскануйте новий код у Collie Pack.</string>
+    <string name="LinkAccountScreen__mirror_sending">Надсилання коду зв\'язування…</string>
+    <string name="LinkAccountScreen__mirror_sent">Перевірте, що в Collie Pack відображається %1$s. Якщо все збігається, відкрийте Molly або Signal на цьому телефоні й відскануйте новий QR-код у розділі «Зв\'язані пристрої». Потім поверніться до Collie.</string>
+    <string name="LinkAccountScreen__open_primary_app">Відкрийте Molly, Signal або Collie на основному телефоні.</string>
+    <string name="LinkAccountScreen__open_primary_settings">Торкніться фото профілю, щоб відкрити «Налаштування».</string>
+    <string name="LinkAccountScreen__scan_from_primary">У розділі «Зв\'язані пристрої» торкніться + і відскануйте QR-код. На цьому самому телефоні спершу виберіть «Показати QR на комп\'ютері».</string>
+</resources>

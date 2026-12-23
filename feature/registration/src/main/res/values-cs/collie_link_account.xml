@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="LinkAccountScreen__link_this_device">Propojit toto zařízení</string>
+    <string name="LinkAccountScreen__copy_linking_code">Kopírovat propojovací kód</string>
+    <string name="LinkAccountScreen__code_copied">Kód zkopírován</string>
+    <string name="LinkAccountScreen__paste_linking_code_instructions">Chcete-li kód místo skenování vložit, otevřete v primárním telefonu nastavení Collie a pak „Propojená zařízení“ → „Propojit nové zařízení“ → „Propojit pomocí kódu“.</string>
+    <string name="LinkAccountScreen__keep_linking_code_open">Nechte tuto obrazovku otevřenou. Kódy vyprší, takže v případě potřeby zkopírujte nový. Tento kód používejte jen k propojení vlastního zařízení.</string>
+    <string name="LinkAccountScreen__mirror">Zobrazit QR na počítači</string>
+    <string name="LinkAccountScreen__mirror_scan">Naskenujte dočasný kód v Collie Pack na svém důvěryhodném počítači. Tím odešlete svůj propojovací kód do tohoto počítače.</string>
+    <string name="LinkAccountScreen__mirror_permission">Povolte přístup k fotoaparátu, abyste mohli naskenovat dočasný kód v Collie Pack.</string>
+    <string name="LinkAccountScreen__mirror_failed">Kód se nepodařilo zobrazit. Zkontrolujte, že jsou obě zařízení na stejné síti Wi-Fi, a naskenujte nový kód z Collie Pack.</string>
+    <string name="LinkAccountScreen__mirror_sending">Odesílání propojovacího kódu…</string>
+    <string name="LinkAccountScreen__mirror_sent">Zkontrolujte, že Collie Pack zobrazuje %1$s. Pokud souhlasí, otevřete na tomto telefonu Molly nebo Signal a v části Propojená zařízení naskenujte nový QR kód. Poté se vraťte do Collie.</string>
+    <string name="LinkAccountScreen__open_primary_app">Otevřete Molly, Signal nebo Collie na primárním telefonu.</string>
+    <string name="LinkAccountScreen__open_primary_settings">Klepněte na profilový obrázek a otevřete Nastavení.</string>
+    <string name="LinkAccountScreen__scan_from_primary">V části „Propojená zařízení“ klepněte na + a naskenujte QR kód. Na tomto stejném telefonu nejprve použijte „Zobrazit QR na počítači“.</string>
+</resources>

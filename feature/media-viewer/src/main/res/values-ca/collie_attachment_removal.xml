@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaViewerScreen__remove_attachment">Suprimeix el fitxer adjunt, mantén el missatge</string>
+    <string name="MediaViewerScreen__remove_attachment_title">Vols suprimir el fitxer adjunt?</string>
+    <string name="MediaViewerScreen__remove_attachment_message">Vols suprimir aquest fitxer adjunt del missatge en aquest dispositiu? El missatge, el text i les reaccions es mantindran, amb un marcador que indica que s\'ha suprimit el fitxer adjunt.\n\nAixò no es pot desfer aquí. Les còpies en altres dispositius, en altres missatges, a l\'historial d\'edicions i a les còpies de seguretat existents es conserven.</string>
+    <string name="MediaViewerScreen__remove">Suprimeix el fitxer adjunt</string>
+    <string name="MediaViewerScreen__removing_attachment">S\'està suprimint el fitxer adjunt</string>
+</resources>

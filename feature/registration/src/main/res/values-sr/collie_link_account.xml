@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="LinkAccountScreen__link_this_device">Повежи овај уређај</string>
+    <string name="LinkAccountScreen__copy_linking_code">Копирај код за повезивање</string>
+    <string name="LinkAccountScreen__code_copied">Код је копиран</string>
+    <string name="LinkAccountScreen__paste_linking_code_instructions">Да бисте налепили код уместо скенирања, отворите подешавања Collie-ја на главном телефону, затим „Повезани уређаји“ → „Повежи нови уређај“ → „Повежи кодом“.</string>
+    <string name="LinkAccountScreen__keep_linking_code_open">Оставите овај екран отворен. Кодови истичу, па по потреби копирајте нови. Користите овај код само да повежете сопствени уређај.</string>
+    <string name="LinkAccountScreen__mirror">Прикажи QR на рачунару</string>
+    <string name="LinkAccountScreen__mirror_scan">Скенирајте привремени код у Collie Pack-у на свом поузданом рачунару. Ово шаље ваш код за повезивање том рачунару.</string>
+    <string name="LinkAccountScreen__mirror_permission">Дозволите приступ камери да бисте скенирали привремени код у Collie Pack-у.</string>
+    <string name="LinkAccountScreen__mirror_failed">Приказивање кода није успело. Проверите да ли су оба уређаја на истој Wi-Fi мрежи и скенирајте нови код из Collie Pack-а.</string>
+    <string name="LinkAccountScreen__mirror_sending">Слање кода за повезивање…</string>
+    <string name="LinkAccountScreen__mirror_sent">Проверите да ли Collie Pack приказује %1$s. Ако се поклапа, отворите Molly или Signal на овом телефону и скенирајте нови QR код у одељку Повезани уређаји. Затим се вратите у Collie.</string>
+    <string name="LinkAccountScreen__open_primary_app">Отворите Molly, Signal или Collie на главном телефону.</string>
+    <string name="LinkAccountScreen__open_primary_settings">Додирните своју профилну слику да отворите Подешавања.</string>
+    <string name="LinkAccountScreen__scan_from_primary">У одељку „Повезани уређаји“ додирните + и скенирајте QR код. На овом истом телефону прво користите „Прикажи QR на рачунару“.</string>
+</resources>

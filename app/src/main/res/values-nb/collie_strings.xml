@@ -90,4 +90,12 @@
     <string name="ConversationSettings__collie_section_title">Collie</string>
     <string name="ConversationSettings__collie_section_footer">Disse innstillingene gjelder bare for denne samtalen på denne enheten.</string>
     <string name="CollieStarredMessages__unstar">Fjern stjerne</string>
+    <string name="Conversation_history_scrubber">Posisjon i samtalehistorikk</string>
+    <string name="PassphrasePromptActivity_device_must_be_unlocked">Lås opp enheten, og prøv igjen.</string>
+    <string name="PassphrasePromptActivity_key_unavailable">Fikk ikke tilgang til passordnøkkelen. Prøv igjen.</string>
+    <string name="PassphrasePromptActivity_persistence_uncertain">Collie kunne ikke bekrefte passordstatusen. Lukk og åpne appen på nytt før du prøver igjen.</string>
+    <string name="PassphrasePromptActivity_persistence_failed">Collie kunne ikke lagre passordendringen. Den forrige passordinnstillingen er uendret; prøv igjen.</string>
+    <string name="CollieNotificationChannel_reactions">Reaksjoner</string>
+    <string name="ChatColorSelectionFragment__system">System</string>
+    <string name="AvatarPickerFragment__file">Filer</string>
 </resources>

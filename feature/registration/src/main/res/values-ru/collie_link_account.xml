@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="LinkAccountScreen__link_this_device">Привязать это устройство</string>
+    <string name="LinkAccountScreen__copy_linking_code">Копировать код привязки</string>
+    <string name="LinkAccountScreen__code_copied">Код скопирован</string>
+    <string name="LinkAccountScreen__paste_linking_code_instructions">Чтобы вставить код вместо сканирования, откройте настройки Collie на основном телефоне, затем «Привязанные устройства» → «Привязать новое устройство» → «Привязать по коду».</string>
+    <string name="LinkAccountScreen__keep_linking_code_open">Не закрывайте этот экран. Коды устаревают, поэтому при необходимости скопируйте новый. Используйте этот код только для привязки собственного устройства.</string>
+    <string name="LinkAccountScreen__mirror">Показать QR на компьютере</string>
+    <string name="LinkAccountScreen__mirror_scan">Отсканируйте временный код в Collie Pack на своём доверенном компьютере. Код привязки будет отправлен на этот компьютер.</string>
+    <string name="LinkAccountScreen__mirror_permission">Разрешите доступ к камере, чтобы отсканировать временный код в Collie Pack.</string>
+    <string name="LinkAccountScreen__mirror_failed">Не удалось показать код. Проверьте, что оба устройства подключены к одной сети Wi-Fi, и отсканируйте новый код в Collie Pack.</string>
+    <string name="LinkAccountScreen__mirror_sending">Отправка кода привязки…</string>
+    <string name="LinkAccountScreen__mirror_sent">Проверьте, что в Collie Pack отображается %1$s. Если всё совпадает, откройте Molly или Signal на этом телефоне и отсканируйте новый QR-код в разделе «Привязанные устройства». Затем вернитесь в Collie.</string>
+    <string name="LinkAccountScreen__open_primary_app">Откройте Molly, Signal или Collie на основном телефоне.</string>
+    <string name="LinkAccountScreen__open_primary_settings">Нажмите на фото профиля, чтобы открыть «Настройки».</string>
+    <string name="LinkAccountScreen__scan_from_primary">В разделе «Привязанные устройства» нажмите + и отсканируйте QR-код. На этом же телефоне сначала выберите «Показать QR на компьютере».</string>
+</resources>

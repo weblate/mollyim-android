@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="LinkAccountScreen__link_this_device">Associar este dispositivo</string>
+    <string name="LinkAccountScreen__copy_linking_code">Copiar código de associação</string>
+    <string name="LinkAccountScreen__code_copied">Código copiado</string>
+    <string name="LinkAccountScreen__paste_linking_code_instructions">Para colar em vez de ler, abra as Definições do Collie no seu telemóvel principal e depois «Dispositivos associados» → «Associe um novo dispositivo» → «Associar com código».</string>
+    <string name="LinkAccountScreen__keep_linking_code_open">Mantenha este ecrã aberto. Os códigos expiram, por isso copie um novo se necessário. Use este código apenas para associar o seu próprio dispositivo.</string>
+    <string name="LinkAccountScreen__mirror">Mostrar QR no computador</string>
+    <string name="LinkAccountScreen__mirror_scan">Leia o código temporário no Collie Pack no seu próprio computador de confiança. Isto envia o seu código de associação para esse computador.</string>
+    <string name="LinkAccountScreen__mirror_permission">Permita o acesso à câmara para ler o código temporário no Collie Pack.</string>
+    <string name="LinkAccountScreen__mirror_failed">Não foi possível mostrar o código. Verifique se ambos os dispositivos estão na mesma rede Wi-Fi e leia um novo código do Collie Pack.</string>
+    <string name="LinkAccountScreen__mirror_sending">A enviar código de associação…</string>
+    <string name="LinkAccountScreen__mirror_sent">Confirme que o Collie Pack mostra %1$s. Se coincidir, abra o Molly ou o Signal neste telemóvel e leia o novo QR em Dispositivos associados. Depois regresse ao Collie.</string>
+    <string name="LinkAccountScreen__open_primary_app">Abra o Molly, o Signal ou o Collie no seu telemóvel principal.</string>
+    <string name="LinkAccountScreen__open_primary_settings">Toque na sua fotografia de perfil para abrir as Definições.</string>
+    <string name="LinkAccountScreen__scan_from_primary">Em «Dispositivos associados», toque em + e leia o código QR. Neste mesmo telemóvel, use primeiro «Mostrar QR no computador».</string>
+</resources>

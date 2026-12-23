@@ -90,4 +90,12 @@
     <string name="ConversationSettings__collie_section_title">Collie</string>
     <string name="ConversationSettings__collie_section_footer">تنطبق هذه الإعدادات فقط على هذه الدردشة على هذا الجهاز.</string>
     <string name="CollieStarredMessages__unstar">إزالة النجمة</string>
+    <string name="Conversation_history_scrubber">موضع سجل المحادثة</string>
+    <string name="PassphrasePromptActivity_device_must_be_unlocked">افتح قفل جهازك، ثم حاول مرة أخرى.</string>
+    <string name="PassphrasePromptActivity_key_unavailable">تعذّر الوصول إلى مفتاح عبارة المرور. حاول مرة أخرى.</string>
+    <string name="PassphrasePromptActivity_persistence_uncertain">تعذّر على Collie تأكيد حالة عبارة المرور. أغلق التطبيق وأعد فتحه قبل المحاولة مرة أخرى.</string>
+    <string name="PassphrasePromptActivity_persistence_failed">تعذّر على Collie حفظ تغيير عبارة المرور. لم يتغير إعداد عبارة المرور السابق؛ حاول مرة أخرى.</string>
+    <string name="CollieNotificationChannel_reactions">التفاعلات</string>
+    <string name="ChatColorSelectionFragment__system">النظام</string>
+    <string name="AvatarPickerFragment__file">الملفات</string>
 </resources>

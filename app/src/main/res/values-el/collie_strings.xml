@@ -90,4 +90,12 @@
     <string name="ConversationSettings__collie_section_title">Collie</string>
     <string name="ConversationSettings__collie_section_footer">Αυτές οι ρυθμίσεις ισχύουν μόνο για αυτή τη συνομιλία σε αυτή τη συσκευή.</string>
     <string name="CollieStarredMessages__unstar">Αφαίρεση αστεριού</string>
+    <string name="Conversation_history_scrubber">Θέση ιστορικού συνομιλίας</string>
+    <string name="PassphrasePromptActivity_device_must_be_unlocked">Ξεκλείδωσε τη συσκευή σου και δοκίμασε ξανά.</string>
+    <string name="PassphrasePromptActivity_key_unavailable">Δεν ήταν δυνατή η πρόσβαση στο κλειδί του συνθηματικού. Δοκίμασε ξανά.</string>
+    <string name="PassphrasePromptActivity_persistence_uncertain">Το Collie δεν μπόρεσε να επιβεβαιώσει την κατάσταση του συνθηματικού. Κλείσε και άνοιξε ξανά την εφαρμογή πριν δοκιμάσεις ξανά.</string>
+    <string name="PassphrasePromptActivity_persistence_failed">Το Collie δεν μπόρεσε να αποθηκεύσει την αλλαγή του συνθηματικού. Η προηγούμενη ρύθμιση του συνθηματικού παραμένει αμετάβλητη· δοκίμασε ξανά.</string>
+    <string name="CollieNotificationChannel_reactions">Αντιδράσεις</string>
+    <string name="ChatColorSelectionFragment__system">Σύστημα</string>
+    <string name="AvatarPickerFragment__file">Αρχεία</string>
 </resources>

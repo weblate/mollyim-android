@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaViewerScreen__remove_attachment">Xóa tệp đính kèm, giữ tin nhắn</string>
+    <string name="MediaViewerScreen__remove_attachment_title">Xóa tệp đính kèm?</string>
+    <string name="MediaViewerScreen__remove_attachment_message">Xóa tệp đính kèm này khỏi tin nhắn trên thiết bị này? Tin nhắn, văn bản và cảm xúc vẫn được giữ lại, kèm dấu báo đã xóa tệp đính kèm.\n\nHành động này không thể hoàn tác tại đây. Các bản sao trên thiết bị khác, trong tin nhắn khác, trong lịch sử chỉnh sửa và trong các bản sao lưu hiện có vẫn được giữ lại.</string>
+    <string name="MediaViewerScreen__remove">Xóa tệp đính kèm</string>
+    <string name="MediaViewerScreen__removing_attachment">Đang xóa tệp đính kèm</string>
+</resources>

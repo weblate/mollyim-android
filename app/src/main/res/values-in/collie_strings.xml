@@ -90,4 +90,12 @@
     <string name="ConversationSettings__collie_section_title">Collie</string>
     <string name="ConversationSettings__collie_section_footer">Pengaturan ini hanya berlaku untuk obrolan ini di perangkat ini.</string>
     <string name="CollieStarredMessages__unstar">Hapus bintang</string>
+    <string name="Conversation_history_scrubber">Posisi riwayat percakapan</string>
+    <string name="PassphrasePromptActivity_device_must_be_unlocked">Buka kunci perangkat Anda, lalu coba lagi.</string>
+    <string name="PassphrasePromptActivity_key_unavailable">Tidak dapat mengakses kunci frasa sandi. Coba lagi.</string>
+    <string name="PassphrasePromptActivity_persistence_uncertain">Collie tidak dapat memastikan status frasa sandi. Tutup lalu buka kembali aplikasi sebelum mencoba lagi.</string>
+    <string name="PassphrasePromptActivity_persistence_failed">Collie tidak dapat menyimpan perubahan frasa sandi. Pengaturan frasa sandi sebelumnya tidak berubah; coba lagi.</string>
+    <string name="CollieNotificationChannel_reactions">Reaksi</string>
+    <string name="ChatColorSelectionFragment__system">Sistem</string>
+    <string name="AvatarPickerFragment__file">File</string>
 </resources>

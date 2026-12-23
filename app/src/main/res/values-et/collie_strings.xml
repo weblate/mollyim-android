@@ -90,4 +90,12 @@
     <string name="ConversationSettings__collie_section_title">Collie</string>
     <string name="ConversationSettings__collie_section_footer">Need sätted kehtivad ainult sellele vestlusele selles seadmes.</string>
     <string name="CollieStarredMessages__unstar">Eemalda tärn</string>
+    <string name="Conversation_history_scrubber">Vestlusajaloo asukoht</string>
+    <string name="PassphrasePromptActivity_device_must_be_unlocked">Ava seadme lukustus ja proovi uuesti.</string>
+    <string name="PassphrasePromptActivity_key_unavailable">Salasõna võtmele ei pääsenud ligi. Proovi uuesti.</string>
+    <string name="PassphrasePromptActivity_persistence_uncertain">Collie ei saanud salasõna olekut kinnitada. Sulge rakendus ja ava see uuesti, enne kui proovid veel kord.</string>
+    <string name="PassphrasePromptActivity_persistence_failed">Collie ei saanud salasõna muudatust salvestada. Sinu eelmine salasõna säte jäi muutmata; proovi uuesti.</string>
+    <string name="CollieNotificationChannel_reactions">Reaktsioonid</string>
+    <string name="ChatColorSelectionFragment__system">Süsteem</string>
+    <string name="AvatarPickerFragment__file">Failid</string>
 </resources>

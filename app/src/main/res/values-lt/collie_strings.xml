@@ -90,4 +90,12 @@
     <string name="ConversationSettings__collie_section_title">Collie</string>
     <string name="ConversationSettings__collie_section_footer">Šie nustatymai galioja tik šiam pokalbiui šiame įrenginyje.</string>
     <string name="CollieStarredMessages__unstar">Nuimti žvaigždutę</string>
+    <string name="Conversation_history_scrubber">Pokalbio istorijos vieta</string>
+    <string name="PassphrasePromptActivity_device_must_be_unlocked">Atrakinkite įrenginį ir bandykite dar kartą.</string>
+    <string name="PassphrasePromptActivity_key_unavailable">Nepavyko pasiekti slaptažodžio frazės rakto. Bandykite dar kartą.</string>
+    <string name="PassphrasePromptActivity_persistence_uncertain">„Collie“ nepavyko patvirtinti slaptažodžio frazės būsenos. Prieš bandydami dar kartą, uždarykite ir iš naujo atverkite programėlę.</string>
+    <string name="PassphrasePromptActivity_persistence_failed">„Collie“ nepavyko įrašyti slaptažodžio frazės pakeitimo. Ankstesnis slaptažodžio frazės nustatymas nepakeistas; bandykite dar kartą.</string>
+    <string name="CollieNotificationChannel_reactions">Reakcijos</string>
+    <string name="ChatColorSelectionFragment__system">Sistema</string>
+    <string name="AvatarPickerFragment__file">Failai</string>
 </resources>

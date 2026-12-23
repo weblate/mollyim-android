@@ -6,7 +6,7 @@
     <string name="preferences__network">Netzwerk</string>
     <string name="HelpSettingsFragment__molly_im_website">Collie.im-Website</string>
     <string name="preferences__block_unknown">Unbekannte blockieren</string>
-    <string name="preferences__block_users_youve_never_been_in_contact_with_and_who_are_not_saved_in_your_contacts">Nutzer, mit denen du noch nie in Kontakt warst oder die nicht als Kontakte gespeichert sind, blockieren.</string>
+    <string name="preferences__block_users_youve_never_been_in_contact_with_and_who_are_not_saved_in_your_contacts">Nutzer, mit denen du noch nie in Kontakt warst und die nicht als Kontakte gespeichert sind, blockieren.</string>
     <string name="preferences__passphrase_lock">Datenbankverschlüsselung</string>
     <string name="preferences__protect_molly_database_with_a_passphrase">Collies Datenbank mit einem starken Passwort schützen</string>
     <string name="preferences__automatic_lockdown">Automatische Sperrung</string>

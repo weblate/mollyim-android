@@ -11,7 +11,7 @@
     <string name="preferences__protect_molly_database_with_a_passphrase">用密码短语保护 Collie 数据库</string>
     <string name="preferences__automatic_lockdown">自动锁定</string>
     <string name="preferences__device_lock_timeout">设备锁定超时</string>
-    <string name="PrivacySettingsFragment_data_at_rest">休息数据</string>
+    <string name="PrivacySettingsFragment_data_at_rest">静态数据</string>
     <string name="AppProtectionPreferenceFragment_instant">立即</string>
     <string name="PrivacySettingsFragment__lock_molly_access_with_fingerprint_or_face_recognition">用指纹或面部识别锁定对 Collie 的访问</string>
     <string name="PrivacySettingsFragment__no_biometric_features_available_on_this_device">此设备上没有生物识别功能可用</string>

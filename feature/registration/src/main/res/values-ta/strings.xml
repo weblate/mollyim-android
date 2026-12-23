@@ -67,7 +67,7 @@
     <!-- Menu option to use a proxy -->
     <string name="RegistrationActivity_use_proxy">பதிலியைப் பயன்படுத்து.</string>
     <!-- Menu option to link this as a device -->
-    <string name="RegistrationActivity_link_device">கருவியை இனைக்க</string>
+    <string name="RegistrationActivity_link_device">கருவியை இணைக்க</string>
     <!-- Clickable text that opens a corresponding URL -->
     <string name="RegistrationActivity_learn_more">மேலும் அறிக</string>
     <!-- Dialog message shown when the server rejects the user\'s captcha response during registration -->

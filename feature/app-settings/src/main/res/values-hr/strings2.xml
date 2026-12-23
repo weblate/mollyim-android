@@ -6,7 +6,7 @@
     <string name="preferences__block_unknown">Blokiraj nepoznate</string>
     <string name="preferences__block_users_youve_never_been_in_contact_with_and_who_are_not_saved_in_your_contacts">Blokiraj korisnike s kojima nisi komunicirao/la i one koji nisu spremljeni kao kontakti.</string>
     <string name="preferences__passphrase_lock">Šifriranje baze podataka</string>
-    <string name="preferences__protect_molly_database_with_a_passphrase">Zaštiti Collienu bazu podataka lozinkom</string>
+    <string name="preferences__protect_molly_database_with_a_passphrase">Zaštiti bazu podataka aplikacije Collie lozinkom</string>
     <string name="preferences__automatic_lockdown">Automatsko zaključavanje</string>
     <string name="preferences__device_lock_timeout">Vrijeme isteka zaključavanja uređaja</string>
     <string name="PrivacySettingsFragment_data_at_rest">Podaci pri mirovanju</string>

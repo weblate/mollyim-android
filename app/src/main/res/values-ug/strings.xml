@@ -3378,7 +3378,7 @@
 
     <!-- country_selection_fragment -->
 
-    <string name="device_list_fragment__link_new_device">يېڭى ئۈسكىنە باغلا</string>
+    <string name="device_list_fragment__link_new_device">يېڭى ئۈسكۈنە باغلا</string>
 
     <!-- unverified safety numbers -->
     <string name="IdentityUtil_unverified_banner_one">سىزنىڭ %1$s بىلەن بولغان بىخەتەرلىك نومۇرىڭىز ئۆزگەردى ۋە تېخىچە دەلىللەنمىدى</string>

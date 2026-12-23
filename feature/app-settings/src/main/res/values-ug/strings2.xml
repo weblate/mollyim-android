@@ -11,7 +11,7 @@
     <string name="preferences__protect_molly_database_with_a_passphrase">Collie ساندانىنى شىفىر ئىبارىسى بىلەن قوغدايدۇ</string>
     <string name="preferences__automatic_lockdown">ئۆزلۈكىدىن قۇلۇپلايدۇ</string>
     <string name="preferences__device_lock_timeout">ئۈسكۈنە قۇلۇپلاش ۋاقىت ھالقىشى</string>
-    <string name="PrivacySettingsFragment_data_at_rest">سانلىق مەلۇمات كۈتۈۋاتىدۇ</string>
+    <string name="PrivacySettingsFragment_data_at_rest">ساقلانغان سانلىق مەلۇمات</string>
     <string name="AppProtectionPreferenceFragment_instant">شۇئان</string>
     <string name="PrivacySettingsFragment__lock_molly_access_with_fingerprint_or_face_recognition">Collie زىيارىتىنى بارماق ئىزى ياكى چىراي پەرقلەندۈرۈشتە قۇلۇپلايدۇ</string>
     <string name="PrivacySettingsFragment__no_biometric_features_available_on_this_device">بۇ ئۈسكۈنىدە بىيولوگىيەلىك خاسلىق ئىقتىدارى يوق</string>

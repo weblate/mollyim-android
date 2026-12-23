@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="LinkAccountScreen__link_this_device">Saistīt šo ierīci</string>
+    <string name="LinkAccountScreen__copy_linking_code">Kopēt saistīšanas kodu</string>
+    <string name="LinkAccountScreen__code_copied">Kods nokopēts</string>
+    <string name="LinkAccountScreen__paste_linking_code_instructions">Lai ielīmētu, nevis noskenētu, galvenajā tālrunī atveriet Collie iestatījumus, tad „Saistītās ierīces“ → „Piesaistīt jaunu ierīci“ → „Saistīt ar kodu“.</string>
+    <string name="LinkAccountScreen__keep_linking_code_open">Atstājiet šo ekrānu atvērtu. Kodu derīguma termiņš beidzas, tāpēc nepieciešamības gadījumā nokopējiet jaunu. Izmantojiet šo kodu tikai savas ierīces saistīšanai.</string>
+    <string name="LinkAccountScreen__mirror">Rādīt QR datorā</string>
+    <string name="LinkAccountScreen__mirror_scan">Noskenējiet pagaidu kodu lietotnē Collie Pack savā uzticamajā datorā. Tas nosūta jūsu saistīšanas kodu uz šo datoru.</string>
+    <string name="LinkAccountScreen__mirror_permission">Atļaujiet piekļuvi kamerai, lai noskenētu pagaidu kodu lietotnē Collie Pack.</string>
+    <string name="LinkAccountScreen__mirror_failed">Neizdevās parādīt kodu. Pārbaudiet, vai abas ierīces ir tajā pašā Wi-Fi tīklā, un noskenējiet jaunu Collie Pack kodu.</string>
+    <string name="LinkAccountScreen__mirror_sending">Nosūta saistīšanas kodu…</string>
+    <string name="LinkAccountScreen__mirror_sent">Pārbaudiet, vai Collie Pack rāda %1$s. Ja sakrīt, šajā tālrunī atveriet Molly vai Signal un sadaļā Saistītās ierīces noskenējiet jauno QR kodu. Pēc tam atgriezieties lietotnē Collie.</string>
+    <string name="LinkAccountScreen__open_primary_app">Galvenajā tālrunī atveriet Molly, Signal vai Collie.</string>
+    <string name="LinkAccountScreen__open_primary_settings">Pieskarieties profila attēlam, lai atvērtu iestatījumus.</string>
+    <string name="LinkAccountScreen__scan_from_primary">Sadaļā „Saistītās ierīces“ pieskarieties pie + un noskenējiet QR kodu. Šajā pašā tālrunī vispirms izmantojiet „Rādīt QR datorā“.</string>
+</resources>

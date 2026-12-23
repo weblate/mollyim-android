@@ -364,10 +364,6 @@
     <string name="ChatsSettingsFragment__unlock_to_export_chat_history">Unlock to export chat history</string>
     <string name="preferences__display_contact_photos_from_your_address_book_if_available">Prefer contact photos from your address book if available</string>
     <string name="preferences__generate_link_previews">Generate link previews</string>
-    <!-- Title of the toggle below Generate link previews; controls images in previews of ordinary webpages. -->
-    <string name="ChatsSettingsScreen__web_link_preview_images">Web link preview images</string>
-    <!-- Turning this off skips webpage preview images but still retrieves webpage titles and descriptions. Special Signal link cards are unchanged. -->
-    <string name="ChatsSettingsScreen__web_link_preview_images_summary">Include images in previews from websites. Pages are still fetched for titles and descriptions when this is off.</string>
     <!-- Preference menu item description for a toggle switch for preserving the archived state of muted chats. -->
     <string name="preferences__muted_chats_that_are_archived_will_remain_archived">Muted chats that are archived will remain archived when a new message arrives.</string>
     <!-- Preference menu item title for a toggle switch for preserving the archived state of muted chats. -->
@@ -477,10 +473,6 @@
     <string name="PhoneNumberPrivacySettingsFragment__nobody_can_find_me_warning_message">Setting \"Who can find me by number\" to \"Nobody\" will make it harder for people to find you on Signal.</string>
     <!-- Dialog button text for canceling change action -->
     <string name="PhoneNumberPrivacySettingsFragment__cancel">Cancel</string>
-    <string name="PhoneNumberPrivacySettingsFragment__sharing_confirmation_message">Your phone number will be visible to people and groups you message. Anyone who has your number can find you on Signal.</string>
-    <string name="PhoneNumberPrivacySettingsFragment__discoverability_confirmation_message">Anyone who has your phone number will see you’re on Signal and can start chats with you.</string>
-    <string name="PhoneNumberPrivacySettingsFragment__confirm_after_seconds">Continue (%1$d)</string>
-    <string name="PhoneNumberPrivacySettingsFragment__confirm_change">Continue</string>
     <string name="PhoneNumberPrivacy_everyone">Everyone</string>
     <string name="PhoneNumberPrivacy_nobody">Nobody</string>
     <string name="arrays__images">Images</string>
@@ -558,7 +550,6 @@
     <string name="HelpSettingsFragment__debug_log">Debug log</string>
     <!--    Header for the screen that displays the licenses of the open-source software dependencies of the Signal app-->
     <string name="HelpSettingsFragment__licenses">Licenses</string>
-    <string name="HelpSettingsFragment__project_log">Project log</string>
     <string name="HelpSettingsFragment__terms_amp_privacy_policy">Terms &amp; Privacy Policy</string>
     <string mollyify="true" name="HelpFragment__copyright_signal_messenger">Copyright Collie Messenger</string>
     <string name="HelpFragment__licenced_under_the_agplv3">Licensed under the GNU AGPLv3</string>
@@ -745,8 +736,6 @@
     <string name="preferences__privacy">Privacy</string>
     <!-- Title of the top level app settings screen -->
     <string name="AppSettingsScreen__settings">Settings</string>
-    <string name="AppSettingsScreen__show_phone_number">Show phone number</string>
-    <string name="AppSettingsScreen__hide_phone_number">Hide phone number</string>
     <!-- Content description for the back button on the top level app settings screen -->
     <string name="AppSettingsScreen__go_back">Go back</string>
     <!-- Warning row in app settings shown when the user\'s backups subscription was already redeemed -->
@@ -829,10 +818,6 @@
     <string name="EditProfileNameScreen__failed_to_save_due_to_network_issues">Failed to save due to network issues. Try again later.</string>
 
     <!-- KeepMessagesSettingsScreen -->
-    <string name="preferences_storage__custom_retention">Custom duration</string>
-    <string name="preferences_storage__retention_days">Number of days</string>
-    <string name="preferences_storage__linked_device_retention_warning">If chat limits apply to linked devices, these deletions can also apply there.</string>
-    <string name="preferences_storage__invalid_retention_days">Enter a positive whole number of days.</string>
     <plurals name="preferences_storage__custom_days">
         <item quantity="one">%s day</item>
         <item quantity="other">%s days</item>
@@ -940,7 +925,6 @@
     <string name="UsernameEditFragment_continue">Continue</string>
     <!-- Button that saves the username you typed -->
     <string name="UsernameEditScreen__save">Save</string>
-    <string name="UsernameEditScreen__generate_nickname">Generate nickname</string>
     <!-- Link at the end of the explanation of usernames, which opens a support article about them -->
     <string name="UsernameEditScreen__learn_more">Learn more</string>
     <string name="username_support_url" translatable="false">https://support.signal.org/hc/articles/6712070553754</string>
@@ -1327,11 +1311,4 @@
     <string name="AppSettingsNavigation__you_will_lose_changes">You\'ll lose the changes you\'ve made.</string>
     <!-- Button in a dialog that throws away unsaved edits and leaves the screen they were made on in settings -->
     <string name="AppSettingsNavigation__discard">Discard</string>
-    <string name="preferences_appearance__custom_color">Custom</string>
-    <string name="preferences_appearance__choose_custom_color">Choose a custom color</string>
-    <string name="preferences_appearance__hue">Hue</string>
-    <string name="preferences_appearance__saturation">Saturation</string>
-    <string name="preferences_appearance__brightness">Brightness</string>
-    <string name="preferences_appearance__hex_color">Hex color</string>
-    <string name="preferences_appearance__hex_color_hint">Enter six hex digits, like #6750A4</string>
 </resources>

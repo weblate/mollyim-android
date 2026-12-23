@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaViewerScreen__remove_attachment">Melléklet eltávolítása, üzenet megtartása</string>
+    <string name="MediaViewerScreen__remove_attachment_title">Eltávolítod a mellékletet?</string>
+    <string name="MediaViewerScreen__remove_attachment_message">Eltávolítod ezt a mellékletet az üzenetből ezen az eszközön? Az üzenet, a szöveg és a reakciók megmaradnak egy melléklet-eltávolítási jelöléssel.\n\nEz itt nem vonható vissza. A más eszközökön, más üzenetekben, a szerkesztési előzményekben és a meglévő biztonsági mentésekben lévő másolatok megmaradnak.</string>
+    <string name="MediaViewerScreen__remove">Melléklet eltávolítása</string>
+    <string name="MediaViewerScreen__removing_attachment">Melléklet eltávolítása</string>
+</resources>

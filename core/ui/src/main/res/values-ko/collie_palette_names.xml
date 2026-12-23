@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="user_palette_name_blue_tonal_spot">파란색</string>
+    <string name="user_palette_name_teal_vibrant">청록색</string>
+    <string name="user_palette_name_plum_expressive">자두색</string>
+    <string name="user_palette_name_slate_neutral">슬레이트</string>
+</resources>

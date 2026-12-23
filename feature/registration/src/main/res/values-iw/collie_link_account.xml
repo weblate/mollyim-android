@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="LinkAccountScreen__link_this_device">קישור מכשיר זה</string>
+    <string name="LinkAccountScreen__copy_linking_code">העתקת קוד קישור</string>
+    <string name="LinkAccountScreen__code_copied">הקוד הועתק</string>
+    <string name="LinkAccountScreen__paste_linking_code_instructions">כדי להדביק במקום לסרוק, יש לפתוח את הגדרות Collie בטלפון הראשי, ואז ״מכשירים מקושרים״ ← ״קישור מכשיר חדש״ ← ״קישור עם קוד״.</string>
+    <string name="LinkAccountScreen__keep_linking_code_open">יש להשאיר מסך זה פתוח. תוקף הקודים פג, לכן אפשר להעתיק קוד חדש לפי הצורך. יש להשתמש בקוד זה רק כדי לקשר מכשיר שבבעלותך.</string>
+    <string name="LinkAccountScreen__mirror">הצגת QR במחשב</string>
+    <string name="LinkAccountScreen__mirror_scan">יש לסרוק את הקוד הזמני ב־Collie Pack במחשב מהימן שבבעלותך. פעולה זו שולחת את קוד הקישור שלך אל אותו מחשב.</string>
+    <string name="LinkAccountScreen__mirror_permission">יש לאפשר גישה למצלמה כדי לסרוק את הקוד הזמני ב־Collie Pack.</string>
+    <string name="LinkAccountScreen__mirror_failed">לא ניתן להציג את הקוד. יש לוודא ששני המכשירים מחוברים לאותה רשת Wi-Fi ולסרוק קוד חדש ב־Collie Pack.</string>
+    <string name="LinkAccountScreen__mirror_sending">שולח קוד קישור…</string>
+    <string name="LinkAccountScreen__mirror_sent">יש לוודא ש־Collie Pack מציג %1$s. אם יש התאמה, יש לפתוח את Molly או Signal בטלפון הזה ולסרוק את קוד ה־QR החדש תחת מכשירים מקושרים. לאחר מכן יש לחזור ל־Collie.</string>
+    <string name="LinkAccountScreen__open_primary_app">יש לפתוח את Molly, Signal או Collie בטלפון הראשי.</string>
+    <string name="LinkAccountScreen__open_primary_settings">יש להקיש על תמונת הפרופיל כדי לפתוח את ההגדרות.</string>
+    <string name="LinkAccountScreen__scan_from_primary">תחת ״מכשירים מקושרים״, יש להקיש על + ולסרוק את קוד ה־QR. באותו טלפון עצמו, יש להשתמש קודם ב״הצגת QR במחשב״.</string>
+</resources>

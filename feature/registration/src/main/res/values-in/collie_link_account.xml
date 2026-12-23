@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="LinkAccountScreen__link_this_device">Tautkan perangkat ini</string>
+    <string name="LinkAccountScreen__copy_linking_code">Salin kode tautan</string>
+    <string name="LinkAccountScreen__code_copied">Kode disalin</string>
+    <string name="LinkAccountScreen__paste_linking_code_instructions">Untuk menempel alih-alih memindai, buka Pengaturan Collie di ponsel utama Anda, lalu “Perangkat terhubung” → “Hubungkan perangkat baru” → “Tautkan dengan kode”.</string>
+    <string name="LinkAccountScreen__keep_linking_code_open">Biarkan layar ini tetap terbuka. Kode dapat kedaluwarsa, jadi salin kode baru jika perlu. Hanya gunakan kode ini untuk menautkan perangkat milik Anda sendiri.</string>
+    <string name="LinkAccountScreen__mirror">Tampilkan QR di komputer</string>
+    <string name="LinkAccountScreen__mirror_scan">Pindai kode sementara di Collie Pack pada komputer tepercaya milik Anda sendiri. Ini akan mengirim kode tautan Anda ke komputer tersebut.</string>
+    <string name="LinkAccountScreen__mirror_permission">Izinkan akses kamera untuk memindai kode sementara di Collie Pack.</string>
+    <string name="LinkAccountScreen__mirror_failed">Tidak dapat menampilkan kode. Pastikan kedua perangkat berada di Wi-Fi yang sama dan pindai kode Collie Pack yang baru.</string>
+    <string name="LinkAccountScreen__mirror_sending">Mengirim kode tautan…</string>
+    <string name="LinkAccountScreen__mirror_sent">Pastikan Collie Pack menampilkan %1$s. Jika cocok, buka Molly atau Signal di ponsel ini lalu pindai QR baru di bawah Perangkat terhubung. Setelah itu, kembali ke Collie.</string>
+    <string name="LinkAccountScreen__open_primary_app">Buka Molly, Signal, atau Collie di ponsel utama Anda.</string>
+    <string name="LinkAccountScreen__open_primary_settings">Ketuk foto profil Anda untuk membuka Pengaturan.</string>
+    <string name="LinkAccountScreen__scan_from_primary">Di bagian “Perangkat terhubung”, ketuk + lalu pindai kode QR. Di ponsel yang sama ini, gunakan “Tampilkan QR di komputer” terlebih dahulu.</string>
+</resources>

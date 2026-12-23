@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaViewerScreen__remove_attachment">قوشۇمچىنى چىقىرىۋەت، ئۇچۇرنى ساقلاپ قال</string>
+    <string name="MediaViewerScreen__remove_attachment_title">قوشۇمچىنى چىقىرىۋېتەمسىز؟</string>
+    <string name="MediaViewerScreen__remove_attachment_message">بۇ قوشۇمچىنى بۇ ئۈسكۈنىدىكى ئۇچۇردىن چىقىرىۋېتەمسىز؟ ئۇچۇر، تېكىست ۋە ئىنكاسلار قوشۇمچە چىقىرىۋېتىلدى دېگەن بەلگە بىلەن ساقلىنىپ قالىدۇ.\n\nبۇنى بۇ يەردە ئەسلىگە كەلتۈرگىلى بولمايدۇ. باشقا ئۈسكۈنىلەردىكى، باشقا ئۇچۇرلاردىكى، تەھرىرلەش تارىخىدىكى ۋە ھازىرقى زاپاسلاردىكى نۇسخىلار ساقلىنىپ قالىدۇ.</string>
+    <string name="MediaViewerScreen__remove">قوشۇمچىنى چىقىرىۋەت</string>
+    <string name="MediaViewerScreen__removing_attachment">قوشۇمچە چىقىرىۋېتىلىۋاتىدۇ</string>
+</resources>

@@ -4143,7 +4143,7 @@
     <string name="text_secure_normal__menu_settings">Definições</string>
     <!-- Menu item in the main conversation list to view all starred messages -->
   <!-- Removed by excludeNonTranslatables <string name="text_secure_normal__starred_messages" translatable="false">Starred messages (Labs)</string> -->
-    <string name="text_secure_normal__menu_clear_passphrase">Desbloquear</string>
+    <string name="text_secure_normal__menu_clear_passphrase">Bloquear</string>
     <string name="text_secure_normal__mark_all_as_read">Marcar tudo como lido</string>
     <string name="text_secure_normal__invite_friends">Convidar amigos</string>
     <!-- Overflow menu entry to filter unread chats -->

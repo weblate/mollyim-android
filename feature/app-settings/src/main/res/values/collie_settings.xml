@@ -73,4 +73,50 @@
     <string name="CollieSettings__keep_music_playing_while_recording_description">Let music and other audio continue while you record a voice note.</string>
     <string name="CollieSettings__bluetooth_voice_note_input">Bluetooth voice note input (Labs)</string>
     <string name="CollieSettings__bluetooth_voice_note_input_description">Use a connected Bluetooth headset microphone when recording a voice note.</string>
+
+    <!-- Title of the toggle below Generate link previews; controls images in previews of ordinary webpages. -->
+    <string name="ChatsSettingsScreen__web_link_preview_images">Web link preview images</string>
+    <!-- Turning this off skips webpage preview images but still retrieves webpage titles and descriptions. Special Signal link cards are unchanged. -->
+    <string name="ChatsSettingsScreen__web_link_preview_images_summary">Include images in previews from websites. Pages are still fetched for titles and descriptions when this is off.</string>
+    <string name="PhoneNumberPrivacySettingsFragment__sharing_confirmation_message">Your phone number will be visible to people and groups you message. Anyone who has your number can find you on Signal.</string>
+    <string name="PhoneNumberPrivacySettingsFragment__discoverability_confirmation_message">Anyone who has your phone number will see you’re on Signal and can start chats with you.</string>
+    <string name="PhoneNumberPrivacySettingsFragment__confirm_after_seconds">Continue (%1$d)</string>
+    <string name="PhoneNumberPrivacySettingsFragment__confirm_change">Continue</string>
+    <string name="HelpSettingsFragment__project_log">Project log</string>
+    <string name="AppSettingsScreen__show_phone_number">Show phone number</string>
+    <string name="AppSettingsScreen__hide_phone_number">Hide phone number</string>
+    <string name="preferences_storage__custom_retention">Custom duration</string>
+    <string name="preferences_storage__retention_days">Number of days</string>
+    <string name="preferences_storage__linked_device_retention_warning">If chat limits apply to linked devices, these deletions can also apply there.</string>
+    <string name="preferences_storage__invalid_retention_days">Enter a positive whole number of days.</string>
+    <string name="UsernameEditScreen__generate_nickname">Generate nickname</string>
+    <string name="preferences_appearance__custom_color">Custom</string>
+    <string name="preferences_appearance__choose_custom_color">Choose a custom color</string>
+    <string name="preferences_appearance__hue">Hue</string>
+    <string name="preferences_appearance__saturation">Saturation</string>
+    <string name="preferences_appearance__brightness">Brightness</string>
+    <string name="preferences_appearance__hex_color">Hex color</string>
+    <string name="preferences_appearance__hex_color_hint">Enter six hex digits, like #6750A4</string>
+    <!-- Title of the app color palette picker in Settings > Appearance -->
+    <string name="preferences_appearance__color">Color</string>
+    <!-- Color picker option: the colors Android derives from the wallpaper -->
+    <string name="preferences_appearance__color_system">System</string>
+    <!-- Helper note shown below the System palette subtitle in Settings > Appearance -->
+    <string name="preferences_appearance__color_system_fallback">Uses Collie when a system accent is unavailable.</string>
+    <!-- Label for the live tonal preview card in the custom color dialog -->
+    <string name="preferences_appearance__custom_color_preview">Preview</string>
+    <!-- Label for quick preset color dots in the custom color dialog -->
+    <string name="preferences_appearance__preset_colors">Preset colors</string>
+    <!-- Error text shown below the hex field in the custom color dialog when the input is not a valid 6-digit hex color -->
+    <string name="preferences_appearance__hex_color_error">Enter a valid 6-digit hex color, like #6750A4</string>
+    <!-- Title of the switch that makes dark backgrounds pure black -->
+    <string name="preferences_appearance__pure_black">Pure black</string>
+    <!-- Summary of the Pure black switch -->
+    <string name="preferences_appearance__pure_black_summary">Use black backgrounds when the app is dark</string>
+    <string name="CollieUpdates__check_automatically">Check for Collie updates</string>
+    <string name="CollieUpdates__check_automatically_summary">Notify me when a new recommended release is available</string>
+    <string name="CollieUpdates__browser_handoff">Updates open on Collie’s official GitHub page in your browser. Your browser uses its own connection settings. Android checks the app’s signature when you install an update.</string>
+    <string name="CollieUpdates__view_release">Collie %1$s is available</string>
+    <string name="CollieUpdates__open_official_release">View the official release in your browser</string>
+    <string name="CollieUpdates__check_failed">The last update check failed. Try again when you can connect.</string>
 </resources>

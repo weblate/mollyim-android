@@ -13,7 +13,7 @@
     <string name="preferences__device_lock_timeout">Laitteen lukituksen aikakatkaisu</string>
     <string name="PrivacySettingsFragment_data_at_rest">Data levossa</string>
     <string name="AppProtectionPreferenceFragment_instant">Välittömästi</string>
-    <string name="PrivacySettingsFragment__lock_molly_access_with_fingerprint_or_face_recognition">Lukitse pääsy Collieyn sormenjäljellä tai kasvojentunnistuksella</string>
+    <string name="PrivacySettingsFragment__lock_molly_access_with_fingerprint_or_face_recognition">Lukitse pääsy Collieen sormenjäljellä tai kasvojentunnistuksella</string>
     <string name="PrivacySettingsFragment__no_biometric_features_available_on_this_device">Ei biometrisiä ominaisuuksia saatavilla tällä laitteella</string>
     <string name="PrivacySettingsFragment__please_first_setup_your_biometrics_in_android_settings">Määritä biometriset tietosi ensin Android-asetuksissa</string>
     <!-- Collie -->

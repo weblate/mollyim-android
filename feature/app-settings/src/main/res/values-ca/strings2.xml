@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="preferences_appearance__dynamic_colors">Dinàmica de Colors</string>
-    <string name="preferences_appearance__use_system_colors_for_the_app_theme">Empra els colors del sistema com a tema de l\'applicació</string>
+    <string name="preferences_appearance__dynamic_colors">Colors dinàmics</string>
+    <string name="preferences_appearance__use_system_colors_for_the_app_theme">Empra els colors del sistema com a tema de l\'aplicació</string>
     <string name="preferences__enable_debug_log">Activa el registre de depuració</string>
     <string name="preferences__network">Xarxa</string>
     <string name="HelpSettingsFragment__molly_im_website">Pàgina web de Collie.im</string>

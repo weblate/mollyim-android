@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="LinkAccountScreen__link_this_device">Koble til denne enheten</string>
+    <string name="LinkAccountScreen__copy_linking_code">Kopier tilkoblingskode</string>
+    <string name="LinkAccountScreen__code_copied">Kode kopiert</string>
+    <string name="LinkAccountScreen__paste_linking_code_instructions">For å lime inn i stedet for å skanne, åpner du Collie-innstillingene på hovedtelefonen og går til «Tilkoblede enheter» → «Koble til ny enhet» → «Koble til med kode».</string>
+    <string name="LinkAccountScreen__keep_linking_code_open">Hold denne skjermen åpen. Koder utløper, så kopier en ny ved behov. Bruk bare denne koden til å koble til din egen enhet.</string>
+    <string name="LinkAccountScreen__mirror">Vis QR på datamaskinen</string>
+    <string name="LinkAccountScreen__mirror_scan">Skann den midlertidige koden i Collie Pack på din egen betrodde datamaskin. Dette sender tilkoblingskoden din til den datamaskinen.</string>
+    <string name="LinkAccountScreen__mirror_permission">Gi kameratilgang for å skanne den midlertidige koden i Collie Pack.</string>
+    <string name="LinkAccountScreen__mirror_failed">Kunne ikke vise koden. Sjekk at begge enhetene er på samme Wi-Fi, og skann en ny Collie Pack-kode.</string>
+    <string name="LinkAccountScreen__mirror_sending">Sender tilkoblingskode…</string>
+    <string name="LinkAccountScreen__mirror_sent">Sjekk at Collie Pack viser %1$s. Hvis det stemmer, åpner du Molly eller Signal på denne telefonen og skanner den nye QR-koden under Tilkoblede enheter. Gå deretter tilbake til Collie.</string>
+    <string name="LinkAccountScreen__open_primary_app">Åpne Molly, Signal eller Collie på hovedtelefonen din.</string>
+    <string name="LinkAccountScreen__open_primary_settings">Trykk på profilbildet ditt for å åpne Innstillinger.</string>
+    <string name="LinkAccountScreen__scan_from_primary">Under «Tilkoblede enheter» trykker du på + og skanner QR-koden. På den samme telefonen bruker du «Vis QR på datamaskinen» først.</string>
+</resources>

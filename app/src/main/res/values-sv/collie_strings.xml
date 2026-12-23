@@ -90,4 +90,12 @@
     <string name="ConversationSettings__collie_section_title">Collie</string>
     <string name="ConversationSettings__collie_section_footer">De här inställningarna gäller bara den här chatten på den här enheten.</string>
     <string name="CollieStarredMessages__unstar">Ta bort stjärna</string>
+    <string name="Conversation_history_scrubber">Position i konversationshistorik</string>
+    <string name="PassphrasePromptActivity_device_must_be_unlocked">Lås upp enheten och försök igen.</string>
+    <string name="PassphrasePromptActivity_key_unavailable">Kunde inte komma åt lösenfrasnyckeln. Försök igen.</string>
+    <string name="PassphrasePromptActivity_persistence_uncertain">Collie kunde inte bekräfta lösenfrasens status. Stäng appen och öppna den igen innan du försöker på nytt.</string>
+    <string name="PassphrasePromptActivity_persistence_failed">Collie kunde inte spara ändringen av lösenfrasen. Din tidigare lösenfrasinställning är oförändrad; försök igen.</string>
+    <string name="CollieNotificationChannel_reactions">Reaktioner</string>
+    <string name="ChatColorSelectionFragment__system">System</string>
+    <string name="AvatarPickerFragment__file">Filer</string>
 </resources>

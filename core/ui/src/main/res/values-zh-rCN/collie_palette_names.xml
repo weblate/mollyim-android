@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="user_palette_name_blue_tonal_spot">蓝色</string>
+    <string name="user_palette_name_teal_vibrant">青绿色</string>
+    <string name="user_palette_name_plum_expressive">梅紫色</string>
+    <string name="user_palette_name_slate_neutral">板岩灰</string>
+</resources>

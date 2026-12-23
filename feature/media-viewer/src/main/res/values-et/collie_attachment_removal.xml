@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaViewerScreen__remove_attachment">Eemalda manus, jäta sõnum alles</string>
+    <string name="MediaViewerScreen__remove_attachment_title">Eemaldada manus?</string>
+    <string name="MediaViewerScreen__remove_attachment_message">Kas eemaldada see manus selles seadmes oma sõnumist? Sõnum, tekst ja reaktsioonid jäävad alles koos märkega, et manus eemaldati.\n\nSeda ei saa siin tagasi võtta. Koopiad teistes seadmetes, teistes sõnumites, muutmisajaloos ja olemasolevates varukoopiates jäävad alles.</string>
+    <string name="MediaViewerScreen__remove">Eemalda manus</string>
+    <string name="MediaViewerScreen__removing_attachment">Manuse eemaldamine</string>
+</resources>

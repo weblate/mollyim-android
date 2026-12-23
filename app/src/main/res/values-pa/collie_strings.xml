@@ -90,4 +90,12 @@
     <string name="ConversationSettings__collie_section_title">Collie</string>
     <string name="ConversationSettings__collie_section_footer">ਇਹ ਸੈਟਿੰਗਾਂ ਸਿਰਫ਼ ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਇਸ ਚੈਟ ਲਈ ਲਾਗੂ ਹਨ।</string>
     <string name="CollieStarredMessages__unstar">ਤਾਰਾ ਹਟਾਓ</string>
+    <string name="Conversation_history_scrubber">ਗੱਲਬਾਤ ਇਤਿਹਾਸ ਦੀ ਸਥਿਤੀ</string>
+    <string name="PassphrasePromptActivity_device_must_be_unlocked">ਆਪਣਾ ਡਿਵਾਈਸ ਅਨਲੌਕ ਕਰੋ, ਫਿਰ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="PassphrasePromptActivity_key_unavailable">ਵਾਕ ਦੀ ਕੁੰਜੀ ਤੱਕ ਪਹੁੰਚ ਨਹੀਂ ਹੋ ਸਕੀ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="PassphrasePromptActivity_persistence_uncertain">Collie ਵਾਕ ਦੀ ਸਥਿਤੀ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਕਰ ਸਕਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਐਪ ਨੂੰ ਬੰਦ ਕਰਕੇ ਮੁੜ ਖੋਲ੍ਹੋ।</string>
+    <string name="PassphrasePromptActivity_persistence_failed">Collie ਵਾਕ ਵਿੱਚ ਤਬਦੀਲੀ ਨਹੀਂ ਸੰਭਾਲ ਸਕਿਆ। ਤੁਹਾਡੀ ਪਿਛਲੀ ਵਾਕ ਸੈਟਿੰਗ ਨਹੀਂ ਬਦਲੀ ਹੈ; ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="CollieNotificationChannel_reactions">ਪ੍ਰਤੀਕਿਰਿਆਵਾਂ</string>
+    <string name="ChatColorSelectionFragment__system">ਸਿਸਟਮ</string>
+    <string name="AvatarPickerFragment__file">ਫ਼ਾਈਲਾਂ</string>
 </resources>

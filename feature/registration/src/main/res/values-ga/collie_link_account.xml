@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="LinkAccountScreen__link_this_device">Nasc an gléas seo</string>
+    <string name="LinkAccountScreen__copy_linking_code">Cóipeáil cód nasctha</string>
+    <string name="LinkAccountScreen__code_copied">Cóipeáladh an cód</string>
+    <string name="LinkAccountScreen__paste_linking_code_instructions">Chun greamú in ionad scanadh, oscail Socruithe Collie ar do phríomhghuthán, ansin “Gléasanna nasctha” → “Nasc gléas nua” → “Nasc le cód”.</string>
+    <string name="LinkAccountScreen__keep_linking_code_open">Coinnigh an scáileán seo oscailte. Téann cóid in éag, mar sin cóipeáil ceann nua más gá. Ná húsáid an cód seo ach chun do ghléas féin a nascadh.</string>
+    <string name="LinkAccountScreen__mirror">Taispeáin QR ar ríomhaire</string>
+    <string name="LinkAccountScreen__mirror_scan">Scan an cód sealadach i Collie Pack ar do ríomhaire iontaofa féin. Seolann sé seo do chód nasctha chuig an ríomhaire sin.</string>
+    <string name="LinkAccountScreen__mirror_permission">Ceadaigh rochtain ar an gceamara chun an cód sealadach i Collie Pack a scanadh.</string>
+    <string name="LinkAccountScreen__mirror_failed">Níorbh fhéidir an cód a thaispeáint. Seiceáil go bhfuil an dá ghléas ar an Wi-Fi céanna agus scan cód nua ó Collie Pack.</string>
+    <string name="LinkAccountScreen__mirror_sending">Cód nasctha á sheoladh…</string>
+    <string name="LinkAccountScreen__mirror_sent">Seiceáil go dtaispeánann Collie Pack %1$s. Má mheaitseálann sé, oscail Molly nó Signal ar an nguthán seo agus scan an cód QR nua faoi Gléasanna nasctha. Ansin fill ar Collie.</string>
+    <string name="LinkAccountScreen__open_primary_app">Oscail Molly, Signal nó Collie ar do phríomhghuthán.</string>
+    <string name="LinkAccountScreen__open_primary_settings">Tapáil do phictiúr próifíle chun Socruithe a oscailt.</string>
+    <string name="LinkAccountScreen__scan_from_primary">Faoi “Gléasanna nasctha”, tapáil + agus scan an cód QR. Ar an nguthán céanna seo, úsáid “Taispeáin QR ar ríomhaire” ar dtús.</string>
+</resources>

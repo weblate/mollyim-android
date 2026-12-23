@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaViewerScreen__remove_attachment">Ukloni prilog, zadrži poruku</string>
+    <string name="MediaViewerScreen__remove_attachment_title">Ukloniti prilog?</string>
+    <string name="MediaViewerScreen__remove_attachment_message">Ukloniti ovaj prilog iz poruke na ovom uređaju? Poruka, tekst i reakcije će ostati s oznakom o uklonjenom prilogu.\n\nOvo se ovdje ne može poništiti. Kopije na drugim uređajima, u drugim porukama, u historiji uređivanja i u postojećim rezervnim kopijama bit će zadržane.</string>
+    <string name="MediaViewerScreen__remove">Ukloni prilog</string>
+    <string name="MediaViewerScreen__removing_attachment">Uklanjanje priloga</string>
+</resources>

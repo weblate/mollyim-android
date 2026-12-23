@@ -90,4 +90,12 @@
     <string name="ConversationSettings__collie_section_title">Collie</string>
     <string name="ConversationSettings__collie_section_footer">Bu ayarlar yalnızca bu cihazdaki bu sohbet için geçerlidir.</string>
     <string name="CollieStarredMessages__unstar">Yıldızı kaldır</string>
+    <string name="Conversation_history_scrubber">Sohbet geçmişi konumu</string>
+    <string name="PassphrasePromptActivity_device_must_be_unlocked">Cihazının kilidini aç ve tekrar dene.</string>
+    <string name="PassphrasePromptActivity_key_unavailable">Parola anahtarına erişilemedi. Tekrar dene.</string>
+    <string name="PassphrasePromptActivity_persistence_uncertain">Collie parola durumunu doğrulayamadı. Tekrar denemeden önce uygulamayı kapatıp yeniden aç.</string>
+    <string name="PassphrasePromptActivity_persistence_failed">Collie parola değişikliğini kaydedemedi. Önceki parola ayarın değişmedi; tekrar dene.</string>
+    <string name="CollieNotificationChannel_reactions">Tepkiler</string>
+    <string name="ChatColorSelectionFragment__system">Sistem</string>
+    <string name="AvatarPickerFragment__file">Dosyalar</string>
 </resources>

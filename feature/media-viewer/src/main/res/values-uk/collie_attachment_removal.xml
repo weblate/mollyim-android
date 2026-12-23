@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaViewerScreen__remove_attachment">Видалити вкладення, залишити повідомлення</string>
+    <string name="MediaViewerScreen__remove_attachment_title">Видалити вкладення?</string>
+    <string name="MediaViewerScreen__remove_attachment_message">Видалити це вкладення з повідомлення на цьому пристрої? Повідомлення, текст і реакції залишаться з позначкою про видалене вкладення.\n\nЦю дію неможливо скасувати тут. Копії на інших пристроях, в інших повідомленнях, в історії редагувань та в наявних резервних копіях збережуться.</string>
+    <string name="MediaViewerScreen__remove">Видалити вкладення</string>
+    <string name="MediaViewerScreen__removing_attachment">Видалення вкладення</string>
+</resources>

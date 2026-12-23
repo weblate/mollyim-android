@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaViewerScreen__remove_attachment">إزالة المرفق والاحتفاظ بالرسالة</string>
+    <string name="MediaViewerScreen__remove_attachment_title">إزالة المرفق؟</string>
+    <string name="MediaViewerScreen__remove_attachment_message">هل تريد إزالة هذا المرفق من رسالته على هذا الجهاز؟ ستبقى الرسالة والنص والتفاعلات، مع علامة تشير إلى إزالة المرفق.\n\nلا يمكن التراجع عن هذا الإجراء هنا. تبقى النسخ الموجودة على الأجهزة الأخرى وفي الرسائل الأخرى وفي سجل التعديلات وفي النسخ الاحتياطية الحالية محفوظة.</string>
+    <string name="MediaViewerScreen__remove">إزالة المرفق</string>
+    <string name="MediaViewerScreen__removing_attachment">جارٍ إزالة المرفق</string>
+</resources>

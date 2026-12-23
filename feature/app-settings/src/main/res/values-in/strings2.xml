@@ -11,7 +11,7 @@
     <string name="preferences__protect_molly_database_with_a_passphrase">Lindungi database Collie dengan frasa sandi</string>
     <string name="preferences__automatic_lockdown">Penguncian otomatis</string>
     <string name="preferences__device_lock_timeout">Waktu tunggu penguncian perangkat</string>
-    <string name="PrivacySettingsFragment_data_at_rest">Perihal data</string>
+    <string name="PrivacySettingsFragment_data_at_rest">Data tersimpan</string>
     <string name="AppProtectionPreferenceFragment_instant">Instan</string>
     <string name="PrivacySettingsFragment__lock_molly_access_with_fingerprint_or_face_recognition">Kunci akses Collie dengan sidik jari atau pengenalan wajah</string>
     <string name="PrivacySettingsFragment__no_biometric_features_available_on_this_device">Tidak ada fitur biometrik yang tersedia di perangkat ini</string>

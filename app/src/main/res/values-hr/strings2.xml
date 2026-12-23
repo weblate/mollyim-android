@@ -7,7 +7,7 @@
     <string name="ChangePassphraseDialogFragment_weak_passphrase">Slaba lozinka!</string>
     <string name="PassphraseCreateActivity_turn_on_database_encryption">Uključi šifriranje baze podataka</string>
     <string name="PassphraseCreateActivity_require_passphrase_to_unlock_molly">Je li potrebna lozinka za otključavanje Colliea\?</string>
-    <string name="PassphraseCreateActivity_now_you_can_set_a_passphrase_to_encrypt_the_database">Sada možeš postaviti lozinku za šifriranje baze podataka. Dok se ne otključa, Collie ne može primati obavijesti ili pozive. To pomaže zaštiti podatke na izgubljenim ili ukradenim uređajima.</string>
+    <string name="PassphraseCreateActivity_now_you_can_set_a_passphrase_to_encrypt_the_database">Sada možeš postaviti lozinku za šifriranje baze podataka. Dok se ne otključa, Collie ne može primati obavijesti ili pozive. To pomaže zaštititi podatke na izgubljenim ili ukradenim uređajima.</string>
     <string name="WipeMemoryService_secure_wipe_in_progress">U tijeku je sigurno brisanje</string>
     <string name="preferences__passphrase_changed">Lozinka promijenjena</string>
     <string name="arrays__on_inactivity_timeout">Ako provedeš određeno vrijeme bez otključavanja uređaja</string>
@@ -19,7 +19,7 @@
     <string name="preferences__map_normal">Normalno</string>
     <string name="ApplicationPreferencesActivity_network_summary">Posrednik %1$s</string>
     <string name="NetworkPreferenceFragment_a_valid_port_number_is_between_0_and_65535">Ispravni broj priključka je između 0 i 65535</string>
-    <string name="preferences_network__tunnels_network_traffic">Mrežni promet tunela</string>
+    <string name="preferences_network__tunnels_network_traffic">Tunelira mrežni promet</string>
     <string name="preferences_network__hostname_or_ip_address">Ime računala ili IP adresa</string>
     <string name="preferences_network__port">Priključak</string>
     <string name="preferences_network__host">Računalo</string>
@@ -31,7 +31,7 @@
     <string name="NetworkPreferenceFragment_missing_orbot_app">Nedostaje program Orbot</string>
     <string name="ProxyManager_successfully_started_orbot">Orbot je pokrenut</string>
     <string name="arrays__tor_via_orbot">Tor preko Orbota</string>
-    <string name="preferences__periodically_check_for_new_releases_and_ask_to_install_them">Periodično traži nova izdanja i zatraži njihovo istaliranje</string>
+    <string name="preferences__periodically_check_for_new_releases_and_ask_to_install_them">Periodično traži nova izdanja i zatraži njihovo instaliranje</string>
     <string name="preferences__autoupdate_molly">Automatski aktualiziraj Collie</string>
     <string name="preferences_network__online">Povezano</string>
     <string name="preferences_network__connecting">Povezivanje u tijeku …</string>
@@ -48,7 +48,7 @@
     <string name="HelpSettingsFragment_disable_and_delete_debug_log">Izbrisati i deaktivirati dnevnik otklanjanja grešaka\?</string>
     <string name="preferences__include_beta_updates">Uključi beta verzije</string>
     <string name="preferences__beta_versions_are_intended_for_testing_purposes_and_may_contain_bugs">Beta verzije su namijenjene za testiranje i mogu sadržavati greške</string>
-    <string name="DeviceAddFragment__link_without_scanning">Poveži bez snimanja</string>
+    <string name="DeviceAddFragment__link_without_scanning">Poveži bez skeniranja</string>
     <string name="BiometricDialogFragment__biometric_verification">Biometrijska potvrda</string>
     <string name="BiometricDialogFragment__please_confirm_it_is_really_you_to_access_molly">Potvrdi da stvarno ti koristiš Collie</string>
     <string name="BioTextPreference_no_linked_devices">Nema povezanih uređaja</string>
@@ -75,8 +75,8 @@
     <string name="LinkDeviceFragment__messaging_is_private_on_all_linked_devices">Razmjena poruka je privatna na svim povezanim uređajima.</string>
     <string name="LinkDeviceFragment__molly_on_another_device">Collie na jednom drugom uređaju</string>
     <string name="LinkDeviceFragment__once_linked_new_messages_sync_across_devices">Nakon povezivanja se nove poruke sinkroniziraju na svim uređajima, ali se povijest prijašnjih poruka neće prenijeti.</string>
-    <string name="LinkDeviceFragment__molly_supports_linking_to_other_android_devices">Collie podržava povezivanje s drugim Android uređajima koji pokreću Collie, kao i računala i iPad koji pokreću Signal.</string>
-    <string name="LinkDeviceFragment__for_android_devices_visit_s_to_install_molly">Za Android uređaje: Za instaliranje aplikacije Collie posjeti %s.</string>
+    <string name="LinkDeviceFragment__molly_supports_linking_to_other_android_devices">Collie podržava povezivanje s drugim Android uređajima koji pokreću Collie ili Molly, kao i računala i iPad koji pokreću Signal.</string>
+    <string name="LinkDeviceFragment__for_android_devices_visit_s_to_install_molly">Za Android uređaje: Za instaliranje aplikacije Molly posjeti %s.</string>
     <string name="RegistrationActivity_google_play_services_is_updating_or_unavailable">Google Play Services se trenutno ažurira ili je nedostupno. Pokušajte ponovno kasnije.</string>
     <string name="please_wait">Molimo pričekajte…</string>
     <string name="NotificationsSettingsFragment__notify_when">Obavijesti me kada…</string>

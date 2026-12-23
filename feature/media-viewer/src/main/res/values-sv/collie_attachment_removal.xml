@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaViewerScreen__remove_attachment">Ta bort bilaga, behåll meddelande</string>
+    <string name="MediaViewerScreen__remove_attachment_title">Ta bort bilaga?</string>
+    <string name="MediaViewerScreen__remove_attachment_message">Ta bort den här bilagan från meddelandet på den här enheten? Meddelandet, texten och reaktionerna finns kvar, med en markering om att bilagan har tagits bort.\n\nDet här går inte att ångra här. Kopior på andra enheter, i andra meddelanden, i redigeringshistoriken och i befintliga säkerhetskopior behålls.</string>
+    <string name="MediaViewerScreen__remove">Ta bort bilaga</string>
+    <string name="MediaViewerScreen__removing_attachment">Tar bort bilaga</string>
+</resources>
