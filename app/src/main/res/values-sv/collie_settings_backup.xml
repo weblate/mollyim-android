@@ -127,7 +127,7 @@
     <string name="SettingsBackup__seconds">Tidsgräns (sekunder)</string>
     <string name="SettingsBackup__screenOff">Lås när skärmen stängs av</string>
     <string name="SettingsBackup__biometric_lock">Biometriskt lås</string>
-    <string name="SettingsBackup__lockNotifications">Aviseringar när Collie är låst</string>
+    <string name="SettingsBackup__lockNotifications">Aviseringar medan den är låst</string>
     <string name="SettingsBackup__proxy">Proxy</string>
     <string name="SettingsBackup__delivery">Aviseringsleverans</string>
     <string name="SettingsBackup__logging">Felsökningsloggning</string>

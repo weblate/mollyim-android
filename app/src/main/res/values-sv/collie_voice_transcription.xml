@@ -41,4 +41,10 @@
     <string name="CollieVoiceTranscription__expanded_state">Utfälld</string>
     <string name="CollieVoiceTranscription__collapsed_state">Ihopfälld</string>
     <string name="CollieVoiceTranscription__no_speech">Inget tal upptäcktes</string>
+    <string name="CollieVoiceTranscription__open_speechdog">Öppna SpeechDog</string>
+    <string name="CollieVoiceTranscription__open_speechdog_description">Öppna SpeechDog för att lägga till en transkriberingsmodell</string>
+    <string name="CollieVoiceTranscription__model_missing">Lägg till en modell i SpeechDog för att transkribera röstanteckningar.</string>
+    <string name="CollieVoiceTranscription__update_speechdog">Uppdatera SpeechDog</string>
+    <string name="CollieVoiceTranscription__update_speechdog_description">Uppdatera SpeechDog för att transkribera röstanteckningar.</string>
+    <string name="CollieVoiceTranscription__wrong_key_inline">Signeringsnyckeln för SpeechDog känns inte igen.</string>
 </resources>
