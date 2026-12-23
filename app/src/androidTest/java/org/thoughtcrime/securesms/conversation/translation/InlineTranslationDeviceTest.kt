@@ -12,13 +12,17 @@ import android.os.Binder
 import android.os.Bundle
 import android.os.SystemClock
 import android.view.View
+import android.view.ViewGroup
 import android.widget.TextView
+import androidx.compose.ui.platform.ComposeView
+import androidx.core.view.children
 import androidx.test.core.app.ActivityScenario
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.Espresso.openActionBarOverflowOrOptionsMenu
 import androidx.test.espresso.action.ViewActions.click
 import androidx.test.espresso.action.ViewActions.longClick
 import androidx.test.espresso.assertion.ViewAssertions.matches
+import androidx.test.espresso.assertion.ViewAssertions.doesNotExist
 import androidx.test.espresso.matcher.ViewMatchers.Visibility
 import androidx.test.espresso.matcher.ViewMatchers.hasSibling
 import androidx.test.espresso.matcher.ViewMatchers.isDescendantOfA
@@ -64,10 +68,12 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.signal.core.models.recipients.RecipientId
+import org.signal.core.ui.compose.theme.SignalTheme
 import org.signal.core.util.Hex
 import org.thoughtcrime.securesms.BuildConfig
 import org.thoughtcrime.securesms.MainActivity
 import org.thoughtcrime.securesms.R
+import org.thoughtcrime.securesms.attachments.Attachment
 import org.thoughtcrime.securesms.components.settings.app.AppSettingsActivity
 import org.thoughtcrime.securesms.components.settings.app.AppSettingsNavigationActivity
 import org.thoughtcrime.securesms.components.settings.conversation.ConversationSettingsActivity
@@ -76,7 +82,10 @@ import org.thoughtcrime.securesms.conversation.v2.ConversationAdapterV2
 import org.thoughtcrime.securesms.database.MessageType
 import org.thoughtcrime.securesms.database.SignalDatabase
 import org.thoughtcrime.securesms.keyvalue.SignalStore
+import org.thoughtcrime.securesms.linkpreview.LinkPreview
 import org.thoughtcrime.securesms.mms.IncomingMessage
+import org.thoughtcrime.securesms.mms.QuoteMissingState
+import org.thoughtcrime.securesms.mms.QuoteModel
 import org.thoughtcrime.securesms.recipients.Recipient
 import org.thoughtcrime.securesms.testing.SignalActivityRule
 import org.thoughtcrime.securesms.testing.actions.scrollToDescendant
@@ -84,6 +93,7 @@ import java.security.MessageDigest
 import java.io.File
 import java.io.FileOutputStream
 import java.util.Locale
+import java.util.Optional
 import java.util.UUID
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
@@ -329,7 +339,8 @@ class InlineTranslationDeviceTest {
         ) { "Options menu did not show Translation options while active" }
         if (capture) captureState("menu_options")
         optionsMenu.click()
-        checkNotNull(device.wait(Until.findObject(By.text(harness.context.getString(R.string.InlineTranslation__off))), 5_000L)).click()
+        checkNotNull(device.wait(Until.findObject(By.text(harness.context.getString(R.string.InlineTranslation__enabled))), 5_000L)).click()
+        device.findObject(By.text(harness.context.getString(android.R.string.ok))).click()
 
         assertTrue(
           "Active translation banner must disappear after tapping Turn off translation",
@@ -380,9 +391,7 @@ class InlineTranslationDeviceTest {
         scrollToDescendant(R.id.conversation_item_recycler, withText(original), timeoutMs = 20_000)
         if (capture) captureState("visible_before")
         instrumentation.runOnMainSync {
-          preferences.write(TranslationDirection("es", "en"))
-          preferences.toggle("auto")
-          preferences.toggle("preview")
+          preferences.save(TranslationDirection("es", "en"), setOf("auto", "preview"))
         }
         assertTrue("Visible row did not translate", device.wait(Until.hasObject(By.textContains("Good morning")), 30_000L))
         val count = SignalDatabase.messages.getMessageCountForThread(threadId)
@@ -420,6 +429,141 @@ class InlineTranslationDeviceTest {
       SignalDatabase.messages.deleteMessage(id)
     }
   }
+
+  /** Needs no provider. The translator is a stand-in, the conversation and its bubbles are real. */
+  @Test
+  fun repliesAndLinkPreviewsReceivedBeforeOptInTranslate() {
+    val from = harness.others.single()
+    SignalDatabase.recipients.setProfileSharing(from, true)
+    val threadId = SignalDatabase.threads.getOrCreateThreadIdFor(Recipient.resolved(from))
+    val now = System.currentTimeMillis()
+    val quote = QuoteModel(now - 9, from, "¿Vienes?", QuoteMissingState.None, null, null, QuoteModel.Type.NORMAL, null)
+    val link = LinkPreview("https://example.com", "Restaurante", "", 0, Optional.empty<Attachment>())
+    val texts = mapOf(
+      "Sí." to "Yes, see you there in about ten minutes.",
+      "Nos vemos en https://example.com" to "See you at https://example.com"
+    )
+    val messages = listOf(
+      insert(from, threadId, now - 1, "Nos vemos en https://example.com", linkPreviews = listOf(link)),
+      insert(from, threadId, now, "Sí.", quote = quote)
+    )
+    val security = SignalStore.settings.isScreenSecurityEnabled
+    var direction: TranslationDirection? = null
+    try {
+      if (capturing) InstrumentationRegistry.getInstrumentation().runOnMainSync { SignalStore.settings.isScreenSecurityEnabled = false }
+      SignalDatabase.threads.setRead(threadId)
+      val intent = ConversationIntents.createBuilder(harness.context, from, threadId).blockingGet().build()
+      ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+        openConversation(scenario, intent)
+        scrollToDescendant(R.id.conversation_item_recycler, withText("Sí."), timeoutMs = 20_000)
+        scenario.onActivity { activity ->
+          val recycler = activity.findViewById<RecyclerView>(R.id.conversation_item_recycler)
+          val adapter = (recycler.adapter as ConcatAdapter).adapters.filterIsInstance<ConversationAdapterV2>().single()
+          adapter.inlineTranslationRows = InlineTranslationRows(
+            recycler = recycler,
+            owner = activity,
+            recipientId = from,
+            threadId = threadId,
+            foregroundHost = { true },
+            translateRunner = { _, message, _, _ -> texts[message.body] },
+            readDirection = { direction },
+            isEnabled = { true }
+          )
+          adapter.notifyDataSetChanged()
+        }
+        InstrumentationRegistry.getInstrumentation().waitForIdleSync()
+        for (text in texts.values) onView(withText(text)).check(doesNotExist())
+        if (capturing) captureState("media_before")
+
+        scenario.onActivity {
+          direction = TranslationDirection("es", "en")
+          it.findViewById<View>(R.id.conversation_item_recycler).invalidate()
+        }
+        for ((original, translated) in texts) {
+          waitUntil("\"$original\" was not translated", 10_000) {
+            var bubble: View? = null
+            scenario.onActivity { activity -> bubble = bubbleWith(activity, original) }
+            bubble?.findViewById<TextView>(R.id.conversation_item_translation)?.let { it.isShown && it.text.toString() == translated } == true
+          }
+        }
+        InstrumentationRegistry.getInstrumentation().waitForIdleSync()
+        if (capturing) captureState("media_after")
+        scenario.onActivity { activity ->
+          for (original in texts.keys) {
+            val bubble = requireNotNull(bubbleWith(activity, original))
+            val block = bubble.findViewById<View>(R.id.conversation_item_translation_container)
+            val footer = bubble.findViewById<View>(R.id.conversation_item_footer)
+            assertTrue("The timestamp covers the translation of \"$original\"", footer.visibility != View.VISIBLE || footer.top >= block.bottom - block.paddingBottom - 5.dpIn(activity))
+            assertTrue("The bubble clips the translation", block.right <= bubble.width)
+          }
+        }
+      }
+    } finally {
+      InstrumentationRegistry.getInstrumentation().runOnMainSync { SignalStore.settings.isScreenSecurityEnabled = security }
+      messages.forEach { SignalDatabase.messages.deleteMessage(it) }
+    }
+  }
+
+  @Test
+  fun optionsKeepChangesUntilOk() {
+    val context = harness.context
+    val device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
+    val security = SignalStore.settings.isScreenSecurityEnabled
+    val saves = mutableListOf<Pair<TranslationDirection?, Set<String>>>()
+    val ready = listOf("de", "es", "fr").flatMap { listOf(TranslationDirection(it, "en"), TranslationDirection("en", it)) }
+    fun tap(text: String) = checkNotNull(device.wait(Until.findObject(By.text(text)), 10_000L)) { "Missing $text" }.click()
+    fun tap(text: Int) = tap(context.getString(text))
+    try {
+      if (capturing) InstrumentationRegistry.getInstrumentation().runOnMainSync { SignalStore.settings.isScreenSecurityEnabled = false }
+      ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+        scenario.onActivity { activity ->
+          val host = ComposeView(activity)
+          activity.addContentView(host, ViewGroup.LayoutParams(1, 1))
+          host.setContent {
+            SignalTheme {
+              InlineTranslationPickerDialogContent(
+                saved = null,
+                choices = ProviderChoices(CollieglotStatus.READY, ready, setupAvailable = true),
+                locale = Locale.US,
+                startEnabled = true,
+                onSave = { direction, flags -> saves += direction to flags },
+                onLaunchOnboarding = {},
+                onRetry = {},
+                onDismiss = {}
+              )
+            }
+          }
+        }
+        assertTrue(device.wait(Until.hasObject(By.text(context.getString(R.string.InlineTranslation__enabled))), 10_000L))
+        if (capturing) captureState("options_main")
+        tap(R.string.InlineTranslation__pair_from)
+        assertTrue(device.wait(Until.hasObject(By.text("Spanish")), 5_000L))
+        if (capturing) captureState("options_source")
+        tap(R.string.InlineTranslation__detect)
+        assertTrue(device.wait(Until.hasObject(By.text(context.getString(R.string.InlineTranslation__detect_languages))), 5_000L))
+        if (capturing) captureState("options_auto")
+        tap(R.string.InlineTranslation__detect_languages)
+        assertTrue(device.wait(Until.hasObject(By.text(context.getString(R.string.InlineTranslation__assume))), 5_000L))
+        if (capturing) captureState("options_detect")
+        tap(R.string.InlineTranslation__back)
+        assertTrue(saves.isEmpty())
+        tap(android.R.string.ok)
+        waitUntil("OK did not save", 5_000) { saves.isNotEmpty() }
+        assertEquals(listOf(TranslationDirection("de", "en") to setOf("auto", "source-es", "source-fr")), saves)
+      }
+    } finally {
+      InstrumentationRegistry.getInstrumentation().runOnMainSync { SignalStore.settings.isScreenSecurityEnabled = security }
+    }
+  }
+
+  private val capturing get() = InstrumentationRegistry.getArguments().getString("collieglotCapture") == "true"
+
+  private fun Int.dpIn(context: Context) = (this * context.resources.displayMetrics.density).toInt() + 1
+
+  private fun bubbleWith(activity: MainActivity, body: String): View? =
+    activity.findViewById<RecyclerView>(R.id.conversation_item_recycler).children.firstNotNullOfOrNull { row ->
+      row.findViewById<View>(R.id.body_bubble)?.takeIf { it.findViewById<TextView>(R.id.conversation_item_body)?.text?.toString() == body }
+    }
 
   private fun openConversation(scenario: ActivityScenario<MainActivity>, intent: Intent) {
     scenario.onActivity { activity ->
@@ -791,7 +935,6 @@ class InlineTranslationDeviceTest {
       ActivityScenario.launch<ConversationSettingsActivity>(intent).use {
         findConversationSetting(device, context, context.getString(R.string.InlineTranslation__title)).click()
         assertTrue(device.wait(Until.hasObject(By.text(context.getString(R.string.InlineTranslation__selected_unavailable))), 15_000L))
-        assertFalse(device.hasObject(By.text(context.getString(R.string.InlineTranslation__via_english))))
       }
       assertEquals(direction, preferences.read())
       assertSavedPivotDoesNotSubmit(recipient)
@@ -1050,7 +1193,7 @@ class InlineTranslationDeviceTest {
         }.click()
 
         val authorized = device.wait(
-          Until.hasObject(By.text(context.getString(R.string.InlineTranslation__off))),
+          Until.hasObject(By.text(context.getString(R.string.InlineTranslation__enabled))),
           15_000L
         ) || device.wait(
           Until.hasObject(By.text(context.getString(R.string.InlineTranslation__no_packs_title))),
@@ -1087,8 +1230,7 @@ class InlineTranslationDeviceTest {
     val locale = context.resources.configuration.locales[0]
     val source = Locale.forLanguageTag(pair.source).getDisplayName(locale)
     val target = Locale.forLanguageTag(pair.target).getDisplayName(locale)
-    val viaEnglish = pair.mode == TranslationMode.VIA_ENGLISH
-    val direction = By.text(if (viaEnglish) context.getString(R.string.InlineTranslation__via_english) else "$source → $target")
+    val direction = By.text(context.getString(R.string.InlineTranslation__enabled))
     ActivityScenario.launch<ConversationSettingsActivity>(intent).use {
       findConversationSetting(
         device = device,
@@ -1110,10 +1252,13 @@ class InlineTranslationDeviceTest {
         }
       }
       ready.click()
-      if (viaEnglish) {
-        checkNotNull(device.wait(Until.findObject(By.text(source)), 15_000L)).click()
-        checkNotNull(device.wait(Until.findObject(By.text(target)), 15_000L)).click()
+      for ((row, language) in listOf(R.string.InlineTranslation__pair_from to source, R.string.InlineTranslation__pair_to to target)) {
+        checkNotNull(device.wait(Until.findObject(By.text(context.getString(row))), 5_000L)).click()
+        assertTrue(device.wait(Until.gone(By.text(context.getString(android.R.string.ok))), 5_000L))
+        checkNotNull(device.wait(Until.findObject(By.text(language)), 15_000L)).click()
       }
+      checkNotNull(device.wait(Until.findObject(By.text(context.getString(android.R.string.ok))), 5_000L)).click()
+      device.wait(Until.gone(By.text(context.getString(android.R.string.ok))), 5_000L)
     }
   }
 
@@ -1150,7 +1295,7 @@ class InlineTranslationDeviceTest {
     else -> error("Unknown direction fixture $name")
   }
 
-  private fun insert(from: RecipientId, threadId: Long, time: Long, body: String, expiresIn: Long = 0, viewOnce: Boolean = false): Long {
+  private fun insert(from: RecipientId, threadId: Long, time: Long, body: String, expiresIn: Long = 0, viewOnce: Boolean = false, quote: QuoteModel? = null, linkPreviews: List<LinkPreview> = emptyList()): Long {
     val message = IncomingMessage(
       type = MessageType.NORMAL,
       from = from,
@@ -1159,7 +1304,9 @@ class InlineTranslationDeviceTest {
       receivedTimeMillis = time,
       body = body,
       expiresIn = expiresIn,
-      isViewOnce = viewOnce
+      isViewOnce = viewOnce,
+      quote = quote,
+      linkPreviews = linkPreviews
     )
     return SignalDatabase.messages.insertMessageInbox(message, threadId).get().messageId
   }

@@ -39,6 +39,7 @@ class InlineTranslationDialogFragment : ComposeDialogFragment() {
 
     InlineTranslationPickerDialog(
       recipientId = recipientId,
+      startEnabled = true,
       onDismiss = { dismissAllowingStateLoss() }
     )
   }

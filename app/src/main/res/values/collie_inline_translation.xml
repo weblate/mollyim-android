@@ -3,7 +3,6 @@
     <!-- TrailBlazer incoming message translation -->
     <string name="InlineTranslation__title">Incoming message translation</string>
     <string name="InlineTranslation__off">Off</string>
-    <string name="InlineTranslation__explanation">Choose a language direction for this chat. While this chat is open, eligible incoming message text is sent to Collieglot for on-device translation. The original stays visible.</string>
     <string name="InlineTranslation__privacy_note">While a chat is open with translation enabled, eligible incoming message text is sent to Collieglot on this device. The original message always stays visible.</string>
     <string name="InlineTranslation__checking">Checking Collieglot…</string>
     <string name="InlineTranslation__auth_needed_title">Permission needed in Collieglot</string>
@@ -14,7 +13,6 @@
     <string name="InlineTranslation__no_directions">Collie TrailBlazer is authorized in Collieglot. Open Collieglot to install a language pack, then return here to choose a language.</string>
     <string name="InlineTranslation__open_collieglot">Open Collieglot</string>
     <string name="InlineTranslation__manage_collieglot">Manage in Collieglot</string>
-    <string name="InlineTranslation__manage_collieglot_subtitle">Install language packs or manage app access</string>
     <string name="InlineTranslation__not_installed_title">Collieglot isn’t installed</string>
     <string name="InlineTranslation__not_installed_body">Install the compatible Collieglot app on this device to translate incoming messages offline. Once installed, return here to allow access and choose a language.</string>
     <string name="InlineTranslation__incompatible_title">Compatible Collieglot version required</string>
@@ -35,11 +33,8 @@
     <string name="InlineTranslation__status_ready">Ready</string>
     <string name="InlineTranslation__status_unavailable">Unavailable</string>
     <string name="InlineTranslation__close">Close</string>
-    <string name="InlineTranslation__via_english">Translate via English</string>
     <!-- %1$s is a pair of languages, such as "German → French" -->
     <string name="InlineTranslation__via_english_pair">%1$s via English</string>
-    <string name="InlineTranslation__choose_source">Choose a source language</string>
-    <string name="InlineTranslation__choose_target">Choose a target language for %1$s</string>
     <string name="InlineTranslation__back">Back</string>
     <string name="InlineTranslation__active_banner">Translating messages on this device</string>
     <string name="InlineTranslation__turn_off">Turn off</string>
@@ -57,13 +52,24 @@
     <string name="InlineTranslation__menu_options">Translation options</string>
     <string name="InlineTranslation__show">Show translation</string>
     <string name="InlineTranslation__detect">Detect language automatically</string>
-    <string name="InlineTranslation__detect_hint">Also detect these languages alongside %1$s</string>
-    <string name="InlineTranslation__preview">Preview replies automatically</string>
-    <string name="InlineTranslation__disclosure">After you pause typing, unsent plain text goes to Collieglot on this device. Sending stays manual.</string>
+    <string name="InlineTranslation__preview">Preview replies</string>
+    <string name="InlineTranslation__disclosure">Translates your draft on this device after you pause typing. Nothing is sent until you press Send.</string>
     <string name="InlineTranslation__replace">Replace</string>
     <string name="InlineTranslation__undo">Undo</string>
     <string name="InlineTranslation__auto">Auto → %1$s</string>
     <string name="InlineTranslation__missing">Set up %1$s in Collieglot to translate replies.</string>
     <string name="InlineTranslation__from">Translated from %1$s</string>
     <string name="InlineTranslation__manual">Translate message</string>
+    <string name="InlineTranslation__enabled">Translate this chat</string>
+    <string name="InlineTranslation__source">Translate from</string>
+    <string name="InlineTranslation__target">Translate to</string>
+    <string name="InlineTranslation__detect_languages">Languages to detect</string>
+    <string name="InlineTranslation__assume">When unsure, assume</string>
+    <string name="InlineTranslation__assume_hint">Used for short messages that could be in more than one language.</string>
+    <string name="InlineTranslation__through_english">These languages are translated through English.</string>
+    <string name="InlineTranslation__coverage">Messages are translated on this device. Disappearing messages, spoilers and mentions aren’t translated.</string>
+    <string name="InlineTranslation__pair_from">From</string>
+    <string name="InlineTranslation__pair_to">To</string>
+    <string name="InlineTranslation__pair_auto">Detect</string>
+    <string name="InlineTranslation__manage_packs">Get languages in Collieglot</string>
 </resources>

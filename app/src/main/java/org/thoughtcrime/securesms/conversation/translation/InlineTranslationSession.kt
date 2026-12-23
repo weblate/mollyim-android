@@ -12,6 +12,7 @@ import android.os.Looper
 import androidx.annotation.MainThread
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import org.collie.translation.ipc.v1.CapabilityChangeEvent
@@ -118,7 +119,7 @@ internal class InlineTranslationSession(
       if (!withContext(Dispatchers.IO) { maySend() && isCurrentMessage() }) return null
       if (!stillVisible()) return null
 
-      val ack = TranslationRpc.call { active ->
+      suspend fun submit() = TranslationRpc.call { active ->
         if (invalid || !maySend() || !active()) return@call null
         request.dispatched = true
         // Retirement may race the transition out of the local request queue.
@@ -133,6 +134,17 @@ internal class InlineTranslationSession(
             text = body
           }
         )
+      }
+
+      var ack = submit()
+      // The provider stays busy while it drains a request that was cancelled a moment ago.
+      for (wait in BUSY_RETRY_DELAYS_MS) {
+        val status = ack?.statusCode
+        if (status != TranslationContract.STATUS_BUSY && status != TranslationContract.STATUS_RATE_LIMITED) break
+        request.dispatched = false
+        delay(wait)
+        if (invalid || !stillVisible()) return null
+        ack = submit()
       }
 
       if (!maySend() && !request.dispatched) return null
@@ -219,7 +231,9 @@ internal class InlineTranslationSession(
   private data class Terminal(val text: String?)
 
   companion object {
-    private const val TRANSLATION_TIMEOUT_MS = 15_000L
+    // The provider ends its own work after 30 seconds. Let that result arrive instead of dropping the session.
+    private const val TRANSLATION_TIMEOUT_MS = 32_000L
+    private val BUSY_RETRY_DELAYS_MS = longArrayOf(250, 500, 1_000)
   }
 }
 

@@ -22,10 +22,10 @@ internal class InlineTranslationPreferences(context: Context, recipientId: Recip
     return if (approval in values && read() != null) values - approval else emptySet()
   }
 
-  fun toggle(flag: String) {
+  fun save(direction: TranslationDirection?, flags: Set<String>) {
+    write(direction)
     val approval = preferences.getString(key, null) ?: return
-    val current = flags() + approval
-    options.edit().putStringSet(key, if (flag in current) current - flag else current + flag).apply()
+    options.edit().putStringSet(key, flags + approval).apply()
   }
 
   fun read(): TranslationDirection? {
