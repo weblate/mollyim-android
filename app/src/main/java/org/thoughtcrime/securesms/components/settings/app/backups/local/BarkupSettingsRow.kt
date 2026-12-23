@@ -83,9 +83,37 @@ import org.thoughtcrime.securesms.keyvalue.CollieBarkupValues
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import java.io.IOException
 
+/** Shared by the row, which sits in a lazy list, and the sheet, which must also open while that row is off screen. */
+internal class BarkupSheetState(visible: Boolean) {
+  var visible by mutableStateOf(visible)
+  var summary by mutableStateOf(currentSummary())
+  var error by mutableStateOf<Int?>(null)
+  var confirmingDisconnect by mutableStateOf(false)
+
+  fun open() {
+    summary = currentSummary()
+    error = null
+    confirmingDisconnect = false
+    visible = true
+  }
+}
+
+@Composable
+internal fun rememberBarkupSheetState(): BarkupSheetState = remember { BarkupSheetState(visible = BackupOffers.takeShowBarkup()) }
+
+@Composable
+internal fun BarkupSettingsRow(sheet: BarkupSheetState) {
+  Rows.TextRow(
+    text = stringResource(R.string.BarkupSettings__title).asCollieSettingTitle(),
+    label = AnnotatedString(sheet.summary?.host ?: stringResource(R.string.BarkupSettings__not_connected)),
+    onClick = sheet::open
+  )
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun BarkupSettingsRow(
+internal fun BarkupSettingsSheet(
+  sheet: BarkupSheetState,
   canPair: Boolean,
   onEnrollmentChanged: () -> Unit,
   viewRecoveryKey: () -> Unit
@@ -94,12 +122,8 @@ internal fun BarkupSettingsRow(
 
   val context = LocalContext.current
   val scope = rememberCoroutineScope()
-  var visible by remember { mutableStateOf(BackupOffers.takeShowBarkup()) }
   var offerText by remember { mutableStateOf("") }
   var busy by remember { mutableStateOf(false) }
-  var error by remember { mutableStateOf<Int?>(null) }
-  var summary by remember { mutableStateOf(currentSummary()) }
-  var confirmingDisconnect by rememberSaveable { mutableStateOf(false) }
   val offer = remember(offerText) {
     if (offerText.isEmpty()) null else try {
       BarkupOffer.parse(offerText)
@@ -107,17 +131,6 @@ internal fun BarkupSettingsRow(
       null
     }
   }
-
-  Rows.TextRow(
-    text = stringResource(R.string.BarkupSettings__title).asCollieSettingTitle(),
-    label = AnnotatedString(summary?.host ?: stringResource(R.string.BarkupSettings__not_connected)),
-    onClick = {
-      summary = currentSummary()
-      error = null
-      confirmingDisconnect = false
-      visible = true
-    }
-  )
 
   var selectionEnrollmentId by rememberSaveable { mutableStateOf<String?>(null) }
   var selectionError by rememberSaveable { mutableStateOf<Int?>(null) }
@@ -128,7 +141,7 @@ internal fun BarkupSettingsRow(
         if (!submittingBackup) {
           selectionEnrollmentId = null
           if (selectionError == R.string.BackupMediaSelection__connection_changed) {
-            summary = currentSummary()
+            sheet.summary = currentSummary()
             onEnrollmentChanged()
           }
         }
@@ -157,11 +170,11 @@ internal fun BarkupSettingsRow(
     )
   }
 
-  if (!visible) return
+  if (!sheet.visible) return
 
   LaunchedEffect(Unit) {
     while (true) {
-      summary = currentSummary()
+      sheet.summary = currentSummary()
       delay(1000)
     }
   }
@@ -169,15 +182,15 @@ internal fun BarkupSettingsRow(
   var scanning by remember { mutableStateOf(false) }
   val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { allowed ->
     scanning = allowed
-    if (!allowed) error = R.string.BarkupQr__camera
+    if (!allowed) sheet.error = R.string.BarkupQr__camera
   }
-  val current = summary
+  val current = sheet.summary
   val dismiss = {
     scanning = false
     offerText = ""
-    error = null
-    confirmingDisconnect = false
-    visible = false
+    sheet.error = null
+    sheet.confirmingDisconnect = false
+    sheet.visible = false
   }
   val sheetState = rememberModalBottomSheetState(
     skipPartiallyExpanded = true,
@@ -217,7 +230,7 @@ internal fun BarkupSettingsRow(
             BarkupScanner { value ->
               scanning = false
               offerText = value.takeIf { it.length <= 4096 }.orEmpty()
-              if (offerText.isEmpty()) error = R.string.BarkupSettings__invalid_offer
+              if (offerText.isEmpty()) sheet.error = R.string.BarkupSettings__invalid_offer
             }
           }
         }
@@ -226,7 +239,7 @@ internal fun BarkupSettingsRow(
           enabled = canPair && !busy,
           modifier = Modifier.fillMaxWidth(),
           onClick = {
-            error = null
+            sheet.error = null
             offerText = ""
             if (scanning) scanning = false else permission.launch(Manifest.permission.CAMERA)
           }
@@ -277,7 +290,7 @@ internal fun BarkupSettingsRow(
           }
         }
 
-        error?.let {
+        sheet.error?.let {
           Text(
             text = stringResource(it),
             style = MaterialTheme.typography.bodyMedium,
@@ -302,13 +315,13 @@ internal fun BarkupSettingsRow(
               scope.launch {
                 busy = true
                 offerText = ""
-                error = null
+                sheet.error = null
                 try {
                   BarkupPairing.connect(context, code, attempt)
-                  summary = currentSummary()
+                  sheet.summary = currentSummary()
                   onEnrollmentChanged()
                 } catch (failure: IOException) {
-                  error = if (failure is BarkupHttpException && failure.status == 403) {
+                  sheet.error = if (failure is BarkupHttpException && failure.status == 403) {
                     R.string.BarkupSettings__offer_unavailable
                   } else {
                     R.string.BarkupSettings__pairing_failed
@@ -363,7 +376,7 @@ internal fun BarkupSettingsRow(
 
         AllowRequests()
 
-        error?.let {
+        sheet.error?.let {
           Text(
             text = stringResource(it),
             style = MaterialTheme.typography.bodyMedium,
@@ -381,7 +394,7 @@ internal fun BarkupSettingsRow(
           TextButton(
             enabled = !busy,
             colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
-            onClick = { confirmingDisconnect = true }
+            onClick = { sheet.confirmingDisconnect = true }
           ) {
             Text(stringResource(R.string.BarkupSettings__disconnect))
           }
@@ -393,9 +406,9 @@ internal fun BarkupSettingsRow(
     }
   }
 
-  if (confirmingDisconnect) {
+  if (sheet.confirmingDisconnect) {
     AlertDialog(
-      onDismissRequest = { if (!busy) confirmingDisconnect = false },
+      onDismissRequest = { if (!busy) sheet.confirmingDisconnect = false },
       title = { Text(stringResource(R.string.BarkupSettings__disconnect_title)) },
       text = { Text(stringResource(R.string.BarkupSettings__disconnect_info)) },
       confirmButton = {
@@ -407,12 +420,12 @@ internal fun BarkupSettingsRow(
               busy = true
               try {
                 if (withContext(Dispatchers.IO) { CollieRemoteArchiveJob.disconnect() }) {
-                  summary = null
+                  sheet.summary = null
                   onEnrollmentChanged()
                   dismiss()
                 } else {
-                  confirmingDisconnect = false
-                  error = R.string.BarkupSettings__disconnect_failed
+                  sheet.confirmingDisconnect = false
+                  sheet.error = R.string.BarkupSettings__disconnect_failed
                 }
               } finally {
                 busy = false
@@ -424,7 +437,7 @@ internal fun BarkupSettingsRow(
         }
       },
       dismissButton = {
-        TextButton(enabled = !busy, onClick = { confirmingDisconnect = false }) {
+        TextButton(enabled = !busy, onClick = { sheet.confirmingDisconnect = false }) {
           Text(stringResource(android.R.string.cancel))
         }
       }

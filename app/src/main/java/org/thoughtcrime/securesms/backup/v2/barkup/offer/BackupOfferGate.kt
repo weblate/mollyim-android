@@ -71,7 +71,8 @@ internal class BackupOfferGate(private val lock: Any, private val phone: Phone) 
   class AttemptEnded(val why: Ended) : IOException("The backup request is no longer valid")
 
   private class Pending(val offerId: String, val expiresAt: Long, val line: String, val offer: BarkupOffer, val owner: Owner) {
-    var onScreen = false
+    /** The screen that shows this offer now. */
+    var viewer: Any? = null
     var wrongNumbers = 0
   }
 
@@ -116,7 +117,7 @@ internal class BackupOfferGate(private val lock: Any, private val phone: Phone) 
 
     val (offer, offerExpiresAt) = BackupOfferMessage.checkOffer(message.offer)
     if (offerExpiresAt != message.expiresAt) drop(Reason.INVALID_OFFER)
-    if (pairing != null || pending?.let { it.onScreen && now < it.expiresAt } == true) drop(Reason.BUSY)
+    if (pairing != null || pending?.let { it.viewer != null && now < it.expiresAt } == true) drop(Reason.BUSY)
 
     if (!phone.commit(now, seen + ReplayState.Seen(message.offerId, message.expiresAt))) drop(Reason.NOT_SAVED)
     forgetPending()
@@ -124,8 +125,8 @@ internal class BackupOfferGate(private val lock: Any, private val phone: Phone) 
     phone.offerArrived(message.offerId, message.expiresAt)
   }
 
-  /** Puts the waiting request on screen, if it is still [offerId]. It never opens another one. */
-  fun open(offerId: String): Opened = synchronized(lock) {
+  /** The screen [viewer] shows the waiting request, if it is still [offerId]. It never opens another one. */
+  fun open(offerId: String, viewer: Any): Opened = synchronized(lock) {
     when (val current = current(offerId)) {
       is Current.No -> {
         // A notification can outlive its offer, for example when the app was restarted.
@@ -133,7 +134,7 @@ internal class BackupOfferGate(private val lock: Any, private val phone: Phone) 
         Opened.Unavailable(current.why)
       }
       is Current.Yes -> {
-        current.pending.onScreen = true
+        current.pending.viewer = viewer
         val routes = checkNotNull(current.pending.offer.privateRoutes)
         val address = routes.origins.first()
         val tunnel = routes.tunnel?.toString()?.removeSuffix("/")
@@ -142,9 +143,12 @@ internal class BackupOfferGate(private val lock: Any, private val phone: Phone) 
     }
   }
 
-  /** The request left the screen without an answer. A newer offer may replace it now. */
-  fun hide(offerId: String): Unit = synchronized(lock) {
-    pending?.takeIf { it.offerId == offerId }?.onScreen = false
+  /**
+   * [viewer] no longer shows the request, and it was not answered. A newer offer may replace it now, unless another screen
+   * has opened it in the meantime.
+   */
+  fun hide(offerId: String, viewer: Any): Unit = synchronized(lock) {
+    pending?.takeIf { it.offerId == offerId && it.viewer === viewer }?.viewer = null
   }
 
   fun isWaiting(offerId: String): Boolean = synchronized(lock) { pending?.offerId == offerId }
@@ -163,7 +167,7 @@ internal class BackupOfferGate(private val lock: Any, private val phone: Phone) 
       is Current.No -> return Confirmation.Unavailable(current.why)
       is Current.Yes -> current.pending
     }
-    if (!waiting.onScreen) return Confirmation.Unavailable(Ended.GONE)
+    if (waiting.viewer == null) return Confirmation.Unavailable(Ended.GONE)
     if (!SIX_DIGITS.matches(entry)) return Confirmation.NotSixDigits
     if (entry != BackupOfferMessage.confirmationCode(waiting.line)) {
       waiting.wrongNumbers++

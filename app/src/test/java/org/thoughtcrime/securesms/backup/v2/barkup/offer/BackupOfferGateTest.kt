@@ -27,13 +27,14 @@ import org.thoughtcrime.securesms.backup.v2.barkup.offer.BackupOfferMessage.Reas
 class BackupOfferGateTest {
   private val phone = FakePhone()
   private val gate = BackupOfferGate(Any(), phone)
+  private val screen = Any()
   private var connection = "old connection"
 
   private fun receive(index: Int): Reason? = gate.receive(message(index), owner().instance)
 
   private fun show(index: Int) {
     assertNull(receive(index))
-    assertTrue(gate.open(offerId(index)) is Opened.Showing)
+    assertTrue(gate.open(offerId(index), screen) is Opened.Showing)
   }
 
   private fun confirm(index: Int, entry: String = number): Confirmation = gate.confirm(offerId(index), entry)
@@ -50,7 +51,7 @@ class BackupOfferGateTest {
 
   private fun assertGone(index: Int, why: Ended = Ended.GONE) {
     assertEquals(why, (confirm(index) as Confirmation.Unavailable).why)
-    assertEquals(Ended.GONE, (gate.open(offerId(index)) as Opened.Unavailable).why)
+    assertEquals(Ended.GONE, (gate.open(offerId(index), screen) as Opened.Unavailable).why)
   }
 
   @Test
@@ -86,12 +87,24 @@ class BackupOfferGateTest {
   fun `an open request is never replaced, but a waiting one is`() {
     show(1)
     assertEquals(Reason.BUSY, receive(2))
-    gate.hide(offerId(1))
+    gate.hide(offerId(1), screen)
     assertNull(receive(3))
     assertGone(1)
     assertEquals(Ended.GONE, (confirm(3) as Confirmation.Unavailable).why)
-    assertTrue("opening another ID must not touch the waiting offer", gate.open(offerId(3)) is Opened.Showing)
+    assertTrue("opening another ID must not touch the waiting offer", gate.open(offerId(3), screen) is Opened.Showing)
     assertTrue(confirm(3) is Confirmation.Accepted)
+  }
+
+  @Test
+  fun `a closed screen does not hide the request from the screen that opened it again`() {
+    show(1)
+    val next = Any()
+    assertTrue(gate.open(offerId(1), next) is Opened.Showing)
+    gate.hide(offerId(1), screen)
+    assertEquals("the request is still on screen", Reason.BUSY, receive(2))
+    assertEquals(2, (confirm(1, wrongNumber) as Confirmation.WrongNumber).triesLeft)
+    gate.hide(offerId(1), next)
+    assertNull(receive(3))
   }
 
   @Test
@@ -102,7 +115,7 @@ class BackupOfferGateTest {
     assertFalse(phone.notificationVisible)
     assertGone(1)
     assertNull(receive(2))
-    gate.open(offerId(1))
+    gate.open(offerId(1), screen)
     assertTrue("an old notification must not remove the newer one", phone.notificationVisible)
   }
 
@@ -120,8 +133,8 @@ class BackupOfferGateTest {
     show(1)
     for (left in listOf(2, 1)) {
       assertEquals(left, (confirm(1, wrongNumber) as Confirmation.WrongNumber).triesLeft)
-      gate.hide(offerId(1))
-      gate.open(offerId(1))
+      gate.hide(offerId(1), screen)
+      gate.open(offerId(1), screen)
     }
     assertEquals(Ended.WRONG_NUMBERS, (confirm(1, wrongNumber) as Confirmation.Unavailable).why)
     assertGone(1)

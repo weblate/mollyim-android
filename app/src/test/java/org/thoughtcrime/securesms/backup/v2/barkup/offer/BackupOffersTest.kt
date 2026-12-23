@@ -145,7 +145,7 @@ class BackupOffersTest {
 
   private fun accept(index: Int): BackupOfferGate.Attempt {
     assertTrue(push(index))
-    assertTrue("offer $index was not accepted", gate.open(offerId(index)) is BackupOfferGate.Opened.Showing)
+    assertTrue("offer $index was not accepted", gate.open(offerId(index), this) is BackupOfferGate.Opened.Showing)
     return (gate.confirm(offerId(index), number) as BackupOfferGate.Confirmation.Accepted).attempt
   }
 
@@ -180,7 +180,7 @@ class BackupOffersTest {
       assertFalse("$name: a cancelled attempt stored a connection", gate.finish(cancelled) { true })
 
       assertTrue(push(11 + 3 * index))
-      assertTrue(name, gate.open(offerId(11 + 3 * index)) is BackupOfferGate.Opened.Showing)
+      assertTrue(name, gate.open(offerId(11 + 3 * index), this) is BackupOfferGate.Opened.Showing)
       change.away()
       change.back()
       assertFalse("$name: the request survived", gate.isWaiting(offerId(11 + 3 * index)))

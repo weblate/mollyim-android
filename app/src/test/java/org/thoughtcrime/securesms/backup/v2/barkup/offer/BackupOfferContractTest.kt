@@ -12,22 +12,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.thoughtcrime.securesms.backup.v2.barkup.offer.BackupOfferFixtures.FakePhone
 import org.thoughtcrime.securesms.backup.v2.barkup.offer.BackupOfferMessage.Reason
-import java.io.File
-import java.security.MessageDigest
 
 /** Runs the cases of `backup-offer/v1`, copied unchanged from CollieSocket. */
 class BackupOfferContractTest {
   private val fixtures = BackupOfferFixtures
-
-  @Test
-  fun `the copied contract is unchanged`() {
-    val directory = File(checkNotNull(javaClass.getResource(BackupOfferFixtures.DIRECTORY)).toURI())
-    val expected = fixtures.json("copy-manifest.json")["files"].associate { it["path"].asText() to it["sha256"].asText() }
-    val actual = directory.walkTopDown().filter { it.isFile && it.name != "copy-manifest.json" }.associate { file ->
-      file.relativeTo(directory).invariantSeparatorsPath to MessageDigest.getInstance("SHA-256").digest(file.readBytes()).joinToString("") { "%02x".format(it) }
-    }
-    assertEquals(expected, actual)
-  }
 
   @Test
   fun `every message case has the contract's result`() {

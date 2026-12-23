@@ -131,6 +131,7 @@ object BackupOffers {
     override fun offerArrived(offerId: String, expiresAt: Long) {
       val remaining = ((expiresAt - now()) * 1000).coerceAtLeast(0)
       notify(AppDependencies.application, offerId, remaining)
+      // Pauses in deep sleep, so this may run late. The gate checks the time itself, so an expired offer is never usable.
       mainThread.postDelayed({ gate.decline(offerId) }, remaining)
     }
 
@@ -149,7 +150,7 @@ object BackupOffers {
         return
       }
       val text = context.getString(R.string.BarkupOffer__notification_text)
-      val open = PendingIntent.getActivity(context, 0, BackupOfferActivity.createIntent(context, offerId), PendingIntentFlags.updateCurrent())
+      val open = PendingIntent.getActivity(context, 0, BackupOfferActivity.createIntent(context, offerId), PendingIntentFlags.immutable() or PendingIntent.FLAG_UPDATE_CURRENT)
       val notification = NotificationCompat.Builder(context, NotificationChannels.getInstance().APP_ALERTS)
         .setSmallIcon(R.drawable.ic_notification)
         .setContentTitle(context.getString(R.string.BarkupOffer__title))

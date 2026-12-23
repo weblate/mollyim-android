@@ -9,6 +9,7 @@ import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
@@ -79,11 +80,11 @@ internal class BackupOfferViewModel(private val context: Context, private val ga
     if (attempt != null) return
     val previous = internalState.value
     if (id == offerId && (previous is State.Message || previous is State.Connected)) return
-    if (id != offerId) offerId?.let(gate::hide)
+    if (id != offerId) onHidden()
 
     val typed = (previous as? State.Asking)?.takeIf { id == offerId }
     offerId = id
-    when (val opened = gate.open(id)) {
+    when (val opened = gate.open(id, viewer = this)) {
       is BackupOfferGate.Opened.Unavailable -> end(opened.why)
       is BackupOfferGate.Opened.Showing -> {
         expiresAt = opened.request.expiresAt
@@ -98,7 +99,7 @@ internal class BackupOfferViewModel(private val context: Context, private val ga
   }
 
   fun onHidden() {
-    offerId?.let(gate::hide)
+    offerId?.let { gate.hide(it, viewer = this) }
   }
 
   fun onNumberChanged(entry: String) {
@@ -139,8 +140,9 @@ internal class BackupOfferViewModel(private val context: Context, private val ga
             guardStore = { store -> gate.finish(current, store) }
           )
         }
-        // Stops the request to the server as soon as the attempt is cancelled. Nothing waits for it with the lock held.
-        val watcher = launch {
+        // Stops the request to the server as soon as the attempt is cancelled. That can happen on the main thread and with
+        // the lock held, so closing the connection is left to another thread.
+        val watcher = launch(Dispatchers.IO) {
           current.awaitCancelled()
           connection.cancel()
         }

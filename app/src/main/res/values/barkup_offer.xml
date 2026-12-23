@@ -22,7 +22,7 @@
     <string name="BarkupOffer__wrong_numbers">The number was wrong three times, so this request was closed. Send a new one from Collie Pack.</string>
     <string name="BarkupOffer__expired">This request has expired. Send a new one from Collie Pack.</string>
     <string name="BarkupOffer__gone">This request is no longer available. If you still want to connect, send a new one from Collie Pack.</string>
-    <string name="BarkupOffer__used">The computer refused this request because it has expired or was already used. If you did not use it, check in Collie Pack for a phone you do not know. Then send a new request.</string>
+    <string name="BarkupOffer__used">The computer refused this request because it has expired or was already used. If you did not use it, someone else may have: stop the backup server in Collie Pack. Otherwise, send a new request.</string>
     <string name="BarkupOffer__unreachable">Could not reach the computer. Check that it is on and that this phone is on the same network, then send a new request from Collie Pack.</string>
     <string name="BarkupOffer__failed">Could not confirm the connection to this computer. Nothing was changed on this phone. Send a new request from Collie Pack.</string>
 
