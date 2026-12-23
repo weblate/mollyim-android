@@ -69,7 +69,7 @@ internal class SpeechDogUnofficialApprovalStore(context: Context) {
     revokedSigners: Set<String> = emptySet()
   ): Boolean {
     val cert = certificateSha256.lowercase()
-    if (packageName.isEmpty() || !SHA256_REGEX.matches(cert) || firstInstallTime < 0L) return false
+    if (packageName.isEmpty() || !SHA256_REGEX.matches(cert) || firstInstallTime <= 0L) return false
     if (revokedSigners.any { it.equals(cert, ignoreCase = true) }) return false
     if (!prefs.getBoolean(hasKey(packageName), false)) return false
     val storedCert = prefs.getString(certKey(packageName), null) ?: return false
@@ -84,7 +84,7 @@ internal class SpeechDogUnofficialApprovalStore(context: Context) {
     revokedSigners: Set<String> = emptySet()
   ): Boolean {
     val cert = certificateSha256.lowercase()
-    if (packageName.isEmpty() || !SHA256_REGEX.matches(cert) || firstInstallTime < 0L) return false
+    if (packageName.isEmpty() || !SHA256_REGEX.matches(cert) || firstInstallTime <= 0L) return false
     if (revokedSigners.any { it.equals(cert, ignoreCase = true) }) {
       clear(packageName)
       return false
@@ -137,7 +137,7 @@ internal open class SpeechDogIdentity(
     if (info.packageName != PACKAGE || app.packageName != PACKAGE || !app.enabled || (app.flags and ApplicationInfo.FLAG_INSTALLED) == 0) {
       return SpeechDogInstallStatus.NotInstalled
     }
-    if (packageManager.getPackagesForUid(app.uid)?.singleOrNull() != PACKAGE) {
+    if (runCatching { packageManager.getPackagesForUid(app.uid) }.getOrNull()?.singleOrNull() != PACKAGE) {
       return SpeechDogInstallStatus.NotInstalled
     }
     val signing = info.signingInfo ?: return SpeechDogInstallStatus.NotInstalled
@@ -201,7 +201,7 @@ internal open class SpeechDogIdentity(
   }
 
   private fun isComponentEnabled(component: ComponentName, manifestEnabled: Boolean): Boolean {
-    return when (packageManager.getComponentEnabledSetting(component)) {
+    return when (runCatching { packageManager.getComponentEnabledSetting(component) }.getOrNull()) {
       PackageManager.COMPONENT_ENABLED_STATE_DEFAULT -> manifestEnabled
       PackageManager.COMPONENT_ENABLED_STATE_ENABLED -> true
       else -> false

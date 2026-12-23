@@ -614,4 +614,74 @@ class SpeechDogBindingSubmissionTest {
       submission.get(10, TimeUnit.SECONDS)
     } finally { allowRegistration.countDown(); allowReply.countDown(); pool.shutdownNow(); assertTrue(pool.awaitTermination(10, TimeUnit.SECONDS)); binding.close() }
   }
+
+  @Test fun `ERROR_BUSY and ERROR_NO_MODEL mark binding unusable and block queryServiceInfo`() {
+    for (errorCode in listOf(SpeechDogContract.ERROR_BUSY, SpeechDogContract.ERROR_NO_MODEL)) {
+      mockkStatic(KeyCachingService::class)
+      every { KeyCachingService.isLocked() } returns false
+      TranscriptionSessions.onUnlock()
+      val context = mockk<Context>(relaxed = true)
+      every { context.applicationContext } returns context
+      every { context.bindService(any<Intent>(), any<ServiceConnection>(), any<Int>()) } returns true
+      val v = verified(Binder.getCallingUid())
+      val identity = mockk<SpeechDogIdentity>()
+      every { identity.service() } returns v
+      val callback = AtomicReference<ITranscriptionCallback>()
+      val remote = mockk<ITranscriptionService>(relaxed = true)
+      every { remote.transcribe(any(), any(), any(), any(), any()) } answers { callback.set(arg(4)); firstArg<Long>() }
+      every { remote.getServiceInfo() } returns serviceInfoBundle(modelReady = true)
+      val binding = SpeechDogBinding(context, identity, { it.run() }, mockk(relaxed = true))
+      try {
+        assertTrue(binding.bind())
+        prepareConnectedBinding(binding, remote, v)
+        assertTrue(binding.isUsable())
+        val id = binding.transcribe(ByteArrayInputStream(byteArrayOf(1)))
+        assertTrue(id > 0)
+        callback.get().onError(id, errorCode)
+        assertFalse(binding.isUsable())
+        assertNull(binding.queryServiceInfo())
+        verify(exactly = 0) { remote.getServiceInfo() }
+      } finally { binding.close(); unmockkStatic(KeyCachingService::class) }
+    }
+  }
+
+  @Test fun `identity service exception during transcribe closes input and binding`() {
+    val inputClosed = CountDownLatch(1)
+    val context = mockk<Context>(relaxed = true)
+    every { context.applicationContext } returns context
+    val v = verified()
+    val identity = mockk<SpeechDogIdentity>()
+    every { identity.service() } throws RuntimeException("pm crashed")
+    val listener = mockk<SpeechDogBinding.Listener>(relaxed = true)
+    val remote = mockk<ITranscriptionService>(relaxed = true)
+    val binding = SpeechDogBinding(context, identity, { it.run() }, listener)
+    prepareConnectedBinding(binding, remote, v)
+    val source = object : ByteArrayInputStream(byteArrayOf(1, 2, 3)) {
+      override fun close() { inputClosed.countDown(); super.close() }
+    }
+    try {
+      assertEquals(0L, binding.transcribe(source))
+      assertTrue(inputClosed.await(5, TimeUnit.SECONDS))
+      verify(exactly = 0) { remote.transcribe(any(), any(), any(), any(), any()) }
+      verify(exactly = 1) { listener.onDisconnected() }
+    } finally { binding.close() }
+  }
+
+  @Test fun `queryServiceInfo catches RemoteException closes binding and returns null`() {
+    val context = mockk<Context>(relaxed = true)
+    every { context.applicationContext } returns context
+    val v = verified()
+    val identity = mockk<SpeechDogIdentity>()
+    every { identity.service() } returns v
+    val listener = mockk<SpeechDogBinding.Listener>(relaxed = true)
+    val remote = mockk<ITranscriptionService>(relaxed = true)
+    every { remote.getServiceInfo() } throws RemoteException("dead binder")
+    val binding = SpeechDogBinding(context, identity, { it.run() }, listener)
+    prepareConnectedBinding(binding, remote, v)
+    try {
+      assertNull(binding.queryServiceInfo())
+      verify(exactly = 1) { listener.onDisconnected() }
+      assertFalse(binding.isUsable())
+    } finally { binding.close() }
+  }
 }

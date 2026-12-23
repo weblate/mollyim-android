@@ -3,11 +3,20 @@ package org.thoughtcrime.securesms.conversation.transcription
 
 import android.app.Application
 import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.content.ServiceConnection
+import android.os.Binder
+import android.os.Bundle
+import android.os.IBinder
 import androidx.test.core.app.ApplicationProvider
+import im.collie.speechdog.ipc.v1.ITranscriptionCallback
+import im.collie.speechdog.ipc.v1.ITranscriptionService
 import io.mockk.*
 import java.io.ByteArrayInputStream
 import java.util.ArrayDeque
 import java.util.concurrent.Executor
+import java.util.concurrent.atomic.AtomicReference
 import org.junit.After
 import org.junit.Assert.*
 import org.junit.Before
@@ -211,5 +220,100 @@ class SpeechDogControllerTest {
     assertEquals("complete", (controller.state.value as SpeechDogState.Result).text)
     callbacks.drain()
     assertFalse(acknowledged)
+  }
+
+  @Test fun `bind exception transitions out of Connecting to Unavailable`() {
+    every { identity.status() } throws RuntimeException("package manager failure")
+    val failing = createController()
+    failing.bind()
+    assertEquals(SpeechDogState.Connecting, failing.state.value)
+    work.drain()
+    assertEquals(SpeechDogState.Unavailable, failing.state.value)
+  }
+
+  @Test fun `retry after ERROR_BUSY rebinds a fresh real SpeechDogBinding and transcribes cleanly`() =
+    verifyRealBindingRecoveryAfterError(SpeechDogContract.ERROR_BUSY, SpeechDogState.Busy)
+
+  @Test fun `retry after ERROR_NO_MODEL rebinds a fresh real SpeechDogBinding and transcribes cleanly`() =
+    verifyRealBindingRecoveryAfterError(SpeechDogContract.ERROR_NO_MODEL, SpeechDogState.NeedsModel)
+
+  private fun verifyRealBindingRecoveryAfterError(errorCode: Int, expectedState: SpeechDogState) {
+    unmockkObject(TranscriptionSessions)
+    TranscriptionSessions.onUnlock()
+    val component = ComponentName(SpeechDogIdentity.PACKAGE, "${SpeechDogIdentity.PACKAGE}.ipc.TranscriptionService")
+    val verified = SpeechDogInstallStatus.Verified(component, Binder.getCallingUid())
+    val realIdentity = mockk<SpeechDogIdentity>()
+    every { realIdentity.status() } returns verified
+    every { realIdentity.service() } returns verified
+
+    val connections = mutableListOf<ServiceConnection>()
+    val context = mockk<Context>(relaxed = true)
+    every { context.applicationContext } returns context
+    every { context.bindService(any<Intent>(), any<ServiceConnection>(), any<Int>()) } answers {
+      connections.add(secondArg())
+      true
+    }
+
+    val infoBundle = Bundle().apply {
+      putInt(SpeechDogContract.INFO_API_VERSION, SpeechDogContract.API_VERSION_V1)
+      putBoolean(SpeechDogContract.INFO_MODEL_READY, true)
+    }
+    val callbackRef = AtomicReference<ITranscriptionCallback>()
+    val remote = mockk<ITranscriptionService>(relaxed = true)
+    every { remote.getServiceInfo() } returns infoBundle
+    every { remote.transcribe(any(), any(), any(), any(), any()) } answers {
+      callbackRef.set(arg(4))
+      firstArg<Long>()
+    }
+    val binder = mockk<IBinder>(relaxed = true)
+    every { binder.queryLocalInterface(any()) } returns remote
+
+    val createdBindings = mutableListOf<SpeechDogBinding>()
+    val realController = SpeechDogController(
+      context = context,
+      executor = work,
+      callbackExecutor = callbacks,
+      identity = realIdentity,
+      bindingFactory = { listener ->
+        SpeechDogBinding(context, realIdentity, work, listener).also { createdBindings.add(it) }
+      },
+      terminalExecutor = terminal
+    )
+    try {
+      realController.bind()
+      work.drain()
+      assertEquals(1, connections.size)
+      connections[0].onServiceConnected(component, binder)
+      work.drain()
+      assertEquals(SpeechDogState.Ready, realController.state.value)
+
+      val note = source()
+      realController.transcribe(note)
+      work.drain()
+      callbackRef.get().onError(1L, errorCode)
+      terminal.drain()
+      assertEquals(expectedState, realController.state.value)
+      assertFalse("First binding must remain fail-closed after error", createdBindings[0].isUsable())
+
+      realController.retry()
+      assertEquals(SpeechDogState.Connecting, realController.state.value)
+      work.drain()
+      assertEquals("retry must open a replacement binding", 2, createdBindings.size)
+      assertEquals(2, connections.size)
+      connections[1].onServiceConnected(component, binder)
+      work.drain()
+      assertEquals(SpeechDogState.Ready, realController.state.value)
+      assertTrue(createdBindings[1].isUsable())
+
+      realController.transcribe(note)
+      work.drain()
+      callbackRef.get().onResult(1L, "recovered transcript")
+      terminal.drain()
+      val result = realController.state.value as SpeechDogState.Result
+      assertEquals("recovered transcript", result.text)
+    } finally {
+      realController.close()
+      mockkObject(TranscriptionSessions)
+    }
   }
 }

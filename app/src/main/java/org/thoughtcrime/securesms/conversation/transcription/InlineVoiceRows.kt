@@ -343,10 +343,16 @@ internal class InlineVoiceRows(
           activeSource = null
           pendingSource = null
         } else if (
-          (state == SpeechDogState.NeedsModel || state == SpeechDogState.NotInstalled || state is SpeechDogState.UpdateRequired || state is SpeechDogState.WrongKey) &&
-          pendingSource != null
+          state == SpeechDogState.Busy ||
+          state == SpeechDogState.NeedsModel ||
+          state == SpeechDogState.NotInstalled ||
+          state is SpeechDogState.UpdateRequired ||
+          state is SpeechDogState.WrongKey
         ) {
-          failedSource = pendingSource
+          running.clear()
+          if (pendingSource != null) {
+            failedSource = pendingSource
+          }
           activeSource = null
           pendingSource = null
         }

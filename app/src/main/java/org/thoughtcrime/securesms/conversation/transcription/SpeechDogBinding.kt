@@ -152,15 +152,15 @@ internal class SpeechDogBinding(
   fun queryServiceInfo(): SpeechDogServiceInfo? {
     val service = remote
     val verified = expected
-    if (closed.get() || !ready.get() || service == null || verified == null) return null
-    if (identity.service() != verified) { scheduleClose(); return null }
-    val info = SpeechDogServiceInfo.fromBundle(service.getServiceInfo())
+    if (!isUsable() || service == null || verified == null) return null
+    if (runCatching { identity.service() }.getOrNull() != verified) { scheduleClose(); return null }
+    val info = runCatching { SpeechDogServiceInfo.fromBundle(service.getServiceInfo()) }.getOrNull()
     if (info == null) { scheduleClose(); return null }
     serviceInfo = info
     return info
   }
 
-  internal fun isUsable(): Boolean = !closed.get() && ready.get()
+  internal fun isUsable(): Boolean = synchronized(lock) { !closed.get() && ready.get() && !teardownUnconfirmed }
 
   /** Returns a pending result only while the vault is unlocked. */
   fun takeResult(id: Long): String? = TranscriptionSessions.consume(this) {
@@ -187,8 +187,16 @@ internal class SpeechDogBinding(
   ): Long {
     val service = remote
     val verified = expected
-    if (closed.get() || !ready.get() || service == null || verified == null) { input.close(); return 0L }
-    if (identity.service() != verified) { input.close(); scheduleClose(); return 0L }
+    if (!isUsable() || service == null || verified == null) { runCatching { input.close() }; return 0L }
+    val current = try {
+      identity.service()
+    } catch (error: Throwable) {
+      runCatching { input.close() }
+      scheduleClose()
+      if (error is Error) throw error
+      return 0L
+    }
+    if (current != verified) { runCatching { input.close() }; scheduleClose(); return 0L }
     val transfer = revocableAudio(input)
     val submitted = Submission()
     val requestId = synchronized(lock) {

@@ -308,4 +308,23 @@ class SpeechDogIdentityTest {
     assertEquals(SpeechDogInstallStatus.NotInstalled, identity(mockContext(serviceUid = 99_999)).status())
     assertEquals(SpeechDogInstallStatus.NotInstalled, identity(mockContext(packagesForUid = arrayOf(SpeechDogIdentity.PACKAGE, "other.pkg"))).status())
   }
+
+  @Test
+  fun `package manager runtime exceptions fail closed as NotInstalled`() {
+    val throwingUidCtx = mockContext()
+    every { throwingUidCtx.packageManager.getPackagesForUid(any()) } throws RuntimeException("binder died")
+    assertEquals(SpeechDogInstallStatus.NotInstalled, identity(throwingUidCtx).status())
+
+    val throwingComponentCtx = mockContext()
+    every { throwingComponentCtx.packageManager.getComponentEnabledSetting(any()) } throws IllegalArgumentException("missing component")
+    assertEquals(SpeechDogInstallStatus.NotInstalled, identity(throwingComponentCtx).status())
+  }
+
+  @Test
+  fun `unofficial approval store rejects non-positive firstInstallTime`() {
+    assertFalse(approvalStore.approve(SpeechDogIdentity.PACKAGE, unofficialHex, 0L))
+    assertFalse(approvalStore.approve(SpeechDogIdentity.PACKAGE, unofficialHex, -1L))
+    assertFalse(approvalStore.isApproved(SpeechDogIdentity.PACKAGE, unofficialHex, 0L))
+    assertFalse(approvalStore.isApproved(SpeechDogIdentity.PACKAGE, unofficialHex, -1L))
+  }
 }
