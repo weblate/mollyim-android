@@ -478,5 +478,138 @@ class AssetLinksTest(unittest.TestCase):
         self.assertIn('include-hidden-files: true', workflow)
 
 
+class _FeatureEntryParser:
+    """Parse elements with data-layers and their visible .status-tag labels."""
+
+    @staticmethod
+    def parse(html_text):
+        from html.parser import HTMLParser
+
+        entries = []
+        catalog_items_without_layers = []
+
+        class Parser(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.stack = []
+                self.active_entry = None
+                self.in_status = False
+
+            def handle_starttag(self, tag, attrs):
+                attr_map = dict(attrs)
+                classes = set((attr_map.get('class') or '').split())
+                layers = attr_map.get('data-layers')
+                if 'catalog-item' in classes and not layers:
+                    catalog_items_without_layers.append(tag)
+                entry = None
+                if layers is not None:
+                    entry = {'layers': layers.split(), 'statuses': []}
+                    entries.append(entry)
+                is_status = 'status-tag' in classes
+                self.stack.append((tag, entry, is_status))
+                if entry is not None:
+                    self.active_entry = entry
+                if is_status and self.active_entry is not None:
+                    self.active_entry['statuses'].append('')
+                    self.in_status = True
+
+            def handle_data(self, data):
+                if self.in_status and self.active_entry is not None:
+                    self.active_entry['statuses'][-1] += data
+
+            def handle_endtag(self, tag):
+                while self.stack:
+                    open_tag, entry, is_status = self.stack.pop()
+                    if is_status:
+                        self.in_status = False
+                    if entry is not None:
+                        self.active_entry = next(
+                            (item for _, item, _ in reversed(self.stack) if item is not None),
+                            None,
+                        )
+                    if open_tag == tag:
+                        break
+
+        Parser().feed(html_text)
+        return entries, catalog_items_without_layers
+
+
+class FeatureStatusTest(unittest.TestCase):
+    @staticmethod
+    def _load_feature_editions():
+        import tomllib
+
+        raw = tomllib.loads((build.ROOT / 'tooling/layers.toml').read_text(encoding='utf-8'))['layers']
+        editions = {}
+        for name, meta in raw.items():
+            target = raw[meta['alias_of']] if 'alias_of' in meta else meta
+            if target.get('kind') == 'feature':
+                editions[name] = target.get('edition')
+        return editions
+
+    @staticmethod
+    def _check_html(html_text, editions, source_label):
+        entries, missing_layers = _FeatureEntryParser.parse(html_text)
+        errors = []
+        if missing_layers:
+            errors.append(f'{source_label}: {len(missing_layers)} catalog-item(s) missing data-layers')
+        for index, entry in enumerate(entries, start=1):
+            layers = entry['layers']
+            statuses = [' '.join(s.split()) for s in entry['statuses']]
+            if not layers:
+                errors.append(f'{source_label} item #{index}: empty data-layers attribute')
+                continue
+            if len(statuses) != 1 or statuses[0] not in ('Stable', 'In beta', 'Coming'):
+                errors.append(f'{source_label} ({", ".join(layers)}): expected one status of Stable/In beta/Coming, got {statuses!r}')
+                continue
+            status = statuses[0]
+            for layer in layers:
+                if layer not in editions:
+                    errors.append(f'{source_label}: unknown or non-feature layer {layer!r}')
+                    continue
+                edition = editions[layer]
+                if status == 'Stable' and edition == 'beta':
+                    errors.append(f'{source_label}: beta layer {layer!r} is shown as Stable')
+                elif status == 'In beta' and edition == 'stable':
+                    errors.append(f'{source_label}: stable layer {layer!r} is shown as In beta')
+        return entries, errors
+
+    def test_listed_feature_statuses_match_layers_toml(self):
+        editions = self._load_feature_editions()
+        features_page = build.SOURCE / 'features/index.html'
+        self.assertTrue(features_page.is_file(), 'docs/site/features/index.html must exist')
+
+        all_errors = []
+        features_entries, errs = self._check_html(features_page.read_text(encoding='utf-8'), editions, 'features/index.html')
+        self.assertGreater(len(features_entries), 0, 'features/index.html must list features with data-layers')
+        all_errors.extend(errs)
+
+        home_entries, errs = self._check_html((build.SOURCE / 'index.html').read_text(encoding='utf-8'), editions, 'index.html')
+        self.assertGreater(len(home_entries), 0, 'index.html must annotate status-labeled features with data-layers')
+        all_errors.extend(errs)
+        self.assertEqual([], all_errors, '\n'.join(all_errors))
+
+        # Verify the guard catches both directions of contradiction while allowing Coming for either.
+        _, beta_as_stable = self._check_html(
+            '<article data-layers="usb-lock"><span class="status-tag is-stable">Stable</span></article>',
+            editions,
+            'synthetic',
+        )
+        self.assertEqual(1, len(beta_as_stable))
+        _, stable_as_beta = self._check_html(
+            '<article data-layers="passphrase"><span class="status-tag is-beta">In beta</span></article>',
+            editions,
+            'synthetic',
+        )
+        self.assertEqual(1, len(stable_as_beta))
+        _, coming_both = self._check_html(
+            '<article data-layers="usb-lock"><span class="status-tag is-coming">Coming</span></article>'
+            '<article data-layers="passphrase"><span class="status-tag is-coming">Coming</span></article>',
+            editions,
+            'synthetic',
+        )
+        self.assertEqual([], coming_both)
+
+
 if __name__ == '__main__':
     unittest.main()
