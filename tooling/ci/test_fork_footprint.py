@@ -6,6 +6,7 @@ import io
 import json
 import os
 import subprocess
+import sys
 from pathlib import Path
 import tempfile
 import unittest
@@ -16,6 +17,7 @@ from urllib.error import HTTPError
 SCRIPT = Path(__file__).with_name("fork_footprint.py")
 spec = importlib.util.spec_from_file_location("fork_footprint", SCRIPT)
 fp = importlib.util.module_from_spec(spec)
+sys.modules[spec.name] = fp
 spec.loader.exec_module(fp)
 
 
@@ -367,6 +369,32 @@ class ForkFootprintTests(unittest.TestCase):
                 patch("check_upstream_hotspots.range_has_upstream_merge", return_value=True):
             body = fp.pr_markdown(report)
         self.assertIn("Base: `base-full-sha` · Head: `head-full-sha`", body)
+
+    @patch.object(fp, "target_policy_matches", return_value=True)
+    def test_grader_fault_keeps_the_footprint_report(self, matches):
+        import rebase_grade
+        report = {"base": "base-full-sha", "head": "head-full-sha", "upgrade_conflict_recurrence": [],
+                  "drift_intersection": []}
+        for target in ("analyze", "render"):
+            real, calls = getattr(rebase_grade, target), []
+
+            def fail_once(*args):
+                calls.append(args)
+                if len(calls) == 1:
+                    raise KeyError("::error::forged\nline")
+                return real(*args)
+
+            errors = io.StringIO()
+            with self.subTest(target), patch.object(rebase_grade, target, side_effect=fail_once), \
+                    patch.object(fp, "upstream_merges", return_value=[]), \
+                    patch.object(fp, "paths_between", return_value=[]), \
+                    patch("check_upstream_hotspots.range_has_upstream_merge", return_value=True), \
+                    contextlib.redirect_stderr(errors):
+                body = fp.pr_markdown(report)
+            self.assertIn("Rebase burden: ?", body)
+            self.assertIn("Upstream merge is exempt from edit limits", body)
+            self.assertIn("KeyError", errors.getvalue())
+            self.assertFalse(any(line.startswith("::") for line in errors.getvalue().splitlines()))
 
     @patch.object(fp, "target_policy_matches", return_value=True)
     def test_pr_reports_only_upstream_edits_and_ranks_replacements_first(self, matches):
