@@ -2,9 +2,13 @@
 package org.thoughtcrime.securesms.conversation.transcription
 
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.Color
+import android.os.Build
 import android.os.SystemClock
 import android.view.View
 import android.view.ViewGroup
+import android.view.WindowManager
 import android.widget.LinearLayout
 import androidx.compose.ui.platform.ComposeView
 import androidx.core.view.descendants
@@ -26,6 +30,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.thoughtcrime.securesms.MainActivity
 import org.thoughtcrime.securesms.R
+import org.thoughtcrime.securesms.ScreenLockController
 import org.thoughtcrime.securesms.conversation.ConversationIntents
 import org.thoughtcrime.securesms.conversation.textonly.ChatTextOnlyMode
 import org.thoughtcrime.securesms.conversation.textonly.ChatTextOnlyModeDialogs
@@ -37,12 +42,16 @@ import org.thoughtcrime.securesms.database.model.MmsMessageRecord
 import org.thoughtcrime.securesms.database.withAttachments
 import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.thoughtcrime.securesms.flags.CollieFlags
+import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.mms.IncomingMessage
+import org.thoughtcrime.securesms.profiles.ProfileName
 import org.thoughtcrime.securesms.recipients.Recipient
 import org.thoughtcrime.securesms.service.KeyCachingService
 import org.thoughtcrime.securesms.testing.SignalActivityRule
 import java.io.File
 import java.util.concurrent.CopyOnWriteArrayList
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicLong
 import java.util.concurrent.atomic.AtomicReference
 import java.util.regex.Pattern
@@ -55,15 +64,118 @@ class InlineVoiceConversationDeviceTest {
   @get:Rule val harness = SignalActivityRule(othersCount = 1, networkEnabled = false)
   private val instrumentation = InstrumentationRegistry.getInstrumentation()
 
-  private class FakeController : InlineVoiceController {
+  private class FakeController(
+    private val initialBoundState: SpeechDogState = SpeechDogState.Ready
+  ) : InlineVoiceController {
     override val state = MutableStateFlow<SpeechDogState>(SpeechDogState.Unavailable)
     @Volatile var closed = false
     @Volatile var requested: VoiceNoteSource? = null
-    override fun bind() { state.value = SpeechDogState.Connecting; state.value = SpeechDogState.Ready }
+    override fun bind() { state.value = SpeechDogState.Connecting; state.value = initialBoundState }
     override fun transcribe(source: VoiceNoteSource) { requested = source; state.value = SpeechDogState.Transcribing(source, emptyList()) }
     override fun retry() = Unit
     override fun allowUnofficial(wrongKey: SpeechDogState.WrongKey): Boolean = true
     override fun close() { closed = true }
+  }
+
+  @Test fun speechDogStatesRenderInConversationAndWrongKeyWarning() {
+    assumeTrue("Requires TrailBlazer Beta", CollieFlags.voiceTranscription)
+    val recipient = harness.others.single()
+    val previousScreenSecurity = SignalStore.settings.isScreenSecurityEnabled
+    val previousAutoLock = ScreenLockController.autoLock
+    val previousLockAtStart = ScreenLockController.lockScreenAtStart
+    val captureProof = InstrumentationRegistry.getArguments().getString("speechDogScreenshots") == "true"
+    val thread = SignalDatabase.threads.getOrCreateThreadIdFor(Recipient.resolved(recipient))
+    val message = insert(thread, byteArrayOf(1, 2, 3, 4), voiceNote = true)
+    val controller = FakeController(initialBoundState = SpeechDogState.NeedsModel)
+    try {
+      SignalStore.settings.isScreenSecurityEnabled = false
+      ScreenLockController.enableAutoLock(false)
+      ScreenLockController.lockScreenAtStart = false
+      SignalDatabase.recipients.setProfileName(recipient, ProfileName.fromParts("Jordan", ""))
+      InlineVoiceRows.testConfiguredOverride = true
+      InlineVoiceRows.testControllerFactory = { controller }
+
+      withConversation(thread) { scenario ->
+        val device = UiDevice.getInstance(instrumentation)
+        val openSpeechDog = By.text(harness.context.getString(R.string.CollieVoiceTranscription__open_speechdog))
+        assertTrue("NeedsModel Open SpeechDog button missing", device.wait(Until.hasObject(openSpeechDog), 20_000))
+        if (captureProof) captureConversationScreenshot(scenario, "01-needs-model-open-speechdog.png")
+
+        instrumentation.runOnMainSync {
+          controller.state.value = SpeechDogState.UpdateRequired(installedVersion = 20L, minimumVersion = 24L)
+        }
+        val updateSpeechDog = By.text(harness.context.getString(R.string.CollieVoiceTranscription__update_speechdog))
+        assertTrue("UpdateRequired Update SpeechDog button missing", device.wait(Until.hasObject(updateSpeechDog), 20_000))
+        if (captureProof) captureConversationScreenshot(scenario, "02-update-required.png")
+
+        instrumentation.runOnMainSync {
+          controller.state.value = SpeechDogState.WrongKey(
+            packageName = SpeechDogIdentity.PACKAGE,
+            certificateSha256 = "f".repeat(64),
+            firstInstallTime = 1_700_000_000_000L,
+            revoked = false
+          )
+        }
+        val review = By.text(harness.context.getString(R.string.CollieVoiceTranscription__wrong_key_review))
+        assertTrue("WrongKey Review action missing", device.wait(Until.hasObject(review), 20_000))
+        device.findObject(review).click()
+
+        val warningTitle = By.text(harness.context.getString(R.string.CollieVoiceTranscription__wrong_key_title))
+        val dontUse = By.text(harness.context.getString(R.string.CollieVoiceTranscription__wrong_key_dont_use))
+        val useAnyway = By.text(harness.context.getString(R.string.CollieVoiceTranscription__wrong_key_use_anyway))
+        assertTrue("WrongKey warning title missing", device.wait(Until.hasObject(warningTitle), 10_000))
+        assertTrue("WrongKey Don't use button missing", device.hasObject(dontUse))
+        assertTrue("WrongKey Use anyway button missing", device.hasObject(useAnyway))
+        if (captureProof) captureConversationScreenshot(scenario, "03-wrong-key-warning-dialog.png")
+
+        device.findObject(dontUse).click()
+        assertTrue("WrongKey dialog did not dismiss", device.wait(Until.gone(warningTitle), 10_000))
+      }
+    } finally {
+      InlineVoiceRows.testControllerFactory = null
+      InlineVoiceRows.testConfiguredOverride = null
+      SignalStore.settings.isScreenSecurityEnabled = previousScreenSecurity
+      ScreenLockController.enableAutoLock(previousAutoLock)
+      ScreenLockController.lockScreenAtStart = previousLockAtStart
+      SignalDatabase.messages.deleteMessage(message)
+    }
+  }
+
+  private fun captureConversationScreenshot(scenario: ActivityScenario<MainActivity>, filename: String) {
+    instrumentation.waitForIdleSync()
+    val frameCommitted = CountDownLatch(1)
+    scenario.onActivity { activity ->
+      activity.window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+      val decor = activity.window.decorView
+      assertTrue("Screenshot capture requires an attached hardware-rendered window", decor.isAttachedToWindow && decor.isHardwareAccelerated)
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+        decor.viewTreeObserver.registerFrameCommitCallback { frameCommitted.countDown() }
+      } else {
+        decor.post { frameCommitted.countDown() }
+      }
+      decor.invalidate()
+    }
+    assertTrue("Frame did not commit before screenshot capture", frameCommitted.await(5, TimeUnit.SECONDS))
+    SystemClock.sleep(250)
+    val screenshot = requireNotNull(instrumentation.uiAutomation.takeScreenshot()) {
+      "uiAutomation.takeScreenshot() returned null for $filename"
+    }
+    try {
+      var nonBlack = 0
+      for (y in 0 until screenshot.height step 8) {
+        for (x in 0 until screenshot.width step 8) {
+          if (screenshot.getPixel(x, y) != Color.BLACK) nonBlack++
+        }
+      }
+      assertTrue("Screenshot $filename must contain visible app content", nonBlack > 100)
+      val outputDir = File(requireNotNull(harness.context.getExternalFilesDir(null)), "speechdog-screenshots")
+      assertTrue(outputDir.isDirectory || outputDir.mkdirs())
+      File(outputDir, filename).outputStream().use { out ->
+        assertTrue("Failed to compress $filename", screenshot.compress(Bitmap.CompressFormat.PNG, 100, out))
+      }
+    } finally {
+      screenshot.recycle()
+    }
   }
 
   @Test fun deletingRecycledActiveNoteClosesItsController() {

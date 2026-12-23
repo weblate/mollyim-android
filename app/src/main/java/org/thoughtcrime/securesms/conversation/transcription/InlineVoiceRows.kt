@@ -9,6 +9,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.annotation.VisibleForTesting
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -69,11 +70,13 @@ internal class InlineVoiceRows(
   private val threadId: Long,
   private val seek: (Uri, Long, Long) -> Unit,
   private val confirmMedia: (() -> Unit) -> Unit = { it() },
-  private val configured: Boolean = SpeechDogPolicy.configured().isConfigured(),
+  private val configured: Boolean = testConfiguredOverride ?: SpeechDogPolicy.configured().isConfigured(),
   private val playbackToken: (Uri) -> Pair<Long, Long> = { 0L to 0L },
   private val playbackState: LiveData<VoiceNotePlaybackState>? = null,
   private val openSpeechDog: (Context) -> Unit = ::launchSpeechDog,
-  private val controllerFactory: (Context) -> InlineVoiceController = ::RealInlineVoiceController
+  private val controllerFactory: (Context) -> InlineVoiceController = { context ->
+    testControllerFactory?.invoke(context) ?: RealInlineVoiceController(context)
+  }
 ) : DefaultLifecycleObserver {
   private class Row(
     val source: VoiceNoteSource,
@@ -401,5 +404,15 @@ internal class InlineVoiceRows(
     VoiceTranscriptionUiSessions.remove(clearForLock)
     clear()
     owner.lifecycle.removeObserver(this)
+  }
+
+  companion object {
+    @VisibleForTesting
+    @Volatile
+    internal var testControllerFactory: ((Context) -> InlineVoiceController)? = null
+
+    @VisibleForTesting
+    @Volatile
+    internal var testConfiguredOverride: Boolean? = null
   }
 }

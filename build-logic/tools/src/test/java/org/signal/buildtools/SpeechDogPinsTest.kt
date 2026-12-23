@@ -19,6 +19,10 @@ class SpeechDogPinsTest {
 
   @Test fun `valid signer with optional minimum version is parsed`() {
     assertEquals(SpeechDogPins(signer, 7L), SpeechDogPins.parse(metadata()))
+    assertEquals(
+      SpeechDogPins("391eb53010c70306c918f54d98df3a239680ab6b564ef7d2ada450334ef74962", 24L),
+      SpeechDogPins.parse(metadata("391eb53010c70306c918f54d98df3a239680ab6b564ef7d2ada450334ef74962", "24"))
+    )
     assertEquals(SpeechDogPins(signer, 0L), SpeechDogPins.parse(metadata(v = "")))
     assertEquals(SpeechDogPins(signer, 0L), SpeechDogPins.parse(metadata(v = "0")))
     assertEquals(SpeechDogPins(signer, 0L), SpeechDogPins.parse(metadata(v = null)))
