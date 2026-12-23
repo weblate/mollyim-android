@@ -23,7 +23,7 @@ flag = "voiceTranscription"
 [layers.external-avatar-picker]
 kind = "feature"
 about = "Selecting avatar images through the system file picker"
-edition = "beta"
+edition = "stable"
 flag = "externalAvatarPicker"
 
 [layers.message-source-provenance]
@@ -77,7 +77,7 @@ edition = "stable"
 [layers.text-filters]
 kind = "feature"
 about = "Device-local text filters and reversible conversation display"
-edition = "beta"
+edition = "stable"
 flag = "textFilters"
 
 [layers.event-retention]
@@ -101,7 +101,7 @@ flag = "disableSwipeToArchive"
 [layers.smart-chat-tabs]
 kind = "feature"
 about = "Rule-based chat folder tabs and the optional Other catch-all tab"
-edition = "beta"
+edition = "stable"
 flag = "smartChatTabs"
 
 [layers.conversation-list-accessibility]
@@ -117,7 +117,7 @@ edition = "stable"
 [layers.voice-note-recording-focus]
 kind = "feature"
 about = "Optional audio focus behavior while recording voice notes"
-edition = "beta"
+edition = "stable"
 flag = "voiceNoteAudioFocus"
 
 [layers.hardening-settings]
@@ -129,7 +129,7 @@ flag = "hardeningSettings"
 [layers.deleted-message-cleanup]
 kind = "feature"
 about = "Prompt local database cleanup after message deletion"
-edition = "beta"
+edition = "stable"
 flag = "deletedMessageCleanup"
 
 [layers.recovery-pin-guard]
@@ -193,7 +193,7 @@ flag = "appUpdatesInCollieSettings"
 [layers.settings-backup]
 kind = "feature"
 about = "Encrypted Collie settings in V2 backups and standalone exports"
-edition = "beta"
+edition = "stable"
 flag = "settingsBackup"
 
 [layers.backup]
@@ -260,7 +260,7 @@ edition = "stable"
 [layers.attachment-removal]
 kind = "feature"
 about = "Remove selected local attachments while preserving messages and text"
-edition = "beta"
+edition = "stable"
 flag = "attachmentRemoval"
 
 [layers.attachment-backfill]
@@ -291,7 +291,7 @@ edition = "stable"
 [layers.call-safety]
 kind = "feature"
 about = "Call safety behavior"
-edition = "beta"
+edition = "stable"
 flag = "callSafety"
 
 [layers.group-profile-sharing]
@@ -302,7 +302,7 @@ edition = "stable"
 [layers.group-admission-policy]
 kind = "feature"
 about = "Device-local group invitation policy and explicit admission"
-edition = "beta"
+edition = "stable"
 flag = "groupAdmission"
 
 [layers.name-collisions]
@@ -380,13 +380,13 @@ edition = "stable"
 [layers.external-chat-gallery]
 kind = "feature"
 about = "Selecting chat media through the system document picker"
-edition = "beta"
+edition = "stable"
 flag = "externalChatGallery"
 
 [layers.share-selected-storage-media]
 kind = "feature"
 about = "Sharing multiple selected attachments from storage media selection"
-edition = "beta"
+edition = "stable"
 flag = "shareSelectedStorageMedia"
 
 [layers.conversation-history-scrubber]
@@ -563,7 +563,7 @@ edition = "stable"
 [layers.voice-note-recording]
 kind = "feature"
 about = "Bluetooth input selection for voice note recording"
-edition = "beta"
+edition = "stable"
 flag = "bluetoothVoiceNoteInput"
 
 [layers.voice-note-recording-pause]
@@ -581,7 +581,7 @@ flag = "groupHubs"
 [layers.collie-criteria-engine]
 kind = "feature"
 about = "Shared device-local rule engine and rule builder for chat tabs and story rules"
-edition = "beta"
+edition = "stable"
 flag = "criteriaRuleBuilder"
 
 [layers.barkup-remote-backup]
@@ -593,7 +593,7 @@ flag = "barkupRemoteBackup"
 [layers.system-chat-color]
 kind = "feature"
 about = "Dynamic System chat bubble color option"
-edition = "beta"
+edition = "stable"
 flag = "systemChatColor"
 
 [layers.generate-username-nickname]
@@ -605,31 +605,31 @@ flag = "generateUsernameNickname"
 [layers.still-image-sticker-import]
 kind = "feature"
 about = "Create and import still-image sticker packs"
-edition = "beta"
+edition = "stable"
 flag = "stillStickerPackImport"
 
 [layers.backup-media-selection]
 kind = "feature"
 about = "Selective media categories when creating local backups"
-edition = "beta"
+edition = "stable"
 flag = "backupMediaSelection"
 
 [layers.backup-folder-change]
 kind = "feature"
 about = "Change the on-device backup folder while backups stay on"
-edition = "beta"
+edition = "stable"
 flag = "backupFolderChange"
 
 [layers.custom-message-retention]
 kind = "feature"
 about = "Custom day-count message retention duration"
-edition = "beta"
+edition = "stable"
 flag = "customMessageRetention"
 
 [layers.custom-appearance-color]
 kind = "feature"
 about = "Custom hex seed theme color selection in Appearance"
-edition = "beta"
+edition = "stable"
 flag = "customAppearanceColor"
 
 [layers.mask-settings-phone-number]
@@ -665,7 +665,7 @@ flag = "howlEncryptedDebugLogs"
 [layers.image-preview-isolation]
 kind = "feature"
 about = "Process-isolated decoding for V2 conversation image thumbnails"
-edition = "beta"
+edition = "stable"
 flag = "isolatedImageThumbnails"
 
 [layers.isolated-image-thumbnails]
