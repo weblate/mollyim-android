@@ -1625,19 +1625,59 @@
 }
 
 .suite-svc {
-  padding: 14px 15px;
+  padding: 13px 14px;
   border-radius: 14px;
   background: rgba(255, 248, 240, .06);
   border: 1px solid rgba(242, 152, 43, .22);
 }
 
+.suite-svc.is-socket-hero {
+  background: linear-gradient(150deg, rgba(216, 91, 9, .34), rgba(150, 57, 12, .16) 62%, rgba(255, 248, 240, .06));
+  border: 1.5px solid rgba(242, 152, 43, .72);
+  box-shadow: 0 10px 24px -14px rgba(216, 91, 9, .55);
+}
+
 .suite-svc.is-endpoint {
-  background: linear-gradient(155deg, rgba(216, 91, 9, .24), rgba(255, 248, 240, .06));
-  border-color: rgba(242, 152, 43, .56);
+  background: rgba(255, 248, 240, .065);
+  border-color: rgba(242, 152, 43, .36);
+}
+
+.suite-up-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-block-start: 9px;
+}
+
+.suite-up-item {
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: .8rem;
+  line-height: 1.4;
+}
+
+.suite-up-item.is-whistle {
+  background: rgba(242, 152, 43, .13);
+  border: 1px solid rgba(242, 152, 43, .34);
+  color: #F6DFC9;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.suite-up-item.is-whistle strong {
+  font: 600 .86rem/1.25 Sora, system-ui, sans-serif;
+  color: #FFF8F0;
+}
+
+.suite-up-item.is-alt {
+  border: 1px dashed rgba(183, 197, 151, .34);
+  background: rgba(255, 248, 240, .03);
+  color: #D5E0C1;
 }
 
 .suite-svc.is-barkup {
-  margin-block-start: 10px;
+  margin-block-start: 6px;
   border-color: rgba(183, 197, 151, .28);
 }
 
@@ -1852,6 +1892,26 @@
 
 .suite-hero-phone .suite-hero-desc {
   color: #E0EBD0;
+}
+
+.suite-wake-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 600 .76rem/1.2 Manrope, system-ui, sans-serif;
+  color: #FFD18D;
+  margin-block: -2px -5px;
+  padding-inline-start: 10px;
+}
+
+.suite-wake-link svg {
+  width: 14px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* On-phone companion tray */
@@ -2084,18 +2144,18 @@
     position: relative;
   }
 
-  /* Align Signal -> CollieSocket wire right beside CollieSocket & Signal's CollieSocket port */
+  /* Align Signal -> CollieSocket wire right beside CollieSocket */
   .suite-lane-left {
-    grid-template-rows: 245px auto 1fr;
+    grid-template-rows: 230px auto 1fr;
     align-items: start;
   }
   .suite-lane-left .suite-wire {
     grid-row: 2;
   }
 
-  /* Align Pack <-> Apps wires to Collie Whistle -> UnifiedPush, Collie IM -> Barkup, and Pack -> Desktop */
+  /* Align Pack <-> Apps wires: UnifiedPush server -> UnifiedPush app, Collie IM -> Barkup, Pack -> Desktop */
   .suite-lane-right {
-    grid-template-rows: 375px auto 26px auto 1fr auto 74px;
+    grid-template-rows: 410px auto 1fr auto 36px auto 52px;
     align-items: center;
   }
   .suite-lane-right .suite-wire.is-push { grid-row: 2; }
