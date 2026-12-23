@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaViewerScreen__remove_attachment">ਅਟੈਚਮੈਂਟ ਹਟਾਓ, ਸੁਨੇਹਾ ਰੱਖੋ</string>
+    <string name="MediaViewerScreen__remove_attachment_title">ਅਟੈਚਮੈਂਟ ਹਟਾਉਣਾ ਹੈ?</string>
+    <string name="MediaViewerScreen__remove_attachment_message">ਕੀ ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਇਸ ਦੇ ਸੁਨੇਹੇ ਵਿੱਚੋਂ ਇਹ ਅਟੈਚਮੈਂਟ ਹਟਾਉਣਾ ਹੈ? ਸੁਨੇਹਾ, ਟੈਕਸਟ ਅਤੇ ਪ੍ਰਤੀਕਿਰਿਆਵਾਂ ਅਟੈਚਮੈਂਟ ਹਟਾਏ ਜਾਣ ਦੇ ਨਿਸ਼ਾਨ ਨਾਲ ਰਹਿਣਗੇ।\n\nਇਸ ਨੂੰ ਇੱਥੇ ਵਾਪਸ ਨਹੀਂ ਲਿਆ ਜਾ ਸਕਦਾ। ਹੋਰ ਡਿਵਾਈਸਾਂ \'ਤੇ, ਹੋਰ ਸੁਨੇਹਿਆਂ ਵਿੱਚ, ਸੋਧ ਇਤਿਹਾਸ ਵਿੱਚ ਅਤੇ ਮੌਜੂਦਾ ਬੈਕਅੱਪਾਂ ਵਿੱਚ ਕਾਪੀਆਂ ਬਰਕਰਾਰ ਰਹਿਣਗੀਆਂ।</string>
+    <string name="MediaViewerScreen__remove">ਅਟੈਚਮੈਂਟ ਹਟਾਓ</string>
+    <string name="MediaViewerScreen__removing_attachment">ਅਟੈਚਮੈਂਟ ਹਟਾਇਆ ਜਾ ਰਿਹਾ ਹੈ</string>
+</resources>

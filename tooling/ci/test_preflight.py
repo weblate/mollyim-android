@@ -129,6 +129,12 @@ class PreflightTests(unittest.TestCase):
             self.assertTrue(preflight.check_v4_contract_manifest())
         self.assertIn("PASS: CollieSocket encrypted push v4 manifest", output.getvalue())
 
+    def test_pinned_backup_offer_contract_manifest_passes(self):
+        output = io.StringIO()
+        with redirect_stdout(output):
+            self.assertTrue(preflight.check_backup_offer_manifest())
+        self.assertIn("PASS: CollieSocket backup offer v1 manifest", output.getvalue())
+
     def test_tampered_v4_contract_artifact_fails_preflight(self):
         with TemporaryDirectory() as temporary:
             root = Path(temporary) / preflight.V4_CONTRACT_ROOT.name

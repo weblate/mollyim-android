@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaViewerScreen__remove_attachment">Hapus lampiran, simpan pesan</string>
+    <string name="MediaViewerScreen__remove_attachment_title">Hapus lampiran?</string>
+    <string name="MediaViewerScreen__remove_attachment_message">Hapus lampiran ini dari pesannya di perangkat ini? Pesan, teks, dan reaksi akan tetap ada dengan tanda bahwa lampiran telah dihapus.\n\nTindakan ini tidak dapat dibatalkan di sini. Salinan di perangkat lain, di pesan lain, di riwayat edit, dan di cadangan yang ada tetap disimpan.</string>
+    <string name="MediaViewerScreen__remove">Hapus lampiran</string>
+    <string name="MediaViewerScreen__removing_attachment">Menghapus lampiran</string>
+</resources>

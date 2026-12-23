@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaViewerScreen__remove_attachment">Pašalinti priedą, palikti žinutę</string>
+    <string name="MediaViewerScreen__remove_attachment_title">Pašalinti priedą?</string>
+    <string name="MediaViewerScreen__remove_attachment_message">Pašalinti šį priedą iš žinutės šiame įrenginyje? Žinutė, tekstas ir reakcijos liks su žyma, kad priedas pašalintas.\n\nČia to nebegalėsite atšaukti. Kopijos kituose įrenginiuose, kitose žinutėse, redagavimo istorijoje ir esamose atsarginėse kopijose bus išsaugotos.</string>
+    <string name="MediaViewerScreen__remove">Pašalinti priedą</string>
+    <string name="MediaViewerScreen__removing_attachment">Priedas šalinamas</string>
+</resources>

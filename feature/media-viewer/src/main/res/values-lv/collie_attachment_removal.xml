@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaViewerScreen__remove_attachment">Noņemt pielikumu, saglabāt ziņu</string>
+    <string name="MediaViewerScreen__remove_attachment_title">Noņemt pielikumu?</string>
+    <string name="MediaViewerScreen__remove_attachment_message">Vai noņemt šo pielikumu no ziņas šajā ierīcē? Ziņa, teksts un reakcijas paliks ar atzīmi, ka pielikums ir noņemts.\n\nŠeit to nevar atsaukt. Kopijas citās ierīcēs, citās ziņās, rediģēšanas vēsturē un esošajās rezerves kopijās tiks saglabātas.</string>
+    <string name="MediaViewerScreen__remove">Noņemt pielikumu</string>
+    <string name="MediaViewerScreen__removing_attachment">Noņem pielikumu</string>
+</resources>

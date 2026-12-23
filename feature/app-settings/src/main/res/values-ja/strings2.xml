@@ -18,6 +18,6 @@
     <string name="preferences_appearance__navigation_bar">ナビゲーションバー</string>
     <string name="HelpSettingsFragment_for_updates_please_check_your_app_store">アップデートはアプリストアをご確認ください。このバージョンには、アプリ内の更新機能が含まれていません。</string>
     <string name="EnableAppUpdatesMegaphone_check_for_updates">アップデートを確認</string>
-    <string name="AppUpdatesSettingsFragment__last_checked_s">最終更新日：%s</string>
+    <string name="AppUpdatesSettingsFragment__last_checked_s">最終確認：%s</string>
     <string name="preferences_network__check_connection">接続の確認</string>
 </resources>

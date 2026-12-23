@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaViewerScreen__remove_attachment">Ukloni privitak, zadrži poruku</string>
+    <string name="MediaViewerScreen__remove_attachment_title">Ukloniti privitak?</string>
+    <string name="MediaViewerScreen__remove_attachment_message">Ukloniti ovaj privitak iz poruke na ovom uređaju? Poruka, tekst i reakcije ostat će s oznakom o uklonjenom privitku.\n\nOvo se ovdje ne može poništiti. Kopije na drugim uređajima, u drugim porukama, u povijesti uređivanja i u postojećim sigurnosnim kopijama bit će zadržane.</string>
+    <string name="MediaViewerScreen__remove">Ukloni privitak</string>
+    <string name="MediaViewerScreen__removing_attachment">Uklanjanje privitka</string>
+</resources>

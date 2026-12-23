@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaViewerScreen__remove_attachment">Anhang entfernen, Nachricht behalten</string>
+    <string name="MediaViewerScreen__remove_attachment_title">Anhang entfernen?</string>
+    <string name="MediaViewerScreen__remove_attachment_message">Diesen Anhang auf diesem Gerät aus der Nachricht entfernen? Die Nachricht, der Text und die Reaktionen bleiben mit dem Hinweis erhalten, dass der Anhang entfernt wurde.\n\nDies kann hier nicht rückgängig gemacht werden. Kopien auf anderen Geräten, in anderen Nachrichten, im Bearbeitungsverlauf und in bestehenden Backups bleiben erhalten.</string>
+    <string name="MediaViewerScreen__remove">Anhang entfernen</string>
+    <string name="MediaViewerScreen__removing_attachment">Anhang wird entfernt</string>
+</resources>

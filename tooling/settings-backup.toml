@@ -409,7 +409,7 @@ owner = "account"
 v2_backup = false
 device_export = false
 match_keys = ["collie.barkup.*"]
-reason = "Device-bound Barkup enrollment credentials, device ID, schedule, and sync status; must be re-paired per device"
+reason = "Device-bound Barkup enrollment credentials, device ID, schedule, sync status, and whether a computer may ask this phone to connect; must be re-paired per device"
 
 [settings."unifiedpush.state"]
 layer = "unifiedpush"
@@ -418,7 +418,7 @@ owner = "account"
 v2_backup = false
 device_export = false
 match_keys = ["mollysocket.*", "up.*"]
-reason = "Device-bound relay credentials, push endpoints, encryption keys, epochs, and replay protection state"
+reason = "Device-bound relay credentials, push endpoints, encryption keys, epochs, and replay protection state, including the IDs of backup offers already shown"
 
 [settings."unifiedpush.locked_state"]
 layer = "unifiedpush"
@@ -560,3 +560,12 @@ v2_backup = false
 device_export = false
 match_keys = ["up.remoteErase.pairing"]
 reason = "This phone's private pairing with the owner's computer; another install must pair on its own"
+
+[settings."collie_speechdog_unofficial_approval"]
+layer = "voice-transcription"
+storage = "shared_prefs"
+owner = "installation"
+v2_backup = false
+device_export = false
+match_keys = ["collie_speechdog_unofficial_approval"]
+reason = "Device-local explicit consent to use an unofficially signed SpeechDog APK, bound to this installation's package name, signing certificate digest, and firstInstallTime"

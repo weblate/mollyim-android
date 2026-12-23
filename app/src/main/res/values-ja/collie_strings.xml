@@ -90,4 +90,12 @@
     <string name="ConversationSettings__collie_section_title">Collie</string>
     <string name="ConversationSettings__collie_section_footer">これらの設定は、この端末のこのチャットにのみ適用されます。</string>
     <string name="CollieStarredMessages__unstar">スターを解除</string>
+    <string name="Conversation_history_scrubber">会話履歴の位置</string>
+    <string name="PassphrasePromptActivity_device_must_be_unlocked">端末のロックを解除してから、もう一度お試しください。</string>
+    <string name="PassphrasePromptActivity_key_unavailable">パスフレーズのキーにアクセスできませんでした。もう一度お試しください。</string>
+    <string name="PassphrasePromptActivity_persistence_uncertain">Collieはパスフレーズの状態を確認できませんでした。アプリをいったん閉じて開き直してから、もう一度お試しください。</string>
+    <string name="PassphrasePromptActivity_persistence_failed">Collieはパスフレーズの変更を保存できませんでした。以前のパスフレーズ設定は変更されていません。もう一度お試しください。</string>
+    <string name="CollieNotificationChannel_reactions">リアクション</string>
+    <string name="ChatColorSelectionFragment__system">システム</string>
+    <string name="AvatarPickerFragment__file">ファイル</string>
 </resources>

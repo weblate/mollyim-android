@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaViewerScreen__remove_attachment">Odebrat přílohu, zachovat zprávu</string>
+    <string name="MediaViewerScreen__remove_attachment_title">Odebrat přílohu?</string>
+    <string name="MediaViewerScreen__remove_attachment_message">Odebrat tuto přílohu ze zprávy na tomto zařízení? Zpráva, text a reakce zůstanou se značkou odebrané přílohy.\n\nTuto akci zde nelze vrátit zpět. Kopie na jiných zařízeních, v jiných zprávách, v historii úprav a ve stávajících zálohách zůstanou zachovány.</string>
+    <string name="MediaViewerScreen__remove">Odebrat přílohu</string>
+    <string name="MediaViewerScreen__removing_attachment">Odebírání přílohy</string>
+</resources>

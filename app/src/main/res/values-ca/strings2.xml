@@ -42,7 +42,7 @@
     <string name="arrays__tor_via_orbot">TOR a través de Orbot</string>
     <string name="preferences__beta_versions_are_intended_for_testing_purposes_and_may_contain_bugs">Les versions beta són versions de prova i poden contenir errors</string>
     <string name="preferences__periodically_check_for_new_releases_and_ask_to_install_them">Comprovar periòdicament si hi ha noves versions i demanar que s\'instal·lin</string>
-    <string name="WipeMemoryService_secure_wipe_in_progress">Formatació segura en curs</string>
+    <string name="WipeMemoryService_secure_wipe_in_progress">Esborrat segur en curs</string>
     <string name="PassphraseCreateActivity_now_you_can_set_a_passphrase_to_encrypt_the_database">Ara podeu definir una contrasenya per a encriptar la base de dades. Fins que no es desbloquegi, Collie no pot rebre notificacions ni trucades. Això ajuda a protegir les dades dels dispositius perduts o robats.</string>
     <string name="ApplicationPreferencesActivity_network_summary">Servidor intermediari %1$s</string>
     <string name="enter_device_link_dialog__if_your_phone_cant_scan_the_qr_code_you_can_manually_enter_the_link_encoded_in_the_qr_code">Si el teu dispositiu no pot escanejar el codi QR, pots introduir manualment l\'enllaç codificat en el codi QR.</string>
@@ -72,7 +72,7 @@
     <string name="prompt_passphrase_activity__molly_is_locked">Collie està blocat</string>
     <string name="app_icon_label_moon">Lluna</string>
     <string name="app_icon_label_music">Música</string>
-    <string name="DozeReminder_allow_molly_to_deliver_timely_notifications">Permet que Collie envii notificacions puntuals, fins i tot quan el vostre dispositiu es trobi en espera.</string>
+    <string name="DozeReminder_allow_molly_to_deliver_timely_notifications">Permet que Collie enviï notificacions a temps, fins i tot quan el vostre dispositiu es trobi en espera.</string>
     <string name="DozeReminder_disable_battery_restrictions">Deshabilita les restriccions de la bateria</string>
     <string name="preferences__follow_system">Mimetitza el sistema</string>
     <string name="MollySocketLink_experienced_a_network_error_please_try_again">S\'ha produït un error de xarxa. Si us plau, torneu-ho a provar.</string>

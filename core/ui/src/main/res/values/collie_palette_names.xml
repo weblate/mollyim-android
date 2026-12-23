@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Name of a blue app color palette -->
+    <string name="user_palette_name_blue_tonal_spot">Blue</string>
+    <!-- Name of a teal (blue-green) app color palette -->
+    <string name="user_palette_name_teal_vibrant">Teal</string>
+    <!-- Name of a plum (purple) app color palette with sage green and olive accents -->
+    <string name="user_palette_name_plum_expressive">Plum</string>
+    <!-- Name of a gray-blue app color palette with muted colors -->
+    <string name="user_palette_name_slate_neutral">Slate</string>
+</resources>

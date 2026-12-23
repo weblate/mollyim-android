@@ -748,7 +748,7 @@
     <!-- App settings row that opens internal-only preferences -->
     <string name="AppSettingsScreen__internal_preferences">Iekšējās preferences</string>
     <!-- App settings row that opens linked devices -->
-    <string name="AppSettingsScreen__linked_devices">Piesaistās ierīces</string>
+    <string name="AppSettingsScreen__linked_devices">Piesaistītās ierīces</string>
     <!-- App settings row that opens notification settings -->
     <string name="AppSettingsScreen__notifications">Paziņojumi</string>
     <!-- App settings row that opens payments -->

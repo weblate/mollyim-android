@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaViewerScreen__remove_attachment">Rimuovi allegato, mantieni messaggio</string>
+    <string name="MediaViewerScreen__remove_attachment_title">Rimuovere l\'allegato?</string>
+    <string name="MediaViewerScreen__remove_attachment_message">Rimuovere questo allegato dal messaggio su questo dispositivo? Il messaggio, il testo e le reazioni resteranno, con un\'indicazione di allegato rimosso.\n\nQui questa azione non può essere annullata. Le copie su altri dispositivi, in altri messaggi, nella cronologia delle modifiche e nei backup esistenti vengono conservate.</string>
+    <string name="MediaViewerScreen__remove">Rimuovi allegato</string>
+    <string name="MediaViewerScreen__removing_attachment">Rimozione dell\'allegato</string>
+</resources>

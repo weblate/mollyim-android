@@ -19,18 +19,18 @@ import org.signal.core.util.concurrent.SignalExecutors
 @Config(manifest = Config.NONE, application = Application::class)
 class TranscriptionCleanupTest {
   @Test fun `reserved teardown remains bounded and recovers after blocked work`() {
-    val entered = CountDownLatch(ScribeTeardownSlots.CAPACITY)
+    val entered = CountDownLatch(SpeechDogTeardownSlots.CAPACITY)
     val release = CountDownLatch(1)
-    val finished = CountDownLatch(ScribeTeardownSlots.CAPACITY)
-    val reservations = (1..ScribeTeardownSlots.CAPACITY).map { requireNotNull(ScribeTeardownSlots.reserve()) }
+    val finished = CountDownLatch(SpeechDogTeardownSlots.CAPACITY)
+    val reservations = (1..SpeechDogTeardownSlots.CAPACITY).map { requireNotNull(SpeechDogTeardownSlots.reserve()) }
     try {
       reservations.forEach { it.submit { entered.countDown(); try { release.await() } finally { finished.countDown() } } }
       assertTrue(entered.await(10, TimeUnit.SECONDS))
-      assertTrue(ScribeTeardownSlots.reserve() == null)
+      assertTrue(SpeechDogTeardownSlots.reserve() == null)
     } finally { release.countDown(); assertTrue(finished.await(10, TimeUnit.SECONDS)) }
     val deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(10)
-    var recovered: ScribeTeardownSlots.Reservation? = null
-    while (recovered == null && System.nanoTime() < deadline) { recovered = ScribeTeardownSlots.reserve(); if (recovered == null) Thread.yield() }
+    var recovered: SpeechDogTeardownSlots.Reservation? = null
+    while (recovered == null && System.nanoTime() < deadline) { recovered = SpeechDogTeardownSlots.reserve(); if (recovered == null) Thread.yield() }
     assertTrue(recovered != null)
     recovered?.release()
   }
@@ -48,25 +48,25 @@ class TranscriptionCleanupTest {
   }
 
   @Test fun `production cleanup saturation is bounded and does not occupy shared executor`() {
-    val entered = CountDownLatch(ScribeCleanupDispatcher.WORKERS)
+    val entered = CountDownLatch(SpeechDogCleanupDispatcher.WORKERS)
     val release = CountDownLatch(1)
-    val finished = CountDownLatch(ScribeCleanupDispatcher.WORKERS + ScribeCleanupDispatcher.QUEUE_CAPACITY)
+    val finished = CountDownLatch(SpeechDogCleanupDispatcher.WORKERS + SpeechDogCleanupDispatcher.QUEUE_CAPACITY)
     val shared = CountDownLatch(1)
     try {
-      repeat(ScribeCleanupDispatcher.WORKERS) {
-        assertTrue(ScribeCleanupDispatcher.submit(Runnable { entered.countDown(); try { release.await() } finally { finished.countDown() } }))
+      repeat(SpeechDogCleanupDispatcher.WORKERS) {
+        assertTrue(SpeechDogCleanupDispatcher.submit(Runnable { entered.countDown(); try { release.await() } finally { finished.countDown() } }))
       }
       assertTrue(entered.await(10, TimeUnit.SECONDS))
-      repeat(ScribeCleanupDispatcher.QUEUE_CAPACITY) { assertTrue(ScribeCleanupDispatcher.submit(Runnable { finished.countDown() })) }
-      assertFalse(ScribeCleanupDispatcher.submit(Runnable { error("Rejected cleanup must not run") }))
+      repeat(SpeechDogCleanupDispatcher.QUEUE_CAPACITY) { assertTrue(SpeechDogCleanupDispatcher.submit(Runnable { finished.countDown() })) }
+      assertFalse(SpeechDogCleanupDispatcher.submit(Runnable { error("Rejected cleanup must not run") }))
       val context = mockk<Context>(relaxed = true)
       every { context.applicationContext } returns context
-      val listener = mockk<ScribeBinding.Listener>(relaxed = true)
-      val binding = ScribeBinding(context, mockk(relaxed = true), { it.run() }, listener)
-      fun field(name: String) = ScribeBinding::class.java.getDeclaredField(name).apply { isAccessible = true }
+      val listener = mockk<SpeechDogBinding.Listener>(relaxed = true)
+      val binding = SpeechDogBinding(context, mockk(relaxed = true), { it.run() }, listener)
+      fun field(name: String) = SpeechDogBinding::class.java.getDeclaredField(name).apply { isAccessible = true }
       field("bound").setBoolean(binding, true)
       field("receiverRegistered").setBoolean(binding, true)
-      ScribeBinding::class.java.getDeclaredMethod("scheduleClose").apply { isAccessible = true }.invoke(binding)
+      SpeechDogBinding::class.java.getDeclaredMethod("scheduleClose").apply { isAccessible = true }.invoke(binding)
       verify(exactly = 1) { context.unbindService(any()) }
       verify(exactly = 1) { context.unregisterReceiver(any()) }
       verify(exactly = 1) { listener.onDisconnected() }

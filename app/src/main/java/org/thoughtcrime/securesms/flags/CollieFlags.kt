@@ -14,7 +14,7 @@ object CollieFlags {
     get() = BuildConfig.TRAILBLAZER_BETA
 
   val settingsBackup: Boolean
-    get() = BuildConfig.TRAILBLAZER_BETA
+    get() = true
 
   /** Enables Material You and user-selected app appearance choices in both Collie editions. */
   val userTheming: Boolean
@@ -33,15 +33,15 @@ object CollieFlags {
   val projectLog: Boolean
     get() = true
 
-  /** Shows group admission controls in TrailBlazer Beta; saved restrictive policies remain enforced. */
+  /** Enables group admission controls in both Collie editions; saved restrictive policies remain enforced. */
   val groupAdmission: Boolean
-    get() = BuildConfig.TRAILBLAZER_BETA
+    get() = true
 
   val hardeningSettings: Boolean
     get() = true
 
   val attachmentRemoval: Boolean
-    get() = BuildConfig.TRAILBLAZER_BETA
+    get() = true
 
   val barkupRemoteBackup: Boolean
     get() = BuildConfig.TRAILBLAZER_BETA
@@ -54,37 +54,37 @@ object CollieFlags {
   val voiceTranscription: Boolean
     get() = BuildConfig.TRAILBLAZER_BETA
 
-  /** Centralized Beta gate for the Dynamic System chat bubble color option. */
+  /** Enables the Dynamic System chat bubble color option in both Collie editions. */
   val systemChatColor: Boolean
-    get() = BuildConfig.TRAILBLAZER_BETA
+    get() = true
 
-  /** Centralized Beta gate for Bluetooth voice-note microphone input. */
+  /** Enables Bluetooth voice-note microphone input in both Collie editions. */
   val bluetoothVoiceNoteInput: Boolean
-    get() = BuildConfig.TRAILBLAZER_BETA
+    get() = true
 
-  /** Gates on-demand calling assets and call permission controls in TrailBlazer Beta. */
+  /** Enables on-demand calling assets and call permission controls in both Collie editions. */
   val callSafety: Boolean
-    get() = BuildConfig.TRAILBLAZER_BETA
+    get() = true
 
-  /** Gates Smart Chat Tabs rules, catch-all tab, and rule editor in TrailBlazer Beta. */
+  /** Enables Smart Chat Tabs rules, catch-all tab, and rule editor in both Collie editions. */
   val smartChatTabs: Boolean
-    get() = BuildConfig.TRAILBLAZER_BETA
+    get() = true
 
-  /** Gates criteria rule builder engine evaluations in TrailBlazer Beta. */
+  /** Enables criteria rule builder engine evaluations in both Collie editions. */
   val criteriaRuleBuilder: Boolean
-    get() = BuildConfig.TRAILBLAZER_BETA
+    get() = true
 
-  /** Gates global and per-chat text filters in TrailBlazer Beta. */
+  /** Enables global and per-chat text filters in both Collie editions. */
   val textFilters: Boolean
-    get() = BuildConfig.TRAILBLAZER_BETA
+    get() = true
 
   /** Gates random username nickname generation in TrailBlazer Beta. */
   val generateUsernameNickname: Boolean
     get() = BuildConfig.TRAILBLAZER_BETA
 
-  /** Gates importing still-image sticker packs in TrailBlazer Beta. */
+  /** Enables importing still-image sticker packs in both Collie editions. */
   val stillStickerPackImport: Boolean
-    get() = BuildConfig.TRAILBLAZER_BETA
+    get() = true
 
   /** Gates expiring local conversation timer notices in TrailBlazer Beta. */
   val eventRetention: Boolean
@@ -94,37 +94,37 @@ object CollieFlags {
   val usbLock: Boolean
     get() = BuildConfig.TRAILBLAZER_BETA
 
-  /** Gates prompt cleanup of deleted-message data in TrailBlazer Beta. */
+  /** Enables prompt cleanup of deleted-message data in both Collie editions. */
   val deletedMessageCleanup: Boolean
-    get() = BuildConfig.TRAILBLAZER_BETA
+    get() = true
 
-  /** Gates selective media categories when creating local backups in TrailBlazer Beta. */
+  /** Enables selective media categories when creating local backups in both Collie editions. */
   val backupMediaSelection: Boolean
-    get() = BuildConfig.TRAILBLAZER_BETA
+    get() = true
 
-  /** Gates changing the on-device backup folder while backups stay on in TrailBlazer Beta. */
+  /** Enables changing the on-device backup folder while backups stay on in both Collie editions. */
   val backupFolderChange: Boolean
-    get() = BuildConfig.TRAILBLAZER_BETA
+    get() = true
 
-  /** Gates toggling audio focus requests during voice-note recording in TrailBlazer Beta. */
+  /** Enables toggling audio focus requests during voice-note recording in both Collie editions. */
   val voiceNoteAudioFocus: Boolean
-    get() = BuildConfig.TRAILBLAZER_BETA
+    get() = true
 
-  /** Gates choosing chat attachments from external Android gallery pickers in TrailBlazer Beta. */
+  /** Enables choosing chat attachments from external Android gallery pickers in both Collie editions. */
   val externalChatGallery: Boolean
-    get() = BuildConfig.TRAILBLAZER_BETA
+    get() = true
 
-  /** Gates multi-select sharing from storage media overview in TrailBlazer Beta. */
+  /** Enables multi-select sharing from storage media overview in both Collie editions. */
   val shareSelectedStorageMedia: Boolean
-    get() = BuildConfig.TRAILBLAZER_BETA
+    get() = true
 
   /** Gates the fast-scroll conversation history scrubber in TrailBlazer Beta. */
   val conversationHistoryScrubber: Boolean
     get() = BuildConfig.TRAILBLAZER_BETA
 
-  /** Gates picking profile/group avatars from the system file picker in TrailBlazer Beta. */
+  /** Enables picking profile/group avatars from the system file picker in both Collie editions. */
   val externalAvatarPicker: Boolean
-    get() = BuildConfig.TRAILBLAZER_BETA
+    get() = true
 
   /** Gates pause/resume during locked voice-note recording. */
   val voiceNoteRecordingPause: Boolean
@@ -138,13 +138,13 @@ object CollieFlags {
   val configurableReplySwipe: Boolean
     get() = BuildConfig.TRAILBLAZER_BETA
 
-  /** Gates custom day-count message retention in TrailBlazer Beta. */
+  /** Enables custom day-count message retention in both Collie editions. */
   val customMessageRetention: Boolean
-    get() = BuildConfig.TRAILBLAZER_BETA
+    get() = true
 
-  /** Gates custom hex seed theme color selection in TrailBlazer Beta. */
+  /** Enables custom hex seed theme color selection in both Collie editions. */
   val customAppearanceColor: Boolean
-    get() = BuildConfig.TRAILBLAZER_BETA
+    get() = true
 
   /** Gates disabling swipe-to-archive in conversation list settings in TrailBlazer Beta. */
   val disableSwipeToArchive: Boolean
@@ -170,9 +170,9 @@ object CollieFlags {
   val howlEncryptedDebugLogs: Boolean
     get() = BuildConfig.TRAILBLAZER_BETA
 
-  /** Gates process-isolated decoding for V2 conversation image thumbnails in TrailBlazer Beta. */
+  /** Enables process-isolated decoding for V2 conversation image thumbnails in both Collie editions. */
   val isolatedImageThumbnails: Boolean
-    get() = BuildConfig.TRAILBLAZER_BETA
+    get() = true
 
   /** Gates per-chat, device-local text-only and media-restriction mode in TrailBlazer Beta. */
   val textOnlyMode: Boolean
@@ -185,9 +185,9 @@ object CollieFlags {
   val multipleAccounts: Boolean
     get() = BuildConfig.TRAILBLAZER_BETA
 
-  /** Gates expanded multi-row message reactions and message-sender pill highlighting in TrailBlazer Beta. */
+  /** Enables expanded multi-row message reactions and message-sender pill highlighting in both Collie editions. */
   val expandedMessageReactions: Boolean
-    get() = BuildConfig.TRAILBLAZER_BETA
+    get() = true
 
   /** Gates configurable reaction notification channels, emoji classes, and per-chat/profile overrides in TrailBlazer Beta. */
   val reactionNotificationRules: Boolean

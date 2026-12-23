@@ -90,4 +90,12 @@
     <string name="ConversationSettings__collie_section_title">Collie</string>
     <string name="ConversationSettings__collie_section_footer">بۇ تەڭشەكلەر پەقەت بۇ ئۈسكۈنىدىكى بۇ پاراڭغىلا قوللىنىلىدۇ.</string>
     <string name="CollieStarredMessages__unstar">يۇلتۇز ئال</string>
+    <string name="Conversation_history_scrubber">سۆھبەت تارىخىدىكى ئورنى</string>
+    <string name="PassphrasePromptActivity_device_must_be_unlocked">ئۈسكۈنىڭىزنىڭ قۇلۇپىنى ئېچىپ، قايتا سىناڭ.</string>
+    <string name="PassphrasePromptActivity_key_unavailable">ئىم ئىبارە ئاچقۇچىنى زىيارەت قىلغىلى بولمىدى. قايتا سىناڭ.</string>
+    <string name="PassphrasePromptActivity_persistence_uncertain">Collie ئىم ئىبارە ھالىتىنى جەزملەشتۈرەلمىدى. قايتا سىناشتىن بۇرۇن ئەپنى تاقاپ قايتا ئېچىڭ.</string>
+    <string name="PassphrasePromptActivity_persistence_failed">Collie ئىم ئىبارە ئۆزگىرىشىنى ساقلىيالمىدى. ئالدىنقى ئىم ئىبارە تەڭشىكىڭىز ئۆزگەرمىدى؛ قايتا سىناڭ.</string>
+    <string name="CollieNotificationChannel_reactions">ئىنكاسلار</string>
+    <string name="ChatColorSelectionFragment__system">سىستېما</string>
+    <string name="AvatarPickerFragment__file">ھۆججەتلەر</string>
 </resources>

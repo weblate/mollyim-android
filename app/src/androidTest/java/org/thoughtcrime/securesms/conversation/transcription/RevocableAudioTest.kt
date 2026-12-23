@@ -15,7 +15,7 @@ import java.util.concurrent.TimeUnit
 @RunWith(AndroidJUnit4::class)
 class RevocableAudioTest {
   @After fun awaitSourceCleanup() {
-    assertTrue("source cleanup did not finish", ScribeSourceCleanupDispatcher.awaitIdle(30, TimeUnit.SECONDS))
+    assertTrue("source cleanup did not finish", SpeechDogSourceCleanupDispatcher.awaitIdle(30, TimeUnit.SECONDS))
   }
 
   @Test fun sourceFailureIsNotOrdinaryEof() {

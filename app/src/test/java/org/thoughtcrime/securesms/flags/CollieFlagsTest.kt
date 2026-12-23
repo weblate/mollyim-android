@@ -20,9 +20,33 @@ class CollieFlagsTest {
   }
 
   @Test
-  fun `group admission and attachment removal remain Beta-only`() {
-    assertThat(CollieFlags.groupAdmission).isEqualTo(BuildConfig.TRAILBLAZER_BETA)
-    assertThat(CollieFlags.attachmentRemoval).isEqualTo(BuildConfig.TRAILBLAZER_BETA)
+  fun `promoted Stable wave features are enabled in both editions`() {
+    val stableFlags = listOf(
+      CollieFlags.settingsBackup,
+      CollieFlags.groupAdmission,
+      CollieFlags.attachmentRemoval,
+      CollieFlags.systemChatColor,
+      CollieFlags.bluetoothVoiceNoteInput,
+      CollieFlags.callSafety,
+      CollieFlags.smartChatTabs,
+      CollieFlags.criteriaRuleBuilder,
+      CollieFlags.textFilters,
+      CollieFlags.stillStickerPackImport,
+      CollieFlags.deletedMessageCleanup,
+      CollieFlags.backupMediaSelection,
+      CollieFlags.backupFolderChange,
+      CollieFlags.voiceNoteAudioFocus,
+      CollieFlags.externalChatGallery,
+      CollieFlags.shareSelectedStorageMedia,
+      CollieFlags.externalAvatarPicker,
+      CollieFlags.customMessageRetention,
+      CollieFlags.customAppearanceColor,
+      CollieFlags.isolatedImageThumbnails
+    )
+
+    stableFlags.forEach { flag ->
+      assertThat(flag).isTrue()
+    }
   }
 
   @Test
@@ -41,37 +65,23 @@ class CollieFlagsTest {
   }
 
   @Test
+  fun `expanded message reactions are enabled in both editions`() {
+    assertThat(CollieFlags.expandedMessageReactions).isTrue()
+  }
+
+  @Test
   fun `all unpromoted Collie features are gated by TRAILBLAZER_BETA`() {
     val betaFlags = listOf(
-      CollieFlags.groupAdmission,
-      CollieFlags.attachmentRemoval,
       CollieFlags.barkupRemoteBackup,
       CollieFlags.inlineTranslation,
-      CollieFlags.systemChatColor,
-      CollieFlags.bluetoothVoiceNoteInput,
-      CollieFlags.callSafety,
-      CollieFlags.smartChatTabs,
-      CollieFlags.criteriaRuleBuilder,
-      CollieFlags.textFilters,
       CollieFlags.generateUsernameNickname,
-      CollieFlags.stillStickerPackImport,
       CollieFlags.eventRetention,
       CollieFlags.usbLock,
-      CollieFlags.deletedMessageCleanup,
-      CollieFlags.backupMediaSelection,
-      CollieFlags.backupFolderChange,
-      CollieFlags.voiceNoteAudioFocus,
-      CollieFlags.externalChatGallery,
-      CollieFlags.shareSelectedStorageMedia,
       CollieFlags.conversationHistoryScrubber,
-      CollieFlags.externalAvatarPicker,
       CollieFlags.groupHubs,
       CollieFlags.configurableReplySwipe,
-      CollieFlags.customMessageRetention,
-      CollieFlags.customAppearanceColor,
       CollieFlags.disableSwipeToArchive,
       CollieFlags.howlEncryptedDebugLogs,
-      CollieFlags.expandedMessageReactions,
       CollieFlags.remoteRecovery
     )
 

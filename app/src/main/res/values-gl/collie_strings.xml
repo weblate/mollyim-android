@@ -90,4 +90,12 @@
     <string name="ConversationSettings__collie_section_title">Collie</string>
     <string name="ConversationSettings__collie_section_footer">Estes axustes aplícanse só a esta conversa neste dispositivo.</string>
     <string name="CollieStarredMessages__unstar">Non destacar</string>
+    <string name="Conversation_history_scrubber">Posición no historial da conversa</string>
+    <string name="PassphrasePromptActivity_device_must_be_unlocked">Desbloquea o dispositivo e téntao de novo.</string>
+    <string name="PassphrasePromptActivity_key_unavailable">Non se puido acceder á clave da frase de paso. Téntao de novo.</string>
+    <string name="PassphrasePromptActivity_persistence_uncertain">Collie non puido confirmar o estado da frase de paso. Pecha e volve abrir a app antes de tentalo de novo.</string>
+    <string name="PassphrasePromptActivity_persistence_failed">Collie non puido gardar o cambio da frase de paso. A configuración anterior non cambiou; téntao de novo.</string>
+    <string name="CollieNotificationChannel_reactions">Reaccións</string>
+    <string name="ChatColorSelectionFragment__system">Sistema</string>
+    <string name="AvatarPickerFragment__file">Ficheiros</string>
 </resources>

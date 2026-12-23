@@ -8,7 +8,7 @@
     <string name="preferences__block_unknown">Bloquear desconhecidos</string>
     <string name="preferences__block_users_youve_never_been_in_contact_with_and_who_are_not_saved_in_your_contacts">Bloquear usuários com quem você nunca se comunicou e que não estão na sua lista de contatos.</string>
     <string name="preferences__passphrase_lock">Criptografia de banco de dados</string>
-    <string name="preferences__protect_molly_database_with_a_passphrase">Proteger o banco de dados do Collie com uma frase de recuperação</string>
+    <string name="preferences__protect_molly_database_with_a_passphrase">Proteger o banco de dados do Collie com uma frase-senha</string>
     <string name="preferences__automatic_lockdown">Bloqueio automático</string>
     <string name="preferences__device_lock_timeout">Tempo para bloqueio do dispositivo</string>
     <string name="PrivacySettingsFragment_data_at_rest">Dados em repouso</string>

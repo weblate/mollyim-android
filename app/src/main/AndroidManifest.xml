@@ -862,6 +862,16 @@
             android:theme="@style/Theme.Signal.DayNight.NoActionBar" />
 
         <activity
+            android:name=".backup.v2.barkup.offer.BackupOfferActivity"
+            android:configChanges="touchscreen|keyboard|keyboardHidden|orientation|screenLayout|screenSize"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:taskAffinity=""
+            android:theme="@style/Theme.Signal.DayNight.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
             android:name=".clockskew.ClockSkewActivity"
             android:configChanges="touchscreen|keyboard|keyboardHidden|orientation|screenLayout|screenSize"
             android:excludeFromRecents="true"
@@ -1658,6 +1668,13 @@
                 android:name="okhttp3.internal.platform.PlatformInitializer"
                 tools:node="remove" />
         </provider>
+
+        <service
+            android:name="org.thoughtcrime.securesms.glide.isolated.IsolatedThumbnailService"
+            android:exported="false"
+            android:isolatedProcess="true"
+            android:useAppZygote="true"
+            android:process=":isolatedThumbnail" />
 
     </application>
 </manifest>

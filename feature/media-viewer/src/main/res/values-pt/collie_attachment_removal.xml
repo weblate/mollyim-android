@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaViewerScreen__remove_attachment">Remover anexo, manter mensagem</string>
+    <string name="MediaViewerScreen__remove_attachment_title">Remover anexo?</string>
+    <string name="MediaViewerScreen__remove_attachment_message">Remover este anexo da mensagem neste dispositivo? A mensagem, o texto e as reações serão mantidos, com uma indicação de anexo removido.\n\nEsta ação não pode ser anulada aqui. As cópias noutros dispositivos, noutras mensagens, no histórico de edições e nas cópias de segurança existentes são mantidas.</string>
+    <string name="MediaViewerScreen__remove">Remover anexo</string>
+    <string name="MediaViewerScreen__removing_attachment">A remover anexo</string>
+</resources>

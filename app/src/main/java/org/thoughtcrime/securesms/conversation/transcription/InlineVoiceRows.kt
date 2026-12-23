@@ -1,11 +1,15 @@
 /* Copyright 2026 Collie contributors. SPDX-License-Identifier: AGPL-3.0-only */
 package org.thoughtcrime.securesms.conversation.transcription
 
+import android.app.Activity
+import android.content.Context
+import android.content.Intent
 import android.net.Uri
 import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.annotation.VisibleForTesting
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -18,54 +22,61 @@ import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.signal.core.ui.compose.theme.SignalTheme
 import org.signal.core.util.concurrent.SignalExecutors
 import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.components.voice.VoiceNotePlaybackState
+import org.thoughtcrime.securesms.database.DatabaseObserver
 import org.thoughtcrime.securesms.database.model.MessageRecord
 import org.thoughtcrime.securesms.database.model.MmsMessageRecord
-import org.thoughtcrime.securesms.database.DatabaseObserver
 import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.service.KeyCachingService
 
 /** Small boundary around the conversation's companion connection. */
 internal interface InlineVoiceController : AutoCloseable {
-  val state: StateFlow<ScribeState>
+  val state: StateFlow<SpeechDogState>
   fun bind()
   fun transcribe(source: VoiceNoteSource)
-  fun installNetwork()
-  fun installOffline(asr: Uri, vad: Uri)
   fun retry()
+  fun allowUnofficial(wrongKey: SpeechDogState.WrongKey): Boolean
 }
 
-private class RealInlineVoiceController(context: android.content.Context) : InlineVoiceController {
-  private val delegate = ScribeController(context, SignalExecutors.BOUNDED)
+private class RealInlineVoiceController(context: Context) : InlineVoiceController {
+  private val delegate = SpeechDogController(context, SignalExecutors.BOUNDED)
   override val state get() = delegate.state
   override fun bind() = delegate.bind()
   override fun transcribe(source: VoiceNoteSource) = delegate.transcribe(source)
-  override fun installNetwork() = delegate.installNetwork()
-  override fun installOffline(asr: Uri, vad: Uri) = delegate.installOffline(asr, vad)
   override fun retry() = delegate.retry()
+  override fun allowUnofficial(wrongKey: SpeechDogState.WrongKey): Boolean = delegate.allowUnofficial(wrongKey)
   override fun close() = delegate.close()
+}
+
+internal fun launchSpeechDog(context: Context) {
+  val intent = context.packageManager.getLaunchIntentForPackage(SpeechDogIdentity.PACKAGE) ?: return
+  if (context !is Activity) {
+    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+  }
+  runCatching { context.startActivity(intent) }
 }
 
 /** Owns transcript state for one conversation view, never for a recycled view holder. */
 internal class InlineVoiceRows(
   private val owner: LifecycleOwner,
   private val threadId: Long,
-  private val importModel: () -> Unit,
-  private val clearPicker: () -> Unit,
   private val seek: (Uri, Long, Long) -> Unit,
   private val confirmMedia: (() -> Unit) -> Unit = { it() },
-  private val configured: Boolean = ScribePolicy.configured().isConfigured(),
+  private val configured: Boolean = testConfiguredOverride ?: SpeechDogPolicy.configured().isConfigured(),
   private val playbackToken: (Uri) -> Pair<Long, Long> = { 0L to 0L },
   private val playbackState: LiveData<VoiceNotePlaybackState>? = null,
-  private val controllerFactory: (android.content.Context) -> InlineVoiceController = ::RealInlineVoiceController
+  private val openSpeechDog: (Context) -> Unit = ::launchSpeechDog,
+  private val controllerFactory: (Context) -> InlineVoiceController = { context ->
+    testControllerFactory?.invoke(context) ?: RealInlineVoiceController(context)
+  }
 ) : DefaultLifecycleObserver {
   private class Row(
     val source: VoiceNoteSource,
@@ -84,14 +95,13 @@ internal class InlineVoiceRows(
   private val running = mutableMapOf<VoiceNoteSource, VoiceTranscriptionState.Running>()
   private var failedSource: VoiceNoteSource? = null
   private var model by mutableStateOf<VoiceModelState>(VoiceModelState.Unavailable)
+  private var wrongKeyState: SpeechDogState.WrongKey? = null
   private var activeSource: VoiceNoteSource? = null
   private var controller: InlineVoiceController? = null
   private var collector: Job? = null
   private var generation = 0L
   private var sourceGeneration = 0L
   private var seekGeneration = 0L
-  private var pausedDownload = false
-  private var resumeDownload = false
   private var pendingSource: VoiceNoteSource? = null
   private var latestPlayback: VoiceNotePlaybackState? = null
   private val clearForLock: () -> Unit = { clear() }
@@ -188,7 +198,9 @@ internal class InlineVoiceRows(
             isOutgoing = row.isOutgoing
           )
           InlineVoiceTranscription(
-            state = state, modelState = model, messageKey = source,
+            state = state,
+            modelState = model,
+            messageKey = source,
             onTranscribe = { confirmMedia { withCurrent(root, row) { start(source) } } },
             onCancel = { if (activeSource == source) resetController() },
             onSeekToTimestamp = { position ->
@@ -201,12 +213,14 @@ internal class InlineVoiceRows(
                 }
               }
             },
-            onInstallModel = { pausedDownload = false; controller?.installNetwork() },
-            onCancelModelInstall = { pausedDownload = false; resumeDownload = false; clearPicker(); resetController() },
-            onManageModel = { if (model == VoiceModelState.Busy) controller?.retry() else resetController() },
-            onImportModel = importModel,
-            onResumeModelInstall = { pausedDownload = false; resumeDownload = true; resetController() },
-            onPauseModelInstall = { pausedDownload = true; resetController() },
+            onOpenSpeechDog = { openSpeechDog(root.context) },
+            onManageModel = { if (model == VoiceModelState.Busy || model == VoiceModelState.NeedsModel) controller?.retry() else resetController() },
+            onUseAnyway = {
+              val pending = wrongKeyState
+              if (pending != null && controller?.allowUnofficial(pending) == true) {
+                resetController()
+              }
+            },
             expanded = expanded[source] ?: false,
             onExpandedChange = { expanded[source] = it; renderVersion++ },
             transcriptionBusy = activeSource != null && activeSource != source,
@@ -238,7 +252,17 @@ internal class InlineVoiceRows(
     }
   }
 
-  fun installOffline(asr: Uri, vad: Uri) { controller?.installOffline(asr, vad) }
+  override fun onResume(owner: LifecycleOwner) {
+    if (KeyCachingService.isLocked() || !CollieFlags.voiceTranscription || !configured || rows.isEmpty() || activeSource != null) return
+    when (model) {
+      VoiceModelState.NeedsModel -> controller?.retry()
+      VoiceModelState.CompanionNotInstalled,
+      VoiceModelState.UpdateRequired,
+      is VoiceModelState.WrongKey,
+      VoiceModelState.Unavailable -> resetController()
+      else -> Unit
+    }
+  }
 
   private fun withCurrent(root: View, row: Row, action: () -> Unit) {
     val version = generation
@@ -256,7 +280,7 @@ internal class InlineVoiceRows(
     results.remove(source)
     failedSource = null
     val current = controller
-    if (!retry && current != null && current.state.value == ScribeState.Ready) current.transcribe(source)
+    if (!retry && current != null && current.state.value == SpeechDogState.Ready) current.transcribe(source)
     else { pendingSource = source; resetController(keepPending = true) }
   }
 
@@ -267,6 +291,7 @@ internal class InlineVoiceRows(
     controller?.close()
     running.clear()
     failedSource = null
+    wrongKeyState = null
     renderVersion++
     model = VoiceModelState.Checking
     if (!keepPending) { pendingSource = null; activeSource = null }
@@ -275,13 +300,13 @@ internal class InlineVoiceRows(
     controller = next
     val version = generation
     // bind() publishes Connecting synchronously; do not treat the initial, pre-bind
-    // Unavailable value as a failed connection and discard a retry or resume.
+    // Unavailable value as a failed connection and discard a retry.
     next.bind()
     collector = owner.lifecycleScope.launch {
       next.state.collectLatest { state ->
         val source = when (state) {
-          is ScribeState.Transcribing -> state.source
-          is ScribeState.Result -> state.source
+          is SpeechDogState.Transcribing -> state.source
+          is SpeechDogState.Result -> state.source
           else -> null
         }
         if (source != null) {
@@ -289,16 +314,18 @@ internal class InlineVoiceRows(
           if (!valid) { if (version == generation) resetController(); return@collectLatest }
         }
         if (version != generation || KeyCachingService.isLocked()) return@collectLatest
+        wrongKeyState = state as? SpeechDogState.WrongKey
         model = when (state) {
-          ScribeState.Connecting -> VoiceModelState.Checking
-          ScribeState.NeedsModel -> if (pausedDownload) VoiceModelState.Paused else VoiceModelState.NotInstalled
-          is ScribeState.Installing -> VoiceModelState.Installing(if (state.total > 0) state.bytes.toFloat() / state.total else null, canPause = state.phase == ScribeInstallPhase.NETWORK, activating = state.phase == ScribeInstallPhase.ACTIVATING)
-          ScribeState.Ready, is ScribeState.Transcribing, is ScribeState.Result -> VoiceModelState.Ready
-          ScribeState.Busy -> VoiceModelState.Busy
-          ScribeState.Error -> VoiceModelState.Unavailable
-          else -> VoiceModelState.Unavailable
+          SpeechDogState.Connecting -> VoiceModelState.Checking
+          SpeechDogState.NotInstalled -> VoiceModelState.CompanionNotInstalled
+          is SpeechDogState.UpdateRequired -> VoiceModelState.UpdateRequired
+          is SpeechDogState.WrongKey -> VoiceModelState.WrongKey(canUseAnyway = !state.revoked)
+          SpeechDogState.NeedsModel -> VoiceModelState.NeedsModel
+          SpeechDogState.Ready, is SpeechDogState.Transcribing, is SpeechDogState.Result -> VoiceModelState.Ready
+          SpeechDogState.Busy -> VoiceModelState.Busy
+          SpeechDogState.Error, SpeechDogState.Unavailable -> VoiceModelState.Unavailable
         }
-        if (state is ScribeState.Result) {
+        if (state is SpeechDogState.Result) {
           running.remove(state.source)
           activeSource = null
           val segments = state.segments.map { VoiceTranscriptSegment(it.text, it.startMs, it.endMs) }
@@ -308,27 +335,32 @@ internal class InlineVoiceRows(
           } else {
             VoiceTranscriptionState.Complete(segments, fullText = state.text)
           }
-        } else if (state is ScribeState.Transcribing) {
+        } else if (state is SpeechDogState.Transcribing) {
           running[state.source] = VoiceTranscriptionState.Running(streamingText = state.segments.joinToString("") { it.text })
-        } else if (state == ScribeState.Error || state == ScribeState.Unavailable) {
+        } else if (state == SpeechDogState.Error || state == SpeechDogState.Unavailable) {
           running.clear()
           failedSource = activeSource
           activeSource = null
           pendingSource = null
-          resumeDownload = false
-        } else if (state == ScribeState.NeedsModel && pendingSource != null) {
-          failedSource = pendingSource
+        } else if (
+          state == SpeechDogState.Busy ||
+          state == SpeechDogState.NeedsModel ||
+          state == SpeechDogState.NotInstalled ||
+          state is SpeechDogState.UpdateRequired ||
+          state is SpeechDogState.WrongKey
+        ) {
+          running.clear()
+          if (pendingSource != null) {
+            failedSource = pendingSource
+          }
           activeSource = null
           pendingSource = null
         }
         renderVersion++
-        if (state == ScribeState.NeedsModel && resumeDownload) { resumeDownload = false; next.installNetwork() }
-        if (state == ScribeState.Ready) {
-          pausedDownload = false
-          resumeDownload = false
+        if (state == SpeechDogState.Ready) {
           pendingSource?.let { pending ->
             val valid = withContext(Dispatchers.IO) { runCatching { pending.isCurrent() }.getOrDefault(false) }
-            if (version == generation && pendingSource == pending && activeSource == pending && !KeyCachingService.isLocked() && next.state.value == ScribeState.Ready) {
+            if (version == generation && pendingSource == pending && activeSource == pending && !KeyCachingService.isLocked() && next.state.value == SpeechDogState.Ready) {
               pendingSource = null
               if (valid) next.transcribe(pending) else resetController()
             }
@@ -347,7 +379,6 @@ internal class InlineVoiceRows(
   }
 
   private fun clear() {
-    clearPicker()
     generation++
     sourceGeneration++
     seekGeneration++
@@ -357,10 +388,9 @@ internal class InlineVoiceRows(
     controller = null
     activeSource = null
     pendingSource = null
+    wrongKeyState = null
     results.clear()
     expanded.clear()
-    pausedDownload = false
-    resumeDownload = false
     running.clear()
     failedSource = null
     latestPlayback = null
@@ -380,5 +410,15 @@ internal class InlineVoiceRows(
     VoiceTranscriptionUiSessions.remove(clearForLock)
     clear()
     owner.lifecycle.removeObserver(this)
+  }
+
+  companion object {
+    @VisibleForTesting
+    @Volatile
+    internal var testControllerFactory: ((Context) -> InlineVoiceController)? = null
+
+    @VisibleForTesting
+    @Volatile
+    internal var testConfiguredOverride: Boolean? = null
   }
 }

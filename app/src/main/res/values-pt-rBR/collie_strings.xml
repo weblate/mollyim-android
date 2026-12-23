@@ -90,4 +90,12 @@
     <string name="ConversationSettings__collie_section_title">Collie</string>
     <string name="ConversationSettings__collie_section_footer">Estas configurações se aplicam apenas a esta conversa neste dispositivo.</string>
     <string name="CollieStarredMessages__unstar">Desfavoritar</string>
+    <string name="Conversation_history_scrubber">Posição do histórico da conversa</string>
+    <string name="PassphrasePromptActivity_device_must_be_unlocked">Desbloqueie seu dispositivo e tente novamente.</string>
+    <string name="PassphrasePromptActivity_key_unavailable">Não foi possível acessar a chave da frase-senha. Tente novamente.</string>
+    <string name="PassphrasePromptActivity_persistence_uncertain">O Collie não conseguiu confirmar o estado da frase-senha. Feche e reabra o aplicativo antes de tentar novamente.</string>
+    <string name="PassphrasePromptActivity_persistence_failed">O Collie não conseguiu salvar a alteração da frase-senha. Sua configuração anterior da frase-senha não foi alterada; tente novamente.</string>
+    <string name="CollieNotificationChannel_reactions">Reações</string>
+    <string name="ChatColorSelectionFragment__system">Sistema</string>
+    <string name="AvatarPickerFragment__file">Arquivos</string>
 </resources>

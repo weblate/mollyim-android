@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="LinkAccountScreen__link_this_device">Ennek az eszköznek a társítása</string>
+    <string name="LinkAccountScreen__copy_linking_code">Társítási kód másolása</string>
+    <string name="LinkAccountScreen__code_copied">Kód másolva</string>
+    <string name="LinkAccountScreen__paste_linking_code_instructions">Beolvasás helyetti beillesztéshez nyisd meg a Collie Beállítások menüjét az elsődleges telefonodon, majd: „Társított eszközök” → „Új eszköz összekapcsolása” → „Társítás kóddal”.</string>
+    <string name="LinkAccountScreen__keep_linking_code_open">Tartsd nyitva ezt a képernyőt. A kódok lejárnak, ezért szükség esetén másolj újat. Csak a saját eszközöd társításához használd ezt a kódot.</string>
+    <string name="LinkAccountScreen__mirror">QR megjelenítése számítógépen</string>
+    <string name="LinkAccountScreen__mirror_scan">Olvasd be az ideiglenes kódot a Collie Packben a saját megbízható számítógépeden. Ezzel elküldöd a társítási kódodat annak a számítógépnek.</string>
+    <string name="LinkAccountScreen__mirror_permission">Engedélyezd a kamera-hozzáférést a Collie Pack ideiglenes kódjának beolvasásához.</string>
+    <string name="LinkAccountScreen__mirror_failed">Nem sikerült megjeleníteni a kódot. Ellenőrizd, hogy mindkét eszköz ugyanazon a Wi-Fi-n van-e, és olvass be egy új Collie Pack-kódot.</string>
+    <string name="LinkAccountScreen__mirror_sending">Társítási kód küldése…</string>
+    <string name="LinkAccountScreen__mirror_sent">Ellenőrizd, hogy a Collie Pack ezt mutatja-e: %1$s. Ha megegyezik, nyisd meg a Molly-t vagy a Signalt ezen a telefonon, és olvasd be az új QR-kódot a Társított eszközök alatt. Ezután térj vissza a Collie-ba.</string>
+    <string name="LinkAccountScreen__open_primary_app">Nyisd meg a Molly-t, a Signalt vagy a Collie-t az elsődleges telefonodon.</string>
+    <string name="LinkAccountScreen__open_primary_settings">Koppints a profilképedre a Beállítások megnyitásához.</string>
+    <string name="LinkAccountScreen__scan_from_primary">A „Társított eszközök” alatt koppints a + gombra, és olvasd be a QR-kódot. Ezen a telefonon először használd a „QR megjelenítése számítógépen” lehetőséget.</string>
+</resources>

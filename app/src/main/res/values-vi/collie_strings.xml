@@ -90,4 +90,12 @@
     <string name="ConversationSettings__collie_section_title">Collie</string>
     <string name="ConversationSettings__collie_section_footer">Các cài đặt này chỉ áp dụng cho cuộc trò chuyện này trên thiết bị này.</string>
     <string name="CollieStarredMessages__unstar">Bỏ gắn sao</string>
+    <string name="Conversation_history_scrubber">Vị trí lịch sử trò chuyện</string>
+    <string name="PassphrasePromptActivity_device_must_be_unlocked">Mở khóa thiết bị của bạn, rồi thử lại.</string>
+    <string name="PassphrasePromptActivity_key_unavailable">Không thể truy cập khóa cụm mật khẩu. Hãy thử lại.</string>
+    <string name="PassphrasePromptActivity_persistence_uncertain">Collie không thể xác nhận trạng thái cụm mật khẩu. Hãy đóng và mở lại ứng dụng trước khi thử lại.</string>
+    <string name="PassphrasePromptActivity_persistence_failed">Collie không thể lưu thay đổi cụm mật khẩu. Cài đặt cụm mật khẩu trước đó vẫn không đổi; hãy thử lại.</string>
+    <string name="CollieNotificationChannel_reactions">Cảm xúc</string>
+    <string name="ChatColorSelectionFragment__system">Hệ thống</string>
+    <string name="AvatarPickerFragment__file">Tệp</string>
 </resources>

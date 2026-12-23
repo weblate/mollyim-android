@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaViewerScreen__remove_attachment">Уклони прилог, задржи поруку</string>
+    <string name="MediaViewerScreen__remove_attachment_title">Уклонити прилог?</string>
+    <string name="MediaViewerScreen__remove_attachment_message">Уклонити овај прилог из поруке на овом уређају? Порука, текст и реакције ће остати, уз ознаку да је прилог уклоњен.\n\nОво овде не може да се опозове. Копије на другим уређајима, у другим порукама, у историји измена и у постојећим резервним копијама биће задржане.</string>
+    <string name="MediaViewerScreen__remove">Уклони прилог</string>
+    <string name="MediaViewerScreen__removing_attachment">Уклањање прилога</string>
+</resources>

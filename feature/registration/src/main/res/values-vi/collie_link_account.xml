@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="LinkAccountScreen__link_this_device">Liên kết thiết bị này</string>
+    <string name="LinkAccountScreen__copy_linking_code">Sao chép mã liên kết</string>
+    <string name="LinkAccountScreen__code_copied">Đã sao chép mã</string>
+    <string name="LinkAccountScreen__paste_linking_code_instructions">Để dán thay vì quét, mở Cài đặt của Collie trên điện thoại chính của bạn, sau đó chọn “Các thiết bị được liên kết” → “Liên kết một thiết bị mới” → “Liên kết bằng mã”.</string>
+    <string name="LinkAccountScreen__keep_linking_code_open">Giữ màn hình này mở. Mã sẽ hết hạn, vì vậy hãy sao chép mã mới nếu cần. Chỉ dùng mã này để liên kết thiết bị của chính bạn.</string>
+    <string name="LinkAccountScreen__mirror">Hiện QR trên máy tính</string>
+    <string name="LinkAccountScreen__mirror_scan">Quét mã tạm thời trong Collie Pack trên máy tính đáng tin cậy của bạn. Việc này sẽ gửi mã liên kết của bạn đến máy tính đó.</string>
+    <string name="LinkAccountScreen__mirror_permission">Cho phép truy cập máy ảnh để quét mã tạm thời trong Collie Pack.</string>
+    <string name="LinkAccountScreen__mirror_failed">Không thể hiển thị mã. Hãy kiểm tra cả hai thiết bị đều dùng chung Wi-Fi và quét mã Collie Pack mới.</string>
+    <string name="LinkAccountScreen__mirror_sending">Đang gửi mã liên kết…</string>
+    <string name="LinkAccountScreen__mirror_sent">Kiểm tra xem Collie Pack có hiện %1$s không. Nếu khớp, mở Molly hoặc Signal trên điện thoại này và quét mã QR mới trong Các thiết bị được liên kết. Sau đó quay lại Collie.</string>
+    <string name="LinkAccountScreen__open_primary_app">Mở Molly, Signal hoặc Collie trên điện thoại chính của bạn.</string>
+    <string name="LinkAccountScreen__open_primary_settings">Chạm vào ảnh đại diện để mở Cài đặt.</string>
+    <string name="LinkAccountScreen__scan_from_primary">Trong “Các thiết bị được liên kết”, chạm + và quét mã QR. Trên chính điện thoại này, hãy dùng “Hiện QR trên máy tính” trước.</string>
+</resources>

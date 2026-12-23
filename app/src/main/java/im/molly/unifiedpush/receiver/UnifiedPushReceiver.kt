@@ -30,6 +30,7 @@ import org.signal.core.util.concurrent.SignalExecutors
 import org.signal.core.util.logging.Log
 import org.signal.core.util.eventbus.EventBus
 import org.signal.storage.keyvalue.KeyValuePersistenceException
+import org.thoughtcrime.securesms.backup.v2.barkup.offer.BackupOffers
 import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.thoughtcrime.securesms.events.PushServiceEvent
 import org.thoughtcrime.securesms.gcm.FcmFetchManager
@@ -856,11 +857,11 @@ class UnifiedPushReceiver : MessagingReceiver() {
         val committed = commitPendingEndpoint(context) ?: return@execute
         if (committed.value == null) return@execute
         publishPendingEndpointEffects(context, committed)
-        synchronized(UnifiedPushLifecycle.monitor) {
+        RemoteErase.ifDistributorUnneeded {
           if (committed.value.unregisteredInstance == instance &&
             UnifiedPushLifecycle.isCurrentGeneration(committed.generation) && LockedPushState.peekPending(context) == null &&
             UnifiedPush.getSavedDistributor(context) == ownerDistributor &&
-            UnifiedPush.getAckDistributor(context) == ownerDistributor && !RemoteErase.needsDistributor()) {
+            UnifiedPush.getAckDistributor(context) == ownerDistributor) {
             UnifiedPush.forceRemoveDistributor(context)
           }
         }
@@ -974,6 +975,7 @@ class UnifiedPushReceiver : MessagingReceiver() {
       return
     }
     routeCandidateAcknowledgment(context, instance)
+    if (BackupOffers.handleIncomingMessage(message, instance)) return
     if (org.thoughtcrime.securesms.flags.CollieFlags.remoteRecovery && RemoteRecoveryHandler.handleIncomingMessage(context, message, instance)) {
       return
     }

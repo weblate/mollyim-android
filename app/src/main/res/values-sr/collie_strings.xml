@@ -90,4 +90,12 @@
     <string name="ConversationSettings__collie_section_title">Collie</string>
     <string name="ConversationSettings__collie_section_footer">Ова подешавања важе само за ово ћаскање на овом уређају.</string>
     <string name="CollieStarredMessages__unstar">Уклони звездицу</string>
+    <string name="Conversation_history_scrubber">Положај у историји ћаскања</string>
+    <string name="PassphrasePromptActivity_device_must_be_unlocked">Откључајте уређај, па покушајте поново.</string>
+    <string name="PassphrasePromptActivity_key_unavailable">Није могућ приступ кључу лозинке. Покушајте поново.</string>
+    <string name="PassphrasePromptActivity_persistence_uncertain">Collie није могао да потврди стање лозинке. Затворите и поново отворите апликацију пре новог покушаја.</string>
+    <string name="PassphrasePromptActivity_persistence_failed">Collie није могао да сачува промену лозинке. Претходно подешавање лозинке је непромењено; покушајте поново.</string>
+    <string name="CollieNotificationChannel_reactions">Реакције</string>
+    <string name="ChatColorSelectionFragment__system">Систем</string>
+    <string name="AvatarPickerFragment__file">Фајлови</string>
 </resources>

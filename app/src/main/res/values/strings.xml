@@ -390,7 +390,6 @@
 
     <!-- ConversationActivity -->
     <string name="ConversationActivity_add_attachment">Add attachment</string>
-    <string name="Conversation_history_scrubber">Conversation history position</string>
     <!-- Accessibility text associated with image button to send an edited message. -->
     <string name="ConversationActivity_send_edit">Send edit</string>
     <string name="ConversationActivity_compose_message">Compose message</string>
@@ -2092,10 +2091,6 @@
     <string mollyify="true" name="PassphrasePromptActivity_watermark_content_description">Collie icon</string>
     <string name="PassphrasePromptActivity_ok_button_content_description">Submit passphrase</string>
     <string name="PassphrasePromptActivity_invalid_passphrase_exclamation">Invalid passphrase!</string>
-    <string name="PassphrasePromptActivity_device_must_be_unlocked">Unlock your device, then try again.</string>
-    <string name="PassphrasePromptActivity_key_unavailable">Could not access the passphrase key. Try again.</string>
-    <string name="PassphrasePromptActivity_persistence_uncertain">Collie could not confirm the passphrase state. Close and reopen the app before trying again.</string>
-    <string name="PassphrasePromptActivity_persistence_failed">Collie could not save the passphrase change. Your previous passphrase setting is unchanged; try again.</string>
     <string mollyify="true" name="PassphrasePromptActivity_unlock_signal">Unlock Collie</string>
     <!-- This is the subject line for the email that is sent to support -->
     <string mollyify="true" name="PassphrasePromptActivity_signal_android_lock_screen">Collie Android - Lock Screen</string>
@@ -3058,7 +3053,6 @@
 
     <!-- Notification Channels -->
     <string name="NotificationChannel_channel_messages">Messages</string>
-    <string name="CollieNotificationChannel_reactions">Reactions</string>
     <string name="NotificationChannel_calls">Calls</string>
     <!-- Notification channel name for notifications involving failures of some sort (eg donations, message sends, etc.) -->
     <string name="NotificationChannel_failures">Failures</string>
@@ -5081,7 +5075,6 @@
     <!-- ChatColorSelectionFragment -->
     <!-- Text shown on a circle button to indicate the app will automatically select a color for conversation bubbles for this chat. -->
     <string name="ChatColorSelectionFragment__auto">Auto</string>
-    <string name="ChatColorSelectionFragment__system">System</string>
     <string name="ChatColorSelectionFragment__use_custom_colors">Use custom colors</string>
     <string name="ChatColorSelectionFragment__chat_color">Chat color</string>
     <string name="ChatColorSelectionFragment__edit">Edit</string>
@@ -5298,7 +5291,6 @@
     <string name="AvatarPickerFragment__avatar_preview">Avatar preview</string>
     <string name="AvatarPickerFragment__camera">Camera</string>
     <string name="AvatarPickerFragment__photo">Photo</string>
-    <string name="AvatarPickerFragment__file">Files</string>
     <!-- Button label during avatar selection/creation that when tapped lets you generate an avatar from typed in text. -->
     <string name="AvatarPickerFragment__text">Text</string>
     <string name="AvatarPickerFragment__save">Save</string>

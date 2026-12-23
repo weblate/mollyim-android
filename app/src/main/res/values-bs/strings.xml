@@ -3705,7 +3705,7 @@
 
     <!-- country_selection_fragment -->
 
-    <string name="device_list_fragment__link_new_device">Uveći novi uređaj</string>
+    <string name="device_list_fragment__link_new_device">Uveži novi uređaj</string>
 
     <!-- unverified safety numbers -->
     <string name="IdentityUtil_unverified_banner_one">Vaš je sigurnosni broj sa %1$s promijenjen i više nije potvrđen</string>

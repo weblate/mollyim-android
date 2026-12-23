@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaViewerScreen__remove_attachment">Αφαίρεση συνημμένου, διατήρηση μηνύματος</string>
+    <string name="MediaViewerScreen__remove_attachment_title">Αφαίρεση συνημμένου;</string>
+    <string name="MediaViewerScreen__remove_attachment_message">Να αφαιρεθεί αυτό το συνημμένο από το μήνυμά του σε αυτήν τη συσκευή; Το μήνυμα, το κείμενο και οι αντιδράσεις θα παραμείνουν, με ένδειξη αφαίρεσης συνημμένου.\n\nΑυτό δεν μπορεί να αναιρεθεί εδώ. Τα αντίγραφα σε άλλες συσκευές, σε άλλα μηνύματα, στο ιστορικό επεξεργασιών και σε υπάρχοντα αντίγραφα ασφαλείας διατηρούνται.</string>
+    <string name="MediaViewerScreen__remove">Αφαίρεση συνημμένου</string>
+    <string name="MediaViewerScreen__removing_attachment">Αφαίρεση συνημμένου</string>
+</resources>

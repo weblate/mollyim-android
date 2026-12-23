@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaViewerScreen__remove_attachment">Eki kaldır, mesajı koru</string>
+    <string name="MediaViewerScreen__remove_attachment_title">Ek kaldırılsın mı?</string>
+    <string name="MediaViewerScreen__remove_attachment_message">Bu ek bu cihazdaki mesajından kaldırılsın mı? Mesaj, metin ve tepkiler, ekin kaldırıldığına dair bir işaretle birlikte kalır.\n\nBu işlem burada geri alınamaz. Diğer cihazlardaki, diğer mesajlardaki, düzenleme geçmişindeki ve mevcut yedeklerdeki kopyalar korunur.</string>
+    <string name="MediaViewerScreen__remove">Eki kaldır</string>
+    <string name="MediaViewerScreen__removing_attachment">Ek kaldırılıyor</string>
+</resources>

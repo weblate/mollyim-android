@@ -17,7 +17,6 @@ import android.os.PersistableBundle
 import android.provider.Settings
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -32,14 +31,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -47,11 +44,8 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
@@ -93,11 +87,9 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
-import org.signal.core.ui.compose.BottomSheets
 import org.signal.core.ui.compose.SignalIcon
 import org.signal.core.ui.compose.SignalIcons
 import org.thoughtcrime.securesms.R
-import kotlin.math.roundToInt
 
 /** A transcript fragment. [timestampMs] and [endTimestampMs] must come from the transcription result, if present. */
 data class VoiceTranscriptSegment(
@@ -119,9 +111,10 @@ sealed interface VoiceTranscriptionState {
 
 sealed interface VoiceModelState {
   data object Checking : VoiceModelState
-  data object NotInstalled : VoiceModelState
-  data class Installing(val progress: Float? = null, val canPause: Boolean = false, val activating: Boolean = false) : VoiceModelState
-  data object Paused : VoiceModelState
+  data object CompanionNotInstalled : VoiceModelState
+  data object UpdateRequired : VoiceModelState
+  data class WrongKey(val canUseAnyway: Boolean = true) : VoiceModelState
+  data object NeedsModel : VoiceModelState
   data object Ready : VoiceModelState
   data object Busy : VoiceModelState
   data object Unavailable : VoiceModelState
@@ -230,14 +223,11 @@ fun InlineVoiceTranscription(
   onTranscribe: () -> Unit,
   onCancel: () -> Unit,
   onSeekToTimestamp: (timestampMs: Long) -> Unit,
-  onInstallModel: () -> Unit,
-  onCancelModelInstall: () -> Unit,
+  onOpenSpeechDog: () -> Unit,
   onManageModel: () -> Unit,
-  onImportModel: () -> Unit,
-  onResumeModelInstall: () -> Unit,
   messageKey: Any,
   modifier: Modifier = Modifier,
-  onPauseModelInstall: (() -> Unit)? = null,
+  onUseAnyway: () -> Unit = {},
   expanded: Boolean? = null,
   onExpandedChange: ((Boolean) -> Unit)? = null,
   transcriptionBusy: Boolean = false,
@@ -250,12 +240,12 @@ fun InlineVoiceTranscription(
   var localExpanded by remember(messageKey) { mutableStateOf(false) }
   val isExpanded = expanded ?: localExpanded
   val setExpanded: (Boolean) -> Unit = { localExpanded = it; onExpandedChange?.invoke(it) }
-  var choosingModel by remember(messageKey) { mutableStateOf(false) }
+  var reviewingWrongKey by remember(messageKey) { mutableStateOf(false) }
   var copiedRecently by remember(messageKey) { mutableStateOf(false) }
 
   LaunchedEffect(modelState, messageKey) {
-    if (modelState != VoiceModelState.NotInstalled && choosingModel) {
-      choosingModel = false
+    if (modelState !is VoiceModelState.WrongKey && reviewingWrongKey) {
+      reviewingWrongKey = false
     }
   }
 
@@ -274,7 +264,7 @@ fun InlineVoiceTranscription(
   }
 
   val canTranscribe = modelState == VoiceModelState.Ready && state !is VoiceTranscriptionState.Running && !transcriptionBusy
-  val hasModelUi = modelState != VoiceModelState.Ready
+  val hasModelUi = modelState != VoiceModelState.Ready && modelState != VoiceModelState.CompanionNotInstalled
   val hasStateUi = when (state) {
     VoiceTranscriptionState.Idle -> canTranscribe
     is VoiceTranscriptionState.Running -> true
@@ -310,107 +300,75 @@ fun InlineVoiceTranscription(
         )
       }
 
-      VoiceModelState.NotInstalled -> {
-        CompactPillButton(
-          label = stringResource(R.string.CollieVoiceTranscription__install_model_short),
-          icon = SignalIcons.TextSquare,
-          contentDescription = stringResource(R.string.CollieVoiceTranscription__install_model_description),
-          colors = colors,
-          onClick = { choosingModel = true }
-        )
-      }
+      VoiceModelState.CompanionNotInstalled -> Unit
 
-      is VoiceModelState.Installing -> {
-        val statusLabel = stringResource(
-          if (modelState.activating) R.string.CollieVoiceTranscription__activating_model
-          else R.string.CollieVoiceTranscription__installing_model
-        )
-        val percent = modelState.progress?.takeIf { !modelState.activating }?.let {
-          "${(it.coerceIn(0f, 1f) * 100f).roundToInt()}%"
-        }
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-          Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
-          ) {
-            Text(
-              text = statusLabel,
-              style = MaterialTheme.typography.bodySmall,
-              color = colors.secondaryText,
-              maxLines = 2,
-              overflow = TextOverflow.Ellipsis,
-              modifier = Modifier
-                .weight(1f)
-                .semantics { liveRegion = LiveRegionMode.Polite }
-            )
-            if (percent != null) {
-              Text(
-                text = percent,
-                style = MaterialTheme.typography.labelSmall,
-                color = colors.secondaryText
-              )
-            }
-          }
-          CompactProgressBar(
-            progress = if (modelState.activating) null else modelState.progress,
-            description = statusLabel,
-            colors = colors,
-            reducedMotion = reducedMotion
-          )
-          val showPause = modelState.canPause && onPauseModelInstall != null
-          val showCancel = !modelState.activating
-          if (showPause || showCancel) {
-            FlowRow(
-              modifier = Modifier.fillMaxWidth(),
-              horizontalArrangement = Arrangement.spacedBy(4.dp),
-              verticalArrangement = Arrangement.spacedBy(0.dp)
-            ) {
-              if (showPause) {
-                CompactTextAction(
-                  label = stringResource(R.string.CollieVoiceTranscription__pause),
-                  colors = colors,
-                  onClick = { onPauseModelInstall?.invoke() }
-                )
-              }
-              if (showCancel) {
-                CompactTextAction(
-                  label = stringResource(R.string.CollieVoiceTranscription__cancel),
-                  contentDescription = stringResource(R.string.CollieVoiceTranscription__cancel_model_install),
-                  colors = colors,
-                  onClick = onCancelModelInstall
-                )
-              }
-            }
-          }
-        }
-      }
-
-      VoiceModelState.Paused -> {
+      VoiceModelState.UpdateRequired -> {
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
           Text(
-            text = stringResource(R.string.CollieVoiceTranscription__model_paused),
+            text = stringResource(R.string.CollieVoiceTranscription__update_speechdog_description),
             style = MaterialTheme.typography.bodySmall,
             color = colors.secondaryText,
             modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
           )
-          FlowRow(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
-            verticalArrangement = Arrangement.spacedBy(0.dp)
+          CompactPillButton(
+            label = stringResource(R.string.CollieVoiceTranscription__update_speechdog),
+            icon = SignalIcons.TextSquare,
+            contentDescription = stringResource(R.string.CollieVoiceTranscription__update_speechdog),
+            colors = colors,
+            onClick = onOpenSpeechDog
+          )
+        }
+      }
+
+      is VoiceModelState.WrongKey -> {
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+          Row(
+            modifier = Modifier
+              .fillMaxWidth()
+              .clip(RoundedCornerShape(8.dp))
+              .background(colors.errorContainer)
+              .padding(horizontal = 8.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
           ) {
-            CompactTextAction(
-              label = stringResource(R.string.CollieVoiceTranscription__resume),
-              colors = colors,
-              onClick = onResumeModelInstall
+            Icon(
+              painter = SignalIcons.ErrorCircleOutline.painter,
+              contentDescription = null,
+              tint = colors.errorText,
+              modifier = Modifier.size(16.dp)
             )
-            CompactTextAction(
-              label = stringResource(R.string.CollieVoiceTranscription__cancel),
-              contentDescription = stringResource(R.string.CollieVoiceTranscription__cancel_model_install),
-              colors = colors,
-              onClick = onCancelModelInstall
+            Text(
+              text = stringResource(R.string.CollieVoiceTranscription__wrong_key_inline),
+              style = MaterialTheme.typography.bodySmall,
+              color = colors.errorText,
+              modifier = Modifier
+                .weight(1f)
+                .semantics { liveRegion = LiveRegionMode.Polite }
             )
           }
+          CompactTextAction(
+            label = stringResource(R.string.CollieVoiceTranscription__wrong_key_review),
+            colors = colors,
+            onClick = { reviewingWrongKey = true }
+          )
+        }
+      }
+
+      VoiceModelState.NeedsModel -> {
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+          Text(
+            text = stringResource(R.string.CollieVoiceTranscription__model_missing),
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.secondaryText,
+            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
+          )
+          CompactPillButton(
+            label = stringResource(R.string.CollieVoiceTranscription__open_speechdog),
+            icon = SignalIcons.TextSquare,
+            contentDescription = stringResource(R.string.CollieVoiceTranscription__open_speechdog_description),
+            colors = colors,
+            onClick = onOpenSpeechDog
+          )
         }
       }
 
@@ -441,7 +399,7 @@ fun InlineVoiceTranscription(
             modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
           )
           CompactTextAction(
-            label = stringResource(R.string.CollieVoiceTranscription__manage_model),
+            label = stringResource(R.string.CollieVoiceTranscription__retry),
             colors = colors,
             onClick = onManageModel
           )
@@ -574,16 +532,13 @@ fun InlineVoiceTranscription(
     }
   }
 
-  if (choosingModel && modelState == VoiceModelState.NotInstalled) {
-    VoiceModelOnboardingSheet(
-      onDismiss = { choosingModel = false },
-      onDownload = {
-        choosingModel = false
-        onInstallModel()
-      },
-      onImport = {
-        choosingModel = false
-        onImportModel()
+  if (reviewingWrongKey && modelState is VoiceModelState.WrongKey) {
+    SpeechDogWrongKeyDialog(
+      canUseAnyway = modelState.canUseAnyway,
+      onDontUse = { reviewingWrongKey = false },
+      onUseAnyway = {
+        reviewingWrongKey = false
+        onUseAnyway()
       }
     )
   }
@@ -813,88 +768,46 @@ private fun CompletedTranscriptBlock(
 }
 
 @Composable
-private fun VoiceModelOnboardingSheet(
-  onDismiss: () -> Unit,
-  onDownload: () -> Unit,
-  onImport: () -> Unit
+private fun SpeechDogWrongKeyDialog(
+  canUseAnyway: Boolean,
+  onDontUse: () -> Unit,
+  onUseAnyway: () -> Unit
 ) {
-  val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-  BottomSheets.BottomSheet(
-    onDismissRequest = onDismiss,
-    sheetState = sheetState
-  ) {
-    Column(
-      modifier = Modifier
-        .fillMaxWidth()
-        .verticalScroll(rememberScrollState())
-        .navigationBarsPadding()
-        .padding(horizontal = 24.dp, vertical = 12.dp),
-      verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-      Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp)
-      ) {
-        Surface(
-          shape = CircleShape,
-          color = MaterialTheme.colorScheme.primaryContainer,
-          contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-        ) {
-          Icon(
-            painter = SignalIcons.TextSquare.painter,
-            contentDescription = null,
-            modifier = Modifier.padding(10.dp).size(20.dp)
+  AlertDialog(
+    onDismissRequest = onDontUse,
+    title = {
+      Text(text = stringResource(R.string.CollieVoiceTranscription__wrong_key_title))
+    },
+    text = {
+      Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(text = stringResource(R.string.CollieVoiceTranscription__wrong_key_body))
+        if (!canUseAnyway) {
+          Text(
+            text = stringResource(R.string.CollieVoiceTranscription__wrong_key_blocked),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.error
           )
         }
-        Text(
-          text = stringResource(R.string.CollieVoiceTranscription__model_sheet_title),
-          style = MaterialTheme.typography.titleMedium,
-          color = MaterialTheme.colorScheme.onSurface
-        )
       }
-
-      Text(
-        text = stringResource(R.string.CollieVoiceTranscription__model_choice_description),
-        style = MaterialTheme.typography.bodyMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant
-      )
-
-      Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Button(
-          onClick = onDownload,
-          modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-        ) {
-          Text(stringResource(R.string.CollieVoiceTranscription__download_model))
-        }
-        OutlinedButton(
-          onClick = onImport,
-          modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-        ) {
-          Text(stringResource(R.string.CollieVoiceTranscription__import_model))
+    },
+    confirmButton = {
+      Button(onClick = onDontUse) {
+        Text(text = stringResource(R.string.CollieVoiceTranscription__wrong_key_dont_use))
+      }
+    },
+    dismissButton = if (canUseAnyway) {
+      {
+        TextButton(onClick = onUseAnyway) {
+          Text(
+            text = stringResource(R.string.CollieVoiceTranscription__wrong_key_use_anyway),
+            color = MaterialTheme.colorScheme.error
+          )
         }
       }
-
-      Surface(
-        shape = RoundedCornerShape(12.dp),
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
-      ) {
-        Text(
-          text = stringResource(R.string.CollieVoiceTranscription__model_attribution),
-          style = MaterialTheme.typography.bodySmall,
-          color = MaterialTheme.colorScheme.onSurfaceVariant,
-          modifier = Modifier.fillMaxWidth().padding(12.dp)
-        )
-      }
-
-      TextButton(
-        onClick = onDismiss,
-        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-      ) {
-        Text(stringResource(R.string.CollieVoiceTranscription__cancel))
-      }
+    } else {
+      null
     }
-  }
+  )
 }
 
 @Composable

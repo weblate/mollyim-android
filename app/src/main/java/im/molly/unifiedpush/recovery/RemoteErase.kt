@@ -8,6 +8,7 @@ package im.molly.unifiedpush.recovery
 import android.content.Context
 import android.os.Build
 import androidx.annotation.VisibleForTesting
+import im.molly.unifiedpush.lifecycle.UnifiedPushLifecycle
 import org.signal.core.util.concurrent.SignalExecutors
 import org.signal.core.util.logging.Log
 import org.thoughtcrime.securesms.dependencies.AppDependencies
@@ -33,6 +34,7 @@ object RemoteErase {
   const val INSTANCE = "aux-1"
   private val RESEND_OFFER_MS = TimeUnit.HOURS.toMillis(12)
 
+  /** Taken before [UnifiedPushLifecycle.monitor], never inside it: a remote command locks the app, which takes that one. */
   private val lock = Any()
 
   /** Everything outside this feature that it touches. Tests replace it. */
@@ -217,8 +219,16 @@ object RemoteErase {
     }
   }
 
+  /** Runs [remove] with both locks held, unless the push distributor is still needed here. */
+  fun ifDistributorUnneeded(remove: () -> Unit) = synchronized(lock) {
+    synchronized(UnifiedPushLifecycle.monitor) {
+      if (!needsDistributor()) remove()
+    }
+  }
+
   /** While true, the app must not drop the push distributor. A locked app cannot tell, so it keeps it. */
-  fun needsDistributor(): Boolean = CollieFlags.remoteRecovery && synchronized(lock) { !host.isUnlocked() || pairing() != null }
+  @VisibleForTesting
+  internal fun needsDistributor(): Boolean = CollieFlags.remoteRecovery && synchronized(lock) { !host.isUnlocked() || pairing() != null }
 
   // Push callbacks for [INSTANCE].
 

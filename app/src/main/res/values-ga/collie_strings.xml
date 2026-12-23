@@ -90,4 +90,12 @@
     <string name="ConversationSettings__collie_section_title">Collie</string>
     <string name="ConversationSettings__collie_section_footer">Ní bhaineann na socruithe seo ach leis an gcomhrá seo ar an ngléas seo.</string>
     <string name="CollieStarredMessages__unstar">Bain an réalta</string>
+    <string name="Conversation_history_scrubber">Suíomh i stair an chomhrá</string>
+    <string name="PassphrasePromptActivity_device_must_be_unlocked">Díghlasáil do ghléas, ansin bain triail eile as.</string>
+    <string name="PassphrasePromptActivity_key_unavailable">Níorbh fhéidir rochtain a fháil ar eochair an phasfhrása. Bain triail eile as.</string>
+    <string name="PassphrasePromptActivity_persistence_uncertain">Níorbh fhéidir le Collie staid an phasfhrása a dheimhniú. Dún an aip agus athoscail í sula mbaineann tú triail eile as.</string>
+    <string name="PassphrasePromptActivity_persistence_failed">Níorbh fhéidir le Collie an t-athrú ar an bpasfhrása a shábháil. Níor athraíodh do shocrú pasfhrása roimhe seo; bain triail eile as.</string>
+    <string name="CollieNotificationChannel_reactions">Imoibrithe</string>
+    <string name="ChatColorSelectionFragment__system">Córas</string>
+    <string name="AvatarPickerFragment__file">Comhaid</string>
 </resources>

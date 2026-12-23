@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="LinkAccountScreen__link_this_device">이 기기 연동</string>
+    <string name="LinkAccountScreen__copy_linking_code">연동 코드 복사</string>
+    <string name="LinkAccountScreen__code_copied">코드 복사됨</string>
+    <string name="LinkAccountScreen__paste_linking_code_instructions">스캔 대신 붙여 넣으려면 기본 휴대전화에서 Collie 설정을 연 다음 “연동 기기” → “새 기기 연동” → “코드로 연동”으로 이동하세요.</string>
+    <string name="LinkAccountScreen__keep_linking_code_open">이 화면을 열어 두세요. 코드는 만료되므로 필요하면 새 코드를 복사하세요. 이 코드는 본인 기기를 연동할 때만 사용하세요.</string>
+    <string name="LinkAccountScreen__mirror">컴퓨터에 QR 표시</string>
+    <string name="LinkAccountScreen__mirror_scan">신뢰할 수 있는 본인 컴퓨터의 Collie Pack에 표시된 임시 코드를 스캔하세요. 연동 코드가 해당 컴퓨터로 전송됩니다.</string>
+    <string name="LinkAccountScreen__mirror_permission">Collie Pack의 임시 코드를 스캔하려면 카메라 접근을 허용하세요.</string>
+    <string name="LinkAccountScreen__mirror_failed">코드를 표시하지 못했습니다. 두 기기가 같은 Wi-Fi에 연결되어 있는지 확인하고 새 Collie Pack 코드를 스캔하세요.</string>
+    <string name="LinkAccountScreen__mirror_sending">연동 코드 전송 중…</string>
+    <string name="LinkAccountScreen__mirror_sent">Collie Pack에 %1$s이(가) 표시되는지 확인하세요. 일치하면 이 휴대전화에서 Molly 또는 Signal을 열고 “연동 기기”에서 새 QR 코드를 스캔한 다음 Collie로 돌아오세요.</string>
+    <string name="LinkAccountScreen__open_primary_app">기본 휴대전화에서 Molly, Signal 또는 Collie를 여세요.</string>
+    <string name="LinkAccountScreen__open_primary_settings">프로필 사진을 탭해 설정을 여세요.</string>
+    <string name="LinkAccountScreen__scan_from_primary">“연동 기기”에서 +를 탭하고 QR 코드를 스캔하세요. 이 휴대전화에서 바로 연동하려면 먼저 “컴퓨터에 QR 표시”를 사용하세요.</string>
+</resources>

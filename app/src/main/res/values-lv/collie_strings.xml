@@ -90,4 +90,12 @@
     <string name="ConversationSettings__collie_section_title">Collie</string>
     <string name="ConversationSettings__collie_section_footer">Šie iestatījumi attiecas tikai uz šo sarunu šajā ierīcē.</string>
     <string name="CollieStarredMessages__unstar">Noņemt zvaigznīti</string>
+    <string name="Conversation_history_scrubber">Sarunas vēstures pozīcija</string>
+    <string name="PassphrasePromptActivity_device_must_be_unlocked">Atbloķējiet ierīci un mēģiniet vēlreiz.</string>
+    <string name="PassphrasePromptActivity_key_unavailable">Neizdevās piekļūt paroles vārdkopas atslēgai. Mēģiniet vēlreiz.</string>
+    <string name="PassphrasePromptActivity_persistence_uncertain">Collie nevarēja apstiprināt paroles vārdkopas stāvokli. Pirms mēģināt vēlreiz, aizveriet un no jauna atveriet lietotni.</string>
+    <string name="PassphrasePromptActivity_persistence_failed">Collie nevarēja saglabāt paroles vārdkopas izmaiņas. Iepriekšējais paroles vārdkopas iestatījums nav mainīts; mēģiniet vēlreiz.</string>
+    <string name="CollieNotificationChannel_reactions">Reakcijas</string>
+    <string name="ChatColorSelectionFragment__system">Sistēma</string>
+    <string name="AvatarPickerFragment__file">Faili</string>
 </resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaViewerScreen__remove_attachment">Retirer la pièce jointe, garder le message</string>
+    <string name="MediaViewerScreen__remove_attachment_title">Retirer la pièce jointe ?</string>
+    <string name="MediaViewerScreen__remove_attachment_message">Retirer cette pièce jointe de son message sur cet appareil ? Le message, le texte et les réactions seront conservés, avec une mention indiquant que la pièce jointe a été retirée.\n\nCette action est irréversible ici. Les copies présentes sur d’autres appareils, dans d’autres messages, dans l’historique des modifications et dans les sauvegardes existantes sont conservées.</string>
+    <string name="MediaViewerScreen__remove">Retirer la pièce jointe</string>
+    <string name="MediaViewerScreen__removing_attachment">Retrait de la pièce jointe</string>
+</resources>

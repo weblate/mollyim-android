@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="LinkAccountScreen__link_this_device">Połącz to urządzenie</string>
+    <string name="LinkAccountScreen__copy_linking_code">Kopiuj kod łączenia</string>
+    <string name="LinkAccountScreen__code_copied">Skopiowano kod</string>
+    <string name="LinkAccountScreen__paste_linking_code_instructions">Aby wkleić kod zamiast skanować, otwórz ustawienia Collie na głównym telefonie, następnie „Połączone urządzenia” → „Połącz nowe urządzenie” → „Połącz kodem”.</string>
+    <string name="LinkAccountScreen__keep_linking_code_open">Nie zamykaj tego ekranu. Kody wygasają, więc w razie potrzeby skopiuj nowy. Używaj tego kodu tylko do łączenia własnego urządzenia.</string>
+    <string name="LinkAccountScreen__mirror">Pokaż QR na komputerze</string>
+    <string name="LinkAccountScreen__mirror_scan">Zeskanuj tymczasowy kod w Collie Pack na swoim zaufanym komputerze. Spowoduje to wysłanie Twojego kodu łączenia na ten komputer.</string>
+    <string name="LinkAccountScreen__mirror_permission">Zezwól na dostęp do kamery, aby zeskanować tymczasowy kod w Collie Pack.</string>
+    <string name="LinkAccountScreen__mirror_failed">Nie udało się wyświetlić kodu. Sprawdź, czy oba urządzenia są w tej samej sieci Wi-Fi, i zeskanuj nowy kod z Collie Pack.</string>
+    <string name="LinkAccountScreen__mirror_sending">Wysyłanie kodu łączenia…</string>
+    <string name="LinkAccountScreen__mirror_sent">Sprawdź, czy w Collie Pack wyświetla się %1$s. Jeśli się zgadza, otwórz Molly lub Signal na tym telefonie i zeskanuj nowy kod QR w sekcji „Połączone urządzenia”. Następnie wróć do Collie.</string>
+    <string name="LinkAccountScreen__open_primary_app">Otwórz Molly, Signal lub Collie na głównym telefonie.</string>
+    <string name="LinkAccountScreen__open_primary_settings">Dotknij swojego zdjęcia profilowego, aby otworzyć Ustawienia.</string>
+    <string name="LinkAccountScreen__scan_from_primary">W sekcji „Połączone urządzenia” dotknij + i zeskanuj kod QR. Na tym samym telefonie użyj najpierw opcji „Pokaż QR na komputerze”.</string>
+</resources>

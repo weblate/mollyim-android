@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaViewerScreen__remove_attachment">Bijlage verwijderen, bericht behouden</string>
+    <string name="MediaViewerScreen__remove_attachment_title">Bijlage verwijderen?</string>
+    <string name="MediaViewerScreen__remove_attachment_message">Deze bijlage op dit apparaat uit het bericht verwijderen? Het bericht, de tekst en reacties blijven staan, met de melding dat de bijlage is verwijderd.\n\nDit kan hier niet ongedaan worden gemaakt. Kopieën op andere apparaten, in andere berichten, in de bewerkingsgeschiedenis en in bestaande back-ups blijven bewaard.</string>
+    <string name="MediaViewerScreen__remove">Bijlage verwijderen</string>
+    <string name="MediaViewerScreen__removing_attachment">Bijlage verwijderen</string>
+</resources>

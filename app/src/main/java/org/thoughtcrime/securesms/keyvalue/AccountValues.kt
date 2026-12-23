@@ -25,6 +25,7 @@ import org.signal.storage.keyvalue.longValue
 import org.signal.storage.keyvalue.nullableBlobValue
 import org.signal.storage.keyvalue.stringValue
 import org.thoughtcrime.securesms.backup.v2.BackupRepository
+import org.thoughtcrime.securesms.backup.v2.barkup.offer.BackupOffers
 import org.thoughtcrime.securesms.jobs.CollieRemoteArchiveJob
 import org.thoughtcrime.securesms.crypto.ProfileKeyUtil
 import org.thoughtcrime.securesms.crypto.storage.PreKeyMetadataStore
@@ -235,7 +236,7 @@ class AccountValues internal constructor(store: KeyValueStore, context: Context)
       im.molly.unifiedpush.recovery.RemoteErase.onAccountChanging(aci.toString())
       org.thoughtcrime.securesms.calls.permissions.CallPermissions.onAccountRegistrationChanged()
     }
-    putString(KEY_ACI, aci.toString())
+    if (changed) BackupOffers.endingRequests { putString(KEY_ACI, aci.toString()) } else putString(KEY_ACI, aci.toString())
     if (changed) {
       org.thoughtcrime.securesms.calls.permissions.CallPermissions.onAccountChanged(aci.toString())
     }
@@ -544,7 +545,11 @@ class AccountValues internal constructor(store: KeyValueStore, context: Context)
       im.molly.unifiedpush.recovery.RemoteRecoveryStore.onRegistrationChanging(previous, registered, isAciChanged)
       org.thoughtcrime.securesms.calls.permissions.CallPermissions.onAccountRegistrationChanged()
     }
-    putBoolean(KEY_IS_REGISTERED, registered)
+    if (previous != registered || isAciChanged) {
+      BackupOffers.endingRequests { putBoolean(KEY_IS_REGISTERED, registered) }
+    } else {
+      putBoolean(KEY_IS_REGISTERED, registered)
+    }
 
     AppDependencies.incomingMessageObserver.notifyRegistrationStateChanged()
 
@@ -586,7 +591,11 @@ class AccountValues internal constructor(store: KeyValueStore, context: Context)
         im.molly.unifiedpush.recovery.RemoteRecoveryStore.onUnauthorizedChanging(previous, value)
         org.thoughtcrime.securesms.calls.permissions.CallPermissions.onAccountRegistrationChanged()
       }
-      putBoolean(KEY_IS_UNAUTHORIZED_RECEIVED, value)
+      if (previous != value) {
+        BackupOffers.endingRequests { putBoolean(KEY_IS_UNAUTHORIZED_RECEIVED, value) }
+      } else {
+        putBoolean(KEY_IS_UNAUTHORIZED_RECEIVED, value)
+      }
 
       if (previous != value) {
         Recipient.self().live().refresh()
@@ -612,7 +621,7 @@ class AccountValues internal constructor(store: KeyValueStore, context: Context)
    */
   @Deprecated("debug only")
   fun clearRegistrationButKeepCredentials() {
-    putBoolean(KEY_IS_REGISTERED, false)
+    BackupOffers.endingRequests { putBoolean(KEY_IS_REGISTERED, false) }
 
     AppDependencies.incomingMessageObserver.notifyRegistrationStateChanged()
 
@@ -621,7 +630,11 @@ class AccountValues internal constructor(store: KeyValueStore, context: Context)
 
   var deviceName: String? by stringValue(KEY_DEVICE_NAME, null)
 
-  var deviceId: Int by integerValue(KEY_DEVICE_ID, SignalServiceAddress.DEFAULT_DEVICE_ID)
+  var deviceId: Int
+    get() = getInteger(KEY_DEVICE_ID, SignalServiceAddress.DEFAULT_DEVICE_ID)
+    set(value) {
+      if (value != deviceId) BackupOffers.endingRequests { putInteger(KEY_DEVICE_ID, value) } else putInteger(KEY_DEVICE_ID, value)
+    }
 
   val isPrimaryDevice: Boolean
     get() = deviceId == SignalServiceAddress.DEFAULT_DEVICE_ID

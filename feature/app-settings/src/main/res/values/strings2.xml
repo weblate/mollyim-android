@@ -18,34 +18,12 @@
     <string name="PrivacySettingsFragment__please_first_setup_your_biometrics_in_android_settings">Please set up your biometrics in Android settings first</string>
     <!-- Collie -->
     <string name="preferences_appearance__navigation_bar">Navigation bar</string>
-    <!-- Title of the app color palette picker in Settings > Appearance -->
-    <string name="preferences_appearance__color">Color</string>
     <!-- Color picker option: Collie's own colors -->
-    <string name="preferences_appearance__color_collie">Collie</string>
-    <!-- Color picker option: the colors Android derives from the wallpaper -->
-    <string name="preferences_appearance__color_system">System</string>
-    <!-- Helper note shown below the System palette subtitle in Settings > Appearance -->
-    <string name="preferences_appearance__color_system_fallback">Uses Collie when a system accent is unavailable.</string>
+    <string name="preferences_appearance__color_collie" translatable="false">Collie</string>
     <!-- Subtitle shown in Settings > Appearance when a custom color is active; %1$s is Custom and %2$s is the hex value like #7b4d88 -->
-    <string name="preferences_appearance__custom_color_subtitle">%1$s · %2$s</string>
-    <!-- Label for the live tonal preview card in the custom color dialog -->
-    <string name="preferences_appearance__custom_color_preview">Preview</string>
-    <!-- Label for quick preset color dots in the custom color dialog -->
-    <string name="preferences_appearance__preset_colors">Preset colors</string>
-    <!-- Error text shown below the hex field in the custom color dialog when the input is not a valid 6-digit hex color -->
-    <string name="preferences_appearance__hex_color_error">Enter a valid 6-digit hex color, like #6750A4</string>
-    <!-- Title of the switch that makes dark backgrounds pure black -->
-    <string name="preferences_appearance__pure_black">Pure black</string>
-    <!-- Summary of the Pure black switch -->
-    <string name="preferences_appearance__pure_black_summary">Use black backgrounds when the app is dark</string>
+    <string name="preferences_appearance__custom_color_subtitle" translatable="false">%1$s · %2$s</string>
     <string name="HelpSettingsFragment_for_updates_please_check_your_app_store">For updates, please check your app store. This version does not include an in-app updater.</string>
     <string name="EnableAppUpdatesMegaphone_check_for_updates">Check for updates</string>
     <string name="AppUpdatesSettingsFragment__last_checked_s">Last checked: %s</string>
-    <string name="CollieUpdates__check_automatically">Check for Collie updates</string>
-    <string name="CollieUpdates__check_automatically_summary">Notify me when a new recommended release is available</string>
-    <string name="CollieUpdates__browser_handoff">Updates open on Collie’s official GitHub page in your browser. Your browser uses its own connection settings. Android checks the app’s signature when you install an update.</string>
-    <string name="CollieUpdates__view_release">Collie %1$s is available</string>
-    <string name="CollieUpdates__open_official_release">View the official release in your browser</string>
-    <string name="CollieUpdates__check_failed">The last update check failed. Try again when you can connect.</string>
     <string name="preferences_network__check_connection">Check connection</string>
 </resources>

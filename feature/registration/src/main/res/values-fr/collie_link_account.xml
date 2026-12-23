@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="LinkAccountScreen__link_this_device">Associer cet appareil</string>
+    <string name="LinkAccountScreen__copy_linking_code">Copier le code d’association</string>
+    <string name="LinkAccountScreen__code_copied">Code copié</string>
+    <string name="LinkAccountScreen__paste_linking_code_instructions">Pour coller le code au lieu de scanner, ouvrez les Paramètres de Collie sur votre téléphone principal, puis « Appareils associés » → « Associer un nouvel appareil » → « Associer avec un code ».</string>
+    <string name="LinkAccountScreen__keep_linking_code_open">Gardez cet écran ouvert. Les codes expirent ; copiez-en un nouveau si nécessaire. Utilisez ce code uniquement pour associer votre propre appareil.</string>
+    <string name="LinkAccountScreen__mirror">Afficher le QR sur l’ordinateur</string>
+    <string name="LinkAccountScreen__mirror_scan">Scannez le code temporaire affiché dans Collie Pack sur votre ordinateur de confiance. Cela envoie votre code d’association à cet ordinateur.</string>
+    <string name="LinkAccountScreen__mirror_permission">Autorisez l’accès à l’appareil photo pour scanner le code temporaire dans Collie Pack.</string>
+    <string name="LinkAccountScreen__mirror_failed">Impossible d’afficher le code. Vérifiez que les deux appareils sont sur le même Wi-Fi et scannez un nouveau code Collie Pack.</string>
+    <string name="LinkAccountScreen__mirror_sending">Envoi du code d’association…</string>
+    <string name="LinkAccountScreen__mirror_sent">Vérifiez que Collie Pack affiche %1$s. Si c’est le cas, ouvrez Molly ou Signal sur ce téléphone et scannez le nouveau code QR dans Appareils associés. Revenez ensuite dans Collie.</string>
+    <string name="LinkAccountScreen__open_primary_app">Ouvrez Molly, Signal ou Collie sur votre téléphone principal.</string>
+    <string name="LinkAccountScreen__open_primary_settings">Appuyez sur votre photo de profil pour ouvrir les Paramètres.</string>
+    <string name="LinkAccountScreen__scan_from_primary">Dans « Appareils associés », appuyez sur + et scannez le code QR. Sur ce même téléphone, utilisez d’abord « Afficher le QR sur l’ordinateur ».</string>
+</resources>

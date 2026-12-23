@@ -1044,7 +1044,7 @@
     <!-- App bar title when editing the name of a device -->
     <string name="EditDeviceNameFragment__edit">Επεξεργασία ονόματος συσκευής</string>
     <!-- Text hint shown when entering in a new device name -->
-    <string name="EditDeviceNameFragment__device_name">Όνομα συσκεύης</string>
+    <string name="EditDeviceNameFragment__device_name">Όνομα συσκευής</string>
     <!-- Button to save name change -->
     <string name="EditDeviceNameFragment__save">Αποθήκευση</string>
     <!-- Toast message shown when a device name was successfully changed -->

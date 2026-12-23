@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="LinkAccountScreen__link_this_device">Susieti šį įrenginį</string>
+    <string name="LinkAccountScreen__copy_linking_code">Kopijuoti susiejimo kodą</string>
+    <string name="LinkAccountScreen__code_copied">Kodas nukopijuotas</string>
+    <string name="LinkAccountScreen__paste_linking_code_instructions">Norėdami įklijuoti, o ne nuskaityti, pagrindiniame telefone atverkite „Collie“ nustatymus, tada „Susieti įrenginiai“ → „Susieti naują įrenginį“ → „Susieti kodu“.</string>
+    <string name="LinkAccountScreen__keep_linking_code_open">Palikite šį ekraną atvertą. Kodai baigia galioti, todėl prireikus nukopijuokite naują. Naudokite šį kodą tik savo įrenginiui susieti.</string>
+    <string name="LinkAccountScreen__mirror">Rodyti QR kompiuteryje</string>
+    <string name="LinkAccountScreen__mirror_scan">Nuskaitykite laikiną kodą „Collie Pack“ savo patikimame kompiuteryje. Tai išsiunčia jūsų susiejimo kodą į tą kompiuterį.</string>
+    <string name="LinkAccountScreen__mirror_permission">Leiskite pasiekti kamerą, kad galėtumėte nuskaityti laikiną kodą „Collie Pack“.</string>
+    <string name="LinkAccountScreen__mirror_failed">Nepavyko parodyti kodo. Patikrinkite, ar abu įrenginiai prijungti prie to paties Wi-Fi tinklo, ir nuskaitykite naują „Collie Pack“ kodą.</string>
+    <string name="LinkAccountScreen__mirror_sending">Siunčiamas susiejimo kodas…</string>
+    <string name="LinkAccountScreen__mirror_sent">Patikrinkite, ar „Collie Pack“ rodo %1$s. Jei sutampa, šiame telefone atverkite „Molly“ arba „Signal“ ir skiltyje „Susieti įrenginiai“ nuskaitykite naują QR kodą. Tada grįžkite į „Collie“.</string>
+    <string name="LinkAccountScreen__open_primary_app">Pagrindiniame telefone atverkite „Molly“, „Signal“ arba „Collie“.</string>
+    <string name="LinkAccountScreen__open_primary_settings">Bakstelėkite profilio nuotrauką, kad atvertumėte nustatymus.</string>
+    <string name="LinkAccountScreen__scan_from_primary">Skiltyje „Susieti įrenginiai“ bakstelėkite + ir nuskaitykite QR kodą. Šiame pačiame telefone pirmiausia pasirinkite „Rodyti QR kompiuteryje“.</string>
+</resources>

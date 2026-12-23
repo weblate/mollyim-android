@@ -6,7 +6,7 @@
     <string name="preferences__network">Rede</string>
     <string name="HelpSettingsFragment__molly_im_website">Site do Collie.im</string>
     <string name="preferences__block_unknown">Bloquear desconhecidos</string>
-    <string name="preferences__block_users_youve_never_been_in_contact_with_and_who_are_not_saved_in_your_contacts">Bloquear utilizadores que nuca contactou e aqueles que não foram guardados nos contactos.</string>
+    <string name="preferences__block_users_youve_never_been_in_contact_with_and_who_are_not_saved_in_your_contacts">Bloquear utilizadores que nunca contactou e que não estão guardados nos contactos.</string>
     <string name="preferences__passphrase_lock">Encriptação do banco de dados</string>
     <string name="preferences__protect_molly_database_with_a_passphrase">Proteger o banco de dados do Collie com uma palavra-passe</string>
     <string name="preferences__automatic_lockdown">Bloquear automaticamente</string>

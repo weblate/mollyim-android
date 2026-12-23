@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="LinkAccountScreen__link_this_device">Vincular este dispositivo</string>
+    <string name="LinkAccountScreen__copy_linking_code">Copiar código de vinculação</string>
+    <string name="LinkAccountScreen__code_copied">Código copiado</string>
+    <string name="LinkAccountScreen__paste_linking_code_instructions">Para colar em vez de escanear, abra as Configurações do Collie no seu telefone principal e vá em “Dispositivos vinculados” → “Vincular um novo dispositivo” → “Vincular com código”.</string>
+    <string name="LinkAccountScreen__keep_linking_code_open">Mantenha esta tela aberta. Os códigos expiram, então copie um novo se precisar. Use este código apenas para vincular o seu próprio dispositivo.</string>
+    <string name="LinkAccountScreen__mirror">Mostrar QR no computador</string>
+    <string name="LinkAccountScreen__mirror_scan">Escaneie o código temporário no Collie Pack no seu próprio computador confiável. Isso envia seu código de vinculação para esse computador.</string>
+    <string name="LinkAccountScreen__mirror_permission">Permita o acesso à câmera para escanear o código temporário no Collie Pack.</string>
+    <string name="LinkAccountScreen__mirror_failed">Não foi possível mostrar o código. Verifique se os dois dispositivos estão no mesmo Wi-Fi e escaneie um novo código no Collie Pack.</string>
+    <string name="LinkAccountScreen__mirror_sending">Enviando código de vinculação…</string>
+    <string name="LinkAccountScreen__mirror_sent">Confira se o Collie Pack mostra %1$s. Se corresponder, abra o Molly ou o Signal neste telefone e escaneie o novo QR em Dispositivos vinculados. Depois, volte ao Collie.</string>
+    <string name="LinkAccountScreen__open_primary_app">Abra o Molly, o Signal ou o Collie no seu telefone principal.</string>
+    <string name="LinkAccountScreen__open_primary_settings">Toque na sua foto de perfil para abrir as Configurações.</string>
+    <string name="LinkAccountScreen__scan_from_primary">Em “Dispositivos vinculados”, toque em + e escaneie o código QR. Neste mesmo telefone, use primeiro “Mostrar QR no computador”.</string>
+</resources>

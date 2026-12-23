@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaViewerScreen__remove_attachment">Elimină atașamentul, păstrează mesajul</string>
+    <string name="MediaViewerScreen__remove_attachment_title">Elimini atașamentul?</string>
+    <string name="MediaViewerScreen__remove_attachment_message">Elimini acest atașament din mesajul său de pe acest dispozitiv? Mesajul, textul și reacțiile vor rămâne, cu un marcaj care indică eliminarea atașamentului.\n\nAceastă acțiune nu poate fi anulată aici. Copiile de pe alte dispozitive, din alte mesaje, din istoricul editărilor și din copiile de rezervă existente sunt păstrate.</string>
+    <string name="MediaViewerScreen__remove">Elimină atașamentul</string>
+    <string name="MediaViewerScreen__removing_attachment">Se elimină atașamentul</string>
+</resources>

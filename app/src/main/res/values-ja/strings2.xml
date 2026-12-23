@@ -58,24 +58,24 @@
     <string name="TimeDurationPickerDialog_single_letter_second_abbreviation">秒</string>
     <string name="LinkDeviceFragment__messaging_is_private_on_all_linked_devices">メッセージの送受信は全てのリンク済のデバイスでプライベートです。</string>
     <string name="LinkDeviceFragment__once_linked_new_messages_sync_across_devices">リンクすると、新しいメッセージはデバイス間で同期されますが、以前のメッセージの履歴は転送されません。</string>
-    <string name="LinkDeviceFragment__molly_supports_linking_to_other_android_devices">Collie は、Collie が動作している他の Android のデバイス、デスクトップ、Signal が動作している iPad とのリンクをサポートしています。</string>
+    <string name="LinkDeviceFragment__molly_supports_linking_to_other_android_devices">Collie は、Collie または Molly が動作している他の Android デバイス、および Signal が動作しているデスクトップや iPad とのリンクをサポートしています。</string>
     <string name="BioTextPreference_no_linked_devices">リンク済のデバイスはありません</string>
     <plurals name="BioTextPreference_n_linked_devices">
         <item quantity="other">%d個のリンク済のデバイス</item>
     </plurals>
     <string name="LinkDeviceFragment__molly_on_another_device">他のデバイスで Collie を使用</string>
-    <string name="LinkDeviceFragment__for_android_devices_visit_s_to_install_molly">Android のデバイスの場合は、%sから Collie をインストールしてください。</string>
+    <string name="LinkDeviceFragment__for_android_devices_visit_s_to_install_molly">Android のデバイスの場合は、%sから Molly をインストールしてください。</string>
     <string name="LinkDeviceFragment__use_molly_on_another_devices">Collie を他のデバイスで使うことができます。メッセージはリンク済のデバイスに同期されます。</string>
     <string name="NotificationsSettingsFragment__new_activity_while_locked">ロック中の新しいアクティビティー</string>
     <string name="HelpSettingsFragment_for_updates_please_check_your_app_store">アップデートはアプリストアをご確認ください。このバージョンには、アプリ内の更新機能が含まれていません。</string>
     <string name="NewConversationActivity__s_is_not_registered_with_signal">%1$sは Signal に登録していません</string>
     <string name="RegistrationActivity_link_device">既存のデバイスにリンク</string>
     <string name="RegistrationActivity_device_name_description">デバイス名</string>
-    <string name="NotificationsSettingsFragment__receive_notifications_for_messages_or_missed_calls_when_the_app_is_locked">アプリがロックされている際にメッセージまたは着信に関する通知を受信。</string>
+    <string name="NotificationsSettingsFragment__receive_notifications_for_messages_or_missed_calls_when_the_app_is_locked">アプリがロックされている際にメッセージまたは不在着信に関する通知を受信。</string>
     <string name="NotificationsSettingsFragment__sorry_this_feature_requires_push_notifications_delivered_via_fcm_or_unifiedpush">この機能には FCM または UnifiedPush によるプッシュ通知が必要ですが、現在プッシュ通知は利用できません。</string>
-    <string name="AppUpdatesSettingsFragment__last_checked_s">最終更新日：%s</string>
+    <string name="AppUpdatesSettingsFragment__last_checked_s">最終確認：%s</string>
     <string name="RegistrationActivity_google_play_services_is_updating_or_unavailable">Google Play開発者サービスは更新中か一時的に使用不能です。再度試してください。</string>
     <string name="please_wait">お待ち下さい…</string>
-    <string name="NotificationsSettingsFragment__notify_when">その他の通知</string>
+    <string name="NotificationsSettingsFragment__notify_when">次のときに通知…</string>
     <string name="UsernameShareBottomSheet__copy_or_share_a_username_link">ユーザーネームのリンクをコピーまたは共有する</string>
 </resources>

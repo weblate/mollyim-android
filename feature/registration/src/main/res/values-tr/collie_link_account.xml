@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="LinkAccountScreen__link_this_device">Bu cihazı bağla</string>
+    <string name="LinkAccountScreen__copy_linking_code">Bağlantı kodunu kopyala</string>
+    <string name="LinkAccountScreen__code_copied">Kod kopyalandı</string>
+    <string name="LinkAccountScreen__paste_linking_code_instructions">Taramak yerine yapıştırmak için birincil telefonunda Collie Ayarlar\'ı aç, ardından “Bağlı cihazlar” → “Yeni bir cihaz bağla” → “Kodla bağla” yolunu izle.</string>
+    <string name="LinkAccountScreen__keep_linking_code_open">Bu ekranı açık tut. Kodların süresi dolar, bu yüzden gerekirse yeni bir tane kopyala. Bu kodu yalnızca kendi cihazını bağlamak için kullan.</string>
+    <string name="LinkAccountScreen__mirror">Bilgisayarda QR göster</string>
+    <string name="LinkAccountScreen__mirror_scan">Kendi güvendiğin bilgisayarındaki Collie Pack\'te görünen geçici kodu tara. Bu, bağlantı kodunu o bilgisayara gönderir.</string>
+    <string name="LinkAccountScreen__mirror_permission">Collie Pack\'teki geçici kodu taramak için kamera erişimine izin ver.</string>
+    <string name="LinkAccountScreen__mirror_failed">Kod gösterilemedi. İki cihazın da aynı Wi-Fi ağında olduğunu kontrol et ve yeni bir Collie Pack kodu tara.</string>
+    <string name="LinkAccountScreen__mirror_sending">Bağlantı kodu gönderiliyor…</string>
+    <string name="LinkAccountScreen__mirror_sent">Collie Pack\'te %1$s göründüğünü kontrol et. Eşleşiyorsa bu telefonda Molly veya Signal\'ı aç ve Bağlı cihazlar altındaki yeni QR kodunu tara. Ardından Collie\'ye dön.</string>
+    <string name="LinkAccountScreen__open_primary_app">Birincil telefonunda Molly, Signal veya Collie\'yi aç.</string>
+    <string name="LinkAccountScreen__open_primary_settings">Ayarlar\'ı açmak için profil fotoğrafına dokun.</string>
+    <string name="LinkAccountScreen__scan_from_primary">“Bağlı cihazlar” altında + simgesine dokun ve QR kodunu tara. Aynı bu telefonda önce “Bilgisayarda QR göster” seçeneğini kullan.</string>
+</resources>

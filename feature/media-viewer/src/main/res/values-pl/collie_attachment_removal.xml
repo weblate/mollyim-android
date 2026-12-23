@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaViewerScreen__remove_attachment">Usuń załącznik, zachowaj wiadomość</string>
+    <string name="MediaViewerScreen__remove_attachment_title">Usunąć załącznik?</string>
+    <string name="MediaViewerScreen__remove_attachment_message">Usunąć ten załącznik z wiadomości na tym urządzeniu? Wiadomość, tekst i reakcje pozostaną wraz z oznaczeniem o usunięciu załącznika.\n\nTej czynności nie można tu cofnąć. Kopie na innych urządzeniach, w innych wiadomościach, w historii edycji i w istniejących kopiach zapasowych zostaną zachowane.</string>
+    <string name="MediaViewerScreen__remove">Usuń załącznik</string>
+    <string name="MediaViewerScreen__removing_attachment">Usuwanie załącznika</string>
+</resources>

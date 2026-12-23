@@ -18,7 +18,7 @@
     <string name="PrivacySettingsFragment__please_first_setup_your_biometrics_in_android_settings">Hãy thiết lập sinh trắc học trong cài đặt Android trước</string>
     <!-- Collie -->
     <string name="preferences_appearance__navigation_bar">Thanh điều hướng</string>
-    <string name="HelpSettingsFragment_for_updates_please_check_your_app_store">Để cập nhật, kiểm tra cửa hành ứng dụng của bạn. Phiên bản này không bảo gồm trình cập nhật.</string>
+    <string name="HelpSettingsFragment_for_updates_please_check_your_app_store">Để cập nhật, kiểm tra cửa hàng ứng dụng của bạn. Phiên bản này không bao gồm trình cập nhật.</string>
     <string name="EnableAppUpdatesMegaphone_check_for_updates">Kiểm tra cập nhật</string>
     <string name="AppUpdatesSettingsFragment__last_checked_s">Lần cuối kiểm tra: %s</string>
     <string name="preferences_network__check_connection">Kiểm tra kết nối</string>

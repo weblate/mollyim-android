@@ -32,6 +32,8 @@ PAIRING_ARTIFACTS = {
 }
 V4_CONTRACT_ROOT = Path(__file__).resolve().parents[2] / "app/src/test/resources/colliesocket-encrypted-push-v4"
 V4_MANIFEST_SHA256 = "5d493f3db2fcb0f54e07ab2ca88a57977883ed0ce532df1fafb6334c2223bd78"
+BACKUP_OFFER_CONTRACT_ROOT = Path(__file__).resolve().parents[2] / "app/src/test/resources/colliesocket-backup-offer-v1"
+BACKUP_OFFER_MANIFEST_SHA256 = "70cf3ab2bd2f6dc56e6a51a79d8272bb7b31afcc576062c1e20889c6fd1f5e81"
 
 
 def _unique_json_object(pairs):
@@ -99,23 +101,23 @@ def check_pairing_manifest():
     return True
 
 
-def check_v4_contract_manifest():
-    root = V4_CONTRACT_ROOT.resolve()
+def _check_copied_contract(label, contract_root, manifest_sha256, contract_version, source_revision):
+    root = contract_root.resolve()
     manifest_path = root / "copy-manifest.json"
     try:
         if manifest_path.is_symlink() or not manifest_path.is_file():
             raise ValueError("copy-manifest.json must be a regular file")
         raw = manifest_path.read_bytes()
-        if hashlib.sha256(raw).hexdigest() != V4_MANIFEST_SHA256:
+        if hashlib.sha256(raw).hexdigest() != manifest_sha256:
             raise ValueError("copy-manifest.json does not match the pinned manifest")
         manifest = json.loads(raw, object_pairs_hook=_unique_json_object)
         if not isinstance(manifest, dict) or (
             manifest.get("manifest_version") != 1
-            or manifest.get("contract_version") != "encrypted-push/v4"
+            or manifest.get("contract_version") != contract_version
             or manifest.get("source_repository") != "0cwa/colliesocket"
-            or manifest.get("source_revision") != "f8db2525d9ea25661efd4903037cc3f2ecdbe918"
+            or manifest.get("source_revision") != source_revision
         ):
-            raise ValueError("unexpected encrypted-push v4 contract pin")
+            raise ValueError(f"unexpected {contract_version} contract pin")
         entries = manifest.get("files")
         if not isinstance(entries, list):
             raise ValueError("manifest files must be a list")
@@ -147,12 +149,23 @@ def check_v4_contract_manifest():
         if seen != actual:
             raise ValueError("manifest file list does not match the copied contract tree")
     except (OSError, TypeError, ValueError, json.JSONDecodeError) as error:
-        print(f"Encrypted push v4 manifest: {error}")
-        print("FAIL: CollieSocket encrypted push v4 manifest")
+        print(f"{label} manifest: {error}")
+        print(f"FAIL: CollieSocket {label} manifest")
         return False
-    print("PASS: CollieSocket encrypted push v4 manifest")
+    print(f"PASS: CollieSocket {label} manifest")
     return True
 
+
+def check_v4_contract_manifest():
+    return _check_copied_contract(
+        "encrypted push v4", V4_CONTRACT_ROOT, V4_MANIFEST_SHA256, "encrypted-push/v4", "f8db2525d9ea25661efd4903037cc3f2ecdbe918",
+    )
+
+
+def check_backup_offer_manifest():
+    return _check_copied_contract(
+        "backup offer v1", BACKUP_OFFER_CONTRACT_ROOT, BACKUP_OFFER_MANIFEST_SHA256, "backup-offer/v1", "dc29be4ee6e872a8863a518b0b69e66231ab2c1b",
+    )
 
 CANONICAL_REMOTE = re.compile(
     r"(?:(?:https?|ssh|git)://(?:[^/@]+@)?github\.com/|git@github\.com:)"
@@ -424,6 +437,7 @@ def main(argv=None):
                                             "--require-git-pin"]),
         check_pairing_manifest(),
         check_v4_contract_manifest(),
+        check_backup_offer_manifest(),
         check_signal_database_migrations(base),
         run_check("Layer trailers", [sys.executable, "tooling/git-hooks/collie_check_layer_trailers.py",
                                       "range", base, "HEAD"]),

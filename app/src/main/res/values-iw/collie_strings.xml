@@ -90,4 +90,12 @@
     <string name="ConversationSettings__collie_section_title">Collie</string>
     <string name="ConversationSettings__collie_section_footer">הגדרות אלה חלות רק על הצ׳אט הזה במכשיר הזה.</string>
     <string name="CollieStarredMessages__unstar">הסרת כוכב</string>
+    <string name="Conversation_history_scrubber">מיקום בהיסטוריית השיחה</string>
+    <string name="PassphrasePromptActivity_device_must_be_unlocked">יש לבטל את נעילת המכשיר ולנסות שוב.</string>
+    <string name="PassphrasePromptActivity_key_unavailable">לא ניתן לגשת למפתח מילת הצופן. יש לנסות שוב.</string>
+    <string name="PassphrasePromptActivity_persistence_uncertain">Collie לא הצליחה לאשר את מצב מילת הצופן. יש לסגור את האפליקציה ולפתוח אותה מחדש לפני ניסיון נוסף.</string>
+    <string name="PassphrasePromptActivity_persistence_failed">Collie לא הצליחה לשמור את השינוי במילת הצופן. ההגדרה הקודמת של מילת הצופן לא השתנתה; יש לנסות שוב.</string>
+    <string name="CollieNotificationChannel_reactions">תגובות</string>
+    <string name="ChatColorSelectionFragment__system">מערכת</string>
+    <string name="AvatarPickerFragment__file">קבצים</string>
 </resources>

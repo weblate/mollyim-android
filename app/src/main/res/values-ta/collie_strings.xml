@@ -90,4 +90,12 @@
     <string name="ConversationSettings__collie_section_title">Collie</string>
     <string name="ConversationSettings__collie_section_footer">இவ்வமைப்புகள் இச்சாதனத்தில் இச்சாட்டிற்கு மட்டுமே பொருந்தும்.</string>
     <string name="CollieStarredMessages__unstar">நட்சத்திரம் நீக்கு</string>
+    <string name="Conversation_history_scrubber">உரையாடல் வரலாற்று நிலை</string>
+    <string name="PassphrasePromptActivity_device_must_be_unlocked">உங்கள் சாதனத்தைப் பூட்டு நீக்கி, பின்னர் மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="PassphrasePromptActivity_key_unavailable">கடவுச்சொற்றொடர் விசையை அணுக முடியவில்லை. மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="PassphrasePromptActivity_persistence_uncertain">கடவுச்சொற்றொடர் நிலையை Collie உறுதிப்படுத்த முடியவில்லை. மீண்டும் முயற்சிக்கும் முன் செயலியை மூடிவிட்டு மீண்டும் திறக்கவும்.</string>
+    <string name="PassphrasePromptActivity_persistence_failed">கடவுச்சொற்றொடர் மாற்றத்தை Collie சேமிக்க முடியவில்லை. உங்கள் முந்தைய கடவுச்சொற்றொடர் அமைப்பு மாறவில்லை; மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="CollieNotificationChannel_reactions">எதிர்வினைகள்</string>
+    <string name="ChatColorSelectionFragment__system">அமைப்பு</string>
+    <string name="AvatarPickerFragment__file">கோப்புகள்</string>
 </resources>

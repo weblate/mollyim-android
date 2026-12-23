@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaViewerScreen__remove_attachment">Poista liite, säilytä viesti</string>
+    <string name="MediaViewerScreen__remove_attachment_title">Poistetaanko liite?</string>
+    <string name="MediaViewerScreen__remove_attachment_message">Poistetaanko tämä liite viestistä tällä laitteella? Viesti, teksti ja reaktiot säilyvät, ja niihin lisätään merkintä liitteen poistamisesta.\n\nTätä ei voi kumota tässä. Kopiot muilla laitteilla, muissa viesteissä, muokkaushistoriassa ja olemassa olevissa varmuuskopioissa säilyvät.</string>
+    <string name="MediaViewerScreen__remove">Poista liite</string>
+    <string name="MediaViewerScreen__removing_attachment">Poistetaan liitettä</string>
+</resources>

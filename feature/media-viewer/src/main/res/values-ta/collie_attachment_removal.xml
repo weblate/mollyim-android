@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaViewerScreen__remove_attachment">இணைப்பை அகற்று, செய்தியை வைத்திரு</string>
+    <string name="MediaViewerScreen__remove_attachment_title">இணைப்பை அகற்றவா?</string>
+    <string name="MediaViewerScreen__remove_attachment_message">இந்தச் சாதனத்தில் உள்ள செய்தியிலிருந்து இந்த இணைப்பை அகற்றவா? இணைப்பு அகற்றப்பட்ட குறிப்புடன் செய்தி, உரை மற்றும் எதிர்வினைகள் அப்படியே இருக்கும்.\n\nஇதை இங்கே செயல்தவிர்க்க முடியாது. பிற சாதனங்கள், பிற செய்திகள், திருத்த வரலாறு மற்றும் ஏற்கனவே உள்ள காப்புப்பிரதிகளில் உள்ள நகல்கள் பாதுகாக்கப்படும்.</string>
+    <string name="MediaViewerScreen__remove">இணைப்பை அகற்று</string>
+    <string name="MediaViewerScreen__removing_attachment">இணைப்பு அகற்றப்படுகிறது</string>
+</resources>

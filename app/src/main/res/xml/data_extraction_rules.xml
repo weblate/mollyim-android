@@ -8,6 +8,7 @@
         <exclude domain="device_sharedpref" path="collie_appearance.xml" />
         <exclude domain="sharedpref" path="inline_translation.xml" />
         <exclude domain="sharedpref" path="collie_remote_recovery.xml" />
+        <exclude domain="sharedpref" path="collie_speechdog_unofficial_approval.xml" />
     </cloud-backup>
     <device-transfer>
         <exclude domain="file" path="collie-account-state/" />
@@ -16,5 +17,6 @@
         <exclude domain="device_sharedpref" path="collie_appearance.xml" />
         <exclude domain="sharedpref" path="inline_translation.xml" />
         <exclude domain="sharedpref" path="collie_remote_recovery.xml" />
+        <exclude domain="sharedpref" path="collie_speechdog_unofficial_approval.xml" />
     </device-transfer>
 </data-extraction-rules>

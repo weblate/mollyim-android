@@ -90,4 +90,12 @@
     <string name="ConversationSettings__collie_section_title">Collie</string>
     <string name="ConversationSettings__collie_section_footer">Aceste setări se aplică doar acestei conversații de pe acest dispozitiv.</string>
     <string name="CollieStarredMessages__unstar">Elimină steaua</string>
+    <string name="Conversation_history_scrubber">Poziția în istoricul conversației</string>
+    <string name="PassphrasePromptActivity_device_must_be_unlocked">Deblochează dispozitivul, apoi încearcă din nou.</string>
+    <string name="PassphrasePromptActivity_key_unavailable">Nu s-a putut accesa cheia parolei. Încearcă din nou.</string>
+    <string name="PassphrasePromptActivity_persistence_uncertain">Collie nu a putut confirma starea parolei. Închide și redeschide aplicația înainte de a încerca din nou.</string>
+    <string name="PassphrasePromptActivity_persistence_failed">Collie nu a putut salva modificarea parolei. Setarea anterioară a parolei este neschimbată; încearcă din nou.</string>
+    <string name="CollieNotificationChannel_reactions">Reacții</string>
+    <string name="ChatColorSelectionFragment__system">Sistem</string>
+    <string name="AvatarPickerFragment__file">Fișiere</string>
 </resources>

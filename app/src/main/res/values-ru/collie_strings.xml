@@ -90,4 +90,12 @@
     <string name="ConversationSettings__collie_section_title">Collie</string>
     <string name="ConversationSettings__collie_section_footer">Эти настройки действуют только для этого чата на этом устройстве.</string>
     <string name="CollieStarredMessages__unstar">Убрать из избранного</string>
+    <string name="Conversation_history_scrubber">Позиция в истории переписки</string>
+    <string name="PassphrasePromptActivity_device_must_be_unlocked">Разблокируйте устройство и попробуйте ещё раз.</string>
+    <string name="PassphrasePromptActivity_key_unavailable">Не удалось получить доступ к ключу парольной фразы. Попробуйте ещё раз.</string>
+    <string name="PassphrasePromptActivity_persistence_uncertain">Collie не удалось подтвердить состояние парольной фразы. Закройте и снова откройте приложение, прежде чем пробовать ещё раз.</string>
+    <string name="PassphrasePromptActivity_persistence_failed">Collie не удалось сохранить изменение парольной фразы. Прежняя настройка парольной фразы не изменилась; попробуйте ещё раз.</string>
+    <string name="CollieNotificationChannel_reactions">Реакции</string>
+    <string name="ChatColorSelectionFragment__system">Системный</string>
+    <string name="AvatarPickerFragment__file">Файлы</string>
 </resources>

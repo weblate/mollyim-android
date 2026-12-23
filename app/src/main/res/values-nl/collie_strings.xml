@@ -90,4 +90,12 @@
     <string name="ConversationSettings__collie_section_title">Collie</string>
     <string name="ConversationSettings__collie_section_footer">Deze instellingen gelden alleen voor deze chat op dit apparaat.</string>
     <string name="CollieStarredMessages__unstar">Ster verwijderen</string>
+    <string name="Conversation_history_scrubber">Positie in gespreksgeschiedenis</string>
+    <string name="PassphrasePromptActivity_device_must_be_unlocked">Ontgrendel je apparaat en probeer het opnieuw.</string>
+    <string name="PassphrasePromptActivity_key_unavailable">Geen toegang tot de wachtwoordsleutel. Probeer het opnieuw.</string>
+    <string name="PassphrasePromptActivity_persistence_uncertain">Collie kon de wachtwoordstatus niet bevestigen. Sluit de app en open deze opnieuw voordat je het weer probeert.</string>
+    <string name="PassphrasePromptActivity_persistence_failed">Collie kon de wachtwoordwijziging niet opslaan. Je vorige wachtwoordinstelling is ongewijzigd; probeer het opnieuw.</string>
+    <string name="CollieNotificationChannel_reactions">Reacties</string>
+    <string name="ChatColorSelectionFragment__system">Systeem</string>
+    <string name="AvatarPickerFragment__file">Bestanden</string>
 </resources>

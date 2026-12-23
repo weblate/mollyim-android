@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="LinkAccountScreen__link_this_device">Poveži ovaj uređaj</string>
+    <string name="LinkAccountScreen__copy_linking_code">Kopiraj kôd za povezivanje</string>
+    <string name="LinkAccountScreen__code_copied">Kôd je kopiran</string>
+    <string name="LinkAccountScreen__paste_linking_code_instructions">Da biste zalijepili kôd umjesto skeniranja, otvorite Postavke aplikacije Collie na glavnom telefonu, zatim „Povezani uređaji“ → „Poveži novi uređaj“ → „Poveži kôdom“.</string>
+    <string name="LinkAccountScreen__keep_linking_code_open">Ostavite ovaj zaslon otvoren. Kôdovi istječu, pa po potrebi kopirajte novi. Koristite ovaj kôd samo za povezivanje vlastitog uređaja.</string>
+    <string name="LinkAccountScreen__mirror">Prikaži QR na računalu</string>
+    <string name="LinkAccountScreen__mirror_scan">Skenirajte privremeni kôd u programu Collie Pack na svom pouzdanom računalu. Time se vaš kôd za povezivanje šalje na to računalo.</string>
+    <string name="LinkAccountScreen__mirror_permission">Dopustite pristup kameri kako biste skenirali privremeni kôd u programu Collie Pack.</string>
+    <string name="LinkAccountScreen__mirror_failed">Kôd se nije mogao prikazati. Provjerite jesu li oba uređaja na istoj Wi-Fi mreži i skenirajte novi kôd iz programa Collie Pack.</string>
+    <string name="LinkAccountScreen__mirror_sending">Slanje kôda za povezivanje…</string>
+    <string name="LinkAccountScreen__mirror_sent">Provjerite prikazuje li Collie Pack %1$s. Ako se podudara, otvorite Molly ili Signal na ovom telefonu i skenirajte novi QR kôd u odjeljku Povezani uređaji. Zatim se vratite u Collie.</string>
+    <string name="LinkAccountScreen__open_primary_app">Otvorite Molly, Signal ili Collie na glavnom telefonu.</string>
+    <string name="LinkAccountScreen__open_primary_settings">Dodirnite sliku profila da biste otvorili Postavke.</string>
+    <string name="LinkAccountScreen__scan_from_primary">U odjeljku „Povezani uređaji“ dodirnite + i skenirajte QR kôd. Na ovom istom telefonu prvo upotrijebite „Prikaži QR na računalu“.</string>
+</resources>

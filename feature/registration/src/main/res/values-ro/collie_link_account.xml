@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="LinkAccountScreen__link_this_device">Asociază acest dispozitiv</string>
+    <string name="LinkAccountScreen__copy_linking_code">Copiază codul de asociere</string>
+    <string name="LinkAccountScreen__code_copied">Cod copiat</string>
+    <string name="LinkAccountScreen__paste_linking_code_instructions">Pentru a lipi în loc să scanezi, deschide Setările Collie pe telefonul principal, apoi „Dispozitive asociate” → „Asociază un dispozitiv nou” → „Asociază cu cod”.</string>
+    <string name="LinkAccountScreen__keep_linking_code_open">Ține acest ecran deschis. Codurile expiră, așa că copiază unul nou dacă este nevoie. Folosește acest cod doar pentru a asocia propriul tău dispozitiv.</string>
+    <string name="LinkAccountScreen__mirror">Afișează QR pe computer</string>
+    <string name="LinkAccountScreen__mirror_scan">Scanează codul temporar din Collie Pack pe computerul tău de încredere. Acest lucru trimite codul tău de asociere către acel computer.</string>
+    <string name="LinkAccountScreen__mirror_permission">Permite accesul la cameră pentru a scana codul temporar din Collie Pack.</string>
+    <string name="LinkAccountScreen__mirror_failed">Nu s-a putut afișa codul. Verifică dacă ambele dispozitive sunt pe aceeași rețea Wi-Fi și scanează un cod Collie Pack nou.</string>
+    <string name="LinkAccountScreen__mirror_sending">Se trimite codul de asociere…</string>
+    <string name="LinkAccountScreen__mirror_sent">Verifică dacă Collie Pack afișează %1$s. Dacă se potrivește, deschide Molly sau Signal pe acest telefon și scanează noul cod QR din Dispozitive asociate. Apoi revino în Collie.</string>
+    <string name="LinkAccountScreen__open_primary_app">Deschide Molly, Signal sau Collie pe telefonul principal.</string>
+    <string name="LinkAccountScreen__open_primary_settings">Atinge fotografia de profil pentru a deschide Setări.</string>
+    <string name="LinkAccountScreen__scan_from_primary">În „Dispozitive asociate”, atinge + și scanează codul QR. Pe acest telefon, folosește mai întâi „Afișează QR pe computer”.</string>
+</resources>

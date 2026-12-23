@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="preferences_appearance__use_system_colors_for_the_app_theme">앱 테마에 대한 시스템 색상을 사용하십시오</string>
-    <string name="preferences__enable_debug_log">디버그 파일 활성화시키기</string>
+    <string name="preferences__enable_debug_log">디버그 로그 활성화</string>
     <string name="preferences__network">네트워크</string>
     <string name="HelpSettingsFragment__molly_im_website">Collie.im 웹사이트</string>
     <string name="preferences__block_unknown">모르는 유저를 차단하기</string>

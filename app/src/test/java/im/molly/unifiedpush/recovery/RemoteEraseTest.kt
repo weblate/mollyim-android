@@ -11,6 +11,7 @@ import androidx.test.core.app.ApplicationProvider
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.node.ObjectNode
+import im.molly.unifiedpush.lifecycle.UnifiedPushLifecycle
 import io.mockk.every
 import io.mockk.mockkObject
 import io.mockk.unmockkObject
@@ -38,6 +39,7 @@ import java.util.UUID
 import javax.crypto.Cipher
 import javax.crypto.spec.GCMParameterSpec
 import javax.crypto.spec.SecretKeySpec
+import kotlin.concurrent.thread
 
 @RunWith(RobolectricTestRunner::class)
 @Config(manifest = Config.NONE, application = Application::class, sdk = [33])
@@ -58,6 +60,7 @@ class RemoteEraseTest {
     var account: String? = ACCOUNT
     var passphrase = true
     var eraseWorks = true
+    var whileLocking = {}
     val actions = mutableListOf<String>()
     override var pairing: RemoteErasePairing? = null
 
@@ -68,7 +71,7 @@ class RemoteEraseTest {
     override fun register(context: Context): Boolean = true.also { actions += "register" }
     override fun unregister(context: Context) { actions += "unregister" }
     override fun sendOffer() { actions += "offer" }
-    override fun lockApp(context: Context) { actions += "lock" }
+    override fun lockApp(context: Context) { actions += "lock"; whileLocking() }
     override fun eraseApp(context: Context): Boolean = eraseWorks.also { actions += "erase" }
     override fun removeOldVersion(context: Context) { actions += "remove-v1" }
   }
@@ -306,6 +309,22 @@ class RemoteEraseTest {
     assertTrue(RemoteErase.needsDistributor())
     every { CollieFlags.remoteRecovery } returns false
     assertFalse(RemoteErase.needsDistributor())
+  }
+
+  @Test(timeout = 20_000)
+  fun `removing the distributor waits for a command that locks the app`() {
+    pairWith(lock = true)
+    var removals = 0
+    val removal = thread(start = false) { RemoteErase.ifDistributorUnneeded { removals++ } }
+    // Locking the app takes the push lock. With the order reversed, both threads would wait here for each other.
+    phone.whileLocking = {
+      removal.start()
+      while (removal.state != Thread.State.BLOCKED) Thread.sleep(1)
+      synchronized(UnifiedPushLifecycle.monitor) {}
+    }
+    assertEquals("locked", RemoteErase.onCommand(context, command(RemoteRecoveryProtocol.Action.LOCK)))
+    removal.join()
+    assertEquals("the pairing still needs the distributor", 0, removals)
   }
 
   @Test

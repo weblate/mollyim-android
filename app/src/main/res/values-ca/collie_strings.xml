@@ -90,4 +90,12 @@
     <string name="ConversationSettings__collie_section_title">Collie</string>
     <string name="ConversationSettings__collie_section_footer">Aquests ajustos només s\'apliquen a aquest xat en aquest dispositiu.</string>
     <string name="CollieStarredMessages__unstar">Deixa de destacar</string>
+    <string name="Conversation_history_scrubber">Posició de l\'historial de la conversa</string>
+    <string name="PassphrasePromptActivity_device_must_be_unlocked">Desbloca el dispositiu i torna-ho a provar.</string>
+    <string name="PassphrasePromptActivity_key_unavailable">No s\'ha pogut accedir a la clau de la contrasenya. Torna-ho a provar.</string>
+    <string name="PassphrasePromptActivity_persistence_uncertain">Collie no ha pogut confirmar l\'estat de la contrasenya. Tanca i torna a obrir l\'aplicació abans de tornar-ho a provar.</string>
+    <string name="PassphrasePromptActivity_persistence_failed">Collie no ha pogut desar el canvi de contrasenya. La configuració anterior de la contrasenya no ha canviat; torna-ho a provar.</string>
+    <string name="CollieNotificationChannel_reactions">Reaccions</string>
+    <string name="ChatColorSelectionFragment__system">Sistema</string>
+    <string name="AvatarPickerFragment__file">Fitxers</string>
 </resources>
