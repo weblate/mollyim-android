@@ -37,7 +37,11 @@
     <string name="CollieProblem__battery_declined">Collie neatgādinās par darbību fonā</string>
     <string name="CollieSetup__title">Pabeigt iestatīšanu</string>
     <string name="CollieSetup__title_settled">Iestatīšana</string>
-    <string name="CollieSetup__left">Atlicis: %1$d</string>
+    <plurals name="CollieSetup__left">
+        <item quantity="zero">Atlicis: %1$d</item>
+        <item quantity="one">Atlicis: %1$d</item>
+        <item quantity="other">Atlicis: %1$d</item>
+    </plurals>
     <string name="CollieSetup__skip">Izlaist</string>
     <string name="CollieSetup__skip_description">Izlaist: %1$s</string>
     <string name="CollieSetup__skipped_section">Jūsu izlaistie</string>

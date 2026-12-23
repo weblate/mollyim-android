@@ -13,8 +13,6 @@
     <string name="CollieAttachmentRemoval_complete">Ziņas paturētas</string>
     <string name="CollieAttachmentRemoval_partial">Daži pielikumi tika paturēti</string>
     <string name="CollieAttachmentRemoval_error">Neizdevās noņemt pielikumus</string>
-    <string name="CollieAttachmentRemoval_result">Noņemti pielikumi: %1$d no %2$d. Jūsu ziņas un teksts tika paturēti.</string>
-    <string name="CollieAttachmentRemoval_skipped">Jau noņemti vai neatbilstoši pielikumi: %1$d. Neizdevās noņemt: %2$d. Varat izvēlēties atlikušos failus un mēģināt vēlreiz.</string>
     <string name="CollieAttachmentRemoval_removed">Pielikums noņemts</string>
     <string name="CollieAttachmentRemoval_removed_short">Noņemts</string>
     <string name="CollieAttachmentRemoval_interrupted">Darbība pārtraukta</string>

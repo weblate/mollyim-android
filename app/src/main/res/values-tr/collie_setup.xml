@@ -37,7 +37,10 @@
     <string name="CollieProblem__battery_declined">Collie arka plan kullanımını hatırlatmayacak</string>
     <string name="CollieSetup__title">Kurulumu tamamla</string>
     <string name="CollieSetup__title_settled">Kurulum</string>
-    <string name="CollieSetup__left">%1$d kaldı</string>
+    <plurals name="CollieSetup__left">
+        <item quantity="one">%1$d kaldı</item>
+        <item quantity="other">%1$d kaldı</item>
+    </plurals>
     <string name="CollieSetup__skip">Atla</string>
     <string name="CollieSetup__skip_description">%1$s öğesini atla</string>
     <string name="CollieSetup__skipped_section">Atladıkların</string>

@@ -7,7 +7,10 @@
     <string name="SettingsBackup__import_note">Revisa els canvis abans d\'aplicar-los</string>
     <string name="SettingsBackup__auto">Còpies automàtiques</string>
     <string name="SettingsBackup__auto_off">Inactiu · Desa els ajustos amb cada còpia V2</string>
-    <string name="SettingsBackup__auto_on">Actiu · %1$d categories</string>
+    <plurals name="SettingsBackup__auto_on">
+        <item quantity="one">Actiu · %1$d categoria</item>
+        <item quantity="other">Actiu · %1$d categories</item>
+    </plurals>
     <string name="SettingsBackup__auto_paused">En pausa fins que activis les còpies locals</string>
     <string name="SettingsBackup__restored">Restauració d\'ajustos</string>
     <string name="SettingsBackup__review">Revisa i aplica</string>
@@ -132,8 +135,6 @@
     <string name="SettingsBackup__includeBeta">Inclou versions beta</string>
     <string name="SettingsBackup__allow">Permet</string>
     <string name="SettingsBackup__block">Bloqueja</string>
-    <string name="SettingsBackup__days">%1$s dies</string>
-    <string name="SettingsBackup__hours">%1$s hores</string>
     <string name="SettingsBackup__more">Mostra el valor complet</string>
     <string name="SettingsBackup__less">Mostra\'n menys</string>
     <string name="SettingsBackup__select_all">Selecciona-ho tot</string>

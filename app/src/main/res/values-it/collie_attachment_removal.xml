@@ -12,8 +12,6 @@
     <string name="CollieAttachmentRemoval_complete">Messaggi mantenuti</string>
     <string name="CollieAttachmentRemoval_partial">Alcuni allegati sono rimasti</string>
     <string name="CollieAttachmentRemoval_error">Impossibile rimuovere gli allegati</string>
-    <string name="CollieAttachmentRemoval_result">Rimossi %1$d allegati su %2$d. I messaggi e il testo sono stati mantenuti.</string>
-    <string name="CollieAttachmentRemoval_skipped">%1$d allegati erano già stati rimossi o non sono più idonei. %2$d non sono stati rimossi. Puoi selezionare i file rimanenti e riprovare.</string>
     <string name="CollieAttachmentRemoval_removed">Allegato rimosso</string>
     <string name="CollieAttachmentRemoval_removed_short">Rimosso</string>
     <string name="CollieAttachmentRemoval_interrupted">Operazione interrotta</string>

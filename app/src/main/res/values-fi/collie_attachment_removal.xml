@@ -12,8 +12,6 @@
     <string name="CollieAttachmentRemoval_complete">Viestit säilytetty</string>
     <string name="CollieAttachmentRemoval_partial">Osa liitteistä säilytettiin</string>
     <string name="CollieAttachmentRemoval_error">Liitteiden poistaminen epäonnistui</string>
-    <string name="CollieAttachmentRemoval_result">Poistettiin %1$d / %2$d liitettä. Viestisi ja teksti säilytettiin.</string>
-    <string name="CollieAttachmentRemoval_skipped">%1$d liitettä oli jo poistettu tai ei enää kelpaa poistettavaksi. %2$d liitettä ei voitu poistaa. Voit valita loput tiedostot ja yrittää uudelleen.</string>
     <string name="CollieAttachmentRemoval_removed">Liite poistettu</string>
     <string name="CollieAttachmentRemoval_removed_short">Poistettu</string>
     <string name="CollieAttachmentRemoval_interrupted">Toiminto keskeytyi</string>

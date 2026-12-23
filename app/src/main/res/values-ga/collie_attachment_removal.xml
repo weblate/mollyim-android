@@ -15,8 +15,6 @@
     <string name="CollieAttachmentRemoval_complete">Teachtaireachtaí coinnithe</string>
     <string name="CollieAttachmentRemoval_partial">Coinníodh roinnt ceangaltán</string>
     <string name="CollieAttachmentRemoval_error">Níorbh fhéidir ceangaltáin a bhaint</string>
-    <string name="CollieAttachmentRemoval_result">Ceangaltáin bhainte: %1$d as %2$d. Coinníodh do theachtaireachtaí agus do théacs.</string>
-    <string name="CollieAttachmentRemoval_skipped">Ceangaltáin a bhí bainte cheana nó nach bhfuil incháilithe a thuilleadh: %1$d. Líon nach bhféadfaí a bhaint: %2$d. Is féidir leat na comhaid atá fágtha a roghnú agus triail arís.</string>
     <string name="CollieAttachmentRemoval_removed">Ceangaltán bainte</string>
     <string name="CollieAttachmentRemoval_removed_short">Bainte</string>
     <string name="CollieAttachmentRemoval_interrupted">Cuireadh isteach ar an oibríocht</string>

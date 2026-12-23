@@ -37,7 +37,9 @@
     <string name="CollieProblem__battery_declined">Collie 将不再提醒您允许后台运行</string>
     <string name="CollieSetup__title">完成设置</string>
     <string name="CollieSetup__title_settled">设置</string>
-    <string name="CollieSetup__left">剩 %1$d 项</string>
+    <plurals name="CollieSetup__left">
+        <item quantity="other">剩 %1$d 项</item>
+    </plurals>
     <string name="CollieSetup__skip">跳过</string>
     <string name="CollieSetup__skip_description">跳过 %1$s</string>
     <string name="CollieSetup__skipped_section">您已跳过</string>

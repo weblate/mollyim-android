@@ -37,7 +37,10 @@
     <string name="CollieProblem__battery_declined">Collie no et recordarà l\'ús en segon pla</string>
     <string name="CollieSetup__title">Acaba la configuració</string>
     <string name="CollieSetup__title_settled">Configuració</string>
-    <string name="CollieSetup__left">En falten %1$d</string>
+    <plurals name="CollieSetup__left">
+        <item quantity="one">En falta %1$d</item>
+        <item quantity="other">En falten %1$d</item>
+    </plurals>
     <string name="CollieSetup__skip">Omet</string>
     <string name="CollieSetup__skip_description">Omet %1$s</string>
     <string name="CollieSetup__skipped_section">Omesos</string>

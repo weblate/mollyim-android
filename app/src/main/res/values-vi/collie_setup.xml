@@ -37,7 +37,9 @@
     <string name="CollieProblem__battery_declined">Collie sẽ không nhắc bạn về chạy nền nữa</string>
     <string name="CollieSetup__title">Hoàn tất thiết lập</string>
     <string name="CollieSetup__title_settled">Thiết lập</string>
-    <string name="CollieSetup__left">Còn %1$d</string>
+    <plurals name="CollieSetup__left">
+        <item quantity="other">Còn %1$d</item>
+    </plurals>
     <string name="CollieSetup__skip">Bỏ qua</string>
     <string name="CollieSetup__skip_description">Bỏ qua %1$s</string>
     <string name="CollieSetup__skipped_section">Bạn đã bỏ qua</string>

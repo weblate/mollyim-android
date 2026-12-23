@@ -29,6 +29,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.Fragment
@@ -36,6 +37,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.signal.core.ui.compose.ComposeDialogFragment
 import org.thoughtcrime.securesms.R
+import org.signal.mediaoverview.R as MediaOverviewR
 
 /**
  * Non-cancelable Compose dialog that observes [MediaDeleteProgressViewModel] and shows
@@ -97,9 +99,9 @@ class MediaDeleteProgressDialogFragment : ComposeDialogFragment() {
         text = {
           Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.verticalScroll(rememberScrollState())) {
             if (removingAttachments) {
-              Text(stringResource(R.string.CollieAttachmentRemoval_result, state.removed, state.total))
+              Text(pluralStringResource(MediaOverviewR.plurals.MediaOverviewScreen__remove_attachments_result, state.total, state.removed, state.total))
               if (state.skipped > 0 || state.failed > 0) {
-                Text(stringResource(R.string.CollieAttachmentRemoval_skipped, state.skipped, state.failed))
+                Text(pluralStringResource(MediaOverviewR.plurals.MediaOverviewScreen__remove_attachments_skipped, state.skipped, state.skipped, state.failed))
               }
             } else {
               Text(stringResource(R.string.CollieAttachmentRemoval_delete_error))

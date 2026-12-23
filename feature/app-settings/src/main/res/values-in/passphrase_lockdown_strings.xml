@@ -6,5 +6,4 @@
     <string name="PrivacySettingsScreen__app_inactivity_timeout">Batas waktu tidak aktif aplikasi</string>
     <string name="PrivacySettingsScreen__lock_immediately">Segera</string>
     <string name="PrivacySettingsScreen__seconds">Detik</string>
-    <string name="PrivacySettingsScreen__timeout_seconds">%1$d detik</string>
 </resources>

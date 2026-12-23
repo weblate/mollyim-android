@@ -6,5 +6,4 @@
     <string name="PrivacySettingsScreen__app_inactivity_timeout">Sovelluksen toimettomuusviive</string>
     <string name="PrivacySettingsScreen__lock_immediately">Heti</string>
     <string name="PrivacySettingsScreen__seconds">Sekuntia</string>
-    <string name="PrivacySettingsScreen__timeout_seconds">%1$d sekuntia</string>
 </resources>

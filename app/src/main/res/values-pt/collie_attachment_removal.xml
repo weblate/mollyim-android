@@ -12,8 +12,6 @@
     <string name="CollieAttachmentRemoval_complete">Mensagens mantidas</string>
     <string name="CollieAttachmentRemoval_partial">Alguns anexos foram mantidos</string>
     <string name="CollieAttachmentRemoval_error">Não foi possível remover os anexos</string>
-    <string name="CollieAttachmentRemoval_result">Removidos %1$d de %2$d anexos. As suas mensagens e texto foram mantidos.</string>
-    <string name="CollieAttachmentRemoval_skipped">%1$d anexos já tinham sido removidos ou já não são elegíveis. Não foi possível remover %2$d. Pode selecionar os ficheiros restantes e tentar novamente.</string>
     <string name="CollieAttachmentRemoval_removed">Anexo removido</string>
     <string name="CollieAttachmentRemoval_removed_short">Removido</string>
     <string name="CollieAttachmentRemoval_interrupted">Operação interrompida</string>

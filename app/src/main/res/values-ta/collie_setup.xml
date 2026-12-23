@@ -37,7 +37,10 @@
     <string name="CollieProblem__battery_declined">பின்னணிப் பயன்பாட்டைப் பற்றி Collie நினைவூட்டாது</string>
     <string name="CollieSetup__title">அமைப்பை முடி</string>
     <string name="CollieSetup__title_settled">அமைப்பு</string>
-    <string name="CollieSetup__left">%1$d மீதம்</string>
+    <plurals name="CollieSetup__left">
+        <item quantity="one">%1$d மீதம்</item>
+        <item quantity="other">%1$d மீதம்</item>
+    </plurals>
     <string name="CollieSetup__skip">தவிர்</string>
     <string name="CollieSetup__skip_description">%1$s தவிர்</string>
     <string name="CollieSetup__skipped_section">நீங்கள் தவிர்த்தவை</string>

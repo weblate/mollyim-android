@@ -7,7 +7,12 @@
     <string name="SettingsBackup__import_note">Před použitím změny zkontrolujte</string>
     <string name="SettingsBackup__auto">Automatické kopie</string>
     <string name="SettingsBackup__auto_off">Vyp. · Ukládat nastavení zařízení s každou zálohou V2</string>
-    <string name="SettingsBackup__auto_on">Zap. · Počet kategorií: %1$d</string>
+    <plurals name="SettingsBackup__auto_on">
+        <item quantity="one">Zap. · %1$d kategorie</item>
+        <item quantity="few">Zap. · %1$d kategorie</item>
+        <item quantity="many">Zap. · %1$d kategorie</item>
+        <item quantity="other">Zap. · %1$d kategorií</item>
+    </plurals>
     <string name="SettingsBackup__auto_paused">Pozastaveno, dokud nezapnete zálohy v zařízení</string>
     <string name="SettingsBackup__restored">Obnovení nastavení</string>
     <string name="SettingsBackup__review">Zkontrolovat a použít</string>
@@ -132,8 +137,6 @@
     <string name="SettingsBackup__includeBeta">Zahrnout beta aktualizace</string>
     <string name="SettingsBackup__allow">Povolit</string>
     <string name="SettingsBackup__block">Blokovat</string>
-    <string name="SettingsBackup__days">%1$s dní</string>
-    <string name="SettingsBackup__hours">%1$s hodin</string>
     <string name="SettingsBackup__more">Zobrazit celou hodnotu</string>
     <string name="SettingsBackup__less">Zobrazit méně</string>
     <string name="SettingsBackup__select_all">Vybrat vše</string>

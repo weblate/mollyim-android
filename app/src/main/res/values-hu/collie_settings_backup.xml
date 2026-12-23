@@ -7,7 +7,10 @@
     <string name="SettingsBackup__import_note">Nézd át a változásokat alkalmazás előtt</string>
     <string name="SettingsBackup__auto">Automatikus másolatok</string>
     <string name="SettingsBackup__auto_off">Ki · Eszközbeállítások mentése minden V2 mentéssel</string>
-    <string name="SettingsBackup__auto_on">Be · %1$d kategória</string>
+    <plurals name="SettingsBackup__auto_on">
+        <item quantity="one">Be · %1$d kategória</item>
+        <item quantity="other">Be · %1$d kategória</item>
+    </plurals>
     <string name="SettingsBackup__auto_paused">Szüneteltetve, amíg be nem kapcsolod az eszközön tárolt mentéseket</string>
     <string name="SettingsBackup__restored">Beállítások visszaállítása</string>
     <string name="SettingsBackup__review">Átnézés és alkalmazás</string>
@@ -132,8 +135,6 @@
     <string name="SettingsBackup__includeBeta">Béta frissítések</string>
     <string name="SettingsBackup__allow">Engedélyezés</string>
     <string name="SettingsBackup__block">Letiltás</string>
-    <string name="SettingsBackup__days">%1$s nap</string>
-    <string name="SettingsBackup__hours">%1$s óra</string>
     <string name="SettingsBackup__more">Teljes érték mutatása</string>
     <string name="SettingsBackup__less">Kevesebb mutatása</string>
     <string name="SettingsBackup__select_all">Összes kijelölése</string>

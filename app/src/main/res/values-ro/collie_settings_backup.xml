@@ -7,7 +7,11 @@
     <string name="SettingsBackup__import_note">Verifică modificările înainte de aplicare</string>
     <string name="SettingsBackup__auto">Copii automate</string>
     <string name="SettingsBackup__auto_off">Dezactivat · Salvează setările dispozitivului cu fiecare backup V2</string>
-    <string name="SettingsBackup__auto_on">Activat · %1$d categorii</string>
+    <plurals name="SettingsBackup__auto_on">
+        <item quantity="one">Activat · %1$d categorie</item>
+        <item quantity="few">Activat · %1$d categorii</item>
+        <item quantity="other">Activat · %1$d de categorii</item>
+    </plurals>
     <string name="SettingsBackup__auto_paused">În pauză până activezi backup-urile pe dispozitiv</string>
     <string name="SettingsBackup__restored">Restaurare setări</string>
     <string name="SettingsBackup__review">Verifică și aplică</string>
@@ -109,7 +113,7 @@
     <string name="SettingsBackup__inactivity">Blocare la inactivitate</string>
     <string name="SettingsBackup__usb">Blocare USB</string>
     <string name="SettingsBackup__policy">Blocare cu frază de acces</string>
-    <string name="SettingsBackup__biometric">Biometrie și notificări în timpul blocării</string>
+    <string name="SettingsBackup__biometric">Biometrie și notificări cât timp e blocat</string>
     <string name="SettingsBackup__auth">Autentificare cod de backup</string>
     <string name="SettingsBackup__network">Proxy și livrare</string>
     <string name="SettingsBackup__retention">Păstrare mesaje</string>
@@ -132,8 +136,6 @@
     <string name="SettingsBackup__includeBeta">Include actualizările beta</string>
     <string name="SettingsBackup__allow">Permite</string>
     <string name="SettingsBackup__block">Blochează</string>
-    <string name="SettingsBackup__days">%1$s zile</string>
-    <string name="SettingsBackup__hours">%1$s ore</string>
     <string name="SettingsBackup__more">Arată valoarea completă</string>
     <string name="SettingsBackup__less">Arată mai puțin</string>
     <string name="SettingsBackup__select_all">Selectează tot</string>

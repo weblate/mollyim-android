@@ -7,7 +7,12 @@
     <string name="SettingsBackup__import_note">סקירת שינויים לפני החלתם</string>
     <string name="SettingsBackup__auto">עותקים אוטומטיים</string>
     <string name="SettingsBackup__auto_off">כבוי · שמירת הגדרות מכשיר עם כל גיבוי V2</string>
-    <string name="SettingsBackup__auto_on">פועל · %1$d קטגוריות</string>
+    <plurals name="SettingsBackup__auto_on">
+        <item quantity="one">פועל · קטגוריה אחת</item>
+        <item quantity="two">פועל · שתי קטגוריות</item>
+        <item quantity="many">פועל · %1$d קטגוריות</item>
+        <item quantity="other">פועל · %1$d קטגוריות</item>
+    </plurals>
     <string name="SettingsBackup__auto_paused">מושהה עד הפעלת גיבויים במכשיר</string>
     <string name="SettingsBackup__restored">שחזור הגדרות</string>
     <string name="SettingsBackup__review">סקירה והחלה</string>
@@ -132,8 +137,6 @@
     <string name="SettingsBackup__includeBeta">לכלול עדכוני בטא</string>
     <string name="SettingsBackup__allow">מתן הרשאה</string>
     <string name="SettingsBackup__block">חסימה</string>
-    <string name="SettingsBackup__days">%1$s ימים</string>
-    <string name="SettingsBackup__hours">%1$s שעות</string>
     <string name="SettingsBackup__more">הצגת הערך המלא</string>
     <string name="SettingsBackup__less">הצגת פחות</string>
     <string name="SettingsBackup__select_all">בחירת הכל</string>

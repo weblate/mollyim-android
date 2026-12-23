@@ -48,7 +48,10 @@
     <!-- Title once every item is done or skipped -->
     <string name="CollieSetup__title_settled">Setup</string>
     <!-- How many items are neither done nor skipped -->
-    <string name="CollieSetup__left">%1$d left</string>
+    <plurals name="CollieSetup__left">
+        <item quantity="one">%1$d left</item>
+        <item quantity="other">%1$d left</item>
+    </plurals>
     <!-- Button on one item: leave it as it is and stop asking -->
     <string name="CollieSetup__skip">Skip</string>
     <!-- Screen reader label of that button. The placeholder is the item, such as Backups. -->

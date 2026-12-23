@@ -14,8 +14,6 @@
     <string name="CollieAttachmentRemoval_complete">Žinutės paliktos</string>
     <string name="CollieAttachmentRemoval_partial">Kai kurie priedai palikti</string>
     <string name="CollieAttachmentRemoval_error">Nepavyko pašalinti priedų</string>
-    <string name="CollieAttachmentRemoval_result">Pašalinta %1$d iš %2$d priedų. Jūsų žinutės ir tekstas palikti.</string>
-    <string name="CollieAttachmentRemoval_skipped">%1$d priedų jau pašalinta arba jie nebetinkami. %2$d nepavyko pašalinti. Galite pasirinkti likusius failus ir bandyti dar kartą.</string>
     <string name="CollieAttachmentRemoval_removed">Priedas pašalintas</string>
     <string name="CollieAttachmentRemoval_removed_short">Pašalinta</string>
     <string name="CollieAttachmentRemoval_interrupted">Veiksmas nutrauktas</string>

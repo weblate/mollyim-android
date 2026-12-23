@@ -12,8 +12,6 @@
     <string name="CollieAttachmentRemoval_complete">Τα μηνύματα διατηρήθηκαν</string>
     <string name="CollieAttachmentRemoval_partial">Ορισμένα συνημμένα διατηρήθηκαν</string>
     <string name="CollieAttachmentRemoval_error">Δεν ήταν δυνατή η αφαίρεση των συνημμένων</string>
-    <string name="CollieAttachmentRemoval_result">Αφαιρέθηκαν %1$d από %2$d συνημμένα. Τα μηνύματα και το κείμενό σου διατηρήθηκαν.</string>
-    <string name="CollieAttachmentRemoval_skipped">%1$d συνημμένα είχαν ήδη αφαιρεθεί ή δεν είναι πλέον επιλέξιμα. %2$d δεν ήταν δυνατό να αφαιρεθούν. Μπορείς να επιλέξεις τα υπόλοιπα αρχεία και να ξαναπροσπαθήσεις.</string>
     <string name="CollieAttachmentRemoval_removed">Το συνημμένο αφαιρέθηκε</string>
     <string name="CollieAttachmentRemoval_removed_short">Αφαιρέθηκε</string>
     <string name="CollieAttachmentRemoval_interrupted">Η ενέργεια διακόπηκε</string>

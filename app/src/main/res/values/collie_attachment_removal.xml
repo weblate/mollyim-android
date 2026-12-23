@@ -12,8 +12,6 @@
     <string name="CollieAttachmentRemoval_complete">Messages kept</string>
     <string name="CollieAttachmentRemoval_partial">Some attachments were kept</string>
     <string name="CollieAttachmentRemoval_error">Could not remove attachments</string>
-    <string name="CollieAttachmentRemoval_result">Removed %1$d of %2$d attachments. Your messages and text were kept.</string>
-    <string name="CollieAttachmentRemoval_skipped">%1$d attachments were already removed or are no longer eligible. %2$d could not be removed. You can select the remaining files and try again.</string>
     <string name="CollieAttachmentRemoval_removed">Attachment removed</string>
     <string name="CollieAttachmentRemoval_removed_short">Removed</string>
     <string name="CollieAttachmentRemoval_interrupted">Operation interrupted</string>

@@ -6,5 +6,4 @@
     <string name="PrivacySettingsScreen__app_inactivity_timeout">Istek neaktivnosti aplikacije</string>
     <string name="PrivacySettingsScreen__lock_immediately">Odmah</string>
     <string name="PrivacySettingsScreen__seconds">Sekunde</string>
-    <string name="PrivacySettingsScreen__timeout_seconds">%1$d sekundi</string>
 </resources>

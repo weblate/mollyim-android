@@ -12,8 +12,6 @@
     <string name="CollieAttachmentRemoval_complete">Mesajlar korundu</string>
     <string name="CollieAttachmentRemoval_partial">Bazı ekler korundu</string>
     <string name="CollieAttachmentRemoval_error">Ekler kaldırılamadı</string>
-    <string name="CollieAttachmentRemoval_result">%2$d ekten %1$d tanesi kaldırıldı. Mesajların ve metinlerin korundu.</string>
-    <string name="CollieAttachmentRemoval_skipped">%1$d ek zaten kaldırılmış veya artık uygun değil. %2$d ek kaldırılamadı. Kalan dosyaları seçip tekrar deneyebilirsin.</string>
     <string name="CollieAttachmentRemoval_removed">Ek kaldırıldı</string>
     <string name="CollieAttachmentRemoval_removed_short">Kaldırıldı</string>
     <string name="CollieAttachmentRemoval_interrupted">İşlem kesintiye uğradı</string>

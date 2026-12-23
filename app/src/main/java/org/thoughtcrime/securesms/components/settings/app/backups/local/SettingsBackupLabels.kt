@@ -9,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -17,6 +18,7 @@ import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.backup.settings.StableRecipientKeys
 import org.thoughtcrime.securesms.database.SignalDatabase
 import org.thoughtcrime.securesms.recipients.Recipient
+import org.signal.core.ui.R as CoreUiR
 
 @Composable
 internal fun categoryTitle(category: String): String {
@@ -133,8 +135,11 @@ internal fun displayValue(key: String, raw: String?): String {
     raw == "false" -> stringResource(R.string.NotificationProfileDetails__off)
     raw == "ALLOW" -> stringResource(R.string.SettingsBackup__allow)
     raw == "BLOCK" -> stringResource(R.string.SettingsBackup__block)
-    key == "settings.keep_messages_custom_days" -> stringResource(R.string.SettingsBackup__days, raw)
-    key == "pref_backup_interval" && raw.toLongOrNull()?.rem(3600000L) == 0L -> stringResource(R.string.SettingsBackup__hours, (raw.toLong() / 3600000L).toString())
+    key == "settings.keep_messages_custom_days" && raw.toIntOrNull() != null -> pluralStringResource(CoreUiR.plurals.expiration_days, raw.toInt(), raw.toInt())
+    key == "pref_backup_interval" && raw.toLongOrNull()?.rem(3600000L) == 0L -> {
+      val hours = (raw.toLong() / 3600000L).toInt()
+      pluralStringResource(CoreUiR.plurals.expiration_hours, hours, hours)
+    }
     key == "network.proxy_and_delivery/proxy" -> {
       val proxy = JSONObject(raw)
       "${proxy.getString("type")} · ${proxy.getString("host")}:${proxy.getInt("port")}"

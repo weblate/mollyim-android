@@ -12,8 +12,6 @@
     <string name="CollieAttachmentRemoval_complete">Meddelanden behölls</string>
     <string name="CollieAttachmentRemoval_partial">Vissa bilagor behölls</string>
     <string name="CollieAttachmentRemoval_error">Kunde inte ta bort bilagor</string>
-    <string name="CollieAttachmentRemoval_result">Tog bort %1$d av %2$d bilagor. Dina meddelanden och din text behölls.</string>
-    <string name="CollieAttachmentRemoval_skipped">%1$d bilagor var redan borttagna eller kunde inte längre väljas. %2$d kunde inte tas bort. Du kan markera resterande filer och försöka igen.</string>
     <string name="CollieAttachmentRemoval_removed">Bilaga borttagen</string>
     <string name="CollieAttachmentRemoval_removed_short">Borttagen</string>
     <string name="CollieAttachmentRemoval_interrupted">Åtgärden avbröts</string>

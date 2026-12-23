@@ -37,7 +37,12 @@
     <string name="CollieProblem__battery_declined">„Collie“ nebeprimins apie veiklą fone</string>
     <string name="CollieSetup__title">Užbaigti sąranką</string>
     <string name="CollieSetup__title_settled">Sąranka</string>
-    <string name="CollieSetup__left">Liko %1$d</string>
+    <plurals name="CollieSetup__left">
+        <item quantity="one">Liko %1$d</item>
+        <item quantity="few">Liko %1$d</item>
+        <item quantity="many">Liko %1$d</item>
+        <item quantity="other">Liko %1$d</item>
+    </plurals>
     <string name="CollieSetup__skip">Praleisti</string>
     <string name="CollieSetup__skip_description">Praleisti %1$s</string>
     <string name="CollieSetup__skipped_section">Jūsų praleisti</string>

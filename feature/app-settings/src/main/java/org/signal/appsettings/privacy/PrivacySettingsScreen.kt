@@ -380,7 +380,11 @@ private fun PassphraseTimeoutControls(
   val displayValue = when {
     selected == 0L -> stringResource(R.string.PrivacySettingsScreen__lock_immediately)
     selected <= Int.MAX_VALUE -> ExpirationUtil.getExpirationDisplayValue(LocalContext.current, selected.toInt())
-    else -> stringResource(R.string.PrivacySettingsScreen__timeout_seconds, selected)
+    else -> {
+      // Plural rules need an Int. They only look at the last digits, so keep those.
+      val quantity = 1_000_000 + (selected % 1_000_000).toInt()
+      pluralStringResource(CoreUiR.plurals.expiration_seconds, quantity, selected)
+    }
   }
   fun save(seconds: Long) {
     onEvent(PrivacySettingsEvent.PassphraseLockTimeoutSelected(trigger, seconds))

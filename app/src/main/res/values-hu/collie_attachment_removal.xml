@@ -12,8 +12,6 @@
     <string name="CollieAttachmentRemoval_complete">Üzenetek megtartva</string>
     <string name="CollieAttachmentRemoval_partial">Néhány melléklet megmaradt</string>
     <string name="CollieAttachmentRemoval_error">Nem sikerült eltávolítani a mellékleteket</string>
-    <string name="CollieAttachmentRemoval_result">%1$d / %2$d melléklet eltávolítva. Az üzeneteid és a szöveg megmaradtak.</string>
-    <string name="CollieAttachmentRemoval_skipped">%1$d melléklet már el lett távolítva, vagy már nem törölhető. %2$d nem volt eltávolítható. Kiválaszthatod a fennmaradó fájlokat, és újra próbálkozhatsz.</string>
     <string name="CollieAttachmentRemoval_removed">Melléklet eltávolítva</string>
     <string name="CollieAttachmentRemoval_removed_short">Eltávolítva</string>
     <string name="CollieAttachmentRemoval_interrupted">Művelet megszakítva</string>

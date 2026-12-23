@@ -7,7 +7,10 @@
     <string name="SettingsBackup__import_note">Tarkista muutokset ennen käyttöönottoa</string>
     <string name="SettingsBackup__auto">Automaattiset kopiot</string>
     <string name="SettingsBackup__auto_off">Ei käytössä · Tallenna laiteasetukset kunkin V2-varmuuskopion kanssa</string>
-    <string name="SettingsBackup__auto_on">Käytössä · %1$d luokkaa</string>
+    <plurals name="SettingsBackup__auto_on">
+        <item quantity="one">Käytössä · %1$d luokka</item>
+        <item quantity="other">Käytössä · %1$d luokkaa</item>
+    </plurals>
     <string name="SettingsBackup__auto_paused">Keskeytetty, kunnes otat laitteen varmuuskopiot käyttöön</string>
     <string name="SettingsBackup__restored">Asetusten palautus</string>
     <string name="SettingsBackup__review">Tarkista ja ota käyttöön</string>
@@ -132,8 +135,6 @@
     <string name="SettingsBackup__includeBeta">Sisällytä betapäivitykset</string>
     <string name="SettingsBackup__allow">Salli</string>
     <string name="SettingsBackup__block">Estä</string>
-    <string name="SettingsBackup__days">%1$s päivää</string>
-    <string name="SettingsBackup__hours">%1$s tuntia</string>
     <string name="SettingsBackup__more">Näytä koko arvo</string>
     <string name="SettingsBackup__less">Näytä vähemmän</string>
     <string name="SettingsBackup__select_all">Valitse kaikki</string>

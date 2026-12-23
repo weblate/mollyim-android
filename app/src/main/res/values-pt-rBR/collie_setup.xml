@@ -37,7 +37,10 @@
     <string name="CollieProblem__battery_declined">O Collie não vai lembrar sobre uso em segundo plano</string>
     <string name="CollieSetup__title">Concluir configuração</string>
     <string name="CollieSetup__title_settled">Configuração</string>
-    <string name="CollieSetup__left">faltam %1$d</string>
+    <plurals name="CollieSetup__left">
+        <item quantity="one">falta %1$d</item>
+        <item quantity="other">faltam %1$d</item>
+    </plurals>
     <string name="CollieSetup__skip">Pular</string>
     <string name="CollieSetup__skip_description">Pular %1$s</string>
     <string name="CollieSetup__skipped_section">Pulados por você</string>

@@ -7,7 +7,10 @@
     <string name="SettingsBackup__import_note">Review changes before applying them</string>
     <string name="SettingsBackup__auto">Automatic copies</string>
     <string name="SettingsBackup__auto_off">Off · Save device settings with each V2 backup</string>
-    <string name="SettingsBackup__auto_on">On · %1$d categories</string>
+    <plurals name="SettingsBackup__auto_on">
+        <item quantity="one">On · %1$d category</item>
+        <item quantity="other">On · %1$d categories</item>
+    </plurals>
     <string name="SettingsBackup__auto_paused">Paused until you turn on on-device backups</string>
     <string name="SettingsBackup__restored">Settings restore</string>
     <string name="SettingsBackup__review">Review &amp; apply</string>
@@ -111,7 +114,7 @@
     <string name="SettingsBackup__usb">USB lock</string>
     <string name="SettingsBackup__policy">Passphrase lock</string>
     <!-- Biometric unlock, and notifications while Collie itself is locked -->
-    <string name="SettingsBackup__biometric">Biometrics and lock notifications</string>
+    <string name="SettingsBackup__biometric">Biometrics and notifications while locked</string>
     <string name="SettingsBackup__auth">Backup key authentication</string>
     <string name="SettingsBackup__network">Proxy and delivery</string>
     <string name="SettingsBackup__retention">Message retention</string>
@@ -127,7 +130,7 @@
     <string name="SettingsBackup__screenOff">Lock when screen turns off</string>
     <string name="SettingsBackup__biometric_lock">Biometric lock</string>
     <!-- Whether Collie notifies about new messages while Collie itself is locked. Not the lock screen of the phone. -->
-    <string name="SettingsBackup__lockNotifications">Lock notifications</string>
+    <string name="SettingsBackup__lockNotifications">Notifications while locked</string>
     <string name="SettingsBackup__proxy">Proxy</string>
     <string name="SettingsBackup__delivery">Notification delivery</string>
     <string name="SettingsBackup__logging">Debug logging</string>
@@ -135,8 +138,6 @@
     <string name="SettingsBackup__includeBeta">Include beta updates</string>
     <string name="SettingsBackup__allow">Allow</string>
     <string name="SettingsBackup__block">Block</string>
-    <string name="SettingsBackup__days">%1$s days</string>
-    <string name="SettingsBackup__hours">%1$s hours</string>
     <string name="SettingsBackup__more">Show full value</string>
     <string name="SettingsBackup__less">Show less</string>
     <string name="SettingsBackup__select_all">Select all</string>

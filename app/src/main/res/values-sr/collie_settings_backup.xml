@@ -7,7 +7,11 @@
     <string name="SettingsBackup__import_note">Прегледајте измене пре примене</string>
     <string name="SettingsBackup__auto">Аутоматске копије</string>
     <string name="SettingsBackup__auto_off">Искључено · Чувај подешавања уређаја уз сваку V2 копију</string>
-    <string name="SettingsBackup__auto_on">Укључено · категорије: %1$d</string>
+    <plurals name="SettingsBackup__auto_on">
+        <item quantity="one">Укључено · %1$d категорија</item>
+        <item quantity="few">Укључено · %1$d категорије</item>
+        <item quantity="other">Укључено · %1$d категорија</item>
+    </plurals>
     <string name="SettingsBackup__auto_paused">Паузирано док не укључите резервне копије на уређају</string>
     <string name="SettingsBackup__restored">Враћање подешавања</string>
     <string name="SettingsBackup__review">Прегледај и примени</string>
@@ -109,7 +113,7 @@
     <string name="SettingsBackup__inactivity">Закључај при неактивности</string>
     <string name="SettingsBackup__usb">USB закључавање</string>
     <string name="SettingsBackup__policy">Закључавање лозинком</string>
-    <string name="SettingsBackup__biometric">Биометрија и обавештења при закључавању</string>
+    <string name="SettingsBackup__biometric">Биометрија и обавештења док је закључано</string>
     <string name="SettingsBackup__auth">Потврда идентитета за кључ копије</string>
     <string name="SettingsBackup__network">Прокси сервер и испорука</string>
     <string name="SettingsBackup__retention">Чување порука</string>
@@ -132,8 +136,6 @@
     <string name="SettingsBackup__includeBeta">Укључи бета ажурирања</string>
     <string name="SettingsBackup__allow">Дозволи</string>
     <string name="SettingsBackup__block">Блокирај</string>
-    <string name="SettingsBackup__days">%1$s дана</string>
-    <string name="SettingsBackup__hours">%1$s сати</string>
     <string name="SettingsBackup__more">Прикажи пуну вредност</string>
     <string name="SettingsBackup__less">Прикажи мање</string>
     <string name="SettingsBackup__select_all">Изабери све</string>

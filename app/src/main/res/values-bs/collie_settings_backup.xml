@@ -7,7 +7,12 @@
     <string name="SettingsBackup__import_note">Pregledajte promjene prije primjene</string>
     <string name="SettingsBackup__auto">Automatske kopije</string>
     <string name="SettingsBackup__auto_off">Isključeno · Pohrani postavke uređaja uz svaku V2 rezervnu kopiju</string>
-    <string name="SettingsBackup__auto_on">Uključeno · kategorije: %1$d</string>
+    <plurals name="SettingsBackup__auto_on">
+        <item quantity="one">Uključeno · %1$d kategorija</item>
+        <item quantity="few">Uključeno · %1$d kategorije</item>
+        <item quantity="many">Uključeno · %1$d kategorija</item>
+        <item quantity="other">Uključeno · %1$d kategorija</item>
+    </plurals>
     <string name="SettingsBackup__auto_paused">Pauzirano dok ne uključite rezervne kopije na uređaju</string>
     <string name="SettingsBackup__restored">Vraćanje postavki</string>
     <string name="SettingsBackup__review">Pregledaj i primijeni</string>
@@ -109,7 +114,7 @@
     <string name="SettingsBackup__inactivity">Nakon neaktivnosti</string>
     <string name="SettingsBackup__usb">USB zaključavanje</string>
     <string name="SettingsBackup__policy">Zaključavanje lozinkom</string>
-    <string name="SettingsBackup__biometric">Biometrija i obavještenja pri zaključavanju</string>
+    <string name="SettingsBackup__biometric">Biometrija i obavještenja dok je zaključano</string>
     <string name="SettingsBackup__auth">Autentifikacija ključa rezervne kopije</string>
     <string name="SettingsBackup__network">Proxy i isporuka</string>
     <string name="SettingsBackup__retention">Čuvanje poruka</string>
@@ -132,8 +137,6 @@
     <string name="SettingsBackup__includeBeta">Uključi beta ažuriranja</string>
     <string name="SettingsBackup__allow">Dozvoli</string>
     <string name="SettingsBackup__block">Blokiraj</string>
-    <string name="SettingsBackup__days">%1$s dana</string>
-    <string name="SettingsBackup__hours">%1$s sati</string>
     <string name="SettingsBackup__more">Prikaži punu vrijednost</string>
     <string name="SettingsBackup__less">Prikaži manje</string>
     <string name="SettingsBackup__select_all">Odaberi sve</string>

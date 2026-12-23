@@ -7,7 +7,10 @@
     <string name="SettingsBackup__import_note">Vérifier les changements avant de les appliquer</string>
     <string name="SettingsBackup__auto">Copies automatiques</string>
     <string name="SettingsBackup__auto_off">Désactivé · Enregistrer avec chaque sauvegarde V2</string>
-    <string name="SettingsBackup__auto_on">Activé · %1$d catégories</string>
+    <plurals name="SettingsBackup__auto_on">
+        <item quantity="one">Activé · %1$d catégorie</item>
+        <item quantity="other">Activé · %1$d catégories</item>
+    </plurals>
     <string name="SettingsBackup__auto_paused">En pause jusqu’à l’activation des sauvegardes locales</string>
     <string name="SettingsBackup__restored">Restauration des paramètres</string>
     <string name="SettingsBackup__review">Vérifier et appliquer</string>
@@ -132,8 +135,6 @@
     <string name="SettingsBackup__includeBeta">Inclure les versions bêta</string>
     <string name="SettingsBackup__allow">Autoriser</string>
     <string name="SettingsBackup__block">Bloquer</string>
-    <string name="SettingsBackup__days">%1$s jours</string>
-    <string name="SettingsBackup__hours">%1$s heures</string>
     <string name="SettingsBackup__more">Afficher la valeur complète</string>
     <string name="SettingsBackup__less">Afficher moins</string>
     <string name="SettingsBackup__select_all">Tout sélectionner</string>

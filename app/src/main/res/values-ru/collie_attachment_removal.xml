@@ -14,8 +14,6 @@
     <string name="CollieAttachmentRemoval_complete">Сообщения сохранены</string>
     <string name="CollieAttachmentRemoval_partial">Часть вложений сохранена</string>
     <string name="CollieAttachmentRemoval_error">Не удалось удалить вложения</string>
-    <string name="CollieAttachmentRemoval_result">Удалено вложений: %1$d из %2$d. Сообщения и текст сохранены.</string>
-    <string name="CollieAttachmentRemoval_skipped">Уже удалено или больше не подходит вложений: %1$d. Не удалось удалить: %2$d. Вы можете выбрать оставшиеся файлы и попробовать ещё раз.</string>
     <string name="CollieAttachmentRemoval_removed">Вложение удалено</string>
     <string name="CollieAttachmentRemoval_removed_short">Удалено</string>
     <string name="CollieAttachmentRemoval_interrupted">Операция прервана</string>

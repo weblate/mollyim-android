@@ -7,7 +7,10 @@
     <string name="SettingsBackup__import_note">செயல்படுத்தும் முன் மாற்றங்களைப் பார்க்கவும்</string>
     <string name="SettingsBackup__auto">தானியங்கி நகல்கள்</string>
     <string name="SettingsBackup__auto_off">அணை · ஒவ்வொரு V2 காப்புப்பிரதியுடனும் சேமி</string>
-    <string name="SettingsBackup__auto_on">இயக்கம் · %1$d வகைகள்</string>
+    <plurals name="SettingsBackup__auto_on">
+        <item quantity="one">இயக்கம் · %1$d வகை</item>
+        <item quantity="other">இயக்கம் · %1$d வகைகள்</item>
+    </plurals>
     <string name="SettingsBackup__auto_paused">சாதனக் காப்புப்பிரதியை இயக்கும் வரை நிறுத்தப்பட்டுள்ளது</string>
     <string name="SettingsBackup__restored">அமைப்புகள் மீட்டெடுப்பு</string>
     <string name="SettingsBackup__review">பார்த்துச் செயல்படுத்து</string>
@@ -132,8 +135,6 @@
     <string name="SettingsBackup__includeBeta">பீட்டா புதுப்பிப்புகளைச் சேர்</string>
     <string name="SettingsBackup__allow">அனுமதி</string>
     <string name="SettingsBackup__block">தடைசெய்</string>
-    <string name="SettingsBackup__days">%1$s நாட்கள்</string>
-    <string name="SettingsBackup__hours">%1$s மணிநேரம்</string>
     <string name="SettingsBackup__more">முழு மதிப்பைக் காட்டு</string>
     <string name="SettingsBackup__less">குறைவாகக் காட்டு</string>
     <string name="SettingsBackup__select_all">அனைத்தும் தேர்க</string>

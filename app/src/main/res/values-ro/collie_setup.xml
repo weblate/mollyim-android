@@ -37,7 +37,11 @@
     <string name="CollieProblem__battery_declined">Collie nu îți va mai aminti de rularea în fundal</string>
     <string name="CollieSetup__title">Finalizează configurarea</string>
     <string name="CollieSetup__title_settled">Configurare</string>
-    <string name="CollieSetup__left">%1$d rămase</string>
+    <plurals name="CollieSetup__left">
+        <item quantity="one">%1$d rămas</item>
+        <item quantity="few">%1$d rămase</item>
+        <item quantity="other">%1$d rămase</item>
+    </plurals>
     <string name="CollieSetup__skip">Omite</string>
     <string name="CollieSetup__skip_description">Omite %1$s</string>
     <string name="CollieSetup__skipped_section">Omise de tine</string>

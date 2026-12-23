@@ -7,7 +7,14 @@
     <string name="SettingsBackup__import_note">راجع التغييرات قبل تطبيقها</string>
     <string name="SettingsBackup__auto">النسخ التلقائية</string>
     <string name="SettingsBackup__auto_off">مُعطَّل · حفظ إعدادات الجهاز مع كل نسخة V2</string>
-    <string name="SettingsBackup__auto_on">مُفعَّل · الفئات: %1$d</string>
+    <plurals name="SettingsBackup__auto_on">
+        <item quantity="zero">مُفعَّل · %1$d فئة</item>
+        <item quantity="one">مُفعَّل · فئة واحدة</item>
+        <item quantity="two">مُفعَّل · فئتان</item>
+        <item quantity="few">مُفعَّل · %1$d فئات</item>
+        <item quantity="many">مُفعَّل · %1$d فئة</item>
+        <item quantity="other">مُفعَّل · %1$d فئة</item>
+    </plurals>
     <string name="SettingsBackup__auto_paused">متوقّفة مؤقتًا حتى تشغّل النسخ الاحتياطي على الجهاز</string>
     <string name="SettingsBackup__restored">استعادة الإعدادات</string>
     <string name="SettingsBackup__review">مراجعة وتطبيق</string>
@@ -132,8 +139,6 @@
     <string name="SettingsBackup__includeBeta">تضمين التحديثات التجريبية</string>
     <string name="SettingsBackup__allow">السماح</string>
     <string name="SettingsBackup__block">حظر</string>
-    <string name="SettingsBackup__days">%1$s يوم</string>
-    <string name="SettingsBackup__hours">%1$s ساعة</string>
     <string name="SettingsBackup__more">إظهار القيمة كاملة</string>
     <string name="SettingsBackup__less">إظهار أقل</string>
     <string name="SettingsBackup__select_all">تحديد الكل</string>

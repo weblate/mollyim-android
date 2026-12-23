@@ -37,7 +37,14 @@
     <string name="CollieProblem__battery_declined">لن يذكّرك Collie بالعمل في الخلفية</string>
     <string name="CollieSetup__title">إكمال الإعداد</string>
     <string name="CollieSetup__title_settled">الإعداد</string>
-    <string name="CollieSetup__left">متبقٍ %1$d</string>
+    <plurals name="CollieSetup__left">
+        <item quantity="zero">متبقٍ %1$d</item>
+        <item quantity="one">متبقٍ %1$d</item>
+        <item quantity="two">متبقٍ %1$d</item>
+        <item quantity="few">متبقٍ %1$d</item>
+        <item quantity="many">متبقٍ %1$d</item>
+        <item quantity="other">متبقٍ %1$d</item>
+    </plurals>
     <string name="CollieSetup__skip">تخطّي</string>
     <string name="CollieSetup__skip_description">تخطّي %1$s</string>
     <string name="CollieSetup__skipped_section">تم تخطّيها</string>

@@ -14,8 +14,6 @@
     <string name="CollieAttachmentRemoval_complete">Wiadomości zachowano</string>
     <string name="CollieAttachmentRemoval_partial">Część załączników zachowano</string>
     <string name="CollieAttachmentRemoval_error">Nie udało się usunąć załączników</string>
-    <string name="CollieAttachmentRemoval_result">Usunięto %1$d z %2$d załączników. Wiadomości i tekst zostały zachowane.</string>
-    <string name="CollieAttachmentRemoval_skipped">Załączniki już usunięte lub niedostępne do usunięcia: %1$d. Nie udało się usunąć: %2$d. Możesz zaznaczyć pozostałe pliki i spróbować ponownie.</string>
     <string name="CollieAttachmentRemoval_removed">Usunięto załącznik</string>
     <string name="CollieAttachmentRemoval_removed_short">Usunięto</string>
     <string name="CollieAttachmentRemoval_interrupted">Operacja przerwana</string>

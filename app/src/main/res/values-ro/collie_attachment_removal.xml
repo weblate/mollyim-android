@@ -13,8 +13,6 @@
     <string name="CollieAttachmentRemoval_complete">Mesaje păstrate</string>
     <string name="CollieAttachmentRemoval_partial">Unele atașamente au fost păstrate</string>
     <string name="CollieAttachmentRemoval_error">Nu s-au putut elimina atașamentele</string>
-    <string name="CollieAttachmentRemoval_result">S-au eliminat %1$d din %2$d atașamente. Mesajele și textul au fost păstrate.</string>
-    <string name="CollieAttachmentRemoval_skipped">%1$d atașamente erau deja eliminate sau nu mai sunt eligibile. Eliminarea a eșuat pentru %2$d. Poți selecta fișierele rămase și încerca din nou.</string>
     <string name="CollieAttachmentRemoval_removed">Atașament eliminat</string>
     <string name="CollieAttachmentRemoval_removed_short">Eliminat</string>
     <string name="CollieAttachmentRemoval_interrupted">Operațiune întreruptă</string>

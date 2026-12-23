@@ -37,7 +37,11 @@
     <string name="CollieProblem__battery_declined">Collie вас неће подсећати на рад у позадини</string>
     <string name="CollieSetup__title">Довршите подешавање</string>
     <string name="CollieSetup__title_settled">Подешавање</string>
-    <string name="CollieSetup__left">Преостало: %1$d</string>
+    <plurals name="CollieSetup__left">
+        <item quantity="one">Преостало: %1$d</item>
+        <item quantity="few">Преостало: %1$d</item>
+        <item quantity="other">Преостало: %1$d</item>
+    </plurals>
     <string name="CollieSetup__skip">Прескочи</string>
     <string name="CollieSetup__skip_description">Прескочи: %1$s</string>
     <string name="CollieSetup__skipped_section">Прескочили сте</string>

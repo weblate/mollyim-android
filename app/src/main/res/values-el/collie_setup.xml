@@ -37,7 +37,10 @@
     <string name="CollieProblem__battery_declined">Το Collie δεν θα σου θυμίζει για τη χρήση στο παρασκήνιο</string>
     <string name="CollieSetup__title">Ολοκλήρωση ρύθμισης</string>
     <string name="CollieSetup__title_settled">Ρύθμιση</string>
-    <string name="CollieSetup__left">%1$d ακόμα</string>
+    <plurals name="CollieSetup__left">
+        <item quantity="one">%1$d ακόμα</item>
+        <item quantity="other">%1$d ακόμα</item>
+    </plurals>
     <string name="CollieSetup__skip">Παράλειψη</string>
     <string name="CollieSetup__skip_description">Παράλειψη %1$s</string>
     <string name="CollieSetup__skipped_section">Παραλείφθηκαν από εσένα</string>

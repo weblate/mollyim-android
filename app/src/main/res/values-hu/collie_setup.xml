@@ -37,7 +37,10 @@
     <string name="CollieProblem__battery_declined">A Collie nem emlékeztet a háttérhasználatra</string>
     <string name="CollieSetup__title">Beállítás befejezése</string>
     <string name="CollieSetup__title_settled">Beállítás</string>
-    <string name="CollieSetup__left">%1$d van hátra</string>
+    <plurals name="CollieSetup__left">
+        <item quantity="one">%1$d van hátra</item>
+        <item quantity="other">%1$d van hátra</item>
+    </plurals>
     <string name="CollieSetup__skip">Kihagyás</string>
     <string name="CollieSetup__skip_description">%1$s kihagyása</string>
     <string name="CollieSetup__skipped_section">Általad kihagyva</string>

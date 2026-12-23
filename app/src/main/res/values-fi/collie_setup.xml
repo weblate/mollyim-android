@@ -37,7 +37,10 @@
     <string name="CollieProblem__battery_declined">Collie ei muistuta taustakäytöstä</string>
     <string name="CollieSetup__title">Viimeistele käyttöönotto</string>
     <string name="CollieSetup__title_settled">Käyttöönotto</string>
-    <string name="CollieSetup__left">%1$d jäljellä</string>
+    <plurals name="CollieSetup__left">
+        <item quantity="one">%1$d jäljellä</item>
+        <item quantity="other">%1$d jäljellä</item>
+    </plurals>
     <string name="CollieSetup__skip">Ohita</string>
     <string name="CollieSetup__skip_description">Ohita %1$s</string>
     <string name="CollieSetup__skipped_section">Ohittamasi</string>

@@ -13,8 +13,6 @@
     <string name="CollieAttachmentRemoval_complete">Поруке су сачуване</string>
     <string name="CollieAttachmentRemoval_partial">Неки прилози су задржани</string>
     <string name="CollieAttachmentRemoval_error">Није могуће уклонити прилоге</string>
-    <string name="CollieAttachmentRemoval_result">Уклоњено прилога: %1$d од %2$d. Поруке и текст су сачувани.</string>
-    <string name="CollieAttachmentRemoval_skipped">Већ је уклоњено или више не испуњава услове: %1$d. Није успело уклањање: %2$d. Можете изабрати преостале датотеке и пробати поново.</string>
     <string name="CollieAttachmentRemoval_removed">Прилог је уклоњен</string>
     <string name="CollieAttachmentRemoval_removed_short">Уклоњено</string>
     <string name="CollieAttachmentRemoval_interrupted">Радња је прекинута</string>

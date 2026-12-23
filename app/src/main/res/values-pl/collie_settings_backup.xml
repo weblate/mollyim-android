@@ -7,7 +7,12 @@
     <string name="SettingsBackup__import_note">Sprawdź zmiany przed ich zastosowaniem</string>
     <string name="SettingsBackup__auto">Automatyczne kopie</string>
     <string name="SettingsBackup__auto_off">Wył. · Zapisuj ustawienia przy każdej kopii V2</string>
-    <string name="SettingsBackup__auto_on">Wł. · kategorie: %1$d</string>
+    <plurals name="SettingsBackup__auto_on">
+        <item quantity="one">Wł. · %1$d kategoria</item>
+        <item quantity="few">Wł. · %1$d kategorie</item>
+        <item quantity="many">Wł. · %1$d kategorii</item>
+        <item quantity="other">Wł. · %1$d kategorii</item>
+    </plurals>
     <string name="SettingsBackup__auto_paused">Wstrzymane do włączenia kopii na urządzeniu</string>
     <string name="SettingsBackup__restored">Przywracanie ustawień</string>
     <string name="SettingsBackup__review">Sprawdź i zastosuj</string>
@@ -132,8 +137,6 @@
     <string name="SettingsBackup__includeBeta">Uwzględniaj aktualizacje beta</string>
     <string name="SettingsBackup__allow">Zezwól</string>
     <string name="SettingsBackup__block">Zablokuj</string>
-    <string name="SettingsBackup__days">Dni: %1$s</string>
-    <string name="SettingsBackup__hours">Godziny: %1$s</string>
     <string name="SettingsBackup__more">Pokaż pełną wartość</string>
     <string name="SettingsBackup__less">Pokaż mniej</string>
     <string name="SettingsBackup__select_all">Zaznacz wszystkie</string>

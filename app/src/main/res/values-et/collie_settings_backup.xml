@@ -7,7 +7,10 @@
     <string name="SettingsBackup__import_note">Vaata muudatused enne rakendamist üle</string>
     <string name="SettingsBackup__auto">Automaatsed koopiad</string>
     <string name="SettingsBackup__auto_off">Väljas · Salvesta seadme sätted iga V2 varukoopiaga</string>
-    <string name="SettingsBackup__auto_on">Sees · %1$d kategooriat</string>
+    <plurals name="SettingsBackup__auto_on">
+        <item quantity="one">Sees · %1$d kategooria</item>
+        <item quantity="other">Sees · %1$d kategooriat</item>
+    </plurals>
     <string name="SettingsBackup__auto_paused">Peatatud, kuni lülitad seadmesisesed varukoopiad sisse</string>
     <string name="SettingsBackup__restored">Sätete taastamine</string>
     <string name="SettingsBackup__review">Vaata üle ja rakenda</string>
@@ -132,8 +135,6 @@
     <string name="SettingsBackup__includeBeta">Kaasa beetaversioonid</string>
     <string name="SettingsBackup__allow">Luba</string>
     <string name="SettingsBackup__block">Blokeeri</string>
-    <string name="SettingsBackup__days">%1$s päeva</string>
-    <string name="SettingsBackup__hours">%1$s tundi</string>
     <string name="SettingsBackup__more">Näita kogu väärtust</string>
     <string name="SettingsBackup__less">Näita vähem</string>
     <string name="SettingsBackup__select_all">Vali kõik</string>

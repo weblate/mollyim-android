@@ -21,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.FragmentManager
@@ -109,7 +110,7 @@ internal fun FinishSetupSheetContent(
         )
         if (state.remaining.isNotEmpty()) {
           Text(
-            text = stringResource(R.string.CollieSetup__left, state.remaining.size),
+            text = pluralStringResource(R.plurals.CollieSetup__left, state.remaining.size, state.remaining.size),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
           )
