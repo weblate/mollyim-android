@@ -9,16 +9,16 @@ import org.thoughtcrime.securesms.service.KeyCachingService
 /** Tracks connections so lock can revoke them before delayed shutdown. */
 object TranscriptionSessions {
   private val lock = Any()
-  private val sessions = mutableSetOf<ScribeBinding>()
-  private val cancellationActions = mutableMapOf<Any, Pair<ScribeBinding, () -> Unit>>()
-  private val clearActions = mutableMapOf<Any, Pair<ScribeBinding, () -> Unit>>()
+  private val sessions = mutableSetOf<SpeechDogBinding>()
+  private val cancellationActions = mutableMapOf<Any, Pair<SpeechDogBinding, () -> Unit>>()
+  private val clearActions = mutableMapOf<Any, Pair<SpeechDogBinding, () -> Unit>>()
   private var locked = false
 
-  internal fun register(session: ScribeBinding): Boolean = synchronized(lock) {
+  internal fun register(session: SpeechDogBinding): Boolean = synchronized(lock) {
     if (locked || KeyCachingService.isLocked()) false else sessions.add(session)
   }
 
-  internal fun remove(session: ScribeBinding) {
+  internal fun remove(session: SpeechDogBinding) {
     synchronized(lock) {
       sessions.remove(session)
       clearActions.filterValues { it.first === session }.also { matching ->
@@ -31,7 +31,7 @@ object TranscriptionSessions {
     }
   }
 
-  internal fun registerCancellation(session: ScribeBinding, key: Any, cancel: () -> Unit): Boolean = synchronized(lock) {
+  internal fun registerCancellation(session: SpeechDogBinding, key: Any, cancel: () -> Unit): Boolean = synchronized(lock) {
     if (locked || session !in sessions || KeyCachingService.isLocked()) false
     else { cancellationActions[key] = session to cancel; true }
   }
@@ -39,7 +39,7 @@ object TranscriptionSessions {
   internal fun removeCancellation(key: Any) { synchronized(lock) { cancellationActions.remove(key) } }
 
   /** Clear callbacks must be nonblocking and must not perform I/O. */
-  internal fun registerClear(session: ScribeBinding, key: Any, clear: () -> Unit): Boolean = synchronized(lock) {
+  internal fun registerClear(session: SpeechDogBinding, key: Any, clear: () -> Unit): Boolean = synchronized(lock) {
     if (locked || session !in sessions || KeyCachingService.isLocked()) false
     else { clearActions[key] = session to clear; true }
   }
@@ -51,7 +51,7 @@ object TranscriptionSessions {
       locked = true
       clearActions.values.forEach { it.second() }
       clearActions.clear()
-      val bindings = sessions.toList().also { sessions.clear(); it.forEach(ScribeBinding::revoke) }
+      val bindings = sessions.toList().also { sessions.clear(); it.forEach(SpeechDogBinding::revoke) }
       cancellationActions.values.forEach { runCatching { it.second() } }
       cancellationActions.clear()
       bindings
@@ -60,11 +60,11 @@ object TranscriptionSessions {
     snapshot.forEach { it.close() }
   }
 
-  internal fun publish(session: ScribeBinding, action: () -> Unit): Boolean = synchronized(lock) {
+  internal fun publish(session: SpeechDogBinding, action: () -> Unit): Boolean = synchronized(lock) {
     if (locked || session !in sessions || KeyCachingService.isLocked()) false else { action(); true }
   }
 
-  internal fun <T> consume(session: ScribeBinding, action: () -> T?): T? = synchronized(lock) {
+  internal fun <T> consume(session: SpeechDogBinding, action: () -> T?): T? = synchronized(lock) {
     if (locked || session !in sessions || KeyCachingService.isLocked()) null else action()
   }
 

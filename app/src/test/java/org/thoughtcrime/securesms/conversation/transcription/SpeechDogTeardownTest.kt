@@ -4,7 +4,7 @@ package org.thoughtcrime.securesms.conversation.transcription
 import org.junit.Assert.*
 import org.junit.Test
 
-class ScribeTeardownTest {
+class SpeechDogTeardownTest {
   @Test fun `only confirmed cancellation error permits teardown acknowledgement`() {
     assertTrue(teardownMayBeUnconfirmed(1))
     assertTrue(teardownMayBeUnconfirmed(3))

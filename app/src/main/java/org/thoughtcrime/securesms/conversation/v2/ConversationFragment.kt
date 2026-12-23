@@ -620,23 +620,6 @@ class ConversationFragment :
   private val recentEmojis: RecentEmojiStore by lazy { RecentEmojiStore(AppDependencies.application, RecentEmojiStore.RECENT_STORAGE_KEY) }
   private val nicknameEditActivityLauncher = registerForActivityResult(NicknameActivity.Contract()) {}
   private var inlineVoiceRows: InlineVoiceRows? = null
-  private var selectedVoiceAsr: Uri? = null
-  private var voicePickerActive = false
-  private val voiceVadPicker = registerForActivityResult(ActivityResultContracts.OpenDocument()) { vad ->
-    val asr = selectedVoiceAsr.takeIf { voicePickerActive }
-    selectedVoiceAsr = null
-    voicePickerActive = false
-    if (asr != null && vad != null) inlineVoiceRows?.installOffline(asr, vad)
-  }
-  private val voiceAsrPicker = registerForActivityResult(ActivityResultContracts.OpenDocument()) { asr ->
-    if (voicePickerActive && asr != null) {
-      selectedVoiceAsr = asr
-      voiceVadPicker.launch(arrayOf("*/*"))
-    } else {
-      voicePickerActive = false
-      selectedVoiceAsr = null
-    }
-  }
   private val handler = Handler(Looper.getMainLooper())
 
   private lateinit var layoutManager: ConversationLayoutManager
@@ -1436,8 +1419,6 @@ class ConversationFragment :
   }
 
   override fun onDestroyView() {
-    selectedVoiceAsr = null
-    voicePickerActive = false
     inlineVoiceRows = null
     viewModel.collapseAllEvents()
     // Fragment-scoped, so anything still waiting on a hide would outlive the binding.
@@ -3016,8 +2997,6 @@ class ConversationFragment :
       val rows = InlineVoiceRows(
         owner = viewLifecycleOwner,
         threadId = args.threadId,
-        importModel = { voicePickerActive = true; voiceAsrPicker.launch(arrayOf("*/*")) },
-        clearPicker = { voicePickerActive = false; selectedVoiceAsr = null },
         seek = { uri, messageId, positionMs -> getVoiceNoteMediaController().startSinglePlaybackAt(uri, messageId, positionMs) },
         confirmMedia = { action ->
           ChatTextOnlyModeDialogs.confirmOpenIfNeeded(requireContext(), viewModel.recipientSnapshot?.id ?: args.recipientId) { action() }
