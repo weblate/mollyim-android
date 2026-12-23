@@ -5,6 +5,7 @@
 
 package org.thoughtcrime.securesms
 
+import android.app.KeyguardManager
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.os.Build
@@ -23,6 +24,7 @@ import com.google.android.material.textfield.TextInputLayout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeFalse
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.thoughtcrime.securesms.crypto.DeviceLockedException
@@ -51,6 +53,9 @@ class PassphrasePromptActivityTest {
 
   @Test
   fun lockedDeviceDenialShowsRetryAfterUnlockMessage() {
+    val keyguard = InstrumentationRegistry.getInstrumentation().targetContext.getSystemService(KeyguardManager::class.java)
+    assumeFalse("With a screen lock, the activity asks for it instead of showing the message", keyguard.isDeviceSecure)
+
     ActivityScenario.launch(PassphrasePromptActivity::class.java).use { scenario ->
       scenario.onActivity { activity ->
         activity.window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)

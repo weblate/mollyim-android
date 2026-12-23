@@ -99,6 +99,8 @@
     <string name="Conversation_history_scrubber">Conversation history position</string>
     <string name="PassphrasePromptActivity_device_must_be_unlocked">Unlock your device, then try again.</string>
     <string name="PassphrasePromptActivity_device_must_be_unlocked_again">Lock your phone, unlock it with your PIN, pattern, or password, then try again.</string>
+    <string name="PassphrasePromptActivity_confirm_screen_lock">Confirm your screen lock</string>
+    <string name="PassphrasePromptActivity_confirm_screen_lock_explanation">Android has locked the key to your messages. Enter your phone\'s PIN, pattern, or password to unlock it.</string>
     <string name="PassphrasePromptActivity_key_unavailable">Could not access the passphrase key. Try again.</string>
     <string name="PassphrasePromptActivity_persistence_uncertain">Collie could not confirm the passphrase state. Close and reopen the app before trying again.</string>
     <string name="PassphrasePromptActivity_persistence_failed">Collie could not save the passphrase change. Your previous passphrase setting is unchanged; try again.</string>
