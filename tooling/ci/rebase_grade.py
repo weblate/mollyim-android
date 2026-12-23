@@ -12,6 +12,7 @@ import check_upstream_hotspots as hot
 GRADES = ("S", "A+", "A", "B", "C", "D", "F")
 HISTORY_UPGRADES = 6
 RUBRIC = "shadow-v1"
+LOCALIZATION_PATH = re.compile(r"/res/values[^/]*/(?:strings|plurals)[0-9]*\.xml$")
 
 
 def grade_rows(rows, owned_runtime=0, generated=0):
@@ -141,7 +142,7 @@ def analyze(fp, base, head, cache=None):
             row = {"path": path, "hunks": edit.hunks, "lines": edit.replaced + edit.inserted + edit.deleted,
                    "replaced": edit.replaced, "deleted": edit.deleted, "churn": churn.get(path, 0),
                    "prior_conflicts": occurrences[path], "restored": restored, "generated": is_generated,
-                   "localization": bool(re.search(r"/res/values[^/]*/strings\.xml$", path)),
+                   "localization": bool(LOCALIZATION_PATH.search(path)),
                    "opaque": not edit.hunks, "copied": copied,
                    "deleted_file": path in before and path not in after}
             rows.append(row)

@@ -35,6 +35,11 @@ class GradeCeilings(unittest.TestCase):
         self.assertEqual(grade.grade_rows([row(copied=True)])["grade"], "C")
         self.assertEqual(grade.grade_rows([row(deleted_file=True)])["grade"], "D")
 
+    def test_numbered_upstream_string_files_are_localization(self):
+        self.assertTrue(grade.LOCALIZATION_PATH.search("app/src/main/res/values-sv/strings2.xml"))
+        self.assertTrue(grade.LOCALIZATION_PATH.search("app/src/main/res/values/plurals.xml"))
+        self.assertFalse(grade.LOCALIZATION_PATH.search("app/src/main/res/values/colors.xml"))
+
     def test_restoration_is_not_new_debt(self):
         self.assertEqual(grade.grade_rows([row(restored=True, lines=1000, prior_conflicts=4)])["grade"], "S")
         self.assertEqual(grade.grade_rows([row(restored=True), row(prior_conflicts=2)])["grade"], "C")
