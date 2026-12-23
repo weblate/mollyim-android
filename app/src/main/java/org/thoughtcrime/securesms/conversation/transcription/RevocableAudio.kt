@@ -22,14 +22,14 @@ internal fun revocableAudio(input: InputStream): RevocableAudio = RevocableAudio
 internal class RevocableAudio private constructor(private val input: InputStream) : AutoCloseable {
   companion object {
     fun create(input: InputStream): RevocableAudio {
-      if (!ScribeSourceCleanupDispatcher.reserve()) {
+      if (!SpeechDogSourceCleanupDispatcher.reserve()) {
         input.close()
         throw IllegalStateException("Audio cleanup capacity unavailable")
       }
       return try {
         RevocableAudio(input)
       } catch (error: Throwable) {
-        try { runCatching { input.close() } } finally { ScribeSourceCleanupDispatcher.release() }
+        try { runCatching { input.close() } } finally { SpeechDogSourceCleanupDispatcher.release() }
         throw error
       }
     }
@@ -73,15 +73,15 @@ internal class RevocableAudio private constructor(private val input: InputStream
         buffer.fill(0)
         requestInputClose()
       }
-    }, "scribe-audio").start()
+    }, "speechdog-audio").start()
   }
 
   fun revoke() { synchronized(writeLock) { revoked.set(true) } }
 
   private fun requestInputClose() {
     if (inputCloseRequested.compareAndSet(false, true)) {
-      ScribeSourceCleanupDispatcher.submit(Runnable {
-        try { runCatching { input.close() } } finally { ScribeSourceCleanupDispatcher.release() }
+      SpeechDogSourceCleanupDispatcher.submit(Runnable {
+        try { runCatching { input.close() } } finally { SpeechDogSourceCleanupDispatcher.release() }
       })
     }
   }
@@ -100,11 +100,11 @@ internal class RevocableAudio private constructor(private val input: InputStream
 }
 
 /** A reservation guarantees a source-close slot before the source is admitted. */
-internal object ScribeSourceCleanupDispatcher {
+internal object SpeechDogSourceCleanupDispatcher {
   internal const val WORKERS = 2
   private val permits = Semaphore(WORKERS)
   private val executor = ThreadPoolExecutor(WORKERS, WORKERS, 0, TimeUnit.SECONDS, ArrayBlockingQueue(WORKERS), { task ->
-    Thread(task, "scribe-source-close").apply { isDaemon = true }
+    Thread(task, "speechdog-source-close").apply { isDaemon = true }
   })
   fun reserve(): Boolean = permits.tryAcquire()
   fun release() = permits.release()

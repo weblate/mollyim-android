@@ -23,7 +23,7 @@ import org.thoughtcrime.securesms.modelpacks.ModelDelivery
 
 @RunWith(RobolectricTestRunner::class)
 @Config(manifest = Config.NONE, application = Application::class)
-class ScribeControllerTest {
+class SpeechDogControllerTest {
   private class ManualExecutor : Executor {
     val tasks = ArrayDeque<Runnable>()
     override fun execute(command: Runnable) { tasks.addLast(command) }
@@ -33,9 +33,9 @@ class ScribeControllerTest {
   private val work = ManualExecutor()
   private val callbacks = ManualExecutor()
   private val terminal = ManualExecutor()
-  private val binding = mockk<ScribeBinding>(relaxed = true)
+  private val binding = mockk<SpeechDogBinding>(relaxed = true)
   private val delivery = mockk<ModelDelivery>(relaxed = true)
-  private lateinit var controller: ScribeController
+  private lateinit var controller: SpeechDogController
   private lateinit var clear: () -> Unit
 
   @Before fun setup() {
@@ -47,10 +47,10 @@ class ScribeControllerTest {
     every { binding.modelState(any()) } returns 1
     every { binding.isUsable() } returns true
     val app = ApplicationProvider.getApplicationContext<Application>()
-    controller = ScribeController(app, work, callbacks, { binding }, delivery, terminal)
+    controller = SpeechDogController(app, work, callbacks, { binding }, delivery, terminal)
     controller.listener.onReady()
     work.drain()
-    assertEquals(ScribeState.Ready, controller.state.value)
+    assertEquals(SpeechDogState.Ready, controller.state.value)
   }
 
   @After fun tearDown() { unmockkObject(TranscriptionSessions) }
@@ -68,7 +68,7 @@ class ScribeControllerTest {
     controller.transcribe(note)
     work.drain()
     terminal.drain()
-    val result = controller.state.value as ScribeState.Result
+    val result = controller.state.value as SpeechDogState.Result
     assertSame(note, result.source)
     assertEquals("words", result.text)
   }
@@ -86,7 +86,7 @@ class ScribeControllerTest {
     controller.listener.onResultAvailable(9)
     callbacks.drain()
     terminal.drain()
-    assertEquals(ScribeState.Unavailable, controller.state.value)
+    assertEquals(SpeechDogState.Unavailable, controller.state.value)
     assertFalse(acknowledged)
     verify(exactly = 0) { binding.takeResult(any()) }
   }
@@ -103,8 +103,8 @@ class ScribeControllerTest {
     assertEquals(1, acknowledgements)
     controller.listener.onResultAvailable(9)
     terminal.drain()
-    val result = controller.state.value as ScribeState.Result
-    assertEquals(listOf(ScribeSegment(0, 100, "words")), result.segments)
+    val result = controller.state.value as SpeechDogState.Result
+    assertEquals(listOf(SpeechDogSegment(0, 100, "words")), result.segments)
   }
 
   @Test fun `cancel before queued submission never opens audio`() {
@@ -112,7 +112,7 @@ class ScribeControllerTest {
     controller.transcribe(note)
     controller.cancel()
     work.drain()
-    assertEquals(ScribeState.Unavailable, controller.state.value)
+    assertEquals(SpeechDogState.Unavailable, controller.state.value)
     verify(exactly = 0) { note.open() }
     verify(exactly = 0) { binding.transcribe(any(), any(), any()) }
     verify { binding.releaseLocal() }
@@ -128,7 +128,7 @@ class ScribeControllerTest {
     controller.listener.onSegment(9, 0, 100, "partial") { acknowledged = true }
     controller.listener.onResultAvailable(9)
     terminal.drain()
-    assertEquals("complete", (controller.state.value as ScribeState.Result).text)
+    assertEquals("complete", (controller.state.value as SpeechDogState.Result).text)
     callbacks.drain()
     assertFalse(acknowledged)
   }
@@ -141,13 +141,13 @@ class ScribeControllerTest {
     every { TranscriptionSessions.removeCancellation(any()) } just Runs
     every { delivery.openVerified(any(), any()) } returns mockk<ParcelFileDescriptor>(relaxed = true)
     every { binding.installModel(any(), any(), any()) } answers {
-      assertEquals(ScribeInstallPhase.ACTIVATING, (controller.state.value as ScribeState.Installing).phase)
+      assertEquals(SpeechDogInstallPhase.ACTIVATING, (controller.state.value as SpeechDogState.Installing).phase)
       1
     }
     controller.installNetwork()
-    assertEquals(ScribeInstallPhase.NETWORK, (controller.state.value as ScribeState.Installing).phase)
+    assertEquals(SpeechDogInstallPhase.NETWORK, (controller.state.value as SpeechDogState.Installing).phase)
     work.drain()
-    assertEquals(ScribeState.Ready, controller.state.value)
+    assertEquals(SpeechDogState.Ready, controller.state.value)
   }
 
   @Test fun `offline selection is identified as import rather than a pausable network transfer`() {
@@ -155,7 +155,7 @@ class ScribeControllerTest {
     controller.listener.onReady()
     work.drain()
     controller.installOffline(Uri.parse("content://fixture/asr"), Uri.parse("content://fixture/vad"))
-    assertEquals(ScribeInstallPhase.IMPORT, (controller.state.value as ScribeState.Installing).phase)
+    assertEquals(SpeechDogInstallPhase.IMPORT, (controller.state.value as SpeechDogState.Installing).phase)
     controller.cancel()
     work.drain()
   }
@@ -165,19 +165,19 @@ class ScribeControllerTest {
     val release = CountDownLatch(1)
     val pool = Executors.newSingleThreadExecutor()
     every { binding.modelState(any()) } answers { entered.countDown(); release.await(); 1 }
-    val other = ScribeModelProvisioner(binding, delivery)
+    val other = SpeechDogModelProvisioner(binding, delivery)
     try {
       val blocked = pool.submit<Int> { other.modelState() }
       assertTrue(entered.await(10, TimeUnit.SECONDS))
       controller.listener.onReady()
       work.drain()
-      assertEquals(ScribeState.Busy, controller.state.value)
+      assertEquals(SpeechDogState.Busy, controller.state.value)
       release.countDown()
       assertEquals(1, blocked.get(10, TimeUnit.SECONDS).toInt())
       every { binding.modelState(any()) } returns 1
       controller.retry()
       work.drain()
-      assertEquals(ScribeState.Ready, controller.state.value)
+      assertEquals(SpeechDogState.Ready, controller.state.value)
     } finally { release.countDown(); pool.shutdownNow(); assertTrue(pool.awaitTermination(10, TimeUnit.SECONDS)) }
   }
 }

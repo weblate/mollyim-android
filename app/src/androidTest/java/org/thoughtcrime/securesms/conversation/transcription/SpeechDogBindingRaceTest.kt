@@ -7,8 +7,8 @@ import android.os.Process
 import android.os.SystemClock
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import org.colliescribe.ipc.v1.ITranscriptionCallback
-import org.colliescribe.ipc.v1.ITranscriptionService
+import org.speechdog.ipc.v1.ITranscriptionCallback
+import org.speechdog.ipc.v1.ITranscriptionService
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.After
@@ -22,9 +22,9 @@ import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicReference
 
 @RunWith(AndroidJUnit4::class)
-class ScribeBindingRaceTest {
+class SpeechDogBindingRaceTest {
   @After fun awaitSourceCleanup() {
-    assertTrue("source cleanup did not finish", ScribeSourceCleanupDispatcher.awaitIdle(30, TimeUnit.SECONDS))
+    assertTrue("source cleanup did not finish", SpeechDogSourceCleanupDispatcher.awaitIdle(30, TimeUnit.SECONDS))
   }
 
   private abstract class Broker : ITranscriptionService.Stub() {
@@ -38,19 +38,19 @@ class ScribeBindingRaceTest {
     override fun ackSegment(generation: Long, id: Long, sequence: Long, callback: ITranscriptionCallback?) { }
   }
 
-  private fun binding(broker: ITranscriptionService, errors: AtomicInteger = AtomicInteger()): ScribeBinding {
+  private fun binding(broker: ITranscriptionService, errors: AtomicInteger = AtomicInteger()): SpeechDogBinding {
     val context = InstrumentationRegistry.getInstrumentation().targetContext
-    val listener = object : ScribeBinding.Listener {
+    val listener = object : SpeechDogBinding.Listener {
       override fun onReady() { }
       override fun onResultAvailable(sessionId: Long) { }
       override fun onError(sessionId: Long, code: Int) { errors.incrementAndGet() }
       override fun onDisconnected() { }
     }
-    val result = ScribeBinding(context, ScribeIdentity(context, ScribePolicy("", emptySet(), 0)), { it.run() }, listener)
-    fun field(name: String) = ScribeBinding::class.java.getDeclaredField(name).apply { isAccessible = true }
+    val result = SpeechDogBinding(context, SpeechDogIdentity(context, SpeechDogPolicy("", emptySet(), 0)), { it.run() }, listener)
+    fun field(name: String) = SpeechDogBinding::class.java.getDeclaredField(name).apply { isAccessible = true }
     field("remote").set(result, broker)
     field("generation").setLong(result, 1)
-    field("expected").set(result, VerifiedScribe(ComponentName(context, ScribeBindingRaceTest::class.java), Process.myUid()))
+    field("expected").set(result, VerifiedSpeechDog(ComponentName(context, SpeechDogBindingRaceTest::class.java), Process.myUid()))
     (field("ready").get(result) as AtomicBoolean).set(true)
     return result
   }
@@ -75,8 +75,8 @@ class ScribeBindingRaceTest {
       submit.start()
       assertTrue(entered.await(30, TimeUnit.SECONDS))
       cancel.start()
-      val field = ScribeBinding::class.java.getDeclaredField("cancellation").apply { isAccessible = true }
-      val lock = ScribeBinding::class.java.getDeclaredField("lock").apply { isAccessible = true }.get(binding)
+      val field = SpeechDogBinding::class.java.getDeclaredField("cancellation").apply { isAccessible = true }
+      val lock = SpeechDogBinding::class.java.getDeclaredField("lock").apply { isAccessible = true }.get(binding)
       val deadline = SystemClock.elapsedRealtime() + 30000
       fun claimed() = synchronized(lock) { field.get(binding) != null }
       while (!claimed() && SystemClock.elapsedRealtime() < deadline) Thread.yield()

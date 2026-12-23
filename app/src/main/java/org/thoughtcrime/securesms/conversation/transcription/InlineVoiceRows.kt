@@ -35,7 +35,7 @@ import org.thoughtcrime.securesms.service.KeyCachingService
 
 /** Small boundary around the conversation's companion connection. */
 internal interface InlineVoiceController : AutoCloseable {
-  val state: StateFlow<ScribeState>
+  val state: StateFlow<SpeechDogState>
   fun bind()
   fun transcribe(source: VoiceNoteSource)
   fun installNetwork()
@@ -44,7 +44,7 @@ internal interface InlineVoiceController : AutoCloseable {
 }
 
 private class RealInlineVoiceController(context: android.content.Context) : InlineVoiceController {
-  private val delegate = ScribeController(context, SignalExecutors.BOUNDED)
+  private val delegate = SpeechDogController(context, SignalExecutors.BOUNDED)
   override val state get() = delegate.state
   override fun bind() = delegate.bind()
   override fun transcribe(source: VoiceNoteSource) = delegate.transcribe(source)
@@ -62,7 +62,7 @@ internal class InlineVoiceRows(
   private val clearPicker: () -> Unit,
   private val seek: (Uri, Long, Long) -> Unit,
   private val confirmMedia: (() -> Unit) -> Unit = { it() },
-  private val configured: Boolean = ScribePolicy.configured().isConfigured(),
+  private val configured: Boolean = SpeechDogPolicy.configured().isConfigured(),
   private val playbackToken: (Uri) -> Pair<Long, Long> = { 0L to 0L },
   private val playbackState: LiveData<VoiceNotePlaybackState>? = null,
   private val controllerFactory: (android.content.Context) -> InlineVoiceController = ::RealInlineVoiceController
@@ -256,7 +256,7 @@ internal class InlineVoiceRows(
     results.remove(source)
     failedSource = null
     val current = controller
-    if (!retry && current != null && current.state.value == ScribeState.Ready) current.transcribe(source)
+    if (!retry && current != null && current.state.value == SpeechDogState.Ready) current.transcribe(source)
     else { pendingSource = source; resetController(keepPending = true) }
   }
 
@@ -280,8 +280,8 @@ internal class InlineVoiceRows(
     collector = owner.lifecycleScope.launch {
       next.state.collectLatest { state ->
         val source = when (state) {
-          is ScribeState.Transcribing -> state.source
-          is ScribeState.Result -> state.source
+          is SpeechDogState.Transcribing -> state.source
+          is SpeechDogState.Result -> state.source
           else -> null
         }
         if (source != null) {
@@ -290,15 +290,15 @@ internal class InlineVoiceRows(
         }
         if (version != generation || KeyCachingService.isLocked()) return@collectLatest
         model = when (state) {
-          ScribeState.Connecting -> VoiceModelState.Checking
-          ScribeState.NeedsModel -> if (pausedDownload) VoiceModelState.Paused else VoiceModelState.NotInstalled
-          is ScribeState.Installing -> VoiceModelState.Installing(if (state.total > 0) state.bytes.toFloat() / state.total else null, canPause = state.phase == ScribeInstallPhase.NETWORK, activating = state.phase == ScribeInstallPhase.ACTIVATING)
-          ScribeState.Ready, is ScribeState.Transcribing, is ScribeState.Result -> VoiceModelState.Ready
-          ScribeState.Busy -> VoiceModelState.Busy
-          ScribeState.Error -> VoiceModelState.Unavailable
+          SpeechDogState.Connecting -> VoiceModelState.Checking
+          SpeechDogState.NeedsModel -> if (pausedDownload) VoiceModelState.Paused else VoiceModelState.NotInstalled
+          is SpeechDogState.Installing -> VoiceModelState.Installing(if (state.total > 0) state.bytes.toFloat() / state.total else null, canPause = state.phase == SpeechDogInstallPhase.NETWORK, activating = state.phase == SpeechDogInstallPhase.ACTIVATING)
+          SpeechDogState.Ready, is SpeechDogState.Transcribing, is SpeechDogState.Result -> VoiceModelState.Ready
+          SpeechDogState.Busy -> VoiceModelState.Busy
+          SpeechDogState.Error -> VoiceModelState.Unavailable
           else -> VoiceModelState.Unavailable
         }
-        if (state is ScribeState.Result) {
+        if (state is SpeechDogState.Result) {
           running.remove(state.source)
           activeSource = null
           val segments = state.segments.map { VoiceTranscriptSegment(it.text, it.startMs, it.endMs) }
@@ -308,27 +308,27 @@ internal class InlineVoiceRows(
           } else {
             VoiceTranscriptionState.Complete(segments, fullText = state.text)
           }
-        } else if (state is ScribeState.Transcribing) {
+        } else if (state is SpeechDogState.Transcribing) {
           running[state.source] = VoiceTranscriptionState.Running(streamingText = state.segments.joinToString("") { it.text })
-        } else if (state == ScribeState.Error || state == ScribeState.Unavailable) {
+        } else if (state == SpeechDogState.Error || state == SpeechDogState.Unavailable) {
           running.clear()
           failedSource = activeSource
           activeSource = null
           pendingSource = null
           resumeDownload = false
-        } else if (state == ScribeState.NeedsModel && pendingSource != null) {
+        } else if (state == SpeechDogState.NeedsModel && pendingSource != null) {
           failedSource = pendingSource
           activeSource = null
           pendingSource = null
         }
         renderVersion++
-        if (state == ScribeState.NeedsModel && resumeDownload) { resumeDownload = false; next.installNetwork() }
-        if (state == ScribeState.Ready) {
+        if (state == SpeechDogState.NeedsModel && resumeDownload) { resumeDownload = false; next.installNetwork() }
+        if (state == SpeechDogState.Ready) {
           pausedDownload = false
           resumeDownload = false
           pendingSource?.let { pending ->
             val valid = withContext(Dispatchers.IO) { runCatching { pending.isCurrent() }.getOrDefault(false) }
-            if (version == generation && pendingSource == pending && activeSource == pending && !KeyCachingService.isLocked() && next.state.value == ScribeState.Ready) {
+            if (version == generation && pendingSource == pending && activeSource == pending && !KeyCachingService.isLocked() && next.state.value == SpeechDogState.Ready) {
               pendingSource = null
               if (valid) next.transcribe(pending) else resetController()
             }

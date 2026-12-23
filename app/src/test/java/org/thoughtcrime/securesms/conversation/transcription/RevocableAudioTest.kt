@@ -22,10 +22,10 @@ import org.robolectric.annotation.Config
 @Config(manifest = Config.NONE, application = Application::class)
 class RevocableAudioTest {
   @Test fun `admission remains bounded while close is blocked and recovers after release`() {
-    val entered = CountDownLatch(ScribeSourceCleanupDispatcher.WORKERS)
+    val entered = CountDownLatch(SpeechDogSourceCleanupDispatcher.WORKERS)
     val release = CountDownLatch(1)
-    val finished = CountDownLatch(ScribeSourceCleanupDispatcher.WORKERS)
-    val transfers = (1..ScribeSourceCleanupDispatcher.WORKERS).map {
+    val finished = CountDownLatch(SpeechDogSourceCleanupDispatcher.WORKERS)
+    val transfers = (1..SpeechDogSourceCleanupDispatcher.WORKERS).map {
       revocableAudio(object : InputStream() {
         override fun read(): Int = -1
         override fun close() { entered.countDown(); try { release.await() } finally { finished.countDown() } }
@@ -35,16 +35,16 @@ class RevocableAudioTest {
     try {
       transfers.forEach { it.close() }
       assertTrue(entered.await(10, TimeUnit.SECONDS))
-      assertFalse(ScribeSourceCleanupDispatcher.awaitIdle(0, TimeUnit.SECONDS))
+      assertFalse(SpeechDogSourceCleanupDispatcher.awaitIdle(0, TimeUnit.SECONDS))
       assertThrows(IllegalStateException::class.java) {
         revocableAudio(object : ByteArrayInputStream(byteArrayOf()) { override fun close() { rejectedClosed = true; super.close() } })
       }
       assertTrue(rejectedClosed)
     } finally { release.countDown(); assertTrue(finished.await(10, TimeUnit.SECONDS)) }
-    assertTrue(ScribeSourceCleanupDispatcher.awaitIdle(10, TimeUnit.SECONDS))
+    assertTrue(SpeechDogSourceCleanupDispatcher.awaitIdle(10, TimeUnit.SECONDS))
     val next = revocableAudio(ByteArrayInputStream(byteArrayOf()))
     next.close()
-    assertTrue(ScribeSourceCleanupDispatcher.awaitIdle(10, TimeUnit.SECONDS))
+    assertTrue(SpeechDogSourceCleanupDispatcher.awaitIdle(10, TimeUnit.SECONDS))
   }
 
   @Test fun `revocation closes a source whose read waits for close once`() {

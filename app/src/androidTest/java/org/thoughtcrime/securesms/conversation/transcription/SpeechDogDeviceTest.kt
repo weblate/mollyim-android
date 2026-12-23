@@ -11,8 +11,8 @@ import android.content.Intent
 import android.content.ServiceConnection
 import android.os.IBinder
 import android.os.ParcelFileDescriptor
-import org.colliescribe.ipc.v1.ITranscriptionCallback
-import org.colliescribe.ipc.v1.ITranscriptionService
+import org.speechdog.ipc.v1.ITranscriptionCallback
+import org.speechdog.ipc.v1.ITranscriptionService
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
 import androidx.test.platform.app.InstrumentationRegistry
@@ -49,16 +49,16 @@ import java.util.concurrent.atomic.AtomicInteger
 /** Requires the pinned development companion, its private model pack, and a public ADTS fixture. */
 @RunWith(AndroidJUnit4::class)
 @SdkSuppress(minSdkVersion = 35)
-class ScribeDeviceTest {
+class SpeechDogDeviceTest {
   @get:Rule val harness = SignalActivityRule(othersCount = 1, networkEnabled = false)
 
   @After fun awaitSourceCleanup() {
-    assertTrue("source cleanup did not finish", ScribeSourceCleanupDispatcher.awaitIdle(30, TimeUnit.SECONDS))
+    assertTrue("source cleanup did not finish", SpeechDogSourceCleanupDispatcher.awaitIdle(30, TimeUnit.SECONDS))
   }
 
   companion object {
     @JvmStatic @BeforeClass fun requireFixture() {
-      assumeTrue("Set scribeFixtureTest=true with a provisioned development companion", InstrumentationRegistry.getArguments().getString("scribeFixtureTest") == "true")
+      assumeTrue("Set speechDogFixtureTest=true with a provisioned development companion", InstrumentationRegistry.getArguments().getString("speechDogFixtureTest") == "true")
     }
   }
 
@@ -86,7 +86,7 @@ class ScribeDeviceTest {
       override fun onServiceDisconnected(name: ComponentName) { }
     }
     val context = harness.context
-    val intent = Intent().setComponent(ComponentName(ScribeIdentity.PACKAGE, "${ScribeIdentity.PACKAGE}.ipc.TranscriptionService"))
+    val intent = Intent().setComponent(ComponentName(SpeechDogIdentity.PACKAGE, "${SpeechDogIdentity.PACKAGE}.ipc.TranscriptionService"))
     assertTrue(context.bindService(intent, connection, android.content.Context.BIND_AUTO_CREATE))
     try {
       assertTrue(connected.await(30, TimeUnit.SECONDS))
@@ -132,7 +132,7 @@ class ScribeDeviceTest {
 
   @Test fun vaultLockRevokesAnActiveTransfer() {
     val context = harness.context
-    val info = context.packageManager.getPackageInfo(ScribeIdentity.PACKAGE, PackageManager.GET_SIGNING_CERTIFICATES)
+    val info = context.packageManager.getPackageInfo(SpeechDogIdentity.PACKAGE, PackageManager.GET_SIGNING_CERTIFICATES)
     fun hash(bytes: ByteArray) = MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it.toInt() and 0xff) }
     val signer = hash(requireNotNull(info.signingInfo).apkContentsSigners.single().toByteArray())
     val apk = hash(File(requireNotNull(info.applicationInfo).sourceDir).readBytes())
@@ -145,26 +145,26 @@ class ScribeDeviceTest {
     val readStarted = CountDownLatch(1)
     val sourceClosed = CountDownLatch(1)
     val freshId = AtomicReference<Long>()
-    val pendingListener = object : ScribeBinding.Listener {
+    val pendingListener = object : SpeechDogBinding.Listener {
       override fun onReady() { pendingReady.countDown() }
       override fun onResultAvailable(sessionId: Long) { pendingResult.countDown() }
       override fun onError(sessionId: Long, code: Int) { }
       override fun onDisconnected() { }
     }
-    val activeListener = object : ScribeBinding.Listener {
+    val activeListener = object : SpeechDogBinding.Listener {
       override fun onReady() { activeReady.countDown() }
       override fun onResultAvailable(sessionId: Long) { }
       override fun onError(sessionId: Long, code: Int) { }
       override fun onDisconnected() { activeClosed.countDown() }
     }
-    val freshListener = object : ScribeBinding.Listener {
+    val freshListener = object : SpeechDogBinding.Listener {
       override fun onReady() { freshReady.countDown() }
       override fun onResultAvailable(sessionId: Long) { freshId.set(sessionId); freshResult.countDown() }
       override fun onError(sessionId: Long, code: Int) { freshResult.countDown() }
       override fun onDisconnected() { }
     }
     val executor = Executors.newSingleThreadExecutor()
-    fun binding(listener: ScribeBinding.Listener) = ScribeBinding(context, ScribeIdentity(context, ScribePolicy(signer, setOf(apk), info.longVersionCode)), executor, listener)
+    fun binding(listener: SpeechDogBinding.Listener) = SpeechDogBinding(context, SpeechDogIdentity(context, SpeechDogPolicy(signer, setOf(apk), info.longVersionCode)), executor, listener)
     val pendingBinding = binding(pendingListener)
     val activeBinding = binding(activeListener)
     val freshBinding = binding(freshListener)
@@ -174,7 +174,7 @@ class ScribeDeviceTest {
       override fun onServiceConnected(name: ComponentName, binder: IBinder) { keeperReady.countDown() }
       override fun onServiceDisconnected(name: ComponentName) { }
     }
-    val service = requireNotNull(ScribeIdentity(context, ScribePolicy(signer, setOf(apk), info.longVersionCode)).service())
+    val service = requireNotNull(SpeechDogIdentity(context, SpeechDogPolicy(signer, setOf(apk), info.longVersionCode)).service())
     var keeperBound = false
     val blocked = object : InputStream() {
       override fun read(): Int { readStarted.countDown(); sourceClosed.await(30, TimeUnit.SECONDS); return -1 }
@@ -198,7 +198,7 @@ class ScribeDeviceTest {
       assertTrue("source remained open after vault lock", sourceClosed.await(30, TimeUnit.SECONDS))
       assertTrue(activeClosed.await(30, TimeUnit.SECONDS))
       assertTrue("active remote cancellation did not return normally", activeBinding.awaitRemoteCancelReturn(activeId, 30, TimeUnit.SECONDS))
-      assertTrue("source cleanup did not finish", ScribeSourceCleanupDispatcher.awaitIdle(30, TimeUnit.SECONDS))
+      assertTrue("source cleanup did not finish", SpeechDogSourceCleanupDispatcher.awaitIdle(30, TimeUnit.SECONDS))
       assertTrue(pendingBinding.takeResult(id) == null)
       assertTrue("locked binding accepted a new request", activeBinding.transcribe(InputStream.nullInputStream()) == 0L)
       TranscriptionSessions.onUnlock()
@@ -218,7 +218,7 @@ class ScribeDeviceTest {
   @Test fun publicSpeechThroughBrokerAndWorker() {
     assertTrue(CollieFlags.voiceTranscription)
     val context = harness.context
-    val info = context.packageManager.getPackageInfo(ScribeIdentity.PACKAGE, PackageManager.GET_SIGNING_CERTIFICATES)
+    val info = context.packageManager.getPackageInfo(SpeechDogIdentity.PACKAGE, PackageManager.GET_SIGNING_CERTIFICATES)
     val app = requireNotNull(info.applicationInfo)
     fun hash(bytes: ByteArray) = MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it.toInt() and 0xff) }
     val signer = hash(requireNotNull(info.signingInfo).apkContentsSigners.single().toByteArray())
@@ -230,7 +230,7 @@ class ScribeDeviceTest {
     }
     val ready = CountDownLatch(1)
     val arguments = InstrumentationRegistry.getArguments()
-    val fixtureName = arguments.getString("scribeFixture") ?: "speech.aac"
+    val fixtureName = arguments.getString("speechDogFixture") ?: "speech.aac"
     val fixture = File(requireNotNull(context.getExternalFilesDir(null)), fixtureName)
     val encoded = fixture.readBytes()
     val uri = AppDependencies.blobs.forData(encoded).withMimeType("audio/aac").createForSingleSessionInMemory()
@@ -249,14 +249,14 @@ class ScribeDeviceTest {
     source.open().use { assertArrayEquals(encoded, it.readBytes()) }
     encoded.fill(0)
     val openAudio = { SignalDatabase.attachments.getAttachmentStream(stored.attachmentId, 0) }
-    val resubmit = arguments.getString("scribeResubmit") == "true"
+    val resubmit = arguments.getString("speechDogResubmit") == "true"
     val complete = CountDownLatch(if (resubmit) 2 else 1)
     val deliveries = AtomicInteger()
     val result = AtomicReference<String>()
     val allResultsValid = AtomicBoolean(true)
-    val bindingRef = AtomicReference<ScribeBinding>()
+    val bindingRef = AtomicReference<SpeechDogBinding>()
     val executor = Executors.newSingleThreadExecutor()
-    val listener = object : ScribeBinding.Listener {
+    val listener = object : SpeechDogBinding.Listener {
       override fun onReady() { ready.countDown() }
       override fun onResultAvailable(sessionId: Long) {
         val text = bindingRef.get()?.takeResult(sessionId)
@@ -272,16 +272,16 @@ class ScribeDeviceTest {
       override fun onError(sessionId: Long, code: Int) { allResultsValid.set(false); while (complete.count > 0) complete.countDown() }
       override fun onDisconnected() { allResultsValid.set(false); ready.countDown(); while (complete.count > 0) complete.countDown() }
     }
-    val binding = ScribeBinding(context, ScribeIdentity(context, ScribePolicy(signer, setOf(apk), info.longVersionCode)), executor, listener)
+    val binding = SpeechDogBinding(context, SpeechDogIdentity(context, SpeechDogPolicy(signer, setOf(apk), info.longVersionCode)), executor, listener)
     val secondReady = CountDownLatch(1)
     val secondConnected = AtomicBoolean()
-    val secondListener = object : ScribeBinding.Listener {
+    val secondListener = object : SpeechDogBinding.Listener {
       override fun onReady() { secondConnected.set(true); secondReady.countDown() }
       override fun onResultAvailable(sessionId: Long) { }
       override fun onError(sessionId: Long, code: Int) { }
       override fun onDisconnected() { secondReady.countDown() }
     }
-    val second = ScribeBinding(context, ScribeIdentity(context, ScribePolicy(signer, setOf(apk), info.longVersionCode)), executor, secondListener)
+    val second = SpeechDogBinding(context, SpeechDogIdentity(context, SpeechDogPolicy(signer, setOf(apk), info.longVersionCode)), executor, secondListener)
     bindingRef.set(binding)
     try {
       assertTrue(binding.bind())

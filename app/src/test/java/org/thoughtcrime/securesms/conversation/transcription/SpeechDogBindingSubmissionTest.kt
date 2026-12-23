@@ -21,8 +21,8 @@ import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicReference
-import org.colliescribe.ipc.v1.ITranscriptionService
-import org.colliescribe.ipc.v1.ITranscriptionCallback
+import org.speechdog.ipc.v1.ITranscriptionService
+import org.speechdog.ipc.v1.ITranscriptionCallback
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -32,7 +32,7 @@ import org.thoughtcrime.securesms.service.KeyCachingService
 
 @RunWith(RobolectricTestRunner::class)
 @Config(manifest = Config.NONE, application = Application::class)
-class ScribeBindingSubmissionTest {
+class SpeechDogBindingSubmissionTest {
   @Test fun `revocation does not wait for blocked bind service and late binding is released`() {
     val entered = CountDownLatch(1)
     val reply = CountDownLatch(1)
@@ -42,9 +42,9 @@ class ScribeBindingSubmissionTest {
     val context = mockk<Context>(relaxed = true)
     every { context.applicationContext } returns context
     every { context.bindService(any<Intent>(), any<ServiceConnection>(), any<Int>()) } answers { entered.countDown(); reply.await(); true }
-    val identity = mockk<ScribeIdentity>()
-    every { identity.service() } returns VerifiedScribe(ComponentName("example", "example.Service"), 42)
-    val binding = ScribeBinding(context, identity, { it.run() }, mockk(relaxed = true))
+    val identity = mockk<SpeechDogIdentity>()
+    every { identity.service() } returns VerifiedSpeechDog(ComponentName("example", "example.Service"), 42)
+    val binding = SpeechDogBinding(context, identity, { it.run() }, mockk(relaxed = true))
     val pool = Executors.newFixedThreadPool(2)
     try {
       val result = pool.submit<Boolean> { binding.bind() }
@@ -70,9 +70,9 @@ class ScribeBindingSubmissionTest {
     every { context.bindService(any<Intent>(), any<ServiceConnection>(), any<Int>()) } answers {
       if (throws) throw SecurityException("rejected") else false
     }
-    val identity = mockk<ScribeIdentity>()
-    every { identity.service() } returns VerifiedScribe(ComponentName("example", "example.Service"), 42)
-    val binding = ScribeBinding(context, identity, { it.run() }, mockk(relaxed = true))
+    val identity = mockk<SpeechDogIdentity>()
+    every { identity.service() } returns VerifiedSpeechDog(ComponentName("example", "example.Service"), 42)
+    val binding = SpeechDogBinding(context, identity, { it.run() }, mockk(relaxed = true))
     try {
       assertFalse(binding.bind())
       binding.releaseLocal()
@@ -93,15 +93,15 @@ class ScribeBindingSubmissionTest {
     val connection = slot<ServiceConnection>()
     every { context.bindService(any<Intent>(), capture(connection), any<Int>()) } returns true
     val component = ComponentName("example", "example.Service")
-    val identity = mockk<ScribeIdentity>()
-    every { identity.service() } returns VerifiedScribe(component, 42)
+    val identity = mockk<SpeechDogIdentity>()
+    every { identity.service() } returns VerifiedSpeechDog(component, 42)
     val remote = mockk<ITranscriptionService>(relaxed = true)
     every { remote.handshake(any(), any()) } answers { entered.countDown(); reply.await(); 7L }
     every { remote.closeHandshake(7L, any()) } answers { remoteClosed.countDown(); Unit }
     val binder = mockk<IBinder>(relaxed = true)
     every { binder.queryLocalInterface(any()) } returns remote
     val pool = Executors.newSingleThreadExecutor()
-    val binding = ScribeBinding(context, identity, pool, mockk(relaxed = true))
+    val binding = SpeechDogBinding(context, identity, pool, mockk(relaxed = true))
     try {
       assertTrue(binding.bind())
       connection.captured.onServiceConnected(component, binder)
@@ -122,11 +122,11 @@ class ScribeBindingSubmissionTest {
     val context = mockk<Context>(relaxed = true)
     every { context.applicationContext } returns context
     every { context.bindService(any<Intent>(), any<ServiceConnection>(), any<Int>()) } returns true
-    val identity = mockk<ScribeIdentity>()
-    every { identity.service() } returns VerifiedScribe(ComponentName("example", "example.Service"), 42)
-    val reservations = (1..ScribeTeardownSlots.CAPACITY).map { requireNotNull(ScribeTeardownSlots.reserve()) }
-    val rejected = ScribeBinding(context, identity, { it.run() }, mockk(relaxed = true))
-    val accepted = ScribeBinding(context, identity, { it.run() }, mockk(relaxed = true))
+    val identity = mockk<SpeechDogIdentity>()
+    every { identity.service() } returns VerifiedSpeechDog(ComponentName("example", "example.Service"), 42)
+    val reservations = (1..SpeechDogTeardownSlots.CAPACITY).map { requireNotNull(SpeechDogTeardownSlots.reserve()) }
+    val rejected = SpeechDogBinding(context, identity, { it.run() }, mockk(relaxed = true))
+    val accepted = SpeechDogBinding(context, identity, { it.run() }, mockk(relaxed = true))
     try {
       assertFalse(rejected.bind())
       verify(exactly = 0) { context.bindService(any<Intent>(), any<ServiceConnection>(), any<Int>()) }
@@ -145,13 +145,13 @@ class ScribeBindingSubmissionTest {
     val context = mockk<Context>(relaxed = true)
     every { context.applicationContext } returns context
     every { context.bindService(any<Intent>(), any<ServiceConnection>(), any<Int>()) } returns true
-    val identity = mockk<ScribeIdentity>()
-    every { identity.service() } returns VerifiedScribe(ComponentName("example", "example.Service"), 42)
+    val identity = mockk<SpeechDogIdentity>()
+    every { identity.service() } returns VerifiedSpeechDog(ComponentName("example", "example.Service"), 42)
     val remote = mockk<ITranscriptionService>(relaxed = true)
     every { remote.transcribe(any(), any(), any(), any(), any()) } answers { entered.countDown(); reply.await(); secondArg<Long>() }
     every { remote.cancel(any(), any(), any()) } answers { cancelled.countDown(); Unit }
-    val binding = ScribeBinding(context, identity, { it.run() }, mockk(relaxed = true))
-    fun field(name: String) = ScribeBinding::class.java.getDeclaredField(name).apply { isAccessible = true }
+    val binding = SpeechDogBinding(context, identity, { it.run() }, mockk(relaxed = true))
+    fun field(name: String) = SpeechDogBinding::class.java.getDeclaredField(name).apply { isAccessible = true }
     val pool = Executors.newSingleThreadExecutor()
     try {
       assertTrue(binding.bind())
@@ -177,13 +177,13 @@ class ScribeBindingSubmissionTest {
     val context = mockk<Context>(relaxed = true)
     every { context.applicationContext } returns context
     every { context.bindService(any<Intent>(), any<ServiceConnection>(), any<Int>()) } returns true
-    val identity = mockk<ScribeIdentity>()
-    every { identity.service() } returns VerifiedScribe(ComponentName("example", "example.Service"), 42)
+    val identity = mockk<SpeechDogIdentity>()
+    every { identity.service() } returns VerifiedSpeechDog(ComponentName("example", "example.Service"), 42)
     val remote = mockk<ITranscriptionService>(relaxed = true)
     every { remote.transcribe(any(), any(), any(), any(), any()) } answers { secondArg<Long>() }
     every { remote.cancel(any(), any(), any()) } throws IllegalStateException("unconfirmed")
-    val binding = ScribeBinding(context, identity, { it.run() }, mockk(relaxed = true))
-    fun field(name: String) = ScribeBinding::class.java.getDeclaredField(name).apply { isAccessible = true }
+    val binding = SpeechDogBinding(context, identity, { it.run() }, mockk(relaxed = true))
+    fun field(name: String) = SpeechDogBinding::class.java.getDeclaredField(name).apply { isAccessible = true }
     try {
       assertTrue(binding.bind())
       field("remote").set(binding, remote)
@@ -207,13 +207,13 @@ class ScribeBindingSubmissionTest {
     val context = mockk<Context>(relaxed = true)
     every { context.applicationContext } returns context
     every { context.bindService(any<Intent>(), any<ServiceConnection>(), any<Int>()) } returns true
-    val identity = mockk<ScribeIdentity>()
-    every { identity.service() } returns VerifiedScribe(ComponentName("example", "example.Service"), Binder.getCallingUid())
+    val identity = mockk<SpeechDogIdentity>()
+    every { identity.service() } returns VerifiedSpeechDog(ComponentName("example", "example.Service"), Binder.getCallingUid())
     val remote = mockk<ITranscriptionService>(relaxed = true)
     every { remote.transcribe(any(), any(), any(), any(), any()) } answers { callback.set(arg(4)); secondArg<Long>() }
-    val binding = ScribeBinding(context, identity, { it.run() }, mockk(relaxed = true),
+    val binding = SpeechDogBinding(context, identity, { it.run() }, mockk(relaxed = true),
       beforeTeardown = { beforeCleanup.countDown(); allowCleanup.await() })
-    fun field(name: String) = ScribeBinding::class.java.getDeclaredField(name).apply { isAccessible = true }
+    fun field(name: String) = SpeechDogBinding::class.java.getDeclaredField(name).apply { isAccessible = true }
     try {
       assertTrue(binding.bind())
       field("remote").set(binding, remote)
@@ -237,14 +237,14 @@ class ScribeBindingSubmissionTest {
     val context = mockk<Context>(relaxed = true)
     every { context.applicationContext } returns context
     every { context.bindService(any<Intent>(), any<ServiceConnection>(), any<Int>()) } returns true
-    val identity = mockk<ScribeIdentity>()
-    every { identity.service() } returns VerifiedScribe(ComponentName("example", "example.Service"), 42)
+    val identity = mockk<SpeechDogIdentity>()
+    every { identity.service() } returns VerifiedSpeechDog(ComponentName("example", "example.Service"), 42)
     val calls = AtomicInteger()
     val remote = mockk<ITranscriptionService>(relaxed = true)
     every { remote.transcribe(any(), any(), any(), any(), any()) } answers { secondArg<Long>() }
     every { remote.cancel(any(), any(), any()) } answers { if (calls.incrementAndGet() == 2) throw IllegalStateException("unconfirmed") }
-    val binding = ScribeBinding(context, identity, { it.run() }, mockk(relaxed = true))
-    fun field(name: String) = ScribeBinding::class.java.getDeclaredField(name).apply { isAccessible = true }
+    val binding = SpeechDogBinding(context, identity, { it.run() }, mockk(relaxed = true))
+    fun field(name: String) = SpeechDogBinding::class.java.getDeclaredField(name).apply { isAccessible = true }
     try {
       assertTrue(binding.bind())
       field("remote").set(binding, remote)
@@ -262,9 +262,9 @@ class ScribeBindingSubmissionTest {
   }
 
   @Test fun `ambiguous submission uses reserved teardown when shared cleanup is saturated`() {
-    val occupied = CountDownLatch(ScribeCleanupDispatcher.WORKERS)
+    val occupied = CountDownLatch(SpeechDogCleanupDispatcher.WORKERS)
     val release = CountDownLatch(1)
-    val drained = CountDownLatch(ScribeCleanupDispatcher.WORKERS + ScribeCleanupDispatcher.QUEUE_CAPACITY)
+    val drained = CountDownLatch(SpeechDogCleanupDispatcher.WORKERS + SpeechDogCleanupDispatcher.QUEUE_CAPACITY)
     val cancelled = CountDownLatch(1)
     mockkStatic(KeyCachingService::class)
     every { KeyCachingService.isLocked() } returns false
@@ -272,17 +272,17 @@ class ScribeBindingSubmissionTest {
     val context = mockk<Context>(relaxed = true)
     every { context.applicationContext } returns context
     every { context.bindService(any<Intent>(), any<ServiceConnection>(), any<Int>()) } returns true
-    val identity = mockk<ScribeIdentity>()
-    every { identity.service() } returns VerifiedScribe(ComponentName("example", "example.Service"), 42)
+    val identity = mockk<SpeechDogIdentity>()
+    every { identity.service() } returns VerifiedSpeechDog(ComponentName("example", "example.Service"), 42)
     val remote = mockk<ITranscriptionService>(relaxed = true)
     every { remote.transcribe(any(), any(), any(), any(), any()) } throws RemoteException("lost reply")
     every { remote.cancel(any(), any(), any()) } answers { cancelled.countDown(); Unit }
-    val binding = ScribeBinding(context, identity, { it.run() }, mockk(relaxed = true))
-    fun field(name: String) = ScribeBinding::class.java.getDeclaredField(name).apply { isAccessible = true }
+    val binding = SpeechDogBinding(context, identity, { it.run() }, mockk(relaxed = true))
+    fun field(name: String) = SpeechDogBinding::class.java.getDeclaredField(name).apply { isAccessible = true }
     try {
-      repeat(ScribeCleanupDispatcher.WORKERS) { assertTrue(ScribeCleanupDispatcher.submit(Runnable { occupied.countDown(); try { release.await() } finally { drained.countDown() } })) }
+      repeat(SpeechDogCleanupDispatcher.WORKERS) { assertTrue(SpeechDogCleanupDispatcher.submit(Runnable { occupied.countDown(); try { release.await() } finally { drained.countDown() } })) }
       assertTrue(occupied.await(10, TimeUnit.SECONDS))
-      repeat(ScribeCleanupDispatcher.QUEUE_CAPACITY) { assertTrue(ScribeCleanupDispatcher.submit(Runnable { drained.countDown() })) }
+      repeat(SpeechDogCleanupDispatcher.QUEUE_CAPACITY) { assertTrue(SpeechDogCleanupDispatcher.submit(Runnable { drained.countDown() })) }
       assertTrue(binding.bind())
       field("remote").set(binding, remote)
       field("generation").setLong(binding, 1)
@@ -294,9 +294,9 @@ class ScribeBindingSubmissionTest {
   }
 
   @Test fun `early error and lost reply still use reserved teardown under saturation`() {
-    val occupied = CountDownLatch(ScribeCleanupDispatcher.WORKERS)
+    val occupied = CountDownLatch(SpeechDogCleanupDispatcher.WORKERS)
     val release = CountDownLatch(1)
-    val drained = CountDownLatch(ScribeCleanupDispatcher.WORKERS + ScribeCleanupDispatcher.QUEUE_CAPACITY)
+    val drained = CountDownLatch(SpeechDogCleanupDispatcher.WORKERS + SpeechDogCleanupDispatcher.QUEUE_CAPACITY)
     val cancelled = CountDownLatch(1)
     mockkStatic(KeyCachingService::class)
     every { KeyCachingService.isLocked() } returns false
@@ -305,20 +305,20 @@ class ScribeBindingSubmissionTest {
     every { context.applicationContext } returns context
     every { context.bindService(any<Intent>(), any<ServiceConnection>(), any<Int>()) } returns true
     val component = ComponentName("example", "example.Service")
-    val identity = mockk<ScribeIdentity>()
-    every { identity.service() } returns VerifiedScribe(component, Binder.getCallingUid())
+    val identity = mockk<SpeechDogIdentity>()
+    every { identity.service() } returns VerifiedSpeechDog(component, Binder.getCallingUid())
     val remote = mockk<ITranscriptionService>(relaxed = true)
     every { remote.transcribe(any(), any(), any(), any(), any()) } answers {
       arg<ITranscriptionCallback>(4).onError(1, secondArg<Long>(), 1)
       throw RemoteException("lost reply after callback")
     }
     every { remote.cancel(any(), any(), any()) } answers { cancelled.countDown(); Unit }
-    val binding = ScribeBinding(context, identity, { it.run() }, mockk(relaxed = true))
-    fun field(name: String) = ScribeBinding::class.java.getDeclaredField(name).apply { isAccessible = true }
+    val binding = SpeechDogBinding(context, identity, { it.run() }, mockk(relaxed = true))
+    fun field(name: String) = SpeechDogBinding::class.java.getDeclaredField(name).apply { isAccessible = true }
     try {
-      repeat(ScribeCleanupDispatcher.WORKERS) { assertTrue(ScribeCleanupDispatcher.submit(Runnable { occupied.countDown(); try { release.await() } finally { drained.countDown() } })) }
+      repeat(SpeechDogCleanupDispatcher.WORKERS) { assertTrue(SpeechDogCleanupDispatcher.submit(Runnable { occupied.countDown(); try { release.await() } finally { drained.countDown() } })) }
       assertTrue(occupied.await(10, TimeUnit.SECONDS))
-      repeat(ScribeCleanupDispatcher.QUEUE_CAPACITY) { assertTrue(ScribeCleanupDispatcher.submit(Runnable { drained.countDown() })) }
+      repeat(SpeechDogCleanupDispatcher.QUEUE_CAPACITY) { assertTrue(SpeechDogCleanupDispatcher.submit(Runnable { drained.countDown() })) }
       assertTrue(binding.bind())
       field("remote").set(binding, remote)
       field("generation").setLong(binding, 1)
@@ -340,15 +340,15 @@ class ScribeBindingSubmissionTest {
     val context = mockk<Context>(relaxed = true)
     every { context.applicationContext } returns context
     every { context.bindService(any<Intent>(), any<ServiceConnection>(), any<Int>()) } returns true
-    val identity = mockk<ScribeIdentity>()
-    every { identity.service() } returns VerifiedScribe(ComponentName("example", "example.Service"), 42)
+    val identity = mockk<SpeechDogIdentity>()
+    every { identity.service() } returns VerifiedSpeechDog(ComponentName("example", "example.Service"), 42)
     val remote = mockk<ITranscriptionService>(relaxed = true)
     every { remote.transcribe(any(), any(), any(), any(), any()) } answers { entered.countDown(); reply.await(); secondArg<Long>() }
     every { remote.cancel(any(), any(), any()) } answers { cancelled.countDown(); Unit }
     every { remote.closeHandshake(any(), any()) } answers { handshakeClosed.countDown(); Unit }
-    val held = (1 until ScribeTeardownSlots.CAPACITY).map { requireNotNull(ScribeTeardownSlots.reserve()) }
-    val binding = ScribeBinding(context, identity, { it.run() }, mockk(relaxed = true), { false })
-    fun field(name: String) = ScribeBinding::class.java.getDeclaredField(name).apply { isAccessible = true }
+    val held = (1 until SpeechDogTeardownSlots.CAPACITY).map { requireNotNull(SpeechDogTeardownSlots.reserve()) }
+    val binding = SpeechDogBinding(context, identity, { it.run() }, mockk(relaxed = true), { false })
+    fun field(name: String) = SpeechDogBinding::class.java.getDeclaredField(name).apply { isAccessible = true }
     val pool = Executors.newSingleThreadExecutor()
     try {
       assertTrue(binding.bind())
@@ -358,7 +358,7 @@ class ScribeBindingSubmissionTest {
       val submission = pool.submit<Long> { binding.transcribe(ByteArrayInputStream(byteArrayOf())) }
       assertTrue(entered.await(10, TimeUnit.SECONDS))
       assertFalse(binding.cancel())
-      assertNull(ScribeTeardownSlots.reserve())
+      assertNull(SpeechDogTeardownSlots.reserve())
       assertFalse(handshakeClosed.await(100, TimeUnit.MILLISECONDS))
       reply.countDown()
       assertTrue(submission.get(10, TimeUnit.SECONDS) > 0)
@@ -379,9 +379,9 @@ class ScribeBindingSubmissionTest {
     val context = mockk<Context>(relaxed = true)
     every { context.applicationContext } returns context
     every { context.bindService(any<Intent>(), any<ServiceConnection>(), any<Int>()) } returns true
-    val identity = mockk<ScribeIdentity>()
-    every { identity.service() } returns VerifiedScribe(ComponentName("example", "example.Service"), Binder.getCallingUid())
-    val listener = mockk<ScribeBinding.Listener>(relaxed = true)
+    val identity = mockk<SpeechDogIdentity>()
+    every { identity.service() } returns VerifiedSpeechDog(ComponentName("example", "example.Service"), Binder.getCallingUid())
+    val listener = mockk<SpeechDogBinding.Listener>(relaxed = true)
     every { listener.onSegment(any(), any(), any(), any(), any()) } answers { arg<() -> Unit>(4).invoke() }
     val queued = mutableListOf<Runnable>()
     val remote = mockk<ITranscriptionService>(relaxed = true)
@@ -394,8 +394,8 @@ class ScribeBindingSubmissionTest {
       callback.onSegment(1, id, 2, 100, 200, "after")
       id
     }
-    val binding = ScribeBinding(context, identity, { it.run() }, listener, schedulePreviewAcknowledgement = { queued.add(it) })
-    fun field(name: String) = ScribeBinding::class.java.getDeclaredField(name).apply { isAccessible = true }
+    val binding = SpeechDogBinding(context, identity, { it.run() }, listener, schedulePreviewAcknowledgement = { queued.add(it) })
+    fun field(name: String) = SpeechDogBinding::class.java.getDeclaredField(name).apply { isAccessible = true }
     try {
       assertTrue(binding.bind())
       field("remote").set(binding, remote)
@@ -415,9 +415,9 @@ class ScribeBindingSubmissionTest {
   }
 
   @Test fun `active transfer releases local resources when remote cleanup is saturated`() {
-    val occupied = CountDownLatch(ScribeCleanupDispatcher.WORKERS)
+    val occupied = CountDownLatch(SpeechDogCleanupDispatcher.WORKERS)
     val releaseRemote = CountDownLatch(1)
-    val drained = CountDownLatch(ScribeCleanupDispatcher.WORKERS + ScribeCleanupDispatcher.QUEUE_CAPACITY)
+    val drained = CountDownLatch(SpeechDogCleanupDispatcher.WORKERS + SpeechDogCleanupDispatcher.QUEUE_CAPACITY)
     val readStarted = CountDownLatch(1)
     val inputClosed = CountDownLatch(1)
     val readFd = AtomicReference<FileDescriptor>()
@@ -427,8 +427,8 @@ class ScribeBindingSubmissionTest {
       secondArg<Long>()
     }
     val context = ApplicationProvider.getApplicationContext<Application>()
-    val binding = ScribeBinding(context, mockk(relaxed = true), { it.run() }, mockk(relaxed = true))
-    fun field(name: String) = ScribeBinding::class.java.getDeclaredField(name).apply { isAccessible = true }
+    val binding = SpeechDogBinding(context, mockk(relaxed = true), { it.run() }, mockk(relaxed = true))
+    fun field(name: String) = SpeechDogBinding::class.java.getDeclaredField(name).apply { isAccessible = true }
     field("remote").set(binding, remote)
     field("generation").setLong(binding, 1)
     (field("ready").get(binding) as AtomicBoolean).set(true)
@@ -437,11 +437,11 @@ class ScribeBindingSubmissionTest {
       override fun close() { inputClosed.countDown() }
     }
     try {
-      repeat(ScribeCleanupDispatcher.WORKERS) {
-        assertTrue(ScribeCleanupDispatcher.submit(Runnable { occupied.countDown(); try { releaseRemote.await() } finally { drained.countDown() } }))
+      repeat(SpeechDogCleanupDispatcher.WORKERS) {
+        assertTrue(SpeechDogCleanupDispatcher.submit(Runnable { occupied.countDown(); try { releaseRemote.await() } finally { drained.countDown() } }))
       }
       assertTrue(occupied.await(10, TimeUnit.SECONDS))
-      repeat(ScribeCleanupDispatcher.QUEUE_CAPACITY) { assertTrue(ScribeCleanupDispatcher.submit(Runnable { drained.countDown() })) }
+      repeat(SpeechDogCleanupDispatcher.QUEUE_CAPACITY) { assertTrue(SpeechDogCleanupDispatcher.submit(Runnable { drained.countDown() })) }
       assertTrue(binding.transcribe(source) > 0)
       assertTrue(readStarted.await(10, TimeUnit.SECONDS))
       binding.releaseLocal()
@@ -458,8 +458,8 @@ class ScribeBindingSubmissionTest {
     every { remote.transcribe(any(), any(), any(), any(), any()) } throws RemoteException("lost reply")
     every { remote.cancel(any(), any(), any()) } answers { entered.countDown(); release.await(); Unit }
     val context = ApplicationProvider.getApplicationContext<Application>()
-    val binding = ScribeBinding(context, mockk(relaxed = true), { it.run() }, mockk(relaxed = true))
-    fun field(name: String) = ScribeBinding::class.java.getDeclaredField(name).apply { isAccessible = true }
+    val binding = SpeechDogBinding(context, mockk(relaxed = true), { it.run() }, mockk(relaxed = true))
+    fun field(name: String) = SpeechDogBinding::class.java.getDeclaredField(name).apply { isAccessible = true }
     field("remote").set(binding, remote)
     field("generation").setLong(binding, 1)
     (field("ready").get(binding) as AtomicBoolean).set(true)
@@ -481,8 +481,8 @@ class ScribeBindingSubmissionTest {
     val inputClosed = CountDownLatch(1)
     every { remote.transcribe(any(), any(), any(), any(), any()) } answers { submitted.countDown(); allowReply.await(); secondArg<Long>() }
     val context = ApplicationProvider.getApplicationContext<Application>()
-    val binding = ScribeBinding(context, mockk(relaxed = true), { it.run() }, mockk(relaxed = true))
-    fun field(name: String) = ScribeBinding::class.java.getDeclaredField(name).apply { isAccessible = true }
+    val binding = SpeechDogBinding(context, mockk(relaxed = true), { it.run() }, mockk(relaxed = true))
+    fun field(name: String) = SpeechDogBinding::class.java.getDeclaredField(name).apply { isAccessible = true }
     field("remote").set(binding, remote)
     field("generation").setLong(binding, 1)
     (field("ready").get(binding) as AtomicBoolean).set(true)
@@ -509,8 +509,8 @@ class ScribeBindingSubmissionTest {
     every { remote.transcribe(any(), any(), any(), any(), any()) } answers { entered.countDown(); reply.await(); secondArg<Long>() }
     every { remote.cancel(any(), any(), any()) } answers { remoteCancel.countDown(); Unit }
     val context = ApplicationProvider.getApplicationContext<Application>()
-    val binding = ScribeBinding(context, mockk(relaxed = true), { it.run() }, mockk(relaxed = true), { false })
-    fun field(name: String) = ScribeBinding::class.java.getDeclaredField(name).apply { isAccessible = true }
+    val binding = SpeechDogBinding(context, mockk(relaxed = true), { it.run() }, mockk(relaxed = true), { false })
+    fun field(name: String) = SpeechDogBinding::class.java.getDeclaredField(name).apply { isAccessible = true }
     field("remote").set(binding, remote)
     field("generation").setLong(binding, 1)
     (field("ready").get(binding) as AtomicBoolean).set(true)
@@ -535,9 +535,9 @@ class ScribeBindingSubmissionTest {
     val remote = mockk<ITranscriptionService>(relaxed = true)
     every { remote.transcribe(any(), any(), any(), any(), any()) } answers { allowReply.await(); secondArg<Long>() }
     val context = ApplicationProvider.getApplicationContext<Application>()
-    val binding = ScribeBinding(context, mockk(relaxed = true), { it.run() }, mockk(relaxed = true),
+    val binding = SpeechDogBinding(context, mockk(relaxed = true), { it.run() }, mockk(relaxed = true),
       beforeTransferRegistered = { registering.countDown(); allowRegistration.await() })
-    fun field(name: String) = ScribeBinding::class.java.getDeclaredField(name).apply { isAccessible = true }
+    fun field(name: String) = SpeechDogBinding::class.java.getDeclaredField(name).apply { isAccessible = true }
     field("remote").set(binding, remote)
     field("generation").setLong(binding, 1)
     (field("ready").get(binding) as AtomicBoolean).set(true)

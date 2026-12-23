@@ -1,8 +1,8 @@
 /* Copyright 2026 Collie contributors. SPDX-License-Identifier: AGPL-3.0-only */
-package org.colliescribe.ipc.v1;
+package org.speechdog.ipc.v1;
 
 import android.os.ParcelFileDescriptor;
-import org.colliescribe.ipc.v1.ITranscriptionCallback;
+import org.speechdog.ipc.v1.ITranscriptionCallback;
 
 /** Prototype protocol. The broker authenticates the caller on every operation. */
 interface ITranscriptionService {

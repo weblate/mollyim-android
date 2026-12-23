@@ -12,43 +12,43 @@ import kotlinx.coroutines.flow.StateFlow
 import org.thoughtcrime.securesms.modelpacks.ModelDelivery
 import org.signal.core.util.concurrent.SignalExecutors
 
-internal data class ScribeSegment(val startMs: Long, val endMs: Long, val text: String)
-internal enum class ScribeInstallPhase { NETWORK, IMPORT, ACTIVATING }
+internal data class SpeechDogSegment(val startMs: Long, val endMs: Long, val text: String)
+internal enum class SpeechDogInstallPhase { NETWORK, IMPORT, ACTIVATING }
 
-internal sealed interface ScribeState {
-  data object Unavailable : ScribeState
-  data object Connecting : ScribeState
-  data object NeedsModel : ScribeState
-  data object Ready : ScribeState
-  data object Busy : ScribeState
-  data class Installing(val phase: ScribeInstallPhase, val artifactId: String, val bytes: Long, val total: Long) : ScribeState
-  data class Transcribing(val source: VoiceNoteSource, val segments: List<ScribeSegment>) : ScribeState
-  data class Result(val source: VoiceNoteSource, val text: String, val segments: List<ScribeSegment>) : ScribeState
-  data object Error : ScribeState
+internal sealed interface SpeechDogState {
+  data object Unavailable : SpeechDogState
+  data object Connecting : SpeechDogState
+  data object NeedsModel : SpeechDogState
+  data object Ready : SpeechDogState
+  data object Busy : SpeechDogState
+  data class Installing(val phase: SpeechDogInstallPhase, val artifactId: String, val bytes: Long, val total: Long) : SpeechDogState
+  data class Transcribing(val source: VoiceNoteSource, val segments: List<SpeechDogSegment>) : SpeechDogState
+  data class Result(val source: VoiceNoteSource, val text: String, val segments: List<SpeechDogSegment>) : SpeechDogState
+  data object Error : SpeechDogState
 }
 
 /** Conversation-scoped. The executor must run blocking work off the main thread. */
-internal class ScribeController(
+internal class SpeechDogController(
   context: Context,
   private val executor: Executor,
   private val callbackExecutor: Executor = SignalExecutors.BOUNDED,
-  private val bindingFactory: ((ScribeBinding.Listener) -> ScribeBinding)? = null,
+  private val bindingFactory: ((SpeechDogBinding.Listener) -> SpeechDogBinding)? = null,
   private val delivery: ModelDelivery = ModelDelivery(context),
   private val terminalExecutor: Executor = SignalExecutors.BOUNDED
 ) : AutoCloseable {
   private data class Request(val source: VoiceNoteSource, val epoch: Long, val session: AtomicLong = AtomicLong())
-  private val stateValue = MutableStateFlow<ScribeState>(ScribeState.Unavailable)
+  private val stateValue = MutableStateFlow<SpeechDogState>(SpeechDogState.Unavailable)
   private val publicationGuard = PublicationGuard()
-  val state: StateFlow<ScribeState> = stateValue
+  val state: StateFlow<SpeechDogState> = stateValue
   private val closed = AtomicBoolean(false)
   private val started = AtomicBoolean(false)
   private val epoch = AtomicLong()
   private val current = AtomicReference<Request?>(null)
   private val callbacks = SerialExecutor(callbackExecutor)
-  private lateinit var binding: ScribeBinding
-  internal val listener = object : ScribeBinding.Listener {
+  private lateinit var binding: SpeechDogBinding
+  internal val listener = object : SpeechDogBinding.Listener {
     override fun onReady() {
-      if (!TranscriptionSessions.registerClear(binding, this@ScribeController, ::clear)) return
+      if (!TranscriptionSessions.registerClear(binding, this@SpeechDogController, ::clear)) return
       refresh()
     }
     override fun onResultAvailable(sessionId: Long) {
@@ -59,10 +59,10 @@ internal class ScribeController(
         val text = binding.takeResult(sessionId) ?: return@execute
         if (!runCatching { request.source.isCurrent() }.getOrDefault(false)) { cancel(); return@execute }
         publish(request.epoch) {
-          val prior = stateValue.value as? ScribeState.Transcribing
+          val prior = stateValue.value as? SpeechDogState.Transcribing
           if (current.compareAndSet(request, null) && prior?.source == request.source) {
             callbacks.clear()
-            stateValue.value = ScribeState.Result(request.source, text, prior.segments)
+            stateValue.value = SpeechDogState.Result(request.source, text, prior.segments)
           }
         }
       }
@@ -74,8 +74,8 @@ internal class ScribeController(
         try {
           if (!runCatching { request.source.isCurrent() }.getOrDefault(false)) { cancel(); return@execute }
           publish(request.epoch) {
-            val prior = stateValue.value as? ScribeState.Transcribing
-            if (current.get() === request && prior?.source == request.source) stateValue.value = prior.copy(segments = prior.segments + ScribeSegment(startMs, endMs, text))
+            val prior = stateValue.value as? SpeechDogState.Transcribing
+            if (current.get() === request && prior?.source == request.source) stateValue.value = prior.copy(segments = prior.segments + SpeechDogSegment(startMs, endMs, text))
           }
         } finally { acknowledge() }
       }
@@ -83,26 +83,26 @@ internal class ScribeController(
     override fun onError(sessionId: Long, code: Int) { current.get()?.let { if (matches(it, sessionId)) terminalExecutor.execute { fail(it.epoch) } } }
     override fun onDisconnected() { clear() }
   }
-  private val provisioner: ScribeModelProvisioner
+  private val provisioner: SpeechDogModelProvisioner
 
   init {
-    binding = bindingFactory?.invoke(listener) ?: ScribeBinding(context, ScribeIdentity(context, ScribePolicy.configured()), executor, listener)
-    provisioner = ScribeModelProvisioner(binding, delivery)
+    binding = bindingFactory?.invoke(listener) ?: SpeechDogBinding(context, SpeechDogIdentity(context, SpeechDogPolicy.configured()), executor, listener)
+    provisioner = SpeechDogModelProvisioner(binding, delivery)
   }
 
   fun bind() {
     if (closed.get() || !started.compareAndSet(false, true)) return
-    publicationGuard.run { if (!closed.get()) stateValue.value = ScribeState.Connecting }
+    publicationGuard.run { if (!closed.get()) stateValue.value = SpeechDogState.Connecting }
     executor.execute { if (!binding.bind()) clear() }
   }
 
   fun transcribe(source: VoiceNoteSource) {
     var pending: Request? = null
     publish(epoch.get()) {
-      if (stateValue.value is ScribeState.Ready && current.get() == null) {
+      if (stateValue.value is SpeechDogState.Ready && current.get() == null) {
         val request = Request(source, epoch.incrementAndGet())
         current.set(request)
-        stateValue.value = ScribeState.Transcribing(source, emptyList())
+        stateValue.value = SpeechDogState.Transcribing(source, emptyList())
         pending = request
       }
     }
@@ -116,24 +116,24 @@ internal class ScribeController(
     }
   }
 
-  fun installNetwork() = install(ScribeInstallPhase.NETWORK) { activating, progress -> provisioner.installNetwork(activating, progress) }
-  fun installOffline(asr: Uri, vad: Uri) = install(ScribeInstallPhase.IMPORT) { activating, progress -> provisioner.installOffline(asr, vad, activating, progress) }
+  fun installNetwork() = install(SpeechDogInstallPhase.NETWORK) { activating, progress -> provisioner.installNetwork(activating, progress) }
+  fun installOffline(asr: Uri, vad: Uri) = install(SpeechDogInstallPhase.IMPORT) { activating, progress -> provisioner.installOffline(asr, vad, activating, progress) }
 
-  private fun install(phase: ScribeInstallPhase, action: (() -> Unit, (String, Long, Long) -> Unit) -> Boolean) {
+  private fun install(phase: SpeechDogInstallPhase, action: (() -> Unit, (String, Long, Long) -> Unit) -> Boolean) {
     var operation = 0L
     publish(epoch.get()) {
-      if (stateValue.value is ScribeState.NeedsModel) { operation = epoch.incrementAndGet(); stateValue.value = ScribeState.Installing(phase, "", 0, 0) }
+      if (stateValue.value is SpeechDogState.NeedsModel) { operation = epoch.incrementAndGet(); stateValue.value = SpeechDogState.Installing(phase, "", 0, 0) }
     }
     if (operation == 0L) return
     executor.execute {
       try {
         if (closed.get() || epoch.get() != operation) return@execute
         val success = action(
-          { publish(operation) { stateValue.value = ScribeState.Installing(ScribeInstallPhase.ACTIVATING, "", 0, 0) } },
-          { id, bytes, total -> publish(operation) { stateValue.value = ScribeState.Installing(phase, id, bytes, total) } }
+          { publish(operation) { stateValue.value = SpeechDogState.Installing(SpeechDogInstallPhase.ACTIVATING, "", 0, 0) } },
+          { id, bytes, total -> publish(operation) { stateValue.value = SpeechDogState.Installing(phase, id, bytes, total) } }
         )
-        publish(operation) { stateValue.value = if (success) ScribeState.Ready else ScribeState.Error }
-      } catch (_: ScribeProvisioningBusyException) { busy(operation) }
+        publish(operation) { stateValue.value = if (success) SpeechDogState.Ready else SpeechDogState.Error }
+      } catch (_: SpeechDogProvisioningBusyException) { busy(operation) }
       catch (_: Exception) { fail(operation) }
     }
   }
@@ -146,7 +146,7 @@ internal class ScribeController(
   fun retry() {
     var operation = 0L
     publish(epoch.get()) {
-      if (stateValue.value is ScribeState.Busy) { operation = epoch.incrementAndGet(); stateValue.value = ScribeState.Connecting }
+      if (stateValue.value is SpeechDogState.Busy) { operation = epoch.incrementAndGet(); stateValue.value = SpeechDogState.Connecting }
     }
     if (operation != 0L) refresh(operation)
   }
@@ -155,8 +155,8 @@ internal class ScribeController(
     executor.execute {
       try {
         val installed = provisioner.modelState() == 1
-        publish(operation) { stateValue.value = if (installed) ScribeState.Ready else ScribeState.NeedsModel }
-      } catch (_: ScribeProvisioningBusyException) { busy(operation) }
+        publish(operation) { stateValue.value = if (installed) SpeechDogState.Ready else SpeechDogState.NeedsModel }
+      } catch (_: SpeechDogProvisioningBusyException) { busy(operation) }
       catch (_: Exception) { fail(operation) }
     }
   }
@@ -170,10 +170,10 @@ internal class ScribeController(
     TranscriptionSessions.publish(binding) { publicationGuard.run { if (!closed.get() && epoch.get() == operation) action() } }
   }
 
-  private fun fail(operation: Long) = publish(operation) { current.set(null); callbacks.clear(); stateValue.value = ScribeState.Error }
-  private fun busy(operation: Long) = publish(operation) { stateValue.value = ScribeState.Busy }
+  private fun fail(operation: Long) = publish(operation) { current.set(null); callbacks.clear(); stateValue.value = SpeechDogState.Error }
+  private fun busy(operation: Long) = publish(operation) { stateValue.value = SpeechDogState.Busy }
 
-  private fun clear() = publicationGuard.run { epoch.incrementAndGet(); current.set(null); callbacks.clear(); stateValue.value = ScribeState.Unavailable }
+  private fun clear() = publicationGuard.run { epoch.incrementAndGet(); current.set(null); callbacks.clear(); stateValue.value = SpeechDogState.Unavailable }
 
   override fun close() {
     if (!closed.compareAndSet(false, true)) return
@@ -208,6 +208,6 @@ private class SerialExecutor(private val executor: Executor) : Executor {
       try { action?.run() } finally { schedule() }
     }
     try { executor.execute(task) }
-    catch (_: java.util.concurrent.RejectedExecutionException) { Thread(task, "scribe-callback").start() }
+    catch (_: java.util.concurrent.RejectedExecutionException) { Thread(task, "speechdog-callback").start() }
   }
 }

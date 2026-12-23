@@ -11,11 +11,11 @@ import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.locks.ReentrantLock
 
-internal class ScribeProvisioningBusyException : IOException("Model provisioning busy")
+internal class SpeechDogProvisioningBusyException : IOException("Model provisioning busy")
 
 /** A single installation operation. All methods except cancel run off the main thread.
  * Progress reports bytes transferred, not verification or installation completion. */
-internal class ScribeModelProvisioner(private val binding: ScribeBinding, private val delivery: ModelDelivery) {
+internal class SpeechDogModelProvisioner(private val binding: SpeechDogBinding, private val delivery: ModelDelivery) {
   private class Cancellation {
     val signal = CancellationSignal()
     private val requested = AtomicBoolean()
@@ -26,7 +26,7 @@ internal class ScribeModelProvisioner(private val binding: ScribeBinding, privat
     fun request() {
       synchronized(lock) {
         if (ended || !requested.compareAndSet(false, true)) return
-        try { Thread({ try { signal.cancel() } finally { finished.countDown() } }, "scribe-model-cancel").apply { isDaemon = true }.start() }
+        try { Thread({ try { signal.cancel() } finally { finished.countDown() } }, "speechdog-model-cancel").apply { isDaemon = true }.start() }
         catch (error: Throwable) { finished.countDown(); throw error }
       }
     }
@@ -97,7 +97,7 @@ internal class ScribeModelProvisioner(private val binding: ScribeBinding, privat
   }
 
   private inline fun <T> withInstallationSlot(action: () -> T): T {
-    if (installationLock.isHeldByCurrentThread || !installationLock.tryLock()) throw ScribeProvisioningBusyException()
+    if (installationLock.isHeldByCurrentThread || !installationLock.tryLock()) throw SpeechDogProvisioningBusyException()
     try { return action() } finally { installationLock.unlock() }
   }
 }

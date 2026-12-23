@@ -1,5 +1,5 @@
 /* Copyright 2026 Collie contributors. SPDX-License-Identifier: AGPL-3.0-only */
-package org.colliescribe.ipc.v1;
+package org.speechdog.ipc.v1;
 
 /** Exactly one terminal callback for an accepted session. */
 oneway interface ITranscriptionCallback {

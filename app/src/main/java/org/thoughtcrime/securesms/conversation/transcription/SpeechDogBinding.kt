@@ -15,8 +15,8 @@ import android.os.Build
 import android.os.IBinder
 import android.os.ParcelFileDescriptor
 import java.io.InputStream
-import org.colliescribe.ipc.v1.ITranscriptionCallback
-import org.colliescribe.ipc.v1.ITranscriptionService
+import org.speechdog.ipc.v1.ITranscriptionCallback
+import org.speechdog.ipc.v1.ITranscriptionService
 import java.security.SecureRandom
 import java.util.concurrent.Executor
 import java.util.concurrent.CountDownLatch
@@ -25,14 +25,14 @@ import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicReference
 
 /** A binding is usable only after the companion proves the UID of its callback. */
-internal class ScribeBinding(
+internal class SpeechDogBinding(
   context: Context,
-  private val identity: ScribeIdentity,
+  private val identity: SpeechDogIdentity,
   private val executor: Executor,
   private val listener: Listener,
   private val awaitSubmission: (CountDownLatch) -> Boolean = { it.await(10, TimeUnit.SECONDS) },
   private val beforeTransferRegistered: () -> Unit = {},
-  private val schedulePreviewAcknowledgement: (Runnable) -> Unit = { ScribeCleanupDispatcher.submit(it) },
+  private val schedulePreviewAcknowledgement: (Runnable) -> Unit = { SpeechDogCleanupDispatcher.submit(it) },
   private val beforeTeardown: () -> Unit = {}
 ) : AutoCloseable {
   interface Listener {
@@ -48,7 +48,7 @@ internal class ScribeBinding(
   private val cleaned = AtomicBoolean()
   private val teardownFinished = CountDownLatch(1)
   @Volatile private var remoteCancelReturnedFor = 0L
-  private var teardownReservation: ScribeTeardownSlots.Reservation? = null
+  private var teardownReservation: SpeechDogTeardownSlots.Reservation? = null
   private var handshakeStarted = false
   private val localReleased = AtomicBoolean()
   private val ready = AtomicBoolean()
@@ -62,7 +62,7 @@ internal class ScribeBinding(
   private var binding = false
   private var bound = false
   private var receiverRegistered = false
-  @Volatile private var expected: VerifiedScribe? = null
+  @Volatile private var expected: VerifiedSpeechDog? = null
   @Volatile private var remote: ITranscriptionService? = null
   @Volatile private var generation = 0L
   private var remoteBinder: IBinder? = null
@@ -97,26 +97,26 @@ internal class ScribeBinding(
     }
 
     override fun onResult(generation: Long, sessionId: Long, transcript: String) {
-      if (Binder.getCallingUid() != expected?.uid || generation != this@ScribeBinding.generation) return
+      if (Binder.getCallingUid() != expected?.uid || generation != this@SpeechDogBinding.generation) return
       if (transcript.length > 256 * 1024) { scheduleClose(); return }
       if (!finishAudio(sessionId) || closed.get() || !ready.get()) return
       val pending = result.get() as? Pending ?: return
       if (pending.id != sessionId) return
       var published = false
-      TranscriptionSessions.publish(this@ScribeBinding) { published = result.compareAndSet(pending, Available(sessionId, transcript)) }
+      TranscriptionSessions.publish(this@SpeechDogBinding) { published = result.compareAndSet(pending, Available(sessionId, transcript)) }
       if (published) listener.onResultAvailable(sessionId)
     }
 
     override fun onError(generation: Long, sessionId: Long, error: Int) {
-      if (Binder.getCallingUid() != expected?.uid || generation != this@ScribeBinding.generation) return
+      if (Binder.getCallingUid() != expected?.uid || generation != this@SpeechDogBinding.generation) return
       if (!finishAudio(sessionId, teardownMayBeUnconfirmed(error)) || closed.get() || !ready.get()) return
       val pending = result.get() as? Pending ?: return
       if (pending.id == sessionId && result.compareAndSet(pending, null)) listener.onError(sessionId, error)
     }
 
     override fun onSegment(generation: Long, sessionId: Long, sequence: Long, startMs: Long, endMs: Long, text: String) {
-      if (Binder.getCallingUid() != expected?.uid || generation != this@ScribeBinding.generation) return
-      TranscriptionSessions.publish(this@ScribeBinding) {
+      if (Binder.getCallingUid() != expected?.uid || generation != this@SpeechDogBinding.generation) return
+      TranscriptionSessions.publish(this@SpeechDogBinding) {
         val accepted = synchronized(lock) {
           audio != null && streamingRequest && request.matches(sessionId) && previews.accept(sequence) && segments.accept(startMs, endMs, text)
         }
@@ -227,7 +227,7 @@ internal class ScribeBinding(
       transfer.close()
       if (shouldClose) close()
       val cancelId = if (ambiguous && shouldCancel) requestId else if (id > 0 && shouldCancel) id else 0L
-      if (cancelId > 0) ScribeCleanupDispatcher.submit(Runnable { runCatching { service.cancel(generation, cancelId, callback) } })
+      if (cancelId > 0) SpeechDogCleanupDispatcher.submit(Runnable { runCatching { service.cancel(generation, cancelId, callback) } })
     }
     return if (id == requestId) id else 0L
   }
@@ -259,7 +259,7 @@ internal class ScribeBinding(
 
   private val replaced = object : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-      if (intent.data?.schemeSpecificPart == ScribeIdentity.PACKAGE) scheduleClose()
+      if (intent.data?.schemeSpecificPart == SpeechDogIdentity.PACKAGE) scheduleClose()
     }
   }
 
@@ -267,7 +267,7 @@ internal class ScribeBinding(
   fun bind(): Boolean {
     if (!TranscriptionSessions.register(this)) return false
     val verified = identity.service() ?: run { TranscriptionSessions.remove(this); return false }
-    val reservation = ScribeTeardownSlots.reserve() ?: run { TranscriptionSessions.remove(this); return false }
+    val reservation = SpeechDogTeardownSlots.reserve() ?: run { TranscriptionSessions.remove(this); return false }
     val started = synchronized(lock) {
       if (closed.get() || binding || bound || receiverRegistered) false else {
         teardownReservation = reservation
@@ -361,7 +361,7 @@ internal class ScribeBinding(
           pending != null && pending!!.done.count == 0L && pending!!.accepted && id > 0
         }
         if (synchronized(lock) { teardownReservation != null }) close()
-        else if (lateReply) ScribeCleanupDispatcher.submit(Runnable { runCatching { remote?.cancel(generation, id, callback) } })
+        else if (lateReply) SpeechDogCleanupDispatcher.submit(Runnable { runCatching { remote?.cancel(generation, id, callback) } })
       }
       state.success = submitted && (!needsRemote || runCatching { requireNotNull(remote).cancel(generation, id, callback); remoteCancelReturnedFor = id }.isSuccess) && synchronized(lock) { !teardownUnconfirmed }
       return state.success

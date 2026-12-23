@@ -65,11 +65,11 @@ class InlineVoiceConversationDeviceTest {
   private val instrumentation = InstrumentationRegistry.getInstrumentation()
 
   private class FakeController : InlineVoiceController {
-    override val state = MutableStateFlow<ScribeState>(ScribeState.Unavailable)
+    override val state = MutableStateFlow<SpeechDogState>(SpeechDogState.Unavailable)
     @Volatile var closed = false
     @Volatile var requested: VoiceNoteSource? = null
-    override fun bind() { state.value = ScribeState.Connecting; state.value = ScribeState.Ready }
-    override fun transcribe(source: VoiceNoteSource) { requested = source; state.value = ScribeState.Transcribing(source, emptyList()) }
+    override fun bind() { state.value = SpeechDogState.Connecting; state.value = SpeechDogState.Ready }
+    override fun transcribe(source: VoiceNoteSource) { requested = source; state.value = SpeechDogState.Transcribing(source, emptyList()) }
     override fun installNetwork() = Unit
     override fun installOffline(asr: Uri, vad: Uri) = Unit
     override fun retry() = Unit
@@ -154,7 +154,7 @@ class InlineVoiceConversationDeviceTest {
         assertTrue(device.wait(Until.hasObject(open), 10_000))
         device.findObject(open).click()
         waitUntil("Confirmation did not start transcription") { controllers.last().requested == source }
-        instrumentation.runOnMainSync { controllers.last().state.value = ScribeState.Result(source, "Second transcript", listOf(ScribeSegment(12_000, 13_000, "Second transcript"))) }
+        instrumentation.runOnMainSync { controllers.last().state.value = SpeechDogState.Result(source, "Second transcript", listOf(SpeechDogSegment(12_000, 13_000, "Second transcript"))) }
         assertTrue(device.wait(Until.hasObject(By.text("0:12")), 10_000))
         device.findObject(By.text("0:12")).click()
         assertTrue("Seek confirmation missing", device.wait(Until.hasObject(open), 10_000))
@@ -217,7 +217,7 @@ class InlineVoiceConversationDeviceTest {
         device.findObject(transcribe).click()
         waitUntil("First transcription did not start") { controllers.first().requested == firstSource }
         val failed = controllers.first()
-        instrumentation.runOnMainSync { failed.state.value = ScribeState.Error }
+        instrumentation.runOnMainSync { failed.state.value = SpeechDogState.Error }
         val retry = By.text(harness.context.getString(R.string.CollieVoiceTranscription__retry))
         assertTrue("Retry was hidden after transcription error", device.wait(Until.hasObject(retry), 10_000))
         device.findObject(retry).click()
@@ -225,11 +225,11 @@ class InlineVoiceConversationDeviceTest {
           failed.closed && controllers.size > 1 && controllers.last().requested == firstSource
         }
         val cancelled = controllers.last()
-        instrumentation.runOnMainSync { cancelled.state.value = ScribeState.Transcribing(firstSource, listOf(ScribeSegment(0, 1000, "Partial first"))) }
+        instrumentation.runOnMainSync { cancelled.state.value = SpeechDogState.Transcribing(firstSource, listOf(SpeechDogSegment(0, 1000, "Partial first"))) }
         assertTrue(device.wait(Until.hasObject(By.text("Partial first")), 10_000))
         device.findObject(By.text(harness.context.getString(R.string.CollieVoiceTranscription__cancel))).click()
         waitUntil("Cancellation did not close the controller") { cancelled.closed }
-        instrumentation.runOnMainSync { cancelled.state.value = ScribeState.Result(firstSource, "Late cancelled result", emptyList()) }
+        instrumentation.runOnMainSync { cancelled.state.value = SpeechDogState.Result(firstSource, "Late cancelled result", emptyList()) }
         assertTrue("Cancelled preview remained visible", device.wait(Until.gone(By.text("Partial first")), 10_000))
 
         scenario.onActivity { rows.bind(root, secondRecord) }
@@ -238,7 +238,7 @@ class InlineVoiceConversationDeviceTest {
         waitUntil("Second transcription did not start") { controllers.last().requested == secondSource }
         val current = controllers.last()
         instrumentation.runOnMainSync {
-          current.state.value = ScribeState.Result(secondSource, "Second transcript", listOf(ScribeSegment(12_000, 13_000, "Second transcript")))
+          current.state.value = SpeechDogState.Result(secondSource, "Second transcript", listOf(SpeechDogSegment(12_000, 13_000, "Second transcript")))
         }
         assertTrue("Second transcript did not render", device.wait(Until.hasObject(By.text("Second transcript")), 10_000))
         assertTrue("Cancelled result appeared in a recycled row", !device.hasObject(By.text("Late cancelled result")))
@@ -252,7 +252,7 @@ class InlineVoiceConversationDeviceTest {
           KeyCachingService.clearMasterSecret()
           locked = true
           VoiceTranscriptionUiSessions.onLock()
-          current.state.value = ScribeState.Result(secondSource, "Late locked result", emptyList())
+          current.state.value = SpeechDogState.Result(secondSource, "Late locked result", emptyList())
         }
         assertTrue("Vault did not enter locked state", KeyCachingService.isLocked())
         assertTrue("Lock did not clear the model picker", pickerCleared.get())
@@ -273,10 +273,10 @@ class InlineVoiceConversationDeviceTest {
   }
 
   @Test fun verifiedCompanionTranscribesConversationAndLockCleanupRemovesTranscript() {
-    assumeTrue("Set scribeFixtureTest=true for the provisioned companion fixture", InstrumentationRegistry.getArguments().getString("scribeFixtureTest") == "true")
+    assumeTrue("Set speechDogFixtureTest=true for the provisioned companion fixture", InstrumentationRegistry.getArguments().getString("speechDogFixtureTest") == "true")
     assumeTrue("Requires TrailBlazer Beta", CollieFlags.voiceTranscription)
-    assertNotNull("Install the companion pinned by this build", ScribeIdentity(harness.context, ScribePolicy.configured()).service())
-    val fixture = File(requireNotNull(harness.context.getExternalFilesDir(null)), InstrumentationRegistry.getArguments().getString("scribeFixture") ?: "speech.aac")
+    assertNotNull("Install the companion pinned by this build", SpeechDogIdentity(harness.context, SpeechDogPolicy.configured()).service())
+    val fixture = File(requireNotNull(harness.context.getExternalFilesDir(null)), InstrumentationRegistry.getArguments().getString("speechDogFixture") ?: "speech.aac")
     val audio = fixture.readBytes()
     val recipient = harness.others.single()
     val thread = SignalDatabase.threads.getOrCreateThreadIdFor(Recipient.resolved(recipient))
@@ -302,15 +302,15 @@ class InlineVoiceConversationDeviceTest {
   }
 
   @Test fun busyModelRetryRechecksTheRealCompanion() {
-    assumeTrue("Set scribeFixtureTest=true for the provisioned companion fixture", InstrumentationRegistry.getArguments().getString("scribeFixtureTest") == "true")
+    assumeTrue("Set speechDogFixtureTest=true for the provisioned companion fixture", InstrumentationRegistry.getArguments().getString("speechDogFixtureTest") == "true")
     assumeTrue("Requires TrailBlazer Beta", CollieFlags.voiceTranscription)
-    assertNotNull("Install the companion pinned by this build", ScribeIdentity(harness.context, ScribePolicy.configured()).service())
+    assertNotNull("Install the companion pinned by this build", SpeechDogIdentity(harness.context, SpeechDogPolicy.configured()).service())
     val audio = File(requireNotNull(harness.context.getExternalFilesDir(null)), "speech.aac").readBytes()
     val thread = SignalDatabase.threads.getOrCreateThreadIdFor(Recipient.resolved(harness.others.single()))
     val message = try { insert(thread, audio, voiceNote = true) } finally { audio.fill(0) }
     // Hold the real process-wide provisioning slot on the test thread, making the
     // controller's authenticated status query deterministically encounter contention.
-    val field = ScribeModelProvisioner::class.java.getDeclaredField("installationLock").apply { isAccessible = true }
+    val field = SpeechDogModelProvisioner::class.java.getDeclaredField("installationLock").apply { isAccessible = true }
     val slot = field.get(null) as java.util.concurrent.locks.ReentrantLock
     slot.lock()
     try {
@@ -332,10 +332,10 @@ class InlineVoiceConversationDeviceTest {
   }
 
   @Test fun importsPublicModelsAndTranscribesStoredConversationVoiceNote() {
-    assumeTrue("Set scribeImportFixtureTest=true for the clean companion and public model fixtures", InstrumentationRegistry.getArguments().getString("scribeImportFixtureTest") == "true")
+    assumeTrue("Set speechDogImportFixtureTest=true for the clean companion and public model fixtures", InstrumentationRegistry.getArguments().getString("speechDogImportFixtureTest") == "true")
     assumeTrue("Requires TrailBlazer Beta", CollieFlags.voiceTranscription)
-    assertNotNull("Install the companion authenticated by this build's Scribe pins", ScribeIdentity(harness.context, ScribePolicy.configured()).service())
-    val fixture = File(requireNotNull(harness.context.getExternalFilesDir(null)), InstrumentationRegistry.getArguments().getString("scribeFixture") ?: "speech.aac")
+    assertNotNull("Install the companion authenticated by this build's SpeechDog pins", SpeechDogIdentity(harness.context, SpeechDogPolicy.configured()).service())
+    val fixture = File(requireNotNull(harness.context.getExternalFilesDir(null)), InstrumentationRegistry.getArguments().getString("speechDogFixture") ?: "speech.aac")
     assertTrue("Missing public speech fixture: ${fixture.absolutePath}", fixture.isFile)
     val audio = fixture.readBytes()
     val thread = SignalDatabase.threads.getOrCreateThreadIdFor(Recipient.resolved(harness.others.single()))
@@ -388,7 +388,7 @@ class InlineVoiceConversationDeviceTest {
   }
 
   private fun reportImport(key: String, value: String) {
-    instrumentation.sendStatus(0, Bundle().apply { putString("scribe_import_$key", value) })
+    instrumentation.sendStatus(0, Bundle().apply { putString("speechdog_import_$key", value) })
   }
 
   private fun stateLabel(state: Int?): String = when (state) {
@@ -403,13 +403,13 @@ class InlineVoiceConversationDeviceTest {
     val ready = CountDownLatch(1)
     val connected = AtomicBoolean()
     val executor = Executors.newSingleThreadExecutor()
-    val listener = object : ScribeBinding.Listener {
+    val listener = object : SpeechDogBinding.Listener {
       override fun onReady() { connected.set(true); ready.countDown() }
       override fun onDisconnected() { ready.countDown() }
       override fun onResultAvailable(sessionId: Long) = Unit
       override fun onError(sessionId: Long, code: Int) = Unit
     }
-    val binding = ScribeBinding(harness.context, ScribeIdentity(harness.context, ScribePolicy.configured()), executor, listener)
+    val binding = SpeechDogBinding(harness.context, SpeechDogIdentity(harness.context, SpeechDogPolicy.configured()), executor, listener)
     return try {
       if (!binding.bind() || !ready.await(30, TimeUnit.SECONDS) || !connected.get()) null
       else runCatching { binding.modelState(ModelPacks.TINYASR_MULTILINGUAL_V1) }.getOrNull()

@@ -20,12 +20,12 @@ import org.thoughtcrime.securesms.modelpacks.ModelDelivery
 
 @RunWith(RobolectricTestRunner::class)
 @Config(manifest = Config.NONE, application = Application::class)
-class ScribeModelProvisionerTest {
-  private val binding = mockk<ScribeBinding>(relaxed = true)
+class SpeechDogModelProvisionerTest {
+  private val binding = mockk<SpeechDogBinding>(relaxed = true)
   private val delivery = mockk<ModelDelivery>(relaxed = true)
   private val asr = mockk<ParcelFileDescriptor>(relaxed = true)
   private val vad = mockk<ParcelFileDescriptor>(relaxed = true)
-  private lateinit var provisioner: ScribeModelProvisioner
+  private lateinit var provisioner: SpeechDogModelProvisioner
 
   @Before fun setup() {
     mockkObject(TranscriptionSessions)
@@ -34,7 +34,7 @@ class ScribeModelProvisionerTest {
     every { TranscriptionSessions.consume<Boolean>(binding, any()) } answers { secondArg<() -> Boolean?>().invoke() }
     every { binding.isUsable() } returns true
     every { delivery.openVerified(any(), any()) } returnsMany listOf(asr, vad)
-    provisioner = ScribeModelProvisioner(binding, delivery)
+    provisioner = SpeechDogModelProvisioner(binding, delivery)
   }
 
   @After fun tearDown() { unmockkObject(TranscriptionSessions) }
@@ -83,7 +83,7 @@ class ScribeModelProvisionerTest {
     val release = CountDownLatch(1)
     val pool = Executors.newFixedThreadPool(2)
     every { binding.modelState(any()) } answers { entered.countDown(); release.await(); 1 }
-    val other = ScribeModelProvisioner(binding, delivery)
+    val other = SpeechDogModelProvisioner(binding, delivery)
     try {
       val first = pool.submit<Int> { provisioner.modelState() }
       assertTrue(entered.await(10, TimeUnit.SECONDS))
@@ -97,9 +97,9 @@ class ScribeModelProvisionerTest {
   }
 
   @Test fun `model cancellation is delivered while remote cleanup is saturated`() {
-    val occupied = CountDownLatch(ScribeCleanupDispatcher.WORKERS)
+    val occupied = CountDownLatch(SpeechDogCleanupDispatcher.WORKERS)
     val releaseRemote = CountDownLatch(1)
-    val drained = CountDownLatch(ScribeCleanupDispatcher.WORKERS + ScribeCleanupDispatcher.QUEUE_CAPACITY)
+    val drained = CountDownLatch(SpeechDogCleanupDispatcher.WORKERS + SpeechDogCleanupDispatcher.QUEUE_CAPACITY)
     val entered = CountDownLatch(1)
     val cancelled = CountDownLatch(1)
     val releaseTransfer = CountDownLatch(1)
@@ -114,11 +114,11 @@ class ScribeModelProvisionerTest {
       Unit
     }
     try {
-      repeat(ScribeCleanupDispatcher.WORKERS) {
-        assertTrue(ScribeCleanupDispatcher.submit(Runnable { occupied.countDown(); try { releaseRemote.await() } finally { drained.countDown() } }))
+      repeat(SpeechDogCleanupDispatcher.WORKERS) {
+        assertTrue(SpeechDogCleanupDispatcher.submit(Runnable { occupied.countDown(); try { releaseRemote.await() } finally { drained.countDown() } }))
       }
       assertTrue(occupied.await(10, TimeUnit.SECONDS))
-      repeat(ScribeCleanupDispatcher.QUEUE_CAPACITY) { assertTrue(ScribeCleanupDispatcher.submit(Runnable { drained.countDown() })) }
+      repeat(SpeechDogCleanupDispatcher.QUEUE_CAPACITY) { assertTrue(SpeechDogCleanupDispatcher.submit(Runnable { drained.countDown() })) }
       val operation = pool.submit<Boolean> { try { provisioner.installNetwork { _, _, _ -> }; false } catch (_: IOException) { true } }
       assertTrue(entered.await(10, TimeUnit.SECONDS))
       requireNotNull(cancelAction).invoke()

@@ -16,20 +16,20 @@ import java.io.File
 import java.security.MessageDigest
 
 /** Pins are supplied by the release configuration, not by the companion. */
-internal data class ScribePolicy(val signer: String, val apkHashes: Set<String>, val minimumVersion: Long) {
+internal data class SpeechDogPolicy(val signer: String, val apkHashes: Set<String>, val minimumVersion: Long) {
   fun isConfigured() = signer.isNotEmpty() && apkHashes.isNotEmpty() && minimumVersion > 0
 
   companion object {
-    fun configured() = ScribePolicy(BuildConfig.SCRIBE_SIGNER_SHA256, setOf(BuildConfig.SCRIBE_APK_SHA256).filter { it.isNotEmpty() }.toSet(), BuildConfig.SCRIBE_MINIMUM_VERSION)
+    fun configured() = SpeechDogPolicy(BuildConfig.SPEECHDOG_SIGNER_SHA256, setOf(BuildConfig.SPEECHDOG_APK_SHA256).filter { it.isNotEmpty() }.toSet(), BuildConfig.SPEECHDOG_MINIMUM_VERSION)
   }
 }
 
-internal data class VerifiedScribe(val component: ComponentName, val uid: Int)
+internal data class VerifiedSpeechDog(val component: ComponentName, val uid: Int)
 
-internal class ScribeIdentity(context: Context, private val policy: ScribePolicy) {
+internal class SpeechDogIdentity(context: Context, private val policy: SpeechDogPolicy) {
   private val packageManager = context.packageManager
 
-  fun service(): VerifiedScribe? {
+  fun service(): VerifiedSpeechDog? {
     if (!CollieFlags.voiceTranscription || Build.VERSION.SDK_INT < 28 || policy.signer.isEmpty() || policy.apkHashes.isEmpty() || policy.minimumVersion <= 0) return null
     return runCatching {
       val info = packageManager.getPackageInfo(PACKAGE, PackageManager.GET_SIGNING_CERTIFICATES)
@@ -61,12 +61,12 @@ internal class ScribeIdentity(context: Context, private val policy: ScribePolicy
         else -> false
       }
       if (!service.exported || !enabled || service.packageName != PACKAGE || service.name != COMPONENT.className || service.applicationInfo.uid != app.uid) return null
-      VerifiedScribe(COMPONENT, app.uid)
+      VerifiedSpeechDog(COMPONENT, app.uid)
     }.getOrNull()
   }
 
   companion object {
-    const val PACKAGE = "org.colliescribe.offline"
+    const val PACKAGE = "org.speechdog.offline"
     private val COMPONENT = ComponentName(PACKAGE, "$PACKAGE.ipc.TranscriptionService")
     private fun sha256(bytes: ByteArray) = MessageDigest.getInstance("SHA-256").digest(bytes).toHex()
     private fun ByteArray.toHex() = joinToString("") { "%02x".format(it.toInt() and 0xff) }
