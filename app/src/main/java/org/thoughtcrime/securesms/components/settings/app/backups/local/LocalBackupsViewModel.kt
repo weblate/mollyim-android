@@ -141,9 +141,7 @@ class LocalBackupsViewModel : ViewModel(), BackupKeyCredentialManagerHandler {
     val backupTime = LocalTime.of(SignalStore.settings.backupHour, SignalStore.settings.backupMinute).formatHours(context)
 
     val userUnregistered = SignalStore.account.isUnauthorizedReceived || !SignalStore.account.isRegistered
-    val clientDeprecated = SignalStore.misc.isClientDeprecated
-    val legacyLocalBackupsEnabled = SignalStore.settings.isBackupEnabled && BackupUtil.canUserAccessBackupDirectory(context)
-    val canTurnOn = !userUnregistered && (legacyLocalBackupsEnabled || !clientDeprecated)
+    val canTurnOn = BackupBlocker.current(context) == null
 
     if (SignalStore.backup.newLocalBackupsEnabled) {
       if (!BackupUtil.canUserAccessUnifiedBackupDirectory(context)) {

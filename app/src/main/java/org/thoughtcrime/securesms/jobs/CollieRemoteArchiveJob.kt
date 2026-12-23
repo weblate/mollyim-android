@@ -282,28 +282,31 @@ class CollieRemoteArchiveJob private constructor(
     fun disconnect(): Boolean {
       if (!CollieFlags.barkupRemoteBackup || !SignalStore.isInitialized) return true
       return try {
-        SignalStore.collieBarkup.disable { revoked ->
-          BarkupConditions.clearWait()
-          val jobs = AppDependencies.jobManager
-          jobs.cancelInQueue(LocalBackupJob.QUEUE, KEY)
-          jobs.cancelAllInQueue(PREPARATION_QUEUE)
-          jobs.cancelAllInQueue(TRANSFER_QUEUE)
-          jobs.cancelAllInQueue(MANUAL_QUEUE)
-          SignalExecutors.BOUNDED_IO.execute {
-            archiveLock.withLock {
-              try {
-                archive(manual = false).discardEnrollment(revoked)
-                archive(manual = true).discardEnrollment(revoked)
-              } catch (_: IOException) {
-                Log.w(TAG, "Unable to discard staged Barkup files")
-              }
-            }
-          }
-        }
+        SignalStore.collieBarkup.disable(::discardWork)
         true
       } catch (_: IOException) {
         Log.w(TAG, "Unable to remove Barkup enrollment")
         false
+      }
+    }
+
+    /** Cancels the jobs of a removed or replaced connection and deletes the files it had staged. */
+    internal fun discardWork(enrollmentId: String) {
+      BarkupConditions.clearWait()
+      val jobs = AppDependencies.jobManager
+      jobs.cancelInQueue(LocalBackupJob.QUEUE, KEY)
+      jobs.cancelAllInQueue(PREPARATION_QUEUE)
+      jobs.cancelAllInQueue(TRANSFER_QUEUE)
+      jobs.cancelAllInQueue(MANUAL_QUEUE)
+      SignalExecutors.BOUNDED_IO.execute {
+        archiveLock.withLock {
+          try {
+            archive(manual = false).discardEnrollment(enrollmentId)
+            archive(manual = true).discardEnrollment(enrollmentId)
+          } catch (_: IOException) {
+            Log.w(TAG, "Unable to discard staged Barkup files")
+          }
+        }
       }
     }
 

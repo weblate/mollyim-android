@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/0cwa/colliesocket/contracts/backup-offer/v1/offer.schema.json",
+  "title": "The Collie Barkup phone offer that backup-offer/v1 carries",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["collie_barkup_pairing", "url", "token", "expires_at", "certificate", "routes"],
+  "properties": {
+    "collie_barkup_pairing": {"type": "integer", "const": 1},
+    "url": {"$ref": "#/$defs/route"},
+    "token": {"type": "string", "pattern": "^[A-Za-z0-9._~+/-]{1,512}={0,2}(?![\\s\\S])"},
+    "expires_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z(?![\\s\\S])"
+    },
+    "certificate": {
+      "type": "string",
+      "description": "Canonical padded base64 of one DER X.509 certificate. See the README for its checks.",
+      "pattern": "^[A-Za-z0-9+/]+={0,2}(?![\\s\\S])"
+    },
+    "routes": {
+      "type": "array",
+      "description": "The first route equals url.",
+      "minItems": 1,
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/route"}
+    },
+    "tunnel": {
+      "type": "string",
+      "description": "A DNS name of at most 253 characters. Port 443 is left out.",
+      "pattern": "^https://(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?(?::(?!443(?![0-9]))[1-9][0-9]{0,4})?(?![\\s\\S])"
+    }
+  },
+  "$defs": {
+    "route": {
+      "type": "string",
+      "description": "https://A.B.C.D:18083 in 10/8, 172.16/12, 192.168/16 or 100.64/10, without leading zeros.",
+      "pattern": "^https://(?:10|172|192|100)(?:\\.(?:0|[1-9][0-9]{0,2})){3}:18083(?![\\s\\S])"
+    }
+  }
+}

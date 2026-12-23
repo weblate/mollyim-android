@@ -103,6 +103,17 @@ internal fun LocalBackupsSettingsScreen(
 
   val restore = if (CollieFlags.settingsBackup) rememberSettingsRestore() else null
 
+  val barkupSheet = if (CollieFlags.barkupRemoteBackup) rememberBarkupSheetState() else null
+  barkupSheet?.let {
+    BarkupSettingsSheet(it, state.canTurnOn, callback::onBarkupChanged) {
+      if (BackupKeyAuthentication.shouldAuthenticateAtSource(context)) {
+        biometrics?.withBiometricsAuthentication { callback.onViewBackupKeyClick() }
+      } else {
+        callback.onViewBackupKeyClick()
+      }
+    }
+  }
+
   Scaffolds.Settings(
     title = stringResource(id = R.string.RemoteBackupsSettingsFragment__on_device_backups),
     navigationIcon = ImageVector.vectorResource(CoreUiR.drawable.symbol_arrow_start_24),
@@ -243,15 +254,9 @@ internal fun LocalBackupsSettingsScreen(
         }
       }
 
-      if (CollieFlags.barkupRemoteBackup) {
+      barkupSheet?.let {
         item {
-          BarkupSettingsRow(state.canTurnOn, callback::onBarkupChanged) {
-            if (BackupKeyAuthentication.shouldAuthenticateAtSource(context)) {
-              biometrics?.withBiometricsAuthentication { callback.onViewBackupKeyClick() }
-            } else {
-              callback.onViewBackupKeyClick()
-            }
-          }
+          BarkupSettingsRow(it)
         }
       }
 
