@@ -87,6 +87,15 @@ class ProxyConfigTest {
   }
 
   @Test
+  fun `resolve maps a system SOCKS proxy without the remote DNS scheme`() {
+    val proxy = Proxy(Proxy.Type.SOCKS, InetSocketAddress.createUnresolved("proxy.example.com", 9050))
+    val config = ProxyConfig.resolve(Proxy.NO_PROXY, configuration(censored = false), TARGET_URL, StubProxySelector(proxy))
+    assertThat(config).isEqualTo(
+      ProxyConfig.ProxyAddress(ProxyConfig.ProxyScheme.SOCKS, "proxy.example.com", 9050, ProxyConfig.ProxySource.SYSTEM)
+    )
+  }
+
+  @Test
   fun `resolve maps a user http proxy`() {
     val user = Proxy(Proxy.Type.HTTP, InetSocketAddress.createUnresolved("proxy.example.com", 8080))
     val config = ProxyConfig.resolve(
