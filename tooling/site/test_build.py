@@ -129,6 +129,7 @@ class PublishedTagsTest(unittest.TestCase):
         releases = [
             self.release('v8.36.3-1-rc2', '2026-11-20T10:00:00Z'),
             self.release('trailblazer-v8.36.3-1-beta1', '2026-11-21T10:00:00Z'),
+            self.release('hotfix-8.36.3-1-beta1', '2026-11-21T11:00:00Z'),
             self.release('v8.36.2-1', '2026-11-01T10:00:00Z'),
             self.release('v8.36.4-1', '2026-11-22T10:00:00Z', draft=True),
         ]

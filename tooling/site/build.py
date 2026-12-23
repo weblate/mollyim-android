@@ -32,7 +32,7 @@ SOURCE = ROOT / "docs" / "site"
 REPO = "0cwa/collieim-android"
 APK_NAME = "collie.apk"
 TAG_RE = re.compile(r"^v[0-9][0-9A-Za-z.\-]*$")
-BETA_TAG_RE = re.compile(r"^trailblazer-v[0-9][0-9A-Za-z.\-]*$")
+BETA_TAG_RE = re.compile(r"^(?:trailblazer-v[0-9][0-9A-Za-z.\-]*|hotfix-[0-9][0-9.\-]*-beta[0-9]+)$")
 ROADMAP_CATEGORY = "upcoming-planned-features"
 ROADMAP_TITLES = {
     55: "Primary-phone approval for linked-device UnifiedPush",
