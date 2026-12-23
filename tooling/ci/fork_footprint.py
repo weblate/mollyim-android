@@ -775,7 +775,9 @@ def pr_markdown(report):
             if path in trees["signal"]:
                 divergence[path] = tuple(busy.file_edit(base, refs["signal"], rev, path)
                                          for rev in (delta_base, head))
-    lines = busy_upstream_lines(base, head, edits, divergence, reference)
+    import rebase_grade
+    grade = rebase_grade.safe_analyze(sys.modules[__name__], base, head)
+    lines = rebase_grade.render(grade, inline_code) + busy_upstream_lines(base, head, edits, divergence, reference)
     return "\n".join(lines).rstrip() + "\n"
 
 

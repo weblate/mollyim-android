@@ -50,3 +50,57 @@ These lists are narrowly scoped merge guidance, not a substitute for reviewing e
 ## Review and verify meaning
 
 Review semantic behavior, not just clean merges or matching text. Trace callers, persisted data, permission and manifest effects, and security boundaries affected by a hook. For upgrade work, verify the feature across the intended Signal and Molly lineage and check that a removal did not leave an active caller or an alternate path. See [the security review methodology](security/REVIEW-METHODOLOGY.md) for provenance, trust-domain, and falsification prompts.
+
+## Shadow rebase burden grade
+
+The footprint comment and local preflight also report an advisory **S–F** grade.
+The existing required edit limits and all other checks remain in force. A
+`Hotspot` explanation can satisfy the edit-limit policy but never changes the
+grade. The grade is not a correctness, security, or release approval. An F can
+be the best overall implementation if the benefits justify the extra work.
+
+The versioned `shadow-v1` rubric operates on Git trees and histories, not PR
+body text. It finds both upstream snapshots at the PR's merge base, examines
+recent historical upstream ownership, counts non-restoring modifications,
+churn in the preceding 180 days, and distinct recorded conflict-bearing
+upgrades (up to six per lineage). It computes each lineage separately and
+applies the same ceilings to the union of impacted paths. Counts of recorded
+conflicts are not counts of keyword-matched follow-up fixes. Exact restoration
+of an upstream tree entry is credited; a smaller but non-identical rewrite
+still incurs review cost. Changed-path divergence before/after is shown
+separately, in files and added+deleted text lines against identical baselines.
+Binary text deltas are unknown. Generated files are flagged for regeneration;
+localization has its own volume ceilings but still contributes to scatter.
+
+| Grade | Example interpretation |
+| --- | --- |
+| S | No measured added upstream edits or exact restorations only; no detected new runtime or generated-file surface |
+| A+ | One tiny insertion on a low-churn path, or Collie-owned runtime work with no measured upstream delta |
+| A | A few small hooks or minor replacement |
+| B | Busy or previously conflicted path, or moderate spread |
+| C | Multiple integration points, repeat-conflict path, or exact detected upstream copy |
+| D | Broad spread, file deletion/relocation, opaque changes, or substantial rewrite |
+| F | Extensive handwritten upstream implementation changes |
+| ? | Missing/insufficient upstream history or an upstream integration PR needing actual resolution review |
+
+A ceiling cannot be compensated for by many small changes elsewhere. Full
+thresholds are in `tooling/ci/rebase_grade.py` and have not yet been calibrated
+for merge gating. S is **not** a promise of future compatibility. Copy detection
+only recognizes identical source blobs, not rewritten clones; semantic API
+coupling and future overlapping lines are not measured. Confidence is lower
+when history is sparse or the branch is behind its target. The report deliberately
+makes no behavioral claim based on a successful text merge.
+
+Use `python3 tooling/ci/rebase_grade.py --base origin/main --head HEAD --json`
+for structured results and `python3 tooling/ci/backtest_rebase_grade.py --history
+origin/main --per-window 6 --windows 2` for bounded historical replay on a
+trusted full-history checkout. The latter predicts using each accepted PR's
+original target/head and compares disposable Git merge results for the target
+and accepted merge against the same first subsequent Signal or Molly parent.
+It distinguishes newly conflicted, removed, and shared conflicting paths;
+shared conflicts touched by the PR are compared for changed or additional textual
+conflict regions (non-text/missing evidence remains unknown). It does not execute
+candidate code or change refs. A clean textual replay is not evidence of
+semantic correctness. Record follow-up semantic repairs separately and hold
+out complete upgrade windows when tuning thresholds. Missing or failed replay
+is not a passing result.

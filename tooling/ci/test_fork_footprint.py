@@ -6,6 +6,7 @@ import io
 import json
 import os
 import subprocess
+import sys
 from pathlib import Path
 import tempfile
 import unittest
@@ -16,6 +17,7 @@ from urllib.error import HTTPError
 SCRIPT = Path(__file__).with_name("fork_footprint.py")
 spec = importlib.util.spec_from_file_location("fork_footprint", SCRIPT)
 fp = importlib.util.module_from_spec(spec)
+sys.modules[spec.name] = fp
 spec.loader.exec_module(fp)
 
 
