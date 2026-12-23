@@ -857,11 +857,11 @@ class UnifiedPushReceiver : MessagingReceiver() {
         val committed = commitPendingEndpoint(context) ?: return@execute
         if (committed.value == null) return@execute
         publishPendingEndpointEffects(context, committed)
-        synchronized(UnifiedPushLifecycle.monitor) {
+        RemoteErase.ifDistributorUnneeded {
           if (committed.value.unregisteredInstance == instance &&
             UnifiedPushLifecycle.isCurrentGeneration(committed.generation) && LockedPushState.peekPending(context) == null &&
             UnifiedPush.getSavedDistributor(context) == ownerDistributor &&
-            UnifiedPush.getAckDistributor(context) == ownerDistributor && !RemoteErase.needsDistributor()) {
+            UnifiedPush.getAckDistributor(context) == ownerDistributor) {
             UnifiedPush.forceRemoveDistributor(context)
           }
         }
