@@ -59,6 +59,10 @@ Palette roles, fonts and responsive styling are defined in
 | `assets/screens/encryption.webp` | Original corrected 1080×2400 API35 capture in immutable `555fff83a6b7e8f5b8de89f522859f250a166b5f`, resized to 540×1200; current Fastlane 3.png is a separate native 1080×2160 capture for its 2:1 limit |
 | `tooling/site/qrcodegen.py` | Project Nayuki's QR Code generator, Python, tag `v1.8.0`, unchanged (MIT, licence in the file header); SHA-256 `b089855caf16185c61421ea4927c1b213cf9468940d71fa8ab11ef83662dcc84` |
 | `assets/screens/locked.webp`, `proxy.webp` | Existing Fastlane locked (formerly 4.png, now 2.png) and proxy (6.png) captures, resized to 540 px wide with `cwebp -q 82`; proxy retained but no longer a hero phone |
+| `assets/apps/pack-icon.webp` | `0cwa/collie-pack` tag `v0.5.0` (`6f3ad993a3e7cbf43f5e64201d64980244cc4c53`), `desktop/ui/assets/collie-icon.png` (256×256) converted with `cwebp -q 90 -alpha_q 100` |
+| `assets/apps/collieglot-icon.webp` | `0cwa/Collieglot` tag `collieglot-v0.3.1` (`6855b85f9bd2653c35ef7e9dabedb5b381d089b2`), `fastlane/metadata/android/en-US/images/icon.png` (512×512) resized to 256×256 with `cwebp -q 88` |
+| `assets/apps/desktop-chat.webp`, `desktop-details.webp`, `desktop-starred.webp` | `0cwa/Collie-Desktop` tag `v8.40.0-alpha.4` (`7957b1ec1ab781657c6c4fca33c08e76eefc899c`), `docs/evidence/workstream-5/after-timeline-dm-desktop-dark.png`, `after-details-dm-collie-desktop-pure-black.png`, and `after-starred-global-desktop-light.png` (fictional Alice Smith / Synthetic book club test data, 1200×800), resized to 960×640 with `cwebp -q 82` |
+| `assets/apps/collieglot-translate.webp`, `collieglot-translate-dark.webp`, `collieglot-languages.webp` | `0cwa/Collieglot` tag `collieglot-v0.3.1` (`6855b85f9bd2653c35ef7e9dabedb5b381d089b2`), `fastlane/metadata/android/en-US/images/phoneScreenshots/01_translate.png`, `02_translate_dark.png`, and `03_languages.png` (1080×1920), resized to 540×960 with `cwebp -q 82` |
 
 ## Upcoming features
 
@@ -78,6 +82,32 @@ source discussions and makes clear that planned features are not yet available.
 Run `python3 -m unittest discover -s tooling/site -p 'test_*.py' -v` to check
 category filtering, priority ordering, title escaping, API pagination/failures,
 output-directory safety and the built page.
+
+## Translations
+
+The build makes a copy of every page for each language in `tooling/site/i18n/`,
+for example `/de/features/`, and lists the languages at the bottom of each page.
+The English pages in this folder stay the source. Text without a translation is
+shown in English, and the reviewed patch and release pages are English only.
+
+After you change English text, run:
+
+```sh
+python3 tooling/site/i18n.py --write   # updates tooling/site/i18n/en.json
+```
+
+The tests fail when `en.json` is out of date, or when a translation has lost a
+link or a placeholder. In the JSON files a link or bold word is written as
+`<1>…</1>`. A new language needs its JSON file and its name in `LANGUAGES` in
+`tooling/site/i18n.py`. [How to translate Collie](../translation/TRANSLATING.md)
+explains the tone and the words that are easy to get wrong.
+
+A language model wrote the first translations and no native speaker has checked
+them. A person's correction always wins over them.
+
+The drawing on the Apps page that shows how the apps fit together is plain HTML
+and CSS (`.suite` in `apps/index.html` and `assets/apps.css`), so its text is
+translated like the rest. Update it when an app or a connection changes.
 
 ## Crypto donation
 

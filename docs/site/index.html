@@ -63,10 +63,12 @@ FORM: User-pinned direction (palette, fonts, dark hero with lichen cards), no ro
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="section-menu">Menu <svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></button>
     <nav id="section-menu" aria-label="Main">
-      <a href="#features">Features</a>
+      <a href="features/">Features</a>
+      <a href="apps/">Apps</a>
       <a href="#about">About Collie</a>
       <a href="#upcoming">Upcoming features</a>
       <a class="nav-community" href="#community">Community</a>
+      <a class="nav-lang" href="#languages"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.200 6.200-3.600 8.500c-2.400-2.300-3.600-5.100-3.600-8.500s1.200-6.200 3.600-8.500z"/></svg>Language</a>
       <a class="nav-get" href="#get">Get Collie</a>
     </nav>
     <a class="nav-get mobile-get" href="#get">Get Collie</a>
@@ -102,106 +104,127 @@ FORM: User-pinned direction (palette, fonts, dark hero with lichen cards), no ro
     <div class="intro-body">
       <p class="statement">Collie keeps Molly’s privacy protections and uses Signal’s end-to-end encrypted network to message your Signal contacts.</p>
       <p class="source-link"><a href="https://github.com/0cwa/collieim-android#security">Source and security →</a></p>
+      <p class="source-link"><a href="apps/">Meet the other Collie apps →</a></p>
     </div>
   </section>
 
   <section id="features" class="features shell" aria-labelledby="features-title">
-    <h2 id="features-title">What Collie adds</h2>
+    <div class="features-head">
+      <h2 id="features-title">What Collie adds</h2>
+      <a class="all-features-link" href="features/">See every feature and status <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
     <div class="grid">
       <article class="card featured">
         <div class="feature-head">
           <svg class="ico big" aria-hidden="true"><use href="#i-lock"/></svg>
           <h3>Locked when you step away</h3>
         </div>
-        <p>Encrypt messages on your phone with <strong>a passphrase you choose</strong>. Set separate screen-off and inactivity timers, keep keys locked while your phone is locked, and require authentication before changing your PIN or viewing your recovery key.</p>
+        <p>Encrypt messages on your phone with <strong>a passphrase you choose</strong>. Set separate screen-off and inactivity timers, keep keys locked while your phone is locked, hide open chats in recent apps, and require authentication before changing your PIN or viewing your recovery key.</p>
       </article>
       <article class="card">
         <svg class="ico" aria-hidden="true"><use href="#i-memory"/></svg>
         <h3>Less left behind</h3>
-        <p>Clears sensitive data from memory, lets you turn off debug logs, and wipes call history automatically.</p>
+        <p>Clears sensitive data from memory, saves debug logs only on your phone instead of uploading them, and wipes call history automatically.</p>
       </article>
       <article class="card">
         <svg class="ico" aria-hidden="true"><use href="#i-route"/></svg>
         <h3>Choose your route</h3>
-        <p>Connect through Tor with Orbot or a proxy before you register.</p>
+        <p>Connect through Tor with Orbot or a custom proxy before you register.</p>
       </article>
       <article class="card">
         <svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg>
         <h3>Notifications without Google</h3>
-        <p>Get alerts via Collie’s own connection or <a href="https://unifiedpush.org/">UnifiedPush</a>. Pair a Collie Pack push relay by QR code or link, test delivery, get new-device alerts, and mute reactions separately.</p>
+        <p>Get alerts through Collie’s own connection or <a href="https://unifiedpush.org/">UnifiedPush</a>. Pair a Collie Pack push relay by QR code, pasted link, or over Signal, get new-device alerts, and mute reactions separately.</p>
       </article>
       <article class="card">
         <svg class="ico" aria-hidden="true"><use href="#i-fresh"/></svg>
         <h3>Close to current Signal</h3>
-        <p>Tracks newer Signal releases, with a setup checklist, built-in update checks, and optional early toggles in Collie Labs.</p>
+        <p>Tracks newer Signal releases, with a setup checklist, delivery alerts, built-in update checks, and optional early toggles in Collie Labs.</p>
       </article>
       <article class="card">
         <svg class="ico" aria-hidden="true"><use href="#i-devices"/></svg>
         <h3>Your history on new devices</h3>
-        <p>Link another Android phone or tablet with <strong>Link with code</strong> and bring your messages when your main phone supports it.</p>
+        <p>Link another Android phone or tablet using a pasted code or a QR code on a trusted computer, and bring your messages when your main phone supports it.</p>
       </article>
     </div>
 
     <section id="highlights" class="highlights" aria-labelledby="highlights-title">
       <div class="highlights-head">
         <h3 id="highlights-title">More control over your chats</h3>
-        <p class="highlights-note">Features labeled <span class="beta-tag">In beta</span> are ready to try in <a href="https://github.com/0cwa/collieim-android/releases">TrailBlazer Beta</a>, a separate preview app that installs alongside Collie.</p>
+        <div class="highlights-note-wrap">
+          <p class="highlights-note">Collie Stable includes every feature marked Stable. Features marked In beta are ready to try in <a href="https://github.com/0cwa/collieim-android/releases">TrailBlazer Beta</a>, a separate preview app that installs alongside Collie.</p>
+          <p class="highlights-link"><a href="features/">Browse the full feature list →</a></p>
+        </div>
       </div>
 
       <div class="spotlights">
-        <article class="spotlight">
+        <article class="spotlight" data-layers="selected-message-translation">
           <svg class="ico" aria-hidden="true"><use href="#i-translate"/></svg>
-          <h4>Translate messages offline <span class="beta-tag">In beta</span></h4>
-          <p>Translate incoming messages right on your phone — no cloud service needed — while keeping the original text visible.</p>
+          <h4>Offline message translation <span class="status-tag is-beta">In beta</span></h4>
+          <p>Translate incoming messages and preview translated replies on your phone with Collieglot, keeping the original text visible with no cloud service.</p>
         </article>
-        <article class="spotlight">
-          <svg class="ico" aria-hidden="true"><use href="#i-folders"/></svg>
-          <h4>Smart chat tabs &amp; group hubs <span class="beta-tag">In beta</span></h4>
-          <p>Sort chats into custom tabs with simple rules and live match previews (also for stories), and group related chats under one shared directory.</p>
+        <article class="spotlight" data-layers="remote-recovery">
+          <svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>
+          <h4>Remote lock and erase <span class="status-tag is-beta">In beta</span></h4>
+          <p>Pair a trusted computer running Collie Pack to lock Collie or permanently erase its local data over encrypted push, even after unlinking Signal.</p>
         </article>
       </div>
 
       <div class="feature-rows">
-        <article class="feature-row">
+        <article class="feature-row" data-layers="smart-chat-tabs collie-criteria-engine">
+          <svg class="ico" aria-hidden="true"><use href="#i-folders"/></svg>
+          <div class="feature-row-copy">
+            <h4>Smart chat tabs and rule builder <span class="status-tag is-stable">Stable</span></h4>
+            <p>Sort chats into custom tabs using rules with live match previews and an optional Other tab, with the same rule builder available for stories.</p>
+          </div>
+        </article>
+        <article class="feature-row" data-layers="call-safety">
           <svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>
           <div class="feature-row-copy">
-            <h4>Control calls &amp; group invites <span class="beta-tag">In beta</span></h4>
-            <p>Choose who can add you to groups automatically, and set who can call you by contact or group — or disable calls.</p>
+            <h4>Control who can call you <span class="status-tag is-stable">Stable</span></h4>
+            <p>Choose who can call you by default or per chat on this phone, disable calling completely, or load calling support only when needed.</p>
           </div>
         </article>
-        <article class="feature-row">
+        <article class="feature-row" data-layers="backup backup-round-sync settings-backup backup-media-selection backup-folder-change">
           <svg class="ico" aria-hidden="true"><use href="#i-backup"/></svg>
           <div class="feature-row-copy">
-            <h4>Backups on your phone or your own server</h4>
-            <p>Schedule encrypted local backups with optional folder syncing. In beta, choose which media types to include or back up to a self-hosted Barkup server.</p>
+            <h4>Scheduled encrypted local backups <span class="status-tag is-stable">Stable</span></h4>
+            <p>Create scheduled encrypted backups on your phone and copy them automatically to your chosen storage with Round Sync.</p>
           </div>
         </article>
-        <article class="feature-row">
+        <article class="feature-row" data-layers="barkup-remote-backup">
+          <svg class="ico" aria-hidden="true"><use href="#i-backup"/></svg>
+          <div class="feature-row-copy">
+            <h4>Back up to your own computer or server <span class="status-tag is-beta">In beta</span></h4>
+            <p>Schedule encrypted backups to a paired computer running Collie Pack, restore during setup, and optionally prune old local media afterward.</p>
+          </div>
+        </article>
+        <article class="feature-row" data-layers="user-theming chat-colors">
           <svg class="ico" aria-hidden="true"><use href="#i-palette"/></svg>
           <div class="feature-row-copy">
-            <h4>Make Collie look like yours</h4>
-            <p>Pick a color palette or Pure black, and match chat bubbles to your wallpaper. In beta, choose any custom color or system theme.</p>
+            <h4>Color palettes and Pure black <span class="status-tag is-stable">Stable</span></h4>
+            <p>Pick a built-in color palette or Pure black dark theme across Collie, and let chat bubbles match your wallpaper automatically.</p>
           </div>
         </article>
-        <article class="feature-row">
-          <svg class="ico" aria-hidden="true"><use href="#i-storage"/></svg>
+        <article class="feature-row" data-layers="mask-settings-phone-number confirm-phone-number-exposure">
+          <svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>
           <div class="feature-row-copy">
-            <h4>Free up space, keep your chats <span class="beta-tag">In beta</span></h4>
-            <p>Delete downloaded photos and files without losing messages or reactions.</p>
+            <h4>Phone number privacy <span class="status-tag is-stable">Stable</span></h4>
+            <p>Keep your phone number hidden in Settings until you tap it, and get a five-second confirmation before making it visible to everyone.</p>
           </div>
         </article>
-        <article class="feature-row">
+        <article class="feature-row" data-layers="voice-note-recording-pause save-profile-photos">
           <svg class="ico" aria-hidden="true"><use href="#i-mic"/></svg>
           <div class="feature-row-copy">
-            <h4>Better voice notes <span class="beta-tag">In beta</span></h4>
-            <p>Pause and resume recordings before sending, keep your music playing while recording, and optionally use a Bluetooth headset mic.</p>
+            <h4>Pause voice notes and save photos <span class="status-tag is-stable">Stable</span></h4>
+            <p>Pause and resume locked voice-note recordings before sending, and save expanded contact or group photos to your phone.</p>
           </div>
         </article>
-        <article class="feature-row">
+        <article class="feature-row" data-layers="usb-lock">
           <svg class="ico" aria-hidden="true"><use href="#i-usb"/></svg>
           <div class="feature-row-copy">
-            <h4>Number privacy &amp; USB lock</h4>
-            <p>Hide your phone number in Settings until tapped, and get a countdown when you change it to visible for everyone. In beta, lock Collie when a USB device connects.</p>
+            <h4>Lock on USB connection <span class="status-tag is-beta">In beta</span></h4>
+            <p>Lock Collie automatically when chosen USB connections start, such as debugging, file transfer, or data accessories, when a passphrase is set.</p>
           </div>
         </article>
       </div>
@@ -210,62 +233,65 @@ FORM: User-pinned direction (palette, fonts, dark hero with lichen cards), no ro
     <section id="quality-of-life" class="qol" aria-labelledby="qol-title">
       <div class="qol-head">
         <h3 id="qol-title">Quality of life</h3>
-        <p class="qol-intro">Smaller everyday touches across chats, media, and privacy.</p>
+        <p class="qol-intro">Smaller everyday improvements across search, chats, media, and notifications.</p>
       </div>
       <dl class="qol-grid">
-        <div class="qol-item">
-          <dt>Custom sticker packs <span class="beta-tag quiet">In beta</span></dt>
-          <dd>Turn up to 200 PNG or WebP images into a sticker pack.</dd>
+        <div class="qol-item" data-layers="search-filter-chips">
+          <dt>Search filter chips <span class="status-tag is-stable quiet">Stable</span></dt>
+          <dd>Filter chat search by sender and date presets, and clear one filter at a time.</dd>
         </div>
-        <div class="qol-item">
-          <dt>Word &amp; phrase filters <span class="beta-tag quiet">In beta</span></dt>
-          <dd>Hide messages with chosen words until you tap to read them.</dd>
+        <div class="qol-item" data-layers="shared-links web-link-preview-images geo-links">
+          <dt>Shared links and text-only previews <span class="status-tag is-stable quiet">Stable</span></dt>
+          <dd>Browse links shared in a chat without previews, hide preview images, and open map links.</dd>
         </div>
-        <div class="qol-item">
-          <dt>Quick-jump scrollbar <span class="beta-tag quiet">In beta</span></dt>
-          <dd>Scrub quickly through long conversations.</dd>
+        <div class="qol-item" data-layers="composer-text-size media-share-drafts">
+          <dt>Matched typing size and safer drafts <span class="status-tag is-stable quiet">Stable</span></dt>
+          <dd>Match the typing box to your chat text size, and keep drafts when sharing files.</dd>
         </div>
-        <div class="qol-item">
-          <dt>Custom message expiry <span class="beta-tag quiet">In beta</span></dt>
-          <dd>Set any exact number of days to keep messages.</dd>
+        <div class="qol-item" data-layers="message-source-provenance security">
+          <dt>Sending device and unknown contacts <span class="status-tag is-stable quiet">Stable</span></dt>
+          <dd>See which device sent a message in Message Details, and block unknown contacts.</dd>
         </div>
-        <div class="qol-item">
-          <dt>Auto-clean chat notices <span class="beta-tag quiet">In beta</span></dt>
-          <dd>Expire timer-change and group-history clutter automatically.</dd>
+        <div class="qol-item" data-layers="expanded-message-reactions">
+          <dt>Expanded message reactions <span class="status-tag is-stable quiet">Stable</span></dt>
+          <dd>Display every reaction across multiple rows without collapsing them, and highlight when the message sender reacted.</dd>
         </div>
-        <div class="qol-item">
-          <dt>Swipe gesture controls <span class="beta-tag quiet">In beta</span></dt>
-          <dd>Pick left or right to swipe-reply, or turn off swipe-to-archive.</dd>
+        <div class="qol-item" data-layers="attachment-removal">
+          <dt>Delete attachments, keep chats <span class="status-tag is-stable quiet">Stable</span></dt>
+          <dd>Free storage by removing downloaded photos and files without losing messages or reactions.</dd>
         </div>
-        <div class="qol-item">
-          <dt>Built-in photo picker <span class="beta-tag quiet">In beta</span></dt>
-          <dd>Pick chat media and avatars through Android’s own picker.</dd>
+        <div class="qol-item" data-layers="text-filters">
+          <dt>Word and phrase filters <span class="status-tag is-stable quiet">Stable</span></dt>
+          <dd>Hide messages containing chosen words until you tap to read them.</dd>
         </div>
-        <div class="qol-item">
-          <dt>Multi-share saved media <span class="beta-tag quiet">In beta</span></dt>
-          <dd>Share several saved photos or files at once from storage.</dd>
+        <div class="qol-item" data-layers="still-image-sticker-import">
+          <dt>Custom sticker packs <span class="status-tag is-stable quiet">Stable</span></dt>
+          <dd>Turn up to 200 PNG or WebP images from your phone into a sticker pack.</dd>
         </div>
-        <div class="qol-item">
-          <dt>Random username ideas <span class="beta-tag quiet">In beta</span></dt>
-          <dd>Generate random nicknames during username setup.</dd>
+        <div class="qol-item" data-layers="conversation-history-scrubber swipe-to-reply conversation-list-archive-gesture">
+          <dt>Quick-jump scrollbar and gestures <span class="status-tag is-beta quiet">In beta</span></dt>
+          <dd>Drag through long chats by date, choose reply swipe direction, or turn off swipe-to-archive.</dd>
         </div>
-        <div class="qol-item">
-          <dt>Block unknown contacts</dt>
-          <dd>Stop messages from people outside your contacts.</dd>
+        <div class="qol-item" data-layers="custom-message-retention">
+          <dt>Custom message expiry <span class="status-tag is-stable quiet">Stable</span></dt>
+          <dd>Choose any exact number of days to keep messages on your phone.</dd>
         </div>
-        <div class="qol-item">
-          <dt>Shared links &amp; text-only previews</dt>
-          <dd>Browse links shared in a chat, preview titles without images, and open locations in maps.</dd>
+        <div class="qol-item" data-layers="voice-note-recording voice-note-recording-focus">
+          <dt>Bluetooth mic and background audio <span class="status-tag is-stable quiet">Stable</span></dt>
+          <dd>Record voice notes with a Bluetooth headset and keep music playing while recording.</dd>
         </div>
-        <div class="qol-item">
-          <dt>Matched typing size &amp; safer drafts</dt>
-          <dd>Match typing box text size to chats, and keep drafts when sharing files.</dd>
+        <div class="qol-item" data-layers="external-chat-gallery external-avatar-picker share-selected-storage-media custom-appearance-color system-chat-color">
+          <dt>System picker and custom theme colors <span class="status-tag is-stable quiet">Stable</span></dt>
+          <dd>Pick media through Android’s file picker, share saved files together, and pick any theme color.</dd>
         </div>
       </dl>
 
       <div id="trailblazer-beta" class="beta-bar">
         <p><strong>Try TrailBlazer Beta</strong> — installs alongside Collie from <a href="https://repo.collie.im/">repo.collie.im</a> or GitHub Releases.</p>
-        <a class="button quiet beta-cta" href="https://github.com/0cwa/collieim-android/releases">Get TrailBlazer Beta <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <div class="beta-actions">
+          <a class="button quiet beta-cta" href="features/">See all features <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="button quiet beta-cta" href="https://github.com/0cwa/collieim-android/releases">Get TrailBlazer Beta <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
       </div>
     </section>
   </section>
@@ -310,11 +336,11 @@ FORM: User-pinned direction (palette, fonts, dark hero with lichen cards), no ro
               <p class="crypto-label" id="donation-address-label">{{DONATION_NAME}} address</p>
               <div class="address-row">
                 <code class="address" data-copy-text="{{DONATION_ADDRESS}}" title="Click to copy">{{DONATION_ADDRESS_HTML}}</code>
-                <button class="copy-button" type="button" data-copy-text="{{DONATION_ADDRESS}}" aria-describedby="donation-address-label" hidden>
+                <button class="copy-button" type="button" data-copy-text="{{DONATION_ADDRESS}}" data-copied="Copied" aria-describedby="donation-address-label" hidden>
                   <svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span>
                 </button>
               </div>
-              <p class="copy-status" role="status"></p>
+              <p class="copy-status" role="status" data-copied="Address copied." data-copy-failed="Could not copy. The address is selected; copy it with your keyboard or menu."></p>
               <p class="crypto-hint">After pasting, check that the first and last six characters match.</p>
               <a class="wallet-link" href="{{DONATION_URI}}">Open in a wallet app →</a>
               <p class="crypto-hint wallet-fallback">Nothing opens? Copy the address or scan the QR code instead.</p>
@@ -423,7 +449,7 @@ FORM: User-pinned direction (palette, fonts, dark hero with lichen cards), no ro
   document.addEventListener('click', event => {
     if (!event.target.closest('.site-header')) close();
   });
-  matchMedia('(min-width: 861px)').addEventListener('change', close);
+  matchMedia('(min-width: 1081px)').addEventListener('change', close);
 })();
 (() => {
   // Copy the donation address from the address itself or its button.
@@ -448,17 +474,18 @@ FORM: User-pinned direction (palette, fonts, dark hero with lichen cards), no ro
       getSelection().selectAllChildren(source.closest('.address-row')?.querySelector('.address') ?? source);
       if (status) {
         status.classList.add('is-error');
-        status.textContent = 'Could not copy. The address is selected; copy it with your keyboard or menu.';
+        status.textContent = status.dataset.copyFailed;
       }
       return;
     }
     if (status) {
       status.classList.remove('is-error');
-      status.textContent = 'Address copied.';
+      status.textContent = status.dataset.copied;
     }
     if (button) {
       button.classList.add('is-copied');
-      button.querySelector('span').textContent = 'Copied';
+      button.dataset.label ??= button.querySelector('span').textContent;
+      button.querySelector('span').textContent = button.dataset.copied;
       button.querySelector('use').setAttribute('href', '#i-check');
     }
     clearTimeout(reset);
@@ -466,7 +493,7 @@ FORM: User-pinned direction (palette, fonts, dark hero with lichen cards), no ro
       if (status) status.textContent = '';
       if (button) {
         button.classList.remove('is-copied');
-        button.querySelector('span').textContent = 'Copy';
+        button.querySelector('span').textContent = button.dataset.label;
         button.querySelector('use').setAttribute('href', '#i-copy');
       }
     }, 2500);
