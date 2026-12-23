@@ -20,7 +20,7 @@ import org.thoughtcrime.securesms.flags.CollieFlags
 @Config(application = Application::class, sdk = [35])
 class ExpandedReactionLayoutTest {
   @Test
-  fun relativeMarginsAndBoundedWidthAreBetaOnly() {
+  fun relativeMarginsAndBoundedWidthAreEnabled() {
     val context = RuntimeEnvironment.getApplication()
     val view = ReactionsConversationView(context)
     val params = ConstraintLayout.LayoutParams(-2, -2)

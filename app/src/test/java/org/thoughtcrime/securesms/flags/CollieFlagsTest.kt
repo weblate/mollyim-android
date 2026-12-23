@@ -41,6 +41,11 @@ class CollieFlagsTest {
   }
 
   @Test
+  fun `expanded message reactions are enabled in both editions`() {
+    assertThat(CollieFlags.expandedMessageReactions).isTrue()
+  }
+
+  @Test
   fun `all unpromoted Collie features are gated by TRAILBLAZER_BETA`() {
     val betaFlags = listOf(
       CollieFlags.groupAdmission,
@@ -71,7 +76,6 @@ class CollieFlagsTest {
       CollieFlags.customAppearanceColor,
       CollieFlags.disableSwipeToArchive,
       CollieFlags.howlEncryptedDebugLogs,
-      CollieFlags.expandedMessageReactions,
       CollieFlags.remoteRecovery
     )
 
