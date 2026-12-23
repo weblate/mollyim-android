@@ -1,0 +1,3 @@
+- Promoted 20 TrailBlazer features: Smart Chat Tabs, criteria rules, text filters, settings backups, backup folder/media choice, custom & system colors, isolated image previews, call safety, group admission, attachment & deleted-message cleanup, custom retention, external gallery/avatar pickers, storage media share, sticker import, voice-note Bluetooth/focus.
+- Expanded message reaction trays.
+- UnifiedPush startup recovery, verified SOCKS DNS policy, and 37-language & plural updates.

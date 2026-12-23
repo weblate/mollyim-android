@@ -1,3 +1,7 @@
+version: 8.40.2-2
+date: 2026-12-23
+tag: v8.40.2-2
+
 topic: push
 pr: 611
 Recover UnifiedPush setup automatically on startup if Collie was killed mid-change.
@@ -31,25 +35,25 @@ pr: 627
 Choose Bluetooth microphone input and audio-focus behavior when recording voice notes.
 
 topic: look
-pr: 622
-Show expanded multi-row message reaction trays with the sender's reaction highlighted.
-
-topic: look
 pr: 627
 Pick a custom appearance color, dynamic system chat colors, and import still-image sticker packs.
 
+topic: look
+pr: 622
+Show expanded multi-row message reaction trays with the sender's reaction highlighted.
+
 topic: fixes
-pr: 614
-Use plural forms for count labels and clarify "Notifications while locked" wording.
+pr: 632
+Update Swedish translations for settings backups.
 
 topic: fixes
 pr: 615
 Translate Collie's remaining strings and correct misleading labels across languages.
 
 topic: fixes
-pr: 612
-Update Collie translations across 37 languages.
+pr: 614
+Use plural forms for count labels and clarify "Notifications while locked" wording.
 
 topic: fixes
-pr: 632
-Update Swedish translations for settings backups.
+pr: 612
+Update Collie translations across 37 languages.
