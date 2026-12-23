@@ -1669,5 +1669,12 @@
                 tools:node="remove" />
         </provider>
 
+        <service
+            android:name="org.thoughtcrime.securesms.glide.isolated.IsolatedThumbnailService"
+            android:exported="false"
+            android:isolatedProcess="true"
+            android:useAppZygote="true"
+            android:process=":isolatedThumbnail" />
+
     </application>
 </manifest>
