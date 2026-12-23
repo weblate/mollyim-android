@@ -14,8 +14,6 @@
     <string name="CollieAttachmentRemoval_complete">Повідомлення збережено</string>
     <string name="CollieAttachmentRemoval_partial">Деякі вкладення збережено</string>
     <string name="CollieAttachmentRemoval_error">Не вдалося видалити вкладення</string>
-    <string name="CollieAttachmentRemoval_result">Видалено %1$d з %2$d вкладень. Ваші повідомлення і текст збережено.</string>
-    <string name="CollieAttachmentRemoval_skipped">%1$d вкладень уже було видалено або вони більше не підходять. %2$d не вдалося видалити. Ви можете вибрати решту файлів і повторити спробу.</string>
     <string name="CollieAttachmentRemoval_removed">Вкладення видалено</string>
     <string name="CollieAttachmentRemoval_removed_short">Видалено</string>
     <string name="CollieAttachmentRemoval_interrupted">Операцію перервано</string>

@@ -29,6 +29,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
@@ -62,7 +63,7 @@ internal fun SettingsBackupRows(backupsEnabled: Boolean, open: (SettingsBackupRo
   val label = when {
     count == 0 -> stringResource(R.string.SettingsBackup__auto_off)
     !backupsEnabled -> stringResource(R.string.SettingsBackup__auto_paused)
-    else -> stringResource(R.string.SettingsBackup__auto_on, count)
+    else -> pluralStringResource(R.plurals.SettingsBackup__auto_on, count, count)
   }
   BackupRow(CoreUiR.drawable.symbol_refresh_24, stringResource(R.string.SettingsBackup__auto), label) { open(SettingsBackupRoute.AUTOMATIC) }
 }

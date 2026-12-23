@@ -11,8 +11,6 @@
     <string name="CollieAttachmentRemoval_complete">メッセージを残しました</string>
     <string name="CollieAttachmentRemoval_partial">一部の添付ファイルが残りました</string>
     <string name="CollieAttachmentRemoval_error">添付ファイルを削除できませんでした</string>
-    <string name="CollieAttachmentRemoval_result">%2$d件中%1$d件の添付ファイルを削除しました。メッセージとテキストは残っています。</string>
-    <string name="CollieAttachmentRemoval_skipped">%1$d件の添付ファイルは削除済みか対象外です。%2$d件は削除できませんでした。残りのファイルを選んで再試行できます。</string>
     <string name="CollieAttachmentRemoval_removed">添付ファイル削除済み</string>
     <string name="CollieAttachmentRemoval_removed_short">削除済み</string>
     <string name="CollieAttachmentRemoval_interrupted">操作が中断されました</string>

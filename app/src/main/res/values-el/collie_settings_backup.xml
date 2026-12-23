@@ -7,7 +7,10 @@
     <string name="SettingsBackup__import_note">Έλεγξε τις αλλαγές πριν τις εφαρμόσεις</string>
     <string name="SettingsBackup__auto">Αυτόματα αντίγραφα</string>
     <string name="SettingsBackup__auto_off">Ανενεργό · Αποθήκευση ρυθμίσεων συσκευής με κάθε αντίγραφο V2</string>
-    <string name="SettingsBackup__auto_on">Ενεργό · %1$d κατηγορίες</string>
+    <plurals name="SettingsBackup__auto_on">
+        <item quantity="one">Ενεργό · %1$d κατηγορία</item>
+        <item quantity="other">Ενεργό · %1$d κατηγορίες</item>
+    </plurals>
     <string name="SettingsBackup__auto_paused">Σε παύση μέχρι να ενεργοποιήσεις τα αντίγραφα ασφαλείας στη συσκευή</string>
     <string name="SettingsBackup__restored">Επαναφορά ρυθμίσεων</string>
     <string name="SettingsBackup__review">Έλεγχος &amp; εφαρμογή</string>
@@ -132,8 +135,6 @@
     <string name="SettingsBackup__includeBeta">Συμπερίληψη ενημερώσεων beta</string>
     <string name="SettingsBackup__allow">Να επιτρέπεται</string>
     <string name="SettingsBackup__block">Αποκλεισμός</string>
-    <string name="SettingsBackup__days">%1$s ημέρες</string>
-    <string name="SettingsBackup__hours">%1$s ώρες</string>
     <string name="SettingsBackup__more">Εμφάνιση πλήρους τιμής</string>
     <string name="SettingsBackup__less">Εμφάνιση λιγότερων</string>
     <string name="SettingsBackup__select_all">Επιλογή όλων</string>

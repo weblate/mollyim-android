@@ -16,8 +16,6 @@
     <string name="CollieAttachmentRemoval_complete">تم الاحتفاظ بالرسائل</string>
     <string name="CollieAttachmentRemoval_partial">تم الاحتفاظ ببعض المرفقات</string>
     <string name="CollieAttachmentRemoval_error">تعذّرت إزالة المرفقات</string>
-    <string name="CollieAttachmentRemoval_result">تمّت إزالة %1$d من أصل %2$d مرفق. تم الاحتفاظ برسائلك ونصوصك.</string>
-    <string name="CollieAttachmentRemoval_skipped">سبق إزالة %1$d من المرفقات أو لم تعد مؤهَّلة. وتعذّرت إزالة %2$d. يمكنك تحديد الملفات المتبقية والمحاولة مُجدَّدًا.</string>
     <string name="CollieAttachmentRemoval_removed">تمّت إزالة المرفق</string>
     <string name="CollieAttachmentRemoval_removed_short">مُزال</string>
     <string name="CollieAttachmentRemoval_interrupted">توقّفت العملية</string>

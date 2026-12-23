@@ -6,5 +6,4 @@
     <string name="PrivacySettingsScreen__app_inactivity_timeout">Alkalmazás-tétlenségi idő</string>
     <string name="PrivacySettingsScreen__lock_immediately">Azonnali</string>
     <string name="PrivacySettingsScreen__seconds">Másodperc</string>
-    <string name="PrivacySettingsScreen__timeout_seconds">%1$d másodperc</string>
 </resources>

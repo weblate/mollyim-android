@@ -14,8 +14,6 @@
     <string name="CollieAttachmentRemoval_complete">Poruke zadržane</string>
     <string name="CollieAttachmentRemoval_partial">Neki prilozi su zadržani</string>
     <string name="CollieAttachmentRemoval_error">Nije moguće ukloniti priloge</string>
-    <string name="CollieAttachmentRemoval_result">Uklonjeno %1$d od %2$d priloga. Vaše poruke i tekst su zadržani.</string>
-    <string name="CollieAttachmentRemoval_skipped">%1$d priloga je već uklonjeno ili više ne ispunjava uslove. %2$d nije moglo biti uklonjeno. Možete odabrati preostale datoteke i pokušati ponovo.</string>
     <string name="CollieAttachmentRemoval_removed">Prilog uklonjen</string>
     <string name="CollieAttachmentRemoval_removed_short">Uklonjeno</string>
     <string name="CollieAttachmentRemoval_interrupted">Radnja prekinuta</string>

@@ -6,5 +6,4 @@
     <string name="PrivacySettingsScreen__app_inactivity_timeout">Teorainn neamhghníomhaíochta</string>
     <string name="PrivacySettingsScreen__lock_immediately">Láithreach</string>
     <string name="PrivacySettingsScreen__seconds">Soicind</string>
-    <string name="PrivacySettingsScreen__timeout_seconds">%1$d soicind</string>
 </resources>

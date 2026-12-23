@@ -12,8 +12,6 @@
     <string name="CollieAttachmentRemoval_complete">Berichten bewaard</string>
     <string name="CollieAttachmentRemoval_partial">Sommige bijlagen zijn bewaard</string>
     <string name="CollieAttachmentRemoval_error">Kon bijlagen niet verwijderen</string>
-    <string name="CollieAttachmentRemoval_result">%1$d van %2$d bijlagen verwijderd. Je berichten en tekst zijn bewaard.</string>
-    <string name="CollieAttachmentRemoval_skipped">%1$d bijlagen waren al verwijderd of komen niet meer in aanmerking. %2$d konden niet worden verwijderd. Je kunt de overige bestanden selecteren en het opnieuw proberen.</string>
     <string name="CollieAttachmentRemoval_removed">Bijlage verwijderd</string>
     <string name="CollieAttachmentRemoval_removed_short">Verwijderd</string>
     <string name="CollieAttachmentRemoval_interrupted">Bewerking onderbroken</string>

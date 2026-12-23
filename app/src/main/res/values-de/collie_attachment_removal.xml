@@ -12,8 +12,6 @@
     <string name="CollieAttachmentRemoval_complete">Nachrichten behalten</string>
     <string name="CollieAttachmentRemoval_partial">Einige Anhänge wurden behalten</string>
     <string name="CollieAttachmentRemoval_error">Anhänge konnten nicht entfernt werden</string>
-    <string name="CollieAttachmentRemoval_result">%1$d von %2$d Anhängen entfernt. Deine Nachrichten und Texte blieben erhalten.</string>
-    <string name="CollieAttachmentRemoval_skipped">%1$d Anhänge wurden bereits entfernt oder sind nicht mehr geeignet. %2$d konnten nicht entfernt werden. Du kannst die übrigen Dateien auswählen und es erneut versuchen.</string>
     <string name="CollieAttachmentRemoval_removed">Anhang entfernt</string>
     <string name="CollieAttachmentRemoval_removed_short">Entfernt</string>
     <string name="CollieAttachmentRemoval_interrupted">Vorgang unterbrochen</string>

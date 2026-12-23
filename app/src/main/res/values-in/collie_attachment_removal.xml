@@ -11,8 +11,6 @@
     <string name="CollieAttachmentRemoval_complete">Pesan disimpan</string>
     <string name="CollieAttachmentRemoval_partial">Sebagian lampiran dipertahankan</string>
     <string name="CollieAttachmentRemoval_error">Tidak dapat menghapus lampiran</string>
-    <string name="CollieAttachmentRemoval_result">%1$d dari %2$d lampiran dihapus. Pesan dan teks Anda tetap disimpan.</string>
-    <string name="CollieAttachmentRemoval_skipped">%1$d lampiran sudah dihapus atau tidak lagi memenuhi syarat. %2$d tidak dapat dihapus. Anda dapat memilih file yang tersisa lalu coba lagi.</string>
     <string name="CollieAttachmentRemoval_removed">Lampiran dihapus</string>
     <string name="CollieAttachmentRemoval_removed_short">Dihapus</string>
     <string name="CollieAttachmentRemoval_interrupted">Proses terhenti</string>

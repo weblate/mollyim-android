@@ -37,7 +37,12 @@
     <string name="CollieProblem__battery_declined">Collie לא יזכיר לך לגבי פעילות ברקע</string>
     <string name="CollieSetup__title">סיום הגדרה</string>
     <string name="CollieSetup__title_settled">הגדרה</string>
-    <string name="CollieSetup__left">נותרו %1$d</string>
+    <plurals name="CollieSetup__left">
+        <item quantity="one">נותר %1$d</item>
+        <item quantity="two">נותרו %1$d</item>
+        <item quantity="many">נותרו %1$d</item>
+        <item quantity="other">נותרו %1$d</item>
+    </plurals>
     <string name="CollieSetup__skip">דלג</string>
     <string name="CollieSetup__skip_description">דילוג על %1$s</string>
     <string name="CollieSetup__skipped_section">דולגו על ידך</string>

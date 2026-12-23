@@ -11,8 +11,6 @@
     <string name="CollieAttachmentRemoval_complete">ئۇچۇرلار ساقلاندى</string>
     <string name="CollieAttachmentRemoval_partial">بەزى قوشۇمچە ھۆججەتلەر ساقلاندى</string>
     <string name="CollieAttachmentRemoval_error">قوشۇمچە ھۆججەتلەرنى چىقىرىۋەتكىلى بولمىدى</string>
-    <string name="CollieAttachmentRemoval_result">%2$d قوشۇمچە ھۆججەتتىن %1$d نى چىقىرىۋەتتى. ئۇچۇرلىرىڭىز ۋە تېكىستلەر ساقلاندى.</string>
-    <string name="CollieAttachmentRemoval_skipped">%1$d قوشۇمچە ھۆججەت بۇرۇن چىقىرىۋېتىلگەن ياكى ئەمدى ماس كەلمەيدۇ. %2$d نى چىقىرىۋەتكىلى بولمىدى. قالغان ھۆججەتلەرنى تاللاپ قايتا سىنىسىڭىز بولىدۇ.</string>
     <string name="CollieAttachmentRemoval_removed">قوشۇمچە ھۆججەت چىقىرىۋېتىلدى</string>
     <string name="CollieAttachmentRemoval_removed_short">چىقىرىۋېتىلدى</string>
     <string name="CollieAttachmentRemoval_interrupted">مەشغۇلات ئۈزۈلۈپ قالدى</string>

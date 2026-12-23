@@ -37,7 +37,10 @@
     <string name="CollieProblem__battery_declined">Collie ਬੈਕਗ੍ਰਾਊਂਡ ਵਰਤੋਂ ਬਾਰੇ ਯਾਦ ਨਹੀਂ ਦਿਵਾਏਗਾ</string>
     <string name="CollieSetup__title">ਸੈੱਟਅੱਪ ਪੂਰਾ ਕਰੋ</string>
     <string name="CollieSetup__title_settled">ਸੈੱਟਅੱਪ</string>
-    <string name="CollieSetup__left">%1$d ਬਾਕੀ</string>
+    <plurals name="CollieSetup__left">
+        <item quantity="one">%1$d ਬਾਕੀ</item>
+        <item quantity="other">%1$d ਬਾਕੀ</item>
+    </plurals>
     <string name="CollieSetup__skip">ਛੱਡੋ</string>
     <string name="CollieSetup__skip_description">%1$s ਛੱਡੋ</string>
     <string name="CollieSetup__skipped_section">ਤੁਹਾਡੇ ਵੱਲੋਂ ਛੱਡੇ</string>

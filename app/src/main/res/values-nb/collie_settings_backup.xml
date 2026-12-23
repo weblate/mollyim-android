@@ -7,7 +7,10 @@
     <string name="SettingsBackup__import_note">Se over endringene før de brukes</string>
     <string name="SettingsBackup__auto">Automatiske kopier</string>
     <string name="SettingsBackup__auto_off">Av · Lagre enhetsinnstillinger med hver V2-sikkerhetskopi</string>
-    <string name="SettingsBackup__auto_on">På · %1$d kategorier</string>
+    <plurals name="SettingsBackup__auto_on">
+        <item quantity="one">På · %1$d kategori</item>
+        <item quantity="other">På · %1$d kategorier</item>
+    </plurals>
     <string name="SettingsBackup__auto_paused">Satt på pause til du slår på lokale sikkerhetskopier</string>
     <string name="SettingsBackup__restored">Gjenopprett innstillinger</string>
     <string name="SettingsBackup__review">Se over og bruk</string>
@@ -132,8 +135,6 @@
     <string name="SettingsBackup__includeBeta">Ta med betaoppdateringer</string>
     <string name="SettingsBackup__allow">Tillat</string>
     <string name="SettingsBackup__block">Blokker</string>
-    <string name="SettingsBackup__days">%1$s dager</string>
-    <string name="SettingsBackup__hours">%1$s timer</string>
     <string name="SettingsBackup__more">Vis hele verdien</string>
     <string name="SettingsBackup__less">Vis mindre</string>
     <string name="SettingsBackup__select_all">Velg alle</string>

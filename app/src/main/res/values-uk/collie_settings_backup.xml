@@ -7,7 +7,12 @@
     <string name="SettingsBackup__import_note">Перевірте зміни перед застосуванням</string>
     <string name="SettingsBackup__auto">Автоматичні копії</string>
     <string name="SettingsBackup__auto_off">Вимк. · Зберігати з кожною копією V2</string>
-    <string name="SettingsBackup__auto_on">Увімк. · категорій: %1$d</string>
+    <plurals name="SettingsBackup__auto_on">
+        <item quantity="one">Увімк. · %1$d категорія</item>
+        <item quantity="few">Увімк. · %1$d категорії</item>
+        <item quantity="many">Увімк. · %1$d категорій</item>
+        <item quantity="other">Увімк. · %1$d категорії</item>
+    </plurals>
     <string name="SettingsBackup__auto_paused">Призупинено, доки не ввімкнено локальні резервні копії</string>
     <string name="SettingsBackup__restored">Відновлення налаштувань</string>
     <string name="SettingsBackup__review">Перевірити й застосувати</string>
@@ -109,7 +114,7 @@
     <string name="SettingsBackup__inactivity">Блокування за бездіяльності</string>
     <string name="SettingsBackup__usb">USB-блокування</string>
     <string name="SettingsBackup__policy">Блокування парольною фразою</string>
-    <string name="SettingsBackup__biometric">Біометрія й сповіщення під час блокування</string>
+    <string name="SettingsBackup__biometric">Біометрія й сповіщення в заблокованому стані</string>
     <string name="SettingsBackup__auth">Автентифікація для ключа копії</string>
     <string name="SettingsBackup__network">Проксі й доставка</string>
     <string name="SettingsBackup__retention">Зберігання повідомлень</string>
@@ -132,8 +137,6 @@
     <string name="SettingsBackup__includeBeta">Включати бета-оновлення</string>
     <string name="SettingsBackup__allow">Дозволити</string>
     <string name="SettingsBackup__block">Заблокувати</string>
-    <string name="SettingsBackup__days">%1$s дн</string>
-    <string name="SettingsBackup__hours">%1$s год</string>
     <string name="SettingsBackup__more">Показати повне значення</string>
     <string name="SettingsBackup__less">Згорнути</string>
     <string name="SettingsBackup__select_all">Вибрати все</string>

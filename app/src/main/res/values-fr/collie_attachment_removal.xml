@@ -12,8 +12,6 @@
     <string name="CollieAttachmentRemoval_complete">Messages conservés</string>
     <string name="CollieAttachmentRemoval_partial">Certains fichiers conservés</string>
     <string name="CollieAttachmentRemoval_error">Impossible de retirer les pièces jointes</string>
-    <string name="CollieAttachmentRemoval_result">%1$d pièce(s) jointe(s) retirée(s) sur %2$d. Vos messages et leur texte ont été conservés.</string>
-    <string name="CollieAttachmentRemoval_skipped">%1$d pièces jointes étaient déjà retirées ou ne sont plus éligibles. %2$d n’ont pas pu être retirées. Vous pouvez sélectionner les fichiers restants et réessayer.</string>
     <string name="CollieAttachmentRemoval_removed">Pièce jointe retirée</string>
     <string name="CollieAttachmentRemoval_removed_short">Retirée</string>
     <string name="CollieAttachmentRemoval_interrupted">Opération interrompue</string>

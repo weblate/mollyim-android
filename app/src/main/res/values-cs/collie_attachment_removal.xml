@@ -14,8 +14,6 @@
     <string name="CollieAttachmentRemoval_complete">Zprávy ponechány</string>
     <string name="CollieAttachmentRemoval_partial">Některé přílohy zůstaly</string>
     <string name="CollieAttachmentRemoval_error">Přílohy se nepodařilo odebrat</string>
-    <string name="CollieAttachmentRemoval_result">Odebráno %1$d z %2$d příloh. Vaše zprávy a text zůstaly zachovány.</string>
-    <string name="CollieAttachmentRemoval_skipped">Počet již odebraných nebo nezpůsobilých příloh: %1$d. Nepodařilo se odebrat: %2$d. Zbývající soubory můžete vybrat a zkusit to znovu.</string>
     <string name="CollieAttachmentRemoval_removed">Příloha odebrána</string>
     <string name="CollieAttachmentRemoval_removed_short">Odebráno</string>
     <string name="CollieAttachmentRemoval_interrupted">Operace přerušena</string>

@@ -6,5 +6,4 @@
     <string name="PrivacySettingsScreen__app_inactivity_timeout">Задержка при бездействии</string>
     <string name="PrivacySettingsScreen__lock_immediately">Сразу</string>
     <string name="PrivacySettingsScreen__seconds">Секунды</string>
-    <string name="PrivacySettingsScreen__timeout_seconds">%1$d с</string>
 </resources>

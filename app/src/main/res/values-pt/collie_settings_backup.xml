@@ -7,7 +7,10 @@
     <string name="SettingsBackup__import_note">Reveja as alterações antes de as aplicar</string>
     <string name="SettingsBackup__auto">Cópias automáticas</string>
     <string name="SettingsBackup__auto_off">Desativado · Guardar definições com cada cópia V2</string>
-    <string name="SettingsBackup__auto_on">Ativado · %1$d categorias</string>
+    <plurals name="SettingsBackup__auto_on">
+        <item quantity="one">Ativado · %1$d categoria</item>
+        <item quantity="other">Ativado · %1$d categorias</item>
+    </plurals>
     <string name="SettingsBackup__auto_paused">Em pausa até ativar as cópias locais</string>
     <string name="SettingsBackup__restored">Restauro de definições</string>
     <string name="SettingsBackup__review">Rever e aplicar</string>
@@ -132,8 +135,6 @@
     <string name="SettingsBackup__includeBeta">Incluir atualizações beta</string>
     <string name="SettingsBackup__allow">Permitir</string>
     <string name="SettingsBackup__block">Bloquear</string>
-    <string name="SettingsBackup__days">%1$s dias</string>
-    <string name="SettingsBackup__hours">%1$s horas</string>
     <string name="SettingsBackup__more">Mostrar valor completo</string>
     <string name="SettingsBackup__less">Mostrar menos</string>
     <string name="SettingsBackup__select_all">Selecionar tudo</string>

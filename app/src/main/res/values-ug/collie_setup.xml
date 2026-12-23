@@ -37,7 +37,9 @@
     <string name="CollieProblem__battery_declined">Collie ئارقا سۇپىدا ئىشلەش ھەققىدە ئەسكەرتمەيدۇ</string>
     <string name="CollieSetup__title">تەڭشەشنى تاماملاڭ</string>
     <string name="CollieSetup__title_settled">تەڭشەش</string>
-    <string name="CollieSetup__left">%1$d قالدى</string>
+    <plurals name="CollieSetup__left">
+        <item quantity="other">%1$d قالدى</item>
+    </plurals>
     <string name="CollieSetup__skip">ئاتلا</string>
     <string name="CollieSetup__skip_description">%1$s نى ئاتلا</string>
     <string name="CollieSetup__skipped_section">سىز ئاتلىغان</string>

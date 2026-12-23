@@ -12,8 +12,6 @@
     <string name="CollieAttachmentRemoval_complete">Meldinger beholdt</string>
     <string name="CollieAttachmentRemoval_partial">Noen vedlegg ble beholdt</string>
     <string name="CollieAttachmentRemoval_error">Kunne ikke fjerne vedlegg</string>
-    <string name="CollieAttachmentRemoval_result">Fjernet %1$d av %2$d vedlegg. Meldingene og teksten din ble beholdt.</string>
-    <string name="CollieAttachmentRemoval_skipped">%1$d vedlegg var allerede fjernet eller kunne ikke fjernes lenger. %2$d kunne ikke fjernes. Du kan velge de gjenværende filene og prøve igjen.</string>
     <string name="CollieAttachmentRemoval_removed">Vedlegg fjernet</string>
     <string name="CollieAttachmentRemoval_removed_short">Fjernet</string>
     <string name="CollieAttachmentRemoval_interrupted">Handlingen ble avbrutt</string>

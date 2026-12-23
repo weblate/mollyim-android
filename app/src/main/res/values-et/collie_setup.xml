@@ -37,7 +37,10 @@
     <string name="CollieProblem__battery_declined">Collie ei tuleta sulle taustakasutust meelde</string>
     <string name="CollieSetup__title">Lõpeta seadistus</string>
     <string name="CollieSetup__title_settled">Seadistus</string>
-    <string name="CollieSetup__left">%1$d jäänud</string>
+    <plurals name="CollieSetup__left">
+        <item quantity="one">%1$d jäänud</item>
+        <item quantity="other">%1$d jäänud</item>
+    </plurals>
     <string name="CollieSetup__skip">Jäta vahele</string>
     <string name="CollieSetup__skip_description">Jäta %1$s vahele</string>
     <string name="CollieSetup__skipped_section">Vahele jäetud</string>

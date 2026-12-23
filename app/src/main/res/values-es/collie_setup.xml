@@ -37,7 +37,10 @@
     <string name="CollieProblem__battery_declined">Collie no te recordará el uso en segundo plano</string>
     <string name="CollieSetup__title">Terminar configuración</string>
     <string name="CollieSetup__title_settled">Configuración</string>
-    <string name="CollieSetup__left">%1$d por completar</string>
+    <plurals name="CollieSetup__left">
+        <item quantity="one">%1$d por completar</item>
+        <item quantity="other">%1$d por completar</item>
+    </plurals>
     <string name="CollieSetup__skip">Omitir</string>
     <string name="CollieSetup__skip_description">Omitir %1$s</string>
     <string name="CollieSetup__skipped_section">Omitido por ti</string>

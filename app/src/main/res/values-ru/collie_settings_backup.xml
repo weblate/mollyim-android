@@ -7,7 +7,12 @@
     <string name="SettingsBackup__import_note">Проверьте изменения перед применением</string>
     <string name="SettingsBackup__auto">Автоматические копии</string>
     <string name="SettingsBackup__auto_off">Откл. · Сохранять настройки с каждой копией V2</string>
-    <string name="SettingsBackup__auto_on">Вкл. · категорий: %1$d</string>
+    <plurals name="SettingsBackup__auto_on">
+        <item quantity="one">Вкл. · %1$d категория</item>
+        <item quantity="few">Вкл. · %1$d категории</item>
+        <item quantity="many">Вкл. · %1$d категорий</item>
+        <item quantity="other">Вкл. · %1$d категории</item>
+    </plurals>
     <string name="SettingsBackup__auto_paused">На паузе, пока не включены локальные копии</string>
     <string name="SettingsBackup__restored">Восстановление настроек</string>
     <string name="SettingsBackup__review">Проверить и применить</string>
@@ -109,7 +114,7 @@
     <string name="SettingsBackup__inactivity">Блокировка по бездействию</string>
     <string name="SettingsBackup__usb">Блокировка по USB</string>
     <string name="SettingsBackup__policy">Блокировка парольной фразой</string>
-    <string name="SettingsBackup__biometric">Биометрия и уведомления при блокировке</string>
+    <string name="SettingsBackup__biometric">Биометрия и уведомления, когда Collie заблокирован</string>
     <string name="SettingsBackup__auth">Защита ключа копирования</string>
     <string name="SettingsBackup__network">Прокси и доставка</string>
     <string name="SettingsBackup__retention">Хранение сообщений</string>
@@ -124,7 +129,7 @@
     <string name="SettingsBackup__seconds">Тайм-аут (секунды)</string>
     <string name="SettingsBackup__screenOff">Блокировать при выключении экрана</string>
     <string name="SettingsBackup__biometric_lock">Блокировка биометрией</string>
-    <string name="SettingsBackup__lockNotifications">Уведомления при блокировке</string>
+    <string name="SettingsBackup__lockNotifications">Уведомления, когда Collie заблокирован</string>
     <string name="SettingsBackup__proxy">Прокси</string>
     <string name="SettingsBackup__delivery">Доставка уведомлений</string>
     <string name="SettingsBackup__logging">Журнал отладки</string>
@@ -132,8 +137,6 @@
     <string name="SettingsBackup__includeBeta">Включать бета-версии</string>
     <string name="SettingsBackup__allow">Разрешить</string>
     <string name="SettingsBackup__block">Заблокировать</string>
-    <string name="SettingsBackup__days">%1$s дн.</string>
-    <string name="SettingsBackup__hours">%1$s ч</string>
     <string name="SettingsBackup__more">Показать полностью</string>
     <string name="SettingsBackup__less">Свернуть</string>
     <string name="SettingsBackup__select_all">Выбрать все</string>

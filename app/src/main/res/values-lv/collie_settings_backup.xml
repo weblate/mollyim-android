@@ -7,7 +7,11 @@
     <string name="SettingsBackup__import_note">Pārskatiet izmaiņas pirms to piemērošanas</string>
     <string name="SettingsBackup__auto">Automātiskās kopijas</string>
     <string name="SettingsBackup__auto_off">Izslēgts · Saglabāt ierīces iestatījumus ar katru V2 rezerves kopiju</string>
-    <string name="SettingsBackup__auto_on">Ieslēgts · kategorijas: %1$d</string>
+    <plurals name="SettingsBackup__auto_on">
+        <item quantity="zero">Ieslēgts · %1$d kategoriju</item>
+        <item quantity="one">Ieslēgts · %1$d kategorija</item>
+        <item quantity="other">Ieslēgts · %1$d kategorijas</item>
+    </plurals>
     <string name="SettingsBackup__auto_paused">Apturēts, līdz ieslēgsiet rezerves kopijas ierīcē</string>
     <string name="SettingsBackup__restored">Iestatījumu atjaunošana</string>
     <string name="SettingsBackup__review">Pārskatīt un piemērot</string>
@@ -132,8 +136,6 @@
     <string name="SettingsBackup__includeBeta">Iekļaut beta atjauninājumus</string>
     <string name="SettingsBackup__allow">Atļaut</string>
     <string name="SettingsBackup__block">Bloķēt</string>
-    <string name="SettingsBackup__days">%1$s dienas</string>
-    <string name="SettingsBackup__hours">%1$s stundas</string>
     <string name="SettingsBackup__more">Rādīt pilnu vērtību</string>
     <string name="SettingsBackup__less">Rādīt mazāk</string>
     <string name="SettingsBackup__select_all">Atzīmēt visu</string>

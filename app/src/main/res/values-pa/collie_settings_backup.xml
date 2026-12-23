@@ -7,7 +7,10 @@
     <string name="SettingsBackup__import_note">ਲਾਗੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਤਬਦੀਲੀਆਂ ਵੇਖੋ</string>
     <string name="SettingsBackup__auto">ਆਟੋਮੈਟਿਕ ਕਾਪੀਆਂ</string>
     <string name="SettingsBackup__auto_off">ਬੰਦ · ਹਰ V2 ਬੈਕਅੱਪ ਨਾਲ ਡਿਵਾਈਸ ਸੈਟਿੰਗਾਂ ਸੰਭਾਲੋ</string>
-    <string name="SettingsBackup__auto_on">ਚਾਲੂ · %1$d ਸ਼੍ਰੇਣੀਆਂ</string>
+    <plurals name="SettingsBackup__auto_on">
+        <item quantity="one">ਚਾਲੂ · %1$d ਸ਼੍ਰੇਣੀ</item>
+        <item quantity="other">ਚਾਲੂ · %1$d ਸ਼੍ਰੇਣੀਆਂ</item>
+    </plurals>
     <string name="SettingsBackup__auto_paused">ਡਿਵਾਈਸ \'ਤੇ ਬੈਕਅੱਪ ਚਾਲੂ ਹੋਣ ਤੱਕ ਰੁਕਿਆ</string>
     <string name="SettingsBackup__restored">ਸੈਟਿੰਗਾਂ ਰੀਸਟੋਰ</string>
     <string name="SettingsBackup__review">ਜਾਂਚੋ ਤੇ ਲਾਗੂ ਕਰੋ</string>
@@ -132,8 +135,6 @@
     <string name="SettingsBackup__includeBeta">ਬੀਟਾ ਅੱਪਡੇਟ ਸ਼ਾਮਲ ਕਰੋ</string>
     <string name="SettingsBackup__allow">ਇਜਾਜ਼ਤ ਦਿਓ</string>
     <string name="SettingsBackup__block">ਬਲਾਕ ਕਰੋ</string>
-    <string name="SettingsBackup__days">%1$s ਦਿਨ</string>
-    <string name="SettingsBackup__hours">%1$s ਘੰਟੇ</string>
     <string name="SettingsBackup__more">ਪੂਰਾ ਮੁੱਲ ਦਿਖਾਓ</string>
     <string name="SettingsBackup__less">ਘੱਟ ਦਿਖਾਓ</string>
     <string name="SettingsBackup__select_all">ਸਭ ਚੁਣੋ</string>

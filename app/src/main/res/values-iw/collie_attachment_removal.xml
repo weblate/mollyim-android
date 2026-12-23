@@ -14,8 +14,6 @@
     <string name="CollieAttachmentRemoval_complete">ההודעות נשמרו</string>
     <string name="CollieAttachmentRemoval_partial">חלק מהקבצים המצורפים נשמרו</string>
     <string name="CollieAttachmentRemoval_error">לא ניתן להסיר קבצים מצורפים</string>
-    <string name="CollieAttachmentRemoval_result">הוסרו %1$d מתוך %2$d קבצים מצורפים. ההודעות והטקסט שלך נשמרו.</string>
-    <string name="CollieAttachmentRemoval_skipped">%1$d קבצים מצורפים כבר הוסרו או שאינם מתאימים עוד. לא ניתן היה להסיר %2$d. אפשר לבחור את הקבצים שנותרו ולנסות שוב.</string>
     <string name="CollieAttachmentRemoval_removed">קובץ מצורף הוסר</string>
     <string name="CollieAttachmentRemoval_removed_short">הוסר</string>
     <string name="CollieAttachmentRemoval_interrupted">הפעולה הופסקה</string>

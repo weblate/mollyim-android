@@ -37,7 +37,10 @@
     <string name="CollieProblem__battery_declined">Collie påminner dig inte om bakgrundsanvändning</string>
     <string name="CollieSetup__title">Slutför konfiguration</string>
     <string name="CollieSetup__title_settled">Konfiguration</string>
-    <string name="CollieSetup__left">%1$d kvar</string>
+    <plurals name="CollieSetup__left">
+        <item quantity="one">%1$d kvar</item>
+        <item quantity="other">%1$d kvar</item>
+    </plurals>
     <string name="CollieSetup__skip">Hoppa över</string>
     <string name="CollieSetup__skip_description">Hoppa över %1$s</string>
     <string name="CollieSetup__skipped_section">Överhoppade av dig</string>

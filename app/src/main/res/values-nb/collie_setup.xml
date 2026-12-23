@@ -37,7 +37,10 @@
     <string name="CollieProblem__battery_declined">Collie minner deg ikke på bakgrunnsbruk</string>
     <string name="CollieSetup__title">Fullfør oppsett</string>
     <string name="CollieSetup__title_settled">Oppsett</string>
-    <string name="CollieSetup__left">%1$d igjen</string>
+    <plurals name="CollieSetup__left">
+        <item quantity="one">%1$d igjen</item>
+        <item quantity="other">%1$d igjen</item>
+    </plurals>
     <string name="CollieSetup__skip">Hopp over</string>
     <string name="CollieSetup__skip_description">Hopp over %1$s</string>
     <string name="CollieSetup__skipped_section">Hoppet over av deg</string>

@@ -12,8 +12,6 @@
     <string name="CollieAttachmentRemoval_complete">ਸੁਨੇਹੇ ਰੱਖੇ ਗਏ</string>
     <string name="CollieAttachmentRemoval_partial">ਕੁਝ ਅਟੈਚਮੈਂਟ ਰੱਖੇ ਗਏ</string>
     <string name="CollieAttachmentRemoval_error">ਅਟੈਚਮੈਂਟ ਨਹੀਂ ਹਟਾਏ ਜਾ ਸਕੇ</string>
-    <string name="CollieAttachmentRemoval_result">%2$d ਵਿੱਚੋਂ %1$d ਅਟੈਚਮੈਂਟ ਹਟਾਏ ਗਏ। ਤੁਹਾਡੇ ਸੁਨੇਹੇ ਅਤੇ ਲਿਖਤ ਰੱਖੇ ਗਏ।</string>
-    <string name="CollieAttachmentRemoval_skipped">%1$d ਅਟੈਚਮੈਂਟ ਪਹਿਲਾਂ ਹੀ ਹਟਾਏ ਜਾ ਚੁੱਕੇ ਸਨ ਜਾਂ ਯੋਗ ਨਹੀਂ ਰਹੇ। %2$d ਨਹੀਂ ਹਟਾਏ ਜਾ ਸਕੇ। ਤੁਸੀਂ ਬਾਕੀ ਫ਼ਾਈਲਾਂ ਚੁਣ ਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰ ਸਕਦੇ ਹੋ।</string>
     <string name="CollieAttachmentRemoval_removed">ਅਟੈਚਮੈਂਟ ਹਟਾਇਆ ਗਿਆ</string>
     <string name="CollieAttachmentRemoval_removed_short">ਹਟਾਇਆ</string>
     <string name="CollieAttachmentRemoval_interrupted">ਕਾਰਵਾਈ ਵਿੱਚ ਰੁਕਾਵਟ ਆਈ</string>

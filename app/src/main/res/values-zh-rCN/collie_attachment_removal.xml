@@ -11,8 +11,6 @@
     <string name="CollieAttachmentRemoval_complete">消息已保留</string>
     <string name="CollieAttachmentRemoval_partial">部分附件已保留</string>
     <string name="CollieAttachmentRemoval_error">无法移除附件</string>
-    <string name="CollieAttachmentRemoval_result">已移除 %1$d / %2$d 个附件。您的消息和文字已保留。</string>
-    <string name="CollieAttachmentRemoval_skipped">%1$d 个附件已被移除或不再符合条件，%2$d 个无法移除。您可以选择其余文件后重试。</string>
     <string name="CollieAttachmentRemoval_removed">附件已移除</string>
     <string name="CollieAttachmentRemoval_removed_short">已移除</string>
     <string name="CollieAttachmentRemoval_interrupted">操作已中断</string>

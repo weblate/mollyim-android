@@ -37,7 +37,10 @@
     <string name="CollieProblem__battery_declined">Collie ne vous rappellera plus l’arrière-plan</string>
     <string name="CollieSetup__title">Terminer la configuration</string>
     <string name="CollieSetup__title_settled">Configuration</string>
-    <string name="CollieSetup__left">%1$d à faire</string>
+    <plurals name="CollieSetup__left">
+        <item quantity="one">%1$d à faire</item>
+        <item quantity="other">%1$d à faire</item>
+    </plurals>
     <string name="CollieSetup__skip">Ignorer</string>
     <string name="CollieSetup__skip_description">Ignorer %1$s</string>
     <string name="CollieSetup__skipped_section">Ignorées</string>

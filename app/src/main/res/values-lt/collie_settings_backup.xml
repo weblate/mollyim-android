@@ -7,7 +7,12 @@
     <string name="SettingsBackup__import_note">Peržiūrėkite pakeitimus prieš juos taikydami</string>
     <string name="SettingsBackup__auto">Automatinės kopijos</string>
     <string name="SettingsBackup__auto_off">Išjungta · Įrašyti įrenginio nustatymus su kiekviena V2 kopija</string>
-    <string name="SettingsBackup__auto_on">Įjungta · kategorijų: %1$d</string>
+    <plurals name="SettingsBackup__auto_on">
+        <item quantity="one">Įjungta · %1$d kategorija</item>
+        <item quantity="few">Įjungta · %1$d kategorijos</item>
+        <item quantity="many">Įjungta · %1$d kategorijos</item>
+        <item quantity="other">Įjungta · %1$d kategorijų</item>
+    </plurals>
     <string name="SettingsBackup__auto_paused">Pristabdyta, kol įjungsite atsargines kopijas įrenginyje</string>
     <string name="SettingsBackup__restored">Nustatymų atkūrimas</string>
     <string name="SettingsBackup__review">Peržiūrėti ir taikyti</string>
@@ -132,8 +137,6 @@
     <string name="SettingsBackup__includeBeta">Įtraukti beta atnaujinimus</string>
     <string name="SettingsBackup__allow">Leisti</string>
     <string name="SettingsBackup__block">Užblokuoti</string>
-    <string name="SettingsBackup__days">%1$s d.</string>
-    <string name="SettingsBackup__hours">%1$s h</string>
     <string name="SettingsBackup__more">Rodyti visą reikšmę</string>
     <string name="SettingsBackup__less">Rodyti mažiau</string>
     <string name="SettingsBackup__select_all">Žymėti viską</string>

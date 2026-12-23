@@ -37,7 +37,12 @@
     <string name="CollieProblem__battery_declined">Collie už nebude připomínat běh na pozadí</string>
     <string name="CollieSetup__title">Dokončit nastavení</string>
     <string name="CollieSetup__title_settled">Nastavení</string>
-    <string name="CollieSetup__left">Zbývá %1$d</string>
+    <plurals name="CollieSetup__left">
+        <item quantity="one">Zbývá %1$d</item>
+        <item quantity="few">Zbývají %1$d</item>
+        <item quantity="many">Zbývá %1$d</item>
+        <item quantity="other">Zbývá %1$d</item>
+    </plurals>
     <string name="CollieSetup__skip">Přeskočit</string>
     <string name="CollieSetup__skip_description">Přeskočit %1$s</string>
     <string name="CollieSetup__skipped_section">Přeskočeno</string>

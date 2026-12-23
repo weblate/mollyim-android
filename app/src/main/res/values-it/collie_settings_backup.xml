@@ -7,7 +7,10 @@
     <string name="SettingsBackup__import_note">Controlla le modifiche prima di applicarle</string>
     <string name="SettingsBackup__auto">Copie automatiche</string>
     <string name="SettingsBackup__auto_off">Disattive · Salva impostazioni dispositivo con ogni backup V2</string>
-    <string name="SettingsBackup__auto_on">Attive · %1$d categorie</string>
+    <plurals name="SettingsBackup__auto_on">
+        <item quantity="one">Attive · %1$d categoria</item>
+        <item quantity="other">Attive · %1$d categorie</item>
+    </plurals>
     <string name="SettingsBackup__auto_paused">In pausa finché non attivi i backup su dispositivo</string>
     <string name="SettingsBackup__restored">Ripristino impostazioni</string>
     <string name="SettingsBackup__review">Controlla e applica</string>
@@ -132,8 +135,6 @@
     <string name="SettingsBackup__includeBeta">Includi aggiornamenti beta</string>
     <string name="SettingsBackup__allow">Consenti</string>
     <string name="SettingsBackup__block">Blocca</string>
-    <string name="SettingsBackup__days">%1$s giorni</string>
-    <string name="SettingsBackup__hours">%1$s ore</string>
     <string name="SettingsBackup__more">Mostra valore completo</string>
     <string name="SettingsBackup__less">Mostra meno</string>
     <string name="SettingsBackup__select_all">Seleziona tutto</string>

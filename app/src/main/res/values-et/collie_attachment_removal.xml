@@ -12,8 +12,6 @@
     <string name="CollieAttachmentRemoval_complete">Sõnumid säilitati</string>
     <string name="CollieAttachmentRemoval_partial">Osa manuseid jäeti alles</string>
     <string name="CollieAttachmentRemoval_error">Manuseid ei saanud eemaldada</string>
-    <string name="CollieAttachmentRemoval_result">Eemaldati %1$d / %2$d manusest. Sinu sõnumid ja tekst jäid alles.</string>
-    <string name="CollieAttachmentRemoval_skipped">%1$d manust oli juba eemaldatud või ei sobi enam eemaldamiseks. %2$d ei saanud eemaldada. Saad valida ülejäänud failid ja proovida uuesti.</string>
     <string name="CollieAttachmentRemoval_removed">Manus eemaldatud</string>
     <string name="CollieAttachmentRemoval_removed_short">Eemaldatud</string>
     <string name="CollieAttachmentRemoval_interrupted">Toiming katkestati</string>

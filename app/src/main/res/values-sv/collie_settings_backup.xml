@@ -7,7 +7,10 @@
     <string name="SettingsBackup__import_note">Granska ändringar innan de tillämpas</string>
     <string name="SettingsBackup__auto">Automatiska kopior</string>
     <string name="SettingsBackup__auto_off">Av · Spara enhetsinställningar med varje V2-säkerhetskopia</string>
-    <string name="SettingsBackup__auto_on">På · %1$d kategorier</string>
+    <plurals name="SettingsBackup__auto_on">
+        <item quantity="one">På · %1$d kategori</item>
+        <item quantity="other">På · %1$d kategorier</item>
+    </plurals>
     <string name="SettingsBackup__auto_paused">Pausad tills du aktiverar säkerhetskopior på enheten</string>
     <string name="SettingsBackup__restored">Inställningsåterställning</string>
     <string name="SettingsBackup__review">Granska och tillämpa</string>
@@ -109,7 +112,7 @@
     <string name="SettingsBackup__inactivity">Inaktivitetslås</string>
     <string name="SettingsBackup__usb">USB-lås</string>
     <string name="SettingsBackup__policy">Lösenfraslås</string>
-    <string name="SettingsBackup__biometric">Biometri och aviseringar vid låsning</string>
+    <string name="SettingsBackup__biometric">Biometri och aviseringar i låst läge</string>
     <string name="SettingsBackup__auth">Nyckelautentisering</string>
     <string name="SettingsBackup__network">Proxy och leverans</string>
     <string name="SettingsBackup__retention">Lagringstid för meddelanden</string>
@@ -132,8 +135,6 @@
     <string name="SettingsBackup__includeBeta">Inkludera betauppdateringar</string>
     <string name="SettingsBackup__allow">Tillåt</string>
     <string name="SettingsBackup__block">Blockera</string>
-    <string name="SettingsBackup__days">%1$s dagar</string>
-    <string name="SettingsBackup__hours">%1$s timmar</string>
     <string name="SettingsBackup__more">Visa hela värdet</string>
     <string name="SettingsBackup__less">Visa mindre</string>
     <string name="SettingsBackup__select_all">Markera alla</string>

@@ -6,5 +6,4 @@
     <string name="PrivacySettingsScreen__app_inactivity_timeout">செயலி செயலற்ற நேரவரம்பு</string>
     <string name="PrivacySettingsScreen__lock_immediately">உடனடியாக</string>
     <string name="PrivacySettingsScreen__seconds">விநாடிகள்</string>
-    <string name="PrivacySettingsScreen__timeout_seconds">%1$d விநாடிகள்</string>
 </resources>

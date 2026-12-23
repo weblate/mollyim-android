@@ -37,7 +37,9 @@
     <string name="CollieProblem__battery_declined">Collie가 백그라운드 사용에 대해 다시 묻지 않습니다</string>
     <string name="CollieSetup__title">설정 마치기</string>
     <string name="CollieSetup__title_settled">설정</string>
-    <string name="CollieSetup__left">%1$d개 남음</string>
+    <plurals name="CollieSetup__left">
+        <item quantity="other">%1$d개 남음</item>
+    </plurals>
     <string name="CollieSetup__skip">건너뛰기</string>
     <string name="CollieSetup__skip_description">%1$s 건너뛰기</string>
     <string name="CollieSetup__skipped_section">건너뛴 항목</string>

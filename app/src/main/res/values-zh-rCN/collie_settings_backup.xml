@@ -7,7 +7,9 @@
     <string name="SettingsBackup__import_note">应用前先预览变更</string>
     <string name="SettingsBackup__auto">自动副本</string>
     <string name="SettingsBackup__auto_off">关 · 随每次 V2 备份保存设备设置</string>
-    <string name="SettingsBackup__auto_on">开 · %1$d 个类别</string>
+    <plurals name="SettingsBackup__auto_on">
+        <item quantity="other">开 · %1$d 个类别</item>
+    </plurals>
     <string name="SettingsBackup__auto_paused">已暂停，开启设备端备份后恢复</string>
     <string name="SettingsBackup__restored">设置恢复</string>
     <string name="SettingsBackup__review">查看并应用</string>
@@ -132,8 +134,6 @@
     <string name="SettingsBackup__includeBeta">包含测试版更新</string>
     <string name="SettingsBackup__allow">允许</string>
     <string name="SettingsBackup__block">屏蔽</string>
-    <string name="SettingsBackup__days">%1$s 天</string>
-    <string name="SettingsBackup__hours">%1$s 小时</string>
     <string name="SettingsBackup__more">显示完整值</string>
     <string name="SettingsBackup__less">收起</string>
     <string name="SettingsBackup__select_all">选择全部</string>

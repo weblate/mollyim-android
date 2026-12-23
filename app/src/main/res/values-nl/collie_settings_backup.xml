@@ -7,7 +7,10 @@
     <string name="SettingsBackup__import_note">Bekijk wijzigingen voordat je ze toepast</string>
     <string name="SettingsBackup__auto">Automatische kopieën</string>
     <string name="SettingsBackup__auto_off">Uit · Apparaatinstellingen opslaan bij elke V2-back-up</string>
-    <string name="SettingsBackup__auto_on">Aan · %1$d categorieën</string>
+    <plurals name="SettingsBackup__auto_on">
+        <item quantity="one">Aan · %1$d categorie</item>
+        <item quantity="other">Aan · %1$d categorieën</item>
+    </plurals>
     <string name="SettingsBackup__auto_paused">Gepauzeerd totdat je lokale back-ups aanzet</string>
     <string name="SettingsBackup__restored">Instellingen terugzetten</string>
     <string name="SettingsBackup__review">Bekijken en toepassen</string>
@@ -132,8 +135,6 @@
     <string name="SettingsBackup__includeBeta">Bèta-updates opnemen</string>
     <string name="SettingsBackup__allow">Toestaan</string>
     <string name="SettingsBackup__block">Blokkeren</string>
-    <string name="SettingsBackup__days">%1$s dagen</string>
-    <string name="SettingsBackup__hours">%1$s uur</string>
     <string name="SettingsBackup__more">Volledige waarde tonen</string>
     <string name="SettingsBackup__less">Minder tonen</string>
     <string name="SettingsBackup__select_all">Alles selecteren</string>

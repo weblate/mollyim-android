@@ -11,8 +11,6 @@
     <string name="CollieAttachmentRemoval_complete">메시지 유지됨</string>
     <string name="CollieAttachmentRemoval_partial">일부 첨부파일이 유지되었습니다</string>
     <string name="CollieAttachmentRemoval_error">첨부파일을 제거하지 못했습니다</string>
-    <string name="CollieAttachmentRemoval_result">첨부파일 %2$d개 중 %1$d개를 제거했습니다. 메시지와 텍스트는 유지되었습니다.</string>
-    <string name="CollieAttachmentRemoval_skipped">첨부파일 %1$d개는 이미 제거되었거나 대상이 아닙니다. %2$d개는 제거하지 못했습니다. 남은 파일을 선택해 다시 시도할 수 있습니다.</string>
     <string name="CollieAttachmentRemoval_removed">첨부파일 제거됨</string>
     <string name="CollieAttachmentRemoval_removed_short">제거됨</string>
     <string name="CollieAttachmentRemoval_interrupted">작업이 중단되었습니다</string>

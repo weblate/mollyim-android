@@ -7,7 +7,13 @@
     <string name="SettingsBackup__import_note">Athbhreithnigh athruithe sula gcuireann tú i bhfeidhm iad</string>
     <string name="SettingsBackup__auto">Cóipeanna uathoibríocha</string>
     <string name="SettingsBackup__auto_off">As · Sábháil socruithe an ghléis le gach cúltaca V2</string>
-    <string name="SettingsBackup__auto_on">Ar siúl · Catagóirí: %1$d</string>
+    <plurals name="SettingsBackup__auto_on">
+        <item quantity="one">Ar siúl · %1$d chatagóir</item>
+        <item quantity="two">Ar siúl · %1$d chatagóir</item>
+        <item quantity="few">Ar siúl · %1$d chatagóir</item>
+        <item quantity="many">Ar siúl · %1$d gcatagóir</item>
+        <item quantity="other">Ar siúl · %1$d catagóir</item>
+    </plurals>
     <string name="SettingsBackup__auto_paused">Ar sos go dtí go gcuireann tú cúltacaí ar an ngléas ar siúl</string>
     <string name="SettingsBackup__restored">Aischur socruithe</string>
     <string name="SettingsBackup__review">Athbhreithnigh &amp; cuir i bhfeidhm</string>
@@ -132,8 +138,6 @@
     <string name="SettingsBackup__includeBeta">Cuir nuashonruithe béite san áireamh</string>
     <string name="SettingsBackup__allow">Ceadaigh</string>
     <string name="SettingsBackup__block">Cuir bac</string>
-    <string name="SettingsBackup__days">%1$s lá</string>
-    <string name="SettingsBackup__hours">%1$s uair an chloig</string>
     <string name="SettingsBackup__more">Taispeáin an luach iomlán</string>
     <string name="SettingsBackup__less">Taispeáin níos lú</string>
     <string name="SettingsBackup__select_all">Roghnaigh uile</string>

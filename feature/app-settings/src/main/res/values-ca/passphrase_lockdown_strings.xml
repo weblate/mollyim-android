@@ -6,5 +6,4 @@
     <string name="PrivacySettingsScreen__app_inactivity_timeout">Temps d\'inactivitat de l\'app</string>
     <string name="PrivacySettingsScreen__lock_immediately">Immediat</string>
     <string name="PrivacySettingsScreen__seconds">Segons</string>
-    <string name="PrivacySettingsScreen__timeout_seconds">%1$d segons</string>
 </resources>

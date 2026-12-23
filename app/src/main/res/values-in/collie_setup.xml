@@ -37,7 +37,9 @@
     <string name="CollieProblem__battery_declined">Collie tidak akan mengingatkan tentang latar belakang</string>
     <string name="CollieSetup__title">Selesaikan penyiapan</string>
     <string name="CollieSetup__title_settled">Penyiapan</string>
-    <string name="CollieSetup__left">%1$d tersisa</string>
+    <plurals name="CollieSetup__left">
+        <item quantity="other">%1$d tersisa</item>
+    </plurals>
     <string name="CollieSetup__skip">Lewati</string>
     <string name="CollieSetup__skip_description">Lewati %1$s</string>
     <string name="CollieSetup__skipped_section">Anda lewati</string>

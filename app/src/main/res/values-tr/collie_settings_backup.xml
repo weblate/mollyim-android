@@ -7,7 +7,10 @@
     <string name="SettingsBackup__import_note">Değişiklikleri uygulamadan önce incele</string>
     <string name="SettingsBackup__auto">Otomatik kopyalar</string>
     <string name="SettingsBackup__auto_off">Kapalı · Her V2 yedeğiyle cihaz ayarlarını kaydet</string>
-    <string name="SettingsBackup__auto_on">Açık · %1$d kategori</string>
+    <plurals name="SettingsBackup__auto_on">
+        <item quantity="one">Açık · %1$d kategori</item>
+        <item quantity="other">Açık · %1$d kategori</item>
+    </plurals>
     <string name="SettingsBackup__auto_paused">Cihaz içi yedekleri açana kadar duraklatıldı</string>
     <string name="SettingsBackup__restored">Ayar geri yükleme</string>
     <string name="SettingsBackup__review">İncele ve uygula</string>
@@ -132,8 +135,6 @@
     <string name="SettingsBackup__includeBeta">Beta güncellemelerini dahil et</string>
     <string name="SettingsBackup__allow">İzin ver</string>
     <string name="SettingsBackup__block">Engelle</string>
-    <string name="SettingsBackup__days">%1$s gün</string>
-    <string name="SettingsBackup__hours">%1$s saat</string>
     <string name="SettingsBackup__more">Tam değeri göster</string>
     <string name="SettingsBackup__less">Daha az göster</string>
     <string name="SettingsBackup__select_all">Tümünü seç</string>

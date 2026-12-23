@@ -11,8 +11,6 @@
     <string name="CollieAttachmentRemoval_complete">Đã giữ tin nhắn</string>
     <string name="CollieAttachmentRemoval_partial">Một số tệp đính kèm đã được giữ lại</string>
     <string name="CollieAttachmentRemoval_error">Không thể gỡ tệp đính kèm</string>
-    <string name="CollieAttachmentRemoval_result">Đã gỡ %1$d/%2$d tệp đính kèm. Tin nhắn và văn bản của bạn đã được giữ lại.</string>
-    <string name="CollieAttachmentRemoval_skipped">%1$d tệp đính kèm đã được gỡ trước đó hoặc không còn đủ điều kiện. Không thể gỡ %2$d tệp. Bạn có thể chọn các tệp còn lại rồi thử lại.</string>
     <string name="CollieAttachmentRemoval_removed">Đã gỡ tệp đính kèm</string>
     <string name="CollieAttachmentRemoval_removed_short">Đã gỡ</string>
     <string name="CollieAttachmentRemoval_interrupted">Thao tác bị gián đoạn</string>

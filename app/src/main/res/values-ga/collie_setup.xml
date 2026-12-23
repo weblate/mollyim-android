@@ -37,7 +37,13 @@
     <string name="CollieProblem__battery_declined">Ní chuirfidh Collie úsáid chúlra i gcuimhne duit</string>
     <string name="CollieSetup__title">Críochnaigh an socrú</string>
     <string name="CollieSetup__title_settled">Socrú</string>
-    <string name="CollieSetup__left">%1$d fágtha</string>
+    <plurals name="CollieSetup__left">
+        <item quantity="one">%1$d fágtha</item>
+        <item quantity="two">%1$d fágtha</item>
+        <item quantity="few">%1$d fágtha</item>
+        <item quantity="many">%1$d fágtha</item>
+        <item quantity="other">%1$d fágtha</item>
+    </plurals>
     <string name="CollieSetup__skip">Scipeáil</string>
     <string name="CollieSetup__skip_description">Scipeáil %1$s</string>
     <string name="CollieSetup__skipped_section">Scipeáilte agat</string>
