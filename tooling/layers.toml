@@ -226,6 +226,12 @@ kind = "feature"
 about = "Proxy and network settings"
 edition = "stable"
 
+[layers.invizible-proxy]
+kind = "feature"
+about = "Shortcut to InviZible in the SOCKS5 proxy settings"
+edition = "beta"
+flag = "inviZibleProxy"
+
 [layers.web-link-preview-images]
 kind = "feature"
 about = "Text-only web link previews"
