@@ -104,6 +104,7 @@ class AppearanceSettingsViewModelTest {
         theme = Theme.DARK,
         dynamicColors = true,
         userThemingEnabled = true,
+        customColorEnabled = true,
         palette = "slate_neutral",
         availablePalettes = ALL_PALETTES - "system",
         pureBlack = true,
