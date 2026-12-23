@@ -47,4 +47,10 @@
     <string name="CollieVoiceTranscription__update_speechdog">Uppdatera SpeechDog</string>
     <string name="CollieVoiceTranscription__update_speechdog_description">Uppdatera SpeechDog för att transkribera röstanteckningar.</string>
     <string name="CollieVoiceTranscription__wrong_key_inline">Signeringsnyckeln för SpeechDog känns inte igen.</string>
+    <string name="CollieVoiceTranscription__wrong_key_review">Granska</string>
+    <string name="CollieVoiceTranscription__wrong_key_title">Denna kopia av SpeechDog är inte från Collie-projektet</string>
+    <string name="CollieVoiceTranscription__wrong_key_body">Den var signerad med en annan nyckel. Om du använder den kommer den att ta emot dina röstmeddelanden, och den kan komma att spara eller dela dem. Fortsätt endast om du har skapat den själv eller om du litar på den som har gjort det.</string>
+    <string name="CollieVoiceTranscription__wrong_key_dont_use">Använd inte</string>
+    <string name="CollieVoiceTranscription__wrong_key_use_anyway">Använd ändå</string>
+    <string name="CollieVoiceTranscription__wrong_key_blocked">Denna signeringsnyckel är blockerad och kan inte användas.</string>
 </resources>
