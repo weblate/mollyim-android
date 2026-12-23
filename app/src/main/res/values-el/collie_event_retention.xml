@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TimerNoticeRetention__title">Ειδοποιήσεις αλλαγής χρονομέτρου</string>
+    <string name="TimerNoticeRetention__description">Αυτό ισχύει μόνο για νέες ειδοποιήσεις σε αυτή τη συσκευή. Μια ειδοποίηση που απενεργοποιεί το χρονόμετρο χρησιμοποιεί το προηγούμενο χρονόμετρο.</string>
+    <string name="TimerNoticeRetention__device_default">Χρήση προκαθορισμένου συσκευής</string>
+    <string name="TimerNoticeRetention__device_default_summary">Χρήση προκαθορισμένου συσκευής · %1$s</string>
+    <string name="TimerNoticeRetention__device_default_short">Προκαθορισμένο</string>
+    <string name="TimerNoticeRetention__keep">Διατήρηση ειδοποιήσεων</string>
+    <string name="TimerNoticeRetention__keep_short">Διατήρηση</string>
+    <string name="TimerNoticeRetention__expire">Αυτόματη διαγραφή ειδοποιήσεων</string>
+    <string name="TimerNoticeRetention__expire_short">Λήξη</string>
+</resources>

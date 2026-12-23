@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StickerImport_create">Stickerpakket maken</string>
+    <string name="StickerImport_title">Pakketnaam</string>
+    <string name="StickerImport_author">Auteur</string>
+    <string name="StickerImport_emoji">Emoji voor sticker %1$d</string>
+    <string name="StickerImport_publish">Pakket uploaden</string>
+    <string name="StickerImport_uploading">Stickerpakket uploaden…</string>
+    <string name="StickerImport_created">Stickerpakket geüpload.</string>
+    <string name="StickerImport_failed">Kon het stickerpakket niet uploaden. Probeer het opnieuw.</string>
+    <string name="StickerImport_invalid_selection">Kon de geselecteerde afbeeldingen niet gebruiken. Kies maximaal 200 stilstaande PNG- of WebP-afbeeldingen.</string>
+</resources>

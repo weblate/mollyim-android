@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupFolderChange__changed">Новые резервные копии будут сохраняться в эту папку. Предыдущие копии останутся в старой папке.</string>
+    <string name="BackupFolderChange__changed_round_sync">Новые резервные копии будут сохраняться в эту папку. Предыдущие копии останутся в старой папке. Обновите задачу Round Sync, чтобы копировать из новой папки.</string>
+    <string name="BackupFolderChange__failed">Collie не может сохранять в эту папку. Папка резервных копий не изменилась.</string>
+</resources>

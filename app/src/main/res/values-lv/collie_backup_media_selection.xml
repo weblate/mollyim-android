@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupMediaSelection__title">Izvēlieties failus šai rezerves kopijai</string>
+    <string name="BackupMediaSelection__description">Ziņu teksts, paraksti, uzlīmju ziņas un sarunu foni tiek saglabāti. Neiekļautie pielikumi pēc atjaunošanas būs redzami kā nepieejami.</string>
+    <string name="BackupMediaSelection__none_selected">Visas norādītās ziņu multivides kategorijas šajā rezerves kopijā netiks iekļautas.</string>
+    <string name="BackupMediaSelection__photos">Fotoattēli un attēlu priekšskatījumi</string>
+    <string name="BackupMediaSelection__videos">Video</string>
+    <string name="BackupMediaSelection__audio">Audio un balss ziņas</string>
+    <string name="BackupMediaSelection__files">Citi faili</string>
+    <string name="BackupMediaSelection__connection_changed">Barkup savienojums mainījās. Atveriet Barkup vēlreiz, lai sāktu rezerves kopēšanu.</string>
+    <string name="BackupMediaSelection__queueing">Ierindo kopiju…</string>
+    <string name="BackupMediaSelection__rotation_in_progress">Notiek rezerves kopiju atkopšanas atslēgas atjaunināšana. Mēģiniet vēlreiz, kad tā būs pabeigta.</string>
+    <string name="BackupMediaSelection__queue_failed">Neizdevās ieplānot kopiju. Mēģiniet vēlreiz.</string>
+</resources>

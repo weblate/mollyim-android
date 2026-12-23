@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieLog__title">Projekti logi</string>
+    <string name="CollieWhatsNew__tab_this_update">See uuendus</string>
+    <string name="CollieWhatsNew__tab_project_log">Projekti logi</string>
+    <string name="CollieWhatsNew__see_project_log">Vaata kõiki muudatusi</string>
+    <string name="CollieLog__intro">Selle rakenduse muudatused, uuemad eespool.</string>
+    <string name="CollieLog__development_build">Arendusversioon</string>
+    <string name="CollieLog__unavailable">Selle versiooni väljalaskemärkmed pole saadaval.</string>
+    <string name="CollieLog__no_changes">Selle versiooni kohta pole muudatusi loetletud.</string>
+    <string name="CollieLog__your_version">Sinu versioon</string>
+    <plurals name="CollieLog__changes">
+        <item quantity="one">%1$d muudatus</item>
+        <item quantity="other">%1$d muudatust</item>
+    </plurals>
+    <string name="CollieLog__expand">Näita muudatusi</string>
+    <string name="CollieLog__collapse">Peida muudatused</string>
+    <string name="CollieLog__details_on_github">Üksikasjad GitHubis</string>
+    <string name="CollieLog__links_note">Üksikasjad avanevad brauseris GitHubis, mis ei kasuta Collie puhverserverit.</string>
+    <string name="CollieLog__topic_setup">Seadistamine</string>
+    <string name="CollieLog__topic_push">Tõuketeavitused</string>
+    <string name="CollieLog__topic_notifications">Teavitused</string>
+    <string name="CollieLog__topic_backups">Varukoopiad</string>
+    <string name="CollieLog__topic_privacy">Privaatsus</string>
+    <string name="CollieLog__topic_security">Turvalisus</string>
+    <string name="CollieLog__topic_updates">Uuendused</string>
+    <string name="CollieLog__topic_settings">Sätted</string>
+    <string name="CollieLog__topic_devices">Ühendatud seadmed</string>
+    <string name="CollieLog__topic_look">Välimus</string>
+    <string name="CollieLog__topic_signal">Signal</string>
+    <string name="CollieLog__topic_fixes">Parandused</string>
+</resources>

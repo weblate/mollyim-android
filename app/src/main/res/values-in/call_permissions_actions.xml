@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CallPermissions__calling_restricted">Panggilan tidak tersedia dengan izin panggilan Anda saat ini. Periksa Pengaturan → Collie → Penguatan keamanan → Panggilan.</string>
+    <string name="CallPermissions__calling_disabled_on_device">Panggilan dinonaktifkan di perangkat ini</string>
+    <string name="CallPermissions__starting_call">Memulai panggilan…</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ChatTextOnlyMode__title">پەقەت تېكىست ھالىتى</string>
+    <string name="ChatTextOnlyMode__description">ۋاسىتىلەرنى ئاپتوماتىك چۈشۈرۈشنى توسىدۇ، ۋاسىتە ئېچىشتىن بۇرۇن جەزملەشنى سورايدۇ، قوشۇمچە ۋە ئۈن ئۇچۇر كونتروللىرىنى يوشۇرىدۇ.</string>
+    <string name="ChatTextOnlyMode__composer_hint">پەقەت تېكىست ئۇچۇر</string>
+    <string name="ChatTextOnlyMode__confirm_download_title">پەقەت تېكىست پارىڭىدا ۋاسىتە چۈشۈرەمسىز؟</string>
+    <string name="ChatTextOnlyMode__confirm_download_message">ۋاسىتىلەرنى ئاپتوماتىك چۈشۈرۈش ياكى يېشىشتىن ساقلىنىش ئۈچۈن بۇ پاراڭدا «پەقەت تېكىست ھالىتى» ئوچۇق. بۇ قوشۇمچە ھۆججەتنى يەنىلا چۈشۈرەمسىز؟</string>
+    <string name="ChatTextOnlyMode__confirm_download_action">چۈشۈر</string>
+    <string name="ChatTextOnlyMode__confirm_open_title">پەقەت تېكىست پارىڭىدا ۋاسىتە ئاچامسىز؟</string>
+    <string name="ChatTextOnlyMode__confirm_open_message">ۋاسىتە يېشىشنى ئازايتىش ئۈچۈن بۇ پاراڭدا «پەقەت تېكىست ھالىتى» ئوچۇق. بۇ ۋاسىتىنى يەنىلا ئاچامسىز؟</string>
+    <string name="ChatTextOnlyMode__confirm_open_action">ئېچىڭ</string>
+    <string name="ChatTextOnlyMode__media_blocked_toast">بۇ پاراڭدا «پەقەت تېكىست ھالىتى» ئوچۇق.</string>
+</resources>

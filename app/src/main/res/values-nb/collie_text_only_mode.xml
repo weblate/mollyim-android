@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ChatTextOnlyMode__title">Kun tekst-modus</string>
+    <string name="ChatTextOnlyMode__description">Blokker automatisk nedlasting av medier, bekreft før medier åpnes, og skjul knapper for vedlegg og talemeldinger.</string>
+    <string name="ChatTextOnlyMode__composer_hint">Kun tekstmelding</string>
+    <string name="ChatTextOnlyMode__confirm_download_title">Laste ned medier i en samtale med kun tekst?</string>
+    <string name="ChatTextOnlyMode__confirm_download_message">Kun tekst-modus er på for denne samtalen for å unngå automatisk nedlasting eller dekoding av medier. Laste ned dette vedlegget likevel?</string>
+    <string name="ChatTextOnlyMode__confirm_download_action">Last ned</string>
+    <string name="ChatTextOnlyMode__confirm_open_title">Åpne medier i en samtale med kun tekst?</string>
+    <string name="ChatTextOnlyMode__confirm_open_message">Kun tekst-modus er på for denne samtalen for å redusere dekoding av medier. Åpne disse mediene likevel?</string>
+    <string name="ChatTextOnlyMode__confirm_open_action">Åpne</string>
+    <string name="ChatTextOnlyMode__media_blocked_toast">Kun tekst-modus er på for denne samtalen.</string>
+</resources>

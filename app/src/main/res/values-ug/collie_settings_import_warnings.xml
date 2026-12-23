@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="SettingsImport__prune">%1$s كۈندىن كونا ئۇچۇرلار كېيىنكى ئاپتوماتىك تازىلاشتا ئۆچۈرۈلىدۇ.</string>
+    <string name="SettingsImport__direct">تور ئېقىمى ۋاكالەتچىسىز بىۋاسىتە ئۇلىنىدۇ.</string>
+    <string name="SettingsImport__orbot">تور ئېقىمى دەرھال Orbot ئارقىلىق ماڭىدۇ. ئۇنىڭ ئىشلەۋاتقانلىقىنى جەزملەڭ.</string>
+    <string name="SettingsImport__socks">تور ئېقىمى دەرھال %1$s:%2$s ئارقىلىق ماڭىدۇ. ۋاكالەتچىڭىزنىڭ ئىشلەۋاتقانلىقىنى جەزملەڭ.</string>
+    <string name="SettingsImport__delivery">ئۇقتۇرۇش يەتكۈزۈش %1$s غا ئۆزگىرىدۇ. كىرگۈزۈپ بولغاندىن كېيىن باغلىنىشىڭىزنى تەكشۈرۈڭ.</string>
+    <string name="SettingsImport__round_sync">زاپاسلاشتا بۇ تېلېفوننىڭ Round Sync ۋەزىپىسى قوزغىتىلىدۇ.</string>
+    <string name="SettingsImport__round_sync_setup">ماسقەدەملەشنى باشلاش ئۈچۈن Round Sync نى ئورنىتىپ يەرلىك ۋەزىپە تاللاڭ.</string>
+    <string name="SettingsImport__wipe_logs">مەۋجۇت سازلاش خاتىرىلىرى ئۆچۈرۈلىدۇ.</string>
+    <string name="SettingsImport__backup_auth">زاپاس ئاچقۇچ ئۈچۈن ئەمدى تېلېفوننىڭ ئېكران قۇلۇپى تەلەپ قىلىنمايدۇ.</string>
+    <string name="SettingsImport__biometrics">بىيولوگىيەلىك ئېكران قۇلۇپى تاقىلىدۇ.</string>
+    <string name="SettingsImport__dormant">بۇ تېلېفوندا ئىم ئىبارە قۇلۇپىنى قوزغاتمىغۇچە بۇ قائىدە كۈتۈش ھالىتىدە تۇرىدۇ.</string>
+    <string name="SettingsImport__translation">تەرجىمە پاراڭ تېكىستىنى بۇ تېلېفوندىكى دەلىللەنگەن تەرجىمە تەمىنلىگۈچىسى بىلەن ھەمبەھىرلەيدۇ.</string>
+    <string name="SettingsImport__on_demand">چاقىرىش ماتورىنىڭ قوزغىلىش ۋاقتىنى ئۆزگەرتىدۇ.</string>
+    <string name="SettingsImport__enable_calls">بۇ ئۈسكۈنىدە چاقىرىشنى قايتا ئاچىدۇ. چاقىرىش چەكلىمىسىنى بىكار قىلىشنى جەزملەڭ.</string>
+    <string name="SettingsImport__allow_calls">كەلگەن چاقىرىشلارغا يول قويىدۇ ۋە نۆۋەتتىكى چاقىرىشنى ئاخىرلاشتۇرىدۇ. بۇ ئىجازەتنى بېرىشنى جەزملەڭ.</string>
+    <string name="SettingsImport__end_call">چاقىرىش ئىجازىتىنى ئۆزگەرتىش نۆۋەتتىكى چاقىرىشنى ئاخىرلاشتۇرىدۇ.</string>
+</resources>

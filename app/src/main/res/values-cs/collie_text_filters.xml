@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TextFiltersDialog__title">Textové filtry</string>
+    <string name="TextFiltersDialog__description">Odpovídající zprávy se v otevřené konverzaci sbalí, dokud je nerozbalíte. Jejich text se může stále objevovat ve vyhledávání, upozorněních, náhledech chatů a odpovědích, které je citují.</string>
+    <string name="TextFiltersDialog__add_label">Přidat slovo nebo frázi</string>
+    <string name="TextFiltersDialog__add_placeholder">např. spoiler</string>
+    <string name="TextFiltersDialog__add_button">Přidat</string>
+    <string name="TextFiltersDialog__add_button_disabled_state">Nejprve zadejte slovo nebo frázi</string>
+    <string name="TextFiltersDialog__duplicate_notice">Již přidáno</string>
+    <plurals name="TextFiltersDialog__active_header">
+        <item quantity="one">Aktivní filtr (%d)</item>
+        <item quantity="few">Aktivní filtry (%d)</item>
+        <item quantity="many">Aktivní filtr (%d)</item>
+        <item quantity="other">Aktivní filtry (%d)</item>
+    </plurals>
+    <string name="TextFiltersDialog__empty_state">Zatím žádné filtry. Přidejte slovo nebo frázi výše.</string>
+    <string name="TextFiltersDialog__clear_all">Vše vymazat</string>
+    <string name="TextFiltersDialog__remove_rule_cd">Odebrat filtr %1$s</string>
+    <string name="TextFiltersDialog__remove_rule_action">Odebrat filtr</string>
+    <string name="TextFiltersDialog__edit_as_plain_text">Upravit jako prostý text</string>
+    <string name="TextFiltersDialog__plain_text_hint">Jedno slovo nebo fráze na řádek</string>
+    <string name="TextFiltersDialog__plain_text_expanded_state">Rozbaleno</string>
+    <string name="TextFiltersDialog__plain_text_collapsed_state">Sbaleno</string>
+    <string name="TextFiltersDialog__inherited_global_title">Aktivní také z globálních filtrů</string>
+    <string name="TextFiltersDialog__inherited_global_description">Pravidla jen pro čtení spravovaná v nastavení Collie.</string>
+    <string name="TextFiltersDialog__inherited_rule_cd">Globální filtr %1$s (jen pro čtení)</string>
+    <string name="TextFiltersDialog__save">Uložit</string>
+    <string name="TextFiltersDialog__rules">Slova a fráze</string>
+    <string name="ChatTextFiltersRow__description">Přidejte filtry pro tento chat v tomto zařízení.</string>
+    <string name="ChatTextFiltersRow__off">Vyp.</string>
+    <plurals name="ChatTextFiltersRow__active_count">
+        <item quantity="one">%d filtr</item>
+        <item quantity="few">%d filtry</item>
+        <item quantity="many">%d filtru</item>
+        <item quantity="other">%d filtrů</item>
+    </plurals>
+    <string name="ConversationTextFilters__reveal">Zobrazit filtrovanou zprávu</string>
+    <string name="ConversationTextFilters__hide_again">Znovu skrýt</string>
+</resources>

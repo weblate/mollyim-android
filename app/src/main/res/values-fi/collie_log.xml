@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieLog__title">Projektiloki</string>
+    <string name="CollieWhatsNew__tab_this_update">Tämä päivitys</string>
+    <string name="CollieWhatsNew__tab_project_log">Projektiloki</string>
+    <string name="CollieWhatsNew__see_project_log">Näytä kaikki muutokset</string>
+    <string name="CollieLog__intro">Tämän sovelluksen muutokset, uusin ensin.</string>
+    <string name="CollieLog__development_build">Kehitysversio</string>
+    <string name="CollieLog__unavailable">Tämän version julkaisutiedot eivät ole saatavilla.</string>
+    <string name="CollieLog__no_changes">Tälle versiolle ei ole listattu muutoksia.</string>
+    <string name="CollieLog__your_version">Oma versiosi</string>
+    <plurals name="CollieLog__changes">
+        <item quantity="one">%1$d muutos</item>
+        <item quantity="other">%1$d muutosta</item>
+    </plurals>
+    <string name="CollieLog__expand">Näytä muutokset</string>
+    <string name="CollieLog__collapse">Piilota muutokset</string>
+    <string name="CollieLog__details_on_github">Tiedot GitHubissa</string>
+    <string name="CollieLog__links_note">Tiedot avataan GitHubissa selaimessa, joka ei käytä Collien välityspalvelinta.</string>
+    <string name="CollieLog__topic_setup">Käyttöönotto</string>
+    <string name="CollieLog__topic_push">Push</string>
+    <string name="CollieLog__topic_notifications">Ilmoitukset</string>
+    <string name="CollieLog__topic_backups">Varmuuskopiot</string>
+    <string name="CollieLog__topic_privacy">Tietosuoja</string>
+    <string name="CollieLog__topic_security">Turvallisuus</string>
+    <string name="CollieLog__topic_updates">Päivitykset</string>
+    <string name="CollieLog__topic_settings">Asetukset</string>
+    <string name="CollieLog__topic_devices">Yhdistetyt laitteet</string>
+    <string name="CollieLog__topic_look">Ulkoasu</string>
+    <string name="CollieLog__topic_signal">Signal</string>
+    <string name="CollieLog__topic_fixes">Korjaukset</string>
+</resources>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSmartTabs__other">Outras</string>
+    <string name="CollieSmartTabs__edit_catch_all_tab">Editar lapela comodín</string>
+    <string name="CollieSmartTabs__all_chats_organized">Todas as conversas están organizadas: cada conversa coincide cunha das túas lapelas.</string>
+    <string name="CollieSmartTabs__catch_all_tab">Lapela comodín</string>
+    <string name="CollieSmartTabs__mode_all_title">Todas as conversas</string>
+    <string name="CollieSmartTabs__mode_all_description">Mostrar sempre unha lapela con todas as conversas.</string>
+    <string name="CollieSmartTabs__mode_uncategorized_title">Só conversas sen clasificar</string>
+    <string name="CollieSmartTabs__mode_uncategorized_description">Substituír “Todas as conversas” por unha lapela para as conversas que non coinciden con ningunha outra.</string>
+    <string name="CollieSmartTabs__tab_name">Nome da lapela</string>
+    <string name="CollieSmartTabs__tab_name_count">%1$d / %2$d</string>
+    <string name="CollieSmartTabs__clear_tab_name">Limpar nome da lapela</string>
+    <string name="CollieSmartTabs__save_error">Non se puido gardar a lapela. Téntao de novo.</string>
+    <string name="CollieSmartTabs__hide_when_empty">Ocultar se está baleira</string>
+    <string name="CollieSmartTabs__hide_when_empty_description">Ocultar automaticamente esta lapela cando todas as conversas estean cubertas polas outras.</string>
+    <string name="CollieSmartTabs__unread_only_note">As lapelas de só sen ler non contan como categorías, así que as conversas non desaparecerán tras lelas.</string>
+    <string name="CollieSmartTabs__shows_every_chat">Mostra todas as conversas</string>
+    <string name="CollieSmartTabs__uncategorized_hides_when_empty">Sen clasificar · Ocúltase se está baleira</string>
+    <string name="CollieSmartTabs__uncategorized_chats">Conversas sen clasificar</string>
+    <string name="CollieSmartTabs__hidden_zero">Oculta (0)</string>
+    <string name="CollieSmartTabs__summary_separator">" · "</string>
+    <string name="CollieSmartTabs__summary_direct">Mensaxes directas</string>
+    <string name="CollieSmartTabs__summary_groups">Grupos</string>
+    <string name="CollieSmartTabs__summary_groups_max">Grupos (≤ %1$d)</string>
+    <string name="CollieSmartTabs__summary_groups_min">Grupos (%1$d+)</string>
+    <string name="CollieSmartTabs__summary_groups_range">Grupos (%1$d–%2$d)</string>
+    <string name="CollieSmartTabs__summary_included">+%1$d incluídas</string>
+    <string name="CollieSmartTabs__summary_excluded">−%1$d excluídas</string>
+    <string name="CollieSmartTabs__summary_unread_only">Só sen ler</string>
+    <string name="CollieSmartTabs__automatic_rules">Regras automáticas</string>
+    <string name="CollieSmartTabs__advanced_rules">Regras avanzadas</string>
+    <string name="CollieSmartTabs__simple_rules">Regras sinxelas</string>
+    <string name="CollieSmartTabs__direct_messages">Mensaxes directas</string>
+    <string name="CollieSmartTabs__group_chats">Grupos</string>
+    <string name="CollieSmartTabs__groups_none">Ningún</string>
+    <string name="CollieSmartTabs__groups_all">Todos os grupos</string>
+    <string name="CollieSmartTabs__groups_small">Grupos pequenos</string>
+    <string name="CollieSmartTabs__groups_large">Grupos grandes</string>
+    <string name="CollieSmartTabs__groups_custom">Intervalo personalizado</string>
+    <string name="CollieSmartTabs__up_to">Ata</string>
+    <string name="CollieSmartTabs__members">membros</string>
+    <string name="CollieSmartTabs__or_more_members">ou máis membros</string>
+    <string name="CollieSmartTabs__min">Mínimo</string>
+    <string name="CollieSmartTabs__max">Máximo</string>
+    <string name="CollieSmartTabs__error_below_minimum">Introduce 2 ou máis membros</string>
+    <string name="CollieSmartTabs__error_min_above_max">O mínimo non pode superar o máximo</string>
+    <plurals name="CollieSmartTabs__matches_d_chats">
+        <item quantity="one">Coincide %1$d conversa (directas: %2$d, grupos: %3$d)</item>
+        <item quantity="other">Coinciden %1$d conversas (directas: %2$d, grupos: %3$d)</item>
+    </plurals>
+    <string name="CollieSmartTabs__always_include">Incluír sempre</string>
+    <string name="CollieSmartTabs__always_include_description">Incluír conversas concretas aínda que non coincidan coas regras de arriba.</string>
+    <string name="CollieSmartTabs__always_exclude">Excluír sempre</string>
+    <string name="CollieSmartTabs__always_exclude_description">Excluír conversas concretas aínda que coincidan coas regras de arriba.</string>
+    <string name="CollieSmartTabs__filters">Filtros</string>
+</resources>

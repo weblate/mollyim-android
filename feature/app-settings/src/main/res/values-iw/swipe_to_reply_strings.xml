@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSwipeToReply__title">החלקה למענה</string>
+    <string name="CollieSwipeToReply__left">החלקה שמאלה</string>
+    <string name="CollieSwipeToReply__right">החלקה ימינה</string>
+    <string name="CollieSwipeToReply__left_short">שמאל</string>
+    <string name="CollieSwipeToReply__right_short">ימין</string>
+</resources>

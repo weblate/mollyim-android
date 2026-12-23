@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="SettingsImport__prune">早于 %1$s 天的消息将在下次自动清理时删除。</string>
+    <string name="SettingsImport__direct">流量将直接连接，不使用代理。</string>
+    <string name="SettingsImport__orbot">流量将立即经由 Orbot 路由，请确认 Orbot 正在运行。</string>
+    <string name="SettingsImport__socks">流量将立即经由 %1$s:%2$s 路由，请确认您的代理正在运行。</string>
+    <string name="SettingsImport__delivery">通知投递将切换至 %1$s，导入后请检查您的连接。</string>
+    <string name="SettingsImport__round_sync">备份完成后将触发此手机的 Round Sync 任务。</string>
+    <string name="SettingsImport__round_sync_setup">请安装 Round Sync 并选择一个本地任务以开始同步。</string>
+    <string name="SettingsImport__wipe_logs">现有调试日志将被删除。</string>
+    <string name="SettingsImport__backup_auth">查看或更改备份密钥将不再需要验证手机锁屏。</string>
+    <string name="SettingsImport__biometrics">生物识别锁将被关闭。</string>
+    <string name="SettingsImport__dormant">在您于此手机上开启口令锁之前，此策略将保持未生效状态。</string>
+    <string name="SettingsImport__translation">翻译功能会将聊天文字分享给此手机上经验证的翻译提供商。</string>
+    <string name="SettingsImport__on_demand">更改通话引擎的启动时机。</string>
+    <string name="SettingsImport__enable_calls">将在此设备上重新启用通话。请确认您希望解除通话限制。</string>
+    <string name="SettingsImport__allow_calls">将允许来电并结束当前通话。请确认您希望授予此权限。</string>
+    <string name="SettingsImport__end_call">更改通话权限会结束当前通话。</string>
+</resources>

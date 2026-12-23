@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieAttachmentRemoval_action">இணைப்புகளை அகற்று, செய்திகளை வை</string>
+    <string name="CollieAttachmentRemoval_short_action">கோப்புகளை அகற்று</string>
+    <string name="CollieAttachmentRemoval_confirm">இணைப்புகளை அகற்றவா?</string>
+    <plurals name="CollieAttachmentRemoval_confirmation">
+        <item quantity="one">இந்தச் சாதனத்தில் இந்த இணைப்பைச் செய்தியிலிருந்து அகற்றவா? செய்தி, உரை மற்றும் எதிர்வினைகள் அகற்றப்பட்ட குறிப்புடன் இருக்கும்.\n\nஇதை இங்கு செயல்தவிர்க்க முடியாது. பிற சாதனங்கள், பிற செய்திகள், திருத்த வரலாறு மற்றும் உள்ள காப்புப்பிரதிகளில் உள்ள நகல்கள் பாதுகாக்கப்படும்.</item>
+        <item quantity="other">இந்தச் சாதனத்தில் இந்த %1$d இணைப்புகளை அவற்றின் செய்திகளிலிருந்து அகற்றவா? செய்திகள், உரை மற்றும் எதிர்வினைகள் அகற்றப்பட்ட குறிப்புகளுடன் இருக்கும்.\n\nஇதை இங்கு செயல்தவிர்க்க முடியாது. பிற சாதனங்கள், பிற செய்திகள், திருத்த வரலாறு மற்றும் உள்ள காப்புப்பிரதிகளில் உள்ள நகல்கள் பாதுகாக்கப்படும்.</item>
+    </plurals>
+    <string name="CollieAttachmentRemoval_remove">இணைப்புகளை அகற்று</string>
+    <string name="CollieAttachmentRemoval_progress">இணைப்புகள் அகற்றப்படுகின்றன</string>
+    <string name="CollieAttachmentRemoval_complete">செய்திகள் வைக்கப்பட்டன</string>
+    <string name="CollieAttachmentRemoval_partial">சில இணைப்புகள் வைக்கப்பட்டன</string>
+    <string name="CollieAttachmentRemoval_error">இணைப்புகளை அகற்ற முடியவில்லை</string>
+    <string name="CollieAttachmentRemoval_result">%2$d-இல் %1$d இணைப்புகள் அகற்றப்பட்டன. செய்திகளும் உரையும் பாதுகாக்கப்பட்டன.</string>
+    <string name="CollieAttachmentRemoval_skipped">%1$d இணைப்புகள் ஏற்கனவே அகற்றப்பட்டன அல்லது தகுதியற்றவை. %2$d அகற்ற முடியவில்லை. மீதமுள்ளவற்றைத் தேர்ந்தெடுத்து மீண்டும் முயலலாம்.</string>
+    <string name="CollieAttachmentRemoval_removed">இணைப்பு அகற்றப்பட்டது</string>
+    <string name="CollieAttachmentRemoval_removed_short">அகற்றப்பட்டது</string>
+    <string name="CollieAttachmentRemoval_interrupted">செயல் நின்றது</string>
+    <string name="CollieAttachmentRemoval_interrupted_message">முடிவைக் காட்டும் முன்பே செயல் நின்றது. சில உருப்படிகள் ஏற்கனவே அகற்றப்பட்டிருக்கலாம். மீண்டும் முயலும் முன் மீதமுள்ள ஊடகங்களைப் பார்க்கவும்.</string>
+    <string name="CollieAttachmentRemoval_removed_explanation">இந்தச் சாதனத்தில் இந்தச் செய்தியின் இணைப்பு அகற்றப்பட்டது. செய்தியும் உரையும் பாதுகாக்கப்பட்டன.</string>
+    <string name="CollieAttachmentRemoval_unavailable">இந்த இணைப்பை இப்போது அகற்ற முடியாது. செய்தி மாற்றப்படவில்லை.</string>
+    <string name="CollieAttachmentRemoval_success">இணைப்பு அகற்றப்பட்டது. செய்தியும் உரையும் வைக்கப்பட்டன.</string>
+    <string name="CollieAttachmentRemoval_delete_error">சில உருப்படிகளை நீக்க முடியவில்லை. மீண்டும் முயலும் முன் மீதமுள்ள ஊடகங்களைப் பார்க்கவும்.</string>
+</resources>

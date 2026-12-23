@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieHowlDebugLog__upload_action">شىفىرلىق يۈكلەش</string>
+    <string name="CollieHowlDebugLog__dialog_title">شىفىرلىق سازلاش خاتىرىسىنى يۈكلەش</string>
+    <string name="CollieHowlDebugLog__dialog_message">شەخسىي ئۇچۇرلىرى تازىلانغان سازلاش خاتىرىڭىز سەپلەنگەن Collie Howl يۈكلەش ساندۇقىغا (ئەڭ كۆپ 5 MiB) يۈكلىنىشتىن بۇرۇن بۇ ئۈسكۈنىدە gzip قىلىپ پىرىسلىنىپ، age v1 (X25519) بىلەن شىفىرلىنىدۇ.</string>
+    <string name="CollieHowlDebugLog__endpoint_hint">ساندۇق ئادرېسى (HTTPS)</string>
+    <string name="CollieHowlDebugLog__recipient_hint">تاپشۇرۇۋالغۇچىنىڭ age ئاممىۋى ئاچقۇچى (age1…)</string>
+    <string name="CollieHowlDebugLog__key_id_hint">ئاچقۇچ كىملىكى (ئىختىيارى؛ كۆڭۈلدىكىسى تاپشۇرۇۋالغۇچى)</string>
+    <string name="CollieHowlDebugLog__upload_confirm">شىفىرلاپ يۈكلەش</string>
+    <string name="CollieHowlDebugLog__receipt_title">شىفىرلىق سازلاش خاتىرىسى يۈكلەندى</string>
+    <string name="CollieHowlDebugLog__receipt_subtitle">ۋاقتى توشىدۇ: %1$s · %2$s</string>
+    <string name="CollieHowlDebugLog__copy_id">كىملىكنى كۆچۈر</string>
+    <string name="CollieHowlDebugLog__copy_receipt">تەپسىلاتنى كۆچۈر</string>
+    <string name="CollieHowlDebugLog__clipboard_id_label">Howl سازلاش خاتىرىسى تالون كىملىكى</string>
+    <string name="CollieHowlDebugLog__clipboard_details_label">Howl سازلاش خاتىرىسى تالونى</string>
+    <string name="CollieHowlDebugLog__error_invalid_config">ئىناۋەتلىك HTTPS يۈكلەش ساندۇقى تور ئادرېسى، age1… تاپشۇرۇۋالغۇچى ئاممىۋى ئاچقۇچى ۋە ئاچقۇچ كىملىكى كىرگۈزۈڭ.</string>
+    <string name="CollieHowlDebugLog__error_too_large">شىفىرلىق سازلاش خاتىرىسى 5 MiB يۈكلەش چېكىدىن ئېشىپ كەتتى. ئۇنىڭ ئورنىغا يەرلىكتە ساقلاڭ ياكى ھەمبەھىرلەڭ.</string>
+    <string name="CollieHowlDebugLog__error_redirect">يۈكلەش ساندۇقى تور ئادرېسى HTTP قايتا نىشانلاش قايتۇرغاچقا يۈكلەش رەت قىلىندى.</string>
+    <string name="CollieHowlDebugLog__error_rate_limited">يۈكلەش ساندۇقى بۇ يۈكلەشنىڭ سۈرئىتىنى چەكلىدى. سەل كۈتۈپ قايتا سىناڭ.</string>
+    <string name="CollieHowlDebugLog__error_quota">يۈكلەش ساندۇقىنىڭ ساقلاش بوشلۇقى تولدى. ئۇنىڭ ئورنىغا سازلاش خاتىرىسىنى يەرلىكتە ساقلاڭ ياكى ھەمبەھىرلەڭ.</string>
+    <string name="CollieHowlDebugLog__error_network">Collie نىڭ تور تەڭشەكلىرى بىلەن يۈكلەش ساندۇقىغا ئۇلىنالمىدى. قايتا سىناڭ.</string>
+    <string name="CollieHowlDebugLog__error_upload">شىفىرلىق سازلاش خاتىرىسىنى يۈكلىيەلمىدى. يۈكلەش ساندۇقى تەپسىلاتىنى تەكشۈرۈپ قايتا سىناڭ.</string>
+</resources>

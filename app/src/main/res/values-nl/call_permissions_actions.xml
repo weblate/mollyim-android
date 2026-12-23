@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CallPermissions__calling_restricted">Bellen is niet beschikbaar met je huidige belrechten. Bekijk Instellingen → Collie → Extra beveiliging → Oproepen.</string>
+    <string name="CallPermissions__calling_disabled_on_device">Bellen is uitgeschakeld op dit apparaat</string>
+    <string name="CallPermissions__starting_call">Oproep starten…</string>
+</resources>

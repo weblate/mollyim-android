@@ -20,7 +20,7 @@
         <item quantity="one">%1$s, minus %2$d always excluded</item>
         <item quantity="other">%1$s, minus %2$d always excluded</item>
     </plurals>
-    <string name="CollieCriteria__list_separator">, </string>
+    <string name="CollieCriteria__list_separator">", "</string>
     <string name="CollieCriteria__unsupported_condition">an unsupported condition</string>
 
     <!-- Operators. %1$s is the field, %2$s and %3$s are values. -->
@@ -157,6 +157,7 @@
     <string name="CollieRuleBuilder__sort_soonest_expiring">Expiring soonest</string>
     <string name="CollieRuleBuilder__sort_most_friends_shared">Shared by most friends</string>
     <string name="CollieRuleBuilder__sort_nearest_to_area">Nearest to area</string>
+    <!-- The total picks the plural form, so "one" can be 0 of 1. Keep both numbers. -->
     <plurals name="CollieRuleBuilder__matches_chats">
         <item quantity="one">Matches %1$d of %2$d chat</item>
         <item quantity="other">Matches %1$d of %2$d chats</item>

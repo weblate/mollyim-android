@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupHub__title">Хабы групп</string>
+    <string name="GroupHub__for_general">Хаб групп</string>
+    <string name="GroupHub__new">Новый хаб</string>
+    <string name="GroupHub__edit_rooms">Изменить комнаты</string>
+    <string name="GroupHub__edit_rooms_for">Изменить комнаты для %1$s</string>
+    <string name="GroupHub__only_on_this_device">Только на этом устройстве</string>
+    <string name="GroupHub__empty_title">Объединяйте связанные группы</string>
+    <string name="GroupHub__empty_body">Объедините связанные чаты под одной главной группой для быстрого переключения.</string>
+    <string name="GroupHub__empty_body_no_groups">Вступите в групповой чат, чтобы создать хаб групп.</string>
+    <string name="GroupHub__general">Общий</string>
+    <string name="GroupHub__rooms">Комнаты</string>
+    <string name="GroupHub__choose_general_hint">Выберите главную группу для этого хаба. Только на этом устройстве.</string>
+    <string name="GroupHub__choose_rooms_hint">Выберите комнаты, которые будут открываться из «%1$s». Только на этом устройстве.</string>
+    <string name="GroupHub__search_groups">Найти группу</string>
+    <string name="GroupHub__clear_search">Очистить поиск</string>
+    <string name="GroupHub__no_search_matches">Подходящих групп не найдено.</string>
+    <string name="GroupHub__no_other_groups">Вступите в другую группу, чтобы добавить её сюда как комнату.</string>
+    <string name="GroupHub__next">Далее</string>
+    <string name="GroupHub__no_rooms">Комнаты не добавлены</string>
+    <string name="GroupHub__no_available_general">Выберите активную группу Signal без хаба.</string>
+    <string name="GroupHub__unnamed">Группа без названия</string>
+    <string name="GroupHub__group_unavailable">Группа недоступна</string>
+    <string name="GroupHub__general_unavailable">«Общий» недоступен для публикации.</string>
+    <string name="GroupHub__save">Сохранить</string>
+    <string name="GroupHub__remove">Удалить хаб</string>
+    <string name="GroupHub__remove_body">Удалить этот хаб с вашего устройства? Группы и их сообщения останутся в чатах.</string>
+    <string name="GroupHub__back">Назад</string>
+    <string name="GroupHub__retry">Повторить попытку</string>
+    <string name="GroupHub__refresh_failed">Не удалось обновить хабы групп.</string>
+    <string name="GroupHub__error">Не удалось загрузить или обновить хабы групп.</string>
+    <string name="GroupHub__share">Поделиться каталогом</string>
+    <string name="GroupHub__destination">Чат «Общий»: %1$s</string>
+    <string name="GroupHub__share_description">Выберите названия и ссылки групп для публикации в «Общем». Любой, кто получит ссылку, сможет воспользоваться ею согласно настройкам вступления группы.</string>
+    <string name="GroupHub__include_link">Включить ссылку-приглашение</string>
+    <string name="GroupHub__no_link">Нет активной ссылки-приглашения</string>
+    <string name="GroupHub__preview">Предпросмотр каталога</string>
+    <string name="GroupHub__directory_heading">Каталог групп</string>
+    <string name="GroupHub__send_description">Откройте «Общий», чтобы отправить это как сообщение. Действует таймер исчезающих сообщений чата «Общий».</string>
+    <string name="GroupHub__open_composer">Открыть поле ввода в «Общем»</string>
+    <string name="GroupHub__edit_entries">Изменить список</string>
+    <string name="GroupHub__draft_exists">В чате «Общий» уже есть черновик. Сначала отправьте или удалите его.</string>
+    <string name="GroupHub__directory_changed">Одна из групп изменилась. Выберите пункты снова для предпросмотра актуального каталога.</string>
+    <string name="GroupHub__unconfigured_subtitle">Объединяйте связанные группы на этом устройстве</string>
+    <plurals name="GroupHub__linked_rooms_subtitle">
+        <item quantity="one">%1$d связанная комната на этом устройстве</item>
+        <item quantity="few">%1$d связанные комнаты на этом устройстве</item>
+        <item quantity="many">%1$d связанных комнат на этом устройстве</item>
+        <item quantity="other">%1$d связанной комнаты на этом устройстве</item>
+    </plurals>
+    <string name="GroupHub__marked_unread">Не прочитано</string>
+    <plurals name="GroupHub__rooms_selected">
+        <item quantity="one">Выбрана %d комната</item>
+        <item quantity="few">Выбраны %d комнаты</item>
+        <item quantity="many">Выбрано %d комнат</item>
+        <item quantity="other">Выбрано %d комнаты</item>
+    </plurals>
+    <plurals name="GroupHub__room_count">
+        <item quantity="one">%d комната</item>
+        <item quantity="few">%d комнаты</item>
+        <item quantity="many">%d комнат</item>
+        <item quantity="other">%d комнаты</item>
+    </plurals>
+    <plurals name="GroupHub__unread_count">
+        <item quantity="one">%d непрочитанное сообщение</item>
+        <item quantity="few">%d непрочитанных сообщения</item>
+        <item quantity="many">%d непрочитанных сообщений</item>
+        <item quantity="other">%d непрочитанного сообщения</item>
+    </plurals>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupMediaSelection__title">בחירת מדיה לגיבוי הזה</string>
+    <string name="BackupMediaSelection__description">טקסט ההודעות, כיתובים, הודעות מדבקה וטפטים של צ׳אטים נשמרים. קבצי מדיה שמוחרגים יופיעו כלא זמינים לאחר השחזור.</string>
+    <string name="BackupMediaSelection__none_selected">כל סוגי המדיה שמופיעים ברשימה יישארו מחוץ לגיבוי הזה.</string>
+    <string name="BackupMediaSelection__photos">תמונות ותצוגות מקדימות</string>
+    <string name="BackupMediaSelection__videos">סרטונים</string>
+    <string name="BackupMediaSelection__audio">שמע והודעות קוליות</string>
+    <string name="BackupMediaSelection__files">קבצים אחרים</string>
+    <string name="BackupMediaSelection__connection_changed">החיבור ל־Barkup השתנה. יש לפתוח את Barkup מחדש כדי להתחיל גיבוי.</string>
+    <string name="BackupMediaSelection__queueing">מוסיף גיבוי לתור…</string>
+    <string name="BackupMediaSelection__rotation_in_progress">מפתח שחזור הגיבוי מתעדכן כעת. יש לנסות שוב כשהעדכון יסתיים.</string>
+    <string name="BackupMediaSelection__queue_failed">לא ניתן היה להוסיף את הגיבוי לתור. יש לנסות שוב.</string>
+</resources>

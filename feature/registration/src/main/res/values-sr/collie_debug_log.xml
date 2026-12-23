@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieRegistrationDebugLog__title">Извештај о грешкама</string>
+    <string name="CollieRegistrationDebugLog__body">Сачувајте копију извештаја о грешкама. По жељи га можете поделити са Collie подршком.</string>
+    <string name="CollieRegistrationDebugLog__open_debug_log">Отвори извештај о грешкама</string>
+    <string name="CollieRegistrationDebugLog__open_collie_support">Отвори Collie подршку</string>
+    <string name="CollieRegistrationDebugLog__no_thanks">Не, хвала</string>
+</resources>

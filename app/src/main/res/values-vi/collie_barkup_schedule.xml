@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupSchedule__title">Lịch và mức dùng dữ liệu</string>
+    <string name="BarkupSchedule__chip_unmetered">Không giới hạn dữ liệu</string>
+    <string name="BarkupSchedule__chip_charging">Khi đang sạc</string>
+    <string name="BarkupSchedule__chip_hours">Giờ sao lưu</string>
+    <string name="BarkupSchedule__advanced">Điều kiện nâng cao</string>
+    <string name="BarkupSchedule__start">Từ %1$s</string>
+    <string name="BarkupSchedule__end">Đến %1$s</string>
+    <string name="BarkupSchedule__local">Chờ bản sao lưu cục bộ mới</string>
+    <string name="BarkupSchedule__vpn">Cho phép VPN giới hạn dữ liệu qua Wi-Fi không giới hạn</string>
+    <string name="BarkupSchedule__manual">Sao lưu thủ công vẫn tuân theo giới hạn dữ liệu của bạn và chờ bản sao lưu cục bộ hoàn tất.</string>
+    <string name="BarkupSchedule__waiting_window">Đang chờ đến giờ sao lưu</string>
+    <string name="BarkupSchedule__waiting_local">Đang chờ bản sao lưu cục bộ</string>
+    <string name="BarkupSchedule__waiting_power">Đang chờ nguồn sạc</string>
+    <string name="BarkupSchedule__waiting_network">Đang chờ kết nối</string>
+    <string name="BarkupSchedule__waiting_metered">Đang chờ kết nối không giới hạn dữ liệu</string>
+</resources>

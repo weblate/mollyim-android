@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSearch__filters_content_description">ਸੁਨੇਹਾ ਖੋਜ ਫਿਲਟਰ</string>
+    <string name="CollieSearch__from_chip">ਵੱਲੋਂ</string>
+    <string name="CollieSearch__from_chip_active">ਵੱਲੋਂ: %1$s</string>
+    <string name="CollieSearch__from_author_title">ਭੇਜਣ ਵਾਲੇ ਵੱਲੋਂ</string>
+    <string name="CollieSearch__anyone">ਕੋਈ ਵੀ</string>
+    <string name="CollieSearch__choose_person">ਵਿਅਕਤੀ ਚੁਣੋ</string>
+    <string name="CollieSearch__date_chip">ਤਾਰੀਖ਼</string>
+    <string name="CollieSearch__date_range_active">%1$s – %2$s</string>
+    <string name="CollieSearch__date_from_active">%1$s ਤੋਂ</string>
+    <string name="CollieSearch__date_through_active">%1$s ਤੱਕ</string>
+    <string name="CollieSearch__date_last_7_days">ਪਿਛਲੇ 7 ਦਿਨ</string>
+    <string name="CollieSearch__date_last_30_days">ਪਿਛਲੇ 30 ਦਿਨ</string>
+    <string name="CollieSearch__date_range_invalid">ਸ਼ੁਰੂ ਤਾਰੀਖ਼ ਅੰਤ ਤੋਂ ਪਹਿਲਾਂ ਜਾਂ ਬਰਾਬਰ ਹੋਵੇ।</string>
+    <string name="CollieSearch__clear_chip">ਸਾਫ਼ ਕਰੋ</string>
+    <string name="CollieSearch__clear_start_date">ਸ਼ੁਰੂ ਦੀ ਤਾਰੀਖ਼ ਸਾਫ਼ ਕਰੋ</string>
+    <string name="CollieSearch__clear_end_date">ਅੰਤ ਦੀ ਤਾਰੀਖ਼ ਸਾਫ਼ ਕਰੋ</string>
+    <string name="CollieSearch__clear_author">ਭੇਜਣ ਵਾਲਾ ਸਾਫ਼ ਕਰੋ</string>
+</resources>

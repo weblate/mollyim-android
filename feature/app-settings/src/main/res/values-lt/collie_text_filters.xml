@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__text_filters">Teksto filtrai</string>
+    <string name="CollieSettings__text_filters_summary">Sutraukti žinutes su pasirinktais žodžiais ar frazėmis.</string>
+    <string name="CollieSettings__text_filters_off">Išjungta</string>
+    <plurals name="CollieSettings__text_filters_active_count">
+        <item quantity="one">%d filtras</item>
+        <item quantity="few">%d filtrai</item>
+        <item quantity="many">%d filtro</item>
+        <item quantity="other">%d filtrų</item>
+    </plurals>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieRegistrationDebugLog__title">Nhật ký gỡ lỗi</string>
+    <string name="CollieRegistrationDebugLog__body">Lưu một bản sao nhật ký gỡ lỗi. Bạn có thể chia sẻ cho bộ phận hỗ trợ Collie nếu muốn.</string>
+    <string name="CollieRegistrationDebugLog__open_debug_log">Mở nhật ký gỡ lỗi</string>
+    <string name="CollieRegistrationDebugLog__open_collie_support">Mở hỗ trợ Collie</string>
+    <string name="CollieRegistrationDebugLog__no_thanks">Không, cảm ơn</string>
+</resources>

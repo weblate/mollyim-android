@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieRegistrationDebugLog__title">Protokol ladění</string>
+    <string name="CollieRegistrationDebugLog__body">Uložte si kopii protokolu ladění. Pokud chcete, můžete ji sdílet s podporou Collie.</string>
+    <string name="CollieRegistrationDebugLog__open_debug_log">Otevřít protokol ladění</string>
+    <string name="CollieRegistrationDebugLog__open_collie_support">Otevřít podporu Collie</string>
+    <string name="CollieRegistrationDebugLog__no_thanks">Ne, díky</string>
+</resources>

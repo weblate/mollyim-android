@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupMediaSelection__title">Επίλεξε πολυμέσα για αυτό το αντίγραφο</string>
+    <string name="BackupMediaSelection__description">Το κείμενο των μηνυμάτων, οι λεζάντες, τα μηνύματα αυτοκόλλητων και οι ταπετσαρίες συνομιλιών διατηρούνται. Τα συνημμένα μηνυμάτων που εξαιρούνται εμφανίζονται ως μη διαθέσιμα μετά την επαναφορά.</string>
+    <string name="BackupMediaSelection__none_selected">Όλες οι κατηγορίες πολυμέσων μηνυμάτων που αναφέρονται θα παραλειφθούν από αυτό το αντίγραφο ασφαλείας.</string>
+    <string name="BackupMediaSelection__photos">Φωτογραφίες και προεπισκοπήσεις εικόνων</string>
+    <string name="BackupMediaSelection__videos">Βίντεο</string>
+    <string name="BackupMediaSelection__audio">Ήχος και μηνύματα φωνής</string>
+    <string name="BackupMediaSelection__files">Άλλα αρχεία</string>
+    <string name="BackupMediaSelection__connection_changed">Η σύνδεση Barkup άλλαξε. Άνοιξε ξανά το Barkup για αντίγραφο.</string>
+    <string name="BackupMediaSelection__queueing">Μπαίνει στην ουρά…</string>
+    <string name="BackupMediaSelection__rotation_in_progress">Το κλειδί ανάκτησης αντιγράφων ενημερώνεται. Ξαναπροσπάθησε μόλις ολοκληρωθεί η ενημέρωση.</string>
+    <string name="BackupMediaSelection__queue_failed">Αποτυχία προσθήκης στην ουρά. Ξαναπροσπάθησε.</string>
+</resources>

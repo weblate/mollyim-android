@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ManageStorageSettings__expire_timer_notices">タイマー変更の通知を自動削除</string>
+    <string name="ManageStorageSettings__expire_timer_notices_description">この端末では、新しい通知が設定したタイマー後に消去されます。タイマーを無効にする通知には直前のタイマーが使われます。チャットごとに変更できます。</string>
+</resources>

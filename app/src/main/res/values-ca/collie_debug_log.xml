@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieDebugLog__info_banner">Desa una còpia del registre de depuració. Si vols, pots compartir-la amb el suport de Collie.</string>
+    <string name="CollieDebugLog__open_support">Obre el suport de Collie</string>
+    <string name="CollieDebugLog__save_button">Desa el registre</string>
+    <string name="CollieDebugLog__share_button">Comparteix</string>
+    <string name="CollieDebugLog__saved_title">Registre de depuració desat</string>
+    <string name="CollieDebugLog__saved_subtitle">%1$s · %2$s</string>
+    <string name="CollieDebugLog__open_file">Obre</string>
+    <string name="CollieDebugLog__copy_name">Copia el nom</string>
+    <string name="CollieDebugLog__copied">Copiat</string>
+    <string name="CollieDebugLog__error_save">No s\'ha pogut desar el registre de depuració. Torna-ho a provar.</string>
+    <string name="CollieDebugLog__error_share">No s\'ha pogut preparar el registre de depuració per compartir-lo. Torna-ho a provar.</string>
+    <string name="CollieDebugLog__error_no_text_viewer">No hi ha cap aplicació instal·lada per obrir fitxers de text.</string>
+    <string name="CollieDebugLog__error_no_browser">No hi ha cap navegador instal·lat per obrir el suport de Collie.</string>
+    <string name="CollieDebugLog__dismiss_error">Descarta</string>
+    <string name="CollieDebugLog__share_chooser_title">Comparteix el registre</string>
+    <string name="CollieDebugLog__email_chooser_title">Envia un correu de suport</string>
+    <string name="CollieDebugLog__clipboard_label">Nom del fitxer de registre</string>
+    <string name="CollieDebugLog__self_verification_title">La verificació automàtica de claus no està disponible</string>
+    <string name="CollieDebugLog__self_verification_body">No s\'ha pogut completar la verificació automàtica de claus en aquest dispositiu. Obre el registre de depuració local per revisar-ne els detalls o contacta amb el suport de Collie.</string>
+    <string name="CollieDebugLog__open_debug_log">Obre el registre</string>
+    <string name="CollieDebugLog__no_thanks">No, gràcies</string>
+    <string name="CollieDebugLog__contact_support_title">Registre de depuració</string>
+    <string name="CollieDebugLog__contact_support_body">Desa una còpia del registre de depuració. Si vols, pots compartir-la amb el suport de Collie.</string>
+    <string name="CollieDebugLog__help_include_local_log_note">El registre de depuració es queda en aquest dispositiu fins que el comparteixis.</string>
+    <string name="CollieDebugLog__help_email_debug_log_attached">Registre de depuració adjuntat: %1$s</string>
+    <string name="CollieDebugLog__help_could_not_prepare_log">No s\'ha pogut preparar el registre de depuració. Pots desar-lo des d\'Ajuda &gt; Registre de depuració.</string>
+</resources>

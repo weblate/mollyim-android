@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__privacy">Privātums</string>
+    <string name="GroupPrivacySettings__title">Grupas</string>
+    <string name="GroupPrivacySettings__summary">Izvēlieties, kuru cilvēku jaunās pievienošanas grupām šajā ierīcē jāpārskata.</string>
+    <string name="GroupPrivacySettings__who_can_add">Kas var mani pievienot bez pārskatīšanas?</string>
+    <string name="GroupPrivacySettings__signal_default">Esošā Signal uzvedība</string>
+    <string name="GroupPrivacySettings__signal_default_description">Izmantot parastās Signal pārbaudes cilvēkiem un grupām, kurām uzticaties.</string>
+    <string name="GroupPrivacySettings__contacts">Kontakti šajā ierīcē</string>
+    <string name="GroupPrivacySettings__contacts_description">Atļaut pievienošanu no cilvēkiem, kas saglabāti šīs ierīces kontaktos. Pārējās pievienošanas jāpārskata.</string>
+    <string name="GroupPrivacySettings__selected">Tikai manis izvēlētie cilvēki</string>
+    <string name="GroupPrivacySettings__selected_description">Atļaut pievienošanu tikai no zemāk norādītajiem cilvēkiem. Visi pārējie jāpārskata.</string>
+    <string name="GroupPrivacySettings__ask">Jautāt katru reizi</string>
+    <string name="GroupPrivacySettings__ask_description">Pārskatīt katru jauno pievienošanu grupai pirms grupas izmantošanas šajā ierīcē.</string>
+    <string name="GroupPrivacySettings__local_scope">Šie iestatījumi attiecas tikai uz šo Collie instalāciju. Tie neliedz kādam pievienot jūsu kontu pakalpojumā un nemaina saistīto ierīču darbību.</string>
+    <string name="GroupPrivacySettings__review_scope">Pārskatīšanai aizturētās grupas paliek aizturētas, mainot šo iestatījumu. Atveriet grupu, lai to pārskatītu. Uzaicinājumiem, kuri jau jāapstiprina ar „Pieņemt“, joprojām nepieciešams jūsu apstiprinājums, pat no jūsu izvēlēta cilvēka.</string>
+    <string name="GroupPrivacySettings__contacts_permission">Piekļuve kontaktiem ir izslēgta. Collie nevar pārbaudīt, kas ir saglabāts šajā ierīcē, tāpēc jaunās pievienošanas jāpārskata. Piekļuvi kontaktiem varat atļaut Android lietotņu atļaujās.</string>
+    <string name="GroupPrivacySettings__unknown_actor">Ja Collie nevar noteikt, kas jūs pievienoja, grupa jāpārskata. Personas izvēle nekad neatsver bloķēšanu.</string>
+    <string name="GroupPrivacySettings__chosen_people">Izvēlētie cilvēki</string>
+    <string name="GroupPrivacySettings__choose_people">Izvēlēties cilvēkus</string>
+    <string name="GroupPrivacySettings__choose_people_description">Pievienojiet reģistrētus cilvēkus, kurus pazīstat. Varat tos noņemt zemāk.</string>
+    <string name="GroupPrivacySettings__empty_list">Nav izvēlēts neviens cilvēks. Jaunās pievienošanas grupām jāpārskata.</string>
+    <string name="GroupPrivacySettings__unavailable_person">Nepieejams kontakts</string>
+    <string name="GroupPrivacySettings__contact_details_unavailable">Kontaktinformācija nav pieejama</string>
+    <string name="GroupPrivacySettings__person_ineligible">Pašlaik neatbilst nosacījumiem. Šīs personas pievienošanas joprojām jāpārskata.</string>
+    <string name="GroupPrivacySettings__remove_person">Noņemt %1$s no izvēlētajiem</string>
+    <string name="GroupPrivacySettings__loading">Ielādē grupu iestatījumus…</string>
+    <string name="GroupPrivacySettings__saving">Saglabā…</string>
+    <string name="GroupPrivacySettings__load_failed">Neizdevās ielādēt grupu iestatījumus. Mēģiniet vēlreiz.</string>
+    <string name="GroupPrivacySettings__save_failed">Neizdevās saglabāt izmaiņas. Joprojām tiek rādīts iepriekšējais iestatījums.</string>
+    <string name="GroupPrivacySettings__retry">Mēģināt vēlreiz</string>
+    <string name="ChooseGroupPeople__description">Izvēlieties reģistrētus cilvēkus, kas drīkst jūs pievienot bez pārskatīšanas, kad ir ieslēgta opcija „Tikai manis izvēlētie cilvēki“. Tas viņiem nenosūta ziņu.</string>
+    <string name="ChooseGroupPeople__add">Pievienot cilvēkus</string>
+    <plurals name="ChooseGroupPeople__selected">
+        <item quantity="zero">Izvēlēti cilvēki: %1$d</item>
+        <item quantity="one">Izvēlēts %1$d cilvēks</item>
+        <item quantity="other">Izvēlēti %1$d cilvēki</item>
+    </plurals>
+    <string name="ChooseGroupPeople__ineligible">Izvēlieties reģistrētu personu ar zināmu Signal identitāti. Bloķētas vai slēptas personas, savu kontu un grupas nevar pievienot.</string>
+    <string name="ChooseGroupPeople__identity_changed">Izvēlētās personas identitāte vai pieejamība mainījās. Atgriezieties un izvēlieties vēlreiz. Neviens netika pievienots.</string>
+    <string name="ChooseGroupPeople__save_failed">Neizdevās apstiprināt izmaiņu saglabāšanu. Atgriezieties, lai pārlādētu sarakstu pirms atkārtota mēģinājuma.</string>
+</resources>

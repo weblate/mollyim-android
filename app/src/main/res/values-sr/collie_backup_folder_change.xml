@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupFolderChange__changed">Нове резервне копије ће се чувати у овом фолдеру. Раније резервне копије остају у старом фолдеру.</string>
+    <string name="BackupFolderChange__changed_round_sync">Нове резервне копије ће се чувати у овом фолдеру. Раније резервне копије остају у старом фолдеру. Ажурирајте Round Sync задатак да копира из новог фолдера.</string>
+    <string name="BackupFolderChange__failed">Collie не може да чува у том фолдеру. Фолдер за резервне копије није промењен.</string>
+</resources>

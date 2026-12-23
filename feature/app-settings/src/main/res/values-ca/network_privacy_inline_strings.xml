@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="network_privacy_inline__not_checked">No s\'ha executat cap prova de connexió.</string>
+    <string name="network_privacy_inline__checking">S\'està comprovant la connexió…</string>
+    <string name="network_privacy_inline__checking_through_proxy">S\'està comprovant a través del servidor intermediari…</string>
+    <string name="network_privacy_inline__test_succeeded">La prova de connexió ha funcionat.</string>
+    <string name="network_privacy_inline__test_failed">La prova de connexió ha fallat. Revisa els ajustos de xarxa i del servidor intermediari.</string>
+    <string name="network_privacy_inline__proxy_not_configured">Sense servidor intermediari</string>
+    <string name="network_privacy_inline__proxy_orbot_configured">Orbot configurat</string>
+    <string name="network_privacy_inline__proxy_socks5_configured">SOCKS5 configurat a %1$s:%2$d</string>
+</resources>

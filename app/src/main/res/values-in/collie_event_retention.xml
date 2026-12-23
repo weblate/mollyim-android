@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TimerNoticeRetention__title">Info ubah pengatur waktu</string>
+    <string name="TimerNoticeRetention__description">Ini hanya berlaku untuk pemberitahuan baru di perangkat ini. Pemberitahuan yang mematikan pengatur waktu menggunakan pengatur waktu sebelumnya.</string>
+    <string name="TimerNoticeRetention__device_default">Gunakan default perangkat</string>
+    <string name="TimerNoticeRetention__device_default_summary">Gunakan default perangkat · %1$s</string>
+    <string name="TimerNoticeRetention__device_default_short">Default</string>
+    <string name="TimerNoticeRetention__keep">Simpan pemberitahuan</string>
+    <string name="TimerNoticeRetention__keep_short">Simpan</string>
+    <string name="TimerNoticeRetention__expire">Hapus otomatis pemberitahuan</string>
+    <string name="TimerNoticeRetention__expire_short">Kedaluwarsa</string>
+</resources>

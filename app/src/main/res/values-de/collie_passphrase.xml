@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ColliePassphrasePrompt__recovery_guidance">Falls das Entsperren weiterhin fehlschlägt, speichere ein Diagnoseprotokoll oder kontaktiere den Support.</string>
+</resources>

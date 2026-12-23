@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupMediaSelection__title">Bu yedek için medya seç</string>
+    <string name="BackupMediaSelection__description">Mesaj metinleri, başlıklar, çıkartma mesajları ve sohbet duvar kağıtları korunur. Hariç tutulan mesaj ekleri geri yüklemeden sonra kullanılamaz olarak görünür.</string>
+    <string name="BackupMediaSelection__none_selected">Listelenen tüm mesaj medyası kategorileri bu yedeğin dışında bırakılacak.</string>
+    <string name="BackupMediaSelection__photos">Fotoğraflar ve görsel önizlemeleri</string>
+    <string name="BackupMediaSelection__videos">Videolar</string>
+    <string name="BackupMediaSelection__audio">Ses ve sesli mesajlar</string>
+    <string name="BackupMediaSelection__files">Diğer dosyalar</string>
+    <string name="BackupMediaSelection__connection_changed">Barkup bağlantısı değişti. Yedekleme başlatmak için Barkup\'ı yeniden aç.</string>
+    <string name="BackupMediaSelection__queueing">Yedekleme sıraya alınıyor…</string>
+    <string name="BackupMediaSelection__rotation_in_progress">Yedek kurtarma anahtarı güncelleniyor. Güncelleme bitince tekrar dene.</string>
+    <string name="BackupMediaSelection__queue_failed">Yedekleme sıraya alınamadı. Tekrar dene.</string>
+</resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieLog__title">Log proyek</string>
+    <string name="CollieWhatsNew__tab_this_update">Pembaruan ini</string>
+    <string name="CollieWhatsNew__tab_project_log">Log proyek</string>
+    <string name="CollieWhatsNew__see_project_log">Lihat semua perubahan</string>
+    <string name="CollieLog__intro">Perubahan di aplikasi ini, dari yang terbaru.</string>
+    <string name="CollieLog__development_build">Build pengembangan</string>
+    <string name="CollieLog__unavailable">Catatan rilis untuk versi ini tidak tersedia.</string>
+    <string name="CollieLog__no_changes">Belum ada perubahan yang tercantum untuk build ini.</string>
+    <string name="CollieLog__your_version">Versi Anda</string>
+    <plurals name="CollieLog__changes">
+        <item quantity="other">%1$d perubahan</item>
+    </plurals>
+    <string name="CollieLog__expand">Tampilkan perubahan</string>
+    <string name="CollieLog__collapse">Sembunyikan perubahan</string>
+    <string name="CollieLog__details_on_github">Detail di GitHub</string>
+    <string name="CollieLog__links_note">Detail dibuka di GitHub lewat browser Anda, tanpa memakai proxy Collie.</string>
+    <string name="CollieLog__topic_setup">Penyiapan</string>
+    <string name="CollieLog__topic_push">Push</string>
+    <string name="CollieLog__topic_notifications">Notifikasi</string>
+    <string name="CollieLog__topic_backups">Cadangan</string>
+    <string name="CollieLog__topic_privacy">Privasi</string>
+    <string name="CollieLog__topic_security">Keamanan</string>
+    <string name="CollieLog__topic_updates">Pembaruan</string>
+    <string name="CollieLog__topic_settings">Pengaturan</string>
+    <string name="CollieLog__topic_devices">Perangkat Terhubung</string>
+    <string name="CollieLog__topic_look">Tampilan</string>
+    <string name="CollieLog__topic_signal">Signal</string>
+    <string name="CollieLog__topic_fixes">Perbaikan</string>
+</resources>

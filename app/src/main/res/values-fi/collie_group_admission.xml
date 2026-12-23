@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupAdmission__refresh_membership">Tarkista jäsenet</string>
+    <string name="MessageRequestBottomView_group_admission_checking">Ryhmäkutsuasetuksesi pitävät tämän ryhmän odottamassa, kunnes sen jäsenet on tarkistettu. Tarkista jäsenet nähdäksesi, ketä ryhmässä on, ennen kuin liityt.</string>
+    <string name="MessageRequestBottomView_group_admission_review">Ryhmäkutsuasetuksesi jättivät tämän ryhmän odottamaan tarkistusta. Hyväksy liittyäksesi ja jakaaksesi nimesi ja kuvasi sen jäsenten kanssa.</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="SettingsImport__prune">Poruke starije od %1$s dana bit će uklonjene pri sljedećem čišćenju.</string>
+    <string name="SettingsImport__direct">Promet će ići izravno bez proxyja.</string>
+    <string name="SettingsImport__orbot">Promet će se odmah usmjeriti kroz Orbot. Provjerite je li pokrenut.</string>
+    <string name="SettingsImport__socks">Promet će se odmah usmjeriti kroz %1$s:%2$s. Provjerite je li vaš proxy pokrenut.</string>
+    <string name="SettingsImport__delivery">Isporuka obavijesti prebacit će se na %1$s. Provjerite vezu nakon uvoza.</string>
+    <string name="SettingsImport__round_sync">Sigurnosne kopije pokretat će zadatak u Round Syncu na ovom telefonu.</string>
+    <string name="SettingsImport__round_sync_setup">Instalirajte Round Sync i odaberite lokalni zadatak za početak sinkronizacije.</string>
+    <string name="SettingsImport__wipe_logs">Postojeći zapisnici pogrešaka bit će izbrisani.</string>
+    <string name="SettingsImport__backup_auth">Ključ sigurnosne kopije više neće zahtijevati zaključavanje zaslona telefona.</string>
+    <string name="SettingsImport__biometrics">Biometrijsko zaključavanje zaslona bit će isključeno.</string>
+    <string name="SettingsImport__dormant">Ovo pravilo ostat će neaktivno dok ne uključite zaključavanje lozinkom na ovom telefonu.</string>
+    <string name="SettingsImport__translation">Prijevod će dijeliti tekst razgovora s provjerenim pružateljem prijevoda na ovom telefonu.</string>
+    <string name="SettingsImport__on_demand">Mijenja trenutak pokretanja sustava za pozive.</string>
+    <string name="SettingsImport__enable_calls">Ponovno uključuje pozive na ovom uređaju. Potvrdite da želite ukinuti ograničenje poziva.</string>
+    <string name="SettingsImport__allow_calls">Dopušta dolazne pozive i prekida svaki aktivni poziv. Potvrdite da želite dati ovo dopuštenje.</string>
+    <string name="SettingsImport__end_call">Promjena dopuštenja za pozive prekida svaki aktivni poziv.</string>
+</resources>

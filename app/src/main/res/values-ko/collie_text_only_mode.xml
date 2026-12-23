@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ChatTextOnlyMode__title">텍스트 전용 모드</string>
+    <string name="ChatTextOnlyMode__description">미디어 자동 다운로드를 차단하고, 미디어를 열기 전에 확인하며, 첨부 및 음성 메모 버튼을 숨깁니다.</string>
+    <string name="ChatTextOnlyMode__composer_hint">텍스트 전용 메시지</string>
+    <string name="ChatTextOnlyMode__confirm_download_title">텍스트 전용 대화에서 미디어를 다운로드할까요?</string>
+    <string name="ChatTextOnlyMode__confirm_download_message">미디어 자동 다운로드와 디코딩을 피하기 위해 이 대화에 텍스트 전용 모드가 켜져 있습니다. 그래도 이 첨부파일을 다운로드할까요?</string>
+    <string name="ChatTextOnlyMode__confirm_download_action">다운로드</string>
+    <string name="ChatTextOnlyMode__confirm_open_title">텍스트 전용 대화에서 미디어를 열까요?</string>
+    <string name="ChatTextOnlyMode__confirm_open_message">미디어 디코딩을 줄이기 위해 이 대화에 텍스트 전용 모드가 켜져 있습니다. 그래도 이 미디어를 열까요?</string>
+    <string name="ChatTextOnlyMode__confirm_open_action">열기</string>
+    <string name="ChatTextOnlyMode__media_blocked_toast">이 대화에 텍스트 전용 모드가 켜져 있습니다.</string>
+</resources>

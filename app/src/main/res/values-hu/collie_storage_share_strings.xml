@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StorageShare_no_selected_items_can_be_shared">A kiválasztott elemek egyike sem osztható meg.</string>
+    <string name="StorageShare_some_selected_items_can_be_shared">A kiválasztott elemek közül csak %1$d / %2$d osztható meg.</string>
+    <string name="StorageShare_share">Megosztás</string>
+</resources>

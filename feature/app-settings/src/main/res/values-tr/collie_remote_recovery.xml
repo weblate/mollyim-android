@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RemoteRecoverySettings__title">Uzaktan kilitleme ve silme</string>
+    <string name="RemoteRecoverySettings__summary">Collie\'yi bilgisayarından kilitle veya verilerini sil.</string>
+    <string name="RemoteRecoverySettings__description">Bu telefonu kaybedersen Collie\'yi kilitlemek veya tüm verilerini silmek için bilgisayarında Collie Pack\'i kullan. Bu, telefonun Signal bağlantısını kestikten sonra da çalışır.</string>
+    <string name="RemoteRecoverySettings__auth_prompt">Uzaktan kilitleme ve silmeyi değiştirmek için kilidi aç</string>
+    <string name="RemoteRecoverySettings__scan">Collie Pack\'teki kodu tara</string>
+    <string name="RemoteRecoverySettings__scan_summary">Collie Pack\'te Uzaktan kilitleme ve silme bölümünü açıp Telefon ekle\'yi seç.</string>
+    <string name="RemoteRecoverySettings__enter_key">Bunun yerine kod gir</string>
+    <string name="RemoteRecoverySettings__key_dialog_title">Collie Pack kodu</string>
+    <string name="RemoteRecoverySettings__key_dialog_label">Kod</string>
+    <string name="RemoteRecoverySettings__invalid_key">Bu, Collie Pack\'ten alınmış bir kod değil.</string>
+    <string name="RemoteRecoverySettings__key_dialog_action">Eşleştir</string>
+    <string name="RemoteRecoverySettings__old_pairing">Bu telefon hâlâ önceki kurulumu kullanıyor. O kurulumu değiştirmek için tekrar eşleştir.</string>
+    <string name="RemoteRecoverySettings__status_choose">Eşleştirildi. Bilgisayarının neler yapabileceğini seç.</string>
+    <string name="RemoteRecoverySettings__status_address">Bildirim uygulamandan bir adres bekleniyor.</string>
+    <string name="RemoteRecoverySettings__status_approve">Bu telefonu Collie Pack\'te onayla. Aynı telefon kodunu gösterdiğini kontrol et.</string>
+    <string name="RemoteRecoverySettings__status_ready">Hazır</string>
+    <string name="RemoteRecoverySettings__status_title">Durum</string>
+    <string name="RemoteRecoverySettings__phone_code">Telefon kodu</string>
+    <string name="RemoteRecoverySettings__computer_code">Bilgisayar kodu</string>
+    <string name="RemoteRecoverySettings__lock_title">Uzaktan kilitleme</string>
+    <string name="RemoteRecoverySettings__lock_summary">Collie\'yi kilitle. Parolan onu tekrar açar.</string>
+    <string name="RemoteRecoverySettings__lock_requires_passphrase">Önce Gizlilik ayarlarında parola kilidini aç.</string>
+    <string name="RemoteRecoverySettings__erase_title">Uzaktan silme</string>
+    <string name="RemoteRecoverySettings__erase_summary">Bu telefondaki tüm Collie verilerini kalıcı olarak sil.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_title">Uzaktan silme açılsın mı?</string>
+    <string name="RemoteRecoverySettings__erase_confirm_body">Bilgisayarın burada sormadan bu telefondaki tüm Collie mesajlarını, anahtarlarını ve ayarlarını silebilecek. Bu işlem geri alınamaz. Signal yedeği ayrıdır ve senin için oluşturulmaz.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_action">İzin ver</string>
+    <string name="RemoteRecoverySettings__copy_details">Eşleştirme ayrıntılarını kopyala</string>
+    <string name="RemoteRecoverySettings__copy_details_summary">Telefon orada görünmezse bunları Collie Pack\'e yapıştır.</string>
+    <string name="RemoteRecoverySettings__copied">Kopyalandı</string>
+    <string name="RemoteRecoverySettings__remove">Eşleştirmeyi kaldır</string>
+    <string name="RemoteRecoverySettings__remove_confirm_title">Eşleştirme kaldırılsın mı?</string>
+    <string name="RemoteRecoverySettings__remove_confirm_body">Bilgisayarın artık bu telefonda Collie\'yi kilitleyemeyecek veya verilerini silemeyecek.</string>
+    <string name="RemoteRecoverySettings__remove_confirm_action">Kaldır</string>
+    <string name="RemoteRecoverySettings__delivery_note">Komutlar telefon çevrimiçi olduğunda ulaşır. Collie Pack bir komutun gönderildiğini gösterebilir, ancak telefonun onu uyguladığını gösteremez. İptal ettiğin bir silme komutu, zaten gönderildiyse yaklaşık 6 saat boyunca çalışabilir.</string>
+    <string name="RemoteRecoverySettings__scan_instructions">Collie Pack\'in Uzaktan kilitleme ve silme altında gösterdiği kodu tara.</string>
+    <string name="RemoteRecoverySettings__error_no_push">Önce Collie\'de anlık bildirimleri kur.</string>
+    <string name="RemoteRecoverySettings__error_no_account">Önce bu telefonda Signal\'i kaydet veya bağla.</string>
+    <string name="RemoteRecoverySettings__error_save_failed">Değişiklik kaydedilemedi. Tekrar dene.</string>
+</resources>

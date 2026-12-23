@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TimerNoticeRetention__title">Süre değişikliği bildirimleri</string>
+    <string name="TimerNoticeRetention__description">Bu yalnızca bu cihazdaki yeni bildirimler için geçerlidir. Zamanlayıcıyı kapatan bir bildirim önceki zamanlayıcıyı kullanır.</string>
+    <string name="TimerNoticeRetention__device_default">Cihaz varsayılanını kullan</string>
+    <string name="TimerNoticeRetention__device_default_summary">Cihaz varsayılanını kullan · %1$s</string>
+    <string name="TimerNoticeRetention__device_default_short">Varsayılan</string>
+    <string name="TimerNoticeRetention__keep">Bildirimleri sakla</string>
+    <string name="TimerNoticeRetention__keep_short">Sakla</string>
+    <string name="TimerNoticeRetention__expire">Bildirimleri otomatik sil</string>
+    <string name="TimerNoticeRetention__expire_short">Sil</string>
+</resources>

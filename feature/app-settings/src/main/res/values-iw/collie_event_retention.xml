@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ManageStorageSettings__expire_timer_notices">מחיקה אוטומטית של הודעות על שינוי טיימר</string>
+    <string name="ManageStorageSettings__expire_timer_notices_description">במכשיר הזה, הודעות חדשות יפוגו לאחר הטיימר שהן מכריזות עליו. הודעות שמכבות את הטיימר משתמשות בטיימר הקודם. אפשר לשנות זאת בכל צ׳אט.</string>
+</resources>

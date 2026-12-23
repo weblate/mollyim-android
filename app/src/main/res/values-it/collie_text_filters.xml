@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TextFiltersDialog__title">Filtri testo</string>
+    <string name="TextFiltersDialog__description">I messaggi corrispondenti si comprimono nella chat aperta finché non li riveli. Il testo può comunque comparire in ricerca, notifiche, anteprime e risposte che li citano.</string>
+    <string name="TextFiltersDialog__add_label">Aggiungi parola o frase</string>
+    <string name="TextFiltersDialog__add_placeholder">es. spoiler</string>
+    <string name="TextFiltersDialog__add_button">Aggiungi</string>
+    <string name="TextFiltersDialog__add_button_disabled_state">Inserisci prima una parola o frase</string>
+    <string name="TextFiltersDialog__duplicate_notice">Già aggiunto</string>
+    <plurals name="TextFiltersDialog__active_header">
+        <item quantity="one">Filtro attivo (%d)</item>
+        <item quantity="other">Filtri attivi (%d)</item>
+    </plurals>
+    <string name="TextFiltersDialog__empty_state">Nessun filtro. Aggiungi una parola o frase sopra.</string>
+    <string name="TextFiltersDialog__clear_all">Cancella tutto</string>
+    <string name="TextFiltersDialog__remove_rule_cd">Rimuovi filtro %1$s</string>
+    <string name="TextFiltersDialog__remove_rule_action">Rimuovi filtro</string>
+    <string name="TextFiltersDialog__edit_as_plain_text">Modifica come testo semplice</string>
+    <string name="TextFiltersDialog__plain_text_hint">Una parola o frase per riga</string>
+    <string name="TextFiltersDialog__plain_text_expanded_state">Espanso</string>
+    <string name="TextFiltersDialog__plain_text_collapsed_state">Compresso</string>
+    <string name="TextFiltersDialog__inherited_global_title">Attivi anche dai filtri globali</string>
+    <string name="TextFiltersDialog__inherited_global_description">Regole in sola lettura gestite nelle impostazioni Collie.</string>
+    <string name="TextFiltersDialog__inherited_rule_cd">Filtro globale %1$s (sola lettura)</string>
+    <string name="TextFiltersDialog__save">Salva</string>
+    <string name="TextFiltersDialog__rules">Parole e frasi</string>
+    <string name="ChatTextFiltersRow__description">Aggiungi filtri per questa chat su questo dispositivo.</string>
+    <string name="ChatTextFiltersRow__off">Disattivi</string>
+    <plurals name="ChatTextFiltersRow__active_count">
+        <item quantity="one">%d filtro</item>
+        <item quantity="other">%d filtri</item>
+    </plurals>
+    <string name="ConversationTextFilters__reveal">Mostra messaggio filtrato</string>
+    <string name="ConversationTextFilters__hide_again">Nascondi di nuovo</string>
+</resources>

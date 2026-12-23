@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupAdmission__refresh_membership">உறுப்பினர்களைப் பார்</string>
+    <string name="MessageRequestBottomView_group_admission_checking">உறுப்பினர்களைச் சரிபார்க்கும் வரை உங்கள் குழு அழைப்பிதழ் அமைப்புகள் இக்குழுவை நிறுத்திவைத்துள்ளன. சேரும் முன் உறுப்பினர்களைப் பார்க்கவும்.</string>
+    <string name="MessageRequestBottomView_group_admission_review">உங்கள் குழு அழைப்பிதழ் அமைப்புகள் இக்குழுவை ஆய்வுக்கு நிறுத்திவைத்துள்ளன. ஏற்றால் உங்கள் பெயரும் படமும் உறுப்பினர்களுக்குப் பகிரப்படும்.</string>
+</resources>

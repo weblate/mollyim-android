@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupProgress__last">Posljednja uspješna sigurnosna kopija · %1$s</string>
+    <string name="BarkupProgress__reused_caption">%1$s već je spremljeno na računalu</string>
+    <string name="BarkupProgress__increment">Novi mediji · %1$s od %2$s</string>
+    <string name="BarkupProgress__finishing">Dovršavanje kopije…</string>
+    <string name="BarkupProgress__offline">Nedostupno</string>
+    <string name="BarkupProgress__online_short">Na mreži</string>
+    <string name="BarkupProgress__online_via">Na mreži putem %1$s</string>
+    <string name="BarkupProgress__missing">Sigurnosno kopiranje je zaustavljeno. Neki odabrani mediji nisu dostupni na ovom telefonu. Preuzmite ih ili odaberite manje medija pa pokušajte ponovno.</string>
+</resources>

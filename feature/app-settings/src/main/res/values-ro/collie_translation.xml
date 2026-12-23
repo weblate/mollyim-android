@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__offline_translation">Traducere offline</string>
+    <string name="CollieSettings__offline_translation_summary">Tradu mesajele primite pe acest dispozitiv cu Collieglot.</string>
+</resources>

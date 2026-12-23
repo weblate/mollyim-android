@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RemoteRecoverySettings__title">Fjernlås og sletting</string>
+    <string name="RemoteRecoverySettings__summary">Lås Collie eller slett dataene fra datamaskinen.</string>
+    <string name="RemoteRecoverySettings__description">Hvis du mister denne telefonen, bruker du Collie Pack på datamaskinen til å låse Collie eller slette alle Collie-dataene. Dette fortsetter å virke etter at du kobler telefonen fra Signal.</string>
+    <string name="RemoteRecoverySettings__auth_prompt">Lås opp for å endre fjernlås og sletting</string>
+    <string name="RemoteRecoverySettings__scan">Skann kode fra Collie Pack</string>
+    <string name="RemoteRecoverySettings__scan_summary">Åpne Fjernlås og sletting i Collie Pack og velg Legg til telefon.</string>
+    <string name="RemoteRecoverySettings__enter_key">Skriv inn kode i stedet</string>
+    <string name="RemoteRecoverySettings__key_dialog_title">Kode fra Collie Pack</string>
+    <string name="RemoteRecoverySettings__key_dialog_label">Kode</string>
+    <string name="RemoteRecoverySettings__invalid_key">Dette er ikke en kode fra Collie Pack.</string>
+    <string name="RemoteRecoverySettings__key_dialog_action">Koble sammen</string>
+    <string name="RemoteRecoverySettings__old_pairing">Denne telefonen bruker fortsatt det tidligere oppsettet. Koble den sammen på nytt for å erstatte det.</string>
+    <string name="RemoteRecoverySettings__status_choose">Koblet sammen. Velg hva datamaskinen kan gjøre.</string>
+    <string name="RemoteRecoverySettings__status_address">Venter på en adresse fra push-appen din.</string>
+    <string name="RemoteRecoverySettings__status_approve">Godkjenn denne telefonen i Collie Pack. Sjekk at den viser samme telefonkode.</string>
+    <string name="RemoteRecoverySettings__status_ready">Klar</string>
+    <string name="RemoteRecoverySettings__status_title">Status</string>
+    <string name="RemoteRecoverySettings__phone_code">Telefonkode</string>
+    <string name="RemoteRecoverySettings__computer_code">Datamaskinkode</string>
+    <string name="RemoteRecoverySettings__lock_title">Fjernlås</string>
+    <string name="RemoteRecoverySettings__lock_summary">Lås Collie. Passordfrasen låser den opp igjen.</string>
+    <string name="RemoteRecoverySettings__lock_requires_passphrase">Slå på passordfraselås i Personvern-innstillingene først.</string>
+    <string name="RemoteRecoverySettings__erase_title">Fjernsletting</string>
+    <string name="RemoteRecoverySettings__erase_summary">Slett alle Collie-data på denne telefonen permanent.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_title">Tillate fjernsletting?</string>
+    <string name="RemoteRecoverySettings__erase_confirm_body">Datamaskinen din vil kunne slette alle Collie-meldinger, nøkler og innstillinger på denne telefonen uten å spørre her. Dette kan ikke angres. En Signal-sikkerhetskopi er separat og lages ikke for deg.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_action">Tillat</string>
+    <string name="RemoteRecoverySettings__copy_details">Kopier sammenkoblingsdetaljer</string>
+    <string name="RemoteRecoverySettings__copy_details_summary">Lim dem inn i Collie Pack hvis telefonen ikke dukker opp der.</string>
+    <string name="RemoteRecoverySettings__copied">Kopiert</string>
+    <string name="RemoteRecoverySettings__remove">Fjern sammenkobling</string>
+    <string name="RemoteRecoverySettings__remove_confirm_title">Fjerne sammenkobling?</string>
+    <string name="RemoteRecoverySettings__remove_confirm_body">Datamaskinen din vil ikke lenger kunne låse Collie eller slette Collie-dataene på denne telefonen.</string>
+    <string name="RemoteRecoverySettings__remove_confirm_action">Fjern</string>
+    <string name="RemoteRecoverySettings__delivery_note">Kommandoer kommer frem når telefonen er på nett. Collie Pack kan vise at en kommando ble sendt, men ikke at telefonen utførte den. En sletting du avbryter kan fortsatt utføres i løpet av rundt 6 timer hvis den allerede er sendt.</string>
+    <string name="RemoteRecoverySettings__scan_instructions">Skann koden som Collie Pack viser under Fjernlås og sletting.</string>
+    <string name="RemoteRecoverySettings__error_no_push">Sett opp push-varsler i Collie først.</string>
+    <string name="RemoteRecoverySettings__error_no_account">Registrer eller koble til Signal på denne telefonen først.</string>
+    <string name="RemoteRecoverySettings__error_save_failed">Endringen kunne ikke lagres. Prøv igjen.</string>
+</resources>

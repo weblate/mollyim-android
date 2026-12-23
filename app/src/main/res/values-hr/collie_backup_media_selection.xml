@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupMediaSelection__title">Odaberite medije za ovu sigurnosnu kopiju</string>
+    <string name="BackupMediaSelection__description">Tekst poruka, opisi, naljepnice i pozadine razgovora ostaju sačuvani. Izuzeti privitci nakon vraćanja prikazuju se kao nedostupni.</string>
+    <string name="BackupMediaSelection__none_selected">Sve navedene vrste medijskih privitaka bit će izuzete iz ove sigurnosne kopije.</string>
+    <string name="BackupMediaSelection__photos">Fotografije i pregledi slika</string>
+    <string name="BackupMediaSelection__videos">Videozapisi</string>
+    <string name="BackupMediaSelection__audio">Audiozapisi i glasovne poruke</string>
+    <string name="BackupMediaSelection__files">Ostale datoteke</string>
+    <string name="BackupMediaSelection__connection_changed">Barkup veza se promijenila. Ponovno otvorite Barkup za pokretanje sigurnosnog kopiranja.</string>
+    <string name="BackupMediaSelection__queueing">Dodavanje u red…</string>
+    <string name="BackupMediaSelection__rotation_in_progress">Ključ za oporavak sigurnosne kopije se ažurira. Pokušajte ponovno kad ažuriranje završi.</string>
+    <string name="BackupMediaSelection__queue_failed">Kopiju nije moguće zakazati. Pokušajte ponovno.</string>
+</resources>

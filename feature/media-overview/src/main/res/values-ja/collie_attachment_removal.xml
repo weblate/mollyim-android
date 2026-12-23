@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaOverviewScreen__remove_attachment">添付ファイルを削除してメッセージを残す</string>
+    <string name="MediaOverviewScreen__remove_files">ファイルを削除</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_title">
+        <item quantity="other">添付ファイルを削除しますか？</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_message">
+        <item quantity="other">この端末のメッセージから%1$d件の添付ファイルを削除しますか？メッセージ本体、テキスト、リアクションは残り、添付ファイル削除済みの印が表示されます。\n\nここでの操作は取り消せません。他の端末、他のメッセージ、編集履歴、既存のバックアップ内のコピーは残ります。</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_button">
+        <item quantity="other">添付ファイルを削除</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__removing_attachments">
+        <item quantity="other">添付ファイルを削除中…</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_complete">
+        <item quantity="other">メッセージを残しました</item>
+    </plurals>
+    <string name="MediaOverviewScreen__remove_attachments_partial">一部の添付ファイルが残りました</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_error">
+        <item quantity="other">添付ファイルを削除できませんでした</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_result">
+        <item quantity="other">%2$d件中%1$d件の添付ファイルを削除しました。メッセージとテキストは残っています。</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_skipped">
+        <item quantity="other">%1$d件の添付ファイルは削除済みか対象外です。%2$d件は削除できませんでした。残りのファイルを選んで再試行できます。</item>
+    </plurals>
+</resources>

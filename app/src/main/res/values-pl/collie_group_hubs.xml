@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupHub__title">Centra grup</string>
+    <string name="GroupHub__for_general">Centrum grup</string>
+    <string name="GroupHub__new">Nowe centrum</string>
+    <string name="GroupHub__edit_rooms">Edytuj pokoje</string>
+    <string name="GroupHub__edit_rooms_for">Edytuj pokoje dla %1$s</string>
+    <string name="GroupHub__only_on_this_device">Tylko na tym urządzeniu</string>
+    <string name="GroupHub__empty_title">Uporządkuj powiązane grupy</string>
+    <string name="GroupHub__empty_body">Zbierz powiązane czaty pod jedną grupą główną, aby szybko się przełączać.</string>
+    <string name="GroupHub__empty_body_no_groups">Dołącz do czatu grupowego, aby utworzyć centrum grup.</string>
+    <string name="GroupHub__general">Ogólny</string>
+    <string name="GroupHub__rooms">Pokoje</string>
+    <string name="GroupHub__choose_general_hint">Wybierz grupę główną tego centrum. Tylko na tym urządzeniu.</string>
+    <string name="GroupHub__choose_rooms_hint">Wybierz pokoje otwierane z %1$s. Tylko na tym urządzeniu.</string>
+    <string name="GroupHub__search_groups">Znajdź grupę</string>
+    <string name="GroupHub__clear_search">Wyczyść wyszukiwanie</string>
+    <string name="GroupHub__no_search_matches">Brak grup pasujących do wyszukiwania.</string>
+    <string name="GroupHub__no_other_groups">Dołącz do innej grupy, aby dodać ją tu jako pokój.</string>
+    <string name="GroupHub__next">Dalej</string>
+    <string name="GroupHub__no_rooms">Nie dodano pokoi</string>
+    <string name="GroupHub__no_available_general">Wybierz aktywną grupę Signal bez centrum.</string>
+    <string name="GroupHub__unnamed">Grupa bez nazwy</string>
+    <string name="GroupHub__group_unavailable">Grupa niedostępna</string>
+    <string name="GroupHub__general_unavailable">Grupa Ogólny jest niedostępna do udostępnienia.</string>
+    <string name="GroupHub__save">Zapisz</string>
+    <string name="GroupHub__remove">Usuń centrum</string>
+    <string name="GroupHub__remove_body">Usunąć to centrum z urządzenia? Grupy i ich wiadomości pozostaną na liście czatów.</string>
+    <string name="GroupHub__back">Wstecz</string>
+    <string name="GroupHub__retry">Spróbuj ponownie</string>
+    <string name="GroupHub__refresh_failed">Nie udało się odświeżyć centrów grup.</string>
+    <string name="GroupHub__error">Nie udało się wczytać ani zaktualizować centrów grup.</string>
+    <string name="GroupHub__share">Udostępnij spis</string>
+    <string name="GroupHub__destination">Czat główny: %1$s</string>
+    <string name="GroupHub__share_description">Wybierz, które nazwy i linki grup udostępnić w grupie Ogólny. Każdy z linkiem może go użyć zgodnie z ustawieniami dołączania grupy.</string>
+    <string name="GroupHub__include_link">Dołącz link z zaproszeniem</string>
+    <string name="GroupHub__no_link">Brak linku zaproszenia</string>
+    <string name="GroupHub__preview">Podgląd spisu</string>
+    <string name="GroupHub__directory_heading">Spis grup</string>
+    <string name="GroupHub__send_description">Otwórz grupę Ogólny, aby wysłać to jako wiadomość. Obowiązuje jej czas znikania wiadomości.</string>
+    <string name="GroupHub__open_composer">Otwórz pole w grupie Ogólny</string>
+    <string name="GroupHub__edit_entries">Edytuj wpisy</string>
+    <string name="GroupHub__draft_exists">Grupa Ogólny ma już wersję roboczą. Najpierw ją wyślij lub usuń.</string>
+    <string name="GroupHub__directory_changed">Grupa uległa zmianie. Wybierz wpisy ponownie, aby zobaczyć aktualny spis.</string>
+    <string name="GroupHub__unconfigured_subtitle">Porządkuj powiązane grupy na tym urządzeniu</string>
+    <plurals name="GroupHub__linked_rooms_subtitle">
+        <item quantity="one">%1$d połączony pokój na tym urządzeniu</item>
+        <item quantity="few">%1$d połączone pokoje na tym urządzeniu</item>
+        <item quantity="many">%1$d połączonych pokoi na tym urządzeniu</item>
+        <item quantity="other">%1$d połączonego pokoju na tym urządzeniu</item>
+    </plurals>
+    <string name="GroupHub__marked_unread">Nieodczytane</string>
+    <plurals name="GroupHub__rooms_selected">
+        <item quantity="one">Wybrano %d pokój</item>
+        <item quantity="few">Wybrano %d pokoje</item>
+        <item quantity="many">Wybrano %d pokoi</item>
+        <item quantity="other">Wybrano %d pokoju</item>
+    </plurals>
+    <plurals name="GroupHub__room_count">
+        <item quantity="one">%d pokój</item>
+        <item quantity="few">%d pokoje</item>
+        <item quantity="many">%d pokoi</item>
+        <item quantity="other">%d pokoju</item>
+    </plurals>
+    <plurals name="GroupHub__unread_count">
+        <item quantity="one">%d nieodczytana wiadomość</item>
+        <item quantity="few">%d nieodczytane wiadomości</item>
+        <item quantity="many">%d nieodczytanych wiadomości</item>
+        <item quantity="other">%d nieodczytanej wiadomości</item>
+    </plurals>
+</resources>

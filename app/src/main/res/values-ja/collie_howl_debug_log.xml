@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieHowlDebugLog__upload_action">暗号化アップロード</string>
+    <string name="CollieHowlDebugLog__dialog_title">デバッグログの暗号化アップロード</string>
+    <string name="CollieHowlDebugLog__dialog_message">個人情報を除去したデバッグログをgzipで圧縮し、この端末上でage v1（X25519）を用いて暗号化してから、設定済みのCollie Howlアップロード先へアップロードします（最大5 MiB）。</string>
+    <string name="CollieHowlDebugLog__endpoint_hint">アップロード先のURL（HTTPS）</string>
+    <string name="CollieHowlDebugLog__recipient_hint">age受信者の公開鍵（age1…）</string>
+    <string name="CollieHowlDebugLog__key_id_hint">キーID（任意、既定は受信者鍵）</string>
+    <string name="CollieHowlDebugLog__upload_confirm">暗号化してアップロード</string>
+    <string name="CollieHowlDebugLog__receipt_title">暗号化デバッグログをアップロードしました</string>
+    <string name="CollieHowlDebugLog__receipt_subtitle">有効期限 %1$s · %2$s</string>
+    <string name="CollieHowlDebugLog__copy_id">IDをコピー</string>
+    <string name="CollieHowlDebugLog__copy_receipt">詳細をコピー</string>
+    <string name="CollieHowlDebugLog__clipboard_id_label">Howlデバッグログの受付ID</string>
+    <string name="CollieHowlDebugLog__clipboard_details_label">Howlデバッグログの受付情報</string>
+    <string name="CollieHowlDebugLog__error_invalid_config">有効なHTTPSのアップロード先URL、age1…の受信者公開鍵、キーIDを入力してください。</string>
+    <string name="CollieHowlDebugLog__error_too_large">暗号化デバッグログがアップロード上限の5 MiBを超えています。代わりに端末に保存するか共有してください。</string>
+    <string name="CollieHowlDebugLog__error_redirect">アップロード先のURLがHTTPリダイレクトを返したため、アップロードが拒否されました。</string>
+    <string name="CollieHowlDebugLog__error_rate_limited">アップロード先でレート制限がかかりました。しばらく待ってからもう一度お試しください。</string>
+    <string name="CollieHowlDebugLog__error_quota">アップロード先の保存容量が上限に達しています。代わりに端末に保存するか共有してください。</string>
+    <string name="CollieHowlDebugLog__error_network">Collieのネットワーク設定ではアップロード先に接続できませんでした。もう一度お試しください。</string>
+    <string name="CollieHowlDebugLog__error_upload">暗号化デバッグログのアップロードに失敗しました。アップロード先の設定を確認してもう一度お試しください。</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieAttachmentRemoval_action">הסרת קבצים מצורפים והשארת ההודעות</string>
+    <string name="CollieAttachmentRemoval_short_action">הסרת קבצים</string>
+    <string name="CollieAttachmentRemoval_confirm">להסיר קבצים מצורפים?</string>
+    <plurals name="CollieAttachmentRemoval_confirmation">
+        <item quantity="one">להסיר את הקובץ המצורף הזה מההודעה שלו במכשיר הזה? ההודעה, הטקסט והתגובות יישארו, עם סימון שהקובץ המצורף הוסר.\n\nלא ניתן לבטל פעולה זו כאן. עותקים במכשירים אחרים, בהודעות אחרות, בהיסטוריית העריכות ובגיבויים קיימים יישמרו.</item>
+        <item quantity="two">להסיר את %1$d הקבצים המצורפים האלה מההודעות שלהם במכשיר הזה? ההודעות, הטקסט והתגובות יישארו, עם סימון שהקבצים המצורפים הוסרו.\n\nלא ניתן לבטל פעולה זו כאן. עותקים במכשירים אחרים, בהודעות אחרות, בהיסטוריית העריכות ובגיבויים קיימים יישמרו.</item>
+        <item quantity="many">להסיר את %1$d הקבצים המצורפים האלה מההודעות שלהם במכשיר הזה? ההודעות, הטקסט והתגובות יישארו, עם סימון שהקבצים המצורפים הוסרו.\n\nלא ניתן לבטל פעולה זו כאן. עותקים במכשירים אחרים, בהודעות אחרות, בהיסטוריית העריכות ובגיבויים קיימים יישמרו.</item>
+        <item quantity="other">להסיר את %1$d הקבצים המצורפים האלה מההודעות שלהם במכשיר הזה? ההודעות, הטקסט והתגובות יישארו, עם סימון שהקבצים המצורפים הוסרו.\n\nלא ניתן לבטל פעולה זו כאן. עותקים במכשירים אחרים, בהודעות אחרות, בהיסטוריית העריכות ובגיבויים קיימים יישמרו.</item>
+    </plurals>
+    <string name="CollieAttachmentRemoval_remove">הסרת קבצים מצורפים</string>
+    <string name="CollieAttachmentRemoval_progress">מסיר קבצים מצורפים</string>
+    <string name="CollieAttachmentRemoval_complete">ההודעות נשמרו</string>
+    <string name="CollieAttachmentRemoval_partial">חלק מהקבצים המצורפים נשמרו</string>
+    <string name="CollieAttachmentRemoval_error">לא ניתן להסיר קבצים מצורפים</string>
+    <string name="CollieAttachmentRemoval_result">הוסרו %1$d מתוך %2$d קבצים מצורפים. ההודעות והטקסט שלך נשמרו.</string>
+    <string name="CollieAttachmentRemoval_skipped">%1$d קבצים מצורפים כבר הוסרו או שאינם מתאימים עוד. לא ניתן היה להסיר %2$d. אפשר לבחור את הקבצים שנותרו ולנסות שוב.</string>
+    <string name="CollieAttachmentRemoval_removed">קובץ מצורף הוסר</string>
+    <string name="CollieAttachmentRemoval_removed_short">הוסר</string>
+    <string name="CollieAttachmentRemoval_interrupted">הפעולה הופסקה</string>
+    <string name="CollieAttachmentRemoval_interrupted_message">הפעולה נעצרה לפני שניתן היה להציג את התוצאה. ייתכן שחלק מהפריטים כבר הוסרו. כדאי לבדוק את המדיה שנותרה לפני שמנסים שוב.</string>
+    <string name="CollieAttachmentRemoval_removed_explanation">הקובץ המצורף הזה הוסר מההודעה הזו במכשיר הזה. ההודעה והטקסט שלה נשמרו.</string>
+    <string name="CollieAttachmentRemoval_unavailable">לא ניתן להסיר את הקובץ המצורף הזה כרגע. ההודעה שלו לא השתנתה.</string>
+    <string name="CollieAttachmentRemoval_success">הקובץ המצורף הוסר. ההודעה והטקסט נשמרו.</string>
+    <string name="CollieAttachmentRemoval_delete_error">לא ניתן היה למחוק חלק מהפריטים. כדאי לבדוק את המדיה שנותרה לפני שמנסים שוב.</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieAttachmentRemoval_action">Ukloni priloge, zadrži poruke</string>
+    <string name="CollieAttachmentRemoval_short_action">Ukloni datoteke</string>
+    <string name="CollieAttachmentRemoval_confirm">Ukloniti priloge?</string>
+    <plurals name="CollieAttachmentRemoval_confirmation">
+        <item quantity="one">Ukloniti %1$d prilog iz poruke na ovom uređaju? Poruka, tekst i reakcije ostat će uz oznaku da je prilog uklonjen.\n\nOva radnja se ovdje ne može poništiti. Kopije na drugim uređajima, u drugim porukama, u historiji izmjena i u postojećim rezervnim kopijama bit će zadržane.</item>
+        <item quantity="few">Ukloniti ova %1$d priloga iz njihovih poruka na ovom uređaju? Poruke, tekst i reakcije ostat će uz oznaku da je prilog uklonjen.\n\nOva radnja se ovdje ne može poništiti. Kopije na drugim uređajima, u drugim porukama, u historiji izmjena i u postojećim rezervnim kopijama bit će zadržane.</item>
+        <item quantity="many">Ukloniti ovih %1$d priloga iz njihovih poruka na ovom uređaju? Poruke, tekst i reakcije ostat će uz oznaku da je prilog uklonjen.\n\nOva radnja se ovdje ne može poništiti. Kopije na drugim uređajima, u drugim porukama, u historiji izmjena i u postojećim rezervnim kopijama bit će zadržane.</item>
+        <item quantity="other">Ukloniti ovih %1$d priloga iz njihovih poruka na ovom uređaju? Poruke, tekst i reakcije ostat će uz oznaku da je prilog uklonjen.\n\nOva radnja se ovdje ne može poništiti. Kopije na drugim uređajima, u drugim porukama, u historiji izmjena i u postojećim rezervnim kopijama bit će zadržane.</item>
+    </plurals>
+    <string name="CollieAttachmentRemoval_remove">Ukloni priloge</string>
+    <string name="CollieAttachmentRemoval_progress">Uklanjanje priloga</string>
+    <string name="CollieAttachmentRemoval_complete">Poruke zadržane</string>
+    <string name="CollieAttachmentRemoval_partial">Neki prilozi su zadržani</string>
+    <string name="CollieAttachmentRemoval_error">Nije moguće ukloniti priloge</string>
+    <string name="CollieAttachmentRemoval_result">Uklonjeno %1$d od %2$d priloga. Vaše poruke i tekst su zadržani.</string>
+    <string name="CollieAttachmentRemoval_skipped">%1$d priloga je već uklonjeno ili više ne ispunjava uslove. %2$d nije moglo biti uklonjeno. Možete odabrati preostale datoteke i pokušati ponovo.</string>
+    <string name="CollieAttachmentRemoval_removed">Prilog uklonjen</string>
+    <string name="CollieAttachmentRemoval_removed_short">Uklonjeno</string>
+    <string name="CollieAttachmentRemoval_interrupted">Radnja prekinuta</string>
+    <string name="CollieAttachmentRemoval_interrupted_message">Radnja je zaustavljena prije nego što je rezultat mogao biti prikazan. Neke stavke su možda već uklonjene. Provjerite preostale medijske sadržaje prije ponovnog pokušaja.</string>
+    <string name="CollieAttachmentRemoval_removed_explanation">Ovaj prilog je uklonjen iz ove poruke na ovom uređaju. Poruka i tekst su zadržani.</string>
+    <string name="CollieAttachmentRemoval_unavailable">Ovaj prilog se trenutno ne može ukloniti. Poruka nije izmijenjena.</string>
+    <string name="CollieAttachmentRemoval_success">Prilog uklonjen. Poruka i tekst zadržani.</string>
+    <string name="CollieAttachmentRemoval_delete_error">Neke stavke nisu mogle biti izbrisane. Provjerite preostale medijske sadržaje prije ponovnog pokušaja.</string>
+</resources>

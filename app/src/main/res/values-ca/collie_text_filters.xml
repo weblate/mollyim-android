@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TextFiltersDialog__title">Filtres de text</string>
+    <string name="TextFiltersDialog__description">Els missatges que coincideixin es repleguen a la conversa oberta fins que els mostris. El text pot continuar apareixent a la cerca, notificacions, previsualitzacions i respostes que els citin.</string>
+    <string name="TextFiltersDialog__add_label">Afegeix una paraula o frase</string>
+    <string name="TextFiltersDialog__add_placeholder">p. ex., espòiler</string>
+    <string name="TextFiltersDialog__add_button">Afegeix</string>
+    <string name="TextFiltersDialog__add_button_disabled_state">Introdueix primer una paraula o frase</string>
+    <string name="TextFiltersDialog__duplicate_notice">Ja s\'ha afegit</string>
+    <plurals name="TextFiltersDialog__active_header">
+        <item quantity="one">Filtre actiu (%d)</item>
+        <item quantity="other">Filtres actius (%d)</item>
+    </plurals>
+    <string name="TextFiltersDialog__empty_state">Encara no hi ha filtres. Afegeix una paraula o frase a dalt.</string>
+    <string name="TextFiltersDialog__clear_all">Neteja-ho tot</string>
+    <string name="TextFiltersDialog__remove_rule_cd">Suprimeix el filtre %1$s</string>
+    <string name="TextFiltersDialog__remove_rule_action">Suprimeix el filtre</string>
+    <string name="TextFiltersDialog__edit_as_plain_text">Edita com a text pla</string>
+    <string name="TextFiltersDialog__plain_text_hint">Una paraula o frase per línia</string>
+    <string name="TextFiltersDialog__plain_text_expanded_state">Desplegat</string>
+    <string name="TextFiltersDialog__plain_text_collapsed_state">Replegat</string>
+    <string name="TextFiltersDialog__inherited_global_title">També actiu des dels filtres globals</string>
+    <string name="TextFiltersDialog__inherited_global_description">Regles de només lectura gestionades als ajustos de Collie.</string>
+    <string name="TextFiltersDialog__inherited_rule_cd">Filtre global %1$s (només lectura)</string>
+    <string name="TextFiltersDialog__save">Desa</string>
+    <string name="TextFiltersDialog__rules">Paraules i frases</string>
+    <string name="ChatTextFiltersRow__description">Afegeix filtres per a aquest xat en aquest dispositiu.</string>
+    <string name="ChatTextFiltersRow__off">Inactiu</string>
+    <plurals name="ChatTextFiltersRow__active_count">
+        <item quantity="one">%d filtre</item>
+        <item quantity="other">%d filtres</item>
+    </plurals>
+    <string name="ConversationTextFilters__reveal">Mostra el missatge filtrat</string>
+    <string name="ConversationTextFilters__hide_again">Torna a amagar</string>
+</resources>

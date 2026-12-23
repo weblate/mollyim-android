@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSmartTabs__other">ਹੋਰ</string>
+    <string name="CollieSmartTabs__edit_catch_all_tab">ਸਭ/ਹੋਰ ਟੈਬ ਸੋਧੋ</string>
+    <string name="CollieSmartTabs__all_chats_organized">ਸਾਰੀਆਂ ਚੈਟਾਂ ਵਿਵਸਥਿਤ ਹਨ — ਹਰ ਗੱਲਬਾਤ ਤੁਹਾਡੇ ਕਿਸੇ ਟੈਬ ਨਾਲ ਮੇਲ ਖਾਂਦੀ ਹੈ।</string>
+    <string name="CollieSmartTabs__catch_all_tab">ਸਭ/ਹੋਰ ਟੈਬ</string>
+    <string name="CollieSmartTabs__mode_all_title">ਸਾਰੀਆਂ ਚੈਟਾਂ</string>
+    <string name="CollieSmartTabs__mode_all_description">ਹਮੇਸ਼ਾ ਹਰ ਚੈਟ ਵਾਲਾ ਟੈਬ ਦਿਖਾਓ।</string>
+    <string name="CollieSmartTabs__mode_uncategorized_title">ਸਿਰਫ਼ ਬਿਨਾਂ ਸ਼੍ਰੇਣੀ ਚੈਟਾਂ</string>
+    <string name="CollieSmartTabs__mode_uncategorized_description">“ਸਾਰੀਆਂ ਚੈਟਾਂ” ਨੂੰ ਕਿਸੇ ਹੋਰ ਟੈਬ ਨਾਲ ਮੇਲ ਨਾ ਖਾਣ ਵਾਲੀਆਂ ਚੈਟਾਂ ਦੇ ਟੈਬ ਨਾਲ ਬਦਲੋ।</string>
+    <string name="CollieSmartTabs__tab_name">ਟੈਬ ਦਾ ਨਾਂ</string>
+    <string name="CollieSmartTabs__tab_name_count">%1$d / %2$d</string>
+    <string name="CollieSmartTabs__clear_tab_name">ਟੈਬ ਦਾ ਨਾਂ ਸਾਫ਼ ਕਰੋ</string>
+    <string name="CollieSmartTabs__save_error">ਤੁਹਾਡਾ ਟੈਬ ਨਹੀਂ ਸੰਭਾਲਿਆ ਜਾ ਸਕਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="CollieSmartTabs__hide_when_empty">ਖ਼ਾਲੀ ਹੋਣ \'ਤੇ ਟੈਬ ਲੁਕਾਓ</string>
+    <string name="CollieSmartTabs__hide_when_empty_description">ਜਦੋਂ ਸਾਰੀਆਂ ਚੈਟਾਂ ਹੋਰ ਟੈਬਾਂ ਵਿੱਚ ਹੋਣ ਤਾਂ ਇਹ ਟੈਬ ਆਪਣੇ-ਆਪ ਲੁਕਾਓ।</string>
+    <string name="CollieSmartTabs__unread_only_note">ਸਿਰਫ਼-ਅਣਪੜ੍ਹੇ ਟੈਬ ਸ਼੍ਰੇਣੀਆਂ ਨਹੀਂ ਗਿਣੇ ਜਾਂਦੇ, ਇਸ ਲਈ ਪੜ੍ਹਨ ਤੋਂ ਬਾਅਦ ਚੈਟਾਂ ਗਾਇਬ ਨਹੀਂ ਹੋਣਗੀਆਂ।</string>
+    <string name="CollieSmartTabs__shows_every_chat">ਹਰ ਚੈਟ ਦਿਖਾਉਂਦਾ ਹੈ</string>
+    <string name="CollieSmartTabs__uncategorized_hides_when_empty">ਬਿਨਾਂ ਸ਼੍ਰੇਣੀ ਚੈਟਾਂ · ਖ਼ਾਲੀ ਹੋਣ \'ਤੇ ਲੁਕਦਾ ਹੈ</string>
+    <string name="CollieSmartTabs__uncategorized_chats">ਬਿਨਾਂ ਸ਼੍ਰੇਣੀ ਚੈਟਾਂ</string>
+    <string name="CollieSmartTabs__hidden_zero">ਲੁਕਿਆ (0)</string>
+    <string name="CollieSmartTabs__summary_separator">" · "</string>
+    <string name="CollieSmartTabs__summary_direct">ਸਿੱਧੇ ਸੁਨੇਹੇ</string>
+    <string name="CollieSmartTabs__summary_groups">ਗਰੁੱਪ</string>
+    <string name="CollieSmartTabs__summary_groups_max">ਗਰੁੱਪ (≤ %1$d)</string>
+    <string name="CollieSmartTabs__summary_groups_min">ਗਰੁੱਪ (%1$d+)</string>
+    <string name="CollieSmartTabs__summary_groups_range">ਗਰੁੱਪ (%1$d–%2$d)</string>
+    <string name="CollieSmartTabs__summary_included">+%1$d ਸ਼ਾਮਲ</string>
+    <string name="CollieSmartTabs__summary_excluded">−%1$d ਬਾਹਰ</string>
+    <string name="CollieSmartTabs__summary_unread_only">ਸਿਰਫ਼ ਨਹੀਂ ਪੜ੍ਹੇ</string>
+    <string name="CollieSmartTabs__automatic_rules">ਆਟੋਮੈਟਿਕ ਨਿਯਮ</string>
+    <string name="CollieSmartTabs__advanced_rules">ਐਡਵਾਂਸਡ ਨਿਯਮ</string>
+    <string name="CollieSmartTabs__simple_rules">ਸਧਾਰਨ ਨਿਯਮ</string>
+    <string name="CollieSmartTabs__direct_messages">ਸਿੱਧੇ ਸੁਨੇਹੇ</string>
+    <string name="CollieSmartTabs__group_chats">ਗਰੁੱਪ ਚੈਟਾਂ</string>
+    <string name="CollieSmartTabs__groups_none">ਕੋਈ ਨਹੀਂ</string>
+    <string name="CollieSmartTabs__groups_all">ਸਾਰੇ ਗਰੁੱਪ</string>
+    <string name="CollieSmartTabs__groups_small">ਛੋਟੇ ਗਰੁੱਪ</string>
+    <string name="CollieSmartTabs__groups_large">ਵੱਡੇ ਗਰੁੱਪ</string>
+    <string name="CollieSmartTabs__groups_custom">ਕਸਟਮ ਰੇਂਜ</string>
+    <string name="CollieSmartTabs__up_to">ਵੱਧ ਤੋਂ ਵੱਧ</string>
+    <string name="CollieSmartTabs__members">ਮੈਂਬਰ</string>
+    <string name="CollieSmartTabs__or_more_members">ਜਾਂ ਵੱਧ ਮੈਂਬਰ</string>
+    <string name="CollieSmartTabs__min">ਘੱਟੋ-ਘੱਟ</string>
+    <string name="CollieSmartTabs__max">ਵੱਧ ਤੋਂ ਵੱਧ</string>
+    <string name="CollieSmartTabs__error_below_minimum">2 ਜਾਂ ਵੱਧ ਮੈਂਬਰ ਦਰਜ ਕਰੋ</string>
+    <string name="CollieSmartTabs__error_min_above_max">ਘੱਟੋ-ਘੱਟ ਗਿਣਤੀ ਵੱਧ ਤੋਂ ਵੱਧ ਨਾਲੋਂ ਜ਼ਿਆਦਾ ਨਹੀਂ ਹੋ ਸਕਦੀ</string>
+    <plurals name="CollieSmartTabs__matches_d_chats">
+        <item quantity="one">%1$d ਚੈਟ ਮੇਲ ਖਾਂਦੀ ਹੈ (ਸਿੱਧੇ: %2$d, ਗਰੁੱਪ: %3$d)</item>
+        <item quantity="other">%1$d ਚੈਟਾਂ ਮੇਲ ਖਾਂਦੀਆਂ ਹਨ (ਸਿੱਧੇ: %2$d, ਗਰੁੱਪ: %3$d)</item>
+    </plurals>
+    <string name="CollieSmartTabs__always_include">ਹਮੇਸ਼ਾ ਸ਼ਾਮਲ ਕਰੋ</string>
+    <string name="CollieSmartTabs__always_include_description">ਖ਼ਾਸ ਚੈਟਾਂ ਨੂੰ ਸ਼ਾਮਲ ਕਰੋ ਭਾਵੇਂ ਉਹ ਉੱਪਰਲੇ ਨਿਯਮਾਂ ਨਾਲ ਮੇਲ ਨਾ ਖਾਣ।</string>
+    <string name="CollieSmartTabs__always_exclude">ਹਮੇਸ਼ਾ ਬਾਹਰ ਰੱਖੋ</string>
+    <string name="CollieSmartTabs__always_exclude_description">ਖ਼ਾਸ ਚੈਟਾਂ ਨੂੰ ਬਾਹਰ ਰੱਖੋ ਭਾਵੇਂ ਉਹ ਉੱਪਰਲੇ ਨਿਯਮਾਂ ਨਾਲ ਮੇਲ ਖਾਣ।</string>
+    <string name="CollieSmartTabs__filters">ਫਿਲਟਰ</string>
+</resources>

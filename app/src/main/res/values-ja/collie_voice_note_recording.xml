@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceNoteRecording__pause">録音を一時停止</string>
+    <string name="CollieVoiceNoteRecording__resume">録音を再開</string>
+    <string name="CollieVoiceNoteRecording__paused_badge">一時停止中</string>
+    <string name="CollieVoiceNoteRecording__paused">録音を一時停止中</string>
+    <string name="CollieVoiceNoteRecording__recording">音声メッセージを録音中</string>
+</resources>

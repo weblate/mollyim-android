@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupMediaSelection__title">காப்புப்பிரதிக்கான ஊடகம்</string>
+    <string name="BackupMediaSelection__description">உரை, தலைப்புகள், ஒட்டிப்படங்கள் மற்றும் வால்பேப்பர்கள் காக்கப்படும். விலக்கப்பட்ட இணைப்புகள் மீட்டெடுத்த பிறகு கிடைக்காது.</string>
+    <string name="BackupMediaSelection__none_selected">பட்டியலிடப்பட்ட ஊடக வகைகள் அனைத்தும் இக்காப்புப்பிரதியிலிருந்து விலக்கப்படும்.</string>
+    <string name="BackupMediaSelection__photos">படங்கள் மற்றும் முன்னோட்டங்கள்</string>
+    <string name="BackupMediaSelection__videos">காணொளிகள்</string>
+    <string name="BackupMediaSelection__audio">ஆடியோ மற்றும் குரல் செய்திகள்</string>
+    <string name="BackupMediaSelection__files">பிற கோப்புகள்</string>
+    <string name="BackupMediaSelection__connection_changed">Barkup இணைப்பு மாறியது. காப்புப்பிரதியைத் தொடங்க Barkup-ஐ மீண்டும் திறக்கவும்.</string>
+    <string name="BackupMediaSelection__queueing">வரிசையில் சேர்கிறது…</string>
+    <string name="BackupMediaSelection__rotation_in_progress">மீட்புக் குறியீடு புதுப்பிக்கப்படுகிறது. முடிந்ததும் மீண்டும் முயலவும்.</string>
+    <string name="BackupMediaSelection__queue_failed">வரிசையில் சேர்க்க முடியவில்லை. மீண்டும் முயலவும்.</string>
+</resources>

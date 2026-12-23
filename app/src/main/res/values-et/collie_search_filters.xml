@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSearch__filters_content_description">Sõnumiotsingu filtrid</string>
+    <string name="CollieSearch__from_chip">Saatja</string>
+    <string name="CollieSearch__from_chip_active">Saatja: %1$s</string>
+    <string name="CollieSearch__from_author_title">Saatja järgi</string>
+    <string name="CollieSearch__anyone">Ükskõik kes</string>
+    <string name="CollieSearch__choose_person">Vali isik</string>
+    <string name="CollieSearch__date_chip">Kuupäev</string>
+    <string name="CollieSearch__date_range_active">%1$s – %2$s</string>
+    <string name="CollieSearch__date_from_active">Alates %1$s</string>
+    <string name="CollieSearch__date_through_active">Kuni %1$s</string>
+    <string name="CollieSearch__date_last_7_days">Viimased 7 päeva</string>
+    <string name="CollieSearch__date_last_30_days">Viimased 30 päeva</string>
+    <string name="CollieSearch__date_range_invalid">Alguskuupäev peab olema lõppkuupäevaga sama või sellest varasem.</string>
+    <string name="CollieSearch__clear_chip">Tühjenda</string>
+    <string name="CollieSearch__clear_start_date">Tühjenda alguskuupäev</string>
+    <string name="CollieSearch__clear_end_date">Tühjenda lõppkuupäev</string>
+    <string name="CollieSearch__clear_author">Tühjenda saatja</string>
+</resources>

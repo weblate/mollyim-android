@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupAdmission__refresh_membership">Rever membros</string>
+    <string name="MessageRequestBottomView_group_admission_checking">As suas definições de convites de grupo retêm este grupo até os membros serem verificados. Reveja os membros para ver quem está no grupo antes de entrar.</string>
+    <string name="MessageRequestBottomView_group_admission_review">As suas definições de convites de grupo retiveram este grupo para revisão. Aceite para entrar e partilhar o seu nome e fotografia com os membros.</string>
+</resources>

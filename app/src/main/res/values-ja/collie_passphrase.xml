@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ColliePassphrasePrompt__recovery_guidance">ロック解除に失敗し続ける場合は、デバッグログを保存するかサポートにお問い合わせください。</string>
+</resources>

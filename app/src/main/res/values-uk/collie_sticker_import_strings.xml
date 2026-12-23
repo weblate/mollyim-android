@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StickerImport_create">Створити набір стікерів</string>
+    <string name="StickerImport_title">Назва набору</string>
+    <string name="StickerImport_author">Автор</string>
+    <string name="StickerImport_emoji">Емодзі для стікера %1$d</string>
+    <string name="StickerImport_publish">Завантажити набір</string>
+    <string name="StickerImport_uploading">Завантаження набору стікерів…</string>
+    <string name="StickerImport_created">Набір стікерів завантажено.</string>
+    <string name="StickerImport_failed">Не вдалося завантажити набір стікерів. Повторіть спробу.</string>
+    <string name="StickerImport_invalid_selection">Не вдалося використати вибрані зображення. Виберіть до 200 статичних зображень PNG або WebP.</string>
+</resources>

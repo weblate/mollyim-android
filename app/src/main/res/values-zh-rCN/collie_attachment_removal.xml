@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieAttachmentRemoval_action">移除附件，保留消息</string>
+    <string name="CollieAttachmentRemoval_short_action">移除文件</string>
+    <string name="CollieAttachmentRemoval_confirm">移除附件？</string>
+    <plurals name="CollieAttachmentRemoval_confirmation">
+        <item quantity="other">要从此设备上的消息中移除这 %1$d 个附件吗？消息、文字和表情回应都会保留，并显示“附件已移除”标记。\n\n此操作在此设备上无法撤销。其他设备、其他消息、编辑历史和现有备份中的副本都会保留。</item>
+    </plurals>
+    <string name="CollieAttachmentRemoval_remove">移除附件</string>
+    <string name="CollieAttachmentRemoval_progress">正在移除附件</string>
+    <string name="CollieAttachmentRemoval_complete">消息已保留</string>
+    <string name="CollieAttachmentRemoval_partial">部分附件已保留</string>
+    <string name="CollieAttachmentRemoval_error">无法移除附件</string>
+    <string name="CollieAttachmentRemoval_result">已移除 %1$d / %2$d 个附件。您的消息和文字已保留。</string>
+    <string name="CollieAttachmentRemoval_skipped">%1$d 个附件已被移除或不再符合条件，%2$d 个无法移除。您可以选择其余文件后重试。</string>
+    <string name="CollieAttachmentRemoval_removed">附件已移除</string>
+    <string name="CollieAttachmentRemoval_removed_short">已移除</string>
+    <string name="CollieAttachmentRemoval_interrupted">操作已中断</string>
+    <string name="CollieAttachmentRemoval_interrupted_message">操作在显示结果前已停止，部分项目可能已被移除。重试前请检查剩余媒体。</string>
+    <string name="CollieAttachmentRemoval_removed_explanation">此附件已从此设备上的该消息中移除。消息和文字已保留。</string>
+    <string name="CollieAttachmentRemoval_unavailable">当前无法移除此附件。对应消息未被更改。</string>
+    <string name="CollieAttachmentRemoval_success">附件已移除，消息和文字已保留。</string>
+    <string name="CollieAttachmentRemoval_delete_error">部分项目无法删除。重试前请检查剩余媒体。</string>
+</resources>

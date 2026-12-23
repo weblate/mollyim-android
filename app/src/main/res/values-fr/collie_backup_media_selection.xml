@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupMediaSelection__title">Choisir les médias à sauvegarder</string>
+    <string name="BackupMediaSelection__description">Le texte des messages, les légendes, les autocollants et les fonds d’écran sont conservés. Les pièces jointes exclues apparaîtront comme indisponibles après restauration.</string>
+    <string name="BackupMediaSelection__none_selected">Toutes les catégories de médias listées seront exclues de cette sauvegarde.</string>
+    <string name="BackupMediaSelection__photos">Photos et aperçus d’images</string>
+    <string name="BackupMediaSelection__videos">Vidéos</string>
+    <string name="BackupMediaSelection__audio">Audio et messages vocaux</string>
+    <string name="BackupMediaSelection__files">Autres fichiers</string>
+    <string name="BackupMediaSelection__connection_changed">La connexion Barkup a changé. Rouvrez Barkup pour lancer une sauvegarde.</string>
+    <string name="BackupMediaSelection__queueing">Mise en file d’attente…</string>
+    <string name="BackupMediaSelection__rotation_in_progress">La clé de récupération de la sauvegarde est en cours de mise à jour. Réessayez une fois l’opération terminée.</string>
+    <string name="BackupMediaSelection__queue_failed">Échec de mise en file. Réessayez.</string>
+</resources>

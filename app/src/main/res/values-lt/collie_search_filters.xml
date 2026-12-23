@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSearch__filters_content_description">Žinučių paieškos filtrai</string>
+    <string name="CollieSearch__from_chip">Siuntėjas</string>
+    <string name="CollieSearch__from_chip_active">Siuntėjas: %1$s</string>
+    <string name="CollieSearch__from_author_title">Pagal autorių</string>
+    <string name="CollieSearch__anyone">Bet kas</string>
+    <string name="CollieSearch__choose_person">Pasirinkti asmenį</string>
+    <string name="CollieSearch__date_chip">Data</string>
+    <string name="CollieSearch__date_range_active">%1$s – %2$s</string>
+    <string name="CollieSearch__date_from_active">Nuo %1$s</string>
+    <string name="CollieSearch__date_through_active">Iki %1$s</string>
+    <string name="CollieSearch__date_last_7_days">Pastarosios 7 dienos</string>
+    <string name="CollieSearch__date_last_30_days">Pastarosios 30 dienų</string>
+    <string name="CollieSearch__date_range_invalid">Pradžios data negali būti vėlesnė už pabaigos.</string>
+    <string name="CollieSearch__clear_chip">Išvalyti</string>
+    <string name="CollieSearch__clear_start_date">Išvalyti pradžios datą</string>
+    <string name="CollieSearch__clear_end_date">Išvalyti pabaigos datą</string>
+    <string name="CollieSearch__clear_author">Išvalyti siuntėją</string>
+</resources>

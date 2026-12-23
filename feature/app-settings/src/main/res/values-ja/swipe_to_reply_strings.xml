@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSwipeToReply__title">スワイプで返信</string>
+    <string name="CollieSwipeToReply__left">左にスワイプ</string>
+    <string name="CollieSwipeToReply__right">右にスワイプ</string>
+    <string name="CollieSwipeToReply__left_short">左</string>
+    <string name="CollieSwipeToReply__right_short">右</string>
+</resources>

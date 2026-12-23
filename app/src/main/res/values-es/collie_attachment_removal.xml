@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieAttachmentRemoval_action">Eliminar adjuntos y conservar mensajes</string>
+    <string name="CollieAttachmentRemoval_short_action">Eliminar archivos</string>
+    <string name="CollieAttachmentRemoval_confirm">¿Eliminar adjuntos?</string>
+    <plurals name="CollieAttachmentRemoval_confirmation">
+        <item quantity="one">¿Eliminar este adjunto de su mensaje en este dispositivo? Se conservarán el mensaje, el texto y las reacciones con una marca de adjunto eliminado.\n\nEsto no se puede deshacer aquí. Las copias en otros dispositivos, en otros mensajes, en el historial de ediciones y en copias de seguridad existentes se conservan.</item>
+        <item quantity="other">¿Eliminar estos %1$d adjuntos de sus mensajes en este dispositivo? Se conservarán los mensajes, el texto y las reacciones con marcas de adjunto eliminado.\n\nEsto no se puede deshacer aquí. Las copias en otros dispositivos, en otros mensajes, en el historial de ediciones y en copias de seguridad existentes se conservan.</item>
+    </plurals>
+    <string name="CollieAttachmentRemoval_remove">Eliminar adjuntos</string>
+    <string name="CollieAttachmentRemoval_progress">Eliminando adjuntos</string>
+    <string name="CollieAttachmentRemoval_complete">Mensajes conservados</string>
+    <string name="CollieAttachmentRemoval_partial">Se conservaron algunos adjuntos</string>
+    <string name="CollieAttachmentRemoval_error">No se pudieron eliminar los adjuntos</string>
+    <string name="CollieAttachmentRemoval_result">Se eliminaron %1$d de %2$d adjuntos. Tus mensajes y texto se conservaron.</string>
+    <string name="CollieAttachmentRemoval_skipped">%1$d adjuntos ya se habían eliminado o ya no cumplen los requisitos. No fue posible eliminar %2$d. Puedes seleccionar los archivos restantes e intentarlo de nuevo.</string>
+    <string name="CollieAttachmentRemoval_removed">Adjunto eliminado</string>
+    <string name="CollieAttachmentRemoval_removed_short">Eliminado</string>
+    <string name="CollieAttachmentRemoval_interrupted">Operación interrumpida</string>
+    <string name="CollieAttachmentRemoval_interrupted_message">La operación se detuvo antes de mostrar el resultado. Es posible que algunos elementos ya se hayan eliminado. Revisa los archivos restantes antes de volver a intentarlo.</string>
+    <string name="CollieAttachmentRemoval_removed_explanation">Este adjunto se eliminó de este mensaje en este dispositivo. El mensaje y el texto se conservaron.</string>
+    <string name="CollieAttachmentRemoval_unavailable">Este adjunto no se puede eliminar ahora. Su mensaje no ha cambiado.</string>
+    <string name="CollieAttachmentRemoval_success">Adjunto eliminado. Se conservaron el mensaje y el texto.</string>
+    <string name="CollieAttachmentRemoval_delete_error">No se pudieron eliminar algunos elementos. Revisa los archivos restantes antes de volver a intentarlo.</string>
+</resources>

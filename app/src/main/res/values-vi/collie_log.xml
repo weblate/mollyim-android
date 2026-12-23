@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieLog__title">Nhật ký dự án</string>
+    <string name="CollieWhatsNew__tab_this_update">Bản cập nhật này</string>
+    <string name="CollieWhatsNew__tab_project_log">Nhật ký dự án</string>
+    <string name="CollieWhatsNew__see_project_log">Xem tất cả thay đổi</string>
+    <string name="CollieLog__intro">Các thay đổi trong ứng dụng này, mới nhất lên đầu.</string>
+    <string name="CollieLog__development_build">Bản dựng phát triển</string>
+    <string name="CollieLog__unavailable">Chưa có ghi chú phát hành cho phiên bản này.</string>
+    <string name="CollieLog__no_changes">Chưa liệt kê thay đổi nào cho bản dựng này.</string>
+    <string name="CollieLog__your_version">Phiên bản của bạn</string>
+    <plurals name="CollieLog__changes">
+        <item quantity="other">%1$d thay đổi</item>
+    </plurals>
+    <string name="CollieLog__expand">Hiện thay đổi</string>
+    <string name="CollieLog__collapse">Ẩn thay đổi</string>
+    <string name="CollieLog__details_on_github">Chi tiết trên GitHub</string>
+    <string name="CollieLog__links_note">Chi tiết sẽ mở trên GitHub bằng trình duyệt, không đi qua proxy của Collie.</string>
+    <string name="CollieLog__topic_setup">Thiết lập</string>
+    <string name="CollieLog__topic_push">Thông báo đẩy</string>
+    <string name="CollieLog__topic_notifications">Thông báo</string>
+    <string name="CollieLog__topic_backups">Sao lưu</string>
+    <string name="CollieLog__topic_privacy">Quyền riêng tư</string>
+    <string name="CollieLog__topic_security">Bảo mật</string>
+    <string name="CollieLog__topic_updates">Cập nhật</string>
+    <string name="CollieLog__topic_settings">Cài đặt</string>
+    <string name="CollieLog__topic_devices">Thiết bị được liên kết</string>
+    <string name="CollieLog__topic_look">Giao diện</string>
+    <string name="CollieLog__topic_signal">Signal</string>
+    <string name="CollieLog__topic_fixes">Bản sửa lỗi</string>
+</resources>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__privacy">ਪਰਦੇਦਾਰੀ</string>
+    <string name="GroupPrivacySettings__title">ਗਰੁੱਪ</string>
+    <string name="GroupPrivacySettings__summary">ਚੁਣੋ ਕਿ ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਕਿਸਦੇ ਨਵੇਂ ਗਰੁੱਪ ਜੋੜਾਂ ਲਈ ਤੁਹਾਡੀ ਜਾਂਚ ਚਾਹੀਦੀ ਹੈ।</string>
+    <string name="GroupPrivacySettings__who_can_add">ਕੌਣ ਬਿਨਾਂ ਜਾਂਚ ਦੇ ਮੈਨੂੰ ਜੋੜ ਸਕਦਾ ਹੈ?</string>
+    <string name="GroupPrivacySettings__signal_default">ਮੌਜੂਦਾ Signal ਵਿਵਹਾਰ</string>
+    <string name="GroupPrivacySettings__signal_default_description">ਭਰੋਸੇਯੋਗ ਲੋਕਾਂ ਤੇ ਗਰੁੱਪਾਂ ਲਈ Signal ਦੀਆਂ ਆਮ ਜਾਂਚਾਂ ਵਰਤੋ।</string>
+    <string name="GroupPrivacySettings__contacts">ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਸੰਪਰਕ</string>
+    <string name="GroupPrivacySettings__contacts_description">ਇਸ ਡਿਵਾਈਸ ਦੇ ਸੰਪਰਕਾਂ ਵਿੱਚ ਸੰਭਾਲੇ ਲੋਕਾਂ ਦੇ ਜੋੜ ਮਨਜ਼ੂਰ ਕਰੋ। ਬਾਕੀ ਲਈ ਜਾਂਚ ਲੋੜੀਂਦੀ ਹੈ।</string>
+    <string name="GroupPrivacySettings__selected">ਸਿਰਫ਼ ਮੇਰੇ ਚੁਣੇ ਲੋਕ</string>
+    <string name="GroupPrivacySettings__selected_description">ਸਿਰਫ਼ ਹੇਠਾਂ ਦਿੱਤੇ ਲੋਕਾਂ ਦੇ ਜੋੜ ਮਨਜ਼ੂਰ ਕਰੋ। ਬਾਕੀ ਸਭ ਲਈ ਜਾਂਚ ਲੋੜੀਂਦੀ ਹੈ।</string>
+    <string name="GroupPrivacySettings__ask">ਹਰ ਵਾਰ ਪੁੱਛੋ</string>
+    <string name="GroupPrivacySettings__ask_description">ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਵਰਤਣ ਤੋਂ ਪਹਿਲਾਂ ਹਰ ਨਵਾਂ ਗਰੁੱਪ ਜੋੜ ਵੇਖੋ।</string>
+    <string name="GroupPrivacySettings__local_scope">ਇਹ ਕੰਟਰੋਲ ਸਿਰਫ਼ ਇਸ Collie ਇੰਸਟਾਲੇਸ਼ਨ \'ਤੇ ਲਾਗੂ ਹਨ। ਇਹ ਕਿਸੇ ਨੂੰ ਸੇਵਾ \'ਤੇ ਤੁਹਾਡਾ ਖਾਤਾ ਜੋੜਨ ਤੋਂ ਨਹੀਂ ਰੋਕਦੇ ਨਾ ਲਿੰਕ ਡਿਵਾਈਸ ਬਦਲਦੇ ਹਨ।</string>
+    <string name="GroupPrivacySettings__review_scope">ਸੈਟਿੰਗ ਬਦਲਣ \'ਤੇ ਵੀ ਜਾਂਚ ਲਈ ਰੋਕੇ ਗਰੁੱਪ ਰੋਕੇ ਰਹਿੰਦੇ ਹਨ। ਜਾਂਚਣ ਲਈ ਗਰੁੱਪ ਖੋਲ੍ਹੋ। ਪਹਿਲਾਂ ਤੋਂ ਮਨਜ਼ੂਰੀ ਮੰਗਣ ਵਾਲੇ ਸੱਦਿਆਂ ਲਈ ਹਾਲੇ ਵੀ ਤੁਹਾਡੀ ਇਜਾਜ਼ਤ ਚਾਹੀਦੀ ਹੈ, ਭਾਵੇਂ ਉਹ ਤੁਹਾਡੇ ਚੁਣੇ ਹੋਏ ਵਿਅਕਤੀ ਵੱਲੋਂ ਹੀ ਕਿਉਂ ਨਾ ਹੋਣ।</string>
+    <string name="GroupPrivacySettings__contacts_permission">ਸੰਪਰਕ ਪਹੁੰਚ ਬੰਦ ਹੈ। Collie ਜਾਂਚ ਨਹੀਂ ਸਕਦਾ ਕਿ ਕੌਣ ਸੰਭਾਲਿਆ ਹੈ, ਇਸ ਲਈ ਨਵੇਂ ਜੋੜਾਂ ਲਈ ਜਾਂਚ ਚਾਹੀਦੀ ਹੈ। Android ਇਜਾਜ਼ਤਾਂ ਵਿੱਚ ਪਹੁੰਚ ਦਿਓ।</string>
+    <string name="GroupPrivacySettings__unknown_actor">ਜੇ Collie ਪਛਾਣ ਨਾ ਸਕੇ ਕਿ ਕਿਸਨੇ ਜੋੜਿਆ, ਤਾਂ ਗਰੁੱਪ ਦੀ ਜਾਂਚ ਲੋੜੀਂਦੀ ਹੈ। ਕਿਸੇ ਨੂੰ ਚੁਣਨ ਨਾਲ ਬਲਾਕਿੰਗ ਨਹੀਂ ਹਟਦੀ।</string>
+    <string name="GroupPrivacySettings__chosen_people">ਚੁਣੇ ਲੋਕ</string>
+    <string name="GroupPrivacySettings__choose_people">ਲੋਕ ਚੁਣੋ</string>
+    <string name="GroupPrivacySettings__choose_people_description">ਜਾਣ-ਪਛਾਣ ਵਾਲੇ ਰਜਿਸਟਰਡ ਲੋਕ ਜੋੜੋ। ਤੁਸੀਂ ਉਹਨਾਂ ਨੂੰ ਹੇਠਾਂ ਹਟਾ ਸਕਦੇ ਹੋ।</string>
+    <string name="GroupPrivacySettings__empty_list">ਕੋਈ ਵਿਅਕਤੀ ਨਹੀਂ ਚੁਣਿਆ। ਨਵੇਂ ਗਰੁੱਪ ਜੋੜਾਂ ਲਈ ਜਾਂਚ ਚਾਹੀਦੀ ਹੈ।</string>
+    <string name="GroupPrivacySettings__unavailable_person">ਅਣਉਪਲਬਧ ਸੰਪਰਕ</string>
+    <string name="GroupPrivacySettings__contact_details_unavailable">ਸੰਪਰਕ ਵੇਰਵੇ ਉਪਲਬਧ ਨਹੀਂ</string>
+    <string name="GroupPrivacySettings__person_ineligible">ਹੁਣ ਯੋਗ ਨਹੀਂ। ਇਸ ਵਿਅਕਤੀ ਦੇ ਜੋੜਾਂ ਲਈ ਹਾਲੇ ਵੀ ਜਾਂਚ ਚਾਹੀਦੀ ਹੈ।</string>
+    <string name="GroupPrivacySettings__remove_person">%1$s ਨੂੰ ਚੁਣੇ ਲੋਕਾਂ ਵਿੱਚੋਂ ਹਟਾਓ</string>
+    <string name="GroupPrivacySettings__loading">ਗਰੁੱਪ ਕੰਟਰੋਲ ਲੋਡ ਹੋ ਰਹੇ ਹਨ…</string>
+    <string name="GroupPrivacySettings__saving">ਸੰਭਾਲਿਆ ਜਾ ਰਿਹਾ ਹੈ…</string>
+    <string name="GroupPrivacySettings__load_failed">ਗਰੁੱਪ ਕੰਟਰੋਲ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੇ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="GroupPrivacySettings__save_failed">ਤਬਦੀਲੀ ਨਹੀਂ ਸੰਭਾਲੀ ਜਾ ਸਕੀ। ਪਿਛਲੀ ਸੈਟਿੰਗ ਹਾਲੇ ਦਿਸ ਰਹੀ ਹੈ।</string>
+    <string name="GroupPrivacySettings__retry">ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ</string>
+    <string name="ChooseGroupPeople__description">ਰਜਿਸਟਰਡ ਲੋਕ ਚੁਣੋ ਜੋ “ਸਿਰਫ਼ ਮੇਰੇ ਚੁਣੇ ਲੋਕ” ਹੋਣ \'ਤੇ ਬਿਨਾਂ ਜਾਂਚ ਜੋੜ ਸਕਦੇ ਹਨ। ਇਸ ਨਾਲ ਸੁਨੇਹਾ ਨਹੀਂ ਜਾਂਦਾ।</string>
+    <string name="ChooseGroupPeople__add">ਲੋਕ ਜੋੜੋ</string>
+    <plurals name="ChooseGroupPeople__selected">
+        <item quantity="one">%1$d ਵਿਅਕਤੀ ਚੁਣਿਆ</item>
+        <item quantity="other">%1$d ਲੋਕ ਚੁਣੇ</item>
+    </plurals>
+    <string name="ChooseGroupPeople__ineligible">ਜਾਣੀ-ਪਛਾਣੀ Signal ਪਛਾਣ ਵਾਲਾ ਰਜਿਸਟਰਡ ਵਿਅਕਤੀ ਚੁਣੋ। ਬਲਾਕ/ਲੁਕੇ ਲੋਕ, ਆਪਣਾ ਖਾਤਾ ਤੇ ਗਰੁੱਪ ਨਹੀਂ ਜੋੜੇ ਜਾ ਸਕਦੇ।</string>
+    <string name="ChooseGroupPeople__identity_changed">ਚੁਣੇ ਵਿਅਕਤੀ ਦੀ ਪਛਾਣ ਜਾਂ ਉਪਲਬਧਤਾ ਬਦਲ ਗਈ। ਵਾਪਸ ਜਾ ਕੇ ਦੁਬਾਰਾ ਚੁਣੋ। ਕੋਈ ਨਹੀਂ ਜੋੜਿਆ ਗਿਆ।</string>
+    <string name="ChooseGroupPeople__save_failed">ਤਬਦੀਲੀ ਸੰਭਾਲਣ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਹੋ ਸਕੀ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਤੋਂ ਪਹਿਲਾਂ ਸੂਚੀ ਲੋਡ ਕਰੋ।</string>
+</resources>

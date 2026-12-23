@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="SettingsImport__prune">Повідомлення, старші за %1$s дн., будуть видалені під час наступного очищення.</string>
+    <string name="SettingsImport__direct">Трафік ітиме напряму без проксі-сервера.</string>
+    <string name="SettingsImport__orbot">Трафік одразу піде через Orbot. Перевірте, що він запущений.</string>
+    <string name="SettingsImport__socks">Трафік одразу піде через %1$s:%2$s. Перевірте, що проксі-сервер працює.</string>
+    <string name="SettingsImport__delivery">Доставка сповіщень перемкнеться на %1$s. Перевірте з\'єднання після імпорту.</string>
+    <string name="SettingsImport__round_sync">Резервні копії запускатимуть завдання Round Sync на цьому телефоні.</string>
+    <string name="SettingsImport__round_sync_setup">Встановіть Round Sync і виберіть локальне завдання для синхронізації.</string>
+    <string name="SettingsImport__wipe_logs">Наявні журнали налагодження буде видалено.</string>
+    <string name="SettingsImport__backup_auth">Ключ відновлення більше не вимагатиме автентифікації на телефоні.</string>
+    <string name="SettingsImport__biometrics">Біометричне блокування екрана буде вимкнено.</string>
+    <string name="SettingsImport__dormant">Ця політика залишатиметься неактивною, доки ви не ввімкнете блокування парольною фразою на цьому телефоні.</string>
+    <string name="SettingsImport__translation">Переклад передаватиме текст чату перевіреному сервісу перекладу на цьому телефоні.</string>
+    <string name="SettingsImport__on_demand">Змінює момент запуску модуля викликів.</string>
+    <string name="SettingsImport__enable_calls">Знову вмикає виклики на цьому пристрої. Підтвердьте зняття обмеження.</string>
+    <string name="SettingsImport__allow_calls">Дозволяє вхідні виклики й завершує поточний виклик. Підтвердьте надання цього дозволу.</string>
+    <string name="SettingsImport__end_call">Зміна дозволів викликів завершує будь-який активний виклик.</string>
+</resources>

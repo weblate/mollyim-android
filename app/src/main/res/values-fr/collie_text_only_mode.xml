@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ChatTextOnlyMode__title">Mode texte seul</string>
+    <string name="ChatTextOnlyMode__description">Bloque le téléchargement automatique des médias, demande confirmation avant d’en ouvrir et masque les boutons de pièces jointes et de notes vocales.</string>
+    <string name="ChatTextOnlyMode__composer_hint">Message texte uniquement</string>
+    <string name="ChatTextOnlyMode__confirm_download_title">Télécharger un média en mode texte seul ?</string>
+    <string name="ChatTextOnlyMode__confirm_download_message">Le mode texte seul est activé pour cette conversation afin d’éviter le téléchargement et le décodage automatiques des médias. Télécharger cette pièce jointe quand même ?</string>
+    <string name="ChatTextOnlyMode__confirm_download_action">Télécharger</string>
+    <string name="ChatTextOnlyMode__confirm_open_title">Ouvrir un média en mode texte seul ?</string>
+    <string name="ChatTextOnlyMode__confirm_open_message">Le mode texte seul est activé pour cette conversation afin de limiter le décodage des médias. Ouvrir ce média quand même ?</string>
+    <string name="ChatTextOnlyMode__confirm_open_action">Ouvrir</string>
+    <string name="ChatTextOnlyMode__media_blocked_toast">Le mode texte seul est activé pour cette conversation.</string>
+</resources>

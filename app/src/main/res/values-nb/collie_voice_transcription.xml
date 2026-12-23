@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceTranscription__model_busy">Modelloppsettet er opptatt. Prøv igjen snart.</string>
+    <string name="CollieVoiceTranscription__transcribe">Transkriber talemelding</string>
+    <string name="CollieVoiceTranscription__transcribe_short">Transkriber</string>
+    <string name="CollieVoiceTranscription__install_model">Installer transkriberingsmodell</string>
+    <string name="CollieVoiceTranscription__install_model_short">Installer modell</string>
+    <string name="CollieVoiceTranscription__install_model_description">Installer en modell på enheten for å transkribere talemeldinger</string>
+    <string name="CollieVoiceTranscription__model_sheet_title">Transkripsjoner på enheten</string>
+    <string name="CollieVoiceTranscription__installing_model">Installerer modell…</string>
+    <string name="CollieVoiceTranscription__activating_model">Aktiverer modell…</string>
+    <string name="CollieVoiceTranscription__checking_model">Sjekker modell…</string>
+    <string name="CollieVoiceTranscription__model_choice_description">Last ned modellen, eller velg talemodellfilen etterfulgt av taleaktivitetsmodellfilen.</string>
+    <string name="CollieVoiceTranscription__model_attribution">Talegjenkjenning: tinyasr av dkaraush og bidragsytere, GPL-3.0-or-later. Taleaktivitetsgjenkjenning: Silero VAD. Modellkort: https://huggingface.co/TelegramMessenger/TinyASR</string>
+    <string name="CollieVoiceTranscription__download_model">Last ned modell</string>
+    <string name="CollieVoiceTranscription__import_model">Velg modellfiler</string>
+    <string name="CollieVoiceTranscription__model_paused">Nedlasting på pause</string>
+    <string name="CollieVoiceTranscription__pause">Pause</string>
+    <string name="CollieVoiceTranscription__resume">Fortsett</string>
+    <string name="CollieVoiceTranscription__cancel_model_install">Avbryt modellinstallasjonen</string>
+    <string name="CollieVoiceTranscription__model_unavailable">Transkriberingsmodellen er ikke tilgjengelig.</string>
+    <string name="CollieVoiceTranscription__manage_model">Administrer modell</string>
+    <string name="CollieVoiceTranscription__transcribing">Transkriberer talemelding…</string>
+    <string name="CollieVoiceTranscription__transcribing_short">Transkriberer…</string>
+    <string name="CollieVoiceTranscription__streaming_transcript">Transkribering pågår</string>
+    <string name="CollieVoiceTranscription__cancel">Avbryt</string>
+    <string name="CollieVoiceTranscription__failed">Transkriberingen kunne ikke fullføres.</string>
+    <string name="CollieVoiceTranscription__retry">Prøv igjen</string>
+    <string name="CollieVoiceTranscription__transcript">Transkripsjon</string>
+    <string name="CollieVoiceTranscription__time_markers">Forhåndsvis tidsmarkører</string>
+    <string name="CollieVoiceTranscription__copy">Kopier</string>
+    <string name="CollieVoiceTranscription__copied">Kopiert</string>
+    <string name="CollieVoiceTranscription__copy_transcript">Kopier hele transkripsjonen</string>
+    <string name="CollieVoiceTranscription__expand">Utvid transkripsjon</string>
+    <string name="CollieVoiceTranscription__collapse">Skjul transkripsjon</string>
+    <string name="CollieVoiceTranscription__show_more">Vis hele transkripsjonen</string>
+    <string name="CollieVoiceTranscription__show_more_short">Mer</string>
+    <string name="CollieVoiceTranscription__show_less_short">Mindre</string>
+    <string name="CollieVoiceTranscription__seek_at">Hopp til %1$s i lyden</string>
+    <string name="CollieVoiceTranscription__playing_segment">Spilles nå</string>
+    <string name="CollieVoiceTranscription__expanded_state">Utvidet</string>
+    <string name="CollieVoiceTranscription__collapsed_state">Skjult</string>
+    <string name="CollieVoiceTranscription__no_speech">Ingen tale oppdaget</string>
+</resources>

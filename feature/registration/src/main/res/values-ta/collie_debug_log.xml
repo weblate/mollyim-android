@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieRegistrationDebugLog__title">பிழைத்திருத்தப் பதிவு</string>
+    <string name="CollieRegistrationDebugLog__body">பிழைத்திருத்தப் பதிவைச் சேமித்து, விரும்பினால் Collie ஆதரவுடன் பகிரலாம்.</string>
+    <string name="CollieRegistrationDebugLog__open_debug_log">பதிவைத் திற</string>
+    <string name="CollieRegistrationDebugLog__open_collie_support">Collie ஆதரவைத் திற</string>
+    <string name="CollieRegistrationDebugLog__no_thanks">வேண்டாம், நன்றி</string>
+</resources>

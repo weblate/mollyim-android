@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TextFiltersDialog__title">Textfilter</string>
+    <string name="TextFiltersDialog__description">Matchande meddelanden fälls ihop i den öppna konversationen tills du visar dem. Texten kan fortfarande synas i sökresultat, aviseringar, chattförhandsgranskningar och svar som citerar dem.</string>
+    <string name="TextFiltersDialog__add_label">Lägg till ord eller fras</string>
+    <string name="TextFiltersDialog__add_placeholder">t.ex. spoiler</string>
+    <string name="TextFiltersDialog__add_button">Lägg till</string>
+    <string name="TextFiltersDialog__add_button_disabled_state">Ange ett ord eller en fras först</string>
+    <string name="TextFiltersDialog__duplicate_notice">Redan tillagt</string>
+    <plurals name="TextFiltersDialog__active_header">
+        <item quantity="one">Aktivt filter (%d)</item>
+        <item quantity="other">Aktiva filter (%d)</item>
+    </plurals>
+    <string name="TextFiltersDialog__empty_state">Inga filter än. Lägg till ett ord eller en fras ovan.</string>
+    <string name="TextFiltersDialog__clear_all">Rensa alla</string>
+    <string name="TextFiltersDialog__remove_rule_cd">Ta bort filter %1$s</string>
+    <string name="TextFiltersDialog__remove_rule_action">Ta bort filter</string>
+    <string name="TextFiltersDialog__edit_as_plain_text">Redigera som oformaterad text</string>
+    <string name="TextFiltersDialog__plain_text_hint">Ett ord eller en fras per rad</string>
+    <string name="TextFiltersDialog__plain_text_expanded_state">Utfälld</string>
+    <string name="TextFiltersDialog__plain_text_collapsed_state">Ihopfälld</string>
+    <string name="TextFiltersDialog__inherited_global_title">Även aktivt från globala filter</string>
+    <string name="TextFiltersDialog__inherited_global_description">Skrivskyddade regler som hanteras i Collie-inställningar.</string>
+    <string name="TextFiltersDialog__inherited_rule_cd">Globalt filter %1$s (skrivskyddat)</string>
+    <string name="TextFiltersDialog__save">Spara</string>
+    <string name="TextFiltersDialog__rules">Ord och fraser</string>
+    <string name="ChatTextFiltersRow__description">Lägg till filter för den här chatten på den här enheten.</string>
+    <string name="ChatTextFiltersRow__off">Av</string>
+    <plurals name="ChatTextFiltersRow__active_count">
+        <item quantity="one">%d filter</item>
+        <item quantity="other">%d filter</item>
+    </plurals>
+    <string name="ConversationTextFilters__reveal">Visa filtrerat meddelande</string>
+    <string name="ConversationTextFilters__hide_again">Dölj igen</string>
+</resources>

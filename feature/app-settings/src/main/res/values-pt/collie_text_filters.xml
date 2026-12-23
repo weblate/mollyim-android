@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__text_filters">Filtros de texto</string>
+    <string name="CollieSettings__text_filters_summary">Recolher mensagens que correspondam a palavras ou frases escolhidas por si.</string>
+    <string name="CollieSettings__text_filters_off">Desativado</string>
+    <plurals name="CollieSettings__text_filters_active_count">
+        <item quantity="one">%d filtro</item>
+        <item quantity="other">%d filtros</item>
+    </plurals>
+</resources>

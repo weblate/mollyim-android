@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupQr__instructions">Avaa Collie Packissa Salatut varmuuskopiot. Skannaa tietokoneen koodi tai liitä parituskoodi. Yhdistä vain tietokoneeseen, johon luotat.</string>
+    <string name="BarkupQr__scan">Skannaa QR-koodi</string>
+    <string name="BarkupQr__stop">Sulje kamera</string>
+    <string name="BarkupQr__camera">Salli kameran käyttö koodin skannaamista varten tai liitä parituskoodi alle.</string>
+    <string name="BarkupQr__restore">Palauta tietokoneelta</string>
+    <string name="BarkupQr__scan_restore">Skannaa uusi koodi tietokoneeltasi. Palautus voi käyttää sen julkista ilmoitustunnelia, jos se on käytössä. Pidä palautusavain lähettyvillä.</string>
+    <string name="BarkupQr__tunnel">Kodin ulkopuolella salatut varmuuskopiot voivat kulkea myös palvelun %1$s kautta.</string>
+</resources>

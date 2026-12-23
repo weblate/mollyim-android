@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceTranscription__model_busy">Modelinstelling is bezig. Probeer het zo opnieuw.</string>
+    <string name="CollieVoiceTranscription__transcribe">Spraakbericht transcriberen</string>
+    <string name="CollieVoiceTranscription__transcribe_short">Transcriberen</string>
+    <string name="CollieVoiceTranscription__install_model">Transcriptiemodel installeren</string>
+    <string name="CollieVoiceTranscription__install_model_short">Model installeren</string>
+    <string name="CollieVoiceTranscription__install_model_description">Installeer een model op dit apparaat om spraakberichten te transcriberen</string>
+    <string name="CollieVoiceTranscription__model_sheet_title">Transcripties op dit apparaat</string>
+    <string name="CollieVoiceTranscription__installing_model">Model installeren…</string>
+    <string name="CollieVoiceTranscription__activating_model">Model activeren…</string>
+    <string name="CollieVoiceTranscription__checking_model">Model controleren…</string>
+    <string name="CollieVoiceTranscription__model_choice_description">Download het model of kies eerst het spraakmodelbestand en daarna het stemdetectiemodelbestand.</string>
+    <string name="CollieVoiceTranscription__model_attribution">Spraakherkenning: tinyasr door dkaraush en bijdragers, GPL-3.0-or-later. Stemactiviteitsdetectie: Silero VAD. Modelkaart: https://huggingface.co/TelegramMessenger/TinyASR</string>
+    <string name="CollieVoiceTranscription__download_model">Model downloaden</string>
+    <string name="CollieVoiceTranscription__import_model">Modelbestanden kiezen</string>
+    <string name="CollieVoiceTranscription__model_paused">Modeldownload gepauzeerd</string>
+    <string name="CollieVoiceTranscription__pause">Pauzeren</string>
+    <string name="CollieVoiceTranscription__resume">Hervatten</string>
+    <string name="CollieVoiceTranscription__cancel_model_install">Modelinstallatie annuleren</string>
+    <string name="CollieVoiceTranscription__model_unavailable">Het transcriptiemodel is niet beschikbaar.</string>
+    <string name="CollieVoiceTranscription__manage_model">Model beheren</string>
+    <string name="CollieVoiceTranscription__transcribing">Spraakbericht transcriberen…</string>
+    <string name="CollieVoiceTranscription__transcribing_short">Transcriberen…</string>
+    <string name="CollieVoiceTranscription__streaming_transcript">Transcriptie bezig</string>
+    <string name="CollieVoiceTranscription__cancel">Annuleren</string>
+    <string name="CollieVoiceTranscription__failed">Transcriptie kon niet worden voltooid.</string>
+    <string name="CollieVoiceTranscription__retry">Opnieuw proberen</string>
+    <string name="CollieVoiceTranscription__transcript">Transcriptie</string>
+    <string name="CollieVoiceTranscription__time_markers">Voorbeeld van tijdmarkeringen</string>
+    <string name="CollieVoiceTranscription__copy">Kopiëren</string>
+    <string name="CollieVoiceTranscription__copied">Gekopieerd</string>
+    <string name="CollieVoiceTranscription__copy_transcript">Volledige transcriptie kopiëren</string>
+    <string name="CollieVoiceTranscription__expand">Transcriptie uitklappen</string>
+    <string name="CollieVoiceTranscription__collapse">Transcriptie inklappen</string>
+    <string name="CollieVoiceTranscription__show_more">Volledige transcriptie tonen</string>
+    <string name="CollieVoiceTranscription__show_more_short">Meer</string>
+    <string name="CollieVoiceTranscription__show_less_short">Minder</string>
+    <string name="CollieVoiceTranscription__seek_at">Audio naar %1$s spoelen</string>
+    <string name="CollieVoiceTranscription__playing_segment">Wordt nu afgespeeld</string>
+    <string name="CollieVoiceTranscription__expanded_state">Uitgeklapt</string>
+    <string name="CollieVoiceTranscription__collapsed_state">Ingeklapt</string>
+    <string name="CollieVoiceTranscription__no_speech">Geen spraak herkend</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupMediaSelection__title">Escoller contido para esta copia</string>
+    <string name="BackupMediaSelection__description">Mantéñense o texto das mensaxes, os pés de foto, os adhesivos e os fondos de pantalla. Os adxuntos excluídos aparecerán como non dispoñibles tras restaurar.</string>
+    <string name="BackupMediaSelection__none_selected">Todas as categorías de contido multimedia listadas quedarán fóra desta copia.</string>
+    <string name="BackupMediaSelection__photos">Fotos e vistas previas de imaxes</string>
+    <string name="BackupMediaSelection__videos">Vídeos</string>
+    <string name="BackupMediaSelection__audio">Audio e mensaxes de voz</string>
+    <string name="BackupMediaSelection__files">Outros arquivos</string>
+    <string name="BackupMediaSelection__connection_changed">A conexión con Barkup cambiou. Volve abrir Barkup para comezar unha copia.</string>
+    <string name="BackupMediaSelection__queueing">Poñendo a copia en cola…</string>
+    <string name="BackupMediaSelection__rotation_in_progress">A clave de recuperación da copia estase a actualizar. Téntao de novo cando remate.</string>
+    <string name="BackupMediaSelection__queue_failed">Non se puido poñer a copia en cola. Téntao de novo.</string>
+</resources>

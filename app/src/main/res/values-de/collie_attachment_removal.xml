@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieAttachmentRemoval_action">Anhänge entfernen, Nachrichten behalten</string>
+    <string name="CollieAttachmentRemoval_short_action">Dateien entfernen</string>
+    <string name="CollieAttachmentRemoval_confirm">Anhänge entfernen?</string>
+    <plurals name="CollieAttachmentRemoval_confirmation">
+        <item quantity="one">Diesen Anhang aus der Nachricht auf diesem Gerät entfernen? Nachricht, Text und Reaktionen bleiben mit einem Hinweis auf den entfernten Anhang erhalten.\n\nDas lässt sich hier nicht rückgängig machen. Kopien auf anderen Geräten, in anderen Nachrichten, im Bearbeitungsverlauf und in bestehenden Backups bleiben erhalten.</item>
+        <item quantity="other">Diese %1$d Anhänge aus ihren Nachrichten auf diesem Gerät entfernen? Nachrichten, Text und Reaktionen bleiben mit Hinweisen auf die entfernten Anhänge erhalten.\n\nDas lässt sich hier nicht rückgängig machen. Kopien auf anderen Geräten, in anderen Nachrichten, im Bearbeitungsverlauf und in bestehenden Backups bleiben erhalten.</item>
+    </plurals>
+    <string name="CollieAttachmentRemoval_remove">Anhänge entfernen</string>
+    <string name="CollieAttachmentRemoval_progress">Anhänge werden entfernt</string>
+    <string name="CollieAttachmentRemoval_complete">Nachrichten behalten</string>
+    <string name="CollieAttachmentRemoval_partial">Einige Anhänge wurden behalten</string>
+    <string name="CollieAttachmentRemoval_error">Anhänge konnten nicht entfernt werden</string>
+    <string name="CollieAttachmentRemoval_result">%1$d von %2$d Anhängen entfernt. Deine Nachrichten und Texte blieben erhalten.</string>
+    <string name="CollieAttachmentRemoval_skipped">%1$d Anhänge wurden bereits entfernt oder sind nicht mehr geeignet. %2$d konnten nicht entfernt werden. Du kannst die übrigen Dateien auswählen und es erneut versuchen.</string>
+    <string name="CollieAttachmentRemoval_removed">Anhang entfernt</string>
+    <string name="CollieAttachmentRemoval_removed_short">Entfernt</string>
+    <string name="CollieAttachmentRemoval_interrupted">Vorgang unterbrochen</string>
+    <string name="CollieAttachmentRemoval_interrupted_message">Der Vorgang wurde gestoppt, bevor das Ergebnis angezeigt werden konnte. Einige Einträge wurden möglicherweise bereits entfernt. Prüfe die verbleibenden Medien, bevor du es erneut versuchst.</string>
+    <string name="CollieAttachmentRemoval_removed_explanation">Dieser Anhang wurde aus dieser Nachricht auf diesem Gerät entfernt. Nachricht und Text blieben erhalten.</string>
+    <string name="CollieAttachmentRemoval_unavailable">Dieser Anhang kann jetzt nicht entfernt werden. Die Nachricht wurde nicht geändert.</string>
+    <string name="CollieAttachmentRemoval_success">Anhang entfernt. Nachricht und Text behalten.</string>
+    <string name="CollieAttachmentRemoval_delete_error">Einige Einträge konnten nicht gelöscht werden. Prüfe die verbleibenden Medien, bevor du es erneut versuchst.</string>
+</resources>

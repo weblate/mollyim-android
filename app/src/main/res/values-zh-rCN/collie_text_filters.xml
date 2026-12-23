@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TextFiltersDialog__title">文字筛选</string>
+    <string name="TextFiltersDialog__description">匹配的消息会在打开的对话中折叠，直到您手动展开。这些文字仍可能出现在搜索结果、通知、聊天预览和引用回复中。</string>
+    <string name="TextFiltersDialog__add_label">添加词语或短语</string>
+    <string name="TextFiltersDialog__add_placeholder">例如：剧透</string>
+    <string name="TextFiltersDialog__add_button">添加</string>
+    <string name="TextFiltersDialog__add_button_disabled_state">请先输入词语或短语</string>
+    <string name="TextFiltersDialog__duplicate_notice">已添加</string>
+    <plurals name="TextFiltersDialog__active_header">
+        <item quantity="other">已启用筛选（%d）</item>
+    </plurals>
+    <string name="TextFiltersDialog__empty_state">暂无筛选条件，请在上方添加词语或短语。</string>
+    <string name="TextFiltersDialog__clear_all">全部清除</string>
+    <string name="TextFiltersDialog__remove_rule_cd">移除筛选条件 %1$s</string>
+    <string name="TextFiltersDialog__remove_rule_action">移除筛选条件</string>
+    <string name="TextFiltersDialog__edit_as_plain_text">以纯文本编辑</string>
+    <string name="TextFiltersDialog__plain_text_hint">每行一个词语或短语</string>
+    <string name="TextFiltersDialog__plain_text_expanded_state">已展开</string>
+    <string name="TextFiltersDialog__plain_text_collapsed_state">已折叠</string>
+    <string name="TextFiltersDialog__inherited_global_title">同时生效的全局筛选</string>
+    <string name="TextFiltersDialog__inherited_global_description">在 Collie 设置中管理的只读规则。</string>
+    <string name="TextFiltersDialog__inherited_rule_cd">全局筛选 %1$s（只读）</string>
+    <string name="TextFiltersDialog__save">保存</string>
+    <string name="TextFiltersDialog__rules">词语和短语</string>
+    <string name="ChatTextFiltersRow__description">为此设备上的当前聊天添加筛选条件。</string>
+    <string name="ChatTextFiltersRow__off">关</string>
+    <plurals name="ChatTextFiltersRow__active_count">
+        <item quantity="other">%d 项筛选</item>
+    </plurals>
+    <string name="ConversationTextFilters__reveal">显示已筛选消息</string>
+    <string name="ConversationTextFilters__hide_again">再次隐藏</string>
+</resources>

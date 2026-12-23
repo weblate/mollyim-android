@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TimerNoticeRetention__title">Komunikaty o zmianie timera</string>
+    <string name="TimerNoticeRetention__description">Dotyczy tylko nowych komunikatów na tym urządzeniu. Komunikat wyłączający timer używa poprzedniego czasu.</string>
+    <string name="TimerNoticeRetention__device_default">Domyślne urządzenia</string>
+    <string name="TimerNoticeRetention__device_default_summary">Domyślne urządzenia · %1$s</string>
+    <string name="TimerNoticeRetention__device_default_short">Domyślne</string>
+    <string name="TimerNoticeRetention__keep">Zachowuj komunikaty</string>
+    <string name="TimerNoticeRetention__keep_short">Zachowaj</string>
+    <string name="TimerNoticeRetention__expire">Wygaszaj komunikaty</string>
+    <string name="TimerNoticeRetention__expire_short">Wygasaj</string>
+</resources>

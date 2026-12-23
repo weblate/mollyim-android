@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StickerImport_create">Sukurti lipdukų rinkinį</string>
+    <string name="StickerImport_title">Rinkinio pavadinimas</string>
+    <string name="StickerImport_author">Autorius</string>
+    <string name="StickerImport_emoji">Jaustukas lipdukui %1$d</string>
+    <string name="StickerImport_publish">Įkelti rinkinį</string>
+    <string name="StickerImport_uploading">Įkeliamas lipdukų rinkinys…</string>
+    <string name="StickerImport_created">Lipdukų rinkinys įkeltas.</string>
+    <string name="StickerImport_failed">Nepavyko įkelti lipdukų rinkinio. Bandykite dar kartą.</string>
+    <string name="StickerImport_invalid_selection">Nepavyko panaudoti pasirinktų vaizdų. Pasirinkite iki 200 nejudančių PNG arba WebP vaizdų.</string>
+</resources>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieLog__title">Registro del proyecto</string>
+    <string name="CollieWhatsNew__tab_this_update">Esta actualización</string>
+    <string name="CollieWhatsNew__tab_project_log">Registro</string>
+    <string name="CollieWhatsNew__see_project_log">Ver todos los cambios</string>
+    <string name="CollieLog__intro">Cambios en la app, los más recientes primero.</string>
+    <string name="CollieLog__development_build">Compilación de desarrollo</string>
+    <string name="CollieLog__unavailable">Las notas de esta versión no están disponibles.</string>
+    <string name="CollieLog__no_changes">No hay cambios listados para esta compilación.</string>
+    <string name="CollieLog__your_version">Tu versión</string>
+    <plurals name="CollieLog__changes">
+        <item quantity="one">%1$d cambio</item>
+        <item quantity="other">%1$d cambios</item>
+    </plurals>
+    <string name="CollieLog__expand">Mostrar cambios</string>
+    <string name="CollieLog__collapse">Ocultar cambios</string>
+    <string name="CollieLog__details_on_github">Detalles en GitHub</string>
+    <string name="CollieLog__links_note">Los detalles se abren en GitHub en tu navegador, que no usa el proxy de Collie.</string>
+    <string name="CollieLog__topic_setup">Configuración</string>
+    <string name="CollieLog__topic_push">Push</string>
+    <string name="CollieLog__topic_notifications">Notificaciones</string>
+    <string name="CollieLog__topic_backups">Copias de seguridad</string>
+    <string name="CollieLog__topic_privacy">Privacidad</string>
+    <string name="CollieLog__topic_security">Seguridad</string>
+    <string name="CollieLog__topic_updates">Actualizaciones</string>
+    <string name="CollieLog__topic_settings">Ajustes</string>
+    <string name="CollieLog__topic_devices">Dispositivos vinculados</string>
+    <string name="CollieLog__topic_look">Apariencia</string>
+    <string name="CollieLog__topic_signal">Signal</string>
+    <string name="CollieLog__topic_fixes">Correcciones</string>
+</resources>

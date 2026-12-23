@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CallPermissions__calling_restricted">தற்போதைய அழைப்பு அனுமதிகளில் அழைக்க முடியாது. அமைப்புகள் → Collie → கூடுதல் பாதுகாப்பு → அழைப்புகள் பகுதியைப் பார்க்கவும்.</string>
+    <string name="CallPermissions__calling_disabled_on_device">இந்தச் சாதனத்தில் அழைப்புகள் முடக்கப்பட்டுள்ளன</string>
+    <string name="CallPermissions__starting_call">அழைப்பு தொடங்குகிறது…</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupSchedule__title">Schema en datagebruik</string>
+    <string name="BarkupSchedule__chip_unmetered">Zonder datalimiet</string>
+    <string name="BarkupSchedule__chip_charging">Tijdens opladen</string>
+    <string name="BarkupSchedule__chip_hours">Back-uptijden</string>
+    <string name="BarkupSchedule__advanced">Uitgebreide voorwaarden</string>
+    <string name="BarkupSchedule__start">Vanaf %1$s</string>
+    <string name="BarkupSchedule__end">Tot %1$s</string>
+    <string name="BarkupSchedule__local">Wachten op nieuwe lokale back-up</string>
+    <string name="BarkupSchedule__vpn">VPN met datalimiet toestaan op wifi zonder limiet</string>
+    <string name="BarkupSchedule__manual">Handmatige back-ups volgen nog steeds je datalimieten en wachten tot lokale back-ups klaar zijn.</string>
+    <string name="BarkupSchedule__waiting_window">Wachten op back-uptijden</string>
+    <string name="BarkupSchedule__waiting_local">Wachten op lokale back-up</string>
+    <string name="BarkupSchedule__waiting_power">Wachten op stroom</string>
+    <string name="BarkupSchedule__waiting_network">Wachten op verbinding</string>
+    <string name="BarkupSchedule__waiting_metered">Wachten op verbinding zonder datalimiet</string>
+</resources>

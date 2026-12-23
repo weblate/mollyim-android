@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupSchedule__title">Grafiks un datu patēriņš</string>
+    <string name="BarkupSchedule__chip_unmetered">Tikai neierobežots</string>
+    <string name="BarkupSchedule__chip_charging">Uzlādes laikā</string>
+    <string name="BarkupSchedule__chip_hours">Kopēšanas stundas</string>
+    <string name="BarkupSchedule__advanced">Papildu nosacījumi</string>
+    <string name="BarkupSchedule__start">No %1$s</string>
+    <string name="BarkupSchedule__end">Līdz %1$s</string>
+    <string name="BarkupSchedule__local">Gaidīt jaunu vietējo rezerves kopiju</string>
+    <string name="BarkupSchedule__vpn">Atļaut ierobežotu VPN neierobežotā Wi-Fi tīklā</string>
+    <string name="BarkupSchedule__manual">Manuālās rezerves kopijas joprojām ievēro datu limitus un gaida vietējo rezerves kopiju pabeigšanu.</string>
+    <string name="BarkupSchedule__waiting_window">Gaida kopēšanas stundas</string>
+    <string name="BarkupSchedule__waiting_local">Gaida vietējo rezerves kopiju</string>
+    <string name="BarkupSchedule__waiting_power">Gaida uzlādi</string>
+    <string name="BarkupSchedule__waiting_network">Gaida savienojumu</string>
+    <string name="BarkupSchedule__waiting_metered">Gaida neierobežotu savienojumu</string>
+</resources>

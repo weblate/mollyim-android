@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieCalls__title">Anrop</string>
+    <string name="CollieCalls__summary">Velg hvem som kan ringe deg, styr oppstart av anrop, eller slå av anrop på denne enheten.</string>
+    <string name="CollieCalls__local_description">Disse innstillingene gjelder bare for denne enheten. De er atskilt fra demping av samtaler og varslingsinnstillinger. Endring av en anropstillatelse avslutter pågående anrop på denne enheten.</string>
+    <string name="CollieCalls__device_restriction">Enhetsbegrensning</string>
+    <string name="CollieCalls__disable_all">Slå av alle anrop på denne enheten</string>
+    <string name="CollieCalls__disable_all_description">Stopper innkommende og utgående anrop, gruppeanrop og anropslenker. Kontakt- og gruppeunntak kan ikke overstyre dette.</string>
+    <string name="CollieCalls__startup">Anropsoppstart</string>
+    <string name="CollieCalls__on_demand">Start anrop ved behov</string>
+    <string name="CollieCalls__on_demand_description">Start anropsmotoren bare for tillatte anrop og handlinger. Reduserer bakgrunnsaktivitet for anrop, men anrop kan bruke lengre tid på å koble til.</string>
+    <string name="CollieCalls__engine_lifetime">Når anropsmotoren først er startet, forblir den i minnet til appprosessen avsluttes. Denne innstillingen avslutter ikke et pågående anrop og laster ikke ut motoren etter anrop. Hvis alle anrop slås av, hindrer det alltid motoren i å starte i en ny appprosess.</string>
+    <string name="CollieCalls__all_disabled">Alle anrop er slått av på denne enheten. Slå av enhetsbegrensningen i Innstillinger → Collie → Ekstra sikkerhet → Anrop for å endre tillatelser for innkommende anrop.</string>
+    <string name="CollieCalls__defaults">Forvalgte enhetsverdier</string>
+    <string name="CollieCalls__incoming">Innkommende anrop</string>
+    <string name="CollieCalls__direct_default_description">Gjelder enkeltkontakter med mindre du velger en annen tillatelse i samtaleinnstillingene deres. Du kan fortsatt velge å ringe en kontakt som ikke kan ringe deg.</string>
+    <string name="CollieCalls__groups">Gruppeanrop</string>
+    <string name="CollieCalls__group_default_description">Gjelder innkommende gruppeanrop med mindre du velger en annen tillatelse i gruppens samtaleinnstillinger. Du kan fortsatt velge å bli med i et gruppeanrop. Å tillate en gruppe gir ikke medlemmene lov til å ringe deg privat.</string>
+    <string name="CollieCalls__allow_incoming">Tillat innkommende anrop</string>
+    <string name="CollieCalls__block_incoming">Blokker innkommende anrop</string>
+    <string name="CollieCalls__allow_group">Tillat gruppeanrop</string>
+    <string name="CollieCalls__block_group">Blokker gruppeanrop</string>
+    <string name="CollieCalls__inherit">Bruk enhetens forvalgte</string>
+    <string name="CollieCalls__inherit_summary">Bruk enhetens forvalgte · %1$s</string>
+    <string name="CollieCalls__default_short">Forvalgt</string>
+    <string name="CollieCalls__allow_short">Tillat</string>
+    <string name="CollieCalls__block_short">Blokker</string>
+    <string name="CollieCalls__direct_override_description">Velg om denne kontakten kan ringe deg. Eksisterende blokkeringer og identitetskontroller gjelder fortsatt. Å blokkere innkommende anrop hindrer deg ikke i å ringe dem. Endring av denne tillatelsen avslutter pågående anrop på denne enheten.</string>
+    <string name="CollieCalls__group_override_description">Denne tillatelsen gjelder bare innkommende anrop i denne gruppen. Du kan fortsatt velge å bli med i et gruppeanrop. Den endrer ikke om medlemmer kan ringe deg privat, og tillater ikke anrop i andre grupper. Endring av denne tillatelsen avslutter pågående anrop på denne enheten.</string>
+    <string name="CollieCalls__loading">Laster anropstillatelser…</string>
+    <string name="CollieCalls__unavailable">Anropstillatelser er utilgjengelige. Anrop forblir blokkert til de kan leses.</string>
+    <string name="CollieCalls__save_failed_title">Kunne ikke lagre anropsinnstilling</string>
+    <string name="CollieCalls__save_failed">Endringen kunne ikke lagres. Sjekk den gjeldende innstillingen og prøv igjen.</string>
+    <string name="CollieCalls__try_again">Prøv igjen</string>
+    <string name="CollieCalls__saving">Lagrer…</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupMediaSelection__title">اختيار الوسائط لهذه النسخة الاحتياطية</string>
+    <string name="BackupMediaSelection__description">تبقى نصوص الرسائل والشروحات ورسائل المُلصَقات وخلفيات الدردشات محفوظة. ستظهر مرفقات الرسائل المُستثناة غير متاحة بعد الاستعادة.</string>
+    <string name="BackupMediaSelection__none_selected">ستُستثنى جميع فئات وسائط الرسائل المذكورة من هذه النسخة الاحتياطية.</string>
+    <string name="BackupMediaSelection__photos">الصور ومعايناتها</string>
+    <string name="BackupMediaSelection__videos">مقاطع الفيديو</string>
+    <string name="BackupMediaSelection__audio">الصوت والرسائل الصوتية</string>
+    <string name="BackupMediaSelection__files">ملفات أخرى</string>
+    <string name="BackupMediaSelection__connection_changed">تغيّر اتصال Barkup. أعد فتح Barkup لبدء نسخة احتياطية.</string>
+    <string name="BackupMediaSelection__queueing">جارٍ جدولة النسخ…</string>
+    <string name="BackupMediaSelection__rotation_in_progress">جارٍ تحديث مفتاح استعادة النسخة الاحتياطية. حاوِل مُجدَّدًا عند انتهاء التحديث.</string>
+    <string name="BackupMediaSelection__queue_failed">تعذّرت جدولة النسخة الاحتياطية. حاوِل مُجدَّدًا.</string>
+</resources>

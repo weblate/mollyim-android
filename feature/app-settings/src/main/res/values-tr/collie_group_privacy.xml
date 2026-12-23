@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__privacy">Gizlilik</string>
+    <string name="GroupPrivacySettings__title">Gruplar</string>
+    <string name="GroupPrivacySettings__summary">Bu cihazda kimin seni gruba eklemesinin inceleme gerektireceğini seç.</string>
+    <string name="GroupPrivacySettings__who_can_add">İnceleme olmadan kimler beni ekleyebilir?</string>
+    <string name="GroupPrivacySettings__signal_default">Mevcut Signal davranışı</string>
+    <string name="GroupPrivacySettings__signal_default_description">Güvendiğin kişiler ve gruplar için Signal\'in olağan kontrollerini kullan.</string>
+    <string name="GroupPrivacySettings__contacts">Bu cihazdaki kişiler</string>
+    <string name="GroupPrivacySettings__contacts_description">Bu cihazın kişilerinde kayıtlı olanların eklemelerine izin ver. Diğer eklemeler incelemeni gerektirir.</string>
+    <string name="GroupPrivacySettings__selected">Yalnızca seçtiğim kişiler</string>
+    <string name="GroupPrivacySettings__selected_description">Yalnızca aşağıda listelenen kişilerin eklemelerine izin ver. Diğer herkes incelemeni gerektirir.</string>
+    <string name="GroupPrivacySettings__ask">Her seferinde sor</string>
+    <string name="GroupPrivacySettings__ask_description">Grubu bu cihazda kullanmadan önce her yeni gruba eklenmeyi incele.</string>
+    <string name="GroupPrivacySettings__local_scope">Bu denetimler yalnızca bu Collie kurulumu için geçerlidir. Birinin hesabını serviste eklemesini engellemez veya bağlı cihazlarının ne yaptığını değiştirmez.</string>
+    <string name="GroupPrivacySettings__review_scope">Bu ayarı değiştirdiğinde inceleme için bekletilen gruplar bekletilmeye devam eder. İncelemek için grubu aç. Zaten Kabul et gerektiren davetler, seçtiğin birinden gelse bile onayını gerektirir.</string>
+    <string name="GroupPrivacySettings__contacts_permission">Kişiler erişimi kapalı. Collie bu cihazda kimlerin kayıtlı olduğunu doğrulayamaz, bu yüzden yeni eklemeler incelemeni gerektirir. Android uygulama izinlerinden kişiler erişimine izin verebilirsin.</string>
+    <string name="GroupPrivacySettings__unknown_actor">Collie seni kimin eklediğini belirleyemezse grup incelemeni gerektirir. Birini seçmek engellemeyi asla geçersiz kılmaz.</string>
+    <string name="GroupPrivacySettings__chosen_people">Seçilen kişiler</string>
+    <string name="GroupPrivacySettings__choose_people">Kişi seç</string>
+    <string name="GroupPrivacySettings__choose_people_description">Tanıdığın kayıtlı kişileri ekle. Onları aşağıdan çıkarabilirsin.</string>
+    <string name="GroupPrivacySettings__empty_list">Kişi seçilmedi. Yeni gruba eklenmeler incelemeni gerektirecek.</string>
+    <string name="GroupPrivacySettings__unavailable_person">Kullanılamayan kişi</string>
+    <string name="GroupPrivacySettings__contact_details_unavailable">Kişi ayrıntıları kullanılamıyor</string>
+    <string name="GroupPrivacySettings__person_ineligible">Şu anda uygun değil. Bu kişiden gelen eklemeler yine inceleme gerektirir.</string>
+    <string name="GroupPrivacySettings__remove_person">%1$s kişisini seçilen kişilerden çıkar</string>
+    <string name="GroupPrivacySettings__loading">Grup denetimleri yükleniyor…</string>
+    <string name="GroupPrivacySettings__saving">Kaydediliyor…</string>
+    <string name="GroupPrivacySettings__load_failed">Grup denetimleri yüklenemedi. Tekrar dene.</string>
+    <string name="GroupPrivacySettings__save_failed">Bu değişiklik kaydedilemedi. Önceki ayarın hâlâ gösteriliyor.</string>
+    <string name="GroupPrivacySettings__retry">Tekrar dene</string>
+    <string name="ChooseGroupPeople__description">“Yalnızca seçtiğim kişiler” seçiliyken inceleme olmadan seni ekleyebilecek kayıtlı kişileri seç. Bu onlara mesaj göndermez.</string>
+    <string name="ChooseGroupPeople__add">Kişi ekle</string>
+    <plurals name="ChooseGroupPeople__selected">
+        <item quantity="one">%1$d kişi seçildi</item>
+        <item quantity="other">%1$d kişi seçildi</item>
+    </plurals>
+    <string name="ChooseGroupPeople__ineligible">Bilinen bir Signal kimliğine sahip kayıtlı bir birey seç. Engellenmiş veya gizli kişiler, kendi hesabın ve gruplar eklenemez.</string>
+    <string name="ChooseGroupPeople__identity_changed">Seçilen bir kişinin kimliği veya uygunluğu değişti. Geri dönüp tekrar seç. Hiçbir kişi eklenmedi.</string>
+    <string name="ChooseGroupPeople__save_failed">Bu değişikliğin kaydedildiği doğrulanamadı. Tekrar denemeden önce listeyi yenilemek için geri dön.</string>
+</resources>

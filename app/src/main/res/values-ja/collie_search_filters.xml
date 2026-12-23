@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSearch__filters_content_description">メッセージ検索フィルター</string>
+    <string name="CollieSearch__from_chip">送信者</string>
+    <string name="CollieSearch__from_chip_active">送信者: %1$s</string>
+    <string name="CollieSearch__from_author_title">送信者を選択</string>
+    <string name="CollieSearch__anyone">誰でも</string>
+    <string name="CollieSearch__choose_person">相手を選択</string>
+    <string name="CollieSearch__date_chip">日付</string>
+    <string name="CollieSearch__date_range_active">%1$s – %2$s</string>
+    <string name="CollieSearch__date_from_active">%1$sから</string>
+    <string name="CollieSearch__date_through_active">%1$sまで</string>
+    <string name="CollieSearch__date_last_7_days">過去7日間</string>
+    <string name="CollieSearch__date_last_30_days">過去30日間</string>
+    <string name="CollieSearch__date_range_invalid">開始日は終了日以前にしてください。</string>
+    <string name="CollieSearch__clear_chip">クリア</string>
+    <string name="CollieSearch__clear_start_date">開始日をクリア</string>
+    <string name="CollieSearch__clear_end_date">終了日をクリア</string>
+    <string name="CollieSearch__clear_author">送信者をクリア</string>
+</resources>

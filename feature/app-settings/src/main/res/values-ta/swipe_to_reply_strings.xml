@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSwipeToReply__title">பதிலளிக்க இழு</string>
+    <string name="CollieSwipeToReply__left">இடது இழு</string>
+    <string name="CollieSwipeToReply__right">வலது இழு</string>
+    <string name="CollieSwipeToReply__left_short">இடது</string>
+    <string name="CollieSwipeToReply__right_short">வலது</string>
+</resources>

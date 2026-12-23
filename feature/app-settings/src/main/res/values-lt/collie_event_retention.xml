@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ManageStorageSettings__expire_timer_notices">Automatiškai ištrinti laikmačio keitimo pranešimus</string>
+    <string name="ManageStorageSettings__expire_timer_notices_description">Šiame įrenginyje nauji pranešimai išnyksta pasibaigus laikmačiui, kurį jie skelbia. Pranešimai, išjungiantys laikmatį, naudoja ankstesnį laikmatį. Kiekviename pokalbyje tai galite pakeisti.</string>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceTranscription__model_busy">Настройка модели занята. Попробуйте чуть позже.</string>
+    <string name="CollieVoiceTranscription__transcribe">Расшифровать голосовое</string>
+    <string name="CollieVoiceTranscription__transcribe_short">Расшифровать</string>
+    <string name="CollieVoiceTranscription__install_model">Установить модель расшифровки</string>
+    <string name="CollieVoiceTranscription__install_model_short">Установить модель</string>
+    <string name="CollieVoiceTranscription__install_model_description">Установите модель на устройство для расшифровки голосовых заметок</string>
+    <string name="CollieVoiceTranscription__model_sheet_title">Расшифровка на устройстве</string>
+    <string name="CollieVoiceTranscription__installing_model">Установка модели…</string>
+    <string name="CollieVoiceTranscription__activating_model">Активация модели…</string>
+    <string name="CollieVoiceTranscription__checking_model">Проверка модели…</string>
+    <string name="CollieVoiceTranscription__model_choice_description">Скачайте модель или выберите сначала файл модели распознавания речи, а затем файл модели речевой активности.</string>
+    <string name="CollieVoiceTranscription__model_attribution">Распознавание речи: tinyasr от dkaraush и участников, GPL-3.0-or-later. Детектор речевой активности: Silero VAD. Карточка модели: https://huggingface.co/TelegramMessenger/TinyASR</string>
+    <string name="CollieVoiceTranscription__download_model">Скачать модель</string>
+    <string name="CollieVoiceTranscription__import_model">Выбрать файлы модели</string>
+    <string name="CollieVoiceTranscription__model_paused">Загрузка модели на паузе</string>
+    <string name="CollieVoiceTranscription__pause">Пауза</string>
+    <string name="CollieVoiceTranscription__resume">Возобновить</string>
+    <string name="CollieVoiceTranscription__cancel_model_install">Отменить установку модели</string>
+    <string name="CollieVoiceTranscription__model_unavailable">Модель расшифровки недоступна.</string>
+    <string name="CollieVoiceTranscription__manage_model">Управление моделью</string>
+    <string name="CollieVoiceTranscription__transcribing">Расшифровка голосового…</string>
+    <string name="CollieVoiceTranscription__transcribing_short">Расшифровка…</string>
+    <string name="CollieVoiceTranscription__streaming_transcript">Идёт расшифровка</string>
+    <string name="CollieVoiceTranscription__cancel">Отменить</string>
+    <string name="CollieVoiceTranscription__failed">Не удалось завершить расшифровку.</string>
+    <string name="CollieVoiceTranscription__retry">Попробовать ещё раз</string>
+    <string name="CollieVoiceTranscription__transcript">Расшифровка</string>
+    <string name="CollieVoiceTranscription__time_markers">Предпросмотр меток времени</string>
+    <string name="CollieVoiceTranscription__copy">Копировать</string>
+    <string name="CollieVoiceTranscription__copied">Скопировано</string>
+    <string name="CollieVoiceTranscription__copy_transcript">Копировать всю расшифровку</string>
+    <string name="CollieVoiceTranscription__expand">Развернуть расшифровку</string>
+    <string name="CollieVoiceTranscription__collapse">Свернуть расшифровку</string>
+    <string name="CollieVoiceTranscription__show_more">Показать всю расшифровку</string>
+    <string name="CollieVoiceTranscription__show_more_short">Больше</string>
+    <string name="CollieVoiceTranscription__show_less_short">Меньше</string>
+    <string name="CollieVoiceTranscription__seek_at">Перемотать аудио на %1$s</string>
+    <string name="CollieVoiceTranscription__playing_segment">Сейчас играет</string>
+    <string name="CollieVoiceTranscription__expanded_state">Развёрнуто</string>
+    <string name="CollieVoiceTranscription__collapsed_state">Свёрнуто</string>
+    <string name="CollieVoiceTranscription__no_speech">Речь не обнаружена</string>
+</resources>

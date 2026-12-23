@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="PrivacySettingsScreen__screen_off_lock">ਸਕ੍ਰੀਨ ਬੰਦ ਹੋਣ ਤੋਂ ਬਾਅਦ ਲੌਕ</string>
+    <string name="PrivacySettingsScreen__app_inactivity_lock">Collie ਦੀ ਅਕਿਰਿਆਸ਼ੀਲਤਾ ਤੋਂ ਬਾਅਦ ਲੌਕ</string>
+    <string name="PrivacySettingsScreen__screen_off_timeout">ਸਕ੍ਰੀਨ-ਬੰਦ ਸਮਾਂ ਸੀਮਾ</string>
+    <string name="PrivacySettingsScreen__app_inactivity_timeout">ਐਪ ਅਕਿਰਿਆਸ਼ੀਲਤਾ ਸਮਾਂ ਸੀਮਾ</string>
+    <string name="PrivacySettingsScreen__lock_immediately">ਤੁਰੰਤ</string>
+    <string name="PrivacySettingsScreen__seconds">ਸਕਿੰਟ</string>
+    <string name="PrivacySettingsScreen__timeout_seconds">%1$d ਸਕਿੰਟ</string>
+</resources>

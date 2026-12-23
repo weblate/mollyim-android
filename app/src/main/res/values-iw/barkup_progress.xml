@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupProgress__last">גיבוי מוצלח אחרון · %1$s</string>
+    <string name="BarkupProgress__reused_caption">%1$s כבר שמורים במחשב</string>
+    <string name="BarkupProgress__increment">מדיה חדשה · %1$s מתוך %2$s</string>
+    <string name="BarkupProgress__finishing">מסיים גיבוי…</string>
+    <string name="BarkupProgress__offline">לא נגיש</string>
+    <string name="BarkupProgress__online_short">מחובר</string>
+    <string name="BarkupProgress__online_via">מחובר דרך %1$s</string>
+    <string name="BarkupProgress__missing">הגיבוי נעצר. חלק מהמדיה שנבחרה אינה זמינה בטלפון הזה. יש להוריד אותה או לבחור פחות מדיה ולנסות שוב.</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="SettingsImport__prune">Glanfar teachtaireachtaí atá níos sine ná %1$s lá ag an gcéad ghlanadh eile.</string>
+    <string name="SettingsImport__direct">Ceanglóidh trácht go díreach gan seachfhreastalaí.</string>
+    <string name="SettingsImport__orbot">Seolfar trácht láithreach trí Orbot. Fíoraigh go bhfuil sé ag rith.</string>
+    <string name="SettingsImport__socks">Seolfar trácht láithreach trí %1$s:%2$s. Fíoraigh go bhfuil do sheachfhreastalaí ag rith.</string>
+    <string name="SettingsImport__delivery">Athrófar seachadadh fógraí go %1$s. Seiceáil do nasc tar éis iompórtála.</string>
+    <string name="SettingsImport__round_sync">Cuirfidh cúltacaí tasc Round Sync an ghutháin seo i ngníomh.</string>
+    <string name="SettingsImport__round_sync_setup">Suiteáil Round Sync agus roghnaigh tasc áitiúil chun tosú ag sioncronú.</string>
+    <string name="SettingsImport__wipe_logs">Scriosfar na logchomhaid dífhabhtaithe reatha.</string>
+    <string name="SettingsImport__backup_auth">Ní bheidh glas scáileáin an ghutháin ag teastáil don eochair chúltaca a thuilleadh.</string>
+    <string name="SettingsImport__biometrics">Múchfar glas bithmhéadrach an scáileáin.</string>
+    <string name="SettingsImport__dormant">Fanfaidh an polasaí seo neamhghníomhach go dtí go gcumasóidh tú glas pasfhocail ar an nguthán seo.</string>
+    <string name="SettingsImport__translation">Comhroinnfidh aistriúchán téacs comhrá leis an soláthraí aistriúcháin fíoraithe ar an nguthán seo.</string>
+    <string name="SettingsImport__on_demand">Athraíonn sé nuair a thosaíonn an t-inneall glaonna.</string>
+    <string name="SettingsImport__enable_calls">Athchumasaíonn sé glaonna ar an ngléas seo. Deimhnigh go bhfuil tú ag iarraidh an srian glaonna a bhaint.</string>
+    <string name="SettingsImport__allow_calls">Ceadaíonn sé glaonna isteach agus cuireann sé deireadh le haon ghlao gníomhach. Deimhnigh go bhfuil tú ag iarraidh an cead seo a dheonú.</string>
+    <string name="SettingsImport__end_call">Cuireann athrú ceadanna glaonna deireadh le haon ghlao gníomhach.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StorageShare_no_selected_items_can_be_shared">Aucun des éléments sélectionnés ne peut être partagé.</string>
+    <string name="StorageShare_some_selected_items_can_be_shared">Seulement %1$d éléments sélectionnés sur %2$d peuvent être partagés.</string>
+    <string name="StorageShare_share">Partager</string>
+</resources>

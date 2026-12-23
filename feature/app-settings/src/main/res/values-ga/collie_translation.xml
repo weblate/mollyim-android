@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__offline_translation">Aistriúchán as líne</string>
+    <string name="CollieSettings__offline_translation_summary">Aistrigh teachtaireachtaí isteach ar an ngléas seo le Collieglot.</string>
+</resources>

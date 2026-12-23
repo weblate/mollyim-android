@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupProgress__last">Paskutinė sėkminga atsarginė kopija · %1$s</string>
+    <string name="BarkupProgress__reused_caption">%1$s jau išsaugota kompiuteryje</string>
+    <string name="BarkupProgress__increment">Nauji failai · %1$s iš %2$s</string>
+    <string name="BarkupProgress__finishing">Baigiama kopijuoti…</string>
+    <string name="BarkupProgress__offline">Nepasiekiamas</string>
+    <string name="BarkupProgress__online_short">Prisijungęs</string>
+    <string name="BarkupProgress__online_via">Prisijungęs per %1$s</string>
+    <string name="BarkupProgress__missing">Atsarginės kopijos kūrimas sustojo. Kai kurie pasirinkti medijos failai šiame telefone nepasiekiami. Atsisiųskite juos arba pasirinkite mažiau failų ir bandykite dar kartą.</string>
+</resources>

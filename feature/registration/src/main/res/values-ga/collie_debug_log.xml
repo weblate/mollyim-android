@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieRegistrationDebugLog__title">Logchomhad dífhabhtaithe</string>
+    <string name="CollieRegistrationDebugLog__body">Sábháil cóip de do logchomhad dífhabhtaithe. Is féidir leat é a chomhroinnt le tacaíocht Collie más mian leat.</string>
+    <string name="CollieRegistrationDebugLog__open_debug_log">Oscail logchomhad dífhabhtaithe</string>
+    <string name="CollieRegistrationDebugLog__open_collie_support">Oscail tacaíocht Collie</string>
+    <string name="CollieRegistrationDebugLog__no_thanks">Ní gá</string>
+</resources>

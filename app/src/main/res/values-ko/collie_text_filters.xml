@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TextFiltersDialog__title">텍스트 필터</string>
+    <string name="TextFiltersDialog__description">일치하는 메시지는 열어 보기 전까지 대화창에서 접혀 있습니다. 검색, 알림, 대화 미리보기, 답장 인용에는 텍스트가 여전히 보일 수 있습니다.</string>
+    <string name="TextFiltersDialog__add_label">단어 또는 문구 추가</string>
+    <string name="TextFiltersDialog__add_placeholder">예: 스포일러</string>
+    <string name="TextFiltersDialog__add_button">추가</string>
+    <string name="TextFiltersDialog__add_button_disabled_state">먼저 단어 또는 문구를 입력하세요</string>
+    <string name="TextFiltersDialog__duplicate_notice">이미 추가됨</string>
+    <plurals name="TextFiltersDialog__active_header">
+        <item quantity="other">활성 필터 (%d)</item>
+    </plurals>
+    <string name="TextFiltersDialog__empty_state">아직 필터가 없습니다. 위에서 단어 또는 문구를 추가하세요.</string>
+    <string name="TextFiltersDialog__clear_all">모두 지우기</string>
+    <string name="TextFiltersDialog__remove_rule_cd">%1$s 필터 제거</string>
+    <string name="TextFiltersDialog__remove_rule_action">필터 제거</string>
+    <string name="TextFiltersDialog__edit_as_plain_text">일반 텍스트로 편집</string>
+    <string name="TextFiltersDialog__plain_text_hint">한 줄에 하나의 단어 또는 문구</string>
+    <string name="TextFiltersDialog__plain_text_expanded_state">펼쳐짐</string>
+    <string name="TextFiltersDialog__plain_text_collapsed_state">접힘</string>
+    <string name="TextFiltersDialog__inherited_global_title">전체 필터도 함께 적용 중</string>
+    <string name="TextFiltersDialog__inherited_global_description">Collie 설정에서 관리하는 읽기 전용 규칙입니다.</string>
+    <string name="TextFiltersDialog__inherited_rule_cd">전체 필터 %1$s (읽기 전용)</string>
+    <string name="TextFiltersDialog__save">저장</string>
+    <string name="TextFiltersDialog__rules">단어 및 문구</string>
+    <string name="ChatTextFiltersRow__description">이 기기의 이 대화용 필터를 추가하세요.</string>
+    <string name="ChatTextFiltersRow__off">꺼짐</string>
+    <plurals name="ChatTextFiltersRow__active_count">
+        <item quantity="other">필터 %d개</item>
+    </plurals>
+    <string name="ConversationTextFilters__reveal">필터링된 메시지 보기</string>
+    <string name="ConversationTextFilters__hide_again">다시 숨기기</string>
+</resources>

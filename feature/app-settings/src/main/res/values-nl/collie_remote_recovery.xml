@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RemoteRecoverySettings__title">Vergrendelen en wissen op afstand</string>
+    <string name="RemoteRecoverySettings__summary">Vergrendel Collie of wis de gegevens vanaf je computer.</string>
+    <string name="RemoteRecoverySettings__description">Als je deze telefoon kwijtraakt, gebruik je Collie Pack op je computer om Collie te vergrendelen of alle gegevens van Collie te wissen. Dit blijft werken nadat je de telefoon van Signal hebt ontkoppeld.</string>
+    <string name="RemoteRecoverySettings__auth_prompt">Ontgrendel om vergrendelen en wissen op afstand te wijzigen</string>
+    <string name="RemoteRecoverySettings__scan">Code uit Collie Pack scannen</string>
+    <string name="RemoteRecoverySettings__scan_summary">Open in Collie Pack “Vergrendelen en wissen op afstand” en kies “Telefoon toevoegen”.</string>
+    <string name="RemoteRecoverySettings__enter_key">Zelf code invoeren</string>
+    <string name="RemoteRecoverySettings__key_dialog_title">Code uit Collie Pack</string>
+    <string name="RemoteRecoverySettings__key_dialog_label">Code</string>
+    <string name="RemoteRecoverySettings__invalid_key">Dit is geen code uit Collie Pack.</string>
+    <string name="RemoteRecoverySettings__key_dialog_action">Koppelen</string>
+    <string name="RemoteRecoverySettings__old_pairing">Deze telefoon gebruikt nog de vorige instelling. Koppel opnieuw om die te vervangen.</string>
+    <string name="RemoteRecoverySettings__status_choose">Gekoppeld. Kies wat je computer mag doen.</string>
+    <string name="RemoteRecoverySettings__status_address">Wachten op een adres van je push-app.</string>
+    <string name="RemoteRecoverySettings__status_approve">Keur deze telefoon goed in Collie Pack. Controleer of daar dezelfde telefooncode staat.</string>
+    <string name="RemoteRecoverySettings__status_ready">Klaar</string>
+    <string name="RemoteRecoverySettings__status_title">Status</string>
+    <string name="RemoteRecoverySettings__phone_code">Telefooncode</string>
+    <string name="RemoteRecoverySettings__computer_code">Computercode</string>
+    <string name="RemoteRecoverySettings__lock_title">Vergrendelen op afstand</string>
+    <string name="RemoteRecoverySettings__lock_summary">Vergrendel Collie. Je wachtwoordzin opent de app weer.</string>
+    <string name="RemoteRecoverySettings__lock_requires_passphrase">Zet eerst wachtwoordzinvergrendeling aan in Privacy-instellingen.</string>
+    <string name="RemoteRecoverySettings__erase_title">Wissen op afstand</string>
+    <string name="RemoteRecoverySettings__erase_summary">Wis alle Collie-gegevens op deze telefoon definitief.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_title">Wissen op afstand toestaan?</string>
+    <string name="RemoteRecoverySettings__erase_confirm_body">Je computer kan dan zonder hier om bevestiging te vragen alle Collie-berichten, sleutels en instellingen op deze telefoon wissen. Dit kan niet ongedaan worden gemaakt. Een Signal-back-up staat hier los van en wordt niet voor je gemaakt.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_action">Toestaan</string>
+    <string name="RemoteRecoverySettings__copy_details">Koppelgegevens kopiëren</string>
+    <string name="RemoteRecoverySettings__copy_details_summary">Plak ze in Collie Pack als de telefoon daar niet verschijnt.</string>
+    <string name="RemoteRecoverySettings__copied">Gekopieerd</string>
+    <string name="RemoteRecoverySettings__remove">Koppeling verwijderen</string>
+    <string name="RemoteRecoverySettings__remove_confirm_title">Koppeling verwijderen?</string>
+    <string name="RemoteRecoverySettings__remove_confirm_body">Je computer kan Collie dan niet meer vergrendelen of de gegevens van Collie op deze telefoon wissen.</string>
+    <string name="RemoteRecoverySettings__remove_confirm_action">Verwijderen</string>
+    <string name="RemoteRecoverySettings__delivery_note">Opdrachten komen aan zodra de telefoon online is. Collie Pack kan tonen dat een opdracht is verstuurd, maar niet dat de telefoon die heeft uitgevoerd. Een wisopdracht die je annuleert, kan nog ongeveer 6 uur worden uitgevoerd als die al was verstuurd.</string>
+    <string name="RemoteRecoverySettings__scan_instructions">Scan de code die Collie Pack toont onder Vergrendelen en wissen op afstand.</string>
+    <string name="RemoteRecoverySettings__error_no_push">Stel eerst pushmeldingen in Collie in.</string>
+    <string name="RemoteRecoverySettings__error_no_account">Registreer of koppel Signal eerst op deze telefoon.</string>
+    <string name="RemoteRecoverySettings__error_save_failed">De wijziging kon niet worden opgeslagen. Probeer het opnieuw.</string>
+</resources>

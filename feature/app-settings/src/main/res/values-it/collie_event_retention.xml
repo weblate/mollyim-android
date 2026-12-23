@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ManageStorageSettings__expire_timer_notices">Elimina avvisi cambio timer</string>
+    <string name="ManageStorageSettings__expire_timer_notices_description">Su questo dispositivo i nuovi avvisi scadono dopo il timer annunciato. Gli avvisi che lo disattivano usano il timer precedente. Puoi cambiarlo in ogni chat.</string>
+</resources>

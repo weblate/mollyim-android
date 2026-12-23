@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceNoteRecording__pause">Peata salvestus</string>
+    <string name="CollieVoiceNoteRecording__resume">Jätka salvestust</string>
+    <string name="CollieVoiceNoteRecording__paused_badge">Peatatud</string>
+    <string name="CollieVoiceNoteRecording__paused">Salvestus peatatud</string>
+    <string name="CollieVoiceNoteRecording__recording">Häälsõnumi salvestamine</string>
+</resources>

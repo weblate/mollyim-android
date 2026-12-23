@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="network_privacy_inline__not_checked">Ryšio testas dar nevykdytas.</string>
+    <string name="network_privacy_inline__checking">Tikrinamas ryšys…</string>
+    <string name="network_privacy_inline__checking_through_proxy">Tikrinama per įgaliotąjį serverį…</string>
+    <string name="network_privacy_inline__test_succeeded">Ryšio testas pavyko.</string>
+    <string name="network_privacy_inline__test_failed">Ryšio testas nepavyko. Peržiūrėkite tinklo ir įgaliotojo serverio nustatymus.</string>
+    <string name="network_privacy_inline__proxy_not_configured">Įgaliotasis serveris nenustatytas</string>
+    <string name="network_privacy_inline__proxy_orbot_configured">„Orbot“ sukonfigūruotas</string>
+    <string name="network_privacy_inline__proxy_socks5_configured">SOCKS5 sukonfigūruotas adresu %1$s:%2$d</string>
+</resources>

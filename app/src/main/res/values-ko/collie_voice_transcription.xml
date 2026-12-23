@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceTranscription__model_busy">모델을 설정하는 중입니다. 잠시 후 다시 시도하세요.</string>
+    <string name="CollieVoiceTranscription__transcribe">음성 메모 텍스트 변환</string>
+    <string name="CollieVoiceTranscription__transcribe_short">텍스트 변환</string>
+    <string name="CollieVoiceTranscription__install_model">텍스트 변환 모델 설치</string>
+    <string name="CollieVoiceTranscription__install_model_short">모델 설치</string>
+    <string name="CollieVoiceTranscription__install_model_description">음성 메모를 텍스트로 변환할 기기 내 모델 설치</string>
+    <string name="CollieVoiceTranscription__model_sheet_title">기기 내 텍스트 변환</string>
+    <string name="CollieVoiceTranscription__installing_model">모델 설치 중…</string>
+    <string name="CollieVoiceTranscription__activating_model">모델 활성화 중…</string>
+    <string name="CollieVoiceTranscription__checking_model">모델 확인 중…</string>
+    <string name="CollieVoiceTranscription__model_choice_description">모델을 다운로드하거나 음성 인식 모델 파일에 이어 음성 감지 모델 파일을 선택하세요.</string>
+    <string name="CollieVoiceTranscription__model_attribution">음성 인식: tinyasr (dkaraush 및 기여자, GPL-3.0-or-later). 음성 구간 감지: Silero VAD. 모델 카드: https://huggingface.co/TelegramMessenger/TinyASR</string>
+    <string name="CollieVoiceTranscription__download_model">모델 다운로드</string>
+    <string name="CollieVoiceTranscription__import_model">모델 파일 선택</string>
+    <string name="CollieVoiceTranscription__model_paused">모델 다운로드 일시 중지됨</string>
+    <string name="CollieVoiceTranscription__pause">일시 중지</string>
+    <string name="CollieVoiceTranscription__resume">계속하기</string>
+    <string name="CollieVoiceTranscription__cancel_model_install">모델 설치 취소</string>
+    <string name="CollieVoiceTranscription__model_unavailable">텍스트 변환 모델을 사용할 수 없습니다.</string>
+    <string name="CollieVoiceTranscription__manage_model">모델 관리</string>
+    <string name="CollieVoiceTranscription__transcribing">음성 메모를 텍스트로 변환 중…</string>
+    <string name="CollieVoiceTranscription__transcribing_short">변환 중…</string>
+    <string name="CollieVoiceTranscription__streaming_transcript">텍스트 변환 진행 중</string>
+    <string name="CollieVoiceTranscription__cancel">취소</string>
+    <string name="CollieVoiceTranscription__failed">텍스트 변환을 완료하지 못했습니다.</string>
+    <string name="CollieVoiceTranscription__retry">다시 시도</string>
+    <string name="CollieVoiceTranscription__transcript">변환 텍스트</string>
+    <string name="CollieVoiceTranscription__time_markers">시간 표시 미리보기</string>
+    <string name="CollieVoiceTranscription__copy">복사</string>
+    <string name="CollieVoiceTranscription__copied">복사됨</string>
+    <string name="CollieVoiceTranscription__copy_transcript">전체 변환 텍스트 복사</string>
+    <string name="CollieVoiceTranscription__expand">변환 텍스트 펼치기</string>
+    <string name="CollieVoiceTranscription__collapse">변환 텍스트 접기</string>
+    <string name="CollieVoiceTranscription__show_more">전체 변환 텍스트 보기</string>
+    <string name="CollieVoiceTranscription__show_more_short">더 보기</string>
+    <string name="CollieVoiceTranscription__show_less_short">간략히</string>
+    <string name="CollieVoiceTranscription__seek_at">%1$s 지점으로 이동</string>
+    <string name="CollieVoiceTranscription__playing_segment">재생 중</string>
+    <string name="CollieVoiceTranscription__expanded_state">펼쳐짐</string>
+    <string name="CollieVoiceTranscription__collapsed_state">접힘</string>
+    <string name="CollieVoiceTranscription__no_speech">음성이 감지되지 않음</string>
+</resources>

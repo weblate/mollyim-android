@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TimerNoticeRetention__title">Paziņojumi par taimera maiņu</string>
+    <string name="TimerNoticeRetention__description">Tas attiecas tikai uz jauniem paziņojumiem šajā ierīcē. Paziņojums par taimera izslēgšanu izmanto iepriekšējo taimeri.</string>
+    <string name="TimerNoticeRetention__device_default">Izmantot ierīces noklusējumu</string>
+    <string name="TimerNoticeRetention__device_default_summary">Izmantot ierīces noklusējumu · %1$s</string>
+    <string name="TimerNoticeRetention__device_default_short">Noklusējuma</string>
+    <string name="TimerNoticeRetention__keep">Paturēt paziņojumus</string>
+    <string name="TimerNoticeRetention__keep_short">Paturēt</string>
+    <string name="TimerNoticeRetention__expire">Automātiski dzēst paziņojumus</string>
+    <string name="TimerNoticeRetention__expire_short">Dzēst</string>
+</resources>

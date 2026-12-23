@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupHub__title">Grup merkezleri</string>
+    <string name="GroupHub__for_general">Grup merkezi</string>
+    <string name="GroupHub__new">Yeni merkez</string>
+    <string name="GroupHub__edit_rooms">Odaları düzenle</string>
+    <string name="GroupHub__edit_rooms_for">%1$s için odaları düzenle</string>
+    <string name="GroupHub__only_on_this_device">Yalnızca bu cihazda</string>
+    <string name="GroupHub__empty_title">İlgili grupları düzenle</string>
+    <string name="GroupHub__empty_body">Hızlı geçiş için ilgili sohbetleri tek bir ana grup altında topla.</string>
+    <string name="GroupHub__empty_body_no_groups">Grup merkezi oluşturmak için bir grup sohbetine katıl.</string>
+    <string name="GroupHub__general">Genel</string>
+    <string name="GroupHub__rooms">Odalar</string>
+    <string name="GroupHub__choose_general_hint">Bu merkez için ana grubu seç. Yalnızca bu cihazda.</string>
+    <string name="GroupHub__choose_rooms_hint">%1$s üzerinden açılacak odaları seç. Yalnızca bu cihazda.</string>
+    <string name="GroupHub__search_groups">Grup bul</string>
+    <string name="GroupHub__clear_search">Aramayı temizle</string>
+    <string name="GroupHub__no_search_matches">Aramanla eşleşen grup yok.</string>
+    <string name="GroupHub__no_other_groups">Buraya oda olarak eklemek için başka bir gruba katıl.</string>
+    <string name="GroupHub__next">İleri</string>
+    <string name="GroupHub__no_rooms">Oda eklenmedi</string>
+    <string name="GroupHub__no_available_general">Merkezi olmayan etkin bir Signal grubu seç.</string>
+    <string name="GroupHub__unnamed">Adsız grup</string>
+    <string name="GroupHub__group_unavailable">Grup kullanılamıyor</string>
+    <string name="GroupHub__general_unavailable">Genel, paylaşım için kullanılamıyor.</string>
+    <string name="GroupHub__save">Kaydet</string>
+    <string name="GroupHub__remove">Merkezi kaldır</string>
+    <string name="GroupHub__remove_body">Bu merkez cihazından kaldırılsın mı? Gruplar ve mesajları Sohbetler bölümünde kalır.</string>
+    <string name="GroupHub__back">Geri</string>
+    <string name="GroupHub__retry">Tekrar dene</string>
+    <string name="GroupHub__refresh_failed">Grup merkezleri yenilenemedi.</string>
+    <string name="GroupHub__error">Grup merkezleri yüklenemedi veya güncellenemedi.</string>
+    <string name="GroupHub__share">Dizini paylaş</string>
+    <string name="GroupHub__destination">Genel sohbet: %1$s</string>
+    <string name="GroupHub__share_description">Genel\'de hangi grup adlarının ve bağlantılarının paylaşılacağını seç. Bağlantıyı alan herkes grubun mevcut katılım ayarlarıyla onu kullanabilir.</string>
+    <string name="GroupHub__include_link">Davet bağlantısını dahil et</string>
+    <string name="GroupHub__no_link">Etkin davet bağlantısı yok</string>
+    <string name="GroupHub__preview">Dizini önizle</string>
+    <string name="GroupHub__directory_heading">Grup dizini</string>
+    <string name="GroupHub__send_description">Bunu sohbet mesajı olarak göndermek için Genel\'i aç. Genel\'in kaybolan iletiler zamanlayıcısı geçerli olur.</string>
+    <string name="GroupHub__open_composer">Genel yazma alanını aç</string>
+    <string name="GroupHub__edit_entries">Girdileri düzenle</string>
+    <string name="GroupHub__draft_exists">Genel\'de zaten bir taslak var. Önce o taslağı gönder veya temizle.</string>
+    <string name="GroupHub__directory_changed">Bir grup değişti. Güncel dizini önizlemek için girdileri tekrar seç.</string>
+    <string name="GroupHub__unconfigured_subtitle">İlgili grupları bu cihazda düzenle</string>
+    <plurals name="GroupHub__linked_rooms_subtitle">
+        <item quantity="one">Bu cihazda %1$d bağlı oda</item>
+        <item quantity="other">Bu cihazda %1$d bağlı oda</item>
+    </plurals>
+    <string name="GroupHub__marked_unread">Okunmamış</string>
+    <plurals name="GroupHub__rooms_selected">
+        <item quantity="one">%d oda seçildi</item>
+        <item quantity="other">%d oda seçildi</item>
+    </plurals>
+    <plurals name="GroupHub__room_count">
+        <item quantity="one">%d oda</item>
+        <item quantity="other">%d oda</item>
+    </plurals>
+    <plurals name="GroupHub__unread_count">
+        <item quantity="one">%d okunmamış mesaj</item>
+        <item quantity="other">%d okunmamış mesaj</item>
+    </plurals>
+</resources>

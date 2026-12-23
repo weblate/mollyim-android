@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ChatTextOnlyMode__title">Ainult teksti režiim</string>
+    <string name="ChatTextOnlyMode__description">Blokeeri automaatne meedia allalaadimine, küsi enne meedia avamist kinnitust ning peida manuse- ja häälsõnuminupud.</string>
+    <string name="ChatTextOnlyMode__composer_hint">Ainult tekstiga sõnum</string>
+    <string name="ChatTextOnlyMode__confirm_download_title">Kas laadida meedia alla ainult teksti vestluses?</string>
+    <string name="ChatTextOnlyMode__confirm_download_message">Selles vestluses on ainult teksti režiim sisse lülitatud, et vältida meedia automaatset allalaadimist ja dekodeerimist. Kas laadida see manus siiski alla?</string>
+    <string name="ChatTextOnlyMode__confirm_download_action">Laadi alla</string>
+    <string name="ChatTextOnlyMode__confirm_open_title">Kas avada meedia ainult teksti vestluses?</string>
+    <string name="ChatTextOnlyMode__confirm_open_message">Selles vestluses on ainult teksti režiim sisse lülitatud, et vähendada meedia dekodeerimist. Kas avada see meedia siiski?</string>
+    <string name="ChatTextOnlyMode__confirm_open_action">Ava</string>
+    <string name="ChatTextOnlyMode__media_blocked_toast">Selles vestluses on ainult teksti režiim sees.</string>
+</resources>

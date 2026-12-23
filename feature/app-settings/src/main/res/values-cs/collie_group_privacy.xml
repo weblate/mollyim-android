@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__privacy">Soukromí</string>
+    <string name="GroupPrivacySettings__title">Skupiny</string>
+    <string name="GroupPrivacySettings__summary">Určete, čí přidání do nových skupin vyžaduje v tomto zařízení vaši kontrolu.</string>
+    <string name="GroupPrivacySettings__who_can_add">Kdo mě může přidat bez kontroly?</string>
+    <string name="GroupPrivacySettings__signal_default">Výchozí chování Signal</string>
+    <string name="GroupPrivacySettings__signal_default_description">Používat běžné kontroly Signal pro důvěryhodné lidi a skupiny.</string>
+    <string name="GroupPrivacySettings__contacts">Kontakty v tomto zařízení</string>
+    <string name="GroupPrivacySettings__contacts_description">Povolit přidání od lidí uložených v kontaktech tohoto zařízení. Ostatní vyžadují vaši kontrolu.</string>
+    <string name="GroupPrivacySettings__selected">Jen lidé, které vyberu</string>
+    <string name="GroupPrivacySettings__selected_description">Povolit přidání jen od lidí uvedených níže. Všichni ostatní vyžadují vaši kontrolu.</string>
+    <string name="GroupPrivacySettings__ask">Vždy se zeptat</string>
+    <string name="GroupPrivacySettings__ask_description">Před použitím každé nové skupiny v tomto zařízení její přidání zkontrolovat.</string>
+    <string name="GroupPrivacySettings__local_scope">Tato omezení platí jen pro tuto instalaci Collie. Nebrání někomu přidat váš účet ve službě ani nemění chování vašich propojených zařízení.</string>
+    <string name="GroupPrivacySettings__review_scope">Skupiny pozastavené ke kontrole zůstanou pozastavené i po změně tohoto nastavení. Pro kontrolu skupinu otevřete. Pozvánky, které už vyžadují přijetí, stále potřebují vaše schválení, i když jsou od vybrané osoby.</string>
+    <string name="GroupPrivacySettings__contacts_permission">Přístup ke kontaktům je vypnutý. Collie nemůže ověřit, kdo je v tomto zařízení uložen, takže nová přidání budou vyžadovat vaši kontrolu. Přístup ke kontaktům můžete povolit v oprávněních aplikace v Android.</string>
+    <string name="GroupPrivacySettings__unknown_actor">Pokud Collie nemůže zjistit, kdo vás přidal, skupina vyžaduje vaši kontrolu. Výběr osoby nikdy nepřepisuje blokování.</string>
+    <string name="GroupPrivacySettings__chosen_people">Vybraní lidé</string>
+    <string name="GroupPrivacySettings__choose_people">Vybrat lidi</string>
+    <string name="GroupPrivacySettings__choose_people_description">Přidejte registrované lidi, které poznáváte. Níže je můžete odebrat.</string>
+    <string name="GroupPrivacySettings__empty_list">Nikdo není vybrán. Nová přidání do skupin budou vyžadovat vaši kontrolu.</string>
+    <string name="GroupPrivacySettings__unavailable_person">Nedostupný kontakt</string>
+    <string name="GroupPrivacySettings__contact_details_unavailable">Podrobnosti kontaktu nejsou dostupné</string>
+    <string name="GroupPrivacySettings__person_ineligible">Momentálně nesplňuje podmínky. Přidání od této osoby stále vyžaduje kontrolu.</string>
+    <string name="GroupPrivacySettings__remove_person">Odebrat %1$s z vybraných lidí</string>
+    <string name="GroupPrivacySettings__loading">Načítání ovládání skupin…</string>
+    <string name="GroupPrivacySettings__saving">Ukládání…</string>
+    <string name="GroupPrivacySettings__load_failed">Ovládání skupin se nepodařilo načíst. Zkuste to znovu.</string>
+    <string name="GroupPrivacySettings__save_failed">Změnu se nepodařilo uložit. Stále je zobrazeno předchozí nastavení.</string>
+    <string name="GroupPrivacySettings__retry">Zkusit znovu</string>
+    <string name="ChooseGroupPeople__description">Vyberte registrované lidi, kteří vás mohou přidat bez kontroly, když je zvoleno „Jen lidé, které vyberu“. Tím se jim neodešle žádná zpráva.</string>
+    <string name="ChooseGroupPeople__add">Přidat lidi</string>
+    <plurals name="ChooseGroupPeople__selected">
+        <item quantity="one">Vybrána %1$d osoba</item>
+        <item quantity="few">Vybrány %1$d osoby</item>
+        <item quantity="many">Vybráno %1$d osoby</item>
+        <item quantity="other">Vybráno %1$d osob</item>
+    </plurals>
+    <string name="ChooseGroupPeople__ineligible">Vyberte registrovanou osobu se známou identitou Signal. Blokované či skryté lidi, vlastní účet a skupiny nelze přidat.</string>
+    <string name="ChooseGroupPeople__identity_changed">Identita nebo dostupnost vybrané osoby se změnila. Vraťte se a vyberte ji znovu. Nikdo nebyl přidán.</string>
+    <string name="ChooseGroupPeople__save_failed">Uložení této změny se nepodařilo potvrdit. Vraťte se, obnovte seznam a zkuste to znovu.</string>
+</resources>

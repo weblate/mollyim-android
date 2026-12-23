@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StorageShare_no_selected_items_can_be_shared">所选项目均无法分享。</string>
+    <string name="StorageShare_some_selected_items_can_be_shared">所选 %2$d 项中仅 %1$d 项可分享。</string>
+    <string name="StorageShare_share">分享</string>
+</resources>

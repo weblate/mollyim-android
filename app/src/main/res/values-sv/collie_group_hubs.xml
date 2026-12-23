@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupHub__title">Gruppnav</string>
+    <string name="GroupHub__for_general">Gruppnav</string>
+    <string name="GroupHub__new">Nytt nav</string>
+    <string name="GroupHub__edit_rooms">Redigera rum</string>
+    <string name="GroupHub__edit_rooms_for">Redigera rum för %1$s</string>
+    <string name="GroupHub__only_on_this_device">Bara på den här enheten</string>
+    <string name="GroupHub__empty_title">Organisera relaterade grupper</string>
+    <string name="GroupHub__empty_body">Samla relaterade chattar under en huvudgrupp för att snabbt växla mellan dem.</string>
+    <string name="GroupHub__empty_body_no_groups">Gå med i en gruppchatt för att skapa ett gruppnav.</string>
+    <string name="GroupHub__general">Allmänt</string>
+    <string name="GroupHub__rooms">Rum</string>
+    <string name="GroupHub__choose_general_hint">Välj huvudgrupp för det här navet. Bara på den här enheten.</string>
+    <string name="GroupHub__choose_rooms_hint">Välj rum som ska öppnas från %1$s. Bara på den här enheten.</string>
+    <string name="GroupHub__search_groups">Hitta en grupp</string>
+    <string name="GroupHub__clear_search">Rensa sökning</string>
+    <string name="GroupHub__no_search_matches">Inga grupper matchar din sökning.</string>
+    <string name="GroupHub__no_other_groups">Gå med i en annan grupp för att lägga till den som ett rum här.</string>
+    <string name="GroupHub__next">Nästa</string>
+    <string name="GroupHub__no_rooms">Inga rum tillagda</string>
+    <string name="GroupHub__no_available_general">Välj en aktiv Signal-grupp utan ett nav.</string>
+    <string name="GroupHub__unnamed">Namnlös grupp</string>
+    <string name="GroupHub__group_unavailable">Gruppen är otillgänglig</string>
+    <string name="GroupHub__general_unavailable">Allmänt är inte tillgängligt för delning.</string>
+    <string name="GroupHub__save">Spara</string>
+    <string name="GroupHub__remove">Ta bort nav</string>
+    <string name="GroupHub__remove_body">Ta bort det här navet från din enhet? Grupperna och deras meddelanden ligger kvar i Chattar.</string>
+    <string name="GroupHub__back">Tillbaka</string>
+    <string name="GroupHub__retry">Försök igen</string>
+    <string name="GroupHub__refresh_failed">Kunde inte uppdatera gruppnav.</string>
+    <string name="GroupHub__error">Kunde inte läsa in eller uppdatera gruppnav.</string>
+    <string name="GroupHub__share">Dela katalog</string>
+    <string name="GroupHub__destination">Chatt (Allmänt): %1$s</string>
+    <string name="GroupHub__share_description">Välj vilka gruppnamn och länkar som ska delas i Allmänt. Alla som får en länk kan använda den enligt gruppens befintliga inställningar.</string>
+    <string name="GroupHub__include_link">Inkludera inbjudningslänk</string>
+    <string name="GroupHub__no_link">Ingen aktiv inbjudningslänk</string>
+    <string name="GroupHub__preview">Förhandsgranska katalog</string>
+    <string name="GroupHub__directory_heading">Gruppkatalog</string>
+    <string name="GroupHub__send_description">Öppna Allmänt för att skicka detta som ett chattmeddelande. Timern för försvinnande meddelanden i Allmänt gäller.</string>
+    <string name="GroupHub__open_composer">Öppna meddelandefältet i Allmänt</string>
+    <string name="GroupHub__edit_entries">Redigera poster</string>
+    <string name="GroupHub__draft_exists">Allmänt har redan ett utkast. Skicka eller rensa det utkastet först.</string>
+    <string name="GroupHub__directory_changed">En grupp ändrades. Välj poster igen för att förhandsgranska den aktuella katalogen.</string>
+    <string name="GroupHub__unconfigured_subtitle">Organisera relaterade grupper på den här enheten</string>
+    <plurals name="GroupHub__linked_rooms_subtitle">
+        <item quantity="one">%1$d länkat rum på den här enheten</item>
+        <item quantity="other">%1$d länkade rum på den här enheten</item>
+    </plurals>
+    <string name="GroupHub__marked_unread">Oläst</string>
+    <plurals name="GroupHub__rooms_selected">
+        <item quantity="one">%d rum valt</item>
+        <item quantity="other">%d rum valda</item>
+    </plurals>
+    <plurals name="GroupHub__room_count">
+        <item quantity="one">%d rum</item>
+        <item quantity="other">%d rum</item>
+    </plurals>
+    <plurals name="GroupHub__unread_count">
+        <item quantity="one">%d oläst meddelande</item>
+        <item quantity="other">%d olästa meddelanden</item>
+    </plurals>
+</resources>

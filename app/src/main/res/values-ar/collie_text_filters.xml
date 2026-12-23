@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TextFiltersDialog__title">المرشّحات النصية</string>
+    <string name="TextFiltersDialog__description">تُطوى الرسائل المطابقة في المحادثة المفتوحة حتى تُظهرها. وقد يظل نصها ظاهرًا في البحث والإشعارات ومعاينات الدردشات والردود التي تقتبسها.</string>
+    <string name="TextFiltersDialog__add_label">إضافة كلمة أو عبارة</string>
+    <string name="TextFiltersDialog__add_placeholder">مثلًا: حرق أحداث</string>
+    <string name="TextFiltersDialog__add_button">إضافة</string>
+    <string name="TextFiltersDialog__add_button_disabled_state">أدخل كلمة أو عبارة أولًا</string>
+    <string name="TextFiltersDialog__duplicate_notice">مُضاف بالفعل</string>
+    <plurals name="TextFiltersDialog__active_header">
+        <item quantity="zero">المرشّحات النشطة (%d)</item>
+        <item quantity="one">مرشّح نشط</item>
+        <item quantity="two">مرشّحان نشطان</item>
+        <item quantity="few">المرشّحات النشطة (%d)</item>
+        <item quantity="many">المرشّحات النشطة (%d)</item>
+        <item quantity="other">المرشّحات النشطة (%d)</item>
+    </plurals>
+    <string name="TextFiltersDialog__empty_state">لا توجد مرشّحات بعد. أضف كلمة أو عبارة أعلاه.</string>
+    <string name="TextFiltersDialog__clear_all">إزالة الكل</string>
+    <string name="TextFiltersDialog__remove_rule_cd">إزالة المرشّح %1$s</string>
+    <string name="TextFiltersDialog__remove_rule_action">إزالة المرشّح</string>
+    <string name="TextFiltersDialog__edit_as_plain_text">التعديل كنص عادي</string>
+    <string name="TextFiltersDialog__plain_text_hint">كلمة أو عبارة واحدة في كل سطر</string>
+    <string name="TextFiltersDialog__plain_text_expanded_state">موسَّع</string>
+    <string name="TextFiltersDialog__plain_text_collapsed_state">مطوي</string>
+    <string name="TextFiltersDialog__inherited_global_title">نشط أيضًا من المرشّحات العامة</string>
+    <string name="TextFiltersDialog__inherited_global_description">قواعد للقراءة فقط تُدار في إعدادات Collie.</string>
+    <string name="TextFiltersDialog__inherited_rule_cd">مرشّح عام %1$s (للقراءة فقط)</string>
+    <string name="TextFiltersDialog__save">حفظ</string>
+    <string name="TextFiltersDialog__rules">الكلمات والعبارات</string>
+    <string name="ChatTextFiltersRow__description">أضف مرشّحات لهذه الدردشة على هذا الجهاز.</string>
+    <string name="ChatTextFiltersRow__off">مُعطَّل</string>
+    <plurals name="ChatTextFiltersRow__active_count">
+        <item quantity="zero">%d مرشّح</item>
+        <item quantity="one">مرشّح واحد</item>
+        <item quantity="two">مرشّحان</item>
+        <item quantity="few">%d مرشّحات</item>
+        <item quantity="many">%d مرشّحًا</item>
+        <item quantity="other">%d مرشّح</item>
+    </plurals>
+    <string name="ConversationTextFilters__reveal">إظهار الرسالة المُرشَّحة</string>
+    <string name="ConversationTextFilters__hide_again">إخفاء مُجدَّدًا</string>
+</resources>

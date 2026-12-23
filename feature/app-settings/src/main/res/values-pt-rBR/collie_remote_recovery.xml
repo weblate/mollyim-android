@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RemoteRecoverySettings__title">Bloqueio e apagamento remotos</string>
+    <string name="RemoteRecoverySettings__summary">Bloqueie o Collie ou apague seus dados pelo computador.</string>
+    <string name="RemoteRecoverySettings__description">Se perder este telefone, use o Collie Pack no seu computador para bloquear o Collie ou apagar todos os dados do Collie. Isso continua funcionando depois que você desvincular o telefone do Signal.</string>
+    <string name="RemoteRecoverySettings__auth_prompt">Desbloqueie para alterar o bloqueio e apagamento remotos</string>
+    <string name="RemoteRecoverySettings__scan">Escanear código do Collie Pack</string>
+    <string name="RemoteRecoverySettings__scan_summary">No Collie Pack, abra Bloqueio e apagamento remotos e escolha Adicionar telefone.</string>
+    <string name="RemoteRecoverySettings__enter_key">Digitar código</string>
+    <string name="RemoteRecoverySettings__key_dialog_title">Código do Collie Pack</string>
+    <string name="RemoteRecoverySettings__key_dialog_label">Código</string>
+    <string name="RemoteRecoverySettings__invalid_key">Este não é um código do Collie Pack.</string>
+    <string name="RemoteRecoverySettings__key_dialog_action">Parear</string>
+    <string name="RemoteRecoverySettings__old_pairing">Este telefone ainda usa a configuração anterior. Pareie-o novamente para substituí-la.</string>
+    <string name="RemoteRecoverySettings__status_choose">Pareado. Escolha o que seu computador pode fazer.</string>
+    <string name="RemoteRecoverySettings__status_address">Aguardando um endereço do seu app de push.</string>
+    <string name="RemoteRecoverySettings__status_approve">Aprove este telefone no Collie Pack. Confira se ele mostra o mesmo código do telefone.</string>
+    <string name="RemoteRecoverySettings__status_ready">Pronto</string>
+    <string name="RemoteRecoverySettings__status_title">Status</string>
+    <string name="RemoteRecoverySettings__phone_code">Código do telefone</string>
+    <string name="RemoteRecoverySettings__computer_code">Código do computador</string>
+    <string name="RemoteRecoverySettings__lock_title">Bloqueio remoto</string>
+    <string name="RemoteRecoverySettings__lock_summary">Bloqueia o Collie. Sua frase-senha abre o app novamente.</string>
+    <string name="RemoteRecoverySettings__lock_requires_passphrase">Ative primeiro o bloqueio por frase-senha nas configurações de Privacidade.</string>
+    <string name="RemoteRecoverySettings__erase_title">Apagamento remoto</string>
+    <string name="RemoteRecoverySettings__erase_summary">Apaga permanentemente todos os dados do Collie neste telefone.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_title">Permitir apagamento remoto?</string>
+    <string name="RemoteRecoverySettings__erase_confirm_body">Seu computador poderá apagar todas as mensagens, chaves e configurações do Collie neste telefone sem pedir confirmação aqui. Não é possível desfazer. Um backup do Signal é separado e não é criado automaticamente.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_action">Permitir</string>
+    <string name="RemoteRecoverySettings__copy_details">Copiar detalhes do pareamento</string>
+    <string name="RemoteRecoverySettings__copy_details_summary">Cole-os no Collie Pack se o telefone não aparecer lá.</string>
+    <string name="RemoteRecoverySettings__copied">Copiado</string>
+    <string name="RemoteRecoverySettings__remove">Remover pareamento</string>
+    <string name="RemoteRecoverySettings__remove_confirm_title">Remover pareamento?</string>
+    <string name="RemoteRecoverySettings__remove_confirm_body">Seu computador não poderá mais bloquear o Collie nem apagar os dados do Collie neste telefone.</string>
+    <string name="RemoteRecoverySettings__remove_confirm_action">Remover</string>
+    <string name="RemoteRecoverySettings__delivery_note">Os comandos chegam quando o telefone está online. O Collie Pack pode mostrar que um comando foi enviado, mas não que o telefone o executou. Um apagamento cancelado ainda pode ocorrer por cerca de 6 horas se já tiver sido enviado.</string>
+    <string name="RemoteRecoverySettings__scan_instructions">Escaneie o código que o Collie Pack mostra em Bloqueio e apagamento remotos.</string>
+    <string name="RemoteRecoverySettings__error_no_push">Configure primeiro as notificações push no Collie.</string>
+    <string name="RemoteRecoverySettings__error_no_account">Registre ou vincule o Signal neste telefone primeiro.</string>
+    <string name="RemoteRecoverySettings__error_save_failed">A alteração não pôde ser salva. Tente novamente.</string>
+</resources>

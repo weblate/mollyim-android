@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupMediaSelection__title">ਇਸ ਬੈਕਅੱਪ ਲਈ ਮੀਡੀਆ ਚੁਣੋ</string>
+    <string name="BackupMediaSelection__description">ਸੁਨੇਹੇ ਦੀ ਲਿਖਤ, ਕੈਪਸ਼ਨ, ਸਟਿੱਕਰ ਸੁਨੇਹੇ ਅਤੇ ਚੈਟ ਵਾਲਪੇਪਰ ਰੱਖੇ ਜਾਣਗੇ। ਬਾਹਰ ਰੱਖੇ ਅਟੈਚਮੈਂਟ ਰੀਸਟੋਰ ਤੋਂ ਬਾਅਦ ਅਣਉਪਲਬਧ ਦਿਸਣਗੇ।</string>
+    <string name="BackupMediaSelection__none_selected">ਸੂਚੀਬੱਧ ਸਾਰੀਆਂ ਮੀਡੀਆ ਸ਼੍ਰੇਣੀਆਂ ਇਸ ਬੈਕਅੱਪ ਤੋਂ ਬਾਹਰ ਰੱਖੀਆਂ ਜਾਣਗੀਆਂ।</string>
+    <string name="BackupMediaSelection__photos">ਫੋਟੋਆਂ ਅਤੇ ਤਸਵੀਰ ਝਲਕਾਂ</string>
+    <string name="BackupMediaSelection__videos">ਵੀਡੀਓ</string>
+    <string name="BackupMediaSelection__audio">ਆਡੀਓ ਅਤੇ ਵੌਇਸ ਸੁਨੇਹੇ</string>
+    <string name="BackupMediaSelection__files">ਹੋਰ ਫ਼ਾਈਲਾਂ</string>
+    <string name="BackupMediaSelection__connection_changed">Barkup ਕਨੈਕਸ਼ਨ ਬਦਲ ਗਿਆ। ਬੈਕਅੱਪ ਸ਼ੁਰੂ ਕਰਨ ਲਈ Barkup ਦੁਬਾਰਾ ਖੋਲ੍ਹੋ।</string>
+    <string name="BackupMediaSelection__queueing">ਕਤਾਰ ਵਿੱਚ ਲੱਗ ਰਿਹਾ…</string>
+    <string name="BackupMediaSelection__rotation_in_progress">ਬੈਕਅੱਪ ਰਿਕਵਰੀ ਕੀ ਅੱਪਡੇਟ ਹੋ ਰਹੀ ਹੈ। ਅੱਪਡੇਟ ਪੂਰਾ ਹੋਣ \'ਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="BackupMediaSelection__queue_failed">ਬੈਕਅੱਪ ਕਤਾਰ ਵਿੱਚ ਨਹੀਂ ਲੱਗ ਸਕਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+</resources>

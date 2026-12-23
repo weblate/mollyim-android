@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceTranscription__model_busy">ਮਾਡਲ ਸੈੱਟਅੱਪ ਵਿਅਸਤ ਹੈ। ਥੋੜ੍ਹੀ ਦੇਰ ਬਾਅਦ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="CollieVoiceTranscription__transcribe">ਵੌਇਸ ਨੋਟ ਲਿਖਤ ਵਿੱਚ ਬਦਲੋ</string>
+    <string name="CollieVoiceTranscription__transcribe_short">ਟ੍ਰਾਂਸਕ੍ਰਾਈਬ</string>
+    <string name="CollieVoiceTranscription__install_model">ਟ੍ਰਾਂਸਕ੍ਰਿਪਸ਼ਨ ਮਾਡਲ ਇੰਸਟਾਲ ਕਰੋ</string>
+    <string name="CollieVoiceTranscription__install_model_short">ਮਾਡਲ ਇੰਸਟਾਲ ਕਰੋ</string>
+    <string name="CollieVoiceTranscription__install_model_description">ਵੌਇਸ ਨੋਟ ਲਿਖਤ ਵਿੱਚ ਬਦਲਣ ਲਈ ਡਿਵਾਈਸ \'ਤੇ ਮਾਡਲ ਇੰਸਟਾਲ ਕਰੋ</string>
+    <string name="CollieVoiceTranscription__model_sheet_title">ਡਿਵਾਈਸ \'ਤੇ ਟ੍ਰਾਂਸਕ੍ਰਿਪਟ</string>
+    <string name="CollieVoiceTranscription__installing_model">ਮਾਡਲ ਇੰਸਟਾਲ ਹੋ ਰਿਹਾ ਹੈ…</string>
+    <string name="CollieVoiceTranscription__activating_model">ਮਾਡਲ ਚਾਲੂ ਹੋ ਰਿਹਾ ਹੈ…</string>
+    <string name="CollieVoiceTranscription__checking_model">ਮਾਡਲ ਜਾਂਚਿਆ ਜਾ ਰਿਹਾ ਹੈ…</string>
+    <string name="CollieVoiceTranscription__model_choice_description">ਮਾਡਲ ਡਾਊਨਲੋਡ ਕਰੋ, ਜਾਂ ਪਹਿਲਾਂ ਸਪੀਚ ਮਾਡਲ ਫ਼ਾਈਲ ਤੇ ਫਿਰ ਵੌਇਸ ਸਰਗਰਮੀ ਮਾਡਲ ਫ਼ਾਈਲ ਚੁਣੋ।</string>
+    <string name="CollieVoiceTranscription__model_attribution">ਸਪੀਚ ਪਛਾਣ: tinyasr (dkaraush ਤੇ ਯੋਗਦਾਨੀ), GPL-3.0-or-later। ਵੌਇਸ ਸਰਗਰਮੀ ਪਛਾਣ: Silero VAD। ਮਾਡਲ ਕਾਰਡ: https://huggingface.co/TelegramMessenger/TinyASR</string>
+    <string name="CollieVoiceTranscription__download_model">ਮਾਡਲ ਡਾਊਨਲੋਡ ਕਰੋ</string>
+    <string name="CollieVoiceTranscription__import_model">ਮਾਡਲ ਫ਼ਾਈਲਾਂ ਚੁਣੋ</string>
+    <string name="CollieVoiceTranscription__model_paused">ਮਾਡਲ ਡਾਊਨਲੋਡ ਰੁਕਿਆ</string>
+    <string name="CollieVoiceTranscription__pause">ਰੋਕੋ</string>
+    <string name="CollieVoiceTranscription__resume">ਮੁੜ-ਸ਼ੁਰੂ ਕਰੋ</string>
+    <string name="CollieVoiceTranscription__cancel_model_install">ਮਾਡਲ ਇੰਸਟਾਲੇਸ਼ਨ ਰੱਦ ਕਰੋ</string>
+    <string name="CollieVoiceTranscription__model_unavailable">ਟ੍ਰਾਂਸਕ੍ਰਿਪਸ਼ਨ ਮਾਡਲ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।</string>
+    <string name="CollieVoiceTranscription__manage_model">ਮਾਡਲ ਪ੍ਰਬੰਧਨ</string>
+    <string name="CollieVoiceTranscription__transcribing">ਵੌਇਸ ਨੋਟ ਲਿਖਤ ਵਿੱਚ ਬਦਲ ਰਿਹਾ ਹੈ…</string>
+    <string name="CollieVoiceTranscription__transcribing_short">ਟ੍ਰਾਂਸਕ੍ਰਾਈਬ ਹੋ ਰਿਹਾ ਹੈ…</string>
+    <string name="CollieVoiceTranscription__streaming_transcript">ਟ੍ਰਾਂਸਕ੍ਰਿਪਸ਼ਨ ਜਾਰੀ ਹੈ</string>
+    <string name="CollieVoiceTranscription__cancel">ਰੱਦ ਕਰੋ</string>
+    <string name="CollieVoiceTranscription__failed">ਟ੍ਰਾਂਸਕ੍ਰਿਪਸ਼ਨ ਪੂਰੀ ਨਹੀਂ ਹੋ ਸਕੀ।</string>
+    <string name="CollieVoiceTranscription__retry">ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ</string>
+    <string name="CollieVoiceTranscription__transcript">ਟ੍ਰਾਂਸਕ੍ਰਿਪਟ</string>
+    <string name="CollieVoiceTranscription__time_markers">ਸਮਾਂ ਚਿੰਨ੍ਹ ਝਲਕ</string>
+    <string name="CollieVoiceTranscription__copy">ਕਾਪੀ ਕਰੋ</string>
+    <string name="CollieVoiceTranscription__copied">ਕਾਪੀ ਕੀਤਾ ਗਿਆ</string>
+    <string name="CollieVoiceTranscription__copy_transcript">ਪੂਰਾ ਟ੍ਰਾਂਸਕ੍ਰਿਪਟ ਕਾਪੀ ਕਰੋ</string>
+    <string name="CollieVoiceTranscription__expand">ਟ੍ਰਾਂਸਕ੍ਰਿਪਟ ਫੈਲਾਓ</string>
+    <string name="CollieVoiceTranscription__collapse">ਟ੍ਰਾਂਸਕ੍ਰਿਪਟ ਸਮੇਟੋ</string>
+    <string name="CollieVoiceTranscription__show_more">ਪੂਰਾ ਟ੍ਰਾਂਸਕ੍ਰਿਪਟ ਦਿਖਾਓ</string>
+    <string name="CollieVoiceTranscription__show_more_short">ਹੋਰ</string>
+    <string name="CollieVoiceTranscription__show_less_short">ਘੱਟ</string>
+    <string name="CollieVoiceTranscription__seek_at">ਆਡੀਓ ਨੂੰ %1$s \'ਤੇ ਲੈ ਜਾਓ</string>
+    <string name="CollieVoiceTranscription__playing_segment">ਹੁਣ ਚੱਲ ਰਿਹਾ ਹੈ</string>
+    <string name="CollieVoiceTranscription__expanded_state">ਫੈਲਾਇਆ</string>
+    <string name="CollieVoiceTranscription__collapsed_state">ਸਮੇਟਿਆ</string>
+    <string name="CollieVoiceTranscription__no_speech">ਕੋਈ ਆਵਾਜ਼ ਨਹੀਂ ਮਿਲੀ</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CallPermissions__calling_restricted">Позиви нису доступни уз тренутне дозволе за позиве. Проверите Подешавања → Collie → Појачана заштита → Позиви.</string>
+    <string name="CallPermissions__calling_disabled_on_device">Позиви су искључени на овом уређају</string>
+    <string name="CallPermissions__starting_call">Покретање позива…</string>
+</resources>

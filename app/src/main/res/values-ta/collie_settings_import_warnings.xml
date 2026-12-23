@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="SettingsImport__prune">அடுத்த சுத்தம்செய்தலில் %1$s நாட்களுக்கு முந்தைய செய்திகள் நீக்கப்படும்.</string>
+    <string name="SettingsImport__direct">பதிலி இன்றி நேரடியாக இணைக்கப்படும்.</string>
+    <string name="SettingsImport__orbot">போக்குவரத்து உடனே Orbot வழியே செல்லும். அது இயங்குகிறதா எனப் பார்க்கவும்.</string>
+    <string name="SettingsImport__socks">போக்குவரத்து உடனே %1$s:%2$s வழியே செல்லும். பதிலி இயங்குகிறதா எனப் பார்க்கவும்.</string>
+    <string name="SettingsImport__delivery">அறிவிப்பு விநியோகம் %1$s-க்கு மாறும். இறக்குமதிக்குப் பின் இணைப்பைச் சரிபார்க்கவும்.</string>
+    <string name="SettingsImport__round_sync">காப்புப்பிரதிகள் இத்தொலைபேசியின் Round Sync பணியைத் தூண்டும்.</string>
+    <string name="SettingsImport__round_sync_setup">ஒத்திசைவைத் தொடங்க Round Sync-ஐ நிறுவி உள்ளூர் பணியைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="SettingsImport__wipe_logs">உள்ள பிழைத்திருத்தப் பதிவுகள் நீக்கப்படும்.</string>
+    <string name="SettingsImport__backup_auth">காப்புப்பிரதி திறவுகோலுக்கு இனி தொலைபேசியின் திரைப் பூட்டு தேவையில்லை.</string>
+    <string name="SettingsImport__biometrics">உயிரியளவியல் திரை பூட்டு அணைக்கப்படும்.</string>
+    <string name="SettingsImport__dormant">இத்தொலைபேசியில் கடவுச்சொல் பூட்டை இயக்கும் வரை இக்கொள்கை செயலற்ற நிலையில் இருக்கும்.</string>
+    <string name="SettingsImport__translation">மொழிபெயர்ப்பு சாட் உரையை இத்தொலைபேசியில் சரிபார்க்கப்பட்ட மொழிபெயர்ப்புச் செயலியுடன் பகிரும்.</string>
+    <string name="SettingsImport__on_demand">அழைப்பு இயந்திரம் தொடங்கும் நேரத்தை மாற்றும்.</string>
+    <string name="SettingsImport__enable_calls">இச்சாதனத்தில் அழைப்புகளை மீண்டும் இயக்கும். அழைப்புத் தடையை நீக்க உறுதிசெய்.</string>
+    <string name="SettingsImport__allow_calls">உள்வரும் அழைப்புகளை அனுமதித்து நடப்பு அழைப்பை முடிக்கும். இதை வழங்க உறுதிசெய்.</string>
+    <string name="SettingsImport__end_call">அழைப்பு அனுமதிகளை மாற்றுவது நடப்பு அழைப்பை முடிக்கும்.</string>
+</resources>

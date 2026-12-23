@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieCalls__title">Позиви</string>
+    <string name="CollieCalls__summary">Изаберите ко може да вас зове, контролишите покретање позива или искључите позиве на овом уређају.</string>
+    <string name="CollieCalls__local_description">Ова подешавања важе само за овај уређај. Одвојена су од утишавања ћаскања и подешавања обавештења. Промена дозволе за позиве прекида сваки тренутни позив на овом уређају.</string>
+    <string name="CollieCalls__device_restriction">Ограничење уређаја</string>
+    <string name="CollieCalls__disable_all">Искључи све позиве на овом уређају</string>
+    <string name="CollieCalls__disable_all_description">Зауставља долазне и одлазне позиве, групне позиве и линкове за позиве. Изузеци за контакте и групе не могу ово да заобиђу.</string>
+    <string name="CollieCalls__startup">Покретање позива</string>
+    <string name="CollieCalls__on_demand">Покрени позиве на захтев</string>
+    <string name="CollieCalls__on_demand_description">Покреће механизам за позиве само за дозвољене позиве и радње. Смањује активност у позадини, али позиви могу дуже да се успостављају.</string>
+    <string name="CollieCalls__engine_lifetime">Када се покрене, механизам за позиве остаје у меморији док се процес апликације не заврши. Ово подешавање не прекида тренутни позив нити уклања механизам после позива. Искључивање свих позива увек спречава покретање механизма у новом процесу апликације.</string>
+    <string name="CollieCalls__all_disabled">Сви позиви су искључени на овом уређају. Искључите ограничење уређаја у Подешавања → Collie → Појачана заштита → Позиви да промените дозволе за долазне позиве.</string>
+    <string name="CollieCalls__defaults">Подразумевано на уређају</string>
+    <string name="CollieCalls__incoming">Долазни позиви</string>
+    <string name="CollieCalls__direct_default_description">Важи за појединачне контакте осим ако не изаберете другу дозволу у подешавањима њиховог разговора. И даље можете да позовете контакт чији су долазни позиви блокирани.</string>
+    <string name="CollieCalls__groups">Групни позиви</string>
+    <string name="CollieCalls__group_default_description">Важи за долазне групне позиве осим ако не изаберете другу дозволу у подешавањима те групе. И даље можете да се придружите групном позиву. Дозвољавање групе не дозвољава њеним члановима да вас зову приватно.</string>
+    <string name="CollieCalls__allow_incoming">Дозволи долазне позиве</string>
+    <string name="CollieCalls__block_incoming">Блокирај долазне позиве</string>
+    <string name="CollieCalls__allow_group">Дозволи групне позиве</string>
+    <string name="CollieCalls__block_group">Блокирај групне позиве</string>
+    <string name="CollieCalls__inherit">Подразумевано на уређају</string>
+    <string name="CollieCalls__inherit_summary">Подразумевано на уређају · %1$s</string>
+    <string name="CollieCalls__default_short">Подразумевано</string>
+    <string name="CollieCalls__allow_short">Дозволи</string>
+    <string name="CollieCalls__block_short">Блокирај</string>
+    <string name="CollieCalls__direct_override_description">Изаберите да ли овај контакт сме да вас зове. Постојеће блокаде и провере идентитета и даље важе. Блокирање долазних позива вас не спречава да ви позовете тај контакт. Промена ове дозволе прекида сваки тренутни позив на овом уређају.</string>
+    <string name="CollieCalls__group_override_description">Ова дозвола важи само за долазне позиве у овој групи. И даље можете да се придружите групном позиву. Не мења да ли чланови могу да вас зову приватно нити дозвољава позиве у другим групама. Промена ове дозволе прекида сваки тренутни позив на овом уређају.</string>
+    <string name="CollieCalls__loading">Учитавање дозвола за позиве…</string>
+    <string name="CollieCalls__unavailable">Дозволе за позиве нису доступне. Позиви остају блокирани док се не учитају.</string>
+    <string name="CollieCalls__save_failed_title">Није могуће сачувати подешавање позива</string>
+    <string name="CollieCalls__save_failed">Измена није могла да се сачува. Проверите тренутно подешавање и пробајте поново.</string>
+    <string name="CollieCalls__try_again">Пробајте поново</string>
+    <string name="CollieCalls__saving">Чување…</string>
+</resources>

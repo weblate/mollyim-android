@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieAttachmentRemoval_action">Remover anexos, manter mensagens</string>
+    <string name="CollieAttachmentRemoval_short_action">Remover ficheiros</string>
+    <string name="CollieAttachmentRemoval_confirm">Remover anexos?</string>
+    <plurals name="CollieAttachmentRemoval_confirmation">
+        <item quantity="one">Remover este anexo da respetiva mensagem neste dispositivo? A mensagem, o texto e as reações mantêm-se, com um marcador de anexo removido.\n\nEsta ação não pode ser desfeita aqui. As cópias noutros dispositivos, noutras mensagens, no histórico de edições e em cópias de segurança existentes são mantidas.</item>
+        <item quantity="other">Remover estes %1$d anexos das respetivas mensagens neste dispositivo? As mensagens, o texto e as reações mantêm-se, com marcadores de anexo removido.\n\nEsta ação não pode ser desfeita aqui. As cópias noutros dispositivos, noutras mensagens, no histórico de edições e em cópias de segurança existentes são mantidas.</item>
+    </plurals>
+    <string name="CollieAttachmentRemoval_remove">Remover anexos</string>
+    <string name="CollieAttachmentRemoval_progress">A remover anexos</string>
+    <string name="CollieAttachmentRemoval_complete">Mensagens mantidas</string>
+    <string name="CollieAttachmentRemoval_partial">Alguns anexos foram mantidos</string>
+    <string name="CollieAttachmentRemoval_error">Não foi possível remover os anexos</string>
+    <string name="CollieAttachmentRemoval_result">Removidos %1$d de %2$d anexos. As suas mensagens e texto foram mantidos.</string>
+    <string name="CollieAttachmentRemoval_skipped">%1$d anexos já tinham sido removidos ou já não são elegíveis. Não foi possível remover %2$d. Pode selecionar os ficheiros restantes e tentar novamente.</string>
+    <string name="CollieAttachmentRemoval_removed">Anexo removido</string>
+    <string name="CollieAttachmentRemoval_removed_short">Removido</string>
+    <string name="CollieAttachmentRemoval_interrupted">Operação interrompida</string>
+    <string name="CollieAttachmentRemoval_interrupted_message">A operação parou antes de mostrar o resultado. Alguns itens podem já ter sido removidos. Verifique os ficheiros restantes antes de tentar novamente.</string>
+    <string name="CollieAttachmentRemoval_removed_explanation">Este anexo foi removido desta mensagem neste dispositivo. A mensagem e o texto foram mantidos.</string>
+    <string name="CollieAttachmentRemoval_unavailable">Este anexo não pode ser removido agora. A mensagem não foi alterada.</string>
+    <string name="CollieAttachmentRemoval_success">Anexo removido. Mensagem e texto mantidos.</string>
+    <string name="CollieAttachmentRemoval_delete_error">Não foi possível eliminar alguns itens. Verifique os ficheiros restantes antes de tentar novamente.</string>
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieDebugLog__info_banner">Spara en kopia av din felsökningslogg. Du kan välja att dela den med Collie-support.</string>
+    <string name="CollieDebugLog__open_support">Öppna Collie-support</string>
+    <string name="CollieDebugLog__save_button">Spara felsökningslogg</string>
+    <string name="CollieDebugLog__share_button">Dela</string>
+    <string name="CollieDebugLog__saved_title">Felsökningslogg sparad</string>
+    <string name="CollieDebugLog__saved_subtitle">%1$s · %2$s</string>
+    <string name="CollieDebugLog__open_file">Öppna</string>
+    <string name="CollieDebugLog__copy_name">Kopiera namn</string>
+    <string name="CollieDebugLog__copied">Kopierad</string>
+    <string name="CollieDebugLog__error_save">Kunde inte spara felsökningsloggen. Försök igen.</string>
+    <string name="CollieDebugLog__error_share">Kunde inte förbereda felsökningsloggen för delning. Försök igen.</string>
+    <string name="CollieDebugLog__error_no_text_viewer">Det finns ingen app installerad för att öppna textfiler.</string>
+    <string name="CollieDebugLog__error_no_browser">Det finns ingen webbläsare installerad för att öppna Collie-support.</string>
+    <string name="CollieDebugLog__dismiss_error">Avfärda</string>
+    <string name="CollieDebugLog__share_chooser_title">Dela felsökningslogg</string>
+    <string name="CollieDebugLog__email_chooser_title">Skicka supportmejl</string>
+    <string name="CollieDebugLog__clipboard_label">Filnamn för felsökningslogg</string>
+    <string name="CollieDebugLog__self_verification_title">Automatisk nyckelverifiering är inte tillgänglig just nu</string>
+    <string name="CollieDebugLog__self_verification_body">Automatisk nyckelverifiering kunde inte slutföras på den här enheten. Öppna din lokala felsökningslogg för att granska diagnostikuppgifter, eller kontakta Collie-support för hjälp.</string>
+    <string name="CollieDebugLog__open_debug_log">Öppna felsökningslogg</string>
+    <string name="CollieDebugLog__no_thanks">Nej tack</string>
+    <string name="CollieDebugLog__contact_support_title">Felsökningslogg</string>
+    <string name="CollieDebugLog__contact_support_body">Spara en kopia av din felsökningslogg. Du kan välja att dela den med Collie-support.</string>
+    <string name="CollieDebugLog__help_include_local_log_note">Felsökningsloggen stannar på den här enheten tills du delar den.</string>
+    <string name="CollieDebugLog__help_email_debug_log_attached">Felsökningslogg bifogad: %1$s</string>
+    <string name="CollieDebugLog__help_could_not_prepare_log">Kunde inte förbereda felsökningsloggen. Du kan spara den via Hjälp &gt; Felsökningslogg.</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupQr__instructions">Lietotnē Collie Pack atveriet šifrētās rezerves kopijas. Noskenējiet kodu datorā vai ielīmējiet savienošanas kodu. Savienojieties tikai ar uzticamu datoru.</string>
+    <string name="BarkupQr__scan">Skenēt QR kodu</string>
+    <string name="BarkupQr__stop">Aizvērt kameru</string>
+    <string name="BarkupQr__camera">Atļaujiet piekļuvi kamerai, lai skenētu kodu, vai ielīmējiet kodu zemāk.</string>
+    <string name="BarkupQr__restore">Atjaunot no datora</string>
+    <string name="BarkupQr__scan_restore">Noskenējiet jaunu kodu datorā. Ja tas ir ieslēgts, atjaunošana var izmantot datora publisko paziņojumu tuneli. Turiet pa rokai atkopšanas atslēgu.</string>
+    <string name="BarkupQr__tunnel">Ārpus mājas šifrētās rezerves kopijas var pārsūtīt arī caur %1$s.</string>
+</resources>

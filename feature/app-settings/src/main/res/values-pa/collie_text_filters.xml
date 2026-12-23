@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__text_filters">ਲਿਖਤ ਫਿਲਟਰ</string>
+    <string name="CollieSettings__text_filters_summary">ਆਪਣੇ ਚੁਣੇ ਸ਼ਬਦਾਂ ਜਾਂ ਵਾਕਾਂਸ਼ਾਂ ਵਾਲੇ ਸੁਨੇਹੇ ਸਮੇਟੋ।</string>
+    <string name="CollieSettings__text_filters_off">ਬੰਦ</string>
+    <plurals name="CollieSettings__text_filters_active_count">
+        <item quantity="one">%d ਫਿਲਟਰ</item>
+        <item quantity="other">%d ਫਿਲਟਰ</item>
+    </plurals>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StorageShare_no_selected_items_can_be_shared">Ní féidir aon cheann de na míreanna roghnaithe a chomhroinnt.</string>
+    <string name="StorageShare_some_selected_items_can_be_shared">Ní féidir ach %1$d as %2$d de na míreanna roghnaithe a chomhroinnt.</string>
+    <string name="StorageShare_share">Comhroinn</string>
+</resources>

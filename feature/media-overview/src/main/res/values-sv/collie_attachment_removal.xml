@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaOverviewScreen__remove_attachment">Ta bort bilaga, behåll meddelande</string>
+    <string name="MediaOverviewScreen__remove_files">Ta bort filer</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_title">
+        <item quantity="one">Ta bort bilaga?</item>
+        <item quantity="other">Ta bort bilagor?</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_message">
+        <item quantity="one">Ta bort den här bilagan från sitt meddelande på den här enheten? Meddelandet, texten och reaktionerna behålls, med en markering om borttagen bilaga.\n\nDetta kan inte ångras här. Kopior på andra enheter, i andra meddelanden, i redigeringshistorik och i befintliga säkerhetskopior behålls.</item>
+        <item quantity="other">Ta bort dessa %1$d bilagor från sina meddelanden på den här enheten? Meddelandena, texten och reaktionerna behålls, med markeringar om borttagen bilaga.\n\nDetta kan inte ångras här. Kopior på andra enheter, i andra meddelanden, i redigeringshistorik och i befintliga säkerhetskopior behålls.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_button">
+        <item quantity="one">Ta bort bilaga</item>
+        <item quantity="other">Ta bort bilagor</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__removing_attachments">
+        <item quantity="one">Tar bort bilaga…</item>
+        <item quantity="other">Tar bort bilagor…</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_complete">
+        <item quantity="one">Meddelande behölls</item>
+        <item quantity="other">Meddelanden behölls</item>
+    </plurals>
+    <string name="MediaOverviewScreen__remove_attachments_partial">Vissa bilagor behölls</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_error">
+        <item quantity="one">Kunde inte ta bort bilaga</item>
+        <item quantity="other">Kunde inte ta bort bilagor</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_result">
+        <item quantity="one">Tog bort %1$d av %2$d bilaga. Ditt meddelande och din text behölls.</item>
+        <item quantity="other">Tog bort %1$d av %2$d bilagor. Dina meddelanden och din text behölls.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_skipped">
+        <item quantity="one">%1$d bilaga var redan borttagen eller kunde inte längre väljas. %2$d kunde inte tas bort. Du kan markera resterande filer och försöka igen.</item>
+        <item quantity="other">%1$d bilagor var redan borttagna eller kunde inte längre väljas. %2$d kunde inte tas bort. Du kan markera resterande filer och försöka igen.</item>
+    </plurals>
+</resources>

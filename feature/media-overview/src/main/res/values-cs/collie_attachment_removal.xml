@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaOverviewScreen__remove_attachment">Odebrat přílohu, ponechat zprávu</string>
+    <string name="MediaOverviewScreen__remove_files">Odebrat soubory</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_title">
+        <item quantity="one">Odebrat přílohu?</item>
+        <item quantity="few">Odebrat přílohy?</item>
+        <item quantity="many">Odebrat přílohy?</item>
+        <item quantity="other">Odebrat přílohy?</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_message">
+        <item quantity="one">Odebrat tuto přílohu z její zprávy v tomto zařízení? Zpráva, text a reakce zůstanou zachovány se značkou odebrané přílohy.\n\nTuto akci nelze na tomto zařízení vrátit zpět. Kopie v jiných zařízeních, jiných zprávách, historii úprav a existujících zálohách zůstanou zachovány.</item>
+        <item quantity="few">Odebrat tyto %1$d přílohy z jejich zpráv v tomto zařízení? Zprávy, text a reakce zůstanou zachovány se značkami odebraných příloh.\n\nTuto akci nelze na tomto zařízení vrátit zpět. Kopie v jiných zařízeních, jiných zprávách, historii úprav a existujících zálohách zůstanou zachovány.</item>
+        <item quantity="many">Odebrat těchto %1$d přílohy z jejich zpráv v tomto zařízení? Zprávy, text a reakce zůstanou zachovány se značkami odebraných příloh.\n\nTuto akci nelze na tomto zařízení vrátit zpět. Kopie v jiných zařízeních, jiných zprávách, historii úprav a existujících zálohách zůstanou zachovány.</item>
+        <item quantity="other">Odebrat těchto %1$d příloh z jejich zpráv v tomto zařízení? Zprávy, text a reakce zůstanou zachovány se značkami odebraných příloh.\n\nTuto akci nelze na tomto zařízení vrátit zpět. Kopie v jiných zařízeních, jiných zprávách, historii úprav a existujících zálohách zůstanou zachovány.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_button">
+        <item quantity="one">Odebrat přílohu</item>
+        <item quantity="few">Odebrat přílohy</item>
+        <item quantity="many">Odebrat přílohy</item>
+        <item quantity="other">Odebrat přílohy</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__removing_attachments">
+        <item quantity="one">Odebírání přílohy…</item>
+        <item quantity="few">Odebírání příloh…</item>
+        <item quantity="many">Odebírání příloh…</item>
+        <item quantity="other">Odebírání příloh…</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_complete">
+        <item quantity="one">Zpráva ponechána</item>
+        <item quantity="few">Zprávy ponechány</item>
+        <item quantity="many">Zprávy ponechány</item>
+        <item quantity="other">Zprávy ponechány</item>
+    </plurals>
+    <string name="MediaOverviewScreen__remove_attachments_partial">Některé přílohy zůstaly</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_error">
+        <item quantity="one">Přílohu se nepodařilo odebrat</item>
+        <item quantity="few">Přílohy se nepodařilo odebrat</item>
+        <item quantity="many">Přílohy se nepodařilo odebrat</item>
+        <item quantity="other">Přílohy se nepodařilo odebrat</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_result">
+        <item quantity="one">Odebráno %1$d z %2$d přílohy. Vaše zpráva a text zůstaly zachovány.</item>
+        <item quantity="few">Odebráno %1$d z %2$d příloh. Vaše zprávy a text zůstaly zachovány.</item>
+        <item quantity="many">Odebráno %1$d z %2$d přílohy. Vaše zprávy a text zůstaly zachovány.</item>
+        <item quantity="other">Odebráno %1$d z %2$d příloh. Vaše zprávy a text zůstaly zachovány.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_skipped">
+        <item quantity="one">Počet již odebraných nebo nezpůsobilých příloh: %1$d. Nepodařilo se odebrat: %2$d. Zbývající soubory můžete vybrat a zkusit to znovu.</item>
+        <item quantity="few">Počet již odebraných nebo nezpůsobilých příloh: %1$d. Nepodařilo se odebrat: %2$d. Zbývající soubory můžete vybrat a zkusit to znovu.</item>
+        <item quantity="many">Počet již odebraných nebo nezpůsobilých příloh: %1$d. Nepodařilo se odebrat: %2$d. Zbývající soubory můžete vybrat a zkusit to znovu.</item>
+        <item quantity="other">Počet již odebraných nebo nezpůsobilých příloh: %1$d. Nepodařilo se odebrat: %2$d. Zbývající soubory můžete vybrat a zkusit to znovu.</item>
+    </plurals>
+</resources>

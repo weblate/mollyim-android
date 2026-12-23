@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CallPermissions__calling_restricted">현재 통화 권한으로는 통화를 사용할 수 없습니다. 설정 → Collie → 보안 강화 → 통화에서 확인하세요.</string>
+    <string name="CallPermissions__calling_disabled_on_device">이 기기에서 통화가 비활성화되어 있습니다</string>
+    <string name="CallPermissions__starting_call">통화 시작 중…</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieRegistrationDebugLog__title">Derinimo žurnalas</string>
+    <string name="CollieRegistrationDebugLog__body">Išsaugokite derinimo žurnalo kopiją. Jei norėsite, galėsite ją bendrinti su „Collie“ palaikymu.</string>
+    <string name="CollieRegistrationDebugLog__open_debug_log">Atverti derinimo žurnalą</string>
+    <string name="CollieRegistrationDebugLog__open_collie_support">Atverti „Collie“ palaikymą</string>
+    <string name="CollieRegistrationDebugLog__no_thanks">Ne, ačiū</string>
+</resources>

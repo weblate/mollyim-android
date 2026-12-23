@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ManageStorageSettings__expire_timer_notices">Аутоматски бриши обавештења о промени тајмера</string>
+    <string name="ManageStorageSettings__expire_timer_notices_description">На овом уређају нова обавештења истичу после тајмера који објављују. Обавештења која искључују тајмер користе претходни тајмер. Ово можете изменити за свако ћаскање.</string>
+</resources>

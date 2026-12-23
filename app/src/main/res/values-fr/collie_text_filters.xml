@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TextFiltersDialog__title">Filtres de texte</string>
+    <string name="TextFiltersDialog__description">Les messages correspondants sont repliés dans la conversation ouverte jusqu’à ce que vous les affichiez. Leur texte peut toujours apparaître dans la recherche, les notifications, les aperçus et les citations.</string>
+    <string name="TextFiltersDialog__add_label">Ajouter un mot ou une phrase</string>
+    <string name="TextFiltersDialog__add_placeholder">p. ex. divulgâchage</string>
+    <string name="TextFiltersDialog__add_button">Ajouter</string>
+    <string name="TextFiltersDialog__add_button_disabled_state">Saisissez d’abord un mot ou une phrase</string>
+    <string name="TextFiltersDialog__duplicate_notice">Déjà ajouté</string>
+    <plurals name="TextFiltersDialog__active_header">
+        <item quantity="one">Filtre actif (%d)</item>
+        <item quantity="other">Filtres actifs (%d)</item>
+    </plurals>
+    <string name="TextFiltersDialog__empty_state">Aucun filtre pour le moment. Ajoutez un mot ou une phrase ci-dessus.</string>
+    <string name="TextFiltersDialog__clear_all">Tout effacer</string>
+    <string name="TextFiltersDialog__remove_rule_cd">Retirer le filtre %1$s</string>
+    <string name="TextFiltersDialog__remove_rule_action">Retirer le filtre</string>
+    <string name="TextFiltersDialog__edit_as_plain_text">Modifier en texte brut</string>
+    <string name="TextFiltersDialog__plain_text_hint">Un mot ou une phrase par ligne</string>
+    <string name="TextFiltersDialog__plain_text_expanded_state">Déplié</string>
+    <string name="TextFiltersDialog__plain_text_collapsed_state">Replié</string>
+    <string name="TextFiltersDialog__inherited_global_title">Également actifs via les filtres globaux</string>
+    <string name="TextFiltersDialog__inherited_global_description">Règles en lecture seule gérées dans les paramètres Collie.</string>
+    <string name="TextFiltersDialog__inherited_rule_cd">Filtre global %1$s (lecture seule)</string>
+    <string name="TextFiltersDialog__save">Enregistrer</string>
+    <string name="TextFiltersDialog__rules">Mots et phrases</string>
+    <string name="ChatTextFiltersRow__description">Ajoutez des filtres pour cette conversation sur cet appareil.</string>
+    <string name="ChatTextFiltersRow__off">Désactivé</string>
+    <plurals name="ChatTextFiltersRow__active_count">
+        <item quantity="one">%d filtre</item>
+        <item quantity="other">%d filtres</item>
+    </plurals>
+    <string name="ConversationTextFilters__reveal">Afficher le message filtré</string>
+    <string name="ConversationTextFilters__hide_again">Masquer de nouveau</string>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__privacy">Príobháideachas</string>
+    <string name="GroupPrivacySettings__title">Grúpaí</string>
+    <string name="GroupPrivacySettings__summary">Roghnaigh cé na daoine a dteastaíonn d’athbhreithniú nuair a chuireann siad le grúpa nua thú ar an ngléas seo.</string>
+    <string name="GroupPrivacySettings__who_can_add">Cé atá in ann mé a chur leis gan athbhreithniú?</string>
+    <string name="GroupPrivacySettings__signal_default">Iompar reatha Signal</string>
+    <string name="GroupPrivacySettings__signal_default_description">Úsáid gnáthsheiceálacha Signal do dhaoine agus do ghrúpaí a bhfuil muinín agat astu.</string>
+    <string name="GroupPrivacySettings__contacts">Teagmhálaithe ar an ngléas seo</string>
+    <string name="GroupPrivacySettings__contacts_description">Ceadaigh do dhaoine atá sábháilte i dteagmhálaithe an ghléis seo thú a chur le grúpaí. Teastaíonn d’athbhreithniú má chuireann duine eile leis thú.</string>
+    <string name="GroupPrivacySettings__selected">Daoine a roghnaím amháin</string>
+    <string name="GroupPrivacySettings__selected_description">Ceadaigh do na daoine atá liostaithe thíos amháin thú a chur le grúpaí. Teastaíonn d’athbhreithniú do gach duine eile.</string>
+    <string name="GroupPrivacySettings__ask">Fiafraigh gach uair</string>
+    <string name="GroupPrivacySettings__ask_description">Athbhreithnigh gach cur le grúpa nua sula n-úsáideann tú an grúpa ar an ngléas seo.</string>
+    <string name="GroupPrivacySettings__local_scope">Ní bhaineann na rialuithe seo ach leis an suiteáil seo de Collie. Ní choisceann siad duine éigin ó do chuntas a chur leis ar an tseirbhís ná ní athraíonn siad cad a dhéanann do ghléasanna nasctha.</string>
+    <string name="GroupPrivacySettings__review_scope">Fanann grúpaí atá coinnithe lena n-athbhreithniú coinnithe nuair a athraíonn tú an socrú seo. Oscail an grúpa chun é a athbhreithniú. Teastaíonn d’fhaomhadh ó chuirí a éilíonn Glac leis cheana, fiú ó dhuine a roghnaíonn tú.</string>
+    <string name="GroupPrivacySettings__contacts_permission">Tá rochtain ar theagmhálaithe múchta. Ní féidir le Collie a fhíorú cé atá sábháilte ar an ngléas seo, mar sin teastóidh d’athbhreithniú nuair a chuirfear le grúpa nua thú. Is féidir leat rochtain ar theagmhálaithe a cheadú i gceadanna aipe Android.</string>
+    <string name="GroupPrivacySettings__unknown_actor">Mura féidir le Collie a aithint cé a chuir leis thú, teastaíonn d’athbhreithniú ón ngrúpa. Ní sháraíonn duine a roghnú bac riamh.</string>
+    <string name="GroupPrivacySettings__chosen_people">Daoine roghnaithe</string>
+    <string name="GroupPrivacySettings__choose_people">Roghnaigh daoine</string>
+    <string name="GroupPrivacySettings__choose_people_description">Cuir daoine cláraithe a aithníonn tú leis. Is féidir leat iad a bhaint thíos.</string>
+    <string name="GroupPrivacySettings__empty_list">Níl aon duine roghnaithe. Teastóidh d’athbhreithniú nuair a chuirfear le grúpa nua thú.</string>
+    <string name="GroupPrivacySettings__unavailable_person">Teagmhálaí nach bhfuil ar fáil</string>
+    <string name="GroupPrivacySettings__contact_details_unavailable">Níl sonraí teagmhála ar fáil</string>
+    <string name="GroupPrivacySettings__person_ineligible">Níl an duine seo incháilithe faoi láthair. Teastaíonn athbhreithniú fós nuair a chuireann an duine seo le grúpa thú.</string>
+    <string name="GroupPrivacySettings__remove_person">Bain %1$s ó dhaoine roghnaithe</string>
+    <string name="GroupPrivacySettings__loading">Rialuithe grúpa á lódáil…</string>
+    <string name="GroupPrivacySettings__saving">Á shábháil…</string>
+    <string name="GroupPrivacySettings__load_failed">Níorbh fhéidir rialuithe grúpa a lódáil. Triail arís.</string>
+    <string name="GroupPrivacySettings__save_failed">Níorbh fhéidir an t-athrú seo a shábháil. Tá do shocrú roimhe seo fós ar taispeáint.</string>
+    <string name="GroupPrivacySettings__retry">Triail arís</string>
+    <string name="ChooseGroupPeople__description">Roghnaigh daoine cláraithe a fhéadfaidh thú a chur leis gan athbhreithniú nuair a bhíonn “Daoine a roghnaím amháin” roghnaithe. Ní sheolann sé seo teachtaireacht chucu.</string>
+    <string name="ChooseGroupPeople__add">Cuir daoine leis</string>
+    <plurals name="ChooseGroupPeople__selected">
+        <item quantity="one">%1$d duine roghnaithe</item>
+        <item quantity="two">%1$d dhuine roghnaithe</item>
+        <item quantity="few">%1$d dhuine roghnaithe</item>
+        <item quantity="many">%1$d nduine roghnaithe</item>
+        <item quantity="other">%1$d duine roghnaithe</item>
+    </plurals>
+    <string name="ChooseGroupPeople__ineligible">Roghnaigh duine cláraithe a bhfuil aitheantas Signal aitheanta aige. Ní féidir daoine bactha nó i bhfolach, do chuntas féin, ná grúpaí a chur leis.</string>
+    <string name="ChooseGroupPeople__identity_changed">D’athraigh aitheantas nó infhaighteacht duine roghnaithe. Téigh ar ais agus roghnaigh arís iad. Níor cuireadh aon duine leis.</string>
+    <string name="ChooseGroupPeople__save_failed">Níorbh fhéidir a dheimhniú gur sábháladh an t-athrú seo. Téigh ar ais chun an liosta a athlódáil sula dtriaileann tú arís.</string>
+</resources>

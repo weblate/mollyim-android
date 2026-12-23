@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupHub__title">Κόμβοι ομάδων</string>
+    <string name="GroupHub__for_general">Κόμβος ομάδων</string>
+    <string name="GroupHub__new">Νέος κόμβος</string>
+    <string name="GroupHub__edit_rooms">Επεξεργασία δωματίων</string>
+    <string name="GroupHub__edit_rooms_for">Επεξεργασία δωματίων για %1$s</string>
+    <string name="GroupHub__only_on_this_device">Μόνο σε αυτή τη συσκευή</string>
+    <string name="GroupHub__empty_title">Οργάνωσε σχετικές ομάδες</string>
+    <string name="GroupHub__empty_body">Ομαδοποίησε σχετικές συνομιλίες κάτω από μία κύρια ομάδα για γρήγορη εναλλαγή.</string>
+    <string name="GroupHub__empty_body_no_groups">Μπες σε μια ομάδα για να φτιάξεις κόμβο.</string>
+    <string name="GroupHub__general">Γενικά</string>
+    <string name="GroupHub__rooms">Δωμάτια</string>
+    <string name="GroupHub__choose_general_hint">Επίλεξε την κύρια ομάδα για αυτόν τον κόμβο. Μόνο σε αυτή τη συσκευή.</string>
+    <string name="GroupHub__choose_rooms_hint">Επίλεξε δωμάτια που θα ανοίγουν από %1$s. Μόνο σε αυτή τη συσκευή.</string>
+    <string name="GroupHub__search_groups">Εύρεση ομάδας</string>
+    <string name="GroupHub__clear_search">Εκκαθάριση αναζήτησης</string>
+    <string name="GroupHub__no_search_matches">Δεν βρέθηκαν ομάδες.</string>
+    <string name="GroupHub__no_other_groups">Μπες σε άλλη ομάδα για να την προσθέσεις ως δωμάτιο εδώ.</string>
+    <string name="GroupHub__next">Επόμενο</string>
+    <string name="GroupHub__no_rooms">Χωρίς δωμάτια</string>
+    <string name="GroupHub__no_available_general">Επίλεξε μια ενεργή ομάδα Signal χωρίς κόμβο.</string>
+    <string name="GroupHub__unnamed">Ομάδα χωρίς όνομα</string>
+    <string name="GroupHub__group_unavailable">Η ομάδα δεν είναι διαθέσιμη</string>
+    <string name="GroupHub__general_unavailable">Το Γενικά δεν είναι διαθέσιμο για κοινοποίηση.</string>
+    <string name="GroupHub__save">Αποθήκευση</string>
+    <string name="GroupHub__remove">Αφαίρεση κόμβου</string>
+    <string name="GroupHub__remove_body">Να αφαιρεθεί αυτός ο κόμβος από τη συσκευή σου; Οι ομάδες και τα μηνύματά τους θα παραμείνουν στις Συνομιλίες.</string>
+    <string name="GroupHub__back">Πίσω</string>
+    <string name="GroupHub__retry">Επανάληψη</string>
+    <string name="GroupHub__refresh_failed">Δεν ήταν δυνατή η ανανέωση των κόμβων ομάδων.</string>
+    <string name="GroupHub__error">Δεν ήταν δυνατή η φόρτωση ή ενημέρωση των κόμβων ομάδων.</string>
+    <string name="GroupHub__share">Κοινοποίηση καταλόγου</string>
+    <string name="GroupHub__destination">Συνομιλία Γενικά: %1$s</string>
+    <string name="GroupHub__share_description">Επίλεξε ποια ονόματα ομάδων και συνδέσμους θα κοινοποιηθούν στο Γενικά. Όποιος λάβει έναν σύνδεσμο μπορεί να τον χρησιμοποιήσει με τις υπάρχουσες ρυθμίσεις συμμετοχής της ομάδας.</string>
+    <string name="GroupHub__include_link">Σύνδεσμος πρόσκλησης</string>
+    <string name="GroupHub__no_link">Χωρίς ενεργό σύνδεσμο πρόσκλησης</string>
+    <string name="GroupHub__preview">Προεπισκόπηση καταλόγου</string>
+    <string name="GroupHub__directory_heading">Κατάλογος ομάδων</string>
+    <string name="GroupHub__send_description">Άνοιξε το Γενικά για να το στείλεις ως μήνυμα συνομιλίας. Ισχύει το χρονόμετρο εξαφάνισης μηνυμάτων του Γενικά.</string>
+    <string name="GroupHub__open_composer">Άνοιγμα πεδίου σύνταξης Γενικά</string>
+    <string name="GroupHub__edit_entries">Επεξεργασία καταχωρήσεων</string>
+    <string name="GroupHub__draft_exists">Το Γενικά έχει ήδη ένα πρόχειρο. Στείλε ή καθάρισε πρώτα αυτό το πρόχειρο.</string>
+    <string name="GroupHub__directory_changed">Μια ομάδα άλλαξε. Επίλεξε ξανά καταχωρήσεις για προεπισκόπηση του τρέχοντος καταλόγου.</string>
+    <string name="GroupHub__unconfigured_subtitle">Οργάνωσε σχετικές ομάδες σε αυτή τη συσκευή</string>
+    <plurals name="GroupHub__linked_rooms_subtitle">
+        <item quantity="one">%1$d συνδεδεμένο δωμάτιο σε αυτή τη συσκευή</item>
+        <item quantity="other">%1$d συνδεδεμένα δωμάτια σε αυτή τη συσκευή</item>
+    </plurals>
+    <string name="GroupHub__marked_unread">Μη αναγνωσμένο</string>
+    <plurals name="GroupHub__rooms_selected">
+        <item quantity="one">%d επιλεγμένο δωμάτιο</item>
+        <item quantity="other">%d επιλεγμένα δωμάτια</item>
+    </plurals>
+    <plurals name="GroupHub__room_count">
+        <item quantity="one">%d δωμάτιο</item>
+        <item quantity="other">%d δωμάτια</item>
+    </plurals>
+    <plurals name="GroupHub__unread_count">
+        <item quantity="one">%d μη αναγνωσμένο μήνυμα</item>
+        <item quantity="other">%d μη αναγνωσμένα μηνύματα</item>
+    </plurals>
+</resources>

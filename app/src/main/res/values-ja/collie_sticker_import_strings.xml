@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StickerImport_create">ステッカーパックを作成</string>
+    <string name="StickerImport_title">パック名</string>
+    <string name="StickerImport_author">作成者</string>
+    <string name="StickerImport_emoji">ステッカー%1$dの絵文字</string>
+    <string name="StickerImport_publish">パックをアップロード</string>
+    <string name="StickerImport_uploading">ステッカーパックをアップロード中…</string>
+    <string name="StickerImport_created">ステッカーパックをアップロードしました。</string>
+    <string name="StickerImport_failed">ステッカーパックをアップロードできませんでした。もう一度お試しください。</string>
+    <string name="StickerImport_invalid_selection">選択した画像を使用できませんでした。200枚までの静止画PNGまたはWebPを選択してください。</string>
+</resources>

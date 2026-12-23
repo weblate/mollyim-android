@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ChatTextOnlyMode__title">纯文本模式</string>
+    <string name="ChatTextOnlyMode__description">阻止自动下载媒体，打开媒体前需确认，并隐藏附件和语音消息控件。</string>
+    <string name="ChatTextOnlyMode__composer_hint">纯文本消息</string>
+    <string name="ChatTextOnlyMode__confirm_download_title">在纯文本聊天中下载媒体？</string>
+    <string name="ChatTextOnlyMode__confirm_download_message">此聊天已开启纯文本模式以避免自动下载或解码媒体。仍要下载此附件吗？</string>
+    <string name="ChatTextOnlyMode__confirm_download_action">下载</string>
+    <string name="ChatTextOnlyMode__confirm_open_title">在纯文本聊天中打开媒体？</string>
+    <string name="ChatTextOnlyMode__confirm_open_message">此聊天已开启纯文本模式以减少媒体解码。仍要打开此媒体吗？</string>
+    <string name="ChatTextOnlyMode__confirm_open_action">打开</string>
+    <string name="ChatTextOnlyMode__media_blocked_toast">此聊天已开启纯文本模式。</string>
+</resources>

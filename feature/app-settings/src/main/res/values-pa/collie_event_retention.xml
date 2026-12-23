@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ManageStorageSettings__expire_timer_notices">ਟਾਈਮਰ ਬਦਲਣ ਦੀਆਂ ਸੂਚਨਾਵਾਂ ਆਟੋ-ਮਿਟਾਓ</string>
+    <string name="ManageStorageSettings__expire_timer_notices_description">ਇਸ ਡਿਵਾਈਸ \'ਤੇ, ਨਵੀਆਂ ਸੂਚਨਾਵਾਂ ਆਪਣੇ ਐਲਾਨੇ ਟਾਈਮਰ ਤੋਂ ਬਾਅਦ ਖ਼ਤਮ ਹੁੰਦੀਆਂ ਹਨ। ਟਾਈਮਰ ਬੰਦ ਕਰਨ ਵਾਲੀਆਂ ਸੂਚਨਾਵਾਂ ਪਿਛਲਾ ਟਾਈਮਰ ਵਰਤਦੀਆਂ ਹਨ। ਹਰ ਚੈਟ ਵਿੱਚ ਵੱਖਰਾ ਸੈੱਟ ਕਰ ਸਕਦੇ ਹੋ।</string>
+</resources>

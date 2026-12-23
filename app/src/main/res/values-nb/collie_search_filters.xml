@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSearch__filters_content_description">Søkefiltre for meldinger</string>
+    <string name="CollieSearch__from_chip">Fra</string>
+    <string name="CollieSearch__from_chip_active">Fra: %1$s</string>
+    <string name="CollieSearch__from_author_title">Fra avsender</string>
+    <string name="CollieSearch__anyone">Hvem som helst</string>
+    <string name="CollieSearch__choose_person">Velg person</string>
+    <string name="CollieSearch__date_chip">Dato</string>
+    <string name="CollieSearch__date_range_active">%1$s – %2$s</string>
+    <string name="CollieSearch__date_from_active">Fra %1$s</string>
+    <string name="CollieSearch__date_through_active">Til og med %1$s</string>
+    <string name="CollieSearch__date_last_7_days">Siste 7 dager</string>
+    <string name="CollieSearch__date_last_30_days">Siste 30 dager</string>
+    <string name="CollieSearch__date_range_invalid">Startdatoen må være lik eller før sluttdatoen.</string>
+    <string name="CollieSearch__clear_chip">Fjern</string>
+    <string name="CollieSearch__clear_start_date">Fjern startdato</string>
+    <string name="CollieSearch__clear_end_date">Fjern sluttdato</string>
+    <string name="CollieSearch__clear_author">Fjern avsender</string>
+</resources>

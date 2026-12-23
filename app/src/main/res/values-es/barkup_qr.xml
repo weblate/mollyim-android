@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupQr__instructions">En Collie Pack, abre Copias de seguridad cifradas. Escanea el código en tu computadora o pega un código de emparejamiento. Conéctate solo a una computadora de confianza.</string>
+    <string name="BarkupQr__scan">Escanear código QR</string>
+    <string name="BarkupQr__stop">Cerrar cámara</string>
+    <string name="BarkupQr__camera">Permite el acceso a la cámara para escanear un código o pégalo abajo.</string>
+    <string name="BarkupQr__restore">Restaurar desde la computadora</string>
+    <string name="BarkupQr__scan_restore">Escanea un código nuevo en tu computadora. Si está activado, la restauración puede usar su túnel público de notificaciones. Ten a mano tu clave de recuperación.</string>
+    <string name="BarkupQr__tunnel">Fuera de casa, las copias de seguridad cifradas también pueden pasar por %1$s.</string>
+</resources>

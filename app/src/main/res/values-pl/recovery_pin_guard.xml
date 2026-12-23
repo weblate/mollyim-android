@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RecoveryPinGuard__enter_current_pin">Wpisz obecny PIN</string>
+    <string name="RecoveryPinGuard__incorrect_pin">Niepoprawny PIN</string>
+    <string name="RecoveryPinGuard__no_pin">Obecny PIN musi być ustawiony i dostępny na tym urządzeniu.</string>
+</resources>

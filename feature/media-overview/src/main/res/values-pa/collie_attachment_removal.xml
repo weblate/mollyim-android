@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaOverviewScreen__remove_attachment">ਅਟੈਚਮੈਂਟ ਹਟਾਓ, ਸੁਨੇਹਾ ਰੱਖੋ</string>
+    <string name="MediaOverviewScreen__remove_files">ਫ਼ਾਈਲਾਂ ਹਟਾਓ</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_title">
+        <item quantity="one">ਅਟੈਚਮੈਂਟ ਹਟਾਉਣਾ ਹੈ?</item>
+        <item quantity="other">ਅਟੈਚਮੈਂਟ ਹਟਾਉਣੇ ਹਨ?</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_message">
+        <item quantity="one">ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਸੁਨੇਹੇ ਵਿੱਚੋਂ ਇਹ ਅਟੈਚਮੈਂਟ ਹਟਾਉਣਾ ਹੈ? ਸੁਨੇਹਾ, ਲਿਖਤ ਅਤੇ ਪ੍ਰਤੀਕਰਮ ਰਹਿਣਗੇ, ਅਤੇ ਅਟੈਚਮੈਂਟ ਹਟਾਏ ਜਾਣ ਦਾ ਚਿੰਨ੍ਹ ਦਿਸੇਗਾ।\n\nਇਸਨੂੰ ਇੱਥੇ ਵਾਪਸ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ। ਹੋਰ ਡਿਵਾਈਸਾਂ, ਹੋਰ ਸੁਨੇਹਿਆਂ, ਸੋਧ ਇਤਿਹਾਸ ਅਤੇ ਮੌਜੂਦਾ ਬੈਕਅੱਪਾਂ ਵਿਚਲੀਆਂ ਕਾਪੀਆਂ ਸੁਰੱਖਿਅਤ ਰਹਿਣਗੀਆਂ।</item>
+        <item quantity="other">ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਸੁਨੇਹਿਆਂ ਵਿੱਚੋਂ ਇਹ %1$d ਅਟੈਚਮੈਂਟ ਹਟਾਉਣੇ ਹਨ? ਸੁਨੇਹੇ, ਲਿਖਤ ਅਤੇ ਪ੍ਰਤੀਕਰਮ ਰਹਿਣਗੇ, ਅਤੇ ਅਟੈਚਮੈਂਟ ਹਟਾਏ ਜਾਣ ਦਾ ਚਿੰਨ੍ਹ ਦਿਸੇਗਾ।\n\nਇਸਨੂੰ ਇੱਥੇ ਵਾਪਸ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ। ਹੋਰ ਡਿਵਾਈਸਾਂ, ਹੋਰ ਸੁਨੇਹਿਆਂ, ਸੋਧ ਇਤਿਹਾਸ ਅਤੇ ਮੌਜੂਦਾ ਬੈਕਅੱਪਾਂ ਵਿਚਲੀਆਂ ਕਾਪੀਆਂ ਸੁਰੱਖਿਅਤ ਰਹਿਣਗੀਆਂ।</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_button">
+        <item quantity="one">ਅਟੈਚਮੈਂਟ ਹਟਾਓ</item>
+        <item quantity="other">ਅਟੈਚਮੈਂਟ ਹਟਾਓ</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__removing_attachments">
+        <item quantity="one">ਅਟੈਚਮੈਂਟ ਹਟਾਇਆ ਜਾ ਰਿਹਾ ਹੈ…</item>
+        <item quantity="other">ਅਟੈਚਮੈਂਟ ਹਟਾਏ ਜਾ ਰਹੇ ਹਨ…</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_complete">
+        <item quantity="one">ਸੁਨੇਹਾ ਰੱਖਿਆ ਗਿਆ</item>
+        <item quantity="other">ਸੁਨੇਹੇ ਰੱਖੇ ਗਏ</item>
+    </plurals>
+    <string name="MediaOverviewScreen__remove_attachments_partial">ਕੁਝ ਅਟੈਚਮੈਂਟ ਰੱਖੇ ਗਏ</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_error">
+        <item quantity="one">ਅਟੈਚਮੈਂਟ ਨਹੀਂ ਹਟਾਇਆ ਜਾ ਸਕਿਆ</item>
+        <item quantity="other">ਅਟੈਚਮੈਂਟ ਨਹੀਂ ਹਟਾਏ ਜਾ ਸਕੇ</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_result">
+        <item quantity="one">%2$d ਵਿੱਚੋਂ %1$d ਅਟੈਚਮੈਂਟ ਹਟਾਇਆ ਗਿਆ। ਤੁਹਾਡਾ ਸੁਨੇਹਾ ਅਤੇ ਲਿਖਤ ਰੱਖੇ ਗਏ।</item>
+        <item quantity="other">%2$d ਵਿੱਚੋਂ %1$d ਅਟੈਚਮੈਂਟ ਹਟਾਏ ਗਏ। ਤੁਹਾਡੇ ਸੁਨੇਹੇ ਅਤੇ ਲਿਖਤ ਰੱਖੇ ਗਏ।</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_skipped">
+        <item quantity="one">%1$d ਅਟੈਚਮੈਂਟ ਪਹਿਲਾਂ ਹੀ ਹਟਾਇਆ ਜਾ ਚੁੱਕਾ ਸੀ ਜਾਂ ਯੋਗ ਨਹੀਂ ਰਿਹਾ। %2$d ਨਹੀਂ ਹਟਾਇਆ ਜਾ ਸਕਿਆ। ਤੁਸੀਂ ਬਾਕੀ ਫ਼ਾਈਲਾਂ ਚੁਣ ਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰ ਸਕਦੇ ਹੋ।</item>
+        <item quantity="other">%1$d ਅਟੈਚਮੈਂਟ ਪਹਿਲਾਂ ਹੀ ਹਟਾਏ ਜਾ ਚੁੱਕੇ ਸਨ ਜਾਂ ਯੋਗ ਨਹੀਂ ਰਹੇ। %2$d ਨਹੀਂ ਹਟਾਏ ਜਾ ਸਕੇ। ਤੁਸੀਂ ਬਾਕੀ ਫ਼ਾਈਲਾਂ ਚੁਣ ਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰ ਸਕਦੇ ਹੋ।</item>
+    </plurals>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StickerImport_create">ஒட்டிப்படத் தொகுப்பு உருவாக்கு</string>
+    <string name="StickerImport_title">தொகுப்புப் பெயர்</string>
+    <string name="StickerImport_author">உருவாக்கியவர்</string>
+    <string name="StickerImport_emoji">ஒட்டிப்படம் %1$d-க்கான ஈமோஜி</string>
+    <string name="StickerImport_publish">தொகுப்பைப் பதிவேற்று</string>
+    <string name="StickerImport_uploading">தொகுப்பு பதிவேற்றப்படுகிறது…</string>
+    <string name="StickerImport_created">ஒட்டிப்படத் தொகுப்பு பதிவேற்றப்பட்டது.</string>
+    <string name="StickerImport_failed">தொகுப்பைப் பதிவேற்ற முடியவில்லை. மீண்டும் முயலவும்.</string>
+    <string name="StickerImport_invalid_selection">தேர்ந்தெடுத்த படங்களைப் பயன்படுத்த முடியவில்லை. அதிகபட்சம் 200 அசையா PNG அல்லது WebP படங்களைத் தேர்க.</string>
+</resources>

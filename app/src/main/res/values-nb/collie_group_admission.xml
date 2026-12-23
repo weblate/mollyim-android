@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupAdmission__refresh_membership">Se over medlemmer</string>
+    <string name="MessageRequestBottomView_group_admission_checking">Gruppeinvitasjonsinnstillingene dine holder denne gruppen på vent til medlemmene er sjekket. Se over medlemmene før du blir med.</string>
+    <string name="MessageRequestBottomView_group_admission_review">Gruppeinvitasjonsinnstillingene dine holdt denne gruppen på vent for gjennomgang. Godta for å bli med og dele navn og bilde med medlemmene.</string>
+</resources>

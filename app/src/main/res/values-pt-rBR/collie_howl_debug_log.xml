@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieHowlDebugLog__upload_action">Envio criptografado</string>
+    <string name="CollieHowlDebugLog__dialog_title">Envio criptografado de registro</string>
+    <string name="CollieHowlDebugLog__dialog_message">O registro de depuração sem dados pessoais é compactado com gzip e criptografado neste dispositivo com age v1 (X25519) antes de ser enviado para uma caixa de envio do Collie Howl configurada (máx. 5 MiB).</string>
+    <string name="CollieHowlDebugLog__endpoint_hint">URL da caixa de envio (HTTPS)</string>
+    <string name="CollieHowlDebugLog__recipient_hint">Chave pública age do destinatário (age1…)</string>
+    <string name="CollieHowlDebugLog__key_id_hint">ID da chave (opcional; padrão: destinatário)</string>
+    <string name="CollieHowlDebugLog__upload_confirm">Criptografar e enviar</string>
+    <string name="CollieHowlDebugLog__receipt_title">Registro de depuração criptografado enviado</string>
+    <string name="CollieHowlDebugLog__receipt_subtitle">Expira em %1$s · %2$s</string>
+    <string name="CollieHowlDebugLog__copy_id">Copiar ID</string>
+    <string name="CollieHowlDebugLog__copy_receipt">Copiar detalhes</string>
+    <string name="CollieHowlDebugLog__clipboard_id_label">ID do recibo do registro Howl</string>
+    <string name="CollieHowlDebugLog__clipboard_details_label">Recibo do registro Howl</string>
+    <string name="CollieHowlDebugLog__error_invalid_config">Digite uma URL HTTPS válida da caixa de envio, chave pública age1… do destinatário e ID da chave.</string>
+    <string name="CollieHowlDebugLog__error_too_large">O registro de depuração criptografado passa do limite de 5 MiB. Salve ou compartilhe localmente.</string>
+    <string name="CollieHowlDebugLog__error_redirect">Envio recusado porque a URL da caixa de envio retornou um redirecionamento HTTP.</string>
+    <string name="CollieHowlDebugLog__error_rate_limited">A caixa de envio limitou temporariamente este envio. Aguarde e tente novamente.</string>
+    <string name="CollieHowlDebugLog__error_quota">O armazenamento da caixa de envio está cheio. Salve ou compartilhe o registro de depuração localmente.</string>
+    <string name="CollieHowlDebugLog__error_network">Não foi possível acessar a caixa de envio com as configurações de rede do Collie. Tente novamente.</string>
+    <string name="CollieHowlDebugLog__error_upload">Falha ao enviar o registro de depuração criptografado. Confira os dados da caixa de envio e tente novamente.</string>
+</resources>

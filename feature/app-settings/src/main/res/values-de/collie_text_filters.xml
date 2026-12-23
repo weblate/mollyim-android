@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__text_filters">Textfilter</string>
+    <string name="CollieSettings__text_filters_summary">Nachrichten mit gewählten Wörtern oder Phrasen einklappen.</string>
+    <string name="CollieSettings__text_filters_off">Aus</string>
+    <plurals name="CollieSettings__text_filters_active_count">
+        <item quantity="one">%d Filter</item>
+        <item quantity="other">%d Filter</item>
+    </plurals>
+</resources>

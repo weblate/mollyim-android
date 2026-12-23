@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupProgress__last">An cúltaca rathúil is déanaí · %1$s</string>
+    <string name="BarkupProgress__reused_caption">%1$s stóráilte ar an ríomhaire cheana</string>
+    <string name="BarkupProgress__increment">Meáin nua · %1$s as %2$s</string>
+    <string name="BarkupProgress__finishing">An cúltaca á chríochnú…</string>
+    <string name="BarkupProgress__offline">Do-shroichte</string>
+    <string name="BarkupProgress__online_short">Ar líne</string>
+    <string name="BarkupProgress__online_via">Ar líne trí %1$s</string>
+    <string name="BarkupProgress__missing">Stopadh an cúltaca. Níl cuid de na meáin roghnaithe ar fáil ar an nguthán seo. Íoslódáil iad nó roghnaigh níos lú meán agus triail arís.</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupProgress__last">Остання успішна копія · %1$s</string>
+    <string name="BarkupProgress__reused_caption">%1$s уже збережено на комп\'ютері</string>
+    <string name="BarkupProgress__increment">Нові медіа · %1$s з %2$s</string>
+    <string name="BarkupProgress__finishing">Завершення копіювання…</string>
+    <string name="BarkupProgress__offline">Недоступний</string>
+    <string name="BarkupProgress__online_short">У мережі</string>
+    <string name="BarkupProgress__online_via">У мережі через %1$s</string>
+    <string name="BarkupProgress__missing">Копіювання зупинено. Деякі вибрані медіафайли недоступні на цьому телефоні. Завантажте їх або виберіть менше медіа і повторіть спробу.</string>
+</resources>

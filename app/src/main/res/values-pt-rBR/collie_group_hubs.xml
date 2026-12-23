@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupHub__title">Centrais de grupos</string>
+    <string name="GroupHub__for_general">Central de grupos</string>
+    <string name="GroupHub__new">Nova central</string>
+    <string name="GroupHub__edit_rooms">Editar salas</string>
+    <string name="GroupHub__edit_rooms_for">Editar salas de %1$s</string>
+    <string name="GroupHub__only_on_this_device">Só neste dispositivo</string>
+    <string name="GroupHub__empty_title">Organize grupos relacionados</string>
+    <string name="GroupHub__empty_body">Agrupe conversas relacionadas sob um grupo principal para alternar rapidamente.</string>
+    <string name="GroupHub__empty_body_no_groups">Entre em um grupo para criar uma central de grupos.</string>
+    <string name="GroupHub__general">Geral</string>
+    <string name="GroupHub__rooms">Salas</string>
+    <string name="GroupHub__choose_general_hint">Escolha o grupo principal desta central. Só neste dispositivo.</string>
+    <string name="GroupHub__choose_rooms_hint">Escolha as salas para abrir a partir de %1$s. Só neste dispositivo.</string>
+    <string name="GroupHub__search_groups">Buscar grupo</string>
+    <string name="GroupHub__clear_search">Limpar pesquisa</string>
+    <string name="GroupHub__no_search_matches">Nenhum grupo corresponde à pesquisa.</string>
+    <string name="GroupHub__no_other_groups">Entre em outro grupo para adicioná-lo como sala aqui.</string>
+    <string name="GroupHub__next">Avançar</string>
+    <string name="GroupHub__no_rooms">Nenhuma sala adicionada</string>
+    <string name="GroupHub__no_available_general">Escolha um grupo ativo do Signal sem central.</string>
+    <string name="GroupHub__unnamed">Grupo sem nome</string>
+    <string name="GroupHub__group_unavailable">Grupo indisponível</string>
+    <string name="GroupHub__general_unavailable">Geral não está disponível para compartilhamento.</string>
+    <string name="GroupHub__save">Salvar</string>
+    <string name="GroupHub__remove">Remover central</string>
+    <string name="GroupHub__remove_body">Remover esta central do dispositivo? Os grupos e as mensagens permanecerão em Conversas.</string>
+    <string name="GroupHub__back">Voltar</string>
+    <string name="GroupHub__retry">Tentar novamente</string>
+    <string name="GroupHub__refresh_failed">Falha ao atualizar as centrais.</string>
+    <string name="GroupHub__error">Erro ao carregar ou atualizar centrais.</string>
+    <string name="GroupHub__share">Compartilhar lista</string>
+    <string name="GroupHub__destination">Conversa Geral: %1$s</string>
+    <string name="GroupHub__share_description">Escolha quais nomes e links de grupo compartilhar no Geral. Qualquer pessoa com o link pode usá-lo conforme as configurações de entrada do grupo.</string>
+    <string name="GroupHub__include_link">Incluir link de convite</string>
+    <string name="GroupHub__no_link">Sem link de convite ativo</string>
+    <string name="GroupHub__preview">Visualizar lista</string>
+    <string name="GroupHub__directory_heading">Lista de grupos</string>
+    <string name="GroupHub__send_description">Abra o Geral para enviar isto como mensagem. O prazo de mensagens efêmeras do Geral se aplica.</string>
+    <string name="GroupHub__open_composer">Abrir campo de mensagem do Geral</string>
+    <string name="GroupHub__edit_entries">Editar itens</string>
+    <string name="GroupHub__draft_exists">O Geral já tem um rascunho. Envie ou limpe esse rascunho primeiro.</string>
+    <string name="GroupHub__directory_changed">Um grupo mudou. Escolha os itens novamente para ver a lista atual.</string>
+    <string name="GroupHub__unconfigured_subtitle">Organize grupos relacionados neste dispositivo</string>
+    <plurals name="GroupHub__linked_rooms_subtitle">
+        <item quantity="one">%1$d sala vinculada neste dispositivo</item>
+        <item quantity="other">%1$d salas vinculadas neste dispositivo</item>
+    </plurals>
+    <string name="GroupHub__marked_unread">Não lida</string>
+    <plurals name="GroupHub__rooms_selected">
+        <item quantity="one">%d sala selecionada</item>
+        <item quantity="other">%d salas selecionadas</item>
+    </plurals>
+    <plurals name="GroupHub__room_count">
+        <item quantity="one">%d sala</item>
+        <item quantity="other">%d salas</item>
+    </plurals>
+    <plurals name="GroupHub__unread_count">
+        <item quantity="one">%d mensagem não lida</item>
+        <item quantity="other">%d mensagens não lidas</item>
+    </plurals>
+</resources>

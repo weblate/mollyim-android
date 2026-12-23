@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieAttachmentRemoval_action">Удалить вложения, сохранить сообщения</string>
+    <string name="CollieAttachmentRemoval_short_action">Удалить файлы</string>
+    <string name="CollieAttachmentRemoval_confirm">Удалить вложения?</string>
+    <plurals name="CollieAttachmentRemoval_confirmation">
+        <item quantity="one">Удалить %1$d вложение из сообщения на этом устройстве? Сообщение, текст и реакции сохранятся с отметкой об удалении вложения.\n\nЗдесь это действие нельзя отменить. Копии на других устройствах, в других сообщениях, в истории правок и в существующих резервных копиях сохранятся.</item>
+        <item quantity="few">Удалить эти %1$d вложения из сообщений на этом устройстве? Сами сообщения, текст и реакции сохранятся с отметками об удалении вложений.\n\nЗдесь это действие нельзя отменить. Копии на других устройствах, в других сообщениях, в истории правок и в существующих резервных копиях сохранятся.</item>
+        <item quantity="many">Удалить эти %1$d вложений из сообщений на этом устройстве? Сами сообщения, текст и реакции сохранятся с отметками об удалении вложений.\n\nЗдесь это действие нельзя отменить. Копии на других устройствах, в других сообщениях, в истории правок и в существующих резервных копиях сохранятся.</item>
+        <item quantity="other">Удалить эти %1$d вложения из сообщений на этом устройстве? Сами сообщения, текст и реакции сохранятся с отметками об удалении вложений.\n\nЗдесь это действие нельзя отменить. Копии на других устройствах, в других сообщениях, в истории правок и в существующих резервных копиях сохранятся.</item>
+    </plurals>
+    <string name="CollieAttachmentRemoval_remove">Удалить вложения</string>
+    <string name="CollieAttachmentRemoval_progress">Удаление вложений</string>
+    <string name="CollieAttachmentRemoval_complete">Сообщения сохранены</string>
+    <string name="CollieAttachmentRemoval_partial">Часть вложений сохранена</string>
+    <string name="CollieAttachmentRemoval_error">Не удалось удалить вложения</string>
+    <string name="CollieAttachmentRemoval_result">Удалено вложений: %1$d из %2$d. Сообщения и текст сохранены.</string>
+    <string name="CollieAttachmentRemoval_skipped">Уже удалено или больше не подходит вложений: %1$d. Не удалось удалить: %2$d. Вы можете выбрать оставшиеся файлы и попробовать ещё раз.</string>
+    <string name="CollieAttachmentRemoval_removed">Вложение удалено</string>
+    <string name="CollieAttachmentRemoval_removed_short">Удалено</string>
+    <string name="CollieAttachmentRemoval_interrupted">Операция прервана</string>
+    <string name="CollieAttachmentRemoval_interrupted_message">Операция остановилась до показа результата. Часть файлов могла уже быть удалена. Проверьте оставшиеся медиафайлы перед повторной попыткой.</string>
+    <string name="CollieAttachmentRemoval_removed_explanation">Это вложение было удалено из этого сообщения на этом устройстве. Сообщение и текст сохранены.</string>
+    <string name="CollieAttachmentRemoval_unavailable">Сейчас это вложение нельзя удалить. Сообщение не изменено.</string>
+    <string name="CollieAttachmentRemoval_success">Вложение удалено. Сообщение и текст сохранены.</string>
+    <string name="CollieAttachmentRemoval_delete_error">Не удалось удалить часть файлов. Проверьте оставшиеся медиафайлы перед повторной попыткой.</string>
+</resources>

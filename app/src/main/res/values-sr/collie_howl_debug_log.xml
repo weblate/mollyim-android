@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieHowlDebugLog__upload_action">Шифровано отпремање</string>
+    <string name="CollieHowlDebugLog__dialog_title">Шифровано отпремање извештаја о грешкама</string>
+    <string name="CollieHowlDebugLog__dialog_message">Очишћени извештај о грешкама се компримује (gzip) и шифрује на овом уређају помоћу age v1 (X25519) пре отпремања у подешено Collie Howl пријемно сандуче (највише 5 MiB).</string>
+    <string name="CollieHowlDebugLog__endpoint_hint">URL пријемног сандучета (HTTPS)</string>
+    <string name="CollieHowlDebugLog__recipient_hint">Јавни кључ примаоца age (age1…)</string>
+    <string name="CollieHowlDebugLog__key_id_hint">ID кључа (опционо; подразумевано прималац)</string>
+    <string name="CollieHowlDebugLog__upload_confirm">Шифруј и отпреми</string>
+    <string name="CollieHowlDebugLog__receipt_title">Шифровани извештај о грешкама је отпремљен</string>
+    <string name="CollieHowlDebugLog__receipt_subtitle">Истиче %1$s · %2$s</string>
+    <string name="CollieHowlDebugLog__copy_id">Копирај ID</string>
+    <string name="CollieHowlDebugLog__copy_receipt">Копирај детаље</string>
+    <string name="CollieHowlDebugLog__clipboard_id_label">ID потврде Howl извештаја о грешкама</string>
+    <string name="CollieHowlDebugLog__clipboard_details_label">Потврда Howl извештаја о грешкама</string>
+    <string name="CollieHowlDebugLog__error_invalid_config">Унесите важећи HTTPS URL пријемног сандучета, age1… јавни кључ примаоца и ID кључа.</string>
+    <string name="CollieHowlDebugLog__error_too_large">Шифровани извештај о грешкама прелази ограничење од 5 MiB. Сачувајте га или поделите локално.</string>
+    <string name="CollieHowlDebugLog__error_redirect">Отпремање је одбијено јер је URL пријемног сандучета вратио HTTP преусмеравање.</string>
+    <string name="CollieHowlDebugLog__error_rate_limited">Пријемно сандуче је ограничило учесталост отпремања. Сачекајте и пробајте поново.</string>
+    <string name="CollieHowlDebugLog__error_quota">Квота складишта пријемног сандучета је пуна. Сачувајте или поделите извештај о грешкама локално.</string>
+    <string name="CollieHowlDebugLog__error_network">Није могуће досегнути пријемно сандуче уз тренутна мрежна подешавања Collie-ја. Пробајте поново.</string>
+    <string name="CollieHowlDebugLog__error_upload">Шифровано отпремање извештаја о грешкама није успело. Проверите детаље пријемног сандучета и пробајте поново.</string>
+</resources>

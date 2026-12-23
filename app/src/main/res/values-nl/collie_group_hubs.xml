@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupHub__title">Groepshubs</string>
+    <string name="GroupHub__for_general">Groepshub</string>
+    <string name="GroupHub__new">Nieuwe hub</string>
+    <string name="GroupHub__edit_rooms">Kamers bewerken</string>
+    <string name="GroupHub__edit_rooms_for">Kamers bewerken voor %1$s</string>
+    <string name="GroupHub__only_on_this_device">Alleen op dit apparaat</string>
+    <string name="GroupHub__empty_title">Gerelateerde groepen ordenen</string>
+    <string name="GroupHub__empty_body">Groepeer verwante chats onder één hoofdgroep om snel te wisselen.</string>
+    <string name="GroupHub__empty_body_no_groups">Neem deel aan een groepschat om een groepshub te maken.</string>
+    <string name="GroupHub__general">Algemeen</string>
+    <string name="GroupHub__rooms">Kamers</string>
+    <string name="GroupHub__choose_general_hint">Kies de hoofdgroep voor deze hub. Alleen op dit apparaat.</string>
+    <string name="GroupHub__choose_rooms_hint">Kies kamers om vanuit %1$s te openen. Alleen op dit apparaat.</string>
+    <string name="GroupHub__search_groups">Groep zoeken</string>
+    <string name="GroupHub__clear_search">Zoekopdracht wissen</string>
+    <string name="GroupHub__no_search_matches">Geen groepen gevonden.</string>
+    <string name="GroupHub__no_other_groups">Neem deel aan nog een groep om die hier als kamer toe te voegen.</string>
+    <string name="GroupHub__next">Volgende</string>
+    <string name="GroupHub__no_rooms">Geen kamers toegevoegd</string>
+    <string name="GroupHub__no_available_general">Kies een actieve Signal-groep zonder hub.</string>
+    <string name="GroupHub__unnamed">Naamloze groep</string>
+    <string name="GroupHub__group_unavailable">Groep niet beschikbaar</string>
+    <string name="GroupHub__general_unavailable">Algemeen is niet beschikbaar om te delen.</string>
+    <string name="GroupHub__save">Opslaan</string>
+    <string name="GroupHub__remove">Hub verwijderen</string>
+    <string name="GroupHub__remove_body">Deze hub van je apparaat verwijderen? De groepen en hun berichten blijven in Chats staan.</string>
+    <string name="GroupHub__back">Terug</string>
+    <string name="GroupHub__retry">Opnieuw proberen</string>
+    <string name="GroupHub__refresh_failed">Kon groepshubs niet vernieuwen.</string>
+    <string name="GroupHub__error">Kon groepshubs niet laden of bijwerken.</string>
+    <string name="GroupHub__share">Overzicht delen</string>
+    <string name="GroupHub__destination">Hoofdchat: %1$s</string>
+    <string name="GroupHub__share_description">Kies welke groepsnamen en links je in Algemeen wilt delen. Iedereen met een link kan die gebruiken met de bestaande toetredingsinstellingen van de groep.</string>
+    <string name="GroupHub__include_link">Uitnodigingslink toevoegen</string>
+    <string name="GroupHub__no_link">Geen actieve uitnodigingslink</string>
+    <string name="GroupHub__preview">Overzicht bekijken</string>
+    <string name="GroupHub__directory_heading">Groepsoverzicht</string>
+    <string name="GroupHub__send_description">Open Algemeen om dit als chatbericht te versturen. De timer voor verdwijnende berichten van Algemeen geldt.</string>
+    <string name="GroupHub__open_composer">Invoerveld Algemeen openen</string>
+    <string name="GroupHub__edit_entries">Items bewerken</string>
+    <string name="GroupHub__draft_exists">Er staat al een concept in Algemeen. Verstuur of wis dat eerst.</string>
+    <string name="GroupHub__directory_changed">Een groep is gewijzigd. Kies de items opnieuw om het huidige overzicht te bekijken.</string>
+    <string name="GroupHub__unconfigured_subtitle">Orden verwante groepen op dit apparaat</string>
+    <plurals name="GroupHub__linked_rooms_subtitle">
+        <item quantity="one">%1$d gekoppelde kamer op dit apparaat</item>
+        <item quantity="other">%1$d gekoppelde kamers op dit apparaat</item>
+    </plurals>
+    <string name="GroupHub__marked_unread">Ongelezen</string>
+    <plurals name="GroupHub__rooms_selected">
+        <item quantity="one">%d kamer geselecteerd</item>
+        <item quantity="other">%d kamers geselecteerd</item>
+    </plurals>
+    <plurals name="GroupHub__room_count">
+        <item quantity="one">%d kamer</item>
+        <item quantity="other">%d kamers</item>
+    </plurals>
+    <plurals name="GroupHub__unread_count">
+        <item quantity="one">%d ongelezen bericht</item>
+        <item quantity="other">%d ongelezen berichten</item>
+    </plurals>
+</resources>

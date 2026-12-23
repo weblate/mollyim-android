@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="SettingsImport__prune">Tin nhắn cũ hơn %1$s ngày sẽ bị dọn bớt ở lần dọn tự động tiếp theo.</string>
+    <string name="SettingsImport__direct">Lưu lượng sẽ kết nối trực tiếp không qua proxy.</string>
+    <string name="SettingsImport__orbot">Lưu lượng sẽ lập tức đi qua Orbot. Hãy đảm bảo Orbot đang chạy.</string>
+    <string name="SettingsImport__socks">Lưu lượng sẽ lập tức đi qua %1$s:%2$s. Hãy đảm bảo proxy của bạn đang chạy.</string>
+    <string name="SettingsImport__delivery">Phương thức nhận thông báo sẽ chuyển sang %1$s. Kiểm tra kết nối sau khi nhập.</string>
+    <string name="SettingsImport__round_sync">Sao lưu sẽ kích hoạt tác vụ Round Sync trên điện thoại này.</string>
+    <string name="SettingsImport__round_sync_setup">Cài đặt Round Sync và chọn một tác vụ cục bộ để bắt đầu đồng bộ.</string>
+    <string name="SettingsImport__wipe_logs">Các nhật ký gỡ lỗi hiện có sẽ bị xóa.</string>
+    <string name="SettingsImport__backup_auth">Mã khóa sao lưu sẽ không còn yêu cầu khóa màn hình điện thoại.</string>
+    <string name="SettingsImport__biometrics">Khóa màn hình sinh trắc học sẽ bị tắt.</string>
+    <string name="SettingsImport__dormant">Chính sách này sẽ chưa kích hoạt cho đến khi bạn bật khóa cụm mật khẩu trên điện thoại này.</string>
+    <string name="SettingsImport__translation">Tính năng dịch sẽ chia sẻ văn bản trò chuyện với trình dịch đã xác minh trên điện thoại này.</string>
+    <string name="SettingsImport__on_demand">Thay đổi thời điểm khởi động trình gọi điện.</string>
+    <string name="SettingsImport__enable_calls">Bật lại cuộc gọi trên thiết bị này. Xác nhận rằng bạn muốn gỡ giới hạn cuộc gọi.</string>
+    <string name="SettingsImport__allow_calls">Cho phép cuộc gọi đến và kết thúc mọi cuộc gọi đang diễn ra. Xác nhận rằng bạn muốn cấp quyền này.</string>
+    <string name="SettingsImport__end_call">Thay đổi quyền cuộc gọi sẽ kết thúc mọi cuộc gọi đang diễn ra.</string>
+</resources>

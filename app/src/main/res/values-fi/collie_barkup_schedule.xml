@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupSchedule__title">Aikataulu ja datankäyttö</string>
+    <string name="BarkupSchedule__chip_unmetered">Vain rajoittamaton</string>
+    <string name="BarkupSchedule__chip_charging">Latauksen aikana</string>
+    <string name="BarkupSchedule__chip_hours">Varmuuskopiointiajat</string>
+    <string name="BarkupSchedule__advanced">Lisäehdot</string>
+    <string name="BarkupSchedule__start">Alkaen %1$s</string>
+    <string name="BarkupSchedule__end">%1$s asti</string>
+    <string name="BarkupSchedule__local">Odota uutta paikallista varmuuskopiota</string>
+    <string name="BarkupSchedule__vpn">Salli rajoitettu VPN rajoittamattomassa Wi-Fi-verkossa</string>
+    <string name="BarkupSchedule__manual">Manuaaliset varmuuskopiot noudattavat silti datarajoituksiasi ja odottavat paikallisten varmuuskopioiden valmistumista.</string>
+    <string name="BarkupSchedule__waiting_window">Odotetaan varmuuskopiointiaikoja</string>
+    <string name="BarkupSchedule__waiting_local">Odotetaan paikallista varmuuskopiota</string>
+    <string name="BarkupSchedule__waiting_power">Odotetaan latausta</string>
+    <string name="BarkupSchedule__waiting_network">Odotetaan yhteyttä</string>
+    <string name="BarkupSchedule__waiting_metered">Odotetaan rajoittamatonta yhteyttä</string>
+</resources>

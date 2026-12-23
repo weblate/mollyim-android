@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieAttachmentRemoval_action">Usuń załączniki, zachowaj wiadomości</string>
+    <string name="CollieAttachmentRemoval_short_action">Usuń pliki</string>
+    <string name="CollieAttachmentRemoval_confirm">Usunąć załączniki?</string>
+    <plurals name="CollieAttachmentRemoval_confirmation">
+        <item quantity="one">Usunąć %1$d załącznik z wiadomości na tym urządzeniu? Wiadomość, tekst i reakcje pozostaną ze znacznikiem usunięcia załącznika.\n\nNie można tego tutaj cofnąć. Kopie na innych urządzeniach, w innych wiadomościach, w historii edycji i w istniejących kopiach zapasowych zostaną zachowane.</item>
+        <item quantity="few">Usunąć te %1$d załączniki z wiadomości na tym urządzeniu? Wiadomości, tekst i reakcje pozostaną ze znacznikami usunięcia załącznika.\n\nNie można tego tutaj cofnąć. Kopie na innych urządzeniach, w innych wiadomościach, w historii edycji i w istniejących kopiach zapasowych zostaną zachowane.</item>
+        <item quantity="many">Usunąć tych %1$d załączników z wiadomości na tym urządzeniu? Wiadomości, tekst i reakcje pozostaną ze znacznikami usunięcia załącznika.\n\nNie można tego tutaj cofnąć. Kopie na innych urządzeniach, w innych wiadomościach, w historii edycji i w istniejących kopiach zapasowych zostaną zachowane.</item>
+        <item quantity="other">Usunąć %1$d załącznika z wiadomości na tym urządzeniu? Wiadomości, tekst i reakcje pozostaną ze znacznikami usunięcia załącznika.\n\nNie można tego tutaj cofnąć. Kopie na innych urządzeniach, w innych wiadomościach, w historii edycji i w istniejących kopiach zapasowych zostaną zachowane.</item>
+    </plurals>
+    <string name="CollieAttachmentRemoval_remove">Usuń załączniki</string>
+    <string name="CollieAttachmentRemoval_progress">Usuwanie załączników</string>
+    <string name="CollieAttachmentRemoval_complete">Wiadomości zachowano</string>
+    <string name="CollieAttachmentRemoval_partial">Część załączników zachowano</string>
+    <string name="CollieAttachmentRemoval_error">Nie udało się usunąć załączników</string>
+    <string name="CollieAttachmentRemoval_result">Usunięto %1$d z %2$d załączników. Wiadomości i tekst zostały zachowane.</string>
+    <string name="CollieAttachmentRemoval_skipped">Załączniki już usunięte lub niedostępne do usunięcia: %1$d. Nie udało się usunąć: %2$d. Możesz zaznaczyć pozostałe pliki i spróbować ponownie.</string>
+    <string name="CollieAttachmentRemoval_removed">Usunięto załącznik</string>
+    <string name="CollieAttachmentRemoval_removed_short">Usunięto</string>
+    <string name="CollieAttachmentRemoval_interrupted">Operacja przerwana</string>
+    <string name="CollieAttachmentRemoval_interrupted_message">Operacja zatrzymała się przed wyświetleniem wyniku. Część elementów mogła już zostać usunięta. Sprawdź pozostałe multimedia przed ponowną próbą.</string>
+    <string name="CollieAttachmentRemoval_removed_explanation">Ten załącznik został usunięty z tej wiadomości na tym urządzeniu. Wiadomość i jej tekst zostały zachowane.</string>
+    <string name="CollieAttachmentRemoval_unavailable">Tego załącznika nie można teraz usunąć. Wiadomość nie została zmieniona.</string>
+    <string name="CollieAttachmentRemoval_success">Załącznik usunięty. Wiadomość i tekst zachowane.</string>
+    <string name="CollieAttachmentRemoval_delete_error">Nie udało się usunąć części elementów. Sprawdź pozostałe multimedia przed ponowną próbą.</string>
+</resources>

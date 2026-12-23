@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieAttachmentRemoval_action">Ekleri kaldır, mesajları koru</string>
+    <string name="CollieAttachmentRemoval_short_action">Dosyaları kaldır</string>
+    <string name="CollieAttachmentRemoval_confirm">Ekler kaldırılsın mı?</string>
+    <plurals name="CollieAttachmentRemoval_confirmation">
+        <item quantity="one">Bu ek bu cihazdaki mesajından kaldırılsın mı? Mesaj, metin ve tepkiler, ek kaldırıldı işaretiyle kalacaktır.\n\nBu işlem burada geri alınamaz. Diğer cihazlardaki, diğer mesajlardaki, düzenleme geçmişindeki ve mevcut yedeklerdeki kopyalar korunur.</item>
+        <item quantity="other">Bu %1$d ek bu cihazdaki mesajlarından kaldırılsın mı? Mesajlar, metinler ve tepkiler, ek kaldırıldı işaretleriyle kalacaktır.\n\nBu işlem burada geri alınamaz. Diğer cihazlardaki, diğer mesajlardaki, düzenleme geçmişindeki ve mevcut yedeklerdeki kopyalar korunur.</item>
+    </plurals>
+    <string name="CollieAttachmentRemoval_remove">Ekleri kaldır</string>
+    <string name="CollieAttachmentRemoval_progress">Ekler kaldırılıyor</string>
+    <string name="CollieAttachmentRemoval_complete">Mesajlar korundu</string>
+    <string name="CollieAttachmentRemoval_partial">Bazı ekler korundu</string>
+    <string name="CollieAttachmentRemoval_error">Ekler kaldırılamadı</string>
+    <string name="CollieAttachmentRemoval_result">%2$d ekten %1$d tanesi kaldırıldı. Mesajların ve metinlerin korundu.</string>
+    <string name="CollieAttachmentRemoval_skipped">%1$d ek zaten kaldırılmış veya artık uygun değil. %2$d ek kaldırılamadı. Kalan dosyaları seçip tekrar deneyebilirsin.</string>
+    <string name="CollieAttachmentRemoval_removed">Ek kaldırıldı</string>
+    <string name="CollieAttachmentRemoval_removed_short">Kaldırıldı</string>
+    <string name="CollieAttachmentRemoval_interrupted">İşlem kesintiye uğradı</string>
+    <string name="CollieAttachmentRemoval_interrupted_message">İşlem, sonucu gösterilemeden durduruldu. Bazı öğeler zaten kaldırılmış olabilir. Tekrar denemeden önce kalan medyayı kontrol et.</string>
+    <string name="CollieAttachmentRemoval_removed_explanation">Bu ek, bu cihazdaki bu mesajdan kaldırıldı. Mesaj ve metin korundu.</string>
+    <string name="CollieAttachmentRemoval_unavailable">Bu ek şu anda kaldırılamıyor. Mesajı değiştirilmedi.</string>
+    <string name="CollieAttachmentRemoval_success">Ek kaldırıldı. Mesaj ve metin korundu.</string>
+    <string name="CollieAttachmentRemoval_delete_error">Bazı öğeler silinemedi. Tekrar denemeden önce kalan medyayı kontrol et.</string>
+</resources>

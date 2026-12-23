@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupProgress__last">ئاخىرقى مۇۋەپپەقىيەتلىك زاپاس · %1$s</string>
+    <string name="BarkupProgress__reused_caption">%1$s كومپيۇتېردا ساقلانغان</string>
+    <string name="BarkupProgress__increment">يېڭى ۋاسىتە · %1$s / %2$s</string>
+    <string name="BarkupProgress__finishing">زاپاسلاشنى تاماملاۋاتىدۇ…</string>
+    <string name="BarkupProgress__offline">ئۇلانغىلى بولمايدۇ</string>
+    <string name="BarkupProgress__online_short">توردا</string>
+    <string name="BarkupProgress__online_via">%1$s ئارقىلىق توردا</string>
+    <string name="BarkupProgress__missing">زاپاسلاش توختىدى. تاللانغان بەزى ۋاسىتىلەرنى بۇ تېلېفوندا تاپالمىدى. ئۇلارنى چۈشۈرۈڭ ياكى ئازراق ۋاسىتە تاللاپ قايتا سىناڭ.</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MessageDetailsHeader__sending_device_id">Nosūtītājas ierīces ID</string>
+    <string name="MessageDetailsHeader__sending_device_primary">Galvenā ierīce (%1$d)</string>
+    <string name="MessageDetailsHeader__sending_device_linked">Saistītā ierīce (%1$d)</string>
+    <string name="MessageDetailsHeader__copy_sending_device_id">Kopēt nosūtītājas ierīces ID</string>
+    <string name="InternalMessageDetails__source_kind">Avota veids</string>
+</resources>

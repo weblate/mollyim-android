@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StickerImport_create">Crea un paquet d\'adhesius</string>
+    <string name="StickerImport_title">Nom del paquet</string>
+    <string name="StickerImport_author">Autor</string>
+    <string name="StickerImport_emoji">Emoji per a l\'adhesiu %1$d</string>
+    <string name="StickerImport_publish">Puja el paquet</string>
+    <string name="StickerImport_uploading">S\'està pujant el paquet d\'adhesius…</string>
+    <string name="StickerImport_created">Paquet d\'adhesius pujat.</string>
+    <string name="StickerImport_failed">No s\'ha pogut pujar el paquet d\'adhesius. Torna-ho a provar.</string>
+    <string name="StickerImport_invalid_selection">No s\'han pogut fer servir les imatges seleccionades. Tria fins a 200 imatges estàtiques PNG o WebP.</string>
+</resources>

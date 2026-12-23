@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ManageStorageSettings__expire_timer_notices">Automatski briši obavještenja o tajmeru</string>
+    <string name="ManageStorageSettings__expire_timer_notices_description">Na ovom uređaju nova obavještenja ističu nakon tajmera koji najavljuju. Obavještenja koja isključuju tajmer koriste prethodni tajmer. Ovo možete promijeniti u svakom chatu.</string>
+</resources>

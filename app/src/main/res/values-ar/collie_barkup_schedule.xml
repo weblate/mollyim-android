@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupSchedule__title">الجدول الزمني واستخدام البيانات</string>
+    <string name="BarkupSchedule__chip_unmetered">غير محدود فقط</string>
+    <string name="BarkupSchedule__chip_charging">أثناء الشحن</string>
+    <string name="BarkupSchedule__chip_hours">ساعات النسخ</string>
+    <string name="BarkupSchedule__advanced">شروط متقدمة</string>
+    <string name="BarkupSchedule__start">من %1$s</string>
+    <string name="BarkupSchedule__end">حتى %1$s</string>
+    <string name="BarkupSchedule__local">انتظار نسخة احتياطية محلية جديدة</string>
+    <string name="BarkupSchedule__vpn">السماح بـ VPN محدود البيانات عبر شبكة Wi-Fi غير محدودة</string>
+    <string name="BarkupSchedule__manual">تبقى النسخ الاحتياطية اليدوية خاضعة لحدود البيانات وتنتظر اكتمال النسخ المحلية.</string>
+    <string name="BarkupSchedule__waiting_window">بانتظار ساعات النسخ الاحتياطي</string>
+    <string name="BarkupSchedule__waiting_local">بانتظار نسخة احتياطية محلية</string>
+    <string name="BarkupSchedule__waiting_power">بانتظار الشحن</string>
+    <string name="BarkupSchedule__waiting_network">بانتظار اتصال</string>
+    <string name="BarkupSchedule__waiting_metered">بانتظار اتصال غير محدود البيانات</string>
+</resources>

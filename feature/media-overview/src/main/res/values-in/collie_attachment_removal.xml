@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaOverviewScreen__remove_attachment">Hapus lampiran, simpan pesan</string>
+    <string name="MediaOverviewScreen__remove_files">Hapus file</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_title">
+        <item quantity="other">Hapus lampiran?</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_message">
+        <item quantity="other">Hapus %1$d lampiran ini dari pesannya di perangkat ini? Pesan, teks, dan reaksi akan tetap ada dengan penanda lampiran dihapus.\n\nTindakan ini tidak dapat dibatalkan di sini. Salinan di perangkat lain, di pesan lain, di riwayat edit, dan di cadangan yang ada tetap disimpan.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_button">
+        <item quantity="other">Hapus lampiran</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__removing_attachments">
+        <item quantity="other">Menghapus lampiran…</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_complete">
+        <item quantity="other">Pesan disimpan</item>
+    </plurals>
+    <string name="MediaOverviewScreen__remove_attachments_partial">Sebagian lampiran dipertahankan</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_error">
+        <item quantity="other">Tidak dapat menghapus lampiran</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_result">
+        <item quantity="other">%1$d dari %2$d lampiran dihapus. Pesan dan teks Anda tetap disimpan.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_skipped">
+        <item quantity="other">%1$d lampiran sudah dihapus atau tidak lagi memenuhi syarat. %2$d tidak dapat dihapus. Anda dapat memilih file yang tersisa lalu coba lagi.</item>
+    </plurals>
+</resources>

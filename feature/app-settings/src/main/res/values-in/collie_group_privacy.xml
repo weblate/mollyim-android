@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__privacy">Privasi</string>
+    <string name="GroupPrivacySettings__title">Grup</string>
+    <string name="GroupPrivacySettings__summary">Pilih penambahan grup baru dari siapa yang memerlukan tinjauan Anda di perangkat ini.</string>
+    <string name="GroupPrivacySettings__who_can_add">Siapa boleh menambahkan tanpa tinjauan?</string>
+    <string name="GroupPrivacySettings__signal_default">Perilaku Signal yang ada</string>
+    <string name="GroupPrivacySettings__signal_default_description">Gunakan pemeriksaan biasa Signal untuk orang dan grup yang Anda percaya.</string>
+    <string name="GroupPrivacySettings__contacts">Kontak di perangkat ini</string>
+    <string name="GroupPrivacySettings__contacts_description">Izinkan penambahan dari orang yang tersimpan di kontak perangkat ini. Penambahan lain perlu tinjauan Anda.</string>
+    <string name="GroupPrivacySettings__selected">Hanya orang yang saya pilih</string>
+    <string name="GroupPrivacySettings__selected_description">Izinkan penambahan hanya dari orang yang tercantum di bawah. Semua orang lain perlu tinjauan Anda.</string>
+    <string name="GroupPrivacySettings__ask">Tanya setiap kali</string>
+    <string name="GroupPrivacySettings__ask_description">Tinjau setiap penambahan grup baru sebelum memakai grup itu di perangkat ini.</string>
+    <string name="GroupPrivacySettings__local_scope">Kontrol ini hanya berlaku untuk pemasangan Collie ini. Ini tidak mencegah seseorang menambahkan akun Anda di layanan atau mengubah perilaku perangkat terhubung Anda.</string>
+    <string name="GroupPrivacySettings__review_scope">Grup yang ditahan untuk ditinjau tetap ditahan saat Anda mengubah pengaturan ini. Buka grup untuk meninjaunya. Undangan yang sudah memerlukan Terima tetap butuh persetujuan Anda, bahkan dari orang yang Anda pilih.</string>
+    <string name="GroupPrivacySettings__contacts_permission">Akses kontak mati. Collie tidak dapat memverifikasi siapa yang tersimpan di perangkat ini, sehingga penambahan baru perlu tinjauan Anda. Anda dapat mengizinkan akses kontak di izin aplikasi Android.</string>
+    <string name="GroupPrivacySettings__unknown_actor">Jika Collie tidak dapat mengenali siapa yang menambahkan Anda, grup perlu tinjauan Anda. Memilih seseorang tidak pernah mengesampingkan pemblokiran.</string>
+    <string name="GroupPrivacySettings__chosen_people">Orang yang dipilih</string>
+    <string name="GroupPrivacySettings__choose_people">Pilih orang</string>
+    <string name="GroupPrivacySettings__choose_people_description">Tambahkan orang terdaftar yang Anda kenal. Anda dapat menghapusnya di bawah.</string>
+    <string name="GroupPrivacySettings__empty_list">Belum ada orang dipilih. Penambahan grup baru akan perlu tinjauan Anda.</string>
+    <string name="GroupPrivacySettings__unavailable_person">Kontak tidak tersedia</string>
+    <string name="GroupPrivacySettings__contact_details_unavailable">Detail kontak tidak tersedia</string>
+    <string name="GroupPrivacySettings__person_ineligible">Saat ini tidak memenuhi syarat. Penambahan dari orang ini tetap perlu tinjauan.</string>
+    <string name="GroupPrivacySettings__remove_person">Hapus %1$s dari orang yang dipilih</string>
+    <string name="GroupPrivacySettings__loading">Memuat kontrol grup…</string>
+    <string name="GroupPrivacySettings__saving">Menyimpan…</string>
+    <string name="GroupPrivacySettings__load_failed">Tidak dapat memuat kontrol grup. Coba lagi.</string>
+    <string name="GroupPrivacySettings__save_failed">Tidak dapat menyimpan perubahan ini. Pengaturan sebelumnya masih ditampilkan.</string>
+    <string name="GroupPrivacySettings__retry">Coba lagi</string>
+    <string name="ChooseGroupPeople__description">Pilih orang terdaftar yang boleh menambahkan Anda tanpa tinjauan saat “Hanya orang yang saya pilih” aktif. Ini tidak mengirim pesan kepada mereka.</string>
+    <string name="ChooseGroupPeople__add">Tambah orang</string>
+    <plurals name="ChooseGroupPeople__selected">
+        <item quantity="other">%1$d orang dipilih</item>
+    </plurals>
+    <string name="ChooseGroupPeople__ineligible">Pilih individu terdaftar dengan identitas Signal yang dikenal. Orang yang diblokir atau disembunyikan, akun Anda sendiri, dan grup tidak dapat ditambahkan.</string>
+    <string name="ChooseGroupPeople__identity_changed">Identitas atau ketersediaan orang yang dipilih berubah. Kembali dan pilih mereka lagi. Tidak ada orang yang ditambahkan.</string>
+    <string name="ChooseGroupPeople__save_failed">Tidak dapat memastikan perubahan ini tersimpan. Kembali untuk memuat ulang daftar sebelum mencoba lagi.</string>
+</resources>

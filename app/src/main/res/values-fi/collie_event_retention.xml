@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TimerNoticeRetention__title">Ajastinmuutosilmoitukset</string>
+    <string name="TimerNoticeRetention__description">Tämä koskee vain uusia ilmoituksia tässä laitteessa. Ajastimen sammuttava ilmoitus käyttää aiempaa ajastinta.</string>
+    <string name="TimerNoticeRetention__device_default">Käytä laitteen oletusta</string>
+    <string name="TimerNoticeRetention__device_default_summary">Käytä laitteen oletusta · %1$s</string>
+    <string name="TimerNoticeRetention__device_default_short">Oletus</string>
+    <string name="TimerNoticeRetention__keep">Säilytä ilmoitukset</string>
+    <string name="TimerNoticeRetention__keep_short">Säilytä</string>
+    <string name="TimerNoticeRetention__expire">Poista automaattisesti</string>
+    <string name="TimerNoticeRetention__expire_short">Vanhene</string>
+</resources>

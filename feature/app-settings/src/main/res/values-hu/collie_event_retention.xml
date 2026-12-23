@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ManageStorageSettings__expire_timer_notices">Időzítő-módosítási értesítések automatikus törlése</string>
+    <string name="ManageStorageSettings__expire_timer_notices_description">Ezen az eszközön az új értesítések a bejelentett időzítő után járnak le. Az időzítőt kikapcsoló értesítések az előző időzítőt használják. Ezt csevegésenként felülbírálhatod.</string>
+</resources>

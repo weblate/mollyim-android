@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieHowlDebugLog__upload_action">Šifrēta augšupielāde</string>
+    <string name="CollieHowlDebugLog__dialog_title">Šifrēta atkļūdošanas žurnāla augšupielāde</string>
+    <string name="CollieHowlDebugLog__dialog_message">Attīrītais atkļūdošanas žurnāls šajā ierīcē tiek saspiests ar gzip un šifrēts ar age v1 (X25519) pirms augšupielādes konfigurētā Collie Howl augšupielādes mapē (maks. 5 MiB).</string>
+    <string name="CollieHowlDebugLog__endpoint_hint">Augšupielādes mapes URL (HTTPS)</string>
+    <string name="CollieHowlDebugLog__recipient_hint">age saņēmēja publiskā atslēga (age1…)</string>
+    <string name="CollieHowlDebugLog__key_id_hint">Atslēgas ID (neobligāts; noklusējums: saņēmējs)</string>
+    <string name="CollieHowlDebugLog__upload_confirm">Šifrēt un augšupielādēt</string>
+    <string name="CollieHowlDebugLog__receipt_title">Šifrētais žurnāls augšupielādēts</string>
+    <string name="CollieHowlDebugLog__receipt_subtitle">Derīguma termiņš: %1$s · %2$s</string>
+    <string name="CollieHowlDebugLog__copy_id">Kopēt ID</string>
+    <string name="CollieHowlDebugLog__copy_receipt">Kopēt informāciju</string>
+    <string name="CollieHowlDebugLog__clipboard_id_label">Howl atkļūdošanas žurnāla kvīts ID</string>
+    <string name="CollieHowlDebugLog__clipboard_details_label">Howl atkļūdošanas žurnāla kvīts</string>
+    <string name="CollieHowlDebugLog__error_invalid_config">Ievadiet derīgu HTTPS augšupielādes mapes URL, age1… saņēmēja publisko atslēgu un atslēgas ID.</string>
+    <string name="CollieHowlDebugLog__error_too_large">Šifrētais atkļūdošanas žurnāls pārsniedz 5 MiB limitu. Saglabājiet vai kopīgojiet to lokāli.</string>
+    <string name="CollieHowlDebugLog__error_redirect">Augšupielāde noraidīta, jo augšupielādes mapes URL atgrieza HTTP pāradresāciju.</string>
+    <string name="CollieHowlDebugLog__error_rate_limited">Augšupielādes mape ierobežoja pieprasījumu biežumu. Uzgaidiet un mēģiniet vēlreiz.</string>
+    <string name="CollieHowlDebugLog__error_quota">Augšupielādes mapes krātuves kvota ir pilna. Saglabājiet vai kopīgojiet žurnālu lokāli.</string>
+    <string name="CollieHowlDebugLog__error_network">Neizdevās sasniegt augšupielādes mapi ar Collie tīkla iestatījumiem. Mēģiniet vēlreiz.</string>
+    <string name="CollieHowlDebugLog__error_upload">Šifrētā atkļūdošanas žurnāla augšupielāde neizdevās. Pārbaudiet augšupielādes mapes datus un mēģiniet vēlreiz.</string>
+</resources>

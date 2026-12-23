@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieHowlDebugLog__upload_action">மறைகுறியாக்கப்பட்ட பதிவேற்றம்</string>
+    <string name="CollieHowlDebugLog__dialog_title">மறைகுறியாக்கப்பட்ட பதிவுப் பதிவேற்றம்</string>
+    <string name="CollieHowlDebugLog__dialog_message">தனிப்பட்ட விவரங்கள் நீக்கப்பட்ட பதிவு gzip-இல் சுருக்கப்பட்டு, Collie Howl பதிவேற்றப் பெட்டிக்கு (அதிகபட்சம் 5 MiB) அனுப்பும் முன் age v1 (X25519) மூலம் இச்சாதனத்தில் மறைகுறியாக்கப்படும்.</string>
+    <string name="CollieHowlDebugLog__endpoint_hint">பதிவேற்றப் பெட்டி URL (HTTPS)</string>
+    <string name="CollieHowlDebugLog__recipient_hint">Age பெறுநர் பொதுத் திறவுகோல் (age1…)</string>
+    <string name="CollieHowlDebugLog__key_id_hint">திறவுகோல் ID (விருப்பம்; இயல்பாகப் பெறுநர்)</string>
+    <string name="CollieHowlDebugLog__upload_confirm">மறைகுறியாக்கிப் பதிவேற்று</string>
+    <string name="CollieHowlDebugLog__receipt_title">மறைகுறியாக்கப்பட்ட பதிவு பதிவேற்றப்பட்டது</string>
+    <string name="CollieHowlDebugLog__receipt_subtitle">காலாவதி %1$s · %2$s</string>
+    <string name="CollieHowlDebugLog__copy_id">ID நகலெடு</string>
+    <string name="CollieHowlDebugLog__copy_receipt">விவரங்களை நகலெடு</string>
+    <string name="CollieHowlDebugLog__clipboard_id_label">Howl பதிவு இரசீது ID</string>
+    <string name="CollieHowlDebugLog__clipboard_details_label">Howl பதிவு இரசீது</string>
+    <string name="CollieHowlDebugLog__error_invalid_config">சரியான HTTPS பதிவேற்றப் பெட்டி URL, age1… பொதுத் திறவுகோல் மற்றும் திறவுகோல் ID உள்ளிடவும்.</string>
+    <string name="CollieHowlDebugLog__error_too_large">மறைகுறியாக்கப்பட்ட பதிவு 5 MiB வரம்பை மீறியது. உள்ளூரில் சேமிக்கவும் அல்லது பகிரவும்.</string>
+    <string name="CollieHowlDebugLog__error_redirect">பதிவேற்றப் பெட்டி URL HTTP திருப்புதலைத் தந்ததால் பதிவேற்றம் நிராகரிக்கப்பட்டது.</string>
+    <string name="CollieHowlDebugLog__error_rate_limited">பதிவேற்றப் பெட்டி வேக வரம்பிட்டது. காத்திருந்து மீண்டும் முயலவும்.</string>
+    <string name="CollieHowlDebugLog__error_quota">பதிவேற்றப் பெட்டி சேமிப்பகம் நிரம்பியது. பதிவை உள்ளூரில் சேமிக்கவும் அல்லது பகிரவும்.</string>
+    <string name="CollieHowlDebugLog__error_network">Collie-இன் பிணைய அமைப்புகளில் பதிவேற்றப் பெட்டியை அணுக முடியவில்லை. மீண்டும் முயலவும்.</string>
+    <string name="CollieHowlDebugLog__error_upload">மறைகுறியாக்கப்பட்ட பதிவுப் பதிவேற்றம் தோல்வியடைந்தது. பதிவேற்றப் பெட்டி விவரங்களைச் சரிபார்த்து மீண்டும் முயலவும்.</string>
+</resources>

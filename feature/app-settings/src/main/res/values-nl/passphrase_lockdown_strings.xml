@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="PrivacySettingsScreen__screen_off_lock">Vergrendelen als scherm uitgaat</string>
+    <string name="PrivacySettingsScreen__app_inactivity_lock">Vergrendelen bij inactiviteit van Collie</string>
+    <string name="PrivacySettingsScreen__screen_off_timeout">Time-out scherm uit</string>
+    <string name="PrivacySettingsScreen__app_inactivity_timeout">Time-out inactiviteit app</string>
+    <string name="PrivacySettingsScreen__lock_immediately">Direct</string>
+    <string name="PrivacySettingsScreen__seconds">Seconden</string>
+    <string name="PrivacySettingsScreen__timeout_seconds">%1$d seconden</string>
+</resources>

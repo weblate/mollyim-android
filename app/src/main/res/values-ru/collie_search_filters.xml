@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSearch__filters_content_description">Фильтры поиска сообщений</string>
+    <string name="CollieSearch__from_chip">От</string>
+    <string name="CollieSearch__from_chip_active">От: %1$s</string>
+    <string name="CollieSearch__from_author_title">От автора</string>
+    <string name="CollieSearch__anyone">Кто угодно</string>
+    <string name="CollieSearch__choose_person">Выбрать человека</string>
+    <string name="CollieSearch__date_chip">Дата</string>
+    <string name="CollieSearch__date_range_active">%1$s – %2$s</string>
+    <string name="CollieSearch__date_from_active">С %1$s</string>
+    <string name="CollieSearch__date_through_active">По %1$s</string>
+    <string name="CollieSearch__date_last_7_days">Последние 7 дней</string>
+    <string name="CollieSearch__date_last_30_days">Последние 30 дней</string>
+    <string name="CollieSearch__date_range_invalid">Дата начала должна быть не позже даты окончания.</string>
+    <string name="CollieSearch__clear_chip">Сбросить</string>
+    <string name="CollieSearch__clear_start_date">Сбросить дату начала</string>
+    <string name="CollieSearch__clear_end_date">Сбросить дату окончания</string>
+    <string name="CollieSearch__clear_author">Сбросить отправителя</string>
+</resources>

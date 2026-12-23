@@ -3,6 +3,7 @@
   <string name="PairingV1__consent_title">Pair with “%1$s”?</string>
   <string name="PairingV1__consent_message">%1$s\nDistributor: %2$s\n%3$s\n\nThis gives CollieSocket linked-device access to your Signal account. Only pair with a CollieSocket server you trust.</string>
   <string name="PairingV1__submission_destination">Send to %1$s</string>
+  <!-- Shown before the user agrees. Describes how the request will be sent, not something already sent. -->
   <string name="PairingV1__signal_submission">Sent encrypted through Signal</string>
   <string name="PairingV1__signal_submission_with_fallback">Sent encrypted through Signal, or to %1$s if Signal fails</string>
   <string name="PairingV1__manual_submission">This QR requires sharing the pairing request with your computer.</string>
@@ -39,6 +40,7 @@
   <string name="PairingV1__pairing_in_progress">Pairing…</string>
   <string name="PairingV1__status_connected">Connected</string>
   <string name="PairingV1__status_not_set_up">Not set up</string>
+  <!-- WebSocket is the second choice, used when push is not available. Not a backup copy. -->
   <string name="PairingV1__status_websocket">Using WebSocket fallback</string>
   <string name="PairingV1__notification_relay">CollieSocket or MollySocket</string>
   <string name="PairingV1__scan_to_pair">Scan a QR code to pair</string>

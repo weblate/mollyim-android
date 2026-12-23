@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieLog__title">Proje günlüğü</string>
+    <string name="CollieWhatsNew__tab_this_update">Bu güncelleme</string>
+    <string name="CollieWhatsNew__tab_project_log">Proje günlüğü</string>
+    <string name="CollieWhatsNew__see_project_log">Tüm değişiklikleri gör</string>
+    <string name="CollieLog__intro">Bu uygulamadaki değişiklikler, en yeniden eskiye.</string>
+    <string name="CollieLog__development_build">Geliştirme yapısı</string>
+    <string name="CollieLog__unavailable">Bu sürümün sürüm notları kullanılamıyor.</string>
+    <string name="CollieLog__no_changes">Bu yapı için listelenmiş değişiklik yok.</string>
+    <string name="CollieLog__your_version">Senin sürümün</string>
+    <plurals name="CollieLog__changes">
+        <item quantity="one">%1$d değişiklik</item>
+        <item quantity="other">%1$d değişiklik</item>
+    </plurals>
+    <string name="CollieLog__expand">Değişiklikleri göster</string>
+    <string name="CollieLog__collapse">Değişiklikleri gizle</string>
+    <string name="CollieLog__details_on_github">Ayrıntılar GitHub\'da</string>
+    <string name="CollieLog__links_note">Ayrıntılar tarayıcında GitHub\'da açılır; tarayıcın Collie\'nin vekil sunucusunu kullanmaz.</string>
+    <string name="CollieLog__topic_setup">Kurulum</string>
+    <string name="CollieLog__topic_push">Anlık bildirim</string>
+    <string name="CollieLog__topic_notifications">Bildirimler</string>
+    <string name="CollieLog__topic_backups">Yedekler</string>
+    <string name="CollieLog__topic_privacy">Gizlilik</string>
+    <string name="CollieLog__topic_security">Güvenlik</string>
+    <string name="CollieLog__topic_updates">Güncellemeler</string>
+    <string name="CollieLog__topic_settings">Ayarlar</string>
+    <string name="CollieLog__topic_devices">Bağlı cihazlar</string>
+    <string name="CollieLog__topic_look">Görünüm</string>
+    <string name="CollieLog__topic_signal">Signal</string>
+    <string name="CollieLog__topic_fixes">Düzeltmeler</string>
+</resources>

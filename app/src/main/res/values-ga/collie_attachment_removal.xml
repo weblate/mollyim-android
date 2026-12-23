@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieAttachmentRemoval_action">Bain ceangaltáin, coinnigh teachtaireachtaí</string>
+    <string name="CollieAttachmentRemoval_short_action">Bain comhaid</string>
+    <string name="CollieAttachmentRemoval_confirm">Bain ceangaltáin?</string>
+    <plurals name="CollieAttachmentRemoval_confirmation">
+        <item quantity="one">Bain an ceangaltán seo as a theachtaireacht ar an ngléas seo? Fanfaidh an teachtaireacht, an téacs agus na freagairtí, le marc go bhfuil an ceangaltán bainte.\n\nNí féidir é seo a chealú anseo. Coinnítear cóipeanna ar ghléasanna eile, i dteachtaireachtaí eile, i stair eagarthóireachta agus i gcúltacaí reatha.</item>
+        <item quantity="two">Bain an %1$d cheangaltán seo as a gcuid teachtaireachtaí ar an ngléas seo? Fanfaidh na teachtaireachtaí, an téacs agus na freagairtí, le marcanna go bhfuil na ceangaltáin bainte.\n\nNí féidir é seo a chealú anseo. Coinnítear cóipeanna ar ghléasanna eile, i dteachtaireachtaí eile, i stair eagarthóireachta agus i gcúltacaí reatha.</item>
+        <item quantity="few">Bain na %1$d cheangaltán seo as a gcuid teachtaireachtaí ar an ngléas seo? Fanfaidh na teachtaireachtaí, an téacs agus na freagairtí, le marcanna go bhfuil na ceangaltáin bainte.\n\nNí féidir é seo a chealú anseo. Coinnítear cóipeanna ar ghléasanna eile, i dteachtaireachtaí eile, i stair eagarthóireachta agus i gcúltacaí reatha.</item>
+        <item quantity="many">Bain na %1$d gceangaltán seo as a gcuid teachtaireachtaí ar an ngléas seo? Fanfaidh na teachtaireachtaí, an téacs agus na freagairtí, le marcanna go bhfuil na ceangaltáin bainte.\n\nNí féidir é seo a chealú anseo. Coinnítear cóipeanna ar ghléasanna eile, i dteachtaireachtaí eile, i stair eagarthóireachta agus i gcúltacaí reatha.</item>
+        <item quantity="other">Bain na %1$d ceangaltán seo as a gcuid teachtaireachtaí ar an ngléas seo? Fanfaidh na teachtaireachtaí, an téacs agus na freagairtí, le marcanna go bhfuil na ceangaltáin bainte.\n\nNí féidir é seo a chealú anseo. Coinnítear cóipeanna ar ghléasanna eile, i dteachtaireachtaí eile, i stair eagarthóireachta agus i gcúltacaí reatha.</item>
+    </plurals>
+    <string name="CollieAttachmentRemoval_remove">Bain ceangaltáin</string>
+    <string name="CollieAttachmentRemoval_progress">Ceangaltáin á mbaint</string>
+    <string name="CollieAttachmentRemoval_complete">Teachtaireachtaí coinnithe</string>
+    <string name="CollieAttachmentRemoval_partial">Coinníodh roinnt ceangaltán</string>
+    <string name="CollieAttachmentRemoval_error">Níorbh fhéidir ceangaltáin a bhaint</string>
+    <string name="CollieAttachmentRemoval_result">Ceangaltáin bhainte: %1$d as %2$d. Coinníodh do theachtaireachtaí agus do théacs.</string>
+    <string name="CollieAttachmentRemoval_skipped">Ceangaltáin a bhí bainte cheana nó nach bhfuil incháilithe a thuilleadh: %1$d. Líon nach bhféadfaí a bhaint: %2$d. Is féidir leat na comhaid atá fágtha a roghnú agus triail arís.</string>
+    <string name="CollieAttachmentRemoval_removed">Ceangaltán bainte</string>
+    <string name="CollieAttachmentRemoval_removed_short">Bainte</string>
+    <string name="CollieAttachmentRemoval_interrupted">Cuireadh isteach ar an oibríocht</string>
+    <string name="CollieAttachmentRemoval_interrupted_message">Stopadh an oibríocht sularbh fhéidir a toradh a thaispeáint. Seans gur baineadh roinnt míreanna cheana. Seiceáil na meáin atá fágtha sula dtriaileann tú arís.</string>
+    <string name="CollieAttachmentRemoval_removed_explanation">Baineadh an ceangaltán seo as an teachtaireacht seo ar an ngléas seo. Coinníodh an teachtaireacht agus an téacs.</string>
+    <string name="CollieAttachmentRemoval_unavailable">Ní féidir an ceangaltán seo a bhaint anois. Níor athraíodh a theachtaireacht.</string>
+    <string name="CollieAttachmentRemoval_success">Ceangaltán bainte. Coinníodh an teachtaireacht agus an téacs.</string>
+    <string name="CollieAttachmentRemoval_delete_error">Níorbh fhéidir roinnt míreanna a scriosadh. Seiceáil na meáin atá fágtha sula dtriaileann tú arís.</string>
+</resources>

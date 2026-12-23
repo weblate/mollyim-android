@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSearch__filters_content_description">Zoekfilters voor berichten</string>
+    <string name="CollieSearch__from_chip">Van</string>
+    <string name="CollieSearch__from_chip_active">Van: %1$s</string>
+    <string name="CollieSearch__from_author_title">Van afzender</string>
+    <string name="CollieSearch__anyone">Iedereen</string>
+    <string name="CollieSearch__choose_person">Persoon kiezen</string>
+    <string name="CollieSearch__date_chip">Datum</string>
+    <string name="CollieSearch__date_range_active">%1$s – %2$s</string>
+    <string name="CollieSearch__date_from_active">Vanaf %1$s</string>
+    <string name="CollieSearch__date_through_active">T/m %1$s</string>
+    <string name="CollieSearch__date_last_7_days">Laatste 7 dagen</string>
+    <string name="CollieSearch__date_last_30_days">Laatste 30 dagen</string>
+    <string name="CollieSearch__date_range_invalid">De begindatum moet op of vóór de einddatum liggen.</string>
+    <string name="CollieSearch__clear_chip">Wissen</string>
+    <string name="CollieSearch__clear_start_date">Begindatum wissen</string>
+    <string name="CollieSearch__clear_end_date">Einddatum wissen</string>
+    <string name="CollieSearch__clear_author">Afzender wissen</string>
+</resources>

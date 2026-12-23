@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StickerImport_create">스티커 팩 만들기</string>
+    <string name="StickerImport_title">팩 이름</string>
+    <string name="StickerImport_author">만든 사람</string>
+    <string name="StickerImport_emoji">스티커 %1$d 이모지</string>
+    <string name="StickerImport_publish">팩 업로드</string>
+    <string name="StickerImport_uploading">스티커 팩 업로드 중…</string>
+    <string name="StickerImport_created">스티커 팩이 업로드되었습니다.</string>
+    <string name="StickerImport_failed">스티커 팩을 업로드하지 못했습니다. 다시 시도하세요.</string>
+    <string name="StickerImport_invalid_selection">선택한 이미지를 사용할 수 없습니다. 움직이지 않는 PNG 또는 WebP 이미지를 최대 200장 선택하세요.</string>
+</resources>

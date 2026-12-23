@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ChatTextOnlyMode__title">Modo só de texto</string>
+    <string name="ChatTextOnlyMode__description">Bloqueia transferências automáticas de multimédia, pede confirmação antes de abrir ficheiros multimédia e oculta controlos de anexos e notas de voz.</string>
+    <string name="ChatTextOnlyMode__composer_hint">Mensagem só de texto</string>
+    <string name="ChatTextOnlyMode__confirm_download_title">Descarregar multimédia em chat só de texto?</string>
+    <string name="ChatTextOnlyMode__confirm_download_message">O modo só de texto está ativo neste chat para evitar descarregar ou descodificar multimédia automaticamente. Descarregar este anexo mesmo assim?</string>
+    <string name="ChatTextOnlyMode__confirm_download_action">Descarregar</string>
+    <string name="ChatTextOnlyMode__confirm_open_title">Abrir multimédia em chat só de texto?</string>
+    <string name="ChatTextOnlyMode__confirm_open_message">O modo só de texto está ativo neste chat para reduzir a descodificação de multimédia. Abrir este ficheiro mesmo assim?</string>
+    <string name="ChatTextOnlyMode__confirm_open_action">Abrir</string>
+    <string name="ChatTextOnlyMode__media_blocked_toast">O modo só de texto está ativo neste chat.</string>
+</resources>

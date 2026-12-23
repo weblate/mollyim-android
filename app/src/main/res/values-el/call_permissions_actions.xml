@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CallPermissions__calling_restricted">Οι κλήσεις δεν είναι διαθέσιμες με τα τρέχοντα δικαιώματα κλήσεων. Έλεγξε Ρυθμίσεις → Collie → Θωράκιση → Κλήσεις.</string>
+    <string name="CallPermissions__calling_disabled_on_device">Οι κλήσεις είναι απενεργοποιημένες σε αυτή τη συσκευή</string>
+    <string name="CallPermissions__starting_call">Έναρξη κλήσης…</string>
+</resources>

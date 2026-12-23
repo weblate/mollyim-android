@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ColliePassphrasePrompt__recovery_guidance">如果解锁持续失败，请保存调试日志或联系支持获取帮助。</string>
+</resources>

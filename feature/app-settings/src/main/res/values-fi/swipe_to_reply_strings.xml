@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSwipeToReply__title">Vastaa pyyhkäisemällä</string>
+    <string name="CollieSwipeToReply__left">Pyyhkäise vasemmalle</string>
+    <string name="CollieSwipeToReply__right">Pyyhkäise oikealle</string>
+    <string name="CollieSwipeToReply__left_short">Vasen</string>
+    <string name="CollieSwipeToReply__right_short">Oikea</string>
+</resources>

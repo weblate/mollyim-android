@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieAttachmentRemoval_action">Poista liitteet, säilytä viestit</string>
+    <string name="CollieAttachmentRemoval_short_action">Poista tiedostot</string>
+    <string name="CollieAttachmentRemoval_confirm">Poistetaanko liitteet?</string>
+    <plurals name="CollieAttachmentRemoval_confirmation">
+        <item quantity="one">Poistetaanko tämä liite viestistään tässä laitteessa? Viesti, teksti ja reaktiot säilyvät, ja viestiin jää merkintä poistetusta liitteestä.\n\nTätä ei voi kumota täällä. Kopiot muissa laitteissa, muissa viesteissä, muokkaushistoriassa ja olemassa olevissa varmuuskopioissa säilyvät.</item>
+        <item quantity="other">Poistetaanko nämä %1$d liitettä viesteistään tässä laitteessa? Viestit, teksti ja reaktiot säilyvät, ja niihin jää merkintä poistetusta liitteestä.\n\nTätä ei voi kumota täällä. Kopiot muissa laitteissa, muissa viesteissä, muokkaushistoriassa ja olemassa olevissa varmuuskopioissa säilyvät.</item>
+    </plurals>
+    <string name="CollieAttachmentRemoval_remove">Poista liitteet</string>
+    <string name="CollieAttachmentRemoval_progress">Poistetaan liitteitä</string>
+    <string name="CollieAttachmentRemoval_complete">Viestit säilytetty</string>
+    <string name="CollieAttachmentRemoval_partial">Osa liitteistä säilytettiin</string>
+    <string name="CollieAttachmentRemoval_error">Liitteiden poistaminen epäonnistui</string>
+    <string name="CollieAttachmentRemoval_result">Poistettiin %1$d / %2$d liitettä. Viestisi ja teksti säilytettiin.</string>
+    <string name="CollieAttachmentRemoval_skipped">%1$d liitettä oli jo poistettu tai ei enää kelpaa poistettavaksi. %2$d liitettä ei voitu poistaa. Voit valita loput tiedostot ja yrittää uudelleen.</string>
+    <string name="CollieAttachmentRemoval_removed">Liite poistettu</string>
+    <string name="CollieAttachmentRemoval_removed_short">Poistettu</string>
+    <string name="CollieAttachmentRemoval_interrupted">Toiminto keskeytyi</string>
+    <string name="CollieAttachmentRemoval_interrupted_message">Toiminto pysähtyi ennen kuin sen tulos voitiin näyttää. Osa kohteista on saattanut jo poistua. Tarkista jäljellä oleva media ennen kuin yrität uudelleen.</string>
+    <string name="CollieAttachmentRemoval_removed_explanation">Tämä liite poistettiin tästä viestistä tässä laitteessa. Viesti ja sen teksti säilytettiin.</string>
+    <string name="CollieAttachmentRemoval_unavailable">Tätä liitettä ei voi poistaa nyt. Sen viestiä ei ole muutettu.</string>
+    <string name="CollieAttachmentRemoval_success">Liite poistettu. Viesti ja teksti säilytettiin.</string>
+    <string name="CollieAttachmentRemoval_delete_error">Osaa kohteista ei voitu poistaa. Tarkista jäljellä oleva media ennen kuin yrität uudelleen.</string>
+</resources>

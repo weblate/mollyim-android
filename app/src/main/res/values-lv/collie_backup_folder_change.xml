@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupFolderChange__changed">Jaunās rezerves kopijas tiks saglabātas šajā mapē. Iepriekšējās paliks vecajā mapē.</string>
+    <string name="BackupFolderChange__changed_round_sync">Jaunās rezerves kopijas tiks saglabātas šajā mapē. Iepriekšējās paliks vecajā mapē. Atjauniniet Round Sync uzdevumu, lai tas kopētu no jaunās mapes.</string>
+    <string name="BackupFolderChange__failed">Collie nevar saglabāt šajā mapē. Rezerves kopiju mape nav mainīta.</string>
+</resources>

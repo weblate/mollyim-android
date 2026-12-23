@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RecoveryPinGuard__enter_current_pin">输入您当前的 PIN 码</string>
+    <string name="RecoveryPinGuard__incorrect_pin">PIN 码错误</string>
+    <string name="RecoveryPinGuard__no_pin">必须先在此设备上设置可用的当前 PIN 码。</string>
+</resources>

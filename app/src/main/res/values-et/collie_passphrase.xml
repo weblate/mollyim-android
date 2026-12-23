@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ColliePassphrasePrompt__recovery_guidance">Kui avamine ebaõnnestub endiselt, salvesta silumislogi või võta abi saamiseks ühendust toega.</string>
+</resources>

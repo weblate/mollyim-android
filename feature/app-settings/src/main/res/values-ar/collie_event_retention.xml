@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ManageStorageSettings__expire_timer_notices">حذف إشعارات تغيير المؤقّت تلقائيًا</string>
+    <string name="ManageStorageSettings__expire_timer_notices_description">على هذا الجهاز، تنتهي صلاحية الإشعارات الجديدة بعد المؤقّت الذي تعلن عنه. وتستخدم الإشعارات التي توقف المؤقّت المؤقّت السابق. يمكنك تخصيص ذلك في كل دردشة.</string>
+</resources>

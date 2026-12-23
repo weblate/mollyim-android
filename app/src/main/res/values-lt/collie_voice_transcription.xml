@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceTranscription__model_busy">Modelio sąranka užimta. Netrukus bandykite dar kartą.</string>
+    <string name="CollieVoiceTranscription__transcribe">Transkribuoti balso žinutę</string>
+    <string name="CollieVoiceTranscription__transcribe_short">Transkribuoti</string>
+    <string name="CollieVoiceTranscription__install_model">Įdiegti transkripcijos modelį</string>
+    <string name="CollieVoiceTranscription__install_model_short">Įdiegti modelį</string>
+    <string name="CollieVoiceTranscription__install_model_description">Įdiekite modelį įrenginyje, kad galėtumėte transkribuoti balso žinutes</string>
+    <string name="CollieVoiceTranscription__model_sheet_title">Transkripcijos įrenginyje</string>
+    <string name="CollieVoiceTranscription__installing_model">Įdiegiamas modelis…</string>
+    <string name="CollieVoiceTranscription__activating_model">Aktyvinamas modelis…</string>
+    <string name="CollieVoiceTranscription__checking_model">Tikrinamas modelis…</string>
+    <string name="CollieVoiceTranscription__model_choice_description">Atsisiųskite modelį arba pasirinkite kalbos modelio failą ir tada balso aktyvumo modelio failą.</string>
+    <string name="CollieVoiceTranscription__model_attribution">Kalbos atpažinimas: tinyasr (dkaraush ir bendraautoriai), GPL-3.0-or-later. Balso aktyvumo aptikimas: Silero VAD. Modelio aprašas: https://huggingface.co/TelegramMessenger/TinyASR</string>
+    <string name="CollieVoiceTranscription__download_model">Atsisiųsti modelį</string>
+    <string name="CollieVoiceTranscription__import_model">Pasirinkti modelio failus</string>
+    <string name="CollieVoiceTranscription__model_paused">Atsisiuntimas pristabdytas</string>
+    <string name="CollieVoiceTranscription__pause">Pristabdyti</string>
+    <string name="CollieVoiceTranscription__resume">Tęsti</string>
+    <string name="CollieVoiceTranscription__cancel_model_install">Atšaukti modelio diegimą</string>
+    <string name="CollieVoiceTranscription__model_unavailable">Transkripcijos modelis nepasiekiamas.</string>
+    <string name="CollieVoiceTranscription__manage_model">Tvarkyti modelį</string>
+    <string name="CollieVoiceTranscription__transcribing">Transkribuojama balso žinutė…</string>
+    <string name="CollieVoiceTranscription__transcribing_short">Transkribuojama…</string>
+    <string name="CollieVoiceTranscription__streaming_transcript">Vyksta transkribavimas</string>
+    <string name="CollieVoiceTranscription__cancel">Atsisakyti</string>
+    <string name="CollieVoiceTranscription__failed">Nepavyko baigti transkribavimo.</string>
+    <string name="CollieVoiceTranscription__retry">Bandykite dar kartą</string>
+    <string name="CollieVoiceTranscription__transcript">Transkripcija</string>
+    <string name="CollieVoiceTranscription__time_markers">Peržiūrėti laiko žymes</string>
+    <string name="CollieVoiceTranscription__copy">Kopijuoti</string>
+    <string name="CollieVoiceTranscription__copied">Nukopijuota</string>
+    <string name="CollieVoiceTranscription__copy_transcript">Kopijuoti visą transkripciją</string>
+    <string name="CollieVoiceTranscription__expand">Išskleisti transkripciją</string>
+    <string name="CollieVoiceTranscription__collapse">Sutraukti transkripciją</string>
+    <string name="CollieVoiceTranscription__show_more">Rodyti visą transkripciją</string>
+    <string name="CollieVoiceTranscription__show_more_short">Daugiau</string>
+    <string name="CollieVoiceTranscription__show_less_short">Mažiau</string>
+    <string name="CollieVoiceTranscription__seek_at">Peršokti garso įraše į %1$s</string>
+    <string name="CollieVoiceTranscription__playing_segment">Dabar grojama</string>
+    <string name="CollieVoiceTranscription__expanded_state">Išskleista</string>
+    <string name="CollieVoiceTranscription__collapsed_state">Sutraukta</string>
+    <string name="CollieVoiceTranscription__no_speech">Kalbos neaptikta</string>
+</resources>

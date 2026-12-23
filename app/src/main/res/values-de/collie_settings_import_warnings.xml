@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="SettingsImport__prune">Nachrichten älter als %1$s Tage werden bei der nächsten Bereinigung entfernt.</string>
+    <string name="SettingsImport__direct">Der Datenverkehr läuft direkt ohne Proxy.</string>
+    <string name="SettingsImport__orbot">Der Datenverkehr läuft sofort über Orbot. Prüfe, ob Orbot läuft.</string>
+    <string name="SettingsImport__socks">Der Datenverkehr läuft sofort über %1$s:%2$s. Prüfe, ob dein Proxy läuft.</string>
+    <string name="SettingsImport__delivery">Die Benachrichtigungszustellung wechselt zu %1$s. Prüfe nach dem Import deine Verbindung.</string>
+    <string name="SettingsImport__round_sync">Backups lösen die Aufgabe in Round Sync auf diesem Telefon aus.</string>
+    <string name="SettingsImport__round_sync_setup">Installiere Round Sync und wähle eine lokale Aufgabe, um die Synchronisierung zu starten.</string>
+    <string name="SettingsImport__wipe_logs">Vorhandene Diagnoseprotokolle werden gelöscht.</string>
+    <string name="SettingsImport__backup_auth">Für den Backup-Schlüssel wird die Displaysperre nicht mehr abgefragt.</string>
+    <string name="SettingsImport__biometrics">Die biometrische Bildschirmsperre wird ausgeschaltet.</string>
+    <string name="SettingsImport__dormant">Diese Richtlinie bleibt inaktiv, bis du die Passphrasen-Sperre auf diesem Telefon einschaltest.</string>
+    <string name="SettingsImport__translation">Die Übersetzung teilt Chat-Text mit dem geprüften Übersetzungsanbieter auf diesem Telefon.</string>
+    <string name="SettingsImport__on_demand">Ändert, wann die Anruf-Engine startet.</string>
+    <string name="SettingsImport__enable_calls">Aktiviert Anrufe auf diesem Gerät wieder. Bestätige, dass du die Einschränkung aufheben möchtest.</string>
+    <string name="SettingsImport__allow_calls">Erlaubt eingehende Anrufe und beendet laufende Anrufe. Bestätige, dass du diese Berechtigung erteilen möchtest.</string>
+    <string name="SettingsImport__end_call">Das Ändern von Anrufberechtigungen beendet laufende Anrufe.</string>
+</resources>

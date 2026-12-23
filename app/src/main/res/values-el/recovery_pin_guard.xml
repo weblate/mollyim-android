@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RecoveryPinGuard__enter_current_pin">Εισήγαγε το τρέχον PIN σου</string>
+    <string name="RecoveryPinGuard__incorrect_pin">Λάθος PIN</string>
+    <string name="RecoveryPinGuard__no_pin">Πρέπει να έχει οριστεί και να είναι διαθέσιμο ένα τρέχον PIN σε αυτή τη συσκευή.</string>
+</resources>

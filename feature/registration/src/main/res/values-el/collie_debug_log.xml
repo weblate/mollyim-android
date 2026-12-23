@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieRegistrationDebugLog__title">Αρχείο καταγραφής</string>
+    <string name="CollieRegistrationDebugLog__body">Αποθήκευσε αντίγραφο της καταγραφής αποσφαλμάτωσης. Μπορείς να το μοιραστείς με την υποστήριξη του Collie αν θέλεις.</string>
+    <string name="CollieRegistrationDebugLog__open_debug_log">Άνοιγμα αρχείου καταγραφής</string>
+    <string name="CollieRegistrationDebugLog__open_collie_support">Άνοιγμα υποστήριξης Collie</string>
+    <string name="CollieRegistrationDebugLog__no_thanks">Όχι, ευχαριστώ</string>
+</resources>

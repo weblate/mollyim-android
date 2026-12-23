@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__privacy">Privaatsus</string>
+    <string name="GroupPrivacySettings__title">Grupid</string>
+    <string name="GroupPrivacySettings__summary">Vali, kelle uued gruppi lisamised vajavad selles seadmes sinu ülevaatamist.</string>
+    <string name="GroupPrivacySettings__who_can_add">Kes võib mind ilma ülevaatamiseta lisada?</string>
+    <string name="GroupPrivacySettings__signal_default">Tavapärane Signali käitumine</string>
+    <string name="GroupPrivacySettings__signal_default_description">Kasuta Signali tavapäraseid kontrolle usaldatud inimeste ja gruppide jaoks.</string>
+    <string name="GroupPrivacySettings__contacts">Selle seadme kontaktid</string>
+    <string name="GroupPrivacySettings__contacts_description">Luba lisamine inimestelt, kes on selles seadmes kontaktides. Teised lisamised vajavad ülevaatamist.</string>
+    <string name="GroupPrivacySettings__selected">Ainult valitud inimesed</string>
+    <string name="GroupPrivacySettings__selected_description">Luba lisamine ainult allpool loetletud inimestelt. Kõik teised vajavad ülevaatamist.</string>
+    <string name="GroupPrivacySettings__ask">Küsi iga kord</string>
+    <string name="GroupPrivacySettings__ask_description">Vaata iga uus gruppi lisamine üle enne grupi kasutamist selles seadmes.</string>
+    <string name="GroupPrivacySettings__local_scope">Need sätted kehtivad ainult sellele Collie paigaldusele. Need ei takista kellelgi sinu kontot teenuses lisamast ega muuda sinu ühendatud seadmete käitumist.</string>
+    <string name="GroupPrivacySettings__review_scope">Ülevaatamiseks ootel grupid jäävad selle sätte muutmisel ootele. Ava grupp selle ülevaatamiseks. Kutsed, mis nõuavad juba nõustumist, vajavad sinu kinnitust ka valitud inimeselt.</string>
+    <string name="GroupPrivacySettings__contacts_permission">Kontaktide juurdepääs on väljas. Collie ei saa kontrollida, kes on sellesse seadmesse salvestatud, seega vajavad uued lisamised ülevaatamist. Kontaktide juurdepääsu saad lubada Androidi rakenduse lubades.</string>
+    <string name="GroupPrivacySettings__unknown_actor">Kui Collie ei suuda tuvastada, kes sind lisas, vajab grupp ülevaatamist. Inimese valimine ei alista kunagi blokeerimist.</string>
+    <string name="GroupPrivacySettings__chosen_people">Valitud inimesed</string>
+    <string name="GroupPrivacySettings__choose_people">Vali inimesed</string>
+    <string name="GroupPrivacySettings__choose_people_description">Lisa registreeritud inimesed, keda tunned. Saad neid allpool eemaldada.</string>
+    <string name="GroupPrivacySettings__empty_list">Ühtegi inimest pole valitud. Uued gruppi lisamised vajavad sinu ülevaatamist.</string>
+    <string name="GroupPrivacySettings__unavailable_person">Mittesaadav kontakt</string>
+    <string name="GroupPrivacySettings__contact_details_unavailable">Kontakti andmed pole saadaval</string>
+    <string name="GroupPrivacySettings__person_ineligible">Pole praegu sobiv. Selle inimese lisamised vajavad endiselt ülevaatamist.</string>
+    <string name="GroupPrivacySettings__remove_person">Eemalda %1$s valitud inimeste hulgast</string>
+    <string name="GroupPrivacySettings__loading">Grupisätete laadimine…</string>
+    <string name="GroupPrivacySettings__saving">Salvestamine…</string>
+    <string name="GroupPrivacySettings__load_failed">Grupisätteid ei saanud laadida. Proovi uuesti.</string>
+    <string name="GroupPrivacySettings__save_failed">Muudatust ei saanud salvestada. Kuvatakse endiselt eelmine säte.</string>
+    <string name="GroupPrivacySettings__retry">Proovi uuesti</string>
+    <string name="ChooseGroupPeople__description">Vali registreeritud inimesed, kes võivad sind ilma ülevaatamiseta lisada, kui on valitud „Ainult valitud inimesed“. See ei saada neile sõnumit.</string>
+    <string name="ChooseGroupPeople__add">Lisa inimesed</string>
+    <plurals name="ChooseGroupPeople__selected">
+        <item quantity="one">Valitud %1$d inimene</item>
+        <item quantity="other">Valitud %1$d inimest</item>
+    </plurals>
+    <string name="ChooseGroupPeople__ineligible">Vali registreeritud üksikisik, kellel on teadaolev Signali identiteet. Blokeeritud või peidetud inimesi, sinu enda kontot ega gruppe ei saa lisada.</string>
+    <string name="ChooseGroupPeople__identity_changed">Valitud inimese identiteet või saadavus muutus. Mine tagasi ja vali ta uuesti. Ühtegi inimest ei lisatud.</string>
+    <string name="ChooseGroupPeople__save_failed">Ei saanud kinnitada, et muudatus salvestati. Mine enne uuesti proovimist tagasi loendit uuesti laadima.</string>
+</resources>

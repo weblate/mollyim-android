@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="PrivacySettingsScreen__screen_off_lock">Kunci setelah layar mati</string>
+    <string name="PrivacySettingsScreen__app_inactivity_lock">Kunci setelah Collie tidak aktif</string>
+    <string name="PrivacySettingsScreen__screen_off_timeout">Batas waktu layar mati</string>
+    <string name="PrivacySettingsScreen__app_inactivity_timeout">Batas waktu tidak aktif aplikasi</string>
+    <string name="PrivacySettingsScreen__lock_immediately">Segera</string>
+    <string name="PrivacySettingsScreen__seconds">Detik</string>
+    <string name="PrivacySettingsScreen__timeout_seconds">%1$d detik</string>
+</resources>

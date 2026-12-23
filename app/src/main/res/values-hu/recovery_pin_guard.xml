@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RecoveryPinGuard__enter_current_pin">Add meg a jelenlegi PIN-edet</string>
+    <string name="RecoveryPinGuard__incorrect_pin">Hibás PIN</string>
+    <string name="RecoveryPinGuard__no_pin">A jelenlegi PIN-nek beállítottnak és elérhetőnek kell lennie ezen az eszközön.</string>
+</resources>

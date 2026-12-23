@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupFolderChange__changed">Các bản sao lưu mới sẽ được lưu vào thư mục này. Các bản sao lưu cũ vẫn nằm ở thư mục trước.</string>
+    <string name="BackupFolderChange__changed_round_sync">Các bản sao lưu mới sẽ được lưu vào thư mục này. Các bản sao lưu cũ vẫn nằm ở thư mục trước. Hãy cập nhật tác vụ Round Sync để sao chép từ thư mục mới.</string>
+    <string name="BackupFolderChange__failed">Collie không thể lưu vào thư mục đó. Thư mục sao lưu của bạn chưa thay đổi.</string>
+</resources>

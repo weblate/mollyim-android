@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaOverviewScreen__remove_attachment">Poista liite, säilytä viesti</string>
+    <string name="MediaOverviewScreen__remove_files">Poista tiedostot</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_title">
+        <item quantity="one">Poistetaanko liite?</item>
+        <item quantity="other">Poistetaanko liitteet?</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_message">
+        <item quantity="one">Poistetaanko tämä liite viestistään tässä laitteessa? Viesti, teksti ja reaktiot säilyvät, ja viestiin jää merkintä poistetusta liitteestä.\n\nTätä ei voi kumota täällä. Kopiot muissa laitteissa, muissa viesteissä, muokkaushistoriassa ja olemassa olevissa varmuuskopioissa säilyvät.</item>
+        <item quantity="other">Poistetaanko nämä %1$d liitettä viesteistään tässä laitteessa? Viestit, teksti ja reaktiot säilyvät, ja niihin jää merkintä poistetusta liitteestä.\n\nTätä ei voi kumota täällä. Kopiot muissa laitteissa, muissa viesteissä, muokkaushistoriassa ja olemassa olevissa varmuuskopioissa säilyvät.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_button">
+        <item quantity="one">Poista liite</item>
+        <item quantity="other">Poista liitteet</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__removing_attachments">
+        <item quantity="one">Poistetaan liitettä…</item>
+        <item quantity="other">Poistetaan liitteitä…</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_complete">
+        <item quantity="one">Viesti säilytetty</item>
+        <item quantity="other">Viestit säilytetty</item>
+    </plurals>
+    <string name="MediaOverviewScreen__remove_attachments_partial">Osa liitteistä säilytettiin</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_error">
+        <item quantity="one">Liitettä ei voitu poistaa</item>
+        <item quantity="other">Liitteiden poistaminen epäonnistui</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_result">
+        <item quantity="one">Poistettiin %1$d / %2$d liitettä. Viestisi ja teksti säilytettiin.</item>
+        <item quantity="other">Poistettiin %1$d / %2$d liitettä. Viestisi ja teksti säilytettiin.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_skipped">
+        <item quantity="one">%1$d liite oli jo poistettu tai ei enää kelpaa poistettavaksi. %2$d liitettä ei voitu poistaa. Voit valita loput tiedostot ja yrittää uudelleen.</item>
+        <item quantity="other">%1$d liitettä oli jo poistettu tai ei enää kelpaa poistettavaksi. %2$d liitettä ei voitu poistaa. Voit valita loput tiedostot ja yrittää uudelleen.</item>
+    </plurals>
+</resources>

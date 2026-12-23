@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupSchedule__title">كۈنتەرتىپ ۋە ئېقىم ئىشلىتىش</string>
+    <string name="BarkupSchedule__chip_unmetered">پەقەت چەكلىمىسىز</string>
+    <string name="BarkupSchedule__chip_charging">توك قاچىلىغاندا</string>
+    <string name="BarkupSchedule__chip_hours">زاپاسلاش ۋاقتى</string>
+    <string name="BarkupSchedule__advanced">ئالىي شەرتلەر</string>
+    <string name="BarkupSchedule__start">%1$s دىن باشلاپ</string>
+    <string name="BarkupSchedule__end">%1$s غىچە</string>
+    <string name="BarkupSchedule__local">يېڭى يەرلىك زاپاسنى كۈتۈش</string>
+    <string name="BarkupSchedule__vpn">چەكلىمىسىز Wi-Fi دا چەكلىمىلىك VPN غا يول قوي</string>
+    <string name="BarkupSchedule__manual">قولدا زاپاسلاشمۇ سانلىق مەلۇمات چېكىڭىزگە ئەمەل قىلىدۇ ۋە يەرلىك زاپاسنىڭ تاماملىنىشىنى كۈتىدۇ.</string>
+    <string name="BarkupSchedule__waiting_window">زاپاسلاش ۋاقتىنى كۈتۈۋاتىدۇ</string>
+    <string name="BarkupSchedule__waiting_local">يەرلىك زاپاسنى كۈتۈۋاتىدۇ</string>
+    <string name="BarkupSchedule__waiting_power">توك مەنبەسىنى كۈتۈۋاتىدۇ</string>
+    <string name="BarkupSchedule__waiting_network">باغلىنىشنى كۈتۈۋاتىدۇ</string>
+    <string name="BarkupSchedule__waiting_metered">چەكلىمىسىز باغلىنىشنى كۈتۈۋاتىدۇ</string>
+</resources>

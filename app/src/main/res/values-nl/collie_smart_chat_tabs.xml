@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSmartTabs__other">Anders</string>
+    <string name="CollieSmartTabs__edit_catch_all_tab">Verzameltabblad bewerken</string>
+    <string name="CollieSmartTabs__all_chats_organized">Alle chats zijn geordend — elk gesprek hoort bij een van je tabbladen.</string>
+    <string name="CollieSmartTabs__catch_all_tab">Verzameltabblad</string>
+    <string name="CollieSmartTabs__mode_all_title">Alle chats</string>
+    <string name="CollieSmartTabs__mode_all_description">Toon altijd een tabblad met alle chats.</string>
+    <string name="CollieSmartTabs__mode_uncategorized_title">Alleen niet-geordende chats</string>
+    <string name="CollieSmartTabs__mode_uncategorized_description">Vervang “Alle chats” door een tabblad voor chats die bij geen enkel ander tabblad passen.</string>
+    <string name="CollieSmartTabs__tab_name">Tabbladnaam</string>
+    <string name="CollieSmartTabs__tab_name_count">%1$d / %2$d</string>
+    <string name="CollieSmartTabs__clear_tab_name">Tabbladnaam wissen</string>
+    <string name="CollieSmartTabs__save_error">Kon je tabblad niet opslaan. Probeer het opnieuw.</string>
+    <string name="CollieSmartTabs__hide_when_empty">Verbergen indien leeg</string>
+    <string name="CollieSmartTabs__hide_when_empty_description">Verberg dit tabblad automatisch als alle chats al in je andere tabbladen staan.</string>
+    <string name="CollieSmartTabs__unread_only_note">Tabbladen voor alleen ongelezen tellen niet als categorie, dus chats verdwijnen niet nadat je ze hebt gelezen.</string>
+    <string name="CollieSmartTabs__shows_every_chat">Toont elke chat</string>
+    <string name="CollieSmartTabs__uncategorized_hides_when_empty">Niet-geordende chats · Verbergt als het leeg is</string>
+    <string name="CollieSmartTabs__uncategorized_chats">Niet-geordende chats</string>
+    <string name="CollieSmartTabs__hidden_zero">Verborgen (0)</string>
+    <string name="CollieSmartTabs__summary_separator">" · "</string>
+    <string name="CollieSmartTabs__summary_direct">Directe berichten</string>
+    <string name="CollieSmartTabs__summary_groups">Groepen</string>
+    <string name="CollieSmartTabs__summary_groups_max">Groepen (≤ %1$d)</string>
+    <string name="CollieSmartTabs__summary_groups_min">Groepen (%1$d+)</string>
+    <string name="CollieSmartTabs__summary_groups_range">Groepen (%1$d–%2$d)</string>
+    <string name="CollieSmartTabs__summary_included">+%1$d opgenomen</string>
+    <string name="CollieSmartTabs__summary_excluded">−%1$d uitgesloten</string>
+    <string name="CollieSmartTabs__summary_unread_only">Alleen ongelezen</string>
+    <string name="CollieSmartTabs__automatic_rules">Automatische regels</string>
+    <string name="CollieSmartTabs__advanced_rules">Uitgebreide regels</string>
+    <string name="CollieSmartTabs__simple_rules">Eenvoudige regels</string>
+    <string name="CollieSmartTabs__direct_messages">Directe berichten</string>
+    <string name="CollieSmartTabs__group_chats">Groepschats</string>
+    <string name="CollieSmartTabs__groups_none">Geen</string>
+    <string name="CollieSmartTabs__groups_all">Alle groepen</string>
+    <string name="CollieSmartTabs__groups_small">Kleine groepen</string>
+    <string name="CollieSmartTabs__groups_large">Grote groepen</string>
+    <string name="CollieSmartTabs__groups_custom">Aangepast bereik</string>
+    <string name="CollieSmartTabs__up_to">Tot</string>
+    <string name="CollieSmartTabs__members">leden</string>
+    <string name="CollieSmartTabs__or_more_members">of meer leden</string>
+    <string name="CollieSmartTabs__min">Min</string>
+    <string name="CollieSmartTabs__max">Max</string>
+    <string name="CollieSmartTabs__error_below_minimum">Vul 2 of meer leden in</string>
+    <string name="CollieSmartTabs__error_min_above_max">Het minimum mag niet hoger zijn dan het maximum</string>
+    <plurals name="CollieSmartTabs__matches_d_chats">
+        <item quantity="one">Komt overeen met %1$d chat (direct: %2$d, groepen: %3$d)</item>
+        <item quantity="other">Komt overeen met %1$d chats (direct: %2$d, groepen: %3$d)</item>
+    </plurals>
+    <string name="CollieSmartTabs__always_include">Altijd opnemen</string>
+    <string name="CollieSmartTabs__always_include_description">Neem specifieke chats op, ook als ze niet aan de regels hierboven voldoen.</string>
+    <string name="CollieSmartTabs__always_exclude">Altijd uitsluiten</string>
+    <string name="CollieSmartTabs__always_exclude_description">Sluit specifieke chats uit, ook als ze aan de regels hierboven voldoen.</string>
+    <string name="CollieSmartTabs__filters">Filters</string>
+</resources>

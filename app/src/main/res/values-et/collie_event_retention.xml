@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TimerNoticeRetention__title">Taimeri muutmise teated</string>
+    <string name="TimerNoticeRetention__description">See kehtib ainult uutele teadetele selles seadmes. Taimeri välja lülitav teade kasutab eelmist taimerit.</string>
+    <string name="TimerNoticeRetention__device_default">Kasuta seadme vaikesätet</string>
+    <string name="TimerNoticeRetention__device_default_summary">Kasuta seadme vaikesätet · %1$s</string>
+    <string name="TimerNoticeRetention__device_default_short">Vaikimisi</string>
+    <string name="TimerNoticeRetention__keep">Säilita teated</string>
+    <string name="TimerNoticeRetention__keep_short">Säilita</string>
+    <string name="TimerNoticeRetention__expire">Kustuta teated automaatselt</string>
+    <string name="TimerNoticeRetention__expire_short">Aegu</string>
+</resources>

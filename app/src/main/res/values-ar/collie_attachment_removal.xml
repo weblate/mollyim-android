@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieAttachmentRemoval_action">إزالة المرفقات والاحتفاظ بالرسائل</string>
+    <string name="CollieAttachmentRemoval_short_action">إزالة الملفات</string>
+    <string name="CollieAttachmentRemoval_confirm">هل تريد إزالة المرفقات؟</string>
+    <plurals name="CollieAttachmentRemoval_confirmation">
+        <item quantity="zero">هل تريد إزالة هذه المرفقات (%1$d) من رسائلها على هذا الجهاز؟ ستبقى الرسائل والنصوص والتفاعلات مع علامة تشير إلى إزالة المرفق.\n\nلا يمكن التراجع عن هذا الإجراء هنا. وتبقى النسخ الموجودة على الأجهزة الأخرى وفي الرسائل الأخرى وسجل التعديلات والنسخ الاحتياطية الحالية محفوظة.</item>
+        <item quantity="one">هل تريد إزالة هذا المرفق من رسالته على هذا الجهاز؟ ستبقى الرسالة والنص والتفاعلات مع علامة تشير إلى إزالة المرفق.\n\nلا يمكن التراجع عن هذا الإجراء هنا. وتبقى النسخ الموجودة على الأجهزة الأخرى وفي الرسائل الأخرى وسجل التعديلات والنسخ الاحتياطية الحالية محفوظة.</item>
+        <item quantity="two">هل تريد إزالة هذين المرفقين من رسائلهما على هذا الجهاز؟ ستبقى الرسائل والنصوص والتفاعلات مع علامة تشير إلى إزالة المرفق.\n\nلا يمكن التراجع عن هذا الإجراء هنا. وتبقى النسخ الموجودة على الأجهزة الأخرى وفي الرسائل الأخرى وسجل التعديلات والنسخ الاحتياطية الحالية محفوظة.</item>
+        <item quantity="few">هل تريد إزالة هذه المرفقات الـ %1$d من رسائلها على هذا الجهاز؟ ستبقى الرسائل والنصوص والتفاعلات مع علامات تشير إلى إزالة المرفق.\n\nلا يمكن التراجع عن هذا الإجراء هنا. وتبقى النسخ الموجودة على الأجهزة الأخرى وفي الرسائل الأخرى وسجل التعديلات والنسخ الاحتياطية الحالية محفوظة.</item>
+        <item quantity="many">هل تريد إزالة %1$d مرفقًا من رسائلها على هذا الجهاز؟ ستبقى الرسائل والنصوص والتفاعلات مع علامات تشير إلى إزالة المرفق.\n\nلا يمكن التراجع عن هذا الإجراء هنا. وتبقى النسخ الموجودة على الأجهزة الأخرى وفي الرسائل الأخرى وسجل التعديلات والنسخ الاحتياطية الحالية محفوظة.</item>
+        <item quantity="other">هل تريد إزالة %1$d مرفق من رسائلها على هذا الجهاز؟ ستبقى الرسائل والنصوص والتفاعلات مع علامات تشير إلى إزالة المرفق.\n\nلا يمكن التراجع عن هذا الإجراء هنا. وتبقى النسخ الموجودة على الأجهزة الأخرى وفي الرسائل الأخرى وسجل التعديلات والنسخ الاحتياطية الحالية محفوظة.</item>
+    </plurals>
+    <string name="CollieAttachmentRemoval_remove">إزالة المرفقات</string>
+    <string name="CollieAttachmentRemoval_progress">جارٍ إزالة المرفقات</string>
+    <string name="CollieAttachmentRemoval_complete">تم الاحتفاظ بالرسائل</string>
+    <string name="CollieAttachmentRemoval_partial">تم الاحتفاظ ببعض المرفقات</string>
+    <string name="CollieAttachmentRemoval_error">تعذّرت إزالة المرفقات</string>
+    <string name="CollieAttachmentRemoval_result">تمّت إزالة %1$d من أصل %2$d مرفق. تم الاحتفاظ برسائلك ونصوصك.</string>
+    <string name="CollieAttachmentRemoval_skipped">سبق إزالة %1$d من المرفقات أو لم تعد مؤهَّلة. وتعذّرت إزالة %2$d. يمكنك تحديد الملفات المتبقية والمحاولة مُجدَّدًا.</string>
+    <string name="CollieAttachmentRemoval_removed">تمّت إزالة المرفق</string>
+    <string name="CollieAttachmentRemoval_removed_short">مُزال</string>
+    <string name="CollieAttachmentRemoval_interrupted">توقّفت العملية</string>
+    <string name="CollieAttachmentRemoval_interrupted_message">توقّفت العملية قبل عرض نتيجتها. قد تكون بعض العناصر قد أُزيلت بالفعل. تحقّق من الوسائط المتبقية قبل المحاولة مُجدَّدًا.</string>
+    <string name="CollieAttachmentRemoval_removed_explanation">أُزيل هذا المرفق من هذه الرسالة على هذا الجهاز. وتم الاحتفاظ بالرسالة والنص.</string>
+    <string name="CollieAttachmentRemoval_unavailable">لا يمكن إزالة هذا المرفق الآن. لم تتغيّر رسالته.</string>
+    <string name="CollieAttachmentRemoval_success">تمّت إزالة المرفق. والرسالة والنص محفوظان.</string>
+    <string name="CollieAttachmentRemoval_delete_error">تعذّر حذف بعض العناصر. تحقّق من الوسائط المتبقية قبل المحاولة مُجدَّدًا.</string>
+</resources>

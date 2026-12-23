@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CallPermissions__calling_restricted">Звонки недоступны при текущих разрешениях. Проверьте раздел «Настройки → Collie → Усиленная защита → Звонки».</string>
+    <string name="CallPermissions__calling_disabled_on_device">Звонки отключены на этом устройстве</string>
+    <string name="CallPermissions__starting_call">Начало звонка…</string>
+</resources>

@@ -12,6 +12,7 @@
     <string name="CollieSettings__deleted_message_cleanup_description">Clean up this device’s chat database sooner after messages are deleted or expire. This does not guarantee erasure or remove copies from existing backups or other devices.</string>
     <string name="UsbLockSettings__title">USB lock</string>
     <string name="UsbLockSettings__summary">Choose which USB connections lock Collie.</string>
+    <!-- "They" are the USB events. This does not lock Collie when Collie starts. -->
     <string name="UsbLockSettings__description">Select the events that should lock Collie when they start. Leave every option unchecked to turn USB lock off. Android may report several of these events for one cable, and support varies by device.</string>
     <string name="UsbLockSettings__requires_passphrase">Set up an app passphrase in Privacy settings to use USB lock.</string>
     <string name="UsbLockSettings__setup_passphrase_title">Passphrase lock required</string>
@@ -56,6 +57,7 @@
     <string name="UsbLockSettings__host_audio">Audio-only devices</string>
     <string name="UsbLockSettings__host_audio_description">Digital USB-C headphones and USB audio adapters. Passive analog adapters are not reported by Android.</string>
     <string name="CollieSettings__protect_backup_key">Protect backup recovery key</string>
+    <!-- Phone authentication: unlocking with this phone's fingerprint, face or screen lock. Not a call or text message. -->
     <string name="CollieSettings__protect_backup_key_description">Require phone authentication to view or change the recovery key used by encrypted backups.</string>
     <string name="CollieSettings__recovery_pin_guard">Require PIN for recovery changes</string>
     <string name="CollieSettings__recovery_pin_guard_description">Require your current PIN to change or disable it in this app, and to turn this setting on or off. Remember your PIN: Forgot PIN cannot bypass this check. Disabling the PIN also turns off this setting. This protects only this app; copied recovery credentials can still be used directly with the service.</string>

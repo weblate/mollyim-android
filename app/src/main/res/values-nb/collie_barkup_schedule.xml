@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupSchedule__title">Tidsplan og databruk</string>
+    <string name="BarkupSchedule__chip_unmetered">Uten datagrense</string>
+    <string name="BarkupSchedule__chip_charging">Under lading</string>
+    <string name="BarkupSchedule__chip_hours">Kopieringstid</string>
+    <string name="BarkupSchedule__advanced">Avanserte vilkår</string>
+    <string name="BarkupSchedule__start">Fra %1$s</string>
+    <string name="BarkupSchedule__end">Frem til %1$s</string>
+    <string name="BarkupSchedule__local">Vent på ny lokal sikkerhetskopi</string>
+    <string name="BarkupSchedule__vpn">Tillat VPN med datagrense over Wi-Fi uten datagrense</string>
+    <string name="BarkupSchedule__manual">Manuelle sikkerhetskopier følger fortsatt datagrensene dine og venter til lokale sikkerhetskopier er ferdige.</string>
+    <string name="BarkupSchedule__waiting_window">Venter på kopieringstid</string>
+    <string name="BarkupSchedule__waiting_local">Venter på lokal sikkerhetskopi</string>
+    <string name="BarkupSchedule__waiting_power">Venter på strøm</string>
+    <string name="BarkupSchedule__waiting_network">Venter på tilkobling</string>
+    <string name="BarkupSchedule__waiting_metered">Venter på nett uten datagrense</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupFolderChange__changed">يېڭى زاپاسلار بۇ ھۆججەت قىسقۇچتا ساقلىنىدۇ. بۇرۇنقى زاپاسلار كونا قىسقۇچتا قالىدۇ.</string>
+    <string name="BackupFolderChange__changed_round_sync">يېڭى زاپاسلار بۇ ھۆججەت قىسقۇچتا ساقلىنىدۇ. بۇرۇنقى زاپاسلار كونا قىسقۇچتا قالىدۇ. يېڭى قىسقۇچتىن كۆچۈرۈش ئۈچۈن Round Sync ۋەزىپىڭىزنى يېڭىلاڭ.</string>
+    <string name="BackupFolderChange__failed">Collie بۇ ھۆججەت قىسقۇچقا ساقلىيالمايدۇ. زاپاس ھۆججەت قىسقۇچىڭىز ئۆزگەرمىدى.</string>
+</resources>

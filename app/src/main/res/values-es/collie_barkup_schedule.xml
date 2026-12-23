@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupSchedule__title">Horario y uso de datos</string>
+    <string name="BarkupSchedule__chip_unmetered">Sin uso medido</string>
+    <string name="BarkupSchedule__chip_charging">Al cargar</string>
+    <string name="BarkupSchedule__chip_hours">Horario</string>
+    <string name="BarkupSchedule__advanced">Condiciones avanzadas</string>
+    <string name="BarkupSchedule__start">Desde %1$s</string>
+    <string name="BarkupSchedule__end">Hasta %1$s</string>
+    <string name="BarkupSchedule__local">Esperar una copia local nueva</string>
+    <string name="BarkupSchedule__vpn">Permitir VPN con uso medido en Wi-Fi sin uso medido</string>
+    <string name="BarkupSchedule__manual">Las copias manuales también siguen tus límites de datos y esperan a que terminen las copias locales.</string>
+    <string name="BarkupSchedule__waiting_window">Esperando el horario de copia</string>
+    <string name="BarkupSchedule__waiting_local">Esperando una copia local</string>
+    <string name="BarkupSchedule__waiting_power">Esperando conexión eléctrica</string>
+    <string name="BarkupSchedule__waiting_network">Esperando conexión</string>
+    <string name="BarkupSchedule__waiting_metered">Esperando una conexión sin uso medido</string>
+</resources>

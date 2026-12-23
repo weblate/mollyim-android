@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceTranscription__model_busy">Modelul se configurează. Revino în curând.</string>
+    <string name="CollieVoiceTranscription__transcribe">Transcrie nota vocală</string>
+    <string name="CollieVoiceTranscription__transcribe_short">Transcrie</string>
+    <string name="CollieVoiceTranscription__install_model">Instalează modelul de transcriere</string>
+    <string name="CollieVoiceTranscription__install_model_short">Instalează model</string>
+    <string name="CollieVoiceTranscription__install_model_description">Instalează un model pe dispozitiv pentru transcrierea notelor vocale</string>
+    <string name="CollieVoiceTranscription__model_sheet_title">Transcrieri pe dispozitiv</string>
+    <string name="CollieVoiceTranscription__installing_model">Se instalează modelul…</string>
+    <string name="CollieVoiceTranscription__activating_model">Se activează modelul…</string>
+    <string name="CollieVoiceTranscription__checking_model">Se verifică modelul…</string>
+    <string name="CollieVoiceTranscription__model_choice_description">Descarcă modelul sau selectează fișierul modelului vocal urmat de fișierul pentru detectarea vocii.</string>
+    <string name="CollieVoiceTranscription__model_attribution">Recunoaștere vocală: tinyasr de dkaraush și contribuitori, GPL-3.0-or-later. Detectarea activității vocale: Silero VAD. Fișa modelului: https://huggingface.co/TelegramMessenger/TinyASR</string>
+    <string name="CollieVoiceTranscription__download_model">Descarcă modelul</string>
+    <string name="CollieVoiceTranscription__import_model">Selectează fișierele modelului</string>
+    <string name="CollieVoiceTranscription__model_paused">Descărcarea modelului în pauză</string>
+    <string name="CollieVoiceTranscription__pause">Pauză</string>
+    <string name="CollieVoiceTranscription__resume">Reia</string>
+    <string name="CollieVoiceTranscription__cancel_model_install">Anulează instalarea modelului</string>
+    <string name="CollieVoiceTranscription__model_unavailable">Modelul de transcriere nu este disponibil.</string>
+    <string name="CollieVoiceTranscription__manage_model">Gestionează modelul</string>
+    <string name="CollieVoiceTranscription__transcribing">Se transcrie nota vocală…</string>
+    <string name="CollieVoiceTranscription__transcribing_short">Se transcrie…</string>
+    <string name="CollieVoiceTranscription__streaming_transcript">Transcriere în desfășurare</string>
+    <string name="CollieVoiceTranscription__cancel">Anulează</string>
+    <string name="CollieVoiceTranscription__failed">Transcrierea nu a putut fi finalizată.</string>
+    <string name="CollieVoiceTranscription__retry">Încearcă din nou</string>
+    <string name="CollieVoiceTranscription__transcript">Transcriere</string>
+    <string name="CollieVoiceTranscription__time_markers">Arată marcaje de timp</string>
+    <string name="CollieVoiceTranscription__copy">Copiază</string>
+    <string name="CollieVoiceTranscription__copied">Copiat</string>
+    <string name="CollieVoiceTranscription__copy_transcript">Copiază transcrierea completă</string>
+    <string name="CollieVoiceTranscription__expand">Extinde transcrierea</string>
+    <string name="CollieVoiceTranscription__collapse">Restrânge transcrierea</string>
+    <string name="CollieVoiceTranscription__show_more">Arată transcrierea completă</string>
+    <string name="CollieVoiceTranscription__show_more_short">Mai mult</string>
+    <string name="CollieVoiceTranscription__show_less_short">Mai puțin</string>
+    <string name="CollieVoiceTranscription__seek_at">Derulează audio la %1$s</string>
+    <string name="CollieVoiceTranscription__playing_segment">Se redă acum</string>
+    <string name="CollieVoiceTranscription__expanded_state">Extinsă</string>
+    <string name="CollieVoiceTranscription__collapsed_state">Restrânsă</string>
+    <string name="CollieVoiceTranscription__no_speech">Nu a fost detectată voce</string>
+</resources>

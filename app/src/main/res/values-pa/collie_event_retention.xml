@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TimerNoticeRetention__title">ਟਾਈਮਰ ਬਦਲਣ ਦੀਆਂ ਸੂਚਨਾਵਾਂ</string>
+    <string name="TimerNoticeRetention__description">ਇਹ ਸਿਰਫ਼ ਇਸ ਡਿਵਾਈਸ ਦੀਆਂ ਨਵੀਆਂ ਸੂਚਨਾਵਾਂ \'ਤੇ ਲਾਗੂ ਹੁੰਦਾ ਹੈ। ਟਾਈਮਰ ਬੰਦ ਕਰਨ ਵਾਲੀ ਸੂਚਨਾ ਪਿਛਲਾ ਟਾਈਮਰ ਵਰਤਦੀ ਹੈ।</string>
+    <string name="TimerNoticeRetention__device_default">ਡਿਵਾਈਸ ਡਿਫ਼ਾਲਟ ਵਰਤੋ</string>
+    <string name="TimerNoticeRetention__device_default_summary">ਡਿਵਾਈਸ ਡਿਫ਼ਾਲਟ ਵਰਤੋ · %1$s</string>
+    <string name="TimerNoticeRetention__device_default_short">ਡਿਫ਼ਾਲਟ</string>
+    <string name="TimerNoticeRetention__keep">ਸੂਚਨਾਵਾਂ ਰੱਖੋ</string>
+    <string name="TimerNoticeRetention__keep_short">ਰੱਖੋ</string>
+    <string name="TimerNoticeRetention__expire">ਸੂਚਨਾਵਾਂ ਆਟੋ-ਮਿਟਾਓ</string>
+    <string name="TimerNoticeRetention__expire_short">ਮਿਆਦ ਖ਼ਤਮ</string>
+</resources>

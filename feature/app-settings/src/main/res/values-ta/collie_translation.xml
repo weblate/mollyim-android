@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__offline_translation">ஆஃப்லைன் மொழிபெயர்ப்பு</string>
+    <string name="CollieSettings__offline_translation_summary">Collieglot மூலம் இச்சாதனத்தில் உள்வரும் செய்திகளை மொழிபெயர்.</string>
+</resources>

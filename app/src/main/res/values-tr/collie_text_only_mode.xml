@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ChatTextOnlyMode__title">Yalnızca metin modu</string>
+    <string name="ChatTextOnlyMode__description">Otomatik medya indirmeyi engelle, medya açmadan önce onay iste ve ek ile sesli not denetimlerini gizle.</string>
+    <string name="ChatTextOnlyMode__composer_hint">Yalnızca metin mesajı</string>
+    <string name="ChatTextOnlyMode__confirm_download_title">Yalnızca metin sohbetinde medya indirilsin mi?</string>
+    <string name="ChatTextOnlyMode__confirm_download_message">Medyanın otomatik indirilmesini veya kodunun çözülmesini önlemek için bu sohbette yalnızca metin modu açık. Bu ek yine de indirilsin mi?</string>
+    <string name="ChatTextOnlyMode__confirm_download_action">İndir</string>
+    <string name="ChatTextOnlyMode__confirm_open_title">Yalnızca metin sohbetinde medya açılsın mı?</string>
+    <string name="ChatTextOnlyMode__confirm_open_message">Medya kod çözmeyi azaltmak için bu sohbette yalnızca metin modu açık. Bu medya yine de açılsın mı?</string>
+    <string name="ChatTextOnlyMode__confirm_open_action">Aç</string>
+    <string name="ChatTextOnlyMode__media_blocked_toast">Bu sohbette yalnızca metin modu açık.</string>
+</resources>

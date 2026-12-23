@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="network_privacy_inline__not_checked">Még nem futott kapcsolatteszt.</string>
+    <string name="network_privacy_inline__checking">Kapcsolat ellenőrzése…</string>
+    <string name="network_privacy_inline__checking_through_proxy">Ellenőrzés a beállított proxyn keresztül…</string>
+    <string name="network_privacy_inline__test_succeeded">A kapcsolatteszt sikerült.</string>
+    <string name="network_privacy_inline__test_failed">A kapcsolatteszt sikertelen. Ellenőrizd a hálózati és proxybeállításokat.</string>
+    <string name="network_privacy_inline__proxy_not_configured">Nincs beállított proxy</string>
+    <string name="network_privacy_inline__proxy_orbot_configured">Orbot beállítva</string>
+    <string name="network_privacy_inline__proxy_socks5_configured">SOCKS5 beállítva: %1$s:%2$d</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__offline_translation">Dịch ngoại tuyến</string>
+    <string name="CollieSettings__offline_translation_summary">Dịch tin nhắn đến trên thiết bị này bằng Collieglot.</string>
+</resources>

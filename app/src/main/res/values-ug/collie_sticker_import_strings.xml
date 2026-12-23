@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StickerImport_create">چاپلاق بولىقى قۇر</string>
+    <string name="StickerImport_title">بولاق نامى</string>
+    <string name="StickerImport_author">ئاپتور</string>
+    <string name="StickerImport_emoji">%1$d-چاپلاقنىڭ چىراي ئىپادىسى</string>
+    <string name="StickerImport_publish">بولاقنى يۈكلە</string>
+    <string name="StickerImport_uploading">چاپلاق بولىقىنى يۈكلەۋاتىدۇ…</string>
+    <string name="StickerImport_created">چاپلاق بولىقى يۈكلەندى.</string>
+    <string name="StickerImport_failed">چاپلاق بولىقىنى يۈكلىيەلمىدى. قايتا سىناڭ.</string>
+    <string name="StickerImport_invalid_selection">تاللانغان سۈرەتلەرنى ئىشلىتەلمىدى. ئەڭ كۆپ 200 ھەرىكەتسىز PNG ياكى WebP سۈرىتى تاللاڭ.</string>
+</resources>

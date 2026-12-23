@@ -20,6 +20,7 @@
     <string name="SettingsBackup__included">Already included in your V2 backup</string>
     <string name="SettingsBackup__export_help">Choose what to save in a separate .collie-settings file. You’ll create a passphrase next.</string>
     <string name="SettingsBackup__auto_help">Save a separate encrypted file alongside each V2 backup. Your recovery key protects this copy. You’ll review these settings before restoring them.</string>
+    <!-- "Clear" means untick every category. Nothing is deleted. -->
     <string name="SettingsBackup__auto_stop">Clear all categories to stop future copies. Existing files stay in the backup folder.</string>
     <string name="SettingsBackup__auto_saved">Automatic copies updated</string>
     <string name="SettingsBackup__auto_stopped">Automatic copies off</string>
@@ -109,6 +110,7 @@
     <string name="SettingsBackup__inactivity">Inactivity lock</string>
     <string name="SettingsBackup__usb">USB lock</string>
     <string name="SettingsBackup__policy">Passphrase lock</string>
+    <!-- Biometric unlock, and notifications while Collie itself is locked -->
     <string name="SettingsBackup__biometric">Biometrics and lock notifications</string>
     <string name="SettingsBackup__auth">Backup key authentication</string>
     <string name="SettingsBackup__network">Proxy and delivery</string>
@@ -124,6 +126,7 @@
     <string name="SettingsBackup__seconds">Timeout (seconds)</string>
     <string name="SettingsBackup__screenOff">Lock when screen turns off</string>
     <string name="SettingsBackup__biometric_lock">Biometric lock</string>
+    <!-- Whether Collie notifies about new messages while Collie itself is locked. Not the lock screen of the phone. -->
     <string name="SettingsBackup__lockNotifications">Lock notifications</string>
     <string name="SettingsBackup__proxy">Proxy</string>
     <string name="SettingsBackup__delivery">Notification delivery</string>

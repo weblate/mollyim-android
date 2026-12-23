@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupProgress__last">Senaste slutförda säkerhetskopia · %1$s</string>
+    <string name="BarkupProgress__reused_caption">%1$s redan lagrat på datorn</string>
+    <string name="BarkupProgress__increment">Ny media · %1$s av %2$s</string>
+    <string name="BarkupProgress__finishing">Slutför säkerhetskopiering…</string>
+    <string name="BarkupProgress__offline">Kan inte nås</string>
+    <string name="BarkupProgress__online_short">Online</string>
+    <string name="BarkupProgress__online_via">Online via %1$s</string>
+    <string name="BarkupProgress__missing">Säkerhetskopieringen stoppades. Viss vald media är inte tillgänglig på den här telefonen. Hämta den eller välj mindre media och försök igen.</string>
+</resources>

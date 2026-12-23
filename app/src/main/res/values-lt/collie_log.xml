@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieLog__title">Projekto žurnalas</string>
+    <string name="CollieWhatsNew__tab_this_update">Šis atnaujinimas</string>
+    <string name="CollieWhatsNew__tab_project_log">Projekto žurnalas</string>
+    <string name="CollieWhatsNew__see_project_log">Visi pakeitimai</string>
+    <string name="CollieLog__intro">Šios programėlės pakeitimai, naujausi viršuje.</string>
+    <string name="CollieLog__development_build">Kūrimo versija</string>
+    <string name="CollieLog__unavailable">Šios versijos leidimo pastabos nepasiekiamos.</string>
+    <string name="CollieLog__no_changes">Šiai versijai pakeitimų nenurodyta.</string>
+    <string name="CollieLog__your_version">Jūsų versija</string>
+    <plurals name="CollieLog__changes">
+        <item quantity="one">%1$d pakeitimas</item>
+        <item quantity="few">%1$d pakeitimai</item>
+        <item quantity="many">%1$d pakeitimo</item>
+        <item quantity="other">%1$d pakeitimų</item>
+    </plurals>
+    <string name="CollieLog__expand">Rodyti pakeitimus</string>
+    <string name="CollieLog__collapse">Slėpti pakeitimus</string>
+    <string name="CollieLog__details_on_github">Išsamiau „GitHub“</string>
+    <string name="CollieLog__links_note">Išsami informacija atveriama „GitHub“ jūsų naršyklėje, kuri nenaudoja „Collie“ įgaliotojo serverio.</string>
+    <string name="CollieLog__topic_setup">Sąranka</string>
+    <string name="CollieLog__topic_push">Tiesioginiai</string>
+    <string name="CollieLog__topic_notifications">Pranešimai</string>
+    <string name="CollieLog__topic_backups">Atsarginės kopijos</string>
+    <string name="CollieLog__topic_privacy">Privatumas</string>
+    <string name="CollieLog__topic_security">Sauga</string>
+    <string name="CollieLog__topic_updates">Atnaujinimai</string>
+    <string name="CollieLog__topic_settings">Nustatymai</string>
+    <string name="CollieLog__topic_devices">Susieti įrenginiai</string>
+    <string name="CollieLog__topic_look">Išvaizda</string>
+    <string name="CollieLog__topic_signal">Signal</string>
+    <string name="CollieLog__topic_fixes">Pataisymai</string>
+</resources>

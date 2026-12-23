@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RecoveryPinGuard__enter_current_pin">現在のPINを入力してください</string>
+    <string name="RecoveryPinGuard__incorrect_pin">PINが違います</string>
+    <string name="RecoveryPinGuard__no_pin">現在のPINがこの端末に設定され利用可能である必要があります。</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceNoteRecording__pause">השהיית הקלטה</string>
+    <string name="CollieVoiceNoteRecording__resume">המשך הקלטה</string>
+    <string name="CollieVoiceNoteRecording__paused_badge">מושהה</string>
+    <string name="CollieVoiceNoteRecording__paused">ההקלטה הושהתה</string>
+    <string name="CollieVoiceNoteRecording__recording">מקליט הודעה קולית</string>
+</resources>

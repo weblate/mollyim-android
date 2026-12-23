@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieHowlDebugLog__upload_action">Зашифроване надсилання</string>
+    <string name="CollieHowlDebugLog__dialog_title">Зашифроване надсилання журналу</string>
+    <string name="CollieHowlDebugLog__dialog_message">Очищений журнал налагодження стискається gzip і шифрується на цьому пристрої за допомогою age v1 (X25519) перед надсиланням до скриньки Collie Howl (макс. 5 MiB).</string>
+    <string name="CollieHowlDebugLog__endpoint_hint">URL скриньки (HTTPS)</string>
+    <string name="CollieHowlDebugLog__recipient_hint">Публічний ключ отримувача age (age1…)</string>
+    <string name="CollieHowlDebugLog__key_id_hint">ID ключа (необов\'язково; типово — отримувач)</string>
+    <string name="CollieHowlDebugLog__upload_confirm">Зашифрувати й надіслати</string>
+    <string name="CollieHowlDebugLog__receipt_title">Зашифрований журнал надіслано</string>
+    <string name="CollieHowlDebugLog__receipt_subtitle">Спливає %1$s · %2$s</string>
+    <string name="CollieHowlDebugLog__copy_id">Копіювати ID</string>
+    <string name="CollieHowlDebugLog__copy_receipt">Копіювати деталі</string>
+    <string name="CollieHowlDebugLog__clipboard_id_label">ID квитанції журналу Howl</string>
+    <string name="CollieHowlDebugLog__clipboard_details_label">Квитанція журналу Howl</string>
+    <string name="CollieHowlDebugLog__error_invalid_config">Введіть дійсну HTTPS-адресу скриньки, публічний ключ age1… та ID ключа.</string>
+    <string name="CollieHowlDebugLog__error_too_large">Зашифрований журнал перевищує ліміт 5 MiB. Збережіть або поділіться ним локально.</string>
+    <string name="CollieHowlDebugLog__error_redirect">Надсилання відхилено: URL скриньки повернув перенаправлення HTTP.</string>
+    <string name="CollieHowlDebugLog__error_rate_limited">Скринька обмежила частоту запитів. Зачекайте і повторіть спробу.</string>
+    <string name="CollieHowlDebugLog__error_quota">Сховище скриньки заповнене. Збережіть або поділіться журналом локально.</string>
+    <string name="CollieHowlDebugLog__error_network">Не вдалося підключитися до скриньки з налаштуваннями мережі Collie. Повторіть спробу.</string>
+    <string name="CollieHowlDebugLog__error_upload">Не вдалося надіслати зашифрований журнал. Перевірте дані скриньки і спробуйте ще раз.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupAdmission__refresh_membership">メンバーを確認</string>
+    <string name="MessageRequestBottomView_group_admission_checking">グループ招待の設定により、メンバーを確認するまでこのグループは保留されています。参加前に「メンバーを確認」で参加者を確認してください。</string>
+    <string name="MessageRequestBottomView_group_admission_review">グループ招待の設定により、このグループは確認のため保留されました。承諾すると参加し、名前とプロフィール写真をメンバーに共有します。</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ManageStorageSettings__expire_timer_notices">Hapus otomatis info ubah pengatur waktu</string>
+    <string name="ManageStorageSettings__expire_timer_notices_description">Di perangkat ini, pemberitahuan baru kedaluwarsa setelah pengatur waktu yang diumumkan. Pemberitahuan yang mematikan pengatur waktu memakai pengatur waktu sebelumnya. Anda dapat mengubah ini di setiap obrolan.</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="PrivacySettingsScreen__screen_off_lock">Bloquear após desligar o ecrã</string>
+    <string name="PrivacySettingsScreen__app_inactivity_lock">Bloquear após inatividade do Collie</string>
+    <string name="PrivacySettingsScreen__screen_off_timeout">Tempo após desligar o ecrã</string>
+    <string name="PrivacySettingsScreen__app_inactivity_timeout">Tempo limite de inatividade da app</string>
+    <string name="PrivacySettingsScreen__lock_immediately">Imediato</string>
+    <string name="PrivacySettingsScreen__seconds">Segundos</string>
+    <string name="PrivacySettingsScreen__timeout_seconds">%1$d segundos</string>
+</resources>

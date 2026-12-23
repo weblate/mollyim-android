@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieDebugLog__info_banner">Zapisz kopię dziennika debugowania. Jeśli chcesz, możesz ją udostępnić pomocy Collie.</string>
+    <string name="CollieDebugLog__open_support">Otwórz pomoc Collie</string>
+    <string name="CollieDebugLog__save_button">Zapisz dziennik</string>
+    <string name="CollieDebugLog__share_button">Udostępnij</string>
+    <string name="CollieDebugLog__saved_title">Zapisano dziennik</string>
+    <string name="CollieDebugLog__saved_subtitle">%1$s · %2$s</string>
+    <string name="CollieDebugLog__open_file">Otwórz</string>
+    <string name="CollieDebugLog__copy_name">Kopiuj nazwę</string>
+    <string name="CollieDebugLog__copied">Skopiowano</string>
+    <string name="CollieDebugLog__error_save">Nie udało się zapisać dziennika debugowania. Spróbuj ponownie.</string>
+    <string name="CollieDebugLog__error_share">Nie udało się przygotować dziennika do udostępnienia. Spróbuj ponownie.</string>
+    <string name="CollieDebugLog__error_no_text_viewer">Brak zainstalowanej aplikacji do otwierania plików tekstowych.</string>
+    <string name="CollieDebugLog__error_no_browser">Brak zainstalowanej przeglądarki do otwarcia pomocy Collie.</string>
+    <string name="CollieDebugLog__dismiss_error">Odrzuć</string>
+    <string name="CollieDebugLog__share_chooser_title">Udostępnij dziennik</string>
+    <string name="CollieDebugLog__email_chooser_title">Wyślij wiadomość do pomocy</string>
+    <string name="CollieDebugLog__clipboard_label">Nazwa dziennika</string>
+    <string name="CollieDebugLog__self_verification_title">Automatyczna weryfikacja klucza jest obecnie niedostępna</string>
+    <string name="CollieDebugLog__self_verification_body">Nie udało się ukończyć automatycznej weryfikacji klucza na tym urządzeniu. Otwórz lokalny dziennik debugowania, aby sprawdzić szczegóły diagnostyczne, lub skontaktuj się z pomocą Collie.</string>
+    <string name="CollieDebugLog__open_debug_log">Otwórz dziennik</string>
+    <string name="CollieDebugLog__no_thanks">Nie, dziękuję</string>
+    <string name="CollieDebugLog__contact_support_title">Dziennik debugowania</string>
+    <string name="CollieDebugLog__contact_support_body">Zapisz kopię dziennika debugowania. Jeśli chcesz, możesz ją udostępnić pomocy Collie.</string>
+    <string name="CollieDebugLog__help_include_local_log_note">Dziennik debugowania zostaje na tym urządzeniu, dopóki go nie udostępnisz.</string>
+    <string name="CollieDebugLog__help_email_debug_log_attached">Dołączono dziennik debugowania: %1$s</string>
+    <string name="CollieDebugLog__help_could_not_prepare_log">Nie udało się przygotować dziennika. Możesz go zapisać w Pomoc &gt; Dziennik debugowania.</string>
+</resources>

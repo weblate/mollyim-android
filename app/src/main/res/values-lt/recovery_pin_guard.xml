@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RecoveryPinGuard__enter_current_pin">Įveskite dabartinį PIN kodą</string>
+    <string name="RecoveryPinGuard__incorrect_pin">Neteisingas PIN</string>
+    <string name="RecoveryPinGuard__no_pin">Šiame įrenginyje turi būti nustatytas ir pasiekiamas dabartinis PIN kodas.</string>
+</resources>

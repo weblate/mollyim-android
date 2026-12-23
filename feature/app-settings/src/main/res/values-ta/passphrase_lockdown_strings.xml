@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="PrivacySettingsScreen__screen_off_lock">திரை அணைந்த பின் பூட்டு</string>
+    <string name="PrivacySettingsScreen__app_inactivity_lock">Collie செயலற்ற நிலைப் பூட்டு</string>
+    <string name="PrivacySettingsScreen__screen_off_timeout">திரை அணைப்பு நேரவரம்பு</string>
+    <string name="PrivacySettingsScreen__app_inactivity_timeout">செயலி செயலற்ற நேரவரம்பு</string>
+    <string name="PrivacySettingsScreen__lock_immediately">உடனடியாக</string>
+    <string name="PrivacySettingsScreen__seconds">விநாடிகள்</string>
+    <string name="PrivacySettingsScreen__timeout_seconds">%1$d விநாடிகள்</string>
+</resources>

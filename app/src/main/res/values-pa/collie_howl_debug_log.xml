@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieHowlDebugLog__upload_action">ਇਨਕ੍ਰਿਪਟਡ ਅੱਪਲੋਡ</string>
+    <string name="CollieHowlDebugLog__dialog_title">ਇਨਕ੍ਰਿਪਟਡ ਡੀਬੱਗ ਲਾਗ ਅੱਪਲੋਡ</string>
+    <string name="CollieHowlDebugLog__dialog_message">ਤੁਹਾਡਾ ਸਾਫ਼ ਕੀਤਾ ਡੀਬੱਗ ਲਾਗ ਸੰਰਚਿਤ Collie Howl ਡ੍ਰੌਪ ਬਾਕਸ \'ਤੇ ਅੱਪਲੋਡ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਇਸ ਡਿਵਾਈਸ \'ਤੇ gzip-ਕੰਪ੍ਰੈੱਸ ਅਤੇ age v1 (X25519) ਨਾਲ ਇਨਕ੍ਰਿਪਟ ਹੁੰਦਾ ਹੈ (ਵੱਧ ਤੋਂ ਵੱਧ 5 MiB)।</string>
+    <string name="CollieHowlDebugLog__endpoint_hint">ਡ੍ਰੌਪ ਬਾਕਸ URL (HTTPS)</string>
+    <string name="CollieHowlDebugLog__recipient_hint">age ਪ੍ਰਾਪਤਕਰਤਾ ਪਬਲਿਕ ਕੀ (age1…)</string>
+    <string name="CollieHowlDebugLog__key_id_hint">ਕੀ ID (ਵਿਕਲਪਿਕ; ਡਿਫ਼ਾਲਟ ਪ੍ਰਾਪਤਕਰਤਾ)</string>
+    <string name="CollieHowlDebugLog__upload_confirm">ਇਨਕ੍ਰਿਪਟ ਅਤੇ ਅੱਪਲੋਡ ਕਰੋ</string>
+    <string name="CollieHowlDebugLog__receipt_title">ਇਨਕ੍ਰਿਪਟਡ ਡੀਬੱਗ ਲਾਗ ਅੱਪਲੋਡ ਹੋਇਆ</string>
+    <string name="CollieHowlDebugLog__receipt_subtitle">ਮਿਆਦ ਖ਼ਤਮ %1$s · %2$s</string>
+    <string name="CollieHowlDebugLog__copy_id">ID ਕਾਪੀ ਕਰੋ</string>
+    <string name="CollieHowlDebugLog__copy_receipt">ਵੇਰਵੇ ਕਾਪੀ ਕਰੋ</string>
+    <string name="CollieHowlDebugLog__clipboard_id_label">Howl ਡੀਬੱਗ ਲਾਗ ਰਸੀਦ ID</string>
+    <string name="CollieHowlDebugLog__clipboard_details_label">Howl ਡੀਬੱਗ ਲਾਗ ਰਸੀਦ</string>
+    <string name="CollieHowlDebugLog__error_invalid_config">ਸਹੀ HTTPS ਡ੍ਰੌਪ ਬਾਕਸ URL, age1… ਪ੍ਰਾਪਤਕਰਤਾ ਪਬਲਿਕ ਕੀ ਅਤੇ ਕੀ ID ਦਰਜ ਕਰੋ।</string>
+    <string name="CollieHowlDebugLog__error_too_large">ਇਨਕ੍ਰਿਪਟਡ ਡੀਬੱਗ ਲਾਗ 5 MiB ਸੀਮਾ ਤੋਂ ਵੱਡਾ ਹੈ। ਇਸ ਦੀ ਬਜਾਏ ਸਥਾਨਕ ਤੌਰ \'ਤੇ ਸੰਭਾਲੋ ਜਾਂ ਸਾਂਝਾ ਕਰੋ।</string>
+    <string name="CollieHowlDebugLog__error_redirect">ਅੱਪਲੋਡ ਰੱਦ ਹੋਇਆ ਕਿਉਂਕਿ ਡ੍ਰੌਪ ਬਾਕਸ URL ਨੇ HTTP ਰੀਡਾਇਰੈਕਟ ਦਿੱਤਾ।</string>
+    <string name="CollieHowlDebugLog__error_rate_limited">ਡ੍ਰੌਪ ਬਾਕਸ ਨੇ ਇਸ ਅੱਪਲੋਡ ਦੀ ਦਰ ਸੀਮਤ ਕੀਤੀ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਉਡੀਕ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="CollieHowlDebugLog__error_quota">ਡ੍ਰੌਪ ਬਾਕਸ ਸਟੋਰੇਜ ਕੋਟਾ ਭਰ ਗਿਆ ਹੈ। ਡੀਬੱਗ ਲਾਗ ਸਥਾਨਕ ਤੌਰ \'ਤੇ ਸੰਭਾਲੋ ਜਾਂ ਸਾਂਝਾ ਕਰੋ।</string>
+    <string name="CollieHowlDebugLog__error_network">Collie ਦੀਆਂ ਨੈੱਟਵਰਕ ਸੈਟਿੰਗਾਂ ਨਾਲ ਡ੍ਰੌਪ ਬਾਕਸ ਤੱਕ ਨਹੀਂ ਪਹੁੰਚਿਆ ਜਾ ਸਕਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="CollieHowlDebugLog__error_upload">ਇਨਕ੍ਰਿਪਟਡ ਡੀਬੱਗ ਲਾਗ ਅੱਪਲੋਡ ਅਸਫ਼ਲ ਰਿਹਾ। ਡ੍ਰੌਪ ਬਾਕਸ ਵੇਰਵੇ ਜਾਂਚੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+</resources>

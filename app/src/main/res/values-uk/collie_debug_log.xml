@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieDebugLog__info_banner">Збережіть копію журналу налагодження. За бажанням її можна надіслати в підтримку Collie.</string>
+    <string name="CollieDebugLog__open_support">Відкрити підтримку Collie</string>
+    <string name="CollieDebugLog__save_button">Зберегти журнал</string>
+    <string name="CollieDebugLog__share_button">Поділитися</string>
+    <string name="CollieDebugLog__saved_title">Журнал збережено</string>
+    <string name="CollieDebugLog__saved_subtitle">%1$s · %2$s</string>
+    <string name="CollieDebugLog__open_file">Відкрити</string>
+    <string name="CollieDebugLog__copy_name">Копіювати назву</string>
+    <string name="CollieDebugLog__copied">Скопійовано</string>
+    <string name="CollieDebugLog__error_save">Не вдалося зберегти журнал налагодження. Спробуйте ще раз.</string>
+    <string name="CollieDebugLog__error_share">Не вдалося підготувати журнал до надсилання. Спробуйте ще раз.</string>
+    <string name="CollieDebugLog__error_no_text_viewer">Немає застосунку для відкриття текстових файлів.</string>
+    <string name="CollieDebugLog__error_no_browser">Немає браузера для відкриття підтримки Collie.</string>
+    <string name="CollieDebugLog__dismiss_error">Закрити</string>
+    <string name="CollieDebugLog__share_chooser_title">Поділитися журналом</string>
+    <string name="CollieDebugLog__email_chooser_title">Надіслати лист у підтримку</string>
+    <string name="CollieDebugLog__clipboard_label">Назва файлу журналу</string>
+    <string name="CollieDebugLog__self_verification_title">Автоматична перевірка ключа зараз недоступна</string>
+    <string name="CollieDebugLog__self_verification_body">Автоматична перевірка ключа не вдалася на цьому пристрої. Відкрийте локальний журнал налагодження для перегляду деталей або зверніться в підтримку Collie.</string>
+    <string name="CollieDebugLog__open_debug_log">Відкрити журнал</string>
+    <string name="CollieDebugLog__no_thanks">Ні, дякую</string>
+    <string name="CollieDebugLog__contact_support_title">Журнал налагодження</string>
+    <string name="CollieDebugLog__contact_support_body">Збережіть копію журналу налагодження. За бажанням її можна надіслати в підтримку Collie.</string>
+    <string name="CollieDebugLog__help_include_local_log_note">Журнал залишається на цьому пристрої, доки ви ним не поділитеся.</string>
+    <string name="CollieDebugLog__help_email_debug_log_attached">Додано журнал налагодження: %1$s</string>
+    <string name="CollieDebugLog__help_could_not_prepare_log">Не вдалося підготувати журнал. Його можна зберегти в меню Довідка &gt; Журнал налагодження.</string>
+</resources>

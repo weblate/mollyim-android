@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupFolderChange__changed">Uued varukoopiad salvestatakse sellesse kausta. Varasemad varukoopiad jäävad vanasse kausta.</string>
+    <string name="BackupFolderChange__changed_round_sync">Uued varukoopiad salvestatakse sellesse kausta. Varasemad varukoopiad jäävad vanasse kausta. Uuenda oma Round Synci ülesannet, et see kopeeriks uuest kaustast.</string>
+    <string name="BackupFolderChange__failed">Collie ei saa sellesse kausta salvestada. Sinu varukoopiate kaust ei muutunud.</string>
+</resources>

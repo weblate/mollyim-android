@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieCalls__title">Aramalar</string>
+    <string name="CollieCalls__summary">Seni kimlerin arayabileceğini seç, arama başlatmayı denetle veya bu cihazda aramayı kapat.</string>
+    <string name="CollieCalls__local_description">Bu ayarlar yalnızca bu cihaz için geçerlidir. Sohbetleri sessize almaktan ve bildirim ayarlarından ayrıdır. Bir arama iznini değiştirmek bu cihazdaki mevcut bir aramayı sonlandırır.</string>
+    <string name="CollieCalls__device_restriction">Cihaz kısıtlaması</string>
+    <string name="CollieCalls__disable_all">Bu cihazda tüm aramaları devre dışı bırak</string>
+    <string name="CollieCalls__disable_all_description">Gelen ve giden aramaları, grup aramalarını ve arama bağlantılarını durdurur. Kişi ve grup istisnaları bunu geçersiz kılamaz.</string>
+    <string name="CollieCalls__startup">Arama başlatma</string>
+    <string name="CollieCalls__on_demand">Aramayı isteğe bağlı başlat</string>
+    <string name="CollieCalls__on_demand_description">Arama motorunu yalnızca izin verilen aramalar ve işlemler için başlat. Arka plan arama etkinliğini azaltır, ancak aramaların bağlanması daha uzun sürebilir.</string>
+    <string name="CollieCalls__engine_lifetime">Bir kez başlatıldığında arama motoru uygulama süreci bitene kadar bellekte kalır. Bu ayar mevcut bir aramayı sonlandırmaz veya aramalardan sonra motoru bellekten kaldırmaz. Tüm aramaları devre dışı bırakmak, yeni bir uygulama sürecinde motorun başlamasını her zaman engeller.</string>
+    <string name="CollieCalls__all_disabled">Bu cihazda tüm aramalar devre dışı. Gelen arama izinlerini değiştirmek için Ayarlar → Collie → Güçlendirme → Aramalar bölümünde cihaz kısıtlamasını kapat.</string>
+    <string name="CollieCalls__defaults">Cihaz varsayılanları</string>
+    <string name="CollieCalls__incoming">Gelen aramalar</string>
+    <string name="CollieCalls__direct_default_description">Konuşma ayarlarında farklı bir izin seçmediğin sürece bireysel kişiler için geçerlidir. Gelen aramaları engellenmiş bir kişiyi yine de arayabilirsin.</string>
+    <string name="CollieCalls__groups">Grup aramaları</string>
+    <string name="CollieCalls__group_default_description">O grubun konuşma ayarlarında farklı bir izin seçmediğin sürece gelen grup aramaları için geçerlidir. Bir grup aramasına yine de katılabilirsin. Bir gruba izin vermek üyelerinin seni özel olarak aramasına izin vermez.</string>
+    <string name="CollieCalls__allow_incoming">Gelen aramalara izin ver</string>
+    <string name="CollieCalls__block_incoming">Gelen aramaları engelle</string>
+    <string name="CollieCalls__allow_group">Grup aramalarına izin ver</string>
+    <string name="CollieCalls__block_group">Grup aramalarını engelle</string>
+    <string name="CollieCalls__inherit">Cihaz varsayılanını kullan</string>
+    <string name="CollieCalls__inherit_summary">Cihaz varsayılanını kullan · %1$s</string>
+    <string name="CollieCalls__default_short">Varsayılan</string>
+    <string name="CollieCalls__allow_short">İzin ver</string>
+    <string name="CollieCalls__block_short">Engelle</string>
+    <string name="CollieCalls__direct_override_description">Bu kişinin seni arayıp arayamayacağını seç. Mevcut engeller ve kimlik kontrolleri geçerli kalır. Gelen aramaları engellemek onu aramana engel olmaz. Bu izni değiştirmek bu cihazdaki mevcut bir aramayı sonlandırır.</string>
+    <string name="CollieCalls__group_override_description">Bu izin yalnızca bu gruptaki gelen aramalar için geçerlidir. Bir grup aramasına yine de katılabilirsin. Üyelerin seni özel olarak arayıp arayamayacağını değiştirmez veya diğer gruplardaki aramalara izin vermez. Bu izni değiştirmek bu cihazdaki mevcut bir aramayı sonlandırır.</string>
+    <string name="CollieCalls__loading">Arama izinleri yükleniyor…</string>
+    <string name="CollieCalls__unavailable">Arama izinleri kullanılamıyor. Okunana kadar arama engelli kalır.</string>
+    <string name="CollieCalls__save_failed_title">Arama ayarı kaydedilemedi</string>
+    <string name="CollieCalls__save_failed">Değişiklik kaydedilemedi. Mevcut ayarı inceleyip tekrar dene.</string>
+    <string name="CollieCalls__try_again">Tekrar dene</string>
+    <string name="CollieCalls__saving">Kaydediliyor…</string>
+</resources>

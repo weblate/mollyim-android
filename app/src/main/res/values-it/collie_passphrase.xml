@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ColliePassphrasePrompt__recovery_guidance">Se lo sblocco continua a non riuscire, salva un log di debug o contatta il supporto.</string>
+</resources>

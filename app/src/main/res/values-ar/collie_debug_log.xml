@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieDebugLog__info_banner">احفظ نسخة من سجل الأخطاء. يمكنك مشاركتها مع دعم Collie إذا اخترت ذلك.</string>
+    <string name="CollieDebugLog__open_support">فتح دعم Collie</string>
+    <string name="CollieDebugLog__save_button">حفظ سجل الأخطاء</string>
+    <string name="CollieDebugLog__share_button">مشاركة</string>
+    <string name="CollieDebugLog__saved_title">تم حفظ سجل الأخطاء</string>
+    <string name="CollieDebugLog__saved_subtitle">%1$s · %2$s</string>
+    <string name="CollieDebugLog__open_file">فتح</string>
+    <string name="CollieDebugLog__copy_name">نسخ الاسم</string>
+    <string name="CollieDebugLog__copied">تمَّ النسخ</string>
+    <string name="CollieDebugLog__error_save">تعذّر حفظ سجل الأخطاء. يُرجى المحاولة مُجدَّدًا.</string>
+    <string name="CollieDebugLog__error_share">تعذّر تجهيز سجل الأخطاء للمشاركة. يُرجى المحاولة مُجدَّدًا.</string>
+    <string name="CollieDebugLog__error_no_text_viewer">لا يوجد تطبيق مثبَّت لفتح الملفات النصية.</string>
+    <string name="CollieDebugLog__error_no_browser">لا يوجد متصفح مثبَّت لفتح دعم Collie.</string>
+    <string name="CollieDebugLog__dismiss_error">تجاهُل</string>
+    <string name="CollieDebugLog__share_chooser_title">مشاركة سجل الأخطاء</string>
+    <string name="CollieDebugLog__email_chooser_title">إرسال بريد إلكتروني للدعم</string>
+    <string name="CollieDebugLog__clipboard_label">اسم ملف سجل الأخطاء</string>
+    <string name="CollieDebugLog__self_verification_title">التحقق التلقائي من المفتاح غير متاح حاليًا</string>
+    <string name="CollieDebugLog__self_verification_body">تعذّر إكمال التحقق التلقائي من المفتاح على هذا الجهاز. افتح سجل الأخطاء المحلي لمراجعة التفاصيل التشخيصية، أو تواصل مع دعم Collie للمساعدة.</string>
+    <string name="CollieDebugLog__open_debug_log">فتح سجل الأخطاء</string>
+    <string name="CollieDebugLog__no_thanks">لا شكرًا</string>
+    <string name="CollieDebugLog__contact_support_title">سجل الأخطاء</string>
+    <string name="CollieDebugLog__contact_support_body">احفظ نسخة من سجل الأخطاء. يمكنك مشاركتها مع دعم Collie إذا اخترت ذلك.</string>
+    <string name="CollieDebugLog__help_include_local_log_note">يبقى سجل الأخطاء على هذا الجهاز حتى تشاركه.</string>
+    <string name="CollieDebugLog__help_email_debug_log_attached">سجل الأخطاء المُرفَق: %1$s</string>
+    <string name="CollieDebugLog__help_could_not_prepare_log">تعذّر تجهيز سجل الأخطاء. يمكنك حفظه من مساعدة &gt; سجل الأخطاء.</string>
+</resources>

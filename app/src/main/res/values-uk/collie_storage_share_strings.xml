@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StorageShare_no_selected_items_can_be_shared">Жодним із вибраних елементів не можна поділитися.</string>
+    <string name="StorageShare_some_selected_items_can_be_shared">Поділитися можна лише %1$d з %2$d вибраних елементів.</string>
+    <string name="StorageShare_share">Поділитися</string>
+</resources>

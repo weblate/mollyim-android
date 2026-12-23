@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StorageShare_no_selected_items_can_be_shared">ਚੁਣੀਆਂ ਆਈਟਮਾਂ ਵਿੱਚੋਂ ਕੋਈ ਵੀ ਸਾਂਝੀ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕਦੀ।</string>
+    <string name="StorageShare_some_selected_items_can_be_shared">ਚੁਣੀਆਂ %2$d ਆਈਟਮਾਂ ਵਿੱਚੋਂ ਸਿਰਫ਼ %1$d ਸਾਂਝੀਆਂ ਕੀਤੀਆਂ ਜਾ ਸਕਦੀਆਂ ਹਨ।</string>
+    <string name="StorageShare_share">ਸਾਂਝਾ ਕਰੋ</string>
+</resources>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RemoteRecoverySettings__title">Blocare și ștergere la distanță</string>
+    <string name="RemoteRecoverySettings__summary">Blochează Collie sau șterge datele de pe computer.</string>
+    <string name="RemoteRecoverySettings__description">Dacă pierzi acest telefon, folosește Collie Pack pe computer pentru a bloca Collie sau a șterge toate datele Collie. Funcționează și după ce dezasociezi telefonul din Signal.</string>
+    <string name="RemoteRecoverySettings__auth_prompt">Deblochează pentru blocare/ștergere la distanță</string>
+    <string name="RemoteRecoverySettings__scan">Scanează codul din Collie Pack</string>
+    <string name="RemoteRecoverySettings__scan_summary">În Collie Pack, deschide Blocare și ștergere la distanță și alege Adaugă telefon.</string>
+    <string name="RemoteRecoverySettings__enter_key">Introdu codul</string>
+    <string name="RemoteRecoverySettings__key_dialog_title">Cod din Collie Pack</string>
+    <string name="RemoteRecoverySettings__key_dialog_label">Cod</string>
+    <string name="RemoteRecoverySettings__invalid_key">Acesta nu este un cod din Collie Pack.</string>
+    <string name="RemoteRecoverySettings__key_dialog_action">Împerechează</string>
+    <string name="RemoteRecoverySettings__old_pairing">Acest telefon folosește încă vechea configurare. Împerechează-l din nou pentru a o înlocui.</string>
+    <string name="RemoteRecoverySettings__status_choose">Împerecheat. Alege ce poate face computerul tău.</string>
+    <string name="RemoteRecoverySettings__status_address">Se așteaptă o adresă de la aplicația ta push.</string>
+    <string name="RemoteRecoverySettings__status_approve">Aprobă acest telefon în Collie Pack. Verifică dacă arată același cod de telefon.</string>
+    <string name="RemoteRecoverySettings__status_ready">Pregătit</string>
+    <string name="RemoteRecoverySettings__status_title">Stare</string>
+    <string name="RemoteRecoverySettings__phone_code">Cod telefon</string>
+    <string name="RemoteRecoverySettings__computer_code">Cod computer</string>
+    <string name="RemoteRecoverySettings__lock_title">Blocare la distanță</string>
+    <string name="RemoteRecoverySettings__lock_summary">Blochează Collie. Fraza ta de acces îl redeschide.</string>
+    <string name="RemoteRecoverySettings__lock_requires_passphrase">Activează mai întâi blocarea cu frază de acces în Confidențialitate.</string>
+    <string name="RemoteRecoverySettings__erase_title">Ștergere la distanță</string>
+    <string name="RemoteRecoverySettings__erase_summary">Șterge definitiv toate datele Collie de pe acest telefon.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_title">Permiți ștergerea la distanță?</string>
+    <string name="RemoteRecoverySettings__erase_confirm_body">Computerul tău va putea șterge toate mesajele, cheile și setările Collie de pe acest telefon fără a mai întreba aici. Această acțiune nu poate fi anulată. Un backup Signal este separat și nu se face automat.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_action">Permite</string>
+    <string name="RemoteRecoverySettings__copy_details">Copiază detaliile de împerechere</string>
+    <string name="RemoteRecoverySettings__copy_details_summary">Lipește-le în Collie Pack dacă telefonul nu apare acolo.</string>
+    <string name="RemoteRecoverySettings__copied">Copiat</string>
+    <string name="RemoteRecoverySettings__remove">Elimină împerecherea</string>
+    <string name="RemoteRecoverySettings__remove_confirm_title">Elimini împerecherea?</string>
+    <string name="RemoteRecoverySettings__remove_confirm_body">Computerul tău nu va mai putea bloca Collie sau șterge datele Collie de pe acest telefon.</string>
+    <string name="RemoteRecoverySettings__remove_confirm_action">Elimină</string>
+    <string name="RemoteRecoverySettings__delivery_note">Comenzile sosesc când telefonul este conectat la internet. Collie Pack poate arăta că o comandă a fost trimisă, dar nu că telefonul a executat-o. O ștergere anulată poate rula încă vreo 6 ore dacă a fost deja trimisă.</string>
+    <string name="RemoteRecoverySettings__scan_instructions">Scanează codul afișat de Collie Pack la Blocare și ștergere la distanță.</string>
+    <string name="RemoteRecoverySettings__error_no_push">Configurează mai întâi notificările push în Collie.</string>
+    <string name="RemoteRecoverySettings__error_no_account">Înregistrează sau asociază Signal pe acest telefon mai întâi.</string>
+    <string name="RemoteRecoverySettings__error_save_failed">Modificarea nu a putut fi salvată. Încearcă din nou.</string>
+</resources>

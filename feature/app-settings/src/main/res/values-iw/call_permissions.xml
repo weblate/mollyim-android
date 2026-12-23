@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieCalls__title">שיחות</string>
+    <string name="CollieCalls__summary">בחירה מי יכול להתקשר אליך, שליטה בהפעלת מנוע השיחות או כיבוי שיחות במכשיר הזה.</string>
+    <string name="CollieCalls__local_description">הגדרות אלה חלות רק על המכשיר הזה. הן נפרדות מהשתקת צ׳אטים ומהגדרות התראות. שינוי הרשאת שיחה מסיים כל שיחה פעילה במכשיר הזה.</string>
+    <string name="CollieCalls__device_restriction">הגבלת מכשיר</string>
+    <string name="CollieCalls__disable_all">השבתת כל השיחות במכשיר הזה</string>
+    <string name="CollieCalls__disable_all_description">עוצר שיחות נכנסות ויוצאות, שיחות קבוצתיות וקישורי שיחה. חריגים של אנשי קשר וקבוצות לא יכולים לעקוף זאת.</string>
+    <string name="CollieCalls__startup">הפעלת שיחות</string>
+    <string name="CollieCalls__on_demand">הפעלת שיחות לפי דרישה</string>
+    <string name="CollieCalls__on_demand_description">הפעלת מנוע השיחות רק עבור שיחות ופעולות מותרות. מצמצם פעילות שיחות ברקע, אך שיחות עשויות להתחבר לאט יותר.</string>
+    <string name="CollieCalls__engine_lifetime">לאחר ההפעלה, מנוע השיחות נשאר בזיכרון עד לסיום תהליך האפליקציה. הגדרה זו לא מסיימת שיחה נוכחית ולא מפנה את המנוע לאחר שיחות. השבתת כל השיחות תמיד מונעת מהמנוע להתחיל בתהליך חדש של האפליקציה.</string>
+    <string name="CollieCalls__all_disabled">כל השיחות מושבתות במכשיר הזה. יש לכבות את הגבלת המכשיר בהגדרות ← Collie ← הגנה מוגברת ← שיחות כדי לשנות הרשאות לשיחות נכנסות.</string>
+    <string name="CollieCalls__defaults">ברירות המחדל של המכשיר</string>
+    <string name="CollieCalls__incoming">שיחות נכנסות</string>
+    <string name="CollieCalls__direct_default_description">חל על אנשי קשר בודדים אלא אם נבחרה הרשאה אחרת בהגדרות השיחה שלהם. עדיין אפשר להתקשר לאיש קשר ששיחותיו הנכנסות חסומות.</string>
+    <string name="CollieCalls__groups">שיחות קבוצתיות</string>
+    <string name="CollieCalls__group_default_description">חל על שיחות קבוצתיות נכנסות אלא אם נבחרה הרשאה אחרת בהגדרות השיחה של הקבוצה. עדיין אפשר להצטרף לשיחה קבוצתית. אישור קבוצה לא מאפשר לחבריה להתקשר בפרטי.</string>
+    <string name="CollieCalls__allow_incoming">לאפשר שיחות נכנסות</string>
+    <string name="CollieCalls__block_incoming">לחסום שיחות נכנסות</string>
+    <string name="CollieCalls__allow_group">לאפשר שיחות קבוצתיות</string>
+    <string name="CollieCalls__block_group">לחסום שיחות קבוצתיות</string>
+    <string name="CollieCalls__inherit">ברירת המחדל של המכשיר</string>
+    <string name="CollieCalls__inherit_summary">ברירת המחדל של המכשיר · %1$s</string>
+    <string name="CollieCalls__default_short">ברירת מחדל</string>
+    <string name="CollieCalls__allow_short">מתן הרשאה</string>
+    <string name="CollieCalls__block_short">חסימה</string>
+    <string name="CollieCalls__direct_override_description">בחירה אם איש הקשר הזה יכול להתקשר אליך. חסימות קיימות ובדיקות זהות עדיין חלות. חסימת שיחות נכנסות לא מונעת ממך להתקשר אליו. שינוי הרשאה זו מסיים כל שיחה פעילה במכשיר הזה.</string>
+    <string name="CollieCalls__group_override_description">הרשאה זו חלה רק על שיחות נכנסות בקבוצה הזו. עדיין אפשר להצטרף לשיחה קבוצתית. היא לא משנה אם החברים יכולים להתקשר אליך בפרטי, ולא מאפשרת שיחות בקבוצות אחרות. שינוי הרשאה זו מסיים כל שיחה פעילה במכשיר הזה.</string>
+    <string name="CollieCalls__loading">טוען הרשאות שיחה…</string>
+    <string name="CollieCalls__unavailable">הרשאות השיחה אינן זמינות. שיחות נשארות חסומות עד שניתן יהיה לקרוא אותן.</string>
+    <string name="CollieCalls__save_failed_title">לא ניתן היה לשמור את הגדרת השיחה</string>
+    <string name="CollieCalls__save_failed">לא ניתן היה לשמור את השינוי. יש לבדוק את ההגדרה הנוכחית ולנסות שוב.</string>
+    <string name="CollieCalls__try_again">ניסיון חוזר</string>
+    <string name="CollieCalls__saving">שומר…</string>
+</resources>

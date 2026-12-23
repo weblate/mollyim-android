@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="SettingsImport__prune">A %1$s napnál régebbi üzenetek a következő tisztításkor törlődnek.</string>
+    <string name="SettingsImport__direct">A forgalom közvetlenül, proxy nélkül csatlakozik.</string>
+    <string name="SettingsImport__orbot">A forgalom azonnal az Orboton keresztül halad. Ellenőrizd, hogy fut-e.</string>
+    <string name="SettingsImport__socks">A forgalom azonnal a %1$s:%2$s címen keresztül halad. Ellenőrizd, hogy fut-e a proxy.</string>
+    <string name="SettingsImport__delivery">Az értesítéskézbesítés átvált erre: %1$s. Importálás után ellenőrizd a kapcsolatot.</string>
+    <string name="SettingsImport__round_sync">A biztonsági mentések elindítják a telefon Round Sync-feladatát.</string>
+    <string name="SettingsImport__round_sync_setup">Telepítsd a Round Syncet, és válassz egy helyi feladatot a szinkronizáláshoz.</string>
+    <string name="SettingsImport__wipe_logs">A meglévő hibanaplók törlődnek.</string>
+    <string name="SettingsImport__backup_auth">A biztonsági mentés kulcsához többé nem kell feloldani a képernyőzárat.</string>
+    <string name="SettingsImport__biometrics">A biometrikus képernyőzár kikapcsol.</string>
+    <string name="SettingsImport__dormant">Ez a szabályozás inaktív marad, amíg be nem kapcsolod a jelmondatzárat ezen a telefonon.</string>
+    <string name="SettingsImport__translation">A fordítás megosztja a csevegés szövegét a telefonon ellenőrzött fordítószolgáltatóval.</string>
+    <string name="SettingsImport__on_demand">Megváltoztatja, mikor indul el a hívómotor.</string>
+    <string name="SettingsImport__enable_calls">Újra engedélyezi a hívást ezen az eszközön. Erősítsd meg, hogy feloldod a híváskorlátozást.</string>
+    <string name="SettingsImport__allow_calls">Engedélyezi a bejövő hívásokat, és megszakít minden aktív hívást. Erősítsd meg ezt az engedélyt.</string>
+    <string name="SettingsImport__end_call">A hívásengedélyek módosítása megszakít minden aktív hívást.</string>
+</resources>

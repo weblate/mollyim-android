@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupHub__title">群组空间</string>
+    <string name="GroupHub__for_general">群组空间</string>
+    <string name="GroupHub__new">新建空间</string>
+    <string name="GroupHub__edit_rooms">编辑房间</string>
+    <string name="GroupHub__edit_rooms_for">编辑“%1$s”的房间</string>
+    <string name="GroupHub__only_on_this_device">仅限此设备</string>
+    <string name="GroupHub__empty_title">整理相关群组</string>
+    <string name="GroupHub__empty_body">将相关聊天归到一个主群组下，方便快速切换。</string>
+    <string name="GroupHub__empty_body_no_groups">请先加入一个群聊以创建群组空间。</string>
+    <string name="GroupHub__general">综合</string>
+    <string name="GroupHub__rooms">房间</string>
+    <string name="GroupHub__choose_general_hint">选择此空间的主群组。仅限此设备。</string>
+    <string name="GroupHub__choose_rooms_hint">选择可从 %1$s 打开的房间。仅限此设备。</string>
+    <string name="GroupHub__search_groups">查找群组</string>
+    <string name="GroupHub__clear_search">清空搜索</string>
+    <string name="GroupHub__no_search_matches">没有符合搜索条件的群组。</string>
+    <string name="GroupHub__no_other_groups">请先加入其他群组，再将其添加为房间。</string>
+    <string name="GroupHub__next">下一步</string>
+    <string name="GroupHub__no_rooms">尚未添加房间</string>
+    <string name="GroupHub__no_available_general">请选择一个尚未归入空间的活跃 Signal 群组。</string>
+    <string name="GroupHub__unnamed">未命名群组</string>
+    <string name="GroupHub__group_unavailable">群组不可用</string>
+    <string name="GroupHub__general_unavailable">“综合”群组当前无法分享。</string>
+    <string name="GroupHub__save">保存</string>
+    <string name="GroupHub__remove">移除空间</string>
+    <string name="GroupHub__remove_body">要从此设备移除此空间吗？群组及其消息仍会保留在“聊天”中。</string>
+    <string name="GroupHub__back">返回</string>
+    <string name="GroupHub__retry">重试</string>
+    <string name="GroupHub__refresh_failed">无法刷新群组空间。</string>
+    <string name="GroupHub__error">无法加载或更新群组空间。</string>
+    <string name="GroupHub__share">分享目录</string>
+    <string name="GroupHub__destination">“综合”聊天：%1$s</string>
+    <string name="GroupHub__share_description">选择要在“综合”中分享的群组名称和链接。获得链接的人均可按该群组现有的加入设置使用该链接。</string>
+    <string name="GroupHub__include_link">包含邀请链接</string>
+    <string name="GroupHub__no_link">无有效邀请链接</string>
+    <string name="GroupHub__preview">预览目录</string>
+    <string name="GroupHub__directory_heading">群组目录</string>
+    <string name="GroupHub__send_description">打开“综合”将其作为聊天消息发送。“综合”的阅后即焚计时器会生效。</string>
+    <string name="GroupHub__open_composer">打开“综合”输入框</string>
+    <string name="GroupHub__edit_entries">编辑条目</string>
+    <string name="GroupHub__draft_exists">“综合”中已有草稿，请先发送或清除该草稿。</string>
+    <string name="GroupHub__directory_changed">某个群组已变更。请重新选择条目以预览当前目录。</string>
+    <string name="GroupHub__unconfigured_subtitle">在此设备上整理相关群组</string>
+    <plurals name="GroupHub__linked_rooms_subtitle">
+        <item quantity="other">此设备上已关联 %1$d 个房间</item>
+    </plurals>
+    <string name="GroupHub__marked_unread">未读</string>
+    <plurals name="GroupHub__rooms_selected">
+        <item quantity="other">已选择 %d 个房间</item>
+    </plurals>
+    <plurals name="GroupHub__room_count">
+        <item quantity="other">%d 个房间</item>
+    </plurals>
+    <plurals name="GroupHub__unread_count">
+        <item quantity="other">%d 条未读消息</item>
+    </plurals>
+</resources>

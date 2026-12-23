@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TextFiltersDialog__title">テキストフィルター</string>
+    <string name="TextFiltersDialog__description">一致したメッセージは、開くまで会話内で折りたたまれます。ただし、検索結果、通知、チャットプレビュー、引用返信には本文が表示される場合があります。</string>
+    <string name="TextFiltersDialog__add_label">単語や語句を追加</string>
+    <string name="TextFiltersDialog__add_placeholder">例: ネタバレ</string>
+    <string name="TextFiltersDialog__add_button">追加</string>
+    <string name="TextFiltersDialog__add_button_disabled_state">先に単語や語句を入力してください</string>
+    <string name="TextFiltersDialog__duplicate_notice">追加済みです</string>
+    <plurals name="TextFiltersDialog__active_header">
+        <item quantity="other">有効なフィルター（%d）</item>
+    </plurals>
+    <string name="TextFiltersDialog__empty_state">フィルターはまだありません。上の欄から単語や語句を追加してください。</string>
+    <string name="TextFiltersDialog__clear_all">すべて消去</string>
+    <string name="TextFiltersDialog__remove_rule_cd">フィルター%1$sを削除</string>
+    <string name="TextFiltersDialog__remove_rule_action">フィルターを削除</string>
+    <string name="TextFiltersDialog__edit_as_plain_text">プレーンテキストで編集</string>
+    <string name="TextFiltersDialog__plain_text_hint">1行に1つの単語または語句</string>
+    <string name="TextFiltersDialog__plain_text_expanded_state">展開済み</string>
+    <string name="TextFiltersDialog__plain_text_collapsed_state">折りたたみ済み</string>
+    <string name="TextFiltersDialog__inherited_global_title">全体フィルターからも適用中</string>
+    <string name="TextFiltersDialog__inherited_global_description">Collie設定で管理されている読み取り専用ルールです。</string>
+    <string name="TextFiltersDialog__inherited_rule_cd">全体フィルター%1$s（読み取り専用）</string>
+    <string name="TextFiltersDialog__save">保存</string>
+    <string name="TextFiltersDialog__rules">単語と語句</string>
+    <string name="ChatTextFiltersRow__description">この端末のこのチャットにフィルターを追加します。</string>
+    <string name="ChatTextFiltersRow__off">無効</string>
+    <plurals name="ChatTextFiltersRow__active_count">
+        <item quantity="other">%d件のフィルター</item>
+    </plurals>
+    <string name="ConversationTextFilters__reveal">フィルターされたメッセージを表示</string>
+    <string name="ConversationTextFilters__hide_again">もう一度隠す</string>
+</resources>

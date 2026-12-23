@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ColliePassphrasePrompt__recovery_guidance">Si le déverrouillage échoue encore, enregistrez un journal de débogage ou contactez l’assistance.</string>
+</resources>

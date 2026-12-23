@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RemoteRecoverySettings__title">リモートロックと消去</string>
+    <string name="RemoteRecoverySettings__summary">パソコンからCollieをロックまたはデータ消去します。</string>
+    <string name="RemoteRecoverySettings__description">この端末を紛失した場合、パソコンのCollie PackからCollieをロックしたり、Collieのデータをすべて消去したりできます。Signalからリンクを解除した後も動作します。</string>
+    <string name="RemoteRecoverySettings__auth_prompt">リモートロックと消去を変更するにはロックを解除してください</string>
+    <string name="RemoteRecoverySettings__scan">Collie Packのコードをスキャン</string>
+    <string name="RemoteRecoverySettings__scan_summary">Collie Packで「リモートロックと消去」を開き、「端末を追加」を選んでください。</string>
+    <string name="RemoteRecoverySettings__enter_key">代わりにコードを入力</string>
+    <string name="RemoteRecoverySettings__key_dialog_title">Collie Packのコード</string>
+    <string name="RemoteRecoverySettings__key_dialog_label">コード</string>
+    <string name="RemoteRecoverySettings__invalid_key">これはCollie Packのコードではありません。</string>
+    <string name="RemoteRecoverySettings__key_dialog_action">ペアリング</string>
+    <string name="RemoteRecoverySettings__old_pairing">この端末は以前の設定をまだ使用しています。置き換えるにはもう一度ペアリングしてください。</string>
+    <string name="RemoteRecoverySettings__status_choose">ペアリング済み。パソコンに許可する操作を選んでください。</string>
+    <string name="RemoteRecoverySettings__status_address">プッシュアプリからのアドレスを待機中。</string>
+    <string name="RemoteRecoverySettings__status_approve">Collie Packでこの端末を承認してください。同じ端末コードが表示されているか確認してください。</string>
+    <string name="RemoteRecoverySettings__status_ready">準備完了</string>
+    <string name="RemoteRecoverySettings__status_title">状態</string>
+    <string name="RemoteRecoverySettings__phone_code">端末コード</string>
+    <string name="RemoteRecoverySettings__computer_code">パソコンコード</string>
+    <string name="RemoteRecoverySettings__lock_title">リモートロック</string>
+    <string name="RemoteRecoverySettings__lock_summary">Collieをロックします。パスフレーズで再び開けます。</string>
+    <string name="RemoteRecoverySettings__lock_requires_passphrase">先にプライバシー設定でパスフレーズロックを有効にしてください。</string>
+    <string name="RemoteRecoverySettings__erase_title">リモート消去</string>
+    <string name="RemoteRecoverySettings__erase_summary">この端末上のCollieのデータを完全に消去します。</string>
+    <string name="RemoteRecoverySettings__erase_confirm_title">リモート消去を許可しますか？</string>
+    <string name="RemoteRecoverySettings__erase_confirm_body">パソコンから、この端末で確認せずにすべてのCollieのメッセージ、鍵、設定を消去できるようになります。この操作は取り消せません。Signalバックアップは別管理で、自動では作成されません。</string>
+    <string name="RemoteRecoverySettings__erase_confirm_action">許可</string>
+    <string name="RemoteRecoverySettings__copy_details">ペアリング詳細をコピー</string>
+    <string name="RemoteRecoverySettings__copy_details_summary">端末がCollie Packに表示されない場合は貼り付けてください。</string>
+    <string name="RemoteRecoverySettings__copied">コピーしました</string>
+    <string name="RemoteRecoverySettings__remove">ペアリングを削除</string>
+    <string name="RemoteRecoverySettings__remove_confirm_title">ペアリングを削除しますか？</string>
+    <string name="RemoteRecoverySettings__remove_confirm_body">パソコンからこの端末のCollieをロックしたりCollieのデータを消去したりできなくなります。</string>
+    <string name="RemoteRecoverySettings__remove_confirm_action">削除</string>
+    <string name="RemoteRecoverySettings__delivery_note">コマンドは端末がオンラインになると届きます。Collie Packではコマンドの送信までは確認できますが、端末での実行完了は確認できません。キャンセルした消去でも、すでに送信済みであれば約6時間は実行される場合があります。</string>
+    <string name="RemoteRecoverySettings__scan_instructions">Collie Packの「リモートロックと消去」に表示されているコードをスキャンしてください。</string>
+    <string name="RemoteRecoverySettings__error_no_push">先にCollieでプッシュ通知を設定してください。</string>
+    <string name="RemoteRecoverySettings__error_no_account">先にこの端末でSignalを登録またはリンクしてください。</string>
+    <string name="RemoteRecoverySettings__error_save_failed">変更を保存できませんでした。もう一度お試しください。</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RecoveryPinGuard__enter_current_pin">Ange din nuvarande PIN-kod</string>
+    <string name="RecoveryPinGuard__incorrect_pin">Felaktig PIN-kod</string>
+    <string name="RecoveryPinGuard__no_pin">En nuvarande PIN-kod måste vara inställd och tillgänglig på den här enheten.</string>
+</resources>

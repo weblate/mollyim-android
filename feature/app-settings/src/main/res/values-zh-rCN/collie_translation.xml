@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__offline_translation">离线翻译</string>
+    <string name="CollieSettings__offline_translation_summary">使用 Collieglot 在此设备上翻译接收消息。</string>
+</resources>

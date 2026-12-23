@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupProgress__last">Τελευταίο επιτυχές αντίγραφο ασφαλείας · %1$s</string>
+    <string name="BarkupProgress__reused_caption">%1$s ήδη αποθηκευμένα στον υπολογιστή</string>
+    <string name="BarkupProgress__increment">Νέα πολυμέσα · %1$s από %2$s</string>
+    <string name="BarkupProgress__finishing">Ολοκλήρωση αντιγράφου…</string>
+    <string name="BarkupProgress__offline">Μη προσβάσιμο</string>
+    <string name="BarkupProgress__online_short">Συνδεδεμένο</string>
+    <string name="BarkupProgress__online_via">Συνδεδεμένο μέσω %1$s</string>
+    <string name="BarkupProgress__missing">Η δημιουργία αντιγράφου σταμάτησε. Ορισμένα επιλεγμένα πολυμέσα δεν είναι διαθέσιμα σε αυτό το τηλέφωνο. Κατέβασέ τα ή επίλεξε λιγότερα πολυμέσα και ξαναπροσπάθησε.</string>
+</resources>

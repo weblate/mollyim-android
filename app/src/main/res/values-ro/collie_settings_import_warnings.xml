@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="SettingsImport__prune">Mesajele mai vechi de %1$s zile vor fi eliminate la următoarea curățare.</string>
+    <string name="SettingsImport__direct">Traficul se va conecta direct, fără proxy.</string>
+    <string name="SettingsImport__orbot">Traficul va trece imediat prin Orbot. Verifică dacă rulează.</string>
+    <string name="SettingsImport__socks">Traficul va trece imediat prin %1$s:%2$s. Verifică dacă proxy-ul rulează.</string>
+    <string name="SettingsImport__delivery">Livrarea notificărilor se va schimba la %1$s. Verifică conexiunea după import.</string>
+    <string name="SettingsImport__round_sync">Backup-urile vor declanșa sarcina Round Sync de pe acest telefon.</string>
+    <string name="SettingsImport__round_sync_setup">Instalează Round Sync și selectează o sarcină locală pentru a începe sincronizarea.</string>
+    <string name="SettingsImport__wipe_logs">Jurnalele de depanare existente vor fi șterse.</string>
+    <string name="SettingsImport__backup_auth">Codul de backup nu va mai necesita deblocarea ecranului telefonului.</string>
+    <string name="SettingsImport__biometrics">Blocarea biometrică a ecranului va fi dezactivată.</string>
+    <string name="SettingsImport__dormant">Această politică va rămâne inactivă până activezi blocarea cu frază de acces pe acest telefon.</string>
+    <string name="SettingsImport__translation">Traducerea va partaja textul conversațiilor cu furnizorul de traducere verificat de pe acest telefon.</string>
+    <string name="SettingsImport__on_demand">Schimbă momentul când pornește motorul de apeluri.</string>
+    <string name="SettingsImport__enable_calls">Reactivează apelurile pe acest dispozitiv. Confirmă că vrei să ridici restricția pentru apeluri.</string>
+    <string name="SettingsImport__allow_calls">Permite apelurile primite și încheie orice apel activ. Confirmă că vrei să acorzi această permisiune.</string>
+    <string name="SettingsImport__end_call">Schimbarea permisiunilor pentru apeluri încheie orice apel activ.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupAdmission__refresh_membership">בדיקת חברות</string>
+    <string name="MessageRequestBottomView_group_admission_checking">הגדרות ההזמנה לקבוצות שלך מעכבות את הקבוצה הזו עד שהחברים בה ייבדקו. אפשר לבדוק את רשימת החברים לפני ההצטרפות.</string>
+    <string name="MessageRequestBottomView_group_admission_review">הגדרות ההזמנה לקבוצות שלך עיכבו את הקבוצה הזו לבדיקה. אישור יצרף אותך וישתף את שמך ותמונתך עם החברים בה.</string>
+</resources>

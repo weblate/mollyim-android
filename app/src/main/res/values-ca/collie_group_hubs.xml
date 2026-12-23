@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupHub__title">Nuclis de grups</string>
+    <string name="GroupHub__for_general">Nucli de grups</string>
+    <string name="GroupHub__new">Nou nucli</string>
+    <string name="GroupHub__edit_rooms">Edita les sales</string>
+    <string name="GroupHub__edit_rooms_for">Edita les sales de %1$s</string>
+    <string name="GroupHub__only_on_this_device">Només en aquest dispositiu</string>
+    <string name="GroupHub__empty_title">Organitza grups relacionats</string>
+    <string name="GroupHub__empty_body">Agrupa xats relacionats sota un grup principal per canviar-hi ràpidament.</string>
+    <string name="GroupHub__empty_body_no_groups">Uneix-te a un grup per crear un nucli de grups.</string>
+    <string name="GroupHub__general">General</string>
+    <string name="GroupHub__rooms">Sales</string>
+    <string name="GroupHub__choose_general_hint">Tria el grup principal d\'aquest nucli. Només en aquest dispositiu.</string>
+    <string name="GroupHub__choose_rooms_hint">Tria les sales que s\'obriran des de %1$s. Només en aquest dispositiu.</string>
+    <string name="GroupHub__search_groups">Cerca un grup</string>
+    <string name="GroupHub__clear_search">Neteja la cerca</string>
+    <string name="GroupHub__no_search_matches">Cap grup coincideix amb la cerca.</string>
+    <string name="GroupHub__no_other_groups">Uneix-te a un altre grup per afegir-lo aquí com a sala.</string>
+    <string name="GroupHub__next">Següent</string>
+    <string name="GroupHub__no_rooms">Cap sala afegida</string>
+    <string name="GroupHub__no_available_general">Tria un grup actiu de Signal sense nucli.</string>
+    <string name="GroupHub__unnamed">Grup sense nom</string>
+    <string name="GroupHub__group_unavailable">Grup no disponible</string>
+    <string name="GroupHub__general_unavailable">General no està disponible per compartir.</string>
+    <string name="GroupHub__save">Desa</string>
+    <string name="GroupHub__remove">Suprimeix el nucli</string>
+    <string name="GroupHub__remove_body">Vols suprimir aquest nucli del dispositiu? Els grups i els missatges es conservaran a Xats.</string>
+    <string name="GroupHub__back">Enrere</string>
+    <string name="GroupHub__retry">Torna-ho a provar</string>
+    <string name="GroupHub__refresh_failed">No s\'han actualitzat els nuclis.</string>
+    <string name="GroupHub__error">No s\'han carregat ni actualitzat els nuclis.</string>
+    <string name="GroupHub__share">Comparteix el directori</string>
+    <string name="GroupHub__destination">Xat General: %1$s</string>
+    <string name="GroupHub__share_description">Tria quins noms i enllaços de grup vols compartir a General. Qualsevol persona amb un enllaç pot utilitzar-lo segons els ajustos d\'accés del grup.</string>
+    <string name="GroupHub__include_link">Inclou l\'enllaç d\'invitació</string>
+    <string name="GroupHub__no_link">Sense enllaç d\'invitació actiu</string>
+    <string name="GroupHub__preview">Previsualitza el directori</string>
+    <string name="GroupHub__directory_heading">Directori de grups</string>
+    <string name="GroupHub__send_description">Obre General per enviar-ho com a missatge. S\'aplicarà el temporitzador de missatges efímers de General.</string>
+    <string name="GroupHub__open_composer">Escriu a General</string>
+    <string name="GroupHub__edit_entries">Edita les entrades</string>
+    <string name="GroupHub__draft_exists">General ja té un esborrany. Envia\'l o esborra\'l primer.</string>
+    <string name="GroupHub__directory_changed">Un grup ha canviat. Torna a triar les entrades per previsualitzar el directori actual.</string>
+    <string name="GroupHub__unconfigured_subtitle">Organitza grups relacionats en aquest dispositiu</string>
+    <plurals name="GroupHub__linked_rooms_subtitle">
+        <item quantity="one">%1$d sala vinculada en aquest dispositiu</item>
+        <item quantity="other">%1$d sales vinculades en aquest dispositiu</item>
+    </plurals>
+    <string name="GroupHub__marked_unread">Per llegir</string>
+    <plurals name="GroupHub__rooms_selected">
+        <item quantity="one">%d sala seleccionada</item>
+        <item quantity="other">%d sales seleccionades</item>
+    </plurals>
+    <plurals name="GroupHub__room_count">
+        <item quantity="one">%d sala</item>
+        <item quantity="other">%d sales</item>
+    </plurals>
+    <plurals name="GroupHub__unread_count">
+        <item quantity="one">%d missatge per llegir</item>
+        <item quantity="other">%d missatges per llegir</item>
+    </plurals>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__offline_translation">Võrguühenduseta tõlkimine</string>
+    <string name="CollieSettings__offline_translation_summary">Tõlgi sissetulevaid sõnumeid selles seadmes Collieglotiga.</string>
+</resources>

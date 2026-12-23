@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__privacy">الخصوصية</string>
+    <string name="GroupPrivacySettings__title">المجموعات</string>
+    <string name="GroupPrivacySettings__summary">اختر إضافات المجموعات الجديدة التي تحتاج إلى مراجعتك على هذا الجهاز.</string>
+    <string name="GroupPrivacySettings__who_can_add">من يمكنه إضافتي دون مراجعة؟</string>
+    <string name="GroupPrivacySettings__signal_default">سلوك سيجنال الحالي</string>
+    <string name="GroupPrivacySettings__signal_default_description">استخدام فحوص سيجنال المعتادة للأشخاص والمجموعات التي تثق بها.</string>
+    <string name="GroupPrivacySettings__contacts">جهات الاتصال على هذا الجهاز</string>
+    <string name="GroupPrivacySettings__contacts_description">السماح بالإضافة من الأشخاص المحفوظين في جهات اتصال هذا الجهاز. أمّا الإضافات الأخرى فتحتاج إلى مراجعتك.</string>
+    <string name="GroupPrivacySettings__selected">أشخاص أختارهم فقط</string>
+    <string name="GroupPrivacySettings__selected_description">السماح بالإضافة فقط من الأشخاص المُدرَجين أدناه. ويحتاج غيرهم إلى مراجعتك.</string>
+    <string name="GroupPrivacySettings__ask">السؤال في كل مرة</string>
+    <string name="GroupPrivacySettings__ask_description">مراجعة كل إضافة جديدة إلى مجموعة قبل استخدام المجموعة على هذا الجهاز.</string>
+    <string name="GroupPrivacySettings__local_scope">تنطبق عناصر التحكم هذه فقط على تثبيت Collie هذا. ولا تمنع شخصًا من إضافة حسابك على الخدمة ولا تغيّر ما تفعله أجهزتك المُرتبِطة.</string>
+    <string name="GroupPrivacySettings__review_scope">تبقى المجموعات المُعلَّقة للمراجعة مُعلَّقة عند تغيير هذا الإعداد. افتح المجموعة لمراجعتها. وتبقى الدعوات التي تتطلب القبول بحاجة إلى موافقتك حتى لو كانت من شخص اخترته.</string>
+    <string name="GroupPrivacySettings__contacts_permission">الوصول إلى جهات الاتصال مُوقَف. لا يستطيع Collie التحقق ممن هو محفوظ على هذا الجهاز، لذا ستحتاج الإضافات الجديدة إلى مراجعتك. يمكنك السماح بالوصول إلى جهات الاتصال في أذونات تطبيق Android.</string>
+    <string name="GroupPrivacySettings__unknown_actor">إذا تعذّر على Collie تحديد من أضافك، فستحتاج المجموعة إلى مراجعتك. واختيار شخص لا يتجاوز الحظر أبدًا.</string>
+    <string name="GroupPrivacySettings__chosen_people">الأشخاص المختارون</string>
+    <string name="GroupPrivacySettings__choose_people">اختيار الأشخاص</string>
+    <string name="GroupPrivacySettings__choose_people_description">أضف أشخاصًا مسجّلين تعرفهم. يمكنك إزالتهم أدناه.</string>
+    <string name="GroupPrivacySettings__empty_list">لم يُحدَّد أي أشخاص. ستحتاج إضافات المجموعات الجديدة إلى مراجعتك.</string>
+    <string name="GroupPrivacySettings__unavailable_person">جهة اتصال غير متاحة</string>
+    <string name="GroupPrivacySettings__contact_details_unavailable">تفاصيل جهة الاتصال غير متاحة</string>
+    <string name="GroupPrivacySettings__person_ineligible">غير مؤهَّل حاليًا. تبقى الإضافات من هذا الشخص بحاجة إلى مراجعة.</string>
+    <string name="GroupPrivacySettings__remove_person">إزالة %1$s من الأشخاص المختارين</string>
+    <string name="GroupPrivacySettings__loading">جارٍ تحميل عناصر التحكم بالمجموعات…</string>
+    <string name="GroupPrivacySettings__saving">جارٍ الحفظ…</string>
+    <string name="GroupPrivacySettings__load_failed">تعذّر تحميل عناصر التحكم بالمجموعات. حاوِل مُجدَّدًا.</string>
+    <string name="GroupPrivacySettings__save_failed">تعذّر حفظ هذا التغيير. لا يزال إعدادك السابق معروضًا.</string>
+    <string name="GroupPrivacySettings__retry">حاوِل مُجدَّدًا</string>
+    <string name="ChooseGroupPeople__description">اختر أشخاصًا مسجّلين يمكنهم إضافتك دون مراجعة عند تحديد «أشخاص أختارهم فقط». لا يرسل هذا إليهم رسالة.</string>
+    <string name="ChooseGroupPeople__add">إضافة أشخاص</string>
+    <plurals name="ChooseGroupPeople__selected">
+        <item quantity="zero">تم تحديد %1$d شخص</item>
+        <item quantity="one">تم تحديد شخص واحد</item>
+        <item quantity="two">تم تحديد شخصين</item>
+        <item quantity="few">تم تحديد %1$d أشخاص</item>
+        <item quantity="many">تم تحديد %1$d شخصًا</item>
+        <item quantity="other">تم تحديد %1$d شخص</item>
+    </plurals>
+    <string name="ChooseGroupPeople__ineligible">اختر شخصًا مسجّلًا بهوية سيجنال معروفة. لا يمكن إضافة الأشخاص المحظورين أو المخفيين أو حسابك أو المجموعات.</string>
+    <string name="ChooseGroupPeople__identity_changed">تغيّرت هوية شخص مُحدَّد أو مدى توفّره. ارجع واختره مُجدَّدًا. لم يُضَف أي أشخاص.</string>
+    <string name="ChooseGroupPeople__save_failed">تعذّر تأكيد حفظ هذا التغيير. ارجع لإعادة تحميل القائمة قبل المحاولة مُجدَّدًا.</string>
+</resources>

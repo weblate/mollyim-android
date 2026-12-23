@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupSchedule__title">Ajakava ja andmekasutus</string>
+    <string name="BarkupSchedule__chip_unmetered">Ainult piiramatu</string>
+    <string name="BarkupSchedule__chip_charging">Laadimise ajal</string>
+    <string name="BarkupSchedule__chip_hours">Varundusajad</string>
+    <string name="BarkupSchedule__advanced">Täpsemad tingimused</string>
+    <string name="BarkupSchedule__start">Alates %1$s</string>
+    <string name="BarkupSchedule__end">Kuni %1$s</string>
+    <string name="BarkupSchedule__local">Oota uut kohalikku varukoopiat</string>
+    <string name="BarkupSchedule__vpn">Luba mahupiiranguga VPN mahupiiranguta Wi-Fi kaudu</string>
+    <string name="BarkupSchedule__manual">Käsitsi varundamine järgib endiselt sinu andmepiiranguid ja ootab kohaliku varukoopia valmimist.</string>
+    <string name="BarkupSchedule__waiting_window">Varundusaja ootamine</string>
+    <string name="BarkupSchedule__waiting_local">Kohaliku varukoopia ootamine</string>
+    <string name="BarkupSchedule__waiting_power">Laadimise ootamine</string>
+    <string name="BarkupSchedule__waiting_network">Ühenduse ootamine</string>
+    <string name="BarkupSchedule__waiting_metered">Mahupiiranguta ühenduse ootamine</string>
+</resources>

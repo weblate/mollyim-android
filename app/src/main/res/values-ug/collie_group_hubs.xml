@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupHub__title">گۇرۇپپا مەركەزلىرى</string>
+    <string name="GroupHub__for_general">گۇرۇپپا مەركىزى</string>
+    <string name="GroupHub__new">يېڭى مەركەز</string>
+    <string name="GroupHub__edit_rooms">ئۆيلەرنى تەھرىرلە</string>
+    <string name="GroupHub__edit_rooms_for">%1$s نىڭ ئۆيلىرىنى تەھرىرلە</string>
+    <string name="GroupHub__only_on_this_device">پەقەت بۇ ئۈسكۈنىدە</string>
+    <string name="GroupHub__empty_title">مۇناسىۋەتلىك گۇرۇپپىلارنى رەتلەڭ</string>
+    <string name="GroupHub__empty_body">تېز ئالمىشىش ئۈچۈن مۇناسىۋەتلىك پاراڭلارنى بىر ئاساسىي گۇرۇپپا ئاستىغا توپلاڭ.</string>
+    <string name="GroupHub__empty_body_no_groups">گۇرۇپپا مەركىزى قۇرۇش ئۈچۈن بىر گۇرۇپپا پارىڭىغا قوشۇلۇڭ.</string>
+    <string name="GroupHub__general">ئومۇمىي</string>
+    <string name="GroupHub__rooms">ئۆيلەر</string>
+    <string name="GroupHub__choose_general_hint">بۇ مەركەزنىڭ ئاساسىي گۇرۇپپىسىنى تاللاڭ. پەقەت بۇ ئۈسكۈنىدە.</string>
+    <string name="GroupHub__choose_rooms_hint">%1$s دىن ئېچىلىدىغان ئۆيلەرنى تاللاڭ. پەقەت بۇ ئۈسكۈنىدە.</string>
+    <string name="GroupHub__search_groups">گۇرۇپپا ئىزدەش</string>
+    <string name="GroupHub__clear_search">ئىزدەشنى تازىلاش</string>
+    <string name="GroupHub__no_search_matches">ئىزدىشىڭىزگە ماس كېلىدىغان گۇرۇپپا يوق.</string>
+    <string name="GroupHub__no_other_groups">بۇ يەرگە ئۆي سۈپىتىدە قوشۇش ئۈچۈن باشقا گۇرۇپپىغا قوشۇلۇڭ.</string>
+    <string name="GroupHub__next">كېيىنكى</string>
+    <string name="GroupHub__no_rooms">ئۆي قوشۇلمىدى</string>
+    <string name="GroupHub__no_available_general">مەركىزى يوق ئاكتىپ Signal گۇرۇپپىسىنى تاللاڭ.</string>
+    <string name="GroupHub__unnamed">ئىسىمسىز گۇرۇپپا</string>
+    <string name="GroupHub__group_unavailable">گۇرۇپپىنى ئىشلەتكىلى بولمايدۇ</string>
+    <string name="GroupHub__general_unavailable">«ئومۇمىي» نى ھەمبەھىرلەشكە بولمايدۇ.</string>
+    <string name="GroupHub__save">ساقلا</string>
+    <string name="GroupHub__remove">مەركەزنى چىقىرىۋەت</string>
+    <string name="GroupHub__remove_body">بۇ مەركەزنى ئۈسكۈنىڭىزدىن چىقىرىۋېتەمسىز؟ گۇرۇپپىلار ۋە ئۇلارنىڭ ئۇچۇرلىرى پاراڭلاردا قالىدۇ.</string>
+    <string name="GroupHub__back">قايت</string>
+    <string name="GroupHub__retry">قايتا سىنا</string>
+    <string name="GroupHub__refresh_failed">گۇرۇپپا مەركەزلىرىنى يېڭىلىيالمىدى.</string>
+    <string name="GroupHub__error">گۇرۇپپا مەركەزلىرىنى يۈكلىيەلمىدى ياكى يېڭىلىيالمىدى.</string>
+    <string name="GroupHub__share">تىزىملىكنى ھەمبەھىرلە</string>
+    <string name="GroupHub__destination">«ئومۇمىي» پارىڭى: %1$s</string>
+    <string name="GroupHub__share_description">«ئومۇمىي» دا قايسى گۇرۇپپا ناملىرى ۋە ئۇلانمىلىرىنى ھەمبەھىرلەشنى تاللاڭ. ئۇلانمىغا ئېرىشكەن ھەر قانداق كىشى ئۇنى گۇرۇپپىنىڭ مەۋجۇت قوشۇلۇش تەڭشەكلىرى بويىچە ئىشلىتەلەيدۇ.</string>
+    <string name="GroupHub__include_link">تەكلىپ ئۇلانمىسىنى قوش</string>
+    <string name="GroupHub__no_link">ئاكتىپ تەكلىپ ئۇلانمىسى يوق</string>
+    <string name="GroupHub__preview">تىزىملىكنى ئالدىن كۆرۈش</string>
+    <string name="GroupHub__directory_heading">گۇرۇپپا تىزىملىكى</string>
+    <string name="GroupHub__send_description">بۇنى پاراڭ ئۇچۇرى سۈپىتىدە ئەۋەتىش ئۈچۈن «ئومۇمىي» نى ئېچىڭ. «ئومۇمىي» نىڭ غايىب ئۇچۇر ۋاقتى قوللىنىلىدۇ.</string>
+    <string name="GroupHub__open_composer">«ئومۇمىي» يېزىش رامكىسىنى ئېچىش</string>
+    <string name="GroupHub__edit_entries">تۈرلەرنى تەھرىرلە</string>
+    <string name="GroupHub__draft_exists">«ئومۇمىي» دا قارالما بار. ئالدى بىلەن ئۇ قارالمىنى ئەۋەتىڭ ياكى تازىلاڭ.</string>
+    <string name="GroupHub__directory_changed">بىر گۇرۇپپا ئۆزگەردى. نۆۋەتتىكى تىزىملىكنى ئالدىن كۆرۈش ئۈچۈن تۈرلەرنى قايتا تاللاڭ.</string>
+    <string name="GroupHub__unconfigured_subtitle">مۇناسىۋەتلىك گۇرۇپپىلارنى بۇ ئۈسكۈنىدە رەتلەڭ</string>
+    <plurals name="GroupHub__linked_rooms_subtitle">
+        <item quantity="other">بۇ ئۈسكۈنىدە %1$d باغلانغان ئۆي</item>
+    </plurals>
+    <string name="GroupHub__marked_unread">ئوقۇلمىغان</string>
+    <plurals name="GroupHub__rooms_selected">
+        <item quantity="other">%d ئۆي تاللاندى</item>
+    </plurals>
+    <plurals name="GroupHub__room_count">
+        <item quantity="other">%d ئۆي</item>
+    </plurals>
+    <plurals name="GroupHub__unread_count">
+        <item quantity="other">%d ئوقۇلمىغان ئۇچۇر</item>
+    </plurals>
+</resources>

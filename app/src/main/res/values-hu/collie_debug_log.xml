@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieDebugLog__info_banner">Ments el egy másolatot a hibanaplódról. Ha szeretnéd, megoszthatod a Collie ügyfélszolgálatával.</string>
+    <string name="CollieDebugLog__open_support">Collie támogatás megnyitása</string>
+    <string name="CollieDebugLog__save_button">Hibanapló mentése</string>
+    <string name="CollieDebugLog__share_button">Megosztás</string>
+    <string name="CollieDebugLog__saved_title">Hibanapló elmentve</string>
+    <string name="CollieDebugLog__saved_subtitle">%1$s · %2$s</string>
+    <string name="CollieDebugLog__open_file">Megnyitás</string>
+    <string name="CollieDebugLog__copy_name">Név másolása</string>
+    <string name="CollieDebugLog__copied">Másolva</string>
+    <string name="CollieDebugLog__error_save">Nem sikerült elmenteni a hibanaplót. Próbáld újra.</string>
+    <string name="CollieDebugLog__error_share">Nem sikerült előkészíteni a hibanaplót a megosztáshoz. Próbáld újra.</string>
+    <string name="CollieDebugLog__error_no_text_viewer">Nincs telepítve szövegfájlok megnyitására alkalmas alkalmazás.</string>
+    <string name="CollieDebugLog__error_no_browser">Nincs telepítve böngésző a Collie támogatás megnyitásához.</string>
+    <string name="CollieDebugLog__dismiss_error">Elvetés</string>
+    <string name="CollieDebugLog__share_chooser_title">Hibanapló megosztása</string>
+    <string name="CollieDebugLog__email_chooser_title">Támogatási e-mail küldése</string>
+    <string name="CollieDebugLog__clipboard_label">Hibanapló fájlneve</string>
+    <string name="CollieDebugLog__self_verification_title">Az automatikus kulcsellenőrzés jelenleg nem érhető el</string>
+    <string name="CollieDebugLog__self_verification_body">Az automatikus kulcsellenőrzés nem tudott lefutni ezen az eszközön. Nyisd meg a helyi hibanaplót a részletekért, vagy fordulj a Collie támogatásához segítségért.</string>
+    <string name="CollieDebugLog__open_debug_log">Hibanapló megnyitása</string>
+    <string name="CollieDebugLog__no_thanks">Nem, köszönöm</string>
+    <string name="CollieDebugLog__contact_support_title">Hibanapló</string>
+    <string name="CollieDebugLog__contact_support_body">Ments el egy másolatot a hibanaplódról. Ha szeretnéd, megoszthatod a Collie ügyfélszolgálatával.</string>
+    <string name="CollieDebugLog__help_include_local_log_note">A hibanapló ezen az eszközön marad, amíg meg nem osztod.</string>
+    <string name="CollieDebugLog__help_email_debug_log_attached">Csatolt hibanapló: %1$s</string>
+    <string name="CollieDebugLog__help_could_not_prepare_log">Nem sikerült előkészíteni a hibanaplót. Elmentheted a Súgó &gt; Hibanapló menüpontban.</string>
+</resources>

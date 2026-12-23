@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MessageDetailsHeader__sending_device_id">Küldő eszköz azonosítója</string>
+    <string name="MessageDetailsHeader__sending_device_primary">Elsődleges eszköz (%1$d)</string>
+    <string name="MessageDetailsHeader__sending_device_linked">Társított eszköz (%1$d)</string>
+    <string name="MessageDetailsHeader__copy_sending_device_id">Küldő eszköz ID másolása</string>
+    <string name="InternalMessageDetails__source_kind">Forrás típusa</string>
+</resources>

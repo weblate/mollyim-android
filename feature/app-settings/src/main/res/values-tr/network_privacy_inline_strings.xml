@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="network_privacy_inline__not_checked">Henüz bağlantı testi çalıştırılmadı.</string>
+    <string name="network_privacy_inline__checking">Bağlantı kontrol ediliyor…</string>
+    <string name="network_privacy_inline__checking_through_proxy">Yapılandırılan vekil sunucu üzerinden kontrol ediliyor…</string>
+    <string name="network_privacy_inline__test_succeeded">Bağlantı testi başarılı.</string>
+    <string name="network_privacy_inline__test_failed">Bağlantı testi başarısız. Ağ ve vekil sunucu ayarlarını kontrol et.</string>
+    <string name="network_privacy_inline__proxy_not_configured">Vekil sunucu yapılandırılmadı</string>
+    <string name="network_privacy_inline__proxy_orbot_configured">Orbot yapılandırıldı</string>
+    <string name="network_privacy_inline__proxy_socks5_configured">%1$s:%2$d adresinde SOCKS5 yapılandırıldı</string>
+</resources>

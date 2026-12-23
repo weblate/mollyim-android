@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RecoveryPinGuard__enter_current_pin">יש להזין את ה־PIN הנוכחי</string>
+    <string name="RecoveryPinGuard__incorrect_pin">PIN שגוי</string>
+    <string name="RecoveryPinGuard__no_pin">חייב להיות מוגדר וזמין PIN נוכחי במכשיר הזה.</string>
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieDebugLog__info_banner">Αποθήκευσε αντίγραφο της καταγραφής αποσφαλμάτωσης. Μπορείς να το μοιραστείς με την υποστήριξη του Collie αν θέλεις.</string>
+    <string name="CollieDebugLog__open_support">Άνοιγμα υποστήριξης Collie</string>
+    <string name="CollieDebugLog__save_button">Αποθήκευση καταγραφής</string>
+    <string name="CollieDebugLog__share_button">Μοιράσου</string>
+    <string name="CollieDebugLog__saved_title">Η καταγραφή αποθηκεύτηκε</string>
+    <string name="CollieDebugLog__saved_subtitle">%1$s · %2$s</string>
+    <string name="CollieDebugLog__open_file">Άνοιγμα</string>
+    <string name="CollieDebugLog__copy_name">Αντιγραφή ονόματος</string>
+    <string name="CollieDebugLog__copied">Αντιγράφηκε</string>
+    <string name="CollieDebugLog__error_save">Αποτυχία αποθήκευσης καταγραφής. Ξαναπροσπάθησε.</string>
+    <string name="CollieDebugLog__error_share">Δεν ήταν δυνατή η προετοιμασία του αρχείου καταγραφής για κοινοποίηση. Προσπάθησε ξανά.</string>
+    <string name="CollieDebugLog__error_no_text_viewer">Δεν υπάρχει εφαρμογή για αρχεία κειμένου.</string>
+    <string name="CollieDebugLog__error_no_browser">Δεν υπάρχει περιηγητής για υποστήριξη Collie.</string>
+    <string name="CollieDebugLog__dismiss_error">Απόρριψη</string>
+    <string name="CollieDebugLog__share_chooser_title">Κοινή χρήση αρχείου καταγραφής αποσφαλμάτωσης</string>
+    <string name="CollieDebugLog__email_chooser_title">Αποστολή email υποστήριξης</string>
+    <string name="CollieDebugLog__clipboard_label">Όνομα αρχείου καταγραφής</string>
+    <string name="CollieDebugLog__self_verification_title">Η αυτόματη επαλήθευση κλειδιού δεν είναι διαθέσιμη αυτή τη στιγμή</string>
+    <string name="CollieDebugLog__self_verification_body">Η αυτόματη επαλήθευση κλειδιού δεν μπόρεσε να ολοκληρωθεί σε αυτή τη συσκευή. Άνοιξε το τοπικό αρχείο καταγραφής αποσφαλμάτωσης για να δεις διαγνωστικές λεπτομέρειες ή επικοινώνησε με την υποστήριξη του Collie για βοήθεια.</string>
+    <string name="CollieDebugLog__open_debug_log">Άνοιγμα αρχείου καταγραφής</string>
+    <string name="CollieDebugLog__no_thanks">Όχι, ευχαριστώ</string>
+    <string name="CollieDebugLog__contact_support_title">Αρχείο καταγραφής</string>
+    <string name="CollieDebugLog__contact_support_body">Αποθήκευσε αντίγραφο της καταγραφής αποσφαλμάτωσης. Μπορείς να το μοιραστείς με την υποστήριξη του Collie αν θέλεις.</string>
+    <string name="CollieDebugLog__help_include_local_log_note">Η καταγραφή μένει στη συσκευή μέχρι να τη μοιραστείς.</string>
+    <string name="CollieDebugLog__help_email_debug_log_attached">Επισυνάφθηκε αρχείο καταγραφής: %1$s</string>
+    <string name="CollieDebugLog__help_could_not_prepare_log">Αδυναμία προετοιμασίας του αρχείου καταγραφής. Αποθήκευσέ το από Βοήθεια &gt; Αρχείο καταγραφής αποσφαλμάτωσης.</string>
+</resources>

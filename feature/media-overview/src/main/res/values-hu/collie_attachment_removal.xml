@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaOverviewScreen__remove_attachment">Melléklet eltávolítása, üzenet megtartása</string>
+    <string name="MediaOverviewScreen__remove_files">Fájlok törlése</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_title">
+        <item quantity="one">Eltávolítod a mellékletet?</item>
+        <item quantity="other">Eltávolítod a mellékleteket?</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_message">
+        <item quantity="one">Eltávolítod ezt a mellékletet az üzenetéből ezen az eszközön? Az üzenet, a szöveg és a reakciók megmaradnak egy eltávolított melléklet jelöléssel.\n\nEzt itt nem lehet visszavonni. A más eszközökön, más üzenetekben, a szerkesztési előzményekben és a meglévő biztonsági mentésekben lévő másolatok megmaradnak.</item>
+        <item quantity="other">Eltávolítod ezt a %1$d mellékletet az üzeneteikből ezen az eszközön? Az üzenetek, a szöveg és a reakciók megmaradnak eltávolított melléklet jelöléssel.\n\nEzt itt nem lehet visszavonni. A más eszközökön, más üzenetekben, a szerkesztési előzményekben és a meglévő biztonsági mentésekben lévő másolatok megmaradnak.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_button">
+        <item quantity="one">Melléklet eltávolítása</item>
+        <item quantity="other">Mellékletek eltávolítása</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__removing_attachments">
+        <item quantity="one">Melléklet eltávolítása…</item>
+        <item quantity="other">Mellékletek eltávolítása…</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_complete">
+        <item quantity="one">Üzenet megtartva</item>
+        <item quantity="other">Üzenetek megtartva</item>
+    </plurals>
+    <string name="MediaOverviewScreen__remove_attachments_partial">Néhány melléklet megmaradt</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_error">
+        <item quantity="one">Nem sikerült eltávolítani a mellékletet</item>
+        <item quantity="other">Nem sikerült eltávolítani a mellékleteket</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_result">
+        <item quantity="one">%1$d / %2$d melléklet eltávolítva. Az üzeneted és a szöveg megmaradt.</item>
+        <item quantity="other">%1$d / %2$d melléklet eltávolítva. Az üzeneteid és a szöveg megmaradtak.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_skipped">
+        <item quantity="one">%1$d melléklet már el lett távolítva, vagy már nem törölhető. %2$d nem volt eltávolítható. Kiválaszthatod a fennmaradó fájlokat, és újra próbálkozhatsz.</item>
+        <item quantity="other">%1$d melléklet már el lett távolítva, vagy már nem törölhető. %2$d nem volt eltávolítható. Kiválaszthatod a fennmaradó fájlokat, és újra próbálkozhatsz.</item>
+    </plurals>
+</resources>

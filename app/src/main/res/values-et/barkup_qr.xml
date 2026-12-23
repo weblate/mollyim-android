@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupQr__instructions">Ava Collie Packis jaotis Krüptitud varukoopiad. Skanni arvutis olev kood või kleebi sidumiskood. Ühenda ainult usaldusväärse arvutiga.</string>
+    <string name="BarkupQr__scan">Skanni QR-kood</string>
+    <string name="BarkupQr__stop">Sulge kaamera</string>
+    <string name="BarkupQr__camera">Luba kaamerale juurdepääs, et koodi skannida, või kleebi kood allpool.</string>
+    <string name="BarkupQr__restore">Taasta arvutist</string>
+    <string name="BarkupQr__scan_restore">Skanni arvutist uus kood. Kui arvuti avalik teavitustunnel on lubatud, võib taastamine seda kasutada. Hoia taastevõti käepärast.</string>
+    <string name="BarkupQr__tunnel">Kodust eemal võivad krüptitud varukoopiad liikuda ka teenuse %1$s kaudu.</string>
+</resources>

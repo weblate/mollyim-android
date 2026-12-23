@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__text_filters">テキストフィルター</string>
+    <string name="CollieSettings__text_filters_summary">指定した単語や語句を含むメッセージを折りたたみます。</string>
+    <string name="CollieSettings__text_filters_off">無効</string>
+    <plurals name="CollieSettings__text_filters_active_count">
+        <item quantity="other">%d件のフィルター</item>
+    </plurals>
+</resources>

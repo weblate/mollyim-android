@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceTranscription__model_busy">Η ρύθμιση μοντέλου είναι σε εξέλιξη. Ξαναπροσπάθησε σε λίγο.</string>
+    <string name="CollieVoiceTranscription__transcribe">Μεταγραφή φωνητικής σημείωσης</string>
+    <string name="CollieVoiceTranscription__transcribe_short">Μεταγραφή</string>
+    <string name="CollieVoiceTranscription__install_model">Εγκατάσταση μοντέλου μεταγραφής</string>
+    <string name="CollieVoiceTranscription__install_model_short">Εγκατάσταση μοντέλου</string>
+    <string name="CollieVoiceTranscription__install_model_description">Εγκατάστησε ένα μοντέλο στη συσκευή για μεταγραφή φωνητικών σημειώσεων</string>
+    <string name="CollieVoiceTranscription__model_sheet_title">Μεταγραφές στη συσκευή</string>
+    <string name="CollieVoiceTranscription__installing_model">Εγκατάσταση μοντέλου…</string>
+    <string name="CollieVoiceTranscription__activating_model">Ενεργοποίηση μοντέλου…</string>
+    <string name="CollieVoiceTranscription__checking_model">Έλεγχος μοντέλου…</string>
+    <string name="CollieVoiceTranscription__model_choice_description">Κατέβασε το μοντέλο ή επίλεξε το αρχείο μοντέλου ομιλίας και έπειτα το αρχείο μοντέλου ανίχνευσης φωνητικής δραστηριότητας.</string>
+    <string name="CollieVoiceTranscription__model_attribution">Αναγνώριση ομιλίας: tinyasr από dkaraush και συνεισφέροντες, GPL-3.0-or-later. Ανίχνευση φωνητικής δραστηριότητας: Silero VAD. Κάρτα μοντέλου: https://huggingface.co/TelegramMessenger/TinyASR</string>
+    <string name="CollieVoiceTranscription__download_model">Λήψη μοντέλου</string>
+    <string name="CollieVoiceTranscription__import_model">Επιλογή αρχείων μοντέλου</string>
+    <string name="CollieVoiceTranscription__model_paused">Η λήψη μοντέλου τέθηκε σε παύση</string>
+    <string name="CollieVoiceTranscription__pause">Παύση</string>
+    <string name="CollieVoiceTranscription__resume">Συνέχεια</string>
+    <string name="CollieVoiceTranscription__cancel_model_install">Ακύρωση εγκατάστασης μοντέλου</string>
+    <string name="CollieVoiceTranscription__model_unavailable">Το μοντέλο μεταγραφής δεν είναι διαθέσιμο.</string>
+    <string name="CollieVoiceTranscription__manage_model">Διαχείριση μοντέλου</string>
+    <string name="CollieVoiceTranscription__transcribing">Μεταγραφή φωνητικής σημείωσης…</string>
+    <string name="CollieVoiceTranscription__transcribing_short">Μεταγραφή…</string>
+    <string name="CollieVoiceTranscription__streaming_transcript">Μεταγραφή σε εξέλιξη</string>
+    <string name="CollieVoiceTranscription__cancel">Ακύρωση</string>
+    <string name="CollieVoiceTranscription__failed">Δεν ήταν δυνατή η ολοκλήρωση της μεταγραφής.</string>
+    <string name="CollieVoiceTranscription__retry">Ξαναπροσπάθησε</string>
+    <string name="CollieVoiceTranscription__transcript">Μεταγραφή</string>
+    <string name="CollieVoiceTranscription__time_markers">Προεπισκόπηση χρονικών δεικτών</string>
+    <string name="CollieVoiceTranscription__copy">Αντιγραφή</string>
+    <string name="CollieVoiceTranscription__copied">Αντιγράφηκε</string>
+    <string name="CollieVoiceTranscription__copy_transcript">Αντιγραφή πλήρους μεταγραφής</string>
+    <string name="CollieVoiceTranscription__expand">Ανάπτυξη μεταγραφής</string>
+    <string name="CollieVoiceTranscription__collapse">Σύμπτυξη μεταγραφής</string>
+    <string name="CollieVoiceTranscription__show_more">Εμφάνιση πλήρους μεταγραφής</string>
+    <string name="CollieVoiceTranscription__show_more_short">Περισσότερα</string>
+    <string name="CollieVoiceTranscription__show_less_short">Λιγότερα</string>
+    <string name="CollieVoiceTranscription__seek_at">Μετάβαση του ήχου στο %1$s</string>
+    <string name="CollieVoiceTranscription__playing_segment">Αναπαράγεται τώρα</string>
+    <string name="CollieVoiceTranscription__expanded_state">Ανεπτυγμένο</string>
+    <string name="CollieVoiceTranscription__collapsed_state">Συμπτυγμένο</string>
+    <string name="CollieVoiceTranscription__no_speech">Δεν ανιχνεύθηκε ομιλία</string>
+</resources>

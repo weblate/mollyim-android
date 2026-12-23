@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ChatTextOnlyMode__title">உரை மட்டும் முறை</string>
+    <string name="ChatTextOnlyMode__description">தானியங்கி ஊடகப் பதிவிறக்கத்தைத் தடுத்து, திறக்கும் முன் உறுதிப்படுத்தக் கேட்டு, இணைப்பு மற்றும் குரல் குறிப்புக் கட்டுப்பாடுகளை மறை.</string>
+    <string name="ChatTextOnlyMode__composer_hint">உரை மட்டும் செய்தி</string>
+    <string name="ChatTextOnlyMode__confirm_download_title">உரை மட்டும் சாட்டில் ஊடகத்தைப் பதிவிறக்கவா?</string>
+    <string name="ChatTextOnlyMode__confirm_download_message">ஊடகத்தைத் தானாகப் பதிவிறக்காமல் அல்லது திறக்காமல் இருக்க உரை மட்டும் முறை இயக்கத்தில் உள்ளது. இதை எப்படியும் பதிவிறக்கவா?</string>
+    <string name="ChatTextOnlyMode__confirm_download_action">பதிவிறக்கு</string>
+    <string name="ChatTextOnlyMode__confirm_open_title">உரை மட்டும் சாட்டில் ஊடகத்தைத் திறக்கவா?</string>
+    <string name="ChatTextOnlyMode__confirm_open_message">ஊடகச் செயலாக்கத்தைக் குறைக்க உரை மட்டும் முறை இயக்கத்தில் உள்ளது. எப்படியும் திறக்கவா?</string>
+    <string name="ChatTextOnlyMode__confirm_open_action">திற</string>
+    <string name="ChatTextOnlyMode__media_blocked_toast">இச்சாட்டிற்கு உரை மட்டும் முறை இயக்கத்தில் உள்ளது.</string>
+</resources>

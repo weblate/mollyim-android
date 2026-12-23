@@ -129,6 +129,7 @@
     <string name="CollieWhatsNew__stable_updates_title">App updates in Collie settings</string>
     <string name="CollieWhatsNew__stable_updates_body">Find update checks at the top of Settings → Collie.</string>
     <string name="CollieWhatsNew__stable_controls_title">Hardening controls</string>
+    <!-- Phone authentication: unlocking with this phone's fingerprint, face or screen lock. Not a call or text message. -->
     <string name="CollieWhatsNew__stable_controls_body">You can require phone authentication to access your backup recovery key and your current PIN to change recovery PIN settings.</string>
     <string name="CollieWhatsNew__stable_unifiedpush_title">Simpler UnifiedPush setup</string>
     <string name="CollieWhatsNew__stable_unifiedpush_body">Pair with one QR scan, including linked-device push.</string>

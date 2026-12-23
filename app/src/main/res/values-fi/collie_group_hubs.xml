@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupHub__title">Ryhmäkeskukset</string>
+    <string name="GroupHub__for_general">Ryhmäkeskus</string>
+    <string name="GroupHub__new">Uusi keskus</string>
+    <string name="GroupHub__edit_rooms">Muokkaa huoneita</string>
+    <string name="GroupHub__edit_rooms_for">Muokkaa keskuksen %1$s huoneita</string>
+    <string name="GroupHub__only_on_this_device">Vain tässä laitteessa</string>
+    <string name="GroupHub__empty_title">Järjestä toisiinsa liittyvät ryhmät</string>
+    <string name="GroupHub__empty_body">Kokoa toisiinsa liittyvät keskustelut yhden pääryhmän alle nopeaa vaihtamista varten.</string>
+    <string name="GroupHub__empty_body_no_groups">Liity ryhmäkeskusteluun luodaksesi ryhmäkeskuksen.</string>
+    <string name="GroupHub__general">Yleinen</string>
+    <string name="GroupHub__rooms">Huoneet</string>
+    <string name="GroupHub__choose_general_hint">Valitse tämän keskuksen pääryhmä. Vain tässä laitteessa.</string>
+    <string name="GroupHub__choose_rooms_hint">Valitse huoneet, jotka avataan kohteesta %1$s. Vain tässä laitteessa.</string>
+    <string name="GroupHub__search_groups">Etsi ryhmä</string>
+    <string name="GroupHub__clear_search">Tyhjennä haku</string>
+    <string name="GroupHub__no_search_matches">Hakuasi vastaavia ryhmiä ei löytynyt.</string>
+    <string name="GroupHub__no_other_groups">Liity toiseen ryhmään lisätäksesi sen huoneeksi tähän.</string>
+    <string name="GroupHub__next">Seuraava</string>
+    <string name="GroupHub__no_rooms">Ei lisättyjä huoneita</string>
+    <string name="GroupHub__no_available_general">Valitse aktiivinen Signal-ryhmä, jolla ei ole keskusta.</string>
+    <string name="GroupHub__unnamed">Nimetön ryhmä</string>
+    <string name="GroupHub__group_unavailable">Ryhmä ei ole saatavilla</string>
+    <string name="GroupHub__general_unavailable">Yleinen ei ole käytettävissä jakamiseen.</string>
+    <string name="GroupHub__save">Tallenna</string>
+    <string name="GroupHub__remove">Poista keskus</string>
+    <string name="GroupHub__remove_body">Poistetaanko tämä keskus laitteeltasi? Ryhmät ja niiden viestit pysyvät keskusteluissa.</string>
+    <string name="GroupHub__back">Takaisin</string>
+    <string name="GroupHub__retry">Yritä uudelleen</string>
+    <string name="GroupHub__refresh_failed">Ryhmäkeskusten päivittäminen epäonnistui.</string>
+    <string name="GroupHub__error">Ryhmäkeskusten lataaminen tai päivittäminen epäonnistui.</string>
+    <string name="GroupHub__share">Jaa hakemisto</string>
+    <string name="GroupHub__destination">Yleinen-keskustelu: %1$s</string>
+    <string name="GroupHub__share_description">Valitse, mitkä ryhmien nimet ja linkit jaetaan Yleinen-ryhmässä. Kuka tahansa linkin saava voi käyttää sitä ryhmän nykyisten liittymisasetusten mukaisesti.</string>
+    <string name="GroupHub__include_link">Sisällytä kutsulinkki</string>
+    <string name="GroupHub__no_link">Ei aktiivista kutsulinkkiä</string>
+    <string name="GroupHub__preview">Esikatsele hakemistoa</string>
+    <string name="GroupHub__directory_heading">Ryhmähakemisto</string>
+    <string name="GroupHub__send_description">Avaa Yleinen lähettääksesi tämän keskusteluviestinä. Yleinen-ryhmän katoavien viestien ajastin koskee sitä.</string>
+    <string name="GroupHub__open_composer">Avaa Yleisen viestikenttä</string>
+    <string name="GroupHub__edit_entries">Muokkaa kohteita</string>
+    <string name="GroupHub__draft_exists">Yleinen-ryhmässä on jo luonnos. Lähetä tai tyhjennä se ensin.</string>
+    <string name="GroupHub__directory_changed">Ryhmä muuttui. Valitse kohteet uudelleen esikatsellaksesi nykyistä hakemistoa.</string>
+    <string name="GroupHub__unconfigured_subtitle">Järjestä toisiinsa liittyvät ryhmät tässä laitteessa</string>
+    <plurals name="GroupHub__linked_rooms_subtitle">
+        <item quantity="one">%1$d yhdistetty huone tässä laitteessa</item>
+        <item quantity="other">%1$d yhdistettyä huonetta tässä laitteessa</item>
+    </plurals>
+    <string name="GroupHub__marked_unread">Lukematta</string>
+    <plurals name="GroupHub__rooms_selected">
+        <item quantity="one">%d huone valittu</item>
+        <item quantity="other">%d huonetta valittu</item>
+    </plurals>
+    <plurals name="GroupHub__room_count">
+        <item quantity="one">%d huone</item>
+        <item quantity="other">%d huonetta</item>
+    </plurals>
+    <plurals name="GroupHub__unread_count">
+        <item quantity="one">%d lukematon viesti</item>
+        <item quantity="other">%d lukematonta viestiä</item>
+    </plurals>
+</resources>

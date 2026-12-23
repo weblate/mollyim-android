@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupProgress__last">Laatste geslaagde back-up · %1$s</string>
+    <string name="BarkupProgress__reused_caption">%1$s al opgeslagen op computer</string>
+    <string name="BarkupProgress__increment">Nieuwe media · %1$s van %2$s</string>
+    <string name="BarkupProgress__finishing">Back-up afronden…</string>
+    <string name="BarkupProgress__offline">Niet bereikbaar</string>
+    <string name="BarkupProgress__online_short">Online</string>
+    <string name="BarkupProgress__online_via">Online via %1$s</string>
+    <string name="BarkupProgress__missing">Back-up gestopt. Sommige geselecteerde media zijn niet beschikbaar op deze telefoon. Download ze of kies minder media en probeer het opnieuw.</string>
+</resources>

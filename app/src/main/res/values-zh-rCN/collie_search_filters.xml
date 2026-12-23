@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSearch__filters_content_description">消息搜索筛选条件</string>
+    <string name="CollieSearch__from_chip">发件人</string>
+    <string name="CollieSearch__from_chip_active">发件人：%1$s</string>
+    <string name="CollieSearch__from_author_title">按发件人筛选</string>
+    <string name="CollieSearch__anyone">任何人</string>
+    <string name="CollieSearch__choose_person">选择联系人</string>
+    <string name="CollieSearch__date_chip">日期</string>
+    <string name="CollieSearch__date_range_active">%1$s – %2$s</string>
+    <string name="CollieSearch__date_from_active">自 %1$s 起</string>
+    <string name="CollieSearch__date_through_active">至 %1$s 止</string>
+    <string name="CollieSearch__date_last_7_days">最近 7 天</string>
+    <string name="CollieSearch__date_last_30_days">最近 30 天</string>
+    <string name="CollieSearch__date_range_invalid">开始日期不能晚于结束日期。</string>
+    <string name="CollieSearch__clear_chip">清除</string>
+    <string name="CollieSearch__clear_start_date">清除开始日期</string>
+    <string name="CollieSearch__clear_end_date">清除结束日期</string>
+    <string name="CollieSearch__clear_author">清除发件人</string>
+</resources>

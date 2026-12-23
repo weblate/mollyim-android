@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupProgress__last">Posljednja uspješna rezervna kopija · %1$s</string>
+    <string name="BarkupProgress__reused_caption">%1$s već pohranjeno na računaru</string>
+    <string name="BarkupProgress__increment">Novi medijski sadržaji · %1$s od %2$s</string>
+    <string name="BarkupProgress__finishing">Dovršavanje rezervne kopije…</string>
+    <string name="BarkupProgress__offline">Nedostupno</string>
+    <string name="BarkupProgress__online_short">Povezan</string>
+    <string name="BarkupProgress__online_via">Povezano putem %1$s</string>
+    <string name="BarkupProgress__missing">Kreiranje rezervne kopije je zaustavljeno. Neki odabrani medijski sadržaji nisu dostupni na ovom telefonu. Preuzmite ih ili odaberite manje medijskih sadržaja i pokušajte ponovo.</string>
+</resources>

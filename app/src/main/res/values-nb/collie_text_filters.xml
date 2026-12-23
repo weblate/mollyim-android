@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TextFiltersDialog__title">Tekstfiltre</string>
+    <string name="TextFiltersDialog__description">Meldinger som passer skjules i den åpne samtalen til du viser dem. Teksten kan fortsatt dukke opp i søk, varsler, samtaleforhåndsvisninger og svar som siterer dem.</string>
+    <string name="TextFiltersDialog__add_label">Legg til ord eller uttrykk</string>
+    <string name="TextFiltersDialog__add_placeholder">f.eks. spoiler</string>
+    <string name="TextFiltersDialog__add_button">Legg til</string>
+    <string name="TextFiltersDialog__add_button_disabled_state">Skriv inn et ord eller uttrykk først</string>
+    <string name="TextFiltersDialog__duplicate_notice">Allerede lagt til</string>
+    <plurals name="TextFiltersDialog__active_header">
+        <item quantity="one">Aktivt filter (%d)</item>
+        <item quantity="other">Aktive filtre (%d)</item>
+    </plurals>
+    <string name="TextFiltersDialog__empty_state">Ingen filtre ennå. Legg til et ord eller uttrykk ovenfor.</string>
+    <string name="TextFiltersDialog__clear_all">Fjern alt</string>
+    <string name="TextFiltersDialog__remove_rule_cd">Fjern filteret %1$s</string>
+    <string name="TextFiltersDialog__remove_rule_action">Fjern filter</string>
+    <string name="TextFiltersDialog__edit_as_plain_text">Rediger som ren tekst</string>
+    <string name="TextFiltersDialog__plain_text_hint">Ett ord eller uttrykk per linje</string>
+    <string name="TextFiltersDialog__plain_text_expanded_state">Utvidet</string>
+    <string name="TextFiltersDialog__plain_text_collapsed_state">Skjult</string>
+    <string name="TextFiltersDialog__inherited_global_title">Også aktivt fra globale filtre</string>
+    <string name="TextFiltersDialog__inherited_global_description">Skrivebeskyttede regler styrt i Collie-innstillingene.</string>
+    <string name="TextFiltersDialog__inherited_rule_cd">Globalt filter %1$s (skrivebeskyttet)</string>
+    <string name="TextFiltersDialog__save">Lagre</string>
+    <string name="TextFiltersDialog__rules">Ord og uttrykk</string>
+    <string name="ChatTextFiltersRow__description">Legg til filtre for denne samtalen på denne enheten.</string>
+    <string name="ChatTextFiltersRow__off">Av</string>
+    <plurals name="ChatTextFiltersRow__active_count">
+        <item quantity="one">%d filter</item>
+        <item quantity="other">%d filtre</item>
+    </plurals>
+    <string name="ConversationTextFilters__reveal">Vis filtrert melding</string>
+    <string name="ConversationTextFilters__hide_again">Skjul igjen</string>
+</resources>

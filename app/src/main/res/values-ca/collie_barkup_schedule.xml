@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupSchedule__title">Horari i ús de dades</string>
+    <string name="BarkupSchedule__chip_unmetered">Sense límit</string>
+    <string name="BarkupSchedule__chip_charging">Mentre carrega</string>
+    <string name="BarkupSchedule__chip_hours">Hores de còpia</string>
+    <string name="BarkupSchedule__advanced">Condicions avançades</string>
+    <string name="BarkupSchedule__start">Des de %1$s</string>
+    <string name="BarkupSchedule__end">Fins a %1$s</string>
+    <string name="BarkupSchedule__local">Espera una nova còpia local</string>
+    <string name="BarkupSchedule__vpn">Permet una VPN amb límit de dades en Wi-Fi sense límit</string>
+    <string name="BarkupSchedule__manual">Les còpies manuals també respecten els límits de dades i esperen que acabin les còpies locals.</string>
+    <string name="BarkupSchedule__waiting_window">Esperant l\'horari de còpia</string>
+    <string name="BarkupSchedule__waiting_local">Esperant una còpia local</string>
+    <string name="BarkupSchedule__waiting_power">Esperant alimentació</string>
+    <string name="BarkupSchedule__waiting_network">Esperant connexió</string>
+    <string name="BarkupSchedule__waiting_metered">Esperant una connexió sense límit de dades</string>
+</resources>

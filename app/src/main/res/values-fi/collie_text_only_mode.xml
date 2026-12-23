@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ChatTextOnlyMode__title">Vain teksti -tila</string>
+    <string name="ChatTextOnlyMode__description">Estä automaattiset medialataukset, vahvista ennen median avaamista ja piilota liite- ja ääniviestipainikkeet.</string>
+    <string name="ChatTextOnlyMode__composer_hint">Vain tekstiviesti</string>
+    <string name="ChatTextOnlyMode__confirm_download_title">Ladataanko media vain teksti -keskustelussa?</string>
+    <string name="ChatTextOnlyMode__confirm_download_message">Vain teksti -tila on päällä tässä keskustelussa median automaattisen latauksen tai purun välttämiseksi. Ladataanko tämä liite silti?</string>
+    <string name="ChatTextOnlyMode__confirm_download_action">Lataa</string>
+    <string name="ChatTextOnlyMode__confirm_open_title">Avataanko media vain teksti -keskustelussa?</string>
+    <string name="ChatTextOnlyMode__confirm_open_message">Vain teksti -tila on päällä tässä keskustelussa median purun vähentämiseksi. Avataanko tämä media silti?</string>
+    <string name="ChatTextOnlyMode__confirm_open_action">Avaa</string>
+    <string name="ChatTextOnlyMode__media_blocked_toast">Vain teksti -tila on päällä tässä keskustelussa.</string>
+</resources>

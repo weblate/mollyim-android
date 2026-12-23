@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaOverviewScreen__remove_attachment">Rimuovi allegato, mantieni il messaggio</string>
+    <string name="MediaOverviewScreen__remove_files">Rimuovi file</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_title">
+        <item quantity="one">Rimuovere l’allegato?</item>
+        <item quantity="other">Rimuovere gli allegati?</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_message">
+        <item quantity="one">Vuoi rimuovere questo allegato dal messaggio su questo dispositivo? Il messaggio, il testo e le reazioni resteranno, con un avviso di allegato rimosso.\n\nQui non è possibile annullare l’azione. Le copie su altri dispositivi, in altri messaggi, nella cronologia modifiche e nei backup esistenti saranno mantenute.</item>
+        <item quantity="other">Vuoi rimuovere questi %1$d allegati dai messaggi su questo dispositivo? I messaggi, il testo e le reazioni resteranno, con un avviso di allegato rimosso.\n\nQui non è possibile annullare l’azione. Le copie su altri dispositivi, in altri messaggi, nella cronologia modifiche e nei backup esistenti saranno mantenute.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_button">
+        <item quantity="one">Rimuovi allegato</item>
+        <item quantity="other">Rimuovi allegati</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__removing_attachments">
+        <item quantity="one">Rimozione allegato…</item>
+        <item quantity="other">Rimozione allegati…</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_complete">
+        <item quantity="one">Messaggio mantenuto</item>
+        <item quantity="other">Messaggi mantenuti</item>
+    </plurals>
+    <string name="MediaOverviewScreen__remove_attachments_partial">Alcuni allegati sono rimasti</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_error">
+        <item quantity="one">Impossibile rimuovere l’allegato</item>
+        <item quantity="other">Impossibile rimuovere gli allegati</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_result">
+        <item quantity="one">Rimozione completata: %1$d su %2$d allegato. Il messaggio e il testo sono stati mantenuti.</item>
+        <item quantity="other">Rimozione completata: %1$d su %2$d allegati. I messaggi e il testo sono stati mantenuti.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_skipped">
+        <item quantity="one">%1$d allegato era già stato rimosso o non è più idoneo. Non è stato possibile rimuoverne %2$d. Puoi selezionare i file rimanenti e riprovare.</item>
+        <item quantity="other">%1$d allegati erano già stati rimossi o non sono più idonei. Non è stato possibile rimuoverne %2$d. Puoi selezionare i file rimanenti e riprovare.</item>
+    </plurals>
+</resources>

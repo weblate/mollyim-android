@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaOverviewScreen__remove_attachment">Gỡ tệp đính kèm, giữ tin nhắn</string>
+    <string name="MediaOverviewScreen__remove_files">Gỡ tệp</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_title">
+        <item quantity="other">Gỡ tệp đính kèm?</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_message">
+        <item quantity="other">Gỡ %1$d tệp đính kèm này khỏi tin nhắn trên thiết bị này? Tin nhắn, văn bản và cảm xúc vẫn được giữ lại kèm dấu báo đã gỡ tệp đính kèm.\n\nKhông thể hoàn tác thao tác này tại đây. Các bản sao trên thiết bị khác, trong tin nhắn khác, trong lịch sử chỉnh sửa và trong các bản sao lưu hiện có vẫn được giữ nguyên.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_button">
+        <item quantity="other">Gỡ tệp đính kèm</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__removing_attachments">
+        <item quantity="other">Đang gỡ tệp đính kèm…</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_complete">
+        <item quantity="other">Đã giữ tin nhắn</item>
+    </plurals>
+    <string name="MediaOverviewScreen__remove_attachments_partial">Một số tệp đính kèm đã được giữ lại</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_error">
+        <item quantity="other">Không thể gỡ tệp đính kèm</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_result">
+        <item quantity="other">Đã gỡ %1$d/%2$d tệp đính kèm. Tin nhắn và văn bản của bạn đã được giữ lại.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_skipped">
+        <item quantity="other">%1$d tệp đính kèm đã được gỡ trước đó hoặc không còn đủ điều kiện. Không thể gỡ %2$d tệp. Bạn có thể chọn các tệp còn lại rồi thử lại.</item>
+    </plurals>
+</resources>

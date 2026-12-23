@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ChatTextOnlyMode__title">Endast text-läge</string>
+    <string name="ChatTextOnlyMode__description">Blockera automatisk nedladdning av media, bekräfta innan media öppnas och dölj kontroller för bilagor och röstmeddelanden.</string>
+    <string name="ChatTextOnlyMode__composer_hint">Meddelande (endast text)</string>
+    <string name="ChatTextOnlyMode__confirm_download_title">Hämta media i chatt med endast text?</string>
+    <string name="ChatTextOnlyMode__confirm_download_message">Endast text-läge är på för den här chatten för att undvika automatisk hämtning eller avkodning av media. Hämta den här bilagan ändå?</string>
+    <string name="ChatTextOnlyMode__confirm_download_action">Hämta</string>
+    <string name="ChatTextOnlyMode__confirm_open_title">Öppna media i chatt med endast text?</string>
+    <string name="ChatTextOnlyMode__confirm_open_message">Endast text-läge är på för den här chatten för att minska mediaavkodning. Öppna detta media ändå?</string>
+    <string name="ChatTextOnlyMode__confirm_open_action">Öppna</string>
+    <string name="ChatTextOnlyMode__media_blocked_toast">Endast text-läge är på för den här chatten.</string>
+</resources>

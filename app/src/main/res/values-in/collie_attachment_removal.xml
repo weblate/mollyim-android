@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieAttachmentRemoval_action">Hapus lampiran, simpan pesan</string>
+    <string name="CollieAttachmentRemoval_short_action">Hapus file</string>
+    <string name="CollieAttachmentRemoval_confirm">Hapus lampiran?</string>
+    <plurals name="CollieAttachmentRemoval_confirmation">
+        <item quantity="other">Hapus %1$d lampiran ini dari pesannya di perangkat ini? Pesan, teks, dan reaksi akan tetap ada dengan penanda lampiran dihapus.\n\nTindakan ini tidak dapat dibatalkan di sini. Salinan di perangkat lain, di pesan lain, di riwayat edit, dan di cadangan yang ada tetap disimpan.</item>
+    </plurals>
+    <string name="CollieAttachmentRemoval_remove">Hapus lampiran</string>
+    <string name="CollieAttachmentRemoval_progress">Menghapus lampiran</string>
+    <string name="CollieAttachmentRemoval_complete">Pesan disimpan</string>
+    <string name="CollieAttachmentRemoval_partial">Sebagian lampiran dipertahankan</string>
+    <string name="CollieAttachmentRemoval_error">Tidak dapat menghapus lampiran</string>
+    <string name="CollieAttachmentRemoval_result">%1$d dari %2$d lampiran dihapus. Pesan dan teks Anda tetap disimpan.</string>
+    <string name="CollieAttachmentRemoval_skipped">%1$d lampiran sudah dihapus atau tidak lagi memenuhi syarat. %2$d tidak dapat dihapus. Anda dapat memilih file yang tersisa lalu coba lagi.</string>
+    <string name="CollieAttachmentRemoval_removed">Lampiran dihapus</string>
+    <string name="CollieAttachmentRemoval_removed_short">Dihapus</string>
+    <string name="CollieAttachmentRemoval_interrupted">Proses terhenti</string>
+    <string name="CollieAttachmentRemoval_interrupted_message">Proses berhenti sebelum hasilnya dapat ditampilkan. Sebagian item mungkin sudah terhapus. Periksa media yang tersisa sebelum mencoba lagi.</string>
+    <string name="CollieAttachmentRemoval_removed_explanation">Lampiran ini dihapus dari pesan ini di perangkat ini. Pesan dan teksnya tetap disimpan.</string>
+    <string name="CollieAttachmentRemoval_unavailable">Lampiran ini tidak dapat dihapus sekarang. Pesannya belum diubah.</string>
+    <string name="CollieAttachmentRemoval_success">Lampiran dihapus. Pesan dan teks tetap disimpan.</string>
+    <string name="CollieAttachmentRemoval_delete_error">Sebagian item tidak dapat dihapus. Periksa media yang tersisa sebelum mencoba lagi.</string>
+</resources>

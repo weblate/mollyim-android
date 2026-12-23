@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupHub__title">Moil ghrúpaí</string>
+    <string name="GroupHub__for_general">Mol grúpa</string>
+    <string name="GroupHub__new">Mol nua</string>
+    <string name="GroupHub__edit_rooms">Cuir seomraí in eagar</string>
+    <string name="GroupHub__edit_rooms_for">Cuir seomraí in eagar do %1$s</string>
+    <string name="GroupHub__only_on_this_device">Ar an ngléas seo amháin</string>
+    <string name="GroupHub__empty_title">Eagraigh grúpaí gaolmhara</string>
+    <string name="GroupHub__empty_body">Cuir comhráite gaolmhara faoi phríomhghrúpa amháin le hathrú go tapa.</string>
+    <string name="GroupHub__empty_body_no_groups">Téigh isteach i gcomhrá grúpa chun mol grúpa a chruthú.</string>
+    <string name="GroupHub__general">Ginearálta</string>
+    <string name="GroupHub__rooms">Seomraí</string>
+    <string name="GroupHub__choose_general_hint">Roghnaigh an príomhghrúpa don mhol seo. Ar an ngléas seo amháin.</string>
+    <string name="GroupHub__choose_rooms_hint">Roghnaigh seomraí le hoscailt ó %1$s. Ar an ngléas seo amháin.</string>
+    <string name="GroupHub__search_groups">Aimsigh grúpa</string>
+    <string name="GroupHub__clear_search">Glan an cuardach</string>
+    <string name="GroupHub__no_search_matches">Ní mheaitseálann aon ghrúpa do chuardach.</string>
+    <string name="GroupHub__no_other_groups">Téigh isteach i ngrúpa eile chun é a chur mar sheomra anseo.</string>
+    <string name="GroupHub__next">Ar aghaidh</string>
+    <string name="GroupHub__no_rooms">Níl aon seomra curtha leis</string>
+    <string name="GroupHub__no_available_general">Roghnaigh grúpa gníomhach Signal gan mol.</string>
+    <string name="GroupHub__unnamed">Grúpa gan ainm</string>
+    <string name="GroupHub__group_unavailable">Grúpa nach bhfuil ar fáil</string>
+    <string name="GroupHub__general_unavailable">Níl Ginearálta ar fáil le comhroinnt.</string>
+    <string name="GroupHub__save">Sábháil</string>
+    <string name="GroupHub__remove">Bain mol</string>
+    <string name="GroupHub__remove_body">Bain an mol seo ó do ghléas? Fanfaidh na grúpaí agus a dteachtaireachtaí i gComhráite.</string>
+    <string name="GroupHub__back">Ar ais</string>
+    <string name="GroupHub__retry">Triail arís</string>
+    <string name="GroupHub__refresh_failed">Níorbh fhéidir na moil ghrúpaí a athnuachan.</string>
+    <string name="GroupHub__error">Níorbh fhéidir na moil ghrúpaí a lódáil ná a nuashonrú.</string>
+    <string name="GroupHub__share">Comhroinn eolaire</string>
+    <string name="GroupHub__destination">Comhrá Ginearálta: %1$s</string>
+    <string name="GroupHub__share_description">Roghnaigh cé na hainmneacha grúpa agus naisc a chomhroinnfear i nGinearálta. Is féidir le duine ar bith a fhaigheann nasc é a úsáid faoi shocruithe reatha ballraíochta an ghrúpa.</string>
+    <string name="GroupHub__include_link">Cuir nasc cuiridh san áireamh</string>
+    <string name="GroupHub__no_link">Gan nasc cuiridh gníomhach</string>
+    <string name="GroupHub__preview">Réamhamharc eolaire</string>
+    <string name="GroupHub__directory_heading">Eolaire grúpaí</string>
+    <string name="GroupHub__send_description">Oscail Ginearálta chun é seo a sheoladh mar theachtaireacht chomhrá. Baineann amadóir teachtaireachtaí a imíonn as amharc de chuid Ginearálta leis.</string>
+    <string name="GroupHub__open_composer">Oscail bosca Ginearálta</string>
+    <string name="GroupHub__edit_entries">Cuir iontrálacha in eagar</string>
+    <string name="GroupHub__draft_exists">Tá dréacht i nGinearálta cheana. Seol nó glan an dréacht sin ar dtús.</string>
+    <string name="GroupHub__directory_changed">D’athraigh grúpa. Roghnaigh iontrálacha arís chun réamhamharc a fháil ar an eolaire reatha.</string>
+    <string name="GroupHub__unconfigured_subtitle">Eagraigh grúpaí gaolmhara ar an ngléas seo</string>
+    <plurals name="GroupHub__linked_rooms_subtitle">
+        <item quantity="one">%1$d seomra nasctha ar an ngléas seo</item>
+        <item quantity="two">%1$d sheomra nasctha ar an ngléas seo</item>
+        <item quantity="few">%1$d sheomra nasctha ar an ngléas seo</item>
+        <item quantity="many">%1$d seomra nasctha ar an ngléas seo</item>
+        <item quantity="other">%1$d seomra nasctha ar an ngléas seo</item>
+    </plurals>
+    <string name="GroupHub__marked_unread">Neamhléite</string>
+    <plurals name="GroupHub__rooms_selected">
+        <item quantity="one">%d seomra roghnaithe</item>
+        <item quantity="two">%d sheomra roghnaithe</item>
+        <item quantity="few">%d sheomra roghnaithe</item>
+        <item quantity="many">%d seomra roghnaithe</item>
+        <item quantity="other">%d seomra roghnaithe</item>
+    </plurals>
+    <plurals name="GroupHub__room_count">
+        <item quantity="one">%d seomra</item>
+        <item quantity="two">%d sheomra</item>
+        <item quantity="few">%d sheomra</item>
+        <item quantity="many">%d seomra</item>
+        <item quantity="other">%d seomra</item>
+    </plurals>
+    <plurals name="GroupHub__unread_count">
+        <item quantity="one">%d teachtaireacht neamhléite</item>
+        <item quantity="two">%d theachtaireacht neamhléite</item>
+        <item quantity="few">%d theachtaireacht neamhléite</item>
+        <item quantity="many">%d dteachtaireacht neamhléite</item>
+        <item quantity="other">%d teachtaireacht neamhléite</item>
+    </plurals>
+</resources>

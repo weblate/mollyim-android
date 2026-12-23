@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupProgress__last">Última cópia de segurança bem-sucedida · %1$s</string>
+    <string name="BarkupProgress__reused_caption">%1$s já guardados no computador</string>
+    <string name="BarkupProgress__increment">Novos ficheiros · %1$s de %2$s</string>
+    <string name="BarkupProgress__finishing">A concluir cópia…</string>
+    <string name="BarkupProgress__offline">Inacessível</string>
+    <string name="BarkupProgress__online_short">Ligado</string>
+    <string name="BarkupProgress__online_via">Ligado via %1$s</string>
+    <string name="BarkupProgress__missing">Cópia de segurança interrompida. Alguns ficheiros multimédia selecionados não estão disponíveis neste telemóvel. Descarregue-os ou escolha menos ficheiros e tente novamente.</string>
+</resources>

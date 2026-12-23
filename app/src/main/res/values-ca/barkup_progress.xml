@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupProgress__last">Última còpia correcta · %1$s</string>
+    <string name="BarkupProgress__reused_caption">%1$s ja desats a l\'ordinador</string>
+    <string name="BarkupProgress__increment">Contingut nou · %1$s de %2$s</string>
+    <string name="BarkupProgress__finishing">S\'està finalitzant la còpia…</string>
+    <string name="BarkupProgress__offline">No accessible</string>
+    <string name="BarkupProgress__online_short">En línia</string>
+    <string name="BarkupProgress__online_via">En línia via %1$s</string>
+    <string name="BarkupProgress__missing">La còpia de seguretat s\'ha aturat. Alguns fitxers seleccionats no estan disponibles en aquest telèfon. Baixa\'ls o selecciona menys contingut i torna-ho a provar.</string>
+</resources>

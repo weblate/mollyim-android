@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceNoteRecording__pause">Posa en pausa la gravació</string>
+    <string name="CollieVoiceNoteRecording__resume">Reprèn la gravació</string>
+    <string name="CollieVoiceNoteRecording__paused_badge">En pausa</string>
+    <string name="CollieVoiceNoteRecording__paused">Gravació en pausa</string>
+    <string name="CollieVoiceNoteRecording__recording">S\'està gravant un missatge de veu</string>
+</resources>

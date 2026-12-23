@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="PrivacySettingsScreen__screen_off_lock">Lukusta pärast ekraani väljalülitumist</string>
+    <string name="PrivacySettingsScreen__app_inactivity_lock">Lukusta pärast Collie tegevusetust</string>
+    <string name="PrivacySettingsScreen__screen_off_timeout">Ekraani kustumise viivitus</string>
+    <string name="PrivacySettingsScreen__app_inactivity_timeout">Rakenduse tegevusetuse ajalõpp</string>
+    <string name="PrivacySettingsScreen__lock_immediately">Kohe</string>
+    <string name="PrivacySettingsScreen__seconds">Sekundid</string>
+    <string name="PrivacySettingsScreen__timeout_seconds">%1$d sekundit</string>
+</resources>

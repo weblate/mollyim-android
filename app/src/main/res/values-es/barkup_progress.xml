@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupProgress__last">Última copia correcta · %1$s</string>
+    <string name="BarkupProgress__reused_caption">%1$s ya guardados en la computadora</string>
+    <string name="BarkupProgress__increment">Archivos nuevos · %1$s de %2$s</string>
+    <string name="BarkupProgress__finishing">Finalizando copia…</string>
+    <string name="BarkupProgress__offline">Inaccesible</string>
+    <string name="BarkupProgress__online_short">En línea</string>
+    <string name="BarkupProgress__online_via">En línea por %1$s</string>
+    <string name="BarkupProgress__missing">La copia se detuvo. Parte del contenido seleccionado no está disponible en este teléfono. Descárgalo o elige menos archivos e inténtalo de nuevo.</string>
+</resources>

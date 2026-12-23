@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupFolderChange__changed">Les nouvelles sauvegardes seront enregistrées dans ce dossier. Les précédentes restent dans l’ancien.</string>
+    <string name="BackupFolderChange__changed_round_sync">Les nouvelles sauvegardes seront enregistrées dans ce dossier. Les précédentes restent dans l’ancien. Mettez à jour votre tâche Round Sync pour copier depuis le nouveau dossier.</string>
+    <string name="BackupFolderChange__failed">Collie ne peut pas enregistrer dans ce dossier. Votre dossier de sauvegarde n’a pas changé.</string>
+</resources>

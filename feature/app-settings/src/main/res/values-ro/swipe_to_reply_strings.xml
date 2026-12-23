@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSwipeToReply__title">Glisează pentru a răspunde</string>
+    <string name="CollieSwipeToReply__left">Glisează la stânga</string>
+    <string name="CollieSwipeToReply__right">Glisează la dreapta</string>
+    <string name="CollieSwipeToReply__left_short">Stânga</string>
+    <string name="CollieSwipeToReply__right_short">Dreapta</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupQr__instructions">Collie Pack ਵਿੱਚ, ਇਨਕ੍ਰਿਪਟਡ ਬੈਕਅੱਪ ਖੋਲ੍ਹੋ। ਆਪਣੇ ਕੰਪਿਊਟਰ \'ਤੇ ਕੋਡ ਸਕੈਨ ਕਰੋ ਜਾਂ ਪੇਅਰਿੰਗ ਕੋਡ ਪੇਸਟ ਕਰੋ। ਸਿਰਫ਼ ਭਰੋਸੇਯੋਗ ਕੰਪਿਊਟਰ ਨਾਲ ਹੀ ਕਨੈਕਟ ਕਰੋ।</string>
+    <string name="BarkupQr__scan">QR ਕੋਡ ਸਕੈਨ ਕਰੋ</string>
+    <string name="BarkupQr__stop">ਕੈਮਰਾ ਬੰਦ ਕਰੋ</string>
+    <string name="BarkupQr__camera">ਕੋਡ ਸਕੈਨ ਕਰਨ ਲਈ ਕੈਮਰੇ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ, ਜਾਂ ਹੇਠਾਂ ਪੇਅਰਿੰਗ ਕੋਡ ਪੇਸਟ ਕਰੋ।</string>
+    <string name="BarkupQr__restore">ਕੰਪਿਊਟਰ ਤੋਂ ਰੀਸਟੋਰ ਕਰੋ</string>
+    <string name="BarkupQr__scan_restore">ਆਪਣੇ ਕੰਪਿਊਟਰ \'ਤੇ ਨਵਾਂ ਕੋਡ ਸਕੈਨ ਕਰੋ। ਜੇ ਚਾਲੂ ਹੋਵੇ ਤਾਂ ਰੀਸਟੋਰ ਇਸਦੀ ਜਨਤਕ ਸੂਚਨਾ ਟਨਲ ਵਰਤ ਸਕਦਾ ਹੈ। ਆਪਣੀ ਰਿਕਵਰੀ ਕੀ ਕੋਲ ਰੱਖੋ।</string>
+    <string name="BarkupQr__tunnel">ਘਰ ਤੋਂ ਬਾਹਰ ਹੋਣ \'ਤੇ, ਇਨਕ੍ਰਿਪਟਡ ਬੈਕਅੱਪ %1$s ਰਾਹੀਂ ਵੀ ਜਾ ਸਕਦੇ ਹਨ।</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupQr__instructions">A Collie Packben nyisd meg a Titkosított biztonsági mentések részt. Olvasd be a kódot a számítógépedről, vagy illessz be egy párosítási kódot. Csak olyan számítógéphez csatlakozz, amelyben megbízol.</string>
+    <string name="BarkupQr__scan">QR-kód beolvasása</string>
+    <string name="BarkupQr__stop">Kamera bezárása</string>
+    <string name="BarkupQr__camera">Engedélyezd a kamera-hozzáférést a kód beolvasásához, vagy illeszd be alul a kódot.</string>
+    <string name="BarkupQr__restore">Visszaállítás számítógépről</string>
+    <string name="BarkupQr__scan_restore">Olvass be egy friss kódot a számítógépedről. A visszaállítás használhatja a nyilvános értesítési alagutat, ha az be van kapcsolva. Tartsd kéznél a helyreállítási kulcsodat.</string>
+    <string name="BarkupQr__tunnel">Otthonról távol a titkosított biztonsági mentések a következőn keresztül is közlekedhetnek: %1$s.</string>
+</resources>

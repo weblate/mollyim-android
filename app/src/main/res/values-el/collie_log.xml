@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieLog__title">Αρχείο αλλαγών</string>
+    <string name="CollieWhatsNew__tab_this_update">Αυτή η ενημέρωση</string>
+    <string name="CollieWhatsNew__tab_project_log">Αρχείο αλλαγών</string>
+    <string name="CollieWhatsNew__see_project_log">Δες όλες τις αλλαγές</string>
+    <string name="CollieLog__intro">Αλλαγές σε αυτή την εφαρμογή, από τις πιο πρόσφατες.</string>
+    <string name="CollieLog__development_build">Έκδοση ανάπτυξης</string>
+    <string name="CollieLog__unavailable">Οι σημειώσεις έκδοσης για αυτή την έκδοση δεν είναι διαθέσιμες.</string>
+    <string name="CollieLog__no_changes">Δεν έχουν καταχωρηθεί αλλαγές για αυτή την έκδοση.</string>
+    <string name="CollieLog__your_version">Η έκδοσή σου</string>
+    <plurals name="CollieLog__changes">
+        <item quantity="one">%1$d αλλαγή</item>
+        <item quantity="other">%1$d αλλαγές</item>
+    </plurals>
+    <string name="CollieLog__expand">Εμφάνιση αλλαγών</string>
+    <string name="CollieLog__collapse">Απόκρυψη αλλαγών</string>
+    <string name="CollieLog__details_on_github">Λεπτομέρειες στο GitHub</string>
+    <string name="CollieLog__links_note">Οι λεπτομέρειες ανοίγουν στο GitHub στον περιηγητή σου, που δεν χρησιμοποιεί τον διαμεσολαβητή του Collie.</string>
+    <string name="CollieLog__topic_setup">Ρύθμιση</string>
+    <string name="CollieLog__topic_push">Push</string>
+    <string name="CollieLog__topic_notifications">Ειδοποιήσεις</string>
+    <string name="CollieLog__topic_backups">Αντίγραφα ασφαλείας</string>
+    <string name="CollieLog__topic_privacy">Απόρρητο</string>
+    <string name="CollieLog__topic_security">Ασφάλεια</string>
+    <string name="CollieLog__topic_updates">Ενημερώσεις</string>
+    <string name="CollieLog__topic_settings">Ρυθμίσεις</string>
+    <string name="CollieLog__topic_devices">Συνδεμένες συσκευές</string>
+    <string name="CollieLog__topic_look">Εμφάνιση</string>
+    <string name="CollieLog__topic_signal">Signal</string>
+    <string name="CollieLog__topic_fixes">Διορθώσεις</string>
+</resources>

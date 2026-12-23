@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieRegistrationDebugLog__title">Foutopsporingslog</string>
+    <string name="CollieRegistrationDebugLog__body">Sla een kopie van je foutopsporingslog op. Je kunt die delen met Collie-ondersteuning als je wilt.</string>
+    <string name="CollieRegistrationDebugLog__open_debug_log">Foutopsporingslog openen</string>
+    <string name="CollieRegistrationDebugLog__open_collie_support">Collie-ondersteuning openen</string>
+    <string name="CollieRegistrationDebugLog__no_thanks">Nee bedankt</string>
+</resources>

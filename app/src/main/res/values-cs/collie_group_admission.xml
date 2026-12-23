@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupAdmission__refresh_membership">Zkontrolovat členství</string>
+    <string name="MessageRequestBottomView_group_admission_checking">Nastavení pozvánek do skupin tuto skupinu pozastavilo, dokud nebudou zkontrolováni její členové. Před připojením zkontrolujte členství, ať vidíte, kdo ve skupině je.</string>
+    <string name="MessageRequestBottomView_group_admission_review">Nastavení pozvánek do skupin tuto skupinu pozastavilo ke kontrole. Přijetím se připojíte a nasdílíte členům své jméno a fotku.</string>
+</resources>

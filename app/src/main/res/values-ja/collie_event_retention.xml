@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TimerNoticeRetention__title">タイマー変更の通知</string>
+    <string name="TimerNoticeRetention__description">この設定は、この端末での新しい通知にのみ適用されます。タイマーを無効にする通知には、直前のタイマーが使用されます。</string>
+    <string name="TimerNoticeRetention__device_default">端末の既定を使用</string>
+    <string name="TimerNoticeRetention__device_default_summary">端末の既定を使用 · %1$s</string>
+    <string name="TimerNoticeRetention__device_default_short">既定</string>
+    <string name="TimerNoticeRetention__keep">通知を残す</string>
+    <string name="TimerNoticeRetention__keep_short">残す</string>
+    <string name="TimerNoticeRetention__expire">通知を自動削除</string>
+    <string name="TimerNoticeRetention__expire_short">期限付き</string>
+</resources>

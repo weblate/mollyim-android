@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__privacy">Confidentialité</string>
+    <string name="GroupPrivacySettings__title">Groupes</string>
+    <string name="GroupPrivacySettings__summary">Choisissez quels nouveaux ajouts à un groupe nécessitent votre vérification sur cet appareil.</string>
+    <string name="GroupPrivacySettings__who_can_add">Qui peut m’ajouter sans vérification ?</string>
+    <string name="GroupPrivacySettings__signal_default">Comportement habituel de Signal</string>
+    <string name="GroupPrivacySettings__signal_default_description">Utiliser les vérifications habituelles de Signal pour les personnes et groupes de confiance.</string>
+    <string name="GroupPrivacySettings__contacts">Contacts de cet appareil</string>
+    <string name="GroupPrivacySettings__contacts_description">Autoriser les ajouts par des personnes enregistrées dans les contacts de cet appareil. Les autres demandent votre vérification.</string>
+    <string name="GroupPrivacySettings__selected">Seulement les personnes choisies</string>
+    <string name="GroupPrivacySettings__selected_description">Autoriser uniquement les ajouts des personnes ci-dessous. Toutes les autres demandent votre vérification.</string>
+    <string name="GroupPrivacySettings__ask">Demander à chaque fois</string>
+    <string name="GroupPrivacySettings__ask_description">Vérifier chaque nouvel ajout à un groupe avant d’utiliser ce groupe sur cet appareil.</string>
+    <string name="GroupPrivacySettings__local_scope">Ces contrôles s’appliquent uniquement à cette installation de Collie. Ils n’empêchent personne d’ajouter votre compte sur le service ni ne modifient vos appareils associés.</string>
+    <string name="GroupPrivacySettings__review_scope">Les groupes en attente le restent si vous changez ce réglage. Ouvrez le groupe pour le vérifier. Les invitations demandant déjà d’accepter nécessitent toujours votre accord, même venant d’une personne choisie.</string>
+    <string name="GroupPrivacySettings__contacts_permission">L’accès aux contacts est désactivé. Collie ne peut pas vérifier qui est enregistré sur cet appareil ; les nouveaux ajouts demanderont votre vérification. Vous pouvez autoriser l’accès dans les paramètres Android.</string>
+    <string name="GroupPrivacySettings__unknown_actor">Si Collie ne peut pas identifier qui vous a ajouté, le groupe demande votre vérification. Choisir une personne ne contourne jamais le blocage.</string>
+    <string name="GroupPrivacySettings__chosen_people">Personnes choisies</string>
+    <string name="GroupPrivacySettings__choose_people">Choisir des personnes</string>
+    <string name="GroupPrivacySettings__choose_people_description">Ajoutez des personnes inscrites que vous reconnaissez. Vous pouvez les retirer ci-dessous.</string>
+    <string name="GroupPrivacySettings__empty_list">Aucune personne sélectionnée. Les nouveaux ajouts à un groupe demanderont votre vérification.</string>
+    <string name="GroupPrivacySettings__unavailable_person">Contact indisponible</string>
+    <string name="GroupPrivacySettings__contact_details_unavailable">Coordonnées indisponibles</string>
+    <string name="GroupPrivacySettings__person_ineligible">Actuellement non éligible. Les ajouts de cette personne demandent encore vérification.</string>
+    <string name="GroupPrivacySettings__remove_person">Retirer %1$s des personnes choisies</string>
+    <string name="GroupPrivacySettings__loading">Chargement des contrôles…</string>
+    <string name="GroupPrivacySettings__saving">Enregistrement…</string>
+    <string name="GroupPrivacySettings__load_failed">Impossible de charger les contrôles de groupe. Réessayez.</string>
+    <string name="GroupPrivacySettings__save_failed">Impossible d’enregistrer. Le réglage précédent reste affiché.</string>
+    <string name="GroupPrivacySettings__retry">Réessayer</string>
+    <string name="ChooseGroupPeople__description">Choisissez les personnes inscrites pouvant vous ajouter sans vérification lorsque « Seulement les personnes choisies » est activé. Aucun message ne leur sera envoyé.</string>
+    <string name="ChooseGroupPeople__add">Ajouter</string>
+    <plurals name="ChooseGroupPeople__selected">
+        <item quantity="one">%1$d personne sélectionnée</item>
+        <item quantity="other">%1$d personnes sélectionnées</item>
+    </plurals>
+    <string name="ChooseGroupPeople__ineligible">Choisissez une personne inscrite dont l’identité Signal est connue. Les personnes bloquées ou masquées, votre propre compte et les groupes ne peuvent pas être ajoutés.</string>
+    <string name="ChooseGroupPeople__identity_changed">L’identité ou la disponibilité d’une personne a changé. Revenez en arrière et choisissez-la de nouveau. Personne n’a été ajouté.</string>
+    <string name="ChooseGroupPeople__save_failed">Impossible de confirmer l’enregistrement. Revenez en arrière pour recharger la liste avant de réessayer.</string>
+</resources>

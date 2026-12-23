@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupProgress__last">Utolsó sikeres mentés · %1$s</string>
+    <string name="BarkupProgress__reused_caption">%1$s már a számítógépen van</string>
+    <string name="BarkupProgress__increment">Új média · %1$s / %2$s</string>
+    <string name="BarkupProgress__finishing">Mentés befejezése…</string>
+    <string name="BarkupProgress__offline">Elérhetetlen</string>
+    <string name="BarkupProgress__online_short">Elérhető</string>
+    <string name="BarkupProgress__online_via">Elérhető ezen át: %1$s</string>
+    <string name="BarkupProgress__missing">A biztonsági mentés leállt. Néhány kiválasztott médiafájl nem érhető el ezen a telefonon. Töltsd le őket, vagy válassz kevesebb médiát, majd próbáld újra.</string>
+</resources>

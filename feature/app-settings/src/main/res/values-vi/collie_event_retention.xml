@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ManageStorageSettings__expire_timer_notices">Tự xóa thông báo đổi hẹn giờ</string>
+    <string name="ManageStorageSettings__expire_timer_notices_description">Trên thiết bị này, thông báo mới sẽ hết hạn theo hẹn giờ mà nó thông báo. Thông báo tắt hẹn giờ sẽ dùng hẹn giờ trước đó. Bạn có thể tùy chỉnh riêng trong từng cuộc trò chuyện.</string>
+</resources>

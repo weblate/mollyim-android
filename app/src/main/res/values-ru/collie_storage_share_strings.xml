@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StorageShare_no_selected_items_can_be_shared">Ни одним из выбранных файлов нельзя поделиться.</string>
+    <string name="StorageShare_some_selected_items_can_be_shared">Можно поделиться только %1$d из %2$d выбранных файлов.</string>
+    <string name="StorageShare_share">Поделиться</string>
+</resources>

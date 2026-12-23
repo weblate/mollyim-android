@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupProgress__last">Последња успешна резервна копија · %1$s</string>
+    <string name="BarkupProgress__reused_caption">%1$s је већ сачувано на рачунару</string>
+    <string name="BarkupProgress__increment">Нови медији · %1$s од %2$s</string>
+    <string name="BarkupProgress__finishing">Завршавање резервне копије…</string>
+    <string name="BarkupProgress__offline">Недоступно</string>
+    <string name="BarkupProgress__online_short">На мрежи</string>
+    <string name="BarkupProgress__online_via">На мрежи преко %1$s</string>
+    <string name="BarkupProgress__missing">Прављење резервне копије је заустављено. Неки изабрани медији нису доступни на овом телефону. Преузмите их или изаберите мање медија и пробајте поново.</string>
+</resources>

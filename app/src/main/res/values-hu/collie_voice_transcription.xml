@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceTranscription__model_busy">A modell beállítása folyamatban van. Próbáld újra hamarosan.</string>
+    <string name="CollieVoiceTranscription__transcribe">Hangjegyzet átírása</string>
+    <string name="CollieVoiceTranscription__transcribe_short">Átírás</string>
+    <string name="CollieVoiceTranscription__install_model">Átírómodell telepítése</string>
+    <string name="CollieVoiceTranscription__install_model_short">Modell telepítése</string>
+    <string name="CollieVoiceTranscription__install_model_description">Telepíts egy eszközön futó modellt a hangjegyzetek átírásához</string>
+    <string name="CollieVoiceTranscription__model_sheet_title">Eszközön futó átírás</string>
+    <string name="CollieVoiceTranscription__installing_model">Modell telepítése…</string>
+    <string name="CollieVoiceTranscription__activating_model">Modell aktiválása…</string>
+    <string name="CollieVoiceTranscription__checking_model">Modell ellenőrzése…</string>
+    <string name="CollieVoiceTranscription__model_choice_description">Töltsd le a modellt, vagy válaszd ki a beszédmodell-fájlt, majd a beszédaktivitás-modellfájlt.</string>
+    <string name="CollieVoiceTranscription__model_attribution">Beszédfelismerés: tinyasr (dkaraush és közreműködők), GPL-3.0-or-later. Beszédaktivitás-észlelés: Silero VAD. Modellkártya: https://huggingface.co/TelegramMessenger/TinyASR</string>
+    <string name="CollieVoiceTranscription__download_model">Modell letöltése</string>
+    <string name="CollieVoiceTranscription__import_model">Modellfájlok kiválasztása</string>
+    <string name="CollieVoiceTranscription__model_paused">Modell letöltése szüneteltetve</string>
+    <string name="CollieVoiceTranscription__pause">Szünet</string>
+    <string name="CollieVoiceTranscription__resume">Folytatás</string>
+    <string name="CollieVoiceTranscription__cancel_model_install">Modell telepítésének megszakítása</string>
+    <string name="CollieVoiceTranscription__model_unavailable">Az átírómodell nem érhető el.</string>
+    <string name="CollieVoiceTranscription__manage_model">Modell kezelése</string>
+    <string name="CollieVoiceTranscription__transcribing">Hangjegyzet átírása…</string>
+    <string name="CollieVoiceTranscription__transcribing_short">Átírás…</string>
+    <string name="CollieVoiceTranscription__streaming_transcript">Átírás folyamatban</string>
+    <string name="CollieVoiceTranscription__cancel">Mégse</string>
+    <string name="CollieVoiceTranscription__failed">Az átírást nem sikerült befejezni.</string>
+    <string name="CollieVoiceTranscription__retry">Próbáld újra</string>
+    <string name="CollieVoiceTranscription__transcript">Átirat</string>
+    <string name="CollieVoiceTranscription__time_markers">Időjelölők előnézete</string>
+    <string name="CollieVoiceTranscription__copy">Másolás</string>
+    <string name="CollieVoiceTranscription__copied">Másolva</string>
+    <string name="CollieVoiceTranscription__copy_transcript">Teljes átirat másolása</string>
+    <string name="CollieVoiceTranscription__expand">Átirat kibontása</string>
+    <string name="CollieVoiceTranscription__collapse">Átirat összecsukása</string>
+    <string name="CollieVoiceTranscription__show_more">Teljes átirat megjelenítése</string>
+    <string name="CollieVoiceTranscription__show_more_short">Több</string>
+    <string name="CollieVoiceTranscription__show_less_short">Kevesebb</string>
+    <string name="CollieVoiceTranscription__seek_at">Ugrás a hangban ide: %1$s</string>
+    <string name="CollieVoiceTranscription__playing_segment">Épp lejátszva</string>
+    <string name="CollieVoiceTranscription__expanded_state">Kibontva</string>
+    <string name="CollieVoiceTranscription__collapsed_state">Összecsukva</string>
+    <string name="CollieVoiceTranscription__no_speech">Nem észlelhető beszéd</string>
+</resources>

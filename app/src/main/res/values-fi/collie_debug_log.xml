@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieDebugLog__info_banner">Tallenna kopio vianetsintälokistasi. Voit halutessasi jakaa sen Collie-tuelle.</string>
+    <string name="CollieDebugLog__open_support">Avaa Collie-tuki</string>
+    <string name="CollieDebugLog__save_button">Tallenna vianetsintäloki</string>
+    <string name="CollieDebugLog__share_button">Jaa</string>
+    <string name="CollieDebugLog__saved_title">Vianetsintäloki tallennettu</string>
+    <string name="CollieDebugLog__saved_subtitle">%1$s · %2$s</string>
+    <string name="CollieDebugLog__open_file">Avaa</string>
+    <string name="CollieDebugLog__copy_name">Kopioi nimi</string>
+    <string name="CollieDebugLog__copied">Kopioitu</string>
+    <string name="CollieDebugLog__error_save">Vianetsintälokia ei voitu tallentaa. Yritä uudelleen.</string>
+    <string name="CollieDebugLog__error_share">Vianetsintälokia ei voitu valmistella jakamista varten. Yritä uudelleen.</string>
+    <string name="CollieDebugLog__error_no_text_viewer">Tekstitiedostojen avaamiseen ei ole asennettu sovellusta.</string>
+    <string name="CollieDebugLog__error_no_browser">Collie-tuen avaamiseen ei ole asennettu selainta.</string>
+    <string name="CollieDebugLog__dismiss_error">Hylkää</string>
+    <string name="CollieDebugLog__share_chooser_title">Jaa vianetsintäloki</string>
+    <string name="CollieDebugLog__email_chooser_title">Lähetä tukisähköposti</string>
+    <string name="CollieDebugLog__clipboard_label">Vianetsintälokin tiedostonimi</string>
+    <string name="CollieDebugLog__self_verification_title">Automaattinen avaimen vahvistus ei ole nyt käytettävissä</string>
+    <string name="CollieDebugLog__self_verification_body">Automaattinen avaimen vahvistus ei onnistunut tässä laitteessa. Avaa paikallinen vianetsintäloki tarkistaaksesi diagnostiikkatiedot tai ota yhteyttä Collie-tukeen.</string>
+    <string name="CollieDebugLog__open_debug_log">Avaa vianetsintäloki</string>
+    <string name="CollieDebugLog__no_thanks">Ei kiitos</string>
+    <string name="CollieDebugLog__contact_support_title">Vianetsintäloki</string>
+    <string name="CollieDebugLog__contact_support_body">Tallenna kopio vianetsintälokistasi. Voit halutessasi jakaa sen Collie-tuelle.</string>
+    <string name="CollieDebugLog__help_include_local_log_note">Vianetsintäloki pysyy tässä laitteessa, kunnes jaat sen.</string>
+    <string name="CollieDebugLog__help_email_debug_log_attached">Vianetsintäloki liitetty: %1$s</string>
+    <string name="CollieDebugLog__help_could_not_prepare_log">Vianetsintälokia ei voitu valmistella. Voit tallentaa sen kohdasta Ohje &gt; Vianetsintäloki.</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupSchedule__title">Schema och dataanvändning</string>
+    <string name="BarkupSchedule__chip_unmetered">Ej databegränsat</string>
+    <string name="BarkupSchedule__chip_charging">Vid laddning</string>
+    <string name="BarkupSchedule__chip_hours">Tidsfönster</string>
+    <string name="BarkupSchedule__advanced">Avancerade villkor</string>
+    <string name="BarkupSchedule__start">Från %1$s</string>
+    <string name="BarkupSchedule__end">Till %1$s</string>
+    <string name="BarkupSchedule__local">Vänta på ny lokal säkerhetskopia</string>
+    <string name="BarkupSchedule__vpn">Tillåt databegränsat VPN över obegränsat Wi-Fi</string>
+    <string name="BarkupSchedule__manual">Manuella säkerhetskopieringar följer fortfarande dina databegränsningar och väntar på att lokala säkerhetskopior blir klara.</string>
+    <string name="BarkupSchedule__waiting_window">Väntar på tidsfönster</string>
+    <string name="BarkupSchedule__waiting_local">Väntar på lokal säkerhetskopia</string>
+    <string name="BarkupSchedule__waiting_power">Väntar på ström</string>
+    <string name="BarkupSchedule__waiting_network">Väntar på anslutning</string>
+    <string name="BarkupSchedule__waiting_metered">Väntar på anslutning utan databegränsning</string>
+</resources>

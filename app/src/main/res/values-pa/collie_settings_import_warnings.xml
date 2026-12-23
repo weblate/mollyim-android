@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="SettingsImport__prune">ਅਗਲੀ ਸਫ਼ਾਈ ਵੇਲੇ %1$s ਦਿਨਾਂ ਤੋਂ ਪੁਰਾਣੇ ਸੁਨੇਹੇ ਮਿਟਾ ਦਿੱਤੇ ਜਾਣਗੇ।</string>
+    <string name="SettingsImport__direct">ਟ੍ਰੈਫਿਕ ਬਿਨਾਂ ਪ੍ਰੌਕਸੀ ਦੇ ਸਿੱਧਾ ਜੁੜੇਗਾ।</string>
+    <string name="SettingsImport__orbot">ਟ੍ਰੈਫਿਕ ਤੁਰੰਤ Orbot ਰਾਹੀਂ ਜਾਵੇਗਾ। ਜਾਂਚੋ ਕਿ ਇਹ ਚੱਲ ਰਿਹਾ ਹੈ।</string>
+    <string name="SettingsImport__socks">ਟ੍ਰੈਫਿਕ ਤੁਰੰਤ %1$s:%2$s ਰਾਹੀਂ ਜਾਵੇਗਾ। ਜਾਂਚੋ ਕਿ ਪ੍ਰੌਕਸੀ ਚੱਲ ਰਹੀ ਹੈ।</string>
+    <string name="SettingsImport__delivery">ਸੂਚਨਾ ਡਿਲੀਵਰੀ %1$s \'ਤੇ ਬਦਲ ਜਾਵੇਗੀ। ਇੰਪੋਰਟ ਤੋਂ ਬਾਅਦ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ।</string>
+    <string name="SettingsImport__round_sync">ਬੈਕਅੱਪ ਇਸ ਫ਼ੋਨ ਦਾ Round Sync ਟਾਸਕ ਚਲਾਉਣਗੇ।</string>
+    <string name="SettingsImport__round_sync_setup">ਸਿੰਕ ਸ਼ੁਰੂ ਕਰਨ ਲਈ Round Sync ਇੰਸਟਾਲ ਕਰੋ ਅਤੇ ਲੋਕਲ ਟਾਸਕ ਚੁਣੋ।</string>
+    <string name="SettingsImport__wipe_logs">ਮੌਜੂਦਾ ਡੀਬੱਗ ਲਾਗ ਮਿਟਾ ਦਿੱਤੇ ਜਾਣਗੇ।</string>
+    <string name="SettingsImport__backup_auth">ਬੈਕਅੱਪ ਕੀ ਲਈ ਹੁਣ ਫ਼ੋਨ ਦੇ ਸਕ੍ਰੀਨ ਲਾਕ ਦੀ ਲੋੜ ਨਹੀਂ ਰਹੇਗੀ।</string>
+    <string name="SettingsImport__biometrics">ਬਾਇਓਮੈਟ੍ਰਿਕ ਸਕ੍ਰੀਨ ਲੌਕ ਬੰਦ ਹੋ ਜਾਵੇਗਾ।</string>
+    <string name="SettingsImport__dormant">ਇਹ ਨੀਤੀ ਇਸ ਫ਼ੋਨ \'ਤੇ ਪਾਸਫਰੇਜ਼ ਲੌਕ ਚਾਲੂ ਕਰਨ ਤੱਕ ਅਕਿਰਿਆਸ਼ੀਲ ਰਹੇਗੀ।</string>
+    <string name="SettingsImport__translation">ਅਨੁਵਾਦ ਚੈਟ ਲਿਖਤ ਨੂੰ ਇਸ ਫ਼ੋਨ ਦੇ ਤਸਦੀਕਸ਼ੁਦਾ ਅਨੁਵਾਦ ਪ੍ਰਦਾਤਾ ਨਾਲ ਸਾਂਝਾ ਕਰੇਗਾ।</string>
+    <string name="SettingsImport__on_demand">ਬਦਲਦਾ ਹੈ ਕਿ ਕਾਲਿੰਗ ਇੰਜਣ ਕਦੋਂ ਸ਼ੁਰੂ ਹੋਵੇ।</string>
+    <string name="SettingsImport__enable_calls">ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਕਾਲਿੰਗ ਦੁਬਾਰਾ ਚਾਲੂ ਕਰਦਾ ਹੈ। ਪੁਸ਼ਟੀ ਕਰੋ ਕਿ ਤੁਸੀਂ ਪਾਬੰਦੀ ਹਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ।</string>
+    <string name="SettingsImport__allow_calls">ਆਉਣ ਵਾਲੀਆਂ ਕਾਲਾਂ ਦੀ ਇਜਾਜ਼ਤ ਦਿੰਦਾ ਹੈ ਅਤੇ ਚੱਲ ਰਹੀ ਕਾਲ ਕੱਟਦਾ ਹੈ। ਪੁਸ਼ਟੀ ਕਰੋ ਕਿ ਤੁਸੀਂ ਇਹ ਇਜਾਜ਼ਤ ਦੇਣਾ ਚਾਹੁੰਦੇ ਹੋ।</string>
+    <string name="SettingsImport__end_call">ਕਾਲ ਇਜਾਜ਼ਤਾਂ ਬਦਲਣ ਨਾਲ ਚੱਲ ਰਹੀ ਕਾਲ ਕੱਟ ਜਾਂਦੀ ਹੈ।</string>
+</resources>

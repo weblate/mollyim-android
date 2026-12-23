@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieDebugLog__info_banner">Salve uma cópia do registro de depuração. Se quiser, você pode compartilhá-lo com o suporte do Collie.</string>
+    <string name="CollieDebugLog__open_support">Abrir suporte do Collie</string>
+    <string name="CollieDebugLog__save_button">Salvar registro</string>
+    <string name="CollieDebugLog__share_button">Compartilhar</string>
+    <string name="CollieDebugLog__saved_title">Registro de depuração salvo</string>
+    <string name="CollieDebugLog__saved_subtitle">%1$s · %2$s</string>
+    <string name="CollieDebugLog__open_file">Abrir</string>
+    <string name="CollieDebugLog__copy_name">Copiar nome</string>
+    <string name="CollieDebugLog__copied">Copiado</string>
+    <string name="CollieDebugLog__error_save">Não foi possível salvar o registro de depuração. Tente novamente.</string>
+    <string name="CollieDebugLog__error_share">Não foi possível preparar o registro de depuração para compartilhar. Tente novamente.</string>
+    <string name="CollieDebugLog__error_no_text_viewer">Não há aplicativo instalado para abrir arquivos de texto.</string>
+    <string name="CollieDebugLog__error_no_browser">Não há navegador instalado para abrir o suporte do Collie.</string>
+    <string name="CollieDebugLog__dismiss_error">Fechar</string>
+    <string name="CollieDebugLog__share_chooser_title">Compartilhar registro de depuração</string>
+    <string name="CollieDebugLog__email_chooser_title">Enviar e-mail ao suporte</string>
+    <string name="CollieDebugLog__clipboard_label">Nome do registro de depuração</string>
+    <string name="CollieDebugLog__self_verification_title">A verificação automática de chaves está indisponível no momento</string>
+    <string name="CollieDebugLog__self_verification_body">A verificação automática de chaves não pôde ser concluída neste dispositivo. Abra o registro de depuração local para revisar os detalhes do diagnóstico ou entre em contato com o suporte do Collie.</string>
+    <string name="CollieDebugLog__open_debug_log">Abrir registro</string>
+    <string name="CollieDebugLog__no_thanks">Agora não</string>
+    <string name="CollieDebugLog__contact_support_title">Registro de depuração</string>
+    <string name="CollieDebugLog__contact_support_body">Salve uma cópia do registro de depuração. Se quiser, você pode compartilhá-lo com o suporte do Collie.</string>
+    <string name="CollieDebugLog__help_include_local_log_note">O registro de depuração fica neste dispositivo até você compartilhá-lo.</string>
+    <string name="CollieDebugLog__help_email_debug_log_attached">Registro de depuração anexado: %1$s</string>
+    <string name="CollieDebugLog__help_could_not_prepare_log">Não foi possível preparar o registro de depuração. Você pode salvá-lo em Ajuda &gt; Registro de depuração.</string>
+</resources>

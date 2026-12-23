@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="network_privacy_inline__not_checked">Chưa chạy kiểm tra kết nối nào.</string>
+    <string name="network_privacy_inline__checking">Đang kiểm tra kết nối…</string>
+    <string name="network_privacy_inline__checking_through_proxy">Đang kiểm tra qua proxy đã cấu hình…</string>
+    <string name="network_privacy_inline__test_succeeded">Kiểm tra kết nối thành công.</string>
+    <string name="network_privacy_inline__test_failed">Kiểm tra kết nối thất bại. Xem lại cài đặt mạng và proxy.</string>
+    <string name="network_privacy_inline__proxy_not_configured">Chưa cấu hình proxy</string>
+    <string name="network_privacy_inline__proxy_orbot_configured">Đã cấu hình Orbot</string>
+    <string name="network_privacy_inline__proxy_socks5_configured">Đã cấu hình SOCKS5 tại %1$s:%2$d</string>
+</resources>

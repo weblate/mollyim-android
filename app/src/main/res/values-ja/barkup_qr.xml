@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupQr__instructions">Collie Packで「暗号化バックアップ」を開き、パソコン上のコードをスキャンするか、ペアリング用コードを貼り付けてください。信頼できるパソコンにのみ接続してください。</string>
+    <string name="BarkupQr__scan">QRコードをスキャン</string>
+    <string name="BarkupQr__stop">カメラを閉じる</string>
+    <string name="BarkupQr__camera">カメラへのアクセスを許可してコードをスキャンするか、下にコードを貼り付けてください。</string>
+    <string name="BarkupQr__restore">パソコンから復元</string>
+    <string name="BarkupQr__scan_restore">パソコンに表示された新しいコードをスキャンしてください。有効な場合、復元にはパソコンの公開通知トンネルも使用できます。回復キーをご用意ください。</string>
+    <string name="BarkupQr__tunnel">外出時は、暗号化バックアップを%1$s経由でも送信できます。</string>
+</resources>

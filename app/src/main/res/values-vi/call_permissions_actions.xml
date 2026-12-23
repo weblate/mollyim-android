@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CallPermissions__calling_restricted">Không thể gọi điện theo quyền cuộc gọi hiện tại của bạn. Kiểm tra Cài đặt → Collie → Tăng cường bảo mật → Cuộc gọi.</string>
+    <string name="CallPermissions__calling_disabled_on_device">Cuộc gọi đã bị tắt trên thiết bị này</string>
+    <string name="CallPermissions__starting_call">Đang bắt đầu cuộc gọi…</string>
+</resources>

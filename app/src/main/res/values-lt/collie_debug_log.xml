@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieDebugLog__info_banner">Išsaugokite derinimo žurnalo kopiją. Jei norėsite, galėsite ją bendrinti su „Collie“ palaikymu.</string>
+    <string name="CollieDebugLog__open_support">Atverti „Collie“ palaikymą</string>
+    <string name="CollieDebugLog__save_button">Įrašyti derinimo žurnalą</string>
+    <string name="CollieDebugLog__share_button">Bendrinti</string>
+    <string name="CollieDebugLog__saved_title">Derinimo žurnalas įrašytas</string>
+    <string name="CollieDebugLog__saved_subtitle">%1$s · %2$s</string>
+    <string name="CollieDebugLog__open_file">Atverti</string>
+    <string name="CollieDebugLog__copy_name">Kopijuoti pavadinimą</string>
+    <string name="CollieDebugLog__copied">Nukopijuota</string>
+    <string name="CollieDebugLog__error_save">Nepavyko įrašyti derinimo žurnalo. Bandykite dar kartą.</string>
+    <string name="CollieDebugLog__error_share">Nepavyko paruošti derinimo žurnalo bendrinimui. Bandykite dar kartą.</string>
+    <string name="CollieDebugLog__error_no_text_viewer">Nėra programėlės tekstiniams failams atverti.</string>
+    <string name="CollieDebugLog__error_no_browser">Nėra naršyklės „Collie“ palaikymui atverti.</string>
+    <string name="CollieDebugLog__dismiss_error">Atmesti</string>
+    <string name="CollieDebugLog__share_chooser_title">Bendrinti derinimo žurnalą</string>
+    <string name="CollieDebugLog__email_chooser_title">Siųsti laišką palaikymui</string>
+    <string name="CollieDebugLog__clipboard_label">Žurnalo failo vardas</string>
+    <string name="CollieDebugLog__self_verification_title">Automatinis rakto patvirtinimas šiuo metu nepasiekiamas</string>
+    <string name="CollieDebugLog__self_verification_body">Automatinis rakto patvirtinimas šiame įrenginyje negalėjo baigtis. Atverkite vietinį derinimo žurnalą diagnostikos informacijai peržiūrėti arba kreipkitės į „Collie“ palaikymą.</string>
+    <string name="CollieDebugLog__open_debug_log">Atverti derinimo žurnalą</string>
+    <string name="CollieDebugLog__no_thanks">Ne, ačiū</string>
+    <string name="CollieDebugLog__contact_support_title">Derinimo žurnalas</string>
+    <string name="CollieDebugLog__contact_support_body">Išsaugokite derinimo žurnalo kopiją. Jei norėsite, galėsite ją bendrinti su „Collie“ palaikymu.</string>
+    <string name="CollieDebugLog__help_include_local_log_note">Derinimo žurnalas lieka šiame įrenginyje, kol jo nebendrinate.</string>
+    <string name="CollieDebugLog__help_email_debug_log_attached">Pridėtas derinimo žurnalas: %1$s</string>
+    <string name="CollieDebugLog__help_could_not_prepare_log">Nepavyko paruošti derinimo žurnalo. Jį galite įrašyti per Pagalba &gt; Derinimo žurnalas.</string>
+</resources>

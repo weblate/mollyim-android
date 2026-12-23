@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ChatTextOnlyMode__title">Način samo tekst</string>
+    <string name="ChatTextOnlyMode__description">Blokiraj automatsko preuzimanje medijskih sadržaja, traži potvrdu prije otvaranja i sakrij kontrole za priloge i glasovne poruke.</string>
+    <string name="ChatTextOnlyMode__composer_hint">Samo tekstualna poruka</string>
+    <string name="ChatTextOnlyMode__confirm_download_title">Preuzeti medijske sadržaje u chatu samo za tekst?</string>
+    <string name="ChatTextOnlyMode__confirm_download_message">Način samo tekst uključen je za ovaj chat kako bi se izbjeglo automatsko preuzimanje ili dekodiranje medijskih sadržaja. Svejedno preuzeti ovaj prilog?</string>
+    <string name="ChatTextOnlyMode__confirm_download_action">Preuzmi</string>
+    <string name="ChatTextOnlyMode__confirm_open_title">Otvoriti medije (samo tekst)?</string>
+    <string name="ChatTextOnlyMode__confirm_open_message">Način samo tekst uključen je za ovaj chat kako bi se smanjilo dekodiranje medijskih sadržaja. Svejedno otvoriti ovaj sadržaj?</string>
+    <string name="ChatTextOnlyMode__confirm_open_action">Otvori</string>
+    <string name="ChatTextOnlyMode__media_blocked_toast">Način samo tekst je uključen za ovaj chat.</string>
+</resources>

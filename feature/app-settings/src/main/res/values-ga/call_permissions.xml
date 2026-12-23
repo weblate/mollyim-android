@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieCalls__title">Glaonna</string>
+    <string name="CollieCalls__summary">Roghnaigh cé atá in ann glaoch ort, rialaigh tosú glaonna, nó múch glaonna ar an ngléas seo.</string>
+    <string name="CollieCalls__local_description">Ní bhaineann na socruithe seo ach leis an ngléas seo. Tá siad ar leithligh ó chomhráite a bhalbhú agus ó shocruithe fógraí. Cuireann athrú ar chead glaonna deireadh le haon ghlao reatha ar an ngléas seo.</string>
+    <string name="CollieCalls__device_restriction">Srian gléis</string>
+    <string name="CollieCalls__disable_all">Díchumasaigh gach glao ar an ngléas seo</string>
+    <string name="CollieCalls__disable_all_description">Stopann sé glaonna isteach agus amach, glaonna grúpa agus naisc glaonna. Ní féidir le heisceachtaí teagmhálaí ná grúpa é seo a shárú.</string>
+    <string name="CollieCalls__startup">Tosú glaonna</string>
+    <string name="CollieCalls__on_demand">Tosaigh glaonna ar éileamh</string>
+    <string name="CollieCalls__on_demand_description">Tosaigh an t-inneall glaonna do ghlaonna agus do ghníomhartha ceadaithe amháin. Laghdaíonn sé gníomhaíocht glaonna sa chúlra, ach d’fhéadfadh glaonna níos mó ama a thógáil le ceangal.</string>
+    <string name="CollieCalls__engine_lifetime">Nuair a thosaítear é, fanann an t-inneall glaonna sa chuimhne go dtí go gcríochnaíonn próiseas na haipe. Ní chuireann an socrú seo deireadh le glao reatha ná ní dhílódálann sé an t-inneall tar éis glaonna. Cuireann díchumasú gach glao bac i gcónaí ar an inneall tosú i bpróiseas aipe nua.</string>
+    <string name="CollieCalls__all_disabled">Tá gach glao díchumasaithe ar an ngléas seo. Múch an srian gléis i Socruithe → Collie → Cosaint bhreise → Glaonna chun ceadanna glaonna isteach a athrú.</string>
+    <string name="CollieCalls__defaults">Réamhshocruithe an ghléis</string>
+    <string name="CollieCalls__incoming">Glaonna isteach</string>
+    <string name="CollieCalls__direct_default_description">Baineann sé le teagmhálaithe aonair mura roghnaíonn tú cead eile ina socruithe comhrá. Is féidir leat glaoch ar theagmhálaí a bhfuil a ghlaonna isteach bactha fós.</string>
+    <string name="CollieCalls__groups">Glaonna grúpa</string>
+    <string name="CollieCalls__group_default_description">Baineann sé le glaonna grúpa isteach mura roghnaíonn tú cead eile i socruithe comhrá an ghrúpa sin. Is féidir leat dul isteach i nglao grúpa fós. Ní ligeann ceadú grúpa dá bhaill glaoch ort go príobháideach.</string>
+    <string name="CollieCalls__allow_incoming">Ceadaigh glaonna isteach</string>
+    <string name="CollieCalls__block_incoming">Cuir bac ar ghlaonna isteach</string>
+    <string name="CollieCalls__allow_group">Ceadaigh glaonna grúpa</string>
+    <string name="CollieCalls__block_group">Cuir bac ar ghlaonna grúpa</string>
+    <string name="CollieCalls__inherit">Úsáid réamhshocrú an ghléis</string>
+    <string name="CollieCalls__inherit_summary">Úsáid réamhshocrú an ghléis · %1$s</string>
+    <string name="CollieCalls__default_short">Réamhshocrú</string>
+    <string name="CollieCalls__allow_short">Ceadaigh</string>
+    <string name="CollieCalls__block_short">Cuir bac</string>
+    <string name="CollieCalls__direct_override_description">Roghnaigh an bhféadfaidh an teagmhálaí seo glaoch ort. Tá baic agus seiceálacha aitheantais reatha i bhfeidhm fós. Ní chuireann bac ar ghlaonna isteach cosc ort glaoch orthu. Cuireann athrú ar an gcead seo deireadh le haon ghlao reatha ar an ngléas seo.</string>
+    <string name="CollieCalls__group_override_description">Ní bhaineann an cead seo ach le glaonna isteach sa ghrúpa seo. Is féidir leat dul isteach i nglao grúpa fós. Ní athraíonn sé an féidir le baill glaoch ort go príobháideach, ná ní cheadaíonn sé glaonna i ngrúpaí eile. Cuireann athrú ar an gcead seo deireadh le haon ghlao reatha ar an ngléas seo.</string>
+    <string name="CollieCalls__loading">Ceadanna glaonna á lódáil…</string>
+    <string name="CollieCalls__unavailable">Níl ceadanna glaonna ar fáil. Fanann glaonna bactha go dtí go bhféadfar iad a léamh.</string>
+    <string name="CollieCalls__save_failed_title">Níorbh fhéidir an socrú glaonna a shábháil</string>
+    <string name="CollieCalls__save_failed">Níorbh fhéidir an t-athrú a shábháil. Athbhreithnigh an socrú reatha agus triail arís.</string>
+    <string name="CollieCalls__try_again">Triail arís</string>
+    <string name="CollieCalls__saving">Á shábháil…</string>
+</resources>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaOverviewScreen__remove_attachment">Αφαίρεση συνημμένου, διατήρηση μηνύματος</string>
+    <string name="MediaOverviewScreen__remove_files">Αφαίρεση αρχείων</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_title">
+        <item quantity="one">Αφαίρεση συνημμένου;</item>
+        <item quantity="other">Αφαίρεση συνημμένων;</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_message">
+        <item quantity="one">Να αφαιρεθεί αυτό το συνημμένο από το μήνυμά του σε αυτή τη συσκευή; Το μήνυμα, το κείμενο και οι αντιδράσεις θα μείνουν, με μια ένδειξη αφαίρεσης συνημμένου.\n\nΑυτό δεν μπορεί να αναιρεθεί εδώ. Τα αντίγραφα σε άλλες συσκευές, σε άλλα μηνύματα, στο ιστορικό επεξεργασιών και σε υπάρχοντα αντίγραφα ασφαλείας διατηρούνται.</item>
+        <item quantity="other">Να αφαιρεθούν αυτά τα %1$d συνημμένα από τα μηνύματά τους σε αυτή τη συσκευή; Τα μηνύματα, το κείμενο και οι αντιδράσεις θα μείνουν, με ενδείξεις αφαίρεσης συνημμένου.\n\nΑυτό δεν μπορεί να αναιρεθεί εδώ. Τα αντίγραφα σε άλλες συσκευές, σε άλλα μηνύματα, στο ιστορικό επεξεργασιών και σε υπάρχοντα αντίγραφα ασφαλείας διατηρούνται.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_button">
+        <item quantity="one">Αφαίρεση συνημμένου</item>
+        <item quantity="other">Αφαίρεση συνημμένων</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__removing_attachments">
+        <item quantity="one">Αφαίρεση συνημμένου…</item>
+        <item quantity="other">Αφαίρεση συνημμένων…</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_complete">
+        <item quantity="one">Το μήνυμα διατηρήθηκε</item>
+        <item quantity="other">Τα μηνύματα διατηρήθηκαν</item>
+    </plurals>
+    <string name="MediaOverviewScreen__remove_attachments_partial">Ορισμένα συνημμένα διατηρήθηκαν</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_error">
+        <item quantity="one">Δεν ήταν δυνατή η αφαίρεση του συνημμένου</item>
+        <item quantity="other">Δεν ήταν δυνατή η αφαίρεση των συνημμένων</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_result">
+        <item quantity="one">Αφαιρέθηκε %1$d από %2$d συνημμένο. Το μήνυμα και το κείμενό σου διατηρήθηκαν.</item>
+        <item quantity="other">Αφαιρέθηκαν %1$d από %2$d συνημμένα. Τα μηνύματα και το κείμενό σου διατηρήθηκαν.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_skipped">
+        <item quantity="one">%1$d συνημμένο είχε ήδη αφαιρεθεί ή δεν είναι πλέον επιλέξιμο. %2$d δεν ήταν δυνατό να αφαιρεθεί. Μπορείς να επιλέξεις τα υπόλοιπα αρχεία και να ξαναπροσπαθήσεις.</item>
+        <item quantity="other">%1$d συνημμένα είχαν ήδη αφαιρεθεί ή δεν είναι πλέον επιλέξιμα. %2$d δεν ήταν δυνατό να αφαιρεθούν. Μπορείς να επιλέξεις τα υπόλοιπα αρχεία και να ξαναπροσπαθήσεις.</item>
+    </plurals>
+</resources>

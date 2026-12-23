@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieRegistrationDebugLog__title">سجل الأخطاء</string>
+    <string name="CollieRegistrationDebugLog__body">احفظ نسخة من سجل الأخطاء. يمكنك مشاركتها مع دعم Collie إذا اخترت ذلك.</string>
+    <string name="CollieRegistrationDebugLog__open_debug_log">فتح سجل الأخطاء</string>
+    <string name="CollieRegistrationDebugLog__open_collie_support">فتح دعم Collie</string>
+    <string name="CollieRegistrationDebugLog__no_thanks">لا شكرًا</string>
+</resources>

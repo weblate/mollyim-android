@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CallPermissions__calling_restricted">Samtal är inte tillgängliga med dina nuvarande samtalsbehörigheter. Kontrollera Inställningar → Collie → Förstärkt skydd → Samtal.</string>
+    <string name="CallPermissions__calling_disabled_on_device">Samtal är inaktiverade på den här enheten</string>
+    <string name="CallPermissions__starting_call">Startar samtal…</string>
+</resources>

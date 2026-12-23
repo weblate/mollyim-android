@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__text_filters">Textové filtry</string>
+    <string name="CollieSettings__text_filters_summary">Sbalte zprávy obsahující vámi zvolená slova nebo fráze.</string>
+    <string name="CollieSettings__text_filters_off">Vyp.</string>
+    <plurals name="CollieSettings__text_filters_active_count">
+        <item quantity="one">%d filtr</item>
+        <item quantity="few">%d filtry</item>
+        <item quantity="many">%d filtru</item>
+        <item quantity="other">%d filtrů</item>
+    </plurals>
+</resources>

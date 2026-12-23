@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="PrivacySettingsScreen__screen_off_lock">Sperren nach Abschalten des Bildschirms</string>
+    <string name="PrivacySettingsScreen__app_inactivity_lock">Sperren nach Collie-Inaktivität</string>
+    <string name="PrivacySettingsScreen__screen_off_timeout">Bildschirm-Aus-Zeitlimit</string>
+    <string name="PrivacySettingsScreen__app_inactivity_timeout">Inaktivitäts-Zeitlimit</string>
+    <string name="PrivacySettingsScreen__lock_immediately">Sofort</string>
+    <string name="PrivacySettingsScreen__seconds">Sekunden</string>
+    <string name="PrivacySettingsScreen__timeout_seconds">%1$d Sekunden</string>
+</resources>

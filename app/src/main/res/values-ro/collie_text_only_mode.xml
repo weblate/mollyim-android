@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ChatTextOnlyMode__title">Mod doar text</string>
+    <string name="ChatTextOnlyMode__description">Blochează descărcarea automată media, cere confirmare la deschidere și ascunde comenzile pentru atașamente și note vocale.</string>
+    <string name="ChatTextOnlyMode__composer_hint">Mesaj doar text</string>
+    <string name="ChatTextOnlyMode__confirm_download_title">Descarci media în modul doar text?</string>
+    <string name="ChatTextOnlyMode__confirm_download_message">Modul doar text este activat pentru această conversație ca să evite descărcarea sau decodarea automată media. Descarci oricum acest atașament?</string>
+    <string name="ChatTextOnlyMode__confirm_download_action">Descarcă</string>
+    <string name="ChatTextOnlyMode__confirm_open_title">Deschizi media în modul doar text?</string>
+    <string name="ChatTextOnlyMode__confirm_open_message">Modul doar text este activat pentru această conversație ca să reducă decodarea media. Deschizi oricum acest fișier media?</string>
+    <string name="ChatTextOnlyMode__confirm_open_action">Deschide</string>
+    <string name="ChatTextOnlyMode__media_blocked_toast">Modul doar text este activat pentru această conversație.</string>
+</resources>

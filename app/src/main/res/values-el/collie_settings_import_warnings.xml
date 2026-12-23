@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="SettingsImport__prune">Τα μηνύματα παλαιότερα από %1$s ημέρες θα διαγραφούν στην επόμενη εκκαθάριση.</string>
+    <string name="SettingsImport__direct">Η κίνηση θα συνδέεται απευθείας χωρίς διαμεσολαβητή.</string>
+    <string name="SettingsImport__orbot">Η κίνηση θα δρομολογείται αμέσως μέσω Orbot. Επαλήθευσε ότι εκτελείται.</string>
+    <string name="SettingsImport__socks">Η κίνηση θα δρομολογείται αμέσως μέσω %1$s:%2$s. Επαλήθευσε ότι ο διαμεσολαβητής σου εκτελείται.</string>
+    <string name="SettingsImport__delivery">Η παράδοση ειδοποιήσεων θα αλλάξει σε %1$s. Έλεγξε τη σύνδεσή σου μετά την εισαγωγή.</string>
+    <string name="SettingsImport__round_sync">Τα αντίγραφα θα τρέχουν την εργασία Round Sync.</string>
+    <string name="SettingsImport__round_sync_setup">Εγκατάστησε το Round Sync και επίλεξε μια τοπική εργασία για να ξεκινήσει ο συγχρονισμός.</string>
+    <string name="SettingsImport__wipe_logs">Τα υπάρχοντα αρχεία καταγραφής θα διαγραφούν.</string>
+    <string name="SettingsImport__backup_auth">Το κλειδί αντιγράφων ασφαλείας δεν θα απαιτεί πλέον το κλείδωμα οθόνης του τηλεφώνου.</string>
+    <string name="SettingsImport__biometrics">Το βιομετρικό κλείδωμα οθόνης θα απενεργοποιηθεί.</string>
+    <string name="SettingsImport__dormant">Αυτή η πολιτική θα παραμείνει ανενεργή μέχρι να ενεργοποιήσεις το κλείδωμα με συνθηματικό σε αυτό το τηλέφωνο.</string>
+    <string name="SettingsImport__translation">Η μετάφραση θα μοιράζεται το κείμενο συνομιλιών με τον επαληθευμένο πάροχο μετάφρασης σε αυτό το τηλέφωνο.</string>
+    <string name="SettingsImport__on_demand">Αλλάζει το πότε ξεκινά η μηχανή κλήσεων.</string>
+    <string name="SettingsImport__enable_calls">Ενεργοποιεί ξανά τις κλήσεις σε αυτή τη συσκευή. Επιβεβαίωσε ότι θέλεις να άρεις τον περιορισμό κλήσεων.</string>
+    <string name="SettingsImport__allow_calls">Επιτρέπει τις εισερχόμενες κλήσεις και τερματίζει τυχόν ενεργή κλήση. Επιβεβαίωσε ότι θέλεις να παραχωρήσεις αυτό το δικαίωμα.</string>
+    <string name="SettingsImport__end_call">Η αλλαγή δικαιωμάτων κλήσεων τερματίζει τυχόν ενεργή κλήση.</string>
+</resources>

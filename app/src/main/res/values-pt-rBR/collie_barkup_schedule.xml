@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupSchedule__title">Agendamento e uso de dados</string>
+    <string name="BarkupSchedule__chip_unmetered">Só ilimitada</string>
+    <string name="BarkupSchedule__chip_charging">Ao carregar</string>
+    <string name="BarkupSchedule__chip_hours">Horário de backup</string>
+    <string name="BarkupSchedule__advanced">Condições avançadas</string>
+    <string name="BarkupSchedule__start">De %1$s</string>
+    <string name="BarkupSchedule__end">Até %1$s</string>
+    <string name="BarkupSchedule__local">Aguardar um novo backup local</string>
+    <string name="BarkupSchedule__vpn">Permitir VPN limitada em Wi-Fi ilimitado</string>
+    <string name="BarkupSchedule__manual">Os backups manuais ainda seguem seus limites de dados e aguardam os backups locais terminarem.</string>
+    <string name="BarkupSchedule__waiting_window">Aguardando o horário de backup</string>
+    <string name="BarkupSchedule__waiting_local">Aguardando um backup local</string>
+    <string name="BarkupSchedule__waiting_power">Aguardando energia</string>
+    <string name="BarkupSchedule__waiting_network">Aguardando conexão</string>
+    <string name="BarkupSchedule__waiting_metered">Aguardando conexão ilimitada</string>
+</resources>

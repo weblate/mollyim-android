@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ManageStorageSettings__expire_timer_notices">Excluir avisos de prazo automaticamente</string>
+    <string name="ManageStorageSettings__expire_timer_notices_description">Neste dispositivo, novos avisos expiram após o prazo anunciado. Avisos que desativam o prazo usam o prazo anterior. Você pode mudar isso em cada conversa.</string>
+</resources>

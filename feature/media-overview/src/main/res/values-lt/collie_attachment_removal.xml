@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaOverviewScreen__remove_attachment">Pašalinti priedą, palikti žinutę</string>
+    <string name="MediaOverviewScreen__remove_files">Šalinti failus</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_title">
+        <item quantity="one">Pašalinti priedą?</item>
+        <item quantity="few">Pašalinti priedus?</item>
+        <item quantity="many">Pašalinti priedą?</item>
+        <item quantity="other">Pašalinti priedus?</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_message">
+        <item quantity="one">Pašalinti %1$d priedą iš jo žinutės šiame įrenginyje? Žinutė, tekstas ir reakcijos liks su priedo pašalinimo žyma.\n\nČia to atšaukti negalima. Kopijos kituose įrenginiuose, kitose žinutėse, redagavimo istorijoje ir esamose atsarginėse kopijose išlieka.</item>
+        <item quantity="few">Pašalinti šiuos %1$d priedus iš jų žinučių šiame įrenginyje? Žinutės, tekstas ir reakcijos liks su priedo pašalinimo žymomis.\n\nČia to atšaukti negalima. Kopijos kituose įrenginiuose, kitose žinutėse, redagavimo istorijoje ir esamose atsarginėse kopijose išlieka.</item>
+        <item quantity="many">Pašalinti %1$d priedo iš jo žinutės šiame įrenginyje? Žinutės, tekstas ir reakcijos liks su priedo pašalinimo žymomis.\n\nČia to atšaukti negalima. Kopijos kituose įrenginiuose, kitose žinutėse, redagavimo istorijoje ir esamose atsarginėse kopijose išlieka.</item>
+        <item quantity="other">Pašalinti %1$d priedų iš jų žinučių šiame įrenginyje? Žinutės, tekstas ir reakcijos liks su priedo pašalinimo žymomis.\n\nČia to atšaukti negalima. Kopijos kituose įrenginiuose, kitose žinutėse, redagavimo istorijoje ir esamose atsarginėse kopijose išlieka.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_button">
+        <item quantity="one">Pašalinti priedą</item>
+        <item quantity="few">Pašalinti priedus</item>
+        <item quantity="many">Pašalinti priedą</item>
+        <item quantity="other">Pašalinti priedus</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__removing_attachments">
+        <item quantity="one">Šalinamas priedas…</item>
+        <item quantity="few">Šalinami priedai…</item>
+        <item quantity="many">Šalinamas priedas…</item>
+        <item quantity="other">Šalinami priedai…</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_complete">
+        <item quantity="one">Žinutė palikta</item>
+        <item quantity="few">Žinutės paliktos</item>
+        <item quantity="many">Žinutės paliktos</item>
+        <item quantity="other">Žinutės paliktos</item>
+    </plurals>
+    <string name="MediaOverviewScreen__remove_attachments_partial">Kai kurie priedai palikti</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_error">
+        <item quantity="one">Nepavyko pašalinti priedo</item>
+        <item quantity="few">Nepavyko pašalinti priedų</item>
+        <item quantity="many">Nepavyko pašalinti priedo</item>
+        <item quantity="other">Nepavyko pašalinti priedų</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_result">
+        <item quantity="one">Pašalinta %1$d iš %2$d priedo. Jūsų žinutė ir tekstas palikti.</item>
+        <item quantity="few">Pašalinta %1$d iš %2$d priedų. Jūsų žinutės ir tekstas palikti.</item>
+        <item quantity="many">Pašalinta %1$d iš %2$d priedo. Jūsų žinutės ir tekstas palikti.</item>
+        <item quantity="other">Pašalinta %1$d iš %2$d priedų. Jūsų žinutės ir tekstas palikti.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_skipped">
+        <item quantity="one">%1$d priedas jau pašalintas arba nebetinkamas. %2$d nepavyko pašalinti. Galite pasirinkti likusius failus ir bandyti dar kartą.</item>
+        <item quantity="few">%1$d priedai jau pašalinti arba nebetinkami. %2$d nepavyko pašalinti. Galite pasirinkti likusius failus ir bandyti dar kartą.</item>
+        <item quantity="many">%1$d priedo jau pašalinta arba nebetinkama. %2$d nepavyko pašalinti. Galite pasirinkti likusius failus ir bandyti dar kartą.</item>
+        <item quantity="other">%1$d priedų jau pašalinta arba nebetinkama. %2$d nepavyko pašalinti. Galite pasirinkti likusius failus ir bandyti dar kartą.</item>
+    </plurals>
+</resources>

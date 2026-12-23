@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieAttachmentRemoval_action">Retirer les pièces jointes, garder les messages</string>
+    <string name="CollieAttachmentRemoval_short_action">Retirer les fichiers</string>
+    <string name="CollieAttachmentRemoval_confirm">Retirer les pièces jointes ?</string>
+    <plurals name="CollieAttachmentRemoval_confirmation">
+        <item quantity="one">Retirer cette pièce jointe de son message sur cet appareil ? Le message, le texte et les réactions seront conservés, avec un marqueur indiquant le retrait.\n\nCette action est irréversible ici. Les copies sur d’autres appareils, dans d’autres messages, dans l’historique des modifications et dans les sauvegardes existantes sont conservées.</item>
+        <item quantity="other">Retirer ces %1$d pièces jointes de leurs messages sur cet appareil ? Les messages, le texte et les réactions seront conservés, avec un marqueur indiquant le retrait.\n\nCette action est irréversible ici. Les copies sur d’autres appareils, dans d’autres messages, dans l’historique des modifications et dans les sauvegardes existantes sont conservées.</item>
+    </plurals>
+    <string name="CollieAttachmentRemoval_remove">Retirer les pièces jointes</string>
+    <string name="CollieAttachmentRemoval_progress">Retrait des pièces jointes</string>
+    <string name="CollieAttachmentRemoval_complete">Messages conservés</string>
+    <string name="CollieAttachmentRemoval_partial">Certains fichiers conservés</string>
+    <string name="CollieAttachmentRemoval_error">Impossible de retirer les pièces jointes</string>
+    <string name="CollieAttachmentRemoval_result">%1$d pièce(s) jointe(s) retirée(s) sur %2$d. Vos messages et leur texte ont été conservés.</string>
+    <string name="CollieAttachmentRemoval_skipped">%1$d pièces jointes étaient déjà retirées ou ne sont plus éligibles. %2$d n’ont pas pu être retirées. Vous pouvez sélectionner les fichiers restants et réessayer.</string>
+    <string name="CollieAttachmentRemoval_removed">Pièce jointe retirée</string>
+    <string name="CollieAttachmentRemoval_removed_short">Retirée</string>
+    <string name="CollieAttachmentRemoval_interrupted">Opération interrompue</string>
+    <string name="CollieAttachmentRemoval_interrupted_message">L’opération s’est arrêtée avant que le résultat puisse s’afficher. Certains éléments ont peut-être déjà été retirés. Vérifiez les médias restants avant de réessayer.</string>
+    <string name="CollieAttachmentRemoval_removed_explanation">Cette pièce jointe a été retirée de ce message sur cet appareil. Le message et le texte ont été conservés.</string>
+    <string name="CollieAttachmentRemoval_unavailable">Cette pièce jointe ne peut pas être retirée pour le moment. Son message n’a pas été modifié.</string>
+    <string name="CollieAttachmentRemoval_success">Pièce jointe retirée. Message et texte conservés.</string>
+    <string name="CollieAttachmentRemoval_delete_error">Certains éléments n’ont pas pu être supprimés. Vérifiez les médias restants avant de réessayer.</string>
+</resources>

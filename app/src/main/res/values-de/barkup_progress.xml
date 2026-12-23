@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupProgress__last">Letztes erfolgreiches Backup · %1$s</string>
+    <string name="BarkupProgress__reused_caption">%1$s bereits auf dem Computer gespeichert</string>
+    <string name="BarkupProgress__increment">Neue Medien · %1$s von %2$s</string>
+    <string name="BarkupProgress__finishing">Backup wird abgeschlossen…</string>
+    <string name="BarkupProgress__offline">Nicht erreichbar</string>
+    <string name="BarkupProgress__online_short">Online</string>
+    <string name="BarkupProgress__online_via">Online über %1$s</string>
+    <string name="BarkupProgress__missing">Backup gestoppt. Einige ausgewählte Medien sind auf diesem Telefon nicht verfügbar. Lade sie herunter oder wähle weniger Medien aus und versuche es erneut.</string>
+</resources>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RemoteRecoverySettings__title">தொலை பூட்டும் அழிப்பும்</string>
+    <string name="RemoteRecoverySettings__summary">கணினியிலிருந்து Collie-ஐப் பூட்டவும் அல்லது தரவை அழிக்கவும்.</string>
+    <string name="RemoteRecoverySettings__description">இத்தொலைபேசி தொலைந்தால், கணினியின் Collie Pack மூலம் Collie-ஐப் பூட்டலாம் அல்லது அதன் எல்லாத் தரவையும் அழிக்கலாம். Signal-இலிருந்து இணைப்பை நீக்கிய பின்னும் இது இயங்கும்.</string>
+    <string name="RemoteRecoverySettings__auth_prompt">தொலை பூட்டும் அழிப்பும் மாற்றத் திறக்கவும்</string>
+    <string name="RemoteRecoverySettings__scan">Collie Pack குறியீட்டை ஸ்கேன் செய்</string>
+    <string name="RemoteRecoverySettings__scan_summary">Collie Pack-இல் தொலை பூட்டும் அழிப்பும் திறந்து தொலைபேசி சேர் தேர்க.</string>
+    <string name="RemoteRecoverySettings__enter_key">குறியீட்டை உள்ளிடு</string>
+    <string name="RemoteRecoverySettings__key_dialog_title">Collie Pack குறியீடு</string>
+    <string name="RemoteRecoverySettings__key_dialog_label">குறியீடு</string>
+    <string name="RemoteRecoverySettings__invalid_key">இது Collie Pack குறியீடு அல்ல.</string>
+    <string name="RemoteRecoverySettings__key_dialog_action">இணை</string>
+    <string name="RemoteRecoverySettings__old_pairing">இத்தொலைபேசி முந்தைய அமைப்பைப் பயன்படுத்துகிறது. மாற்ற மீண்டும் இணைக்கவும்.</string>
+    <string name="RemoteRecoverySettings__status_choose">இணைக்கப்பட்டது. கணினி என்ன செய்யலாம் எனத் தேர்க.</string>
+    <string name="RemoteRecoverySettings__status_address">புஷ் செயலியிலிருந்து முகவரிக்காகக் காத்திருக்கிறது.</string>
+    <string name="RemoteRecoverySettings__status_approve">Collie Pack-இல் இத்தொலைபேசியை அங்கீகரிக்கவும். அதே தொலைபேசி குறியீட்டைக் காட்டுகிறதா எனப் பார்க்கவும்.</string>
+    <string name="RemoteRecoverySettings__status_ready">தயார்</string>
+    <string name="RemoteRecoverySettings__status_title">நிலை</string>
+    <string name="RemoteRecoverySettings__phone_code">தொலைபேசி குறியீடு</string>
+    <string name="RemoteRecoverySettings__computer_code">கணினி குறியீடு</string>
+    <string name="RemoteRecoverySettings__lock_title">தொலை பூட்டு</string>
+    <string name="RemoteRecoverySettings__lock_summary">Collie-ஐப் பூட்டு. கடவுச்சொல்லால் மீண்டும் திறக்கலாம்.</string>
+    <string name="RemoteRecoverySettings__lock_requires_passphrase">முதலில் தனியுரிமை அமைப்புகளில் கடவுச்சொல் பூட்டை இயக்கவும்.</string>
+    <string name="RemoteRecoverySettings__erase_title">தொலை அழிப்பு</string>
+    <string name="RemoteRecoverySettings__erase_summary">இத்தொலைபேசியின் எல்லா Collie தரவையும் நிரந்தரமாக அழி.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_title">தொலை அழிப்பை அனுமதிக்கவா?</string>
+    <string name="RemoteRecoverySettings__erase_confirm_body">இங்கு கேட்காமலே உங்கள் கணினியால் இத்தொலைபேசியின் எல்லா Collie செய்திகள், திறவுகோல்கள், அமைப்புகளையும் அழிக்க முடியும். இதைச் செயல்தவிர்க்க முடியாது. Signal காப்புப்பிரதி தனியானது; அது உருவாக்கப்படாது.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_action">அனுமதி</string>
+    <string name="RemoteRecoverySettings__copy_details">இணைப்பு விவரங்களை நகலெடு</string>
+    <string name="RemoteRecoverySettings__copy_details_summary">அங்கு தொலைபேசி தோன்றாவிட்டால் Collie Pack-இல் ஒட்டவும்.</string>
+    <string name="RemoteRecoverySettings__copied">நகலெடுக்கப்பட்டது</string>
+    <string name="RemoteRecoverySettings__remove">இணைப்பை அகற்று</string>
+    <string name="RemoteRecoverySettings__remove_confirm_title">இணைப்பை அகற்றவா?</string>
+    <string name="RemoteRecoverySettings__remove_confirm_body">இத்தொலைபேசியில் உள்ள Collie-ஐப் பூட்டவோ அதன் தரவை அழிக்கவோ உங்கள் கணினியால் இனி முடியாது.</string>
+    <string name="RemoteRecoverySettings__remove_confirm_action">அகற்று</string>
+    <string name="RemoteRecoverySettings__delivery_note">தொலைபேசி இணைப்பில் இருக்கும்போது கட்டளைகள் வரும். அனுப்பப்பட்டதை Collie Pack காட்டும், ஆனால் செயல்பட்டதைக் காட்டாது. ரத்துசெய்த அழிப்பும் ஏற்கனவே அனுப்பியிருந்தால் சுமார் 6 மணிநேரம் வரை இயங்கலாம்.</string>
+    <string name="RemoteRecoverySettings__scan_instructions">தொலை பூட்டும் அழிப்பும் கீழ் Collie Pack காட்டும் குறியீட்டை ஸ்கேன் செய்யவும்.</string>
+    <string name="RemoteRecoverySettings__error_no_push">முதலில் Collie-இல் புஷ் அறிவிப்புகளை அமைக்கவும்.</string>
+    <string name="RemoteRecoverySettings__error_no_account">முதலில் இத்தொலைபேசியில் Signal-ஐப் பதிவுசெய்யவும் அல்லது இணைக்கவும்.</string>
+    <string name="RemoteRecoverySettings__error_save_failed">மாற்றத்தைச் சேமிக்க முடியவில்லை. மீண்டும் முயலவும்.</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="network_privacy_inline__not_checked">ਕੋਈ ਕਨੈਕਸ਼ਨ ਟੈਸਟ ਨਹੀਂ ਚੱਲਿਆ।</string>
+    <string name="network_privacy_inline__checking">ਕਨੈਕਸ਼ਨ ਜਾਂਚਿਆ ਜਾ ਰਿਹਾ ਹੈ…</string>
+    <string name="network_privacy_inline__checking_through_proxy">ਸੰਰਚਿਤ ਪ੍ਰੌਕਸੀ ਰਾਹੀਂ ਜਾਂਚ ਹੋ ਰਹੀ ਹੈ…</string>
+    <string name="network_privacy_inline__test_succeeded">ਕਨੈਕਸ਼ਨ ਟੈਸਟ ਸਫ਼ਲ ਰਿਹਾ।</string>
+    <string name="network_privacy_inline__test_failed">ਕਨੈਕਸ਼ਨ ਟੈਸਟ ਅਸਫ਼ਲ ਰਿਹਾ। ਨੈੱਟਵਰਕ ਤੇ ਪ੍ਰੌਕਸੀ ਸੈਟਿੰਗਾਂ ਵੇਖੋ।</string>
+    <string name="network_privacy_inline__proxy_not_configured">ਕੋਈ ਪ੍ਰੌਕਸੀ ਸੰਰਚਿਤ ਨਹੀਂ</string>
+    <string name="network_privacy_inline__proxy_orbot_configured">Orbot ਸੰਰਚਿਤ</string>
+    <string name="network_privacy_inline__proxy_socks5_configured">%1$s:%2$d \'ਤੇ SOCKS5 ਸੰਰਚਿਤ</string>
+</resources>

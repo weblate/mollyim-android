@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieCalls__title">Hívások</string>
+    <string name="CollieCalls__summary">Válaszd ki, ki hívhat fel, szabályozd a hívásindítást, vagy kapcsold ki a hívást ezen az eszközön.</string>
+    <string name="CollieCalls__local_description">Ezek a beállítások csak erre az eszközre vonatkoznak. Függetlenek a csevegések némításától és az értesítési beállításoktól. Egy hívásengedély módosítása megszakít minden folyamatban lévő hívást ezen az eszközön.</string>
+    <string name="CollieCalls__device_restriction">Eszközkorlátozás</string>
+    <string name="CollieCalls__disable_all">Minden hívás tiltása ezen az eszközön</string>
+    <string name="CollieCalls__disable_all_description">Leállítja a bejövő és kimenő hívásokat, a csoportos hívásokat és a híváshivatkozásokat. A kontakt- és csoportkivételek ezt nem bírálhatják felül.</string>
+    <string name="CollieCalls__startup">Hívásindítás</string>
+    <string name="CollieCalls__on_demand">Hívás indítása igény szerint</string>
+    <string name="CollieCalls__on_demand_description">Csak engedélyezett hívások és műveletek esetén indítja el a hívómotort. Csökkenti a háttérben zajló hívási tevékenységet, de a hívások lassabban épülhetnek fel.</string>
+    <string name="CollieCalls__engine_lifetime">Ha elindult, a hívómotor a memóriában marad az alkalmazásfolyamat bezárásáig. Ez a beállítás nem szakít meg folyamatban lévő hívást, és nem távolítja el a motort a memóriából a hívások után. Az összes hívás tiltása mindig megakadályozza a motor indítását új folyamatban.</string>
+    <string name="CollieCalls__all_disabled">Minden hívás le van tiltva ezen az eszközön. Kapcsold ki az eszközkorlátozást a Beállítások → Collie → Fokozott védelem → Hívások részben a bejövő hívásengedélyek módosításához.</string>
+    <string name="CollieCalls__defaults">Eszköz alapértelmezései</string>
+    <string name="CollieCalls__incoming">Bejövő hívások</string>
+    <string name="CollieCalls__direct_default_description">Az egyes kontaktokra vonatkozik, hacsak nem választasz más engedélyt a beszélgetési beállításaikban. Továbbra is felhívhatsz olyan kontaktot, akinek a bejövő hívásait letiltottad.</string>
+    <string name="CollieCalls__groups">Csoportos hívások</string>
+    <string name="CollieCalls__group_default_description">A bejövő csoportos hívásokra vonatkozik, hacsak nem választasz más engedélyt a csoport beszélgetési beállításaiban. Továbbra is csatlakozhatsz csoportos híváshoz. Egy csoport engedélyezése nem teszi lehetővé a tagjainak, hogy privátban hívjanak.</string>
+    <string name="CollieCalls__allow_incoming">Bejövő hívások engedélyezése</string>
+    <string name="CollieCalls__block_incoming">Bejövő hívások tiltása</string>
+    <string name="CollieCalls__allow_group">Csoporthívás engedélyezése</string>
+    <string name="CollieCalls__block_group">Csoportos hívások tiltása</string>
+    <string name="CollieCalls__inherit">Eszköz alapértelmezése</string>
+    <string name="CollieCalls__inherit_summary">Eszköz alapértelmezése · %1$s</string>
+    <string name="CollieCalls__default_short">Alapértelmezett</string>
+    <string name="CollieCalls__allow_short">Engedélyezés</string>
+    <string name="CollieCalls__block_short">Letiltás</string>
+    <string name="CollieCalls__direct_override_description">Válaszd ki, hogy ez a kontakt felhívhat-e. A meglévő tiltások és személyazonosság-ellenőrzések érvényesek maradnak. A bejövő hívások tiltása nem akadályozza meg, hogy te felhívd. A módosítás megszakít minden folyamatban lévő hívást ezen az eszközön.</string>
+    <string name="CollieCalls__group_override_description">Ez az engedély csak a csoport bejövő hívásaira vonatkozik. Továbbra is csatlakozhatsz csoportos híváshoz. Nem változtatja meg, hogy a tagok privátban hívhatnak-e, és nem engedélyez hívásokat más csoportokban. A módosítás megszakít minden folyamatban lévő hívást ezen az eszközön.</string>
+    <string name="CollieCalls__loading">Hívásengedélyek betöltése…</string>
+    <string name="CollieCalls__unavailable">A hívásengedélyek nem érhetők el. A hívások tiltva maradnak, amíg beolvashatóvá nem válnak.</string>
+    <string name="CollieCalls__save_failed_title">Nem sikerült menteni a hívásbeállítást</string>
+    <string name="CollieCalls__save_failed">A módosítást nem sikerült elmenteni. Ellenőrizd a jelenlegi beállítást, és próbáld újra.</string>
+    <string name="CollieCalls__try_again">Próbáld újra</string>
+    <string name="CollieCalls__saving">Mentés…</string>
+</resources>

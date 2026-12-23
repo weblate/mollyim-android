@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceNoteRecording__pause">Apturēt ierakstu</string>
+    <string name="CollieVoiceNoteRecording__resume">Atsākt ierakstu</string>
+    <string name="CollieVoiceNoteRecording__paused_badge">Apturēts</string>
+    <string name="CollieVoiceNoteRecording__paused">Ieraksts apturēts</string>
+    <string name="CollieVoiceNoteRecording__recording">Ieraksta balss ziņu</string>
+</resources>

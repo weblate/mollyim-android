@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieHowlDebugLog__upload_action">Šifrirani prijenos</string>
+    <string name="CollieHowlDebugLog__dialog_title">Šifrirani prijenos zapisnika</string>
+    <string name="CollieHowlDebugLog__dialog_message">Očišćeni zapisnik komprimira se gzipom i šifrira na ovom uređaju pomoću age v1 (X25519) prije prijenosa u podešeni Collie Howl spremnik (najviše 5 MiB).</string>
+    <string name="CollieHowlDebugLog__endpoint_hint">URL spremnika (HTTPS)</string>
+    <string name="CollieHowlDebugLog__recipient_hint">Javni age ključ primatelja (age1…)</string>
+    <string name="CollieHowlDebugLog__key_id_hint">ID ključa (neobvezno; zadano primatelj)</string>
+    <string name="CollieHowlDebugLog__upload_confirm">Šifriraj i prenesi</string>
+    <string name="CollieHowlDebugLog__receipt_title">Šifrirani zapisnik je prenesen</string>
+    <string name="CollieHowlDebugLog__receipt_subtitle">Istječe %1$s · %2$s</string>
+    <string name="CollieHowlDebugLog__copy_id">Kopiraj ID</string>
+    <string name="CollieHowlDebugLog__copy_receipt">Kopiraj detalje</string>
+    <string name="CollieHowlDebugLog__clipboard_id_label">ID potvrde Howl zapisnika</string>
+    <string name="CollieHowlDebugLog__clipboard_details_label">Potvrda Howl zapisnika</string>
+    <string name="CollieHowlDebugLog__error_invalid_config">Unesite valjani HTTPS URL spremnika, javni ključ primatelja age1… i ID ključa.</string>
+    <string name="CollieHowlDebugLog__error_too_large">Šifrirani zapisnik premašuje ograničenje od 5 MiB. Spremite ga ili podijelite lokalno.</string>
+    <string name="CollieHowlDebugLog__error_redirect">Prijenos je odbijen jer je URL spremnika vratio HTTP preusmjeravanje.</string>
+    <string name="CollieHowlDebugLog__error_rate_limited">Spremnik je privremeno ograničio prijenos. Pričekajte i pokušajte ponovno.</string>
+    <string name="CollieHowlDebugLog__error_quota">Kvota pohrane spremnika je puna. Spremite ili podijelite zapisnik lokalno.</string>
+    <string name="CollieHowlDebugLog__error_network">Nije moguće pristupiti spremniku uz mrežne postavke aplikacije Collie. Pokušajte ponovno.</string>
+    <string name="CollieHowlDebugLog__error_upload">Šifrirani prijenos zapisnika nije uspio. Provjerite podatke o spremniku i pokušajte ponovno.</string>
+</resources>

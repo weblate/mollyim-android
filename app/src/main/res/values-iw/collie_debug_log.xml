@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieDebugLog__info_banner">אפשר לשמור עותק של יומן ניפוי הבאגים ולשתף אותו עם התמיכה של Collie לפי בחירה.</string>
+    <string name="CollieDebugLog__open_support">פתיחת התמיכה של Collie</string>
+    <string name="CollieDebugLog__save_button">שמירת יומן ניפוי באגים</string>
+    <string name="CollieDebugLog__share_button">שתף</string>
+    <string name="CollieDebugLog__saved_title">יומן ניפוי הבאגים נשמר</string>
+    <string name="CollieDebugLog__saved_subtitle">%1$s · %2$s</string>
+    <string name="CollieDebugLog__open_file">פתיחה</string>
+    <string name="CollieDebugLog__copy_name">העתקת שם</string>
+    <string name="CollieDebugLog__copied">הועתק</string>
+    <string name="CollieDebugLog__error_save">לא ניתן היה לשמור את יומן ניפוי הבאגים. יש לנסות שוב.</string>
+    <string name="CollieDebugLog__error_share">לא ניתן היה להכין את יומן ניפוי הבאגים לשיתוף. יש לנסות שוב.</string>
+    <string name="CollieDebugLog__error_no_text_viewer">לא מותקנת אפליקציה לפתיחת קבצי טקסט.</string>
+    <string name="CollieDebugLog__error_no_browser">לא מותקן דפדפן לפתיחת התמיכה של Collie.</string>
+    <string name="CollieDebugLog__dismiss_error">ביטול</string>
+    <string name="CollieDebugLog__share_chooser_title">שיתוף יומן ניפוי באגים</string>
+    <string name="CollieDebugLog__email_chooser_title">שליחת דוא״ל תמיכה</string>
+    <string name="CollieDebugLog__clipboard_label">שם קובץ יומן ניפוי באגים</string>
+    <string name="CollieDebugLog__self_verification_title">אימות מפתח אוטומטי אינו זמין כרגע</string>
+    <string name="CollieDebugLog__self_verification_body">אימות מפתח אוטומטי לא הושלם במכשיר הזה. אפשר לפתוח את יומן ניפוי הבאגים המקומי כדי לבדוק פרטים טכניים, או לפנות לתמיכה של Collie.</string>
+    <string name="CollieDebugLog__open_debug_log">פתיחת יומן ניפוי באגים</string>
+    <string name="CollieDebugLog__no_thanks">לא תודה</string>
+    <string name="CollieDebugLog__contact_support_title">יומן ניפוי באגים</string>
+    <string name="CollieDebugLog__contact_support_body">אפשר לשמור עותק של יומן ניפוי הבאגים ולשתף אותו עם התמיכה של Collie לפי בחירה.</string>
+    <string name="CollieDebugLog__help_include_local_log_note">יומן ניפוי הבאגים נשאר במכשיר הזה עד שמשתפים אותו.</string>
+    <string name="CollieDebugLog__help_email_debug_log_attached">יומן ניפוי באגים מצורף: %1$s</string>
+    <string name="CollieDebugLog__help_could_not_prepare_log">לא ניתן היה להכין את יומן ניפוי הבאגים. אפשר לשמור אותו מתוך עזרה &gt; יומן ניפוי באגים.</string>
+</resources>

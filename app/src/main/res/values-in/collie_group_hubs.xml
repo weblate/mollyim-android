@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupHub__title">Pusat grup</string>
+    <string name="GroupHub__for_general">Pusat grup</string>
+    <string name="GroupHub__new">Pusat baru</string>
+    <string name="GroupHub__edit_rooms">Edit ruang</string>
+    <string name="GroupHub__edit_rooms_for">Edit ruang untuk %1$s</string>
+    <string name="GroupHub__only_on_this_device">Hanya di perangkat ini</string>
+    <string name="GroupHub__empty_title">Atur grup yang saling terkait</string>
+    <string name="GroupHub__empty_body">Kelompokkan obrolan terkait di bawah satu grup utama agar cepat berpindah.</string>
+    <string name="GroupHub__empty_body_no_groups">Bergabunglah dengan obrolan grup untuk membuat pusat grup.</string>
+    <string name="GroupHub__general">Umum</string>
+    <string name="GroupHub__rooms">Ruang</string>
+    <string name="GroupHub__choose_general_hint">Pilih grup utama untuk pusat ini. Hanya di perangkat ini.</string>
+    <string name="GroupHub__choose_rooms_hint">Pilih ruang untuk dibuka dari %1$s. Hanya di perangkat ini.</string>
+    <string name="GroupHub__search_groups">Cari grup</string>
+    <string name="GroupHub__clear_search">Hapus pencarian</string>
+    <string name="GroupHub__no_search_matches">Tidak ada grup yang cocok.</string>
+    <string name="GroupHub__no_other_groups">Gabung grup lain untuk dijadikan ruang di sini.</string>
+    <string name="GroupHub__next">Berikutnya</string>
+    <string name="GroupHub__no_rooms">Belum ada ruang</string>
+    <string name="GroupHub__no_available_general">Pilih grup Signal aktif yang belum memiliki pusat.</string>
+    <string name="GroupHub__unnamed">Grup tanpa nama</string>
+    <string name="GroupHub__group_unavailable">Grup tidak tersedia</string>
+    <string name="GroupHub__general_unavailable">Umum tidak tersedia untuk dibagikan.</string>
+    <string name="GroupHub__save">Simpan</string>
+    <string name="GroupHub__remove">Hapus pusat</string>
+    <string name="GroupHub__remove_body">Hapus pusat ini dari perangkat Anda? Grup dan pesannya akan tetap ada di Obrolan.</string>
+    <string name="GroupHub__back">Kembali</string>
+    <string name="GroupHub__retry">Coba lagi</string>
+    <string name="GroupHub__refresh_failed">Tidak dapat memuat ulang pusat grup.</string>
+    <string name="GroupHub__error">Tidak dapat memuat atau memperbarui pusat grup.</string>
+    <string name="GroupHub__share">Bagikan direktori</string>
+    <string name="GroupHub__destination">Obrolan Umum: %1$s</string>
+    <string name="GroupHub__share_description">Pilih nama grup dan tautan yang ingin dibagikan di Umum. Siapa pun yang menerima tautan dapat menggunakannya sesuai pengaturan bergabung grup tersebut.</string>
+    <string name="GroupHub__include_link">Sertakan tautan undangan</string>
+    <string name="GroupHub__no_link">Tidak ada tautan undangan aktif</string>
+    <string name="GroupHub__preview">Pratinjau direktori</string>
+    <string name="GroupHub__directory_heading">Direktori grup</string>
+    <string name="GroupHub__send_description">Buka Umum untuk mengirim ini sebagai pesan obrolan. Pengatur waktu pesan menghilang di Umum akan berlaku.</string>
+    <string name="GroupHub__open_composer">Buka kolom pesan Umum</string>
+    <string name="GroupHub__edit_entries">Edit entri</string>
+    <string name="GroupHub__draft_exists">Umum sudah memiliki draf. Kirim atau hapus draf itu terlebih dahulu.</string>
+    <string name="GroupHub__directory_changed">Sebuah grup berubah. Pilih entri lagi untuk melihat pratinjau direktori terbaru.</string>
+    <string name="GroupHub__unconfigured_subtitle">Atur grup terkait di perangkat ini</string>
+    <plurals name="GroupHub__linked_rooms_subtitle">
+        <item quantity="other">%1$d ruang tertaut di perangkat ini</item>
+    </plurals>
+    <string name="GroupHub__marked_unread">Belum dibaca</string>
+    <plurals name="GroupHub__rooms_selected">
+        <item quantity="other">%d ruang dipilih</item>
+    </plurals>
+    <plurals name="GroupHub__room_count">
+        <item quantity="other">%d ruang</item>
+    </plurals>
+    <plurals name="GroupHub__unread_count">
+        <item quantity="other">%d pesan belum dibaca</item>
+    </plurals>
+</resources>

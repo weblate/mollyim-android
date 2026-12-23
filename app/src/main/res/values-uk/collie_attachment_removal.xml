@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieAttachmentRemoval_action">Видалити вкладення, зберегти повідомлення</string>
+    <string name="CollieAttachmentRemoval_short_action">Видалити файли</string>
+    <string name="CollieAttachmentRemoval_confirm">Видалити вкладення?</string>
+    <plurals name="CollieAttachmentRemoval_confirmation">
+        <item quantity="one">Видалити %1$d вкладення з повідомлення на цьому пристрої? Повідомлення, текст і реакції залишаться з позначкою про видалення вкладення.\n\nТут цю дію неможливо скасувати. Копії на інших пристроях, в інших повідомленнях, в історії редагувань і в наявних резервних копіях збережуться.</item>
+        <item quantity="few">Видалити ці %1$d вкладення з повідомлень на цьому пристрої? Повідомлення, текст і реакції залишаться з позначками про видалення вкладень.\n\nТут цю дію неможливо скасувати. Копії на інших пристроях, в інших повідомленнях, в історії редагувань і в наявних резервних копіях збережуться.</item>
+        <item quantity="many">Видалити ці %1$d вкладень із повідомлень на цьому пристрої? Повідомлення, текст і реакції залишаться з позначками про видалення вкладень.\n\nТут цю дію неможливо скасувати. Копії на інших пристроях, в інших повідомленнях, в історії редагувань і в наявних резервних копіях збережуться.</item>
+        <item quantity="other">Видалити ці %1$d вкладення з повідомлень на цьому пристрої? Повідомлення, текст і реакції залишаться з позначками про видалення вкладень.\n\nТут цю дію неможливо скасувати. Копії на інших пристроях, в інших повідомленнях, в історії редагувань і в наявних резервних копіях збережуться.</item>
+    </plurals>
+    <string name="CollieAttachmentRemoval_remove">Видалити вкладення</string>
+    <string name="CollieAttachmentRemoval_progress">Видалення вкладень</string>
+    <string name="CollieAttachmentRemoval_complete">Повідомлення збережено</string>
+    <string name="CollieAttachmentRemoval_partial">Деякі вкладення збережено</string>
+    <string name="CollieAttachmentRemoval_error">Не вдалося видалити вкладення</string>
+    <string name="CollieAttachmentRemoval_result">Видалено %1$d з %2$d вкладень. Ваші повідомлення і текст збережено.</string>
+    <string name="CollieAttachmentRemoval_skipped">%1$d вкладень уже було видалено або вони більше не підходять. %2$d не вдалося видалити. Ви можете вибрати решту файлів і повторити спробу.</string>
+    <string name="CollieAttachmentRemoval_removed">Вкладення видалено</string>
+    <string name="CollieAttachmentRemoval_removed_short">Видалено</string>
+    <string name="CollieAttachmentRemoval_interrupted">Операцію перервано</string>
+    <string name="CollieAttachmentRemoval_interrupted_message">Операцію зупинено до показу результату. Частина елементів могла бути видалена. Перевірте решту медіа, перш ніж повторити спробу.</string>
+    <string name="CollieAttachmentRemoval_removed_explanation">Це вкладення видалено з цього повідомлення на цьому пристрої. Повідомлення і текст збережено.</string>
+    <string name="CollieAttachmentRemoval_unavailable">Це вкладення зараз неможливо видалити. Повідомлення не змінено.</string>
+    <string name="CollieAttachmentRemoval_success">Вкладення видалено. Повідомлення і текст збережено.</string>
+    <string name="CollieAttachmentRemoval_delete_error">Деякі елементи не вдалося видалити. Перевірте решту медіа, перш ніж повторити спробу.</string>
+</resources>

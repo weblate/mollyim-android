@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__text_filters">Фільтри тексту</string>
+    <string name="CollieSettings__text_filters_summary">Згортати повідомлення з вибраними словами чи фразами.</string>
+    <string name="CollieSettings__text_filters_off">Вимк.</string>
+    <plurals name="CollieSettings__text_filters_active_count">
+        <item quantity="one">%d фільтр</item>
+        <item quantity="few">%d фільтри</item>
+        <item quantity="many">%d фільтрів</item>
+        <item quantity="other">%d фільтра</item>
+    </plurals>
+</resources>

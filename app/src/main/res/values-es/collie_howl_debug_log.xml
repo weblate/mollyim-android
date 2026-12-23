@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieHowlDebugLog__upload_action">Subida cifrada</string>
+    <string name="CollieHowlDebugLog__dialog_title">Subir registro de depuración cifrado</string>
+    <string name="CollieHowlDebugLog__dialog_message">Tu registro de depuración sin datos personales se comprime con gzip y se cifra en este dispositivo con age v1 (X25519) antes de subirse a un buzón configurado de Collie Howl (máx. 5 MiB).</string>
+    <string name="CollieHowlDebugLog__endpoint_hint">URL del buzón (HTTPS)</string>
+    <string name="CollieHowlDebugLog__recipient_hint">Clave pública del destinatario age (age1…)</string>
+    <string name="CollieHowlDebugLog__key_id_hint">ID de clave (opcional; usa el destinatario)</string>
+    <string name="CollieHowlDebugLog__upload_confirm">Cifrar y subir</string>
+    <string name="CollieHowlDebugLog__receipt_title">Registro cifrado subido</string>
+    <string name="CollieHowlDebugLog__receipt_subtitle">Caduca: %1$s · %2$s</string>
+    <string name="CollieHowlDebugLog__copy_id">Copiar ID</string>
+    <string name="CollieHowlDebugLog__copy_receipt">Copiar detalles</string>
+    <string name="CollieHowlDebugLog__clipboard_id_label">ID de recibo del registro Howl</string>
+    <string name="CollieHowlDebugLog__clipboard_details_label">Recibo del registro Howl</string>
+    <string name="CollieHowlDebugLog__error_invalid_config">Introduce una URL HTTPS válida del buzón, la clave pública age1… del destinatario y el ID de clave.</string>
+    <string name="CollieHowlDebugLog__error_too_large">El registro cifrado supera el límite de 5 MiB. Guárdalo o compártelo localmente.</string>
+    <string name="CollieHowlDebugLog__error_redirect">Subida rechazada porque la URL del buzón devolvió una redirección HTTP.</string>
+    <string name="CollieHowlDebugLog__error_rate_limited">El buzón limitó la frecuencia de esta subida. Espera e inténtalo de nuevo.</string>
+    <string name="CollieHowlDebugLog__error_quota">La cuota de almacenamiento del buzón está llena. Guarda o comparte el registro localmente.</string>
+    <string name="CollieHowlDebugLog__error_network">No se pudo conectar con el buzón con los ajustes de red de Collie. Inténtalo de nuevo.</string>
+    <string name="CollieHowlDebugLog__error_upload">Falló la subida cifrada del registro de depuración. Revisa los datos del buzón e inténtalo de nuevo.</string>
+</resources>

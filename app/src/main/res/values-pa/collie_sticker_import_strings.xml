@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StickerImport_create">ਸਟਿੱਕਰ ਪੈਕ ਬਣਾਓ</string>
+    <string name="StickerImport_title">ਪੈਕ ਦਾ ਨਾਂ</string>
+    <string name="StickerImport_author">ਲੇਖਕ</string>
+    <string name="StickerImport_emoji">ਸਟਿੱਕਰ %1$d ਲਈ ਇਮੋਜੀ</string>
+    <string name="StickerImport_publish">ਪੈਕ ਅੱਪਲੋਡ ਕਰੋ</string>
+    <string name="StickerImport_uploading">ਸਟਿੱਕਰ ਪੈਕ ਅੱਪਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…</string>
+    <string name="StickerImport_created">ਸਟਿੱਕਰ ਪੈਕ ਅੱਪਲੋਡ ਹੋ ਗਿਆ।</string>
+    <string name="StickerImport_failed">ਸਟਿੱਕਰ ਪੈਕ ਅੱਪਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="StickerImport_invalid_selection">ਚੁਣੀਆਂ ਤਸਵੀਰਾਂ ਨਹੀਂ ਵਰਤੀਆਂ ਜਾ ਸਕੀਆਂ। ਵੱਧ ਤੋਂ ਵੱਧ 200 ਸਥਿਰ PNG ਜਾਂ WebP ਤਸਵੀਰਾਂ ਚੁਣੋ।</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSearch__filters_content_description">메시지 검색 필터</string>
+    <string name="CollieSearch__from_chip">보낸 사람</string>
+    <string name="CollieSearch__from_chip_active">보낸 사람: %1$s</string>
+    <string name="CollieSearch__from_author_title">보낸 사람 선택</string>
+    <string name="CollieSearch__anyone">누구나</string>
+    <string name="CollieSearch__choose_person">사람 선택</string>
+    <string name="CollieSearch__date_chip">날짜</string>
+    <string name="CollieSearch__date_range_active">%1$s – %2$s</string>
+    <string name="CollieSearch__date_from_active">%1$s부터</string>
+    <string name="CollieSearch__date_through_active">%1$s까지</string>
+    <string name="CollieSearch__date_last_7_days">최근 7일</string>
+    <string name="CollieSearch__date_last_30_days">최근 30일</string>
+    <string name="CollieSearch__date_range_invalid">시작일은 종료일과 같거나 이전이어야 합니다.</string>
+    <string name="CollieSearch__clear_chip">초기화</string>
+    <string name="CollieSearch__clear_start_date">시작일 지우기</string>
+    <string name="CollieSearch__clear_end_date">종료일 지우기</string>
+    <string name="CollieSearch__clear_author">보낸 사람 지우기</string>
+</resources>

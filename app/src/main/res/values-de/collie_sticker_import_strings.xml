@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StickerImport_create">Stickerpaket erstellen</string>
+    <string name="StickerImport_title">Paketname</string>
+    <string name="StickerImport_author">Autor</string>
+    <string name="StickerImport_emoji">Emoji für Sticker %1$d</string>
+    <string name="StickerImport_publish">Paket hochladen</string>
+    <string name="StickerImport_uploading">Stickerpaket wird hochgeladen…</string>
+    <string name="StickerImport_created">Stickerpaket hochgeladen.</string>
+    <string name="StickerImport_failed">Das Stickerpaket konnte nicht hochgeladen werden. Versuche es erneut.</string>
+    <string name="StickerImport_invalid_selection">Die ausgewählten Bilder konnten nicht verwendet werden. Wähle bis zu 200 PNG- oder WebP-Standbilder.</string>
+</resources>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaOverviewScreen__remove_attachment">إزالة المرفق والاحتفاظ بالرسالة</string>
+    <string name="MediaOverviewScreen__remove_files">إزالة الملفات</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_title">
+        <item quantity="zero">هل تريد إزالة المرفقات؟</item>
+        <item quantity="one">هل تريد إزالة المرفق؟</item>
+        <item quantity="two">هل تريد إزالة المرفقين؟</item>
+        <item quantity="few">هل تريد إزالة المرفقات؟</item>
+        <item quantity="many">هل تريد إزالة المرفقات؟</item>
+        <item quantity="other">هل تريد إزالة المرفقات؟</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_message">
+        <item quantity="zero">هل تريد إزالة هذه المرفقات (%1$d) من رسائلها على هذا الجهاز؟ ستبقى الرسائل والنصوص والتفاعلات مع علامة تشير إلى إزالة المرفق.\n\nلا يمكن التراجع عن هذا الإجراء هنا. وتبقى النسخ الموجودة على الأجهزة الأخرى وفي الرسائل الأخرى وسجل التعديلات والنسخ الاحتياطية الحالية محفوظة.</item>
+        <item quantity="one">هل تريد إزالة هذا المرفق من رسالته على هذا الجهاز؟ ستبقى الرسالة والنص والتفاعلات مع علامة تشير إلى إزالة المرفق.\n\nلا يمكن التراجع عن هذا الإجراء هنا. وتبقى النسخ الموجودة على الأجهزة الأخرى وفي الرسائل الأخرى وسجل التعديلات والنسخ الاحتياطية الحالية محفوظة.</item>
+        <item quantity="two">هل تريد إزالة هذين المرفقين من رسائلهما على هذا الجهاز؟ ستبقى الرسائل والنصوص والتفاعلات مع علامة تشير إلى إزالة المرفق.\n\nلا يمكن التراجع عن هذا الإجراء هنا. وتبقى النسخ الموجودة على الأجهزة الأخرى وفي الرسائل الأخرى وسجل التعديلات والنسخ الاحتياطية الحالية محفوظة.</item>
+        <item quantity="few">هل تريد إزالة هذه المرفقات الـ %1$d من رسائلها على هذا الجهاز؟ ستبقى الرسائل والنصوص والتفاعلات مع علامات تشير إلى إزالة المرفق.\n\nلا يمكن التراجع عن هذا الإجراء هنا. وتبقى النسخ الموجودة على الأجهزة الأخرى وفي الرسائل الأخرى وسجل التعديلات والنسخ الاحتياطية الحالية محفوظة.</item>
+        <item quantity="many">هل تريد إزالة %1$d مرفقًا من رسائلها على هذا الجهاز؟ ستبقى الرسائل والنصوص والتفاعلات مع علامات تشير إلى إزالة المرفق.\n\nلا يمكن التراجع عن هذا الإجراء هنا. وتبقى النسخ الموجودة على الأجهزة الأخرى وفي الرسائل الأخرى وسجل التعديلات والنسخ الاحتياطية الحالية محفوظة.</item>
+        <item quantity="other">هل تريد إزالة %1$d مرفق من رسائلها على هذا الجهاز؟ ستبقى الرسائل والنصوص والتفاعلات مع علامات تشير إلى إزالة المرفق.\n\nلا يمكن التراجع عن هذا الإجراء هنا. وتبقى النسخ الموجودة على الأجهزة الأخرى وفي الرسائل الأخرى وسجل التعديلات والنسخ الاحتياطية الحالية محفوظة.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_button">
+        <item quantity="zero">إزالة المرفقات</item>
+        <item quantity="one">إزالة المرفق</item>
+        <item quantity="two">إزالة المرفقين</item>
+        <item quantity="few">إزالة المرفقات</item>
+        <item quantity="many">إزالة المرفقات</item>
+        <item quantity="other">إزالة المرفقات</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__removing_attachments">
+        <item quantity="zero">جارٍ إزالة المرفقات…</item>
+        <item quantity="one">جارٍ إزالة المرفق…</item>
+        <item quantity="two">جارٍ إزالة المرفقين…</item>
+        <item quantity="few">جارٍ إزالة المرفقات…</item>
+        <item quantity="many">جارٍ إزالة المرفقات…</item>
+        <item quantity="other">جارٍ إزالة المرفقات…</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_complete">
+        <item quantity="zero">تم الاحتفاظ بالرسائل</item>
+        <item quantity="one">تم الاحتفاظ بالرسالة</item>
+        <item quantity="two">تم الاحتفاظ بالرسالتين</item>
+        <item quantity="few">تم الاحتفاظ بالرسائل</item>
+        <item quantity="many">تم الاحتفاظ بالرسائل</item>
+        <item quantity="other">تم الاحتفاظ بالرسائل</item>
+    </plurals>
+    <string name="MediaOverviewScreen__remove_attachments_partial">تم الاحتفاظ ببعض المرفقات</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_error">
+        <item quantity="zero">تعذّرت إزالة المرفقات</item>
+        <item quantity="one">تعذّرت إزالة المرفق</item>
+        <item quantity="two">تعذّرت إزالة المرفقين</item>
+        <item quantity="few">تعذّرت إزالة المرفقات</item>
+        <item quantity="many">تعذّرت إزالة المرفقات</item>
+        <item quantity="other">تعذّرت إزالة المرفقات</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_result">
+        <item quantity="zero">تمّت إزالة %1$d من أصل %2$d مرفق. تم الاحتفاظ برسائلك ونصوصك.</item>
+        <item quantity="one">تمّت إزالة %1$d من أصل %2$d مرفق. تم الاحتفاظ برسالتك ونصها.</item>
+        <item quantity="two">تمّت إزالة %1$d من أصل %2$d مرفق. تم الاحتفاظ برسالتيك ونصيهما.</item>
+        <item quantity="few">تمّت إزالة %1$d من أصل %2$d مرفقات. تم الاحتفاظ برسائلك ونصوصك.</item>
+        <item quantity="many">تمّت إزالة %1$d من أصل %2$d مرفقًا. تم الاحتفاظ برسائلك ونصوصك.</item>
+        <item quantity="other">تمّت إزالة %1$d من أصل %2$d مرفق. تم الاحتفاظ برسائلك ونصوصك.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_skipped">
+        <item quantity="zero">كانت %1$d مرفقات مُزالة بالفعل أو لم تعد مؤهَّلة. تعذّرت إزالة %2$d. يمكنك تحديد الملفات المتبقية والمحاولة مُجدَّدًا.</item>
+        <item quantity="one">كان %1$d مرفق مُزالًا بالفعل أو لم يعد مؤهَّلًا. تعذّرت إزالة %2$d. يمكنك تحديد الملفات المتبقية والمحاولة مُجدَّدًا.</item>
+        <item quantity="two">كان مرفقان مُزالَين بالفعل أو لم يعودا مؤهَّلَين. تعذّرت إزالة %2$d. يمكنك تحديد الملفات المتبقية والمحاولة مُجدَّدًا.</item>
+        <item quantity="few">كانت %1$d مرفقات مُزالة بالفعل أو لم تعد مؤهَّلة. تعذّرت إزالة %2$d. يمكنك تحديد الملفات المتبقية والمحاولة مُجدَّدًا.</item>
+        <item quantity="many">كان %1$d مرفقًا مُزالًا بالفعل أو لم يعد مؤهَّلًا. تعذّرت إزالة %2$d. يمكنك تحديد الملفات المتبقية والمحاولة مُجدَّدًا.</item>
+        <item quantity="other">كان %1$d مرفق مُزالًا بالفعل أو لم يعد مؤهَّلًا. تعذّرت إزالة %2$d. يمكنك تحديد الملفات المتبقية والمحاولة مُجدَّدًا.</item>
+    </plurals>
+</resources>

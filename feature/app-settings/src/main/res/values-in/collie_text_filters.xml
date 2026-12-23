@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__text_filters">Filter teks</string>
+    <string name="CollieSettings__text_filters_summary">Ciutkan pesan yang cocok dengan kata atau frasa pilihan Anda.</string>
+    <string name="CollieSettings__text_filters_off">Mati</string>
+    <plurals name="CollieSettings__text_filters_active_count">
+        <item quantity="other">%d filter</item>
+    </plurals>
+</resources>

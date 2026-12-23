@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="SettingsImport__prune">Yli %1$s päivää vanhat viestit poistetaan seuraavan siivouksen yhteydessä.</string>
+    <string name="SettingsImport__direct">Liikenne yhdistää suoraan ilman välityspalvelinta.</string>
+    <string name="SettingsImport__orbot">Liikenne ohjataan heti Orbotin kautta. Varmista, että se on käynnissä.</string>
+    <string name="SettingsImport__socks">Liikenne ohjataan heti osoitteen %1$s:%2$s kautta. Varmista, että välityspalvelimesi on käynnissä.</string>
+    <string name="SettingsImport__delivery">Ilmoitusten toimitustavaksi vaihtuu %1$s. Tarkista yhteytesi tuonnin jälkeen.</string>
+    <string name="SettingsImport__round_sync">Varmuuskopiot käynnistävät tämän puhelimen Round Sync -tehtävän.</string>
+    <string name="SettingsImport__round_sync_setup">Asenna Round Sync ja valitse paikallinen tehtävä synkronoinnin aloittamiseksi.</string>
+    <string name="SettingsImport__wipe_logs">Olemassa olevat vianetsintälokit poistetaan.</string>
+    <string name="SettingsImport__backup_auth">Varmuuskopion avain ei enää vaadi puhelimen näytön lukituksen avaamista.</string>
+    <string name="SettingsImport__biometrics">Biometrinen näytönlukitus poistetaan käytöstä.</string>
+    <string name="SettingsImport__dormant">Tämä käytäntö pysyy odottavana, kunnes otat salalauselukituksen käyttöön tässä puhelimessa.</string>
+    <string name="SettingsImport__translation">Käännös jakaa keskustelujen tekstin tämän puhelimen vahvistetun käännöspalveluntarjoajan kanssa.</string>
+    <string name="SettingsImport__on_demand">Muuttaa hetkeä, jolloin puhelumoottori käynnistyy.</string>
+    <string name="SettingsImport__enable_calls">Ottaa puhelut uudelleen käyttöön tässä laitteessa. Vahvista, että haluat poistaa puhelurajoituksen.</string>
+    <string name="SettingsImport__allow_calls">Sallii saapuvat puhelut ja katkaisee käynnissä olevan puhelun. Vahvista, että haluat antaa tämän luvan.</string>
+    <string name="SettingsImport__end_call">Puheluoikeuksien muuttaminen katkaisee käynnissä olevan puhelun.</string>
+</resources>

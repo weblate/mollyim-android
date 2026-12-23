@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieAttachmentRemoval_action">Eliminar adxuntos e manter mensaxes</string>
+    <string name="CollieAttachmentRemoval_short_action">Eliminar arquivos</string>
+    <string name="CollieAttachmentRemoval_confirm">Eliminar os adxuntos?</string>
+    <plurals name="CollieAttachmentRemoval_confirmation">
+        <item quantity="one">Eliminar este adxunto da súa mensaxe neste dispositivo? A mensaxe, o texto e as reaccións manteranse, cunha marca de adxunto eliminado.\n\nIsto non se pode desfacer aquí. As copias doutros dispositivos, doutras mensaxes, do historial de edicións e das copias de seguranza existentes consérvanse.</item>
+        <item quantity="other">Eliminar estes %1$d adxuntos das súas mensaxes neste dispositivo? As mensaxes, o texto e as reaccións manteranse, con marcas de adxunto eliminado.\n\nIsto non se pode desfacer aquí. As copias doutros dispositivos, doutras mensaxes, do historial de edicións e das copias de seguranza existentes consérvanse.</item>
+    </plurals>
+    <string name="CollieAttachmentRemoval_remove">Eliminar adxuntos</string>
+    <string name="CollieAttachmentRemoval_progress">Eliminando adxuntos</string>
+    <string name="CollieAttachmentRemoval_complete">Mensaxes mantidas</string>
+    <string name="CollieAttachmentRemoval_partial">Mantivéronse algúns adxuntos</string>
+    <string name="CollieAttachmentRemoval_error">Non se puideron eliminar os adxuntos</string>
+    <string name="CollieAttachmentRemoval_result">Elimináronse %1$d de %2$d adxuntos. Mantivéronse as túas mensaxes e o texto.</string>
+    <string name="CollieAttachmentRemoval_skipped">%1$d adxuntos xa estaban eliminados ou xa non se poden eliminar. Non foi posible eliminar %2$d. Podes seleccionar os arquivos restantes e tentalo de novo.</string>
+    <string name="CollieAttachmentRemoval_removed">Adxunto eliminado</string>
+    <string name="CollieAttachmentRemoval_removed_short">Eliminado</string>
+    <string name="CollieAttachmentRemoval_interrupted">Operación interrompida</string>
+    <string name="CollieAttachmentRemoval_interrupted_message">A operación detívose antes de poder mostrar o resultado. É posible que algúns elementos xa fosen eliminados. Comproba os arquivos multimedia restantes antes de tentalo de novo.</string>
+    <string name="CollieAttachmentRemoval_removed_explanation">Este adxunto eliminouse desta mensaxe neste dispositivo. A mensaxe e o texto mantivéronse.</string>
+    <string name="CollieAttachmentRemoval_unavailable">Este adxunto non se pode eliminar agora. A mensaxe non cambiou.</string>
+    <string name="CollieAttachmentRemoval_success">Adxunto eliminado. Mensaxe e texto mantidos.</string>
+    <string name="CollieAttachmentRemoval_delete_error">Non se puideron borrar algúns elementos. Comproba os arquivos multimedia restantes antes de tentalo de novo.</string>
+</resources>

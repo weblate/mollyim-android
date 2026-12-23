@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaOverviewScreen__remove_attachment">Noņemt pielikumu, paturēt ziņu</string>
+    <string name="MediaOverviewScreen__remove_files">Noņemt failus</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_title">
+        <item quantity="zero">Noņemt pielikumus?</item>
+        <item quantity="one">Noņemt pielikumu?</item>
+        <item quantity="other">Noņemt pielikumus?</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_message">
+        <item quantity="zero">Noņemt %1$d pielikumu no ziņām šajā ierīcē? Ziņas, teksts un reakcijas paliks ar atzīmi par noņemtu pielikumu.\n\nŠeit to nevar atsaukt. Kopijas citās ierīcēs, citās ziņās, labojumu vēsturē un esošajās rezerves kopijās tiks saglabātas.</item>
+        <item quantity="one">Noņemt šo %1$d pielikumu no ziņas šajā ierīcē? Ziņa, teksts un reakcijas paliks ar atzīmi par noņemtu pielikumu.\n\nŠeit to nevar atsaukt. Kopijas citās ierīcēs, citās ziņās, labojumu vēsturē un esošajās rezerves kopijās tiks saglabātas.</item>
+        <item quantity="other">Noņemt šos %1$d pielikumus no ziņām šajā ierīcē? Ziņas, teksts un reakcijas paliks ar atzīmi par noņemtu pielikumu.\n\nŠeit to nevar atsaukt. Kopijas citās ierīcēs, citās ziņās, labojumu vēsturē un esošajās rezerves kopijās tiks saglabātas.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_button">
+        <item quantity="zero">Noņemt pielikumus</item>
+        <item quantity="one">Noņemt pielikumu</item>
+        <item quantity="other">Noņemt pielikumus</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__removing_attachments">
+        <item quantity="zero">Noņem pielikumus…</item>
+        <item quantity="one">Noņem pielikumu…</item>
+        <item quantity="other">Noņem pielikumus…</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_complete">
+        <item quantity="zero">Ziņas paturētas</item>
+        <item quantity="one">Ziņa paturēta</item>
+        <item quantity="other">Ziņas paturētas</item>
+    </plurals>
+    <string name="MediaOverviewScreen__remove_attachments_partial">Daži pielikumi tika paturēti</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_error">
+        <item quantity="zero">Neizdevās noņemt pielikumus</item>
+        <item quantity="one">Neizdevās noņemt pielikumu</item>
+        <item quantity="other">Neizdevās noņemt pielikumus</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_result">
+        <item quantity="zero">Noņemti pielikumi: %1$d no %2$d. Jūsu ziņas un teksts tika paturēti.</item>
+        <item quantity="one">Noņemti pielikumi: %1$d no %2$d. Jūsu ziņa un teksts tika paturēti.</item>
+        <item quantity="other">Noņemti pielikumi: %1$d no %2$d. Jūsu ziņas un teksts tika paturēti.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_skipped">
+        <item quantity="zero">Jau noņemti vai neatbilstoši pielikumi: %1$d. Neizdevās noņemt: %2$d. Varat izvēlēties atlikušos failus un mēģināt vēlreiz.</item>
+        <item quantity="one">%1$d pielikums jau bija noņemts vai vairs neatbilst nosacījumiem. %2$d neizdevās noņemt. Varat izvēlēties atlikušos failus un mēģināt vēlreiz.</item>
+        <item quantity="other">%1$d pielikumi jau bija noņemti vai vairs neatbilst nosacījumiem. %2$d neizdevās noņemt. Varat izvēlēties atlikušos failus un mēģināt vēlreiz.</item>
+    </plurals>
+</resources>

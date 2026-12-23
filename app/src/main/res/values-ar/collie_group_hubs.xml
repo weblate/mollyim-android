@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupHub__title">مراكز المجموعات</string>
+    <string name="GroupHub__for_general">مركز المجموعات</string>
+    <string name="GroupHub__new">مركز جديد</string>
+    <string name="GroupHub__edit_rooms">تعديل الغرف</string>
+    <string name="GroupHub__edit_rooms_for">تعديل غرف %1$s</string>
+    <string name="GroupHub__only_on_this_device">على هذا الجهاز فقط</string>
+    <string name="GroupHub__empty_title">نظّم المجموعات ذات الصلة</string>
+    <string name="GroupHub__empty_body">اجمع الدردشات المرتبطة تحت مجموعة رئيسية واحدة للتبديل السريع.</string>
+    <string name="GroupHub__empty_body_no_groups">انضم إلى دردشة جماعية لإنشاء مركز مجموعات.</string>
+    <string name="GroupHub__general">العامة</string>
+    <string name="GroupHub__rooms">الغرف</string>
+    <string name="GroupHub__choose_general_hint">اختر المجموعة الرئيسية لهذا المركز. على هذا الجهاز فقط.</string>
+    <string name="GroupHub__choose_rooms_hint">اختر الغرف التي تُفتَح من %1$s. على هذا الجهاز فقط.</string>
+    <string name="GroupHub__search_groups">البحث عن مجموعة</string>
+    <string name="GroupHub__clear_search">مسح مُدخلات البحث</string>
+    <string name="GroupHub__no_search_matches">لا توجد مجموعات تطابق بحثك.</string>
+    <string name="GroupHub__no_other_groups">انضم إلى مجموعة أخرى لإضافتها كغرفة هنا.</string>
+    <string name="GroupHub__next">التالي</string>
+    <string name="GroupHub__no_rooms">لم تُضَف أي غرف</string>
+    <string name="GroupHub__no_available_general">اختر مجموعة سيجنال نشطة بلا مركز.</string>
+    <string name="GroupHub__unnamed">مجموعة بلا اسم</string>
+    <string name="GroupHub__group_unavailable">المجموعة غير متاحة</string>
+    <string name="GroupHub__general_unavailable">العامة غير متاحة للمشاركة.</string>
+    <string name="GroupHub__save">حفظ</string>
+    <string name="GroupHub__remove">إزالة المركز</string>
+    <string name="GroupHub__remove_body">هل تريد إزالة هذا المركز من جهازك؟ ستبقى المجموعات ورسائلها في الدردشات.</string>
+    <string name="GroupHub__back">الرجوع</string>
+    <string name="GroupHub__retry">إعادة المُحاولة</string>
+    <string name="GroupHub__refresh_failed">تعذّر تحديث مراكز المجموعات.</string>
+    <string name="GroupHub__error">تعذّر تحميل مراكز المجموعات أو تحديثها.</string>
+    <string name="GroupHub__share">مشاركة الدليل</string>
+    <string name="GroupHub__destination">دردشة العامة: %1$s</string>
+    <string name="GroupHub__share_description">اختر أسماء المجموعات وروابطها لمشاركتها في العامة. يمكن لأي شخص يحصل على رابط استخدامه وفق إعدادات الانضمام الحالية للمجموعة.</string>
+    <string name="GroupHub__include_link">تضمين رابط الدعوة</string>
+    <string name="GroupHub__no_link">لا يوجد رابط دعوة نشط</string>
+    <string name="GroupHub__preview">معاينة الدليل</string>
+    <string name="GroupHub__directory_heading">دليل المجموعات</string>
+    <string name="GroupHub__send_description">افتح العامة لإرسال هذا كرسالة دردشة. يسري مؤقّت اختفاء الرسائل الخاص بالعامة.</string>
+    <string name="GroupHub__open_composer">فتح حقل كتابة العامة</string>
+    <string name="GroupHub__edit_entries">تعديل العناصر</string>
+    <string name="GroupHub__draft_exists">تحتوي العامة على مسودة بالفعل. أرسل المسودة أو امسحها أولًا.</string>
+    <string name="GroupHub__directory_changed">تغيّرت إحدى المجموعات. اختر العناصر مُجدَّدًا لمعاينة الدليل الحالي.</string>
+    <string name="GroupHub__unconfigured_subtitle">تنظيم المجموعات ذات الصلة على هذا الجهاز</string>
+    <plurals name="GroupHub__linked_rooms_subtitle">
+        <item quantity="zero">%1$d غرفة مرتبطة على هذا الجهاز</item>
+        <item quantity="one">غرفة واحدة مرتبطة على هذا الجهاز</item>
+        <item quantity="two">غرفتان مرتبطتان على هذا الجهاز</item>
+        <item quantity="few">%1$d غرف مرتبطة على هذا الجهاز</item>
+        <item quantity="many">%1$d غرفة مرتبطة على هذا الجهاز</item>
+        <item quantity="other">%1$d غرفة مرتبطة على هذا الجهاز</item>
+    </plurals>
+    <string name="GroupHub__marked_unread">غير المقروءة</string>
+    <plurals name="GroupHub__rooms_selected">
+        <item quantity="zero">تم تحديد %d غرفة</item>
+        <item quantity="one">تم تحديد غرفة واحدة</item>
+        <item quantity="two">تم تحديد غرفتين</item>
+        <item quantity="few">تم تحديد %d غرف</item>
+        <item quantity="many">تم تحديد %d غرفة</item>
+        <item quantity="other">تم تحديد %d غرفة</item>
+    </plurals>
+    <plurals name="GroupHub__room_count">
+        <item quantity="zero">%d غرفة</item>
+        <item quantity="one">غرفة واحدة</item>
+        <item quantity="two">غرفتان</item>
+        <item quantity="few">%d غرف</item>
+        <item quantity="many">%d غرفة</item>
+        <item quantity="other">%d غرفة</item>
+    </plurals>
+    <plurals name="GroupHub__unread_count">
+        <item quantity="zero">%d رسالة غير مقروءة</item>
+        <item quantity="one">رسالة واحدة غير مقروءة</item>
+        <item quantity="two">رسالتان غير مقروءتين</item>
+        <item quantity="few">%d رسائل غير مقروءة</item>
+        <item quantity="many">%d رسالة غير مقروءة</item>
+        <item quantity="other">%d رسالة غير مقروءة</item>
+    </plurals>
+</resources>

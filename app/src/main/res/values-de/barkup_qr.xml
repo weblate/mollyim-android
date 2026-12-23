@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupQr__instructions">Öffne in Collie Pack „Verschlüsselte Backups“. Scanne den Code auf deinem Computer oder füge einen Kopplungscode ein. Verbinde dich nur mit einem Computer, dem du vertraust.</string>
+    <string name="BarkupQr__scan">QR-Code scannen</string>
+    <string name="BarkupQr__stop">Kamera schließen</string>
+    <string name="BarkupQr__camera">Erlaube den Kamerazugriff, um einen Code zu scannen, oder füge den Code unten ein.</string>
+    <string name="BarkupQr__restore">Vom Computer wiederherstellen</string>
+    <string name="BarkupQr__scan_restore">Scanne einen neuen Code auf deinem Computer. Die Wiederherstellung kann dessen öffentlichen Benachrichtigungstunnel nutzen, falls aktiviert. Halte deinen Wiederherstellungsschlüssel bereit.</string>
+    <string name="BarkupQr__tunnel">Unterwegs können verschlüsselte Backups auch über %1$s übertragen werden.</string>
+</resources>

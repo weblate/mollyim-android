@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieRegistrationDebugLog__title">Dziennik debugowania</string>
+    <string name="CollieRegistrationDebugLog__body">Zapisz kopię dziennika debugowania. Jeśli chcesz, możesz ją udostępnić pomocy Collie.</string>
+    <string name="CollieRegistrationDebugLog__open_debug_log">Otwórz dziennik</string>
+    <string name="CollieRegistrationDebugLog__open_collie_support">Otwórz pomoc Collie</string>
+    <string name="CollieRegistrationDebugLog__no_thanks">Nie, dziękuję</string>
+</resources>

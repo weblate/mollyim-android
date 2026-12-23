@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="SettingsImport__prune">Поруке старије од %1$s дана биће уклоњене при следећем чишћењу.</string>
+    <string name="SettingsImport__direct">Саобраћај ће се повезивати директно, без прокси сервера.</string>
+    <string name="SettingsImport__orbot">Саобраћај ће одмах ићи преко Orbot-а. Проверите да ли је покренут.</string>
+    <string name="SettingsImport__socks">Саобраћај ће одмах ићи преко %1$s:%2$s. Проверите да ли је прокси сервер покренут.</string>
+    <string name="SettingsImport__delivery">Испорука обавештења ће се пребацити на %1$s. Проверите везу након увоза.</string>
+    <string name="SettingsImport__round_sync">Резервне копије ће покретати Round Sync задатак на овом телефону.</string>
+    <string name="SettingsImport__round_sync_setup">Инсталирајте Round Sync и изаберите локални задатак да започнете синхронизацију.</string>
+    <string name="SettingsImport__wipe_logs">Постојећи извештаји о грешкама биће избрисани.</string>
+    <string name="SettingsImport__backup_auth">Кључ резервне копије више неће захтевати закључавање екрана телефона.</string>
+    <string name="SettingsImport__biometrics">Биометријско закључавање екрана биће искључено.</string>
+    <string name="SettingsImport__dormant">Ово правило остаће неактивно док не укључите закључавање лозинком на овом телефону.</string>
+    <string name="SettingsImport__translation">Превод ће делити текст ћаскања са провереним провајдером превода на овом телефону.</string>
+    <string name="SettingsImport__on_demand">Мења тренутак покретања механизма за позиве.</string>
+    <string name="SettingsImport__enable_calls">Поново омогућава позиве на овом уређају. Потврдите да желите да уклоните ограничење позива.</string>
+    <string name="SettingsImport__allow_calls">Дозвољава долазне позиве и прекида сваки тренутни позив. Потврдите да желите да дате ову дозволу.</string>
+    <string name="SettingsImport__end_call">Промена дозвола за позиве прекида сваки тренутни позив.</string>
+</resources>

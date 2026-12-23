@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupProgress__last">Ultimul backup reușit · %1$s</string>
+    <string name="BarkupProgress__reused_caption">%1$s deja stocate pe computer</string>
+    <string name="BarkupProgress__increment">Media noi · %1$s din %2$s</string>
+    <string name="BarkupProgress__finishing">Se finalizează backup-ul…</string>
+    <string name="BarkupProgress__offline">Deconectat</string>
+    <string name="BarkupProgress__online_short">Conectat</string>
+    <string name="BarkupProgress__online_via">Conectat prin %1$s</string>
+    <string name="BarkupProgress__missing">Backup-ul s-a oprit. Unele fișiere media selectate nu sunt disponibile pe acest telefon. Descarcă-le sau alege mai puține și încearcă din nou.</string>
+</resources>

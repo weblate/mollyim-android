@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ChatTextOnlyMode__title">Pouze text</string>
+    <string name="ChatTextOnlyMode__description">Blokuje automatické stahování médií, vyžaduje potvrzení před jejich otevřením a skrývá tlačítka příloh a hlasových zpráv.</string>
+    <string name="ChatTextOnlyMode__composer_hint">Pouze textová zpráva</string>
+    <string name="ChatTextOnlyMode__confirm_download_title">Stáhnout médium v textovém chatu?</string>
+    <string name="ChatTextOnlyMode__confirm_download_message">V tomto chatu je zapnutý režim pouze text, aby se média automaticky nestahovala ani nedekódovala. Přesto tuto přílohu stáhnout?</string>
+    <string name="ChatTextOnlyMode__confirm_download_action">Stáhnout</string>
+    <string name="ChatTextOnlyMode__confirm_open_title">Otevřít médium v textovém chatu?</string>
+    <string name="ChatTextOnlyMode__confirm_open_message">V tomto chatu je zapnutý režim pouze text pro omezení dekódování médií. Přesto toto médium otevřít?</string>
+    <string name="ChatTextOnlyMode__confirm_open_action">Otevřít</string>
+    <string name="ChatTextOnlyMode__media_blocked_toast">V tomto chatu je zapnutý režim pouze text.</string>
+</resources>

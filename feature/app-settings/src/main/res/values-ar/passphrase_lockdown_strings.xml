@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="PrivacySettingsScreen__screen_off_lock">القفل بعد إطفاء الشاشة</string>
+    <string name="PrivacySettingsScreen__app_inactivity_lock">القفل بعد خمول Collie</string>
+    <string name="PrivacySettingsScreen__screen_off_timeout">مهلة إطفاء الشاشة</string>
+    <string name="PrivacySettingsScreen__app_inactivity_timeout">مهلة خمول التطبيق</string>
+    <string name="PrivacySettingsScreen__lock_immediately">فوري</string>
+    <string name="PrivacySettingsScreen__seconds">الثواني</string>
+    <string name="PrivacySettingsScreen__timeout_seconds">%1$d ثانية</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="SettingsImport__prune">Poruke starije od %1$s dana bit će uklonjene pri sljedećem čišćenju.</string>
+    <string name="SettingsImport__direct">Promet će se povezivati direktno bez proxyja.</string>
+    <string name="SettingsImport__orbot">Promet će se odmah usmjeriti kroz Orbot. Provjerite da je pokrenut.</string>
+    <string name="SettingsImport__socks">Promet će se odmah usmjeriti kroz %1$s:%2$s. Provjerite da je vaš proxy pokrenut.</string>
+    <string name="SettingsImport__delivery">Isporuka obavještenja prebacit će se na %1$s. Provjerite vezu nakon uvoza.</string>
+    <string name="SettingsImport__round_sync">Rezervne kopije će pokrenuti zadatak aplikacije Round Sync na ovom telefonu.</string>
+    <string name="SettingsImport__round_sync_setup">Instalirajte Round Sync i odaberite lokalni zadatak za početak sinhronizacije.</string>
+    <string name="SettingsImport__wipe_logs">Postojeći zapisi grešaka bit će izbrisani.</string>
+    <string name="SettingsImport__backup_auth">Ključ za oporavak rezervne kopije više neće zahtijevati zaključavanje ekrana telefona.</string>
+    <string name="SettingsImport__biometrics">Biometrijsko zaključavanje ekrana bit će isključeno.</string>
+    <string name="SettingsImport__dormant">Ovo pravilo ostat će neaktivno dok na ovom telefonu ne uključite zaključavanje lozinkom.</string>
+    <string name="SettingsImport__translation">Prevođenje će dijeliti tekst chata s provjerenim pružaocem prevoda na ovom telefonu.</string>
+    <string name="SettingsImport__on_demand">Mijenja trenutak pokretanja modula za pozive.</string>
+    <string name="SettingsImport__enable_calls">Ponovo uključuje pozivanje na ovom uređaju. Potvrdite da želite ukloniti ograničenje pozivanja.</string>
+    <string name="SettingsImport__allow_calls">Dozvoljava dolazne pozive i završava svaki aktivni poziv. Potvrdite da želite dati ovu dozvolu.</string>
+    <string name="SettingsImport__end_call">Promjena dozvola za pozive završava svaki aktivni poziv.</string>
+</resources>

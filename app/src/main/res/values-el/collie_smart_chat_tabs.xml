@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSmartTabs__other">Άλλο</string>
+    <string name="CollieSmartTabs__edit_catch_all_tab">Επεξεργασία συγκεντρωτικής</string>
+    <string name="CollieSmartTabs__all_chats_organized">Όλες οι συνομιλίες είναι οργανωμένες — κάθε συνομιλία ταιριάζει με μία από τις καρτέλες σου.</string>
+    <string name="CollieSmartTabs__catch_all_tab">Συγκεντρωτική καρτέλα</string>
+    <string name="CollieSmartTabs__mode_all_title">Όλες οι συνομιλίες</string>
+    <string name="CollieSmartTabs__mode_all_description">Δείχνει πάντα όλες τις συνομιλίες.</string>
+    <string name="CollieSmartTabs__mode_uncategorized_title">Μόνο μη κατηγοριοποιημένες</string>
+    <string name="CollieSmartTabs__mode_uncategorized_description">Αντικατάστησε το «Όλες οι συνομιλίες» με μια καρτέλα για συνομιλίες που δεν ταιριάζουν με καμία άλλη καρτέλα.</string>
+    <string name="CollieSmartTabs__tab_name">Όνομα καρτέλας</string>
+    <string name="CollieSmartTabs__tab_name_count">%1$d / %2$d</string>
+    <string name="CollieSmartTabs__clear_tab_name">Εκκαθάριση ονόματος</string>
+    <string name="CollieSmartTabs__save_error">Αποτυχία αποθήκευσης καρτέλας. Ξαναπροσπάθησε.</string>
+    <string name="CollieSmartTabs__hide_when_empty">Απόκρυψη αν είναι άδεια</string>
+    <string name="CollieSmartTabs__hide_when_empty_description">Αυτόματη απόκρυψη αυτής της καρτέλας όταν όλες οι συνομιλίες καλύπτονται από τις άλλες καρτέλες σου.</string>
+    <string name="CollieSmartTabs__unread_only_note">Οι καρτέλες μόνο με μη αναγνωσμένα δεν μετρούν ως κατηγορίες, ώστε οι συνομιλίες να μην εξαφανίζονται αφού τις διαβάσεις.</string>
+    <string name="CollieSmartTabs__shows_every_chat">Εμφανίζει κάθε συνομιλία</string>
+    <string name="CollieSmartTabs__uncategorized_hides_when_empty">Μη κατηγοριοποιημένες συνομιλίες · Κρύβεται όταν είναι άδεια</string>
+    <string name="CollieSmartTabs__uncategorized_chats">Χωρίς κατηγορία</string>
+    <string name="CollieSmartTabs__hidden_zero">Κρυφή (0)</string>
+    <string name="CollieSmartTabs__summary_separator">" · "</string>
+    <string name="CollieSmartTabs__summary_direct">Άμεσα μηνύματα</string>
+    <string name="CollieSmartTabs__summary_groups">Ομάδες</string>
+    <string name="CollieSmartTabs__summary_groups_max">Ομάδες (≤ %1$d)</string>
+    <string name="CollieSmartTabs__summary_groups_min">Ομάδες (%1$d+)</string>
+    <string name="CollieSmartTabs__summary_groups_range">Ομάδες (%1$d–%2$d)</string>
+    <string name="CollieSmartTabs__summary_included">+%1$d που περιλαμβάνονται</string>
+    <string name="CollieSmartTabs__summary_excluded">−%1$d που εξαιρούνται</string>
+    <string name="CollieSmartTabs__summary_unread_only">Μόνο μη αναγνωσμένα</string>
+    <string name="CollieSmartTabs__automatic_rules">Αυτόματοι κανόνες</string>
+    <string name="CollieSmartTabs__advanced_rules">Σύνθετοι κανόνες</string>
+    <string name="CollieSmartTabs__simple_rules">Απλοί κανόνες</string>
+    <string name="CollieSmartTabs__direct_messages">Άμεσα μηνύματα</string>
+    <string name="CollieSmartTabs__group_chats">Ομαδικές συνομιλίες</string>
+    <string name="CollieSmartTabs__groups_none">Κανένα</string>
+    <string name="CollieSmartTabs__groups_all">Όλες οι ομάδες</string>
+    <string name="CollieSmartTabs__groups_small">Μικρές ομάδες</string>
+    <string name="CollieSmartTabs__groups_large">Μεγάλες ομάδες</string>
+    <string name="CollieSmartTabs__groups_custom">Προσαρμοσμένο εύρος</string>
+    <string name="CollieSmartTabs__up_to">Έως</string>
+    <string name="CollieSmartTabs__members">μέλη</string>
+    <string name="CollieSmartTabs__or_more_members">ή περισσότερα μέλη</string>
+    <string name="CollieSmartTabs__min">Ελάχ.</string>
+    <string name="CollieSmartTabs__max">Μέγ.</string>
+    <string name="CollieSmartTabs__error_below_minimum">Εισήγαγε 2 ή περισσότερα μέλη</string>
+    <string name="CollieSmartTabs__error_min_above_max">Το ελάχιστο δεν μπορεί να είναι μεγαλύτερο από το μέγιστο</string>
+    <plurals name="CollieSmartTabs__matches_d_chats">
+        <item quantity="one">Ταιριάζει με %1$d συνομιλία (άμεσες: %2$d, ομάδες: %3$d)</item>
+        <item quantity="other">Ταιριάζει με %1$d συνομιλίες (άμεσες: %2$d, ομάδες: %3$d)</item>
+    </plurals>
+    <string name="CollieSmartTabs__always_include">Πάντα να περιλαμβάνονται</string>
+    <string name="CollieSmartTabs__always_include_description">Συμπερίλαβε συγκεκριμένες συνομιλίες ακόμα κι αν δεν ταιριάζουν με τους παραπάνω κανόνες.</string>
+    <string name="CollieSmartTabs__always_exclude">Πάντα να εξαιρούνται</string>
+    <string name="CollieSmartTabs__always_exclude_description">Εξαίρεσε συγκεκριμένες συνομιλίες ακόμα κι αν ταιριάζουν με τους παραπάνω κανόνες.</string>
+    <string name="CollieSmartTabs__filters">Φίλτρα</string>
+</resources>

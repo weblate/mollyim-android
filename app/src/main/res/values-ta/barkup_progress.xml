@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupProgress__last">கடைசி வெற்றிகரமான காப்புப்பிரதி · %1$s</string>
+    <string name="BarkupProgress__reused_caption">%1$s ஏற்கனவே கணினியில் உள்ளது</string>
+    <string name="BarkupProgress__increment">புதிய ஊடகம் · %2$s-இல் %1$s</string>
+    <string name="BarkupProgress__finishing">காப்புப்பிரதி முடிகிறது…</string>
+    <string name="BarkupProgress__offline">அணுக முடியவில்லை</string>
+    <string name="BarkupProgress__online_short">இணைப்பில்</string>
+    <string name="BarkupProgress__online_via">%1$s வழியே இணைப்பில்</string>
+    <string name="BarkupProgress__missing">காப்புப்பிரதி நின்றது. தேர்ந்தெடுத்த சில ஊடகங்கள் இத்தொலைபேசியில் இல்லை. பதிவிறக்கவும் அல்லது குறைவாகத் தேர்ந்தெடுத்து மீண்டும் முயலவும்.</string>
+</resources>

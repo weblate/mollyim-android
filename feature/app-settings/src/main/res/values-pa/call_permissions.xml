@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieCalls__title">ਕਾਲਾਂ</string>
+    <string name="CollieCalls__summary">ਚੁਣੋ ਕਿ ਕੌਣ ਕਾਲ ਕਰ ਸਕਦਾ ਹੈ, ਸਟਾਰਟਅੱਪ ਕੰਟਰੋਲ ਕਰੋ, ਜਾਂ ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਕਾਲਿੰਗ ਬੰਦ ਕਰੋ।</string>
+    <string name="CollieCalls__local_description">ਇਹ ਸੈਟਿੰਗਾਂ ਸਿਰਫ਼ ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਲਾਗੂ ਹਨ। ਇਹ ਚੈਟ ਮਿਊਟ ਤੇ ਸੂਚਨਾ ਸੈਟਿੰਗਾਂ ਤੋਂ ਵੱਖਰੀਆਂ ਹਨ। ਕਾਲ ਇਜਾਜ਼ਤ ਬਦਲਣ ਨਾਲ ਚੱਲ ਰਹੀ ਕਾਲ ਕੱਟ ਜਾਂਦੀ ਹੈ।</string>
+    <string name="CollieCalls__device_restriction">ਡਿਵਾਈਸ ਪਾਬੰਦੀ</string>
+    <string name="CollieCalls__disable_all">ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਸਾਰੀਆਂ ਕਾਲਾਂ ਬੰਦ ਕਰੋ</string>
+    <string name="CollieCalls__disable_all_description">ਆਉਣ-ਜਾਣ ਵਾਲੀਆਂ ਕਾਲਾਂ, ਗਰੁੱਪ ਕਾਲਾਂ ਅਤੇ ਕਾਲ ਲਿੰਕ ਰੋਕਦਾ ਹੈ। ਸੰਪਰਕ ਤੇ ਗਰੁੱਪ ਅਪਵਾਦ ਇਸਨੂੰ ਨਹੀਂ ਬਦਲ ਸਕਦੇ।</string>
+    <string name="CollieCalls__startup">ਕਾਲਿੰਗ ਸਟਾਰਟਅੱਪ</string>
+    <string name="CollieCalls__on_demand">ਲੋੜ ਅਨੁਸਾਰ ਕਾਲਿੰਗ ਸ਼ੁਰੂ ਕਰੋ</string>
+    <string name="CollieCalls__on_demand_description">ਕਾਲਿੰਗ ਇੰਜਣ ਸਿਰਫ਼ ਮਨਜ਼ੂਰ ਕਾਲਾਂ ਅਤੇ ਕਾਰਵਾਈਆਂ ਲਈ ਸ਼ੁਰੂ ਕਰੋ। ਬੈਕਗ੍ਰਾਊਂਡ ਸਰਗਰਮੀ ਘਟਦੀ ਹੈ, ਪਰ ਕਾਲਾਂ ਜੁੜਨ ਵਿੱਚ ਵੱਧ ਸਮਾਂ ਲੱਗ ਸਕਦਾ ਹੈ।</string>
+    <string name="CollieCalls__engine_lifetime">ਸ਼ੁਰੂ ਹੋਣ \'ਤੇ ਕਾਲਿੰਗ ਇੰਜਣ ਐਪ ਪ੍ਰੋਸੈੱਸ ਬੰਦ ਹੋਣ ਤੱਕ ਮੈਮੋਰੀ ਵਿੱਚ ਰਹਿੰਦਾ ਹੈ। ਇਹ ਚੱਲ ਰਹੀ ਕਾਲ ਨਹੀਂ ਕੱਟਦਾ ਨਾ ਕਾਲ ਤੋਂ ਬਾਅਦ ਇੰਜਣ ਹਟਾਉਂਦਾ ਹੈ। ਸਾਰੀਆਂ ਕਾਲਾਂ ਬੰਦ ਕਰਨ ਨਾਲ ਨਵੇਂ ਪ੍ਰੋਸੈੱਸ ਵਿੱਚ ਇੰਜਣ ਸ਼ੁਰੂ ਨਹੀਂ ਹੁੰਦਾ।</string>
+    <string name="CollieCalls__all_disabled">ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਸਾਰੀਆਂ ਕਾਲਾਂ ਬੰਦ ਹਨ। ਆਉਣ ਵਾਲੀਆਂ ਕਾਲਾਂ ਦੀਆਂ ਇਜਾਜ਼ਤਾਂ ਬਦਲਣ ਲਈ ਸੈਟਿੰਗਾਂ → Collie → ਸਖ਼ਤ ਸੁਰੱਖਿਆ → ਕਾਲਾਂ ਵਿੱਚ ਪਾਬੰਦੀ ਬੰਦ ਕਰੋ।</string>
+    <string name="CollieCalls__defaults">ਡਿਵਾਈਸ ਡਿਫ਼ਾਲਟ</string>
+    <string name="CollieCalls__incoming">ਆਉਣ ਵਾਲੀਆਂ ਕਾਲਾਂ</string>
+    <string name="CollieCalls__direct_default_description">ਵੱਖਰੇ ਸੰਪਰਕਾਂ \'ਤੇ ਲਾਗੂ ਹੁੰਦਾ ਹੈ ਜਦੋਂ ਤੱਕ ਉਹਨਾਂ ਦੀਆਂ ਚੈਟ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਵੱਖਰੀ ਇਜਾਜ਼ਤ ਨਾ ਚੁਣੋ। ਤੁਸੀਂ ਫਿਰ ਵੀ ਉਸ ਸੰਪਰਕ ਨੂੰ ਕਾਲ ਕਰ ਸਕਦੇ ਹੋ ਜਿਸ ਦੀਆਂ ਆਉਣ ਵਾਲੀਆਂ ਕਾਲਾਂ ਬਲਾਕ ਹਨ।</string>
+    <string name="CollieCalls__groups">ਗਰੁੱਪ ਕਾਲਾਂ</string>
+    <string name="CollieCalls__group_default_description">ਆਉਣ ਵਾਲੀਆਂ ਗਰੁੱਪ ਕਾਲਾਂ \'ਤੇ ਲਾਗੂ ਹੁੰਦਾ ਹੈ ਜਦੋਂ ਤੱਕ ਉਸ ਗਰੁੱਪ ਦੀਆਂ ਚੈਟ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਵੱਖਰੀ ਇਜਾਜ਼ਤ ਨਾ ਚੁਣੋ। ਤੁਸੀਂ ਫਿਰ ਵੀ ਗਰੁੱਪ ਕਾਲ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋ ਸਕਦੇ ਹੋ। ਗਰੁੱਪ ਮਨਜ਼ੂਰ ਕਰਨ ਨਾਲ ਮੈਂਬਰਾਂ ਨੂੰ ਤੁਹਾਨੂੰ ਨਿੱਜੀ ਕਾਲ ਕਰਨ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਮਿਲਦੀ।</string>
+    <string name="CollieCalls__allow_incoming">ਆਉਣ ਵਾਲੀਆਂ ਕਾਲਾਂ ਮਨਜ਼ੂਰ ਕਰੋ</string>
+    <string name="CollieCalls__block_incoming">ਆਉਣ ਵਾਲੀਆਂ ਕਾਲਾਂ ਬਲਾਕ ਕਰੋ</string>
+    <string name="CollieCalls__allow_group">ਗਰੁੱਪ ਕਾਲਾਂ ਮਨਜ਼ੂਰ ਕਰੋ</string>
+    <string name="CollieCalls__block_group">ਗਰੁੱਪ ਕਾਲਾਂ ਬਲਾਕ ਕਰੋ</string>
+    <string name="CollieCalls__inherit">ਡਿਵਾਈਸ ਡਿਫ਼ਾਲਟ ਵਰਤੋ</string>
+    <string name="CollieCalls__inherit_summary">ਡਿਵਾਈਸ ਡਿਫ਼ਾਲਟ ਵਰਤੋ · %1$s</string>
+    <string name="CollieCalls__default_short">ਡਿਫ਼ਾਲਟ</string>
+    <string name="CollieCalls__allow_short">ਇਜਾਜ਼ਤ</string>
+    <string name="CollieCalls__block_short">ਬਲਾਕ</string>
+    <string name="CollieCalls__direct_override_description">ਚੁਣੋ ਕਿ ਇਹ ਸੰਪਰਕ ਤੁਹਾਨੂੰ ਕਾਲ ਕਰ ਸਕਦਾ ਹੈ ਜਾਂ ਨਹੀਂ। ਮੌਜੂਦਾ ਬਲਾਕ ਤੇ ਪਛਾਣ ਜਾਂਚਾਂ ਲਾਗੂ ਰਹਿੰਦੀਆਂ ਹਨ। ਆਉਣ ਵਾਲੀਆਂ ਕਾਲਾਂ ਰੋਕਣ ਨਾਲ ਤੁਸੀਂ ਉਹਨਾਂ ਨੂੰ ਕਾਲ ਕਰਨ ਤੋਂ ਨਹੀਂ ਰੁਕਦੇ। ਇਹ ਇਜਾਜ਼ਤ ਬਦਲਣ ਨਾਲ ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਚੱਲ ਰਹੀ ਕੋਈ ਵੀ ਕਾਲ ਕੱਟ ਜਾਂਦੀ ਹੈ।</string>
+    <string name="CollieCalls__group_override_description">ਇਹ ਇਜਾਜ਼ਤ ਸਿਰਫ਼ ਇਸ ਗਰੁੱਪ ਦੀਆਂ ਆਉਣ ਵਾਲੀਆਂ ਕਾਲਾਂ \'ਤੇ ਲਾਗੂ ਹੈ। ਤੁਸੀਂ ਫਿਰ ਵੀ ਗਰੁੱਪ ਕਾਲ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋ ਸਕਦੇ ਹੋ। ਇਸ ਨਾਲ ਇਹ ਨਹੀਂ ਬਦਲਦਾ ਕਿ ਮੈਂਬਰ ਤੁਹਾਨੂੰ ਨਿੱਜੀ ਕਾਲ ਕਰ ਸਕਦੇ ਹਨ ਜਾਂ ਨਹੀਂ, ਨਾ ਹੀ ਹੋਰ ਗਰੁੱਪਾਂ ਵਿੱਚ ਕਾਲਾਂ ਦੀ ਇਜਾਜ਼ਤ ਮਿਲਦੀ ਹੈ। ਇਹ ਇਜਾਜ਼ਤ ਬਦਲਣ ਨਾਲ ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਚੱਲ ਰਹੀ ਕੋਈ ਵੀ ਕਾਲ ਕੱਟ ਜਾਂਦੀ ਹੈ।</string>
+    <string name="CollieCalls__loading">ਕਾਲ ਇਜਾਜ਼ਤਾਂ ਲੋਡ ਹੋ ਰਹੀਆਂ ਹਨ…</string>
+    <string name="CollieCalls__unavailable">ਕਾਲ ਇਜਾਜ਼ਤਾਂ ਉਪਲਬਧ ਨਹੀਂ ਹਨ। ਪੜ੍ਹੇ ਜਾਣ ਤੱਕ ਕਾਲਿੰਗ ਬਲਾਕ ਰਹੇਗੀ।</string>
+    <string name="CollieCalls__save_failed_title">ਕਾਲ ਸੈਟਿੰਗ ਨਹੀਂ ਸੰਭਾਲੀ ਜਾ ਸਕੀ</string>
+    <string name="CollieCalls__save_failed">ਤਬਦੀਲੀ ਨਹੀਂ ਸੰਭਾਲੀ ਜਾ ਸਕੀ। ਮੌਜੂਦਾ ਸੈਟਿੰਗ ਵੇਖੋ ਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="CollieCalls__try_again">ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ</string>
+    <string name="CollieCalls__saving">ਸੰਭਾਲਿਆ ਜਾ ਰਿਹਾ ਹੈ…</string>
+</resources>

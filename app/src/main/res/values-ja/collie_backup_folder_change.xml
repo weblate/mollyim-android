@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupFolderChange__changed">新しいバックアップはこのフォルダに保存されます。以前のバックアップは元のフォルダに残ります。</string>
+    <string name="BackupFolderChange__changed_round_sync">新しいバックアップはこのフォルダに保存されます。以前のバックアップは元のフォルダに残ります。新しいフォルダからコピーするようRound Syncのタスクを更新してください。</string>
+    <string name="BackupFolderChange__failed">Collieはそのフォルダに保存できません。バックアップフォルダは変更されていません。</string>
+</resources>

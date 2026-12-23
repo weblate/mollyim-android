@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="network_privacy_inline__not_checked">尚未运行连接测试。</string>
+    <string name="network_privacy_inline__checking">正在检查连接…</string>
+    <string name="network_privacy_inline__checking_through_proxy">正在通过已配置的代理检查…</string>
+    <string name="network_privacy_inline__test_succeeded">连接测试成功。</string>
+    <string name="network_privacy_inline__test_failed">连接测试失败，请检查您的网络和代理设置。</string>
+    <string name="network_privacy_inline__proxy_not_configured">未配置代理</string>
+    <string name="network_privacy_inline__proxy_orbot_configured">已配置 Orbot</string>
+    <string name="network_privacy_inline__proxy_socks5_configured">已配置 SOCKS5：%1$s:%2$d</string>
+</resources>

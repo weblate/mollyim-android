@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieDebugLog__info_banner">デバッグログのコピーを保存します。ご希望の場合はCollieサポートに共有できます。</string>
+    <string name="CollieDebugLog__open_support">Collieサポートを開く</string>
+    <string name="CollieDebugLog__save_button">デバッグログを保存</string>
+    <string name="CollieDebugLog__share_button">共有</string>
+    <string name="CollieDebugLog__saved_title">デバッグログを保存しました</string>
+    <string name="CollieDebugLog__saved_subtitle">%1$s · %2$s</string>
+    <string name="CollieDebugLog__open_file">開く</string>
+    <string name="CollieDebugLog__copy_name">名前をコピー</string>
+    <string name="CollieDebugLog__copied">コピーしました</string>
+    <string name="CollieDebugLog__error_save">デバッグログを保存できませんでした。もう一度お試しください。</string>
+    <string name="CollieDebugLog__error_share">共有用のデバッグログを準備できませんでした。もう一度お試しください。</string>
+    <string name="CollieDebugLog__error_no_text_viewer">テキストファイルを開けるアプリがインストールされていません。</string>
+    <string name="CollieDebugLog__error_no_browser">Collieサポートを開けるブラウザがインストールされていません。</string>
+    <string name="CollieDebugLog__dismiss_error">閉じる</string>
+    <string name="CollieDebugLog__share_chooser_title">デバッグログを共有する</string>
+    <string name="CollieDebugLog__email_chooser_title">サポートメールを送信</string>
+    <string name="CollieDebugLog__clipboard_label">デバッグログのファイル名</string>
+    <string name="CollieDebugLog__self_verification_title">自動キー検証は現在利用できません</string>
+    <string name="CollieDebugLog__self_verification_body">この端末では自動キー検証を完了できませんでした。診断の詳細を確認するには端末のデバッグログを開くか、Collieサポートにお問い合わせください。</string>
+    <string name="CollieDebugLog__open_debug_log">デバッグログを開く</string>
+    <string name="CollieDebugLog__no_thanks">今はしない</string>
+    <string name="CollieDebugLog__contact_support_title">デバッグログ</string>
+    <string name="CollieDebugLog__contact_support_body">デバッグログのコピーを保存します。ご希望の場合はCollieサポートに共有できます。</string>
+    <string name="CollieDebugLog__help_include_local_log_note">デバッグログは、共有するまでこの端末内に留まります。</string>
+    <string name="CollieDebugLog__help_email_debug_log_attached">デバッグログを添付済み: %1$s</string>
+    <string name="CollieDebugLog__help_could_not_prepare_log">デバッグログを準備できませんでした。ヘルプ &gt; デバッグログから保存できます。</string>
+</resources>

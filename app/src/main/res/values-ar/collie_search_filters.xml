@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSearch__filters_content_description">مرشّحات البحث في الرسائل</string>
+    <string name="CollieSearch__from_chip">مِن</string>
+    <string name="CollieSearch__from_chip_active">مِن: %1$s</string>
+    <string name="CollieSearch__from_author_title">من المُرسِل</string>
+    <string name="CollieSearch__anyone">أي شخص</string>
+    <string name="CollieSearch__choose_person">اختيار شخص</string>
+    <string name="CollieSearch__date_chip">التاريخ</string>
+    <string name="CollieSearch__date_range_active">%1$s – %2$s</string>
+    <string name="CollieSearch__date_from_active">من %1$s</string>
+    <string name="CollieSearch__date_through_active">حتى %1$s</string>
+    <string name="CollieSearch__date_last_7_days">آخر 7 أيام</string>
+    <string name="CollieSearch__date_last_30_days">آخر 30 يومًا</string>
+    <string name="CollieSearch__date_range_invalid">يجب أن يكون تاريخ البدء في تاريخ الانتهاء أو قبله.</string>
+    <string name="CollieSearch__clear_chip">مسح</string>
+    <string name="CollieSearch__clear_start_date">مسح تاريخ البدء</string>
+    <string name="CollieSearch__clear_end_date">مسح تاريخ الانتهاء</string>
+    <string name="CollieSearch__clear_author">مسح المُرسِل</string>
+</resources>

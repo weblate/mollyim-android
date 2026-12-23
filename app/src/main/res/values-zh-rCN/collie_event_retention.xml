@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TimerNoticeRetention__title">计时器变更提示</string>
+    <string name="TimerNoticeRetention__description">此设置仅适用于此设备上的新提示。关闭计时器的提示将沿用之前的计时器。</string>
+    <string name="TimerNoticeRetention__device_default">使用设备默认值</string>
+    <string name="TimerNoticeRetention__device_default_summary">使用设备默认值 · %1$s</string>
+    <string name="TimerNoticeRetention__device_default_short">默认</string>
+    <string name="TimerNoticeRetention__keep">保留提示</string>
+    <string name="TimerNoticeRetention__keep_short">保留</string>
+    <string name="TimerNoticeRetention__expire">自动删除提示</string>
+    <string name="TimerNoticeRetention__expire_short">自动删除</string>
+</resources>

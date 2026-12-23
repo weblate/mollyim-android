@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupSchedule__title">நேரம் மற்றும் தரவுப் பயன்பாடு</string>
+    <string name="BarkupSchedule__chip_unmetered">வரம்பற்றவை மட்டும்</string>
+    <string name="BarkupSchedule__chip_charging">சார்ஜ் ஆகும்போது</string>
+    <string name="BarkupSchedule__chip_hours">காப்புப்பிரதி நேரம்</string>
+    <string name="BarkupSchedule__advanced">மேம்பட்ட நிபந்தனைகள்</string>
+    <string name="BarkupSchedule__start">%1$s முதல்</string>
+    <string name="BarkupSchedule__end">%1$s வரை</string>
+    <string name="BarkupSchedule__local">புதிய சாதனக் காப்புப்பிரதிக்காகக் காத்திரு</string>
+    <string name="BarkupSchedule__vpn">வரம்பற்ற Wi-Fi-இல் கட்டண VPN-ஐ அனுமதி</string>
+    <string name="BarkupSchedule__manual">கைமுறை காப்புப்பிரதிகளும் தரவு வரம்புகளைப் பின்பற்றி சாதனக் காப்புப்பிரதி முடியக் காத்திருக்கும்.</string>
+    <string name="BarkupSchedule__waiting_window">நேரத்திற்காகக் காத்திருக்கிறது</string>
+    <string name="BarkupSchedule__waiting_local">காப்புப்பிரதிக்குக் காத்திருக்கிறது</string>
+    <string name="BarkupSchedule__waiting_power">சார்ஜ் காத்திருக்கிறது</string>
+    <string name="BarkupSchedule__waiting_network">இணைப்புக்காகக் காத்திருக்கிறது</string>
+    <string name="BarkupSchedule__waiting_metered">வரம்பற்ற இணைப்புக்குக் காத்திருக்கிறது</string>
+</resources>

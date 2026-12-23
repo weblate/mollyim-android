@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSwipeToReply__title">السحب للردّ</string>
+    <string name="CollieSwipeToReply__left">السحب لليسار</string>
+    <string name="CollieSwipeToReply__right">السحب لليمين</string>
+    <string name="CollieSwipeToReply__left_short">يسار</string>
+    <string name="CollieSwipeToReply__right_short">يمين</string>
+</resources>

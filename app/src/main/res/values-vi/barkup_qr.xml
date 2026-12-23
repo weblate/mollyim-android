@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupQr__instructions">Trong Collie Pack, mở Sao lưu được mã hóa. Quét mã trên máy tính của bạn hoặc dán mã ghép nối. Chỉ kết nối với máy tính bạn tin tưởng.</string>
+    <string name="BarkupQr__scan">Quét mã QR</string>
+    <string name="BarkupQr__stop">Đóng máy ảnh</string>
+    <string name="BarkupQr__camera">Cho phép truy cập máy ảnh để quét mã, hoặc dán mã ghép nối bên dưới.</string>
+    <string name="BarkupQr__restore">Khôi phục từ máy tính</string>
+    <string name="BarkupQr__scan_restore">Quét mã mới trên máy tính của bạn. Quá trình khôi phục có thể dùng đường hầm thông báo công khai của máy tính nếu đã bật. Hãy chuẩn bị sẵn mã khóa khôi phục.</string>
+    <string name="BarkupQr__tunnel">Khi rời khỏi nhà, các bản sao lưu được mã hóa cũng có thể truyền qua %1$s.</string>
+</resources>

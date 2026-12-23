@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceTranscription__model_busy">Mallin määritys on kesken. Yritä pian uudelleen.</string>
+    <string name="CollieVoiceTranscription__transcribe">Litteroi ääniviesti</string>
+    <string name="CollieVoiceTranscription__transcribe_short">Litteroi</string>
+    <string name="CollieVoiceTranscription__install_model">Asenna litterointimalli</string>
+    <string name="CollieVoiceTranscription__install_model_short">Asenna malli</string>
+    <string name="CollieVoiceTranscription__install_model_description">Asenna laitteella toimiva malli ääniviestien litterointiin</string>
+    <string name="CollieVoiceTranscription__model_sheet_title">Laitteella luodut litteroinnit</string>
+    <string name="CollieVoiceTranscription__installing_model">Asennetaan mallia…</string>
+    <string name="CollieVoiceTranscription__activating_model">Aktivoidaan mallia…</string>
+    <string name="CollieVoiceTranscription__checking_model">Tarkistetaan mallia…</string>
+    <string name="CollieVoiceTranscription__model_choice_description">Lataa malli tai valitse ensin puhemallitiedosto ja sitten puheaktiivisuusmallitiedosto.</string>
+    <string name="CollieVoiceTranscription__model_attribution">Puheentunnistus: tinyasr, tekijät dkaraush ja avustajat, GPL-3.0-or-later. Puheaktiivisuuden tunnistus: Silero VAD. Mallikortti: https://huggingface.co/TelegramMessenger/TinyASR</string>
+    <string name="CollieVoiceTranscription__download_model">Lataa malli</string>
+    <string name="CollieVoiceTranscription__import_model">Valitse mallitiedostot</string>
+    <string name="CollieVoiceTranscription__model_paused">Mallin lataus keskeytetty</string>
+    <string name="CollieVoiceTranscription__pause">Keskeytä</string>
+    <string name="CollieVoiceTranscription__resume">Jatka</string>
+    <string name="CollieVoiceTranscription__cancel_model_install">Peruuta mallin asennus</string>
+    <string name="CollieVoiceTranscription__model_unavailable">Litterointimalli ei ole saatavilla.</string>
+    <string name="CollieVoiceTranscription__manage_model">Hallinnoi mallia</string>
+    <string name="CollieVoiceTranscription__transcribing">Litteroidaan ääniviestiä…</string>
+    <string name="CollieVoiceTranscription__transcribing_short">Litteroidaan…</string>
+    <string name="CollieVoiceTranscription__streaming_transcript">Litterointi käynnissä</string>
+    <string name="CollieVoiceTranscription__cancel">Peruuta</string>
+    <string name="CollieVoiceTranscription__failed">Litterointi epäonnistui.</string>
+    <string name="CollieVoiceTranscription__retry">Yritä uudelleen</string>
+    <string name="CollieVoiceTranscription__transcript">Litterointi</string>
+    <string name="CollieVoiceTranscription__time_markers">Esikatsele aikaleimoja</string>
+    <string name="CollieVoiceTranscription__copy">Kopioi</string>
+    <string name="CollieVoiceTranscription__copied">Kopioitu</string>
+    <string name="CollieVoiceTranscription__copy_transcript">Kopioi koko litterointi</string>
+    <string name="CollieVoiceTranscription__expand">Laajenna litterointi</string>
+    <string name="CollieVoiceTranscription__collapse">Supista litterointi</string>
+    <string name="CollieVoiceTranscription__show_more">Näytä koko litterointi</string>
+    <string name="CollieVoiceTranscription__show_more_short">Lisää</string>
+    <string name="CollieVoiceTranscription__show_less_short">Vähemmän</string>
+    <string name="CollieVoiceTranscription__seek_at">Siirry äänessä kohtaan %1$s</string>
+    <string name="CollieVoiceTranscription__playing_segment">Toistetaan nyt</string>
+    <string name="CollieVoiceTranscription__expanded_state">Laajennettu</string>
+    <string name="CollieVoiceTranscription__collapsed_state">Supistettu</string>
+    <string name="CollieVoiceTranscription__no_speech">Puhetta ei havaittu</string>
+</resources>

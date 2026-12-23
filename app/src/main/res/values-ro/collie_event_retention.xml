@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TimerNoticeRetention__title">Notificări temporizator</string>
+    <string name="TimerNoticeRetention__description">Se aplică doar notificărilor noi de pe acest dispozitiv. O notificare care dezactivează temporizatorul folosește durata anterioară.</string>
+    <string name="TimerNoticeRetention__device_default">Implicit pe dispozitiv</string>
+    <string name="TimerNoticeRetention__device_default_summary">Implicit pe dispozitiv · %1$s</string>
+    <string name="TimerNoticeRetention__device_default_short">Implicit</string>
+    <string name="TimerNoticeRetention__keep">Păstrează notificările</string>
+    <string name="TimerNoticeRetention__keep_short">Păstrează</string>
+    <string name="TimerNoticeRetention__expire">Șterge automat notificările</string>
+    <string name="TimerNoticeRetention__expire_short">Expiră</string>
+</resources>

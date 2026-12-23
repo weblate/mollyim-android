@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupHub__title">ਗਰੁੱਪ ਹੱਬ</string>
+    <string name="GroupHub__for_general">ਗਰੁੱਪ ਹੱਬ</string>
+    <string name="GroupHub__new">ਨਵਾਂ ਹੱਬ</string>
+    <string name="GroupHub__edit_rooms">ਰੂਮ ਸੋਧੋ</string>
+    <string name="GroupHub__edit_rooms_for">%1$s ਲਈ ਰੂਮ ਸੋਧੋ</string>
+    <string name="GroupHub__only_on_this_device">ਸਿਰਫ਼ ਇਸ ਡਿਵਾਈਸ \'ਤੇ</string>
+    <string name="GroupHub__empty_title">ਸੰਬੰਧਿਤ ਗਰੁੱਪਾਂ ਨੂੰ ਵਿਵਸਥਿਤ ਕਰੋ</string>
+    <string name="GroupHub__empty_body">ਤੇਜ਼ ਬਦਲਾਅ ਲਈ ਸੰਬੰਧਿਤ ਚੈਟਾਂ ਨੂੰ ਇੱਕ ਮੁੱਖ ਗਰੁੱਪ ਹੇਠ ਰੱਖੋ।</string>
+    <string name="GroupHub__empty_body_no_groups">ਗਰੁੱਪ ਹੱਬ ਬਣਾਉਣ ਲਈ ਕਿਸੇ ਗਰੁੱਪ ਚੈਟ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਵੋ।</string>
+    <string name="GroupHub__general">ਜਨਰਲ</string>
+    <string name="GroupHub__rooms">ਰੂਮ</string>
+    <string name="GroupHub__choose_general_hint">ਇਸ ਹੱਬ ਲਈ ਮੁੱਖ ਗਰੁੱਪ ਚੁਣੋ। ਸਿਰਫ਼ ਇਸ ਡਿਵਾਈਸ \'ਤੇ।</string>
+    <string name="GroupHub__choose_rooms_hint">%1$s ਤੋਂ ਖੋਲ੍ਹਣ ਲਈ ਰੂਮ ਚੁਣੋ। ਸਿਰਫ਼ ਇਸ ਡਿਵਾਈਸ \'ਤੇ।</string>
+    <string name="GroupHub__search_groups">ਗਰੁੱਪ ਲੱਭੋ</string>
+    <string name="GroupHub__clear_search">ਖੋਜ ਸਾਫ਼ ਕਰੋ</string>
+    <string name="GroupHub__no_search_matches">ਤੁਹਾਡੀ ਖੋਜ ਨਾਲ ਕੋਈ ਗਰੁੱਪ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ।</string>
+    <string name="GroupHub__no_other_groups">ਇੱਥੇ ਰੂਮ ਵਜੋਂ ਜੋੜਨ ਲਈ ਕਿਸੇ ਹੋਰ ਗਰੁੱਪ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਵੋ।</string>
+    <string name="GroupHub__next">ਅੱਗੇ</string>
+    <string name="GroupHub__no_rooms">ਕੋਈ ਰੂਮ ਨਹੀਂ ਜੋੜਿਆ</string>
+    <string name="GroupHub__no_available_general">ਬਿਨਾਂ ਹੱਬ ਵਾਲਾ ਕੋਈ ਸਰਗਰਮ Signal ਗਰੁੱਪ ਚੁਣੋ।</string>
+    <string name="GroupHub__unnamed">ਬੇਨਾਮ ਗਰੁੱਪ</string>
+    <string name="GroupHub__group_unavailable">ਗਰੁੱਪ ਉਪਲਬਧ ਨਹੀਂ</string>
+    <string name="GroupHub__general_unavailable">ਸਾਂਝਾ ਕਰਨ ਲਈ ਜਨਰਲ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।</string>
+    <string name="GroupHub__save">ਸੰਭਾਲੋ</string>
+    <string name="GroupHub__remove">ਹੱਬ ਹਟਾਓ</string>
+    <string name="GroupHub__remove_body">ਕੀ ਇਸ ਡਿਵਾਈਸ ਤੋਂ ਇਹ ਹੱਬ ਹਟਾਉਣਾ ਹੈ? ਗਰੁੱਪ ਅਤੇ ਉਹਨਾਂ ਦੇ ਸੁਨੇਹੇ ਚੈਟ ਵਿੱਚ ਹੀ ਰਹਿਣਗੇ।</string>
+    <string name="GroupHub__back">ਪਿੱਛੇ</string>
+    <string name="GroupHub__retry">ਮੁੜ-ਕੋਸ਼ਿਸ਼ ਕਰੋ</string>
+    <string name="GroupHub__refresh_failed">ਗਰੁੱਪ ਹੱਬ ਤਾਜ਼ੇ ਨਹੀਂ ਹੋ ਸਕੇ।</string>
+    <string name="GroupHub__error">ਗਰੁੱਪ ਹੱਬ ਲੋਡ ਜਾਂ ਅੱਪਡੇਟ ਨਹੀਂ ਹੋ ਸਕੇ।</string>
+    <string name="GroupHub__share">ਸੂਚੀ ਸਾਂਝੀ ਕਰੋ</string>
+    <string name="GroupHub__destination">ਜਨਰਲ ਚੈਟ: %1$s</string>
+    <string name="GroupHub__share_description">ਚੁਣੋ ਕਿ ਜਨਰਲ ਵਿੱਚ ਕਿਹੜੇ ਗਰੁੱਪ ਨਾਂ ਅਤੇ ਲਿੰਕ ਸਾਂਝੇ ਕਰਨੇ ਹਨ। ਜਿਸ ਕੋਲ ਲਿੰਕ ਹੋਵੇਗਾ, ਉਹ ਗਰੁੱਪ ਦੀਆਂ ਮੌਜੂਦਾ ਸੈਟਿੰਗਾਂ ਨਾਲ ਸ਼ਾਮਲ ਹੋ ਸਕੇਗਾ।</string>
+    <string name="GroupHub__include_link">ਸੱਦਾ ਲਿੰਕ ਸ਼ਾਮਲ ਕਰੋ</string>
+    <string name="GroupHub__no_link">ਕੋਈ ਸਰਗਰਮ ਸੱਦਾ ਲਿੰਕ ਨਹੀਂ</string>
+    <string name="GroupHub__preview">ਸੂਚੀ ਦੀ ਝਲਕ</string>
+    <string name="GroupHub__directory_heading">ਗਰੁੱਪ ਸੂਚੀ</string>
+    <string name="GroupHub__send_description">ਇਸਨੂੰ ਚੈਟ ਸੁਨੇਹੇ ਵਜੋਂ ਭੇਜਣ ਲਈ ਜਨਰਲ ਖੋਲ੍ਹੋ। ਜਨਰਲ ਦਾ ਅਲੋਪ ਹੋਣ ਦਾ ਟਾਈਮਰ ਲਾਗੂ ਹੁੰਦਾ ਹੈ।</string>
+    <string name="GroupHub__open_composer">ਜਨਰਲ ਸੁਨੇਹਾ ਬਾਕਸ ਖੋਲ੍ਹੋ</string>
+    <string name="GroupHub__edit_entries">ਇੰਦਰਾਜ ਸੋਧੋ</string>
+    <string name="GroupHub__draft_exists">ਜਨਰਲ ਵਿੱਚ ਪਹਿਲਾਂ ਹੀ ਡਰਾਫਟ ਹੈ। ਪਹਿਲਾਂ ਉਸਨੂੰ ਭੇਜੋ ਜਾਂ ਹਟਾਓ।</string>
+    <string name="GroupHub__directory_changed">ਕੋਈ ਗਰੁੱਪ ਬਦਲ ਗਿਆ। ਮੌਜੂਦਾ ਸੂਚੀ ਵੇਖਣ ਲਈ ਇੰਦਰਾਜ ਦੁਬਾਰਾ ਚੁਣੋ।</string>
+    <string name="GroupHub__unconfigured_subtitle">ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਸੰਬੰਧਿਤ ਗਰੁੱਪ ਵਿਵਸਥਿਤ ਕਰੋ</string>
+    <plurals name="GroupHub__linked_rooms_subtitle">
+        <item quantity="one">ਇਸ ਡਿਵਾਈਸ \'ਤੇ %1$d ਲਿੰਕ ਕੀਤਾ ਰੂਮ</item>
+        <item quantity="other">ਇਸ ਡਿਵਾਈਸ \'ਤੇ %1$d ਲਿੰਕ ਕੀਤੇ ਰੂਮ</item>
+    </plurals>
+    <string name="GroupHub__marked_unread">ਨਹੀਂ ਪੜ੍ਹੇ</string>
+    <plurals name="GroupHub__rooms_selected">
+        <item quantity="one">%d ਰੂਮ ਚੁਣਿਆ</item>
+        <item quantity="other">%d ਰੂਮ ਚੁਣੇ</item>
+    </plurals>
+    <plurals name="GroupHub__room_count">
+        <item quantity="one">%d ਰੂਮ</item>
+        <item quantity="other">%d ਰੂਮ</item>
+    </plurals>
+    <plurals name="GroupHub__unread_count">
+        <item quantity="one">%d ਨਹੀਂ ਪੜ੍ਹਿਆ ਸੁਨੇਹਾ</item>
+        <item quantity="other">%d ਨਹੀਂ ਪੜ੍ਹੇ ਸੁਨੇਹੇ</item>
+    </plurals>
+</resources>

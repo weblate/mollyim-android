@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaOverviewScreen__remove_attachment">הסרת קובץ מצורף והשארת ההודעה</string>
+    <string name="MediaOverviewScreen__remove_files">הסרת קבצים</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_title">
+        <item quantity="one">להסיר קובץ מצורף?</item>
+        <item quantity="two">להסיר קבצים מצורפים?</item>
+        <item quantity="many">להסיר קבצים מצורפים?</item>
+        <item quantity="other">להסיר קבצים מצורפים?</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_message">
+        <item quantity="one">להסיר את הקובץ המצורף הזה מההודעה שלו במכשיר הזה? ההודעה, הטקסט והתגובות יישארו, עם סימון שהקובץ המצורף הוסר.\n\nלא ניתן לבטל פעולה זו כאן. עותקים במכשירים אחרים, בהודעות אחרות, בהיסטוריית העריכות ובגיבויים קיימים יישמרו.</item>
+        <item quantity="two">להסיר את %1$d הקבצים המצורפים האלה מההודעות שלהם במכשיר הזה? ההודעות, הטקסט והתגובות יישארו, עם סימון שהקבצים המצורפים הוסרו.\n\nלא ניתן לבטל פעולה זו כאן. עותקים במכשירים אחרים, בהודעות אחרות, בהיסטוריית העריכות ובגיבויים קיימים יישמרו.</item>
+        <item quantity="many">להסיר את %1$d הקבצים המצורפים האלה מההודעות שלהם במכשיר הזה? ההודעות, הטקסט והתגובות יישארו, עם סימון שהקבצים המצורפים הוסרו.\n\nלא ניתן לבטל פעולה זו כאן. עותקים במכשירים אחרים, בהודעות אחרות, בהיסטוריית העריכות ובגיבויים קיימים יישמרו.</item>
+        <item quantity="other">להסיר את %1$d הקבצים המצורפים האלה מההודעות שלהם במכשיר הזה? ההודעות, הטקסט והתגובות יישארו, עם סימון שהקבצים המצורפים הוסרו.\n\nלא ניתן לבטל פעולה זו כאן. עותקים במכשירים אחרים, בהודעות אחרות, בהיסטוריית העריכות ובגיבויים קיימים יישמרו.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_button">
+        <item quantity="one">הסרת קובץ מצורף</item>
+        <item quantity="two">הסרת קבצים מצורפים</item>
+        <item quantity="many">הסרת קבצים מצורפים</item>
+        <item quantity="other">הסרת קבצים מצורפים</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__removing_attachments">
+        <item quantity="one">מסיר קובץ מצורף…</item>
+        <item quantity="two">מסיר קבצים מצורפים…</item>
+        <item quantity="many">מסיר קבצים מצורפים…</item>
+        <item quantity="other">מסיר קבצים מצורפים…</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_complete">
+        <item quantity="one">ההודעה נשמרה</item>
+        <item quantity="two">ההודעות נשמרו</item>
+        <item quantity="many">ההודעות נשמרו</item>
+        <item quantity="other">ההודעות נשמרו</item>
+    </plurals>
+    <string name="MediaOverviewScreen__remove_attachments_partial">חלק מהקבצים המצורפים נשמרו</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_error">
+        <item quantity="one">לא ניתן להסיר קובץ מצורף</item>
+        <item quantity="two">לא ניתן להסיר קבצים מצורפים</item>
+        <item quantity="many">לא ניתן להסיר קבצים מצורפים</item>
+        <item quantity="other">לא ניתן להסיר קבצים מצורפים</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_result">
+        <item quantity="one">הוסר %1$d מתוך %2$d קובץ מצורף. ההודעה והטקסט שלך נשמרו.</item>
+        <item quantity="two">הוסרו %1$d מתוך %2$d קבצים מצורפים. ההודעות והטקסט שלך נשמרו.</item>
+        <item quantity="many">הוסרו %1$d מתוך %2$d קבצים מצורפים. ההודעות והטקסט שלך נשמרו.</item>
+        <item quantity="other">הוסרו %1$d מתוך %2$d קבצים מצורפים. ההודעות והטקסט שלך נשמרו.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_skipped">
+        <item quantity="one">קובץ מצורף %1$d כבר הוסר או שאינו מתאים עוד. לא ניתן היה להסיר %2$d. אפשר לבחור את הקבצים שנותרו ולנסות שוב.</item>
+        <item quantity="two">%1$d קבצים מצורפים כבר הוסרו או שאינם מתאימים עוד. לא ניתן היה להסיר %2$d. אפשר לבחור את הקבצים שנותרו ולנסות שוב.</item>
+        <item quantity="many">%1$d קבצים מצורפים כבר הוסרו או שאינם מתאימים עוד. לא ניתן היה להסיר %2$d. אפשר לבחור את הקבצים שנותרו ולנסות שוב.</item>
+        <item quantity="other">%1$d קבצים מצורפים כבר הוסרו או שאינם מתאימים עוד. לא ניתן היה להסיר %2$d. אפשר לבחור את הקבצים שנותרו ולנסות שוב.</item>
+    </plurals>
+</resources>

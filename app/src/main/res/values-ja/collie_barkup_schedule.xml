@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupSchedule__title">スケジュールとデータ使用</string>
+    <string name="BarkupSchedule__chip_unmetered">非従量制のみ</string>
+    <string name="BarkupSchedule__chip_charging">充電中</string>
+    <string name="BarkupSchedule__chip_hours">バックアップ時間帯</string>
+    <string name="BarkupSchedule__advanced">詳細条件</string>
+    <string name="BarkupSchedule__start">%1$sから</string>
+    <string name="BarkupSchedule__end">%1$sまで</string>
+    <string name="BarkupSchedule__local">新しい端末内バックアップを待つ</string>
+    <string name="BarkupSchedule__vpn">非従量制Wi-Fi上での従量制VPNを許可</string>
+    <string name="BarkupSchedule__manual">手動バックアップでもデータ制限が適用され、端末内バックアップの完了を待ちます。</string>
+    <string name="BarkupSchedule__waiting_window">バックアップ時間帯を待機中</string>
+    <string name="BarkupSchedule__waiting_local">端末内バックアップを待機中</string>
+    <string name="BarkupSchedule__waiting_power">充電を待機中</string>
+    <string name="BarkupSchedule__waiting_network">接続を待機中</string>
+    <string name="BarkupSchedule__waiting_metered">非従量制接続を待機中</string>
+</resources>

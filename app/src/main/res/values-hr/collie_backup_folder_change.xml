@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupFolderChange__changed">Nove sigurnosne kopije spremat će se u ovu mapu. Ranije kopije ostaju u staroj mapi.</string>
+    <string name="BackupFolderChange__changed_round_sync">Nove sigurnosne kopije spremat će se u ovu mapu. Ranije kopije ostaju u staroj mapi. Ažurirajte zadatak u Round Syncu da kopira iz nove mape.</string>
+    <string name="BackupFolderChange__failed">Collie ne može spremati u tu mapu. Mapa za sigurnosne kopije nije promijenjena.</string>
+</resources>

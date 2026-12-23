@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieDebugLog__info_banner">ਆਪਣੇ ਡੀਬੱਗ ਲਾਗ ਦੀ ਕਾਪੀ ਸੰਭਾਲੋ। ਚਾਹੋ ਤਾਂ ਇਸਨੂੰ Collie ਸਹਾਇਤਾ ਨਾਲ ਸਾਂਝਾ ਕਰ ਸਕਦੇ ਹੋ।</string>
+    <string name="CollieDebugLog__open_support">Collie ਸਹਾਇਤਾ ਖੋਲ੍ਹੋ</string>
+    <string name="CollieDebugLog__save_button">ਡੀਬੱਗ ਲਾਗ ਸੰਭਾਲੋ</string>
+    <string name="CollieDebugLog__share_button">ਸਾਂਝਾ ਕਰੋ</string>
+    <string name="CollieDebugLog__saved_title">ਡੀਬੱਗ ਲਾਗ ਸੰਭਾਲਿਆ ਗਿਆ</string>
+    <string name="CollieDebugLog__saved_subtitle">%1$s · %2$s</string>
+    <string name="CollieDebugLog__open_file">ਖੋਲ੍ਹੋ</string>
+    <string name="CollieDebugLog__copy_name">ਨਾਂ ਕਾਪੀ ਕਰੋ</string>
+    <string name="CollieDebugLog__copied">ਕਾਪੀ ਕੀਤਾ ਗਿਆ</string>
+    <string name="CollieDebugLog__error_save">ਡੀਬੱਗ ਲਾਗ ਨਹੀਂ ਸੰਭਾਲਿਆ ਜਾ ਸਕਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="CollieDebugLog__error_share">ਡੀਬੱਗ ਲਾਗ ਸਾਂਝਾ ਕਰਨ ਲਈ ਤਿਆਰ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="CollieDebugLog__error_no_text_viewer">ਲਿਖਤ ਫ਼ਾਈਲਾਂ ਖੋਲ੍ਹਣ ਲਈ ਕੋਈ ਐਪ ਇੰਸਟਾਲ ਨਹੀਂ ਹੈ।</string>
+    <string name="CollieDebugLog__error_no_browser">Collie ਸਹਾਇਤਾ ਖੋਲ੍ਹਣ ਲਈ ਕੋਈ ਬ੍ਰਾਊਜ਼ਰ ਇੰਸਟਾਲ ਨਹੀਂ ਹੈ।</string>
+    <string name="CollieDebugLog__dismiss_error">ਖਾਰਜ ਕਰੋ</string>
+    <string name="CollieDebugLog__share_chooser_title">ਡੀਬੱਗ ਲਾਗ ਸਾਂਝਾ ਕਰੋ</string>
+    <string name="CollieDebugLog__email_chooser_title">ਸਹਾਇਤਾ ਈਮੇਲ ਭੇਜੋ</string>
+    <string name="CollieDebugLog__clipboard_label">ਡੀਬੱਗ ਲਾਗ ਫ਼ਾਈਲ ਦਾ ਨਾਂ</string>
+    <string name="CollieDebugLog__self_verification_title">ਆਟੋਮੈਟਿਕ ਕੁੰਜੀ ਤਸਦੀਕ ਹੁਣ ਉਪਲਬਧ ਨਹੀਂ ਹੈ</string>
+    <string name="CollieDebugLog__self_verification_body">ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਆਟੋਮੈਟਿਕ ਕੁੰਜੀ ਤਸਦੀਕ ਪੂਰੀ ਨਹੀਂ ਹੋ ਸਕੀ। ਜਾਂਚ ਵੇਰਵੇ ਵੇਖਣ ਲਈ ਡੀਬੱਗ ਲਾਗ ਖੋਲ੍ਹੋ, ਜਾਂ ਮਦਦ ਲਈ Collie ਸਹਾਇਤਾ ਨਾਲ ਸੰਪਰਕ ਕਰੋ।</string>
+    <string name="CollieDebugLog__open_debug_log">ਡੀਬੱਗ ਲਾਗ ਖੋਲ੍ਹੋ</string>
+    <string name="CollieDebugLog__no_thanks">ਨਹੀਂ ਧੰਨਵਾਦ</string>
+    <string name="CollieDebugLog__contact_support_title">ਡੀਬੱਗ ਲਾਗ</string>
+    <string name="CollieDebugLog__contact_support_body">ਆਪਣੇ ਡੀਬੱਗ ਲਾਗ ਦੀ ਕਾਪੀ ਸੰਭਾਲੋ। ਚਾਹੋ ਤਾਂ ਇਸਨੂੰ Collie ਸਹਾਇਤਾ ਨਾਲ ਸਾਂਝਾ ਕਰ ਸਕਦੇ ਹੋ।</string>
+    <string name="CollieDebugLog__help_include_local_log_note">ਡੀਬੱਗ ਲਾਗ ਤੁਹਾਡੇ ਸਾਂਝਾ ਕਰਨ ਤੱਕ ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਰਹਿੰਦਾ ਹੈ।</string>
+    <string name="CollieDebugLog__help_email_debug_log_attached">ਡੀਬੱਗ ਲਾਗ ਨੱਥੀ: %1$s</string>
+    <string name="CollieDebugLog__help_could_not_prepare_log">ਡੀਬੱਗ ਲਾਗ ਤਿਆਰ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਤੁਸੀਂ ਇਸਨੂੰ ਮਦਦ &gt; ਡੀਬੱਗ ਲਾਗ ਤੋਂ ਸੰਭਾਲ ਸਕਦੇ ਹੋ।</string>
+</resources>

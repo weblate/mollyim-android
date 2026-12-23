@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieRegistrationDebugLog__title">Catatan debug</string>
+    <string name="CollieRegistrationDebugLog__body">Simpan salinan catatan debug Anda. Anda dapat membagikannya ke dukungan Collie jika mau.</string>
+    <string name="CollieRegistrationDebugLog__open_debug_log">Buka catatan debug</string>
+    <string name="CollieRegistrationDebugLog__open_collie_support">Buka dukungan Collie</string>
+    <string name="CollieRegistrationDebugLog__no_thanks">Tidak, terima kasih</string>
+</resources>

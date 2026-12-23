@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSmartTabs__other">その他</string>
+    <string name="CollieSmartTabs__edit_catch_all_tab">まとめタブを編集</string>
+    <string name="CollieSmartTabs__all_chats_organized">すべてのチャットが整理済みです。どの会話も他のタブに分類されています。</string>
+    <string name="CollieSmartTabs__catch_all_tab">まとめタブ</string>
+    <string name="CollieSmartTabs__mode_all_title">すべてのチャット</string>
+    <string name="CollieSmartTabs__mode_all_description">すべてのチャットを表示するタブを常に表示します。</string>
+    <string name="CollieSmartTabs__mode_uncategorized_title">未分類のチャットのみ</string>
+    <string name="CollieSmartTabs__mode_uncategorized_description">「すべてのチャット」を、他のタブに一致しないチャット専用のタブに置き換えます。</string>
+    <string name="CollieSmartTabs__tab_name">タブ名</string>
+    <string name="CollieSmartTabs__tab_name_count">%1$d / %2$d</string>
+    <string name="CollieSmartTabs__clear_tab_name">タブ名をクリア</string>
+    <string name="CollieSmartTabs__save_error">タブを保存できませんでした。もう一度お試しください。</string>
+    <string name="CollieSmartTabs__hide_when_empty">空のときにタブを隠す</string>
+    <string name="CollieSmartTabs__hide_when_empty_description">すべてのチャットが他のタブに含まれるとき、このタブを自動で隠します。</string>
+    <string name="CollieSmartTabs__unread_only_note">未読専用タブは分類として数えられないため、既読にしてもチャットはこのタブから消えません。</string>
+    <string name="CollieSmartTabs__shows_every_chat">すべてのチャットを表示</string>
+    <string name="CollieSmartTabs__uncategorized_hides_when_empty">未分類のチャット · 空なら非表示</string>
+    <string name="CollieSmartTabs__uncategorized_chats">未分類のチャット</string>
+    <string name="CollieSmartTabs__hidden_zero">非表示（0）</string>
+    <string name="CollieSmartTabs__summary_separator">" · "</string>
+    <string name="CollieSmartTabs__summary_direct">個別メッセージ</string>
+    <string name="CollieSmartTabs__summary_groups">グループ</string>
+    <string name="CollieSmartTabs__summary_groups_max">グループ（≤ %1$d）</string>
+    <string name="CollieSmartTabs__summary_groups_min">グループ（%1$d+）</string>
+    <string name="CollieSmartTabs__summary_groups_range">グループ（%1$d–%2$d）</string>
+    <string name="CollieSmartTabs__summary_included">+%1$d件含める</string>
+    <string name="CollieSmartTabs__summary_excluded">−%1$d件除外</string>
+    <string name="CollieSmartTabs__summary_unread_only">未読のみ</string>
+    <string name="CollieSmartTabs__automatic_rules">自動ルール</string>
+    <string name="CollieSmartTabs__advanced_rules">詳細ルール</string>
+    <string name="CollieSmartTabs__simple_rules">簡易ルール</string>
+    <string name="CollieSmartTabs__direct_messages">個別メッセージ</string>
+    <string name="CollieSmartTabs__group_chats">グループチャット</string>
+    <string name="CollieSmartTabs__groups_none">なし</string>
+    <string name="CollieSmartTabs__groups_all">すべてのグループ</string>
+    <string name="CollieSmartTabs__groups_small">小規模グループ</string>
+    <string name="CollieSmartTabs__groups_large">大規模グループ</string>
+    <string name="CollieSmartTabs__groups_custom">人数を指定</string>
+    <string name="CollieSmartTabs__up_to">最大</string>
+    <string name="CollieSmartTabs__members">人</string>
+    <string name="CollieSmartTabs__or_more_members">人以上</string>
+    <string name="CollieSmartTabs__min">最小</string>
+    <string name="CollieSmartTabs__max">最大</string>
+    <string name="CollieSmartTabs__error_below_minimum">2人以上を入力してください</string>
+    <string name="CollieSmartTabs__error_min_above_max">最小人数は最大人数以下にしてください</string>
+    <plurals name="CollieSmartTabs__matches_d_chats">
+        <item quantity="other">%1$d件のチャットに一致（個別: %2$d、グループ: %3$d）</item>
+    </plurals>
+    <string name="CollieSmartTabs__always_include">常に含める</string>
+    <string name="CollieSmartTabs__always_include_description">上のルールに一致しなくても、指定したチャットを含めます。</string>
+    <string name="CollieSmartTabs__always_exclude">常に除外</string>
+    <string name="CollieSmartTabs__always_exclude_description">上のルールに一致しても、指定したチャットを除外します。</string>
+    <string name="CollieSmartTabs__filters">フィルター</string>
+</resources>

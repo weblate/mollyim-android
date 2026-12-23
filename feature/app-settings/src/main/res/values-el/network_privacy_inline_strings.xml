@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="network_privacy_inline__not_checked">Δεν έχει εκτελεστεί δοκιμή σύνδεσης.</string>
+    <string name="network_privacy_inline__checking">Έλεγχος της σύνδεσης…</string>
+    <string name="network_privacy_inline__checking_through_proxy">Έλεγχος μέσω του ρυθμισμένου διαμεσολαβητή…</string>
+    <string name="network_privacy_inline__test_succeeded">Η δοκιμή σύνδεσης πέτυχε.</string>
+    <string name="network_privacy_inline__test_failed">Η δοκιμή σύνδεσης απέτυχε. Έλεγξε τις ρυθμίσεις δικτύου και διαμεσολαβητή.</string>
+    <string name="network_privacy_inline__proxy_not_configured">Χωρίς διαμεσολαβητή</string>
+    <string name="network_privacy_inline__proxy_orbot_configured">Το Orbot είναι ρυθμισμένο</string>
+    <string name="network_privacy_inline__proxy_socks5_configured">SOCKS5 ρυθμισμένο στο %1$s:%2$d</string>
+</resources>

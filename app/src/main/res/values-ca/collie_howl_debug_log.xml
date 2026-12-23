@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieHowlDebugLog__upload_action">Pujada encriptada</string>
+    <string name="CollieHowlDebugLog__dialog_title">Pujada encriptada del registre</string>
+    <string name="CollieHowlDebugLog__dialog_message">El registre de depuració netejat de dades personals es comprimeix amb gzip i s\'encripta en aquest dispositiu amb age v1 (X25519) abans de pujar-lo a una bústia configurada de Collie Howl (màx. 5 MiB).</string>
+    <string name="CollieHowlDebugLog__endpoint_hint">URL de la bústia (HTTPS)</string>
+    <string name="CollieHowlDebugLog__recipient_hint">Clau pública age del destinatari (age1…)</string>
+    <string name="CollieHowlDebugLog__key_id_hint">ID de clau (opcional; per defecte el destinatari)</string>
+    <string name="CollieHowlDebugLog__upload_confirm">Encripta i puja</string>
+    <string name="CollieHowlDebugLog__receipt_title">Registre de depuració encriptat pujat</string>
+    <string name="CollieHowlDebugLog__receipt_subtitle">Caduca: %1$s · %2$s</string>
+    <string name="CollieHowlDebugLog__copy_id">Copia l\'ID</string>
+    <string name="CollieHowlDebugLog__copy_receipt">Copia els detalls</string>
+    <string name="CollieHowlDebugLog__clipboard_id_label">ID del comprovant del registre de Howl</string>
+    <string name="CollieHowlDebugLog__clipboard_details_label">Comprovant del registre de Howl</string>
+    <string name="CollieHowlDebugLog__error_invalid_config">Introdueix un URL HTTPS de bústia vàlid, una clau pública de destinatari age1… i un ID de clau.</string>
+    <string name="CollieHowlDebugLog__error_too_large">El registre encriptat supera el límit de 5 MiB. Desa\'l o comparteix-lo localment.</string>
+    <string name="CollieHowlDebugLog__error_redirect">Pujada rebutjada perquè l\'URL de la bústia ha retornat una redirecció HTTP.</string>
+    <string name="CollieHowlDebugLog__error_rate_limited">La bústia ha limitat aquesta pujada. Espera un moment i torna-ho a provar.</string>
+    <string name="CollieHowlDebugLog__error_quota">La quota d\'emmagatzematge de la bústia és plena. Desa o comparteix el registre localment.</string>
+    <string name="CollieHowlDebugLog__error_network">No s\'ha pogut arribar a la bústia amb els ajustos de xarxa de Collie. Torna-ho a provar.</string>
+    <string name="CollieHowlDebugLog__error_upload">La pujada encriptada del registre ha fallat. Comprova les dades de la bústia i torna-ho a provar.</string>
+</resources>

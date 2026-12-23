@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TextFiltersDialog__title">Φίλτρα κειμένου</string>
+    <string name="TextFiltersDialog__description">Τα μηνύματα που ταιριάζουν συμπτύσσονται στην ανοιχτή συνομιλία μέχρι να τα αποκαλύψεις. Το κείμενό τους μπορεί να εμφανίζεται ακόμα στην αναζήτηση, στις ειδοποιήσεις, στις προεπισκοπήσεις συνομιλιών και σε απαντήσεις που τα παραθέτουν.</string>
+    <string name="TextFiltersDialog__add_label">Προσθήκη λέξης ή φράσης</string>
+    <string name="TextFiltersDialog__add_placeholder">π.χ. spoiler</string>
+    <string name="TextFiltersDialog__add_button">Προσθήκη</string>
+    <string name="TextFiltersDialog__add_button_disabled_state">Εισήγαγε πρώτα μια λέξη ή φράση</string>
+    <string name="TextFiltersDialog__duplicate_notice">Έχει ήδη προστεθεί</string>
+    <plurals name="TextFiltersDialog__active_header">
+        <item quantity="one">Ενεργό φίλτρο (%d)</item>
+        <item quantity="other">Ενεργά φίλτρα (%d)</item>
+    </plurals>
+    <string name="TextFiltersDialog__empty_state">Δεν υπάρχουν φίλτρα ακόμα. Πρόσθεσε μια λέξη ή φράση παραπάνω.</string>
+    <string name="TextFiltersDialog__clear_all">Εκκαθάριση όλων</string>
+    <string name="TextFiltersDialog__remove_rule_cd">Αφαίρεση φίλτρου %1$s</string>
+    <string name="TextFiltersDialog__remove_rule_action">Αφαίρεση φίλτρου</string>
+    <string name="TextFiltersDialog__edit_as_plain_text">Επεξεργασία ως απλό κείμενο</string>
+    <string name="TextFiltersDialog__plain_text_hint">Μία λέξη ή φράση ανά γραμμή</string>
+    <string name="TextFiltersDialog__plain_text_expanded_state">Ανεπτυγμένο</string>
+    <string name="TextFiltersDialog__plain_text_collapsed_state">Συμπτυγμένο</string>
+    <string name="TextFiltersDialog__inherited_global_title">Ενεργά επίσης από τα καθολικά φίλτρα</string>
+    <string name="TextFiltersDialog__inherited_global_description">Κανόνες μόνο για ανάγνωση που διαχειρίζεσαι στις ρυθμίσεις Collie.</string>
+    <string name="TextFiltersDialog__inherited_rule_cd">Καθολικό φίλτρο %1$s (μόνο ανάγνωση)</string>
+    <string name="TextFiltersDialog__save">Αποθήκευση</string>
+    <string name="TextFiltersDialog__rules">Λέξεις και φράσεις</string>
+    <string name="ChatTextFiltersRow__description">Πρόσθεσε φίλτρα για αυτή τη συνομιλία σε αυτή τη συσκευή.</string>
+    <string name="ChatTextFiltersRow__off">Ανενεργό</string>
+    <plurals name="ChatTextFiltersRow__active_count">
+        <item quantity="one">%d φίλτρο</item>
+        <item quantity="other">%d φίλτρα</item>
+    </plurals>
+    <string name="ConversationTextFilters__reveal">Εμφάνιση φιλτραρισμένου μηνύματος</string>
+    <string name="ConversationTextFilters__hide_again">Απόκρυψη ξανά</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieCalls__title">Ligações</string>
+    <string name="CollieCalls__summary">Escolha quem pode ligar para você, controle a inicialização ou desative as ligações neste dispositivo.</string>
+    <string name="CollieCalls__local_description">Estas configurações se aplicam apenas a este dispositivo. São independentes de silenciar conversas e das notificações. Alterar uma permissão encerra qualquer ligação ativa neste dispositivo.</string>
+    <string name="CollieCalls__device_restriction">Restrição do dispositivo</string>
+    <string name="CollieCalls__disable_all">Desativar todas as ligações neste dispositivo</string>
+    <string name="CollieCalls__disable_all_description">Bloqueia ligações recebidas e feitas, em grupo e links de ligação. Exceções de contatos e grupos não substituem isso.</string>
+    <string name="CollieCalls__startup">Inicialização de ligações</string>
+    <string name="CollieCalls__on_demand">Iniciar ligações sob demanda</string>
+    <string name="CollieCalls__on_demand_description">Inicia o mecanismo de ligações apenas para ações e ligações permitidas. Reduz a atividade em segundo plano, mas as ligações podem demorar mais para conectar.</string>
+    <string name="CollieCalls__engine_lifetime">Depois de iniciado, o mecanismo de ligações permanece na memória até o processo do app encerrar. Esta opção não encerra a ligação atual nem descarrega o mecanismo depois. Desativar todas as ligações sempre impede que ele inicie em um novo processo.</string>
+    <string name="CollieCalls__all_disabled">Todas as ligações estão desativadas neste dispositivo. Desative a restrição em Configurações → Collie → Proteção reforçada → Ligações para alterar as permissões.</string>
+    <string name="CollieCalls__defaults">Padrões do dispositivo</string>
+    <string name="CollieCalls__incoming">Ligações recebidas</string>
+    <string name="CollieCalls__direct_default_description">Aplica-se a contatos individuais, a menos que você escolha outra permissão nas configurações da conversa. Você ainda pode ligar para um contato cujas ligações recebidas estão bloqueadas.</string>
+    <string name="CollieCalls__groups">Ligações em grupo</string>
+    <string name="CollieCalls__group_default_description">Aplica-se a ligações em grupo recebidas, a menos que você escolha outra permissão nas configurações do grupo. Você ainda pode entrar em uma ligação em grupo. Permitir um grupo não permite que seus membros liguem para você no privado.</string>
+    <string name="CollieCalls__allow_incoming">Permitir ligações recebidas</string>
+    <string name="CollieCalls__block_incoming">Bloquear ligações recebidas</string>
+    <string name="CollieCalls__allow_group">Permitir ligações em grupo</string>
+    <string name="CollieCalls__block_group">Bloquear ligações em grupo</string>
+    <string name="CollieCalls__inherit">Usar padrão do dispositivo</string>
+    <string name="CollieCalls__inherit_summary">Usar padrão do dispositivo · %1$s</string>
+    <string name="CollieCalls__default_short">Padrão</string>
+    <string name="CollieCalls__allow_short">Permitir</string>
+    <string name="CollieCalls__block_short">Bloquear</string>
+    <string name="CollieCalls__direct_override_description">Escolha se este contato pode ligar para você. Bloqueios e verificações de identidade existentes continuam valendo. Bloquear ligações recebidas não impede você de ligar para a pessoa. Alterar esta permissão encerra qualquer ligação ativa neste dispositivo.</string>
+    <string name="CollieCalls__group_override_description">Esta permissão vale apenas para ligações recebidas neste grupo. Você ainda pode entrar em uma ligação em grupo. Não altera se os membros podem ligar no privado nem libera outros grupos. Alterar esta permissão encerra qualquer ligação ativa neste dispositivo.</string>
+    <string name="CollieCalls__loading">Carregando permissões de ligação…</string>
+    <string name="CollieCalls__unavailable">As permissões de ligação estão indisponíveis. As ligações ficam bloqueadas até que possam ser lidas.</string>
+    <string name="CollieCalls__save_failed_title">Não foi possível salvar a configuração</string>
+    <string name="CollieCalls__save_failed">A alteração não pôde ser salva. Confira a configuração atual e tente novamente.</string>
+    <string name="CollieCalls__try_again">Tentar novamente</string>
+    <string name="CollieCalls__saving">Salvando…</string>
+</resources>

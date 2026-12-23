@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieHowlDebugLog__upload_action">Κρυπτογραφημένη μεταφόρτωση</string>
+    <string name="CollieHowlDebugLog__dialog_title">Κρυπτογραφημένη αποστολή καταγραφής</string>
+    <string name="CollieHowlDebugLog__dialog_message">Το καθαρισμένο από προσωπικά στοιχεία αρχείο καταγραφής αποσφαλμάτωσης συμπιέζεται με gzip και κρυπτογραφείται σε αυτή τη συσκευή με age v1 (X25519) πριν μεταφορτωθεί σε μια ρυθμισμένη θυρίδα αποστολής Collie Howl (έως 5 MiB).</string>
+    <string name="CollieHowlDebugLog__endpoint_hint">URL θυρίδας αποστολής (HTTPS)</string>
+    <string name="CollieHowlDebugLog__recipient_hint">Δημόσιο κλειδί παραλήπτη age (age1…)</string>
+    <string name="CollieHowlDebugLog__key_id_hint">ID κλειδιού (προαιρετικό· αλλιώς παραλήπτης)</string>
+    <string name="CollieHowlDebugLog__upload_confirm">Κρυπτογράφηση &amp; μεταφόρτωση</string>
+    <string name="CollieHowlDebugLog__receipt_title">Η κρυπτογραφημένη καταγραφή στάλθηκε</string>
+    <string name="CollieHowlDebugLog__receipt_subtitle">Λήγει %1$s · %2$s</string>
+    <string name="CollieHowlDebugLog__copy_id">Αντιγραφή ID</string>
+    <string name="CollieHowlDebugLog__copy_receipt">Αντιγραφή λεπτομερειών</string>
+    <string name="CollieHowlDebugLog__clipboard_id_label">ID απόδειξης αρχείου καταγραφής Howl</string>
+    <string name="CollieHowlDebugLog__clipboard_details_label">Απόδειξη αρχείου καταγραφής Howl</string>
+    <string name="CollieHowlDebugLog__error_invalid_config">Συμπλήρωσε ένα έγκυρο HTTPS URL θυρίδας αποστολής, δημόσιο κλειδί παραλήπτη age1… και αναγνωριστικό κλειδιού.</string>
+    <string name="CollieHowlDebugLog__error_too_large">Το κρυπτογραφημένο αρχείο καταγραφής υπερβαίνει το όριο μεταφόρτωσης των 5 MiB. Αποθήκευσέ το ή μοιράσου το τοπικά.</string>
+    <string name="CollieHowlDebugLog__error_redirect">Η μεταφόρτωση απορρίφθηκε επειδή το URL της θυρίδας αποστολής επέστρεψε ανακατεύθυνση HTTP.</string>
+    <string name="CollieHowlDebugLog__error_rate_limited">Η θυρίδα αποστολής περιόρισε τη συχνότητα αυτής της μεταφόρτωσης. Περίμενε και ξαναπροσπάθησε.</string>
+    <string name="CollieHowlDebugLog__error_quota">Το όριο αποθηκευτικού χώρου της θυρίδας αποστολής εξαντλήθηκε. Αποθήκευσε ή μοιράσου το αρχείο καταγραφής τοπικά.</string>
+    <string name="CollieHowlDebugLog__error_network">Δεν ήταν δυνατή η πρόσβαση στη θυρίδα αποστολής με τις ρυθμίσεις δικτύου του Collie. Προσπάθησε ξανά.</string>
+    <string name="CollieHowlDebugLog__error_upload">Η κρυπτογραφημένη μεταφόρτωση απέτυχε. Έλεγξε τα στοιχεία της θυρίδας αποστολής και ξαναπροσπάθησε.</string>
+</resources>

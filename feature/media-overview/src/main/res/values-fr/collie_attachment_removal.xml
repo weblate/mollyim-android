@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaOverviewScreen__remove_attachment">Retirer la pièce jointe, garder le message</string>
+    <string name="MediaOverviewScreen__remove_files">Retirer les fichiers</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_title">
+        <item quantity="one">Retirer la pièce jointe ?</item>
+        <item quantity="other">Retirer les pièces jointes ?</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_message">
+        <item quantity="one">Retirer cette pièce jointe de son message sur cet appareil ? Le message, le texte et les réactions seront conservés, avec un marqueur indiquant le retrait.\n\nCette action est irréversible ici. Les copies sur d’autres appareils, dans d’autres messages, dans l’historique des modifications et dans les sauvegardes existantes sont conservées.</item>
+        <item quantity="other">Retirer ces %1$d pièces jointes de leurs messages sur cet appareil ? Les messages, le texte et les réactions seront conservés, avec un marqueur indiquant le retrait.\n\nCette action est irréversible ici. Les copies sur d’autres appareils, dans d’autres messages, dans l’historique des modifications et dans les sauvegardes existantes sont conservées.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_button">
+        <item quantity="one">Retirer la pièce jointe</item>
+        <item quantity="other">Retirer les pièces jointes</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__removing_attachments">
+        <item quantity="one">Retrait de la pièce jointe…</item>
+        <item quantity="other">Retrait des pièces jointes…</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_complete">
+        <item quantity="one">Message conservé</item>
+        <item quantity="other">Messages conservés</item>
+    </plurals>
+    <string name="MediaOverviewScreen__remove_attachments_partial">Certains fichiers conservés</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_error">
+        <item quantity="one">Impossible de retirer la pièce jointe</item>
+        <item quantity="other">Impossible de retirer les pièces jointes</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_result">
+        <item quantity="one">Retiré : %1$d sur %2$d pièce jointe. Votre message et son texte ont été conservés.</item>
+        <item quantity="other">Retiré : %1$d sur %2$d pièces jointes. Vos messages et leur texte ont été conservés.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_skipped">
+        <item quantity="one">%1$d pièce jointe était déjà retirée ou n’est plus éligible. Impossible d’en retirer %2$d. Vous pouvez sélectionner les fichiers restants et réessayer.</item>
+        <item quantity="other">%1$d pièces jointes étaient déjà retirées ou ne sont plus éligibles. Impossible d’en retirer %2$d. Vous pouvez sélectionner les fichiers restants et réessayer.</item>
+    </plurals>
+</resources>

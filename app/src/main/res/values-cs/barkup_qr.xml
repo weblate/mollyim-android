@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupQr__instructions">V Collie Pack otevřete Šifrované zálohy. Naskenujte kód v počítači nebo vložte párovací kód. Připojujte se jen k počítači, kterému důvěřujete.</string>
+    <string name="BarkupQr__scan">Naskenujte QR kód</string>
+    <string name="BarkupQr__stop">Zavřít fotoaparát</string>
+    <string name="BarkupQr__camera">Povolte přístup k fotoaparátu pro naskenování kódu, nebo kód vložte níže.</string>
+    <string name="BarkupQr__restore">Obnovit z počítače</string>
+    <string name="BarkupQr__scan_restore">Naskenujte nový kód v počítači. Obnova může využít jeho veřejný tunel pro upozornění, pokud je zapnutý. Mějte po ruce klíč pro obnovení.</string>
+    <string name="BarkupQr__tunnel">Mimo domov mohou šifrované zálohy procházet také přes %1$s.</string>
+</resources>

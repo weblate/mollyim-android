@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupProgress__last">Viimane õnnestunud varundamine · %1$s</string>
+    <string name="BarkupProgress__reused_caption">%1$s on juba arvutisse salvestatud</string>
+    <string name="BarkupProgress__increment">Uus meedia · %1$s / %2$s</string>
+    <string name="BarkupProgress__finishing">Varundamise lõpetamine…</string>
+    <string name="BarkupProgress__offline">Pole kättesaadav</string>
+    <string name="BarkupProgress__online_short">Võrgus</string>
+    <string name="BarkupProgress__online_via">Võrgus: %1$s</string>
+    <string name="BarkupProgress__missing">Varundamine peatus. Osa valitud meediast pole selles telefonis saadaval. Laadi see alla või vali vähem meediat ja proovi uuesti.</string>
+</resources>

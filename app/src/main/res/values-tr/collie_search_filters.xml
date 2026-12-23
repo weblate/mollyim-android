@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSearch__filters_content_description">Mesaj arama filtreleri</string>
+    <string name="CollieSearch__from_chip">Kimden</string>
+    <string name="CollieSearch__from_chip_active">Kimden: %1$s</string>
+    <string name="CollieSearch__from_author_title">Gönderene göre</string>
+    <string name="CollieSearch__anyone">Herkes</string>
+    <string name="CollieSearch__choose_person">Kişi seç</string>
+    <string name="CollieSearch__date_chip">Tarih</string>
+    <string name="CollieSearch__date_range_active">%1$s – %2$s</string>
+    <string name="CollieSearch__date_from_active">Başlangıç: %1$s</string>
+    <string name="CollieSearch__date_through_active">Bitiş: %1$s</string>
+    <string name="CollieSearch__date_last_7_days">Son 7 gün</string>
+    <string name="CollieSearch__date_last_30_days">Son 30 gün</string>
+    <string name="CollieSearch__date_range_invalid">Başlangıç tarihi bitiş tarihinde veya öncesinde olmalıdır.</string>
+    <string name="CollieSearch__clear_chip">Temizle</string>
+    <string name="CollieSearch__clear_start_date">Başlangıç tarihini temizle</string>
+    <string name="CollieSearch__clear_end_date">Bitiş tarihini temizle</string>
+    <string name="CollieSearch__clear_author">Göndereni temizle</string>
+</resources>

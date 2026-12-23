@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupHub__title">מרכזי קבוצות</string>
+    <string name="GroupHub__for_general">מרכז קבוצות</string>
+    <string name="GroupHub__new">מרכז חדש</string>
+    <string name="GroupHub__edit_rooms">עריכת חדרים</string>
+    <string name="GroupHub__edit_rooms_for">עריכת חדרים עבור %1$s</string>
+    <string name="GroupHub__only_on_this_device">רק במכשיר הזה</string>
+    <string name="GroupHub__empty_title">ארגון קבוצות קשורות</string>
+    <string name="GroupHub__empty_body">אפשר לקבץ צ׳אטים קשורים תחת קבוצה ראשית אחת למעבר מהיר.</string>
+    <string name="GroupHub__empty_body_no_groups">יש להצטרף לצ׳אט קבוצתי כדי ליצור מרכז קבוצות.</string>
+    <string name="GroupHub__general">כללי</string>
+    <string name="GroupHub__rooms">חדרים</string>
+    <string name="GroupHub__choose_general_hint">יש לבחור את הקבוצה הראשית של המרכז הזה. רק במכשיר הזה.</string>
+    <string name="GroupHub__choose_rooms_hint">יש לבחור חדרים שייפתחו מתוך %1$s. רק במכשיר הזה.</string>
+    <string name="GroupHub__search_groups">חיפוש קבוצה</string>
+    <string name="GroupHub__clear_search">נקה חיפוש</string>
+    <string name="GroupHub__no_search_matches">אין קבוצות שמתאימות לחיפוש שלך.</string>
+    <string name="GroupHub__no_other_groups">יש להצטרף לקבוצה נוספת כדי להוסיף אותה כאן כחדר.</string>
+    <string name="GroupHub__next">הבא</string>
+    <string name="GroupHub__no_rooms">לא נוספו חדרים</string>
+    <string name="GroupHub__no_available_general">יש לבחור קבוצת Signal פעילה ללא מרכז.</string>
+    <string name="GroupHub__unnamed">קבוצה ללא שם</string>
+    <string name="GroupHub__group_unavailable">קבוצה לא זמינה</string>
+    <string name="GroupHub__general_unavailable">הקבוצה ״כללי״ אינה זמינה לשיתוף.</string>
+    <string name="GroupHub__save">שמור</string>
+    <string name="GroupHub__remove">הסרת מרכז</string>
+    <string name="GroupHub__remove_body">להסיר את המרכז הזה מהמכשיר שלך? הקבוצות וההודעות שלהן יישארו בצ׳אטים.</string>
+    <string name="GroupHub__back">הקודם</string>
+    <string name="GroupHub__retry">נסה שוב</string>
+    <string name="GroupHub__refresh_failed">לא ניתן היה לרענן את מרכזי הקבוצות.</string>
+    <string name="GroupHub__error">לא ניתן היה לטעון או לעדכן את מרכזי הקבוצות.</string>
+    <string name="GroupHub__share">שיתוף רשימת קבוצות</string>
+    <string name="GroupHub__destination">צ׳אט ״כללי״: %1$s</string>
+    <string name="GroupHub__share_description">אפשר לבחור אילו שמות קבוצות וקישורים לשתף בקבוצת ״כללי״. כל מי שמקבל קישור יוכל להשתמש בו לפי הגדרות ההצטרפות של הקבוצה.</string>
+    <string name="GroupHub__include_link">לכלול קישור הזמנה</string>
+    <string name="GroupHub__no_link">אין קישור הזמנה פעיל</string>
+    <string name="GroupHub__preview">תצוגה מקדימה של הרשימה</string>
+    <string name="GroupHub__directory_heading">רשימת קבוצות</string>
+    <string name="GroupHub__send_description">יש לפתוח את ״כללי״ כדי לשלוח זאת כהודעת צ׳אט. טיימר ההודעות הנעלמות של ״כללי״ חל על ההודעה.</string>
+    <string name="GroupHub__open_composer">פתיחת תיבת ההודעה של ״כללי״</string>
+    <string name="GroupHub__edit_entries">עריכת פריטים</string>
+    <string name="GroupHub__draft_exists">כבר יש טיוטה ב״כללי״. יש לשלוח או למחוק אותה קודם.</string>
+    <string name="GroupHub__directory_changed">אחת הקבוצות השתנתה. יש לבחור את הפריטים שוב כדי לצפות ברשימה העדכנית.</string>
+    <string name="GroupHub__unconfigured_subtitle">ארגון קבוצות קשורות במכשיר הזה</string>
+    <plurals name="GroupHub__linked_rooms_subtitle">
+        <item quantity="one">חדר מקושר %1$d במכשיר הזה</item>
+        <item quantity="two">%1$d חדרים מקושרים במכשיר הזה</item>
+        <item quantity="many">%1$d חדרים מקושרים במכשיר הזה</item>
+        <item quantity="other">%1$d חדרים מקושרים במכשיר הזה</item>
+    </plurals>
+    <string name="GroupHub__marked_unread">לא נקראו</string>
+    <plurals name="GroupHub__rooms_selected">
+        <item quantity="one">חדר %d נבחר</item>
+        <item quantity="two">%d חדרים נבחרו</item>
+        <item quantity="many">%d חדרים נבחרו</item>
+        <item quantity="other">%d חדרים נבחרו</item>
+    </plurals>
+    <plurals name="GroupHub__room_count">
+        <item quantity="one">חדר %d</item>
+        <item quantity="two">%d חדרים</item>
+        <item quantity="many">%d חדרים</item>
+        <item quantity="other">%d חדרים</item>
+    </plurals>
+    <plurals name="GroupHub__unread_count">
+        <item quantity="one">הודעה אחת שלא נקראה</item>
+        <item quantity="two">%d הודעות שלא נקראו</item>
+        <item quantity="many">%d הודעות שלא נקראו</item>
+        <item quantity="other">%d הודעות שלא נקראו</item>
+    </plurals>
+</resources>

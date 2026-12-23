@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSearch__filters_content_description">Ziņu meklēšanas filtri</string>
+    <string name="CollieSearch__from_chip">No</string>
+    <string name="CollieSearch__from_chip_active">No: %1$s</string>
+    <string name="CollieSearch__from_author_title">No autora</string>
+    <string name="CollieSearch__anyone">Jebkurš</string>
+    <string name="CollieSearch__choose_person">Izvēlēties personu</string>
+    <string name="CollieSearch__date_chip">Datums</string>
+    <string name="CollieSearch__date_range_active">%1$s – %2$s</string>
+    <string name="CollieSearch__date_from_active">No %1$s</string>
+    <string name="CollieSearch__date_through_active">Līdz %1$s</string>
+    <string name="CollieSearch__date_last_7_days">Pēdējās 7 dienas</string>
+    <string name="CollieSearch__date_last_30_days">Pēdējās 30 dienas</string>
+    <string name="CollieSearch__date_range_invalid">Sākuma datumam jābūt agrākam par beigu datumu vai vienādam ar to.</string>
+    <string name="CollieSearch__clear_chip">Notīrīt</string>
+    <string name="CollieSearch__clear_start_date">Notīrīt sākuma datumu</string>
+    <string name="CollieSearch__clear_end_date">Notīrīt beigu datumu</string>
+    <string name="CollieSearch__clear_author">Notīrīt sūtītāju</string>
+</resources>

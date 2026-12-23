@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieHowlDebugLog__upload_action">Šifrovano otpremanje</string>
+    <string name="CollieHowlDebugLog__dialog_title">Šifrovano otpremanje zapisa</string>
+    <string name="CollieHowlDebugLog__dialog_message">Vaš pročišćeni zapis za ispravljanje grešaka gzip-komprimuje se i šifruje na ovom uređaju pomoću age v1 (X25519) prije otpremanja u konfigurisano Collie Howl spremište (najviše 5 MiB).</string>
+    <string name="CollieHowlDebugLog__endpoint_hint">URL spremišta (HTTPS)</string>
+    <string name="CollieHowlDebugLog__recipient_hint">Javni age ključ primaoca (age1…)</string>
+    <string name="CollieHowlDebugLog__key_id_hint">ID ključa (neobavezno; zadano je primalac)</string>
+    <string name="CollieHowlDebugLog__upload_confirm">Šifruj i otpremi</string>
+    <string name="CollieHowlDebugLog__receipt_title">Šifrovani zapis je otpremljen</string>
+    <string name="CollieHowlDebugLog__receipt_subtitle">Ističe %1$s · %2$s</string>
+    <string name="CollieHowlDebugLog__copy_id">Kopiraj ID</string>
+    <string name="CollieHowlDebugLog__copy_receipt">Kopiraj detalje</string>
+    <string name="CollieHowlDebugLog__clipboard_id_label">ID potvrde Howl zapisa</string>
+    <string name="CollieHowlDebugLog__clipboard_details_label">Potvrda Howl zapisa</string>
+    <string name="CollieHowlDebugLog__error_invalid_config">Unesite važeći HTTPS URL spremišta, javni ključ primaoca age1… i ID ključa.</string>
+    <string name="CollieHowlDebugLog__error_too_large">Šifrovani zapis za ispravljanje grešaka prelazi ograničenje otpremanja od 5 MiB. Umjesto toga ga pohranite ili podijelite lokalno.</string>
+    <string name="CollieHowlDebugLog__error_redirect">Otpremanje je odbijeno jer je URL spremišta vratio HTTP preusmjeravanje.</string>
+    <string name="CollieHowlDebugLog__error_rate_limited">Spremište je privremeno ograničilo ovo otpremanje. Sačekajte i pokušajte ponovo.</string>
+    <string name="CollieHowlDebugLog__error_quota">Kvota za pohranu spremišta je puna. Umjesto toga pohranite ili podijelite zapis lokalno.</string>
+    <string name="CollieHowlDebugLog__error_network">Nije moguće pristupiti spremištu s Collie mrežnim postavkama. Pokušajte ponovo.</string>
+    <string name="CollieHowlDebugLog__error_upload">Šifrovano otpremanje zapisa za ispravljanje grešaka nije uspjelo. Provjerite detalje spremišta i pokušajte ponovo.</string>
+</resources>

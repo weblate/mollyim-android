@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ManageStorageSettings__expire_timer_notices">Αυτόματη διαγραφή ειδοποιήσεων χρονομέτρου</string>
+    <string name="ManageStorageSettings__expire_timer_notices_description">Σε αυτή τη συσκευή, οι νέες ειδοποιήσεις λήγουν μετά το χρονόμετρο που ανακοινώνουν. Οι ειδοποιήσεις που απενεργοποιούν το χρονόμετρο χρησιμοποιούν το προηγούμενο χρονόμετρο. Μπορείς να το αλλάξεις σε κάθε συνομιλία.</string>
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieDebugLog__info_banner">Spremite kopiju zapisnika otklanjanja pogrešaka. Možete je podijeliti s podrškom za Collie ako želite.</string>
+    <string name="CollieDebugLog__open_support">Otvori podršku za Collie</string>
+    <string name="CollieDebugLog__save_button">Spremi zapisnik</string>
+    <string name="CollieDebugLog__share_button">Podijeli</string>
+    <string name="CollieDebugLog__saved_title">Zapisnik je spremljen</string>
+    <string name="CollieDebugLog__saved_subtitle">%1$s · %2$s</string>
+    <string name="CollieDebugLog__open_file">Otvori</string>
+    <string name="CollieDebugLog__copy_name">Kopiraj naziv</string>
+    <string name="CollieDebugLog__copied">Kopirano</string>
+    <string name="CollieDebugLog__error_save">Zapisnik nije spremljen. Pokušajte ponovno.</string>
+    <string name="CollieDebugLog__error_share">Zapisnik nije pripremljen za dijeljenje. Pokušajte ponovno.</string>
+    <string name="CollieDebugLog__error_no_text_viewer">Nema aplikacije za otvaranje tekstnih datoteka.</string>
+    <string name="CollieDebugLog__error_no_browser">Nema preglednika za otvaranje podrške za Collie.</string>
+    <string name="CollieDebugLog__dismiss_error">Odbaci</string>
+    <string name="CollieDebugLog__share_chooser_title">Podijeli zapisnik pogrešaka</string>
+    <string name="CollieDebugLog__email_chooser_title">Pošalji e-poštu podršci</string>
+    <string name="CollieDebugLog__clipboard_label">Naziv datoteke zapisnika</string>
+    <string name="CollieDebugLog__self_verification_title">Automatska provjera ključa trenutačno nije dostupna</string>
+    <string name="CollieDebugLog__self_verification_body">Automatska provjera ključa nije dovršena na ovom uređaju. Otvorite lokalni zapisnik za dijagnostiku ili se obratite podršci za Collie.</string>
+    <string name="CollieDebugLog__open_debug_log">Otvori zapisnik</string>
+    <string name="CollieDebugLog__no_thanks">Ne, hvala</string>
+    <string name="CollieDebugLog__contact_support_title">Zapisnik pogrešaka</string>
+    <string name="CollieDebugLog__contact_support_body">Spremite kopiju zapisnika otklanjanja pogrešaka. Možete je podijeliti s podrškom za Collie ako želite.</string>
+    <string name="CollieDebugLog__help_include_local_log_note">Zapisnik ostaje na ovom uređaju dok ga ne podijelite.</string>
+    <string name="CollieDebugLog__help_email_debug_log_attached">Priložen zapisnik: %1$s</string>
+    <string name="CollieDebugLog__help_could_not_prepare_log">Zapisnik nije pripremljen. Možete ga spremiti putem Pomoć &gt; Zapisnik pogrešaka.</string>
+</resources>

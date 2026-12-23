@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSwipeToReply__title">Свайп для ответа</string>
+    <string name="CollieSwipeToReply__left">Свайп влево</string>
+    <string name="CollieSwipeToReply__right">Свайп вправо</string>
+    <string name="CollieSwipeToReply__left_short">Влево</string>
+    <string name="CollieSwipeToReply__right_short">Вправо</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="SettingsImport__prune">Berichten ouder dan %1$s dagen worden bij de volgende opschoning verwijderd.</string>
+    <string name="SettingsImport__direct">Verkeer gaat rechtstreeks zonder proxy.</string>
+    <string name="SettingsImport__orbot">Verkeer gaat direct via Orbot. Controleer of Orbot actief is.</string>
+    <string name="SettingsImport__socks">Verkeer gaat direct via %1$s:%2$s. Controleer of je proxy actief is.</string>
+    <string name="SettingsImport__delivery">Bezorging van meldingen schakelt over naar %1$s. Controleer na het importeren je verbinding.</string>
+    <string name="SettingsImport__round_sync">Back-ups starten de Round Sync-taak van deze telefoon.</string>
+    <string name="SettingsImport__round_sync_setup">Installeer Round Sync en kies een lokale taak om te synchroniseren.</string>
+    <string name="SettingsImport__wipe_logs">Bestaande foutopsporingslogs worden verwijderd.</string>
+    <string name="SettingsImport__backup_auth">Voor de back-upsleutel is geen telefoonontgrendeling meer nodig.</string>
+    <string name="SettingsImport__biometrics">Biometrische schermvergrendeling wordt uitgeschakeld.</string>
+    <string name="SettingsImport__dormant">Dit beleid blijft inactief totdat je wachtwoordzinvergrendeling op deze telefoon aanzet.</string>
+    <string name="SettingsImport__translation">Vertaling deelt chattekst met de geverifieerde vertaalprovider op deze telefoon.</string>
+    <string name="SettingsImport__on_demand">Wijzigt wanneer de belengine start.</string>
+    <string name="SettingsImport__enable_calls">Schakelt bellen weer in op dit apparaat. Bevestig dat je de belbeperking wilt opheffen.</string>
+    <string name="SettingsImport__allow_calls">Staat inkomende oproepen toe en beëindigt een actieve oproep. Bevestig dat je dit recht wilt geven.</string>
+    <string name="SettingsImport__end_call">Het wijzigen van belrechten beëindigt een actieve oproep.</string>
+</resources>

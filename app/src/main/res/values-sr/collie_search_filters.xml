@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSearch__filters_content_description">Филтери претраге порука</string>
+    <string name="CollieSearch__from_chip">Од</string>
+    <string name="CollieSearch__from_chip_active">Од: %1$s</string>
+    <string name="CollieSearch__from_author_title">Од аутора</string>
+    <string name="CollieSearch__anyone">Било ко</string>
+    <string name="CollieSearch__choose_person">Изабери особу</string>
+    <string name="CollieSearch__date_chip">Датум</string>
+    <string name="CollieSearch__date_range_active">%1$s – %2$s</string>
+    <string name="CollieSearch__date_from_active">Од %1$s</string>
+    <string name="CollieSearch__date_through_active">До %1$s</string>
+    <string name="CollieSearch__date_last_7_days">Последњих 7 дана</string>
+    <string name="CollieSearch__date_last_30_days">Последњих 30 дана</string>
+    <string name="CollieSearch__date_range_invalid">Датум почетка мора бити пре или исти као датум завршетка.</string>
+    <string name="CollieSearch__clear_chip">Очисти</string>
+    <string name="CollieSearch__clear_start_date">Очисти датум почетка</string>
+    <string name="CollieSearch__clear_end_date">Очисти датум завршетка</string>
+    <string name="CollieSearch__clear_author">Очисти пошиљаоца</string>
+</resources>

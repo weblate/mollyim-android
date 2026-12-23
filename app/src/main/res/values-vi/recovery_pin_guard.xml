@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RecoveryPinGuard__enter_current_pin">Nhập mã PIN hiện tại</string>
+    <string name="RecoveryPinGuard__incorrect_pin">Mã PIN không chính xác</string>
+    <string name="RecoveryPinGuard__no_pin">Cần có mã PIN hiện tại đã đặt trên thiết bị này.</string>
+</resources>

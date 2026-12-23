@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="PrivacySettingsScreen__screen_off_lock">Lås när skärmen stängs av</string>
+    <string name="PrivacySettingsScreen__app_inactivity_lock">Lås efter inaktivitet i Collie</string>
+    <string name="PrivacySettingsScreen__screen_off_timeout">Tidsgräns efter avstängd skärm</string>
+    <string name="PrivacySettingsScreen__app_inactivity_timeout">Tidsgräns för appinaktivitet</string>
+    <string name="PrivacySettingsScreen__lock_immediately">Omedelbart</string>
+    <string name="PrivacySettingsScreen__seconds">Sekunder</string>
+    <string name="PrivacySettingsScreen__timeout_seconds">%1$d sekunder</string>
+</resources>

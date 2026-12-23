@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TimerNoticeRetention__title">Сповіщення про зміну таймера</string>
+    <string name="TimerNoticeRetention__description">Діє лише для нових сповіщень на цьому пристрої. Сповіщення про вимкнення таймера використовує попередній таймер.</string>
+    <string name="TimerNoticeRetention__device_default">Як на пристрої</string>
+    <string name="TimerNoticeRetention__device_default_summary">Як на пристрої · %1$s</string>
+    <string name="TimerNoticeRetention__device_default_short">Типово</string>
+    <string name="TimerNoticeRetention__keep">Зберігати сповіщення</string>
+    <string name="TimerNoticeRetention__keep_short">Зберігати</string>
+    <string name="TimerNoticeRetention__expire">Автовидалення сповіщень</string>
+    <string name="TimerNoticeRetention__expire_short">Видаляти</string>
+</resources>

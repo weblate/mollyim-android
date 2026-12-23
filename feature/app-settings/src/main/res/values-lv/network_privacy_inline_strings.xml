@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="network_privacy_inline__not_checked">Savienojuma pārbaude nav veikta.</string>
+    <string name="network_privacy_inline__checking">Pārbauda savienojumu…</string>
+    <string name="network_privacy_inline__checking_through_proxy">Pārbauda caur iestatīto starpniekserveri…</string>
+    <string name="network_privacy_inline__test_succeeded">Savienojuma pārbaude izdevās.</string>
+    <string name="network_privacy_inline__test_failed">Savienojuma pārbaude neizdevās. Pārskatiet tīkla un starpniekservera iestatījumus.</string>
+    <string name="network_privacy_inline__proxy_not_configured">Starpniekserveris nav iestatīts</string>
+    <string name="network_privacy_inline__proxy_orbot_configured">Orbot iestatīts</string>
+    <string name="network_privacy_inline__proxy_socks5_configured">SOCKS5 iestatīts adresē %1$s:%2$d</string>
+</resources>

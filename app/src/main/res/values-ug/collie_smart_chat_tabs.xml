@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSmartTabs__other">باشقىلار</string>
+    <string name="CollieSmartTabs__edit_catch_all_tab">يىغقۇچ بەتكۈچنى تەھرىرلە</string>
+    <string name="CollieSmartTabs__all_chats_organized">بارلىق پاراڭلار رەتلەندى — ھەر بىر سۆھبەت بەتكۈچلىرىڭىزنىڭ بىرىگە ماس كېلىدۇ.</string>
+    <string name="CollieSmartTabs__catch_all_tab">يىغقۇچ بەتكۈچ</string>
+    <string name="CollieSmartTabs__mode_all_title">بارلىق پاراڭلار</string>
+    <string name="CollieSmartTabs__mode_all_description">ھەمىشە بارلىق پاراڭلار بار بەتكۈچنى كۆرسەت.</string>
+    <string name="CollieSmartTabs__mode_uncategorized_title">پەقەت تۈرگە ئايرىلمىغان پاراڭلار</string>
+    <string name="CollieSmartTabs__mode_uncategorized_description">«بارلىق پاراڭلار» نىڭ ئورنىغا باشقا ھېچقانداق بەتكۈچكە ماس كەلمەيدىغان پاراڭلار بەتكۈچىنى كۆرسەت.</string>
+    <string name="CollieSmartTabs__tab_name">بەتكۈچ نامى</string>
+    <string name="CollieSmartTabs__tab_name_count">%1$d / %2$d</string>
+    <string name="CollieSmartTabs__clear_tab_name">بەتكۈچ نامىنى تازىلا</string>
+    <string name="CollieSmartTabs__save_error">بەتكۈچىڭىزنى ساقلىيالمىدى. قايتا سىناڭ.</string>
+    <string name="CollieSmartTabs__hide_when_empty">بوش بولغاندا بەتكۈچنى يوشۇر</string>
+    <string name="CollieSmartTabs__hide_when_empty_description">بارلىق پاراڭلار باشقا بەتكۈچلىرىڭىزگە كىرگەندە بۇ بەتكۈچنى ئۆزلۈكىدىن يوشۇر.</string>
+    <string name="CollieSmartTabs__unread_only_note">پەقەت ئوقۇلمىغان بەتكۈچلىرى تۈر ھېسابلانمايدۇ، شۇڭا پاراڭلارنى ئوقۇغاندىن كېيىن ئۇلار يوقاپ كەتمەيدۇ.</string>
+    <string name="CollieSmartTabs__shows_every_chat">ھەر بىر پاراڭنى كۆرسىتىدۇ</string>
+    <string name="CollieSmartTabs__uncategorized_hides_when_empty">تۈرگە ئايرىلمىغان پاراڭلار · بوش بولسا يوشۇرۇنىدۇ</string>
+    <string name="CollieSmartTabs__uncategorized_chats">تۈرگە ئايرىلمىغان پاراڭلار</string>
+    <string name="CollieSmartTabs__hidden_zero">يوشۇرۇن (0)</string>
+    <string name="CollieSmartTabs__summary_separator">" · "</string>
+    <string name="CollieSmartTabs__summary_direct">بىۋاسىتە ئۇچۇرلار</string>
+    <string name="CollieSmartTabs__summary_groups">گۇرۇپپىلار</string>
+    <string name="CollieSmartTabs__summary_groups_max">گۇرۇپپىلار (≤ %1$d)</string>
+    <string name="CollieSmartTabs__summary_groups_min">گۇرۇپپىلار (%1$d+)</string>
+    <string name="CollieSmartTabs__summary_groups_range">گۇرۇپپىلار (%1$d–%2$d)</string>
+    <string name="CollieSmartTabs__summary_included">+%1$d كىرگۈزۈلگەن</string>
+    <string name="CollieSmartTabs__summary_excluded">−%1$d كىرگۈزۈلمىگەن</string>
+    <string name="CollieSmartTabs__summary_unread_only">پەقەت ئوقۇلمىغانلار</string>
+    <string name="CollieSmartTabs__automatic_rules">ئاپتوماتىك قائىدىلەر</string>
+    <string name="CollieSmartTabs__advanced_rules">ئالىي قائىدىلەر</string>
+    <string name="CollieSmartTabs__simple_rules">ئاددىي قائىدىلەر</string>
+    <string name="CollieSmartTabs__direct_messages">بىۋاسىتە ئۇچۇرلار</string>
+    <string name="CollieSmartTabs__group_chats">گۇرۇپپا پاراڭلىرى</string>
+    <string name="CollieSmartTabs__groups_none">ھېچنېمە</string>
+    <string name="CollieSmartTabs__groups_all">بارلىق گۇرۇپپىلار</string>
+    <string name="CollieSmartTabs__groups_small">كىچىك گۇرۇپپىلار</string>
+    <string name="CollieSmartTabs__groups_large">چوڭ گۇرۇپپىلار</string>
+    <string name="CollieSmartTabs__groups_custom">ئىختىيارى دائىرە</string>
+    <string name="CollieSmartTabs__up_to">ئەڭ كۆپ</string>
+    <string name="CollieSmartTabs__members">ئەزا</string>
+    <string name="CollieSmartTabs__or_more_members">ياكى ئۇنىڭدىن كۆپ ئەزا</string>
+    <string name="CollieSmartTabs__min">ئەڭ تۆۋەن</string>
+    <string name="CollieSmartTabs__max">ئەڭ يۇقىرى</string>
+    <string name="CollieSmartTabs__error_below_minimum">2 ياكى ئۇنىڭدىن كۆپ ئەزا كىرگۈزۈڭ</string>
+    <string name="CollieSmartTabs__error_min_above_max">ئەڭ تۆۋەن سان ئەڭ يۇقىرى ساندىن چوڭ بولسا بولمايدۇ</string>
+    <plurals name="CollieSmartTabs__matches_d_chats">
+        <item quantity="other">%1$d پاراڭ ماس كەلدى (بىۋاسىتە: %2$d، گۇرۇپپا: %3$d)</item>
+    </plurals>
+    <string name="CollieSmartTabs__always_include">دائىم كىرگۈز</string>
+    <string name="CollieSmartTabs__always_include_description">يۇقىرىدىكى قائىدىلەرگە ماس كەلمىسىمۇ بەلگىلىك پاراڭلارنى كىرگۈز.</string>
+    <string name="CollieSmartTabs__always_exclude">دائىم كىرگۈزمە</string>
+    <string name="CollieSmartTabs__always_exclude_description">يۇقىرىدىكى قائىدىلەرگە ماس كەلسىمۇ بەلگىلىك پاراڭلارنى كىرگۈزمە.</string>
+    <string name="CollieSmartTabs__filters">سۈزگۈچلەر</string>
+</resources>

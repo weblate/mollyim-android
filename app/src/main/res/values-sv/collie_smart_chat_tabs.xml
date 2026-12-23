@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSmartTabs__other">Övrigt</string>
+    <string name="CollieSmartTabs__edit_catch_all_tab">Redigera samlingsflik</string>
+    <string name="CollieSmartTabs__all_chats_organized">Alla chattar är organiserade — varje konversation matchar en av dina flikar.</string>
+    <string name="CollieSmartTabs__catch_all_tab">Samlingsflik</string>
+    <string name="CollieSmartTabs__mode_all_title">Alla chattar</string>
+    <string name="CollieSmartTabs__mode_all_description">Visa alltid en flik med alla chattar.</string>
+    <string name="CollieSmartTabs__mode_uncategorized_title">Endast okategoriserade chattar</string>
+    <string name="CollieSmartTabs__mode_uncategorized_description">Ersätt ”Alla chattar” med en flik för chattar som inte matchar någon annan flik.</string>
+    <string name="CollieSmartTabs__tab_name">Fliknamn</string>
+    <string name="CollieSmartTabs__tab_name_count">%1$d / %2$d</string>
+    <string name="CollieSmartTabs__clear_tab_name">Rensa fliknamn</string>
+    <string name="CollieSmartTabs__save_error">Kunde inte spara din flik. Försök igen.</string>
+    <string name="CollieSmartTabs__hide_when_empty">Dölj flik när den är tom</string>
+    <string name="CollieSmartTabs__hide_when_empty_description">Dölj den här fliken automatiskt när alla chattar täcks av dina andra flikar.</string>
+    <string name="CollieSmartTabs__unread_only_note">Flikar för endast olästa räknas inte som kategorier, så chattar försvinner inte när du läst dem.</string>
+    <string name="CollieSmartTabs__shows_every_chat">Visar alla chattar</string>
+    <string name="CollieSmartTabs__uncategorized_hides_when_empty">Okategoriserade chattar · Döljs när den är tom</string>
+    <string name="CollieSmartTabs__uncategorized_chats">Okategoriserade chattar</string>
+    <string name="CollieSmartTabs__hidden_zero">Dold (0)</string>
+    <string name="CollieSmartTabs__summary_separator">" · "</string>
+    <string name="CollieSmartTabs__summary_direct">Direktmeddelanden</string>
+    <string name="CollieSmartTabs__summary_groups">Grupper</string>
+    <string name="CollieSmartTabs__summary_groups_max">Grupper (≤ %1$d)</string>
+    <string name="CollieSmartTabs__summary_groups_min">Grupper (%1$d+)</string>
+    <string name="CollieSmartTabs__summary_groups_range">Grupper (%1$d–%2$d)</string>
+    <string name="CollieSmartTabs__summary_included">+%1$d inkluderade</string>
+    <string name="CollieSmartTabs__summary_excluded">−%1$d exkluderade</string>
+    <string name="CollieSmartTabs__summary_unread_only">Endast olästa</string>
+    <string name="CollieSmartTabs__automatic_rules">Automatiska regler</string>
+    <string name="CollieSmartTabs__advanced_rules">Avancerade regler</string>
+    <string name="CollieSmartTabs__simple_rules">Enkla regler</string>
+    <string name="CollieSmartTabs__direct_messages">Direktmeddelanden</string>
+    <string name="CollieSmartTabs__group_chats">Gruppchattar</string>
+    <string name="CollieSmartTabs__groups_none">Inga</string>
+    <string name="CollieSmartTabs__groups_all">Alla grupper</string>
+    <string name="CollieSmartTabs__groups_small">Små grupper</string>
+    <string name="CollieSmartTabs__groups_large">Stora grupper</string>
+    <string name="CollieSmartTabs__groups_custom">Anpassat intervall</string>
+    <string name="CollieSmartTabs__up_to">Upp till</string>
+    <string name="CollieSmartTabs__members">medlemmar</string>
+    <string name="CollieSmartTabs__or_more_members">eller fler medlemmar</string>
+    <string name="CollieSmartTabs__min">Min</string>
+    <string name="CollieSmartTabs__max">Max</string>
+    <string name="CollieSmartTabs__error_below_minimum">Ange minst 2 medlemmar</string>
+    <string name="CollieSmartTabs__error_min_above_max">Minsta antal kan inte vara större än största</string>
+    <plurals name="CollieSmartTabs__matches_d_chats">
+        <item quantity="one">Matchar %1$d chatt (direkt: %2$d, grupper: %3$d)</item>
+        <item quantity="other">Matchar %1$d chattar (direkt: %2$d, grupper: %3$d)</item>
+    </plurals>
+    <string name="CollieSmartTabs__always_include">Inkludera alltid</string>
+    <string name="CollieSmartTabs__always_include_description">Inkludera specifika chattar även om de inte matchar reglerna ovan.</string>
+    <string name="CollieSmartTabs__always_exclude">Exkludera alltid</string>
+    <string name="CollieSmartTabs__always_exclude_description">Exkludera specifika chattar även om de matchar reglerna ovan.</string>
+    <string name="CollieSmartTabs__filters">Filter</string>
+</resources>

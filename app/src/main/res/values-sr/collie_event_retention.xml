@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TimerNoticeRetention__title">Обавештења о промени тајмера</string>
+    <string name="TimerNoticeRetention__description">Ово важи само за нова обавештења на овом уређају. Обавештење које искључује тајмер користи претходни тајмер.</string>
+    <string name="TimerNoticeRetention__device_default">Подразумевано на уређају</string>
+    <string name="TimerNoticeRetention__device_default_summary">Подразумевано на уређају · %1$s</string>
+    <string name="TimerNoticeRetention__device_default_short">Подразумевано</string>
+    <string name="TimerNoticeRetention__keep">Задржи обавештења</string>
+    <string name="TimerNoticeRetention__keep_short">Задржи</string>
+    <string name="TimerNoticeRetention__expire">Аутоматски бриши обавештења</string>
+    <string name="TimerNoticeRetention__expire_short">Бриши</string>
+</resources>

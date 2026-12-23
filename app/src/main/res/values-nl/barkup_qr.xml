@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupQr__instructions">Open in Collie Pack “Versleutelde back-ups”. Scan de code op je computer of plak een koppelcode. Verbind alleen met een computer die je vertrouwt.</string>
+    <string name="BarkupQr__scan">QR-code scannen</string>
+    <string name="BarkupQr__stop">Camera sluiten</string>
+    <string name="BarkupQr__camera">Geef toegang tot de camera om een code te scannen, of plak de koppelcode hieronder.</string>
+    <string name="BarkupQr__restore">Terugzetten vanaf computer</string>
+    <string name="BarkupQr__scan_restore">Scan een nieuwe code op je computer. Terugzetten kan de openbare meldingstunnel gebruiken als die aanstaat. Houd je herstelsleutel bij de hand.</string>
+    <string name="BarkupQr__tunnel">Als je niet thuis bent, kunnen versleutelde back-ups ook via %1$s lopen.</string>
+</resources>

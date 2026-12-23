@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSwipeToReply__title">جاۋاب قايتۇرۇش ئۈچۈن سۈرۈش</string>
+    <string name="CollieSwipeToReply__left">سولغا سۈرۈش</string>
+    <string name="CollieSwipeToReply__right">ئوڭغا سۈرۈش</string>
+    <string name="CollieSwipeToReply__left_short">سول</string>
+    <string name="CollieSwipeToReply__right_short">ئوڭ</string>
+</resources>

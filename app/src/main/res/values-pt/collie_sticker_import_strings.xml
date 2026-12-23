@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StickerImport_create">Criar pacote de autocolantes</string>
+    <string name="StickerImport_title">Nome do pacote</string>
+    <string name="StickerImport_author">Autor</string>
+    <string name="StickerImport_emoji">Emoji para o autocolante %1$d</string>
+    <string name="StickerImport_publish">Enviar pacote</string>
+    <string name="StickerImport_uploading">A enviar pacote de autocolantes…</string>
+    <string name="StickerImport_created">Pacote de autocolantes enviado.</string>
+    <string name="StickerImport_failed">Não foi possível enviar o pacote de autocolantes. Tente novamente.</string>
+    <string name="StickerImport_invalid_selection">Não foi possível usar as imagens selecionadas. Escolha até 200 imagens PNG ou WebP estáticas.</string>
+</resources>

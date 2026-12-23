@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StickerImport_create">Δημιουργία πακέτου αυτοκόλλητων</string>
+    <string name="StickerImport_title">Όνομα πακέτου</string>
+    <string name="StickerImport_author">Δημιουργός</string>
+    <string name="StickerImport_emoji">Emoji για το αυτοκόλλητο %1$d</string>
+    <string name="StickerImport_publish">Μεταφόρτωση πακέτου</string>
+    <string name="StickerImport_uploading">Μεταφόρτωση πακέτου αυτοκόλλητων…</string>
+    <string name="StickerImport_created">Το πακέτο μεταφορτώθηκε.</string>
+    <string name="StickerImport_failed">Αποτυχία μεταφόρτωσης πακέτου. Ξαναπροσπάθησε.</string>
+    <string name="StickerImport_invalid_selection">Δεν ήταν δυνατή η χρήση των επιλεγμένων εικόνων. Επίλεξε έως 200 στατικές εικόνες PNG ή WebP.</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieHowlDebugLog__upload_action">Invio crittografato</string>
+    <string name="CollieHowlDebugLog__dialog_title">Invio crittografato del log di debug</string>
+    <string name="CollieHowlDebugLog__dialog_message">Il log di debug depurato viene compresso con gzip e crittografato su questo dispositivo con age v1 (X25519) prima di essere inviato a un server di raccolta Collie Howl configurato (max 5 MiB).</string>
+    <string name="CollieHowlDebugLog__endpoint_hint">URL server di raccolta (HTTPS)</string>
+    <string name="CollieHowlDebugLog__recipient_hint">Chiave pubblica destinatario age (age1…)</string>
+    <string name="CollieHowlDebugLog__key_id_hint">ID chiave (opzionale; usa destinatario)</string>
+    <string name="CollieHowlDebugLog__upload_confirm">Crittografa e invia</string>
+    <string name="CollieHowlDebugLog__receipt_title">Log di debug crittografato inviato</string>
+    <string name="CollieHowlDebugLog__receipt_subtitle">Scade %1$s · %2$s</string>
+    <string name="CollieHowlDebugLog__copy_id">Copia ID</string>
+    <string name="CollieHowlDebugLog__copy_receipt">Copia dettagli</string>
+    <string name="CollieHowlDebugLog__clipboard_id_label">ID ricevuta log di debug Howl</string>
+    <string name="CollieHowlDebugLog__clipboard_details_label">Ricevuta log di debug Howl</string>
+    <string name="CollieHowlDebugLog__error_invalid_config">Inserisci un URL HTTPS valido, una chiave pubblica destinatario age1… e un ID chiave.</string>
+    <string name="CollieHowlDebugLog__error_too_large">Il log di debug crittografato supera il limite di 5 MiB. Salvalo o condividilo localmente.</string>
+    <string name="CollieHowlDebugLog__error_redirect">Invio rifiutato perché l’URL ha restituito un reindirizzamento HTTP.</string>
+    <string name="CollieHowlDebugLog__error_rate_limited">Troppi invii ravvicinati verso il server di raccolta. Attendi e riprova.</string>
+    <string name="CollieHowlDebugLog__error_quota">Spazio esaurito sul server di raccolta. Salva o condividi il log localmente.</string>
+    <string name="CollieHowlDebugLog__error_network">Impossibile raggiungere il server di raccolta con le impostazioni di rete di Collie. Riprova.</string>
+    <string name="CollieHowlDebugLog__error_upload">Invio crittografato del log di debug non riuscito. Controlla i dati del server e riprova.</string>
+</resources>

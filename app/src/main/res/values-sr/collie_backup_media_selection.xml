@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupMediaSelection__title">Изаберите медије за ову резервну копију</string>
+    <string name="BackupMediaSelection__description">Текст порука, описи, налепнице и позадине ћаскања се чувају. Изузети прилози порука биће приказани као недоступни након враћања.</string>
+    <string name="BackupMediaSelection__none_selected">Све наведене категорије медија биће изузете из ове резервне копије.</string>
+    <string name="BackupMediaSelection__photos">Фотографије и прегледи слика</string>
+    <string name="BackupMediaSelection__videos">Видео записи</string>
+    <string name="BackupMediaSelection__audio">Аудио и гласовне поруке</string>
+    <string name="BackupMediaSelection__files">Остале датотеке</string>
+    <string name="BackupMediaSelection__connection_changed">Barkup веза је промењена. Поново отворите Barkup да покренете резервну копију.</string>
+    <string name="BackupMediaSelection__queueing">Припрема копије…</string>
+    <string name="BackupMediaSelection__rotation_in_progress">Кључ за опоравак резервне копије се ажурира. Пробајте поново када се ажурирање заврши.</string>
+    <string name="BackupMediaSelection__queue_failed">Није могуће додати резервну копију у ред. Пробајте поново.</string>
+</resources>

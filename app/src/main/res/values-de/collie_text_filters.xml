@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TextFiltersDialog__title">Textfilter</string>
+    <string name="TextFiltersDialog__description">Passende Nachrichten werden im offenen Chat eingeklappt, bis du sie anzeigst. Ihr Text kann weiterhin in Suche, Benachrichtigungen, Chat-Vorschauen und Antworten erscheinen, die sie zitieren.</string>
+    <string name="TextFiltersDialog__add_label">Wort oder Phrase hinzufügen</string>
+    <string name="TextFiltersDialog__add_placeholder">z. B. Spoiler</string>
+    <string name="TextFiltersDialog__add_button">Hinzufügen</string>
+    <string name="TextFiltersDialog__add_button_disabled_state">Gib zuerst ein Wort oder eine Phrase ein</string>
+    <string name="TextFiltersDialog__duplicate_notice">Bereits hinzugefügt</string>
+    <plurals name="TextFiltersDialog__active_header">
+        <item quantity="one">Aktiver Filter (%d)</item>
+        <item quantity="other">Aktive Filter (%d)</item>
+    </plurals>
+    <string name="TextFiltersDialog__empty_state">Noch keine Filter. Füge oben ein Wort oder eine Phrase hinzu.</string>
+    <string name="TextFiltersDialog__clear_all">Alles entfernen</string>
+    <string name="TextFiltersDialog__remove_rule_cd">Filter %1$s entfernen</string>
+    <string name="TextFiltersDialog__remove_rule_action">Filter entfernen</string>
+    <string name="TextFiltersDialog__edit_as_plain_text">Als Klartext bearbeiten</string>
+    <string name="TextFiltersDialog__plain_text_hint">Ein Wort oder eine Phrase pro Zeile</string>
+    <string name="TextFiltersDialog__plain_text_expanded_state">Ausgeklappt</string>
+    <string name="TextFiltersDialog__plain_text_collapsed_state">Eingeklappt</string>
+    <string name="TextFiltersDialog__inherited_global_title">Auch aus globalen Filtern aktiv</string>
+    <string name="TextFiltersDialog__inherited_global_description">Schreibgeschützte Regeln aus den Collie-Einstellungen.</string>
+    <string name="TextFiltersDialog__inherited_rule_cd">Globaler Filter %1$s (schreibgeschützt)</string>
+    <string name="TextFiltersDialog__save">Speichern</string>
+    <string name="TextFiltersDialog__rules">Wörter und Phrasen</string>
+    <string name="ChatTextFiltersRow__description">Filter für diesen Chat auf diesem Gerät hinzufügen.</string>
+    <string name="ChatTextFiltersRow__off">Aus</string>
+    <plurals name="ChatTextFiltersRow__active_count">
+        <item quantity="one">%d Filter</item>
+        <item quantity="other">%d Filter</item>
+    </plurals>
+    <string name="ConversationTextFilters__reveal">Gefilterte Nachricht anzeigen</string>
+    <string name="ConversationTextFilters__hide_again">Wieder ausblenden</string>
+</resources>

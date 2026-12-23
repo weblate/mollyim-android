@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieDebugLog__info_banner">Sábháil cóip de do logchomhad dífhabhtaithe. Is féidir leat é a chomhroinnt le tacaíocht Collie más mian leat.</string>
+    <string name="CollieDebugLog__open_support">Oscail tacaíocht Collie</string>
+    <string name="CollieDebugLog__save_button">Sábháil logchomhad dífhabhtaithe</string>
+    <string name="CollieDebugLog__share_button">Comhroinn</string>
+    <string name="CollieDebugLog__saved_title">Sábháladh an logchomhad dífhabhtaithe</string>
+    <string name="CollieDebugLog__saved_subtitle">%1$s · %2$s</string>
+    <string name="CollieDebugLog__open_file">Oscail</string>
+    <string name="CollieDebugLog__copy_name">Cóipeáil ainm</string>
+    <string name="CollieDebugLog__copied">Cóipeáilte</string>
+    <string name="CollieDebugLog__error_save">Níorbh fhéidir an logchomhad dífhabhtaithe a shábháil. Triail arís.</string>
+    <string name="CollieDebugLog__error_share">Níorbh fhéidir an logchomhad dífhabhtaithe a ullmhú le comhroinnt. Triail arís.</string>
+    <string name="CollieDebugLog__error_no_text_viewer">Níl aon aip suiteáilte chun comhaid téacs a oscailt.</string>
+    <string name="CollieDebugLog__error_no_browser">Níl aon bhrabhsálaí suiteáilte chun tacaíocht Collie a oscailt.</string>
+    <string name="CollieDebugLog__dismiss_error">Ruaig</string>
+    <string name="CollieDebugLog__share_chooser_title">Comhroinn an logchomhad dífhabhtaithe</string>
+    <string name="CollieDebugLog__email_chooser_title">Seol ríomhphost tacaíochta</string>
+    <string name="CollieDebugLog__clipboard_label">Ainm an logchomhaid dífhabhtaithe</string>
+    <string name="CollieDebugLog__self_verification_title">Níl Fíorú Uathoibríoch Eochracha ar fáil faoi láthair</string>
+    <string name="CollieDebugLog__self_verification_body">Níorbh fhéidir le Fíorú Uathoibríoch Eochracha críochnú ar an ngléas seo. Oscail do logchomhad dífhabhtaithe áitiúil chun sonraí diagnóiseacha a fheiceáil, nó déan teagmháil le tacaíocht Collie le haghaidh cabhrach.</string>
+    <string name="CollieDebugLog__open_debug_log">Oscail logchomhad dífhabhtaithe</string>
+    <string name="CollieDebugLog__no_thanks">Ní gá</string>
+    <string name="CollieDebugLog__contact_support_title">Logchomhad dífhabhtaithe</string>
+    <string name="CollieDebugLog__contact_support_body">Sábháil cóip de do logchomhad dífhabhtaithe. Is féidir leat é a chomhroinnt le tacaíocht Collie más mian leat.</string>
+    <string name="CollieDebugLog__help_include_local_log_note">Fanann an logchomhad dífhabhtaithe ar an ngléas seo go dtí go gcomhroinneann tú é.</string>
+    <string name="CollieDebugLog__help_email_debug_log_attached">Logchomhad dífhabhtaithe ceangailte: %1$s</string>
+    <string name="CollieDebugLog__help_could_not_prepare_log">Níorbh fhéidir an logchomhad dífhabhtaithe a ullmhú. Is féidir leat é a shábháil ó Cabhair &gt; Logchomhad dífhabhtaithe.</string>
+</resources>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSmartTabs__other">Egyéb</string>
+    <string name="CollieSmartTabs__edit_catch_all_tab">Gyűjtőfül szerkesztése</string>
+    <string name="CollieSmartTabs__all_chats_organized">Minden csevegés rendszerezve van — minden beszélgetés szerepel valamelyik füleden.</string>
+    <string name="CollieSmartTabs__catch_all_tab">Gyűjtőfül</string>
+    <string name="CollieSmartTabs__mode_all_title">Összes csevegés</string>
+    <string name="CollieSmartTabs__mode_all_description">Mindig jelenjen meg egy fül minden csevegéssel.</string>
+    <string name="CollieSmartTabs__mode_uncategorized_title">Csak kategorizálatlan csevegések</string>
+    <string name="CollieSmartTabs__mode_uncategorized_description">Az „Összes csevegés” cseréje egy fülre a más fülekbe nem tartozó csevegésekhez.</string>
+    <string name="CollieSmartTabs__tab_name">Fül neve</string>
+    <string name="CollieSmartTabs__tab_name_count">%1$d / %2$d</string>
+    <string name="CollieSmartTabs__clear_tab_name">Fül nevének törlése</string>
+    <string name="CollieSmartTabs__save_error">Nem sikerült menteni a fület. Próbáld újra.</string>
+    <string name="CollieSmartTabs__hide_when_empty">Fül elrejtése, ha üres</string>
+    <string name="CollieSmartTabs__hide_when_empty_description">Automatikusan elrejti ezt a fület, ha minden csevegést lefednek a többi füleid.</string>
+    <string name="CollieSmartTabs__unread_only_note">A csak olvasatlanokat mutató fülek nem számítanak kategóriának, így a csevegések nem tűnnek el elolvasás után.</string>
+    <string name="CollieSmartTabs__shows_every_chat">Minden csevegést mutat</string>
+    <string name="CollieSmartTabs__uncategorized_hides_when_empty">Kategorizálatlan csevegések · Üresen elrejtve</string>
+    <string name="CollieSmartTabs__uncategorized_chats">Kategorizálatlan csevegések</string>
+    <string name="CollieSmartTabs__hidden_zero">Rejtett (0)</string>
+    <string name="CollieSmartTabs__summary_separator">" · "</string>
+    <string name="CollieSmartTabs__summary_direct">Közvetlen üzenetek</string>
+    <string name="CollieSmartTabs__summary_groups">Csoportok</string>
+    <string name="CollieSmartTabs__summary_groups_max">Csoportok (≤ %1$d)</string>
+    <string name="CollieSmartTabs__summary_groups_min">Csoportok (%1$d+)</string>
+    <string name="CollieSmartTabs__summary_groups_range">Csoportok (%1$d–%2$d)</string>
+    <string name="CollieSmartTabs__summary_included">+%1$d felvéve</string>
+    <string name="CollieSmartTabs__summary_excluded">−%1$d kizárva</string>
+    <string name="CollieSmartTabs__summary_unread_only">Csak olvasatlan</string>
+    <string name="CollieSmartTabs__automatic_rules">Automatikus szabályok</string>
+    <string name="CollieSmartTabs__advanced_rules">Haladó szabályok</string>
+    <string name="CollieSmartTabs__simple_rules">Egyszerű szabályok</string>
+    <string name="CollieSmartTabs__direct_messages">Közvetlen üzenetek</string>
+    <string name="CollieSmartTabs__group_chats">Csoportos csevegések</string>
+    <string name="CollieSmartTabs__groups_none">Egyik sem</string>
+    <string name="CollieSmartTabs__groups_all">Összes csoport</string>
+    <string name="CollieSmartTabs__groups_small">Kis csoportok</string>
+    <string name="CollieSmartTabs__groups_large">Nagy csoportok</string>
+    <string name="CollieSmartTabs__groups_custom">Egyéni tartomány</string>
+    <string name="CollieSmartTabs__up_to">Legfeljebb</string>
+    <string name="CollieSmartTabs__members">tag</string>
+    <string name="CollieSmartTabs__or_more_members">vagy több tag</string>
+    <string name="CollieSmartTabs__min">Min.</string>
+    <string name="CollieSmartTabs__max">Max.</string>
+    <string name="CollieSmartTabs__error_below_minimum">Adj meg legalább 2 tagot</string>
+    <string name="CollieSmartTabs__error_min_above_max">A minimum nem lehet nagyobb a maximumnál</string>
+    <plurals name="CollieSmartTabs__matches_d_chats">
+        <item quantity="one">%1$d csevegésre illeszkedik (közvetlen: %2$d, csoport: %3$d)</item>
+        <item quantity="other">%1$d csevegésre illeszkedik (közvetlen: %2$d, csoport: %3$d)</item>
+    </plurals>
+    <string name="CollieSmartTabs__always_include">Mindig felvenni</string>
+    <string name="CollieSmartTabs__always_include_description">Bizonyos csevegések felvétele akkor is, ha nem felelnek meg a fenti szabályoknak.</string>
+    <string name="CollieSmartTabs__always_exclude">Mindig kizárni</string>
+    <string name="CollieSmartTabs__always_exclude_description">Bizonyos csevegések kizárása akkor is, ha megfelelnek a fenti szabályoknak.</string>
+    <string name="CollieSmartTabs__filters">Szűrők</string>
+</resources>

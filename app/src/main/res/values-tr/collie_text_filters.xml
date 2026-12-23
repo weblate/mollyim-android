@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TextFiltersDialog__title">Metin filtreleri</string>
+    <string name="TextFiltersDialog__description">Eşleşen mesajlar, sen açana kadar açık sohbette daraltılır. Metinleri aramada, bildirimlerde, sohbet önizlemelerinde ve onları alıntılayan yanıtlarda görünmeye devam edebilir.</string>
+    <string name="TextFiltersDialog__add_label">Kelime veya ifade ekle</string>
+    <string name="TextFiltersDialog__add_placeholder">ör. spoiler</string>
+    <string name="TextFiltersDialog__add_button">Ekle</string>
+    <string name="TextFiltersDialog__add_button_disabled_state">Önce bir kelime veya ifade gir</string>
+    <string name="TextFiltersDialog__duplicate_notice">Zaten eklendi</string>
+    <plurals name="TextFiltersDialog__active_header">
+        <item quantity="one">Etkin filtre (%d)</item>
+        <item quantity="other">Etkin filtre (%d)</item>
+    </plurals>
+    <string name="TextFiltersDialog__empty_state">Henüz filtre yok. Yukarıdan bir kelime veya ifade ekle.</string>
+    <string name="TextFiltersDialog__clear_all">Tümünü temizle</string>
+    <string name="TextFiltersDialog__remove_rule_cd">%1$s filtresini kaldır</string>
+    <string name="TextFiltersDialog__remove_rule_action">Filtreyi kaldır</string>
+    <string name="TextFiltersDialog__edit_as_plain_text">Düz metin olarak düzenle</string>
+    <string name="TextFiltersDialog__plain_text_hint">Satır başına bir kelime veya ifade</string>
+    <string name="TextFiltersDialog__plain_text_expanded_state">Genişletildi</string>
+    <string name="TextFiltersDialog__plain_text_collapsed_state">Daraltıldı</string>
+    <string name="TextFiltersDialog__inherited_global_title">Genel filtrelerden de etkin</string>
+    <string name="TextFiltersDialog__inherited_global_description">Collie ayarlarında yönetilen salt okunur kurallar.</string>
+    <string name="TextFiltersDialog__inherited_rule_cd">Genel filtre %1$s (salt okunur)</string>
+    <string name="TextFiltersDialog__save">Kaydet</string>
+    <string name="TextFiltersDialog__rules">Kelimeler ve ifadeler</string>
+    <string name="ChatTextFiltersRow__description">Bu cihazda bu sohbet için filtreler ekle.</string>
+    <string name="ChatTextFiltersRow__off">Kapalı</string>
+    <plurals name="ChatTextFiltersRow__active_count">
+        <item quantity="one">%d filtre</item>
+        <item quantity="other">%d filtre</item>
+    </plurals>
+    <string name="ConversationTextFilters__reveal">Filtrelenen mesajı göster</string>
+    <string name="ConversationTextFilters__hide_again">Tekrar gizle</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieLog__title">سجل المشروع</string>
+    <string name="CollieWhatsNew__tab_this_update">هذا التحديث</string>
+    <string name="CollieWhatsNew__tab_project_log">سجل المشروع</string>
+    <string name="CollieWhatsNew__see_project_log">عرض جميع التغييرات</string>
+    <string name="CollieLog__intro">التغييرات في هذا التطبيق، الأحدث أولًا.</string>
+    <string name="CollieLog__development_build">نسخة تطويرية</string>
+    <string name="CollieLog__unavailable">ملاحظات الإصدار لهذه النسخة غير متاحة.</string>
+    <string name="CollieLog__no_changes">لم تُدرَج أي تغييرات لهذه النسخة.</string>
+    <string name="CollieLog__your_version">إصدارك</string>
+    <plurals name="CollieLog__changes">
+        <item quantity="zero">%1$d تغيير</item>
+        <item quantity="one">تغيير واحد</item>
+        <item quantity="two">تغييران</item>
+        <item quantity="few">%1$d تغييرات</item>
+        <item quantity="many">%1$d تغييرًا</item>
+        <item quantity="other">%1$d تغيير</item>
+    </plurals>
+    <string name="CollieLog__expand">إظهار التغييرات</string>
+    <string name="CollieLog__collapse">إخفاء التغييرات</string>
+    <string name="CollieLog__details_on_github">التفاصيل على GitHub</string>
+    <string name="CollieLog__links_note">تُفتَح التفاصيل على GitHub في متصفحك، وهو لا يستخدم بروكسي Collie.</string>
+    <string name="CollieLog__topic_setup">الإعداد</string>
+    <string name="CollieLog__topic_push">إشعارات فورية</string>
+    <string name="CollieLog__topic_notifications">الإشعارات</string>
+    <string name="CollieLog__topic_backups">النُسخ الاحتياطية</string>
+    <string name="CollieLog__topic_privacy">الخصوصية</string>
+    <string name="CollieLog__topic_security">الأمان</string>
+    <string name="CollieLog__topic_updates">التحديثات</string>
+    <string name="CollieLog__topic_settings">الإعدادات</string>
+    <string name="CollieLog__topic_devices">الأجهزة المُرتبِطة</string>
+    <string name="CollieLog__topic_look">المظهر</string>
+    <string name="CollieLog__topic_signal">سيجنال</string>
+    <string name="CollieLog__topic_fixes">الإصلاحات</string>
+</resources>

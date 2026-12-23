@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StorageShare_no_selected_items_can_be_shared">Tidak ada item yang dipilih yang dapat dibagikan.</string>
+    <string name="StorageShare_some_selected_items_can_be_shared">Hanya %1$d dari %2$d item yang dipilih yang dapat dibagikan.</string>
+    <string name="StorageShare_share">Bagikan</string>
+</resources>

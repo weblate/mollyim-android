@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ManageStorageSettings__expire_timer_notices">Eliminar avisos de cambio de temporizador</string>
+    <string name="ManageStorageSettings__expire_timer_notices_description">En este dispositivo, los avisos nuevos caducan según el temporizador que anuncian. Los que desactivan el temporizador usan el anterior. Puedes cambiarlo en cada chat.</string>
+</resources>

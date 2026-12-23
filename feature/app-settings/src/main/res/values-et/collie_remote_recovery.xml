@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RemoteRecoverySettings__title">Kauglukustamine ja -kustutamine</string>
+    <string name="RemoteRecoverySettings__summary">Lukusta Collie või kustuta selle andmed oma arvutist.</string>
+    <string name="RemoteRecoverySettings__description">Kui kaotad selle telefoni, kasuta arvutis Collie Packi, et Collie lukustada või kõik selle andmed kustutada. See töötab ka pärast telefoni lahtiühendamist Signalist.</string>
+    <string name="RemoteRecoverySettings__auth_prompt">Ava lukust, et muuta kauglukustamist ja -kustutamist</string>
+    <string name="RemoteRecoverySettings__scan">Skanni Collie Packi kood</string>
+    <string name="RemoteRecoverySettings__scan_summary">Ava Collie Packis Kauglukustamine ja -kustutamine ja vali Lisa telefon.</string>
+    <string name="RemoteRecoverySettings__enter_key">Sisesta hoopis kood</string>
+    <string name="RemoteRecoverySettings__key_dialog_title">Collie Packi kood</string>
+    <string name="RemoteRecoverySettings__key_dialog_label">Kood</string>
+    <string name="RemoteRecoverySettings__invalid_key">See pole Collie Packi kood.</string>
+    <string name="RemoteRecoverySettings__key_dialog_action">Seo</string>
+    <string name="RemoteRecoverySettings__old_pairing">See telefon kasutab endiselt varasemat seadistust. Seo see uuesti, et see asendada.</string>
+    <string name="RemoteRecoverySettings__status_choose">Seotud. Vali, mida su arvuti teha saab.</string>
+    <string name="RemoteRecoverySettings__status_address">Tõukerakenduselt aadressi ootamine.</string>
+    <string name="RemoteRecoverySettings__status_approve">Kinnita see telefon Collie Packis. Kontrolli, et seal oleks sama telefonikood.</string>
+    <string name="RemoteRecoverySettings__status_ready">Valmis</string>
+    <string name="RemoteRecoverySettings__status_title">Staatus</string>
+    <string name="RemoteRecoverySettings__phone_code">Telefonikood</string>
+    <string name="RemoteRecoverySettings__computer_code">Arvutikood</string>
+    <string name="RemoteRecoverySettings__lock_title">Kauglukustamine</string>
+    <string name="RemoteRecoverySettings__lock_summary">Lukusta Collie. Sinu salasõna avab selle uuesti.</string>
+    <string name="RemoteRecoverySettings__lock_requires_passphrase">Lülita esmalt privaatsussätetes sisse salasõnalukk.</string>
+    <string name="RemoteRecoverySettings__erase_title">Kaugkustutamine</string>
+    <string name="RemoteRecoverySettings__erase_summary">Kustuta kõik Collie andmed sellest telefonist jäädavalt.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_title">Kas lubada kaugkustutamine?</string>
+    <string name="RemoteRecoverySettings__erase_confirm_body">Sinu arvuti saab kustutada kõik Collie sõnumid, võtmed ja sätted sellest telefonist siin küsimata. Seda ei saa tagasi võtta. Signali varukoopia on eraldi ja seda ei tehta sinu eest.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_action">Luba</string>
+    <string name="RemoteRecoverySettings__copy_details">Kopeeri sidumisandmed</string>
+    <string name="RemoteRecoverySettings__copy_details_summary">Kleebi need Collie Packi, kui telefon sinna ei ilmu.</string>
+    <string name="RemoteRecoverySettings__copied">Kopeeritud</string>
+    <string name="RemoteRecoverySettings__remove">Eemalda sidumine</string>
+    <string name="RemoteRecoverySettings__remove_confirm_title">Kas eemaldada sidumine?</string>
+    <string name="RemoteRecoverySettings__remove_confirm_body">Sinu arvuti ei saa enam Collie’t selles telefonis lukustada ega selle andmeid kustutada.</string>
+    <string name="RemoteRecoverySettings__remove_confirm_action">Eemalda</string>
+    <string name="RemoteRecoverySettings__delivery_note">Käsud saabuvad, kui telefon on võrgus. Collie Pack näitab, et käsk saadeti, kuid mitte seda, kas telefon selle täitis. Tühistatud kustutamine võib siiski käivituda umbes 6 tunni jooksul, kui see oli juba saadetud.</string>
+    <string name="RemoteRecoverySettings__scan_instructions">Skanni kood, mida Collie Pack näitab jaotises Kauglukustamine ja -kustutamine.</string>
+    <string name="RemoteRecoverySettings__error_no_push">Seadista Collie’s esmalt tõuketeavitused.</string>
+    <string name="RemoteRecoverySettings__error_no_account">Registreeri või ühenda Signal selles telefonis esmalt.</string>
+    <string name="RemoteRecoverySettings__error_save_failed">Muudatust ei saanud salvestada. Proovi uuesti.</string>
+</resources>

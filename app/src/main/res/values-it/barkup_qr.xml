@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupQr__instructions">In Collie Pack apri Backup crittografati. Scansiona il codice sul computer o incolla un invito di abbinamento. Collegati solo a un computer di cui ti fidi.</string>
+    <string name="BarkupQr__scan">Scansiona codice QR</string>
+    <string name="BarkupQr__stop">Chiudi fotocamera</string>
+    <string name="BarkupQr__camera">Consenti l’accesso alla fotocamera per scansionare il codice o incolla l’invito qui sotto.</string>
+    <string name="BarkupQr__restore">Ripristina da computer</string>
+    <string name="BarkupQr__scan_restore">Scansiona un nuovo codice sul computer. Se attivo, il ripristino può usare il suo tunnel di notifica pubblico. Tieni a portata di mano la chiave di ripristino.</string>
+    <string name="BarkupQr__tunnel">Fuori casa, i backup crittografati possono passare anche attraverso %1$s.</string>
+</resources>

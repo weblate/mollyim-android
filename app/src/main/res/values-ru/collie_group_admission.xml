@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupAdmission__refresh_membership">Проверить состав</string>
+    <string name="MessageRequestBottomView_group_admission_checking">По вашим настройкам приглашений эта группа отложена до проверки участников. Проверьте состав, чтобы увидеть, кто в ней, прежде чем вступать.</string>
+    <string name="MessageRequestBottomView_group_admission_review">По вашим настройкам приглашений эта группа отложена для проверки. Примите приглашение, чтобы вступить и показать своё имя и фото её участникам.</string>
+</resources>

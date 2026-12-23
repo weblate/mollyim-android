@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="SettingsImport__prune">ستُحذف الرسائل الأقدم من %1$s يومًا في التنظيف التلقائي التالي.</string>
+    <string name="SettingsImport__direct">ستتصل البيانات مباشرة دون بروكسي.</string>
+    <string name="SettingsImport__orbot">ستُوجَّه البيانات فورًا عبر Orbot. تحقّق من أنه يعمل.</string>
+    <string name="SettingsImport__socks">ستُوجَّه البيانات فورًا عبر %1$s:%2$s. تحقّق من أن البروكسي يعمل.</string>
+    <string name="SettingsImport__delivery">سينتقل توصيل الإشعارات إلى %1$s. تحقّق من اتصالك بعد الاستيراد.</string>
+    <string name="SettingsImport__round_sync">ستشغّل النسخ الاحتياطية مهمة Round Sync على هذا الهاتف.</string>
+    <string name="SettingsImport__round_sync_setup">ثبّت Round Sync واختر مهمة محلية لبدء المزامنة.</string>
+    <string name="SettingsImport__wipe_logs">ستُحذف سجلات الأخطاء الحالية.</string>
+    <string name="SettingsImport__backup_auth">لن يُطلب قفل شاشة الهاتف للوصول إلى مفتاح النسخ الاحتياطي بعد الآن.</string>
+    <string name="SettingsImport__biometrics">سيُوقَف قفل الشاشة بالقياسات الحيوية.</string>
+    <string name="SettingsImport__dormant">ستبقى هذه السياسة خاملة حتى تفعّل القفل بعبارة المرور على هذا الهاتف.</string>
+    <string name="SettingsImport__translation">ستشارك الترجمة نص الدردشة مع مزوّد الترجمة المعتمد على هذا الهاتف.</string>
+    <string name="SettingsImport__on_demand">يغيّر موعد بدء محرك المكالمات.</string>
+    <string name="SettingsImport__enable_calls">يعيد تفعيل المكالمات على هذا الجهاز. أكّد رغبتك في رفع تقييد المكالمات.</string>
+    <string name="SettingsImport__allow_calls">يسمح بالمكالمات الواردة ويُنهي أي مكالمة جارية. أكّد رغبتك في منح هذا الإذن.</string>
+    <string name="SettingsImport__end_call">يؤدي تغيير أذونات المكالمات إلى إنهاء أي مكالمة جارية.</string>
+</resources>

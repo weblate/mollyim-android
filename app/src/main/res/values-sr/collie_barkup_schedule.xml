@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupSchedule__title">Распоред и потрошња података</string>
+    <string name="BarkupSchedule__chip_unmetered">Само неограничено</string>
+    <string name="BarkupSchedule__chip_charging">Током пуњења</string>
+    <string name="BarkupSchedule__chip_hours">Време копирања</string>
+    <string name="BarkupSchedule__advanced">Напредни услови</string>
+    <string name="BarkupSchedule__start">Од %1$s</string>
+    <string name="BarkupSchedule__end">До %1$s</string>
+    <string name="BarkupSchedule__local">Сачекај нову локалну резервну копију</string>
+    <string name="BarkupSchedule__vpn">Дозволи VPN са ограничењем преко неограниченог Wi-Fi-ја</string>
+    <string name="BarkupSchedule__manual">Ручне резервне копије и даље поштују ограничења података и чекају да се локалне резервне копије заврше.</string>
+    <string name="BarkupSchedule__waiting_window">Чекање на време за резервну копију</string>
+    <string name="BarkupSchedule__waiting_local">Чекање на локалну резервну копију</string>
+    <string name="BarkupSchedule__waiting_power">Чекање на пуњач</string>
+    <string name="BarkupSchedule__waiting_network">Чекање на везу</string>
+    <string name="BarkupSchedule__waiting_metered">Чекање на неограничену везу</string>
+</resources>

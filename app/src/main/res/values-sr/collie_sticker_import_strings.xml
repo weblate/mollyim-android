@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StickerImport_create">Направи пакет налепница</string>
+    <string name="StickerImport_title">Назив пакета</string>
+    <string name="StickerImport_author">Аутор</string>
+    <string name="StickerImport_emoji">Емоџи за налепницу %1$d</string>
+    <string name="StickerImport_publish">Отпреми пакет</string>
+    <string name="StickerImport_uploading">Отпремање пакета налепница…</string>
+    <string name="StickerImport_created">Пакет налепница је отпремљен.</string>
+    <string name="StickerImport_failed">Није могуће отпремити пакет налепница. Пробајте поново.</string>
+    <string name="StickerImport_invalid_selection">Није могуће користити изабране слике. Изаберите до 200 непокретних PNG или WebP слика.</string>
+</resources>

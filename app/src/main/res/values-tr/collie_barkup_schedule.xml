@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupSchedule__title">Zamanlama ve veri kullanımı</string>
+    <string name="BarkupSchedule__chip_unmetered">Yalnızca kotasız</string>
+    <string name="BarkupSchedule__chip_charging">Şarjdayken</string>
+    <string name="BarkupSchedule__chip_hours">Yedekleme saatleri</string>
+    <string name="BarkupSchedule__advanced">Gelişmiş koşullar</string>
+    <string name="BarkupSchedule__start">Başlangıç: %1$s</string>
+    <string name="BarkupSchedule__end">Bitiş: %1$s</string>
+    <string name="BarkupSchedule__local">Yeni bir yerel yedek bekle</string>
+    <string name="BarkupSchedule__vpn">Kotasız Wi-Fi üzerinde kotalı VPN\'e izin ver</string>
+    <string name="BarkupSchedule__manual">El ile yedeklemeler yine veri sınırlarına uyar ve yerel yedeklerin bitmesini bekler.</string>
+    <string name="BarkupSchedule__waiting_window">Yedekleme saatleri bekleniyor</string>
+    <string name="BarkupSchedule__waiting_local">Yerel yedek bekleniyor</string>
+    <string name="BarkupSchedule__waiting_power">Şarj bekleniyor</string>
+    <string name="BarkupSchedule__waiting_network">Bağlantı bekleniyor</string>
+    <string name="BarkupSchedule__waiting_metered">Kotasız bağlantı bekleniyor</string>
+</resources>

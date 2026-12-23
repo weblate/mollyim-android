@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__privacy">Quyền riêng tư</string>
+    <string name="GroupPrivacySettings__title">Nhóm</string>
+    <string name="GroupPrivacySettings__summary">Chọn lượt thêm vào nhóm mới của ai cần bạn duyệt trên thiết bị này.</string>
+    <string name="GroupPrivacySettings__who_can_add">Ai có thể thêm tôi không cần duyệt?</string>
+    <string name="GroupPrivacySettings__signal_default">Hành vi mặc định của Signal</string>
+    <string name="GroupPrivacySettings__signal_default_description">Dùng các kiểm tra thông thường của Signal cho người và nhóm bạn tin tưởng.</string>
+    <string name="GroupPrivacySettings__contacts">Danh bạ trên thiết bị này</string>
+    <string name="GroupPrivacySettings__contacts_description">Cho phép người lưu trong danh bạ thiết bị này thêm bạn. Lượt thêm khác cần bạn duyệt.</string>
+    <string name="GroupPrivacySettings__selected">Chỉ những người tôi chọn</string>
+    <string name="GroupPrivacySettings__selected_description">Chỉ cho phép những người trong danh sách dưới thêm bạn. Mọi người khác cần bạn duyệt.</string>
+    <string name="GroupPrivacySettings__ask">Hỏi mỗi lần</string>
+    <string name="GroupPrivacySettings__ask_description">Duyệt từng lượt thêm vào nhóm mới trước khi dùng nhóm trên thiết bị này.</string>
+    <string name="GroupPrivacySettings__local_scope">Các điều khiển này chỉ áp dụng cho bản cài Collie này. Chúng không ngăn ai đó thêm tài khoản của bạn trên dịch vụ hay thay đổi cách hoạt động của các thiết bị được liên kết.</string>
+    <string name="GroupPrivacySettings__review_scope">Các nhóm đang chờ duyệt vẫn giữ nguyên khi bạn đổi cài đặt này. Mở nhóm để duyệt. Lời mời vốn yêu cầu Chấp nhận vẫn cần bạn đồng ý, kể cả từ người bạn đã chọn.</string>
+    <string name="GroupPrivacySettings__contacts_permission">Quyền truy cập Danh bạ đang tắt. Collie không thể xác minh ai được lưu trên thiết bị này nên các lượt thêm mới đều cần bạn duyệt. Bạn có thể cấp quyền Danh bạ trong cài đặt ứng dụng Android.</string>
+    <string name="GroupPrivacySettings__unknown_actor">Nếu Collie không xác định được ai đã thêm bạn, nhóm sẽ cần bạn duyệt. Việc chọn ai đó không bao giờ ghi đè danh sách chặn.</string>
+    <string name="GroupPrivacySettings__chosen_people">Những người đã chọn</string>
+    <string name="GroupPrivacySettings__choose_people">Chọn người</string>
+    <string name="GroupPrivacySettings__choose_people_description">Thêm những người đã đăng ký mà bạn nhận ra. Bạn có thể gỡ họ bên dưới.</string>
+    <string name="GroupPrivacySettings__empty_list">Chưa chọn ai. Các lượt thêm vào nhóm mới sẽ cần bạn duyệt.</string>
+    <string name="GroupPrivacySettings__unavailable_person">Liên hệ không khả dụng</string>
+    <string name="GroupPrivacySettings__contact_details_unavailable">Thông tin liên hệ không khả dụng</string>
+    <string name="GroupPrivacySettings__person_ineligible">Hiện không đủ điều kiện. Lượt thêm từ người này vẫn cần duyệt.</string>
+    <string name="GroupPrivacySettings__remove_person">Gỡ %1$s khỏi danh sách đã chọn</string>
+    <string name="GroupPrivacySettings__loading">Đang tải cài đặt nhóm…</string>
+    <string name="GroupPrivacySettings__saving">Đang lưu…</string>
+    <string name="GroupPrivacySettings__load_failed">Không thể tải cài đặt nhóm. Hãy thử lại.</string>
+    <string name="GroupPrivacySettings__save_failed">Không thể lưu thay đổi này. Cài đặt trước đó vẫn được hiển thị.</string>
+    <string name="GroupPrivacySettings__retry">Thử lại</string>
+    <string name="ChooseGroupPeople__description">Chọn những người đã đăng ký có thể thêm bạn không cần duyệt khi bật “Chỉ những người tôi chọn”. Điều này không gửi tin nhắn cho họ.</string>
+    <string name="ChooseGroupPeople__add">Thêm người</string>
+    <plurals name="ChooseGroupPeople__selected">
+        <item quantity="other">Đã chọn %1$d người</item>
+    </plurals>
+    <string name="ChooseGroupPeople__ineligible">Chọn cá nhân đã đăng ký có danh tính Signal đã biết. Không thể thêm người bị chặn, bị ẩn, tài khoản của bạn hoặc nhóm.</string>
+    <string name="ChooseGroupPeople__identity_changed">Danh tính hoặc trạng thái của một người đã chọn vừa thay đổi. Quay lại và chọn lại. Chưa có ai được thêm.</string>
+    <string name="ChooseGroupPeople__save_failed">Không thể xác nhận thay đổi đã lưu. Quay lại để tải lại danh sách trước khi thử lại.</string>
+</resources>

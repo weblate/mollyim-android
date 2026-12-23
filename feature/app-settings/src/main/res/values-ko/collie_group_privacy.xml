@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__privacy">개인정보 보호</string>
+    <string name="GroupPrivacySettings__title">그룹</string>
+    <string name="GroupPrivacySettings__summary">이 기기에서 누구의 새 그룹 추가를 검토할지 선택하세요.</string>
+    <string name="GroupPrivacySettings__who_can_add">검토 없이 나를 추가할 수 있는 사람</string>
+    <string name="GroupPrivacySettings__signal_default">기존 Signal 동작</string>
+    <string name="GroupPrivacySettings__signal_default_description">신뢰하는 사람과 그룹에 대한 Signal의 기본 확인 방식을 사용합니다.</string>
+    <string name="GroupPrivacySettings__contacts">이 기기의 연락처</string>
+    <string name="GroupPrivacySettings__contacts_description">이 기기의 연락처에 저장된 사람의 추가를 허용합니다. 그 외의 추가는 검토가 필요합니다.</string>
+    <string name="GroupPrivacySettings__selected">내가 선택한 사람만</string>
+    <string name="GroupPrivacySettings__selected_description">아래 목록에 있는 사람의 추가만 허용합니다. 그 외 모든 사람은 검토가 필요합니다.</string>
+    <string name="GroupPrivacySettings__ask">매번 확인</string>
+    <string name="GroupPrivacySettings__ask_description">이 기기에서 그룹을 사용하기 전에 모든 새 그룹 추가를 검토합니다.</string>
+    <string name="GroupPrivacySettings__local_scope">이 설정은 이 Collie 설치본에만 적용됩니다. 다른 사람이 서비스상에서 내 계정을 추가하는 것을 막거나 연동 기기의 동작을 바꾸지는 않습니다.</string>
+    <string name="GroupPrivacySettings__review_scope">검토 보류 중인 그룹은 이 설정을 바꿔도 그대로 보류됩니다. 그룹을 열어 검토하세요. 이미 수락이 필요한 초대는 선택한 사람이 보내더라도 계속 승인이 필요합니다.</string>
+    <string name="GroupPrivacySettings__contacts_permission">연락처 접근 권한이 꺼져 있습니다. Collie가 이 기기에 저장된 사람을 확인할 수 없으므로 새 그룹 추가는 검토가 필요합니다. Android 앱 권한에서 연락처 접근을 허용할 수 있습니다.</string>
+    <string name="GroupPrivacySettings__unknown_actor">Collie가 누가 나를 추가했는지 확인할 수 없으면 해당 그룹은 검토가 필요합니다. 특정 사람을 선택해도 차단은 무시되지 않습니다.</string>
+    <string name="GroupPrivacySettings__chosen_people">선택한 사람</string>
+    <string name="GroupPrivacySettings__choose_people">사람 선택</string>
+    <string name="GroupPrivacySettings__choose_people_description">알고 있는 가입자를 추가하세요. 아래에서 제거할 수 있습니다.</string>
+    <string name="GroupPrivacySettings__empty_list">선택한 사람이 없습니다. 새 그룹 추가는 검토가 필요합니다.</string>
+    <string name="GroupPrivacySettings__unavailable_person">사용할 수 없는 연락처</string>
+    <string name="GroupPrivacySettings__contact_details_unavailable">연락처 정보를 사용할 수 없음</string>
+    <string name="GroupPrivacySettings__person_ineligible">현재 대상이 아닙니다. 이 사람의 추가는 계속 검토가 필요합니다.</string>
+    <string name="GroupPrivacySettings__remove_person">선택한 사람에서 %1$s 제거</string>
+    <string name="GroupPrivacySettings__loading">그룹 설정 불러오는 중…</string>
+    <string name="GroupPrivacySettings__saving">저장 중…</string>
+    <string name="GroupPrivacySettings__load_failed">그룹 설정을 불러오지 못했습니다. 다시 시도하세요.</string>
+    <string name="GroupPrivacySettings__save_failed">변경 사항을 저장하지 못했습니다. 이전 설정이 계속 표시됩니다.</string>
+    <string name="GroupPrivacySettings__retry">다시 시도</string>
+    <string name="ChooseGroupPeople__description">“내가 선택한 사람만”이 선택된 경우 검토 없이 나를 추가할 수 있는 가입자를 선택하세요. 선택해도 메시지는 전송되지 않습니다.</string>
+    <string name="ChooseGroupPeople__add">사람 추가</string>
+    <plurals name="ChooseGroupPeople__selected">
+        <item quantity="other">%1$d명 선택됨</item>
+    </plurals>
+    <string name="ChooseGroupPeople__ineligible">알려진 Signal 신원이 있는 가입자 개인을 선택하세요. 차단되거나 숨겨진 사람, 내 계정, 그룹은 추가할 수 없습니다.</string>
+    <string name="ChooseGroupPeople__identity_changed">선택한 사람의 신원 또는 사용 가능 여부가 변경되었습니다. 뒤로 돌아가 다시 선택하세요. 아무도 추가되지 않았습니다.</string>
+    <string name="ChooseGroupPeople__save_failed">변경 사항이 저장되었는지 확인하지 못했습니다. 다시 시도하기 전에 뒤로 돌아가 목록을 새로 고치세요.</string>
+</resources>

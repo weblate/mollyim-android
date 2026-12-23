@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CallPermissions__calling_restricted">Le chiamate non sono disponibili con i permessi attuali. Controlla Impostazioni → Collie → Protezione avanzata → Chiamate.</string>
+    <string name="CallPermissions__calling_disabled_on_device">Le chiamate sono disattivate su questo dispositivo</string>
+    <string name="CallPermissions__starting_call">Avvio chiamata…</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupMediaSelection__title">Média kiválasztása ehhez a mentéshez</string>
+    <string name="BackupMediaSelection__description">Az üzenetek szövege, a képaláírások, a matricaüzenetek és a csevegésháttérképek megmaradnak. A kihagyott mellékletek visszaállítás után elérhetetlenként jelennek meg.</string>
+    <string name="BackupMediaSelection__none_selected">Minden felsorolt üzenetmédia-kategória kimarad ebből a biztonsági mentésből.</string>
+    <string name="BackupMediaSelection__photos">Fotók és kép-előnézetek</string>
+    <string name="BackupMediaSelection__videos">Videók</string>
+    <string name="BackupMediaSelection__audio">Hang- és hangüzenetek</string>
+    <string name="BackupMediaSelection__files">Egyéb fájlok</string>
+    <string name="BackupMediaSelection__connection_changed">A Barkup-kapcsolat megváltozott. Nyisd meg újra a Barkupot a mentés indításához.</string>
+    <string name="BackupMediaSelection__queueing">Mentés ütemezése…</string>
+    <string name="BackupMediaSelection__rotation_in_progress">A biztonsági mentés helyreállítási kulcsa frissül. Próbáld újra, ha a frissítés befejeződött.</string>
+    <string name="BackupMediaSelection__queue_failed">Nem sikerült ütemezni a biztonsági mentést. Próbáld újra.</string>
+</resources>

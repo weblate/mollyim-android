@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StickerImport_create">Loo kleepsupakk</string>
+    <string name="StickerImport_title">Paki nimi</string>
+    <string name="StickerImport_author">Autor</string>
+    <string name="StickerImport_emoji">Kleepsu %1$d emotikon</string>
+    <string name="StickerImport_publish">Laadi pakk üles</string>
+    <string name="StickerImport_uploading">Kleepsupaki üleslaadimine…</string>
+    <string name="StickerImport_created">Kleepsupakk üles laaditud.</string>
+    <string name="StickerImport_failed">Kleepsupakki ei saanud üles laadida. Proovi uuesti.</string>
+    <string name="StickerImport_invalid_selection">Valitud pilte ei saanud kasutada. Vali kuni 200 staatilist PNG- või WebP-pilti.</string>
+</resources>

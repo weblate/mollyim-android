@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ChatTextOnlyMode__title">Alleen-tekstmodus</string>
+    <string name="ChatTextOnlyMode__description">Blokkeer automatische mediadownloads, vraag bevestiging vóór het openen van media en verberg bijlage- en spraakberichtknoppen.</string>
+    <string name="ChatTextOnlyMode__composer_hint">Alleen-tekstbericht</string>
+    <string name="ChatTextOnlyMode__confirm_download_title">Media downloaden in alleen-tekstchat?</string>
+    <string name="ChatTextOnlyMode__confirm_download_message">Alleen-tekstmodus staat aan voor deze chat om automatisch downloaden of decoderen van media te voorkomen. Deze bijlage toch downloaden?</string>
+    <string name="ChatTextOnlyMode__confirm_download_action">Downloaden</string>
+    <string name="ChatTextOnlyMode__confirm_open_title">Media openen in alleen-tekstchat?</string>
+    <string name="ChatTextOnlyMode__confirm_open_message">Alleen-tekstmodus staat aan voor deze chat om het decoderen van media te beperken. Deze media toch openen?</string>
+    <string name="ChatTextOnlyMode__confirm_open_action">Openen</string>
+    <string name="ChatTextOnlyMode__media_blocked_toast">Alleen-tekstmodus staat aan voor deze chat.</string>
+</resources>

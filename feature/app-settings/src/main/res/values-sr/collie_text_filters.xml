@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__text_filters">Филтери текста</string>
+    <string name="CollieSettings__text_filters_summary">Скупи поруке које садрже изабране речи или фразе.</string>
+    <string name="CollieSettings__text_filters_off">Искључено</string>
+    <plurals name="CollieSettings__text_filters_active_count">
+        <item quantity="one">%d филтер</item>
+        <item quantity="few">%d филтера</item>
+        <item quantity="other">%d филтера</item>
+    </plurals>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ChatTextOnlyMode__title">Tik teksto režimas</string>
+    <string name="ChatTextOnlyMode__description">Blokuoti automatinį medijos atsisiuntimą, klausti patvirtinimo prieš atveriant mediją ir slėpti priedų bei balso žinučių valdiklius.</string>
+    <string name="ChatTextOnlyMode__composer_hint">Tik tekstinė žinutė</string>
+    <string name="ChatTextOnlyMode__confirm_download_title">Atsisiųsti mediją tik teksto pokalbyje?</string>
+    <string name="ChatTextOnlyMode__confirm_download_message">Šiame pokalbyje įjungtas tik teksto režimas, kad medija nebūtų automatiškai atsisiunčiama ar dekoduojama. Vis tiek atsisiųsti šį priedą?</string>
+    <string name="ChatTextOnlyMode__confirm_download_action">Atsisiųsti</string>
+    <string name="ChatTextOnlyMode__confirm_open_title">Atverti mediją tik teksto pokalbyje?</string>
+    <string name="ChatTextOnlyMode__confirm_open_message">Šiame pokalbyje įjungtas tik teksto režimas, siekiant sumažinti medijos dekodavimą. Vis tiek atverti šią mediją?</string>
+    <string name="ChatTextOnlyMode__confirm_open_action">Atverti</string>
+    <string name="ChatTextOnlyMode__media_blocked_toast">Šiame pokalbyje įjungtas tik teksto režimas.</string>
+</resources>

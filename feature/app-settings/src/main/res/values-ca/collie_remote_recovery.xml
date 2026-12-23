@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RemoteRecoverySettings__title">Bloqueig i esborrat remots</string>
+    <string name="RemoteRecoverySettings__summary">Bloqueja Collie o esborra\'n les dades des de l\'ordinador.</string>
+    <string name="RemoteRecoverySettings__description">Si perds aquest telèfon, utilitza Collie Pack a l\'ordinador per bloquejar Collie o esborrar-ne totes les dades. Això continua funcionant després de desenllaçar el telèfon de Signal.</string>
+    <string name="RemoteRecoverySettings__auth_prompt">Desbloqueja per canviar el bloqueig i esborrat remots</string>
+    <string name="RemoteRecoverySettings__scan">Escaneja codi de Collie Pack</string>
+    <string name="RemoteRecoverySettings__scan_summary">A Collie Pack, obre Bloqueig i esborrat remots i tria Afegeix un telèfon.</string>
+    <string name="RemoteRecoverySettings__enter_key">Introdueix el codi manualment</string>
+    <string name="RemoteRecoverySettings__key_dialog_title">Codi de Collie Pack</string>
+    <string name="RemoteRecoverySettings__key_dialog_label">Codi</string>
+    <string name="RemoteRecoverySettings__invalid_key">Aquest no és un codi de Collie Pack.</string>
+    <string name="RemoteRecoverySettings__key_dialog_action">Vincula</string>
+    <string name="RemoteRecoverySettings__old_pairing">Aquest telèfon encara utilitza la configuració anterior. Torna\'l a vincular per substituir-la.</string>
+    <string name="RemoteRecoverySettings__status_choose">Vinculat. Tria què pot fer l\'ordinador.</string>
+    <string name="RemoteRecoverySettings__status_address">Esperant una adreça de l\'app push.</string>
+    <string name="RemoteRecoverySettings__status_approve">Aprova aquest telèfon a Collie Pack. Comprova que mostri el mateix codi del telèfon.</string>
+    <string name="RemoteRecoverySettings__status_ready">A punt</string>
+    <string name="RemoteRecoverySettings__status_title">Estat</string>
+    <string name="RemoteRecoverySettings__phone_code">Codi del telèfon</string>
+    <string name="RemoteRecoverySettings__computer_code">Codi de l\'ordinador</string>
+    <string name="RemoteRecoverySettings__lock_title">Bloqueig remot</string>
+    <string name="RemoteRecoverySettings__lock_summary">Bloqueja Collie. La frase de pas el torna a obrir.</string>
+    <string name="RemoteRecoverySettings__lock_requires_passphrase">Activa primer el bloqueig amb frase de pas als ajustos de Privacitat.</string>
+    <string name="RemoteRecoverySettings__erase_title">Esborrat remot</string>
+    <string name="RemoteRecoverySettings__erase_summary">Esborra permanentment totes les dades de Collie d\'aquest telèfon.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_title">Vols permetre l\'esborrat remot?</string>
+    <string name="RemoteRecoverySettings__erase_confirm_body">El teu ordinador podrà esborrar tots els missatges, claus i ajustos de Collie en aquest telèfon sense demanar confirmació aquí. Això no es pot desfer. Una còpia de seguretat de Signal va a part i no es fa automàticament.</string>
+    <string name="RemoteRecoverySettings__erase_confirm_action">Permet</string>
+    <string name="RemoteRecoverySettings__copy_details">Copia les dades de vinculació</string>
+    <string name="RemoteRecoverySettings__copy_details_summary">Enganxa-les a Collie Pack si el telèfon no hi apareix.</string>
+    <string name="RemoteRecoverySettings__copied">Copiat</string>
+    <string name="RemoteRecoverySettings__remove">Suprimeix la vinculació</string>
+    <string name="RemoteRecoverySettings__remove_confirm_title">Suprimeix la vinculació?</string>
+    <string name="RemoteRecoverySettings__remove_confirm_body">El teu ordinador ja no podrà bloquejar Collie ni esborrar-ne les dades en aquest telèfon.</string>
+    <string name="RemoteRecoverySettings__remove_confirm_action">Suprimeix</string>
+    <string name="RemoteRecoverySettings__delivery_note">Les ordres arriben quan el telèfon està en línia. Collie Pack pot mostrar que una ordre s\'ha enviat, però no que el telèfon l\'hagi executat. Un esborrat que cancel·lis encara pot executar-se durant unes 6 hores si ja s\'havia enviat.</string>
+    <string name="RemoteRecoverySettings__scan_instructions">Escaneja el codi que mostra Collie Pack a Bloqueig i esborrat remots.</string>
+    <string name="RemoteRecoverySettings__error_no_push">Configura primer les notificacions push a Collie.</string>
+    <string name="RemoteRecoverySettings__error_no_account">Registra o enllaça Signal en aquest telèfon primer.</string>
+    <string name="RemoteRecoverySettings__error_save_failed">No s\'ha pogut desar el canvi. Torna-ho a provar.</string>
+</resources>

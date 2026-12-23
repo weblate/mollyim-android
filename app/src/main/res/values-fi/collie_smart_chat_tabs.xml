@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSmartTabs__other">Muut</string>
+    <string name="CollieSmartTabs__edit_catch_all_tab">Muokkaa koontivälilehteä</string>
+    <string name="CollieSmartTabs__all_chats_organized">Kaikki keskustelut on järjestetty — jokainen keskustelu kuuluu jollekin välilehdistäsi.</string>
+    <string name="CollieSmartTabs__catch_all_tab">Koontivälilehti</string>
+    <string name="CollieSmartTabs__mode_all_title">Kaikki keskustelut</string>
+    <string name="CollieSmartTabs__mode_all_description">Näytä aina välilehti, jossa ovat kaikki keskustelut.</string>
+    <string name="CollieSmartTabs__mode_uncategorized_title">Vain luokittelemattomat</string>
+    <string name="CollieSmartTabs__mode_uncategorized_description">Korvaa ”Kaikki keskustelut” välilehdellä keskusteluille, jotka eivät kuulu millekään muulle välilehdelle.</string>
+    <string name="CollieSmartTabs__tab_name">Välilehden nimi</string>
+    <string name="CollieSmartTabs__tab_name_count">%1$d / %2$d</string>
+    <string name="CollieSmartTabs__clear_tab_name">Tyhjennä välilehden nimi</string>
+    <string name="CollieSmartTabs__save_error">Välilehteä ei voitu tallentaa. Yritä uudelleen.</string>
+    <string name="CollieSmartTabs__hide_when_empty">Piilota tyhjänä</string>
+    <string name="CollieSmartTabs__hide_when_empty_description">Piilota tämä välilehti automaattisesti, kun kaikki keskustelut ovat muilla välilehdillä.</string>
+    <string name="CollieSmartTabs__unread_only_note">Vain lukemattomat -välilehtiä ei lasketa luokiksi, joten keskustelut eivät katoa luettuasi ne.</string>
+    <string name="CollieSmartTabs__shows_every_chat">Näyttää kaikki keskustelut</string>
+    <string name="CollieSmartTabs__uncategorized_hides_when_empty">Luokittelemattomat · Piilotetaan tyhjänä</string>
+    <string name="CollieSmartTabs__uncategorized_chats">Luokittelemattomat keskustelut</string>
+    <string name="CollieSmartTabs__hidden_zero">Piilotettu (0)</string>
+    <string name="CollieSmartTabs__summary_separator">" · "</string>
+    <string name="CollieSmartTabs__summary_direct">Kahdenkeskiset</string>
+    <string name="CollieSmartTabs__summary_groups">Ryhmät</string>
+    <string name="CollieSmartTabs__summary_groups_max">Ryhmät (≤ %1$d)</string>
+    <string name="CollieSmartTabs__summary_groups_min">Ryhmät (%1$d+)</string>
+    <string name="CollieSmartTabs__summary_groups_range">Ryhmät (%1$d–%2$d)</string>
+    <string name="CollieSmartTabs__summary_included">+%1$d mukana</string>
+    <string name="CollieSmartTabs__summary_excluded">−%1$d pois</string>
+    <string name="CollieSmartTabs__summary_unread_only">Vain lukemattomat</string>
+    <string name="CollieSmartTabs__automatic_rules">Automaattiset säännöt</string>
+    <string name="CollieSmartTabs__advanced_rules">Tarkemmat säännöt</string>
+    <string name="CollieSmartTabs__simple_rules">Yksinkertaiset säännöt</string>
+    <string name="CollieSmartTabs__direct_messages">Kahdenkeskiset viestit</string>
+    <string name="CollieSmartTabs__group_chats">Ryhmäkeskustelut</string>
+    <string name="CollieSmartTabs__groups_none">Ei mitään</string>
+    <string name="CollieSmartTabs__groups_all">Kaikki ryhmät</string>
+    <string name="CollieSmartTabs__groups_small">Pienet ryhmät</string>
+    <string name="CollieSmartTabs__groups_large">Suuret ryhmät</string>
+    <string name="CollieSmartTabs__groups_custom">Oma väli</string>
+    <string name="CollieSmartTabs__up_to">Enintään</string>
+    <string name="CollieSmartTabs__members">jäsentä</string>
+    <string name="CollieSmartTabs__or_more_members">tai enemmän jäsentä</string>
+    <string name="CollieSmartTabs__min">Min</string>
+    <string name="CollieSmartTabs__max">Max</string>
+    <string name="CollieSmartTabs__error_below_minimum">Anna vähintään 2 jäsentä</string>
+    <string name="CollieSmartTabs__error_min_above_max">Vähimmäismäärä ei voi ylittää enimmäismäärää</string>
+    <plurals name="CollieSmartTabs__matches_d_chats">
+        <item quantity="one">Vastaa %1$d keskustelua (kahdenkeskiset: %2$d, ryhmät: %3$d)</item>
+        <item quantity="other">Vastaa %1$d keskustelua (kahdenkeskiset: %2$d, ryhmät: %3$d)</item>
+    </plurals>
+    <string name="CollieSmartTabs__always_include">Sisällytä aina</string>
+    <string name="CollieSmartTabs__always_include_description">Sisällytä tietyt keskustelut, vaikka ne eivät täyttäisi yllä olevia sääntöjä.</string>
+    <string name="CollieSmartTabs__always_exclude">Jätä aina pois</string>
+    <string name="CollieSmartTabs__always_exclude_description">Jätä tietyt keskustelut pois, vaikka ne täyttäisivät yllä olevat säännöt.</string>
+    <string name="CollieSmartTabs__filters">Suodattimet</string>
+</resources>

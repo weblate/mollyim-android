@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="network_privacy_inline__not_checked">연결 테스트를 아직 실행하지 않았습니다.</string>
+    <string name="network_privacy_inline__checking">연결 확인 중…</string>
+    <string name="network_privacy_inline__checking_through_proxy">설정한 프록시를 통해 확인 중…</string>
+    <string name="network_privacy_inline__test_succeeded">연결 테스트에 성공했습니다.</string>
+    <string name="network_privacy_inline__test_failed">연결 테스트에 실패했습니다. 네트워크와 프록시 설정을 확인하세요.</string>
+    <string name="network_privacy_inline__proxy_not_configured">프록시 미설정</string>
+    <string name="network_privacy_inline__proxy_orbot_configured">Orbot 설정됨</string>
+    <string name="network_privacy_inline__proxy_socks5_configured">SOCKS5 설정됨: %1$s:%2$d</string>
+</resources>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="AvatarPickerEntry_could_not_open_selected_image">選択した画像を開けませんでした。ファイルを選び直してください。</string>
+</resources>

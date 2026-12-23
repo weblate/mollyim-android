@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TimerNoticeRetention__title">إشعارات تغيير المؤقّت</string>
+    <string name="TimerNoticeRetention__description">ينطبق هذا فقط على الإشعارات الجديدة على هذا الجهاز. الإشعار الذي يوقف المؤقّت يستخدم المؤقّت السابق.</string>
+    <string name="TimerNoticeRetention__device_default">استخدام إعداد الجهاز الافتراضي</string>
+    <string name="TimerNoticeRetention__device_default_summary">الإعداد الافتراضي للجهاز · %1$s</string>
+    <string name="TimerNoticeRetention__device_default_short">افتراضي</string>
+    <string name="TimerNoticeRetention__keep">الاحتفاظ بالإشعارات</string>
+    <string name="TimerNoticeRetention__keep_short">احتفاظ</string>
+    <string name="TimerNoticeRetention__expire">حذف الإشعارات تلقائيًا</string>
+    <string name="TimerNoticeRetention__expire_short">انتهاء</string>
+</resources>

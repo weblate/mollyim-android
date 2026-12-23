@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CallPermissions__calling_restricted">المكالمات غير متاحة وفق أذونات المكالمات الحالية. راجع الإعدادات ← Collie ← تعزيز الحماية ← المُكالمات.</string>
+    <string name="CallPermissions__calling_disabled_on_device">المكالمات مُعطَّلة على هذا الجهاز</string>
+    <string name="CallPermissions__starting_call">جارٍ بدء المكالمة…</string>
+</resources>

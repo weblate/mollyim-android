@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MessageDetailsHeader__sending_device_id">ID do dispositivo emisor</string>
+    <string name="MessageDetailsHeader__sending_device_primary">Dispositivo principal (%1$d)</string>
+    <string name="MessageDetailsHeader__sending_device_linked">Dispositivo vinculado (%1$d)</string>
+    <string name="MessageDetailsHeader__copy_sending_device_id">Copiar ID do dispositivo emisor</string>
+    <string name="InternalMessageDetails__source_kind">Tipo de fonte</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ManageStorageSettings__expire_timer_notices">Automaticky mazat oznámení o změně časovače</string>
+    <string name="ManageStorageSettings__expire_timer_notices_description">V tomto zařízení nová oznámení vyprší po uplynutí časovače, který oznamují. Oznámení o vypnutí časovače použijí předchozí časovač. V každém chatu to lze změnit zvlášť.</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupQr__instructions">Dans Collie Pack, ouvrez Sauvegardes chiffrées. Scannez le code affiché sur votre ordinateur ou collez un code de jumelage. Ne vous connectez qu’à un ordinateur de confiance.</string>
+    <string name="BarkupQr__scan">Scanner le code QR</string>
+    <string name="BarkupQr__stop">Fermer la caméra</string>
+    <string name="BarkupQr__camera">Autorisez l’accès à la caméra pour scanner un code, ou collez-le ci-dessous.</string>
+    <string name="BarkupQr__restore">Restaurer depuis l’ordinateur</string>
+    <string name="BarkupQr__scan_restore">Scannez un nouveau code sur votre ordinateur. La restauration peut utiliser son tunnel de notification public s’il est activé. Gardez votre clé de récupération à portée de main.</string>
+    <string name="BarkupQr__tunnel">Loin de chez vous, les sauvegardes chiffrées peuvent aussi passer par %1$s.</string>
+</resources>

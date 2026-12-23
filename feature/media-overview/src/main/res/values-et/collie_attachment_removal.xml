@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaOverviewScreen__remove_attachment">Eemalda manus, säilita sõnum</string>
+    <string name="MediaOverviewScreen__remove_files">Eemalda failid</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_title">
+        <item quantity="one">Kas eemaldada manus?</item>
+        <item quantity="other">Kas eemaldada manused?</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_message">
+        <item quantity="one">Kas eemaldada see manus sõnumist selles seadmes? Sõnum, tekst ja reaktsioonid jäävad alles koos manuse eemaldamise märgisega.\n\nSeda ei saa siin tagasi võtta. Teistes seadmetes, teistes sõnumites, muutmise ajaloos ja olemasolevates varukoopiates olevad koopiad jäävad alles.</item>
+        <item quantity="other">Kas eemaldada need %1$d manust sõnumitest selles seadmes? Sõnumid, tekst ja reaktsioonid jäävad alles koos manuse eemaldamise märgistega.\n\nSeda ei saa siin tagasi võtta. Teistes seadmetes, teistes sõnumites, muutmise ajaloos ja olemasolevates varukoopiates olevad koopiad jäävad alles.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_button">
+        <item quantity="one">Eemalda manus</item>
+        <item quantity="other">Eemalda manused</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__removing_attachments">
+        <item quantity="one">Manuse eemaldamine…</item>
+        <item quantity="other">Manuste eemaldamine…</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_complete">
+        <item quantity="one">Sõnum säilitati</item>
+        <item quantity="other">Sõnumid säilitati</item>
+    </plurals>
+    <string name="MediaOverviewScreen__remove_attachments_partial">Osa manuseid jäeti alles</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_error">
+        <item quantity="one">Manust ei saanud eemaldada</item>
+        <item quantity="other">Manuseid ei saanud eemaldada</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_result">
+        <item quantity="one">Eemaldati %1$d / %2$d manusest. Sinu sõnum ja tekst jäid alles.</item>
+        <item quantity="other">Eemaldati %1$d / %2$d manusest. Sinu sõnumid ja tekst jäid alles.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_skipped">
+        <item quantity="one">%1$d manus oli juba eemaldatud või ei sobi enam eemaldamiseks. %2$d ei saanud eemaldada. Saad valida ülejäänud failid ja proovida uuesti.</item>
+        <item quantity="other">%1$d manust oli juba eemaldatud või ei sobi enam eemaldamiseks. %2$d ei saanud eemaldada. Saad valida ülejäänud failid ja proovida uuesti.</item>
+    </plurals>
+</resources>

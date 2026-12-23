@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieDebugLog__info_banner">Сохраните копию журнала отладки. При желании вы можете передать её в поддержку Collie.</string>
+    <string name="CollieDebugLog__open_support">Открыть поддержку Collie</string>
+    <string name="CollieDebugLog__save_button">Сохранить журнал</string>
+    <string name="CollieDebugLog__share_button">Поделиться</string>
+    <string name="CollieDebugLog__saved_title">Журнал отладки сохранён</string>
+    <string name="CollieDebugLog__saved_subtitle">%1$s · %2$s</string>
+    <string name="CollieDebugLog__open_file">Открыть</string>
+    <string name="CollieDebugLog__copy_name">Копировать имя</string>
+    <string name="CollieDebugLog__copied">Скопировано</string>
+    <string name="CollieDebugLog__error_save">Не удалось сохранить журнал отладки. Попробуйте ещё раз.</string>
+    <string name="CollieDebugLog__error_share">Не удалось подготовить журнал отладки к отправке. Попробуйте ещё раз.</string>
+    <string name="CollieDebugLog__error_no_text_viewer">Не установлено приложение для открытия текстовых файлов.</string>
+    <string name="CollieDebugLog__error_no_browser">Не установлен браузер для открытия поддержки Collie.</string>
+    <string name="CollieDebugLog__dismiss_error">Закрыть</string>
+    <string name="CollieDebugLog__share_chooser_title">Поделиться журналом отладки</string>
+    <string name="CollieDebugLog__email_chooser_title">Отправить письмо в поддержку</string>
+    <string name="CollieDebugLog__clipboard_label">Имя файла журнала отладки</string>
+    <string name="CollieDebugLog__self_verification_title">Автоматическая проверка ключей сейчас недоступна</string>
+    <string name="CollieDebugLog__self_verification_body">Не удалось завершить автоматическую проверку ключей на этом устройстве. Откройте локальный журнал отладки для диагностики или обратитесь в поддержку Collie.</string>
+    <string name="CollieDebugLog__open_debug_log">Открыть журнал отладки</string>
+    <string name="CollieDebugLog__no_thanks">Нет, спасибо</string>
+    <string name="CollieDebugLog__contact_support_title">Журнал отладки</string>
+    <string name="CollieDebugLog__contact_support_body">Сохраните копию журнала отладки. При желании вы можете передать её в поддержку Collie.</string>
+    <string name="CollieDebugLog__help_include_local_log_note">Журнал отладки остаётся на этом устройстве, пока вы им не поделитесь.</string>
+    <string name="CollieDebugLog__help_email_debug_log_attached">Журнал отладки прикреплён: %1$s</string>
+    <string name="CollieDebugLog__help_could_not_prepare_log">Не удалось подготовить журнал отладки. Его можно сохранить в разделе «Справка → Журнал отладки».</string>
+</resources>

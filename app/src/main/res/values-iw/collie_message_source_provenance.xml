@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MessageDetailsHeader__sending_device_id">מזהה המכשיר השולח</string>
+    <string name="MessageDetailsHeader__sending_device_primary">מכשיר ראשי (%1$d)</string>
+    <string name="MessageDetailsHeader__sending_device_linked">מכשיר מקושר (%1$d)</string>
+    <string name="MessageDetailsHeader__copy_sending_device_id">העתקת מזהה המכשיר השולח</string>
+    <string name="InternalMessageDetails__source_kind">סוג מקור</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupMediaSelection__title">Pilih media untuk cadangan ini</string>
+    <string name="BackupMediaSelection__description">Teks pesan, keterangan, pesan stiker, dan wallpaper obrolan tetap disimpan. Lampiran pesan yang dikecualikan akan tampil sebagai tidak tersedia setelah dipulihkan.</string>
+    <string name="BackupMediaSelection__none_selected">Semua kategori media pesan yang tercantum akan dikecualikan dari cadangan ini.</string>
+    <string name="BackupMediaSelection__photos">Foto dan pratinjau gambar</string>
+    <string name="BackupMediaSelection__videos">Video</string>
+    <string name="BackupMediaSelection__audio">Audio dan pesan suara</string>
+    <string name="BackupMediaSelection__files">File lain</string>
+    <string name="BackupMediaSelection__connection_changed">Koneksi Barkup berubah. Buka ulang Barkup untuk memulai cadangan.</string>
+    <string name="BackupMediaSelection__queueing">Mengantrekan cadangan…</string>
+    <string name="BackupMediaSelection__rotation_in_progress">Kunci pemulihan cadangan sedang diperbarui. Coba lagi setelah pembaruan selesai.</string>
+    <string name="BackupMediaSelection__queue_failed">Tidak dapat mengantrekan cadangan. Coba lagi.</string>
+</resources>

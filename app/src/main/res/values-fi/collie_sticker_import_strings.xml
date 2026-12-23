@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StickerImport_create">Luo tarrapaketti</string>
+    <string name="StickerImport_title">Paketin nimi</string>
+    <string name="StickerImport_author">Tekijä</string>
+    <string name="StickerImport_emoji">Emoji tarralle %1$d</string>
+    <string name="StickerImport_publish">Lähetä paketti</string>
+    <string name="StickerImport_uploading">Lähetetään tarrapakettia…</string>
+    <string name="StickerImport_created">Tarrapaketti lähetetty.</string>
+    <string name="StickerImport_failed">Tarrapaketin lähetys epäonnistui. Yritä uudelleen.</string>
+    <string name="StickerImport_invalid_selection">Valittuja kuvia ei voitu käyttää. Valitse enintään 200 liikkumatonta PNG- tai WebP-kuvaa.</string>
+</resources>

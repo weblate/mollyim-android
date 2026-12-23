@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StickerImport_create">Matricacsomag létrehozása</string>
+    <string name="StickerImport_title">Csomag neve</string>
+    <string name="StickerImport_author">Szerző</string>
+    <string name="StickerImport_emoji">Emodzsi a(z) %1$d. matricához</string>
+    <string name="StickerImport_publish">Csomag feltöltése</string>
+    <string name="StickerImport_uploading">Matricacsomag feltöltése…</string>
+    <string name="StickerImport_created">Matricacsomag feltöltve.</string>
+    <string name="StickerImport_failed">Nem sikerült feltölteni a matricacsomagot. Próbáld újra.</string>
+    <string name="StickerImport_invalid_selection">A kiválasztott képek nem használhatók. Válassz legfeljebb 200 állóképet PNG vagy WebP formátumban.</string>
+</resources>

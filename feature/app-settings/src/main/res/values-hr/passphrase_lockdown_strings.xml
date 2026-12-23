@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="PrivacySettingsScreen__screen_off_lock">Zaključaj kad se zaslon isključi</string>
+    <string name="PrivacySettingsScreen__app_inactivity_lock">Zaključaj kad je Collie neaktivan</string>
+    <string name="PrivacySettingsScreen__screen_off_timeout">Istek po gašenju zaslona</string>
+    <string name="PrivacySettingsScreen__app_inactivity_timeout">Istek neaktivnosti aplikacije</string>
+    <string name="PrivacySettingsScreen__lock_immediately">Odmah</string>
+    <string name="PrivacySettingsScreen__seconds">Sekunde</string>
+    <string name="PrivacySettingsScreen__timeout_seconds">%1$d sekundi</string>
+</resources>

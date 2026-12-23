@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieRegistrationDebugLog__title">Vianetsintäloki</string>
+    <string name="CollieRegistrationDebugLog__body">Tallenna kopio vianetsintälokistasi. Voit halutessasi jakaa sen Collie-tuelle.</string>
+    <string name="CollieRegistrationDebugLog__open_debug_log">Avaa vianetsintäloki</string>
+    <string name="CollieRegistrationDebugLog__open_collie_support">Avaa Collie-tuki</string>
+    <string name="CollieRegistrationDebugLog__no_thanks">Ei kiitos</string>
+</resources>

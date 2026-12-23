@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CallPermissions__calling_restricted">نۆۋەتتىكى چاقىرىش ئىجازىتىڭىز بىلەن چاقىرغىلى بولمايدۇ. تەڭشەكلەر ← Collie ← كۈچەيتىش ← چاقىرىشلار نى تەكشۈرۈڭ.</string>
+    <string name="CallPermissions__calling_disabled_on_device">بۇ ئۈسكۈنىدە چاقىرىش چەكلەنگەن</string>
+    <string name="CallPermissions__starting_call">چاقىرىشنى باشلاۋاتىدۇ…</string>
+</resources>

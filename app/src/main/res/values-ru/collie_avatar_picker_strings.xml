@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="AvatarPickerEntry_could_not_open_selected_image">Не удалось открыть выбранное изображение. Выберите файл снова.</string>
+</resources>

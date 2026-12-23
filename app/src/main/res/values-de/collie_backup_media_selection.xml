@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupMediaSelection__title">Medien für dieses Backup wählen</string>
+    <string name="BackupMediaSelection__description">Nachrichtentexte, Bildunterschriften, Stickernachrichten und Chat-Hintergründe bleiben erhalten. Ausgeschlossene Anhänge werden nach der Wiederherstellung als nicht verfügbar angezeigt.</string>
+    <string name="BackupMediaSelection__none_selected">Alle aufgelisteten Medienkategorien werden in diesem Backup ausgelassen.</string>
+    <string name="BackupMediaSelection__photos">Fotos und Bildvorschauen</string>
+    <string name="BackupMediaSelection__videos">Videos</string>
+    <string name="BackupMediaSelection__audio">Audio und Sprachnachrichten</string>
+    <string name="BackupMediaSelection__files">Sonstige Dateien</string>
+    <string name="BackupMediaSelection__connection_changed">Barkup-Verbindung geändert. Öffne Barkup erneut, um ein Backup zu starten.</string>
+    <string name="BackupMediaSelection__queueing">Backup wird eingereiht…</string>
+    <string name="BackupMediaSelection__rotation_in_progress">Der Backup-Wiederherstellungsschlüssel wird aktualisiert. Versuche es danach erneut.</string>
+    <string name="BackupMediaSelection__queue_failed">Backup nicht eingereiht. Versuche es erneut.</string>
+</resources>

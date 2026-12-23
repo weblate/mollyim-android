@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieDebugLog__info_banner">保存一份调试日志副本。您可以选择将其分享给 Collie 支持。</string>
+    <string name="CollieDebugLog__open_support">打开 Collie 支持</string>
+    <string name="CollieDebugLog__save_button">保存调试日志</string>
+    <string name="CollieDebugLog__share_button">分享</string>
+    <string name="CollieDebugLog__saved_title">调试日志已保存</string>
+    <string name="CollieDebugLog__saved_subtitle">%1$s · %2$s</string>
+    <string name="CollieDebugLog__open_file">打开</string>
+    <string name="CollieDebugLog__copy_name">复制文件名</string>
+    <string name="CollieDebugLog__copied">已复制</string>
+    <string name="CollieDebugLog__error_save">无法保存调试日志，请重试。</string>
+    <string name="CollieDebugLog__error_share">无法准备调试日志以供分享，请重试。</string>
+    <string name="CollieDebugLog__error_no_text_viewer">未安装可用于打开文本文件的应用。</string>
+    <string name="CollieDebugLog__error_no_browser">未安装可用于打开 Collie 支持的浏览器。</string>
+    <string name="CollieDebugLog__dismiss_error">关闭</string>
+    <string name="CollieDebugLog__share_chooser_title">分享调试日志</string>
+    <string name="CollieDebugLog__email_chooser_title">发送支持邮件</string>
+    <string name="CollieDebugLog__clipboard_label">调试日志文件名</string>
+    <string name="CollieDebugLog__self_verification_title">自动密钥验证当前不可用</string>
+    <string name="CollieDebugLog__self_verification_body">自动密钥验证无法在此设备上完成。请打开本地调试日志查看诊断详情，或联系 Collie 支持获取帮助。</string>
+    <string name="CollieDebugLog__open_debug_log">打开调试日志</string>
+    <string name="CollieDebugLog__no_thanks">不用了</string>
+    <string name="CollieDebugLog__contact_support_title">调试日志</string>
+    <string name="CollieDebugLog__contact_support_body">保存一份调试日志副本。您可以选择将其分享给 Collie 支持。</string>
+    <string name="CollieDebugLog__help_include_local_log_note">在您分享之前，调试日志会一直保存在此设备上。</string>
+    <string name="CollieDebugLog__help_email_debug_log_attached">已附加调试日志：%1$s</string>
+    <string name="CollieDebugLog__help_could_not_prepare_log">无法准备调试日志。您可以在“帮助 &gt; 调试日志”中保存。</string>
+</resources>

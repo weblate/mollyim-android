@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupMediaSelection__title">Tria contingut per a la còpia</string>
+    <string name="BackupMediaSelection__description">El text, els peus de foto, els adhesius i els fons de xat es conserven. Els adjunts exclosos apareixeran com a no disponibles en restaurar.</string>
+    <string name="BackupMediaSelection__none_selected">Totes les categories multimèdia llistades quedaran fora d\'aquesta còpia de seguretat.</string>
+    <string name="BackupMediaSelection__photos">Fotos i previsualitzacions d\'imatge</string>
+    <string name="BackupMediaSelection__videos">Vídeos</string>
+    <string name="BackupMediaSelection__audio">Àudio i missatges de veu</string>
+    <string name="BackupMediaSelection__files">Altres fitxers</string>
+    <string name="BackupMediaSelection__connection_changed">La connexió amb Barkup ha canviat. Torna a obrir Barkup per iniciar una còpia.</string>
+    <string name="BackupMediaSelection__queueing">Posant a la cua…</string>
+    <string name="BackupMediaSelection__rotation_in_progress">La clau de recuperació de la còpia s\'està actualitzant. Torna-ho a provar quan acabi.</string>
+    <string name="BackupMediaSelection__queue_failed">No s\'ha pogut posar la còpia a la cua. Torna-ho a provar.</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="SettingsImport__prune">Zprávy starší než %1$s dní budou při příštím promazání odstraněny.</string>
+    <string name="SettingsImport__direct">Přenos půjde přímo bez proxy.</string>
+    <string name="SettingsImport__orbot">Přenos se okamžitě přesměruje přes Orbot. Ověřte, že běží.</string>
+    <string name="SettingsImport__socks">Přenos se okamžitě přesměruje přes %1$s:%2$s. Ověřte, že proxy běží.</string>
+    <string name="SettingsImport__delivery">Doručování upozornění se přepne na %1$s. Po importu zkontrolujte připojení.</string>
+    <string name="SettingsImport__round_sync">Zálohy spustí úlohu Round Sync v tomto telefonu.</string>
+    <string name="SettingsImport__round_sync_setup">Pro spuštění synchronizace nainstalujte Round Sync a vyberte místní úlohu.</string>
+    <string name="SettingsImport__wipe_logs">Existující protokoly ladění budou odstraněny.</string>
+    <string name="SettingsImport__backup_auth">Klíč záloh už nebude vyžadovat zámek obrazovky telefonu.</string>
+    <string name="SettingsImport__biometrics">Biometrický zámek obrazovky bude vypnut.</string>
+    <string name="SettingsImport__dormant">Toto pravidlo zůstane neaktivní, dokud v tomto telefonu nezapnete zámek přístupovou frází.</string>
+    <string name="SettingsImport__translation">Překlad bude sdílet text chatů s ověřeným poskytovatelem překladu v tomto telefonu.</string>
+    <string name="SettingsImport__on_demand">Změní okamžik spuštění enginu volání.</string>
+    <string name="SettingsImport__enable_calls">Znovu zapne volání v tomto zařízení. Potvrďte, že chcete omezení volání zrušit.</string>
+    <string name="SettingsImport__allow_calls">Povolí příchozí hovory a ukončí případný probíhající hovor. Potvrďte, že chcete toto oprávnění udělit.</string>
+    <string name="SettingsImport__end_call">Změna oprávnění k volání ukončí případný probíhající hovor.</string>
+</resources>

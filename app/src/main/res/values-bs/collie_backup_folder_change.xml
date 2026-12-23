@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupFolderChange__changed">Nove rezervne kopije bit će pohranjene u ovaj folder. Ranije rezervne kopije ostaju u starom folderu.</string>
+    <string name="BackupFolderChange__changed_round_sync">Nove rezervne kopije bit će pohranjene u ovaj folder. Ranije rezervne kopije ostaju u starom folderu. Ažurirajte svoj zadatak u Round Syncu da kopira iz novog foldera.</string>
+    <string name="BackupFolderChange__failed">Collie ne može pohranjivati u taj folder. Vaš folder za rezervne kopije nije promijenjen.</string>
+</resources>

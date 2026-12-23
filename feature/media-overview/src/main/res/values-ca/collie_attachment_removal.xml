@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaOverviewScreen__remove_attachment">Suprimeix l\'adjunt i conserva el missatge</string>
+    <string name="MediaOverviewScreen__remove_files">Suprimeix fitxers</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_title">
+        <item quantity="one">Vols suprimir l\'adjunt?</item>
+        <item quantity="other">Vols suprimir els adjunts?</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_message">
+        <item quantity="one">Vols suprimir aquest fitxer adjunt del missatge en aquest dispositiu? El missatge, el text i les reaccions es conservaran amb una marca d\'adjunt suprimit.\n\nAixò no es pot desfer aquí. Les còpies en altres dispositius, en altres missatges, a l\'historial d\'edicions i en les còpies de seguretat existents es conserven.</item>
+        <item quantity="other">Vols suprimir aquests %1$d fitxers adjunts dels missatges en aquest dispositiu? Els missatges, el text i les reaccions es conservaran amb marques d\'adjunt suprimit.\n\nAixò no es pot desfer aquí. Les còpies en altres dispositius, en altres missatges, a l\'historial d\'edicions i en les còpies de seguretat existents es conserven.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_button">
+        <item quantity="one">Suprimeix l\'adjunt</item>
+        <item quantity="other">Suprimeix els adjunts</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__removing_attachments">
+        <item quantity="one">S\'està suprimint l\'adjunt…</item>
+        <item quantity="other">S\'estan suprimint els adjunts…</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_complete">
+        <item quantity="one">Missatge conservat</item>
+        <item quantity="other">Missatges conservats</item>
+    </plurals>
+    <string name="MediaOverviewScreen__remove_attachments_partial">Alguns adjunts s\'han conservat</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_error">
+        <item quantity="one">No s\'ha pogut suprimir l\'adjunt</item>
+        <item quantity="other">No s\'han pogut suprimir els adjunts</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_result">
+        <item quantity="one">Has suprimit %1$d de %2$d adjunt. El missatge i el text s\'han conservat.</item>
+        <item quantity="other">Has suprimit %1$d de %2$d adjunts. Els missatges i el text s\'han conservat.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_skipped">
+        <item quantity="one">%1$d adjunt ja s\'havia suprimit o ja no compleix els requisits. No ha estat possible suprimir-ne %2$d. Pots seleccionar els fitxers restants i tornar-ho a provar.</item>
+        <item quantity="other">%1$d adjunts ja s\'havien suprimit o ja no compleixen els requisits. No ha estat possible suprimir-ne %2$d. Pots seleccionar els fitxers restants i tornar-ho a provar.</item>
+    </plurals>
+</resources>

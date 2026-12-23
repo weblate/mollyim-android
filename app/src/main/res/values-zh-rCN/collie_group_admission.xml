@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="GroupAdmission__refresh_membership">查看成员</string>
+    <string name="MessageRequestBottomView_group_admission_checking">您的群组邀请设置暂缓了此群组，待检查成员后再决定。加入前请查看成员以了解群内有哪些人。</string>
+    <string name="MessageRequestBottomView_group_admission_review">您的群组邀请设置暂缓了此群组，等待您审核。接受即可加入，并向群成员分享您的名称和头像。</string>
+</resources>

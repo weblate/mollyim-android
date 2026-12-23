@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ChatTextOnlyMode__title">Modalità solo testo</string>
+    <string name="ChatTextOnlyMode__description">Blocca il download automatico dei media, chiede conferma prima di aprirli e nasconde i controlli di allegati e vocali.</string>
+    <string name="ChatTextOnlyMode__composer_hint">Messaggio solo testo</string>
+    <string name="ChatTextOnlyMode__confirm_download_title">Scaricare i media nella chat solo testo?</string>
+    <string name="ChatTextOnlyMode__confirm_download_message">La modalità solo testo è attiva per questa chat per evitare il download o la decodifica automatica dei media. Scaricare comunque questo allegato?</string>
+    <string name="ChatTextOnlyMode__confirm_download_action">Scarica</string>
+    <string name="ChatTextOnlyMode__confirm_open_title">Aprire i media nella chat solo testo?</string>
+    <string name="ChatTextOnlyMode__confirm_open_message">La modalità solo testo è attiva per ridurre la decodifica dei media. Aprire comunque questo contenuto?</string>
+    <string name="ChatTextOnlyMode__confirm_open_action">Apri</string>
+    <string name="ChatTextOnlyMode__media_blocked_toast">La modalità solo testo è attiva per questa chat.</string>
+</resources>

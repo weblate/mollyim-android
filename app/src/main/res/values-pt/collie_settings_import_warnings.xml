@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="SettingsImport__prune">As mensagens com mais de %1$s dias serão eliminadas na próxima limpeza automática.</string>
+    <string name="SettingsImport__direct">O tráfego será ligado diretamente sem proxy.</string>
+    <string name="SettingsImport__orbot">O tráfego passará imediatamente pelo Orbot. Verifique se está em execução.</string>
+    <string name="SettingsImport__socks">O tráfego passará imediatamente por %1$s:%2$s. Verifique se o proxy está em execução.</string>
+    <string name="SettingsImport__delivery">A entrega de notificações mudará para %1$s. Verifique a ligação após a importação.</string>
+    <string name="SettingsImport__round_sync">As cópias de segurança vão acionar a tarefa Round Sync deste telemóvel.</string>
+    <string name="SettingsImport__round_sync_setup">Instale o Round Sync e selecione uma tarefa local para começar a sincronizar.</string>
+    <string name="SettingsImport__wipe_logs">Os relatórios de depuração existentes serão eliminados.</string>
+    <string name="SettingsImport__backup_auth">A chave de recuperação da cópia deixará de exigir o bloqueio de ecrã do telemóvel.</string>
+    <string name="SettingsImport__biometrics">O bloqueio biométrico do ecrã será desativado.</string>
+    <string name="SettingsImport__dormant">Esta política ficará inativa até ativar o bloqueio por frase-chave neste telemóvel.</string>
+    <string name="SettingsImport__translation">A tradução partilhará o texto do chat com o fornecedor de tradução verificado neste telemóvel.</string>
+    <string name="SettingsImport__on_demand">Altera o momento em que o motor de chamadas arranca.</string>
+    <string name="SettingsImport__enable_calls">Reativa as chamadas neste dispositivo. Confirme que pretende levantar a restrição.</string>
+    <string name="SettingsImport__allow_calls">Permite chamadas recebidas e termina qualquer chamada ativa. Confirme que pretende conceder esta permissão.</string>
+    <string name="SettingsImport__end_call">Alterar as permissões de chamada termina qualquer chamada ativa.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RecoveryPinGuard__enter_current_pin">أدخل رمز PIN الحالي</string>
+    <string name="RecoveryPinGuard__incorrect_pin">رقم التعريف الشخصي (PIN) غير صحيح</string>
+    <string name="RecoveryPinGuard__no_pin">يجب تعيين رقم تعريف شخصي (PIN) حالي وتوفّره على هذا الجهاز.</string>
+</resources>

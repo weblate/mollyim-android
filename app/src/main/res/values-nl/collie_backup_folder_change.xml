@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupFolderChange__changed">Nieuwe back-ups worden in deze map opgeslagen. Eerdere back-ups blijven in de oude map.</string>
+    <string name="BackupFolderChange__changed_round_sync">Nieuwe back-ups worden in deze map opgeslagen. Eerdere back-ups blijven in de oude map. Werk je taak in Round Sync bij zodat die uit de nieuwe map kopieert.</string>
+    <string name="BackupFolderChange__failed">Collie kan niet in die map opslaan. Je back-upmap is niet gewijzigd.</string>
+</resources>

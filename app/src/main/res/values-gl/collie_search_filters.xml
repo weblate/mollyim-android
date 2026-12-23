@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSearch__filters_content_description">Filtros de busca de mensaxes</string>
+    <string name="CollieSearch__from_chip">De</string>
+    <string name="CollieSearch__from_chip_active">De: %1$s</string>
+    <string name="CollieSearch__from_author_title">Por autor</string>
+    <string name="CollieSearch__anyone">Calquera</string>
+    <string name="CollieSearch__choose_person">Escoller persoa</string>
+    <string name="CollieSearch__date_chip">Data</string>
+    <string name="CollieSearch__date_range_active">%1$s – %2$s</string>
+    <string name="CollieSearch__date_from_active">Desde %1$s</string>
+    <string name="CollieSearch__date_through_active">Ata %1$s</string>
+    <string name="CollieSearch__date_last_7_days">Últimos 7 días</string>
+    <string name="CollieSearch__date_last_30_days">Últimos 30 días</string>
+    <string name="CollieSearch__date_range_invalid">A data inicial ten que ser igual ou anterior á final.</string>
+    <string name="CollieSearch__clear_chip">Limpar</string>
+    <string name="CollieSearch__clear_start_date">Limpar data inicial</string>
+    <string name="CollieSearch__clear_end_date">Limpar data final</string>
+    <string name="CollieSearch__clear_author">Limpar remitente</string>
+</resources>

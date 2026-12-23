@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieRegistrationDebugLog__title">יומן ניפוי באגים</string>
+    <string name="CollieRegistrationDebugLog__body">אפשר לשמור עותק של יומן ניפוי הבאגים ולשתף אותו עם התמיכה של Collie לפי בחירה.</string>
+    <string name="CollieRegistrationDebugLog__open_debug_log">פתיחת יומן ניפוי באגים</string>
+    <string name="CollieRegistrationDebugLog__open_collie_support">פתיחת התמיכה של Collie</string>
+    <string name="CollieRegistrationDebugLog__no_thanks">לא תודה</string>
+</resources>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieLog__title">Журнал проекта</string>
+    <string name="CollieWhatsNew__tab_this_update">Это обновление</string>
+    <string name="CollieWhatsNew__tab_project_log">Журнал проекта</string>
+    <string name="CollieWhatsNew__see_project_log">Все изменения</string>
+    <string name="CollieLog__intro">Изменения в приложении, сначала новые.</string>
+    <string name="CollieLog__development_build">Сборка для разработки</string>
+    <string name="CollieLog__unavailable">Примечания к этому выпуску недоступны.</string>
+    <string name="CollieLog__no_changes">Для этой сборки изменения не указаны.</string>
+    <string name="CollieLog__your_version">Ваша версия</string>
+    <plurals name="CollieLog__changes">
+        <item quantity="one">%1$d изменение</item>
+        <item quantity="few">%1$d изменения</item>
+        <item quantity="many">%1$d изменений</item>
+        <item quantity="other">%1$d изменения</item>
+    </plurals>
+    <string name="CollieLog__expand">Показать изменения</string>
+    <string name="CollieLog__collapse">Скрыть изменения</string>
+    <string name="CollieLog__details_on_github">Подробнее на GitHub</string>
+    <string name="CollieLog__links_note">Подробности открываются на GitHub в браузере без прокси Collie.</string>
+    <string name="CollieLog__topic_setup">Настройка</string>
+    <string name="CollieLog__topic_push">Push</string>
+    <string name="CollieLog__topic_notifications">Уведомления</string>
+    <string name="CollieLog__topic_backups">Резервные копии</string>
+    <string name="CollieLog__topic_privacy">Приватность</string>
+    <string name="CollieLog__topic_security">Безопасность</string>
+    <string name="CollieLog__topic_updates">Обновления</string>
+    <string name="CollieLog__topic_settings">Настройки</string>
+    <string name="CollieLog__topic_devices">Привязанные устройства</string>
+    <string name="CollieLog__topic_look">Внешний вид</string>
+    <string name="CollieLog__topic_signal">Signal</string>
+    <string name="CollieLog__topic_fixes">Исправления</string>
+</resources>

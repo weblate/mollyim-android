@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceNoteRecording__pause">Cuir taifeadadh ar sos</string>
+    <string name="CollieVoiceNoteRecording__resume">Lean leis an taifeadadh</string>
+    <string name="CollieVoiceNoteRecording__paused_badge">Ar sos</string>
+    <string name="CollieVoiceNoteRecording__paused">Taifeadadh ar sos</string>
+    <string name="CollieVoiceNoteRecording__recording">Glórphost á thaifeadadh</string>
+</resources>

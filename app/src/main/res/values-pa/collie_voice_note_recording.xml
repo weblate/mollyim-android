@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceNoteRecording__pause">ਰਿਕਾਰਡਿੰਗ ਰੋਕੋ</string>
+    <string name="CollieVoiceNoteRecording__resume">ਰਿਕਾਰਡਿੰਗ ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ</string>
+    <string name="CollieVoiceNoteRecording__paused_badge">ਰੁਕਿਆ</string>
+    <string name="CollieVoiceNoteRecording__paused">ਰਿਕਾਰਡਿੰਗ ਰੁਕੀ</string>
+    <string name="CollieVoiceNoteRecording__recording">ਵੌਇਸ ਸੁਨੇਹਾ ਰਿਕਾਰਡ ਹੋ ਰਿਹਾ ਹੈ</string>
+</resources>

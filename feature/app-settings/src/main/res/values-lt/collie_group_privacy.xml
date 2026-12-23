@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__privacy">Privatumas</string>
+    <string name="GroupPrivacySettings__title">Grupės</string>
+    <string name="GroupPrivacySettings__summary">Pasirinkite, kieno nauji pridėjimai į grupes turi būti peržiūrimi šiame įrenginyje.</string>
+    <string name="GroupPrivacySettings__who_can_add">Kas gali mane pridėti be peržiūros?</string>
+    <string name="GroupPrivacySettings__signal_default">Įprasta „Signal“ elgsena</string>
+    <string name="GroupPrivacySettings__signal_default_description">Naudoti įprastas „Signal“ patikras žmonėms ir grupėms, kuriais pasitikite.</string>
+    <string name="GroupPrivacySettings__contacts">Adresatai šiame įrenginyje</string>
+    <string name="GroupPrivacySettings__contacts_description">Leisti pridėjimus iš šiame įrenginyje išsaugotų adresatų. Kitus pridėjimus reikės peržiūrėti.</string>
+    <string name="GroupPrivacySettings__selected">Tik mano pasirinkti žmonės</string>
+    <string name="GroupPrivacySettings__selected_description">Leisti pridėjimus tik iš žemiau išvardytų žmonių. Visus kitus reikės peržiūrėti.</string>
+    <string name="GroupPrivacySettings__ask">Klausti kiekvieną kartą</string>
+    <string name="GroupPrivacySettings__ask_description">Peržiūrėti kiekvieną naują pridėjimą į grupę prieš naudojant grupę šiame įrenginyje.</string>
+    <string name="GroupPrivacySettings__local_scope">Šie nustatymai galioja tik šiam „Collie“ diegimui. Jie netrukdo kam nors pridėti jūsų paskyros pačioje paslaugoje ir nekeičia susietų įrenginių veiklos.</string>
+    <string name="GroupPrivacySettings__review_scope">Peržiūrai sulaikytos grupės lieka sulaikytos pakeitus šį nustatymą. Atverkite grupę, kad ją peržiūrėtumėte. Kvietimams, kuriems jau reikia sutikimo, vis tiek reikės jūsų patvirtinimo, net iš pasirinkto žmogaus.</string>
+    <string name="GroupPrivacySettings__contacts_permission">Prieiga prie adresatų išjungta. „Collie“ negali patikrinti, kas išsaugota šiame įrenginyje, todėl naujus pridėjimus reikės peržiūrėti. Prieigą galite leisti „Android“ programėlės leidimuose.</string>
+    <string name="GroupPrivacySettings__unknown_actor">Jei „Collie“ negali nustatyti, kas jus pridėjo, grupę reikės peržiūrėti. Žmogaus pasirinkimas niekada nepanaikina blokavimo.</string>
+    <string name="GroupPrivacySettings__chosen_people">Pasirinkti žmonės</string>
+    <string name="GroupPrivacySettings__choose_people">Pasirinkti žmones</string>
+    <string name="GroupPrivacySettings__choose_people_description">Pridėkite registruotus žmones, kuriuos pažįstate. Žemiau galite juos pašalinti.</string>
+    <string name="GroupPrivacySettings__empty_list">Nepasirinktas nė vienas žmogus. Naujus pridėjimus į grupes reikės peržiūrėti.</string>
+    <string name="GroupPrivacySettings__unavailable_person">Nepasiekiamas adresatas</string>
+    <string name="GroupPrivacySettings__contact_details_unavailable">Adresato duomenys nepasiekiami</string>
+    <string name="GroupPrivacySettings__person_ineligible">Šiuo metu netinkamas. Šio žmogaus pridėjimams vis tiek reikės peržiūros.</string>
+    <string name="GroupPrivacySettings__remove_person">Šalinti %1$s iš pasirinktų žmonių</string>
+    <string name="GroupPrivacySettings__loading">Įkeliami grupių nustatymai…</string>
+    <string name="GroupPrivacySettings__saving">Įrašoma…</string>
+    <string name="GroupPrivacySettings__load_failed">Nepavyko įkelti grupių nustatymų. Bandykite dar kartą.</string>
+    <string name="GroupPrivacySettings__save_failed">Nepavyko įrašyti šio pakeitimo. Vis dar rodomas ankstesnis nustatymas.</string>
+    <string name="GroupPrivacySettings__retry">Bandykite dar kartą</string>
+    <string name="ChooseGroupPeople__description">Pasirinkite registruotus žmones, kurie gali jus pridėti be peržiūros, kai pasirinkta „Tik mano pasirinkti žmonės“. Jiems nebus siunčiama jokia žinutė.</string>
+    <string name="ChooseGroupPeople__add">Pridėti žmonių</string>
+    <plurals name="ChooseGroupPeople__selected">
+        <item quantity="one">Pasirinktas %1$d žmogus</item>
+        <item quantity="few">Pasirinkti %1$d žmonės</item>
+        <item quantity="many">Pasirinkta %1$d žmogaus</item>
+        <item quantity="other">Pasirinkta %1$d žmonių</item>
+    </plurals>
+    <string name="ChooseGroupPeople__ineligible">Pasirinkite registruotą asmenį su žinoma „Signal“ tapatybe. Užblokuotų ar paslėptų žmonių, savo paskyros ir grupių pridėti negalima.</string>
+    <string name="ChooseGroupPeople__identity_changed">Pasirinkto žmogaus tapatybė arba pasiekiamumas pasikeitė. Grįžkite ir pasirinkite jį dar kartą. Nė vienas žmogus nepridėtas.</string>
+    <string name="ChooseGroupPeople__save_failed">Nepavyko patvirtinti, kad šis pakeitimas įrašytas. Grįžkite ir iš naujo įkelkite sąrašą prieš bandydami dar kartą.</string>
+</resources>

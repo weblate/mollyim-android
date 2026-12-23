@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TimerNoticeRetention__title">Varsler om tidsendring</string>
+    <string name="TimerNoticeRetention__description">Dette gjelder bare nye varsler på denne enheten. Et varsel som slår av tidsuret, bruker det forrige tidsuret.</string>
+    <string name="TimerNoticeRetention__device_default">Bruk enhetens forvalgte</string>
+    <string name="TimerNoticeRetention__device_default_summary">Bruk enhetens forvalgte · %1$s</string>
+    <string name="TimerNoticeRetention__device_default_short">Forvalgt</string>
+    <string name="TimerNoticeRetention__keep">Behold varsler</string>
+    <string name="TimerNoticeRetention__keep_short">Behold</string>
+    <string name="TimerNoticeRetention__expire">Slett varsler automatisk</string>
+    <string name="TimerNoticeRetention__expire_short">Utløp</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSwipeToReply__title">Csúsztatás válaszként</string>
+    <string name="CollieSwipeToReply__left">Csúsztatás balra</string>
+    <string name="CollieSwipeToReply__right">Csúsztatás jobbra</string>
+    <string name="CollieSwipeToReply__left_short">Balra</string>
+    <string name="CollieSwipeToReply__right_short">Jobbra</string>
+</resources>

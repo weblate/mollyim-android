@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__privacy">Tietosuoja</string>
+    <string name="GroupPrivacySettings__title">Ryhmät</string>
+    <string name="GroupPrivacySettings__summary">Valitse, kenen uudet ryhmälisäykset vaativat tarkistuksesi tässä laitteessa.</string>
+    <string name="GroupPrivacySettings__who_can_add">Kuka voi lisätä minut ilman tarkistusta?</string>
+    <string name="GroupPrivacySettings__signal_default">Nykyinen Signal-toiminta</string>
+    <string name="GroupPrivacySettings__signal_default_description">Käytä Signalin tavanomaisia tarkistuksia luotetuille ihmisille ja ryhmille.</string>
+    <string name="GroupPrivacySettings__contacts">Tämän laitteen yhteystiedot</string>
+    <string name="GroupPrivacySettings__contacts_description">Salli lisäykset tähän laitteeseen tallennetuilta yhteystiedoilta. Muut lisäykset vaativat tarkistuksesi.</string>
+    <string name="GroupPrivacySettings__selected">Vain valitsemani henkilöt</string>
+    <string name="GroupPrivacySettings__selected_description">Salli lisäykset vain alla luetelluilta henkilöiltä. Kaikki muut vaativat tarkistuksesi.</string>
+    <string name="GroupPrivacySettings__ask">Kysy joka kerta</string>
+    <string name="GroupPrivacySettings__ask_description">Tarkista jokainen uusi ryhmälisäys ennen ryhmän käyttöä tässä laitteessa.</string>
+    <string name="GroupPrivacySettings__local_scope">Nämä hallinta-asetukset koskevat vain tätä Collie-asennusta. Ne eivät estä jotakuta lisäämästä tiliäsi palvelussa eivätkä muuta yhdistettyjen laitteidesi toimintaa.</string>
+    <string name="GroupPrivacySettings__review_scope">Tarkistusta odottavat ryhmät pysyvät odottamassa, kun muutat tätä asetusta. Avaa ryhmä tarkistaaksesi sen. Kutsut, jotka vaativat jo hyväksynnän, vaativat sen edelleen myös valitsemiltasi henkilöiltä.</string>
+    <string name="GroupPrivacySettings__contacts_permission">Yhteystietojen käyttöoikeus on pois päältä. Collie ei voi tarkistaa, ketkä on tallennettu tähän laitteeseen, joten uudet lisäykset vaativat tarkistuksesi. Voit sallia yhteystietojen käytön Androidin sovellusluvissa.</string>
+    <string name="GroupPrivacySettings__unknown_actor">Jos Collie ei tunnista, kuka sinut lisäsi, ryhmä vaatii tarkistuksesi. Henkilön valitseminen ei koskaan ohita estoa.</string>
+    <string name="GroupPrivacySettings__chosen_people">Valitut henkilöt</string>
+    <string name="GroupPrivacySettings__choose_people">Valitse henkilöitä</string>
+    <string name="GroupPrivacySettings__choose_people_description">Lisää rekisteröityneitä henkilöitä, jotka tunnistat. Voit poistaa heidät alta.</string>
+    <string name="GroupPrivacySettings__empty_list">Ei valittuja henkilöitä. Uudet ryhmälisäykset vaativat tarkistuksesi.</string>
+    <string name="GroupPrivacySettings__unavailable_person">Yhteystieto ei saatavilla</string>
+    <string name="GroupPrivacySettings__contact_details_unavailable">Yhteystiedon tiedot eivät ole saatavilla</string>
+    <string name="GroupPrivacySettings__person_ineligible">Ei tällä hetkellä kelvollinen. Tämän henkilön lisäykset vaativat silti tarkistuksen.</string>
+    <string name="GroupPrivacySettings__remove_person">Poista %1$s valituista henkilöistä</string>
+    <string name="GroupPrivacySettings__loading">Ladataan ryhmäasetuksia…</string>
+    <string name="GroupPrivacySettings__saving">Tallennetaan…</string>
+    <string name="GroupPrivacySettings__load_failed">Ryhmäasetusten lataaminen epäonnistui. Yritä uudelleen.</string>
+    <string name="GroupPrivacySettings__save_failed">Muutosta ei voitu tallentaa. Aiempi asetuksesi näkyy edelleen.</string>
+    <string name="GroupPrivacySettings__retry">Yritä uudelleen</string>
+    <string name="ChooseGroupPeople__description">Valitse rekisteröityneet henkilöt, jotka voivat lisätä sinut ilman tarkistusta, kun ”Vain valitsemani henkilöt” on valittuna. Tämä ei lähetä heille viestiä.</string>
+    <string name="ChooseGroupPeople__add">Lisää henkilöitä</string>
+    <plurals name="ChooseGroupPeople__selected">
+        <item quantity="one">%1$d henkilö valittu</item>
+        <item quantity="other">%1$d henkilöä valittu</item>
+    </plurals>
+    <string name="ChooseGroupPeople__ineligible">Valitse rekisteröitynyt henkilö, jolla on tunnettu Signal-identiteetti. Estettyjä tai piilotettuja henkilöitä, omaa tiliäsi tai ryhmiä ei voi lisätä.</string>
+    <string name="ChooseGroupPeople__identity_changed">Valitun henkilön identiteetti tai saatavuus muuttui. Palaa takaisin ja valitse hänet uudelleen. Henkilöitä ei lisätty.</string>
+    <string name="ChooseGroupPeople__save_failed">Muutoksen tallennusta ei voitu vahvistaa. Palaa lataamaan lista uudelleen ennen kuin yrität uudelleen.</string>
+</resources>

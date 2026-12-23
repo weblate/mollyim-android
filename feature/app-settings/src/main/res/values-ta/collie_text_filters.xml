@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__text_filters">உரை வடிகட்டிகள்</string>
+    <string name="CollieSettings__text_filters_summary">தேர்ந்தெடுத்த சொற்கள்/சொற்றொடர்கள் உள்ள செய்திகளைச் சுருக்கு.</string>
+    <string name="CollieSettings__text_filters_off">அணை</string>
+    <plurals name="CollieSettings__text_filters_active_count">
+        <item quantity="one">%d வடிகட்டி</item>
+        <item quantity="other">%d வடிகட்டிகள்</item>
+    </plurals>
+</resources>

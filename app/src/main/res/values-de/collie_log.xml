@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieLog__title">Projektprotokoll</string>
+    <string name="CollieWhatsNew__tab_this_update">Dieses Update</string>
+    <string name="CollieWhatsNew__tab_project_log">Projektprotokoll</string>
+    <string name="CollieWhatsNew__see_project_log">Alle Änderungen anzeigen</string>
+    <string name="CollieLog__intro">Änderungen in dieser App, neueste zuerst.</string>
+    <string name="CollieLog__development_build">Entwickler-Build</string>
+    <string name="CollieLog__unavailable">Hinweise zu dieser Version sind nicht verfügbar.</string>
+    <string name="CollieLog__no_changes">Für diesen Build wurden keine Änderungen aufgeführt.</string>
+    <string name="CollieLog__your_version">Deine Version</string>
+    <plurals name="CollieLog__changes">
+        <item quantity="one">%1$d Änderung</item>
+        <item quantity="other">%1$d Änderungen</item>
+    </plurals>
+    <string name="CollieLog__expand">Änderungen anzeigen</string>
+    <string name="CollieLog__collapse">Änderungen ausblenden</string>
+    <string name="CollieLog__details_on_github">Details auf GitHub</string>
+    <string name="CollieLog__links_note">Details öffnen sich auf GitHub im Browser, der nicht über den Proxy von Collie läuft.</string>
+    <string name="CollieLog__topic_setup">Einrichtung</string>
+    <string name="CollieLog__topic_push">Push</string>
+    <string name="CollieLog__topic_notifications">Benachrichtigungen</string>
+    <string name="CollieLog__topic_backups">Backups</string>
+    <string name="CollieLog__topic_privacy">Datenschutz</string>
+    <string name="CollieLog__topic_security">Sicherheit</string>
+    <string name="CollieLog__topic_updates">Updates</string>
+    <string name="CollieLog__topic_settings">Einstellungen</string>
+    <string name="CollieLog__topic_devices">Gekoppelte Geräte</string>
+    <string name="CollieLog__topic_look">Aussehen</string>
+    <string name="CollieLog__topic_signal">Signal</string>
+    <string name="CollieLog__topic_fixes">Fehlerbehebungen</string>
+</resources>

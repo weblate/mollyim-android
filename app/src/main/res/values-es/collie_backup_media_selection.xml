@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupMediaSelection__title">Elige qué incluir en esta copia</string>
+    <string name="BackupMediaSelection__description">El texto, los pies de foto, los stickers y los fondos de chat se conservan. Los adjuntos excluidos aparecerán como no disponibles al restaurar.</string>
+    <string name="BackupMediaSelection__none_selected">Todas las categorías multimedia indicadas quedarán fuera de esta copia.</string>
+    <string name="BackupMediaSelection__photos">Fotos y vistas previas de imágenes</string>
+    <string name="BackupMediaSelection__videos">Videos</string>
+    <string name="BackupMediaSelection__audio">Audio y mensajes de voz</string>
+    <string name="BackupMediaSelection__files">Otros archivos</string>
+    <string name="BackupMediaSelection__connection_changed">Cambió la conexión de Barkup. Vuelve a abrir Barkup para iniciar una copia.</string>
+    <string name="BackupMediaSelection__queueing">Poniendo la copia en cola…</string>
+    <string name="BackupMediaSelection__rotation_in_progress">Se está actualizando la clave de recuperación de la copia. Inténtalo de nuevo cuando termine.</string>
+    <string name="BackupMediaSelection__queue_failed">No se pudo poner la copia en cola. Inténtalo de nuevo.</string>
+</resources>

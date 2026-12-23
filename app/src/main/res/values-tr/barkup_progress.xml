@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupProgress__last">Son başarılı yedek · %1$s</string>
+    <string name="BarkupProgress__reused_caption">%1$s zaten bilgisayarda kayıtlı</string>
+    <string name="BarkupProgress__increment">Yeni medya · %1$s / %2$s</string>
+    <string name="BarkupProgress__finishing">Yedekleme tamamlanıyor…</string>
+    <string name="BarkupProgress__offline">Ulaşılamıyor</string>
+    <string name="BarkupProgress__online_short">Çevrimiçi</string>
+    <string name="BarkupProgress__online_via">%1$s üzerinden çevrimiçi</string>
+    <string name="BarkupProgress__missing">Yedekleme durduruldu. Seçili medyanın bir kısmı bu telefonda bulunmuyor. İndir veya daha az medya seçip tekrar dene.</string>
+</resources>

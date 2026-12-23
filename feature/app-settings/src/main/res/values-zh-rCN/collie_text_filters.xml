@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__text_filters">文字筛选</string>
+    <string name="CollieSettings__text_filters_summary">折叠匹配您所选词语或短语的消息。</string>
+    <string name="CollieSettings__text_filters_off">关</string>
+    <plurals name="CollieSettings__text_filters_active_count">
+        <item quantity="other">%d 项筛选</item>
+    </plurals>
+</resources>

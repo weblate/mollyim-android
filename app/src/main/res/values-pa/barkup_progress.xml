@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupProgress__last">ਆਖ਼ਰੀ ਸਫ਼ਲ ਬੈਕਅੱਪ · %1$s</string>
+    <string name="BarkupProgress__reused_caption">%1$s ਪਹਿਲਾਂ ਹੀ ਕੰਪਿਊਟਰ \'ਤੇ ਸੰਭਾਲਿਆ ਹੈ</string>
+    <string name="BarkupProgress__increment">ਨਵਾਂ ਮੀਡੀਆ · %2$s ਵਿੱਚੋਂ %1$s</string>
+    <string name="BarkupProgress__finishing">ਬੈਕਅੱਪ ਪੂਰਾ ਹੋ ਰਿਹਾ ਹੈ…</string>
+    <string name="BarkupProgress__offline">ਪਹੁੰਚ ਤੋਂ ਬਾਹਰ</string>
+    <string name="BarkupProgress__online_short">ਆਨਲਾਈਨ</string>
+    <string name="BarkupProgress__online_via">%1$s ਰਾਹੀਂ ਆਨਲਾਈਨ</string>
+    <string name="BarkupProgress__missing">ਬੈਕਅੱਪ ਰੁਕ ਗਿਆ। ਚੁਣਿਆ ਹੋਇਆ ਕੁਝ ਮੀਡੀਆ ਇਸ ਫ਼ੋਨ \'ਤੇ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਇਸਨੂੰ ਡਾਊਨਲੋਡ ਕਰੋ ਜਾਂ ਘੱਟ ਮੀਡੀਆ ਚੁਣ ਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+</resources>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSmartTabs__other">其他</string>
+    <string name="CollieSmartTabs__edit_catch_all_tab">编辑汇总标签页</string>
+    <string name="CollieSmartTabs__all_chats_organized">所有聊天均已整理——每个对话都已归入您的某个标签页。</string>
+    <string name="CollieSmartTabs__catch_all_tab">汇总标签页</string>
+    <string name="CollieSmartTabs__mode_all_title">所有聊天</string>
+    <string name="CollieSmartTabs__mode_all_description">始终显示一个包含所有聊天的标签页。</string>
+    <string name="CollieSmartTabs__mode_uncategorized_title">仅未分类的聊天</string>
+    <string name="CollieSmartTabs__mode_uncategorized_description">用仅显示未被其他标签页包含的聊天的标签页替换“所有聊天”。</string>
+    <string name="CollieSmartTabs__tab_name">标签页名称</string>
+    <string name="CollieSmartTabs__tab_name_count">%1$d / %2$d</string>
+    <string name="CollieSmartTabs__clear_tab_name">清除标签页名称</string>
+    <string name="CollieSmartTabs__save_error">无法保存标签页，请重试。</string>
+    <string name="CollieSmartTabs__hide_when_empty">为空时隐藏标签页</string>
+    <string name="CollieSmartTabs__hide_when_empty_description">当所有聊天都已被其他标签页覆盖时自动隐藏此标签页。</string>
+    <string name="CollieSmartTabs__unread_only_note">“仅未读”标签页不计作分类，因此聊天在已读后不会消失。</string>
+    <string name="CollieSmartTabs__shows_every_chat">显示所有聊天</string>
+    <string name="CollieSmartTabs__uncategorized_hides_when_empty">未分类的聊天 · 为空时隐藏</string>
+    <string name="CollieSmartTabs__uncategorized_chats">未分类的聊天</string>
+    <string name="CollieSmartTabs__hidden_zero">已隐藏（0）</string>
+    <string name="CollieSmartTabs__summary_separator">" · "</string>
+    <string name="CollieSmartTabs__summary_direct">私聊</string>
+    <string name="CollieSmartTabs__summary_groups">群组</string>
+    <string name="CollieSmartTabs__summary_groups_max">群组（≤ %1$d）</string>
+    <string name="CollieSmartTabs__summary_groups_min">群组（%1$d+）</string>
+    <string name="CollieSmartTabs__summary_groups_range">群组（%1$d–%2$d）</string>
+    <string name="CollieSmartTabs__summary_included">+%1$d 个包含</string>
+    <string name="CollieSmartTabs__summary_excluded">−%1$d 个排除</string>
+    <string name="CollieSmartTabs__summary_unread_only">仅未读</string>
+    <string name="CollieSmartTabs__automatic_rules">自动规则</string>
+    <string name="CollieSmartTabs__advanced_rules">高级规则</string>
+    <string name="CollieSmartTabs__simple_rules">简单规则</string>
+    <string name="CollieSmartTabs__direct_messages">私聊</string>
+    <string name="CollieSmartTabs__group_chats">群聊</string>
+    <string name="CollieSmartTabs__groups_none">无</string>
+    <string name="CollieSmartTabs__groups_all">所有群组</string>
+    <string name="CollieSmartTabs__groups_small">小群组</string>
+    <string name="CollieSmartTabs__groups_large">大群组</string>
+    <string name="CollieSmartTabs__groups_custom">自定义范围</string>
+    <string name="CollieSmartTabs__up_to">最多</string>
+    <string name="CollieSmartTabs__members">名成员</string>
+    <string name="CollieSmartTabs__or_more_members">名及以上成员</string>
+    <string name="CollieSmartTabs__min">最少</string>
+    <string name="CollieSmartTabs__max">最多</string>
+    <string name="CollieSmartTabs__error_below_minimum">请输入 2 或更多成员</string>
+    <string name="CollieSmartTabs__error_min_above_max">最小值不能大于最大值</string>
+    <plurals name="CollieSmartTabs__matches_d_chats">
+        <item quantity="other">匹配 %1$d 个聊天（私聊：%2$d，群组：%3$d）</item>
+    </plurals>
+    <string name="CollieSmartTabs__always_include">始终包含</string>
+    <string name="CollieSmartTabs__always_include_description">即使不符合上方规则，也包含指定聊天。</string>
+    <string name="CollieSmartTabs__always_exclude">始终排除</string>
+    <string name="CollieSmartTabs__always_exclude_description">即使符合上方规则，也排除指定聊天。</string>
+    <string name="CollieSmartTabs__filters">筛选</string>
+</resources>

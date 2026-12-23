@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="StickerImport_create">إنشاء حزمة مُلصَقات</string>
+    <string name="StickerImport_title">اسم الحزمة</string>
+    <string name="StickerImport_author">المؤلّف</string>
+    <string name="StickerImport_emoji">الرمز التعبيري للمُلصَق %1$d</string>
+    <string name="StickerImport_publish">رفع الحزمة</string>
+    <string name="StickerImport_uploading">جارٍ رفع حزمة المُلصَقات…</string>
+    <string name="StickerImport_created">تم رفع حزمة المُلصَقات.</string>
+    <string name="StickerImport_failed">تعذّر رفع حزمة المُلصَقات. حاوِل مُجدَّدًا.</string>
+    <string name="StickerImport_invalid_selection">تعذّر استخدام الصور المُحدَّدة. اختر ما يصل إلى 200 صورة PNG أو WebP ثابتة.</string>
+</resources>

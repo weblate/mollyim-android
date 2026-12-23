@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieDebugLog__info_banner">Speichere eine Kopie deines Diagnoseprotokolls. Du kannst sie auf Wunsch mit dem Collie-Support teilen.</string>
+    <string name="CollieDebugLog__open_support">Collie-Support öffnen</string>
+    <string name="CollieDebugLog__save_button">Diagnoseprotokoll speichern</string>
+    <string name="CollieDebugLog__share_button">Teilen</string>
+    <string name="CollieDebugLog__saved_title">Diagnoseprotokoll gespeichert</string>
+    <string name="CollieDebugLog__saved_subtitle">%1$s · %2$s</string>
+    <string name="CollieDebugLog__open_file">Öffnen</string>
+    <string name="CollieDebugLog__copy_name">Namen kopieren</string>
+    <string name="CollieDebugLog__copied">Kopiert</string>
+    <string name="CollieDebugLog__error_save">Diagnoseprotokoll nicht gespeichert. Erneut versuchen.</string>
+    <string name="CollieDebugLog__error_share">Das Diagnoseprotokoll konnte nicht zum Teilen vorbereitet werden. Bitte versuche es erneut.</string>
+    <string name="CollieDebugLog__error_no_text_viewer">Keine App zum Öffnen von Textdateien installiert.</string>
+    <string name="CollieDebugLog__error_no_browser">Kein Browser zum Öffnen des Collie-Supports installiert.</string>
+    <string name="CollieDebugLog__dismiss_error">Verwerfen</string>
+    <string name="CollieDebugLog__share_chooser_title">Diagnoseprotokoll teilen</string>
+    <string name="CollieDebugLog__email_chooser_title">Support-E-Mail senden</string>
+    <string name="CollieDebugLog__clipboard_label">Diagnoseprotokoll-Dateiname</string>
+    <string name="CollieDebugLog__self_verification_title">Automatische Schlüsselprüfung ist derzeit nicht verfügbar</string>
+    <string name="CollieDebugLog__self_verification_body">Die automatische Schlüsselprüfung konnte auf diesem Gerät nicht abgeschlossen werden. Öffne dein lokales Diagnoseprotokoll für Details oder kontaktiere den Collie-Support.</string>
+    <string name="CollieDebugLog__open_debug_log">Diagnoseprotokoll öffnen</string>
+    <string name="CollieDebugLog__no_thanks">Nein danke</string>
+    <string name="CollieDebugLog__contact_support_title">Diagnoseprotokoll</string>
+    <string name="CollieDebugLog__contact_support_body">Speichere eine Kopie deines Diagnoseprotokolls. Du kannst sie auf Wunsch mit dem Collie-Support teilen.</string>
+    <string name="CollieDebugLog__help_include_local_log_note">Das Diagnoseprotokoll bleibt auf diesem Gerät, bis du es teilst.</string>
+    <string name="CollieDebugLog__help_email_debug_log_attached">Diagnoseprotokoll angehängt: %1$s</string>
+    <string name="CollieDebugLog__help_could_not_prepare_log">Das Diagnoseprotokoll konnte nicht vorbereitet werden. Du kannst es unter Hilfe &gt; Diagnoseprotokoll speichern.</string>
+</resources>

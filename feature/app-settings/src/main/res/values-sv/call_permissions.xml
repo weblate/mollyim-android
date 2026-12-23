@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieCalls__title">Samtal</string>
+    <string name="CollieCalls__summary">Välj vilka som kan ringa dig, styr när samtalsmotorn startar eller stäng av samtal på den här enheten.</string>
+    <string name="CollieCalls__local_description">De här inställningarna gäller bara den här enheten. De är separata från tystade chattar och aviseringsinställningar. Att ändra en samtalsbehörighet avslutar eventuella pågående samtal på den här enheten.</string>
+    <string name="CollieCalls__device_restriction">Enhetsbegränsning</string>
+    <string name="CollieCalls__disable_all">Inaktivera alla samtal på den här enheten</string>
+    <string name="CollieCalls__disable_all_description">Stoppar inkommande och utgående samtal, gruppsamtal och samtalslänkar. Kontakt- och gruppundantag kan inte åsidosätta detta.</string>
+    <string name="CollieCalls__startup">Start av samtal</string>
+    <string name="CollieCalls__on_demand">Starta samtal vid behov</string>
+    <string name="CollieCalls__on_demand_description">Starta samtalsmotorn bara för tillåtna samtal och åtgärder. Minskar bakgrundsaktivitet för samtal, men samtal kan ta längre tid att koppla fram.</string>
+    <string name="CollieCalls__engine_lifetime">När samtalsmotorn väl har startats ligger den kvar i minnet tills appprocessen avslutas. Den här inställningen avslutar inte ett pågående samtal och stänger inte ner motorn efter samtal. Att inaktivera alla samtal hindrar alltid motorn från att starta i en ny appprocess.</string>
+    <string name="CollieCalls__all_disabled">Alla samtal är inaktiverade på den här enheten. Slå av enhetsbegränsningen i Inställningar → Collie → Förstärkt skydd → Samtal för att ändra behörigheter för inkommande samtal.</string>
+    <string name="CollieCalls__defaults">Enhetsstandarder</string>
+    <string name="CollieCalls__incoming">Inkommande samtal</string>
+    <string name="CollieCalls__direct_default_description">Gäller enskilda kontakter om du inte väljer en annan behörighet i deras konversationsinställningar. Du kan fortfarande ringa en kontakt vars inkommande samtal är blockerade.</string>
+    <string name="CollieCalls__groups">Gruppsamtal</string>
+    <string name="CollieCalls__group_default_description">Gäller inkommande gruppsamtal om du inte väljer en annan behörighet i den gruppens konversationsinställningar. Du kan fortfarande gå med i ett gruppsamtal. Att tillåta en grupp låter inte dess medlemmar ringa dig privat.</string>
+    <string name="CollieCalls__allow_incoming">Tillåt inkommande samtal</string>
+    <string name="CollieCalls__block_incoming">Blockera inkommande samtal</string>
+    <string name="CollieCalls__allow_group">Tillåt gruppsamtal</string>
+    <string name="CollieCalls__block_group">Blockera gruppsamtal</string>
+    <string name="CollieCalls__inherit">Använd enhetsstandard</string>
+    <string name="CollieCalls__inherit_summary">Använd enhetsstandard · %1$s</string>
+    <string name="CollieCalls__default_short">Standard</string>
+    <string name="CollieCalls__allow_short">Tillåt</string>
+    <string name="CollieCalls__block_short">Blockera</string>
+    <string name="CollieCalls__direct_override_description">Välj om den här kontakten får ringa dig. Befintliga blockeringar och identitetskontroller gäller fortfarande. Att blockera inkommande samtal hindrar dig inte från att ringa personen. Att ändra den här behörigheten avslutar eventuella pågående samtal på den här enheten.</string>
+    <string name="CollieCalls__group_override_description">Den här behörigheten gäller bara inkommande samtal i den här gruppen. Du kan fortfarande gå med i ett gruppsamtal. Den ändrar inte om medlemmar kan ringa dig privat eller om samtal tillåts i andra grupper. Att ändra den här behörigheten avslutar eventuella pågående samtal på den här enheten.</string>
+    <string name="CollieCalls__loading">Läser in samtalsbehörigheter…</string>
+    <string name="CollieCalls__unavailable">Samtalsbehörigheter är otillgängliga. Samtal förblir blockerade tills de kan läsas.</string>
+    <string name="CollieCalls__save_failed_title">Kunde inte spara samtalsinställning</string>
+    <string name="CollieCalls__save_failed">Ändringen kunde inte sparas. Kontrollera den nuvarande inställningen och försök igen.</string>
+    <string name="CollieCalls__try_again">Försök igen</string>
+    <string name="CollieCalls__saving">Sparar…</string>
+</resources>

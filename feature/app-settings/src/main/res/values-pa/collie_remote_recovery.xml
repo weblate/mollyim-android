@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RemoteRecoverySettings__title">ਰਿਮੋਟ ਲੌਕ ਅਤੇ ਮਿਟਾਉਣਾ</string>
+    <string name="RemoteRecoverySettings__summary">ਕੰਪਿਊਟਰ ਤੋਂ Collie ਲੌਕ ਕਰੋ ਜਾਂ ਡੇਟਾ ਮਿਟਾਓ।</string>
+    <string name="RemoteRecoverySettings__description">ਫ਼ੋਨ ਗੁਆਚਣ \'ਤੇ, ਕੰਪਿਊਟਰ ਦੇ Collie Pack ਨਾਲ Collie ਲੌਕ ਕਰੋ ਜਾਂ ਇਸਦਾ ਸਾਰਾ ਡੇਟਾ ਮਿਟਾਓ। Signal ਤੋਂ ਅਨਲਿੰਕ ਕਰਨ ਤੋਂ ਬਾਅਦ ਵੀ ਇਹ ਕੰਮ ਕਰਦਾ ਹੈ।</string>
+    <string name="RemoteRecoverySettings__auth_prompt">ਰਿਮੋਟ ਲੌਕ ਤੇ ਮਿਟਾਉਣਾ ਬਦਲਣ ਲਈ ਅਨਲੌਕ ਕਰੋ</string>
+    <string name="RemoteRecoverySettings__scan">Collie Pack ਤੋਂ ਕੋਡ ਸਕੈਨ ਕਰੋ</string>
+    <string name="RemoteRecoverySettings__scan_summary">Collie Pack ਵਿੱਚ, ਰਿਮੋਟ ਲੌਕ ਅਤੇ ਮਿਟਾਉਣਾ ਖੋਲ੍ਹ ਕੇ ਫ਼ੋਨ ਜੋੜੋ ਚੁਣੋ।</string>
+    <string name="RemoteRecoverySettings__enter_key">ਇਸ ਦੀ ਬਜਾਏ ਕੋਡ ਦਰਜ ਕਰੋ</string>
+    <string name="RemoteRecoverySettings__key_dialog_title">Collie Pack ਤੋਂ ਕੋਡ</string>
+    <string name="RemoteRecoverySettings__key_dialog_label">ਕੋਡ</string>
+    <string name="RemoteRecoverySettings__invalid_key">ਇਹ Collie Pack ਦਾ ਕੋਡ ਨਹੀਂ ਹੈ।</string>
+    <string name="RemoteRecoverySettings__key_dialog_action">ਪੇਅਰ ਕਰੋ</string>
+    <string name="RemoteRecoverySettings__old_pairing">ਇਹ ਫ਼ੋਨ ਪੁਰਾਣਾ ਸੈੱਟਅੱਪ ਵਰਤਦਾ ਹੈ। ਬਦਲਣ ਲਈ ਦੁਬਾਰਾ ਪੇਅਰ ਕਰੋ।</string>
+    <string name="RemoteRecoverySettings__status_choose">ਪੇਅਰ ਹੋ ਗਿਆ। ਚੁਣੋ ਕਿ ਕੰਪਿਊਟਰ ਕੀ ਕਰ ਸਕਦਾ ਹੈ।</string>
+    <string name="RemoteRecoverySettings__status_address">ਤੁਹਾਡੀ ਪੁਸ਼ ਐਪ ਤੋਂ ਪਤੇ ਦੀ ਉਡੀਕ।</string>
+    <string name="RemoteRecoverySettings__status_approve">Collie Pack ਵਿੱਚ ਇਸ ਫ਼ੋਨ ਨੂੰ ਮਨਜ਼ੂਰ ਕਰੋ। ਜਾਂਚੋ ਕਿ ਫ਼ੋਨ ਕੋਡ ਮੇਲ ਖਾਂਦਾ ਹੈ।</string>
+    <string name="RemoteRecoverySettings__status_ready">ਤਿਆਰ</string>
+    <string name="RemoteRecoverySettings__status_title">ਸਥਿਤੀ</string>
+    <string name="RemoteRecoverySettings__phone_code">ਫ਼ੋਨ ਕੋਡ</string>
+    <string name="RemoteRecoverySettings__computer_code">ਕੰਪਿਊਟਰ ਕੋਡ</string>
+    <string name="RemoteRecoverySettings__lock_title">ਰਿਮੋਟ ਲੌਕ</string>
+    <string name="RemoteRecoverySettings__lock_summary">Collie ਲੌਕ ਕਰੋ। ਤੁਹਾਡਾ ਪਾਸਫਰੇਜ਼ ਇਸਨੂੰ ਖੋਲ੍ਹਦਾ ਹੈ।</string>
+    <string name="RemoteRecoverySettings__lock_requires_passphrase">ਪਹਿਲਾਂ ਪਰਦੇਦਾਰੀ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਪਾਸਫਰੇਜ਼ ਲੌਕ ਚਾਲੂ ਕਰੋ।</string>
+    <string name="RemoteRecoverySettings__erase_title">ਰਿਮੋਟ ਮਿਟਾਉਣਾ</string>
+    <string name="RemoteRecoverySettings__erase_summary">ਇਸ ਫ਼ੋਨ \'ਤੇ Collie ਦਾ ਸਾਰਾ ਡੇਟਾ ਪੱਕਾ ਮਿਟਾਓ।</string>
+    <string name="RemoteRecoverySettings__erase_confirm_title">ਰਿਮੋਟ ਮਿਟਾਉਣ ਦੀ ਇਜਾਜ਼ਤ ਦੇਣੀ ਹੈ?</string>
+    <string name="RemoteRecoverySettings__erase_confirm_body">ਤੁਹਾਡਾ ਕੰਪਿਊਟਰ ਇੱਥੇ ਪੁੱਛੇ ਬਿਨਾਂ ਇਸ ਫ਼ੋਨ ਦੇ ਸਾਰੇ Collie ਸੁਨੇਹੇ, ਕੀਆਂ ਤੇ ਸੈਟਿੰਗਾਂ ਮਿਟਾ ਸਕੇਗਾ। ਇਹ ਵਾਪਸ ਨਹੀਂ ਹੋ ਸਕਦਾ। Signal ਬੈਕਅੱਪ ਵੱਖਰਾ ਹੈ ਤੇ ਆਪਣੇ-ਆਪ ਨਹੀਂ ਬਣਦਾ।</string>
+    <string name="RemoteRecoverySettings__erase_confirm_action">ਇਜਾਜ਼ਤ ਦਿਓ</string>
+    <string name="RemoteRecoverySettings__copy_details">ਪੇਅਰਿੰਗ ਵੇਰਵੇ ਕਾਪੀ ਕਰੋ</string>
+    <string name="RemoteRecoverySettings__copy_details_summary">ਜੇ ਫ਼ੋਨ ਉੱਥੇ ਨਾ ਦਿਸੇ ਤਾਂ Collie Pack ਵਿੱਚ ਪੇਸਟ ਕਰੋ।</string>
+    <string name="RemoteRecoverySettings__copied">ਕਾਪੀ ਕੀਤਾ ਗਿਆ</string>
+    <string name="RemoteRecoverySettings__remove">ਪੇਅਰਿੰਗ ਹਟਾਓ</string>
+    <string name="RemoteRecoverySettings__remove_confirm_title">ਪੇਅਰਿੰਗ ਹਟਾਉਣੀ ਹੈ?</string>
+    <string name="RemoteRecoverySettings__remove_confirm_body">ਤੁਹਾਡਾ ਕੰਪਿਊਟਰ ਹੁਣ ਇਸ ਫ਼ੋਨ \'ਤੇ Collie ਲੌਕ ਜਾਂ ਇਸਦਾ ਡੇਟਾ ਮਿਟਾ ਨਹੀਂ ਸਕੇਗਾ।</string>
+    <string name="RemoteRecoverySettings__remove_confirm_action">ਹਟਾਓ</string>
+    <string name="RemoteRecoverySettings__delivery_note">ਕਮਾਂਡ ਫ਼ੋਨ ਆਨਲਾਈਨ ਹੋਣ \'ਤੇ ਪਹੁੰਚਦੇ ਹਨ। Collie Pack ਕਮਾਂਡ ਭੇਜੇ ਜਾਣ ਬਾਰੇ ਦੱਸਦਾ ਹੈ, ਪਰ ਇਹ ਨਹੀਂ ਕਿ ਫ਼ੋਨ ਨੇ ਉਸਨੂੰ ਲਾਗੂ ਕੀਤਾ। ਜੇ ਇਹ ਪਹਿਲਾਂ ਹੀ ਭੇਜਿਆ ਜਾ ਚੁੱਕਾ ਹੋਵੇ, ਤਾਂ ਰੱਦ ਕੀਤਾ ਮਿਟਾਉਣਾ ਫਿਰ ਵੀ ਲਗਭਗ 6 ਘੰਟਿਆਂ ਤੱਕ ਚੱਲ ਸਕਦਾ ਹੈ।</string>
+    <string name="RemoteRecoverySettings__scan_instructions">Collie Pack ਵਿੱਚ ਰਿਮੋਟ ਲੌਕ ਅਤੇ ਮਿਟਾਉਣਾ ਹੇਠ ਦਿਸਦਾ ਕੋਡ ਸਕੈਨ ਕਰੋ।</string>
+    <string name="RemoteRecoverySettings__error_no_push">ਪਹਿਲਾਂ Collie ਵਿੱਚ ਪੁਸ਼ ਸੂਚਨਾਵਾਂ ਸੈੱਟਅੱਪ ਕਰੋ।</string>
+    <string name="RemoteRecoverySettings__error_no_account">ਪਹਿਲਾਂ ਇਸ ਫ਼ੋਨ \'ਤੇ Signal ਰਜਿਸਟਰ ਜਾਂ ਲਿੰਕ ਕਰੋ।</string>
+    <string name="RemoteRecoverySettings__error_save_failed">ਤਬਦੀਲੀ ਨਹੀਂ ਸੰਭਾਲੀ ਜਾ ਸਕੀ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+</resources>

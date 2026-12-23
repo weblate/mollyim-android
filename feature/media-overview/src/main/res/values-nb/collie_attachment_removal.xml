@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaOverviewScreen__remove_attachment">Fjern vedlegg, behold melding</string>
+    <string name="MediaOverviewScreen__remove_files">Fjern filer</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_title">
+        <item quantity="one">Fjerne vedlegg?</item>
+        <item quantity="other">Fjerne vedlegg?</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_message">
+        <item quantity="one">Fjerne dette vedlegget fra meldingen på denne enheten? Meldingen, teksten og reaksjonene beholdes, med en markering om at vedlegget er fjernet.\n\nDette kan ikke angres her. Kopier på andre enheter, i andre meldinger, i redigeringshistorikken og i eksisterende sikkerhetskopier beholdes.</item>
+        <item quantity="other">Fjerne disse %1$d vedleggene fra meldingene på denne enheten? Meldingene, teksten og reaksjonene beholdes, med markeringer om at vedlegg er fjernet.\n\nDette kan ikke angres her. Kopier på andre enheter, i andre meldinger, i redigeringshistorikken og i eksisterende sikkerhetskopier beholdes.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_button">
+        <item quantity="one">Fjern vedlegg</item>
+        <item quantity="other">Fjern vedlegg</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__removing_attachments">
+        <item quantity="one">Fjerner vedlegg…</item>
+        <item quantity="other">Fjerner vedlegg…</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_complete">
+        <item quantity="one">Melding beholdt</item>
+        <item quantity="other">Meldinger beholdt</item>
+    </plurals>
+    <string name="MediaOverviewScreen__remove_attachments_partial">Noen vedlegg ble beholdt</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_error">
+        <item quantity="one">Kunne ikke fjerne vedlegg</item>
+        <item quantity="other">Kunne ikke fjerne vedlegg</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_result">
+        <item quantity="one">Fjernet %1$d av %2$d vedlegg. Meldingen og teksten din ble beholdt.</item>
+        <item quantity="other">Fjernet %1$d av %2$d vedlegg. Meldingene og teksten din ble beholdt.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_skipped">
+        <item quantity="one">%1$d vedlegg var allerede fjernet eller kunne ikke fjernes lenger. %2$d kunne ikke fjernes. Du kan velge de gjenværende filene og prøve igjen.</item>
+        <item quantity="other">%1$d vedlegg var allerede fjernet eller kunne ikke fjernes lenger. %2$d kunne ikke fjernes. Du kan velge de gjenværende filene og prøve igjen.</item>
+    </plurals>
+</resources>

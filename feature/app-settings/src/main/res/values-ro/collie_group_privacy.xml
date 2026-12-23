@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__privacy">Confidențialitate</string>
+    <string name="GroupPrivacySettings__title">Grupuri</string>
+    <string name="GroupPrivacySettings__summary">Alege ale cui adăugări noi în grupuri necesită verificarea ta pe acest dispozitiv.</string>
+    <string name="GroupPrivacySettings__who_can_add">Cine mă poate adăuga fără verificare?</string>
+    <string name="GroupPrivacySettings__signal_default">Comportamentul obișnuit Signal</string>
+    <string name="GroupPrivacySettings__signal_default_description">Folosește verificările obișnuite Signal pentru persoanele și grupurile de încredere.</string>
+    <string name="GroupPrivacySettings__contacts">Contacte de pe acest dispozitiv</string>
+    <string name="GroupPrivacySettings__contacts_description">Permite adăugări de la persoanele salvate în contactele acestui dispozitiv. Celelalte necesită verificarea ta.</string>
+    <string name="GroupPrivacySettings__selected">Doar persoanele alese de mine</string>
+    <string name="GroupPrivacySettings__selected_description">Permite adăugări doar de la persoanele listate mai jos. Toți ceilalți necesită verificarea ta.</string>
+    <string name="GroupPrivacySettings__ask">Întreabă de fiecare dată</string>
+    <string name="GroupPrivacySettings__ask_description">Verifică fiecare adăugare nouă într-un grup înainte de a-l folosi pe acest dispozitiv.</string>
+    <string name="GroupPrivacySettings__local_scope">Aceste opțiuni se aplică doar acestei instalări Collie. Nu împiedică pe cineva să îți adauge contul pe server și nu schimbă ce fac dispozitivele asociate.</string>
+    <string name="GroupPrivacySettings__review_scope">Grupurile reținute pentru verificare rămân reținute când schimbi această setare. Deschide grupul ca să îl verifici. Invitațiile care cer deja Acceptare necesită în continuare aprobarea ta, chiar și de la o persoană aleasă de tine.</string>
+    <string name="GroupPrivacySettings__contacts_permission">Accesul la contacte este oprit. Collie nu poate verifica cine este salvat pe dispozitiv, așa că adăugările noi necesită verificare. Poți permite accesul în setările aplicației Android.</string>
+    <string name="GroupPrivacySettings__unknown_actor">Dacă Collie nu poate identifica cine te-a adăugat, grupul necesită verificarea ta. Alegerea unei persoane nu anulează niciodată blocarea.</string>
+    <string name="GroupPrivacySettings__chosen_people">Persoane alese</string>
+    <string name="GroupPrivacySettings__choose_people">Alege persoane</string>
+    <string name="GroupPrivacySettings__choose_people_description">Adaugă persoane înregistrate pe care le recunoști. Le poți elimina mai jos.</string>
+    <string name="GroupPrivacySettings__empty_list">Nicio persoană selectată. Adăugările noi în grupuri vor necesita verificarea ta.</string>
+    <string name="GroupPrivacySettings__unavailable_person">Contact indisponibil</string>
+    <string name="GroupPrivacySettings__contact_details_unavailable">Detaliile contactului nu sunt disponibile</string>
+    <string name="GroupPrivacySettings__person_ineligible">Nu este eligibil momentan. Adăugările acestei persoane necesită în continuare verificare.</string>
+    <string name="GroupPrivacySettings__remove_person">Elimină %1$s dintre persoanele alese</string>
+    <string name="GroupPrivacySettings__loading">Se încarcă setările pentru grupuri…</string>
+    <string name="GroupPrivacySettings__saving">Se salvează…</string>
+    <string name="GroupPrivacySettings__load_failed">Nu s-au putut încărca setările pentru grupuri. Încearcă din nou.</string>
+    <string name="GroupPrivacySettings__save_failed">Nu s-a putut salva modificarea. Setarea anterioară rămâne afișată.</string>
+    <string name="GroupPrivacySettings__retry">Încearcă din nou</string>
+    <string name="ChooseGroupPeople__description">Alege persoane înregistrate care te pot adăuga fără verificare când „Doar persoanele alese de mine” este selectat. Acest lucru nu le trimite un mesaj.</string>
+    <string name="ChooseGroupPeople__add">Adaugă persoane</string>
+    <plurals name="ChooseGroupPeople__selected">
+        <item quantity="one">%1$d persoană selectată</item>
+        <item quantity="few">%1$d persoane selectate</item>
+        <item quantity="other">%1$d de persoane selectate</item>
+    </plurals>
+    <string name="ChooseGroupPeople__ineligible">Alege o persoană înregistrată cu o identitate Signal cunoscută. Persoanele blocate sau ascunse, contul propriu și grupurile nu pot fi adăugate.</string>
+    <string name="ChooseGroupPeople__identity_changed">Identitatea sau disponibilitatea unei persoane selectate s-a schimbat. Întoarce-te și alege-o din nou. Nu a fost adăugat nimeni.</string>
+    <string name="ChooseGroupPeople__save_failed">Nu s-a putut confirma salvarea. Întoarce-te pentru a reîncărca lista înainte de a încerca din nou.</string>
+</resources>

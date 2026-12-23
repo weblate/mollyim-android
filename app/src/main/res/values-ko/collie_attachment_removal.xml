@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieAttachmentRemoval_action">첨부파일 제거, 메시지 유지</string>
+    <string name="CollieAttachmentRemoval_short_action">파일 제거</string>
+    <string name="CollieAttachmentRemoval_confirm">첨부파일을 제거할까요?</string>
+    <plurals name="CollieAttachmentRemoval_confirmation">
+        <item quantity="other">이 기기의 메시지에서 선택한 첨부파일 %1$d개를 제거할까요? 메시지, 텍스트, 반응은 그대로 유지되며 첨부파일 제거 표시가 남습니다.\n\n이 기기에서는 되돌릴 수 없습니다. 다른 기기, 다른 메시지, 수정 기록, 기존 백업에 있는 사본은 유지됩니다.</item>
+    </plurals>
+    <string name="CollieAttachmentRemoval_remove">첨부파일 제거</string>
+    <string name="CollieAttachmentRemoval_progress">첨부파일 제거 중</string>
+    <string name="CollieAttachmentRemoval_complete">메시지 유지됨</string>
+    <string name="CollieAttachmentRemoval_partial">일부 첨부파일이 유지되었습니다</string>
+    <string name="CollieAttachmentRemoval_error">첨부파일을 제거하지 못했습니다</string>
+    <string name="CollieAttachmentRemoval_result">첨부파일 %2$d개 중 %1$d개를 제거했습니다. 메시지와 텍스트는 유지되었습니다.</string>
+    <string name="CollieAttachmentRemoval_skipped">첨부파일 %1$d개는 이미 제거되었거나 대상이 아닙니다. %2$d개는 제거하지 못했습니다. 남은 파일을 선택해 다시 시도할 수 있습니다.</string>
+    <string name="CollieAttachmentRemoval_removed">첨부파일 제거됨</string>
+    <string name="CollieAttachmentRemoval_removed_short">제거됨</string>
+    <string name="CollieAttachmentRemoval_interrupted">작업이 중단되었습니다</string>
+    <string name="CollieAttachmentRemoval_interrupted_message">결과를 표시하기 전에 작업이 중단되었습니다. 일부 항목은 이미 제거되었을 수 있습니다. 다시 시도하기 전에 남은 미디어를 확인하세요.</string>
+    <string name="CollieAttachmentRemoval_removed_explanation">이 기기의 이 메시지에서 첨부파일이 제거되었습니다. 메시지와 텍스트는 유지되었습니다.</string>
+    <string name="CollieAttachmentRemoval_unavailable">지금은 이 첨부파일을 제거할 수 없습니다. 메시지는 변경되지 않았습니다.</string>
+    <string name="CollieAttachmentRemoval_success">첨부파일을 제거했습니다. 메시지와 텍스트는 유지되었습니다.</string>
+    <string name="CollieAttachmentRemoval_delete_error">일부 항목을 삭제하지 못했습니다. 다시 시도하기 전에 남은 미디어를 확인하세요.</string>
+</resources>

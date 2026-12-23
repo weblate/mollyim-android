@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ManageStorageSettings__expire_timer_notices">Ta bort notiser om timerändring automatiskt</string>
+    <string name="ManageStorageSettings__expire_timer_notices_description">På den här enheten löper nya notiser ut efter den tid de meddelar. Notiser som stänger av timern använder den föregående timern. Du kan åsidosätta detta i varje chatt.</string>
+</resources>

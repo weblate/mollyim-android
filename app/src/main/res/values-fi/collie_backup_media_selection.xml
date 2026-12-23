@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupMediaSelection__title">Valitse media tähän varmuuskopioon</string>
+    <string name="BackupMediaSelection__description">Viestien teksti, kuvatekstit, tarraviestit ja keskustelujen taustakuvat säilytetään. Pois jätetyt viestiliitteet näkyvät palautuksen jälkeen ei-saatavilla olevina.</string>
+    <string name="BackupMediaSelection__none_selected">Kaikki luetellut viestimedialuokat jätetään pois tästä varmuuskopiosta.</string>
+    <string name="BackupMediaSelection__photos">Kuvat ja kuvien esikatselut</string>
+    <string name="BackupMediaSelection__videos">Videot</string>
+    <string name="BackupMediaSelection__audio">Äänitiedostot ja ääniviestit</string>
+    <string name="BackupMediaSelection__files">Muut tiedostot</string>
+    <string name="BackupMediaSelection__connection_changed">Barkup-yhteys muuttui. Avaa Barkup uudelleen aloittaaksesi varmuuskopioinnin.</string>
+    <string name="BackupMediaSelection__queueing">Asetetaan jonoon…</string>
+    <string name="BackupMediaSelection__rotation_in_progress">Varmuuskopion palautusavainta päivitetään. Yritä uudelleen, kun päivitys on valmis.</string>
+    <string name="BackupMediaSelection__queue_failed">Varmuuskopiota ei voitu asettaa jonoon. Yritä uudelleen.</string>
+</resources>

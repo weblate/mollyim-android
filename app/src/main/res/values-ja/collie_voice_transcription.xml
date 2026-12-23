@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceTranscription__model_busy">モデルの準備中です。少し待ってからもう一度お試しください。</string>
+    <string name="CollieVoiceTranscription__transcribe">音声メッセージを文字起こし</string>
+    <string name="CollieVoiceTranscription__transcribe_short">文字起こし</string>
+    <string name="CollieVoiceTranscription__install_model">文字起こしモデルをインストール</string>
+    <string name="CollieVoiceTranscription__install_model_short">モデルをインストール</string>
+    <string name="CollieVoiceTranscription__install_model_description">音声メッセージを文字起こしする端末内モデルをインストールします</string>
+    <string name="CollieVoiceTranscription__model_sheet_title">端末内文字起こし</string>
+    <string name="CollieVoiceTranscription__installing_model">モデルをインストール中…</string>
+    <string name="CollieVoiceTranscription__activating_model">モデルを有効化中…</string>
+    <string name="CollieVoiceTranscription__checking_model">モデルを確認中…</string>
+    <string name="CollieVoiceTranscription__model_choice_description">モデルをダウンロードするか、音声認識モデルファイルと音声区間検出モデルファイルを順に選択してください。</string>
+    <string name="CollieVoiceTranscription__model_attribution">音声認識: tinyasr（dkaraushおよびコントリビューター）、GPL-3.0-or-later。音声区間検出: Silero VAD。モデルカード: https://huggingface.co/TelegramMessenger/TinyASR</string>
+    <string name="CollieVoiceTranscription__download_model">モデルをダウンロード</string>
+    <string name="CollieVoiceTranscription__import_model">モデルファイルを選択</string>
+    <string name="CollieVoiceTranscription__model_paused">モデルのダウンロードを一時停止中</string>
+    <string name="CollieVoiceTranscription__pause">一時停止</string>
+    <string name="CollieVoiceTranscription__resume">再開する</string>
+    <string name="CollieVoiceTranscription__cancel_model_install">モデルのインストールをキャンセル</string>
+    <string name="CollieVoiceTranscription__model_unavailable">文字起こしモデルを利用できません。</string>
+    <string name="CollieVoiceTranscription__manage_model">モデルを管理</string>
+    <string name="CollieVoiceTranscription__transcribing">音声メッセージを文字起こし中…</string>
+    <string name="CollieVoiceTranscription__transcribing_short">文字起こし中…</string>
+    <string name="CollieVoiceTranscription__streaming_transcript">文字起こし中</string>
+    <string name="CollieVoiceTranscription__cancel">キャンセル</string>
+    <string name="CollieVoiceTranscription__failed">文字起こしを完了できませんでした。</string>
+    <string name="CollieVoiceTranscription__retry">もう一度試す</string>
+    <string name="CollieVoiceTranscription__transcript">文字起こし結果</string>
+    <string name="CollieVoiceTranscription__time_markers">時刻マーカーをプレビュー</string>
+    <string name="CollieVoiceTranscription__copy">コピー</string>
+    <string name="CollieVoiceTranscription__copied">コピーしました</string>
+    <string name="CollieVoiceTranscription__copy_transcript">文字起こし全文をコピー</string>
+    <string name="CollieVoiceTranscription__expand">文字起こしを展開</string>
+    <string name="CollieVoiceTranscription__collapse">文字起こしを折りたたむ</string>
+    <string name="CollieVoiceTranscription__show_more">文字起こし全文を表示</string>
+    <string name="CollieVoiceTranscription__show_more_short">もっと見る</string>
+    <string name="CollieVoiceTranscription__show_less_short">閉じる</string>
+    <string name="CollieVoiceTranscription__seek_at">音声を%1$sに移動</string>
+    <string name="CollieVoiceTranscription__playing_segment">再生中</string>
+    <string name="CollieVoiceTranscription__expanded_state">展開済み</string>
+    <string name="CollieVoiceTranscription__collapsed_state">折りたたみ済み</string>
+    <string name="CollieVoiceTranscription__no_speech">音声が検出されませんでした</string>
+</resources>

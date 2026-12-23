@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BarkupProgress__last">Dernière sauvegarde réussie · %1$s</string>
+    <string name="BarkupProgress__reused_caption">%1$s déjà sur l’ordinateur</string>
+    <string name="BarkupProgress__increment">Nouveaux médias · %1$s sur %2$s</string>
+    <string name="BarkupProgress__finishing">Finalisation…</string>
+    <string name="BarkupProgress__offline">Injoignable</string>
+    <string name="BarkupProgress__online_short">En ligne</string>
+    <string name="BarkupProgress__online_via">En ligne via %1$s</string>
+    <string name="BarkupProgress__missing">Sauvegarde interrompue. Certains médias sélectionnés ne sont pas disponibles sur ce téléphone. Téléchargez-les ou sélectionnez moins de médias, puis réessayez.</string>
+</resources>

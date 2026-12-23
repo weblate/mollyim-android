@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="RecoveryPinGuard__enter_current_pin">Introdu PIN-ul actual</string>
+    <string name="RecoveryPinGuard__incorrect_pin">PIN incorect</string>
+    <string name="RecoveryPinGuard__no_pin">Trebuie setat și disponibil un PIN actual pe acest dispozitiv.</string>
+</resources>

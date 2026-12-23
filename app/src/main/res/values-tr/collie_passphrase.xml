@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ColliePassphrasePrompt__recovery_guidance">Kilit açma başarısız olmaya devam ederse bir hata ayıklama günlüğü kaydet veya yardım için desteğe ulaş.</string>
+</resources>

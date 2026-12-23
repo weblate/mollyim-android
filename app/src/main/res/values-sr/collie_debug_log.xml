@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieDebugLog__info_banner">Сачувајте копију извештаја о грешкама. По жељи га можете поделити са Collie подршком.</string>
+    <string name="CollieDebugLog__open_support">Отвори Collie подршку</string>
+    <string name="CollieDebugLog__save_button">Сачувај извештај</string>
+    <string name="CollieDebugLog__share_button">Поделите</string>
+    <string name="CollieDebugLog__saved_title">Извештај је сачуван</string>
+    <string name="CollieDebugLog__saved_subtitle">%1$s · %2$s</string>
+    <string name="CollieDebugLog__open_file">Отвори</string>
+    <string name="CollieDebugLog__copy_name">Копирај назив</string>
+    <string name="CollieDebugLog__copied">Копирано</string>
+    <string name="CollieDebugLog__error_save">Није могуће сачувати извештај о грешкама. Пробајте поново.</string>
+    <string name="CollieDebugLog__error_share">Није могуће припремити извештај о грешкама за дељење. Пробајте поново.</string>
+    <string name="CollieDebugLog__error_no_text_viewer">Нема апликације за текстуалне датотеке.</string>
+    <string name="CollieDebugLog__error_no_browser">Ниједан прегледач није инсталиран за отварање Collie подршке.</string>
+    <string name="CollieDebugLog__dismiss_error">Одбаци</string>
+    <string name="CollieDebugLog__share_chooser_title">Пошаљи извештај о грешкама</string>
+    <string name="CollieDebugLog__email_chooser_title">Пошаљи имејл подршци</string>
+    <string name="CollieDebugLog__clipboard_label">Назив датотеке извештаја</string>
+    <string name="CollieDebugLog__self_verification_title">Аутоматска верификација кључа тренутно није доступна</string>
+    <string name="CollieDebugLog__self_verification_body">Аутоматска верификација кључа није могла да се заврши на овом уређају. Отворите локални извештај о грешкама ради дијагностичких детаља или се обратите Collie подршци.</string>
+    <string name="CollieDebugLog__open_debug_log">Отвори извештај о грешкама</string>
+    <string name="CollieDebugLog__no_thanks">Не, хвала</string>
+    <string name="CollieDebugLog__contact_support_title">Извештај о грешкама</string>
+    <string name="CollieDebugLog__contact_support_body">Сачувајте копију извештаја о грешкама. По жељи га можете поделити са Collie подршком.</string>
+    <string name="CollieDebugLog__help_include_local_log_note">Извештај о грешкама остаје на овом уређају док га не поделите.</string>
+    <string name="CollieDebugLog__help_email_debug_log_attached">Приложен извештај о грешкама: %1$s</string>
+    <string name="CollieDebugLog__help_could_not_prepare_log">Није могуће припремити извештај о грешкама. Можете га сачувати из Помоћ &gt; Извештај о грешкама.</string>
+</resources>

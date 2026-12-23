@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="BackupFolderChange__changed">Neue Backups werden in diesem Ordner gespeichert. Ältere Backups bleiben im bisherigen Ordner.</string>
+    <string name="BackupFolderChange__changed_round_sync">Neue Backups werden in diesem Ordner gespeichert. Ältere Backups bleiben im bisherigen Ordner. Aktualisiere deine Aufgabe in Round Sync, damit sie aus dem neuen Ordner kopiert.</string>
+    <string name="BackupFolderChange__failed">Collie kann nicht in diesem Ordner speichern. Dein Backup-Ordner wurde nicht geändert.</string>
+</resources>

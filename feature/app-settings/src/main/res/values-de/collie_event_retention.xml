@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ManageStorageSettings__expire_timer_notices">Hinweise zu Timer-Änderungen automatisch löschen</string>
+    <string name="ManageStorageSettings__expire_timer_notices_description">Auf diesem Gerät laufen neue Hinweise nach dem angekündigten Timer ab. Hinweise zum Ausschalten nutzen den vorherigen Timer. Du kannst dies in jedem Chat überschreiben.</string>
+</resources>

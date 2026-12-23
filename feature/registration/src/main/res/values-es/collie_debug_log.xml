@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieRegistrationDebugLog__title">Registro de depuración</string>
+    <string name="CollieRegistrationDebugLog__body">Guarda una copia de tu registro de depuración. Si lo deseas, puedes compartirlo con el soporte de Collie.</string>
+    <string name="CollieRegistrationDebugLog__open_debug_log">Abrir registro</string>
+    <string name="CollieRegistrationDebugLog__open_collie_support">Abrir soporte de Collie</string>
+    <string name="CollieRegistrationDebugLog__no_thanks">No, gracias</string>
+</resources>

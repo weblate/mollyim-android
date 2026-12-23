@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieVoiceTranscription__model_busy">Nastavení modelu je zaneprázdněno. Zkuste to za chvíli.</string>
+    <string name="CollieVoiceTranscription__transcribe">Přepsat hlasovou zprávu</string>
+    <string name="CollieVoiceTranscription__transcribe_short">Přepsat</string>
+    <string name="CollieVoiceTranscription__install_model">Nainstalovat model přepisu</string>
+    <string name="CollieVoiceTranscription__install_model_short">Nainstalovat model</string>
+    <string name="CollieVoiceTranscription__install_model_description">Nainstalujte model v zařízení pro přepis hlasových zpráv</string>
+    <string name="CollieVoiceTranscription__model_sheet_title">Přepisy v zařízení</string>
+    <string name="CollieVoiceTranscription__installing_model">Instalace modelu…</string>
+    <string name="CollieVoiceTranscription__activating_model">Aktivace modelu…</string>
+    <string name="CollieVoiceTranscription__checking_model">Kontrola modelu…</string>
+    <string name="CollieVoiceTranscription__model_choice_description">Stáhněte model, nebo vyberte soubor modelu řeči a poté soubor modelu detekce hlasové aktivity.</string>
+    <string name="CollieVoiceTranscription__model_attribution">Rozpoznávání řeči: tinyasr od dkaraush a přispěvatelů, GPL-3.0-or-later. Detekce hlasové aktivity: Silero VAD. Karta modelu: https://huggingface.co/TelegramMessenger/TinyASR</string>
+    <string name="CollieVoiceTranscription__download_model">Stáhnout model</string>
+    <string name="CollieVoiceTranscription__import_model">Vybrat soubory modelu</string>
+    <string name="CollieVoiceTranscription__model_paused">Stahování modelu pozastaveno</string>
+    <string name="CollieVoiceTranscription__pause">Pozastavit</string>
+    <string name="CollieVoiceTranscription__resume">Obnovit</string>
+    <string name="CollieVoiceTranscription__cancel_model_install">Zrušit instalaci modelu</string>
+    <string name="CollieVoiceTranscription__model_unavailable">Model přepisu není dostupný.</string>
+    <string name="CollieVoiceTranscription__manage_model">Spravovat model</string>
+    <string name="CollieVoiceTranscription__transcribing">Přepisování hlasové zprávy…</string>
+    <string name="CollieVoiceTranscription__transcribing_short">Přepisování…</string>
+    <string name="CollieVoiceTranscription__streaming_transcript">Probíhá přepis</string>
+    <string name="CollieVoiceTranscription__cancel">Storno</string>
+    <string name="CollieVoiceTranscription__failed">Přepis se nepodařilo dokončit.</string>
+    <string name="CollieVoiceTranscription__retry">Zkusit znovu</string>
+    <string name="CollieVoiceTranscription__transcript">Přepis</string>
+    <string name="CollieVoiceTranscription__time_markers">Časové značky náhledu</string>
+    <string name="CollieVoiceTranscription__copy">Kopírovat</string>
+    <string name="CollieVoiceTranscription__copied">Zkopírováno</string>
+    <string name="CollieVoiceTranscription__copy_transcript">Kopírovat celý přepis</string>
+    <string name="CollieVoiceTranscription__expand">Rozbalit přepis</string>
+    <string name="CollieVoiceTranscription__collapse">Sbalit přepis</string>
+    <string name="CollieVoiceTranscription__show_more">Zobrazit celý přepis</string>
+    <string name="CollieVoiceTranscription__show_more_short">Víc</string>
+    <string name="CollieVoiceTranscription__show_less_short">Méně</string>
+    <string name="CollieVoiceTranscription__seek_at">Přejít ve zvuku na %1$s</string>
+    <string name="CollieVoiceTranscription__playing_segment">Právě se přehrává</string>
+    <string name="CollieVoiceTranscription__expanded_state">Rozbaleno</string>
+    <string name="CollieVoiceTranscription__collapsed_state">Sbaleno</string>
+    <string name="CollieVoiceTranscription__no_speech">Nebyla zjištěna žádná řeč</string>
+</resources>

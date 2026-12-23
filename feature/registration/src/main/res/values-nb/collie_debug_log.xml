@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieRegistrationDebugLog__title">Feilsøkingslogg</string>
+    <string name="CollieRegistrationDebugLog__body">Lagre en kopi av feilsøkingsloggen. Du kan dele den med Collie-kundestøtte hvis du vil.</string>
+    <string name="CollieRegistrationDebugLog__open_debug_log">Åpne feilsøkingslogg</string>
+    <string name="CollieRegistrationDebugLog__open_collie_support">Åpne Collie-kundestøtte</string>
+    <string name="CollieRegistrationDebugLog__no_thanks">Nei takk</string>
+</resources>

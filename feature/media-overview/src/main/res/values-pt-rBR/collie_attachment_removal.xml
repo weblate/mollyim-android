@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="MediaOverviewScreen__remove_attachment">Remover anexo, manter mensagem</string>
+    <string name="MediaOverviewScreen__remove_files">Remover arquivos</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_title">
+        <item quantity="one">Remover anexo?</item>
+        <item quantity="other">Remover anexos?</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_message">
+        <item quantity="one">Remover %1$d anexo da mensagem neste dispositivo? A mensagem, o texto e as reações serão mantidos, com um aviso de anexo removido.\n\nNão é possível desfazer aqui. Cópias em outros dispositivos, em outras mensagens, no histórico de edições e em backups existentes serão mantidas.</item>
+        <item quantity="other">Remover estes %1$d anexos das mensagens neste dispositivo? As mensagens, os textos e as reações serão mantidos, com avisos de anexo removido.\n\nNão é possível desfazer aqui. Cópias em outros dispositivos, em outras mensagens, no histórico de edições e em backups existentes serão mantidas.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_confirm_button">
+        <item quantity="one">Remover anexo</item>
+        <item quantity="other">Remover anexos</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__removing_attachments">
+        <item quantity="one">Removendo anexo…</item>
+        <item quantity="other">Removendo anexos…</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_complete">
+        <item quantity="one">Mensagem mantida</item>
+        <item quantity="other">Mensagens mantidas</item>
+    </plurals>
+    <string name="MediaOverviewScreen__remove_attachments_partial">Alguns anexos foram mantidos</string>
+    <plurals name="MediaOverviewScreen__remove_attachments_error">
+        <item quantity="one">Não foi possível remover o anexo</item>
+        <item quantity="other">Não foi possível remover os anexos</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_result">
+        <item quantity="one">%1$d de %2$d anexo removido. Sua mensagem e seu texto foram mantidos.</item>
+        <item quantity="other">%1$d de %2$d anexos removidos. Suas mensagens e textos foram mantidos.</item>
+    </plurals>
+    <plurals name="MediaOverviewScreen__remove_attachments_skipped">
+        <item quantity="one">%1$d anexo já tinha sido removido ou não pode mais ser removido. %2$d não pôde ser removido. Você pode selecionar os arquivos restantes e tentar novamente.</item>
+        <item quantity="other">%1$d anexos já tinham sido removidos ou não podem mais ser removidos. %2$d não puderam ser removidos. Você pode selecionar os arquivos restantes e tentar novamente.</item>
+    </plurals>
+</resources>

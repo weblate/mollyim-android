@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CallPermissions__calling_restricted">Mevcut arama izinlerin nedeniyle arama yapılamıyor. Ayarlar → Collie → Güçlendirme → Aramalar bölümünü kontrol et.</string>
+    <string name="CallPermissions__calling_disabled_on_device">Bu cihazda arama devre dışı</string>
+    <string name="CallPermissions__starting_call">Arama başlatılıyor…</string>
+</resources>

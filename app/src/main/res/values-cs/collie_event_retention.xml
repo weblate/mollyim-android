@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="TimerNoticeRetention__title">Oznámení o změně časovače</string>
+    <string name="TimerNoticeRetention__description">Platí jen pro nová oznámení v tomto zařízení. Oznámení o vypnutí časovače použije předchozí časovač.</string>
+    <string name="TimerNoticeRetention__device_default">Použít výchozí pro zařízení</string>
+    <string name="TimerNoticeRetention__device_default_summary">Výchozí pro zařízení · %1$s</string>
+    <string name="TimerNoticeRetention__device_default_short">Výchozí</string>
+    <string name="TimerNoticeRetention__keep">Ponechat oznámení</string>
+    <string name="TimerNoticeRetention__keep_short">Ponechat</string>
+    <string name="TimerNoticeRetention__expire">Automaticky mazat oznámení</string>
+    <string name="TimerNoticeRetention__expire_short">Vypršet</string>
+</resources>

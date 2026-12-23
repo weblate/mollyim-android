@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ManageStorageSettings__expire_timer_notices">Automatski briši obavijesti o mjeraču</string>
+    <string name="ManageStorageSettings__expire_timer_notices_description">Na ovom uređaju nove obavijesti istječu nakon mjerača koji najavljuju. Obavijesti koje isključuju mjerač koriste prethodni mjerač. Ovo možete promijeniti po razgovoru.</string>
+</resources>
