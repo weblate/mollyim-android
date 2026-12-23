@@ -42,9 +42,11 @@
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="section-menu">Menu <svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></button>
     <nav id="section-menu" aria-label="Main">
       <a href="./" aria-current="page">Features</a>
+      <a href="../apps/">Apps</a>
       <a href="../#about">About Collie</a>
       <a href="../#upcoming">Upcoming features</a>
       <a class="nav-community" href="../#community">Community</a>
+      <a class="nav-lang" href="#languages"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.200 6.200-3.600 8.500c-2.400-2.300-3.600-5.100-3.600-8.500s1.200-6.200 3.600-8.500z"/></svg>Language</a>
       <a class="nav-get" href="../#get">Get Collie</a>
     </nav>
     <a class="nav-get mobile-get" href="../#get">Get Collie</a>
@@ -456,7 +458,7 @@
   document.addEventListener('click', event => {
     if (!event.target.closest('.site-header')) close();
   });
-  matchMedia('(min-width: 861px)').addEventListener('change', close);
+  matchMedia('(min-width: 1081px)').addEventListener('change', close);
 })();
 </script>
 </body>

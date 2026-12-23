@@ -36,11 +36,12 @@
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="section-menu">Menu <svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></button>
     <nav id="section-menu" aria-label="Main">
-      <a href="../../#features">Features</a>
+      <a href="../../features/">Features</a>
+      <a href="../../apps/">Apps</a>
       <a href="../../#about">About Collie</a>
-      <a href="../" aria-current="page">Apps</a>
       <a href="../../#upcoming">Upcoming features</a>
       <a class="nav-community" href="../../#community">Community</a>
+      <a class="nav-lang" href="#languages"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.200 6.200-3.600 8.500c-2.400-2.300-3.600-5.100-3.600-8.500s1.200-6.200 3.600-8.500z"/></svg>Language</a>
       <a class="nav-get" href="../../#get">Get Collie</a>
     </nav>
     <a class="nav-get mobile-get" href="../../#get">Get Collie</a>
@@ -70,7 +71,6 @@
       </div>
       <ul class="facts" aria-label="At a glance">
         <li>Android 6.0 or newer (64-bit ARM)</li>
-        <li>Release collieglot-v0.3.1</li>
         <li>Free and open source</li>
       </ul>
     </div>
@@ -103,7 +103,7 @@
         <div class="title-row">
           <h3>Verified offline language models</h3>
         </div>
-        <p>The app download contains no language files. Open Set up model to download any of 121 direct translation directions with SHA-256 verification, or import compressed model files offline from another device.</p>
+        <p>The app download contains no language files. Open Manage languages to download any of 121 direct translation directions with SHA-256 verification, or import compressed model files offline from another device.</p>
       </article>
 
       <article class="editorial-row">
@@ -148,7 +148,7 @@
         <div class="phone-shot-frame">
           <img src="../../assets/apps/collieglot-languages.webp" alt="Collieglot Languages screen showing searchable language packs and file sizes" width="540" height="960" loading="lazy">
         </div>
-        <figcaption>Download or remove verified language packs by language, or open Advanced mode for individual directions.</figcaption>
+        <figcaption>Download or remove verified language packs by language, or choose Advanced for individual directions.</figcaption>
       </figure>
     </div>
   </section>
@@ -182,7 +182,7 @@
     <div class="get">
       <div class="get-head">
         <h2 id="get-title">Get Collieglot</h2>
-        <p>Android 6.0 or newer (<code>arm64-v8a</code>). Latest release <a href="https://github.com/0cwa/Collieglot/releases/tag/collieglot-v0.3.1">collieglot-v0.3.1</a>.</p>
+        <p>Android 6.0 or newer (<code>arm64-v8a</code>).</p>
       </div>
       <ol class="ways">
         <li>
@@ -202,9 +202,9 @@
         <li>
           <div>
             <h3>Direct APK download</h3>
-            <p>Download <code>Collieglot-v0.3.1-arm64-v8a.apk</code> and its <code>.sha256</code> checksum directly from GitHub Releases.</p>
+            <p>Download the APK and its <code>.sha256</code> checksum from GitHub Releases.</p>
           </div>
-          <a class="button quiet" href="https://github.com/0cwa/Collieglot/releases/tag/collieglot-v0.3.1"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg> Download APK</a>
+          <a class="button quiet" href="https://github.com/0cwa/Collieglot/releases/latest"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg> Download APK</a>
         </li>
       </ol>
       <p class="download-note">Package ID: <code>org.collieglot.translator</code>. Check the signing certificate fingerprint in the <a href="https://github.com/0cwa/Collieglot#get-collieglot">Collieglot README</a> or on <a href="https://repo.collie.im/#verification">repo.collie.im</a>.</p>
@@ -270,7 +270,7 @@
   document.addEventListener('click', event => {
     if (!event.target.closest('.site-header')) close();
   });
-  matchMedia('(min-width: 861px)').addEventListener('change', close);
+  matchMedia('(min-width: 1081px)').addEventListener('change', close);
 })();
 </script>
 </body>

@@ -64,9 +64,11 @@ FORM: User-pinned direction (palette, fonts, dark hero with lichen cards), no ro
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="section-menu">Menu <svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></button>
     <nav id="section-menu" aria-label="Main">
       <a href="features/">Features</a>
+      <a href="apps/">Apps</a>
       <a href="#about">About Collie</a>
       <a href="#upcoming">Upcoming features</a>
       <a class="nav-community" href="#community">Community</a>
+      <a class="nav-lang" href="#languages"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.200 6.200-3.600 8.500c-2.400-2.300-3.600-5.100-3.600-8.500s1.200-6.200 3.600-8.500z"/></svg>Language</a>
       <a class="nav-get" href="#get">Get Collie</a>
     </nav>
     <a class="nav-get mobile-get" href="#get">Get Collie</a>
@@ -102,6 +104,7 @@ FORM: User-pinned direction (palette, fonts, dark hero with lichen cards), no ro
     <div class="intro-body">
       <p class="statement">Collie keeps Molly’s privacy protections and uses Signal’s end-to-end encrypted network to message your Signal contacts.</p>
       <p class="source-link"><a href="https://github.com/0cwa/collieim-android#security">Source and security →</a></p>
+      <p class="source-link"><a href="apps/">Meet the other Collie apps →</a></p>
     </div>
   </section>
 
@@ -333,11 +336,11 @@ FORM: User-pinned direction (palette, fonts, dark hero with lichen cards), no ro
               <p class="crypto-label" id="donation-address-label">{{DONATION_NAME}} address</p>
               <div class="address-row">
                 <code class="address" data-copy-text="{{DONATION_ADDRESS}}" title="Click to copy">{{DONATION_ADDRESS_HTML}}</code>
-                <button class="copy-button" type="button" data-copy-text="{{DONATION_ADDRESS}}" aria-describedby="donation-address-label" hidden>
+                <button class="copy-button" type="button" data-copy-text="{{DONATION_ADDRESS}}" data-copied="Copied" aria-describedby="donation-address-label" hidden>
                   <svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span>
                 </button>
               </div>
-              <p class="copy-status" role="status"></p>
+              <p class="copy-status" role="status" data-copied="Address copied." data-copy-failed="Could not copy. The address is selected; copy it with your keyboard or menu."></p>
               <p class="crypto-hint">After pasting, check that the first and last six characters match.</p>
               <a class="wallet-link" href="{{DONATION_URI}}">Open in a wallet app →</a>
               <p class="crypto-hint wallet-fallback">Nothing opens? Copy the address or scan the QR code instead.</p>
@@ -446,7 +449,7 @@ FORM: User-pinned direction (palette, fonts, dark hero with lichen cards), no ro
   document.addEventListener('click', event => {
     if (!event.target.closest('.site-header')) close();
   });
-  matchMedia('(min-width: 861px)').addEventListener('change', close);
+  matchMedia('(min-width: 1081px)').addEventListener('change', close);
 })();
 (() => {
   // Copy the donation address from the address itself or its button.
@@ -471,17 +474,18 @@ FORM: User-pinned direction (palette, fonts, dark hero with lichen cards), no ro
       getSelection().selectAllChildren(source.closest('.address-row')?.querySelector('.address') ?? source);
       if (status) {
         status.classList.add('is-error');
-        status.textContent = 'Could not copy. The address is selected; copy it with your keyboard or menu.';
+        status.textContent = status.dataset.copyFailed;
       }
       return;
     }
     if (status) {
       status.classList.remove('is-error');
-      status.textContent = 'Address copied.';
+      status.textContent = status.dataset.copied;
     }
     if (button) {
       button.classList.add('is-copied');
-      button.querySelector('span').textContent = 'Copied';
+      button.dataset.label ??= button.querySelector('span').textContent;
+      button.querySelector('span').textContent = button.dataset.copied;
       button.querySelector('use').setAttribute('href', '#i-check');
     }
     clearTimeout(reset);
@@ -489,7 +493,7 @@ FORM: User-pinned direction (palette, fonts, dark hero with lichen cards), no ro
       if (status) status.textContent = '';
       if (button) {
         button.classList.remove('is-copied');
-        button.querySelector('span').textContent = 'Copy';
+        button.querySelector('span').textContent = button.dataset.label;
         button.querySelector('use').setAttribute('href', '#i-copy');
       }
     }, 2500);

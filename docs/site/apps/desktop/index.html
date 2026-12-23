@@ -36,11 +36,12 @@
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="section-menu">Menu <svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></button>
     <nav id="section-menu" aria-label="Main">
-      <a href="../../#features">Features</a>
+      <a href="../../features/">Features</a>
+      <a href="../../apps/">Apps</a>
       <a href="../../#about">About Collie</a>
-      <a href="../" aria-current="page">Apps</a>
       <a href="../../#upcoming">Upcoming features</a>
       <a class="nav-community" href="../../#community">Community</a>
+      <a class="nav-lang" href="#languages"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.200 6.200-3.600 8.500c-2.400-2.300-3.600-5.100-3.600-8.500s1.200-6.200 3.600-8.500z"/></svg>Language</a>
       <a class="nav-get" href="../../#get">Get Collie</a>
     </nav>
     <a class="nav-get mobile-get" href="../../#get">Get Collie</a>
@@ -70,7 +71,6 @@
       </div>
       <ul class="facts" aria-label="At a glance">
         <li>Windows, macOS, and Linux</li>
-        <li>Pre-release v8.40.0-alpha.4</li>
         <li>AGPL-3.0</li>
       </ul>
     </div>
@@ -112,7 +112,7 @@
 
   <section class="editorial-band shell" aria-labelledby="included-title">
     <div class="section-head">
-      <h2 id="included-title">What is in v8.40.0-alpha.4</h2>
+      <h2 id="included-title">What you can try now</h2>
       <p class="section-lede">Everything below is included in the current alpha pre-release. Features with platform limits say so directly.</p>
     </div>
 
@@ -191,7 +191,7 @@
     <div class="get">
       <div class="get-head">
         <h2 id="get-title">Get Collie Desktop</h2>
-        <p>Latest pre-release <a href="https://github.com/0cwa/Collie-Desktop/releases/tag/v8.40.0-alpha.4">v8.40.0-alpha.4</a> on GitHub Releases.</p>
+        <p>Collie Desktop is an early preview. Every version is on GitHub Releases.</p>
       </div>
       <ol class="ways">
         <li>
@@ -199,21 +199,21 @@
             <h3>Linux</h3>
             <p>Available as a Flatpak bundle for x86_64, plus Debian packages and AppImages for both x86_64 and ARM64.</p>
           </div>
-          <a class="button primary" href="https://github.com/0cwa/Collie-Desktop/releases/tag/v8.40.0-alpha.4"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg> Linux downloads</a>
+          <a class="button primary" href="https://github.com/0cwa/Collie-Desktop/releases"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg> Linux downloads</a>
         </li>
         <li>
           <div>
             <h3>macOS</h3>
             <p>Universal disk image for Apple silicon and Intel Macs, plus separate ARM64 and x64 zip archives. Unsigned pre-release.</p>
           </div>
-          <a class="button quiet" href="https://github.com/0cwa/Collie-Desktop/releases/tag/v8.40.0-alpha.4"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg> macOS downloads</a>
+          <a class="button quiet" href="https://github.com/0cwa/Collie-Desktop/releases"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg> macOS downloads</a>
         </li>
         <li>
           <div>
             <h3>Windows</h3>
             <p>Installer for 64-bit Intel and AMD Windows computers (x64). Unsigned pre-release.</p>
           </div>
-          <a class="button quiet" href="https://github.com/0cwa/Collie-Desktop/releases/tag/v8.40.0-alpha.4"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg> Windows download</a>
+          <a class="button quiet" href="https://github.com/0cwa/Collie-Desktop/releases"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg> Windows download</a>
         </li>
       </ol>
       <p class="download-note">Every release includes a <code>SHA256SUMS.txt</code> file so you can verify your download before installing. Report bugs on <a href="https://github.com/0cwa/Collie-Desktop/issues">GitHub Issues</a>.</p>
@@ -279,7 +279,7 @@
   document.addEventListener('click', event => {
     if (!event.target.closest('.site-header')) close();
   });
-  matchMedia('(min-width: 861px)').addEventListener('change', close);
+  matchMedia('(min-width: 1081px)').addEventListener('change', close);
 })();
 </script>
 </body>

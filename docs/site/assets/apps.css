@@ -168,6 +168,11 @@
   min-width: 0;
 }
 
+.part-card > .title-row,
+.companion-item > .title-row {
+  flex: none;
+}
+
 .title-row h1,
 .title-row h2,
 .title-row h3 {
@@ -1079,4 +1084,52 @@
   .sibling-links a {
     border: 1px solid CanvasText;
   }
+}
+
+/* How the Collie apps fit together. The map is real text so it can be translated. */
+.suite{margin-block:clamp(32px,5vw,64px)}
+.suite figcaption{max-width:44rem;margin-block-end:28px}
+.suite figcaption p{margin-block-start:10px;color:var(--ink-2)}
+.suite-map{display:grid;gap:0}
+.suite-zone{padding:20px;border:1px solid var(--card-line);border-radius:var(--radius);background:var(--card);min-width:0;overflow-wrap:break-word}
+.suite-zone h3{font-size:1.0625rem;margin-block-end:12px;color:var(--ink-2)}
+.suite-zone h4,.suite-zone h5{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:1.0625rem;line-height:1.35;margin:0}
+.suite-zone p{font-size:.9375rem;line-height:1.5;color:var(--ink-2)}
+.suite-app{padding:12px 14px;border-radius:12px;background:var(--page);border:1px solid var(--card-line)}
+.suite-app + .suite-app,.suite-with + .suite-app,.suite-box > p + .suite-app{margin-block-start:10px}
+.suite-with{margin-block:16px 8px}
+.suite-planned{border-style:dashed;border-color:var(--rule)}
+.suite-hub{background:var(--forest);border-color:transparent}
+.suite-hub h4{color:#fff;font-size:1.25rem}
+.suite-hub p{color:var(--mist)}
+.suite-hub .status-badge{color:var(--mist);background:transparent;border-color:rgba(237,242,228,.5)}
+.suite-signal{border-style:dashed;border-color:var(--rule);background:transparent}
+/* A connector: a line with arrowheads, and its label beside it. */
+.suite-link{--line:var(--icon);position:relative;display:flex;align-items:center;min-height:68px;padding-block:8px;padding-inline-start:52px}
+.suite-link p{font-size:.875rem;line-height:1.35;font-weight:500;color:var(--ink)}
+.suite-link::before,.suite-link::after{content:"";position:absolute}
+.suite-link::before{inset-block:0;inset-inline-start:30px;border-inline-start:2px solid var(--line)}
+.suite-link::after{inset-inline-start:26px;inset-block-end:2px;width:10px;height:10px;border:solid var(--line);border-width:0 2px 2px 0;rotate:45deg}
+.suite-link[data-way=to-phone]::after{inset-block:2px auto;rotate:225deg}
+.suite-link[data-way=both] p::before{content:"";position:absolute;inset-inline-start:26px;inset-block-start:2px;width:10px;height:10px;border:solid var(--line);border-width:2px 0 0 2px;rotate:45deg}
+.suite-link-watch{display:none}
+@media (min-width:1000px){
+  .suite-map{grid-template-columns:minmax(0,1fr) 40px minmax(0,1.25fr) minmax(130px,.5fr) minmax(0,1.25fr);
+    grid-template-areas:"signal signal signal signal signal" "lc . lp . lw" "computer . phone push pack" "computer . phone backup pack" ". . lh . ." ". . howl . .";grid-template-rows:auto auto 1fr 1fr auto auto}
+  .suite-computer{grid-area:computer;align-self:start}
+  .suite-signal{grid-area:signal;text-align:center}
+  .suite-phone{grid-area:phone}
+  .suite-pack{grid-area:pack}
+  .suite-howl{grid-area:howl}
+  .suite-link-computer{grid-area:lc}
+  .suite-link-phone{grid-area:lp}
+  .suite-link-watch{grid-area:lw;display:flex}
+  .suite-link-howl{grid-area:lh}
+  .suite-link-push{grid-area:push}
+  .suite-link-backup{grid-area:backup}
+  .suite-link-push,.suite-link-backup{align-items:flex-end;align-self:center;min-height:0;padding:0 10px 14px;text-align:center;justify-content:center}
+  .suite-link-push::before,.suite-link-backup::before{inset-block:auto 0;inset-inline:0;border-inline-start:0;border-block-end:2px solid var(--line)}
+  .suite-link.suite-link-push::after,.suite-link.suite-link-backup::after{inset-block:auto -4px;inset-inline:2px auto;border-width:0 0 2px 2px;rotate:45deg}
+  .suite-link.suite-link-backup::after{inset-inline:auto 2px;border-width:2px 2px 0 0}
+  [dir=rtl] .suite-link.suite-link-push::after,[dir=rtl] .suite-link.suite-link-backup::after{rotate:225deg}
 }

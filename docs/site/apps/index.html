@@ -35,11 +35,12 @@
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="section-menu">Menu <svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></button>
     <nav id="section-menu" aria-label="Main">
-      <a href="../#features">Features</a>
-      <a href="../#about">About Collie</a>
+      <a href="../features/">Features</a>
       <a href="./" aria-current="page">Apps</a>
+      <a href="../#about">About Collie</a>
       <a href="../#upcoming">Upcoming features</a>
       <a class="nav-community" href="../#community">Community</a>
+      <a class="nav-lang" href="#languages"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.200 6.200-3.600 8.500c-2.400-2.300-3.600-5.100-3.600-8.500s1.200-6.200 3.600-8.500z"/></svg>Language</a>
       <a class="nav-get" href="../#get">Get Collie</a>
     </nav>
     <a class="nav-get mobile-get" href="../#get">Get Collie</a>
@@ -58,8 +59,90 @@
 </div>
 
 <main id="main" class="apps-main">
-  <section class="suite-diagram-section shell" aria-label="How the Collie apps work together">
-<!-- suite-diagram -->
+  <section class="suite-diagram-section shell">
+    <figure class="suite" aria-labelledby="suite-title">
+      <figcaption>
+        <h2 id="suite-title">How the apps fit together</h2>
+        <p>Collie IM on your phone is the center. Everything else is optional.</p>
+      </figcaption>
+      <div class="suite-map">
+        <section class="suite-zone suite-computer">
+          <h3>Your computer</h3>
+          <div class="suite-app">
+            <h4>Collie Desktop <span class="status-badge status-alpha">Alpha</span></h4>
+            <p>The same chats on Windows, macOS and Linux.</p>
+          </div>
+        </section>
+        <div class="suite-link suite-link-computer" data-way="both">
+          <p>Messages, as a device linked to your phone’s account</p>
+        </div>
+        <section class="suite-zone suite-signal">
+          <h3>Signal’s servers</h3>
+          <p>Carry your end-to-end encrypted messages and calls. They are run by Signal, not by Collie.</p>
+        </section>
+        <div class="suite-link suite-link-phone" data-way="both">
+          <p>Messages and calls</p>
+        </div>
+        <section class="suite-zone suite-phone">
+          <h3>Your phone</h3>
+          <div class="suite-app suite-hub">
+            <h4>Collie IM <span class="status-badge status-released">Released</span></h4>
+            <p>Your private messenger for Android.</p>
+          </div>
+          <p class="suite-with">Works with these apps on the same phone:</p>
+          <div class="suite-app">
+            <h4>Collieglot <span class="status-badge status-released">Released</span></h4>
+            <p>Translates messages without the internet, in Collie’s TrailBlazer Beta.</p>
+          </div>
+          <div class="suite-app suite-planned">
+            <h4>SpeechDog <span class="status-badge status-coming">Coming</span></h4>
+            <p>Turns voice messages into text without the internet.</p>
+          </div>
+          <div class="suite-app">
+            <h4>A push app</h4>
+            <p>Receives alerts without Google. Use ntfy today. Collie Fetch is planned.</p>
+          </div>
+        </section>
+        <div class="suite-link suite-link-push" data-way="to-phone">
+          <p>Encrypted alerts</p>
+        </div>
+        <div class="suite-link suite-link-backup" data-way="from-phone">
+          <p>Encrypted backups, in TrailBlazer Beta</p>
+        </div>
+        <section class="suite-zone suite-pack">
+          <h3>Your own server</h3>
+          <div class="suite-box">
+            <h4>Collie Pack <span class="status-badge status-released">Released</span></h4>
+            <p>Sets up and runs these three parts for you.</p>
+            <div class="suite-app">
+              <h5>CollieSocket</h5>
+              <p>Notices when Signal has a new message for you.</p>
+            </div>
+            <div class="suite-app">
+              <h5>Collie Whistle</h5>
+              <p>Delivers the alert to your phone.</p>
+            </div>
+            <div class="suite-app">
+              <h5>Collie Barkup <span class="status-badge status-experimental">Experimental</span></h5>
+              <p>Stores your encrypted backups.</p>
+            </div>
+          </div>
+        </section>
+        <div class="suite-link suite-link-watch" data-way="down">
+          <p>News that a message is waiting</p>
+        </div>
+        <div class="suite-link suite-link-howl" data-way="down">
+          <p>Debug logs from Collie IM, only when you choose to send them</p>
+        </div>
+        <section class="suite-zone suite-howl">
+          <h3>A server for developers</h3>
+          <div class="suite-app">
+            <h4>Collie Howl <span class="status-badge status-coming">Coming</span></h4>
+            <p>Receives encrypted debug logs that only its owner can open.</p>
+          </div>
+        </section>
+      </div>
+    </figure>
   </section>
 
   <section class="family-section shell" aria-labelledby="apps-heading">
@@ -95,7 +178,7 @@
           </div>
         </div>
         <p>Collie Desktop is a messenger for Windows, macOS, and Linux that links with Collie IM on your phone. It brings Collie themes, chat organization, and privacy controls to your computer.</p>
-        <p class="family-meta">Windows, macOS, and Linux. Latest pre-release: v8.40.0-alpha.4.</p>
+        <p class="family-meta">Windows, macOS, and Linux.</p>
         <div class="family-action">
           <a class="family-link" href="desktop/">Read about Collie Desktop <svg class="ico ico-dir" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
@@ -110,7 +193,7 @@
           </div>
         </div>
         <p>Collie Pack runs on your own computer, server, or spare Android phone to send push notifications to Collie IM without Google. It also includes optional experimental encrypted phone backups.</p>
-        <p class="family-meta">Linux, macOS, Windows, and Android spare-phone host. Latest releases: v0.5.0 and android-v0.5.0.</p>
+        <p class="family-meta">Linux, macOS, Windows, and Android spare-phone host.</p>
         <div class="family-action">
           <a class="family-link" href="pack/">Read about Collie Pack <svg class="ico ico-dir" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
@@ -125,7 +208,7 @@
           </div>
         </div>
         <p>Collieglot translates text, photos, and documents completely offline on Android. When paired with Collie IM TrailBlazer Beta, it also translates messages directly inside your chats.</p>
-        <p class="family-meta">Android 6.0 or newer (64-bit ARM). Latest release: collieglot-v0.3.1.</p>
+        <p class="family-meta">Android 6.0 or newer (64-bit ARM).</p>
         <div class="family-action">
           <a class="family-link" href="collieglot/">Read about Collieglot <svg class="ico ico-dir" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
@@ -238,7 +321,7 @@
   document.addEventListener('click', event => {
     if (!event.target.closest('.site-header')) close();
   });
-  matchMedia('(min-width: 861px)').addEventListener('change', close);
+  matchMedia('(min-width: 1081px)').addEventListener('change', close);
 })();
 </script>
 </body>

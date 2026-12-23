@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g transform="translate(390 0) scale(-1 1)">
+<style>svg{pointer-events:none}</style>
+<path class="pale" fill="#B7C597" d="M170 17C245 1 307 17 390 2V8C307 23 245 7 170 17Z"/>
+<path class="warm" fill="#96390C" d="M205 16C265 7 325 23 390 8V13C325 28 265 12 205 16Z"/>
+<path class="gold" fill="#F2982B" d="M235 17C284 13 342 24 390 13V17C342 28 284 17 235 17Z"/>
+<path class="deep" fill="#2F4F3A" d="M0 700C160 700 270 566 390 560V1000H0Z"/>
+<path class="pale" fill="#B7C597" d="M0 666C160 666 270 528 390 520V560C270 566 160 700 0 700Z"/>
+<path class="warm" fill="#96390C" d="M0 884C130 884 260 796 390 796V1000H0Z"/>
+<path class="gold" fill="#F2982B" d="M0 884C130 884 260 796 390 796V838C270 836 150 904 0 888Z"/>
+</g></svg>

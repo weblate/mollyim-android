@@ -248,7 +248,7 @@ h3{font:300 1.25rem/1.3 Sora,sans-serif;letter-spacing:-.015em}
 .ways p{margin-top:6px;color:var(--ink-2);font-size:1rem}
 .ways .install-prerequisite{margin-top:2px;font-size:.875rem;line-height:20px}
 .ways .button{min-width:208px}
-.tag{display:inline-block;vertical-align:.2em;margin-left:8px;padding:3px 10px;border-radius:999px;background:var(--forest);color:var(--mist);font:500 .72rem/1.4 Manrope,sans-serif;letter-spacing:.02em}
+.tag{display:inline-block;vertical-align:.2em;margin-inline-start:8px;padding:3px 10px;border-radius:999px;background:var(--forest);color:var(--mist);font:500 .72rem/1.4 Manrope,sans-serif;letter-spacing:.02em}
 .verify{margin-top:22px;font-size:.92rem;color:var(--ink-2)}
 .get-art{grid-column:2;grid-row:1/span 3;align-self:center;position:relative;aspect-ratio:1}
 .get-art .ring{position:absolute;inset:0;width:100%;height:100%}
@@ -348,6 +348,19 @@ h3{font:300 1.25rem/1.3 Sora,sans-serif;letter-spacing:-.015em}
 
 .foot-legal{margin-top:28px;padding-top:24px;border-top:1px solid rgba(220,229,205,.25);font-size:.875rem;line-height:1.6;color:var(--lichen)}
 
+/* Language list on every page, and small fixes for other scripts. */
+.languages{margin-block-start:28px;padding-block-start:24px;border-block-start:1px solid rgba(220,229,205,.25)}
+.languages h2{font:500 1rem/1.4 Manrope,sans-serif;letter-spacing:0}
+.foot .languages ul{margin-block-start:12px;gap:4px 20px}
+.languages a{display:inline-block;padding-block:4px}
+.languages [aria-current]{color:var(--mist);font-weight:500;text-decoration:none}
+.nav-lang{display:inline-flex;align-items:center;gap:7px}
+:lang(ar) *,:lang(ug) *,:lang(he) *,:lang(ta) *,:lang(pa) *,:lang(ja) *,:lang(ko) *,:lang(zh) *{letter-spacing:0!important}
+[dir=rtl] .community::before{transform:scaleX(-1)}
+[dir=rtl] .hero-wrap{background-image:url(art/landscape-hero-rtl.svg)}
+@media (max-width:960px){[dir=rtl] .hero-wrap{background-image:url(art/landscape-hero-mobile-rtl.svg)}}
+[dir=rtl] .ico:not(.ico-dir) use[href="#i-arrow"]{transform:scaleX(-1);transform-origin:center;transform-box:fill-box}
+
 /* Visible content boundaries share one desktop section gap. */
 @media (min-width:861px){
   :root{--section-gap:96px}
@@ -357,6 +370,19 @@ h3{font:300 1.25rem/1.3 Sora,sans-serif;letter-spacing:-.015em}
 }
 
 /* ---------- responsive ---------- */
+/* Menu names are long in some languages, so the menu folds early. */
+@media (max-width:1080px){
+  html{scroll-padding-top:0}
+  main>section{scroll-margin-top:var(--header-clearance,calc(3.5rem + 8px))}
+  .site-header{position:sticky;top:0}
+  .top{position:relative;min-height:3.5rem;height:auto;padding-block:6px;gap:12px;flex-wrap:wrap;row-gap:4px}
+  .menu-toggle{display:inline-flex;margin-inline-start:auto;min-height:44px}
+  .mobile-get{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding-block:6px;font-weight:500;text-decoration:none;white-space:nowrap}
+  .top nav{display:none;position:absolute;top:100%;inset-inline:var(--gutter);flex-direction:column;align-items:stretch;gap:0;padding:8px;background:var(--hero);border:1px solid var(--rule);border-radius:12px;box-shadow:0 12px 24px -12px rgba(0,0,0,.6)}
+  .top nav.is-open{display:flex}
+  .top nav a{display:block;padding:12px;min-height:44px}
+  .top nav .nav-get{margin-top:4px;text-align:center;padding:12px}
+}
 @media (max-width:960px){
   .hero{grid-template-columns:minmax(0,1fr)}
   .stage{width:min(100%,440px)}
@@ -371,16 +397,6 @@ h3{font:300 1.25rem/1.3 Sora,sans-serif;letter-spacing:-.015em}
   .links{grid-template-columns:1fr}
   .links{gap:0}
   .community{padding-bottom:40px}
-  html{scroll-padding-top:0}
-  main>section{scroll-margin-top:var(--header-clearance,calc(3.5rem + 8px))}
-  .site-header{position:sticky;top:0}
-  .top{position:relative;min-height:3.5rem;height:auto;padding-block:6px;gap:12px;flex-wrap:wrap;row-gap:4px}
-  .menu-toggle{display:inline-flex;margin-left:auto;min-height:44px}
-  .mobile-get{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding-block:6px;font-weight:500;text-decoration:none;white-space:nowrap}
-  .top nav{display:none;position:absolute;top:100%;inset-inline:var(--gutter);flex-direction:column;align-items:stretch;gap:0;padding:8px;background:var(--hero);border:1px solid var(--rule);border-radius:12px;box-shadow:0 12px 24px -12px rgba(0,0,0,.6)}
-  .top nav.is-open{display:flex}
-  .top nav a{display:block;padding:12px;min-height:44px}
-  .top nav .nav-get{margin-top:4px;text-align:center;padding:12px}
 }
 @media (max-width:760px){
   .highlights-head{grid-template-columns:1fr;gap:12px}
