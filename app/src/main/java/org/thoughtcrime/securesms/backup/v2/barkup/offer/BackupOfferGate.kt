@@ -61,7 +61,7 @@ internal class BackupOfferGate(private val lock: Any, private val phone: Phone) 
   class Attempt internal constructor(val offer: BarkupOffer, internal val owner: Owner, internal val expiresAt: Long) {
     private val cancelled = CompletableDeferred<Unit>()
 
-    /** Returns once the attempt was cancelled. It never returns for one whose connection was stored. */
+    /** Returns once the attempt is cancelled. Cancelling after the connection was stored has no effect. */
     suspend fun awaitCancelled() = cancelled.await()
     internal fun cancel() {
       cancelled.complete(Unit)

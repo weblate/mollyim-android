@@ -300,6 +300,22 @@ class BackupOffersTest {
   }
 
   @Test
+  fun `a blocker gives up the waiting offer so a new request is not dropped as busy`() {
+    mockkObject(SignalStore.backup)
+    every { SignalStore.backup.newLocalBackupsEnabled } returns false
+    SignalStore.settings.isBackupEnabled = true
+    assertTrue(push(1))
+    val screen = BackupOfferViewModel(ApplicationProvider.getApplicationContext())
+    screen.onVisible(offerId(1))
+    assertEquals(State.Message(R.string.BarkupOffer__first_new_format), screen.state.value)
+    assertFalse(gate.isWaiting(offerId(1)))
+    screen.onVisible(offerId(1))
+    assertEquals(State.Message(R.string.BarkupOffer__first_new_format), screen.state.value)
+    assertTrue(push(2))
+    assertTrue(gate.isWaiting(offerId(2)))
+  }
+
+  @Test
   fun `a list that cannot be stored shows nothing`() {
     mockkObject(SignalStore.unifiedpush)
     every { SignalStore.unifiedpush.commitSeenBackupOffers(any(), any()) } throws KeyValuePersistenceException(IllegalStateException("made up"))

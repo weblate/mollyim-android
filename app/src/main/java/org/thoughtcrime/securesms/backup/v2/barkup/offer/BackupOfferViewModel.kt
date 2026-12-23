@@ -89,10 +89,11 @@ internal class BackupOfferViewModel(private val context: Context, private val ga
       is BackupOfferGate.Opened.Showing -> {
         expiresAt = opened.request.expiresAt
         val blocker = whatToDoFirst()
-        internalState.value = if (blocker != null) {
-          State.Message(blocker)
+        if (blocker != null) {
+          internalState.value = State.Message(blocker)
+          gate.decline(id)
         } else {
-          State.Asking(opened.request.address, opened.request.tunnel, currentServer(), typed?.number.orEmpty(), typed?.triesLeft)
+          internalState.value = State.Asking(opened.request.address, opened.request.tunnel, currentServer(), typed?.number.orEmpty(), typed?.triesLeft)
         }
       }
     }

@@ -14,6 +14,7 @@ import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.signal.core.ui.compose.theme.SignalTheme
 import org.signal.core.ui.viewModel
+import org.thoughtcrime.securesms.MainActivity
 import org.thoughtcrime.securesms.PassphraseRequiredActivity
 import org.thoughtcrime.securesms.components.settings.app.AppSettingsActivity
 import org.thoughtcrime.securesms.flags.CollieFlags
@@ -42,7 +43,7 @@ class BackupOfferActivity : PassphraseRequiredActivity() {
       LaunchedEffect(state) {
         if (state == BackupOfferViewModel.State.Connected) {
           BackupOffers.showBarkupNext()
-          startActivity(AppSettingsActivity.backups(this@BackupOfferActivity))
+          applicationContext.startActivities(arrayOf(MainActivity.clearTop(this@BackupOfferActivity), AppSettingsActivity.backups(this@BackupOfferActivity)))
           finish()
         }
       }
