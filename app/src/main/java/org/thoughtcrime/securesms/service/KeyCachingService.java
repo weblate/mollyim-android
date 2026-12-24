@@ -358,8 +358,7 @@ public class KeyCachingService extends Service {
     return state == WebRtcViewModel.State.CALL_OUTGOING ||
            state == WebRtcViewModel.State.CALL_RINGING ||
            state == WebRtcViewModel.State.CALL_CONNECTED ||
-           state == WebRtcViewModel.State.CALL_RECONNECTING ||
-           call.getGroupState().isConnected();
+           state == WebRtcViewModel.State.CALL_RECONNECTING;
   }
 
   private static long deadline(long now, long delay) {

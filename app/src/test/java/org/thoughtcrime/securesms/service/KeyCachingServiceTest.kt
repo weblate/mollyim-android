@@ -257,16 +257,16 @@ class KeyCachingServiceTest {
   }
 
   @Test
-  fun `connected group call pauses inactivity lock`() {
+  fun `group call lobby does not prevent inactivity lock`() {
     withInactivityLock {
       val call = mockk<WebRtcViewModel> {
         every { state } returns WebRtcViewModel.State.CALL_PRE_JOIN
-        every { groupState } returns WebRtcViewModel.GroupCallState.CONNECTED_AND_JOINED
+        every { groupState } returns WebRtcViewModel.GroupCallState.CONNECTED
       }
       EventBus.default.postSticky(call)
       try {
-        idle(20)
-        assertFalse(KeyCachingService.isLocked())
+        idle(10)
+        assertTrue(KeyCachingService.isLocked())
       } finally {
         EventBus.default.removeStickyEvent(call)
       }
