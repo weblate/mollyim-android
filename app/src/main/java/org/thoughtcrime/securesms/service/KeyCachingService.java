@@ -50,6 +50,7 @@ import org.thoughtcrime.securesms.MainActivity;
 import org.thoughtcrime.securesms.R;
 import org.thoughtcrime.securesms.crypto.MasterSecret;
 import org.thoughtcrime.securesms.dependencies.AppDependencies;
+import org.thoughtcrime.securesms.events.WebRtcViewModel;
 import org.thoughtcrime.securesms.keyvalue.SignalStore;
 import org.thoughtcrime.securesms.migrations.ApplicationMigrations;
 import org.thoughtcrime.securesms.notifications.NotificationChannels;
@@ -330,8 +331,15 @@ public class KeyCachingService extends Service {
       return;
     }
 
+    long now = SystemClock.uptimeMillis();
+    if (isActiveUserCall()) {
+      lastAppInteraction = now;
+      inactivityHandler.postDelayed(inactivityExpiration, Math.min(inactivityTimeoutMillis, INACTIVITY_RETRY_MS));
+      return;
+    }
+
     long expiresAt = deadline(lastAppInteraction, inactivityTimeoutMillis);
-    if (SystemClock.uptimeMillis() < expiresAt) {
+    if (now < expiresAt) {
       inactivityHandler.postAtTime(inactivityExpiration, expiresAt);
     } else if (canLock(this)) {
       cancelTimeout();
@@ -339,6 +347,18 @@ public class KeyCachingService extends Service {
     } else {
       inactivityHandler.postDelayed(inactivityExpiration, INACTIVITY_RETRY_MS);
     }
+  }
+
+  private static boolean isActiveUserCall() {
+    WebRtcViewModel call = EventBus.getDefault().getStickyEvent(WebRtcViewModel.class);
+    if (call == null) {
+      return false;
+    }
+    WebRtcViewModel.State state = call.getState();
+    return state == WebRtcViewModel.State.CALL_OUTGOING ||
+           state == WebRtcViewModel.State.CALL_RINGING ||
+           state == WebRtcViewModel.State.CALL_CONNECTED ||
+           state == WebRtcViewModel.State.CALL_RECONNECTING;
   }
 
   private static long deadline(long now, long delay) {
