@@ -14,6 +14,7 @@ import org.signal.core.util.Hex;
 import java.nio.charset.StandardCharsets;
 import java.security.InvalidKeyException;
 import java.util.Arrays;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
@@ -58,12 +59,14 @@ public final class PassphraseBasedKdfInstrumentationTest {
   public void lockCheckRunsAfterArgonBeforeHmac() {
     PassphraseBasedKdf kdf = kdf();
     kdf.setHmacKey(new SecretKeySpec(new byte[] {1, 2, 3, 4}, "HmacSHA256"));
-    kdf.setHmacKeyUseDenied(failure -> true);
+    AtomicInteger calls = new AtomicInteger();
+    kdf.setHmacKeyUseDenied(failure -> calls.incrementAndGet() > 1);
 
     PassphraseBasedKdf.HmacKeyUnavailableException failure = assertThrows(
         PassphraseBasedKdf.HmacKeyUnavailableException.class,
         () -> kdf.deriveKey("password".toCharArray(), salt()));
     assertTrue(failure.getCause() == null);
+    assertTrue(calls.get() == 2);
   }
 
   private static void assertDerivedKey(PassphraseBasedKdf kdf, String expectedHex) throws Exception {

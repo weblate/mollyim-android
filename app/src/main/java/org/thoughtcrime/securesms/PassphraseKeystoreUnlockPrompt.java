@@ -19,29 +19,18 @@ final class PassphraseKeystoreUnlockPrompt {
 
   private static final String TAG = Log.tag(PassphraseKeystoreUnlockPrompt.class);
 
-  private boolean confirmed;
+  private BiometricPrompt biometricPrompt;
+  private boolean         confirmed;
 
-  void reset() {
-    confirmed = false;
-  }
-
-  boolean tryUnlock(@NonNull FragmentActivity activity,
-                    @NonNull Runnable onConfirmed,
-                    @NonNull Runnable onNotConfirmed)
+  /**
+   * Registers the BiometricPrompt callback during activity creation so results still reach the
+   * recreated activity if a configuration change occurs while the credential screen is open.
+   */
+  void attach(@NonNull FragmentActivity activity,
+              @NonNull Runnable onConfirmed,
+              @NonNull Runnable onNotConfirmed)
   {
-    if (!canPrompt(activity)) {
-      return false;
-    }
-
-    Log.i(TAG, "Keystore is locked while the device is unlocked. Asking for the screen lock.");
-
-    BiometricPrompt.PromptInfo promptInfo = new BiometricPrompt.PromptInfo.Builder()
-        .setTitle(activity.getString(R.string.PassphrasePromptActivity_confirm_screen_lock))
-        .setSubtitle(activity.getString(R.string.PassphrasePromptActivity_confirm_screen_lock_explanation))
-        .setAllowedAuthenticators(BiometricManager.Authenticators.DEVICE_CREDENTIAL)
-        .build();
-
-    new BiometricPrompt(activity, new BiometricPrompt.AuthenticationCallback() {
+    biometricPrompt = new BiometricPrompt(activity, new BiometricPrompt.AuthenticationCallback() {
       @Override
       public void onAuthenticationSucceeded(@NonNull BiometricPrompt.AuthenticationResult result) {
         if (activity.isFinishing() || activity.isDestroyed()) {
@@ -59,14 +48,34 @@ final class PassphraseKeystoreUnlockPrompt {
           onNotConfirmed.run();
         }
       }
-    }).authenticate(promptInfo);
+    });
+  }
 
+  void reset() {
+    confirmed = false;
+  }
+
+  boolean tryUnlock(@NonNull FragmentActivity activity) {
+    if (biometricPrompt == null || !canPrompt(activity)) {
+      return false;
+    }
+
+    Log.i(TAG, "Keystore is locked while the device is unlocked. Asking for the screen lock.");
+
+    BiometricPrompt.PromptInfo promptInfo = new BiometricPrompt.PromptInfo.Builder()
+        .setTitle(activity.getString(R.string.PassphrasePromptActivity_confirm_screen_lock))
+        .setSubtitle(activity.getString(R.string.PassphrasePromptActivity_confirm_screen_lock_explanation))
+        .setAllowedAuthenticators(BiometricManager.Authenticators.DEVICE_CREDENTIAL)
+        .build();
+
+    biometricPrompt.authenticate(promptInfo);
     return true;
   }
 
   private boolean canPrompt(@NonNull FragmentActivity activity) {
     return Build.VERSION.SDK_INT >= 35 &&
            !confirmed &&
+           !activity.getSupportFragmentManager().isStateSaved() &&
            !ServiceUtil.getKeyguardManager(activity).isDeviceLocked() &&
            BiometricManager.from(activity).canAuthenticate(BiometricManager.Authenticators.DEVICE_CREDENTIAL) == BiometricManager.BIOMETRIC_SUCCESS;
   }

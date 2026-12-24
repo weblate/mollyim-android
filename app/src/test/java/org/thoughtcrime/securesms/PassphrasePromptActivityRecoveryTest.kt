@@ -273,6 +273,24 @@ class PassphrasePromptActivityRecoveryTest {
   }
 
   @Test
+  fun `state-saved activity falls back to locked message instead of suppressing failure`() {
+    val controller = launchPrompt()
+    val activity = controller.get()
+    val passphraseLayout = activity.findViewById<TextInputLayout>(R.id.passphrase_layout)
+    setScreenLockPromptAvailable(activity, true)
+
+    controller.pause().saveInstanceState(android.os.Bundle())
+    activity.showPassphraseFailure(DeviceLockedException())
+    shadowOf(Looper.getMainLooper()).idle()
+
+    assertNull(activity.supportFragmentManager.findFragmentByTag("androidx.biometric.BiometricFragment"))
+    assertEquals(
+      activity.getString(R.string.PassphrasePromptActivity_device_must_be_unlocked_again),
+      passphraseLayout.error.toString()
+    )
+  }
+
+  @Test
   fun `onStop clears passphrase input while preserving recovery panel`() {
     val controller = launchPrompt()
     val activity = controller.get()

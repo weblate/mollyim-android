@@ -118,6 +118,7 @@ public class PassphrasePromptActivity extends PassphraseActivity {
                                     WindowInsetsCompat.Type.navigationBars() | WindowInsetsCompat.Type.ime());
 
     initializeResources();
+    keystoreUnlockPrompt.attach(this, this::retryAfterScreenLockConfirmed, this::showDeviceLockedAndEnableInput);
 
     if (savedInstanceState != null) {
       String savedRecoveryMessage = savedInstanceState.getString(STATE_RECOVERY_MESSAGE);
@@ -627,9 +628,7 @@ public class PassphrasePromptActivity extends PassphraseActivity {
   }
 
   void showPassphraseFailure(Exception failure) {
-    if (failure instanceof DeviceLockedException &&
-        keystoreUnlockPrompt.tryUnlock(this, this::retryAfterScreenLockConfirmed, this::showDeviceLockedAndEnableInput))
-    {
+    if (failure instanceof DeviceLockedException && keystoreUnlockPrompt.tryUnlock(this)) {
       return;
     } else if (failure instanceof DeviceLockedException) {
       showDeviceLockedAndEnableInput();
