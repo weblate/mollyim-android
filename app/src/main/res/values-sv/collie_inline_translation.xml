@@ -56,12 +56,24 @@
     <string name="InlineTranslation__show">Visa översättning</string>
     <string name="InlineTranslation__detect">Identifiera språk automatiskt</string>
     <string name="InlineTranslation__detect_hint">Identifiera även dessa språk tillsammans med %1$s</string>
-    <string name="InlineTranslation__preview">Förhandsgranska svar automatiskt</string>
-    <string name="InlineTranslation__disclosure">När du gör en skrivpaus skickas oskickad oformaterad text till Collieglot på den här enheten. Du skickar alltid manuellt.</string>
+    <string name="InlineTranslation__preview">Förhandsgranska svar</string>
+    <string name="InlineTranslation__disclosure">Översätter ditt utkast på den här enheten när du slutar skriva. Ingenting skickas förrän du trycker på Skicka.</string>
     <string name="InlineTranslation__replace">Ersätt</string>
     <string name="InlineTranslation__undo">Ångra</string>
     <string name="InlineTranslation__auto">Auto → %1$s</string>
     <string name="InlineTranslation__missing">Konfigurera %1$s i Collieglot för att översätta svar.</string>
     <string name="InlineTranslation__from">Översatt från %1$s</string>
     <string name="InlineTranslation__manual">Översätt meddelande</string>
+    <string name="InlineTranslation__enabled">Översätt den här chatten</string>
+    <string name="InlineTranslation__source">Översätt från</string>
+    <string name="InlineTranslation__target">Översätt till</string>
+    <string name="InlineTranslation__detect_languages">Språk att identifiera</string>
+    <string name="InlineTranslation__assume">Vid osäkerhet, anta</string>
+    <string name="InlineTranslation__assume_hint">Används för korta meddelanden som kan förekomma på mer än ett språk.</string>
+    <string name="InlineTranslation__through_english">Dessa språk översätts via engelska.</string>
+    <string name="InlineTranslation__coverage">Meddelanden översätts på den här enheten. Försvinnande meddelanden, spoilers och omnämnanden översätts inte.</string>
+    <string name="InlineTranslation__pair_from">Från</string>
+    <string name="InlineTranslation__pair_to">Till</string>
+    <string name="InlineTranslation__pair_auto">Detektera</string>
+    <string name="InlineTranslation__manage_packs">Hämta språk i Collieglot</string>
 </resources>
