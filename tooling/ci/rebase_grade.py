@@ -9,6 +9,7 @@ import sys
 import traceback
 
 import check_upstream_hotspots as hot
+import rebase_baselines as baselines
 
 GRADES = ("S", "A+", "A", "B", "C", "D", "F")
 HISTORY_UPGRADES = 6
@@ -105,9 +106,17 @@ def analyze(fp, base, head, cache=None):
         return cache[key]
 
     history = cached(("history", origin), lambda: fp.upstream_merges(origin))
-    refs = fp.latest_upstreams(history)
-    if set(refs) != {"signal", "molly"}:
-        return {"grade": "?", "reason": "Both upstream baselines are required", "base": base, "head": head}
+    refs = dict(fp.latest_upstreams(history))
+    evidence = {kind: {"source": "recorded_merge", "upstream_parent": ref} for kind, ref in refs.items()}
+    for kind in sorted({"signal", "molly"} - refs.keys()):
+        pin = cached(("recovered", origin, kind), lambda: baselines.recover(fp, origin, kind))
+        if pin:
+            refs[kind] = pin["upstream_parent"]
+            evidence[kind] = pin
+    if not refs:
+        return {"grade": "?", "reason": "No verified reachable upstream baseline", "base": base, "head": head,
+                "lineages": {}, "baseline_evidence": {}, "evidence_status": "unavailable"}
+    full = set(refs) == {"signal", "molly"} and all(e["source"] == "recorded_merge" for e in evidence.values())
 
     def tree(ref):
         return cached(("tree", ref), lambda: tree_entries(fp, ref))
@@ -118,7 +127,7 @@ def analyze(fp, base, head, cache=None):
     histories = {kind: [m for m in history if m["kind"] == kind][:HISTORY_UPGRADES]
                  for kind in refs}
     upstream = {kind: tree(ref) for kind, ref in refs.items()}
-    historical = {kind: set().union(*(tree(m["upstream_parent"]) for m in merges))
+    historical = {kind: set(upstream[kind]).union(*(tree(m["upstream_parent"]) for m in merges))
                   for kind, merges in histories.items()}
     before, after = tree(origin), tree(head)
     changed = fp.paths_between(origin, head)
@@ -187,11 +196,24 @@ def analyze(fp, base, head, cache=None):
     if base != origin:
         notes.append("branch is behind its target")
     for kind in ("signal", "molly"):
-        merges = histories[kind]
+        merges = histories.get(kind, [])
+        if kind not in refs:
+            notes.append(f"{kind.capitalize()} baseline missing")
+            continue
+        if evidence[kind]["source"] == "reachable_release":
+            notes.append(f"{kind.capitalize()} release {evidence[kind]['ref']} is a reachable snapshot, not an exact recorded integration")
         if len(merges) < MIN_CONFIDENT_UPGRADES:
             notes.append(f"{len(merges)} recorded {kind.capitalize()} "
                          f"{'upgrade' if len(merges) == 1 else 'upgrades'}, {MIN_CONFIDENT_UPGRADES} needed")
-    return {**total, "base": base, "head": head, "origin": origin, "rubric": RUBRIC,
+    # Preserve the measured grade for a full pair; partial/recovered evidence
+    # cannot authorize S/A+ or imply the unobserved lineage has zero debt.
+    estimate = GRADES[max(GRADES.index(total["grade"]), GRADES.index("A"))]
+    if not full:
+        total = {**total, "grade": "?", "estimated_grade": estimate,
+                 "observed_grade": total["grade"], "reason": "Incomplete integration provenance"}
+    return {**total, "baseline_evidence": evidence,
+            "evidence_status": "full" if full else ("recovered" if len(refs) == 2 else "partial"),
+            "base": base, "head": head, "origin": origin, "rubric": RUBRIC,
             "lineages": lineage, "upstreams": refs, "debt": debt, "owned_runtime": owned_runtime,
             "rows": rows_by_kind, "drivers": drivers, "confidence": "low" if notes else "moderate",
             "confidence_notes": notes}
@@ -312,8 +334,14 @@ def merge_message_section(fp, merge, cache):
 
 
 def render(report, inline_code=None):
-    if report["grade"] == "?":
+    if report["grade"] == "?" and "estimated_grade" not in report:
         return ["## Rebase burden: ? (advisory)", "", report["reason"] + ".", ""]
+    if report["grade"] == "?":
+        observed = " · ".join(f"{kind.capitalize()}: {report['lineages'].get(kind, {}).get('grade', '?')}"
+                              for kind in ("signal", "molly"))
+        return [f"## Rebase burden: ~{report['estimated_grade']} (uncalibrated estimate; advisory)", "",
+                f"- {observed}", "- Incomplete integration provenance. No exact combined grade; missing burden is not zero.",
+                "- " + "; ".join(report["confidence_notes"]) + ".", ""]
     lineage = report["lineages"]
     debt = report["debt"]
     notes = f": {'; '.join(report['confidence_notes'])}" if report["confidence_notes"] else ""
