@@ -22,7 +22,6 @@ import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.os.AsyncTask;
-import android.os.Build;
 import android.os.Bundle;
 import android.os.CountDownTimer;
 import android.text.SpannableString;
@@ -45,8 +44,6 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.biometric.BiometricManager;
-import androidx.biometric.BiometricPrompt;
 import androidx.core.view.WindowInsetsCompat;
 
 import org.signal.core.util.ServiceUtil;
@@ -100,7 +97,7 @@ public class PassphrasePromptActivity extends PassphraseActivity {
   private View                           promptActionBarContainer;
   private int                            promptContentBaseTopMargin;
   private SetMasterSecretTask            activeUnlockTask;
-  private boolean                        screenLockConfirmed;
+  private final PassphraseKeystoreUnlockPrompt keystoreUnlockPrompt = new PassphraseKeystoreUnlockPrompt();
 
   private final DynamicTheme dynamicTheme = new DynamicTheme();
 
@@ -222,7 +219,7 @@ public class PassphrasePromptActivity extends PassphraseActivity {
     passphraseLayout.setError(null);
     char[] passphrase = getEnteredPassphrase(passphraseInput);
     if (passphrase.length > 0) {
-      screenLockConfirmed = false;
+      keystoreUnlockPrompt.reset();
       clearRecoveryState();
       setInputEnabled(false);
       if (ScreenLockController.getLockScreenAtStart()) {
@@ -618,57 +615,22 @@ public class PassphrasePromptActivity extends PassphraseActivity {
     showRecoveryFailure(getString(R.string.PassphrasePromptActivity_key_unavailable));
   }
 
-  /**
-   * Keystore can stay locked after the lock screen is gone. Android unlocks it whenever the screen
-   * lock PIN, pattern, or password is verified, so asking for it here repairs that. A fingerprint
-   * would not, so it is not offered.
-   */
-  private boolean canUnlockKeystoreWithScreenLock() {
-    return Build.VERSION.SDK_INT >= 35 &&
-           !screenLockConfirmed &&
-           !ServiceUtil.getKeyguardManager(this).isDeviceLocked() &&
-           BiometricManager.from(this).canAuthenticate(BiometricManager.Authenticators.DEVICE_CREDENTIAL) == BiometricManager.BIOMETRIC_SUCCESS;
-  }
-
-  private void confirmScreenLockAndRetry() {
-    Log.i(TAG, "Keystore is locked while the device is unlocked. Asking for the screen lock.");
-
-    BiometricPrompt.PromptInfo promptInfo = new BiometricPrompt.PromptInfo.Builder()
-        .setTitle(getString(R.string.PassphrasePromptActivity_confirm_screen_lock))
-        .setSubtitle(getString(R.string.PassphrasePromptActivity_confirm_screen_lock_explanation))
-        .setAllowedAuthenticators(BiometricManager.Authenticators.DEVICE_CREDENTIAL)
-        .build();
-
-    new BiometricPrompt(this, new BiometricPrompt.AuthenticationCallback() {
-      @Override
-      public void onAuthenticationSucceeded(@NonNull BiometricPrompt.AuthenticationResult result) {
-        if (isFinishing() || isDestroyed()) {
-          return;
-        }
-        // Ask only once per attempt, so a Keystore that stays locked cannot cause a loop.
-        screenLockConfirmed = true;
-        char[] passphrase = getEnteredPassphrase(passphraseInput);
-        if (passphrase.length > 0) {
-          setInputEnabled(false);
-          handlePassphrase(passphrase);
-        } else {
-          enableInputAndShowKeyboard();
-        }
-      }
-
-      @Override
-      public void onAuthenticationError(int errorCode, @NonNull CharSequence errString) {
-        Log.w(TAG, "Screen lock was not confirmed: " + errorCode);
-        if (!isFinishing() && !isDestroyed()) {
-          showDeviceLockedAndEnableInput();
-        }
-      }
-    }).authenticate(promptInfo);
+  private void retryAfterScreenLockConfirmed() {
+    char[] passphrase = getEnteredPassphrase(passphraseInput);
+    if (passphrase.length > 0) {
+      setInputEnabled(false);
+      handlePassphrase(passphrase);
+    } else {
+      showProgress(0f);
+      enableInputAndShowKeyboard();
+    }
   }
 
   void showPassphraseFailure(Exception failure) {
-    if (failure instanceof DeviceLockedException && canUnlockKeystoreWithScreenLock()) {
-      confirmScreenLockAndRetry();
+    if (failure instanceof DeviceLockedException &&
+        keystoreUnlockPrompt.tryUnlock(this, this::retryAfterScreenLockConfirmed, this::showDeviceLockedAndEnableInput))
+    {
+      return;
     } else if (failure instanceof DeviceLockedException) {
       showDeviceLockedAndEnableInput();
     } else if (failure instanceof UnrecoverableKeyException) {
