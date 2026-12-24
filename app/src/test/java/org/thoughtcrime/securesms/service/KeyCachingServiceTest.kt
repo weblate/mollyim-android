@@ -40,6 +40,7 @@ import org.signal.devicetransfer.TransferStatus
 import org.signal.storage.keyvalue.PlainTextKeyValueStore
 import org.thoughtcrime.securesms.BuildConfig
 import org.thoughtcrime.securesms.crypto.MasterSecret
+import org.thoughtcrime.securesms.events.WebRtcViewModel
 import org.thoughtcrime.securesms.keyvalue.MollyValues
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.migrations.ApplicationMigrations
@@ -225,6 +226,67 @@ class KeyCachingServiceTest {
       assertFalse(KeyCachingService.isLocked())
       idle(1)
       assertTrue(KeyCachingService.isLocked())
+    }
+  }
+
+  @Test
+  fun `active user call pauses inactivity lock and restarts countdown after call ends`() {
+    withInactivityLock(scheduleFallback = true) { context ->
+      val alarmManager = context.getSystemService(AlarmManager::class.java)
+      val screenOffAlarm = requireNotNull(shadowOf(alarmManager).peekNextScheduledAlarm())
+      val call = mockk<WebRtcViewModel> {
+        every { state } returns WebRtcViewModel.State.CALL_CONNECTED
+        every { groupState } returns WebRtcViewModel.GroupCallState.IDLE
+      }
+      EventBus.default.postSticky(call)
+      try {
+        idle(20)
+        assertFalse(KeyCachingService.isLocked())
+        assertEquals(screenOffAlarm, shadowOf(alarmManager).peekNextScheduledAlarm())
+      } finally {
+        EventBus.default.removeStickyEvent(call)
+      }
+
+      // After the call ends, the full inactivity timeout runs from the last in-call check.
+      idle(9)
+      assertFalse(KeyCachingService.isLocked())
+      idle(1)
+      assertTrue(KeyCachingService.isLocked())
+      assertNull(shadowOf(alarmManager).peekNextScheduledAlarm())
+    }
+  }
+
+  @Test
+  fun `connected group call pauses inactivity lock`() {
+    withInactivityLock {
+      val call = mockk<WebRtcViewModel> {
+        every { state } returns WebRtcViewModel.State.CALL_PRE_JOIN
+        every { groupState } returns WebRtcViewModel.GroupCallState.CONNECTED_AND_JOINED
+      }
+      EventBus.default.postSticky(call)
+      try {
+        idle(20)
+        assertFalse(KeyCachingService.isLocked())
+      } finally {
+        EventBus.default.removeStickyEvent(call)
+      }
+    }
+  }
+
+  @Test
+  fun `unanswered incoming call does not prevent inactivity lock`() {
+    withInactivityLock {
+      val call = mockk<WebRtcViewModel> {
+        every { state } returns WebRtcViewModel.State.CALL_INCOMING
+        every { groupState } returns WebRtcViewModel.GroupCallState.IDLE
+      }
+      EventBus.default.postSticky(call)
+      try {
+        idle(10)
+        assertTrue(KeyCachingService.isLocked())
+      } finally {
+        EventBus.default.removeStickyEvent(call)
+      }
     }
   }
 
