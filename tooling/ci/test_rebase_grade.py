@@ -251,6 +251,11 @@ class GitFixture(unittest.TestCase):
         head = self.commit("new fork divergence")
         before = backtest.replay_conflicts(base, future)
         after = backtest.replay_conflicts(head, future)
+        bt, _ = backtest.replay(base, future)
+        at, _ = backtest.replay(head, future)
+        self.assertEqual(backtest.batch_conflict_regions(bt, {"A.kt", "missing"}), {"A.kt": backtest.conflict_regions(bt, "A.kt"), "missing": None})
+        magnitude = backtest.conflict_magnitude(bt, at, before, after)["totals"]
+        self.assertEqual((magnitude["new_paths"], magnitude["added_bodies"], magnitude["unknown_paths"]), (1, 1, 0))
         self.assertEqual(backtest.compare(before, after), {"added": ["B.kt"], "removed": [], "shared_unresolved": ["A.kt"]})
         self.assertEqual(backtest.compare(after, before)["removed"], ["B.kt"])
         self.assertEqual(backtest.replay_conflicts(self.base, future), set())
@@ -262,6 +267,74 @@ class GitFixture(unittest.TestCase):
                          {"shared_regions_changed": ["A.kt"], "shared_regions_more": [], "shared_regions_unknown": []})
         self.assertEqual(self.git("rev-parse", "HEAD"), changed)
         self.assertEqual(self.git("status", "--porcelain"), "")
+
+    def test_magnitude_counts_new_and_changed_regions_and_unknowns(self):
+        from collections import Counter
+        fixtures = {
+            ("a", "shared"): Counter({b"old\n=======\nbase\n": 1}),
+            ("b", "shared"): Counter({b"new\n=======\nbase\n": 1}),
+            ("b", "new"): Counter({b"extra\n=======\nupstream\n": 2}),
+            ("a", "opaque"): None, ("b", "opaque"): None,
+            ("a", "removed"): Counter({b"old\n=======\nbase\n": 1}),
+        }
+        with (patch.object(backtest, "batch_conflict_regions", side_effect=lambda tree, paths: {p: fixtures[(tree, p)] for p in paths}),
+              patch.object(grade, "tree_entries", side_effect=lambda _fp, tree: {p: ("100644", tree + p) for t, p in fixtures if t == tree})):
+            result = backtest.conflict_magnitude("a", "b", {"shared", "opaque", "removed"}, {"shared", "opaque", "new"})
+        totals = result["totals"]
+        self.assertEqual((totals["new_paths"], totals["removed_paths"], totals["shared_changed_same_count"]), (1, 1, 1))
+        self.assertEqual((totals["added_bodies"], totals["removed_bodies"], totals["unknown_paths"]), (3, 2, 1))
+        self.assertEqual((totals["added_body_lines"], totals["removed_body_lines"]), (6, 4))
+        self.assertIsNone(next(r for r in result["paths"] if r["path"] == "opaque")["added_bodies"])
+
+    def test_inherited_opaque_conflict_is_unchanged_unless_the_change_touches_it(self):
+        self.git("switch", "signal")
+        self.git("rm", "-q", "B.kt")
+        future = self.commit("upstream deletion")
+        self.git("switch", "main")
+        self.write("B.kt", "fork\n")
+        base = self.commit("fork edit of a file upstream later deletes")
+        self.write("Own.kt", "class Own {}\n")
+        unrelated = self.commit("unrelated change")
+        self.write("B.kt", "fork again\n")
+        touching = self.commit("change to the conflicted file")
+        for head, outcome in ((unrelated, "unchanged"), (touching, "unknown")):
+            (bt, before), (at, after) = backtest.replay(base, future), backtest.replay(head, future)
+            result = backtest.conflict_magnitude(bt, at, before, after)
+            self.assertEqual([(r["path"], r["outcome"]) for r in result["paths"]], [("B.kt", outcome)])
+            self.assertEqual(result["totals"]["unknown_paths"], int(outcome == "unknown"))
+
+    def test_inherited_file_directory_conflict_is_not_new(self):
+        self.git("switch", "signal")
+        self.write("clash/child.txt", "upstream\n")
+        future = self.commit("upstream directory")
+        self.git("switch", "main")
+        self.write("clash", "fork\n")
+        base = self.commit("fork file")
+        self.write("Own.kt", "class Own {}\n")
+        head = self.commit("unrelated change")
+        before, after = backtest.replay_conflicts(base, future), backtest.replay_conflicts(head, future)
+        self.assertEqual((before, after), ({"clash"}, {"clash"}))
+
+    def test_marker_parser_rejects_malformed_and_opaque(self):
+        for body in (b"<<<<<<< left\nbody\n>>>>>>> right\n",
+                     b"<<<<<<< left\nbody\n=======\nbody\n>>>>>>>> right\n", b"a\0b"):
+            with patch.object(fp, "git", return_value=body):
+                self.assertIsNone(backtest.conflict_regions("tree", "path"))
+
+    def test_upgrade_resolution_receipt_distinguishes_adaptation(self):
+        self.git("switch", "signal")
+        self.write("A.kt", "upstream\ntwo\nthree\n")
+        future = self.commit("upstream edit")
+        self.git("switch", "main")
+        self.write("A.kt", "fork\ntwo\nthree\n")
+        parent = self.commit("fork edit")
+        self.git("merge", "--no-ff", "-X", "ours", future, "-m", "signal upgrade")
+        merge = self.git("rev-parse", "HEAD")
+        # A conflicting merge accepted the fork version. The auto tree has markers.
+        result = backtest.integration_resolution({"parent": parent, "upstream_parent": future, "commit": merge})
+        self.assertEqual(result["auto_conflicts"], ["A.kt"])
+        self.assertEqual(result["resolution_paths"], ["A.kt"])
+        self.assertEqual(result["adaptation_paths"], [])
 
     def test_partial_signal_is_graded_but_not_awarded_exact_s(self):
         with patch.object(fp, "latest_upstreams", return_value={"signal": self.git("rev-parse", "signal")}):

@@ -29,7 +29,9 @@ def replay(base, upstream):
     fields = result.stdout.split(b"\0")
     if not fields or not re.fullmatch(b"[0-9a-f]{40,64}", fields[0]):
         raise ValueError("merge-tree output missing result tree")
-    paths = {p.decode("utf-8", errors="surrogateescape") for p in fields[1:] if p}
+    # A file that conflicts with a directory is listed as "path~<commit>". Drop the
+    # commit, or the same conflict looks new for every replayed revision.
+    paths = {re.sub(f"~({base}|{upstream})$", "", p.decode("utf-8", errors="surrogateescape")) for p in fields[1:] if p}
     if bool(paths) != (result.returncode == 1):
         raise ValueError("merge-tree conflict status disagrees with paths")
     return fields[0].decode("ascii"), paths
@@ -48,23 +50,65 @@ def conflict_regions(tree, path):
         data = fp.git("cat-file", "blob", f"{tree}:{path}")
     except subprocess.CalledProcessError:
         return None
+    return parse_conflict_regions(data)
+
+
+def parse_conflict_regions(data):
     if b"\0" in data:
         return None
     regions = []
     current = None
+    marker_width = None
+    separator = False
     for line in data.splitlines(keepends=True):
-        if re.match(rb"^<{7,} ", line):
+        opening = re.match(rb"^(<{7,}) ", line)
+        closing = re.match(rb"^(>{7,}) ", line)
+        if opening:
             if current is not None:
                 return None
-            current = []
-        elif re.match(rb"^>{7,} ", line):
-            if current is None:
+            current, marker_width, separator = [], len(opening[1]), False
+        elif closing:
+            if current is None or len(closing[1]) != marker_width or not separator:
                 return None
             regions.append(b"".join(current))
             current = None
         elif current is not None:
+            if line.rstrip(b"\r\n") == b"=" * marker_width:
+                if separator:
+                    return None
+                separator = True
             current.append(line)
     return Counter(regions) if regions and current is None else None
+
+
+def batch_conflict_regions(tree, paths):
+    """Read the requested blobs in one Git invocation (NUL-safe paths/headers)."""
+    names = sorted(paths)
+    if not names:
+        return {}
+    queries = b"".join(tree.encode("ascii") + b":" + p.encode("utf-8", "surrogateescape") + b"\0" for p in names)
+    proc = subprocess.run(["git", "cat-file", "--batch", "-Z"], cwd=fp.REPO, input=queries,
+                          stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True)
+    data, pos, result = proc.stdout, 0, {}
+    for path in names:
+        end = data.index(b"\0", pos)
+        header = data[pos:end]
+        pos = end + 1
+        if header.endswith(b" missing"):
+            result[path] = None
+            continue
+        match = re.fullmatch(rb"[0-9a-f]{40,64} (\w+) (\d+)", header)
+        if not match:
+            raise ValueError("Malformed cat-file batch header")
+        size = int(match[2])
+        end = pos + size
+        if end >= len(data) or data[end] != 0:
+            raise ValueError("Malformed cat-file batch body")
+        result[path] = parse_conflict_regions(data[pos:end]) if match[1] == b"blob" else None
+        pos = end + 1
+    if pos != len(data):
+        raise ValueError("Unexpected trailing cat-file batch records")
+    return result
 
 
 def shared_region_outcomes(before_tree, after_tree, touched):
@@ -83,6 +127,99 @@ def shared_region_outcomes(before_tree, after_tree, touched):
 def compare(before, after):
     return {"added": sorted(after - before), "removed": sorted(before - after),
             "shared_unresolved": sorted(before & after)}
+
+
+def region_lines(regions):
+    """Count region-body lines, excluding the separator; not elapsed labor."""
+    return sum(max(0, len(body.splitlines()) - 1) * count for body, count in regions.items())
+
+
+def conflict_magnitude(before_tree, after_tree, before, after):
+    """Compare every conflicted path, including indirect/shared paths.
+
+    Marker bodies are never emitted. Multiset differences quantify changed
+    bodies without inventing a one-to-one pairing. Counts are mechanical, not
+    semantic. A shared conflict without readable regions (binary, or edited on
+    one side and deleted on the other) is unchanged if both replays left the
+    same file: the pull request did not affect it. Otherwise it is unknown.
+    """
+    rows = []
+    left_entries, right_entries = (grade.tree_entries(fp, t) if before & after else {} for t in (before_tree, after_tree))
+    left_regions, right_regions = batch_conflict_regions(before_tree, before), batch_conflict_regions(after_tree, after)
+    for path in sorted(before | after):
+        left = left_regions[path] if path in before else Counter()
+        right = right_regions[path] if path in after else Counter()
+        classification = "new_path" if path not in before else "removed_path" if path not in after else "shared_path"
+        row = {"path": path, "classification": classification,
+               "before_regions": None if left is None else sum(left.values()),
+               "after_regions": None if right is None else sum(right.values())}
+        entry = left_entries.get(path)
+        if classification == "shared_path" and entry and entry == right_entries.get(path):
+            row.update(added_bodies=0, removed_bodies=0, added_body_lines=0, removed_body_lines=0, outcome="unchanged")
+        elif left is None or right is None:
+            row.update(added_bodies=None, removed_bodies=None, added_body_lines=None, removed_body_lines=None,
+                       outcome="unknown")
+        else:
+            added, removed = right - left, left - right
+            row.update(added_bodies=sum(added.values()), removed_bodies=sum(removed.values()),
+                       added_body_lines=region_lines(added), removed_body_lines=region_lines(removed),
+                       outcome="changed" if added or removed else "unchanged")
+        rows.append(row)
+    known = [r for r in rows if r["outcome"] != "unknown"]
+    # An unchanged opaque conflict has no region counts.
+    measured = [r for r in known if r["before_regions"] is not None]
+    totals = {field: sum(r[field] for r in measured) for field in
+              ("before_regions", "after_regions", "added_bodies", "removed_bodies", "added_body_lines", "removed_body_lines")}
+    totals.update(new_paths=len(after - before), removed_paths=len(before - after),
+                  shared_paths=len(before & after),
+                  shared_more_regions=sum(r["classification"] == "shared_path" and r["after_regions"] > r["before_regions"] for r in measured),
+                  shared_fewer_regions=sum(r["classification"] == "shared_path" and r["after_regions"] < r["before_regions"] for r in measured),
+                  shared_changed_same_count=sum(r["classification"] == "shared_path" and r["outcome"] == "changed" and
+                                                r["before_regions"] == r["after_regions"] for r in measured),
+                  unknown_paths=sum(r["outcome"] == "unknown" for r in rows),
+                  measured_paths=len(known))
+    return {"totals": totals, "paths": rows}
+
+
+def integration_resolution(merge):
+    """Compare an actual recorded two-parent upstream merge to its automatic replay.
+
+    Changed paths that were not conflicted are separate adaptations. A binary
+    numstat is unknown; textual deltas include removed markers and are only a
+    proxy for resolution work. No attribution to individual PRs or labor time.
+    """
+    tree, conflicts = replay(merge["parent"], merge["upstream_parent"])
+    paths = set(fp.paths_between(tree, merge["commit"]))
+    raw = fp.git(f"--attr-source={merge['parent']}", "diff", "--no-ext-diff", "--no-textconv",
+                 "--no-renames", "--numstat", "-z", tree, merge["commit"], "--")
+    rows = []
+    for record in raw.split(b"\0"):
+        if not record:
+            continue
+        added, removed, path = record.split(b"\t", 2)
+        name = path.decode("utf-8", errors="surrogateescape")
+        rows.append({"path": name, "classification": "conflict_resolution" if name in conflicts else "adaptation",
+                     "added_lines": None if added == b"-" else int(added),
+                     "removed_lines": None if removed == b"-" else int(removed)})
+    return {"merge": merge, "auto_conflicts": sorted(conflicts),
+            "resolution_paths": sorted(paths & conflicts), "adaptation_paths": sorted(paths - conflicts),
+            "unchanged_auto_conflicts": sorted(conflicts - paths), "path_deltas": rows}
+
+
+def frozen_pairs(path, offset, limit):
+    """Read an explicit frozen list of locally trusted immutable commit pairs."""
+    with open(path, encoding="utf-8") as f:
+        rows = json.load(f)
+    keys = set()
+    for row in rows:
+        key = (row["pr"], row["lineage"])
+        if key in keys or type(row["pr"]) is not int or row["lineage"] not in ("signal", "molly"):
+            raise ValueError("Invalid/duplicate frozen pair identity")
+        keys.add(key)
+        for field in ("base", "head", "accepted", "upstream", "upgrade"):
+            if not re.fullmatch(r"[0-9a-f]{40,64}", str(row[field])):
+                raise ValueError("Frozen pair requires immutable commit IDs")
+    return rows[offset:None if limit is None else offset + limit]
 
 
 def samples(history, per_window, windows):
@@ -144,14 +281,37 @@ def main(argv=None):
     parser.add_argument("--history", default="HEAD")
     parser.add_argument("--per-window", type=int, default=6)
     parser.add_argument("--windows", type=int, default=2)
+    parser.add_argument("--pairs", help="Frozen JSON pair list (trusted local history)")
+    parser.add_argument("--offset", type=int, default=0, help="Skip this many pairs or integrations")
+    parser.add_argument("--limit", type=int, help="Default: all remaining pairs or integrations")
+    parser.add_argument("--magnitude", action="store_true", help="Include numeric conflict magnitude")
+    parser.add_argument("--magnitude-only", action="store_true", help="Replay outcomes without rerunning grades")
+    parser.add_argument("--integrations", action="store_true", help="Actual recorded upstream merge resolution evidence")
     args = parser.parse_args(argv)
     if not (1 <= args.per_window <= 50 and 1 <= args.windows <= 10):
         parser.error("sample bounds exceeded")
+    if args.offset < 0 or (args.limit is not None and args.limit < 1):
+        parser.error("invalid frozen pair bounds")
+    if args.integrations:
+        if args.pairs:
+            parser.error("--integrations and --pairs are mutually exclusive")
+        merges = fp.upstream_merges(fp.resolve(args.history))[args.offset:]
+        merges = merges[:args.limit]
+        errors = 0
+        for merge in merges:
+            try:
+                result = integration_resolution(merge)
+            except (OSError, ValueError, subprocess.CalledProcessError) as error:
+                result = {"merge": merge, "error": str(error)}
+                errors += 1
+            print(json.dumps(result, ensure_ascii=True), flush=True)
+        return 1 if errors or not merges else 0
     cache, results = {}, []
-    for sample in samples(fp.resolve(args.history), args.per_window, args.windows):
+    pair_iter = frozen_pairs(args.pairs, args.offset, args.limit) if args.pairs else samples(fp.resolve(args.history), args.per_window, args.windows)
+    for sample in pair_iter:
         print(f"PR #{sample['pr']} ({sample['lineage']}): predicting", file=sys.stderr, flush=True)
         try:
-            report = grade.analyze(fp, sample["base"], sample["head"], cache)
+            report = {} if args.magnitude_only else grade.analyze(fp, sample["base"], sample["head"], cache)
             # Predict on PR target/head; measure accepted delta vs the same
             # next upstream parent, without intervening unrelated PRs.
             print(f"PR #{sample['pr']}: replaying", file=sys.stderr, flush=True)
@@ -160,7 +320,9 @@ def main(argv=None):
             outcome = compare(before, after)
             outcome["shared_touched"] = sorted((before & after) & set(fp.paths_between(sample["base"], sample["accepted"])))
             outcome.update(shared_region_outcomes(before_tree, after_tree, outcome["shared_touched"]))
-            results.append({**sample, "grade": report["grade"],
+            if args.magnitude or args.magnitude_only:
+                outcome["magnitude"] = conflict_magnitude(before_tree, after_tree, before, after)
+            results.append({**sample, "grade": report.get("grade", "?"),
                             "lineage_grade": report.get("lineages", {}).get(sample["lineage"], {}).get("grade", "?"),
                             **outcome})
         except (OSError, ValueError, subprocess.CalledProcessError) as error:
