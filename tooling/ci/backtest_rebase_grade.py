@@ -266,7 +266,8 @@ def summarize(results):
     for result in results:
         if "error" in result:
             continue
-        row = grades.setdefault(result["lineage_grade"], Counter(pairs=0, added_conflicts=0, changed_regions=0, unknown_regions=0))
+        # A grade against a recovered baseline is an estimate; do not mix it with recorded ones.
+        row = grades.setdefault(result["lineage_grade"] if result["grade"] != "?" else "?", Counter(pairs=0, added_conflicts=0, changed_regions=0, unknown_regions=0))
         row["pairs"] += 1
         row["added_conflicts"] += bool(result["added"])
         row["changed_regions"] += bool(result["shared_regions_changed"])
@@ -274,6 +275,45 @@ def summarize(results):
     return {"pairs": len(results), "failed": sum("error" in result for result in results),
             "ungraded": grades.get("?", Counter())["pairs"],
             "by_lineage_grade": {g: dict(grades[g]) for g in (*grade.GRADES, "?") if g in grades}}
+
+
+def more_conflict_work(magnitude):
+    """Did a pull request leave more to resolve at the next upgrade? None if that is not measurable.
+
+    More means a newly conflicted path, or a longer textual conflict in a path
+    that already conflicted. An edit that shortens a conflict is not more work.
+    """
+    if magnitude["totals"]["new_paths"] or any(
+            (r["added_body_lines"] or 0) > (r["removed_body_lines"] or 0) for r in magnitude["paths"]):
+        return True
+    return None if magnitude["totals"]["unknown_paths"] else False
+
+
+def outcome_table(results, history):
+    """Count measured outcomes per lineage and grade. Counts only: no model and no forecast.
+
+    Skips pull requests graded against a recovered or missing baseline, because
+    their grades are estimates and new pull requests never have one.
+    """
+    pairs, lineages = set(), {}
+    for result in results:
+        pair = (result["pr"], result["lineage"])
+        if pair in pairs or "error" in result or "magnitude" not in result:
+            raise ValueError(f"PR #{pair[0]} ({pair[1]}) is duplicated, failed or has no magnitude")
+        pairs.add(pair)
+        if result["grade"] == "?":
+            continue
+        lineage = lineages.setdefault(result["lineage"], {"upgrades": set(), "grades": {}})
+        lineage["upgrades"].add(result["upgrade"])
+        row = lineage["grades"].setdefault(result["lineage_grade"], {"measured": 0, "more_work": 0, "unknown": 0})
+        more = more_conflict_work(result["magnitude"])
+        row["unknown" if more is None else "measured"] += 1
+        row["more_work"] += bool(more)
+    order = (*grade.GRADES, "?")
+    return {"rubric": grade.RUBRIC, "history": history,
+            "lineages": {kind: {"upgrades": len(row["upgrades"]),
+                                "grades": {g: row["grades"][g] for g in order if g in row["grades"]}}
+                         for kind, row in sorted(lineages.items(), reverse=True)}}
 
 
 def main(argv=None):
@@ -287,8 +327,17 @@ def main(argv=None):
     parser.add_argument("--magnitude", action="store_true", help="Include numeric conflict magnitude")
     parser.add_argument("--magnitude-only", action="store_true", help="Replay outcomes without rerunning grades")
     parser.add_argument("--integrations", action="store_true", help="Actual recorded upstream merge resolution evidence")
+    parser.add_argument("--outcomes-from", nargs="+", metavar="JSONL",
+                        help="Print the outcome table for finished --magnitude replays of --history")
     args = parser.parse_args(argv)
-    if not (1 <= args.per_window <= 50 and 1 <= args.windows <= 10):
+    if args.outcomes_from:
+        results = []
+        for path in args.outcomes_from:
+            with open(path, encoding="utf-8") as f:
+                results += [json.loads(line) for line in f]
+        print(json.dumps(outcome_table(results, fp.resolve(args.history)), indent=2))
+        return 0
+    if not (1 <= args.per_window <= 500 and 1 <= args.windows <= 10):
         parser.error("sample bounds exceeded")
     if args.offset < 0 or (args.limit is not None and args.limit < 1):
         parser.error("invalid frozen pair bounds")

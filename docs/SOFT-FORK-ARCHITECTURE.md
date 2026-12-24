@@ -159,3 +159,29 @@ upstream integration against its automatic merge tree. Resolution diffs on
 conflicted paths and other adaptations are distinct; unchanged automatic
 conflict paths and unmeasured binary line deltas remain explicit. This is
 descriptive evidence, not an ordinary feature-PR grade or labor estimate.
+
+### Checking grades against past upgrades
+
+`tooling/ci/rebase_outcomes.json` counts, for each lineage and grade, how many
+replayed PRs added conflict work at the next upstream upgrade. Added work means
+a newly conflicted path, or a longer textual conflict in a path that already
+conflicted. PRs whose effect could not be measured are counted as `unknown`.
+PRs graded against a recovered baseline are left out: their grades are estimates.
+
+These are counts, not a forecast. The rubric was written after these upgrades,
+PRs before the same upgrade are not independent, and textual conflicts say
+nothing about semantic repairs. There are too few recorded upgrades, above all
+for Molly, to fit and hold out a statistical model.
+
+Replay again after an upstream upgrade or a rubric change (raise `RUBRIC`), on a
+trusted full-history checkout:
+
+```
+python3 tooling/ci/backtest_rebase_grade.py --history origin/main \
+  --per-window 500 --windows 10 --magnitude > replay.jsonl
+python3 tooling/ci/backtest_rebase_grade.py --history origin/main \
+  --outcomes-from replay.jsonl > tooling/ci/rebase_outcomes.json
+```
+
+The replay takes several minutes; split it with `--pairs`, `--offset` and `--limit`
+to run parts in parallel. Commit only the table, not the replay log.
