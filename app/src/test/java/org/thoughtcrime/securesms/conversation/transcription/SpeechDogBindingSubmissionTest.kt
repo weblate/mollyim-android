@@ -684,4 +684,108 @@ class SpeechDogBindingSubmissionTest {
       assertFalse(binding.isUsable())
     } finally { binding.close() }
   }
+
+  @Test fun `service assigned session id differing from request id streams delivers and cancels cleanly`() {
+    mockkStatic(KeyCachingService::class)
+    every { KeyCachingService.isLocked() } returns false
+    TranscriptionSessions.onUnlock()
+    val context = mockk<Context>(relaxed = true)
+    every { context.applicationContext } returns context
+    every { context.bindService(any<Intent>(), any<ServiceConnection>(), any<Int>()) } returns true
+    val v = verified(Binder.getCallingUid())
+    val identity = mockk<SpeechDogIdentity>()
+    every { identity.service() } returns v
+    val callbackRef = AtomicReference<ITranscriptionCallback>()
+    val ackedSessions = mutableListOf<Pair<Long, Long>>()
+    val cancelledSessions = mutableListOf<Long>()
+    val nextSessionId = AtomicInteger(1) // Simulates SpeechDog already having completed session 1 earlier.
+    val remote = mockk<ITranscriptionService>(relaxed = true)
+    every { remote.transcribe(any(), any(), any(), any(), any()) } answers {
+      callbackRef.set(arg(4))
+      nextSessionId.incrementAndGet().toLong() // Returns 2L for requestId 1L, 3L for requestId 2L, 4L for requestId 3L.
+    }
+    every { remote.ackSegment(any(), any(), any()) } answers {
+      ackedSessions.add(firstArg<Long>() to secondArg<Long>())
+    }
+    every { remote.cancel(any(), any()) } answers {
+      cancelledSessions.add(firstArg<Long>())
+    }
+    val results = mutableListOf<Long>()
+    val segments = mutableListOf<Pair<Long, String>>()
+    val listener = mockk<SpeechDogBinding.Listener>(relaxed = true)
+    every { listener.onResultAvailable(any()) } answers { results.add(firstArg()) }
+    every { listener.onSegment(any(), any(), any(), any(), any()) } answers {
+      segments.add(firstArg<Long>() to arg(3))
+      arg<() -> Unit>(4).invoke()
+    }
+    val binding = SpeechDogBinding(context, identity, { it.run() }, listener, schedulePreviewAcknowledgement = { it.run() })
+    try {
+      assertTrue(binding.bind())
+      prepareConnectedBinding(binding, remote, v)
+
+      // First request on this binding: requestId=1, SpeechDog assigns sessionId=2.
+      val sessionA = binding.transcribe(ByteArrayInputStream(byteArrayOf(1, 2, 3)), streaming = true)
+      assertEquals(2L, sessionA)
+      callbackRef.get().onSegment(sessionA, 1L, 0L, 500L, "hello")
+      assertEquals(listOf(2L to "hello"), segments)
+      assertEquals(listOf(2L to 1L), ackedSessions)
+      callbackRef.get().onResult(sessionA, "hello world")
+      assertEquals(listOf(2L), results)
+      assertEquals("hello world", binding.takeResult(sessionA))
+
+      // Second request on the same binding: requestId=2, SpeechDog assigns sessionId=3.
+      val sessionB = binding.transcribe(ByteArrayInputStream(byteArrayOf(4, 5, 6)), streaming = true)
+      assertEquals(3L, sessionB)
+      // Stale callback for retired session 2 must be ignored.
+      callbackRef.get().onResult(sessionA, "stale")
+      assertEquals(listOf(2L), results)
+      callbackRef.get().onResult(sessionB, "second transcript")
+      assertEquals(listOf(2L, 3L), results)
+      assertEquals("second transcript", binding.takeResult(sessionB))
+
+      // Third request cancelled in-flight must cancel the service-assigned sessionId (4L), not requestId (3L).
+      val sessionC = binding.transcribe(ByteArrayInputStream(byteArrayOf(7, 8, 9)), streaming = true)
+      assertEquals(4L, sessionC)
+      assertTrue(binding.cancel())
+      assertEquals(listOf(4L), cancelledSessions)
+    } finally { binding.close(); unmockkStatic(KeyCachingService::class) }
+  }
+
+  @Test fun `concurrent cancel during in-flight submission cancels service assigned session id`() {
+    val entered = CountDownLatch(1)
+    val reply = CountDownLatch(1)
+    val cancelledId = AtomicReference<Long>()
+    mockkStatic(KeyCachingService::class)
+    every { KeyCachingService.isLocked() } returns false
+    TranscriptionSessions.onUnlock()
+    val context = mockk<Context>(relaxed = true)
+    every { context.applicationContext } returns context
+    every { context.bindService(any<Intent>(), any<ServiceConnection>(), any<Int>()) } returns true
+    val v = verified()
+    val identity = mockk<SpeechDogIdentity>()
+    every { identity.service() } returns v
+    val remote = mockk<ITranscriptionService>(relaxed = true)
+    every { remote.transcribe(any(), any(), any(), any(), any()) } answers {
+      entered.countDown()
+      reply.await()
+      42L // Service-assigned sessionId != requestId (1L)
+    }
+    every { remote.cancel(any(), any()) } answers {
+      cancelledId.set(firstArg())
+    }
+    val binding = SpeechDogBinding(context, identity, { it.run() }, mockk(relaxed = true))
+    val pool = Executors.newFixedThreadPool(2)
+    try {
+      assertTrue(binding.bind())
+      prepareConnectedBinding(binding, remote, v)
+      val submission = pool.submit<Long> { binding.transcribe(ByteArrayInputStream(byteArrayOf(1))) }
+      assertTrue(entered.await(10, TimeUnit.SECONDS))
+      val cancellation = pool.submit<Boolean> { binding.cancel() }
+      Thread.sleep(50)
+      reply.countDown()
+      assertEquals(42L, submission.get(10, TimeUnit.SECONDS))
+      assertTrue(cancellation.get(10, TimeUnit.SECONDS))
+      assertEquals(42L, cancelledId.get())
+    } finally { reply.countDown(); pool.shutdownNow(); assertTrue(pool.awaitTermination(10, TimeUnit.SECONDS)); binding.close(); unmockkStatic(KeyCachingService::class) }
+  }
 }

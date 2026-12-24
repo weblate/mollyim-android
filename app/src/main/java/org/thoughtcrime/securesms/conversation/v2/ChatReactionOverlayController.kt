@@ -114,7 +114,8 @@ class ChatReactionOverlayController(
     canEditGroupInfo: Boolean,
     focusedView: View?,
     canHideFilteredMessage: Boolean = false,
-    canTranslate: Boolean = false
+    canTranslate: Boolean = false,
+    canCopyTranscript: Boolean = false
   ) {
     if (isShowing) {
       return
@@ -129,6 +130,7 @@ class ChatReactionOverlayController(
       canEditGroupInfo = canEditGroupInfo,
       canHideFilteredMessage = canHideFilteredMessage,
       canTranslate = canTranslate,
+      canCopyTranscript = canCopyTranscript,
       onAction = ::onMenuAction
     )
 

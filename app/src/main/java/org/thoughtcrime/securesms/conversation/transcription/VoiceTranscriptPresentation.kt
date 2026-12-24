@@ -46,8 +46,7 @@ internal fun buildVoiceTranscriptPresentation(
   val alignedSegments = alignSegmentsToTranscript(canonicalText, nonBlankSegments)
   val seekMarkers = buildSeekMarkers(segments)
   val exceedsCollapsedThreshold = canonicalText.length > COLLAPSED_TRANSCRIPT_CHAR_LIMIT ||
-    canonicalText.count { it == '\n' } >= COLLAPSED_TRANSCRIPT_MAX_LINES ||
-    seekMarkers.size > COLLAPSED_MARKER_LIMIT
+    canonicalText.count { it == '\n' } >= COLLAPSED_TRANSCRIPT_MAX_LINES
 
   return VoiceTranscriptPresentation(
     canonicalText = canonicalText,

@@ -2,19 +2,24 @@
 package org.thoughtcrime.securesms.conversation.transcription
 
 /** Caller serializes access with the binding lock. */
-internal class PreviewGate(private val sessionId: Long = 0) {
+internal class PreviewGate(private var sessionId: Long = 0) {
   private var last = 0L
   private var outstanding = 0L
 
-  fun accept(sequence: Long): Boolean {
-    if (outstanding != 0L || last == Long.MAX_VALUE || sequence != last + 1) return false
+  fun accept(sessionId: Long, sequence: Long): Boolean {
+    if (sessionId <= 0L || outstanding != 0L || last == Long.MAX_VALUE || sequence != last + 1) return false
+    if (this.sessionId == 0L) {
+      this.sessionId = sessionId
+    } else if (this.sessionId != sessionId) {
+      return false
+    }
     last = sequence
     outstanding = sequence
     return true
   }
 
   fun acknowledge(sessionId: Long, sequence: Long): Boolean {
-    if (sessionId != this.sessionId || sequence <= 0 || outstanding != sequence) return false
+    if (sessionId <= 0L || sessionId != this.sessionId || sequence <= 0 || outstanding != sequence) return false
     outstanding = 0
     return true
   }

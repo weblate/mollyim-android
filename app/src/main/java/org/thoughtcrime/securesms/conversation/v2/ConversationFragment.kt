@@ -3739,6 +3739,7 @@ class ConversationFragment :
       canEditGroupInfo = conversationGroupViewModel.canEditGroupInfo(),
       focusedView = focusedView,
       canTranslate = adapter.inlineTranslationRows?.canTranslate(conversationMessage.messageRecord) == true,
+      canCopyTranscript = CollieFlags.voiceTranscription && inlineVoiceRows?.transcriptFor(conversationMessage.messageRecord) != null,
       canHideFilteredMessage = CollieFlags.textFilters && adapter.isFilteredMessageRevealed(conversationMessage.messageRecord.id)
     )
     viewModel.setIsReactionDelegateShowing(true)
@@ -5614,6 +5615,7 @@ class ConversationFragment :
         ReactionAction.DOWNLOAD -> handleSaveAttachment(conversationMessage.messageRecord as MmsMessageRecord)
         ReactionAction.TRANSLATE -> adapter.inlineTranslationRows?.translateManually(conversationMessage.messageRecord)
         ReactionAction.COPY -> handleCopyMessage(conversationMessage.multiselectCollection.toSet())
+        ReactionAction.COPY_TRANSCRIPT -> inlineVoiceRows?.copyTranscript(requireContext(), conversationMessage.messageRecord)
         ReactionAction.MULTISELECT -> handleEnterMultiselect(conversationMessage)
         ReactionAction.VIEW_INFO -> handleDisplayDetails(conversationMessage)
         ReactionAction.DELETE -> handleDeleteMessages(conversationMessage.multiselectCollection.toSet())

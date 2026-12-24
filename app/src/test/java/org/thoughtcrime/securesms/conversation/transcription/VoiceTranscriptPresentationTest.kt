@@ -117,7 +117,7 @@ class VoiceTranscriptPresentationTest {
     assertEquals(1_000L, findActiveAlignedSegment(presentation.alignedSegments, 1_800L)?.startMs)
   }
 
-  @Test fun `short transcript does not request expansion while long or multi-marker transcript does`() {
+  @Test fun `short transcript does not request expansion while long or multiline transcript does`() {
     val short = requireNotNull(
       buildVoiceTranscriptPresentation(
         listOf(VoiceTranscriptSegment("Five minutes away.", 0L, 1_200L)),
@@ -130,7 +130,12 @@ class VoiceTranscriptPresentationTest {
     val longPresentation = requireNotNull(buildVoiceTranscriptPresentation(emptyList(), fullText = longText))
     assertTrue(longPresentation.exceedsCollapsedThreshold)
 
-    val manyMarkers = requireNotNull(
+    val multiline = requireNotNull(
+      buildVoiceTranscriptPresentation(emptyList(), fullText = "one\ntwo\nthree\nfour")
+    )
+    assertTrue(multiline.exceedsCollapsedThreshold)
+
+    val shortWithManySegments = requireNotNull(
       buildVoiceTranscriptPresentation(
         listOf(
           VoiceTranscriptSegment("one", 0L, 900L),
@@ -141,8 +146,8 @@ class VoiceTranscriptPresentationTest {
         fullText = "one two three four"
       )
     )
-    assertTrue(manyMarkers.exceedsCollapsedThreshold)
-    assertEquals(listOf("0:00", "0:02", "0:04", "0:06"), manyMarkers.seekMarkers.map { it.formatted })
+    assertFalse(shortWithManySegments.exceedsCollapsedThreshold)
+    assertEquals(listOf("0:00", "0:02", "0:04", "0:06"), shortWithManySegments.seekMarkers.map { it.formatted })
   }
 
   @Test fun `seek markers deduplicate same second and ignore negative timestamps`() {
