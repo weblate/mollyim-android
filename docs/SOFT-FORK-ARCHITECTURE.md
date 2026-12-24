@@ -137,3 +137,25 @@ This is a conservative structural estimate, not yet calibrated; the absence
 of a second lineage cannot be treated as zero burden. The required edit
 budget and every other existing check are unchanged. An upgrade PR still
 requires a separate resolution assessment.
+
+### Measuring observed conflict magnitude
+
+The historical backtest can consume a trusted frozen JSON list of immutable
+`pr, lineage, base, head, accepted, upstream, upgrade` tuples via
+`--pairs PATH --offset N --limit N --magnitude-only`. This evaluates the same
+base and accepted merge against the same later upstream commit without
+recomputing prediction. `--magnitude` also emits the usual grades. Both
+options record newly/removed conflicted paths, per-path before/after counts,
+added/removed conflict-body multiset counts and their line volumes, shared
+regions that grow/shrink/change at the same count, and opaque/unknown
+paths. All shared paths are considered, not just paths named in the PR diff.
+A shared conflict Git cannot show as regions (binary, or edited on one side and
+deleted on the other) counts as unchanged when both replays leave the same file.
+Counts are mechanical measures; changed bodies cannot always be paired,
+and local text equality never establishes correct conflict resolution.
+
+`--integrations --history REF` separately compares each recorded two-parent
+upstream integration against its automatic merge tree. Resolution diffs on
+conflicted paths and other adaptations are distinct; unchanged automatic
+conflict paths and unmeasured binary line deltas remain explicit. This is
+descriptive evidence, not an ordinary feature-PR grade or labor estimate.
