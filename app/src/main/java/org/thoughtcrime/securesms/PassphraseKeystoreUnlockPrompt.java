@@ -19,8 +19,8 @@ final class PassphraseKeystoreUnlockPrompt {
 
   private static final String TAG = Log.tag(PassphraseKeystoreUnlockPrompt.class);
 
-  private BiometricPrompt biometricPrompt;
-  private boolean         confirmed;
+  private BiometricPrompt.AuthenticationCallback callback;
+  private boolean                                confirmed;
 
   /**
    * Registers the BiometricPrompt callback during activity creation so results still reach the
@@ -30,7 +30,7 @@ final class PassphraseKeystoreUnlockPrompt {
               @NonNull Runnable onConfirmed,
               @NonNull Runnable onNotConfirmed)
   {
-    biometricPrompt = new BiometricPrompt(activity, new BiometricPrompt.AuthenticationCallback() {
+    callback = new BiometricPrompt.AuthenticationCallback() {
       @Override
       public void onAuthenticationSucceeded(@NonNull BiometricPrompt.AuthenticationResult result) {
         if (activity.isFinishing() || activity.isDestroyed()) {
@@ -48,7 +48,8 @@ final class PassphraseKeystoreUnlockPrompt {
           onNotConfirmed.run();
         }
       }
-    });
+    };
+    new BiometricPrompt(activity, callback);
   }
 
   void reset() {
@@ -56,7 +57,7 @@ final class PassphraseKeystoreUnlockPrompt {
   }
 
   boolean tryUnlock(@NonNull FragmentActivity activity) {
-    if (biometricPrompt == null || !canPrompt(activity)) {
+    if (callback == null || !canPrompt(activity)) {
       return false;
     }
 
@@ -68,7 +69,8 @@ final class PassphraseKeystoreUnlockPrompt {
         .setAllowedAuthenticators(BiometricManager.Authenticators.DEVICE_CREDENTIAL)
         .build();
 
-    biometricPrompt.authenticate(promptInfo);
+    // Rebind the shared BiometricViewModel callback in case BiometricDialogFragment replaced it.
+    new BiometricPrompt(activity, callback).authenticate(promptInfo);
     return true;
   }
 

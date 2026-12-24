@@ -80,9 +80,6 @@ public class PassphraseBasedKdf {
 
     try {
       if (hmacKey != null) {
-        if (hmacKeyUseDenied != null && hmacKeyUseDenied.test(null)) {
-          throw new HmacKeyUnavailableException(null);
-        }
         probeHmacKey(hmacKey);
       }
 

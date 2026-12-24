@@ -18,7 +18,6 @@ import java.security.InvalidKeyException;
 import java.security.ProviderException;
 
 import javax.crypto.SecretKey;
-import javax.crypto.spec.SecretKeySpec;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(manifest = Config.NONE, application = Application.class, sdk = 35)
@@ -34,17 +33,6 @@ public final class PassphraseKeyLockedTest {
   public void otherKeyFailuresDoNotRequireDeviceUnlock() {
     assertFalse(MasterSecretUtil.requiresDeviceUnlock(null));
     assertFalse(MasterSecretUtil.requiresDeviceUnlock(new InvalidKeyException("Keystore operation failed")));
-  }
-
-  @Test
-  public void deriveKeyFailsBeforeArgonWhenDeviceLockCheckDeniesUse() {
-    // Leaving params unset means reaching Argon2 would throw NullPointerException instead.
-    PassphraseBasedKdf kdf = new PassphraseBasedKdf();
-    kdf.setHmacKey(new SecretKeySpec(new byte[] { 1, 2, 3, 4 }, "HmacSHA256"));
-    kdf.setHmacKeyUseDenied(failure -> failure == null);
-
-    assertThrows(PassphraseBasedKdf.HmacKeyUnavailableException.class,
-                 () -> kdf.deriveKey("passphrase".toCharArray(), "salt".getBytes(StandardCharsets.US_ASCII)));
   }
 
   @Test
