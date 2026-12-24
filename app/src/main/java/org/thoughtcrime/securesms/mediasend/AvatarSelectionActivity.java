@@ -82,9 +82,9 @@ public class AvatarSelectionActivity extends AppCompatActivity implements Camera
 
   @Override
   protected void onCreate(@Nullable Bundle savedInstanceState) {
+    dynamicTheme.onCreate(this);
     EdgeToEdge.enable(this);
     super.onCreate(savedInstanceState);
-    dynamicTheme.onCreate(this);
 
     setContentView(R.layout.avatar_selection_activity);
 

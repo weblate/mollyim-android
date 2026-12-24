@@ -27,6 +27,7 @@ public class SvrMigrationActivity extends BaseActivity {
 
   @Override
   public void onCreate(Bundle bundle) {
+    dynamicTheme.onCreate(this);
     super.onCreate(bundle);
 
     if (KeyCachingService.isLocked()) {
@@ -34,8 +35,6 @@ public class SvrMigrationActivity extends BaseActivity {
       finish();
       return;
     }
-
-    dynamicTheme.onCreate(this);
 
     setContentView(R.layout.kbs_migration_activity);
   }

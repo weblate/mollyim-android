@@ -90,9 +90,9 @@ public final class PlacePickerActivity extends AppCompatActivity {
   @SuppressLint("MissingInflatedId")
   @Override
   public void onCreate(@Nullable Bundle savedInstanceState) {
+    dynamicTheme.onCreate(this);
     EdgeToEdge.enable(this);
     super.onCreate(savedInstanceState);
-    dynamicTheme.onCreate(this);
 
     setContentView(R.layout.activity_place_picker);
 

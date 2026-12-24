@@ -57,9 +57,8 @@ public class CreateProfileActivity extends BaseActivity implements CreateProfile
 
   @Override
   public void onCreate(Bundle bundle) {
-    super.onCreate(bundle);
-
     dynamicTheme.onCreate(this);
+    super.onCreate(bundle);
 
     setContentView(R.layout.create_profile_activity);
 

@@ -591,7 +591,7 @@
             android:configChanges="touchscreen|keyboard|keyboardHidden|orientation|screenLayout|screenSize"
             android:exported="false"
             android:launchMode="singleTask"
-            android:theme="@style/TextSecure.LightRegistrationTheme" />
+            android:theme="@style/Signal.DayNight.Registration" />
 
         <activity
             android:name=".devicetransfer.olddevice.OldDeviceExitActivity"
@@ -740,7 +740,7 @@
         <activity
             android:name=".profiles.edit.CreateProfileActivity"
             android:exported="false"
-            android:theme="@style/TextSecure.LightRegistrationTheme"
+            android:theme="@style/Signal.DayNight.Registration"
             android:windowSoftInputMode="stateVisible|adjustResize" />
 
         <activity
@@ -759,14 +759,14 @@
             android:name=".lock.v2.CreateSvrPinActivity"
             android:configChanges="touchscreen|keyboard|keyboardHidden|orientation|screenLayout|screenSize"
             android:exported="false"
-            android:theme="@style/TextSecure.LightRegistrationTheme"
+            android:theme="@style/Signal.DayNight.Registration"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".lock.v2.SvrMigrationActivity"
             android:configChanges="touchscreen|keyboard|keyboardHidden|orientation|screenLayout|screenSize"
             android:exported="false"
-            android:theme="@style/TextSecure.LightRegistrationTheme"
+            android:theme="@style/Signal.DayNight.Registration"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
