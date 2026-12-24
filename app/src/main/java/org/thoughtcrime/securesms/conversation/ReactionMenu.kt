@@ -37,6 +37,7 @@ object ReactionMenu {
     canEditGroupInfo: Boolean,
     canHideFilteredMessage: Boolean,
     canTranslate: Boolean = false,
+    canCopyTranscript: Boolean = false,
     onAction: (ReactionAction) -> Unit
   ): Menu {
     val menuState = MenuState.getMenuState(
@@ -91,6 +92,10 @@ object ReactionMenu {
 
     if (menuState.shouldShowCopyAction()) {
       add(CoreUiR.drawable.symbol_copy_android_24, R.string.conversation_selection__menu_copy, ReactionAction.COPY)
+    }
+
+    if (CollieFlags.voiceTranscription && canCopyTranscript) {
+      add(CoreUiR.drawable.symbol_copy_android_24, R.string.CollieVoiceTranscription__copy_transcript, ReactionAction.COPY_TRANSCRIPT)
     }
 
     add(CoreUiR.drawable.symbol_check_circle_24, R.string.conversation_selection__menu_multi_select, ReactionAction.MULTISELECT)

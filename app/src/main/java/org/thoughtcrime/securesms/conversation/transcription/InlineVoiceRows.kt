@@ -95,6 +95,7 @@ internal class InlineVoiceRows(
   private val running = mutableMapOf<VoiceNoteSource, VoiceTranscriptionState.Running>()
   private var failedSource: VoiceNoteSource? = null
   private var model by mutableStateOf<VoiceModelState>(VoiceModelState.Unavailable)
+  @VisibleForTesting internal val currentModelState: VoiceModelState get() = model
   private var wrongKeyState: SpeechDogState.WrongKey? = null
   private var activeSource: VoiceNoteSource? = null
   private var controller: InlineVoiceController? = null
@@ -182,11 +183,13 @@ internal class InlineVoiceRows(
       if (rows[root] !== row) return@launch
       if (!valid || KeyCachingService.isLocked()) { unbind(root); return@launch }
       val audioMargins = audio.layoutParams as? ViewGroup.MarginLayoutParams
+      val topOffsetPx = (-2 * root.resources.displayMetrics.density).toInt()
       val layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
         if (audioMargins != null) {
           marginStart = audioMargins.marginStart
           marginEnd = audioMargins.marginEnd
         }
+        topMargin = topOffsetPx
       }
       parent.addView(compose, parent.indexOfChild(audio) + 1, layoutParams)
       row.attached = true
@@ -223,6 +226,7 @@ internal class InlineVoiceRows(
             },
             expanded = expanded[source] ?: false,
             onExpandedChange = { expanded[source] = it; renderVersion++ },
+            onLongPress = { root.performLongClick() },
             transcriptionBusy = activeSource != null && activeSource != source,
             playbackPositionMs = row.playbackPositionMs,
             colors = bubbleColors,
@@ -232,6 +236,19 @@ internal class InlineVoiceRows(
       }
       if (controller == null) resetController()
     }
+  }
+
+  fun transcriptFor(record: MessageRecord): String? {
+    if (!CollieFlags.voiceTranscription || !configured || KeyCachingService.isLocked()) return null
+    val source = VoiceNoteSource.from(record)?.takeIf { it.threadId == threadId } ?: return null
+    val complete = results[source] ?: return null
+    return buildVoiceTranscriptPresentation(complete.segments, complete.fullText)?.canonicalText
+  }
+
+  fun copyTranscript(context: Context, record: MessageRecord): Boolean {
+    val transcript = transcriptFor(record) ?: return false
+    copySensitiveTranscript(context, transcript)
+    return true
   }
 
   fun unbind(root: View) {
@@ -280,7 +297,8 @@ internal class InlineVoiceRows(
     results.remove(source)
     failedSource = null
     val current = controller
-    if (!retry && current != null && current.state.value == SpeechDogState.Ready) current.transcribe(source)
+    val reusable = current != null && (current.state.value is SpeechDogState.Ready || current.state.value is SpeechDogState.Result)
+    if (!retry && reusable) current.transcribe(source)
     else { pendingSource = source; resetController(keepPending = true) }
   }
 
@@ -323,7 +341,8 @@ internal class InlineVoiceRows(
           SpeechDogState.NeedsModel -> VoiceModelState.NeedsModel
           SpeechDogState.Ready, is SpeechDogState.Transcribing, is SpeechDogState.Result -> VoiceModelState.Ready
           SpeechDogState.Busy -> VoiceModelState.Busy
-          SpeechDogState.Error, SpeechDogState.Unavailable -> VoiceModelState.Unavailable
+          SpeechDogState.Error -> if (activeSource != null || failedSource != null) VoiceModelState.Ready else VoiceModelState.Unavailable
+          SpeechDogState.Unavailable -> VoiceModelState.Unavailable
         }
         if (state is SpeechDogState.Result) {
           running.remove(state.source)
@@ -335,6 +354,8 @@ internal class InlineVoiceRows(
           } else {
             VoiceTranscriptionState.Complete(segments, fullText = state.text)
           }
+        } else if (state == SpeechDogState.Ready) {
+          failedSource = null
         } else if (state is SpeechDogState.Transcribing) {
           running[state.source] = VoiceTranscriptionState.Running(streamingText = state.segments.joinToString("") { it.text })
         } else if (state == SpeechDogState.Error || state == SpeechDogState.Unavailable) {

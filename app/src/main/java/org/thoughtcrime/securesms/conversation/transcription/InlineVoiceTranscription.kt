@@ -3,11 +3,12 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-@file:OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
+@file:OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3Api::class)
 
 package org.thoughtcrime.securesms.conversation.transcription
 
 import android.animation.ValueAnimator
+import android.app.UiModeManager
 import android.content.ClipData
 import android.content.ClipDescription
 import android.content.ClipboardManager
@@ -15,25 +16,24 @@ import android.content.Context
 import android.os.Build
 import android.os.PersistableBundle
 import android.provider.Settings
+import android.view.accessibility.AccessibilityManager
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
@@ -50,7 +50,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -68,6 +67,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -76,7 +76,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.onClick
-import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.SpanStyle
@@ -86,7 +85,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.delay
 import org.signal.core.ui.compose.SignalIcon
 import org.signal.core.ui.compose.SignalIcons
 import org.thoughtcrime.securesms.R
@@ -142,10 +140,10 @@ fun defaultInlineVoiceBubbleColors(): InlineVoiceBubbleColors {
   return InlineVoiceBubbleColors(
     primaryText = scheme.onSurface,
     secondaryText = scheme.onSurfaceVariant,
-    divider = scheme.outlineVariant.copy(alpha = 0.65f),
+    divider = scheme.outlineVariant.copy(alpha = 0.50f),
     accent = scheme.primary,
     pillContainer = scheme.surfaceContainerHighest.copy(alpha = 0.72f),
-    pillBorder = scheme.outlineVariant.copy(alpha = 0.85f),
+    pillBorder = scheme.outlineVariant.copy(alpha = 0.65f),
     activePillContainer = scheme.primary.copy(alpha = 0.16f),
     activePillBorder = scheme.primary.copy(alpha = 0.70f),
     highlightFill = scheme.primary.copy(alpha = 0.15f),
@@ -166,10 +164,10 @@ internal fun bubbleIntegratedVoiceColors(
     return InlineVoiceBubbleColors(
       primaryText = bodyTextColor,
       secondaryText = bodyTextColor.copy(alpha = 0.80f),
-      divider = bodyTextColor.copy(alpha = 0.20f),
+      divider = bodyTextColor.copy(alpha = 0.16f),
       accent = bodyTextColor,
       pillContainer = bodyTextColor.copy(alpha = 0.14f),
-      pillBorder = bodyTextColor.copy(alpha = 0.28f),
+      pillBorder = bodyTextColor.copy(alpha = 0.22f),
       activePillContainer = bodyTextColor.copy(alpha = 0.26f),
       activePillBorder = bodyTextColor.copy(alpha = 0.78f),
       highlightFill = bodyTextColor.copy(alpha = 0.22f),
@@ -184,10 +182,10 @@ internal fun bubbleIntegratedVoiceColors(
   return InlineVoiceBubbleColors(
     primaryText = bodyTextColor,
     secondaryText = bodyTextColor.copy(alpha = 0.74f),
-    divider = bodyTextColor.copy(alpha = 0.18f),
+    divider = bodyTextColor.copy(alpha = 0.16f),
     accent = bodyTextColor,
     pillContainer = bodyTextColor.copy(alpha = 0.10f),
-    pillBorder = bodyTextColor.copy(alpha = 0.24f),
+    pillBorder = bodyTextColor.copy(alpha = 0.20f),
     activePillContainer = bodyTextColor.copy(alpha = 0.20f),
     activePillBorder = bodyTextColor.copy(alpha = 0.65f),
     highlightFill = bodyTextColor.copy(alpha = 0.16f),
@@ -211,6 +209,36 @@ internal fun isReducedMotionEnabled(context: Context): Boolean {
   return scale == 0f || animatorsDisabled
 }
 
+@Composable
+internal fun rememberVisualAidEnabled(): Boolean {
+  val context = LocalContext.current
+  return remember(context) { isVisualAidEnabled(context) }
+}
+
+internal fun isVisualAidEnabled(context: Context): Boolean {
+  val accessibility = runCatching {
+    context.getSystemService(Context.ACCESSIBILITY_SERVICE) as? AccessibilityManager
+  }.getOrNull()
+  if (accessibility != null && (accessibility.isEnabled || accessibility.isTouchExplorationEnabled)) {
+    return true
+  }
+  val highTextContrast = runCatching {
+    Settings.Secure.getInt(context.contentResolver, "high_text_contrast_enabled", 0) == 1
+  }.getOrDefault(false)
+  if (highTextContrast) {
+    return true
+  }
+  if (Build.VERSION.SDK_INT >= 34) {
+    val uiMode = runCatching {
+      context.getSystemService(Context.UI_MODE_SERVICE) as? UiModeManager
+    }.getOrNull()
+    if (uiMode != null && uiMode.contrast >= 0.5f) {
+      return true
+    }
+  }
+  return false
+}
+
 /**
  * Compact bubble-integrated inline voice-note transcription presentation. Transcript values are
  * supplied by the conversation-scoped owner and are held only in this composition; this component
@@ -230,29 +258,23 @@ fun InlineVoiceTranscription(
   onUseAnyway: () -> Unit = {},
   expanded: Boolean? = null,
   onExpandedChange: ((Boolean) -> Unit)? = null,
+  onLongPress: (() -> Unit)? = null,
   transcriptionBusy: Boolean = false,
   playbackPositionMs: Long? = null,
   colors: InlineVoiceBubbleColors = defaultInlineVoiceBubbleColors(),
   showTopDivider: Boolean = false,
-  reducedMotion: Boolean = rememberReducedMotion()
+  reducedMotion: Boolean = rememberReducedMotion(),
+  underlineActiveSegment: Boolean = rememberVisualAidEnabled()
 ) {
-  val context = LocalContext.current
   var localExpanded by remember(messageKey) { mutableStateOf(false) }
   val isExpanded = expanded ?: localExpanded
   val setExpanded: (Boolean) -> Unit = { localExpanded = it; onExpandedChange?.invoke(it) }
   var reviewingWrongKey by remember(messageKey) { mutableStateOf(false) }
-  var copiedRecently by remember(messageKey) { mutableStateOf(false) }
+  val currentLongPress by rememberUpdatedState(onLongPress)
 
   LaunchedEffect(modelState, messageKey) {
     if (modelState !is VoiceModelState.WrongKey && reviewingWrongKey) {
       reviewingWrongKey = false
-    }
-  }
-
-  LaunchedEffect(copiedRecently, messageKey) {
-    if (copiedRecently) {
-      delay(1_500L)
-      copiedRecently = false
     }
   }
 
@@ -264,188 +286,98 @@ fun InlineVoiceTranscription(
   }
 
   val canTranscribe = modelState == VoiceModelState.Ready && state !is VoiceTranscriptionState.Running && !transcriptionBusy
-  val hasModelUi = modelState != VoiceModelState.Ready && modelState != VoiceModelState.CompanionNotInstalled
-  val hasStateUi = when (state) {
-    VoiceTranscriptionState.Idle -> canTranscribe
-    is VoiceTranscriptionState.Running -> true
-    is VoiceTranscriptionState.Complete -> true
-    VoiceTranscriptionState.Failed -> true
+  val hasUi = when {
+    state is VoiceTranscriptionState.Complete -> true
+    state is VoiceTranscriptionState.Running -> true
+    state == VoiceTranscriptionState.Failed && (modelState == VoiceModelState.Ready || modelState == VoiceModelState.Unavailable) -> true
+    modelState == VoiceModelState.CompanionNotInstalled -> false
+    modelState == VoiceModelState.Ready -> canTranscribe
+    else -> true
   }
 
-  if (!hasModelUi && !hasStateUi) {
+  if (!hasUi) {
     return
   }
 
   Column(
     modifier = modifier
       .fillMaxWidth()
-      .padding(top = if (showTopDivider) 4.dp else 0.dp, bottom = 2.dp),
+      .then(
+        if (onLongPress != null) {
+          Modifier.pointerInput(messageKey) {
+            detectTapGestures(onLongPress = { currentLongPress?.invoke() })
+          }
+        } else {
+          Modifier
+        }
+      )
+      .padding(bottom = if (showTopDivider) 4.dp else 2.dp),
     verticalArrangement = Arrangement.spacedBy(4.dp)
   ) {
     if (showTopDivider) {
       HorizontalDivider(
-        thickness = 1.dp,
-        color = colors.divider,
-        modifier = Modifier.padding(bottom = 2.dp)
+        thickness = 0.5.dp,
+        color = colors.divider
       )
     }
 
-    when (modelState) {
-      VoiceModelState.Checking -> {
-        CompactStatusRow(
-          label = stringResource(R.string.CollieVoiceTranscription__checking_model),
-          colors = colors,
-          showSpinner = true,
-          reducedMotion = reducedMotion
-        )
-      }
-
-      VoiceModelState.CompanionNotInstalled -> Unit
-
-      VoiceModelState.UpdateRequired -> {
-        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+    when {
+      state is VoiceTranscriptionState.Complete -> {
+        if (presentation == null) {
           Text(
-            text = stringResource(R.string.CollieVoiceTranscription__update_speechdog_description),
+            text = stringResource(R.string.CollieVoiceTranscription__no_speech),
             style = MaterialTheme.typography.bodySmall,
             color = colors.secondaryText,
-            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
+            modifier = Modifier.padding(vertical = 2.dp)
           )
-          CompactPillButton(
-            label = stringResource(R.string.CollieVoiceTranscription__update_speechdog),
-            icon = SignalIcons.TextSquare,
-            contentDescription = stringResource(R.string.CollieVoiceTranscription__update_speechdog),
+        } else {
+          CompletedTranscriptBlock(
+            presentation = presentation,
+            messageKey = messageKey,
+            isExpanded = isExpanded,
+            onExpandedChange = setExpanded,
+            playbackPositionMs = playbackPositionMs,
+            onSeekToTimestamp = onSeekToTimestamp,
+            onLongPress = onLongPress,
             colors = colors,
-            onClick = onOpenSpeechDog
+            reducedMotion = reducedMotion,
+            underlineActiveSegment = underlineActiveSegment
           )
         }
       }
 
-      is VoiceModelState.WrongKey -> {
-        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-          Row(
-            modifier = Modifier
-              .fillMaxWidth()
-              .clip(RoundedCornerShape(8.dp))
-              .background(colors.errorContainer)
-              .padding(horizontal = 8.dp, vertical = 6.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
-          ) {
-            Icon(
-              painter = SignalIcons.ErrorCircleOutline.painter,
-              contentDescription = null,
-              tint = colors.errorText,
-              modifier = Modifier.size(16.dp)
-            )
-            Text(
-              text = stringResource(R.string.CollieVoiceTranscription__wrong_key_inline),
-              style = MaterialTheme.typography.bodySmall,
-              color = colors.errorText,
-              modifier = Modifier
-                .weight(1f)
-                .semantics { liveRegion = LiveRegionMode.Polite }
-            )
-          }
-          CompactTextAction(
-            label = stringResource(R.string.CollieVoiceTranscription__wrong_key_review),
-            colors = colors,
-            onClick = { reviewingWrongKey = true }
-          )
-        }
-      }
-
-      VoiceModelState.NeedsModel -> {
-        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-          Text(
-            text = stringResource(R.string.CollieVoiceTranscription__model_missing),
-            style = MaterialTheme.typography.bodySmall,
-            color = colors.secondaryText,
-            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
-          )
-          CompactPillButton(
-            label = stringResource(R.string.CollieVoiceTranscription__open_speechdog),
-            icon = SignalIcons.TextSquare,
-            contentDescription = stringResource(R.string.CollieVoiceTranscription__open_speechdog_description),
-            colors = colors,
-            onClick = onOpenSpeechDog
-          )
-        }
-      }
-
-      VoiceModelState.Ready -> Unit
-
-      VoiceModelState.Busy -> {
-        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-          Text(
-            text = stringResource(R.string.CollieVoiceTranscription__model_busy),
-            style = MaterialTheme.typography.bodySmall,
-            color = colors.secondaryText,
-            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
-          )
-          CompactTextAction(
-            label = stringResource(R.string.CollieVoiceTranscription__retry),
-            colors = colors,
-            onClick = onManageModel
-          )
-        }
-      }
-
-      VoiceModelState.Unavailable -> {
-        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-          Text(
-            text = stringResource(R.string.CollieVoiceTranscription__model_unavailable),
-            style = MaterialTheme.typography.bodySmall,
-            color = colors.secondaryText,
-            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
-          )
-          CompactTextAction(
-            label = stringResource(R.string.CollieVoiceTranscription__retry),
-            colors = colors,
-            onClick = onManageModel
-          )
-        }
-      }
-    }
-
-    when (state) {
-      VoiceTranscriptionState.Idle -> {
-        if (canTranscribe) {
-          CompactPillButton(
-            label = stringResource(R.string.CollieVoiceTranscription__transcribe_short),
-            icon = SignalIcons.TextSquare,
-            contentDescription = stringResource(R.string.CollieVoiceTranscription__transcribe),
-            colors = colors,
-            onClick = onTranscribe
-          )
-        }
-      }
-
-      is VoiceTranscriptionState.Running -> {
+      state is VoiceTranscriptionState.Running -> {
         val statusDescription = stringResource(R.string.CollieVoiceTranscription__transcribing)
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
           Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp)
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
           ) {
-            Text(
-              text = stringResource(R.string.CollieVoiceTranscription__transcribing_short),
-              style = MaterialTheme.typography.bodySmall,
-              color = colors.secondaryText,
-              maxLines = 1,
-              overflow = TextOverflow.Ellipsis,
-              modifier = Modifier
-                .weight(1f)
-                .semantics {
+            Row(
+              modifier = Modifier.weight(1f),
+              verticalAlignment = Alignment.CenterVertically,
+              horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+              CompactInlineSpinner(colors = colors, reducedMotion = reducedMotion, sizeDp = 12)
+              Text(
+                text = stringResource(R.string.CollieVoiceTranscription__transcribing_short),
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.secondaryText,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.semantics {
                   contentDescription = statusDescription
                   liveRegion = LiveRegionMode.Polite
                 }
-            )
-            // Kept as visible text with a 48dp touch target so cancellation is always obvious.
+              )
+            }
             CompactTextAction(
               label = stringResource(R.string.CollieVoiceTranscription__cancel),
               colors = colors,
-              onClick = onCancel
+              alignment = Alignment.CenterEnd,
+              onClick = onCancel,
+              onLongPress = onLongPress
             )
           }
           CompactProgressBar(
@@ -467,67 +399,136 @@ fun InlineVoiceTranscription(
         }
       }
 
-      is VoiceTranscriptionState.Complete -> {
-        if (presentation == null) {
+      state == VoiceTranscriptionState.Failed && (modelState == VoiceModelState.Ready || modelState == VoiceModelState.Unavailable) -> {
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+          CompactErrorCallout(
+            message = stringResource(R.string.CollieVoiceTranscription__failed),
+            colors = colors
+          )
+          if (!transcriptionBusy) {
+            CompactPillButton(
+              label = stringResource(R.string.CollieVoiceTranscription__retry),
+              icon = null,
+              contentDescription = stringResource(R.string.CollieVoiceTranscription__retry),
+              colors = colors,
+              onClick = onTranscribe,
+              onLongPress = onLongPress
+            )
+          }
+        }
+      }
+
+      modelState == VoiceModelState.Checking -> {
+        CompactStatusRow(
+          label = stringResource(R.string.CollieVoiceTranscription__checking_model),
+          colors = colors,
+          showSpinner = true,
+          reducedMotion = reducedMotion
+        )
+      }
+
+      modelState == VoiceModelState.UpdateRequired -> {
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
           Text(
-            text = stringResource(R.string.CollieVoiceTranscription__no_speech),
+            text = stringResource(R.string.CollieVoiceTranscription__update_speechdog_description),
             style = MaterialTheme.typography.bodySmall,
             color = colors.secondaryText,
-            modifier = Modifier.padding(vertical = 2.dp)
+            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
           )
-        } else {
-          CompletedTranscriptBlock(
-            presentation = presentation,
-            messageKey = messageKey,
-            isExpanded = isExpanded,
-            onExpandedChange = setExpanded,
-            playbackPositionMs = playbackPositionMs,
-            onSeekToTimestamp = onSeekToTimestamp,
-            copiedRecently = copiedRecently,
-            onCopy = {
-              copySensitiveTranscript(context, presentation.canonicalText)
-              copiedRecently = true
-            },
+          CompactPillButton(
+            label = stringResource(R.string.CollieVoiceTranscription__update_speechdog),
+            icon = SignalIcons.TextSquare,
+            contentDescription = stringResource(R.string.CollieVoiceTranscription__update_speechdog),
             colors = colors,
-            reducedMotion = reducedMotion
+            onClick = onOpenSpeechDog,
+            onLongPress = onLongPress
           )
         }
       }
 
-      VoiceTranscriptionState.Failed -> {
-        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-          Row(
-            modifier = Modifier
-              .fillMaxWidth()
-              .clip(RoundedCornerShape(8.dp))
-              .background(colors.errorContainer)
-              .padding(horizontal = 8.dp, vertical = 6.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
-          ) {
-            Icon(
-              painter = SignalIcons.ErrorCircleOutline.painter,
-              contentDescription = null,
-              tint = colors.errorText,
-              modifier = Modifier.size(16.dp)
-            )
-            Text(
-              text = stringResource(R.string.CollieVoiceTranscription__failed),
-              style = MaterialTheme.typography.bodySmall,
-              color = colors.errorText,
-              modifier = Modifier
-                .weight(1f)
-                .semantics { liveRegion = LiveRegionMode.Polite }
-            )
-          }
-          if (!transcriptionBusy && modelState != VoiceModelState.Checking) {
-            CompactTextAction(
-              label = stringResource(R.string.CollieVoiceTranscription__retry),
-              colors = colors,
-              onClick = onTranscribe
-            )
-          }
+      modelState is VoiceModelState.WrongKey -> {
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+          CompactErrorCallout(
+            message = stringResource(R.string.CollieVoiceTranscription__wrong_key_inline),
+            colors = colors
+          )
+          CompactPillButton(
+            label = stringResource(R.string.CollieVoiceTranscription__wrong_key_review),
+            icon = null,
+            contentDescription = stringResource(R.string.CollieVoiceTranscription__wrong_key_review),
+            colors = colors,
+            onClick = { reviewingWrongKey = true },
+            onLongPress = onLongPress
+          )
         }
+      }
+
+      modelState == VoiceModelState.NeedsModel -> {
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+          Text(
+            text = stringResource(R.string.CollieVoiceTranscription__model_missing),
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.secondaryText,
+            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
+          )
+          CompactPillButton(
+            label = stringResource(R.string.CollieVoiceTranscription__open_speechdog),
+            icon = SignalIcons.TextSquare,
+            contentDescription = stringResource(R.string.CollieVoiceTranscription__open_speechdog_description),
+            colors = colors,
+            onClick = onOpenSpeechDog,
+            onLongPress = onLongPress
+          )
+        }
+      }
+
+      modelState == VoiceModelState.Busy -> {
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+          Text(
+            text = stringResource(R.string.CollieVoiceTranscription__model_busy),
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.secondaryText,
+            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
+          )
+          CompactPillButton(
+            label = stringResource(R.string.CollieVoiceTranscription__retry),
+            icon = null,
+            contentDescription = stringResource(R.string.CollieVoiceTranscription__retry),
+            colors = colors,
+            onClick = onManageModel,
+            onLongPress = onLongPress
+          )
+        }
+      }
+
+      modelState == VoiceModelState.Unavailable -> {
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+          Text(
+            text = stringResource(R.string.CollieVoiceTranscription__model_unavailable),
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.secondaryText,
+            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
+          )
+          CompactPillButton(
+            label = stringResource(R.string.CollieVoiceTranscription__retry),
+            icon = null,
+            contentDescription = stringResource(R.string.CollieVoiceTranscription__retry),
+            colors = colors,
+            onClick = onManageModel,
+            onLongPress = onLongPress
+          )
+        }
+      }
+
+      canTranscribe -> {
+        CompactPillButton(
+          label = stringResource(R.string.CollieVoiceTranscription__transcribe_short),
+          icon = SignalIcons.TextSquare,
+          contentDescription = stringResource(R.string.CollieVoiceTranscription__transcribe),
+          colors = colors,
+          onClick = onTranscribe,
+          onLongPress = onLongPress
+        )
       }
     }
   }
@@ -552,16 +553,17 @@ private fun CompletedTranscriptBlock(
   onExpandedChange: (Boolean) -> Unit,
   playbackPositionMs: Long?,
   onSeekToTimestamp: (Long) -> Unit,
-  copiedRecently: Boolean,
-  onCopy: () -> Unit,
+  onLongPress: (() -> Unit)?,
   colors: InlineVoiceBubbleColors,
-  reducedMotion: Boolean
+  reducedMotion: Boolean,
+  underlineActiveSegment: Boolean
 ) {
   val context = LocalContext.current
   // Only publish the placed layout. Draw observes it so a change refreshes the highlight
   // without letting provisional measurements drive composition or layout.
   val textLayoutResult = remember(messageKey, presentation.canonicalText) { mutableStateOf<TextLayoutResult?>(null) }
   val currentSeek by rememberUpdatedState(onSeekToTimestamp)
+  val currentLongPress by rememberUpdatedState(onLongPress)
   var textOverflowsCollapsed by remember(messageKey, presentation.canonicalText) { mutableStateOf(false) }
 
   val activeSegment = remember(presentation.alignedSegments, playbackPositionMs) {
@@ -580,10 +582,10 @@ private fun CompletedTranscriptBlock(
     anim.value
   }
 
-  val annotatedText = remember(presentation.canonicalText, activeSegment) {
+  val annotatedText = remember(presentation.canonicalText, activeSegment, underlineActiveSegment) {
     buildAnnotatedString {
       append(presentation.canonicalText)
-      if (activeSegment != null) {
+      if (underlineActiveSegment && activeSegment != null) {
         val start = activeSegment.startChar.coerceIn(0, presentation.canonicalText.length)
         val end = activeSegment.endChar.coerceIn(start, presentation.canonicalText.length)
         if (start < end) {
@@ -607,17 +609,15 @@ private fun CompletedTranscriptBlock(
   // Only the placed width may decide whether the transcript actually overflows.
   val placedWidth = remember(messageKey, presentation.canonicalText) { intArrayOf(0) }
   val layoutsByWidth = remember(messageKey, annotatedText, isExpanded) { linkedMapOf<Int, TextLayoutResult>() }
-  val visibleMarkers = if (isExpanded) {
-    presentation.seekMarkers
-  } else {
-    presentation.seekMarkers.take(COLLAPSED_MARKER_LIMIT)
-  }
-  val activeMarkerTimestamp = activeSegment?.startMs
 
-  Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+  val showChevron = canExpand || isExpanded
+  Row(
+    modifier = Modifier.fillMaxWidth(),
+    verticalAlignment = Alignment.Bottom,
+    horizontalArrangement = Arrangement.spacedBy(2.dp)
+  ) {
     val textModifier = Modifier
-      .fillMaxWidth()
-      .padding(top = 2.dp)
+      .weight(1f)
       .onGloballyPositioned { coordinates ->
         placedWidth[0] = coordinates.size.width
         layoutsByWidth[placedWidth[0]]?.let { layout ->
@@ -663,22 +663,33 @@ private fun CompletedTranscriptBlock(
         }
       }
       .then(
-        if (seekableAligned.isNotEmpty()) {
-          Modifier.pointerInput(seekableAligned, messageKey, presentation.canonicalText) {
-            detectTapGestures { tapOffset ->
-              val layout = textLayoutResult.value ?: return@detectTapGestures
-              if (tapOffset.y < 0f || tapOffset.y >= layout.size.height) return@detectTapGestures
-              val charOffset = layout.getOffsetForPosition(tapOffset)
-              val line = layout.getLineForOffset(charOffset)
-              val visibleEnd = layout.getLineEnd(line, visibleEnd = true)
-              val lineStart = layout.getLineStart(line)
-              val glyphOffset = listOf(charOffset, charOffset - 1).firstOrNull { offset ->
-                offset >= lineStart && offset < visibleEnd && offset < layout.layoutInput.text.length &&
-                  !(layout.isLineEllipsized(line) && offset >= visibleEnd - 1) &&
-                  layout.getBoundingBox(offset).contains(tapOffset)
-              } ?: return@detectTapGestures
-              findSeekableSegmentAtOffset(seekableAligned, glyphOffset)?.startMs?.let(currentSeek)
-            }
+        if (seekableAligned.isNotEmpty() || onLongPress != null) {
+          Modifier.pointerInput(seekableAligned, messageKey, presentation.canonicalText, onLongPress != null) {
+            detectTapGestures(
+              onLongPress = if (onLongPress != null) {
+                { currentLongPress?.invoke() }
+              } else {
+                null
+              },
+              onTap = if (seekableAligned.isNotEmpty()) {
+                { tapOffset ->
+                  val layout = textLayoutResult.value ?: return@detectTapGestures
+                  if (tapOffset.y < 0f || tapOffset.y >= layout.size.height) return@detectTapGestures
+                  val charOffset = layout.getOffsetForPosition(tapOffset)
+                  val line = layout.getLineForOffset(charOffset)
+                  val visibleEnd = layout.getLineEnd(line, visibleEnd = true)
+                  val lineStart = layout.getLineStart(line)
+                  val glyphOffset = listOf(charOffset, charOffset - 1).firstOrNull { offset ->
+                    offset >= lineStart && offset < visibleEnd && offset < layout.layoutInput.text.length &&
+                      !(layout.isLineEllipsized(line) && offset >= visibleEnd - 1) &&
+                      layout.getBoundingBox(offset).contains(tapOffset)
+                  } ?: return@detectTapGestures
+                  findSeekableSegmentAtOffset(seekableAligned, glyphOffset)?.startMs?.let(currentSeek)
+                }
+              } else {
+                null
+              }
+            )
           }
         } else {
           Modifier
@@ -721,49 +732,47 @@ private fun CompletedTranscriptBlock(
       modifier = textModifier
     )
 
-    if (visibleMarkers.isNotEmpty()) {
-      val markerScroll = key(messageKey) { rememberScrollState() }
-      Row(
-        modifier = Modifier.fillMaxWidth().horizontalScroll(markerScroll),
-        horizontalArrangement = Arrangement.spacedBy(2.dp)
-      ) {
-        visibleMarkers.forEach { marker ->
-          val isActiveMarker = activeMarkerTimestamp != null && activeMarkerTimestamp == marker.timestampMs
-          TimestampChip(
-            marker = marker,
-            isActive = isActiveMarker,
-            colors = colors,
-            onClick = { onSeekToTimestamp(marker.timestampMs) }
-          )
-        }
-      }
-    }
-
-    FlowRow(
-      modifier = Modifier.fillMaxWidth(),
-      horizontalArrangement = Arrangement.spacedBy(2.dp),
-      verticalArrangement = Arrangement.spacedBy(0.dp)
-    ) {
-      CompactUtilityChip(
-        label = stringResource(if (copiedRecently) R.string.CollieVoiceTranscription__copied else R.string.CollieVoiceTranscription__copy),
-        icon = if (copiedRecently) SignalIcons.Check else SignalIcons.Copy,
-        contentDescription = stringResource(R.string.CollieVoiceTranscription__copy_transcript),
-        stateDescription = if (copiedRecently) stringResource(R.string.CollieVoiceTranscription__copied) else null,
+    if (showChevron) {
+      ExpandChevronToggle(
+        isExpanded = isExpanded,
         colors = colors,
-        onClick = onCopy
+        onClick = { onExpandedChange(!isExpanded) },
+        onLongPress = onLongPress
       )
-
-      if (canExpand || isExpanded) {
-        CompactUtilityChip(
-          label = stringResource(if (isExpanded) R.string.CollieVoiceTranscription__show_less_short else R.string.CollieVoiceTranscription__show_more_short),
-          icon = null,
-          contentDescription = stringResource(if (isExpanded) R.string.CollieVoiceTranscription__collapse else R.string.CollieVoiceTranscription__expand),
-          stateDescription = stringResource(if (isExpanded) R.string.CollieVoiceTranscription__expanded_state else R.string.CollieVoiceTranscription__collapsed_state),
-          colors = colors,
-          onClick = { onExpandedChange(!isExpanded) }
-        )
-      }
     }
+  }
+}
+
+@Composable
+private fun ExpandChevronToggle(
+  isExpanded: Boolean,
+  colors: InlineVoiceBubbleColors,
+  onClick: () -> Unit,
+  onLongPress: (() -> Unit)?
+) {
+  val description = stringResource(if (isExpanded) R.string.CollieVoiceTranscription__collapse else R.string.CollieVoiceTranscription__expand)
+  val stateDesc = stringResource(if (isExpanded) R.string.CollieVoiceTranscription__expanded_state else R.string.CollieVoiceTranscription__collapsed_state)
+  Box(
+    modifier = Modifier
+      .size(22.dp)
+      .clip(RoundedCornerShape(6.dp))
+      .combinedClickable(
+        role = Role.Button,
+        onClick = onClick,
+        onLongClick = onLongPress
+      )
+      .semantics {
+        contentDescription = description
+        stateDescription = stateDesc
+      },
+    contentAlignment = Alignment.Center
+  ) {
+    Icon(
+      painter = painterResource(if (isExpanded) R.drawable.symbol_chevron_up_24 else R.drawable.symbol_chevron_down_24),
+      contentDescription = null,
+      tint = colors.secondaryText,
+      modifier = Modifier.size(16.dp)
+    )
   }
 }
 
@@ -811,6 +820,60 @@ private fun SpeechDogWrongKeyDialog(
 }
 
 @Composable
+private fun CompactInlineSpinner(
+  colors: InlineVoiceBubbleColors,
+  reducedMotion: Boolean,
+  sizeDp: Int = 14
+) {
+  if (reducedMotion) {
+    Box(
+      modifier = Modifier
+        .size((sizeDp - 4).coerceAtLeast(8).dp)
+        .clip(CircleShape)
+        .background(colors.accent.copy(alpha = 0.55f))
+    )
+  } else {
+    CircularProgressIndicator(
+      modifier = Modifier.size(sizeDp.dp),
+      strokeWidth = 1.75.dp,
+      color = colors.accent,
+      trackColor = colors.progressTrack
+    )
+  }
+}
+
+@Composable
+private fun CompactErrorCallout(
+  message: String,
+  colors: InlineVoiceBubbleColors
+) {
+  Row(
+    modifier = Modifier
+      .fillMaxWidth()
+      .clip(RoundedCornerShape(10.dp))
+      .background(colors.errorContainer)
+      .padding(horizontal = 10.dp, vertical = 8.dp),
+    verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.spacedBy(8.dp)
+  ) {
+    Icon(
+      painter = SignalIcons.ErrorCircleOutline.painter,
+      contentDescription = null,
+      tint = colors.errorText,
+      modifier = Modifier.size(16.dp)
+    )
+    Text(
+      text = message,
+      style = MaterialTheme.typography.bodySmall,
+      color = colors.errorText,
+      modifier = Modifier
+        .weight(1f)
+        .semantics { liveRegion = LiveRegionMode.Polite }
+    )
+  }
+}
+
+@Composable
 private fun CompactStatusRow(
   label: String,
   colors: InlineVoiceBubbleColors,
@@ -818,26 +881,12 @@ private fun CompactStatusRow(
   reducedMotion: Boolean
 ) {
   Row(
-    modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+    modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
     verticalAlignment = Alignment.CenterVertically,
     horizontalArrangement = Arrangement.spacedBy(8.dp)
   ) {
     if (showSpinner) {
-      if (reducedMotion) {
-        Box(
-          modifier = Modifier
-            .size(10.dp)
-            .clip(CircleShape)
-            .background(colors.accent.copy(alpha = 0.55f))
-        )
-      } else {
-        CircularProgressIndicator(
-          modifier = Modifier.size(14.dp),
-          strokeWidth = 1.75.dp,
-          color = colors.accent,
-          trackColor = colors.progressTrack
-        )
-      }
+      CompactInlineSpinner(colors = colors, reducedMotion = reducedMotion)
     }
     Text(
       text = label,
@@ -852,34 +901,37 @@ private fun CompactStatusRow(
 @Composable
 private fun CompactPillButton(
   label: String,
-  icon: SignalIcon,
+  icon: SignalIcon?,
   contentDescription: String,
   colors: InlineVoiceBubbleColors,
-  onClick: () -> Unit
+  onClick: () -> Unit,
+  onLongPress: (() -> Unit)? = null
 ) {
   Box(
     modifier = Modifier
-      .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
-      .clip(RoundedCornerShape(12.dp))
-      .clickable(role = Role.Button, onClick = onClick)
+      .heightIn(min = 30.dp)
+      .clip(RoundedCornerShape(15.dp))
+      .combinedClickable(role = Role.Button, onClick = onClick, onLongClick = onLongPress)
       .semantics { this.contentDescription = contentDescription },
     contentAlignment = Alignment.CenterStart
   ) {
     Row(
       modifier = Modifier
-        .clip(RoundedCornerShape(10.dp))
+        .clip(RoundedCornerShape(15.dp))
         .background(colors.pillContainer)
-        .border(1.dp, colors.pillBorder, RoundedCornerShape(10.dp))
-        .padding(horizontal = 10.dp, vertical = 6.dp),
+        .border(0.75.dp, colors.pillBorder, RoundedCornerShape(15.dp))
+        .padding(horizontal = 10.dp, vertical = 5.dp),
       verticalAlignment = Alignment.CenterVertically,
-      horizontalArrangement = Arrangement.spacedBy(6.dp)
+      horizontalArrangement = Arrangement.spacedBy(5.dp)
     ) {
-      Icon(
-        painter = icon.painter,
-        contentDescription = null,
-        tint = colors.accent,
-        modifier = Modifier.size(15.dp)
-      )
+      if (icon != null) {
+        Icon(
+          painter = icon.painter,
+          contentDescription = null,
+          tint = colors.accent,
+          modifier = Modifier.size(14.dp)
+        )
+      }
       Text(
         text = label,
         style = MaterialTheme.typography.labelMedium,
@@ -897,19 +949,23 @@ private fun CompactTextAction(
   label: String,
   colors: InlineVoiceBubbleColors,
   onClick: () -> Unit,
-  contentDescription: String? = null
+  alignment: Alignment = Alignment.CenterStart,
+  contentDescription: String? = null,
+  onLongPress: (() -> Unit)? = null
 ) {
+  val startPad = if (alignment == Alignment.CenterEnd) 8.dp else 0.dp
+  val endPad = if (alignment == Alignment.CenterStart) 8.dp else 0.dp
   Box(
     modifier = Modifier
-      .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
-      .clip(RoundedCornerShape(10.dp))
-      .clickable(role = Role.Button, onClick = onClick)
+      .defaultMinSize(minWidth = 40.dp, minHeight = 24.dp)
+      .clip(RoundedCornerShape(6.dp))
+      .combinedClickable(role = Role.Button, onClick = onClick, onLongClick = onLongPress)
       .semantics {
         if (contentDescription != null) {
           this.contentDescription = contentDescription
         }
       },
-    contentAlignment = Alignment.Center
+    contentAlignment = alignment
   ) {
     Text(
       text = label,
@@ -918,101 +974,8 @@ private fun CompactTextAction(
       color = colors.accent,
       maxLines = 1,
       overflow = TextOverflow.Ellipsis,
-      modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+      modifier = Modifier.padding(start = startPad, end = endPad, top = 2.dp, bottom = 2.dp)
     )
-  }
-}
-
-@Composable
-private fun TimestampChip(
-  marker: VoiceTimestampMarker,
-  isActive: Boolean,
-  colors: InlineVoiceBubbleColors,
-  onClick: () -> Unit
-) {
-  val seekDescription = stringResource(R.string.CollieVoiceTranscription__seek_at, marker.formatted)
-  val playingState = stringResource(R.string.CollieVoiceTranscription__playing_segment)
-  val containerColor = if (isActive) colors.activePillContainer else colors.pillContainer
-  val borderColor = if (isActive) colors.activePillBorder else colors.pillBorder
-  val textColor = if (isActive) colors.primaryText else colors.accent
-
-  Box(
-    modifier = Modifier
-      .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
-      .clip(RoundedCornerShape(10.dp))
-      .clickable(role = Role.Button, onClickLabel = seekDescription, onClick = onClick)
-      .semantics {
-        contentDescription = seekDescription
-        selected = isActive
-        if (isActive) {
-          stateDescription = playingState
-        }
-      },
-    contentAlignment = Alignment.Center
-  ) {
-    Box(
-      modifier = Modifier
-        .clip(RoundedCornerShape(8.dp))
-        .background(containerColor)
-        .border(1.dp, borderColor, RoundedCornerShape(8.dp))
-        .padding(horizontal = 8.dp, vertical = 4.dp),
-      contentAlignment = Alignment.Center
-    ) {
-      Text(
-        text = marker.formatted,
-        style = MaterialTheme.typography.labelSmall,
-        fontWeight = if (isActive) FontWeight.SemiBold else FontWeight.Medium,
-        color = textColor,
-        maxLines = 1
-      )
-    }
-  }
-}
-
-@Composable
-private fun CompactUtilityChip(
-  label: String,
-  icon: SignalIcon?,
-  contentDescription: String,
-  stateDescription: String?,
-  colors: InlineVoiceBubbleColors,
-  onClick: () -> Unit
-) {
-  Box(
-    modifier = Modifier
-      .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
-      .clip(RoundedCornerShape(10.dp))
-      .clickable(role = Role.Button, onClick = onClick)
-      .semantics {
-        this.contentDescription = contentDescription
-        if (stateDescription != null) {
-          this.stateDescription = stateDescription
-        }
-      },
-    contentAlignment = Alignment.Center
-  ) {
-    Row(
-      modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-      verticalAlignment = Alignment.CenterVertically,
-      horizontalArrangement = Arrangement.spacedBy(4.dp)
-    ) {
-      if (icon != null) {
-        Icon(
-          painter = icon.painter,
-          contentDescription = null,
-          tint = colors.secondaryText,
-          modifier = Modifier.size(14.dp)
-        )
-      }
-      Text(
-        text = label,
-        style = MaterialTheme.typography.labelMedium,
-        fontWeight = FontWeight.Medium,
-        color = colors.secondaryText,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis
-      )
-    }
   }
 }
 
@@ -1067,7 +1030,7 @@ private fun CompactProgressBar(
   }
 }
 
-private fun copySensitiveTranscript(context: Context, text: String) {
+internal fun copySensitiveTranscript(context: Context, text: String) {
   val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
   val clip = ClipData.newPlainText(context.getString(R.string.CollieVoiceTranscription__transcript), text)
   clip.description.extras = PersistableBundle().apply {

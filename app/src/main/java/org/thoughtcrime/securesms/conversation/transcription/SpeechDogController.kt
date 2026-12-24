@@ -214,14 +214,25 @@ internal class SpeechDogController(
 
   fun transcribe(source: VoiceNoteSource) {
     var pending: Request? = null
+    var shouldFail = false
     val active = binding
-    publish(active, epoch.get()) {
-      if (binding === active && stateValue.value is SpeechDogState.Ready && current.get() == null) {
-        val request = Request(source, epoch.incrementAndGet())
-        current.set(request)
-        stateValue.value = SpeechDogState.Transcribing(source, emptyList())
-        pending = request
+    val currentEpoch = epoch.get()
+    publish(active, currentEpoch) {
+      val readyForRequest = stateValue.value is SpeechDogState.Ready || stateValue.value is SpeechDogState.Result
+      if (binding === active && readyForRequest && current.get() == null) {
+        if (active.isUsable()) {
+          val request = Request(source, epoch.incrementAndGet())
+          current.set(request)
+          stateValue.value = SpeechDogState.Transcribing(source, emptyList())
+          pending = request
+        } else {
+          shouldFail = true
+        }
       }
+    }
+    if (shouldFail) {
+      fail(active, currentEpoch)
+      return
     }
     val request = pending ?: return
     executor.execute {

@@ -95,10 +95,15 @@ internal class SpeechDogBinding(
   private val death = IBinder.DeathRecipient { scheduleClose() }
   @Volatile private var audio: RevocableAudio? = null
   private val request = RequestSlot()
+  private var activePending: Pending? = null
   private var segments = SegmentBounds()
   private var previews = PreviewGate()
   private var streamingRequest = false
-  private class Submission { val done = CountDownLatch(1); @Volatile var accepted = false }
+  private class Submission {
+    val done = CountDownLatch(1)
+    @Volatile var accepted = false
+    @Volatile var sessionId = 0L
+  }
   private var submission: Submission? = null
   private var teardownUnconfirmed = false
   private class Cancellation(val id: Long, val pending: Submission?) { val done = CountDownLatch(1); @Volatile var success = false; var abandoned = false }
@@ -110,7 +115,7 @@ internal class SpeechDogBinding(
       val segmentText = text ?: return
       TranscriptionSessions.publish(this@SpeechDogBinding) {
         val accepted = synchronized(lock) {
-          audio != null && streamingRequest && request.matches(sessionId) && previews.accept(sequence) && segments.accept(startMs, endMs, segmentText)
+          audio != null && streamingRequest && request.matches(sessionId) && previews.accept(sessionId, sequence) && segments.accept(startMs, endMs, segmentText)
         }
         if (!closed.get() && ready.get() && accepted) {
           listener.onSegment(sessionId, startMs, endMs, segmentText) { acknowledgeSegment(sessionId, sequence) }
@@ -122,9 +127,8 @@ internal class SpeechDogBinding(
       if (Binder.getCallingUid() != expected?.uid) return
       val resultText = transcript ?: ""
       if (resultText.length > 256 * 1024) { scheduleClose(); return }
-      if (!finishAudio(sessionId) || closed.get() || !ready.get()) return
-      val pending = result.get() as? Pending ?: return
-      if (pending.id != sessionId) return
+      val pending = finishAudio(sessionId) ?: return
+      if (closed.get() || !ready.get()) return
       var published = false
       TranscriptionSessions.publish(this@SpeechDogBinding) { published = result.compareAndSet(pending, Available(sessionId, resultText)) }
       if (published) listener.onResultAvailable(sessionId)
@@ -132,9 +136,9 @@ internal class SpeechDogBinding(
 
     override fun onError(sessionId: Long, error: Int) {
       if (Binder.getCallingUid() != expected?.uid) return
-      if (!finishAudio(sessionId, teardownMayBeUnconfirmed(error)) || closed.get() || !ready.get()) return
-      val pending = result.get() as? Pending ?: return
-      if (pending.id == sessionId && result.compareAndSet(pending, null)) listener.onError(sessionId, error)
+      val pending = finishAudio(sessionId, teardownMayBeUnconfirmed(error)) ?: return
+      if (closed.get() || !ready.get()) return
+      if (result.compareAndSet(pending, null)) listener.onError(sessionId, error)
     }
   }
 
@@ -168,14 +172,17 @@ internal class SpeechDogBinding(
     if (pending?.id == id && result.compareAndSet(pending, null)) pending.text else null
   }
 
-  private fun finishAudio(id: Long, unconfirmed: Boolean = false): Boolean {
+  private fun finishAudio(id: Long, unconfirmed: Boolean = false): Pending? {
+    var pending: Pending? = null
     val transfer = synchronized(lock) {
-      if (audio == null || !request.matches(id) || (closed.get() && teardownReservation != null)) return false
+      if (audio == null || !request.matches(id) || (closed.get() && teardownReservation != null)) return null
       if (unconfirmed) teardownUnconfirmed = true
+      pending = activePending
+      activePending = null
       audio.also { it?.revoke(); audio = null; if (submission == null) request.clear() }
     }
     transfer?.close()
-    return true
+    return pending
   }
 
   /** Submit from a background thread. The source is consumed once and owned by this binding. */
@@ -204,11 +211,13 @@ internal class SpeechDogBinding(
       beforeTransferRegistered()
       val id = request.reserve()
       if (id == 0L) return@synchronized 0L
+      val pending = Pending(id)
       audio = transfer
+      activePending = pending
       segments = SegmentBounds()
-      previews = PreviewGate(id)
+      previews = PreviewGate()
       streamingRequest = streaming
-      result.set(Pending(id))
+      result.set(pending)
       submission = submitted
       id
     }
@@ -221,33 +230,43 @@ internal class SpeechDogBinding(
     val id = try {
       service.transcribe(requestId, transfer.readEnd, mimeType, options, callback)
     } catch (_: Exception) { ambiguous = true; 0L }
-    submitted.accepted = id == requestId || ambiguous
     var shouldCancel = false
     var shouldClose = false
+    var acceptedByRemote = false
     val start = synchronized(lock) {
+      val earlySessionId = request.active
+      val sessionValid = if (id > 0L) request.completeSubmission(id) else false
+      acceptedByRemote = id > 0L && (sessionValid || cancellation != null || closed.get())
+      submitted.sessionId = when {
+        id > 0L -> id
+        ambiguous -> earlySessionId.takeIf { it > 0L } ?: requestId
+        else -> 0L
+      }
+      submitted.accepted = acceptedByRemote || ambiguous
       if (ambiguous) teardownUnconfirmed = true
       if (submission === submitted && !(ambiguous && teardownReservation != null)) submission = null
-      val shouldStart = if (id == requestId && !closed.get() && audio === transfer && request.matches(id)) true else {
+      val shouldStart = if (id > 0L && sessionValid && !closed.get() && audio === transfer) true else {
         if (closed.get() && teardownReservation != null && cancellation == null) {
           shouldCancel = false
-        } else if (teardownReservation != null && cancellation == null && (ambiguous || (audio === transfer && id > 0))) {
+        } else if (teardownReservation != null && cancellation == null && (ambiguous || (audio === transfer && id > 0L))) {
           teardownUnconfirmed = true
           closed.set(true)
           ready.set(false)
           result.set(null)
+          activePending = null
           transfer.revoke()
           shouldClose = true
         } else if (audio === transfer) {
           audio = null
           request.clear()
-          val pending = result.get()
-          if (pending is Pending && pending.id == requestId) result.compareAndSet(pending, null)
-          shouldCancel = ambiguous || id > 0
+          activePending?.let { result.compareAndSet(it, null) }
+          activePending = null
+          shouldCancel = ambiguous || id > 0L
         } else {
           shouldCancel = if (teardownReservation != null && cancellation != null) false else cancellation?.abandoned ?: (closed.get() || ambiguous)
           if (cancellation == null && !ambiguous) request.clear()
         }
-        if (id > 0 && shouldCancel) teardownUnconfirmed = true
+        if (id > 0L && shouldCancel) teardownUnconfirmed = true
         false
       }
       submitted.done.countDown()
@@ -256,10 +275,10 @@ internal class SpeechDogBinding(
     if (start) transfer.start() else {
       transfer.close()
       if (shouldClose) close()
-      val cancelId = if (ambiguous && shouldCancel) requestId else if (id > 0 && shouldCancel) id else 0L
-      if (cancelId > 0) SpeechDogCleanupDispatcher.submit(Runnable { runCatching { service.cancel(cancelId, callback) } })
+      val cancelId = if (shouldCancel) submitted.sessionId else 0L
+      if (cancelId > 0L) SpeechDogCleanupDispatcher.submit(Runnable { runCatching { service.cancel(cancelId, callback) } })
     }
-    return if (id == requestId) id else 0L
+    return if (acceptedByRemote) id else 0L
   }
 
   private val connection = object : ServiceConnection {
@@ -354,6 +373,7 @@ internal class SpeechDogBinding(
       closed.set(true)
       ready.set(false)
       result.set(null)
+      activePending = null
       audio?.revoke()
     }
   }
@@ -372,6 +392,7 @@ internal class SpeechDogBinding(
       if (existing != null) state = existing
       else {
         result.set(null)
+        activePending = null
         if (audio == null && submission == null) return !teardownUnconfirmed
         audio?.revoke()
         id = request.clear()
@@ -388,7 +409,10 @@ internal class SpeechDogBinding(
         val finished = if (waitForSubmission) { state.done.await(); true } else state.done.await(20, TimeUnit.SECONDS)
         if (finished && waitForSubmission && state.abandoned) {
           state.pending?.done?.await()
-          if (state.pending?.accepted == true && state.id > 0) runCatching { requireNotNull(remote).cancel(state.id, callback); remoteCancelReturnedFor = state.id }
+          val cancelId = state.pending?.sessionId?.takeIf { it > 0L } ?: state.id
+          if (state.pending?.accepted == true && cancelId > 0L) {
+            runCatching { requireNotNull(remote).cancel(cancelId, callback); remoteCancelReturnedFor = cancelId }
+          }
         }
         finished && state.success
       } catch (_: InterruptedException) { Thread.currentThread().interrupt(); false }
@@ -396,17 +420,19 @@ internal class SpeechDogBinding(
     try {
       transfer?.close()
       val submitted = try { pending?.done?.let { if (waitForSubmission) { it.await(); true } else awaitSubmission(it) } ?: true } catch (_: InterruptedException) { Thread.currentThread().interrupt(); false }
-      val needsRemote = id > 0 && (pending == null || pending?.accepted == true)
+      val cancelId = pending?.sessionId?.takeIf { it > 0L } ?: id
+      val needsRemote = cancelId > 0L && (pending == null || pending?.accepted == true)
       if (!submitted) {
-        val lateReply = synchronized(lock) {
+        val lateCancelId = synchronized(lock) {
           teardownUnconfirmed = true
           state.abandoned = true
-          pending != null && pending!!.done.count == 0L && pending!!.accepted && id > 0
+          val resolved = pending?.sessionId?.takeIf { it > 0L } ?: id
+          if (pending != null && pending!!.done.count == 0L && pending!!.accepted && resolved > 0L) resolved else 0L
         }
         if (synchronized(lock) { teardownReservation != null }) close()
-        else if (lateReply) SpeechDogCleanupDispatcher.submit(Runnable { runCatching { remote?.cancel(id, callback) } })
+        else if (lateCancelId > 0L) SpeechDogCleanupDispatcher.submit(Runnable { runCatching { remote?.cancel(lateCancelId, callback) } })
       }
-      state.success = submitted && (!needsRemote || runCatching { requireNotNull(remote).cancel(id, callback); remoteCancelReturnedFor = id }.isSuccess) && synchronized(lock) { !teardownUnconfirmed }
+      state.success = submitted && (!needsRemote || runCatching { requireNotNull(remote).cancel(cancelId, callback); remoteCancelReturnedFor = cancelId }.isSuccess) && synchronized(lock) { !teardownUnconfirmed }
       return state.success
     } finally {
       state.done.countDown()

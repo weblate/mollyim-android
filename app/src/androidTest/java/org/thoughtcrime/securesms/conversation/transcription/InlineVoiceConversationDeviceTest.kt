@@ -1,6 +1,8 @@
 /* Copyright 2026 Collie contributors. SPDX-License-Identifier: AGPL-3.0-only */
 package org.thoughtcrime.securesms.conversation.transcription
 
+import android.content.ClipboardManager
+import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Color
@@ -44,6 +46,7 @@ import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.mms.IncomingMessage
+import org.thoughtcrime.securesms.mms.OutgoingMessage
 import org.thoughtcrime.securesms.profiles.ProfileName
 import org.thoughtcrime.securesms.recipients.Recipient
 import org.thoughtcrime.securesms.service.KeyCachingService
@@ -138,6 +141,133 @@ class InlineVoiceConversationDeviceTest {
       ScreenLockController.enableAutoLock(previousAutoLock)
       ScreenLockController.lockScreenAtStart = previousLockAtStart
       SignalDatabase.messages.deleteMessage(message)
+    }
+  }
+
+  @Test fun transcriptionStatesLayoutAndSingleRetryProof() {
+    assumeTrue("Requires TrailBlazer Beta", CollieFlags.voiceTranscription)
+    val recipient = harness.others.single()
+    val contact = Recipient.resolved(recipient)
+    val previousScreenSecurity = SignalStore.settings.isScreenSecurityEnabled
+    val previousAutoLock = ScreenLockController.autoLock
+    val previousLockAtStart = ScreenLockController.lockScreenAtStart
+    val captureProof = InstrumentationRegistry.getArguments().getString("speechDogScreenshots") == "true"
+    val thread = SignalDatabase.threads.getOrCreateThreadIdFor(contact)
+    val incomingShort = insert(thread, byteArrayOf(1, 2, 3, 4), voiceNote = true)
+    val outgoingLong = insertOutgoing(thread, contact, byteArrayOf(5, 6, 7, 8))
+    val outgoingThird = insertOutgoing(thread, contact, byteArrayOf(9, 10, 11, 12))
+    val controllers = CopyOnWriteArrayList<FakeController>()
+    try {
+      SignalStore.settings.isScreenSecurityEnabled = false
+      ScreenLockController.enableAutoLock(false)
+      ScreenLockController.lockScreenAtStart = false
+      SignalDatabase.recipients.setProfileName(recipient, ProfileName.fromParts("Jordan", ""))
+      InlineVoiceRows.testConfiguredOverride = true
+      InlineVoiceRows.testControllerFactory = { FakeController(initialBoundState = SpeechDogState.Ready).also { controllers.add(it) } }
+
+      val shortSource = requireNotNull(VoiceNoteSource.from(requireNotNull(SignalDatabase.messages.getMessageRecordOrNull(incomingShort)).withAttachments()))
+      val longSource = requireNotNull(VoiceNoteSource.from(requireNotNull(SignalDatabase.messages.getMessageRecordOrNull(outgoingLong)).withAttachments()))
+      val thirdSource = requireNotNull(VoiceNoteSource.from(requireNotNull(SignalDatabase.messages.getMessageRecordOrNull(outgoingThird)).withAttachments()))
+
+      withConversation(thread) { scenario ->
+        val device = UiDevice.getInstance(instrumentation)
+        val transcribe = By.desc(harness.context.getString(R.string.CollieVoiceTranscription__transcribe))
+        assertTrue("Transcribe buttons missing", device.wait(Until.hasObject(transcribe), 20_000))
+        if (captureProof) captureConversationScreenshot(scenario, "04-idle-ready.png")
+
+        val activeController = controllers.last()
+        instrumentation.runOnMainSync {
+          activeController.state.value = SpeechDogState.Result(
+            shortSource,
+            "Hey, are we still on for dinner tonight?",
+            listOf(SpeechDogSegment(0L, 2_400L, "Hey, are we still on for dinner tonight?"))
+          )
+        }
+        assertTrue("Short transcript missing", device.wait(Until.hasObject(By.text("Hey, are we still on for dinner tonight?")), 10_000))
+        assertTrue("Timestamp chips must not render below transcript", !device.hasObject(By.text("0:00")))
+        assertTrue("Inline Copy button must not render inside bubble", !device.hasObject(By.text(harness.context.getString(R.string.CollieVoiceTranscription__copy))))
+
+        instrumentation.runOnMainSync {
+          activeController.state.value = SpeechDogState.Result(
+            longSource,
+            "First sentence here about the weekend plans. Second sentence after a quick pause. Third sentence keeps going with a few extra details. Fourth sentence wraps everything up nicely.",
+            listOf(
+              SpeechDogSegment(0L, 2_000L, "First sentence here about the weekend plans."),
+              SpeechDogSegment(3_000L, 5_000L, "Second sentence after a quick pause."),
+              SpeechDogSegment(6_000L, 9_000L, "Third sentence keeps going with a few extra details."),
+              SpeechDogSegment(10_000L, 12_000L, "Fourth sentence wraps everything up nicely.")
+            )
+          )
+        }
+        val expandChevron = By.desc(harness.context.getString(R.string.CollieVoiceTranscription__expand))
+        val collapseChevron = By.desc(harness.context.getString(R.string.CollieVoiceTranscription__collapse))
+        assertTrue("Long transcript expand chevron missing", device.wait(Until.hasObject(expandChevron), 10_000))
+
+        device.findObject(transcribe).click()
+        waitUntil("Third transcription did not start") { controllers.last().requested == thirdSource }
+        instrumentation.runOnMainSync {
+          controllers.last().state.value = SpeechDogState.Transcribing(
+            thirdSource,
+            listOf(SpeechDogSegment(0L, 1_500L, "Sounds good, I'll head over in"))
+          )
+        }
+        assertTrue("Running state missing", device.wait(Until.hasObject(By.text(harness.context.getString(R.string.CollieVoiceTranscription__transcribing_short))), 10_000))
+        if (captureProof) captureConversationScreenshot(scenario, "05-complete-and-running.png")
+
+        // Verify compact expand/collapse chevron works cleanly.
+        device.findObject(expandChevron).click()
+        assertTrue("Collapse chevron missing after expand", device.wait(Until.hasObject(collapseChevron), 10_000))
+        if (captureProof) captureConversationScreenshot(scenario, "05b-expanded-chevron.png")
+        device.findObject(collapseChevron).click()
+        assertTrue("Expand chevron missing after collapse", device.wait(Until.hasObject(expandChevron), 10_000))
+
+        // Verify holding on the transcribed voice message opens the context menu with Copy transcript.
+        device.findObject(By.text("Hey, are we still on for dinner tonight?")).longClick()
+        val copyTranscriptItem = By.text(harness.context.getString(R.string.CollieVoiceTranscription__copy_transcript))
+        assertTrue("Copy transcript context menu item missing on long press", device.wait(Until.hasObject(copyTranscriptItem), 10_000))
+        if (captureProof) captureConversationScreenshot(scenario, "05c-long-press-copy-transcript.png")
+        device.findObject(copyTranscriptItem).click()
+        assertTrue("Context menu did not dismiss after copying transcript", device.wait(Until.gone(copyTranscriptItem), 10_000))
+        var copiedText: String? = null
+        scenario.onActivity { activity ->
+          val clipboard = activity.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+          copiedText = clipboard.primaryClip?.getItemAt(0)?.text?.toString()
+        }
+        assertEquals("Hey, are we still on for dinner tonight?", copiedText)
+
+        instrumentation.runOnMainSync {
+          controllers.last().state.value = SpeechDogState.Error
+        }
+        val failedText = By.text(harness.context.getString(R.string.CollieVoiceTranscription__failed))
+        val retryText = By.text(harness.context.getString(R.string.CollieVoiceTranscription__retry))
+        val unavailableText = By.text(harness.context.getString(R.string.CollieVoiceTranscription__model_unavailable))
+        assertTrue("Failed callout missing", device.wait(Until.hasObject(failedText), 10_000))
+        assertTrue("Per-note error must not show model unavailable", !device.hasObject(unavailableText))
+        assertEquals("Exactly one Try again button should appear", 1, device.findObjects(retryText).size)
+        if (captureProof) captureConversationScreenshot(scenario, "06-single-error-retry.png")
+
+        // Tap Try again to retry on a fresh controller, then simulate companion disconnect mid-transcription.
+        device.findObject(retryText).click()
+        waitUntil("Retry did not restart third transcription on fresh controller") {
+          controllers.size > 1 && controllers.last().requested == thirdSource
+        }
+        instrumentation.runOnMainSync {
+          controllers.last().state.value = SpeechDogState.Unavailable
+        }
+        assertTrue("Failed callout should remain single under Unavailable", device.wait(Until.hasObject(failedText), 10_000))
+        assertTrue("Model unavailable must not duplicate Failed callout", !device.hasObject(unavailableText))
+        assertEquals("Unavailable + Failed must still show exactly one Try again button", 1, device.findObjects(retryText).size)
+        if (captureProof) captureConversationScreenshot(scenario, "07-unavailable-with-failed-single-retry.png")
+      }
+    } finally {
+      InlineVoiceRows.testControllerFactory = null
+      InlineVoiceRows.testConfiguredOverride = null
+      SignalStore.settings.isScreenSecurityEnabled = previousScreenSecurity
+      ScreenLockController.enableAutoLock(previousAutoLock)
+      ScreenLockController.lockScreenAtStart = previousLockAtStart
+      SignalDatabase.messages.deleteMessage(incomingShort)
+      SignalDatabase.messages.deleteMessage(outgoingLong)
+      SignalDatabase.messages.deleteMessage(outgoingThird)
     }
   }
 
@@ -249,26 +379,27 @@ class InlineVoiceConversationDeviceTest {
         device.findObject(transcribe).click()
         assertTrue("Transcription confirmation missing", device.wait(Until.hasObject(open), 10_000))
         device.findObject(cancel).click()
+        assertTrue(device.wait(Until.gone(open), 10_000))
         instrumentation.waitForIdleSync()
         assertNull("Dismissal started transcription", controllers.last().requested)
-        device.findObject(transcribe).click()
+        requireNotNull(device.wait(Until.findObject(transcribe), 10_000)).click()
         assertTrue(device.wait(Until.hasObject(open), 10_000))
         device.findObject(open).click()
         waitUntil("Confirmation did not start transcription") { controllers.last().requested == source }
         instrumentation.runOnMainSync { controllers.last().state.value = SpeechDogState.Result(source, "Second transcript", listOf(SpeechDogSegment(12_000, 13_000, "Second transcript"))) }
-        assertTrue(device.wait(Until.hasObject(By.text("0:12")), 10_000))
-        device.findObject(By.text("0:12")).click()
+        assertTrue(device.wait(Until.hasObject(By.text("Second transcript")), 10_000))
+        clickTranscriptText(device, "Second transcript")
         assertTrue("Seek confirmation missing", device.wait(Until.hasObject(open), 10_000))
         device.findObject(cancel).click()
         instrumentation.waitForIdleSync()
         assertNull("Dismissal sought audio", sought.get())
-        device.findObject(By.text("0:12")).click()
+        clickTranscriptText(device, "Second transcript")
         assertTrue(device.wait(Until.hasObject(open), 10_000))
         device.findObject(open).click()
         waitUntil("Confirmation did not seek audio") { sought.get() != null }
         assertEquals(message to 12_000L, sought.get())
         sought.set(null)
-        device.findObject(By.text("0:12")).click()
+        clickTranscriptText(device, "Second transcript")
         assertTrue(device.wait(Until.hasObject(open), 10_000))
         SignalDatabase.messages.deleteMessage(message)
         device.findObject(open).click()
@@ -341,10 +472,8 @@ class InlineVoiceConversationDeviceTest {
         }
         assertTrue("Second transcript did not render", device.wait(Until.hasObject(By.text("Second transcript")), 10_000))
         assertTrue("Cancelled result appeared in a recycled row", !device.hasObject(By.text("Late cancelled result")))
-        val timestamp = By.text("0:12")
-        assertTrue("Timestamp control did not render", device.wait(Until.hasObject(timestamp), 10_000))
-        device.findObject(timestamp).click()
-        waitUntil("Timestamp did not reach the conversation seek callback") { sought.get() != null }
+        clickTranscriptText(device, "Second transcript")
+        waitUntil("Transcript tap did not reach the conversation seek callback") { sought.get() != null }
         assertEquals(second to 12_000L, sought.get())
 
         instrumentation.runOnMainSync {
@@ -434,6 +563,21 @@ class InlineVoiceConversationDeviceTest {
     ).get().messageId
   }
 
+  private fun insertOutgoing(thread: Long, recipient: Recipient, bytes: ByteArray): Long {
+    val uri = AppDependencies.blobs.forData(bytes).withMimeType("audio/aac").createForSingleSessionInMemory()
+    val attachment = UriAttachmentBuilder.build(1, uri, "audio/aac", AttachmentTable.TRANSFER_PROGRESS_DONE, bytes.size.toLong(), voiceNote = true)
+    val now = lastTimestamp.updateAndGet { previous -> maxOf(System.currentTimeMillis(), previous + 1) }
+    val outgoing = OutgoingMessage(
+      threadRecipient = recipient,
+      sentTimeMillis = now,
+      isSecure = true,
+      attachments = listOf(attachment)
+    )
+    val messageId = SignalDatabase.messages.insertMessageOutbox(outgoing, thread).messageId
+    SignalDatabase.messages.markAsSent(messageId, true)
+    return messageId
+  }
+
   private fun withConversation(thread: Long, action: (ActivityScenario<MainActivity>) -> Unit) {
     SignalDatabase.threads.setRead(thread)
     val intent = ConversationIntents.createBuilderSync(harness.context, harness.others.single(), thread).build()
@@ -450,6 +594,12 @@ class InlineVoiceConversationDeviceTest {
       }
       action(scenario)
     }
+  }
+
+  private fun clickTranscriptText(device: UiDevice, text: String) {
+    val node = requireNotNull(device.wait(Until.findObject(By.text(text)), 10_000)) { "Transcript text '$text' not found" }
+    val bounds = node.visibleBounds
+    device.click((bounds.left + 24).coerceAtMost(bounds.centerX()), bounds.centerY())
   }
 
   private fun waitUntil(message: String, condition: () -> Boolean) {

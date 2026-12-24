@@ -2,6 +2,8 @@
 package org.thoughtcrime.securesms.conversation.transcription
 
 import android.app.Application
+import android.content.ClipDescription
+import android.content.ClipboardManager
 import android.content.Context
 import android.view.View
 import android.widget.LinearLayout
@@ -23,7 +25,9 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -204,5 +208,100 @@ class InlineVoiceRowsTest {
       assertEquals(VoiceTranscriptionState.Idle, rowStateOf(rows, source))
       assertNull(field("activeSource").get(rows))
     }
+  }
+
+  @Test
+  fun `second transcription after completed result reuses healthy controller without rebinding`() {
+    val controllers = mutableListOf<FakeController>()
+    val rows = InlineVoiceRows(owner, threadId = 7L, seek = { _, _, _ -> }, configured = true) {
+      FakeController().also { controllers.add(it) }
+    }
+    rows.bind(createRoot(), record)
+    drain(rows)
+    assertEquals(1, controllers.size)
+
+    startOf(rows, source)
+    drain(rows)
+    controllers.single().state.value = SpeechDogState.Result(source, "First note", emptyList())
+    drain(rows)
+    assertEquals(VoiceTranscriptionState.Complete(emptyList(), fullText = "First note"), rowStateOf(rows, source))
+
+    val secondSource = mockk<VoiceNoteSource>(relaxed = true) {
+      every { messageId } returns 102L
+      every { threadId } returns 7L
+      every { revision } returns 1L
+      every { attachmentId } returns AttachmentId(2L)
+      every { mimeType } returns "audio/aac"
+      every { isCurrent() } returns true
+    }
+    startOf(rows, secondSource)
+    drain(rows)
+
+    assertEquals("Healthy controller should be reused after Result instead of rebinding", 1, controllers.size)
+    assertEquals(listOf(source, secondSource), controllers.single().transcribed)
+    assertEquals(VoiceTranscriptionState.Running(streamingText = ""), rowStateOf(rows, secondSource))
+  }
+
+  @Test
+  fun `transcription error keeps model ready for other notes and marks only failed note`() {
+    val controller = FakeController()
+    val rows = InlineVoiceRows(owner, threadId = 7L, seek = { _, _, _ -> }, configured = true) { controller }
+    rows.bind(createRoot(), record)
+    drain(rows)
+
+    startOf(rows, source)
+    drain(rows)
+    controller.state.value = SpeechDogState.Error
+    drain(rows)
+
+    assertEquals(VoiceTranscriptionState.Failed, rowStateOf(rows, source))
+    assertEquals(VoiceModelState.Ready, rows.currentModelState)
+    assertNull(field("activeSource").get(rows))
+  }
+
+  @Test
+  fun `reconnecting to ready clears prior failed note state`() {
+    val controller = FakeController()
+    val rows = InlineVoiceRows(owner, threadId = 7L, seek = { _, _, _ -> }, configured = true) { controller }
+    rows.bind(createRoot(), record)
+    drain(rows)
+
+    startOf(rows, source)
+    drain(rows)
+    controller.state.value = SpeechDogState.Error
+    drain(rows)
+    assertEquals(VoiceTranscriptionState.Failed, rowStateOf(rows, source))
+
+    controller.state.value = SpeechDogState.Ready
+    drain(rows)
+    assertEquals(VoiceTranscriptionState.Idle, rowStateOf(rows, source))
+    assertEquals(VoiceModelState.Ready, rows.currentModelState)
+  }
+
+  @Test
+  fun `transcriptFor and copyTranscript expose canonical transcript while unlocked and block when locked`() {
+    val controller = FakeController()
+    val rows = InlineVoiceRows(owner, threadId = 7L, seek = { _, _, _ -> }, configured = true) { controller }
+    rows.bind(createRoot(), record)
+    drain(rows)
+
+    assertNull(rows.transcriptFor(record))
+    assertFalse(rows.copyTranscript(app, record))
+
+    startOf(rows, source)
+    drain(rows)
+    controller.state.value = SpeechDogState.Result(source, "  Hello from note  ", emptyList())
+    drain(rows)
+
+    assertEquals("Hello from note", rows.transcriptFor(record))
+    assertTrue(rows.copyTranscript(app, record))
+    val clipboard = app.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+    val clip = clipboard.primaryClip
+    assertEquals("Hello from note", clip?.getItemAt(0)?.text?.toString())
+    assertEquals(true, clip?.description?.extras?.getBoolean(ClipDescription.EXTRA_IS_SENSITIVE))
+
+    every { KeyCachingService.isLocked() } returns true
+    assertNull(rows.transcriptFor(record))
+    assertFalse(rows.copyTranscript(app, record))
   }
 }

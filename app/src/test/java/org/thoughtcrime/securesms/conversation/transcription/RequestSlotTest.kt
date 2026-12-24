@@ -9,11 +9,14 @@ import org.junit.Test
 class RequestSlotTest {
   @Test fun delayedCallbackCannotClaimNewRequest() {
     val slot = RequestSlot()
-    val cancelled = slot.reserve()
+    val firstRequest = slot.reserve()
+    assertTrue(slot.completeSubmission(11L))
     slot.clear()
-    val replacement = slot.reserve()
-    assertNotEquals(cancelled, replacement)
-    assertFalse(slot.matches(cancelled))
-    assertTrue(slot.matches(replacement))
+    val secondRequest = slot.reserve()
+    assertNotEquals(firstRequest, secondRequest)
+    assertFalse(slot.matches(11L))
+    assertTrue(slot.completeSubmission(12L))
+    assertTrue(slot.matches(12L))
+    assertFalse(slot.matches(13L))
   }
 }

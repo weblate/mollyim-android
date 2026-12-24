@@ -9,13 +9,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.text.TextLayoutResult
@@ -153,12 +155,11 @@ class InlineVoiceTranscriptionTest {
     compose.onNodeWithContentDescription(text(R.string.CollieVoiceTranscription__transcribe)).assertDoesNotExist()
   }
 
-  @Test fun shortTranscriptHidesExpandAndSeeksWithoutDuplicatingText() {
+  @Test fun shortTranscriptHidesExpandTimestampsAndCopyWhileTextTapSeeks() {
     var seek = -1L
     val segments = listOf(
-      VoiceTranscriptSegment("first", 12_000L),
-      VoiceTranscriptSegment("second"),
-      VoiceTranscriptSegment("third")
+      VoiceTranscriptSegment("The complete", 12_000L, 13_000L),
+      VoiceTranscriptSegment("transcript", 13_500L, 14_500L)
     )
     compose.setContent {
       MaterialTheme {
@@ -172,22 +173,25 @@ class InlineVoiceTranscriptionTest {
       }
     }
     compose.onNodeWithText("The complete transcript").assertIsDisplayed()
-    compose.onNodeWithText("first").assertDoesNotExist()
-    compose.onNodeWithText("third").assertDoesNotExist()
+    compose.onNodeWithText("0:12").assertDoesNotExist()
+    compose.onNodeWithText(text(R.string.CollieVoiceTranscription__copy)).assertDoesNotExist()
     compose.onNodeWithContentDescription(text(R.string.CollieVoiceTranscription__expand)).assertDoesNotExist()
-    compose.onNodeWithContentDescription(context.getString(R.string.CollieVoiceTranscription__seek_at, "0:12")).performClick()
+    val layouts = mutableListOf<TextLayoutResult>()
+    compose.onNodeWithText("The complete transcript").performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it.invoke(layouts) }
+    val position = layouts.single().getBoundingBox(2).center
+    compose.onNodeWithText("The complete transcript").performTouchInput { click(position) }
     assertEquals(12_000L, seek)
   }
 
-  @Test fun longTranscriptExpansionResetsForAnotherMessageAndPlaybackHighlightsExactRangeOnly() {
+  @Test fun longTranscriptChevronExpansionResetsAndUnderlinesOnlyWithVisualAid() {
     var key by mutableStateOf(1)
     var playbackMs by mutableStateOf<Long?>(null)
-    var seek = -1L
+    var visualAid by mutableStateOf(false)
     val segments = listOf(
-      VoiceTranscriptSegment("First sentence here.", 0L, 1_500L),
-      VoiceTranscriptSegment("Second sentence after pause.", 2_500L, 4_000L),
-      VoiceTranscriptSegment("Third sentence continues.", 5_000L, 6_500L),
-      VoiceTranscriptSegment("Fourth sentence finishes.", 7_000L, 8_500L)
+      VoiceTranscriptSegment("First sentence here about the weekend plans.", 0L, 1_500L),
+      VoiceTranscriptSegment("Second sentence after a quick pause.", 2_500L, 4_000L),
+      VoiceTranscriptSegment("Third sentence continues with extra details.", 5_000L, 6_500L),
+      VoiceTranscriptSegment("Fourth sentence finishes everything up.", 7_000L, 8_500L)
     )
     val full = segments.joinToString(" ") { it.text }
     compose.setContent {
@@ -195,37 +199,61 @@ class InlineVoiceTranscriptionTest {
         InlineVoiceTranscription(
           state = VoiceTranscriptionState.Complete(segments, fullText = full),
           modelState = VoiceModelState.Ready,
-          onTranscribe = {}, onCancel = {}, onSeekToTimestamp = { seek = it },
+          onTranscribe = {}, onCancel = {}, onSeekToTimestamp = {},
           onOpenSpeechDog = {}, onManageModel = {},
           messageKey = key,
           playbackPositionMs = playbackMs,
           modifier = Modifier.width(212.dp),
-          reducedMotion = true
+          reducedMotion = true,
+          underlineActiveSegment = visualAid
         )
       }
     }
-    compose.onNodeWithContentDescription(context.getString(R.string.CollieVoiceTranscription__seek_at, "0:07")).assertDoesNotExist()
-    compose.onNodeWithContentDescription(text(R.string.CollieVoiceTranscription__copy_transcript)).assertIsDisplayed()
-    compose.onNodeWithContentDescription(text(R.string.CollieVoiceTranscription__expand)).assertIsDisplayed()
-    compose.onNodeWithContentDescription(text(R.string.CollieVoiceTranscription__expand)).performClick()
+    compose.onNodeWithText("0:00").assertDoesNotExist()
+    compose.onNodeWithText(text(R.string.CollieVoiceTranscription__copy)).assertDoesNotExist()
+    compose.onNodeWithContentDescription(text(R.string.CollieVoiceTranscription__expand)).assertIsDisplayed().performClick()
     compose.onNodeWithContentDescription(text(R.string.CollieVoiceTranscription__collapse)).assertIsDisplayed()
-    compose.onNodeWithContentDescription(context.getString(R.string.CollieVoiceTranscription__seek_at, "0:07")).performScrollTo().assertIsDisplayed().performClick()
-    assertEquals(7_000L, seek)
 
     compose.runOnIdle { playbackMs = 3_000L }
+    val defaultSpans = compose.onNodeWithText(full).fetchSemanticsNode().config[SemanticsProperties.Text].single().spanStyles
+    assertTrue("Underline must not be added unless visual aid is enabled", defaultSpans.isEmpty())
+
+    compose.runOnIdle { visualAid = true }
     val highlightedNode = compose.onNodeWithText(full).fetchSemanticsNode()
     val activeSpans = highlightedNode.config[SemanticsProperties.Text].single().spanStyles
     assertEquals(1, activeSpans.size)
     assertEquals(TextDecoration.Underline, activeSpans.single().item.textDecoration)
-    assertEquals("Second sentence after pause.", full.substring(activeSpans.single().start, activeSpans.single().end))
+    assertEquals("Second sentence after a quick pause.", full.substring(activeSpans.single().start, activeSpans.single().end))
 
     compose.runOnIdle { playbackMs = 2_000L }
     val gapSpans = compose.onNodeWithText(full).fetchSemanticsNode().config[SemanticsProperties.Text].single().spanStyles
     assertTrue(gapSpans.isEmpty())
 
     compose.runOnIdle { key = 2 }
-    compose.onNodeWithContentDescription(context.getString(R.string.CollieVoiceTranscription__seek_at, "0:07")).assertDoesNotExist()
-    compose.onNodeWithContentDescription(context.getString(R.string.CollieVoiceTranscription__seek_at, "0:00")).assertIsDisplayed()
+    compose.onNodeWithContentDescription(text(R.string.CollieVoiceTranscription__expand)).assertIsDisplayed()
+  }
+
+  @Test fun longPressOnTranscriptInvokesCallbackWithoutSeeking() {
+    var longPressed = 0
+    var sought = -1L
+    val segment = VoiceTranscriptSegment("Hold this transcript", 4_000L, 6_000L)
+    compose.setContent {
+      MaterialTheme {
+        InlineVoiceTranscription(
+          state = VoiceTranscriptionState.Complete(listOf(segment), fullText = "Hold this transcript"),
+          modelState = VoiceModelState.Ready,
+          onTranscribe = {}, onCancel = {}, onSeekToTimestamp = { sought = it },
+          onOpenSpeechDog = {}, onManageModel = {},
+          onLongPress = { longPressed++ },
+          messageKey = 1
+        )
+      }
+    }
+    compose.onNodeWithText("Hold this transcript").performTouchInput { longClick() }
+    compose.runOnIdle {
+      assertEquals(1, longPressed)
+      assertEquals(-1L, sought)
+    }
   }
 
   @Test fun runningTranscriptShowsPreviewAndCanBeCancelled() {
@@ -248,5 +276,74 @@ class InlineVoiceTranscriptionTest {
     compose.runOnIdle { assertEquals(true, cancelled) }
     compose.onNodeWithText("Updated partial speech").assertDoesNotExist()
     compose.onNodeWithContentDescription(text(R.string.CollieVoiceTranscription__transcribe)).assertIsDisplayed()
+  }
+
+  @Test fun failedStateWithUnavailableModelRendersSingleErrorAndSingleRetry() {
+    var retriedTranscribe = 0
+    var retriedModel = 0
+    compose.setContent {
+      MaterialTheme {
+        InlineVoiceTranscription(
+          state = VoiceTranscriptionState.Failed,
+          modelState = VoiceModelState.Unavailable,
+          onTranscribe = { retriedTranscribe++ },
+          onCancel = {},
+          onSeekToTimestamp = {},
+          onOpenSpeechDog = {},
+          onManageModel = { retriedModel++ },
+          messageKey = 1
+        )
+      }
+    }
+    compose.onNodeWithText(text(R.string.CollieVoiceTranscription__failed)).assertIsDisplayed()
+    compose.onNodeWithText(text(R.string.CollieVoiceTranscription__model_unavailable)).assertDoesNotExist()
+    compose.onAllNodesWithText(text(R.string.CollieVoiceTranscription__retry)).assertCountEquals(1)
+    compose.onNodeWithText(text(R.string.CollieVoiceTranscription__retry)).performClick()
+    assertEquals(1, retriedTranscribe)
+    assertEquals(0, retriedModel)
+  }
+
+  @Test fun failedStateWithBlockingModelRendersModelGuidanceOnly() {
+    compose.setContent {
+      MaterialTheme {
+        InlineVoiceTranscription(
+          state = VoiceTranscriptionState.Failed,
+          modelState = VoiceModelState.NeedsModel,
+          onTranscribe = {},
+          onCancel = {},
+          onSeekToTimestamp = {},
+          onOpenSpeechDog = {},
+          onManageModel = {},
+          messageKey = 1
+        )
+      }
+    }
+    compose.onNodeWithText(text(R.string.CollieVoiceTranscription__model_missing)).assertIsDisplayed()
+    compose.onNodeWithText(text(R.string.CollieVoiceTranscription__open_speechdog)).assertIsDisplayed()
+    compose.onNodeWithText(text(R.string.CollieVoiceTranscription__failed)).assertDoesNotExist()
+    compose.onAllNodesWithText(text(R.string.CollieVoiceTranscription__retry)).assertCountEquals(0)
+  }
+
+  @Test fun completeTranscriptWithUnavailableModelHidesModelError() {
+    compose.setContent {
+      MaterialTheme {
+        InlineVoiceTranscription(
+          state = VoiceTranscriptionState.Complete(
+            segments = listOf(VoiceTranscriptSegment("Already transcribed.", 0L, 1_500L)),
+            fullText = "Already transcribed."
+          ),
+          modelState = VoiceModelState.Unavailable,
+          onTranscribe = {},
+          onCancel = {},
+          onSeekToTimestamp = {},
+          onOpenSpeechDog = {},
+          onManageModel = {},
+          messageKey = 1
+        )
+      }
+    }
+    compose.onNodeWithText("Already transcribed.").assertIsDisplayed()
+    compose.onNodeWithText(text(R.string.CollieVoiceTranscription__model_unavailable)).assertDoesNotExist()
+    compose.onAllNodesWithText(text(R.string.CollieVoiceTranscription__retry)).assertCountEquals(0)
   }
 }

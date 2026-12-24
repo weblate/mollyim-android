@@ -316,4 +316,75 @@ class SpeechDogControllerTest {
       mockkObject(TranscriptionSessions)
     }
   }
+
+  @Test fun `second transcription after completed result reuses healthy binding with service assigned session ids`() {
+    unmockkObject(TranscriptionSessions)
+    TranscriptionSessions.onUnlock()
+    val component = ComponentName(SpeechDogIdentity.PACKAGE, "${SpeechDogIdentity.PACKAGE}.ipc.TranscriptionService")
+    val verified = SpeechDogInstallStatus.Verified(component, Binder.getCallingUid())
+    val realIdentity = mockk<SpeechDogIdentity>()
+    every { realIdentity.status() } returns verified
+    every { realIdentity.service() } returns verified
+
+    val connections = mutableListOf<ServiceConnection>()
+    val context = mockk<Context>(relaxed = true)
+    every { context.applicationContext } returns context
+    every { context.bindService(any<Intent>(), any<ServiceConnection>(), any<Int>()) } answers {
+      connections.add(secondArg())
+      true
+    }
+
+    val infoBundle = Bundle().apply {
+      putInt(SpeechDogContract.INFO_API_VERSION, SpeechDogContract.API_VERSION_V1)
+      putBoolean(SpeechDogContract.INFO_MODEL_READY, true)
+    }
+    val callbackRef = AtomicReference<ITranscriptionCallback>()
+    var nextSession = 10L
+    val remote = mockk<ITranscriptionService>(relaxed = true)
+    every { remote.getServiceInfo() } returns infoBundle
+    every { remote.transcribe(any(), any(), any(), any(), any()) } answers {
+      callbackRef.set(arg(4))
+      ++nextSession
+    }
+    val binder = mockk<IBinder>(relaxed = true)
+    every { binder.queryLocalInterface(any()) } returns remote
+
+    val createdBindings = mutableListOf<SpeechDogBinding>()
+    val realController = SpeechDogController(
+      context = context,
+      executor = work,
+      callbackExecutor = callbacks,
+      identity = realIdentity,
+      bindingFactory = { listener ->
+        SpeechDogBinding(context, realIdentity, work, listener).also { createdBindings.add(it) }
+      },
+      terminalExecutor = terminal
+    )
+    try {
+      realController.bind()
+      work.drain()
+      connections[0].onServiceConnected(component, binder)
+      work.drain()
+      assertEquals(SpeechDogState.Ready, realController.state.value)
+
+      val firstNote = source()
+      realController.transcribe(firstNote)
+      work.drain()
+      callbackRef.get().onResult(11L, "first voice note")
+      terminal.drain()
+      assertEquals("first voice note", (realController.state.value as SpeechDogState.Result).text)
+
+      val secondNote = source()
+      realController.transcribe(secondNote)
+      work.drain()
+      assertTrue(realController.state.value is SpeechDogState.Transcribing)
+      callbackRef.get().onResult(12L, "second voice note")
+      terminal.drain()
+      assertEquals("second voice note", (realController.state.value as SpeechDogState.Result).text)
+      assertEquals("Controller should reuse its healthy binding across notes", 1, createdBindings.size)
+    } finally {
+      realController.close()
+      mockkObject(TranscriptionSessions)
+    }
+  }
 }
