@@ -101,8 +101,8 @@ def analyze(fp, base, head, cache=None):
     if hot.git("rev-parse", "--is-shallow-repository").strip() == "true":
         return {"grade": "?", "reason": SHALLOW, "base": base, "head": head}
     if hot.range_has_upstream_merge(origin, head):
-        return {"grade": "?", "reason": ("This merges an upstream release, so its conflict resolutions need review instead of a grade. List them "
-                           "with `backtest_rebase_grade.py --integrations --limit 1 --history <head>`"),
+        return {"grade": "?", "reason": ("This merges an upstream release, so its conflict resolutions need review instead of a grade. List them with "
+                           f"`python3 tooling/ci/backtest_rebase_grade.py --integrations --history {origin[:12]}..{head[:12]}`"),
                 "base": base, "head": head}
 
     def cached(key, getter):
@@ -359,7 +359,7 @@ def track_record(report):
                     else f"too few earlier PRs graded {lineage['grade']} to compare ({measured})")
             lines.append(f"- {kind.capitalize()} track record: {text}.")
         return lines
-    except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+    except Exception as error:
         log_failure(error)
         return []
 

@@ -326,7 +326,8 @@ def main(argv=None):
     parser.add_argument("--limit", type=int, help="Default: all remaining pairs or integrations")
     parser.add_argument("--magnitude", action="store_true", help="Include numeric conflict magnitude")
     parser.add_argument("--magnitude-only", action="store_true", help="Replay outcomes without rerunning grades")
-    parser.add_argument("--integrations", action="store_true", help="Actual recorded upstream merge resolution evidence")
+    parser.add_argument("--integrations", action="store_true",
+                        help="Actual recorded upstream merge resolution evidence; --history may be a BASE..HEAD range")
     parser.add_argument("--outcomes-from", nargs="+", metavar="JSONL",
                         help="Print the outcome table for finished --magnitude replays of --history")
     args = parser.parse_args(argv)
@@ -344,7 +345,8 @@ def main(argv=None):
     if args.integrations:
         if args.pairs:
             parser.error("--integrations and --pairs are mutually exclusive")
-        merges = fp.upstream_merges(fp.resolve(args.history))[args.offset:]
+        history = "..".join(fp.resolve(revision) for revision in args.history.split(".."))
+        merges = fp.upstream_merges(history)[args.offset:]
         merges = merges[:args.limit]
         errors = 0
         for merge in merges:

@@ -154,7 +154,7 @@ deleted on the other) counts as unchanged when both replays leave the same file.
 Counts are mechanical measures; changed bodies cannot always be paired,
 and local text equality never establishes correct conflict resolution.
 
-`--integrations --history REF` separately compares each recorded two-parent
+`--integrations --history REF` (or `BASE..HEAD`) separately compares each recorded two-parent
 upstream integration against its automatic merge tree. Resolution diffs on
 conflicted paths and other adaptations are distinct; unchanged automatic
 conflict paths and unmeasured binary line deltas remain explicit. This is

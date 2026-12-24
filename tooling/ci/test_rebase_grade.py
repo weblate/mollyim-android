@@ -397,15 +397,32 @@ class GitFixture(unittest.TestCase):
             self.assertIn("- Signal v1: **A+** · Molly v1: **A+**.", text)
             self.assertIn("- A.kt (**A+**): 1 edit, ", text)
             self.assertNotIn("Suggestion", text)
-            partial = {**result, "evidence_status": "partial"}
+            self.assertNotIn("track record", "\n".join(grade.render({**result, "evidence_status": "partial"})))
             path.write_text(json.dumps({**table, "rubric": "older"}))
-            for report in (partial, result):
-                self.assertNotIn("track record", "\n".join(grade.render(report)))
-            path.write_text("broken")
-            with redirect_stderr(io.StringIO()):
-                text = "\n".join(grade.render(result, lambda x: x))
-            self.assertIn("Rebase burden: A+", text)
-            self.assertNotIn("track record", text)
+            self.assertNotIn("track record", "\n".join(grade.render(result)))
+            for broken in ("broken", json.dumps(table).replace("40", "1e309")):
+                path.write_text(broken)
+                with redirect_stderr(io.StringIO()):
+                    text = "\n".join(grade.render(result, lambda x: x))
+                self.assertIn("Rebase burden: A+", text)
+                self.assertNotIn("track record", text)
+
+    def test_upgrade_comment_prints_a_command_for_exactly_its_own_merges(self):
+        for name in ("signal", "molly"):
+            self.git("switch", name)
+            self.write(f"{name}2.kt", "new\n")
+            self.commit(name)
+            self.git("switch", "main")
+            repository = {"signal": "signalapp/Signal-Android", "molly": "mollyim/mollyim-android"}[name]
+            self.git("merge", "--no-ff", name, "-m", f"{name} release\n\nUpstream: {repository} v2")
+        reason = grade.analyze(fp, self.base, "HEAD")["reason"]
+        command = reason.split("`")[1].split()
+        self.assertEqual(command[:2], ["python3", "tooling/ci/backtest_rebase_grade.py"])
+        out = io.StringIO()
+        with redirect_stdout(out):
+            self.assertEqual(backtest.main(command[2:]), 0)
+        merges = [json.loads(line)["merge"] for line in out.getvalue().splitlines()]
+        self.assertEqual({(m["kind"], m["ref"]) for m in merges}, {("signal", "v2"), ("molly", "v2")})
 
     def test_missing_lineage_is_unknown(self):
         result = grade.analyze(fp, "signal", "signal")
