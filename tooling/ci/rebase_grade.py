@@ -4,6 +4,7 @@
 import argparse
 from collections import Counter
 import json
+from pathlib import Path
 import re
 import sys
 import traceback
@@ -15,6 +16,9 @@ GRADES = ("S", "A+", "A", "B", "C", "D", "F")
 HISTORY_UPGRADES = 6
 MIN_CONFIDENT_UPGRADES = 3
 RUBRIC = "shadow-v1"
+OUTCOMES_PATH = Path(__file__).with_name("rebase_outcomes.json")
+MIN_TRACK_RECORD = 10
+MAX_DRIVERS = 5
 UNAVAILABLE = "Grade unavailable; see the log for the cause"
 SHALLOW = ("Shallow history; fetch the full history first: "
            "`git fetch --unshallow --filter=blob:none origin`")
@@ -97,7 +101,8 @@ def analyze(fp, base, head, cache=None):
     if hot.git("rev-parse", "--is-shallow-repository").strip() == "true":
         return {"grade": "?", "reason": SHALLOW, "base": base, "head": head}
     if hot.range_has_upstream_merge(origin, head):
-        return {"grade": "?", "reason": "Upstream integration PR; evaluate actual resolutions separately",
+        return {"grade": "?", "reason": ("This merges an upstream release, so its conflict resolutions need review instead of a grade. List them "
+                           "with `backtest_rebase_grade.py --integrations --limit 1 --history <head>`"),
                 "base": base, "head": head}
 
     def cached(key, getter):
@@ -107,7 +112,8 @@ def analyze(fp, base, head, cache=None):
 
     history = cached(("history", origin), lambda: fp.upstream_merges(origin))
     refs = dict(fp.latest_upstreams(history))
-    evidence = {kind: {"source": "recorded_merge", "upstream_parent": ref} for kind, ref in refs.items()}
+    evidence = {kind: {"source": "recorded_merge", "upstream_parent": ref,
+                       "ref": next((m["ref"] for m in history if m["kind"] == kind), "")} for kind, ref in refs.items()}
     for kind in sorted({"signal", "molly"} - refs.keys()):
         pin = cached(("recovered", origin, kind), lambda: baselines.recover(fp, origin, kind))
         if pin:
@@ -333,38 +339,96 @@ def merge_message_section(fp, merge, cache):
     return cache[key]
 
 
+def plural(count, noun):
+    return f"{count} {noun}{'' if count == 1 else 's'}"
+
+
+def track_record(report):
+    """Say how earlier pull requests with the same grade turned out. Counts, not a forecast."""
+    try:
+        table = json.loads(OUTCOMES_PATH.read_text(encoding="utf-8"))
+        if report["evidence_status"] != "full" or table["rubric"] != report["rubric"]:
+            return []
+        lines = []
+        for kind, lineage in report["lineages"].items():
+            record = table["lineages"][kind]
+            row = record["grades"].get(lineage["grade"], {"measured": 0, "more_work": 0})
+            measured, more = int(row["measured"]), int(row["more_work"])
+            text = (f"{more} of {measured} earlier PRs graded {lineage['grade']} added conflict work at the next upgrade "
+                    f"({plural(int(record['upgrades']), 'upgrade')} checked)" if measured >= MIN_TRACK_RECORD
+                    else f"too few earlier PRs graded {lineage['grade']} to compare ({measured})")
+            lines.append(f"- {kind.capitalize()} track record: {text}.")
+        return lines
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+        log_failure(error)
+        return []
+
+
+def path_advice(rows):
+    """Suggest the most useful next step for one path. A prompt for review, not a required fix."""
+    if any(r["opaque"] for r in rows):
+        return "Git cannot show this change as text, so check it by hand"
+    if any(r["copied"] for r in rows):
+        return "this copies an upstream file; call the original through a small hook if possible"
+    if any(r["localization"] for r in rows):
+        return "keep Collie strings in Collie-owned resource files"
+    if any(r["deleted_file"] for r in rows):
+        return "upstream edits to this removed file will conflict; check its callers in both upstreams"
+    if any(r["prior_conflicts"] or r["churn"] >= hot.DEFAULT_MIN_COMMITS for r in rows):
+        return "upstream changes this file often; keep the logic in a Collie-owned file and only a small hook here"
+    return None
+
+
+def driver_lines(report, inline_code):
+    lines = []
+    for item in report["drivers"][:MAX_DRIVERS]:
+        rows = [r for rows in report["rows"].values() for r in rows if r["path"] == item["path"] and not r["restored"]]
+        facts = [plural(item["hunks"], "edit"), f"{plural(item['churn'], 'upstream commit')} in {hot.DEFAULT_DAYS} days"]
+        if item["prior_conflicts"]:
+            facts.append(f"conflicted in {plural(item['prior_conflicts'], 'past upgrade')}")
+        advice = path_advice(rows)
+        lines.append(f"- {inline_code(item['path'])} (**{item['grade']}**): {', '.join(facts)}."
+                     + (f" Suggestion: {advice}." if advice else ""))
+    hidden = len(report["drivers"]) - MAX_DRIVERS
+    if hidden > 0:
+        lines.append(f"- {plural(hidden, 'more file')} not listed.")
+    return lines
+
+
+def release(report, kind):
+    """Name the upstream release a lineage was compared with. Upgrade refs look like "v8.40.2" or "main@<commit>"."""
+    ref = report["baseline_evidence"].get(kind, {}).get("ref", "").split("@")[0]
+    return f" {ref}" if re.fullmatch(r"[\w.-]{1,40}", ref) else ""
+
+
 def render(report, inline_code=None):
     if report["grade"] == "?" and "estimated_grade" not in report:
         return ["## Rebase burden: ? (advisory)", "", report["reason"] + ".", ""]
-    if report["grade"] == "?":
-        observed = " · ".join(f"{kind.capitalize()}: {report['lineages'].get(kind, {}).get('grade', '?')}"
-                              for kind in ("signal", "molly"))
-        return [f"## Rebase burden: ~{report['estimated_grade']} (uncalibrated estimate; advisory)", "",
-                f"- {observed}", "- Incomplete integration provenance. No exact combined grade; missing burden is not zero.",
-                "- " + "; ".join(report["confidence_notes"]) + ".", ""]
+    estimated = report["grade"] == "?"
     lineage = report["lineages"]
-    debt = report["debt"]
-    notes = f": {'; '.join(report['confidence_notes'])}" if report["confidence_notes"] else ""
-    lines = [f"## Rebase burden: {report['grade']} (advisory)", "",
-            f"- Confidence: {report['confidence']}{notes}.",
-            f"- Signal: **{lineage['signal']['grade']}** · Molly: **{lineage['molly']['grade']}**",
-            f"- {report['paths']} non-restoring upstream paths, {report['hunks']} hunks; {report['restored']} restored towards upstream, "
-            f"{report['generated']} generated, {report['localization']} localization paths.",
-            "- Changed-path cumulative divergence (files): " + "; ".join(
-                f"{kind} {d['before']} → {d['after']}" for kind, d in debt.items()) + ".",
-            "- Changed-path text delta (added + removed lines): " + "; ".join(
-                f"{kind} {d['before_text_lines'] if d['before_text_lines'] is not None else 'unknown'} → "
-                f"{d['after_text_lines'] if d['after_text_lines'] is not None else 'unknown'}"
-                for kind, d in debt.items()) + ".",
-            "- Grade ceiling: " + ("; ".join(report["reasons"]) or "No measured added upstream edits") + ".",
-            "- Structural estimate only; clean text merges do not establish API or behavioral compatibility. "
-            "Existing merge policy remains independent; explanations cannot raise the grade.", ""]
+    title = f"~{report['estimated_grade']} or worse (estimate, advisory)" if estimated else f"{report['grade']} (advisory)"
+    lines = [f"## Rebase burden: {title}", "",
+             "Extra work this pull request adds to the next Signal or Molly upgrade, from S (none measured) to F.", "",
+             "- " + " · ".join(f"{kind.capitalize()}{release(report, kind)}: **{lineage.get(kind, {}).get('grade', '?')}**"
+                               for kind in ("signal", "molly"))
+             + f". {'; '.join(report['reasons']) or 'No measured added upstream edits'}."]
+    scope = [f"{plural(report['hunks'], 'edit')} in {plural(report['paths'], 'upstream file')}"]
+    scope += [text for count, text in (
+        (report["localization"], f"{report['localization']} of those with translations or strings"),
+        (report["restored"], f"{plural(report['restored'], 'file')} moved back towards upstream"),
+        (report["generated"], f"{plural(report['generated'], 'generated file')} to regenerate, not merge by hand")) if count]
+    if report["paths"] or len(scope) > 1:
+        lines.append(f"- Scope: {'; '.join(scope)}.")
+    lines += track_record(report)
+    # Divergence is only worth a line when this pull request touches it.
+    lines += [f"- Difference from {kind.capitalize()} in the touched files: {plural(d['before'], 'file')} → {d['after']}"
+              + (f", {d['before_text_lines']} → {d['after_text_lines']} changed lines"
+                 if None not in (d["before_text_lines"], d["after_text_lines"]) else "") + "."
+              for kind, d in report["debt"].items() if d["before"] or d["after"]]
+    lines.append(f"- Confidence: {report['confidence']}" + "".join(f"; {note}" for note in report["confidence_notes"]) + ".")
+    lines += ["", "This compares text only. A clean merge can still break behavior, and no grade replaces a required check.", ""]
     if inline_code is not None and report["drivers"]:
-        lines += ["Highest individual path ceilings (aggregate breadth can lower the overall grade):", ""]
-        for item in report["drivers"][:5]:
-            lines.append(f"- {inline_code(item['path'])}: {item['grade']} · {item['hunks']} hunks · "
-                         f"{item['churn']} upstream commits · {item['prior_conflicts']} recorded conflicting upgrades")
-        lines.append("")
+        lines += ["Files that cost the most:", "", *driver_lines(report, inline_code), ""]
     return lines
 
 

@@ -185,3 +185,17 @@ python3 tooling/ci/backtest_rebase_grade.py --history origin/main \
 
 The replay takes several minutes; split it with `--pairs`, `--offset` and `--limit`
 to run parts in parallel. Commit only the table, not the replay log.
+
+### Reading the PR comment
+
+The comment and local preflight lead with the grade, the Signal and Molly
+releases it was measured against, and the reason. The track record lines quote
+`rebase_outcomes.json` and appear only for a grade with recorded baselines under
+the current rubric; fewer than 10 earlier PRs is reported as too few to compare.
+An estimated grade has a `~` and no track record. A missing or broken table never
+hides the grade.
+
+Files that cost the most follow, with a suggestion when something specific
+applies: opaque edits, copied or removed upstream files, inline strings, and
+files upstream changes often. Suggestions are review prompts, not required
+fixes, and nothing in this section changes a required check.

@@ -194,7 +194,7 @@ class GitFixture(unittest.TestCase):
         head = self.commit("own")
         result = grade.analyze(fp, self.base, head)
         self.assertEqual(result["confidence_notes"], ["1 recorded Signal upgrade, 3 needed", "1 recorded Molly upgrade, 3 needed"])
-        self.assertIn("- Confidence: low: 1 recorded Signal upgrade", "\n".join(grade.render(result)))
+        self.assertIn("- Confidence: low; 1 recorded Signal upgrade, 3 needed", "\n".join(grade.render(result)))
         self.git("switch", "-c", "ahead", self.base)
         self.write("Other.kt", "class Other {}\n")
         result = grade.analyze(fp, self.commit("target moved"), head)
@@ -381,6 +381,31 @@ class GitFixture(unittest.TestCase):
             result = grade.analyze(fp, signal, signal)
         self.assertEqual(result["grade"], "?")
         self.assertEqual(result["baseline_evidence"]["signal"]["source"], "reachable_release")
+
+    def test_comment_reports_the_track_record_only_when_it_applies(self):
+        self.write("A.kt", "one\nhook\ntwo\nthree\n")
+        result = grade.analyze(fp, self.base, self.commit("hook"))
+        table = {"rubric": grade.RUBRIC, "lineages": {
+            "signal": {"upgrades": 5, "grades": {"A+": {"measured": 40, "more_work": 3, "unknown": 1}}},
+            "molly": {"upgrades": 1, "grades": {"A+": {"measured": 2, "more_work": 0, "unknown": 0}}}}}
+        path = self.repo / "outcomes.json"
+        with patch.object(grade, "OUTCOMES_PATH", path):
+            path.write_text(json.dumps(table))
+            text = "\n".join(grade.render(result, lambda x: x))
+            self.assertIn("3 of 40 earlier PRs graded A+ added conflict work at the next upgrade (5 upgrades checked)", text)
+            self.assertIn("Molly track record: too few earlier PRs graded A+ to compare (2)", text)
+            self.assertIn("- Signal v1: **A+** · Molly v1: **A+**.", text)
+            self.assertIn("- A.kt (**A+**): 1 edit, ", text)
+            self.assertNotIn("Suggestion", text)
+            partial = {**result, "evidence_status": "partial"}
+            path.write_text(json.dumps({**table, "rubric": "older"}))
+            for report in (partial, result):
+                self.assertNotIn("track record", "\n".join(grade.render(report)))
+            path.write_text("broken")
+            with redirect_stderr(io.StringIO()):
+                text = "\n".join(grade.render(result, lambda x: x))
+            self.assertIn("Rebase burden: A+", text)
+            self.assertNotIn("track record", text)
 
     def test_missing_lineage_is_unknown(self):
         result = grade.analyze(fp, "signal", "signal")
