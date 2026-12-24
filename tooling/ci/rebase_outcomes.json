@@ -1,0 +1,86 @@
+{
+  "rubric": "shadow-v1",
+  "history": "fb600213fde59bae6d852df6bc78e89513840985",
+  "lineages": {
+    "signal": {
+      "upgrades": 5,
+      "grades": {
+        "S": {
+          "measured": 86,
+          "more_work": 0,
+          "unknown": 0
+        },
+        "A+": {
+          "measured": 25,
+          "more_work": 0,
+          "unknown": 0
+        },
+        "A": {
+          "measured": 17,
+          "more_work": 0,
+          "unknown": 0
+        },
+        "B": {
+          "measured": 59,
+          "more_work": 0,
+          "unknown": 0
+        },
+        "C": {
+          "measured": 49,
+          "more_work": 4,
+          "unknown": 0
+        },
+        "D": {
+          "measured": 45,
+          "more_work": 10,
+          "unknown": 0
+        },
+        "F": {
+          "measured": 22,
+          "more_work": 12,
+          "unknown": 0
+        }
+      }
+    },
+    "molly": {
+      "upgrades": 1,
+      "grades": {
+        "S": {
+          "measured": 52,
+          "more_work": 0,
+          "unknown": 1
+        },
+        "A+": {
+          "measured": 5,
+          "more_work": 0,
+          "unknown": 0
+        },
+        "A": {
+          "measured": 9,
+          "more_work": 1,
+          "unknown": 0
+        },
+        "B": {
+          "measured": 34,
+          "more_work": 5,
+          "unknown": 0
+        },
+        "C": {
+          "measured": 33,
+          "more_work": 9,
+          "unknown": 0
+        },
+        "D": {
+          "measured": 29,
+          "more_work": 9,
+          "unknown": 0
+        },
+        "F": {
+          "measured": 20,
+          "more_work": 15,
+          "unknown": 0
+        }
+      }
+    }
+  }
+}

@@ -315,6 +315,31 @@ class GitFixture(unittest.TestCase):
         before, after = backtest.replay_conflicts(base, future), backtest.replay_conflicts(head, future)
         self.assertEqual((before, after), ({"clash"}, {"clash"}))
 
+    def test_outcome_table_counts_only_measured_added_work(self):
+        def result(pr, upgrade="u1", lineage_grade="B", new=0, unknown=0, added=0, removed=0, overall="B"):
+            return {"pr": pr, "lineage": "signal", "upgrade": upgrade, "grade": overall, "lineage_grade": lineage_grade,
+                    "magnitude": {"totals": {"new_paths": new, "unknown_paths": unknown},
+                                  "paths": [{"added_body_lines": added, "removed_body_lines": removed},
+                                            {"added_body_lines": None, "removed_body_lines": None}]}}
+        results = [result(1), result(2, "u2", new=1, unknown=1), result(3, unknown=1), result(4, added=5, removed=2),
+                   result(5, added=2, removed=5), result(6, lineage_grade="S"),
+                   result(7, "u3", new=1, overall="?")]
+        table = backtest.outcome_table(results, "abc")
+        self.assertEqual(table["lineages"], {"signal": {"upgrades": 2, "grades": {
+            "S": {"measured": 1, "more_work": 0, "unknown": 0},
+            "B": {"measured": 4, "more_work": 2, "unknown": 1}}}})
+        rows = [{**r, "added": [], "shared_regions_changed": [], "shared_regions_unknown": []} for r in results]
+        summary = backtest.summarize(rows)
+        self.assertEqual((summary["ungraded"], summary["by_lineage_grade"]["B"]["pairs"]), (1, 5))
+        for bad in (results + [result(1)], [{**result(1), "error": "failed"}]):
+            with self.assertRaises(ValueError):
+                backtest.outcome_table(bad, "abc")
+
+    def test_committed_outcomes_match_the_current_rubric(self):
+        table = json.loads(Path(grade.__file__).with_name("rebase_outcomes.json").read_text(encoding="utf-8"))
+        self.assertEqual(table["rubric"], grade.RUBRIC, "Replay past pull requests again after changing the rubric")
+        self.assertEqual(set(table["lineages"]), {"signal", "molly"})
+
     def test_marker_parser_rejects_malformed_and_opaque(self):
         for body in (b"<<<<<<< left\nbody\n>>>>>>> right\n",
                      b"<<<<<<< left\nbody\n=======\nbody\n>>>>>>>> right\n", b"a\0b"):
