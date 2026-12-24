@@ -1,3 +1,7 @@
+version: 8.40.2-2-beta2
+date: 2026-12-24
+tag: trailblazer-v8.40.2-2-beta2
+
 topic: privacy
 pr: 631
 Add an Open InviZible shortcut under SOCKS5 proxy settings when F-Droid InviZible is installed.
