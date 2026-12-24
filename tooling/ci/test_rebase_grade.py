@@ -263,6 +263,27 @@ class GitFixture(unittest.TestCase):
         self.assertEqual(self.git("rev-parse", "HEAD"), changed)
         self.assertEqual(self.git("status", "--porcelain"), "")
 
+    def test_partial_signal_is_graded_but_not_awarded_exact_s(self):
+        with patch.object(fp, "latest_upstreams", return_value={"signal": self.git("rev-parse", "signal")}):
+            result = grade.analyze(fp, self.base, self.base)
+        self.assertEqual((result["grade"], result["estimated_grade"], result["evidence_status"]),
+                         ("?", "A", "partial"))
+        self.assertEqual(result["lineages"]["signal"]["grade"], "S")
+        self.assertNotIn("molly", result["lineages"])
+        self.assertIn("~A", "\n".join(grade.render(result)))
+
+    def test_recovered_release_must_be_reachable_and_unambiguous(self):
+        import rebase_baselines as baselines
+        signal, molly = self.git("rev-parse", "signal"), self.git("rev-parse", "molly")
+        pins = {"signal": (("v1", signal), ("future", molly))}
+        self.assertEqual(baselines.recover(fp, signal, "signal", pins)["upstream_parent"], signal)
+        self.assertIsNone(baselines.recover(fp, self.base, "signal", pins))
+        # A tagged snapshot is not the same as an explicit integration receipt.
+        with patch.object(baselines, "PINS", {"signal": (("v1", signal),), "molly": ()}):
+            result = grade.analyze(fp, signal, signal)
+        self.assertEqual(result["grade"], "?")
+        self.assertEqual(result["baseline_evidence"]["signal"]["source"], "reachable_release")
+
     def test_missing_lineage_is_unknown(self):
         result = grade.analyze(fp, "signal", "signal")
         self.assertEqual(result["grade"], "?")

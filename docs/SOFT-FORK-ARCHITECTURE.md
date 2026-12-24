@@ -119,3 +119,21 @@ semantic correctness. A summary of outcomes per lineage grade goes to stderr.
 The command exits nonzero if it found no samples or any replay failed. Record follow-up semantic repairs separately and hold
 out complete upgrade windows when tuning thresholds. Missing or failed replay
 is not a passing result.
+
+### Historical baseline recovery
+
+Recorded integration parents remain authoritative. When a lineage has no
+recorded integration, the grader may use a reviewed official release commit
+from `tooling/ci/rebase_baselines.py`: the pins are canonical upstream tag
+commit identities, and Git must prove ancestry at the PR's origin. Incomparable
+reachable snapshots are ambiguous; absent or future commits are not evidence.
+A reachable release is not proof of the precise imported tree (particularly
+after cherry-picks or source consolidation), nor of a signed tag.
+
+The available lineage is measured independently. If either integration
+parent is missing, the combined exact grade remains `?`. The provisional
+display uses `~A` or worse, with the observed lineages and provenance visible.
+This is a conservative structural estimate, not yet calibrated; the absence
+of a second lineage cannot be treated as zero burden. The required edit
+budget and every other existing check are unchanged. An upgrade PR still
+requires a separate resolution assessment.
