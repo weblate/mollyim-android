@@ -1,15 +1,18 @@
 package org.thoughtcrime.securesms
 
 import android.app.Application
+import android.app.KeyguardManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.pm.Signature
+import android.hardware.biometrics.BiometricManager
 import android.os.Bundle
 import android.os.Looper
 import android.view.View
 import android.widget.EditText
 import android.widget.TextView
+import androidx.biometric.BiometricPrompt
 import androidx.test.core.app.ApplicationProvider
 import com.google.android.material.textfield.TextInputLayout
 import org.junit.After
@@ -26,6 +29,8 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.android.controller.ActivityController
 import org.robolectric.annotation.Config
+import org.robolectric.shadow.api.Shadow
+import org.robolectric.shadows.ShadowBiometricManager
 import org.robolectric.shadows.ShadowToast
 import org.signal.core.ui.CoreUiDependencies
 import org.signal.core.util.logging.Log
@@ -79,6 +84,12 @@ class PassphrasePromptActivityRecoveryTest {
     return Robolectric.buildActivity(PassphrasePromptActivity::class.java, intent)
       .setup()
       .also { controllers += it }
+  }
+
+  private fun setScreenLockPromptAvailable(activity: PassphrasePromptActivity, available: Boolean) {
+    val biometricManager = activity.getSystemService(BiometricManager::class.java)
+    Shadow.extract<ShadowBiometricManager>(biometricManager)
+      .setAuthenticatorType(if (available) BiometricManager.Authenticators.DEVICE_CREDENTIAL else BiometricManager.BIOMETRIC_ERROR_NONE_ENROLLED)
   }
 
   @Test
@@ -216,10 +227,96 @@ class PassphrasePromptActivityRecoveryTest {
     activity.showPassphraseFailure(UnrecoverableKeyException())
     assertEquals(View.VISIBLE, recoveryContainer.visibility)
 
+    val keyguard = shadowOf(activity.getSystemService(KeyguardManager::class.java))
+    keyguard.setIsDeviceLocked(true)
     activity.showPassphraseFailure(DeviceLockedException())
     assertEquals(View.GONE, recoveryContainer.visibility)
     assertEquals(
       activity.getString(R.string.PassphrasePromptActivity_device_must_be_unlocked),
+      passphraseLayout.error.toString()
+    )
+
+    keyguard.setIsDeviceLocked(false)
+    setScreenLockPromptAvailable(activity, false)
+    activity.showPassphraseFailure(DeviceLockedException())
+    assertEquals(
+      activity.getString(R.string.PassphrasePromptActivity_device_must_be_unlocked_again),
+      passphraseLayout.error.toString()
+    )
+  }
+
+  @Test
+  fun `key locked on an unlocked phone asks for the screen lock and keeps the typed passphrase`() {
+    val activity = launchPrompt().get()
+    val passphraseLayout = activity.findViewById<TextInputLayout>(R.id.passphrase_layout)
+    val passphraseInput = activity.findViewById<EditText>(R.id.passphrase_input)
+    setScreenLockPromptAvailable(activity, true)
+    passphraseInput.setText("typed passphrase")
+
+    activity.showPassphraseFailure(DeviceLockedException())
+    shadowOf(Looper.getMainLooper()).idle()
+
+    assertNull(passphraseLayout.error)
+    assertEquals("typed passphrase", passphraseInput.text.toString())
+    assertNotNull(activity.supportFragmentManager.findFragmentByTag("androidx.biometric.BiometricFragment"))
+  }
+
+  @Test
+  fun `locked phone does not ask for the screen lock inside the app`() {
+    val activity = launchPrompt().get()
+    setScreenLockPromptAvailable(activity, true)
+    shadowOf(activity.getSystemService(KeyguardManager::class.java)).setIsDeviceLocked(true)
+
+    activity.showPassphraseFailure(DeviceLockedException())
+    shadowOf(Looper.getMainLooper()).idle()
+
+    assertNull(activity.supportFragmentManager.findFragmentByTag("androidx.biometric.BiometricFragment"))
+  }
+
+  @Test
+  fun `screen lock error still reaches recovery after another BiometricPrompt replaces the callback`() {
+    val activity = launchPrompt().get()
+    val passphraseLayout = activity.findViewById<TextInputLayout>(R.id.passphrase_layout)
+    val passphraseInput = activity.findViewById<EditText>(R.id.passphrase_input)
+    setScreenLockPromptAvailable(activity, true)
+    passphraseLayout.isEnabled = false
+    passphraseInput.setText("typed passphrase")
+
+    // Simulate BiometricDialogFragment replacing the shared BiometricViewModel callback before unlock fails.
+    BiometricPrompt(activity, object : BiometricPrompt.AuthenticationCallback() {})
+
+    activity.showPassphraseFailure(DeviceLockedException())
+    shadowOf(Looper.getMainLooper()).idle()
+
+    val fragment = requireNotNull(activity.supportFragmentManager.findFragmentByTag("androidx.biometric.BiometricFragment"))
+    fragment.javaClass
+      .getDeclaredMethod("onAuthenticationError", Int::class.javaPrimitiveType, CharSequence::class.java)
+      .apply { isAccessible = true }
+      .invoke(fragment, BiometricPrompt.ERROR_USER_CANCELED, "Cancelled")
+    shadowOf(Looper.getMainLooper()).idle()
+
+    assertTrue(passphraseLayout.isEnabled)
+    assertEquals("", passphraseInput.text.toString())
+    assertEquals(
+      activity.getString(R.string.PassphrasePromptActivity_device_must_be_unlocked_again),
+      passphraseLayout.error.toString()
+    )
+  }
+
+  @Test
+  fun `state-saved activity falls back to locked message instead of suppressing failure`() {
+    val controller = launchPrompt()
+    val activity = controller.get()
+    val passphraseLayout = activity.findViewById<TextInputLayout>(R.id.passphrase_layout)
+    setScreenLockPromptAvailable(activity, true)
+
+    controller.pause().saveInstanceState(android.os.Bundle())
+    activity.showPassphraseFailure(DeviceLockedException())
+    shadowOf(Looper.getMainLooper()).idle()
+
+    assertNull(activity.supportFragmentManager.findFragmentByTag("androidx.biometric.BiometricFragment"))
+    assertEquals(
+      activity.getString(R.string.PassphrasePromptActivity_device_must_be_unlocked_again),
       passphraseLayout.error.toString()
     )
   }

@@ -79,6 +79,10 @@ public class PassphraseBasedKdf {
     byte[] derivedKey = null;
 
     try {
+      if (hmacKey != null) {
+        probeHmacKey(hmacKey);
+      }
+
       hash = new Argon2.Builder(Version.V13)
                            .type(Type.Argon2id)
                            .parallelism(params.getParallelism())
@@ -140,6 +144,19 @@ public class PassphraseBasedKdf {
       return bytes;
     } else {
       return new byte[0];
+    }
+  }
+
+  private void probeHmacKey(SecretKey key) {
+    try {
+      Mac mac = Mac.getInstance("HmacSHA256");
+      mac.init(key);
+      mac.reset();
+    } catch (GeneralSecurityException | ProviderException e) {
+      if (hmacKeyUseDenied != null && hmacKeyUseDenied.test(e)) {
+        throw new HmacKeyUnavailableException(e);
+      }
+      throw new AssertionError(e);
     }
   }
 

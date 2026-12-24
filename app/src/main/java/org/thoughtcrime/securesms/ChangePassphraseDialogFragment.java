@@ -431,7 +431,7 @@ public class ChangePassphraseDialogFragment extends DialogFragment {
         showProgress(false);
         setCancelable(true);
         if (deviceLockedFailure) {
-          setError(R.string.PassphrasePromptActivity_device_must_be_unlocked, passphraseLayout);
+          setError(DeviceLockedException.getUserMessage(requireContext()), passphraseLayout);
         } else if (keyUnavailableFailure) {
           setError(R.string.PassphrasePromptActivity_key_unavailable, passphraseLayout);
         } else if (persistenceUncertainFailure) {

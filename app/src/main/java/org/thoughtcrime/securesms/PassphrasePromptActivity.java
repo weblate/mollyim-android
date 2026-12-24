@@ -97,6 +97,7 @@ public class PassphrasePromptActivity extends PassphraseActivity {
   private View                           promptActionBarContainer;
   private int                            promptContentBaseTopMargin;
   private SetMasterSecretTask            activeUnlockTask;
+  private final PassphraseKeystoreUnlockPrompt keystoreUnlockPrompt = new PassphraseKeystoreUnlockPrompt();
 
   private final DynamicTheme dynamicTheme = new DynamicTheme();
 
@@ -117,6 +118,7 @@ public class PassphrasePromptActivity extends PassphraseActivity {
                                     WindowInsetsCompat.Type.navigationBars() | WindowInsetsCompat.Type.ime());
 
     initializeResources();
+    keystoreUnlockPrompt.attach(this, this::retryAfterScreenLockConfirmed, this::showDeviceLockedAndEnableInput);
 
     if (savedInstanceState != null) {
       String savedRecoveryMessage = savedInstanceState.getString(STATE_RECOVERY_MESSAGE);
@@ -218,6 +220,7 @@ public class PassphrasePromptActivity extends PassphraseActivity {
     passphraseLayout.setError(null);
     char[] passphrase = getEnteredPassphrase(passphraseInput);
     if (passphrase.length > 0) {
+      keystoreUnlockPrompt.reset();
       clearRecoveryState();
       setInputEnabled(false);
       if (ScreenLockController.getLockScreenAtStart()) {
@@ -606,15 +609,28 @@ public class PassphrasePromptActivity extends PassphraseActivity {
     clearRecoveryState();
     passphraseInput.setText("");
     enableInputAndShowKeyboard();
-    passphraseLayout.setError(getString(R.string.PassphrasePromptActivity_device_must_be_unlocked));
+    passphraseLayout.setError(getString(DeviceLockedException.getUserMessage(this)));
   }
 
   private void showKeyUnavailableAndEnableInput() {
     showRecoveryFailure(getString(R.string.PassphrasePromptActivity_key_unavailable));
   }
 
+  private void retryAfterScreenLockConfirmed() {
+    char[] passphrase = getEnteredPassphrase(passphraseInput);
+    if (passphrase.length > 0) {
+      setInputEnabled(false);
+      handlePassphrase(passphrase);
+    } else {
+      showProgress(0f);
+      enableInputAndShowKeyboard();
+    }
+  }
+
   void showPassphraseFailure(Exception failure) {
-    if (failure instanceof DeviceLockedException) {
+    if (failure instanceof DeviceLockedException && keystoreUnlockPrompt.tryUnlock(this)) {
+      return;
+    } else if (failure instanceof DeviceLockedException) {
       showDeviceLockedAndEnableInput();
     } else if (failure instanceof UnrecoverableKeyException) {
       showKeyUnavailableAndEnableInput();
