@@ -1,0 +1,4 @@
+- Add an Open InviZible shortcut under SOCKS5 proxy settings when F-Droid InviZible is installed.
+- Pause app inactivity lock during active calls while keeping it armed for unanswered calls and group call lobbies.
+- Fix crash and temporary lockout when Android drops the passphrase key, with an in-app screen lock prompt to reload it.
+- Fix repeated voice-note transcription failures, duplicate retries, compact bubble layout, and long-press copy.
