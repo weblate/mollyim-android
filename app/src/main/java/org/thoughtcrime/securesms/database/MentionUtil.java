@@ -45,6 +45,12 @@ public final class MentionUtil {
   }
 
   @WorkerThread
+  public static @NonNull UpdatedBodyAndMentions updateBodyWithRedactedMentions(@NonNull Context context, @NonNull MessageRecord messageRecord, @NonNull CharSequence replacement) {
+    List<Mention> mentions = SignalDatabase.mentions().getMentionsForMessage(messageRecord.getId());
+    return update(messageRecord.getDisplayBody(context), mentions, m -> replacement);
+  }
+
+  @WorkerThread
   public static @NonNull UpdatedBodyAndMentions updateBodyAndMentionsWithDisplayNames(@NonNull Context context, @NonNull CharSequence body, @NonNull List<Mention> mentions) {
     return update(body, mentions, m -> MENTION_STARTER + Recipient.resolved(m.getRecipientId()).getMentionDisplayName(context));
   }

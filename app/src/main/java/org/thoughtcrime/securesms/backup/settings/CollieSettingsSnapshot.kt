@@ -30,6 +30,7 @@ internal object CollieSettingsSnapshot {
     "settings.swipeToReplyTowardStart" to SettingScope("chats_and_ui", true, "shared", SettingOwner.INSTALLATION),
     "collie.settings.swipeToArchive" to SettingScope("chats_and_ui", true, "shared", SettingOwner.INSTALLATION),
     "settings.storage.expire_timer_notices" to SettingScope("privacy", true, "shared", SettingOwner.ACCOUNT),
+    "collie.notifications.redact_mentions_in_message_only" to SettingScope("privacy", true, "shared", SettingOwner.ACCOUNT),
     "voice_note_recording.keep_music_playing" to SettingScope("voice_notes", true, "android", SettingOwner.INSTALLATION),
     "settings.text_filters" to SettingScope("text_filters", true, "shared", SettingOwner.ACCOUNT),
     "collie.chat_folders.overlay.v1" to SettingScope("smart_chat_tabs", true, "shared", SettingOwner.ACCOUNT),

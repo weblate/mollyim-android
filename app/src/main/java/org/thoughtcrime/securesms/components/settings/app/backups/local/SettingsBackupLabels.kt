@@ -65,6 +65,7 @@ private fun settingName(name: String): Int? = when (name) {
   "settings.swipeToReplyTowardStart" -> R.string.SettingsBackup__reply
   "collie.settings.swipeToArchive" -> R.string.SettingsBackup__archive
   "settings.storage.expire_timer_notices" -> R.string.SettingsBackup__notices
+  "collie.notifications.redact_mentions_in_message_only" -> R.string.SettingsBackup__redact_notification_mentions
   "voice_note_recording.keep_music_playing" -> R.string.SettingsBackup__music
   "settings.text_filters" -> R.string.SettingsBackup__text_filters
   "collie.chat_folders.overlay.v1" -> R.string.SettingsBackup__smart_chat_tabs

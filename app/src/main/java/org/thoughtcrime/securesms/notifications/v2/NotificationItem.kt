@@ -100,6 +100,7 @@ sealed class NotificationItem(val threadRecipient: Recipient, protected val reco
   }
 
   fun getStyledPrimaryText(context: Context, trimmed: Boolean = false): CharSequence {
+    NotificationMessageOnlyPrivacy.styledPrimaryTextOverride(context, this, trimmed)?.let { return it }
     return if (SignalStore.settings.messageNotificationsPrivacy.isDisplayNothing) {
       context.getString(R.string.SingleRecipientNotificationBuilder_new_message)
     } else {
@@ -153,7 +154,7 @@ sealed class NotificationItem(val threadRecipient: Recipient, protected val reco
   fun getPrimaryText(context: Context): CharSequence {
     return if (SignalStore.settings.messageNotificationsPrivacy.isDisplayMessage) {
       if (RecipientUtil.isMessageRequestAccepted(thread.threadId)) {
-        getPrimaryTextActual(context)
+        NotificationMessageOnlyPrivacy.primaryTextOverride(context, this, record) ?: getPrimaryTextActual(context)
       } else {
         SpanUtil.italic(context.getString(R.string.SingleRecipientNotificationBuilder_message_request))
       }
@@ -180,7 +181,7 @@ sealed class NotificationItem(val threadRecipient: Recipient, protected val reco
   }
 
   protected fun getBodyWithMentionsAndStyles(context: Context, record: MessageRecord): CharSequence {
-    val updated = MentionUtil.updateBodyWithDisplayNames(context, record)
+    val updated = NotificationMessageOnlyPrivacy.updateBodyMentions(context, record)
     var updatedText: CharSequence = SpannableString(updated.body ?: "")
 
     val spoilerRanges: List<BodyRangeList.BodyRange>? = record
