@@ -352,10 +352,16 @@ def run_live_replay(fp, origin: str, head: str, waiting: dict[str, tuple[str, st
             head_tree, head_conflicts = merge_tree_conflicts(fp.REPO, head, sha)
             added_paths = sorted(head_conflicts - origin_conflicts)
             magnitude = conflict_magnitude(fp, origin_tree, head_tree, origin_conflicts, head_conflicts)
+            unknown_paths = sorted(
+                row["path"]
+                for row in magnitude["paths"]
+                if row["outcome"] == "unknown" and row["classification"] != "removed_path"
+            )
             results[kind] = {
                 "ref": ref_label,
                 "commit": sha,
                 "added_conflict_paths": added_paths,
+                "unknown_paths": unknown_paths,
                 "base_conflict_count": len(origin_conflicts),
                 "head_conflict_count": len(head_conflicts),
                 "added_conflict_lines": int(magnitude["totals"]["added_body_lines"]),
@@ -367,6 +373,7 @@ def run_live_replay(fp, origin: str, head: str, waiting: dict[str, tuple[str, st
                 "ref": ref_label,
                 "commit": sha,
                 "added_conflict_paths": [],
+                "unknown_paths": [],
                 "base_conflict_count": 0,
                 "head_conflict_count": 0,
                 "added_conflict_lines": 0,
@@ -640,8 +647,9 @@ def analyze(fp, base, head, cache=None, config=None, waiting_upstreams=None):
     owned_runtime_paths = [
         p for p in changed
         if p not in all_paths
-        and not cfg.is_fork_owned(p)
+        and not cfg.is_generated(p)
         and not cfg.is_test_path(p)
+        and not cfg.is_localization(p)
         and cfg.is_runtime_path(p)
     ]
     owned_runtime = len(owned_runtime_paths)
@@ -734,6 +742,23 @@ def analyze(fp, base, head, cache=None, config=None, waiting_upstreams=None):
                 f"{len(merges)} recorded {label} "
                 f"{'upgrade' if len(merges) == 1 else 'upgrades'}, {MIN_CONFIDENT_UPGRADES} needed"
             )
+    untrailered = cached(
+        ("untrailered", head, tuple(m["commit"] for m in history)),
+        lambda: fp.untrailered_upstream_merges(head, merges=history, config=cfg),
+    )
+    max_untrailered_notes = 5
+    for item in untrailered[:max_untrailered_notes]:
+        labels = "/".join(lineage_label(cfg, k) for k in item.get("lineages", [item["kind"]]))
+        notes.append(
+            f"merge {item['commit'][:12]} looks like an untrailered {labels} upstream merge "
+            f"(missing upstream trailer, baseline may be stale)"
+        )
+    extra_untrailered = len(untrailered) - max_untrailered_notes
+    if extra_untrailered > 0:
+        notes.append(
+            f"and {plural(extra_untrailered, 'more untrailered upstream merge')} "
+            f"(missing upstream trailer, baseline may be stale)"
+        )
     evidence_status = "full" if full else ("fork_base" if exact else "recovered")
     if not exact:
         estimate = GRADES[max(GRADES.index(total["grade"]), GRADES.index("A"))]
@@ -774,6 +799,8 @@ def analyze(fp, base, head, cache=None, config=None, waiting_upstreams=None):
     }
     if live_replay:
         result["live_replay"] = live_replay
+    if untrailered:
+        result["untrailered_upstream_merges"] = untrailered
     return result
 
 
@@ -998,11 +1025,42 @@ def live_replay_lines(report, inline_code=None, config=None) -> list[str]:
             continue
         added_paths = entry.get("added_conflict_paths") or []
         added_lines = int(entry.get("added_conflict_lines") or 0)
+        raw_unknown = entry.get("unknown_paths")
+        if isinstance(raw_unknown, int) and not isinstance(raw_unknown, bool):
+            unknown_count = max(0, raw_unknown)
+            unknown_list: list[str] = []
+        else:
+            unknown_list = list(raw_unknown or [])
+            unknown_count = len(unknown_list)
+        unknown_note = f"{plural(unknown_count, 'conflict')} could not be measured"
         if added_paths:
             listing = _format_path_list(added_paths, fmt_path)
-            lines.append(f"- Waiting {label} {ref}: this PR adds {plural(len(added_paths), 'conflicting file')} ({listing}).")
+            if unknown_count:
+                lines.append(
+                    f"- Waiting {label} {ref}: this PR adds {plural(len(added_paths), 'conflicting file')} "
+                    f"({listing}); {unknown_note}."
+                )
+            else:
+                lines.append(
+                    f"- Waiting {label} {ref}: this PR adds {plural(len(added_paths), 'conflicting file')} ({listing})."
+                )
         elif added_lines > 0:
-            lines.append(f"- Waiting {label} {ref}: this PR adds {plural(added_lines, 'conflict line')} in already-conflicting file(s).")
+            if unknown_count:
+                lines.append(
+                    f"- Waiting {label} {ref}: this PR adds {plural(added_lines, 'conflict line')} "
+                    f"in already-conflicting file(s); {unknown_note}."
+                )
+            else:
+                lines.append(
+                    f"- Waiting {label} {ref}: this PR adds {plural(added_lines, 'conflict line')} "
+                    f"in already-conflicting file(s)."
+                )
+        elif unknown_count:
+            if unknown_list:
+                listing = _format_path_list(unknown_list, fmt_path)
+                lines.append(f"- Waiting {label} {ref}: {unknown_note} ({listing}).")
+            else:
+                lines.append(f"- Waiting {label} {ref}: {unknown_note}.")
         else:
             lines.append(f"- Waiting {label} {ref}: 0 added conflicts measured.")
     return lines

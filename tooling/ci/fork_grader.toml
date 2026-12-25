@@ -123,13 +123,13 @@ keywords = [""]
 
 [vendor]
 source_repo = "0cwa/collie-release-engineering"
-commit = "18101a455dcac543b6275750af233504cbf01255"
+commit = "a00204fd6dc3bddb799a39e03aa1914a5d8d7b1b"
 
 [vendor.files]
 "backtest_rebase_grade.py" = "fe58fe8d44160cd0c030d8452dd1d13848f014f0ac6a2188ee717f21358b2978"
 "check_upstream_hotspots.py" = "2d4a12363572c4991d68f00d7d52ef457714151b77a75d7c10ec1e9ba62c542e"
-"fork_footprint.py" = "071e225054b4e850847e7209c0abbb0bb99ceea46477c563346c3b646cf950fe"
+"fork_footprint.py" = "1dca17f1fc30354988331d6e059c3c4f75c94460ce6bac927be9e739b875e813"
 "fork_grader_config.py" = "ca3bd61d5025c7c944180f6f8d9643eb32559d4fcaefbe5437fc7dcbeedc55c7"
 "rebase_baselines.py" = "3ccb16e158b3180a1ca573fb7ffa8e205f1501963335938c52be1259a8884b9f"
-"rebase_grade.py" = "07db9e6baffdf70b4cd080fab7e13994eeff67c74225bc0ba5849bd4d08af2f0"
+"rebase_grade.py" = "d6cfe0c3e57d4b4574544893c6853039d96c03a9165adb63f8641ef3abc1ab3c"
 "verify_vendored.py" = "5bec9d18e99b3c9be26af24240fe3b25b339a93ed139834b76ecf3253d555b3a"
