@@ -103,7 +103,7 @@ class UnreadReminderJob(private val threadId: Long, private val lastReminderTime
       return Result.success()
     }
 
-    val hideAuthors = SignalStore.settings.messageNotificationsPrivacy.isDisplayNothing
+    val hideAuthors = !SignalStore.settings.messageNotificationsPrivacy.isDisplayContact
 
     // Get the unread counts/authors
     val (messages, unreadAuthorIds) = getUnreadForReminder(ReminderType.MESSAGES, isEligible = true)
@@ -132,23 +132,14 @@ class UnreadReminderJob(private val threadId: Long, private val lastReminderTime
       val contentIntent = ConversationIntents.createBuilderSync(context, recipient.id, threadId).build().makeUniqueToPreventMerging()
       val avatar = if (!hideAuthors) recipient.getContactDrawable(context) else FallbackAvatarDrawable(context, FallbackAvatar.forTextOrDefault("Unknown", AvatarColor.UNKNOWN)).circleCrop()
 
-      val person = Person.Builder()
-        .setName(recipient.getDisplayName(context))
-        .setIcon(AvatarUtil.getIconCompat(context, recipient))
-        .build()
-      val messagingStyle: NotificationCompat.MessagingStyle = NotificationCompat.MessagingStyle(Person.Builder().setName(context.getString(R.string.SingleRecipientNotificationBuilder_you)).build())
-      messagingStyle.addMessage(NotificationCompat.MessagingStyle.Message(summary, System.currentTimeMillis(), person))
-
       val builder = NotificationCompat.Builder(context, NotificationChannels.getInstance().UNREAD_REMINDERS)
         .setSmallIcon(R.drawable.ic_notification)
         .setLargeIcon(avatar.toLargeBitmap(context))
         .setContentText(summary)
-        .setStyle(messagingStyle.takeIf { !hideAuthors })
         .setCategory(NotificationCompat.CATEGORY_MESSAGE)
-        .setShortcutId(ConversationUtil.getShortcutId(recipient))
-        .setLocusId(LocusIdCompat(ConversationUtil.getShortcutId(recipient)))
         .setContentIntent(PendingIntent.getActivity(context, 0, contentIntent, PendingIntentFlags.updateCurrent()))
         .setAutoCancel(true)
+      org.thoughtcrime.securesms.notifications.v2.NotificationMessageOnlyPrivacy.applyUnreadReminderRecipientMetadata(context, builder, recipient, summary, hideAuthors)
 
       ContextCompat.getSystemService(context, NotificationManager::class.java)!!.notify(notificationId, builder.build())
     }

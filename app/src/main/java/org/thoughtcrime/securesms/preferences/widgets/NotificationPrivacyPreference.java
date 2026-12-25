@@ -17,11 +17,15 @@ public final class NotificationPrivacyPreference {
   }
 
   public boolean isDisplayMessage() {
-    return "all".equals(preference);
+    return "all".equals(preference) || "message".equals(preference);
+  }
+
+  public boolean isDisplayMessageOnly() {
+    return !isDisplayContact() && isDisplayMessage();
   }
 
   public boolean isDisplayNothing() {
-    return !isDisplayContact();
+    return !isDisplayContact() && !isDisplayMessage();
   }
 
   @Override

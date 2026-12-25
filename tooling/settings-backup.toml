@@ -140,6 +140,16 @@ category = "privacy"
 keying = "global"
 runtime_effect = "none"
 
+[settings."collie.notifications.redact_mentions_in_message_only"]
+layer = "notification-message-only"
+storage = "signal_store"
+owner = "account"
+v2_backup = true
+device_export = true
+category = "privacy"
+keying = "global"
+runtime_effect = "none"
+
 [settings."voice_note_recording.keep_music_playing"]
 layer = "voice-note-recording-focus"
 storage = "signal_store"

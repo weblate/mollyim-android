@@ -122,4 +122,14 @@ class PortableSettingsTest {
     assertThrows(IllegalArgumentException::class.java) { PortableFolders.normalizeRules(input.replace(":2", ":1")) }
     assertThrows(IllegalArgumentException::class.java) { PortableFolders.normalizeRules("{}") }
   }
+
+  @Test
+  fun `mention redaction setting validates as strict boolean only when feature flag is enabled`() {
+    val expectedTrue = if (CollieFlags.notificationMessageOnly) "true" else null
+    val expectedFalse = if (CollieFlags.notificationMessageOnly) "false" else null
+    assertEquals(expectedTrue, PortableSettings.validate(context, "collie.notifications.redact_mentions_in_message_only", "true"))
+    assertEquals(expectedFalse, PortableSettings.validate(context, "collie.notifications.redact_mentions_in_message_only", "false"))
+    assertNull(PortableSettings.validate(context, "collie.notifications.redact_mentions_in_message_only", "yes"))
+    assertNull(PortableSettings.validate(context, "collie.notifications.redact_mentions_in_message_only/aci:123", "true"))
+  }
 }

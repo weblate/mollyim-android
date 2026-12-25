@@ -29,6 +29,7 @@ data class MessageNotificationsState(
   val inChatSoundsEnabled: Boolean,
   val repeatAlerts: Int,
   val messagePrivacy: String,
+  val redactNotificationMentions: Boolean = false,
   val priority: Int,
   val troubleshootReason: NotificationsSettingsRepository.TroubleshootReason?,
   val reactionNotificationEnabled: Boolean,

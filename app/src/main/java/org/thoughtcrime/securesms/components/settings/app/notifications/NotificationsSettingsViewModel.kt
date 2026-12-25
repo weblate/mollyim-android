@@ -129,6 +129,11 @@ class NotificationsSettingsViewModel : ViewModel(), RecipientForeverObserver {
     refresh()
   }
 
+  fun setRedactNotificationMentions(enabled: Boolean) {
+    SignalStore.settings.redactNotificationMentions = enabled
+    refresh()
+  }
+
   fun setMessageNotificationPriority(priority: Int) {
     SignalStore.settings.messageNotificationPriority = priority
     refresh()
@@ -234,6 +239,7 @@ class NotificationsSettingsViewModel : ViewModel(), RecipientForeverObserver {
     setMessageNotificationsSound(Settings.System.DEFAULT_NOTIFICATION_URI)
     SignalStore.settings.isMessageNotificationsInChatSoundsEnabled = true
     SignalStore.settings.messageNotificationsPrivacy = NotificationPrivacyPreference("all")
+    SignalStore.settings.redactNotificationMentions = false
     SignalStore.settings.allowCallsWhileMuted = false
     SignalStore.settings.allowMentionsWhileMuted = true
     SignalStore.settings.allowRepliesWhileMuted = true
@@ -276,6 +282,7 @@ class NotificationsSettingsViewModel : ViewModel(), RecipientForeverObserver {
         inChatSoundsEnabled = SignalStore.settings.isMessageNotificationsInChatSoundsEnabled,
         repeatAlerts = SignalStore.settings.messageNotificationsRepeatAlerts,
         messagePrivacy = SignalStore.settings.messageNotificationsPrivacy.toString(),
+        redactNotificationMentions = SignalStore.settings.redactNotificationMentions,
         priority = SignalStore.settings.messageNotificationPriority,
         troubleshootReason = if (calculateSlowNotifications) {
           NotificationsSettingsRepository.getTroubleshootReason()
