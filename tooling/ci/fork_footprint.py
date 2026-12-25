@@ -125,6 +125,69 @@ def suspicious_upstream_trailers(head, base=None, config=None):
     return flagged
 
 
+def untrailered_upstream_merges(head, merges=None, config=None):
+    """Flag 2-parent merges after a lineage's last recorded upstream merge missing an upstream trailer.
+
+    For each configured upstream lineage with a recorded upstream merge ``M_prev``
+    (and upstream parent ``U_prev = M_prev^2``), walks ``--ancestry-path M_prev..head``
+    so both direct first-parent merges and GitHub PR-wrapped merges are checked while
+    upstream-internal history is skipped. A 2-parent merge ``M`` with parents ``(P1, P2)``
+    triggers when ``M`` carries no configured upstream trailer, ``P1`` descends from
+    ``M_prev``, ``P2`` does not descend from ``M_prev`` (excluding ordinary fork/PR merges),
+    and ``U_prev`` is a strict ancestor of ``P2``.
+    """
+    cfg = get_config(config)
+    discovered = merges if merges is not None else upstream_merges(head, config=cfg)
+    latest_by_kind = {}
+    for merge in discovered:
+        latest_by_kind.setdefault(merge["kind"], merge)
+    if not latest_by_kind:
+        return []
+
+    flagged_by_commit = {}
+    for kind in cfg.lineage_keys:
+        prev = latest_by_kind.get(kind)
+        if not prev:
+            continue
+        m_prev = prev["commit"]
+        u_prev = prev["upstream_parent"]
+        if not is_ancestor(m_prev, head):
+            continue
+        raw = git(
+            "log", "--ancestry-path", "--date-order", "--format=%H%x00%P%x00%B%x00", f"{m_prev}..{head}"
+        ).decode(errors="replace").split("\0")
+        descendants = {m_prev}
+        candidates = []
+        for oid, parent_text, message in zip(raw[0::3], raw[1::3], raw[2::3]):
+            oid, parent_text, message = oid.strip(), parent_text.strip(), message.strip()
+            if not oid:
+                continue
+            descendants.add(oid)
+            ps = parent_text.split()
+            if len(ps) == 2:
+                candidates.append((oid, ps[0], ps[1], message))
+        for oid, p1, p2, message in candidates:
+            if p1 not in descendants or p2 in descendants:
+                continue
+            if cfg.match_upstream_trailer(message):
+                continue
+            if p2 == u_prev or not is_ancestor(u_prev, p2) or is_ancestor(p2, m_prev):
+                continue
+            if oid not in flagged_by_commit:
+                flagged_by_commit[oid] = {
+                    "commit": oid,
+                    "parent": p1,
+                    "upstream_parent": p2,
+                    "kind": kind,
+                    "lineages": [kind],
+                    "after_merge": m_prev,
+                    "after_upstream": u_prev,
+                }
+            elif kind not in flagged_by_commit[oid]["lineages"]:
+                flagged_by_commit[oid]["lineages"].append(kind)
+    return list(flagged_by_commit.values())
+
+
 def latest_upstreams(merges):
     result = {}
     for merge in merges:
@@ -559,8 +622,12 @@ def dossiers(head_ref, out, since_ref=None, max_kb=150, config=None):
     out.mkdir(parents=True, exist_ok=True)
     domain_ids = {hint.id.lower() for hint in cfg.paths.domain_hints}
     for path in out.iterdir():
-        stem_match = re.match(r"^([a-z0-9_-]+)(?:-[0-9]+|-files(?:-[0-9]+)?|-.*)?\.(?:md|diff|json)$", path.name)
-        is_owned_domain = bool(stem_match and stem_match.group(1) in domain_ids)
+        stem, sep, ext = path.name.rpartition(".")
+        is_owned_domain = bool(
+            sep
+            and ext in {"md", "diff", "json"}
+            and any(stem == did or stem.startswith(f"{did}-") for did in domain_ids)
+        )
         if path.is_file() and (
             is_owned_domain
             or re.fullmatch(r"files-\d+\.jsonl", path.name)
@@ -954,6 +1021,11 @@ def entanglement(base_ref, head_ref, history_ref=None, config=None):
             if not re.search(r"(fix|resolve|conflict)", message, re.I):
                 continue
             conflicts.update(set(paths_between(f"{commit}^", commit)) & paths)
+    untrailered = untrailered_upstream_merges(
+        head,
+        merges=merges if history == head else None,
+        config=cfg,
+    )
     return {
         "base": base,
         "delta_base": delta_base,
@@ -961,6 +1033,7 @@ def entanglement(base_ref, head_ref, history_ref=None, config=None):
         "upgrade_conflict_recurrence": [{"path": p, "count": n} for p, n in conflicts.most_common()],
         "upgrade_hunk_scatter": hunk_scatter,
         "upgrade_merges": upgrade_rows,
+        "untrailered_upstream_merges": untrailered,
         "feature_collisions": [{"path": p, "layers": labels} for p, labels in sorted(feature_collisions.items())],
         "drift_intersection": drift,
         "added_code_to_localized_string_ratio": {
@@ -1000,6 +1073,13 @@ def markdown(report):
     if report["drift_intersection"]:
         lines += ["", f"### Changed upstream paths overlapping prior fork edits: {len(report['drift_intersection'])}", ""]
         lines += [f"- {inline_code(p)}" for p in report["drift_intersection"][:50]]
+    if report.get("untrailered_upstream_merges"):
+        lines += ["", "### Untrailered upstream merges (warning)", ""]
+        lines += [
+            f"- {inline_code(item['commit'][:12])} (after {inline_code(item['after_merge'][:12])}, "
+            f"lineage `{'/'.join(item.get('lineages', [item['kind']]))}` — missing upstream trailer)"
+            for item in report["untrailered_upstream_merges"][:12]
+        ]
     return "\n".join(lines) + "\n"
 
 
@@ -1042,6 +1122,15 @@ def pr_markdown(report, config=None, waiting_upstreams=None):
     if suspicious:
         short_ids = ", ".join(inline_code(item["commit"][:12]) for item in suspicious[:8])
         reference.append(f"- Single-parent commits carrying an upstream trailer (not a merge): **{len(suspicious)}** ({short_ids}).")
+    untrailered = report.get("untrailered_upstream_merges")
+    if untrailered is None:
+        untrailered = untrailered_upstream_merges(head, config=cfg)
+    if untrailered:
+        short_ids = ", ".join(inline_code(item["commit"][:12]) for item in untrailered[:8])
+        reference.append(
+            f"- Two-parent merges missing an upstream trailer (baseline may be stale): "
+            f"**{len(untrailered)}** ({short_ids})."
+        )
     divergence = {}
     if primary in refs and not busy.range_has_upstream_merge(base, head, config=cfg):
         for path in touched:
