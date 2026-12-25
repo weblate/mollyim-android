@@ -1,0 +1,135 @@
+# Configuration for the vendored canonical Collie fork grader (tooling/ci/).
+# Synced from 0cwa/collie-release-engineering/tools/fork-grader via sync_vendor.py.
+
+repo_label = "Collie"
+fork_owned_label = "Collie-owned"
+provenance_prefix = "collie"
+comment_marker = "<!-- collie-fork-footprint -->"
+user_agent = "collie-fork-footprint"
+policy_check_name = "Layer trailers"
+reasons_env = "COLLIE_PR_BODY"
+docs_ref = "docs/SOFT-FORK-ARCHITECTURE.md"
+localization_advice = "keep Collie strings in Collie-owned resource files"
+
+[upstreams.signal]
+repository = "signalapp/Signal-Android"
+display_name = "Signal"
+trailers = [
+    "^Upstream: signalapp/Signal-Android[ \\t]+(.+)$",
+]
+# Android uses recorded Upstream: merge commits plus reachable_release pins below.
+fork_bases = []
+
+# Canonical tag refs (annotated tags peeled to commits), checked 2026-12-24.
+# Only releases reachable before the first recorded integration (#218) belong
+# here: from then on recorded parents are used and a pin is never consulted.
+[[upstreams.signal.pins]]
+ref = "v8.19.2"
+commit = "c47a74ba0961903eeaeda6d22347a990056c3e83"
+
+[[upstreams.signal.pins]]
+ref = "v8.34.2"
+commit = "515db93fb48206d63406cbfb48c5816f6af1d9e2"
+
+[[upstreams.signal.pins]]
+ref = "v8.35.1"
+commit = "a74583b01e260944f699c4da03ba4e8ce04de32b"
+
+[upstreams.molly]
+repository = "mollyim/mollyim-android"
+display_name = "Molly"
+trailers = [
+    "^Upstream: mollyim/mollyim-android[ \\t]+(.+)$",
+]
+fork_bases = []
+
+[[upstreams.molly.pins]]
+ref = "v8.19.2-4"
+commit = "0e202dda90785771ff8c87526eaaf30c655f54f3"
+
+[hotspot]
+primary_lineage = "signal"
+source_suffixes = [".java", ".kt", ".kts"]
+generated_path_regex = "^(?:gradle/verification-metadata\\.xml|.*/src/[^/]+/generated/.*)$"
+fork_owned_prefixes = ["tooling/", "docs/", "website/", "fastlane/", ".github/"]
+fork_owned_paths = []
+decision_regex = "\\b(?:if|when|switch|for|while|catch)\\s*\\(|\\bcase\\s|&&|\\|\\||\\?:"
+days = 180
+min_commits = 6
+max_busy_hunks = 3
+max_other_hunks = 6
+max_replaced = 9
+
+[paths]
+runtime_suffixes = [
+    ".java",
+    ".kt",
+    ".xml",
+    ".gradle",
+    ".kts",
+    ".pro",
+    ".json",
+    ".properties",
+    ".proto",
+    ".c",
+    ".cc",
+    ".cpp",
+    ".h",
+    ".rs",
+]
+runtime_exclude_prefixes = ["docs/", "website/", "fastlane/", "tooling/", ".github/"]
+localization_regex = "(?:^|/)res/values[^/]*/(?:strings|plurals)[0-9]*\\.xml$"
+# fork_grader_config.py only filters non-prefix runtime exclusions through test_regex;
+# keep Android test directories plus non-runtime drawable/assets/localized-values resources here.
+test_regex = "(?:^|/)src/(?:test|androidTest|testFixtures)/|(?i:/drawable|/assets/|(?:^|/)res/values-[^/]+/|(?:^|/)res/(?:drawable[^/]*|mipmap[^/]*)/)"
+non_code_advice_prefixes = []
+non_code_advice_paths = []
+lockfile_paths = ["gradle/verification-metadata.xml"]
+lockfile_names = []
+security_regex = "(trust|credential|secret|token|certificate|crypto|encrypt|decrypt|permission|exported|webview|sql(raw)?|deep.?link|intent|auth|pin|backup|keystore)"
+manifest_filenames = [
+    "AndroidManifest.xml",
+    "build.gradle",
+    "build.gradle.kts",
+    "gradle.properties",
+    "libs.versions.toml",
+]
+# Omit tooling/layers.toml because it defines Layer trailers without path globs.
+catalog_paths = ["tooling/features.toml"]
+
+[paths.domain_hints.D1]
+title = "Push, relay, and UnifiedPush"
+keywords = ["unifiedpush", "push", "relay", "mollysocket", "ntfy"]
+
+[paths.domain_hints.D2]
+title = "Lock, recovery, registration, and linked devices"
+keywords = ["lock", "recovery", "registration", "linkdevice", "linkeddevice", "linked-device", "auth", "identity"]
+
+[paths.domain_hints.D3]
+title = "Backup, restore, keys, and storage"
+keywords = ["backup", "restore", "key", "database", "storage"]
+
+[paths.domain_hints.D4]
+title = "Messaging, group admission, attachments, calls, and logging"
+keywords = ["message", "conversation", "group", "attachment", "webrtc", "call", "logging", "log/"]
+
+[paths.domain_hints.D5]
+title = "Manifest, IPC, WebView, network, updater, GMS, donations, and build"
+keywords = ["manifest", "ipc", "webview", "network", "updat", "playservices", "donation", "build.gradle", "gradle", "gms"]
+
+[paths.domain_hints.D6]
+title = "Signal and Molly merge seams"
+keywords = [""]
+
+[vendor]
+source_repo = "0cwa/collie-release-engineering"
+commit = "18101a455dcac543b6275750af233504cbf01255"
+
+[vendor.files]
+"backtest_rebase_grade.py" = "fe58fe8d44160cd0c030d8452dd1d13848f014f0ac6a2188ee717f21358b2978"
+"check_upstream_hotspots.py" = "2d4a12363572c4991d68f00d7d52ef457714151b77a75d7c10ec1e9ba62c542e"
+"fork_footprint.py" = "071e225054b4e850847e7209c0abbb0bb99ceea46477c563346c3b646cf950fe"
+"fork_grader_config.py" = "ca3bd61d5025c7c944180f6f8d9643eb32559d4fcaefbe5437fc7dcbeedc55c7"
+"rebase_baselines.py" = "3ccb16e158b3180a1ca573fb7ffa8e205f1501963335938c52be1259a8884b9f"
+"rebase_grade.py" = "07db9e6baffdf70b4cd080fab7e13994eeff67c74225bc0ba5849bd4d08af2f0"
+"verify_vendored.py" = "5bec9d18e99b3c9be26af24240fe3b25b339a93ed139834b76ecf3253d555b3a"
