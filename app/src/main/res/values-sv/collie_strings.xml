@@ -98,4 +98,7 @@
     <string name="CollieNotificationChannel_reactions">Reaktioner</string>
     <string name="ChatColorSelectionFragment__system">System</string>
     <string name="AvatarPickerFragment__file">Filer</string>
+    <string name="PassphrasePromptActivity_device_must_be_unlocked_again">Lås din telefon, lås upp den med din PIN-kod, ditt mönster eller ditt lösenord och försök sedan igen.</string>
+    <string name="PassphrasePromptActivity_confirm_screen_lock">Bekräfta ditt skärmlås</string>
+    <string name="PassphrasePromptActivity_confirm_screen_lock_explanation">Android har låst nyckeln till dina meddelanden. Ange telefonens PIN-kod, mönster eller lösenord för att låsa upp den.</string>
 </resources>
