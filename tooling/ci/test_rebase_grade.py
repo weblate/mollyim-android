@@ -39,9 +39,11 @@ class GradeCeilings(unittest.TestCase):
         self.assertEqual(grade.grade_rows([row(deleted_file=True)])["grade"], "D")
 
     def test_numbered_upstream_string_files_are_localization(self):
-        self.assertTrue(grade.LOCALIZATION_PATH.search("app/src/main/res/values-sv/strings2.xml"))
-        self.assertTrue(grade.LOCALIZATION_PATH.search("app/src/main/res/values/plurals.xml"))
-        self.assertFalse(grade.LOCALIZATION_PATH.search("app/src/main/res/values/colors.xml"))
+        import fork_grader_config as fg_config
+        cfg = fg_config.load_config()
+        self.assertTrue(cfg.is_localization("app/src/main/res/values-sv/strings2.xml"))
+        self.assertTrue(cfg.is_localization("app/src/main/res/values/plurals.xml"))
+        self.assertFalse(cfg.is_localization("app/src/main/res/values/colors.xml"))
 
     def test_restoration_is_not_new_debt(self):
         self.assertEqual(grade.grade_rows([row(restored=True, lines=1000, prior_conflicts=4)])["grade"], "S")
@@ -277,7 +279,7 @@ class GitFixture(unittest.TestCase):
             ("a", "opaque"): None, ("b", "opaque"): None,
             ("a", "removed"): Counter({b"old\n=======\nbase\n": 1}),
         }
-        with (patch.object(backtest, "batch_conflict_regions", side_effect=lambda tree, paths: {p: fixtures[(tree, p)] for p in paths}),
+        with (patch.object(grade, "batch_conflict_regions", side_effect=lambda _repo, tree, paths: {p: fixtures[(tree, p)] for p in paths}),
               patch.object(grade, "tree_entries", side_effect=lambda _fp, tree: {p: ("100644", tree + p) for t, p in fixtures if t == tree})):
             result = backtest.conflict_magnitude("a", "b", {"shared", "opaque", "removed"}, {"shared", "opaque", "new"})
         totals = result["totals"]
@@ -316,14 +318,16 @@ class GitFixture(unittest.TestCase):
         self.assertEqual((before, after), ({"clash"}, {"clash"}))
 
     def test_outcome_table_counts_only_measured_added_work(self):
-        def result(pr, upgrade="u1", lineage_grade="B", new=0, unknown=0, added=0, removed=0, overall="B"):
+        def result(pr, upgrade="u1", lineage_grade="B", new=0, unknown=0, added=0, removed=0, overall="B",
+                   evidence_status="full"):
             return {"pr": pr, "lineage": "signal", "upgrade": upgrade, "grade": overall, "lineage_grade": lineage_grade,
+                    "evidence_status": evidence_status,
                     "magnitude": {"totals": {"new_paths": new, "unknown_paths": unknown},
                                   "paths": [{"added_body_lines": added, "removed_body_lines": removed},
                                             {"added_body_lines": None, "removed_body_lines": None}]}}
         results = [result(1), result(2, "u2", new=1, unknown=1), result(3, unknown=1), result(4, added=5, removed=2),
                    result(5, added=2, removed=5), result(6, lineage_grade="S"),
-                   result(7, "u3", new=1, overall="?")]
+                   result(7, "u3", new=1, overall="?", evidence_status="recovered")]
         table = backtest.outcome_table(results, "abc")
         self.assertEqual(table["lineages"], {"signal": {"upgrades": 2, "grades": {
             "S": {"measured": 1, "more_work": 0, "unknown": 0},
@@ -365,22 +369,38 @@ class GitFixture(unittest.TestCase):
         with patch.object(fp, "latest_upstreams", return_value={"signal": self.git("rev-parse", "signal")}):
             result = grade.analyze(fp, self.base, self.base)
         self.assertEqual((result["grade"], result["estimated_grade"], result["evidence_status"]),
-                         ("?", "A", "partial"))
+                         ("?", "A", "recovered"))
         self.assertEqual(result["lineages"]["signal"]["grade"], "S")
         self.assertNotIn("molly", result["lineages"])
         self.assertIn("~A", "\n".join(grade.render(result)))
 
     def test_recovered_release_must_be_reachable_and_unambiguous(self):
+        from dataclasses import replace
+        import fork_grader_config as fg_config
         import rebase_baselines as baselines
         signal, molly = self.git("rev-parse", "signal"), self.git("rev-parse", "molly")
         pins = {"signal": (("v1", signal), ("future", molly))}
-        self.assertEqual(baselines.recover(fp, signal, "signal", pins)["upstream_parent"], signal)
-        self.assertIsNone(baselines.recover(fp, self.base, "signal", pins))
+        self.assertEqual(
+            baselines.recover(fp, signal, "signal", pins, fork_bases=(), repository="signalapp/Signal-Android")["upstream_parent"],
+            signal,
+        )
+        self.assertIsNone(
+            baselines.recover(fp, self.base, "signal", pins, fork_bases=(), repository="signalapp/Signal-Android")
+        )
         # A tagged snapshot is not the same as an explicit integration receipt.
-        with patch.object(baselines, "PINS", {"signal": (("v1", signal),), "molly": ()}):
-            result = grade.analyze(fp, signal, signal)
+        base_cfg = fg_config.load_config()
+        cfg = replace(base_cfg, upstreams={
+            "signal": replace(base_cfg.upstreams["signal"], pins=(fg_config.UpstreamPin("v1", signal),), fork_bases=frozenset()),
+            "molly": replace(base_cfg.upstreams["molly"], pins=(), fork_bases=frozenset()),
+        })
+        result = grade.analyze(fp, signal, signal, config=cfg)
         self.assertEqual(result["grade"], "?")
         self.assertEqual(result["baseline_evidence"]["signal"]["source"], "reachable_release")
+
+    def test_vendored_hashes(self):
+        import verify_vendored
+        config_path = Path(grade.__file__).with_name("fork_grader.toml")
+        self.assertEqual(verify_vendored.verify(config_path), [])
 
     def test_comment_reports_the_track_record_only_when_it_applies(self):
         self.write("A.kt", "one\nhook\ntwo\nthree\n")

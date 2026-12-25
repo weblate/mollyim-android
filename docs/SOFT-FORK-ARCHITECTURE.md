@@ -97,16 +97,28 @@ the report names separately from source rewrites.
 | ? | Missing/insufficient upstream history or an upstream integration PR needing actual resolution review |
 
 A ceiling cannot be compensated for by many small changes elsewhere. Full
-thresholds are in `tooling/ci/rebase_grade.py` and have not yet been calibrated
-for merge gating. S is **not** a promise of future compatibility. Copy detection
-only recognizes identical source blobs, not rewritten clones; semantic API
-coupling and future overlapping lines are not measured. Confidence is low when
-the branch is behind its target or either upstream has fewer than three recorded
-upgrades; the report states which applies. The report deliberately
-makes no behavioral claim based on a successful text merge.
+thresholds are in `tooling/ci/fork_grader.toml` (loaded by the vendored
+canonical fork grader from `0cwa/collie-release-engineering/tools/fork-grader`)
+and have not yet been calibrated for merge gating. S is **not** a promise of
+future compatibility. Copy detection only recognizes identical source blobs, not
+rewritten clones; semantic API coupling and future overlapping lines are not
+measured. Confidence is low when the branch is behind its target or either
+upstream has fewer than three recorded upgrades; the report states which
+applies. The report deliberately makes no behavioral claim based on a
+successful text merge.
+
+Run `python3 tooling/ci/verify_vendored.py` to check vendored script SHA-256
+hashes recorded in `tooling/ci/fork_grader.toml` (pass `--canonical-dir` to
+also compare byte-for-byte with a `collie-release-engineering` checkout).
 
 Use `python3 tooling/ci/rebase_grade.py --base origin/main --head HEAD --json`
-for structured results and `python3 tooling/ci/backtest_rebase_grade.py --history
+for structured results, optionally adding `--waiting-upstream LINEAGE=REF@SHA`
+(or `FORK_GRADER_WAITING_UPSTREAM`) to measure live merge conflicts against a
+waiting upstream commit alongside an ungraded `owned_coupling` summary of
+upstream module imports in added/modified Collie-owned runtime files. Both
+fields are advisory and never change the `shadow-v1` grade.
+
+Use `python3 tooling/ci/backtest_rebase_grade.py --history
 origin/main --per-window 6 --windows 2` for bounded historical replay on a
 trusted full-history checkout. The latter predicts using each accepted PR's
 original target/head and compares disposable Git merge results for the target
@@ -124,7 +136,7 @@ is not a passing result.
 
 Recorded integration parents remain authoritative. When a lineage has no
 recorded integration, the grader may use a reviewed official release commit
-from `tooling/ci/rebase_baselines.py`: the pins are canonical upstream tag
+from `tooling/ci/fork_grader.toml` (loaded by `tooling/ci/rebase_baselines.py`): the pins are canonical upstream tag
 commit identities, and Git must prove ancestry at the PR's origin. Incomparable
 reachable snapshots are ambiguous; absent or future commits are not evidence.
 A reachable release is not proof of the precise imported tree (particularly

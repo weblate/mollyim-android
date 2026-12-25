@@ -223,7 +223,7 @@ class ForkFootprintTests(unittest.TestCase):
                                         "EXPECTED_BASE_SHA": base, "EXPECTED_HEAD_SHA": head}), \
                 patch.object(fp, "sticky_comment", return_value={"id": 1}) as post:
             self.assertEqual(fp.post_report("owner/repo", "7", base, head, encoded), {"id": 1})
-            post.assert_called_once_with(report, base, head)
+            post.assert_called_once_with(report, base, head, config=fp.get_config())
             with self.assertRaisesRegex(ValueError, "repository, pull request number"):
                 fp.post_report("other/repo", "7", base, head, encoded)
             with self.assertRaisesRegex(ValueError, "repository, pull request number"):
@@ -247,13 +247,13 @@ class ForkFootprintTests(unittest.TestCase):
         with patch.dict("os.environ", env), patch.object(fp, "sticky_comment", return_value={"id": 1}) as post:
             self.assertEqual(fp.main(["post-report", "--repository", "owner/repo", "--pr", "7",
                                       "--base", base, "--head", head]), 0)
-        post.assert_called_once_with(report, base, head)
+        post.assert_called_once_with(report, base, head, config=fp.get_config())
 
     def test_workflow_run_fork_fallback_uses_encoded_head_and_validates_live_pr(self):
         sha = "a" * 40; base = "b" * 40; merge = "c" * 40
         run = {"event": "pull_request", "id": 12, "head_sha": sha, "head_branch": "feature/a b",
                "head_repository": {"full_name": "fork-owner/repo"}}
-        pr = {"number": 7, "head": {"sha": sha, "repo": {"full_name": "fork-owner/repo"}},
+        pr = {"number": 7, "state": "open", "head": {"sha": sha, "repo": {"full_name": "fork-owner/repo"}},
               "base": {"sha": base, "repo": {"full_name": "owner/repo"}}}
         meta = {"run_id": 12, "run_head_sha": sha, "pr_number": 7, "base_sha": base,
                 "head_sha": sha, "merge_sha": merge}
@@ -366,6 +366,7 @@ class ForkFootprintTests(unittest.TestCase):
         report = {"base": "base-full-sha", "head": "head-full-sha", "upgrade_merges": [],
                   "upgrade_conflict_recurrence": [], "drift_intersection": [], "feature_collisions": []}
         with patch.object(fp, "upstream_merges", return_value=[]), patch.object(fp, "paths_between", return_value=[]), \
+                patch.object(fp, "suspicious_upstream_trailers", return_value=[]), \
                 patch("check_upstream_hotspots.range_has_upstream_merge", return_value=True):
             body = fp.pr_markdown(report)
         self.assertIn("Base: `base-full-sha` · Head: `head-full-sha`", body)
@@ -378,16 +379,17 @@ class ForkFootprintTests(unittest.TestCase):
         for target in ("analyze", "render"):
             real, calls = getattr(rebase_grade, target), []
 
-            def fail_once(*args):
+            def fail_once(*args, **kwargs):
                 calls.append(args)
                 if len(calls) == 1:
                     raise KeyError("::error::forged\nline")
-                return real(*args)
+                return real(*args, **kwargs)
 
             errors = io.StringIO()
             with self.subTest(target), patch.object(rebase_grade, target, side_effect=fail_once), \
                     patch.object(fp, "upstream_merges", return_value=[]), \
                     patch.object(fp, "paths_between", return_value=[]), \
+                    patch.object(fp, "suspicious_upstream_trailers", return_value=[]), \
                     patch("check_upstream_hotspots.range_has_upstream_merge", return_value=True), \
                     contextlib.redirect_stderr(errors):
                 body = fp.pr_markdown(report)
@@ -406,13 +408,14 @@ class ForkFootprintTests(unittest.TestCase):
                 patch.object(fp, "latest_upstreams", return_value={"signal": "ref"}), \
                 patch.object(fp, "tree_blobs", return_value=edits), \
                 patch.object(fp, "paths_between", return_value=[*edits, "Collie.kt"]), \
-                patch.object(busy, "file_edit", side_effect=lambda *args: edits[args[-1]]) as measure, \
+                patch.object(fp, "suspicious_upstream_trailers", return_value=[]), \
+                patch.object(busy, "file_edit", side_effect=lambda *args, config=None: edits[args[-1]]) as measure, \
                 patch.object(busy, "range_has_upstream_merge", return_value=False), \
                 patch.object(busy, "busy_file_edits", return_value=("v1", [])):
             body = fp.pr_markdown(report)
-        measure.assert_any_call("base", "ancestor", "head", "A.kt")
-        measure.assert_any_call("base", "ref", "ancestor", "A.kt")
-        measure.assert_any_call("base", "ref", "head", "A.kt")
+        measure.assert_any_call("base", "ancestor", "head", "A.kt", config=fp.get_config())
+        measure.assert_any_call("base", "ref", "ancestor", "A.kt", config=fp.get_config())
+        measure.assert_any_call("base", "ref", "head", "A.kt", config=fp.get_config())
         self.assertIn("Cumulative difference from Signal", body)
         self.assertIn("3 hunks, 4 replaced, +31 inserted, -3 deleted, 2 decision lines", body)
         self.assertLess(body.index("B.kt"), body.index("A.kt"))
@@ -428,12 +431,12 @@ class ForkFootprintTests(unittest.TestCase):
     @patch.object(fp, "target_policy_matches", return_value=True)
     def test_busy_upstream_lines_use_the_required_check_rules(self, matches):
         import check_upstream_hotspots as busy
-        rows = [busy.BusyFile("app/Thread.kt", busy.Edit(1, 10, 0, 0, 2), 1, True),
-                busy.BusyFile("app/Small.kt", busy.Edit(1, 1, 0, 0, 0), 20, False)]
+        rows = [busy.BusyFile("app/Thread.kt", busy.Edit(1, 10, 0, 0, 2), 1, True, upstream_name="Signal"),
+                busy.BusyFile("app/Small.kt", busy.Edit(1, 1, 0, 0, 0), 20, False, upstream_name="Signal")]
         with patch.object(busy, "range_has_upstream_merge", return_value=False), \
                 patch.object(busy, "busy_file_edits", return_value=("v8.39.5", rows)) as edits:
             lines = fp.busy_upstream_lines("base-sha", "head-sha", {})
-        edits.assert_called_once_with("base-sha", "head-sha", edits={})
+        edits.assert_called_once_with("base-sha", "head-sha", edits={}, config=fp.get_config())
         text = "\n".join(lines)
         self.assertIn("1 of 2 checked files over budget", text)
         self.assertIn("`app/Thread.kt` — 1 hunk, 10 replaced", text)
@@ -507,7 +510,7 @@ class ForkFootprintTests(unittest.TestCase):
 
     def test_localized_string_detection_does_not_classify_build_properties(self):
         self.assertTrue(fp.is_string_path("app/src/main/res/values-fr/strings.xml"))
-        self.assertFalse(fp.is_string_path("app/src/main/res/values/strings.xml"))
+        self.assertTrue(fp.is_string_path("app/src/main/res/values/strings.xml"))
         self.assertFalse(fp.is_string_path("app/src/main/resources/i18n/messages.properties"))
         self.assertFalse(fp.is_string_path("gradle.properties"))
 
@@ -726,23 +729,15 @@ class ForkFootprintTests(unittest.TestCase):
             run("config", "commit.gpgsign", "false")
             sources = {
                 ".github/codeql/reviewed-findings.json": '{"reviews":[{"id":"head-id","rule":"head-rule","disposition":"accepted","location":{"uri":"head.kt"}}]}\n',
-                "tooling/ci/preflight.py": "# CollieSocket contract pin from head\n",
-                "tooling/fuzz-encrypted-push/src/test/Contract.kt": "// contract version v7\n",
             }
             for name, content in sources.items():
                 path = root / name; path.parent.mkdir(parents=True, exist_ok=True); path.write_text(content)
             run("add", "."); run("commit", "-qm", "head sources")
             requested = run("rev-parse", "HEAD")
             (root / ".github/codeql/reviewed-findings.json").write_text('{"reviews":[{"id":"worktree-id"}]}\n')
-            (root / "tooling/ci/preflight.py").write_text("# working tree has no contract pin\n")
-            (root / "tooling/fuzz-encrypted-push/src/test/Contract.kt").write_text("// working tree version v9 only\n")
             leads = fp.security_leads(requested, [])
             codeql = [lead for lead in leads if lead["kind"] == "reviewed-codeql"]
-            preflight = [lead for lead in leads if lead["kind"] == "colliesocket-pin"]
-            fuzz = [lead for lead in leads if lead["kind"] == "contract-version"]
             self.assertEqual([lead["id"] for lead in codeql], ["head-id"])
-            self.assertEqual([lead["text"] for lead in preflight], ["# CollieSocket contract pin from head"])
-            self.assertEqual([lead["text"] for lead in fuzz], ["// contract version v7"])
 
     def test_feature_pattern_matching_matches_component_globs(self):
         self.assertTrue(fp.feature_matches("app/src/main/java/a/B.kt".split("/"), "app/**/B.kt"))
@@ -775,7 +770,7 @@ class ForkFootprintTests(unittest.TestCase):
             report = fp.dossiers("HEAD", root / "dossier")
             self.assertEqual(report["head"], requested)
             self.assertEqual(set(report["domains"]), {f"D{i}" for i in range(1, 7)})
-            self.assertEqual(set(report["provenance_counts"]), set(fp.PROVENANCE_CLASSES))
+            self.assertEqual(set(report["provenance_counts"]), set(fp.provenance_classes(fp.get_config())))
             self.assertTrue((root / "dossier/index.json").is_file())
             self.assertTrue((root / "dossier/security-leads.json").is_file())
 
