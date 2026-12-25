@@ -56,6 +56,7 @@ import org.signal.storage.keyvalue.KeyValueDataSet
 import org.signal.storage.keyvalue.KeyValuePersistenceException
 import org.signal.storage.keyvalue.KeyValuePersistentStorage
 import org.signal.storage.keyvalue.KeyValueStore
+import org.signal.storage.keyvalue.UiHintValues
 import org.thoughtcrime.securesms.ApplicationContext
 import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.dependencies.AppDependencies
@@ -65,6 +66,7 @@ import org.thoughtcrime.securesms.jobmanager.JsonJobData
 import org.thoughtcrime.securesms.jobs.UnifiedPushControlJob
 import org.thoughtcrime.securesms.jobs.UnifiedPushHealthJob
 import org.thoughtcrime.securesms.keyvalue.AccountValues
+import org.thoughtcrime.securesms.keyvalue.MiscellaneousValues
 import org.thoughtcrime.securesms.keyvalue.SettingsValues
 import org.thoughtcrime.securesms.keyvalue.SettingsValues.ForceWebsocketMode
 import org.thoughtcrime.securesms.keyvalue.SettingsValues.NotificationDeliveryMethod
@@ -86,7 +88,9 @@ import java.util.concurrent.TimeUnit
 @Config(application = Application::class, sdk = [35])
 class UnifiedPushLinkedV4LocalResetTest {
 
-  private val signalStore = MockSignalStoreRule(setOf(AccountValues::class, SettingsValues::class))
+  private val signalStore = MockSignalStoreRule(
+    setOf(AccountValues::class, SettingsValues::class, MiscellaneousValues::class, UiHintValues::class),
+  )
 
   @get:Rule
   val rules: RuleChain = RuleChain.outerRule(LiveDataRule()).around(signalStore)
@@ -127,7 +131,9 @@ class UnifiedPushLinkedV4LocalResetTest {
     every { signalStore.account.aci } returns aci
     every { signalStore.account.isRegistered } returns true
     every { signalStore.account.isLinkedDevice } returns true
+    every { signalStore.account.isPrimaryDevice } returns false
     every { signalStore.account.isUnauthorizedReceived } returns false
+    every { signalStore.misc.isClientDeprecated } returns false
     every { signalStore.account.hasAciIdentityKey() } returns true
     every { signalStore.account.servicePassword } returns "SYNTHETIC-SERVICE-PASSWORD"
     every { signalStore.account.deviceId } returns 2
@@ -553,14 +559,21 @@ class UnifiedPushLinkedV4LocalResetTest {
   }
 
   @Test
-  fun `remove relay access dialog offers explicit local reset only for linked devices`() {
+  fun `remove relay access dialog offers linked local reset or primary websocket switch`() {
     val controller = Robolectric.buildActivity(FragmentActivity::class.java)
     val activity = controller.get()
     activity.setTheme(R.style.Theme_Molly_Material3_Light)
     controller.setup()
     try {
       var resetCount = 0
-      val linkedDialog = buildRemoveRelayAccessDialog(activity, canResetLinkedRelayLocally = true) { resetCount++ }
+      var primarySwitchCount = 0
+      val linkedDialog = buildRemoveRelayAccessDialog(
+        context = activity,
+        canResetLinkedRelayLocally = true,
+        canOpenLinkedDevices = false,
+        onConfirmLinkedReset = { resetCount++ },
+        onConfirmPrimarySwitchToWebSocket = { primarySwitchCount++ },
+      )
       linkedDialog.show()
       val linkedMessage = linkedDialog.findViewById<TextView>(android.R.id.message)!!.text.toString()
       assertEquals(activity.getString(R.string.UnifiedPushSettingsFragment__remove_relay_access_linked_message), linkedMessage)
@@ -575,23 +588,104 @@ class UnifiedPushLinkedV4LocalResetTest {
       linkedDialog.getButton(AlertDialog.BUTTON_NEGATIVE).performClick()
       shadowOf(Looper.getMainLooper()).idle()
       assertEquals(0, resetCount)
+      assertEquals(0, primarySwitchCount)
 
-      val linkedConfirmDialog = buildRemoveRelayAccessDialog(activity, canResetLinkedRelayLocally = true) { resetCount++ }
+      val linkedConfirmDialog = buildRemoveRelayAccessDialog(
+        context = activity,
+        canResetLinkedRelayLocally = true,
+        canOpenLinkedDevices = false,
+        onConfirmLinkedReset = { resetCount++ },
+        onConfirmPrimarySwitchToWebSocket = { primarySwitchCount++ },
+      )
       linkedConfirmDialog.show()
       linkedConfirmDialog.getButton(AlertDialog.BUTTON_POSITIVE).performClick()
       shadowOf(Looper.getMainLooper()).idle()
       assertEquals(1, resetCount)
+      assertEquals(0, primarySwitchCount)
 
-      val primaryDialog = buildRemoveRelayAccessDialog(activity, canResetLinkedRelayLocally = false) { resetCount++ }
+      val primaryDialog = buildRemoveRelayAccessDialog(
+        context = activity,
+        canResetLinkedRelayLocally = false,
+        canOpenLinkedDevices = true,
+        onConfirmLinkedReset = { resetCount++ },
+        onConfirmPrimarySwitchToWebSocket = { primarySwitchCount++ },
+      )
       primaryDialog.show()
       val primaryMessage = primaryDialog.findViewById<TextView>(android.R.id.message)!!.text.toString()
-      assertEquals(activity.getString(R.string.UnifiedPushSettingsFragment__remove_relay_access_message), primaryMessage)
-      primaryDialog.getButton(AlertDialog.BUTTON_POSITIVE).performClick()
+      assertEquals(activity.getString(R.string.UnifiedPushSettingsFragment__remove_relay_access_primary_message), primaryMessage)
+      assertEquals(
+        activity.getString(R.string.UnifiedPushSettingsFragment__remove_relay_access_primary_confirm),
+        primaryDialog.getButton(AlertDialog.BUTTON_POSITIVE).text.toString(),
+      )
+      assertEquals(
+        activity.getString(android.R.string.cancel),
+        primaryDialog.getButton(AlertDialog.BUTTON_NEGATIVE).text.toString(),
+      )
+      primaryDialog.getButton(AlertDialog.BUTTON_NEGATIVE).performClick()
       shadowOf(Looper.getMainLooper()).idle()
-      assertEquals("primary informational dialog must not invoke linked reset", 1, resetCount)
+      assertEquals(1, resetCount)
+      assertEquals(0, primarySwitchCount)
+
+      val primaryConfirmDialog = buildRemoveRelayAccessDialog(
+        context = activity,
+        canResetLinkedRelayLocally = false,
+        canOpenLinkedDevices = true,
+        onConfirmLinkedReset = { resetCount++ },
+        onConfirmPrimarySwitchToWebSocket = { primarySwitchCount++ },
+      )
+      primaryConfirmDialog.show()
+      primaryConfirmDialog.getButton(AlertDialog.BUTTON_POSITIVE).performClick()
+      shadowOf(Looper.getMainLooper()).idle()
+      assertEquals("primary switch dialog must not invoke linked reset", 1, resetCount)
+      assertEquals(1, primarySwitchCount)
+
+      val unavailableDialog = buildRemoveRelayAccessDialog(
+        context = activity,
+        canResetLinkedRelayLocally = false,
+        canOpenLinkedDevices = false,
+        onConfirmLinkedReset = { resetCount++ },
+        onConfirmPrimarySwitchToWebSocket = { primarySwitchCount++ },
+      )
+      unavailableDialog.show()
+      val unavailableMessage = unavailableDialog.findViewById<TextView>(android.R.id.message)!!.text.toString()
+      assertEquals(activity.getString(R.string.UnifiedPushSettingsFragment__remove_relay_access_unavailable_message), unavailableMessage)
+      unavailableDialog.getButton(AlertDialog.BUTTON_POSITIVE).performClick()
+      shadowOf(Looper.getMainLooper()).idle()
+      assertEquals(1, resetCount)
+      assertEquals(1, primarySwitchCount)
     } finally {
       ShadowDialog.getLatestDialog()?.dismiss()
       controller.pause().stop().destroy()
+    }
+  }
+
+  @Test
+  fun `primary device switchDeliveryToWebSocket switches delivery and updates push services`() {
+    every { signalStore.account.isLinkedDevice } returns false
+    every { signalStore.account.isPrimaryDevice } returns true
+    every { signalStore.account.deviceId } returns 1
+
+    val appContext = mockk<ApplicationContext>(relaxed = true)
+    mockkStatic(ApplicationContext::class)
+    mockkObject(LockedPushState)
+    try {
+      every { ApplicationContext.getInstance(application) } returns appContext
+      every { AppDependencies.resetNetwork(true) } returns Unit
+      every { LockedPushState.revokeV4PairingConfirmationForUserChoice(application) } returns Unit
+
+      val viewModel = UnifiedPushSettingsViewModel(application)
+      assertTrue(viewModel.state.value?.canOpenLinkedDevices == true)
+
+      assertTrue(viewModel.switchDeliveryToWebSocket())
+
+      assertEquals(NotificationDeliveryMethod.WEBSOCKET, deliveryMethod)
+      verify(exactly = 1) { LockedPushState.revokeV4PairingConfirmationForUserChoice(application) }
+      verify(exactly = 1) { signalStore.uiHints.setHasPromptedOptimizeDoze(false) }
+      verify(exactly = 1) { appContext.updatePushNotificationServices() }
+      verify(exactly = 1) { AppDependencies.resetNetwork(true) }
+    } finally {
+      unmockkObject(LockedPushState)
+      unmockkStatic(ApplicationContext::class)
     }
   }
 

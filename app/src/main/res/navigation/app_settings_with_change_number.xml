@@ -1257,6 +1257,15 @@
             app:argType="string"
             app:nullable="true"
             android:defaultValue="@null" />
+        <action
+            android:id="@+id/action_notificationUnifiedPushFragment_to_linkDeviceFragment"
+            app:destination="@id/linkDeviceFragment"
+            app:popUpTo="@id/notificationUnifiedPushFragment"
+            app:popUpToInclusive="true"
+            app:enterAnim="@anim/fragment_open_enter"
+            app:exitAnim="@anim/fragment_open_exit"
+            app:popEnterAnim="@anim/fragment_close_enter"
+            app:popExitAnim="@anim/fragment_close_exit" />
     </fragment>
 
     <fragment

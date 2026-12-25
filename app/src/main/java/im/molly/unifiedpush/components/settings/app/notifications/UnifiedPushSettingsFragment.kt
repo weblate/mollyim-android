@@ -12,6 +12,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.DialogFragment
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
+import androidx.navigation.fragment.findNavController
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import im.molly.unifiedpush.enrollment.EnrollmentFile
 import im.molly.unifiedpush.enrollment.PairingTransport
@@ -30,6 +31,7 @@ import org.thoughtcrime.securesms.components.settings.DSLSettingsText
 import org.thoughtcrime.securesms.components.settings.configure
 import org.thoughtcrime.securesms.events.PushServiceEvent
 import org.thoughtcrime.securesms.util.adapter.mapping.MappingAdapter
+import org.thoughtcrime.securesms.util.navigation.safeNavigate
 
 class UnifiedPushSettingsFragment : DSLSettingsFragment(
   R.string.NotificationDeliveryMethod__unifiedpush,
@@ -290,10 +292,17 @@ class UnifiedPushSettingsFragment : DSLSettingsFragment(
   }
 
   private fun showRemoveRelayAccessDialog(state: UnifiedPushSettingsState) {
+    val canOpenLinkedDevices = state.canOpenLinkedDevices
     buildRemoveRelayAccessDialog(
       context = requireContext(),
       canResetLinkedRelayLocally = state.canResetLinkedRelayLocally,
+      canOpenLinkedDevices = canOpenLinkedDevices,
       onConfirmLinkedReset = { viewModel.resetLinkedRelayState() },
+      onConfirmPrimarySwitchToWebSocket = {
+        if (viewModel.switchDeliveryToWebSocket()) {
+          findNavController().safeNavigate(R.id.action_notificationUnifiedPushFragment_to_linkDeviceFragment)
+        }
+      },
     ).show()
   }
 
@@ -435,21 +444,34 @@ class UnifiedPushSettingsFragment : DSLSettingsFragment(
 internal fun buildRemoveRelayAccessDialog(
   context: Context,
   canResetLinkedRelayLocally: Boolean,
+  canOpenLinkedDevices: Boolean = false,
   onConfirmLinkedReset: () -> Unit,
+  onConfirmPrimarySwitchToWebSocket: () -> Unit = {},
 ): AlertDialog {
   val builder = MaterialAlertDialogBuilder(context)
     .setTitle(R.string.UnifiedPushSettingsFragment__remove_relay_access_title)
-  if (canResetLinkedRelayLocally) {
-    builder
-      .setMessage(R.string.UnifiedPushSettingsFragment__remove_relay_access_linked_message)
-      .setPositiveButton(R.string.UnifiedPushSettingsFragment__remove_relay_access_linked_confirm) { _, _ ->
-        onConfirmLinkedReset()
-      }
-      .setNegativeButton(android.R.string.cancel, null)
-  } else {
-    builder
-      .setMessage(R.string.UnifiedPushSettingsFragment__remove_relay_access_message)
-      .setPositiveButton(android.R.string.ok, null)
+  when {
+    canResetLinkedRelayLocally -> {
+      builder
+        .setMessage(R.string.UnifiedPushSettingsFragment__remove_relay_access_linked_message)
+        .setPositiveButton(R.string.UnifiedPushSettingsFragment__remove_relay_access_linked_confirm) { _, _ ->
+          onConfirmLinkedReset()
+        }
+        .setNegativeButton(android.R.string.cancel, null)
+    }
+    canOpenLinkedDevices -> {
+      builder
+        .setMessage(R.string.UnifiedPushSettingsFragment__remove_relay_access_primary_message)
+        .setPositiveButton(R.string.UnifiedPushSettingsFragment__remove_relay_access_primary_confirm) { _, _ ->
+          onConfirmPrimarySwitchToWebSocket()
+        }
+        .setNegativeButton(android.R.string.cancel, null)
+    }
+    else -> {
+      builder
+        .setMessage(R.string.UnifiedPushSettingsFragment__remove_relay_access_unavailable_message)
+        .setPositiveButton(android.R.string.ok, null)
+    }
   }
   return builder.create()
 }
