@@ -70,9 +70,14 @@ public class CreateSvrPinActivity extends PassphraseRequiredActivity {
   }
 
   @Override
+  protected void onPreCreate() {
+    super.onPreCreate();
+    dynamicTheme.onCreate(this);
+  }
+
+  @Override
   public void onCreate(Bundle bundle, boolean ready) {
     super.onCreate(bundle, ready);
-    dynamicTheme.onCreate(this);
 
     CreateSvrPinFragmentArgs arguments = createArguments();
     if (requiresVerification) {

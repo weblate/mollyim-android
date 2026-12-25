@@ -38,9 +38,9 @@ public final class WallpaperImageSelectionActivity extends AppCompatActivity
 
   @Override
   protected void onCreate(@Nullable Bundle savedInstanceState) {
+    dynamicTheme.onCreate(this);
     EdgeToEdge.enable(this);
     super.onCreate(savedInstanceState);
-    dynamicTheme.onCreate(this);
 
     setContentView(R.layout.wallpaper_image_selection_activity);
 

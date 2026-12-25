@@ -61,6 +61,19 @@ class ActivityThemeCoverageTest {
   }
 
   @Test
+  fun `no manifest activity uses hardcoded LightRegistrationTheme`() {
+    val lightRegistration = appActivities()
+      .filter { it.themeResource == R.style.TextSecure_LightRegistrationTheme }
+      .map { it.name }
+
+    assertEquals(
+      "Use Signal.DayNight.Registration in AndroidManifest.xml so dark mode does not lock a light windowBackground into DecorView",
+      emptyList<String>(),
+      lightRegistration
+    )
+  }
+
+  @Test
   fun `a screen that sets no theme gets the chosen palette`() {
     ThemePalettes.setStoredId(context, "teal_vibrant")
 
