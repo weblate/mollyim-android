@@ -5,9 +5,11 @@
 
 package org.thoughtcrime.securesms.donate
 
+import android.animation.ValueAnimator
 import androidx.annotation.DrawableRes
 import androidx.annotation.VisibleForTesting
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
@@ -62,12 +64,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.graphicsLayer
@@ -82,6 +86,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -245,8 +250,8 @@ private fun Hero(progress: DonateProgress?, onClose: () -> Unit) {
 
       Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        modifier = Modifier.align(Alignment.CenterHorizontally).widthIn(max = MAX_CONTENT_WIDTH).fillMaxWidth().padding(start = 24.dp, end = 20.dp)
+        horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
+        modifier = Modifier.align(Alignment.CenterHorizontally).widthIn(max = MAX_CONTENT_WIDTH).fillMaxWidth().padding(horizontal = 24.dp)
       ) {
         if (progress != null) {
           val locale = LocalConfiguration.current.locales[0]
@@ -263,10 +268,9 @@ private fun Hero(progress: DonateProgress?, onClose: () -> Unit) {
               color = content
             )
           }
-        } else {
-          Spacer(modifier = Modifier.weight(1f))
         }
-        Dog(modifier = Modifier.size(140.dp).perkUp())
+        // Account for the space above the digits so the artwork centers on the visible text.
+        Dog(modifier = Modifier.padding(top = 8.dp).size(132.dp).perkUp())
       }
     }
   }
@@ -275,15 +279,46 @@ private fun Hero(progress: DonateProgress?, onClose: () -> Unit) {
 /** A single tilt and spring back, leaving the artwork at its original size and angle. */
 @Composable
 private fun Modifier.perkUp(): Modifier {
+  if (!ValueAnimator.areAnimatorsEnabled()) return this
+
   val tilt = remember { Animatable(1f) }
+  val sparkle = remember { Animatable(0f) }
   LaunchedEffect(Unit) {
     tilt.animateTo(0f, spring(dampingRatio = 0.5f, stiffness = 90f))
   }
-  return graphicsLayer {
+  LaunchedEffect(Unit) {
+    sparkle.animateTo(1f, tween(durationMillis = 850, easing = LinearEasing))
+  }
+  return drawWithContent {
+    drawContent()
+    val time = sparkle.value
+    drawSparkle(time, 0.86f, 0.18f, 10.dp.toPx())
+    drawSparkle(time - 0.16f, 0.98f, 0.28f, 5.dp.toPx())
+    drawSparkle(time - 0.30f, 0.05f, 0.66f, 7.dp.toPx())
+  }.graphicsLayer {
     rotationZ = 16f * tilt.value
     scaleX = 1f - 0.16f * tilt.value
     scaleY = scaleX
   }
+}
+
+private fun DrawScope.drawSparkle(time: Float, x: Float, y: Float, radius: Float) {
+  if (time <= 0f || time >= 0.7f) return
+  val progress = time / 0.7f
+  val shine = 4f * progress * (1f - progress)
+  val r = radius * shine
+  val cx = size.width * x
+  val cy = size.height * y - 10.dp.toPx() * progress
+  val star = Path().apply {
+    moveTo(cx, cy - r)
+    quadraticTo(cx + r * 0.12f, cy - r * 0.12f, cx + r, cy)
+    quadraticTo(cx + r * 0.12f, cy + r * 0.12f, cx, cy + r)
+    quadraticTo(cx - r * 0.12f, cy + r * 0.12f, cx - r, cy)
+    quadraticTo(cx - r * 0.12f, cy - r * 0.12f, cx, cy - r)
+    close()
+  }
+  drawPath(star, Color(0xFFDC7814), alpha = shine, style = Stroke(1.5.dp.toPx()))
+  drawPath(star, Color.White, alpha = shine)
 }
 
 /** Use the Stable store icon even when the launcher is branded for TrailBlazer. */
@@ -472,7 +507,7 @@ private fun AfterDonation(
     BackButton(tint = MaterialTheme.colorScheme.onBackground, onClose = onClose, modifier = Modifier.align(Alignment.Start).padding(start = 4.dp, top = 8.dp))
     Column(
       horizontalAlignment = Alignment.CenterHorizontally,
-      modifier = Modifier.widthIn(max = MAX_CONTENT_WIDTH).padding(horizontal = 28.dp, vertical = 24.dp)
+      modifier = Modifier.widthIn(max = MAX_CONTENT_WIDTH).padding(24.dp)
     ) {
       Box {
         Dog(modifier = Modifier.padding(horizontal = 24.dp).size(200.dp))
@@ -501,7 +536,7 @@ private fun AfterDonation(
       )
       Text(
         text = body,
-        style = MaterialTheme.typography.bodyLarge,
+        style = MaterialTheme.typography.bodyLarge.copy(lineBreak = LineBreak.Heading),
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         textAlign = TextAlign.Center,
         modifier = Modifier.padding(top = 12.dp, bottom = 32.dp)
