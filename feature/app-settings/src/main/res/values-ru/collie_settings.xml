@@ -6,7 +6,7 @@
     <string name="CollieSettings__swipe_to_archive_description">Смахните чат в списке, чтобы переместить его в «Архив чатов».</string>
     <string name="CollieSettings__hardening">Усиленная защита</string>
     <string name="CollieSettings__isolate_media_decoding">Изоляция декодирования медиа</string>
-    <string name="CollieSettings__isolate_media_decoding_description">Декодировать статичные изображения в изолированном процессе вне основного приложения. Охватывает миниатюры в чатах, аватары и предпросмотры Glide с небольшой задержкой при первой загрузке. Превью HEIC и AVIF при этом не загружаются; полноэкранное масштабирование, анимации, видео и аудио используют стандартные декодеры.</string>
+    <string name="CollieSettings__isolate_media_decoding_description">Декодировать предпросмотры статичных изображений и аватары в изолированном процессе. Добавляет небольшую задержку при первой загрузке; превью HEIC/AVIF не загружаются, а полноэкранное масштабирование, анимации, аудио и видео по-прежнему используют стандартные декодеры.</string>
     <string name="CollieSettings__deleted_message_cleanup">Очистка данных удалённых сообщений</string>
     <string name="CollieSettings__deleted_message_cleanup_description">Очищать локальный журнал базы данных и поисковый индекс Collie вскоре после удаления или истечения сообщений, чтобы оставшиеся зашифрованные данные не хранились до перезаписи. Не влияет на существующие резервные копии и другие устройства.</string>
     <string name="UsbLockSettings__title">Блокировка по USB</string>

@@ -6,7 +6,7 @@
     <string name="CollieSettings__swipe_to_archive_description">ئارخىپلانغان پاراڭلارغا يۆتكەش ئۈچۈن پاراڭ تىزىملىكىدىكى پاراڭنى سۈرۈڭ.</string>
     <string name="CollieSettings__hardening">كۈچەيتىش</string>
     <string name="CollieSettings__isolate_media_decoding">ۋاسىتە يېشىشنى يەكلەش</string>
-    <string name="CollieSettings__isolate_media_decoding_description">ھەرىكەتسىز سۈرەتلەرنى ئاساسىي ئەپ سىرتىدىكى يەكلەنگەن مۇھىت جەريانىدا يېشىدۇ. پاراڭ كىچىك سۈرەتلىرى، ئارخىپ سۈرەتلىرى ۋە Glide سۈرەت ئالدىن كۆرۈنۈشلىرىگە قوللىنىلىدۇ؛ تۇنجى يۈكلىگەندە ئازراق كېچىكىدۇ. ئوچۇق تۇرغاندا HEIC ۋە AVIF ئالدىن كۆرۈنۈشلىرى يۈكلەنمەيدۇ؛ پۈتۈن ئېكراندا چوڭايتىش، جانلاندۇرمىلار ۋە سىن ياكى ئاۋاز قويۇش يەنىلا ئۆلچەملىك يەشكۈچلەرنى ئىشلىتىدۇ.</string>
+    <string name="CollieSettings__isolate_media_decoding_description">ھەرىكەتسىز سۈرەت ئالدىن كۆرۈنۈشلىرى ۋە ئارخىپ سۈرەتلىرىنى يەكلەنگەن جەرياندا يېشىدۇ. تۇنجى يۈكلىگەندە ئازراق كېچىكىدۇ؛ HEIC/AVIF ئالدىن كۆرۈنۈشلىرى يۈكلەنمەيدۇ، پۈتۈن ئېكراندا چوڭايتىش، جانلاندۇرمىلار، ئاۋاز ۋە سىن يەنىلا ئۆلچەملىك يەشكۈچلەرنى ئىشلىتىدۇ.</string>
     <string name="CollieSettings__deleted_message_cleanup">ئۆچۈرۈلگەن ئۇچۇر سانلىق مەلۇماتلىرىنى تازىلاش</string>
     <string name="CollieSettings__deleted_message_cleanup_description">ئۇچۇرلار ئۆچۈرۈلگەندىن ياكى ۋاقتى توشقاندىن كېيىن، قالدۇق شىفىرلانغان سانلىق مەلۇماتلار ئۈستىگە يېزىلغۇچە ساقلىنىپ قالماسلىقى ئۈچۈن Collie نىڭ يەرلىك ساندان خاتىرىسى ۋە ئىزدەش مۇندەرىجىسىنى تېز تازىلايدۇ. مەۋجۇت زاپاسلار ياكى باشقا ئۈسكۈنىلەرگە تەسىر قىلمايدۇ.</string>
     <string name="UsbLockSettings__title">USB قۇلۇپى</string>

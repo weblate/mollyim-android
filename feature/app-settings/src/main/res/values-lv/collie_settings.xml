@@ -6,7 +6,7 @@
     <string name="CollieSettings__swipe_to_archive_description">Pavelciet sarunu sarakstā, lai pārvietotu to uz Arhivētajām sarunām.</string>
     <string name="CollieSettings__hardening">Pastiprināta aizsardzība</string>
     <string name="CollieSettings__isolate_media_decoding">Izolēt multivides dekodēšanu</string>
-    <string name="CollieSettings__isolate_media_decoding_description">Dekodēt nekustīgus attēlus izolētā smilškastes procesā ārpus galvenās lietotnes. Aptver sarunu sīktēlus, profila attēlus un Glide priekšskatījumus ar nelielu aizkavi pirmajā ielādē. Kamēr ieslēgts, HEIC un AVIF priekšskatījumi neielādējas; pilnekrāna tālummaiņa, animācijas un video vai audio atskaņošana joprojām izmanto standarta dekodētājus.</string>
+    <string name="CollieSettings__isolate_media_decoding_description">Dekodēt nekustīgu attēlu priekšskatījumus un profila attēlus izolētā procesā. Rada nelielu pirmās ielādes aizkavi; HEIC/AVIF priekšskatījumi neielādējas, bet pilnekrāna tālummaiņa, animācijas, audio un video joprojām izmanto standarta dekodētājus.</string>
     <string name="CollieSettings__deleted_message_cleanup">Iztīrīt dzēsto ziņu datus</string>
     <string name="CollieSettings__deleted_message_cleanup_description">Drīz pēc ziņu dzēšanas vai termiņa beigām iztīrīt Collie vietējās datubāzes žurnālu un meklēšanas indeksu, lai atlikušie šifrētie dati netiktu glabāti līdz pārrakstīšanai. Neietekmē esošās rezerves kopijas vai citas ierīces.</string>
     <string name="UsbLockSettings__title">USB bloķēšana</string>

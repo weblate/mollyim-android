@@ -6,7 +6,7 @@
     <string name="CollieSettings__swipe_to_archive_description">Svaidhpeáil comhrá i liosta na gcomhráite chun é a bhogadh chuig Comhráite cartlannaithe.</string>
     <string name="CollieSettings__hardening">Cosaint bhreise</string>
     <string name="CollieSettings__isolate_media_decoding">Aonraigh díchódú meán</string>
-    <string name="CollieSettings__isolate_media_decoding_description">Díchódaigh íomhánna statacha i bpróiseas bosca gainimh aonraithe lasmuigh den phríomhaip. Clúdaíonn sé mionsamhlacha comhrá, abhatáir agus réamhamhairc íomhánna Glide, le moill bheag ar an gcéad lódáil. Ní lódáiltear réamhamhairc HEIC agus AVIF fad a bhíonn sé cumasaithe; úsáideann zúmáil lánscáileáin, beochana agus seinm físe nó fuaime díchódóirí caighdeánacha fós.</string>
+    <string name="CollieSettings__isolate_media_decoding_description">Díchódaigh réamhamhairc íomhánna statacha agus abhatáir i bpróiseas aonraithe. Cuireann sé moill bheag ar an gcéad lódáil; ní lódáilfear réamhamhairc HEIC/AVIF, agus úsáideann zúmáil lánscáileáin, beochana, fuaim agus físeáin díchódóirí caighdeánacha fós.</string>
     <string name="CollieSettings__deleted_message_cleanup">Glan sonraí teachtaireachtaí scriosta</string>
     <string name="CollieSettings__deleted_message_cleanup_description">Folmhaigh loga an bhunachair sonraí áitiúil agus innéacs cuardaigh Collie go luath tar éis do theachtaireachtaí a bheith scriosta nó imithe in éag, ionas nach gcoimeádfar sonraí criptithe fágtha go dtí go bhforscríobhtar iad. Ní dhéanann sé seo difear do chúltacaí reatha ná do ghléasanna eile.</string>
     <string name="UsbLockSettings__title">Glas USB</string>

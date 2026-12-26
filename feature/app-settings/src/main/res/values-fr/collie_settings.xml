@@ -6,7 +6,7 @@
     <string name="CollieSettings__swipe_to_archive_description">Glissez une conversation dans la liste pour la déplacer vers les archives.</string>
     <string name="CollieSettings__hardening">Sécurité renforcée</string>
     <string name="CollieSettings__isolate_media_decoding">Isoler le décodage des médias</string>
-    <string name="CollieSettings__isolate_media_decoding_description">Décode les images fixes dans un processus isolé hors de l’appli principale. Couvre les miniatures, avatars et aperçus Glide, avec un léger délai au premier chargement. Les aperçus HEIC et AVIF ne se chargent pas tant que cette option est active ; le zoom plein écran, les animations et la lecture vidéo ou audio utilisent toujours les décodeurs standard.</string>
+    <string name="CollieSettings__isolate_media_decoding_description">Décode les aperçus d’images fixes et les avatars dans un processus isolé. Ajoute un léger délai au premier chargement ; les aperçus HEIC/AVIF ne se chargent pas, et le zoom plein écran, les animations, l’audio et la vidéo utilisent toujours les décodeurs standard.</string>
     <string name="CollieSettings__deleted_message_cleanup">Nettoyer les données supprimées</string>
     <string name="CollieSettings__deleted_message_cleanup_description">Vide le journal de la base de données locale et l’index de recherche de Collie peu après la suppression ou l’expiration de messages, afin que les données chiffrées résiduelles ne restent pas jusqu’à leur écrasement. N’affecte pas les sauvegardes existantes ni les autres appareils.</string>
     <string name="UsbLockSettings__title">Verrouillage USB</string>

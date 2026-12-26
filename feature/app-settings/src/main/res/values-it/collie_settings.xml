@@ -6,7 +6,7 @@
     <string name="CollieSettings__swipe_to_archive_description">Scorri una chat nell’elenco per spostarla in Chat archiviate.</string>
     <string name="CollieSettings__hardening">Protezione avanzata</string>
     <string name="CollieSettings__isolate_media_decoding">Isola decodifica media</string>
-    <string name="CollieSettings__isolate_media_decoding_description">Decodifica le immagini statiche in un processo sandbox isolato fuori dall’app principale. Riguarda miniature chat, avatar e anteprime Glide, con un lieve ritardo al primo caricamento. Le anteprime HEIC e AVIF non si caricano mentre è attivo; zoom a schermo intero, animazioni e riproduzione audio/video usano i decoder standard.</string>
+    <string name="CollieSettings__isolate_media_decoding_description">Decodifica anteprime di immagini statiche e avatar in un processo isolato. Aggiunge un lieve ritardo al primo caricamento; le anteprime HEIC/AVIF non si caricano e zoom a schermo intero, animazioni, audio e video usano i decoder standard.</string>
     <string name="CollieSettings__deleted_message_cleanup">Pulizia dati messaggi eliminati</string>
     <string name="CollieSettings__deleted_message_cleanup_description">Svuota il registro del database locale e l’indice di ricerca di Collie subito dopo l’eliminazione o la scadenza dei messaggi, così i dati cifrati residui non restano finché non vengono sovrascritti. Non influisce sui backup esistenti o su altri dispositivi.</string>
     <string name="UsbLockSettings__title">Blocco USB</string>

@@ -6,7 +6,7 @@
     <string name="CollieSettings__swipe_to_archive_description">チャット一覧でチャットをスワイプして「アーカイブ済みのチャット」に移動します。</string>
     <string name="CollieSettings__hardening">セキュリティ強化</string>
     <string name="CollieSettings__isolate_media_decoding">メディアデコードの分離</string>
-    <string name="CollieSettings__isolate_media_decoding_description">静止画をメインアプリ外の分離サンドボックスプロセスでデコードします。チャットのサムネイル、アバター、Glide画像プレビューが対象で、初回読み込みが少し遅くなります。有効中はHEICとAVIFのプレビューは読み込まれず、全画面ズーム、アニメーション、動画・音声の再生には標準デコーダーが使われます。</string>
+    <string name="CollieSettings__isolate_media_decoding_description">静止画のプレビューとアバターを分離されたプロセスでデコードします。初回読み込みが少し遅くなります。HEIC/AVIFプレビューは読み込まれず、全画面ズーム、アニメーション、音声、動画は引き続き標準デコーダーを使います。</string>
     <string name="CollieSettings__deleted_message_cleanup">消去済みメッセージのデータを整理</string>
     <string name="CollieSettings__deleted_message_cleanup_description">メッセージの削除や期限切れの直後にCollieのローカルデータベースログと検索インデックスを整理し、残った暗号化データが上書きされるまで保持されないようにします。既存のバックアップや他の端末には影響しません。</string>
     <string name="UsbLockSettings__title">USBロック</string>

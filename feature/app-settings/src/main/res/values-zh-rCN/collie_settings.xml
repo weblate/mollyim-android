@@ -6,7 +6,7 @@
     <string name="CollieSettings__swipe_to_archive_description">在聊天列表中滑动聊天即可将其移至“已存档聊天”。</string>
     <string name="CollieSettings__hardening">安全强化</string>
     <string name="CollieSettings__isolate_media_decoding">隔离媒体解码</string>
-    <string name="CollieSettings__isolate_media_decoding_description">在主应用之外的独立沙盒进程中解码静态图片，覆盖聊天缩略图、头像和 Glide 图片预览，首次加载会有轻微延迟。开启期间不会加载 HEIC 和 AVIF 预览；全屏缩放、动图以及视频或音频播放仍使用标准解码器。</string>
+    <string name="CollieSettings__isolate_media_decoding_description">在隔离进程中解码静态图片预览和头像。首次加载会有轻微延迟；HEIC/AVIF 预览无法加载，全屏缩放、动画、音频和视频仍使用标准解码器。</string>
     <string name="CollieSettings__deleted_message_cleanup">清理已删除消息数据</string>
     <string name="CollieSettings__deleted_message_cleanup_description">在消息删除或过期后尽快清理 Collie 的本地数据库日志和搜索索引，避免残留的加密数据一直保留到被覆盖。不影响现有备份或其他设备。</string>
     <string name="UsbLockSettings__title">USB 锁定</string>

@@ -6,7 +6,7 @@
     <string name="CollieSettings__swipe_to_archive_description">Svep en chatt i chattlistan för att flytta den till Arkiverade chattar.</string>
     <string name="CollieSettings__hardening">Förstärkt skydd</string>
     <string name="CollieSettings__isolate_media_decoding">Isolera mediaavkodning</string>
-    <string name="CollieSettings__isolate_media_decoding_description">Avkoda stillbilder i en isolerad sandlådeprocess utanför huvudappen. Gäller chattminiatyrer, profilbilder och bildförhandsgranskningar i Glide, med en liten fördröjning första gången de laddas. HEIC- och AVIF-förhandsgranskningar laddas inte medan detta är på; helskärmszoom, animeringar samt video- och ljuduppspelning använder fortfarande standardavkodare.</string>
+    <string name="CollieSettings__isolate_media_decoding_description">Avkoda förhandsgranskningar av stillbilder och profilbilder i en isolerad process. Ger en liten fördröjning vid första inläsningen; HEIC/AVIF-förhandsgranskningar laddas inte, och helskärmszoom, animeringar, ljud och video använder fortfarande standardavkodare.</string>
     <string name="CollieSettings__deleted_message_cleanup">Rensa data från raderade meddelanden</string>
     <string name="CollieSettings__deleted_message_cleanup_description">Töm Collies lokala databaslogg och sökindex kort efter att meddelanden tas bort eller löper ut, så att överbliven krypterad data inte sparas tills den skrivs över. Påverkar inte befintliga säkerhetskopior eller andra enheter.</string>
     <string name="UsbLockSettings__title">USB-lås</string>

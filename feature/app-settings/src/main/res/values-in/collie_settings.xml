@@ -6,7 +6,7 @@
     <string name="CollieSettings__swipe_to_archive_description">Geser obrolan di daftar obrolan untuk memindahkannya ke Obrolan terarsip.</string>
     <string name="CollieSettings__hardening">Penguatan keamanan</string>
     <string name="CollieSettings__isolate_media_decoding">Isolasi dekode media</string>
-    <string name="CollieSettings__isolate_media_decoding_description">Dekode gambar diam di proses sandbox terisolasi di luar aplikasi utama. Mencakup gambar mini obrolan, avatar, dan pratinjau gambar Glide, dengan sedikit jeda saat pertama kali dimuat. Pratinjau HEIC dan AVIF tidak dimuat saat aktif; perbesaran layar penuh, animasi, serta pemutaran video atau audio tetap memakai dekoder standar.</string>
+    <string name="CollieSettings__isolate_media_decoding_description">Dekode pratinjau gambar diam dan avatar di proses terisolasi. Menambah sedikit jeda saat pertama dimuat; pratinjau HEIC/AVIF tidak dimuat, dan perbesaran layar penuh, animasi, audio, serta video tetap memakai dekoder standar.</string>
     <string name="CollieSettings__deleted_message_cleanup">Bersihkan data pesan terhapus</string>
     <string name="CollieSettings__deleted_message_cleanup_description">Kosongkan log basis data lokal dan indeks pencarian Collie segera setelah pesan dihapus atau kedaluwarsa, agar sisa data terenkripsi tidak tersimpan hingga tertimpa. Tidak memengaruhi cadangan yang ada atau perangkat lain.</string>
     <string name="UsbLockSettings__title">Kunci USB</string>

@@ -6,7 +6,7 @@
     <string name="CollieSettings__swipe_to_archive_description">Wische einen Chat in der Chatliste, um ihn nach „Archivierte Chats“ zu verschieben.</string>
     <string name="CollieSettings__hardening">Absicherung</string>
     <string name="CollieSettings__isolate_media_decoding">Mediendekodierung isolieren</string>
-    <string name="CollieSettings__isolate_media_decoding_description">Dekodiert Standbilder in einer isolierten Sandbox außerhalb der Haupt-App. Gilt für Chat-Vorschaubilder, Avatare und Glide-Bildvorschauen mit einer kurzen Verzögerung beim ersten Laden. HEIC- und AVIF-Vorschauen laden dabei nicht; Vollbild-Zoom, Animationen sowie Video- oder Audiowiedergabe nutzen weiterhin Standard-Decoder.</string>
+    <string name="CollieSettings__isolate_media_decoding_description">Dekodiert Standbild-Vorschauen und Avatare in einem isolierten Prozess. Fügt beim ersten Laden eine kurze Verzögerung hinzu; HEIC-/AVIF-Vorschauen laden nicht, und Vollbild-Zoom, Animationen, Audio und Video nutzen weiter Standard-Decoder.</string>
     <string name="CollieSettings__deleted_message_cleanup">Daten gelöschter Nachrichten bereinigen</string>
     <string name="CollieSettings__deleted_message_cleanup_description">Leert das lokale Datenbankprotokoll und den Suchindex von Collie kurz nach dem Löschen oder Ablaufen von Nachrichten, damit verbleibende verschlüsselte Daten nicht bis zum Überschreiben erhalten bleiben. Bestehende Backups und andere Geräte bleiben unberührt.</string>
     <string name="UsbLockSettings__title">USB-Sperre</string>

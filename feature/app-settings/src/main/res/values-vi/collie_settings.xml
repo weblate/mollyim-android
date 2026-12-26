@@ -6,7 +6,7 @@
     <string name="CollieSettings__swipe_to_archive_description">Vuốt cuộc trò chuyện trong danh sách để chuyển vào Đã lưu trữ.</string>
     <string name="CollieSettings__hardening">Tăng cường bảo mật</string>
     <string name="CollieSettings__isolate_media_decoding">Cô lập giải mã ảnh</string>
-    <string name="CollieSettings__isolate_media_decoding_description">Giải mã ảnh tĩnh trong tiến trình cô lập tách khỏi ứng dụng chính. Áp dụng cho ảnh thu nhỏ, ảnh đại diện và ảnh xem trước Glide, có thể hơi chậm ở lần tải đầu. Ảnh xem trước HEIC và AVIF sẽ không tải khi bật; phóng to toàn màn hình, ảnh động, video và âm thanh vẫn dùng bộ giải mã thông thường.</string>
+    <string name="CollieSettings__isolate_media_decoding_description">Giải mã ảnh tĩnh xem trước và ảnh đại diện trong tiến trình cô lập. Gây trễ nhẹ ở lần tải đầu; ảnh xem trước HEIC/AVIF sẽ không tải, còn phóng to toàn màn hình, ảnh động, âm thanh và video vẫn dùng bộ giải mã chuẩn.</string>
     <string name="CollieSettings__deleted_message_cleanup">Dọn dữ liệu tin nhắn đã xóa</string>
     <string name="CollieSettings__deleted_message_cleanup_description">Dọn nhật ký cơ sở dữ liệu cục bộ và chỉ mục tìm kiếm của Collie ngay sau khi tin nhắn bị xóa hoặc hết hạn, để dữ liệu mã hóa còn sót lại không bị giữ cho đến khi ghi đè. Không ảnh hưởng đến bản sao lưu hiện có hoặc thiết bị khác.</string>
     <string name="UsbLockSettings__title">Khóa USB</string>

@@ -6,7 +6,7 @@
     <string name="CollieSettings__swipe_to_archive_description">Llisca un xat a la llista de xats per moure\'l a Xats arxivats.</string>
     <string name="CollieSettings__hardening">Seguretat reforçada</string>
     <string name="CollieSettings__isolate_media_decoding">Aïlla la descodificació multimèdia</string>
-    <string name="CollieSettings__isolate_media_decoding_description">Descodifica imatges estàtiques en un procés aïllat fora de l\'app principal. Cobreix miniatures, avatars i previsualitzacions de Glide, amb un petit retard en la primera càrrega. Les previsualitzacions HEIC i AVIF no carreguen mentre està activat; el zoom a pantalla completa, les animacions i el vídeo o àudio continuen fent servir els descodificadors estàndard.</string>
+    <string name="CollieSettings__isolate_media_decoding_description">Descodifica previsualitzacions d\'imatges estàtiques i avatars en un procés aïllat. Afegeix un petit retard inicial; les previsualitzacions HEIC/AVIF no es carreguen, i el zoom a pantalla completa, les animacions, l\'àudio i el vídeo usen descodificadors estàndard.</string>
     <string name="CollieSettings__deleted_message_cleanup">Neteja les dades de missatges esborrats</string>
     <string name="CollieSettings__deleted_message_cleanup_description">Buida el registre de la base de dades local i l’índex de cerca de Collie poc després que els missatges s’esborrin o caduquin, perquè les dades xifrades restants no es mantinguin fins que se sobreescriguin. No afecta les còpies de seguretat existents ni altres dispositius.</string>
     <string name="UsbLockSettings__title">Bloqueig USB</string>

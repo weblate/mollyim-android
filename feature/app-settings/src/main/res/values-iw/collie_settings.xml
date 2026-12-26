@@ -6,7 +6,7 @@
     <string name="CollieSettings__swipe_to_archive_description">החלקת צ׳אט ברשימת הצ׳אטים מעבירה אותו לצ׳אטים שבארכיון.</string>
     <string name="CollieSettings__hardening">הגנה מוגברת</string>
     <string name="CollieSettings__isolate_media_decoding">בידוד פענוח מדיה</string>
-    <string name="CollieSettings__isolate_media_decoding_description">פענוח תמונות סטטיות בתהליך מבודד (sandbox) מחוץ לאפליקציה הראשית. כולל תמונות ממוזערות בצ׳אטים, אווטארים ותצוגות מקדימות של Glide, עם השהיה קצרה בטעינה הראשונה. תצוגות מקדימות של HEIC ו־AVIF אינן נטענות כשהגדרה זו פועלת; זום במסך מלא, אנימציות והשמעת וידאו או שמע ממשיכים להשתמש במפענחים הרגילים.</string>
+    <string name="CollieSettings__isolate_media_decoding_description">פענוח תצוגות מקדימות של תמונות סטטיות ואווטארים בתהליך מבודד. מוסיף השהיה קצרה בטעינה הראשונה; תצוגות מקדימות של HEIC/AVIF לא ייטענו, וזום במסך מלא, אנימציות, שמע ווידאו עדיין משתמשים במפענחים הרגילים.</string>
     <string name="CollieSettings__deleted_message_cleanup">ניקוי נתוני הודעות שנמחקו</string>
     <string name="CollieSettings__deleted_message_cleanup_description">ניקוי יומן מסד הנתונים המקומי ואינדקס החיפוש של Collie זמן קצר לאחר שהודעות נמחקות או שפג תוקפן, כדי שנתונים מוצפנים שנותרו לא יישמרו עד לשכתובם. לא משפיע על גיבויים קיימים או על מכשירים אחרים.</string>
     <string name="UsbLockSettings__title">נעילת USB</string>

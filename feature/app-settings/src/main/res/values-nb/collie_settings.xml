@@ -6,7 +6,7 @@
     <string name="CollieSettings__swipe_to_archive_description">Sveip en samtale i samtalelisten for å flytte den til Arkiverte samtaler.</string>
     <string name="CollieSettings__hardening">Ekstra sikkerhet</string>
     <string name="CollieSettings__isolate_media_decoding">Isoler mediedekoding</string>
-    <string name="CollieSettings__isolate_media_decoding_description">Dekod stillbilder i en isolert sandkasseprosess utenfor hovedappen. Dekker miniatyrbilder i samtaler, profilbilder og Glide-bildeforhåndsvisninger, med en liten forsinkelse ved første lasting. HEIC- og AVIF-forhåndsvisninger lastes ikke mens dette er på; fullskjermzoom, animasjoner og video- eller lydavspilling bruker fortsatt vanlige dekodere.</string>
+    <string name="CollieSettings__isolate_media_decoding_description">Dekod forhåndsvisninger av stillbilder og profilbilder i en isolert prosess. Gir en liten forsinkelse ved første lasting; HEIC/AVIF-forhåndsvisninger lastes ikke, og fullskjermzoom, animasjoner, lyd og video bruker fortsatt standarddekodere.</string>
     <string name="CollieSettings__deleted_message_cleanup">Rydd opp slettede meldingsdata</string>
     <string name="CollieSettings__deleted_message_cleanup_description">Tøm Collies lokale databaselogg og søkeindeks kort tid etter at meldinger slettes eller utløper, slik at gjenværende krypterte data ikke lagres til de overskrives. Påvirker ikke eksisterende sikkerhetskopier eller andre enheter.</string>
     <string name="UsbLockSettings__title">USB-lås</string>

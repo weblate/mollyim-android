@@ -6,7 +6,7 @@
     <string name="CollieSettings__swipe_to_archive_description">Glisează o conversație în listă pentru a o muta în Conversații arhivate.</string>
     <string name="CollieSettings__hardening">Protecție sporită</string>
     <string name="CollieSettings__isolate_media_decoding">Izolează decodarea media</string>
-    <string name="CollieSettings__isolate_media_decoding_description">Decodează imaginile statice într-un proces izolat, separat de aplicația principală. Acoperă miniaturile, avatarele și previzualizările Glide, cu o mică întârziere la prima încărcare. Previzualizările HEIC și AVIF nu se încarcă când opțiunea e activă; mărirea pe tot ecranul, animațiile și redarea video/audio folosesc decodoarele standard.</string>
+    <string name="CollieSettings__isolate_media_decoding_description">Decodează previzualizările imaginilor statice și avatarele într-un proces izolat. Adaugă o mică întârziere la prima încărcare; previzualizările HEIC/AVIF nu se încarcă, iar mărirea pe tot ecranul, animațiile, audio și video folosesc în continuare decodoarele standard.</string>
     <string name="CollieSettings__deleted_message_cleanup">Curăță datele mesajelor șterse</string>
     <string name="CollieSettings__deleted_message_cleanup_description">Golește jurnalul bazei de date locale și indexul de căutare al Collie la scurt timp după ștergerea sau expirarea mesajelor, astfel încât datele criptate rămase să nu fie păstrate până la suprascriere. Nu afectează backup-urile existente sau alte dispozitive.</string>
     <string name="UsbLockSettings__title">Blocare USB</string>

@@ -6,7 +6,7 @@
     <string name="CollieSettings__swipe_to_archive_description">Превуците ћаскање на листи да га преместите у Архивирана ћаскања.</string>
     <string name="CollieSettings__hardening">Појачана заштита</string>
     <string name="CollieSettings__isolate_media_decoding">Изолуј декодирање медија</string>
-    <string name="CollieSettings__isolate_media_decoding_description">Декодира непокретне слике у изолованом заштићеном процесу ван главне апликације. Обухвата сличице у ћаскању, аватаре и Glide прегледе слика, уз мало кашњење при првом учитавању. HEIC и AVIF прегледи се не учитавају док је ово укључено; увећање преко целог екрана, анимације и репродукција видеа или звука и даље користе стандардне декодере.</string>
+    <string name="CollieSettings__isolate_media_decoding_description">Декодира прегледе непокретних слика и аватаре у изолованом процесу. Додаје мало кашњење при првом учитавању; HEIC/AVIF прегледи се неће учитавати, а увећање преко целог екрана, анимације, звук и видео и даље користе стандардне декодере.</string>
     <string name="CollieSettings__deleted_message_cleanup">Очисти податке избрисаних порука</string>
     <string name="CollieSettings__deleted_message_cleanup_description">Испразни локални дневник базе података и индекс претраге апликације Collie убрзо након што се поруке избришу или истекну, тако да преостали шифровани подаци не остају док се не препишу. Не утиче на постојеће резервне копије ни на друге уређаје.</string>
     <string name="UsbLockSettings__title">USB закључавање</string>

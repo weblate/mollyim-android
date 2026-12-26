@@ -6,7 +6,7 @@
     <string name="CollieSettings__swipe_to_archive_description">Desliza unha conversa na lista para movela a Conversas arquivadas.</string>
     <string name="CollieSettings__hardening">Protección reforzada</string>
     <string name="CollieSettings__isolate_media_decoding">Illar descodificación multimedia</string>
-    <string name="CollieSettings__isolate_media_decoding_description">Descodifica imaxes fixas nunha contorna illada fóra da app principal. Cobre miniaturas, avatares e vistas previas de Glide, cun pequeno atraso na primeira carga. As vistas previas HEIC e AVIF non se cargan mentres estea activo; o zoom a pantalla completa, as animacións e o vídeo ou audio seguen usando os descodificadores estándar.</string>
+    <string name="CollieSettings__isolate_media_decoding_description">Descodifica vistas previas de imaxes fixas e avatares nun proceso illado. Engade un pequeno atraso na primeira carga; as vistas previas HEIC/AVIF non se cargarán e o zoom a pantalla completa, as animacións, o audio e o vídeo seguen usando descodificadores estándar.</string>
     <string name="CollieSettings__deleted_message_cleanup">Limpar datos de mensaxes borradas</string>
     <string name="CollieSettings__deleted_message_cleanup_description">Baleira o rexistro da base de datos local e o índice de busca de Collie pouco despois de que as mensaxes se borren ou caduquen, para que os datos cifrados restantes non se conserven ata sobrescribirse. Non afecta ás copias de seguranza existentes nin a outros dispositivos.</string>
     <string name="UsbLockSettings__title">Bloqueo USB</string>

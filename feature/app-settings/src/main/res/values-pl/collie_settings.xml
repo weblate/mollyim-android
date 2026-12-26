@@ -6,7 +6,7 @@
     <string name="CollieSettings__swipe_to_archive_description">Przesuń czat na liście, aby przenieść go do Zarchiwizowanych czatów.</string>
     <string name="CollieSettings__hardening">Wzmocniona ochrona</string>
     <string name="CollieSettings__isolate_media_decoding">Izoluj dekodowanie multimediów</string>
-    <string name="CollieSettings__isolate_media_decoding_description">Dekoduj nieruchome obrazy w izolowanym procesie poza główną aplikacją. Obejmuje miniatury czatów, awatary i podglądy Glide, z niewielkim opóźnieniem przy pierwszym wczytaniu. Podglądy HEIC i AVIF nie wczytują się po włączeniu; pełnoekranowe powiększanie, animacje oraz odtwarzanie wideo i audio nadal używają zwykłych dekoderów.</string>
+    <string name="CollieSettings__isolate_media_decoding_description">Dekoduj podglądy nieruchomych obrazów i awatary w izolowanym procesie. Powoduje lekkie opóźnienie przy pierwszym wczytaniu; podglądy HEIC/AVIF się nie wczytają, a powiększanie na pełnym ekranie, animacje, dźwięk i wideo nadal używają standardowych dekoderów.</string>
     <string name="CollieSettings__deleted_message_cleanup">Czyść dane usuniętych wiadomości</string>
     <string name="CollieSettings__deleted_message_cleanup_description">Opróżniaj lokalny dziennik bazy danych i indeks wyszukiwania Collie wkrótce po usunięciu lub wygaśnięciu wiadomości, aby pozostałe zaszyfrowane dane nie były przechowywane do czasu nadpisania. Nie wpływa na istniejące kopie zapasowe ani inne urządzenia.</string>
     <string name="UsbLockSettings__title">Blokada USB</string>

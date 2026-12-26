@@ -6,7 +6,7 @@
     <string name="CollieSettings__swipe_to_archive_description">Libista vestlust vestlusloendis, et see arhiivi liigutada.</string>
     <string name="CollieSettings__hardening">Lisakaitse</string>
     <string name="CollieSettings__isolate_media_decoding">Eralda meedia dekodeerimine</string>
-    <string name="CollieSettings__isolate_media_decoding_description">Dekodeeri staatilised pildid eraldatud liivakastiprotsessis väljaspool põhirakendust. Hõlmab vestluste pisipilte, avatare ja Glide’i pildi eelvaateid väikese viivitusega esmasel laadimisel. HEIC- ja AVIF-eelvaateid ei laadita, kui see on sisse lülitatud; täisekraani suum, animatsioonid ning video või heli taasesitus kasutavad endiselt tavalisi dekoodereid.</string>
+    <string name="CollieSettings__isolate_media_decoding_description">Dekodeeri staatiliste piltide eelvaated ja avatarid eraldatud protsessis. Lisab esmasel laadimisel väikese viivituse; HEIC/AVIF-eelvaateid ei laadita ning täisekraani suum, animatsioonid, heli ja video kasutavad endiselt tavalisi dekoodereid.</string>
     <string name="CollieSettings__deleted_message_cleanup">Puhasta kustutatud sõnumite andmed</string>
     <string name="CollieSettings__deleted_message_cleanup_description">Tühjenda Collie kohaliku andmebaasi logi ja otsinguindeks varsti pärast sõnumite kustutamist või aegumist, et allesjäänud krüpteeritud andmeid ei hoitaks ülekirjutamiseni. Ei mõjuta olemasolevaid varukoopiaid ega teisi seadmeid.</string>
     <string name="UsbLockSettings__title">USB-lukk</string>

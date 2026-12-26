@@ -6,7 +6,7 @@
     <string name="CollieSettings__swipe_to_archive_description">சாட்டைக் காப்பகப்படுத்த சாட் பட்டியலில் இழுக்கவும்.</string>
     <string name="CollieSettings__hardening">கூடுதல் பாதுகாப்பு</string>
     <string name="CollieSettings__isolate_media_decoding">ஊடகச் செயலாக்கத்தைத் தனிமைப்படுத்து</string>
-    <string name="CollieSettings__isolate_media_decoding_description">அசையாப் படங்களை முக்கியச் செயலிக்கு வெளியே தனிமைப்படுத்திய சூழலில் செயலாக்கும். சிறுபடங்கள், சுயவிவரப் படங்கள், Glide முன்னோட்டங்களுக்குப் பொருந்தும்; முதல்முறை சற்றுத் தாமதமாகலாம். இயக்கத்தில் HEIC, AVIF முன்னோட்டங்கள் ஏறாது; முழுத்திரை பெரிதாக்கம், அனிமேஷன், காணொளி, ஆடியோ வழக்கமான செயலாக்கத்தைப் பயன்படுத்தும்.</string>
+    <string name="CollieSettings__isolate_media_decoding_description">அசையாப் பட முன்னோட்டங்களையும் சுயவிவரப் படங்களையும் தனிமைப்படுத்திய செயல்முறையில் செயலாக்கும். முதல் ஏற்றத்தில் சிறிய தாமதம் இருக்கும்; HEIC/AVIF முன்னோட்டங்கள் ஏறாது; முழுத்திரை பெரிதாக்கம், அனிமேஷன், ஆடியோ, காணொளி வழக்கமான செயலாக்கத்தைப் பயன்படுத்தும்.</string>
     <string name="CollieSettings__deleted_message_cleanup">நீக்கிய செய்தித் தரவைச் சுத்தம் செய்</string>
     <string name="CollieSettings__deleted_message_cleanup_description">செய்திகள் நீக்கப்பட்டதும் அல்லது காலாவதியானதும் Collie உள்ளூர் தரவுத்தளப் பதிவையும் தேடல் அட்டவணையையும் விரைவில் காலி செய், இதனால் மீதமுள்ள மறையாக்கப்பட்ட தரவு மேலெழுதப்படும் வரை தங்காது. உள்ள காப்புப்பிரதிகளையோ பிற சாதனங்களையோ பாதிக்காது.</string>
     <string name="UsbLockSettings__title">USB பூட்டு</string>

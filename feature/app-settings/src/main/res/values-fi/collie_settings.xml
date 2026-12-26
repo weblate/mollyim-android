@@ -6,7 +6,7 @@
     <string name="CollieSettings__swipe_to_archive_description">Siirrä keskustelu arkistoituihin pyyhkäisemällä sitä keskustelulistassa.</string>
     <string name="CollieSettings__hardening">Lisäsuojaus</string>
     <string name="CollieSettings__isolate_media_decoding">Eristä median purku</string>
-    <string name="CollieSettings__isolate_media_decoding_description">Pura liikkumattomat kuvat eristetyssä hiekkalaatikkoprosessissa pääsovelluksen ulkopuolella. Kattaa keskustelujen pikkukuvat, profiilikuvat ja Glide-kuvien esikatselut pienellä viiveellä ensimmäisellä latauksella. HEIC- ja AVIF-esikatselut eivät lataudu, kun tämä on käytössä; koko näytön zoomaus, animaatiot sekä video- ja äänitoisto käyttävät yhä tavallisia purkajia.</string>
+    <string name="CollieSettings__isolate_media_decoding_description">Pura liikkumattomien kuvien esikatselut ja profiilikuvat eristetyssä prosessissa. Lisää pienen viiveen ensimmäiseen lataukseen; HEIC/AVIF-esikatselut eivät lataudu, ja koko näytön zoomaus, animaatiot, ääni ja video käyttävät yhä tavallisia purkajia.</string>
     <string name="CollieSettings__deleted_message_cleanup">Siivoa poistettujen viestien tiedot</string>
     <string name="CollieSettings__deleted_message_cleanup_description">Tyhjennä Collien paikallisen tietokannan loki ja hakuindeksi pian viestien poiston tai vanhenemisen jälkeen, jotta jäljelle jääneet salatut tiedot eivät säily ylikirjoitukseen saakka. Ei vaikuta olemassa oleviin varmuuskopioihin tai muihin laitteisiin.</string>
     <string name="UsbLockSettings__title">USB-lukitus</string>
