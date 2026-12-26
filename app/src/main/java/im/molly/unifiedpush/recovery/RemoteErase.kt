@@ -313,8 +313,9 @@ object RemoteErase {
           val revOk = tx.publishRecovery(
             InstallationRecovery.ProtectedRevision(
               source = InstallationRecovery.Source.V2,
-              id = storedPairing?.let(::revisionIdFor) ?: "v2:cleared:${host.now()}",
-              status = if (storedPairing != null) InstallationRecovery.RecoveryStatus.PAIRED else InstallationRecovery.RecoveryStatus.CLEAR,
+              // A queued farewell carries no authority, even while its delivery is pending.
+              id = "v2:cleared:${host.now()}",
+              status = InstallationRecovery.RecoveryStatus.CLEAR,
               recordDigestHex = recordHash,
             ),
           )
@@ -418,7 +419,7 @@ object RemoteErase {
           forgetLocked(context)
           return false
         }
-        if (hasPendingEraseLocked(context)) {
+        if (hasPendingOrUnreadableAuthorityLocked(context) && offerStateLocked(context, current) != OfferState.READY) {
           // Do not rotate permissions/commitments while an accepted erase is pending.
           return false
         }
@@ -469,6 +470,40 @@ object RemoteErase {
       repair = Repair.NONE
       true
     }
+  }
+
+  /** Only after verifying the signed request and its expiry. Never execute it from an offer callback. */
+  private fun clearExpiredLocked(
+    context: Context,
+    tx: InstallationRecovery.Transaction,
+    record: RemoteEraseRecord,
+    revision: InstallationRecovery.ProtectedRevision,
+  ): RetryResult {
+    if (InstallationRecovery.isEraseInFlight()) return RetryResult.Unresolved("erase_in_flight")
+    val pendingId = checkNotNull(record.pendingEraseId)
+    val updated = record.copy(
+      pendingEraseId = null,
+      pendingEraseUntil = 0,
+      handled = record.handled.filter { it.commandId != pendingId },
+    )
+    val expired = revision.copy(
+      status = InstallationRecovery.RecoveryStatus.PAIRED,
+      pendingRef = null,
+      recordDigestHex = RemoteEraseRecord.contentHashHex(updated),
+    )
+    // Keep both accepted files intact until publication. A retry can finish an uncertain commit.
+    if (!RemoteEraseReceipt.ensurePublishedStagedPromoted(context, sealer, pendingId, record.pendingEraseUntil, revision) ||
+      !RemoteEraseRecord.stage(context, updated, sealer) ||
+      !tx.publishRecovery(expired) ||
+      !RemoteEraseRecord.promoteStaged(context) ||
+      !RemoteEraseReceipt.clear(context)
+    ) {
+      if (!needsReconciliation) repair = Repair.COMMAND
+      return RetryResult.PersistenceFailed
+    }
+    repair = Repair.NONE
+    Log.i(TAG, "Dropped an erase that is too old to try again.")
+    return RetryResult.ExpiredCleared
   }
 
   /** Runs without the database. Retries an erase that Android refused or that was interrupted. */
@@ -575,30 +610,7 @@ object RemoteErase {
           when (check) {
             RemoteEraseReceipt.Verification.Valid -> Unit
             RemoteEraseReceipt.Verification.Expired -> {
-              // Keep the accepted record and receipt intact until the non-pending revision
-              // is durable. A restart can then promote the exact stage and finish cleanup.
-              val updated = record.copy(
-                pendingEraseId = null,
-                pendingEraseUntil = 0,
-                handled = record.handled.filter { it.commandId != pendingId },
-              )
-              val expired = currentRev.copy(
-                status = InstallationRecovery.RecoveryStatus.PAIRED,
-                pendingRef = null,
-                recordDigestHex = RemoteEraseRecord.contentHashHex(updated),
-              )
-              if (!RemoteEraseReceipt.ensurePublishedStagedPromoted(context, sealer, pendingId, record.pendingEraseUntil, currentRev) ||
-                !RemoteEraseRecord.stage(context, updated, sealer) ||
-                !tx.publishRecovery(expired) ||
-                !RemoteEraseRecord.promoteStaged(context) ||
-                !RemoteEraseReceipt.clear(context)
-              ) {
-                repair = Repair.PAIRING
-                return@transact RetryResult.PersistenceFailed
-              }
-              repair = Repair.NONE
-              Log.i(TAG, "Dropped an erase that is too old to try again.")
-              return@transact RetryResult.ExpiredCleared
+              return@transact clearExpiredLocked(context, tx, record, currentRev)
             }
             is RemoteEraseReceipt.Verification.Invalid -> {
               repair = Repair.PAIRING
@@ -743,8 +755,16 @@ object RemoteErase {
         // A locked phone asks for the address again after unlocking.
         if (!host.isUnlocked() || needsReconciliation) return
         val current = (readPairingLocked() as? RemoteErasePairing.ParseResult.Loaded)?.pairing?.takeUnless { it.removed } ?: return
-        if (!isRecordReconciledForOfferLocked(context, current)) return
         val updated = current.withAddress(endpoint.url, keys.pubKey, keys.auth)
+        when (offerStateLocked(context, current)) {
+          OfferState.BLOCKED -> return
+          OfferState.PENDING -> {
+            // Remember only the new address. Permissions, generation and pending proof stay unchanged.
+            if (updated !== current && !host.savePairing(updated)) repair = Repair.PAIRING
+            return
+          }
+          OfferState.READY -> Unit
+        }
         if (updated !== current) {
           val published = InstallationRecovery.admission.transact(context, InstallationRecovery.Operation.RECONCILE) { tx ->
             val hash = recordHash(context) ?: return@transact false
@@ -775,7 +795,7 @@ object RemoteErase {
       synchronized(UnifiedPushLifecycle.monitor) {
         if (!host.isUnlocked() || needsReconciliation) return
         val current = (readPairingLocked() as? RemoteErasePairing.ParseResult.Loaded)?.pairing ?: return
-        if (!current.removed && !isRecordReconciledForOfferLocked(context, current)) return
+        if (!current.removed && offerStateLocked(context, current) != OfferState.READY) return
         if (confirmation.pairingSecret != current.pairingSecret || confirmation.generation != current.generation ||
           confirmation.sequence != current.sequence
         ) {
@@ -1035,16 +1055,6 @@ object RemoteErase {
     return "erase_failed"
   }
 
-  private fun hasPendingEraseLocked(context: Context): Boolean {
-    if (RemoteEraseReceipt.exists(context)) return true
-    return when (val rr = RemoteEraseRecord.readResult(context, sealer)) {
-      is RemoteEraseRecord.ReadResult.Loaded -> rr.record.pendingEraseId != null
-      is RemoteEraseRecord.ReadResult.Unreadable,
-      is RemoteEraseRecord.ReadResult.Missing,
-      -> false
-    }
-  }
-
   /** Read both files without reconciling or discarding evidence from a damaged installation. */
   internal fun canDiscardRevisionsLocked(context: Context): Boolean {
     check(Thread.holdsLock(lock))
@@ -1074,27 +1084,32 @@ object RemoteErase {
       expected != null && MessageDigest.isEqual(expected, record.digest(action))
     }
 
-  private fun isRecordReconciledForOfferLocked(context: Context, pairing: RemoteErasePairing): Boolean {
-    fun damaged(): Boolean {
+  private enum class OfferState { READY, PENDING, BLOCKED }
+
+  private fun offerStateLocked(context: Context, pairing: RemoteErasePairing): OfferState {
+    fun damaged(): OfferState {
       repair = Repair.PAIRING
-      return false
+      return OfferState.BLOCKED
     }
 
     val record = (RemoteEraseRecord.readResult(context, sealer) as? RemoteEraseRecord.ReadResult.Loaded)?.record ?: return damaged()
-    return InstallationRecovery.admission.transact(context, InstallationRecovery.Operation.INSPECT) { tx ->
+    return InstallationRecovery.admission.transact(context, InstallationRecovery.Operation.RETRY_PENDING) { tx ->
       val revision = tx.currentRevision(InstallationRecovery.Source.V2)
       if (tx.requiresRepair(InstallationRecovery.Source.V2) || !recordMatchesPairing(pairing, record)) return@transact damaged()
       if (record.pendingEraseId != null) {
-        // A verified pending request defers offers without blocking subsequent commands.
-        if (!hasPendingProof(context, record, revision, host.now())) return@transact damaged()
-        return@transact false
+        val now = host.now()
+        if (revision == null || !tx.authorizesRecord(record, revision) || !hasPendingProof(context, record, revision, now)) {
+          return@transact damaged()
+        }
+        if (record.hasPendingErase(now)) return@transact OfferState.PENDING
+        return@transact if (clearExpiredLocked(context, tx, record, revision) == RetryResult.ExpiredCleared) OfferState.READY else OfferState.BLOCKED
       }
       if (RemoteEraseReceipt.exists(context) || revision?.status == InstallationRecovery.RecoveryStatus.PENDING) return@transact damaged()
       if (revision?.recordDigestHex != null && revision.recordDigestHex != RemoteEraseRecord.contentHashHex(record)) return@transact damaged()
       if (!pairing.lockAllowed && !pairing.eraseAllowed && (revision?.id != revisionIdFor(pairing) || revision.recordDigestHex == null)) {
         return@transact damaged()
       }
-      true
+      OfferState.READY
     }
   }
 
@@ -1102,24 +1117,21 @@ object RemoteErase {
     (RemoteEraseRecord.readResult(context, sealer) as? RemoteEraseRecord.ReadResult.Loaded)
       ?.let { RemoteEraseRecord.contentHashHex(it.record) }
 
-  private fun InstallationRecovery.Transaction.publishPairing(pairing: RemoteErasePairing, hash: String?): Boolean =
-    hash != null && publishRecovery(
-      InstallationRecovery.ProtectedRevision(
-        source = InstallationRecovery.Source.V2,
-        id = revisionIdFor(pairing),
-        status = InstallationRecovery.RecoveryStatus.PAIRED,
-        recordDigestHex = hash,
-      ),
+  private fun InstallationRecovery.Transaction.publishPairing(pairing: RemoteErasePairing, hash: String?): Boolean {
+    val revision = InstallationRecovery.ProtectedRevision(
+      source = InstallationRecovery.Source.V2,
+      id = revisionIdFor(pairing),
+      status = InstallationRecovery.RecoveryStatus.PAIRED,
+      recordDigestHex = hash ?: return false,
     )
+    return currentRevision(revision.source) == revision || publishRecovery(revision)
+  }
 
   private fun writeRecordFor(context: Context, pairing: RemoteErasePairing): String? {
     val old = when (val read = RemoteEraseRecord.readResult(context, sealer)) {
       is RemoteEraseRecord.ReadResult.Loaded -> read.record
       is RemoteEraseRecord.ReadResult.Missing -> null
-      is RemoteEraseRecord.ReadResult.Unreadable -> {
-        if (RemoteEraseReceipt.exists(context)) return null
-        null
-      }
+      is RemoteEraseRecord.ReadResult.Unreadable -> return null
     }
     if (old?.pendingEraseId != null || RemoteEraseReceipt.exists(context)) return null
     val updated = RemoteEraseRecord(
@@ -1153,6 +1165,8 @@ object RemoteErase {
   ): RemoteErasePairing? {
     if (RemoteEraseReceipt.exists(context)) return null
     val recordRead = RemoteEraseRecord.readResult(context, sealer)
+    // An older pending command can exist solely in the locked-phone record.
+    if (recordRead is RemoteEraseRecord.ReadResult.Unreadable) return null
     if ((recordRead as? RemoteEraseRecord.ReadResult.Loaded)?.record?.pendingEraseId != null) return null
 
     if (!pairing.lockAllowed && !pairing.eraseAllowed) {
@@ -1246,7 +1260,7 @@ object RemoteErase {
       if (!host.isUnlocked() || needsReconciliation) return@synchronized null
       val current = (readPairingLocked() as? RemoteErasePairing.ParseResult.Loaded)?.pairing?.takeUnless { it.removed }
         ?: return@synchronized null
-      if (!isRecordReconciledForOfferLocked(context, current)) return@synchronized null
+      if (offerStateLocked(context, current) != OfferState.READY) return@synchronized null
       current
     }
   }
@@ -1256,7 +1270,7 @@ object RemoteErase {
       if (!host.isUnlocked() || needsReconciliation) return@synchronized null
       val current = (readPairingLocked() as? RemoteErasePairing.ParseResult.Loaded)?.pairing ?: return@synchronized null
       if (current.isConfirmed || !current.isWorthSending) return@synchronized null
-      if (context != null && !current.removed && !isRecordReconciledForOfferLocked(context, current)) return@synchronized null
+      if (context != null && !current.removed && offerStateLocked(context, current) != OfferState.READY) return@synchronized null
       current
     }
   }
@@ -1275,7 +1289,7 @@ object RemoteErase {
       ) {
         return@synchronized false
       }
-      if (!current.removed && !isRecordReconciledForOfferLocked(context, current)) return@synchronized false
+      if (!current.removed && offerStateLocked(context, current) != OfferState.READY) return@synchronized false
       true
     }
   }
