@@ -554,6 +554,10 @@ object RemoteErase {
             return@transact RetryResult.Unresolved("clock_rollback")
           }
 
+          if (!tx.authorizesRecord(record, currentRev)) {
+            return@transact RetryResult.Unresolved("recovery_unavailable")
+          }
+
           if (!record.hasPendingErase(now)) {
             // The owner may have cancelled it since. If not, the computer sends it again.
             Log.i(TAG, "Dropped an erase that is too old to try again.")
@@ -858,6 +862,18 @@ object RemoteErase {
     return outcome
   }
 
+  private fun InstallationRecovery.Transaction.authorizesRecord(
+    record: RemoteEraseRecord,
+    current: InstallationRecovery.ProtectedRevision?,
+  ): Boolean {
+    val expected = current?.copy(
+      status = if (record.pendingEraseId == null) InstallationRecovery.RecoveryStatus.PAIRED else InstallationRecovery.RecoveryStatus.PENDING,
+      pendingRef = record.pendingEraseId,
+      recordDigestHex = RemoteEraseRecord.contentHashHex(record),
+    )
+    return authorizesCommand(InstallationRecovery.Source.V2, expected)
+  }
+
   private fun decideLocked(context: Context, body: ByteArray): DecideAction {
     check(Thread.holdsLock(lock))
     check(Thread.holdsLock(UnifiedPushLifecycle.monitor))
@@ -885,6 +901,7 @@ object RemoteErase {
       }
       val command = accepted.command
       if (command.product != RemoteRecoveryProtocol.expectedProduct()) return@transact DecideAction.Rejected("product_mismatch")
+      if (!tx.authorizesRecord(record, currentRev)) return@transact DecideAction.Rejected("not_saved")
       val tolerance = RemoteRecoveryProtocol.CLOCK_TOLERANCE_SECONDS
       if (record.clockHighWater > now + tolerance) return@transact DecideAction.Rejected("clock_rollback")
 
@@ -1021,7 +1038,16 @@ object RemoteErase {
         return@transact DecideAction.ExecuteErase
       }
 
-      val saved = RemoteEraseRecord.write(context, updated, sealer)
+      // A lock advances the replay record too. Keep the published digest bound to those bytes
+      // so the next command (or retry) can validate the record without opening the database.
+      val saved = if (currentRev == null) {
+        // A pre-revision single-installation pairing retains its existing replay protection.
+        RemoteEraseRecord.write(context, updated, sealer)
+      } else {
+        RemoteEraseRecord.stage(context, updated, sealer) &&
+          tx.publishRecovery(currentRev.copy(recordDigestHex = RemoteEraseRecord.contentHashHex(updated))) &&
+          RemoteEraseRecord.promoteStaged(context)
+      }
       if (!saved) {
         needsReconciliation = true
         return@transact DecideAction.Rejected("not_saved")

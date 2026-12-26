@@ -50,6 +50,7 @@ object InstallationRecovery {
     PAIR,
     CHANGE_PERMISSIONS,
     REVOKE,
+    RESOLVE_FENCED,
     ACCEPT_COMMAND,
     RETRY_PENDING,
     RECONCILE,
@@ -66,7 +67,12 @@ object InstallationRecovery {
   internal interface Transaction {
     val membershipRevision: Long
     val legacyPairingAllowed: Boolean
+    val canResolveFencedRecovery: Boolean get() = false
     fun currentRevision(source: Source): ProtectedRevision?
+
+    /** Check the live installation scope and the caller's validated record before any command effect. */
+    fun authorizesCommand(source: Source, expected: ProtectedRevision?): Boolean = false
+
     fun publishRecovery(revision: ProtectedRevision): Boolean
   }
 
@@ -107,6 +113,14 @@ object InstallationRecovery {
       val tx = object : Transaction {
         override val membershipRevision: Long = 0L
         override val legacyPairingAllowed: Boolean = true
+        override val canResolveFencedRecovery: Boolean
+          get() = operation == Operation.RESOLVE_FENCED && diskState !is DiskRevisions.Unreadable
+
+        // Single-installation pairings can predate the revision file. The protocol still verifies
+        // the sealed record, and a retry also requires the exact published pending revision.
+        override fun authorizesCommand(source: Source, expected: ProtectedRevision?): Boolean =
+          (operation == Operation.ACCEPT_COMMAND || operation == Operation.RETRY_PENDING) &&
+            diskState !is DiskRevisions.Unreadable && (expected == null || expected.source == source)
 
         override fun currentRevision(source: Source): ProtectedRevision? {
           val revisions = (diskState as? DiskRevisions.Loaded)?.revisions ?: return null

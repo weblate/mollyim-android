@@ -149,6 +149,23 @@ class RemoteRecoveryStoreTest {
   }
 
   @Test
+  fun `unreadable admission does not consume a v1 lock command`() {
+    val vec = vectors["positive"][0]
+    val product = vec["expected_product"].asText()
+    seedVectorState(product = product, generation = vec["expected_generation"].asLong())
+    val revision = java.io.File(context.noBackupFilesDir, InstallationRecovery.REVISION_FILE_NAME)
+    val saved = revision.readBytes()
+    fun submit() = RemoteRecoveryStore.evaluateAndCommitCommand(
+      context, vec["payload"].toString().toByteArray(), vec["now"].asLong(), true, product, testSealer,
+    )
+
+    revision.writeText("{")
+    assertEquals(RemoteRecoveryStore.CommandDecision.Rejected("recovery_unavailable"), submit())
+    revision.writeBytes(saved)
+    assertTrue(submit() is RemoteRecoveryStore.CommandDecision.ExecuteLock)
+  }
+
+  @Test
   fun `replay protection persists across store reloads and rejects duplicate command_id`() {
     val vec = vectors["positive"][0]
     val now = vec["now"].asLong()

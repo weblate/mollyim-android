@@ -402,7 +402,9 @@ object RemoteRecoveryStore {
     context: Context,
     expectedProduct: String = RemoteRecoveryProtocol.expectedProduct(),
     sealer: Sealer = KeyStoreSealer,
-  ): MutationResult = revokeGrants(context, allowClearingPending = false, expectedProduct = expectedProduct, sealer = sealer)
+  ): MutationResult = synchronized(UnifiedPushLifecycle.monitor) {
+    revokeGrantsLocked(context, allowClearingPending = false, expectedProduct = expectedProduct, sealer = sealer)
+  }
 
   /**
    * Explicit authenticated resolution that clears fenced pending-erase, corrupt, or failure-lock
@@ -422,15 +424,6 @@ object RemoteRecoveryStore {
     }
   }
 
-  internal fun revokeGrants(
-    context: Context,
-    allowClearingPending: Boolean,
-    expectedProduct: String = RemoteRecoveryProtocol.expectedProduct(),
-    sealer: Sealer = KeyStoreSealer,
-  ): MutationResult = synchronized(UnifiedPushLifecycle.monitor) {
-    revokeGrantsLocked(context, allowClearingPending, expectedProduct, sealer)
-  }
-
   private fun revokeGrantsLocked(
     context: Context,
     allowClearingPending: Boolean,
@@ -438,7 +431,11 @@ object RemoteRecoveryStore {
     sealer: Sealer,
   ): MutationResult {
     check(Thread.holdsLock(UnifiedPushLifecycle.monitor))
-    return InstallationRecovery.admission.transact(context, InstallationRecovery.Operation.REVOKE) { tx ->
+    val operation = if (allowClearingPending) InstallationRecovery.Operation.RESOLVE_FENCED else InstallationRecovery.Operation.REVOKE
+    return InstallationRecovery.admission.transact(context, operation) { tx ->
+      if (allowClearingPending && !tx.canResolveFencedRecovery) {
+        return@transact MutationResult.Failed("recovery_unavailable")
+      }
       if (InstallationRecovery.isEraseInFlight()) {
         return@transact MutationResult.Failed("erase_in_flight")
       }
@@ -852,21 +849,16 @@ object RemoteRecoveryStore {
     return HookOutcome.Updated
   }
 
-  fun resetCorruptState(
-    context: Context,
-    expectedProduct: String = RemoteRecoveryProtocol.expectedProduct(),
-    sealer: Sealer = KeyStoreSealer,
-  ): MutationResult = synchronized(UnifiedPushLifecycle.monitor) {
-    resetCorruptStateLocked(context, expectedProduct, sealer)
-  }
-
   private fun resetCorruptStateLocked(
     context: Context,
     expectedProduct: String,
     sealer: Sealer,
   ): MutationResult {
     check(Thread.holdsLock(UnifiedPushLifecycle.monitor))
-    return InstallationRecovery.admission.transact(context, InstallationRecovery.Operation.REVOKE) { tx ->
+    return InstallationRecovery.admission.transact(context, InstallationRecovery.Operation.RESOLVE_FENCED) { tx ->
+      if (!tx.canResolveFencedRecovery) {
+        return@transact MutationResult.Failed("recovery_unavailable")
+      }
       if (InstallationRecovery.isEraseInFlight()) {
         return@transact MutationResult.Failed("erase_in_flight")
       }
@@ -947,6 +939,9 @@ object RemoteRecoveryStore {
       }
 
       val cmd = verified.command
+      if (!tx.authorizesCommand(InstallationRecovery.Source.V1, v1Revision(state))) {
+        return@transact CommandDecision.Rejected("recovery_unavailable")
+      }
       when (cmd.action) {
         RemoteRecoveryProtocol.Action.LOCK -> {
           if (state.unlinkedEraseOnly) {
@@ -1087,6 +1082,11 @@ object RemoteRecoveryStore {
     tx: InstallationRecovery.Transaction? = null,
   ): RevalidationResult {
     check(Thread.holdsLock(UnifiedPushLifecycle.monitor))
+    if (tx == null) {
+      return InstallationRecovery.admission.transact(context, InstallationRecovery.Operation.RETRY_PENDING) {
+        revalidatePendingEraseResultLocked(context, now, expectedProduct, sealer, it)
+      }
+    }
     if (persistenceUncertain) return RevalidationResult.PersistenceFailed
     val state = when (val snap = readSnapshotLocked(context, sealer)) {
       is Snapshot.Uninitialized -> return RevalidationResult.Absent
@@ -1095,12 +1095,12 @@ object RemoteRecoveryStore {
     }
     val pending = state.pendingErase ?: return RevalidationResult.Absent
 
-    val publishedRev = tx?.currentRevision(InstallationRecovery.Source.V1)
-      ?: InstallationRecovery.admission.transact(context, InstallationRecovery.Operation.INSPECT) { it.currentRevision(InstallationRecovery.Source.V1) }
+    val publishedRev = tx.currentRevision(InstallationRecovery.Source.V1)
     if (publishedRev == null ||
       publishedRev.status != InstallationRecovery.RecoveryStatus.PENDING ||
       publishedRev.pendingRef != pending.commandId ||
-      publishedRev.id != revisionId(state)
+      publishedRev.id != revisionId(state) ||
+      !tx.authorizesCommand(InstallationRecovery.Source.V1, v1Revision(state))
     ) {
       return RevalidationResult.Invalid("revision_not_published")
     }
@@ -1257,15 +1257,16 @@ object RemoteRecoveryStore {
   private fun revisionId(state: State): String =
     "v1:${state.installationId}:${state.enrollmentGeneration}:${state.pendingErase?.commandId ?: "none"}"
 
-  private fun publishV1Revision(tx: InstallationRecovery.Transaction, state: State): Boolean =
-    tx.publishRecovery(
-      InstallationRecovery.ProtectedRevision(
-        source = InstallationRecovery.Source.V1,
-        id = revisionId(state),
-        status = statusForState(state),
-        pendingRef = state.pendingErase?.commandId,
-      ),
+  private fun v1Revision(state: State): InstallationRecovery.ProtectedRevision =
+    InstallationRecovery.ProtectedRevision(
+      source = InstallationRecovery.Source.V1,
+      id = revisionId(state),
+      status = statusForState(state),
+      pendingRef = state.pendingErase?.commandId,
     )
+
+  private fun publishV1Revision(tx: InstallationRecovery.Transaction, state: State): Boolean =
+    tx.publishRecovery(v1Revision(state))
 
   private fun publishClearedV1Revision(tx: InstallationRecovery.Transaction): Boolean =
     tx.publishRecovery(

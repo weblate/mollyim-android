@@ -203,6 +203,38 @@ class RemoteEraseTest {
   }
 
   @Test
+  fun `unreadable admission refuses v2 lock and retry without consuming either`() {
+    pairWith(lock = true, erase = true)
+    val revision = java.io.File(context.noBackupFilesDir, InstallationRecovery.REVISION_FILE_NAME)
+    val paired = revision.readBytes()
+    val lock = command(RemoteRecoveryProtocol.Action.LOCK)
+    phone.actions.clear()
+    revision.writeText("{")
+    assertEquals("not_saved", RemoteErase.onCommand(context, lock))
+    assertTrue(phone.actions.isEmpty())
+    revision.writeBytes(paired)
+    assertEquals("locked", RemoteErase.onCommand(context, lock))
+    val record = checkNotNull(RemoteEraseRecord.read(context, TestSealer))
+    val digest = InstallationRecovery.admission.transact(context, InstallationRecovery.Operation.INSPECT) {
+      it.currentRevision(InstallationRecovery.Source.V2)?.recordDigestHex
+    }
+    assertEquals(RemoteEraseRecord.contentHashHex(record), digest)
+
+    phone.eraseWorks = false
+    assertEquals("erase_failed", RemoteErase.onCommand(context, command(RemoteRecoveryProtocol.Action.ERASE)))
+    val pending = revision.readBytes()
+    phone.actions.clear()
+    revision.writeText("{")
+    assertEquals(RemoteErase.RetryResult.Unresolved("recovery_unavailable"), RemoteErase.retryPendingErase(context))
+    assertTrue(phone.actions.isEmpty())
+    assertFalse(InstallationRecovery.isEraseInFlight())
+    revision.writeBytes(pending)
+    phone.eraseWorks = true
+    assertEquals(RemoteErase.RetryResult.Erased, RemoteErase.retryPendingErase(context))
+    assertEquals(listOf("erase"), phone.actions)
+  }
+
+  @Test
   fun `same command acts once even after a restart`() {
     pairWith(lock = true)
     val body = command(RemoteRecoveryProtocol.Action.LOCK)
@@ -610,6 +642,7 @@ class RemoteEraseTest {
             override val legacyPairingAllowed: Boolean = true
             override fun currentRevision(source: InstallationRecovery.Source): InstallationRecovery.ProtectedRevision =
               InstallationRecovery.ProtectedRevision(source, "v2:different-revision", InstallationRecovery.RecoveryStatus.PENDING, pendingRef = id)
+            override fun authorizesCommand(source: InstallationRecovery.Source, expected: InstallationRecovery.ProtectedRevision?) = true
             override fun publishRecovery(revision: InstallationRecovery.ProtectedRevision): Boolean = true
           },
         )
