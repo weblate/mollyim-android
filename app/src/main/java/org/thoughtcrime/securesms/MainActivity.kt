@@ -351,11 +351,8 @@ class MainActivity :
       launch {
         if (CollieFlags.donateScreen) {
           repeatOnLifecycle(Lifecycle.State.STARTED) {
-            DonateMegaphone.donated.collect { donated ->
-              val megaphone = mainNavigationViewModel.megaphone.value
-              if (donated && megaphone != Megaphone.NONE && megaphone.event == Megaphones.Event.DONATE_MOLLY) {
-                mainNavigationViewModel.onEvent(MainNavigationEvents.MegaphoneCompleted(megaphone.event))
-              }
+            DonateMegaphone.remindersToDrop(mainNavigationViewModel.megaphone).collect {
+              mainNavigationViewModel.onEvent(MainNavigationEvents.MegaphoneCompleted(it))
             }
           }
         }

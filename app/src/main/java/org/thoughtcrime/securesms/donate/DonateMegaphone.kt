@@ -7,8 +7,10 @@ package org.thoughtcrime.securesms.donate
 
 import android.content.Context
 import androidx.annotation.WorkerThread
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.filterNotNull
 import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.thoughtcrime.securesms.main.setup.ProjectLogRepository
@@ -19,8 +21,15 @@ import org.thoughtcrime.securesms.megaphone.Megaphones
 object DonateMegaphone {
   private val internalDonated = MutableStateFlow(false)
 
-  /** True once the person says they donated, so the chat list can also drop a reminder it is already showing. */
-  val donated: StateFlow<Boolean> = internalDonated
+  /**
+   * Emits when [showing] holds the donation reminder after the person said they donated. That covers a
+   * reminder already on screen and one that was still being looked up when they said so.
+   */
+  fun remindersToDrop(showing: Flow<Megaphone>): Flow<Megaphones.Event> {
+    return combine(internalDonated, showing) { donated, megaphone ->
+      Megaphones.Event.DONATE_MOLLY.takeIf { donated && megaphone != Megaphone.NONE && megaphone.event == it }
+    }.filterNotNull()
+  }
 
   fun onDonated() {
     AppDependencies.megaphoneRepository.markFinished(Megaphones.Event.DONATE_MOLLY)
