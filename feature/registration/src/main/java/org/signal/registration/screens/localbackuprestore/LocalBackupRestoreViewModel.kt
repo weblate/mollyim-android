@@ -110,11 +110,13 @@ class LocalBackupRestoreViewModel(
   }
 
   private var selectedSource: Uri? = null
+  private var registeredForComputerRestore = false
   private var scanJob: Job? = null
 
   private fun releaseSource() {
     scanJob?.cancel()
     selectedSource?.let { (repository.storageController as? ComputerBackupSource)?.releaseComputerBackup(it) }
+    registeredForComputerRestore = false
     selectedSource = null
   }
 
@@ -146,7 +148,8 @@ class LocalBackupRestoreViewModel(
     val credentialRoute = when (backup.type) {
       LocalBackupInfo.BackupType.V1 -> RegistrationRoute.EnterLocalBackupV1Passphrase
       LocalBackupInfo.BackupType.V2 -> RegistrationRoute.EnterAepForLocalBackup(
-        isPreRegistration = isPreRegistration,
+        // The first attempt can register successfully before the computer disconnects during import.
+        isPreRegistration = isPreRegistration && !registeredForComputerRestore,
         backupUri = backup.uri.toString()
       )
     }
@@ -156,6 +159,10 @@ class LocalBackupRestoreViewModel(
   private fun applyPassphraseSubmitted(state: LocalBackupRestoreState, credential: String, stateEmitter: (LocalBackupRestoreState) -> Unit) {
     val backup = state.backupInfo ?: return
     val aep = if (backup.type == LocalBackupInfo.BackupType.V2) AccountEntropyPool(credential) else null
+    // Pre-registration V2 key entry only returns a credential after registration succeeds.
+    if (isPreRegistration && aep != null && state.selectedFolderUri?.scheme == "barkup") {
+      registeredForComputerRestore = true
+    }
     val updatedState = when (backup.type) {
       LocalBackupInfo.BackupType.V1 -> state.copy(v1Passphrase = credential)
       LocalBackupInfo.BackupType.V2 -> state.copy(aep = aep)
@@ -285,6 +292,7 @@ class LocalBackupRestoreViewModel(
             Log.w(TAG, "Restore failed", progress.cause)
             LocalBackupRestoreState(
               restorePhase = LocalBackupRestoreState.RestorePhase.Error,
+              selectedFolderUri = rootUri,
               errorMessage = progress.cause.message,
               aep = currentState.aep,
               v1Passphrase = currentState.v1Passphrase,

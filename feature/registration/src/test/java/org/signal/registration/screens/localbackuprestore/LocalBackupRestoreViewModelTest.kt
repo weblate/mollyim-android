@@ -43,6 +43,7 @@ import org.signal.registration.RegistrationFlowState
 import org.signal.registration.RegistrationRepository
 import org.signal.registration.RegistrationRoute
 import org.signal.registration.RestoreDecision
+import java.io.IOException
 import java.time.LocalDateTime
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -117,6 +118,39 @@ class LocalBackupRestoreViewModelTest {
     assertThat(emittedStates.single().restorePhase).isEqualTo(LocalBackupRestoreState.RestorePhase.Scanning)
     assertThat(emittedStates.single().launchFolderPicker).isEqualTo(false)
     coVerify(exactly = 1) { mockRepository.scanLocalBackupFolder(source) }
+  }
+
+  @Test
+  fun `retry after a failed computer restore lists the same source without a folder picker`() = runTest {
+    val viewModel = createViewModel(isPreRegistration = true, parentState = RegistrationFlowState(aci = mockk()))
+    val source = mockk<Uri>()
+    every { source.scheme } returns "barkup"
+    val backup = LocalBackupInfo(LocalBackupInfo.BackupType.V2, LocalDateTime.of(2026, 1, 1, 0, 0), "backup", mockk())
+    coEvery { mockRepository.scanLocalBackupFolder(source) } returns listOf(backup)
+    every { mockRepository.restoreV2Backup(source, any(), any()) } returns flowOf(LocalBackupRestoreProgress.Error(IOException("Connection lost")))
+
+    viewModel.onEvent(LocalBackupRestoreEvents.BackupFolderSelected(source))
+    viewModel.onEvent(LocalBackupRestoreEvents.RestoreBackup)
+    assertThat(emittedParentEvents.single())
+      .isInstanceOf<RegistrationFlowEvent.NavigateToScreen>()
+      .prop(RegistrationFlowEvent.NavigateToScreen::route)
+      .isInstanceOf<RegistrationRoute.EnterAepForLocalBackup>()
+      .prop(RegistrationRoute.EnterAepForLocalBackup::isPreRegistration).isEqualTo(true)
+    emittedParentEvents.clear()
+    viewModel.onEvent(LocalBackupRestoreEvents.PassphraseSubmitted(VALID_AEP))
+    assertThat(viewModel.state.value.restorePhase).isEqualTo(LocalBackupRestoreState.RestorePhase.Error)
+    viewModel.onEvent(LocalBackupRestoreEvents.PickBackupFolder)
+
+    assertThat(viewModel.state.value.launchFolderPicker).isEqualTo(false)
+    assertThat(viewModel.state.value.restorePhase).isEqualTo(LocalBackupRestoreState.RestorePhase.BackupFound)
+    coVerify(exactly = 2) { mockRepository.scanLocalBackupFolder(source) }
+
+    viewModel.onEvent(LocalBackupRestoreEvents.RestoreBackup)
+    assertThat(emittedParentEvents.single())
+      .isInstanceOf<RegistrationFlowEvent.NavigateToScreen>()
+      .prop(RegistrationFlowEvent.NavigateToScreen::route)
+      .isInstanceOf<RegistrationRoute.EnterAepForLocalBackup>()
+      .prop(RegistrationRoute.EnterAepForLocalBackup::isPreRegistration).isEqualTo(false)
   }
 
   @Test
