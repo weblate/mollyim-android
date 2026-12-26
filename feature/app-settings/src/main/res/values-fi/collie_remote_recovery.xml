@@ -34,7 +34,7 @@
     <string name="RemoteRecoverySettings__remove_confirm_title">Poistetaanko paritus?</string>
     <string name="RemoteRecoverySettings__remove_confirm_body">Tietokoneesi ei voi enää lukita Collieta eikä tyhjentää sen tietoja tästä puhelimesta.</string>
     <string name="RemoteRecoverySettings__remove_confirm_action">Poista</string>
-    <string name="RemoteRecoverySettings__delivery_note">Komennot saapuvat, kun puhelin on verkossa. Collie Pack voi näyttää, että komento lähetettiin, mutta ei sitä, että puhelin toteutti sen. Peruuttamasi tyhjennys voi silti toteutua noin 6 tunnin ajan, jos se ehti jo lähteä.</string>
+    <string name="RemoteRecoverySettings__delivery_note">Komennot suoritetaan, kun puhelin on verkossa. Collie Pack vahvistaa lähetyksen, ei toteutusta; peruutettu tyhjennys voi silti toteutua jopa 6 tunnin ajan, jos se on jo lähetetty.</string>
     <string name="RemoteRecoverySettings__scan_instructions">Skannaa koodi, jonka Collie Pack näyttää kohdassa Etälukitus ja tyhjennys.</string>
     <string name="RemoteRecoverySettings__error_no_push">Ota push-ilmoitukset ensin käyttöön Colliessa.</string>
     <string name="RemoteRecoverySettings__error_no_account">Rekisteröi tai yhdistä Signal ensin tähän puhelimeen.</string>

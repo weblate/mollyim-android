@@ -34,7 +34,7 @@
     <string name="RemoteRecoverySettings__remove_confirm_title">இணைப்பை அகற்றவா?</string>
     <string name="RemoteRecoverySettings__remove_confirm_body">இத்தொலைபேசியில் உள்ள Collie-ஐப் பூட்டவோ அதன் தரவை அழிக்கவோ உங்கள் கணினியால் இனி முடியாது.</string>
     <string name="RemoteRecoverySettings__remove_confirm_action">அகற்று</string>
-    <string name="RemoteRecoverySettings__delivery_note">தொலைபேசி இணைப்பில் இருக்கும்போது கட்டளைகள் வரும். அனுப்பப்பட்டதை Collie Pack காட்டும், ஆனால் செயல்பட்டதைக் காட்டாது. ரத்துசெய்த அழிப்பும் ஏற்கனவே அனுப்பியிருந்தால் சுமார் 6 மணிநேரம் வரை இயங்கலாம்.</string>
+    <string name="RemoteRecoverySettings__delivery_note">தொலைபேசி இணைப்பில் இருக்கும்போது கட்டளைகள் இயங்கும். அனுப்பப்பட்டதை மட்டுமே Collie Pack உறுதிப்படுத்தும், முடிந்ததை அல்ல; ஏற்கனவே அனுப்பியிருந்தால் ரத்துசெய்த அழிப்பும் 6 மணிநேரம் வரை இயங்கலாம்.</string>
     <string name="RemoteRecoverySettings__scan_instructions">தொலை பூட்டும் அழிப்பும் கீழ் Collie Pack காட்டும் குறியீட்டை ஸ்கேன் செய்யவும்.</string>
     <string name="RemoteRecoverySettings__error_no_push">முதலில் Collie-இல் புஷ் அறிவிப்புகளை அமைக்கவும்.</string>
     <string name="RemoteRecoverySettings__error_no_account">முதலில் இத்தொலைபேசியில் Signal-ஐப் பதிவுசெய்யவும் அல்லது இணைக்கவும்.</string>

@@ -34,7 +34,7 @@
     <string name="RemoteRecoverySettings__remove_confirm_title">Odebrat párování?</string>
     <string name="RemoteRecoverySettings__remove_confirm_body">Váš počítač už nebude moci zamknout Collie ani smazat jeho data v tomto telefonu.</string>
     <string name="RemoteRecoverySettings__remove_confirm_action">Odebrat</string>
-    <string name="RemoteRecoverySettings__delivery_note">Příkazy dorazí, když je telefon online. Collie Pack dokáže ukázat, že příkaz byl odeslán, ale ne že jej telefon vykonal. Zrušené smazání se může stále spustit přibližně do 6 hodin, pokud už bylo odesláno.</string>
+    <string name="RemoteRecoverySettings__delivery_note">Příkazy se spustí, jakmile bude telefon online. Collie Pack potvrzuje odeslání, nikoli dokončení; zrušené smazání se může spustit ještě až 6 hodin, pokud už bylo odesláno.</string>
     <string name="RemoteRecoverySettings__scan_instructions">Naskenujte kód, který Collie Pack zobrazuje v části Vzdálené zamčení a smazání.</string>
     <string name="RemoteRecoverySettings__error_no_push">Nejprve v Collie nastavte push oznámení.</string>
     <string name="RemoteRecoverySettings__error_no_account">Nejprve v tomto telefonu zaregistrujte nebo propojte Signal.</string>

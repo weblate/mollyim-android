@@ -34,7 +34,7 @@
     <string name="RemoteRecoverySettings__remove_confirm_title">Уклонити упаривање?</string>
     <string name="RemoteRecoverySettings__remove_confirm_body">Ваш рачунар више неће моћи да закључа Collie нити да обрише његове податке на овом телефону.</string>
     <string name="RemoteRecoverySettings__remove_confirm_action">Уклони</string>
-    <string name="RemoteRecoverySettings__delivery_note">Команде стижу када је телефон на мрежи. Collie Pack може да прикаже да је команда послата, али не и да ју је телефон извршио. Брисање које откажете и даље може да се изврши током око 6 сати ако је већ послато.</string>
+    <string name="RemoteRecoverySettings__delivery_note">Команде се извршавају када је телефон на мрежи. Collie Pack потврђује слање, а не извршење; отказано брисање и даље може да се изврши до 6 сати ако је већ послато.</string>
     <string name="RemoteRecoverySettings__scan_instructions">Скенирајте код који Collie Pack приказује под „Даљинско закључавање и брисање“.</string>
     <string name="RemoteRecoverySettings__error_no_push">Прво подесите пуш обавештења у Collie-ју.</string>
     <string name="RemoteRecoverySettings__error_no_account">Прво региструјте или повежите Signal на овом телефону.</string>

@@ -34,7 +34,7 @@
     <string name="RemoteRecoverySettings__remove_confirm_title">Kopplung entfernen?</string>
     <string name="RemoteRecoverySettings__remove_confirm_body">Dein Computer kann Collie auf diesem Telefon nicht mehr sperren oder seine Daten löschen.</string>
     <string name="RemoteRecoverySettings__remove_confirm_action">Entfernen</string>
-    <string name="RemoteRecoverySettings__delivery_note">Befehle treffen ein, sobald das Telefon online ist. Collie Pack kann zeigen, dass ein Befehl gesendet wurde, aber nicht, ob das Telefon ihn ausgeführt hat. Eine abgebrochene Löschung kann noch etwa 6 Stunden lang ausgeführt werden, falls sie bereits gesendet wurde.</string>
+    <string name="RemoteRecoverySettings__delivery_note">Befehle laufen, sobald das Telefon online ist. Collie Pack bestätigt das Senden, nicht die Ausführung; eine abgebrochene Löschung kann noch bis zu 6 Stunden lang laufen, falls sie bereits gesendet wurde.</string>
     <string name="RemoteRecoverySettings__scan_instructions">Scanne den Code, den Collie Pack unter „Fernsperre und -löschung“ anzeigt.</string>
     <string name="RemoteRecoverySettings__error_no_push">Richte zuerst Push-Benachrichtigungen in Collie ein.</string>
     <string name="RemoteRecoverySettings__error_no_account">Registriere oder kopple Signal zuerst auf diesem Telefon.</string>

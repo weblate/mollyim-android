@@ -34,7 +34,7 @@
     <string name="RemoteRecoverySettings__remove_confirm_title">ペアリングを削除しますか？</string>
     <string name="RemoteRecoverySettings__remove_confirm_body">パソコンからこの端末のCollieをロックしたりCollieのデータを消去したりできなくなります。</string>
     <string name="RemoteRecoverySettings__remove_confirm_action">削除</string>
-    <string name="RemoteRecoverySettings__delivery_note">コマンドは端末がオンラインになると届きます。Collie Packではコマンドの送信までは確認できますが、端末での実行完了は確認できません。キャンセルした消去でも、すでに送信済みであれば約6時間は実行される場合があります。</string>
+    <string name="RemoteRecoverySettings__delivery_note">コマンドは端末がオンラインになると実行されます。Collie Packが確認できるのは送信までで完了ではありません。すでに送信済みの消去は、キャンセルしても最大6時間実行される場合があります。</string>
     <string name="RemoteRecoverySettings__scan_instructions">Collie Packの「リモートロックと消去」に表示されているコードをスキャンしてください。</string>
     <string name="RemoteRecoverySettings__error_no_push">先にCollieでプッシュ通知を設定してください。</string>
     <string name="RemoteRecoverySettings__error_no_account">先にこの端末でSignalを登録またはリンクしてください。</string>
