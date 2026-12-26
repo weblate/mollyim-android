@@ -96,6 +96,32 @@ class SettingsValuesMigrationTest {
     assertEquals("all", values.messageNotificationsPrivacy.toString())
   }
 
+  @Test
+  fun `first ever app launch defaults notification privacy to all without overwriting legacy or transferred preference`() {
+    val freshValues = createValues()
+    freshValues.onFirstEverAppLaunch()
+    assertEquals("all", freshValues.messageNotificationsPrivacy.toString())
+
+    legacyPreferences().edit().putString("pref_notification_privacy", "none").commit()
+    val migratedValues = createValues()
+    migratedValues.onFirstEverAppLaunch()
+    assertEquals("none", migratedValues.messageNotificationsPrivacy.toString())
+
+    clearLegacyPrivacyValues()
+    val transferredStore = KeyValueStore(
+      MockKeyValuePersistentStorage.withDataSet(
+        KeyValueDataSet().apply {
+          putBoolean(SettingsValues.SCREEN_SECURITY_ENABLED, true)
+          putString(SettingsValues.MESSAGE_NOTIFICATION_PRIVACY, "none")
+        }
+      ),
+      DirectExecutor()
+    )
+    val transferredValues = SettingsValues(transferredStore, context)
+    transferredValues.onFirstEverAppLaunch()
+    assertEquals("none", transferredValues.messageNotificationsPrivacy.toString())
+  }
+
   private fun createValues(): SettingsValues {
     val store = KeyValueStore(MockKeyValuePersistentStorage.withDataSet(KeyValueDataSet()), DirectExecutor())
     return SettingsValues(store, context)

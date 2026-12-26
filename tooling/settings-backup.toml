@@ -466,6 +466,14 @@ v2_backup = false
 device_export = false
 reason = "Whether one account hid or declined backups on this phone"
 
+[settings."collie.setup.notification_privacy_chosen"]
+layer = "setup"
+storage = "signal_store"
+owner = "installation"
+v2_backup = false
+device_export = false
+reason = "Whether the person confirmed what notifications show during setup on this phone"
+
 [settings."collie.setup.hidden_items"]
 layer = "setup"
 storage = "signal_store"
