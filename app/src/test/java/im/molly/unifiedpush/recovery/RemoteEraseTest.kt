@@ -1713,6 +1713,91 @@ class RemoteEraseTest {
   }
 
   @Test
+  fun `interrupted permission grant before revision write recovers on unlock by rotating generation`() {
+    pairWith(lock = true, erase = false)
+    val originalAdmission = InstallationRecovery.admission
+    InstallationRecovery.setAdmissionForTest(
+      object : InstallationRecovery.InstallationAdmission {
+        override fun <T> transact(
+          context: Context,
+          operation: InstallationRecovery.Operation,
+          block: (InstallationRecovery.Transaction) -> T,
+        ): T = originalAdmission.transact(context, operation) { inner ->
+          block(
+            object : InstallationRecovery.Transaction by inner {
+              override fun publishRecovery(revision: InstallationRecovery.ProtectedRevision): Boolean = false
+            },
+          )
+        }
+      },
+    )
+
+    // Granting erase saves the updated pairing and record, then fails before publishing the revision.
+    assertFalse(RemoteErase.setAllowed(context, lock = true, erase = true))
+    assertTrue(RemoteErase.needsReconciliation)
+    val interruptedGeneration = phone.pairing!!.generation
+    val staleErase = command(RemoteRecoveryProtocol.Action.ERASE)
+
+    // Restore normal admission and simulate restart: unlock reconciliation must rotate generation and recover.
+    RemoteErase.resetStateForTest()
+    InstallationRecovery.setAdmissionForTest(null)
+    phone.actions.clear()
+    RemoteErase.onUnlocked(context)
+
+    assertFalse(RemoteErase.needsReconciliation)
+    assertTrue(phone.pairing!!.eraseAllowed)
+    assertTrue(phone.pairing!!.generation > interruptedGeneration)
+    assertNotNull(RemoteErase.offerToSend(context))
+    assertEquals(InstallationRecovery.RecoveryStatus.PAIRED, InstallationRecovery.inspect(context, v2Sealer = TestSealer).status)
+    // Commands signed for the interrupted generation must be rejected, while commands for the rotated generation succeed.
+    assertEquals("installation_mismatch", RemoteErase.onCommand(context, staleErase))
+    assertEquals("erased", RemoteErase.onCommand(context, command(RemoteRecoveryProtocol.Action.ERASE)))
+  }
+
+  @Test
+  fun `interrupted automatic repair of missing record before revision write recovers on unlock`() {
+    pairWith(erase = true)
+    assertTrue(RemoteEraseRecord.file(context).delete())
+
+    val originalAdmission = InstallationRecovery.admission
+    InstallationRecovery.setAdmissionForTest(
+      object : InstallationRecovery.InstallationAdmission {
+        override fun <T> transact(
+          context: Context,
+          operation: InstallationRecovery.Operation,
+          block: (InstallationRecovery.Transaction) -> T,
+        ): T = originalAdmission.transact(context, operation) { inner ->
+          block(
+            object : InstallationRecovery.Transaction by inner {
+              override fun publishRecovery(revision: InstallationRecovery.ProtectedRevision): Boolean = false
+            },
+          )
+        }
+      },
+    )
+
+    // First unlock writes the rotated pairing and replacement record, then fails before publishing the revision.
+    RemoteErase.onUnlocked(context)
+    assertTrue(RemoteErase.needsReconciliation)
+    val interruptedGeneration = phone.pairing!!.generation
+    val staleErase = command(RemoteRecoveryProtocol.Action.ERASE)
+
+    // Next unlock after restart must recover by rotating generation again instead of staying stuck in REPAIR_REQUIRED.
+    RemoteErase.resetStateForTest()
+    InstallationRecovery.setAdmissionForTest(null)
+    phone.actions.clear()
+    RemoteErase.onUnlocked(context)
+
+    assertFalse(RemoteErase.needsReconciliation)
+    assertTrue(phone.pairing!!.eraseAllowed)
+    assertTrue(phone.pairing!!.generation > interruptedGeneration)
+    assertNotNull(RemoteErase.offerToSend(context))
+    assertEquals(InstallationRecovery.RecoveryStatus.PAIRED, InstallationRecovery.inspect(context, v2Sealer = TestSealer).status)
+    assertEquals("installation_mismatch", RemoteErase.onCommand(context, staleErase))
+    assertEquals("erased", RemoteErase.onCommand(context, command(RemoteRecoveryProtocol.Action.ERASE)))
+  }
+
+  @Test
   fun `revoking v2 erase invalidates locked-phone record before encrypted pairing save`() {
     pairWith(erase = true)
     val oldErase = command(RemoteRecoveryProtocol.Action.ERASE)

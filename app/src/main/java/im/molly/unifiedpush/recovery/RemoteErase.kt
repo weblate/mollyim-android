@@ -1163,6 +1163,9 @@ object RemoteErase {
     pairing: RemoteErasePairing,
     tx: InstallationRecovery.Transaction,
   ): RemoteErasePairing? {
+    if (!tx.revisionsReadable) return null
+    val existingRev = tx.currentRevision(InstallationRecovery.Source.V2)
+    if (existingRev?.status == InstallationRecovery.RecoveryStatus.PENDING) return null
     if (RemoteEraseReceipt.exists(context)) return null
     val recordRead = RemoteEraseRecord.readResult(context, sealer)
     // An older pending command can exist solely in the locked-phone record.
@@ -1172,7 +1175,6 @@ object RemoteErase {
     if (!pairing.lockAllowed && !pairing.eraseAllowed) {
       // Only trust an existing record for a both-disabled pairing if the persisted V2 revision
       // proves this exact revision wrote that exact record; otherwise overwrite with fresh random digests.
-      val existingRev = tx.currentRevision(InstallationRecovery.Source.V2)
       val existingRecord = (recordRead as? RemoteEraseRecord.ReadResult.Loaded)?.record
       if (existingRecord != null &&
         existingRev != null &&
@@ -1187,9 +1189,13 @@ object RemoteErase {
     // Every permission change also changes the secret, so comparing what is allowed also finds what is not any more.
     val matches = record != null && recordMatchesPairing(pairing, record)
     if (matches) {
-      // Do not republish a stale replay log merely because the grant still matches.
-      val hash = tx.currentRevision(InstallationRecovery.Source.V2)?.recordDigestHex
-      return pairing.takeIf { hash == null || hash == RemoteEraseRecord.contentHashHex(checkNotNull(record)) }
+      // Only reuse the current secret if the published revision matches this record; otherwise
+      // fall through and rotate secret/generation so neither a stale replay log nor an interrupted
+      // revision write can reactivate earlier commands or strand the pairing.
+      val hash = existingRev?.recordDigestHex
+      if (hash == null || hash == RemoteEraseRecord.contentHashHex(checkNotNull(record))) {
+        return pairing
+      }
     }
     // Never reactivate an old grant solely from cached pairing data: rotate secret/generation before writing.
     val renewed = pairing.withPermissions(pairing.lockAllowed, pairing.eraseAllowed)
