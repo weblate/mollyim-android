@@ -30,6 +30,7 @@ import org.signal.core.util.concurrent.SignalExecutors;
 import org.thoughtcrime.securesms.R;
 import org.thoughtcrime.securesms.animation.AnimationCompleteListener;
 import org.thoughtcrime.securesms.conversation.ConversationItemDisplayMode;
+import org.thoughtcrime.securesms.conversation.LocalDisappearingMessages;
 import org.thoughtcrime.securesms.conversation.v2.computed.FormattedDate;
 import org.thoughtcrime.securesms.database.SignalDatabase;
 import org.thoughtcrime.securesms.database.model.MessageRecord;
@@ -349,8 +350,8 @@ public class ConversationItemFooter extends ConstraintLayout {
   }
 
   static public void presentTimer(@NonNull final MessageRecord messageRecord, @NonNull ExpirationTimerView timerView) {
-    long effectiveExpiresIn     = messageRecord.getEffectiveExpiresIn();
-    long effectiveExpireStarted = messageRecord.getEffectiveExpireStarted();
+    long effectiveExpiresIn     = LocalDisappearingMessages.effectiveExpiresInMillis(messageRecord.getExpiresIn(), messageRecord.getLocalExpiresIn());
+    long effectiveExpireStarted = LocalDisappearingMessages.effectiveExpireStartedMillis(messageRecord.getExpiresIn(), messageRecord.getExpireStarted(), messageRecord.getLocalExpiresIn(), messageRecord.getLocalExpireStarted());
 
     if (effectiveExpiresIn > 0 && !messageRecord.isPending()) {
       timerView.setVisibility(View.VISIBLE);
