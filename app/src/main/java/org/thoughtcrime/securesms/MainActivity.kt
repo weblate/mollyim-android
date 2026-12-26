@@ -136,6 +136,7 @@ import org.thoughtcrime.securesms.conversationlist.RestoreCompleteBottomSheetDia
 import org.thoughtcrime.securesms.conversationlist.model.ConversationFilter
 import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.thoughtcrime.securesms.devicetransfer.olddevice.OldDeviceExitActivity
+import org.thoughtcrime.securesms.donate.DonateMegaphone
 import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.grouphub.GroupHubActivity
 import org.thoughtcrime.securesms.groups.ui.creategroup.CreateGroupActivity
@@ -340,6 +341,19 @@ class MainActivity :
               val megaphone = mainNavigationViewModel.megaphone.value
               if (megaphone != Megaphone.NONE && DeclinedReminders.covers(megaphone.event)) {
                 mainNavigationViewModel.onEvent(MainNavigationEvents.RequestNextMegaphone)
+              }
+            }
+          }
+        }
+      }
+
+      launch {
+        if (CollieFlags.donateScreen) {
+          repeatOnLifecycle(Lifecycle.State.STARTED) {
+            DonateMegaphone.donated.collect { donated ->
+              val megaphone = mainNavigationViewModel.megaphone.value
+              if (donated && megaphone != Megaphone.NONE && megaphone.event == Megaphones.Event.DONATE_MOLLY) {
+                mainNavigationViewModel.onEvent(MainNavigationEvents.MegaphoneCompleted(megaphone.event))
               }
             }
           }

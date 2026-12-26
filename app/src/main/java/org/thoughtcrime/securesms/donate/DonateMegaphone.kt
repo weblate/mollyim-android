@@ -7,13 +7,26 @@ package org.thoughtcrime.securesms.donate
 
 import android.content.Context
 import androidx.annotation.WorkerThread
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import org.thoughtcrime.securesms.R
+import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.thoughtcrime.securesms.main.setup.ProjectLogRepository
 import org.thoughtcrime.securesms.megaphone.Megaphone
 import org.thoughtcrime.securesms.megaphone.Megaphones
 
 /** The existing donation reminder, on its existing schedule, opening the donate screen instead of one service. */
 object DonateMegaphone {
+  private val internalDonated = MutableStateFlow(false)
+
+  /** True once the person says they donated, so the chat list can also drop a reminder it is already showing. */
+  val donated: StateFlow<Boolean> = internalDonated
+
+  fun onDonated() {
+    AppDependencies.megaphoneRepository.markFinished(Megaphones.Event.DONATE_MOLLY)
+    internalDonated.value = true
+  }
+
   @JvmStatic
   @WorkerThread
   fun build(context: Context): Megaphone {

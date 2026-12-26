@@ -18,9 +18,7 @@ import androidx.fragment.app.FragmentManager
 import kotlinx.coroutines.withContext
 import org.signal.core.ui.compose.ComposeFullScreenDialogFragment
 import org.signal.core.util.concurrent.SignalDispatchers
-import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.thoughtcrime.securesms.main.setup.ProjectLogRepository
-import org.thoughtcrime.securesms.megaphone.Megaphones
 import org.thoughtcrime.securesms.util.CommunicationActions
 
 /** One place to donate, opened from Settings, the setup screens and the donation reminder. */
@@ -56,7 +54,7 @@ class DonateDialogFragment : ComposeFullScreenDialogFragment() {
     DonateScreen(
       progress = loaded.getOrNull(),
       onOpenLink = { CommunicationActions.tryOpenBrowserLink(requireActivity(), it) },
-      onDonated = { AppDependencies.megaphoneRepository.markFinished(Megaphones.Event.DONATE_MOLLY) },
+      onDonated = DonateMegaphone::onDonated,
       onClose = { dismissAllowingStateLoss() }
     )
   }
