@@ -30,7 +30,7 @@ class CollieSettingsFragment : ComposeFragment() {
       AppSettingsRoute.CollieRoute.GroupPrivacy -> if (CollieFlags.groupAdmission) startActivity(AppSettingsNavigationActivity.createIntent(requireContext(), route))
       AppSettingsRoute.CollieRoute.UsbLock -> if (CollieFlags.usbLock) startActivity(AppSettingsNavigationActivity.createIntent(requireContext(), route))
       AppSettingsRoute.CollieRoute.RemoteRecovery -> if (CollieFlags.remoteRecovery) startActivity(AppSettingsNavigationActivity.createIntent(requireContext(), route))
-      AppSettingsRoute.CollieCalls -> if (CollieFlags.callSafety) findNavController().safeNavigate(R.id.callsSettingsFragment)
+      AppSettingsRoute.CollieCalls -> if (CollieFlags.callSafety) findNavController().safeNavigate(R.id.action_collieSettingsFragment_to_callsSettingsFragment)
       else -> error("Unexpected route: ${route.javaClass.name}")
     }
   }
