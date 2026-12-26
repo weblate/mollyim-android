@@ -2,7 +2,7 @@
 <resources>
     <string name="SettingsImport__prune">Mesajele mai vechi de %1$s zile vor fi eliminate la următoarea curățare.</string>
     <string name="SettingsImport__direct">Traficul se va conecta direct, fără proxy.</string>
-    <string name="SettingsImport__orbot">Traficul va trece imediat prin Orbot. Verifică dacă rulează.</string>
+    <string name="SettingsImport__orbot">Pornește Orbot înainte de import. Dacă Collie nu detectează portul SOCKS, va folosi localhost:9050. Pentru alt port, alege SOCKS5.</string>
     <string name="SettingsImport__socks">Traficul va trece imediat prin %1$s:%2$s. Verifică dacă proxy-ul rulează.</string>
     <string name="SettingsImport__delivery">Livrarea notificărilor se va schimba la %1$s. Verifică conexiunea după import.</string>
     <string name="SettingsImport__round_sync">Backup-urile vor declanșa sarcina Round Sync de pe acest telefon.</string>

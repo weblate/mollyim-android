@@ -2,7 +2,7 @@
 <resources>
     <string name="SettingsImport__prune">ستُحذف الرسائل الأقدم من %1$s يومًا في التنظيف التلقائي التالي.</string>
     <string name="SettingsImport__direct">ستتصل البيانات مباشرة دون بروكسي.</string>
-    <string name="SettingsImport__orbot">ستُوجَّه البيانات فورًا عبر Orbot. تحقّق من أنه يعمل.</string>
+    <string name="SettingsImport__orbot">شغّل Orbot قبل الاستيراد. إذا تعذّر على Collie اكتشاف منفذ SOCKS، فسيستخدم localhost:9050. لاستخدام منفذ آخر، اختر SOCKS5.</string>
     <string name="SettingsImport__socks">ستُوجَّه البيانات فورًا عبر %1$s:%2$s. تحقّق من أن البروكسي يعمل.</string>
     <string name="SettingsImport__delivery">سينتقل توصيل الإشعارات إلى %1$s. تحقّق من اتصالك بعد الاستيراد.</string>
     <string name="SettingsImport__round_sync">ستشغّل النسخ الاحتياطية مهمة Round Sync على هذا الهاتف.</string>

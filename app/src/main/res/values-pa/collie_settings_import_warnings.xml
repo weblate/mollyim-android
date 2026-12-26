@@ -2,7 +2,7 @@
 <resources>
     <string name="SettingsImport__prune">ਅਗਲੀ ਸਫ਼ਾਈ ਵੇਲੇ %1$s ਦਿਨਾਂ ਤੋਂ ਪੁਰਾਣੇ ਸੁਨੇਹੇ ਮਿਟਾ ਦਿੱਤੇ ਜਾਣਗੇ।</string>
     <string name="SettingsImport__direct">ਟ੍ਰੈਫਿਕ ਬਿਨਾਂ ਪ੍ਰੌਕਸੀ ਦੇ ਸਿੱਧਾ ਜੁੜੇਗਾ।</string>
-    <string name="SettingsImport__orbot">ਟ੍ਰੈਫਿਕ ਤੁਰੰਤ Orbot ਰਾਹੀਂ ਜਾਵੇਗਾ। ਜਾਂਚੋ ਕਿ ਇਹ ਚੱਲ ਰਿਹਾ ਹੈ।</string>
+    <string name="SettingsImport__orbot">ਇੰਪੋਰਟ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ Orbot ਚਾਲੂ ਕਰੋ। ਜੇ Collie ਨੂੰ SOCKS ਪੋਰਟ ਨਹੀਂ ਮਿਲਦੀ ਤਾਂ ਇਹ localhost:9050 ਵਰਤੇਗਾ। ਕਿਸੇ ਹੋਰ ਪੋਰਟ ਲਈ SOCKS5 ਚੁਣੋ।</string>
     <string name="SettingsImport__socks">ਟ੍ਰੈਫਿਕ ਤੁਰੰਤ %1$s:%2$s ਰਾਹੀਂ ਜਾਵੇਗਾ। ਜਾਂਚੋ ਕਿ ਪ੍ਰੌਕਸੀ ਚੱਲ ਰਹੀ ਹੈ।</string>
     <string name="SettingsImport__delivery">ਸੂਚਨਾ ਡਿਲੀਵਰੀ %1$s \'ਤੇ ਬਦਲ ਜਾਵੇਗੀ। ਇੰਪੋਰਟ ਤੋਂ ਬਾਅਦ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ।</string>
     <string name="SettingsImport__round_sync">ਬੈਕਅੱਪ ਇਸ ਫ਼ੋਨ ਦਾ Round Sync ਟਾਸਕ ਚਲਾਉਣਗੇ।</string>

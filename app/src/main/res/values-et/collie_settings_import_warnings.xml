@@ -2,7 +2,7 @@
 <resources>
     <string name="SettingsImport__prune">Vanemad kui %1$s päeva sõnumid eemaldatakse järgmise automaatse puhastamise käigus.</string>
     <string name="SettingsImport__direct">Liiklus ühendatakse otse, ilma puhverserverita.</string>
-    <string name="SettingsImport__orbot">Liiklus suunatakse kohe Orboti kaudu. Veendu, et see töötab.</string>
+    <string name="SettingsImport__orbot">Käivita Orbot enne importimist. Kui Collie ei tuvasta SOCKS-porti, kasutab see aadressi localhost:9050. Muu pordi jaoks vali SOCKS5.</string>
     <string name="SettingsImport__socks">Liiklus suunatakse kohe aadressi %1$s:%2$s kaudu. Veendu, et sinu puhverserver töötab.</string>
     <string name="SettingsImport__delivery">Teavituste kohalejõudmine lülitub teenusele %1$s. Kontrolli ühendust pärast importimist.</string>
     <string name="SettingsImport__round_sync">Varukoopiad käivitavad selle telefoni Round Synci ülesande.</string>

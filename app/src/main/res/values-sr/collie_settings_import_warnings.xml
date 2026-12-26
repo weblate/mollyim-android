@@ -2,7 +2,7 @@
 <resources>
     <string name="SettingsImport__prune">Поруке старије од %1$s дана биће уклоњене при следећем чишћењу.</string>
     <string name="SettingsImport__direct">Саобраћај ће се повезивати директно, без прокси сервера.</string>
-    <string name="SettingsImport__orbot">Саобраћај ће одмах ићи преко Orbot-а. Проверите да ли је покренут.</string>
+    <string name="SettingsImport__orbot">Покрените Orbot пре увоза. Ако Collie не открије SOCKS порт, користиће localhost:9050. За други порт изаберите SOCKS5.</string>
     <string name="SettingsImport__socks">Саобраћај ће одмах ићи преко %1$s:%2$s. Проверите да ли је прокси сервер покренут.</string>
     <string name="SettingsImport__delivery">Испорука обавештења ће се пребацити на %1$s. Проверите везу након увоза.</string>
     <string name="SettingsImport__round_sync">Резервне копије ће покретати Round Sync задатак на овом телефону.</string>

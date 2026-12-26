@@ -2,7 +2,7 @@
 <resources>
     <string name="SettingsImport__prune">A %1$s napnál régebbi üzenetek a következő tisztításkor törlődnek.</string>
     <string name="SettingsImport__direct">A forgalom közvetlenül, proxy nélkül csatlakozik.</string>
-    <string name="SettingsImport__orbot">A forgalom azonnal az Orboton keresztül halad. Ellenőrizd, hogy fut-e.</string>
+    <string name="SettingsImport__orbot">Importálás előtt indítsd el az Orbotot. Ha a Collie nem észleli a SOCKS-portot, a localhost:9050 címet használja. Másik porthoz válaszd a SOCKS5 lehetőséget.</string>
     <string name="SettingsImport__socks">A forgalom azonnal a %1$s:%2$s címen keresztül halad. Ellenőrizd, hogy fut-e a proxy.</string>
     <string name="SettingsImport__delivery">Az értesítéskézbesítés átvált erre: %1$s. Importálás után ellenőrizd a kapcsolatot.</string>
     <string name="SettingsImport__round_sync">A biztonsági mentések elindítják a telefon Round Sync-feladatát.</string>

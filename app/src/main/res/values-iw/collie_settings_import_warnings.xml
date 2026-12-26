@@ -2,7 +2,7 @@
 <resources>
     <string name="SettingsImport__prune">הודעות ישנות מ־%1$s ימים יימחקו בניקוי האוטומטי הבא.</string>
     <string name="SettingsImport__direct">התעבורה תתחבר ישירות ללא יפוי כוח.</string>
-    <string name="SettingsImport__orbot">התעבורה תעבור מיד דרך Orbot. יש לוודא שהוא פועל.</string>
+    <string name="SettingsImport__orbot">יש להפעיל את Orbot לפני הייבוא. אם Collie לא יזהה את יציאת SOCKS, הוא ישתמש ב־localhost:9050. ליציאה אחרת יש לבחור ב־SOCKS5.</string>
     <string name="SettingsImport__socks">התעבורה תעבור מיד דרך %1$s:%2$s. יש לוודא שיפוי הכוח פועל.</string>
     <string name="SettingsImport__delivery">מסירת ההתראות תעבור אל %1$s. כדאי לבדוק את החיבור לאחר הייבוא.</string>
     <string name="SettingsImport__round_sync">גיבויים יפעילו את המשימה של Round Sync בטלפון הזה.</string>

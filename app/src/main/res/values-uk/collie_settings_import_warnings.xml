@@ -2,7 +2,7 @@
 <resources>
     <string name="SettingsImport__prune">Повідомлення, старші за %1$s дн., будуть видалені під час наступного очищення.</string>
     <string name="SettingsImport__direct">Трафік ітиме напряму без проксі-сервера.</string>
-    <string name="SettingsImport__orbot">Трафік одразу піде через Orbot. Перевірте, що він запущений.</string>
+    <string name="SettingsImport__orbot">Запустіть Orbot перед імпортом. Якщо Collie не визначить порт SOCKS, використовуватиметься localhost:9050. Для іншого порту виберіть SOCKS5.</string>
     <string name="SettingsImport__socks">Трафік одразу піде через %1$s:%2$s. Перевірте, що проксі-сервер працює.</string>
     <string name="SettingsImport__delivery">Доставка сповіщень перемкнеться на %1$s. Перевірте з\'єднання після імпорту.</string>
     <string name="SettingsImport__round_sync">Резервні копії запускатимуть завдання Round Sync на цьому телефоні.</string>

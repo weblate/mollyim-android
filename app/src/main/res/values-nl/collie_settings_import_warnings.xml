@@ -2,7 +2,7 @@
 <resources>
     <string name="SettingsImport__prune">Berichten ouder dan %1$s dagen worden bij de volgende opschoning verwijderd.</string>
     <string name="SettingsImport__direct">Verkeer gaat rechtstreeks zonder proxy.</string>
-    <string name="SettingsImport__orbot">Verkeer gaat direct via Orbot. Controleer of Orbot actief is.</string>
+    <string name="SettingsImport__orbot">Start Orbot vóór het importeren. Als Collie de SOCKS-poort niet kan vinden, gebruikt Collie localhost:9050. Kies SOCKS5 voor een andere poort.</string>
     <string name="SettingsImport__socks">Verkeer gaat direct via %1$s:%2$s. Controleer of je proxy actief is.</string>
     <string name="SettingsImport__delivery">Bezorging van meldingen schakelt over naar %1$s. Controleer na het importeren je verbinding.</string>
     <string name="SettingsImport__round_sync">Back-ups starten de Round Sync-taak van deze telefoon.</string>

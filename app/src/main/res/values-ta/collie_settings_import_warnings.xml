@@ -2,7 +2,7 @@
 <resources>
     <string name="SettingsImport__prune">அடுத்த சுத்தம்செய்தலில் %1$s நாட்களுக்கு முந்தைய செய்திகள் நீக்கப்படும்.</string>
     <string name="SettingsImport__direct">பதிலி இன்றி நேரடியாக இணைக்கப்படும்.</string>
-    <string name="SettingsImport__orbot">போக்குவரத்து உடனே Orbot வழியே செல்லும். அது இயங்குகிறதா எனப் பார்க்கவும்.</string>
+    <string name="SettingsImport__orbot">இறக்குமதிக்கு முன் Orbot ஐத் தொடங்கவும். Collie ஆல் SOCKS போர்ட்டைக் கண்டறிய முடியாவிட்டால் localhost:9050 பயன்படுத்தப்படும். வேறு போர்ட்டுக்கு SOCKS5 ஐத் தேர்ந்தெடுக்கவும்.</string>
     <string name="SettingsImport__socks">போக்குவரத்து உடனே %1$s:%2$s வழியே செல்லும். பதிலி இயங்குகிறதா எனப் பார்க்கவும்.</string>
     <string name="SettingsImport__delivery">அறிவிப்பு விநியோகம் %1$s-க்கு மாறும். இறக்குமதிக்குப் பின் இணைப்பைச் சரிபார்க்கவும்.</string>
     <string name="SettingsImport__round_sync">காப்புப்பிரதிகள் இத்தொலைபேசியின் Round Sync பணியைத் தூண்டும்.</string>

@@ -2,7 +2,7 @@
 <resources>
     <string name="SettingsImport__prune">Ziņas, kas vecākas par %1$s dienām, tiks dzēstas nākamajā tīrīšanā.</string>
     <string name="SettingsImport__direct">Datplūsma ies tieši, bez starpniekservera.</string>
-    <string name="SettingsImport__orbot">Datplūsma nekavējoties tiks novirzīta caur Orbot. Pārbaudiet, vai tas darbojas.</string>
+    <string name="SettingsImport__orbot">Pirms importēšanas palaidiet Orbot. Ja Collie nevar noteikt SOCKS portu, tas izmanto localhost:9050. Citam portam izvēlieties SOCKS5.</string>
     <string name="SettingsImport__socks">Datplūsma nekavējoties tiks novirzīta caur %1$s:%2$s. Pārbaudiet, vai starpniekserveris darbojas.</string>
     <string name="SettingsImport__delivery">Paziņojumu piegāde tiks pārslēgta uz %1$s. Pēc importēšanas pārbaudiet savienojumu.</string>
     <string name="SettingsImport__round_sync">Rezerves kopijas palaidīs šī tālruņa Round Sync uzdevumu.</string>

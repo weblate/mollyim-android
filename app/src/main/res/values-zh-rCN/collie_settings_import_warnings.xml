@@ -2,7 +2,7 @@
 <resources>
     <string name="SettingsImport__prune">早于 %1$s 天的消息将在下次自动清理时删除。</string>
     <string name="SettingsImport__direct">流量将直接连接，不使用代理。</string>
-    <string name="SettingsImport__orbot">流量将立即经由 Orbot 路由，请确认 Orbot 正在运行。</string>
+    <string name="SettingsImport__orbot">请在导入前启动 Orbot。如果 Collie 无法检测到 SOCKS 端口，将使用 localhost:9050。如需使用其他端口，请选择 SOCKS5。</string>
     <string name="SettingsImport__socks">流量将立即经由 %1$s:%2$s 路由，请确认您的代理正在运行。</string>
     <string name="SettingsImport__delivery">通知投递将切换至 %1$s，导入后请检查您的连接。</string>
     <string name="SettingsImport__round_sync">备份完成后将触发此手机的 Round Sync 任务。</string>

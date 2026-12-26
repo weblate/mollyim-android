@@ -2,7 +2,7 @@
 <resources>
     <string name="SettingsImport__prune">%1$s كۈندىن كونا ئۇچۇرلار كېيىنكى ئاپتوماتىك تازىلاشتا ئۆچۈرۈلىدۇ.</string>
     <string name="SettingsImport__direct">تور ئېقىمى ۋاكالەتچىسىز بىۋاسىتە ئۇلىنىدۇ.</string>
-    <string name="SettingsImport__orbot">تور ئېقىمى دەرھال Orbot ئارقىلىق ماڭىدۇ. ئۇنىڭ ئىشلەۋاتقانلىقىنى جەزملەڭ.</string>
+    <string name="SettingsImport__orbot">ئەكىرىشتىن بۇرۇن Orbot نى قوزغىتىڭ. ئەگەر Collie SOCKS ئېغىزىنى بايقىيالمىسا localhost:9050 نى ئىشلىتىدۇ. باشقا ئېغىز ئۈچۈن SOCKS5 نى تاللاڭ.</string>
     <string name="SettingsImport__socks">تور ئېقىمى دەرھال %1$s:%2$s ئارقىلىق ماڭىدۇ. ۋاكالەتچىڭىزنىڭ ئىشلەۋاتقانلىقىنى جەزملەڭ.</string>
     <string name="SettingsImport__delivery">ئۇقتۇرۇش يەتكۈزۈش %1$s غا ئۆزگىرىدۇ. كىرگۈزۈپ بولغاندىن كېيىن باغلىنىشىڭىزنى تەكشۈرۈڭ.</string>
     <string name="SettingsImport__round_sync">زاپاسلاشتا بۇ تېلېفوننىڭ Round Sync ۋەزىپىسى قوزغىتىلىدۇ.</string>

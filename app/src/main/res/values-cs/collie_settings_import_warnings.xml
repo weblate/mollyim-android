@@ -2,7 +2,7 @@
 <resources>
     <string name="SettingsImport__prune">Zprávy starší než %1$s dní budou při příštím promazání odstraněny.</string>
     <string name="SettingsImport__direct">Přenos půjde přímo bez proxy.</string>
-    <string name="SettingsImport__orbot">Přenos se okamžitě přesměruje přes Orbot. Ověřte, že běží.</string>
+    <string name="SettingsImport__orbot">Před importem spusťte Orbot. Pokud Collie nezjistí port SOCKS, použije localhost:9050. Pro jiný port vyberte SOCKS5.</string>
     <string name="SettingsImport__socks">Přenos se okamžitě přesměruje přes %1$s:%2$s. Ověřte, že proxy běží.</string>
     <string name="SettingsImport__delivery">Doručování upozornění se přepne na %1$s. Po importu zkontrolujte připojení.</string>
     <string name="SettingsImport__round_sync">Zálohy spustí úlohu Round Sync v tomto telefonu.</string>

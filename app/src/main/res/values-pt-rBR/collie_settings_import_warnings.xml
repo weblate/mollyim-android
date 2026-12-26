@@ -2,7 +2,7 @@
 <resources>
     <string name="SettingsImport__prune">Mensagens com mais de %1$s dias serão removidas na próxima limpeza.</string>
     <string name="SettingsImport__direct">O tráfego será conectado diretamente, sem proxy.</string>
-    <string name="SettingsImport__orbot">O tráfego passará imediatamente pelo Orbot. Verifique se ele está em execução.</string>
+    <string name="SettingsImport__orbot">Inicie o Orbot antes de importar. Se o Collie não detectar a porta SOCKS, usará localhost:9050. Para usar outra porta, escolha SOCKS5.</string>
     <string name="SettingsImport__socks">O tráfego passará imediatamente por %1$s:%2$s. Verifique se o seu proxy está em execução.</string>
     <string name="SettingsImport__delivery">A entrega de notificações mudará para %1$s. Verifique sua conexão após importar.</string>
     <string name="SettingsImport__round_sync">Os backups acionarão a tarefa do Round Sync deste telefone.</string>
