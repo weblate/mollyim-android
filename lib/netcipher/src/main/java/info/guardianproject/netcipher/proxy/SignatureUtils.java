@@ -57,10 +57,27 @@ public class SignatureUtils {
                         .getPackageInfo(packageName, PackageManager.GET_SIGNATURES);
 
         List<String> hashSet = new ArrayList<>();
-        for (Signature sig : packageInfo.signatures) {
-            hashSet.add(toHexStringWithColons(md.digest(sig.toByteArray())));
+        if (packageInfo.signatures != null) {
+            for (Signature sig : packageInfo.signatures) {
+                hashSet.add(toHexStringWithColons(md.digest(sig.toByteArray())));
+            }
         }
         return (hashSet);
+    }
+
+    /**
+     * Confirms that an installed package has a single signing certificate
+     * matching one of the expected SHA-256 hashes.
+     */
+    public static boolean validatePackageSignature(Context context,
+                                                   String packageName,
+                                                   List<String> sigHashes) {
+        try {
+            List<String> hashSet = getSignatureHash(context, packageName);
+            return hashSet.size() == 1 && sigHashes.contains(hashSet.get(0));
+        } catch (NameNotFoundException e) {
+            return false;
+        }
     }
 
     private static MessageDigest getMessageDigestOrThrow() {

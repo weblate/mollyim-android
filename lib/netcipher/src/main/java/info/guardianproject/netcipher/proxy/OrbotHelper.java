@@ -37,7 +37,7 @@ import org.signal.core.util.logging.Log;
 
 import java.net.MalformedURLException;
 import java.net.URL;
-import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Set;
@@ -64,6 +64,13 @@ public class OrbotHelper implements ProxyHelper {
     public final static String ORBOT_MARKET_URI = "market://details?id=" + ORBOT_PACKAGE_NAME;
 
     public final static String ORBOT_INSTALL_URL = "https://orbot.app/en/download/";
+
+    private static final List<String> ORBOT_SIGNING_HASHES = Collections.unmodifiableList(Arrays.asList(
+            // Tor Project signing key
+            "A4:54:B8:7A:18:47:A8:9E:D7:F5:E7:0F:BA:6B:BA:96:F3:EF:29:C2:6E:09:81:20:4F:E3:47:BF:23:1D:FD:5B",
+            // f-droid.org signing key
+            "A7:02:07:92:4F:61:FF:09:37:1D:54:84:14:5C:4B:EE:77:2C:55:C1:9E:EE:23:2F:57:70:E1:82:71:F7:CB:AE"
+    ));
 
     public final static String DEFAULT_PROXY_HOST = "localhost";//"127.0.0.1";
     public final static int DEFAULT_PROXY_HTTP_PORT = 8118;
@@ -294,7 +301,8 @@ public class OrbotHelper implements ProxyHelper {
 
     private final Context context;
     private final Handler handler;
-    private boolean isInstalled = false;
+    private volatile boolean isInstalled = false;
+    private volatile boolean supportsStatusBroadcast = false;
     @Nullable
     private Intent lastStatusIntent = null;
     private final Set<StatusCallback> statusCallbacks =
@@ -484,9 +492,20 @@ public class OrbotHelper implements ProxyHelper {
         return (isInstalled);
     }
 
+    /** Check the package without starting Orbot or changing an active status request. */
+    public boolean isTrustedOrbotInstalled() {
+        return SignatureUtils.validatePackageSignature(context, ORBOT_PACKAGE_NAME, ORBOT_SIGNING_HASHES);
+    }
+
+    /** Whether the last initialization found the legacy START receiver, removed in Orbot 17.9.6. */
+    public boolean supportsStatusBroadcast() {
+        return supportsStatusBroadcast;
+    }
+
     /**
      * Initializes the connection to Orbot, revalidating that it is installed
-     * and requesting fresh status broadcasts.  This is best run in your app's
+     * and requesting fresh status broadcasts when supported by the installed
+     * Orbot version.  This is best run in your app's
      * {@link android.app.Application} subclass, in its
      * {@link android.app.Application#onCreate()} method.
      *
@@ -494,37 +513,56 @@ public class OrbotHelper implements ProxyHelper {
      * or version of Orbot with a unofficial signing key is present.
      */
     public boolean init() {
-        Intent orbot = OrbotHelper.getOrbotStartIntent(context);
+        boolean installed = validateOrbot
+                ? isTrustedOrbotInstalled()
+                : isOrbotInstalled(context);
 
-        if (validateOrbot) {
-            ArrayList<String> hashes = new ArrayList<String>();
+        if (!installed) {
+            isInstalled = false;
+            supportsStatusBroadcast = false;
+            lastStatusIntent = null;
+            clearStatusReceiver();
 
-            // Tor Project signing key
-            hashes.add("A4:54:B8:7A:18:47:A8:9E:D7:F5:E7:0F:BA:6B:BA:96:F3:EF:29:C2:6E:09:81:20:4F:E3:47:BF:23:1D:FD:5B");
-            // f-droid.org signing key
-            hashes.add("A7:02:07:92:4F:61:FF:09:37:1D:54:84:14:5C:4B:EE:77:2C:55:C1:9E:EE:23:2F:57:70:E1:82:71:F7:CB:AE");
+            for (StatusCallback cb : statusCallbacks) {
+                cb.onNotYetInstalled();
+            }
 
-            orbot =
-                    SignatureUtils.validateBroadcastIntent(context, orbot,
-                            hashes, false);
+            return false;
         }
 
+        Intent orbot = OrbotHelper.getOrbotStartIntent(context);
+        if (validateOrbot) {
+            orbot = SignatureUtils.validateBroadcastIntent(context, orbot, ORBOT_SIGNING_HASHES, false);
+        } else {
+            List<ResolveInfo> receivers = context.getPackageManager().queryBroadcastReceivers(orbot, 0);
+            if (receivers == null || receivers.isEmpty()) {
+                orbot = null;
+            }
+        }
+
+        isInstalled = true;
+        supportsStatusBroadcast = orbot != null;
+
         if (orbot != null) {
-            isInstalled = true;
+            handler.removeCallbacks(onStatusTimeout);
             handler.postDelayed(onStatusTimeout, statusTimeoutMs);
             ContextCompat.registerReceiver(context, orbotStatusReceiver,
                                            new IntentFilter(OrbotHelper.ACTION_STATUS),
                                            ContextCompat.RECEIVER_EXPORTED);
             context.sendBroadcast(orbot);
         } else {
-            isInstalled = false;
-
-            for (StatusCallback cb : statusCallbacks) {
-                cb.onNotYetInstalled();
-            }
+            lastStatusIntent = null;
+            clearStatusReceiver();
         }
 
-        return (isInstalled);
+        return true;
+    }
+
+    private void clearStatusReceiver() {
+        handler.removeCallbacks(onStatusTimeout);
+        try {
+            context.unregisterReceiver(orbotStatusReceiver);
+        } catch (IllegalArgumentException ignored) {}
     }
 
     private BroadcastReceiver orbotStatusReceiver = new BroadcastReceiver() {
