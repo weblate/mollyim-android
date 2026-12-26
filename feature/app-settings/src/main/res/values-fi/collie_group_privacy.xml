@@ -12,9 +12,9 @@
     <string name="GroupPrivacySettings__selected_description">Salli lisäykset vain alla luetelluilta henkilöiltä. Kaikki muut vaativat tarkistuksesi.</string>
     <string name="GroupPrivacySettings__ask">Kysy joka kerta</string>
     <string name="GroupPrivacySettings__ask_description">Tarkista jokainen uusi ryhmälisäys ennen ryhmän käyttöä tässä laitteessa.</string>
-    <string name="GroupPrivacySettings__local_scope">Nämä hallinta-asetukset koskevat vain tätä Collie-asennusta. Ne eivät estä jotakuta lisäämästä tiliäsi palvelussa eivätkä muuta yhdistettyjen laitteidesi toimintaa.</string>
-    <string name="GroupPrivacySettings__review_scope">Tarkistusta odottavat ryhmät pysyvät odottamassa, kun muutat tätä asetusta. Avaa ryhmä tarkistaaksesi sen. Kutsut, jotka vaativat jo hyväksynnän, vaativat sen edelleen myös valitsemiltasi henkilöiltä.</string>
-    <string name="GroupPrivacySettings__contacts_permission">Yhteystietojen käyttöoikeus on pois päältä. Collie ei voi tarkistaa, ketkä on tallennettu tähän laitteeseen, joten uudet lisäykset vaativat tarkistuksesi. Voit sallia yhteystietojen käytön Androidin sovellusluvissa.</string>
+    <string name="GroupPrivacySettings__local_scope">Koskee vain Collieta tässä laitteessa, ei yhdistettyjä laitteita.</string>
+    <string name="GroupPrivacySettings__review_scope">Jo odottavat ryhmät pysyvät odottamassa, kunnes tarkistat ne. Signal-kutsut, jotka vaativat Hyväksy-valinnan, tarvitsevat yhä hyväksyntäsi.</string>
+    <string name="GroupPrivacySettings__contacts_permission">Yhteystietojen käyttöoikeus on pois päältä, joten kaikki uudet lisäykset vaativat tarkistuksen. Ota se käyttöön Androidin sovellusluvissa käyttääksesi tätä valintaa.</string>
     <string name="GroupPrivacySettings__unknown_actor">Jos Collie ei tunnista, kuka sinut lisäsi, ryhmä vaatii tarkistuksesi. Henkilön valitseminen ei koskaan ohita estoa.</string>
     <string name="GroupPrivacySettings__chosen_people">Valitut henkilöt</string>
     <string name="GroupPrivacySettings__choose_people">Valitse henkilöitä</string>

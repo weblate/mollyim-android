@@ -12,9 +12,9 @@
     <string name="GroupPrivacySettings__selected_description">아래 목록에 있는 사람의 추가만 허용합니다. 그 외 모든 사람은 검토가 필요합니다.</string>
     <string name="GroupPrivacySettings__ask">매번 확인</string>
     <string name="GroupPrivacySettings__ask_description">이 기기에서 그룹을 사용하기 전에 모든 새 그룹 추가를 검토합니다.</string>
-    <string name="GroupPrivacySettings__local_scope">이 설정은 이 Collie 설치본에만 적용됩니다. 다른 사람이 서비스상에서 내 계정을 추가하는 것을 막거나 연동 기기의 동작을 바꾸지는 않습니다.</string>
-    <string name="GroupPrivacySettings__review_scope">검토 보류 중인 그룹은 이 설정을 바꿔도 그대로 보류됩니다. 그룹을 열어 검토하세요. 이미 수락이 필요한 초대는 선택한 사람이 보내더라도 계속 승인이 필요합니다.</string>
-    <string name="GroupPrivacySettings__contacts_permission">연락처 접근 권한이 꺼져 있습니다. Collie가 이 기기에 저장된 사람을 확인할 수 없으므로 새 그룹 추가는 검토가 필요합니다. Android 앱 권한에서 연락처 접근을 허용할 수 있습니다.</string>
+    <string name="GroupPrivacySettings__local_scope">이 기기의 Collie에만 적용되며 연동 기기에는 적용되지 않습니다.</string>
+    <string name="GroupPrivacySettings__review_scope">이미 보류된 그룹은 검토할 때까지 보류 상태로 남습니다. 수락이 필요한 Signal 초대는 계속 승인이 필요합니다.</string>
+    <string name="GroupPrivacySettings__contacts_permission">연락처 접근 권한이 꺼져 있어 모든 새 추가 항목은 검토가 필요합니다. 이 옵션을 사용하려면 Android 앱 권한에서 켜세요.</string>
     <string name="GroupPrivacySettings__unknown_actor">Collie가 누가 나를 추가했는지 확인할 수 없으면 해당 그룹은 검토가 필요합니다. 특정 사람을 선택해도 차단은 무시되지 않습니다.</string>
     <string name="GroupPrivacySettings__chosen_people">선택한 사람</string>
     <string name="GroupPrivacySettings__choose_people">사람 선택</string>

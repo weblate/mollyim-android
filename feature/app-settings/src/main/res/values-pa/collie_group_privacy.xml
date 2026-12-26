@@ -12,9 +12,9 @@
     <string name="GroupPrivacySettings__selected_description">ਸਿਰਫ਼ ਹੇਠਾਂ ਦਿੱਤੇ ਲੋਕਾਂ ਦੇ ਜੋੜ ਮਨਜ਼ੂਰ ਕਰੋ। ਬਾਕੀ ਸਭ ਲਈ ਜਾਂਚ ਲੋੜੀਂਦੀ ਹੈ।</string>
     <string name="GroupPrivacySettings__ask">ਹਰ ਵਾਰ ਪੁੱਛੋ</string>
     <string name="GroupPrivacySettings__ask_description">ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਵਰਤਣ ਤੋਂ ਪਹਿਲਾਂ ਹਰ ਨਵਾਂ ਗਰੁੱਪ ਜੋੜ ਵੇਖੋ।</string>
-    <string name="GroupPrivacySettings__local_scope">ਇਹ ਕੰਟਰੋਲ ਸਿਰਫ਼ ਇਸ Collie ਇੰਸਟਾਲੇਸ਼ਨ \'ਤੇ ਲਾਗੂ ਹਨ। ਇਹ ਕਿਸੇ ਨੂੰ ਸੇਵਾ \'ਤੇ ਤੁਹਾਡਾ ਖਾਤਾ ਜੋੜਨ ਤੋਂ ਨਹੀਂ ਰੋਕਦੇ ਨਾ ਲਿੰਕ ਡਿਵਾਈਸ ਬਦਲਦੇ ਹਨ।</string>
-    <string name="GroupPrivacySettings__review_scope">ਸੈਟਿੰਗ ਬਦਲਣ \'ਤੇ ਵੀ ਜਾਂਚ ਲਈ ਰੋਕੇ ਗਰੁੱਪ ਰੋਕੇ ਰਹਿੰਦੇ ਹਨ। ਜਾਂਚਣ ਲਈ ਗਰੁੱਪ ਖੋਲ੍ਹੋ। ਪਹਿਲਾਂ ਤੋਂ ਮਨਜ਼ੂਰੀ ਮੰਗਣ ਵਾਲੇ ਸੱਦਿਆਂ ਲਈ ਹਾਲੇ ਵੀ ਤੁਹਾਡੀ ਇਜਾਜ਼ਤ ਚਾਹੀਦੀ ਹੈ, ਭਾਵੇਂ ਉਹ ਤੁਹਾਡੇ ਚੁਣੇ ਹੋਏ ਵਿਅਕਤੀ ਵੱਲੋਂ ਹੀ ਕਿਉਂ ਨਾ ਹੋਣ।</string>
-    <string name="GroupPrivacySettings__contacts_permission">ਸੰਪਰਕ ਪਹੁੰਚ ਬੰਦ ਹੈ। Collie ਜਾਂਚ ਨਹੀਂ ਸਕਦਾ ਕਿ ਕੌਣ ਸੰਭਾਲਿਆ ਹੈ, ਇਸ ਲਈ ਨਵੇਂ ਜੋੜਾਂ ਲਈ ਜਾਂਚ ਚਾਹੀਦੀ ਹੈ। Android ਇਜਾਜ਼ਤਾਂ ਵਿੱਚ ਪਹੁੰਚ ਦਿਓ।</string>
+    <string name="GroupPrivacySettings__local_scope">ਸਿਰਫ਼ ਇਸ ਡਿਵਾਈਸ \'ਤੇ Collie ਲਈ ਲਾਗੂ ਹੈ, ਲਿੰਕ ਕੀਤੀਆਂ ਡਿਵਾਈਸਾਂ ਲਈ ਨਹੀਂ।</string>
+    <string name="GroupPrivacySettings__review_scope">ਪਹਿਲਾਂ ਤੋਂ ਰੋਕੇ ਗਰੁੱਪ ਤੁਹਾਡੇ ਜਾਂਚਣ ਤੱਕ ਰੋਕੇ ਰਹਿੰਦੇ ਹਨ। ਮਨਜ਼ੂਰ ਕਰੋ ਮੰਗਣ ਵਾਲੇ Signal ਸੱਦਿਆਂ ਲਈ ਹਾਲੇ ਵੀ ਤੁਹਾਡੀ ਇਜਾਜ਼ਤ ਚਾਹੀਦੀ ਹੈ।</string>
+    <string name="GroupPrivacySettings__contacts_permission">ਸੰਪਰਕ ਪਹੁੰਚ ਬੰਦ ਹੈ, ਇਸ ਲਈ ਸਾਰੇ ਨਵੇਂ ਜੋੜਾਂ ਲਈ ਜਾਂਚ ਚਾਹੀਦੀ ਹੋਵੇਗੀ। ਇਹ ਵਿਕਲਪ ਵਰਤਣ ਲਈ Android ਐਪ ਇਜਾਜ਼ਤਾਂ ਵਿੱਚ ਇਸਨੂੰ ਚਾਲੂ ਕਰੋ।</string>
     <string name="GroupPrivacySettings__unknown_actor">ਜੇ Collie ਪਛਾਣ ਨਾ ਸਕੇ ਕਿ ਕਿਸਨੇ ਜੋੜਿਆ, ਤਾਂ ਗਰੁੱਪ ਦੀ ਜਾਂਚ ਲੋੜੀਂਦੀ ਹੈ। ਕਿਸੇ ਨੂੰ ਚੁਣਨ ਨਾਲ ਬਲਾਕਿੰਗ ਨਹੀਂ ਹਟਦੀ।</string>
     <string name="GroupPrivacySettings__chosen_people">ਚੁਣੇ ਲੋਕ</string>
     <string name="GroupPrivacySettings__choose_people">ਲੋਕ ਚੁਣੋ</string>

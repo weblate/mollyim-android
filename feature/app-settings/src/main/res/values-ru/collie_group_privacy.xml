@@ -12,9 +12,9 @@
     <string name="GroupPrivacySettings__selected_description">Разрешать добавления только от людей из списка ниже. Остальные требуют проверки.</string>
     <string name="GroupPrivacySettings__ask">Спрашивать каждый раз</string>
     <string name="GroupPrivacySettings__ask_description">Проверять каждое новое добавление в группу перед её использованием на этом устройстве.</string>
-    <string name="GroupPrivacySettings__local_scope">Эти настройки действуют только для этой установки Collie. Они не мешают добавить ваш аккаунт на сервере и не влияют на другие привязанные устройства.</string>
-    <string name="GroupPrivacySettings__review_scope">Отложенные группы остаются на проверке при изменении этой настройки. Откройте группу, чтобы проверить её. Приглашения, уже требующие принятия, всё равно требуют вашего одобрения, даже от выбранных людей.</string>
-    <string name="GroupPrivacySettings__contacts_permission">Доступ к контактам выключен. Collie не может проверить, кто сохранён на этом устройстве, поэтому новые добавления потребуют проверки. Доступ можно выдать в разрешениях приложений Android.</string>
+    <string name="GroupPrivacySettings__local_scope">Действует только для Collie на этом устройстве, а не на привязанных устройствах.</string>
+    <string name="GroupPrivacySettings__review_scope">Уже отложенные группы остаются на проверке, пока вы их не проверите. Приглашения Signal, требующие нажатия «Принять», по-прежнему требуют вашего одобрения.</string>
+    <string name="GroupPrivacySettings__contacts_permission">Доступ к контактам выключен, поэтому все новые добавления потребуют проверки. Включите его в разрешениях приложений Android, чтобы использовать этот параметр.</string>
     <string name="GroupPrivacySettings__unknown_actor">Если Collie не удастся определить, кто вас добавил, группа потребует проверки. Выбор человека никогда не отменяет блокировку.</string>
     <string name="GroupPrivacySettings__chosen_people">Выбранные люди</string>
     <string name="GroupPrivacySettings__choose_people">Выбрать людей</string>

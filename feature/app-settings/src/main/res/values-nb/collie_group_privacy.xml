@@ -12,9 +12,9 @@
     <string name="GroupPrivacySettings__selected_description">Tillat bare at personene nedenfor legger deg til i grupper. Alle andre krever din gjennomgang.</string>
     <string name="GroupPrivacySettings__ask">Spør hver gang</string>
     <string name="GroupPrivacySettings__ask_description">Se over hver nye gruppe du blir lagt til i, før du bruker den på denne enheten.</string>
-    <string name="GroupPrivacySettings__local_scope">Disse innstillingene gjelder bare denne Collie-installasjonen. De hindrer ikke noen i å legge til kontoen din hos tjenesten, og endrer ikke hva dine tilkoblede enheter gjør.</string>
-    <string name="GroupPrivacySettings__review_scope">Grupper satt på vent blir stående på vent når du endrer denne innstillingen. Åpne gruppen for å se over den. Invitasjoner som allerede krever Godta trenger fortsatt godkjenning, også fra noen du har valgt.</string>
-    <string name="GroupPrivacySettings__contacts_permission">Kontakttilgang er av. Collie kan ikke bekrefte hvem som er lagret på denne enheten, så nye grupper du blir lagt til i vil kreve din gjennomgang. Du kan tillate kontakttilgang i Androids apptillatelser.</string>
+    <string name="GroupPrivacySettings__local_scope">Gjelder bare Collie på denne enheten, ikke koblede enheter.</string>
+    <string name="GroupPrivacySettings__review_scope">Grupper som allerede er satt på vent, blir stående på vent til du ser over dem. Signal-invitasjoner som krever Godta, trenger fortsatt godkjenningen din.</string>
+    <string name="GroupPrivacySettings__contacts_permission">Kontakttilgang er av, så alle nye tillegg vil kreve gjennomgang. Slå den på i Androids apptillatelser for å bruke dette valget.</string>
     <string name="GroupPrivacySettings__unknown_actor">Hvis Collie ikke kan finne ut hvem som la deg til, krever gruppen gjennomgang. Å velge noen overstyrer aldri blokkering.</string>
     <string name="GroupPrivacySettings__chosen_people">Valgte personer</string>
     <string name="GroupPrivacySettings__choose_people">Velg personer</string>

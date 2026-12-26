@@ -12,9 +12,9 @@
     <string name="GroupPrivacySettings__selected_description">Ceadaigh do na daoine atá liostaithe thíos amháin thú a chur le grúpaí. Teastaíonn d’athbhreithniú do gach duine eile.</string>
     <string name="GroupPrivacySettings__ask">Fiafraigh gach uair</string>
     <string name="GroupPrivacySettings__ask_description">Athbhreithnigh gach cur le grúpa nua sula n-úsáideann tú an grúpa ar an ngléas seo.</string>
-    <string name="GroupPrivacySettings__local_scope">Ní bhaineann na rialuithe seo ach leis an suiteáil seo de Collie. Ní choisceann siad duine éigin ó do chuntas a chur leis ar an tseirbhís ná ní athraíonn siad cad a dhéanann do ghléasanna nasctha.</string>
-    <string name="GroupPrivacySettings__review_scope">Fanann grúpaí atá coinnithe lena n-athbhreithniú coinnithe nuair a athraíonn tú an socrú seo. Oscail an grúpa chun é a athbhreithniú. Teastaíonn d’fhaomhadh ó chuirí a éilíonn Glac leis cheana, fiú ó dhuine a roghnaíonn tú.</string>
-    <string name="GroupPrivacySettings__contacts_permission">Tá rochtain ar theagmhálaithe múchta. Ní féidir le Collie a fhíorú cé atá sábháilte ar an ngléas seo, mar sin teastóidh d’athbhreithniú nuair a chuirfear le grúpa nua thú. Is féidir leat rochtain ar theagmhálaithe a cheadú i gceadanna aipe Android.</string>
+    <string name="GroupPrivacySettings__local_scope">Ní bhaineann sé seo ach le Collie ar an ngléas seo, ní le gléasanna nasctha.</string>
+    <string name="GroupPrivacySettings__review_scope">Fanann grúpaí atá coinnithe cheana coinnithe go dtí go ndéanann tú athbhreithniú orthu. Teastaíonn d’fhaomhadh fós ó chuirí Signal a éilíonn Glac leis.</string>
+    <string name="GroupPrivacySettings__contacts_permission">Tá rochtain ar theagmhálaithe múchta, mar sin teastóidh athbhreithniú do gach cur leis nua. Cumasaigh i gceadanna aipe Android í chun an rogha seo a úsáid.</string>
     <string name="GroupPrivacySettings__unknown_actor">Mura féidir le Collie a aithint cé a chuir leis thú, teastaíonn d’athbhreithniú ón ngrúpa. Ní sháraíonn duine a roghnú bac riamh.</string>
     <string name="GroupPrivacySettings__chosen_people">Daoine roghnaithe</string>
     <string name="GroupPrivacySettings__choose_people">Roghnaigh daoine</string>

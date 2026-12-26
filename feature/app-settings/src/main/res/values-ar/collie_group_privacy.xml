@@ -12,9 +12,9 @@
     <string name="GroupPrivacySettings__selected_description">السماح بالإضافة فقط من الأشخاص المُدرَجين أدناه. ويحتاج غيرهم إلى مراجعتك.</string>
     <string name="GroupPrivacySettings__ask">السؤال في كل مرة</string>
     <string name="GroupPrivacySettings__ask_description">مراجعة كل إضافة جديدة إلى مجموعة قبل استخدام المجموعة على هذا الجهاز.</string>
-    <string name="GroupPrivacySettings__local_scope">تنطبق عناصر التحكم هذه فقط على تثبيت Collie هذا. ولا تمنع شخصًا من إضافة حسابك على الخدمة ولا تغيّر ما تفعله أجهزتك المُرتبِطة.</string>
-    <string name="GroupPrivacySettings__review_scope">تبقى المجموعات المُعلَّقة للمراجعة مُعلَّقة عند تغيير هذا الإعداد. افتح المجموعة لمراجعتها. وتبقى الدعوات التي تتطلب القبول بحاجة إلى موافقتك حتى لو كانت من شخص اخترته.</string>
-    <string name="GroupPrivacySettings__contacts_permission">الوصول إلى جهات الاتصال مُوقَف. لا يستطيع Collie التحقق ممن هو محفوظ على هذا الجهاز، لذا ستحتاج الإضافات الجديدة إلى مراجعتك. يمكنك السماح بالوصول إلى جهات الاتصال في أذونات تطبيق Android.</string>
+    <string name="GroupPrivacySettings__local_scope">ينطبق فقط على Collie على هذا الجهاز، وليس الأجهزة المُرتبِطة.</string>
+    <string name="GroupPrivacySettings__review_scope">تبقى المجموعات المُعلَّقة مُعلَّقة حتى تراجعها. دعوات سيجنال التي تتطلب «موافقة» تظل بحاجة إلى موافقتك.</string>
+    <string name="GroupPrivacySettings__contacts_permission">الوصول إلى جهات الاتصال مُوقَف، لذا ستحتاج جميع الإضافات الجديدة إلى مراجعة. فعّله في أذونات تطبيق Android لاستخدام هذا الخيار.</string>
     <string name="GroupPrivacySettings__unknown_actor">إذا تعذّر على Collie تحديد من أضافك، فستحتاج المجموعة إلى مراجعتك. واختيار شخص لا يتجاوز الحظر أبدًا.</string>
     <string name="GroupPrivacySettings__chosen_people">الأشخاص المختارون</string>
     <string name="GroupPrivacySettings__choose_people">اختيار الأشخاص</string>
