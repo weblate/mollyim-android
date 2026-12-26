@@ -38,7 +38,6 @@ import androidx.compose.foundation.layout.windowInsetsTopHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
@@ -63,7 +62,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
@@ -74,7 +72,6 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -289,14 +286,14 @@ private fun Modifier.perkUp(): Modifier {
   }
 }
 
-/** The app icon's own artwork, so it keeps its colors in every palette. */
+/** Use the Stable store icon even when the launcher is branded for TrailBlazer. */
 @Composable
 private fun Dog(modifier: Modifier = Modifier) {
-  Box(modifier = modifier.clip(CircleShape)) {
-    Image(painter = painterResource(R.drawable.ic_launcher_background), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
-    // The launcher foreground keeps its artwork in the middle half of the canvas.
-    Image(painter = painterResource(R.drawable.ic_launcher_foreground), contentDescription = null, modifier = Modifier.fillMaxSize().scale(1.7f))
-  }
+  Image(
+    painter = painterResource(R.drawable.collie_donate_icon),
+    contentDescription = null,
+    modifier = modifier.clip(RoundedCornerShape(percent = 25))
+  )
 }
 
 @Composable
