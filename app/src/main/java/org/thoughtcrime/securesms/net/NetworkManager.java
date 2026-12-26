@@ -86,7 +86,7 @@ public class NetworkManager {
   }
 
   public boolean isOrbotAvailable() {
-    return orbotHelper.init();
+    return orbotHelper.isTrustedOrbotInstalled();
   }
 
   public void setProxyChoice(ProxyType type) {
@@ -101,9 +101,13 @@ public class NetworkManager {
         proxyType = type;
       }
       if (previous != null) previous.remove();
-      if (callback != null && isOrbotAvailable()) {
+      if (callback != null && orbotHelper.init()) {
         if (!callback.isCurrent()) {
           callback.remove();
+          return;
+        }
+        if (!orbotHelper.supportsStatusBroadcast()) {
+          callback.setPort(OrbotHelper.DEFAULT_PROXY_SOCKS_PORT, false);
           return;
         }
         orbotHelper.addStatusCallback(callback);
@@ -246,41 +250,40 @@ public class NetworkManager {
     @Override
     public void onEnabled(Intent statusIntent) {
       Log.i(TAG, "[OrbotHelper] onEnabled");
-      int socksPort = getSocksPort(statusIntent);
-      boolean changed;
-      boolean useOrbot;
+      if (setPort(getSocksPort(statusIntent), true) && AppForegroundObserver.isForegrounded()) {
+        Toast.makeText(application, R.string.ProxyManager_successfully_started_orbot, Toast.LENGTH_SHORT).show();
+      }
+      remove();
+    }
+
+    // Initial selection is applied by the caller. A later reply or timeout must update the live route.
+    private boolean setPort(int socksPort, boolean applyNow) {
       long revision;
       synchronized (POLICY_LOCK) {
-        if (orbotStatusCallback != this || proxyType != ProxyType.ORBOT) {
-          changed = false;
-          useOrbot = false;
-          revision = proxyChoiceRevision;
-        } else {
-          changed = proxyOrbotPort != socksPort;
-          proxyOrbotPort = socksPort;
-          if (changed) proxyChoiceRevision++;
-          useOrbot = true;
-          revision = proxyChoiceRevision;
-        }
+        if (orbotStatusCallback != this || proxyType != ProxyType.ORBOT) return false;
+        orbotStatusCallback = null;
+        if (proxyOrbotPort == socksPort) return false;
+        proxyOrbotPort = socksPort;
+        revision = ++proxyChoiceRevision;
       }
-      if (changed) {
-        if (useOrbot) new Handler(Looper.getMainLooper()).post(() -> {
+      if (applyNow) {
+        new Handler(Looper.getMainLooper()).post(() -> {
           if (configureProxy(new SocksProxy(OrbotHelper.DEFAULT_PROXY_HOST, socksPort), revision, false, false, false) == ProxyApplyResult.APPLIED) {
             AppDependencies.resetNetwork(true);
           }
         });
-        if (AppForegroundObserver.isForegrounded()) {
-          Toast.makeText(application, R.string.ProxyManager_successfully_started_orbot, Toast.LENGTH_SHORT).show();
-        }
       }
-      orbotHelper.removeStatusCallback(this);
+      return true;
     }
 
     @Override
     public void onStatusTimeout() {
       Log.i(TAG, "[OrbotHelper] onStatusTimeout");
       synchronized (ORBOT_LOCK) {
-        if (!isCurrent() || !isOrbotAvailable() || !isCurrent()) {
+        if (!isCurrent() || !orbotHelper.init() || !isCurrent()) {
+          remove();
+        } else if (!orbotHelper.supportsStatusBroadcast()) {
+          setPort(OrbotHelper.DEFAULT_PROXY_SOCKS_PORT, true);
           remove();
         } else {
           orbotHelper.requestStart(application);

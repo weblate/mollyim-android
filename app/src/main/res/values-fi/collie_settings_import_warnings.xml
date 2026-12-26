@@ -2,7 +2,7 @@
 <resources>
     <string name="SettingsImport__prune">Yli %1$s päivää vanhat viestit poistetaan seuraavan siivouksen yhteydessä.</string>
     <string name="SettingsImport__direct">Liikenne yhdistää suoraan ilman välityspalvelinta.</string>
-    <string name="SettingsImport__orbot">Liikenne ohjataan heti Orbotin kautta. Varmista, että se on käynnissä.</string>
+    <string name="SettingsImport__orbot">Käynnistä Orbot ennen tuontia. Jos Collie ei tunnista SOCKS-porttia, se käyttää osoitetta localhost:9050. Jos haluat käyttää muuta porttia, valitse SOCKS5.</string>
     <string name="SettingsImport__socks">Liikenne ohjataan heti osoitteen %1$s:%2$s kautta. Varmista, että välityspalvelimesi on käynnissä.</string>
     <string name="SettingsImport__delivery">Ilmoitusten toimitustavaksi vaihtuu %1$s. Tarkista yhteytesi tuonnin jälkeen.</string>
     <string name="SettingsImport__round_sync">Varmuuskopiot käynnistävät tämän puhelimen Round Sync -tehtävän.</string>

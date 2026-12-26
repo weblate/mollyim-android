@@ -2,7 +2,7 @@
 <resources>
     <string name="SettingsImport__prune">Poruke starije od %1$s dana bit će uklonjene pri sljedećem čišćenju.</string>
     <string name="SettingsImport__direct">Promet će ići izravno bez proxyja.</string>
-    <string name="SettingsImport__orbot">Promet će se odmah usmjeriti kroz Orbot. Provjerite je li pokrenut.</string>
+    <string name="SettingsImport__orbot">Pokrenite Orbot prije uvoza. Ako Collie ne može otkriti SOCKS priključak, koristi localhost:9050. Za drugi priključak odaberite SOCKS5.</string>
     <string name="SettingsImport__socks">Promet će se odmah usmjeriti kroz %1$s:%2$s. Provjerite je li vaš proxy pokrenut.</string>
     <string name="SettingsImport__delivery">Isporuka obavijesti prebacit će se na %1$s. Provjerite vezu nakon uvoza.</string>
     <string name="SettingsImport__round_sync">Sigurnosne kopije pokretat će zadatak u Round Syncu na ovom telefonu.</string>
