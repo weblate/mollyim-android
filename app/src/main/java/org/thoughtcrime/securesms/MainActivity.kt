@@ -349,16 +349,6 @@ class MainActivity :
       }
 
       launch {
-        if (CollieFlags.donateScreen) {
-          repeatOnLifecycle(Lifecycle.State.STARTED) {
-            DonateMegaphone.remindersToDrop(mainNavigationViewModel.megaphone).collect {
-              mainNavigationViewModel.onEvent(MainNavigationEvents.MegaphoneCompleted(it))
-            }
-          }
-        }
-      }
-
-      launch {
         mainNavigationViewModel.getNotificationProfiles().collectLatest { profiles ->
           withContext(Dispatchers.Main) {
             updateNotificationProfileStatus(profiles)
@@ -597,7 +587,8 @@ class MainActivity :
   ) {
     val mainToolbarState by toolbarViewModel.state.collectAsStateWithLifecycle()
     val mainNavigationState by mainNavigationViewModel.mainNavigationBarState.collectAsStateWithLifecycle()
-    val megaphone by mainNavigationViewModel.megaphone.collectAsStateWithLifecycle()
+    val currentMegaphone by mainNavigationViewModel.megaphone.collectAsStateWithLifecycle()
+    val megaphone = if (CollieFlags.donateScreen) DonateMegaphone.visibleReminder(currentMegaphone) else currentMegaphone
 
     val isSplitPane = LocalResources.current.rememberIsSplitPane()
     val contentLayoutData = rememberListDetailPaneMetrics(listPaddingStart = mainToolbarState.mode.listPaddingStart)

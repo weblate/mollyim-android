@@ -54,7 +54,7 @@ class DonateDialogFragment : ComposeFullScreenDialogFragment() {
     DonateScreen(
       progress = loaded.getOrNull(),
       onOpenLink = { CommunicationActions.tryOpenBrowserLink(requireActivity(), it) },
-      onDonated = DonateMegaphone::onDonated,
+      onDonated = DonateMegaphone::finishReminder,
       onClose = { dismissAllowingStateLoss() }
     )
   }

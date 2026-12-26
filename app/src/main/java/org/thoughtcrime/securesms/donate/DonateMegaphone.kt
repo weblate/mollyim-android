@@ -7,10 +7,9 @@ package org.thoughtcrime.securesms.donate
 
 import android.content.Context
 import androidx.annotation.WorkerThread
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.filterNotNull
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.thoughtcrime.securesms.main.setup.ProjectLogRepository
@@ -19,21 +18,17 @@ import org.thoughtcrime.securesms.megaphone.Megaphones
 
 /** The existing donation reminder, on its existing schedule, opening the donate screen instead of one service. */
 object DonateMegaphone {
-  private val internalDonated = MutableStateFlow(false)
+  private var finished by mutableStateOf(false)
 
-  /**
-   * Emits when [showing] holds the donation reminder after the person said they donated. That covers a
-   * reminder already on screen and one that was still being looked up when they said so.
-   */
-  fun remindersToDrop(showing: Flow<Megaphone>): Flow<Megaphones.Event> {
-    return combine(internalDonated, showing) { donated, megaphone ->
-      Megaphones.Event.DONATE_MOLLY.takeIf { donated && megaphone != Megaphone.NONE && megaphone.event == it }
-    }.filterNotNull()
+  // Filter at display time. A queued completion could clear a different reminder that replaced this one.
+  fun visibleReminder(current: Megaphone): Megaphone {
+    return if (current != Megaphone.NONE && current.event == Megaphones.Event.DONATE_MOLLY && finished) Megaphone.NONE else current
   }
 
-  fun onDonated() {
+  fun finishReminder() {
+    if (finished) return
     AppDependencies.megaphoneRepository.markFinished(Megaphones.Event.DONATE_MOLLY)
-    internalDonated.value = true
+    finished = true
   }
 
   @JvmStatic
@@ -48,11 +43,11 @@ object DonateMegaphone {
       .setTitle(title)
       .setBody(context.getString(R.string.CollieDonate__reminder_body, DonateOptions.formatUsd(DonateOptions.TOOLS_USD_PER_DAY, locale)))
       .setImage(R.drawable.ic_donate_megaphone)
-      .setActionButton(R.string.ConversationUpdateItem_donate) { megaphone, controller ->
+      .setActionButton(R.string.ConversationUpdateItem_donate) { _, controller ->
         controller.onMegaphoneDialogFragmentRequested(DonateDialogFragment())
-        controller.onMegaphoneCompleted(megaphone.event)
+        finishReminder()
       }
-      .setSecondaryButton(R.string.RatingManager_no_thanks) { megaphone, controller -> controller.onMegaphoneCompleted(megaphone.event) }
+      .setSecondaryButton(R.string.RatingManager_no_thanks) { _, _ -> finishReminder() }
       .build()
   }
 }
