@@ -2,7 +2,7 @@
 <resources>
     <string name="SettingsImport__prune">Messages older than %1$s days will be pruned on the next trim.</string>
     <string name="SettingsImport__direct">Traffic will connect directly without a proxy.</string>
-    <string name="SettingsImport__orbot">Traffic will immediately route through Orbot. Verify it is running.</string>
+    <string name="SettingsImport__orbot">Start Orbot before importing. If Collie cannot detect the SOCKS port, it uses localhost:9050. For a different port, choose SOCKS5.</string>
     <string name="SettingsImport__socks">Traffic will immediately route through %1$s:%2$s. Verify your proxy is running.</string>
     <string name="SettingsImport__delivery">Notification delivery will switch to %1$s. Check your connection after importing.</string>
     <string name="SettingsImport__round_sync">Backups will trigger this phone’s Round Sync task.</string>

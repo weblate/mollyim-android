@@ -2,7 +2,7 @@
 <resources>
     <string name="SettingsImport__prune">Meddelanden äldre än %1$s dagar rensas bort vid nästa rensning.</string>
     <string name="SettingsImport__direct">Trafiken ansluter direkt utan proxy.</string>
-    <string name="SettingsImport__orbot">Trafiken skickas omedelbart via Orbot. Kontrollera att den körs.</string>
+    <string name="SettingsImport__orbot">Starta Orbot före importen. Om Collie inte hittar SOCKS-porten används localhost:9050. Välj SOCKS5 för en annan port.</string>
     <string name="SettingsImport__socks">Trafiken skickas omedelbart via %1$s:%2$s. Kontrollera att din proxy körs.</string>
     <string name="SettingsImport__delivery">Aviseringsleveransen byter till %1$s. Kontrollera din anslutning efter importen.</string>
     <string name="SettingsImport__round_sync">Säkerhetskopieringar aktiverar den här telefonens Round Sync-uppgift.</string>

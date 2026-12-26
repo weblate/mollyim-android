@@ -2,7 +2,7 @@
 <resources>
     <string name="SettingsImport__prune">Τα μηνύματα παλαιότερα από %1$s ημέρες θα διαγραφούν στην επόμενη εκκαθάριση.</string>
     <string name="SettingsImport__direct">Η κίνηση θα συνδέεται απευθείας χωρίς διαμεσολαβητή.</string>
-    <string name="SettingsImport__orbot">Η κίνηση θα δρομολογείται αμέσως μέσω Orbot. Επαλήθευσε ότι εκτελείται.</string>
+    <string name="SettingsImport__orbot">Εκκίνησε το Orbot πριν από την εισαγωγή. Αν το Collie δεν εντοπίσει τη θύρα SOCKS, θα χρησιμοποιήσει το localhost:9050. Για άλλη θύρα, επίλεξε SOCKS5.</string>
     <string name="SettingsImport__socks">Η κίνηση θα δρομολογείται αμέσως μέσω %1$s:%2$s. Επαλήθευσε ότι ο διαμεσολαβητής σου εκτελείται.</string>
     <string name="SettingsImport__delivery">Η παράδοση ειδοποιήσεων θα αλλάξει σε %1$s. Έλεγξε τη σύνδεσή σου μετά την εισαγωγή.</string>
     <string name="SettingsImport__round_sync">Τα αντίγραφα θα τρέχουν την εργασία Round Sync.</string>

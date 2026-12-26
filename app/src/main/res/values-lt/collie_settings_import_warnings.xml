@@ -2,7 +2,7 @@
 <resources>
     <string name="SettingsImport__prune">Senesnės nei %1$s d. žinutės bus išvalytos per kitą valymą.</string>
     <string name="SettingsImport__direct">Srautas jungsis tiesiogiai be įgaliotojo serverio.</string>
-    <string name="SettingsImport__orbot">Srautas iškart bus nukreiptas per „Orbot“. Patikrinkite, ar jis veikia.</string>
+    <string name="SettingsImport__orbot">Prieš importuodami paleiskite „Orbot“. Jei „Collie“ neaptiks SOCKS prievado, naudos localhost:9050. Jei norite naudoti kitą prievadą, pasirinkite SOCKS5.</string>
     <string name="SettingsImport__socks">Srautas iškart bus nukreiptas per %1$s:%2$s. Patikrinkite, ar įgaliotasis serveris veikia.</string>
     <string name="SettingsImport__delivery">Pranešimų pristatymas persijungs į „%1$s“. Po importavimo patikrinkite ryšį.</string>
     <string name="SettingsImport__round_sync">Atsarginės kopijos paleis šio telefono „Round Sync“ užduotį.</string>

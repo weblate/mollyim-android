@@ -2,7 +2,7 @@
 <resources>
     <string name="SettingsImport__prune">%1$s günden eski mesajlar bir sonraki temizlemede silinecek.</string>
     <string name="SettingsImport__direct">Trafik vekil sunucu olmadan doğrudan bağlanacak.</string>
-    <string name="SettingsImport__orbot">Trafik hemen Orbot üzerinden yönlendirilecek. Çalıştığını doğrula.</string>
+    <string name="SettingsImport__orbot">İçe aktarmadan önce Orbot’u başlat. Collie SOCKS bağlantı noktasını algılayamazsa localhost:9050 kullanır. Farklı bir bağlantı noktası için SOCKS5’i seç.</string>
     <string name="SettingsImport__socks">Trafik hemen %1$s:%2$s üzerinden yönlendirilecek. Vekil sunucunun çalıştığını doğrula.</string>
     <string name="SettingsImport__delivery">Bildirim iletimi %1$s olarak değişecek. İçe aktardıktan sonra bağlantını kontrol et.</string>
     <string name="SettingsImport__round_sync">Yedekler bu telefonun Round Sync görevini tetikleyecek.</string>
