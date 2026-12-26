@@ -1930,6 +1930,11 @@ private fun Cursor.toBackupMessageRecord(skipIds: Set<Long>, backupStartTime: Lo
 
   val expiresIn = this.requireLong(MessageTable.EXPIRES_IN)
   val expireStarted = this.requireLong(MessageTable.EXPIRE_STARTED)
+  val localExpiresIn = this.requireLong(MessageTable.LOCAL_EXPIRES_IN)
+  val localExpireStarted = this.requireLong(MessageTable.LOCAL_EXPIRE_STARTED)
+  if (localExpiresIn > 0L && localExpireStarted > 0L) {
+    return null
+  }
   val messageExtras = this.requireBlob(MessageTable.MESSAGE_EXTRAS)
 
   return BackupMessageRecord(

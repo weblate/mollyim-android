@@ -60,6 +60,7 @@ import org.signal.core.util.readToSingleInt
 import org.signal.core.util.readToSingleLong
 import org.signal.core.util.readToSingleLongOrNull
 import org.signal.core.util.readToSingleObject
+import org.thoughtcrime.securesms.conversation.LocalDisappearingMessages
 import org.signal.core.util.requireBlob
 import org.signal.core.util.requireBoolean
 import org.signal.core.util.requireInt
@@ -201,6 +202,8 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
     const val SMS_SUBSCRIPTION_ID = "subscription_id"
     const val EXPIRES_IN = "expires_in"
     const val EXPIRE_STARTED = "expire_started"
+    const val LOCAL_EXPIRES_IN = "local_expires_in"
+    const val LOCAL_EXPIRE_STARTED = "local_expire_started"
     const val LOCAL_EVENT_EXPIRES_AT = "local_event_expires_at"
     private const val LOCAL_EVENT_EXPIRY_ELIGIBLE_TYPE = "($TYPE & ${MessageTypes.BASE_TYPE_MASK}) IN (${MessageTypes.BASE_INBOX_TYPE}, ${MessageTypes.BASE_SENT_TYPE})"
     const val EXPIRE_TIMER_VERSION = "expire_timer_version"
@@ -329,7 +332,9 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
         $QUOTE_GROUP_RECIPIENT_ID INTEGER DEFAULT NULL,
         $SOURCE_KIND INTEGER NOT NULL DEFAULT 0,
         $SOURCE_DEVICE_ID INTEGER DEFAULT NULL,
-        $LOCAL_EVENT_EXPIRES_AT INTEGER NOT NULL DEFAULT 0
+        $LOCAL_EVENT_EXPIRES_AT INTEGER NOT NULL DEFAULT 0,
+        $LOCAL_EXPIRES_IN INTEGER NOT NULL DEFAULT 0,
+        $LOCAL_EXPIRE_STARTED INTEGER NOT NULL DEFAULT 0
       )
     """
 
@@ -350,6 +355,9 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
     private const val INDEX_SCHEDULED_NON_STORY = "message_scheduled_non_story_index"
     private const val INDEX_MESSAGE_PINNED_UNTIL = "message_pinned_until_index"
     const val INDEX_LOCAL_EVENT_EXPIRY = "message_local_event_expiry_index"
+    const val INDEX_LOCAL_MESSAGE_EXPIRY = "message_local_expiry_index"
+    const val CREATE_LOCAL_MESSAGE_EXPIRY_INDEX =
+      "CREATE INDEX IF NOT EXISTS $INDEX_LOCAL_MESSAGE_EXPIRY ON $TABLE_NAME ($LOCAL_EXPIRE_STARTED, $LOCAL_EXPIRES_IN) WHERE $LOCAL_EXPIRE_STARTED > 0 AND $LOCAL_EXPIRES_IN > 0"
     private const val INDEX_QUOTE_ID_QUOTE_AUTHOR_SCHEDULED_DATE_LATEST_REVISION_ID = "message_quote_id_quote_author_scheduled_date_latest_revision_id_index"
     const val INDEX_SHARED_LINK_DATE = "message_shared_link_date_index"
     const val INDEX_THREAD_SHARED_LINK_DATE = "message_thread_shared_link_date_index"
@@ -397,6 +405,7 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
       CREATE_SHARED_LINK_INDEX,
       CREATE_THREAD_SHARED_LINK_INDEX,
       "CREATE INDEX IF NOT EXISTS $INDEX_LOCAL_EVENT_EXPIRY ON $TABLE_NAME ($LOCAL_EVENT_EXPIRES_AT) WHERE $LOCAL_EVENT_EXPIRES_AT > 0",
+      CREATE_LOCAL_MESSAGE_EXPIRY_INDEX,
       "CREATE INDEX IF NOT EXISTS message_view_once_index ON $TABLE_NAME ($VIEW_ONCE) WHERE $VIEW_ONCE > 0",
       "CREATE INDEX IF NOT EXISTS $INDEX_RATE_LIMITED ON $TABLE_NAME ($ID) WHERE ($TYPE & ${MessageTypes.MESSAGE_RATE_LIMITED_BIT}) != 0",
       "CREATE INDEX IF NOT EXISTS $INDEX_SCHEDULED_NON_STORY ON $TABLE_NAME ($SCHEDULED_DATE) WHERE $STORY_TYPE = 0 AND $PARENT_STORY_ID <= 0 AND $SCHEDULED_DATE != -1",
@@ -428,6 +437,8 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
       SMS_SUBSCRIPTION_ID,
       EXPIRES_IN,
       EXPIRE_STARTED,
+      LOCAL_EXPIRES_IN,
+      LOCAL_EXPIRE_STARTED,
       EXPIRE_TIMER_VERSION,
       NOTIFIED,
       QUOTE_ID,
@@ -704,8 +715,53 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
   }
 
   fun getExpirationStartedMessages(): Cursor {
-    val where = "$EXPIRE_STARTED > 0"
+    val where = if (CollieFlags.localDisappearingMessages) {
+      "$EXPIRE_STARTED > 0 OR ($LOCAL_EXPIRE_STARTED > 0 AND $LOCAL_EXPIRES_IN > 0)"
+    } else {
+      "$EXPIRE_STARTED > 0"
+    }
     return queryMessages(where, null)
+  }
+
+  private fun computeLocalExpiresIn(
+    type: Long,
+    storyType: StoryType,
+    hasParentStory: Boolean,
+    sharedExpiresInMillis: Long,
+    threadRecipientId: RecipientId?
+  ): Long {
+    if (!CollieFlags.localDisappearingMessages || threadRecipientId == null) return 0L
+    if (!LocalDisappearingMessages.isEligibleMessageType(type, storyType, hasParentStory)) return 0L
+    val localCapSeconds = SignalStore.settings.getLocalExpireTimerOverride(threadRecipientId.toLong())
+    return LocalDisappearingMessages.localDurationMillisForNewMessage(
+      sharedExpiresInMillis = sharedExpiresInMillis,
+      localCapSeconds = localCapSeconds
+    )
+  }
+
+  private fun startSentLocalExpiry(messageId: Long) {
+    if (!CollieFlags.localDisappearingMessages) return
+    val (localExpiresIn, localExpireStarted) = readableDatabase
+      .select(LOCAL_EXPIRES_IN, LOCAL_EXPIRE_STARTED)
+      .from(TABLE_NAME)
+      .where("$ID = ?", messageId)
+      .run()
+      .readToSingleObject { cursor ->
+        cursor.requireLong(LOCAL_EXPIRES_IN) to cursor.requireLong(LOCAL_EXPIRE_STARTED)
+      } ?: return
+    if (localExpiresIn <= 0L) return
+
+    val startedAt = if (localExpireStarted > 0L) {
+      localExpireStarted
+    } else {
+      val now = System.currentTimeMillis()
+      writableDatabase.update(TABLE_NAME)
+        .values(LOCAL_EXPIRE_STARTED to now)
+        .where("$ID = ? AND $LOCAL_EXPIRES_IN > 0 AND ($LOCAL_EXPIRE_STARTED = 0 OR $LOCAL_EXPIRE_STARTED > ?)", messageId, now)
+        .run()
+      now
+    }
+    AppDependencies.expiringMessageManager.scheduleDeletion(messageId, true, startedAt, localExpiresIn)
   }
 
   private fun getLocalEventDeadline(
@@ -818,19 +874,43 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
 
   /**
    * Returns true iff
-   * - the message will expire within [ChatItemArchiveExporter.EXPIRATION_CUTOFF] once viewed
+   * - the message (or its latest revision) will expire within [ChatItemArchiveExporter.EXPIRATION_CUTOFF] once viewed, or
+   * - the message (or its latest revision) has an active device-only disappearing timer counting down.
    */
   fun willMessageExpireBeforeCutoff(messageId: Long): Boolean {
-    val expiresIn = readableDatabase
-      .select(EXPIRES_IN)
-      .from(TABLE_NAME)
-      .where(ID_WHERE, messageId)
-      .run()
-      .readToSingleObject {
-        it.requireLong(EXPIRES_IN)
-      } ?: 0L
+    var currentId = messageId
+    val visited = HashSet<Long>()
+    while (visited.add(currentId)) {
+      val row = readableDatabase
+        .select(EXPIRES_IN, LOCAL_EXPIRES_IN, LOCAL_EXPIRE_STARTED, LATEST_REVISION_ID)
+        .from(TABLE_NAME)
+        .where(ID_WHERE, currentId)
+        .run()
+        .readToSingleObject { cursor ->
+          arrayOf(
+            cursor.requireLong(EXPIRES_IN),
+            cursor.requireLong(LOCAL_EXPIRES_IN),
+            cursor.requireLong(LOCAL_EXPIRE_STARTED),
+            cursor.requireLong(LATEST_REVISION_ID)
+          )
+        } ?: return false
 
-    return expiresIn > 0L && expiresIn < ChatItemArchiveExporter.EXPIRATION_CUTOFF.inWholeMilliseconds
+      val expiresIn = row[0]
+      val localExpiresIn = row[1]
+      val localExpireStarted = row[2]
+      val latestRevisionId = row[3]
+
+      if (latestRevisionId > 0L && latestRevisionId != currentId) {
+        currentId = latestRevisionId
+        continue
+      }
+
+      if (localExpiresIn > 0L && localExpireStarted > 0L) {
+        return true
+      }
+      return expiresIn > 0L && expiresIn < ChatItemArchiveExporter.EXPIRATION_CUTOFF.inWholeMilliseconds
+    }
+    return false
   }
 
   fun getMessagesBySentTimestamp(sentTimestamp: Long): List<MessageRecord> {
@@ -1367,6 +1447,13 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
 
       if (latestRevision.expireStarted > 0) {
         markExpireStarted(messageId, latestRevision.expireStarted)
+      }
+      if (CollieFlags.localDisappearingMessages && latestRevision.localExpiresIn > 0 && latestRevision.localExpireStarted > 0) {
+        writableDatabase.update(TABLE_NAME)
+          .values(LOCAL_EXPIRE_STARTED to latestRevision.localExpireStarted)
+          .where("$ID = ? AND $LOCAL_EXPIRES_IN > 0 AND ($LOCAL_EXPIRE_STARTED = 0 OR $LOCAL_EXPIRE_STARTED > ?)", messageId, latestRevision.localExpireStarted)
+          .run()
+        AppDependencies.expiringMessageManager.scheduleDeletion(messageId, true, latestRevision.localExpireStarted, latestRevision.localExpiresIn)
       }
 
       val chainOriginalId = latestRevision.getOriginalOrOwnMessageId().id
@@ -2557,6 +2644,7 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
     val threadId = getThreadIdForMessage(messageId)
     updateMailboxBitmask(messageId, MessageTypes.BASE_TYPE_MASK, MessageTypes.BASE_SENT_TYPE or MessageTypes.PUSH_MESSAGE_BIT or MessageTypes.SECURE_MESSAGE_BIT, Optional.of(threadId))
     scheduleSentEventExpiry(messageId)
+    startSentLocalExpiry(messageId)
     AppDependencies.databaseObserver.notifyMessageUpdateObservers(MessageId(messageId))
     AppDependencies.databaseObserver.notifyConversationListListeners()
   }
@@ -2564,6 +2652,7 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
   fun markAsSent(messageId: Long, sealedSender: Boolean) {
     recordSent(messageId, sealedSender)
     scheduleSentEventExpiry(messageId)
+    startSentLocalExpiry(messageId)
     AppDependencies.databaseObserver.notifyMessageUpdateObservers(MessageId(messageId))
     AppDependencies.databaseObserver.notifyConversationListListeners()
   }
@@ -2766,10 +2855,23 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
   fun markExpireStarted(ids: Collection<kotlin.Pair<Long, Long>>) {
     writableDatabase.withinTransaction { db ->
       for ((id, startedAtTimestamp) in ids) {
-        db.update(TABLE_NAME)
-          .values(EXPIRE_STARTED to startedAtTimestamp)
-          .where("$ID = ? AND ($EXPIRE_STARTED = 0 OR $EXPIRE_STARTED > ?)", id, startedAtTimestamp)
-          .run()
+        if (CollieFlags.localDisappearingMessages) {
+          db.update(TABLE_NAME)
+            .values(EXPIRE_STARTED to startedAtTimestamp)
+            .where("$ID = ? AND $EXPIRES_IN > 0 AND ($EXPIRE_STARTED = 0 OR $EXPIRE_STARTED > ?)", id, startedAtTimestamp)
+            .run()
+          if (startedAtTimestamp > 0L) {
+            db.update(TABLE_NAME)
+              .values(LOCAL_EXPIRE_STARTED to startedAtTimestamp)
+              .where("$ID = ? AND $LOCAL_EXPIRES_IN > 0 AND $LOCAL_EXPIRE_STARTED = 0", id)
+              .run()
+          }
+        } else {
+          db.update(TABLE_NAME)
+            .values(EXPIRE_STARTED to startedAtTimestamp)
+            .where("$ID = ? AND ($EXPIRE_STARTED = 0 OR $EXPIRE_STARTED > ?)", id, startedAtTimestamp)
+            .run()
+        }
         AppDependencies.databaseObserver.notifyMessageUpdateObservers(MessageId(id))
       }
     }
@@ -2987,7 +3089,7 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
           UPDATE $TABLE_NAME INDEXED BY $index
           SET $READ = 1, $NOTIFIED = 1, $REACTIONS_UNREAD = 0, $REACTIONS_LAST_SEEN = ${System.currentTimeMillis()}, $VOTES_UNREAD = 0, $VOTES_LAST_SEEN = ${System.currentTimeMillis()}
           WHERE $where
-          RETURNING $ID, $FROM_RECIPIENT_ID, $DATE_SENT, $DATE_RECEIVED, $TYPE, $EXPIRES_IN, $EXPIRE_STARTED, $THREAD_ID, $STORY_TYPE
+          RETURNING $ID, $FROM_RECIPIENT_ID, $DATE_SENT, $DATE_RECEIVED, $TYPE, $EXPIRES_IN, $EXPIRE_STARTED, $LOCAL_EXPIRES_IN, $LOCAL_EXPIRE_STARTED, $THREAD_ID, $STORY_TYPE
         """,
       arguments ?: emptyArray()
     ).readToList { cursor ->
@@ -2996,8 +3098,12 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
       val dateSent = cursor.requireLong(DATE_SENT)
       val dateReceived = cursor.requireLong(DATE_RECEIVED)
       val messageId = cursor.requireLong(ID)
-      val expiresIn = cursor.requireLong(EXPIRES_IN)
-      val expireStarted = cursor.requireLong(EXPIRE_STARTED)
+      val sharedExpiresIn = cursor.requireLong(EXPIRES_IN)
+      val sharedExpireStarted = cursor.requireLong(EXPIRE_STARTED)
+      val localExpiresIn = cursor.requireLong(LOCAL_EXPIRES_IN)
+      val localExpireStarted = cursor.requireLong(LOCAL_EXPIRE_STARTED)
+      val expiresIn = LocalDisappearingMessages.effectiveExpiresInMillis(sharedExpiresIn, localExpiresIn)
+      val expireStarted = LocalDisappearingMessages.effectiveExpireStartedMillis(sharedExpiresIn, sharedExpireStarted, localExpiresIn, localExpireStarted)
       val syncMessageId = SyncMessageId(recipientId, dateSent)
       val expirationInfo = ExpirationInfo(messageId, expiresIn, expireStarted, true)
       val storyType = fromCode(CursorUtil.requireInt(cursor, STORY_TYPE))
@@ -3071,22 +3177,19 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
     val now = System.currentTimeMillis()
     val db = writableDatabase
     val messageDeleteCount = deleteSanitizer.deleteWithIndexProtection(db, shouldSanitizeDeletedMessages()) {
+      val predicates = mutableListOf("($EXPIRE_STARTED > 0 AND $EXPIRES_IN > 0 AND ($EXPIRE_STARTED + $EXPIRES_IN) <= ?)")
+      val args = mutableListOf<Any>(now)
       if (CollieFlags.eventRetention) {
-        db.delete(TABLE_NAME)
-          .where(
-            "($EXPIRE_STARTED > 0 AND $EXPIRES_IN > 0 AND ($EXPIRE_STARTED + $EXPIRES_IN) <= ?) OR ($LOCAL_EVENT_EXPIRES_AT > 0 AND $LOCAL_EVENT_EXPIRES_AT <= ? AND $LOCAL_EVENT_EXPIRY_ELIGIBLE_TYPE)",
-            now,
-            now
-          )
-          .run()
-      } else {
-        db.delete(TABLE_NAME)
-          .where(
-            "$EXPIRE_STARTED > 0 AND $EXPIRES_IN > 0 AND ($EXPIRE_STARTED + $EXPIRES_IN) <= ?",
-            now
-          )
-          .run()
+        predicates += "($LOCAL_EVENT_EXPIRES_AT > 0 AND $LOCAL_EVENT_EXPIRES_AT <= ? AND $LOCAL_EVENT_EXPIRY_ELIGIBLE_TYPE)"
+        args += now
       }
+      if (CollieFlags.localDisappearingMessages) {
+        predicates += "($LOCAL_EXPIRE_STARTED > 0 AND $LOCAL_EXPIRES_IN > 0 AND ($LOCAL_EXPIRE_STARTED + $LOCAL_EXPIRES_IN) <= ?)"
+        args += now
+      }
+      db.delete(TABLE_NAME)
+        .where(predicates.joinToString(" OR "), *args.toTypedArray())
+        .run()
     }
 
     Log.d(TAG, "Deleted $messageDeleteCount expired messages after backup.")
@@ -3375,16 +3478,23 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
 
     val read = silent || retrieved.type == MessageType.EXPIRATION_UPDATE
 
+    val threadRecipientId = threads.getRecipientIdForThreadId(threadId)
     val localEventExpiry = if (MessageTypes.isExpirationTimerUpdate(type) || MessageTypes.isGroupUpdate(type)) {
-      val recipientId = threads.getRecipientIdForThreadId(threadId)
-      if (recipientId == null) {
+      if (threadRecipientId == null) {
         0L
       } else {
-        getLocalEventDeadline(type, retrieved.expiresIn, recipientId, recipients.getExpiresInSeconds(recipientId), retrieved.receivedTimeMillis, retrieved.messageExtras, retrieved.groupContext)
+        getLocalEventDeadline(type, retrieved.expiresIn, threadRecipientId, recipients.getExpiresInSeconds(threadRecipientId), retrieved.receivedTimeMillis, retrieved.messageExtras, retrieved.groupContext)
       }
     } else {
       0L
     }
+    val localExpiresIn = editedMessage?.localExpiresIn ?: computeLocalExpiresIn(
+      type = type,
+      storyType = retrieved.storyType,
+      hasParentStory = retrieved.parentStoryId != null,
+      sharedExpiresInMillis = retrieved.expiresIn,
+      threadRecipientId = threadRecipientId
+    )
 
     val contentValues = contentValuesOf(
       DATE_SENT to retrieved.sentTimeMillis,
@@ -3397,6 +3507,7 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
       DATE_RECEIVED to retrieved.receivedTimeMillis,
       SMS_SUBSCRIPTION_ID to retrieved.subscriptionId,
       EXPIRES_IN to retrieved.expiresIn,
+      LOCAL_EXPIRES_IN to localExpiresIn,
       LOCAL_EVENT_EXPIRES_AT to localEventExpiry,
       VIEW_ONCE to if (retrieved.isViewOnce) 1 else 0,
       STORY_TYPE to retrieved.storyType.code,
@@ -3854,7 +3965,18 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
     contentValues.put(NOTIFIED, 1)
     contentValues.put(DATE_RECEIVED, dateReceived)
     contentValues.put(SMS_SUBSCRIPTION_ID, message.subscriptionId)
-    contentValues.put(EXPIRES_IN, editedMessage?.expiresIn ?: message.expiresIn)
+    val sharedExpiresIn = editedMessage?.expiresIn ?: message.expiresIn
+    contentValues.put(EXPIRES_IN, sharedExpiresIn)
+    contentValues.put(
+      LOCAL_EXPIRES_IN,
+      editedMessage?.localExpiresIn ?: computeLocalExpiresIn(
+        type = type,
+        storyType = message.storyType,
+        hasParentStory = parentStoryId > 0L,
+        sharedExpiresInMillis = sharedExpiresIn,
+        threadRecipientId = message.threadRecipient.id
+      )
+    )
     contentValues.put(
       LOCAL_EVENT_EXPIRES_AT,
       getLocalEventDeadline(type, message.expiresIn, message.threadRecipient.id, message.threadRecipient.expiresInSeconds.toLong(), dateReceived, message.messageExtras, message.messageGroupContext)
@@ -3878,6 +4000,7 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
       contentValues.put(ORIGINAL_MESSAGE_ID, editedMessage.getOriginalOrOwnMessageId().id)
       contentValues.put(REVISION_NUMBER, editedMessage.revisionNumber + 1)
       contentValues.put(EXPIRE_STARTED, editedMessage.expireStarted)
+      contentValues.put(LOCAL_EXPIRE_STARTED, editedMessage.localExpireStarted)
       contentValues.put(STARRED, if (editedMessage.isStarred) 1 else 0)
       contentValues.put(VIEWED_COLUMN, editedMessage.isViewed.toInt())
     } else {
@@ -7703,6 +7826,8 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
       val subscriptionId = cursor.requireInt(SMS_SUBSCRIPTION_ID)
       val expiresIn = cursor.requireLong(EXPIRES_IN)
       val expireStarted = cursor.requireLong(EXPIRE_STARTED)
+      val localExpiresIn = cursor.requireLong(LOCAL_EXPIRES_IN)
+      val localExpireStarted = cursor.requireLong(LOCAL_EXPIRE_STARTED)
       val expireTimerVersion = cursor.requireInt(EXPIRE_TIMER_VERSION)
       val unidentified = cursor.requireBoolean(UNIDENTIFIED)
       val isViewOnce = cursor.requireBoolean(VIEW_ONCE)
@@ -7794,6 +7919,8 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
         subscriptionId,
         expiresIn,
         expireStarted,
+        localExpiresIn,
+        localExpireStarted,
         expireTimerVersion,
         isViewOnce,
         hasReadReceipt,

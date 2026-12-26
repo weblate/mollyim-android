@@ -349,13 +349,16 @@ public class ConversationItemFooter extends ConstraintLayout {
   }
 
   static public void presentTimer(@NonNull final MessageRecord messageRecord, @NonNull ExpirationTimerView timerView) {
-    if (messageRecord.getExpiresIn() > 0 && !messageRecord.isPending()) {
+    long effectiveExpiresIn     = messageRecord.getEffectiveExpiresIn();
+    long effectiveExpireStarted = messageRecord.getEffectiveExpireStarted();
+
+    if (effectiveExpiresIn > 0 && !messageRecord.isPending()) {
       timerView.setVisibility(View.VISIBLE);
       timerView.setPercentComplete(0);
 
-      if (messageRecord.getExpireStarted() > 0) {
-        timerView.setExpirationTime(messageRecord.getExpireStarted(),
-                                    messageRecord.getExpiresIn());
+      if (effectiveExpireStarted > 0) {
+        timerView.setExpirationTime(effectiveExpireStarted,
+                                    effectiveExpiresIn);
         timerView.startAnimation();
 
         if (timerView.isExpired()) {
@@ -367,7 +370,7 @@ public class ConversationItemFooter extends ConstraintLayout {
           long    now = System.currentTimeMillis();
 
           SignalDatabase.messages().markExpireStarted(id, now);
-          AppDependencies.getExpiringMessageManager().scheduleDeletion(id, true, now, messageRecord.getExpiresIn());
+          AppDependencies.getExpiringMessageManager().scheduleDeletion(id, true, now, effectiveExpiresIn);
         });
       }
     } else {

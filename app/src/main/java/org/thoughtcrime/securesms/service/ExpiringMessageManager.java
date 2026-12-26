@@ -83,8 +83,10 @@ public class ExpiringMessageManager {
       MessageRecord messageRecord;
 
       while ((messageRecord = mmsReader.getNext()) != null) {
-        expiringMessageReferences.add(new ExpiringMessageReference(messageRecord.getId(),
-                                                                   messageRecord.getExpireStarted() + messageRecord.getExpiresIn()));
+        long expiresAt = messageRecord.getEffectiveExpiresAtMillis();
+        if (expiresAt > 0) {
+          expiringMessageReferences.add(new ExpiringMessageReference(messageRecord.getId(), expiresAt));
+        }
       }
 
       mmsReader.close();

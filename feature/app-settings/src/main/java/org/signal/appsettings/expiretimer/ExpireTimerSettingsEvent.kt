@@ -26,6 +26,15 @@ sealed interface ExpireTimerSettingsEvent {
   /** The user confirmed a timer in the custom time dialog. */
   data class CustomTimerSelected(val timer: Duration) : ExpireTimerSettingsEvent
 
+  /** The user tapped the device-local shorter timer row. */
+  data object LocalTimeClicked : ExpireTimerSettingsEvent
+
+  /** The user tapped Custom inside the device-local timer dialog. */
+  data object LocalCustomTimeClicked : ExpireTimerSettingsEvent
+
+  /** The user selected a device-local timer duration (Duration.ZERO disables it). */
+  data class LocalTimerSelected(val timer: Duration) : ExpireTimerSettingsEvent
+
   /** The custom time dialog was cancelled or dismissed. */
   data object DialogDismissed : ExpireTimerSettingsEvent
 

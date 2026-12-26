@@ -54,6 +54,8 @@ fun MessageTable.getMessagesForBackup(db: SignalDatabase, backupTime: Long, self
       ${MessageTable.FROM_RECIPIENT_ID},
       ${MessageTable.TO_RECIPIENT_ID},
       ${MessageTable.EXPIRE_STARTED},
+      ${MessageTable.LOCAL_EXPIRES_IN},
+      ${MessageTable.LOCAL_EXPIRE_STARTED},
       ${MessageTable.LOCAL_EVENT_EXPIRES_AT},
       ${MessageTable.UNIDENTIFIED},
       ${MessageTable.LINK_PREVIEWS},
@@ -152,6 +154,8 @@ fun MessageTable.getMessagesForBackup(db: SignalDatabase, backupTime: Long, self
           MessageTable.TO_RECIPIENT_ID,
           EXPIRES_IN,
           MessageTable.EXPIRE_STARTED,
+          MessageTable.LOCAL_EXPIRES_IN,
+          MessageTable.LOCAL_EXPIRE_STARTED,
           MessageTable.LOCAL_EVENT_EXPIRES_AT,
           MessageTable.UNIDENTIFIED,
           MessageTable.LINK_PREVIEWS,
@@ -185,6 +189,7 @@ fun MessageTable.getMessagesForBackup(db: SignalDatabase, backupTime: Long, self
         .where(
           buildString {
             append("$STORY_TYPE = 0 AND $PARENT_STORY_ID <= 0 AND $SCHEDULED_DATE = -1 AND ")
+            append("NOT (${MessageTable.LOCAL_EXPIRE_STARTED} > 0 AND ${MessageTable.LOCAL_EXPIRES_IN} > 0) AND ")
             if (exportState.backupMode.isPlaintextExport) {
               append("$EXPIRES_IN == 0")
             } else if (CollieFlags.eventRetention) {

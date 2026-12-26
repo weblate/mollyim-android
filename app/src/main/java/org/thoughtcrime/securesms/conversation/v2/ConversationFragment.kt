@@ -240,6 +240,7 @@ import org.thoughtcrime.securesms.conversation.ConversationMessage
 import org.thoughtcrime.securesms.conversation.ConversationOptionsMenu
 import org.thoughtcrime.securesms.conversation.ConversationSearchViewModel
 import org.thoughtcrime.securesms.conversation.ConversationUpdateTick
+import org.thoughtcrime.securesms.conversation.LocalDisappearingMessages
 import org.thoughtcrime.securesms.conversation.MarkReadHelper
 import org.thoughtcrime.securesms.conversation.MenuState
 import org.thoughtcrime.securesms.conversation.MessageSendType
@@ -2489,7 +2490,11 @@ class ConversationFragment :
 
     titleView.setTitle(Glide.with(this), recipient)
 
-    if (recipient.expiresInSeconds > 0) {
+    val effectiveExpiresInSeconds = LocalDisappearingMessages.effectiveTimerSeconds(
+      sharedSeconds = recipient.expiresInSeconds,
+      localCapSeconds = SignalStore.settings.getLocalExpireTimerOverride(recipient.id.toLong())
+    )
+    if (effectiveExpiresInSeconds > 0) {
       titleView.showExpiring(recipient)
     } else {
       titleView.clearExpiring()

@@ -26,6 +26,7 @@ data class IndividualSettingsState(
   val starredMessagesEnabled: Boolean = false,
   val starredMessagesCount: Int = 0,
   val disappearingMessagesLifespan: Int = 0,
+  val localDisappearingMessagesLifespan: Int = 0,
   val canModifyBlockedState: Boolean = false,
   val identityRecord: IdentityRecord? = null,
   val contactLinkState: ContactLinkState = ContactLinkState.NONE,

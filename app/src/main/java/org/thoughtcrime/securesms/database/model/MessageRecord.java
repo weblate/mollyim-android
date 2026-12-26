@@ -47,6 +47,7 @@ import org.thoughtcrime.securesms.R;
 import org.signal.emoji.EmojiProvider;
 import org.signal.emoji.parsing.EmojiParser;
 import org.thoughtcrime.securesms.components.transfercontrols.TransferControls;
+import org.thoughtcrime.securesms.conversation.LocalDisappearingMessages;
 import org.thoughtcrime.securesms.database.CollapsedState;
 import org.thoughtcrime.securesms.database.MessageTypes;
 import org.thoughtcrime.securesms.database.documents.IdentityKeyMismatch;
@@ -107,6 +108,8 @@ public abstract class MessageRecord extends DisplayRecord {
   private final int                      subscriptionId;
   private final long                     expiresIn;
   private final long                     expireStarted;
+  private final long                     localExpiresIn;
+  private final long                     localExpireStarted;
   private final int                      expireTimerVersion;
   private final boolean                  unidentified;
   private final List<ReactionRecord>     reactions;
@@ -189,6 +192,49 @@ public abstract class MessageRecord extends DisplayRecord {
                 @NonNull MessageSourceKind sourceKind,
                 @Nullable Integer sourceDeviceId)
   {
+    this(id, body, fromRecipient, fromDeviceId, toRecipient, dateSent, dateReceived, dateServer, threadId, deliveryStatus, hasDeliveryReceipt, type,
+         mismatches, networkFailures, subscriptionId, expiresIn, expireStarted, 0L, 0L, expireTimerVersion, hasReadReceipt, unidentified, reactions,
+         notifiedTimestamp, viewed, receiptTimestamp, originalMessageId, revisionNumber, pinnedUntil, deletedBy, collapsedState, collapsedHeadId,
+         messageExtras, starred, sourceKind, sourceDeviceId);
+  }
+
+  MessageRecord(long id,
+                String body,
+                Recipient fromRecipient,
+                int fromDeviceId,
+                Recipient toRecipient,
+                long dateSent,
+                long dateReceived,
+                long dateServer,
+                long threadId,
+                int deliveryStatus,
+                boolean hasDeliveryReceipt,
+                long type,
+                Set<IdentityKeyMismatch> mismatches,
+                Set<NetworkFailure> networkFailures,
+                int subscriptionId,
+                long expiresIn,
+                long expireStarted,
+                long localExpiresIn,
+                long localExpireStarted,
+                int expireTimerVersion,
+                boolean hasReadReceipt,
+                boolean unidentified,
+                @NonNull List<ReactionRecord> reactions,
+                long notifiedTimestamp,
+                boolean viewed,
+                long receiptTimestamp,
+                @Nullable MessageId originalMessageId,
+                int revisionNumber,
+                long pinnedUntil,
+                @Nullable RecipientId deletedBy,
+                CollapsedState collapsedState,
+                long collapsedHeadId,
+                @Nullable MessageExtras messageExtras,
+                boolean starred,
+                @NonNull MessageSourceKind sourceKind,
+                @Nullable Integer sourceDeviceId)
+  {
     super(body, fromRecipient, toRecipient, dateSent, dateReceived,
           threadId, deliveryStatus, hasDeliveryReceipt, type,
           hasReadReceipt, viewed);
@@ -199,6 +245,8 @@ public abstract class MessageRecord extends DisplayRecord {
     this.subscriptionId      = subscriptionId;
     this.expiresIn           = expiresIn;
     this.expireStarted       = expireStarted;
+    this.localExpiresIn      = localExpiresIn;
+    this.localExpireStarted  = localExpireStarted;
     this.expireTimerVersion  = expireTimerVersion;
     this.unidentified        = unidentified;
     this.reactions           = reactions;
@@ -931,6 +979,26 @@ public abstract class MessageRecord extends DisplayRecord {
 
   public long getExpireStarted() {
     return expireStarted;
+  }
+
+  public long getLocalExpiresIn() {
+    return localExpiresIn;
+  }
+
+  public long getLocalExpireStarted() {
+    return localExpireStarted;
+  }
+
+  public long getEffectiveExpiresIn() {
+    return LocalDisappearingMessages.effectiveExpiresInMillis(expiresIn, localExpiresIn);
+  }
+
+  public long getEffectiveExpireStarted() {
+    return LocalDisappearingMessages.effectiveExpireStartedMillis(expiresIn, expireStarted, localExpiresIn, localExpireStarted);
+  }
+
+  public long getEffectiveExpiresAtMillis() {
+    return LocalDisappearingMessages.effectiveExpiresAtMillis(expiresIn, expireStarted, localExpiresIn, localExpireStarted);
   }
 
   public int getExpireTimerVersion() {

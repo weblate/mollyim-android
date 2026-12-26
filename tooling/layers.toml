@@ -705,3 +705,9 @@ kind = "feature"
 about = "Message-only notification preview option with optional mention redaction"
 edition = "beta"
 flag = "notificationMessageOnly"
+
+[layers.local-disappearing-messages]
+kind = "feature"
+about = "Per-chat device-local shorter disappearing message timers"
+edition = "beta"
+flag = "localDisappearingMessages"

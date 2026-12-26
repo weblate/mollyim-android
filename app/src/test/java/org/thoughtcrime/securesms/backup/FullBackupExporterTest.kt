@@ -101,15 +101,49 @@ class FullBackupExporterTest {
     assertFalse(FullBackupExporter.isNonExpiringMessage(mockk(), messageCursor(id = 1, expiresIn = 60_000L, expireStarted = 1, latestRevisionId = 1)))
   }
 
-  private fun messageCursor(id: Long, expiresIn: Long = 0, expireStarted: Long = 0, latestRevisionId: Long = 0): Cursor {
+  @Test
+  fun `started device-only disappearing messages are excluded from backup and transfer`() {
+    val row = messageCursor(id = 1, localExpiresIn = 300_000L, localExpireStarted = System.currentTimeMillis())
+
+    assertFalse(FullBackupExporter.isNonExpiringMessage(mockk(), row))
+  }
+
+  @Test
+  fun `unstarted device-only disappearing messages remain exportable`() {
+    val row = messageCursor(id = 1, localExpiresIn = 300_000L, localExpireStarted = 0L)
+
+    assertTrue(FullBackupExporter.isNonExpiringMessage(mockk(), row))
+  }
+
+  @Test
+  fun `an old revision is excluded when the latest revision has started local expiry`() {
+    val old = messageCursor(id = 1, latestRevisionId = 2)
+    val latest = messageCursor(id = 2, localExpiresIn = 300_000L, localExpireStarted = System.currentTimeMillis())
+    val db = mockk<SQLiteDatabase>()
+    every { db.query(MessageTable.TABLE_NAME, any<Array<String>>(), any<String>(), any<Array<String>>(), null, null, null) } returns latest
+
+    assertFalse(FullBackupExporter.isNonExpiringMessage(db, old))
+  }
+
+  private fun messageCursor(
+    id: Long,
+    expiresIn: Long = 0,
+    expireStarted: Long = 0,
+    localExpiresIn: Long = 0,
+    localExpireStarted: Long = 0,
+    latestRevisionId: Long = 0
+  ): Cursor {
     val values = linkedMapOf(
       MessageTable.ID to id,
       MessageTable.EXPIRES_IN to expiresIn,
       MessageTable.EXPIRE_STARTED to expireStarted,
+      MessageTable.LOCAL_EXPIRES_IN to localExpiresIn,
+      MessageTable.LOCAL_EXPIRE_STARTED to localExpireStarted,
       MessageTable.LATEST_REVISION_ID to latestRevisionId
     )
     return mockk<Cursor>(relaxUnitFun = true) {
       values.entries.forEachIndexed { index, entry ->
+        every { getColumnIndex(entry.key) } returns index
         every { getColumnIndexOrThrow(entry.key) } returns index
         every { getLong(index) } returns entry.value
       }
