@@ -564,8 +564,10 @@ object RemoteRecoveryStore {
           HookOutcome.Failed("persistence_failed")
         }
       }
-      if (current.pendingErase != null) {
-        return@transact HookOutcome.Failed("pending_erase_active")
+      if (current.pendingErase != null || current.eraseFailedLocked ||
+        tx.currentRevision(InstallationRecovery.Source.V1)?.status == InstallationRecovery.RecoveryStatus.PENDING
+      ) {
+        return@transact HookOutcome.Failed(if (current.eraseFailedLocked) "erase_failed_locked" else "pending_erase_active")
       }
       revokeAllOutcomeLocked(context, current, expectedProduct, sealer, tx)
     }
@@ -773,8 +775,10 @@ object RemoteRecoveryStore {
           return@transact HookOutcome.Failed("corrupt_state")
         }
       }
-      if (current.pendingErase != null) {
-        return@transact HookOutcome.Failed("pending_erase_active")
+      if (current.pendingErase != null || current.eraseFailedLocked ||
+        tx.currentRevision(InstallationRecovery.Source.V1)?.status == InstallationRecovery.RecoveryStatus.PENDING
+      ) {
+        return@transact HookOutcome.Failed(if (current.eraseFailedLocked) "erase_failed_locked" else "pending_erase_active")
       }
       revokeAllOutcomeLocked(context, current, expectedProduct, sealer, tx)
     }

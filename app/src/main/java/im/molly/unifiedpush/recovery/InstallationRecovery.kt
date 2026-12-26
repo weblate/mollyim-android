@@ -309,6 +309,9 @@ object InstallationRecovery {
     val pairing: RemoteErasePairing?,
     val earlierPairing: Boolean,
     val canRemove: Boolean,
+    val v1Status: RecoveryStatus = status,
+    val v2Status: RecoveryStatus = status,
+    val unlocked: Boolean = true,
   )
 
   /** Read both generations and the actions the owner can take in the same transaction. */
@@ -318,12 +321,14 @@ object InstallationRecovery {
     v2Sealer: RemoteEraseRecord.Sealer = RemoteErase.sealer,
   ): Inspection = withRecoveryLocked(context) {
     admission.transact(context, Operation.INSPECT) { tx ->
+      val unlocked = RemoteErase.host.isUnlocked()
       val v1 = inspectV1Locked(context, v1Sealer)
-      val parsed = if (RemoteErase.host.isUnlocked()) RemoteErase.readPairingLocked() else null
+      val parsed = if (unlocked) RemoteErase.readPairingLocked() else null
+      val v2 = inspectV2Locked(context, tx, v2Sealer, parsed)
       val status = when {
         tx.requiresRepair(Source.V1) || tx.requiresRepair(Source.V2) -> RecoveryStatus.RECOVERY_REQUIRED
         tx.currentRevision(Source.V1)?.status == RecoveryStatus.PENDING && v1 != RecoveryStatus.PENDING -> RecoveryStatus.RECOVERY_REQUIRED
-        else -> combine(v1, inspectV2Locked(context, tx, v2Sealer, parsed))
+        else -> combine(v1, v2)
       }
       Inspection(
         status = status,
@@ -331,6 +336,9 @@ object InstallationRecovery {
         earlierPairing = v1 != RecoveryStatus.CLEAR,
         canRemove = parsed != null && parsed !is RemoteErasePairing.ParseResult.Malformed && !isEraseInFlight() &&
           (tx.revisionsReadable || canReplaceDamagedRevisions(context, v1)),
+        v1Status = v1,
+        v2Status = v2,
+        unlocked = unlocked,
       )
     }
   }

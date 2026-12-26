@@ -51,7 +51,10 @@ internal object AccountStorageBroker {
     fun attach(database: JobDatabase)
   }
 
-  private class Entry(val handle: Handle) : Resources {
+  private class Entry(
+    val handle: Handle,
+    val admissionCheck: () -> Unit,
+  ) : Resources {
     val ready = CompletableFuture<Unit>()
     val drained = CompletableFuture<Unit>()
     var lifetime: DatabaseSecretLifetime? = null
@@ -95,12 +98,37 @@ internal object AccountStorageBroker {
 
   private val entries = mutableMapOf<File, Entry>()
   private val inCallback = ThreadLocal<Boolean>()
+  private val maintenance = mutableSetOf<File>()
 
-  fun open(root: File, incarnation: UUID, bind: (File) -> Binding): Handle = nonRecursive {
+  /** Reserve before opening owner.lock. Closing a competing descriptor in this process can
+   * release a live POSIX lock. Never enter while holding the catalog writer. */
+  fun <T> withDrainedRoot(root: File, operation: () -> T): T = nonRecursive {
+    val canonical = root.canonicalFile
+    synchronized(entries) {
+      check(canonical !in entries && maintenance.add(canonical)) { "Account is still in use" }
+    }
+    try {
+      RandomAccessFile(File(canonical, "owner.lock"), "rw").use { file ->
+        checkNotNull(file.channel.tryLock()) { "Account still owned by another process" }.use {
+          operation()
+        }
+      }
+    } finally {
+      synchronized(entries) { maintenance.remove(canonical) }
+    }
+  }
+
+  fun open(
+    root: File,
+    incarnation: UUID,
+    admissionCheck: () -> Unit = {},
+    bind: (File) -> Binding,
+  ): Handle = nonRecursive {
     val canonical = root.canonicalFile
     val handle = Handle(canonical, incarnation)
     val entry = synchronized(entries) {
-      entries.getOrPut(canonical) { Entry(handle) }.also {
+      check(canonical !in maintenance) { "Account is being updated" }
+      entries.getOrPut(canonical) { Entry(handle, admissionCheck) }.also {
         check(it.accepting && it.handle.incarnation == incarnation) { "Store unavailable or replaced" }
       }
     }
@@ -109,12 +137,16 @@ internal object AccountStorageBroker {
       try {
         val file = entry.own(RandomAccessFile(File(canonical, "owner.lock"), "rw"))
         entry.own(checkNotNull(file.channel.tryLock()) { "Store already owned" })
+        // Verify lifecycle admission after owner.lock acquisition and before reading keys.
+        entry.admissionCheck()
         val binding = bind(canonical)
         entry.lifetime = DatabaseSecretLifetime(binding.store, binding.databaseExists, binding.sealer)
         initializingSecret = true
         val secret = checkNotNull(entry.lifetime).getOrCreateDatabaseSecret()
         initializingSecret = false
         borrow(secret) { binding.openHelpers(entry, it) }
+        // Final lifecycle admission check before publishing the runtime.
+        entry.admissionCheck()
         entry.ready.complete(Unit)
       } catch (failure: Throwable) {
         synchronized(entries) { entry.accepting = false }
@@ -131,9 +163,13 @@ internal object AccountStorageBroker {
       }
     } else {
       entry.ready.join()
-      synchronized(entries) { check(entry.accepting) { "Store closed during open" } }
+      // Existing-entry reuse must still recheck lifecycle admission outside entries monitor.
+      entry.admissionCheck()
+      if (admissionCheck !== entry.admissionCheck) {
+        admissionCheck()
+      }
     }
-    entry.handle
+    synchronized(entries) { active(entry.handle).handle }
   }
 
   fun <T> withSecret(handle: Handle, operation: (DatabaseSecret) -> T): T = lease(handle) {
@@ -141,11 +177,21 @@ internal object AccountStorageBroker {
     borrow(checkNotNull(it.lifetime).getOrCreateDatabaseSecret(), operation)
   }
 
-  fun openRuntime(root: File, incarnation: UUID, bind: (File) -> Binding): Runtime =
-    lease(open(root, incarnation, bind)) {
-      checkNotNull(it.jobs)
-      it.runtime
+  fun openRuntime(
+    root: File,
+    incarnation: UUID,
+    admissionCheck: () -> Unit = {},
+    bind: (File) -> Binding,
+  ): Runtime {
+    val handle = open(root, incarnation, admissionCheck, bind)
+    // Open already revalidated before publication. A second fallible admission here
+    // could strand a just-published owner with no handle available to drain it.
+    return synchronized(entries) {
+      val entry = active(handle)
+      checkNotNull(entry.jobs)
+      entry.runtime
     }
+  }
 
   /** One capability per unlock. Retained callbacks only keep the handle, never open resources. */
   class Runtime internal constructor(private val handle: Handle) : KeyValuePersistentStorage {
@@ -255,6 +301,8 @@ internal object AccountStorageBroker {
       active(handle).also { it.users++ }
     }
     try {
+      // Recheck lifecycle admission on every new operation lease outside entries monitor.
+      entry.admissionCheck()
       operation(entry)
     } finally {
       val drained = synchronized(entries) { --entry.users == 0 && !entry.accepting }

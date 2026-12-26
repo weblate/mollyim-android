@@ -629,3 +629,12 @@ keying = "recipient_stable"
 runtime_effect = "none"
 match_keys = ["local_expires_in", "local_expire_started"]
 reason = "Device-local per-message disappearing timer metadata must stay on the source phone per docs/agents/backups.md"
+
+[settings."account-storage"]
+layer = "account-storage"
+storage = "no_backup_files"
+owner = "installation"
+v2_backup = false
+device_export = false
+match_keys = ["account-storage", "catalog.db", "catalog.lock"]
+reason = "Installation-local multi-account catalog, lifecycle journal, sealed per-account database keys, and recovery snapshots bound to this device install"

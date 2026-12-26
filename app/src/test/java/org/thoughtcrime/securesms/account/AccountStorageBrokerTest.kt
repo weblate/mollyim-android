@@ -8,6 +8,7 @@ import org.junit.Assert.assertNotSame
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
+import org.junit.Assert.fail
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
@@ -208,6 +209,108 @@ class AccountStorageBrokerTest {
       assertTrue(child.waitFor(10, SECONDS))
     }
     broker.drain(broker.open(root, generation) { Store().binding() })
+  }
+
+  @Test fun cachedRuntimeReuseAndNewLeasesCannotBypassRemovalOrPendingRecovery() {
+    val root = folder.newFolder()
+    var admitted = true
+    val admissionCheck = { check(admitted) { "Lifecycle fence active" } }
+    val handle = broker.open(root, generation, admissionCheck) { Store().binding() }
+    assertEquals(broker.withSecret(handle) { it.asHex() }, broker.withSecret(handle) { it.asHex() })
+
+    // Simulate removal fence or pending recovery committed after open.
+    admitted = false
+    assertThrows(IllegalStateException::class.java) {
+      broker.open(root, generation, admissionCheck) { throw AssertionError("duplicate open") }
+    }
+    assertThrows(IllegalStateException::class.java) {
+      broker.withSecret(handle) { fail("lease bypassed admission fence") }
+    }
+    broker.drain(handle)
+  }
+
+  @Test fun finalPublicationAdmissionFailureUnwindsHelpersBeforePublishing() {
+    val root = folder.newFolder()
+    val closed = mutableListOf<String>()
+    var calls = 0
+    val admissionCheck = {
+      calls++
+      if (calls >= 2) error("Pending recovery committed during open")
+    }
+    assertThrows(IllegalStateException::class.java) {
+      broker.open(root, generation, admissionCheck) {
+        Store().binding { own(Closeable { closed.add("helper") }) }
+      }
+    }
+    assertEquals(listOf("helper"), closed)
+    assertTrue(canLockInChild(root))
+  }
+
+  @Test fun admittedOperationDrainsWhileNewLeasesFailAfterFenceAndDrain() {
+    val root = folder.newFolder()
+    var admitted = true
+    val admissionCheck = { check(admitted) { "Removal fenced" } }
+    val handle = broker.open(root, generation, admissionCheck) { Store().binding() }
+
+    val entered = CountDownLatch(1)
+    val releaseOp = CountDownLatch(1)
+    val inFlight = pool.submit<String> {
+      broker.withSecret(handle) { secret ->
+        entered.countDown()
+        assertTrue(releaseOp.await(10, SECONDS))
+        secret.asHex()
+      }
+    }
+    assertTrue(entered.await(10, SECONDS))
+
+    // Fence admission, then start drain while the already-admitted operation is in flight.
+    admitted = false
+    assertThrows(IllegalStateException::class.java) { broker.withSecret(handle) {} }
+    val drainFuture = pool.submit { broker.drain(handle) }
+    assertFalse(drainFuture.isDone)
+
+    releaseOp.countDown()
+    assertTrue(inFlight.get(10, SECONDS).isNotEmpty())
+    drainFuture.get(10, SECONDS)
+    assertThrows(IllegalStateException::class.java) { broker.withSecret(handle) {} }
+  }
+
+  @Test fun reentrantCallbackAndCompetingOwnerAcquisitionDoNotDeadlock() {
+    val root = folder.newFolder()
+    val inAdmission = CountDownLatch(1)
+    val proceedAdmission = CountDownLatch(1)
+    var checkCount = 0
+    val admissionCheck = {
+      checkCount++
+      if (checkCount == 1) {
+        inAdmission.countDown()
+        assertTrue(proceedAdmission.await(10, SECONDS))
+      }
+    }
+    val first = pool.submit<AccountStorageBroker.Handle> {
+      broker.open(root, generation, admissionCheck) { Store().binding() }
+    }
+    assertTrue(inAdmission.await(10, SECONDS))
+
+    // A competing opener on another root must proceed freely while first is in its admission check,
+    // proving entries monitor is NOT held across admissionCheck().
+    val other = broker.open(folder.newFolder(), generation) { Store().binding() }
+    val secondSameRoot = pool.submit<AccountStorageBroker.Handle> {
+      broker.open(root, generation) { error("duplicate open") }
+    }
+    proceedAdmission.countDown()
+    val h1 = first.get(10, SECONDS)
+    assertSame(h1, secondSameRoot.get(10, SECONDS))
+
+    // Recursive broker call inside admissionCheck fails cleanly without deadlock.
+    val recursiveRoot = folder.newFolder()
+    assertThrows(IllegalStateException::class.java) {
+      broker.open(recursiveRoot, generation, { broker.open(recursiveRoot, generation) { Store().binding() } }) {
+        Store().binding()
+      }
+    }
+    broker.drain(h1)
+    broker.drain(other)
   }
 
   private fun probe(root: File, mode: String): Process {
