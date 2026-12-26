@@ -46,6 +46,8 @@ internal data class RemoteEraseReceipt(
 
   sealed interface Verification {
     data object Valid : Verification
+    /** All evidence is authentic, but the committed retry deadline has passed. */
+    data object Expired : Verification
     data class Invalid(val reason: String) : Verification
   }
 
@@ -93,7 +95,7 @@ internal data class RemoteEraseReceipt(
     if (!RemoteRecoveryProtocol.verifyEd25519(pubKey, transcript, signature)) {
       return Verification.Invalid("invalid_signature")
     }
-    if (!record.hasPendingErase(now)) return Verification.Invalid("expired")
+    if (!record.hasPendingErase(now)) return Verification.Expired
     if (decoded.deliveryMode == RemoteRecoveryProtocol.DeliveryMode.BOUNDED_TTL) {
       if (decoded.expiresAt <= decoded.issuedAt || now >= decoded.expiresAt) {
         return Verification.Invalid("expired")

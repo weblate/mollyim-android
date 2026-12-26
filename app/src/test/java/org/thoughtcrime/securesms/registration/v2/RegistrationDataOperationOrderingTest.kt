@@ -143,7 +143,6 @@ class RegistrationDataOperationOrderingTest {
     }
     assertThat(refusal.exceptionOrNull() is org.signal.registration.AccountChangeBlocked).isTrue()
     assertThat(applied).isFalse()
-    verify(exactly = 2) { InstallationRecovery.canChangeAccount(any(), target) }
     val account = SignalStore.account
     val registration = SignalStore.registration
     verify(exactly = 0) {

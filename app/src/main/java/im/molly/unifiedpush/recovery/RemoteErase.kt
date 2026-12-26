@@ -606,8 +606,9 @@ object RemoteErase {
             expectedProduct = RemoteRecoveryProtocol.expectedProduct(),
             expectedRevision = currentRev.id,
           )
-          if (check is RemoteEraseReceipt.Verification.Invalid) {
-            if (check.reason == "expired" && !record.hasPendingErase(now)) {
+          when (check) {
+            RemoteEraseReceipt.Verification.Valid -> Unit
+            RemoteEraseReceipt.Verification.Expired -> {
               // Keep the accepted record and receipt intact until the non-pending revision
               // is durable. A restart can then promote the exact stage and finish cleanup.
               val updated = record.copy(
@@ -633,9 +634,11 @@ object RemoteErase {
               Log.i(TAG, "Dropped an erase that is too old to try again.")
               return@transact RetryResult.ExpiredCleared
             }
-            needsReconciliation = true
-            Log.w(TAG, "Pending remote erase failed revalidation: ${check.reason}")
-            return@transact RetryResult.Unresolved(check.reason)
+            is RemoteEraseReceipt.Verification.Invalid -> {
+              needsReconciliation = true
+              Log.w(TAG, "Pending remote erase failed revalidation: ${check.reason}")
+              return@transact RetryResult.Unresolved(check.reason)
+            }
           }
 
           if (!InstallationRecovery.tryClaimEraseExecution()) {
@@ -894,7 +897,10 @@ object RemoteErase {
     if (revision.recordDigestHex != null && revision.recordDigestHex != RemoteEraseRecord.contentHashHex(record)) return false
     val read = RemoteEraseReceipt.readResult(context, sealer, pending, record.pendingEraseUntil, revision.id)
     if (read !is RemoteEraseReceipt.ReadResult.Loaded) return false
-    return read.receipt.verifyForRetry(record, now, RemoteRecoveryProtocol.expectedProduct(), revision.id) == RemoteEraseReceipt.Verification.Valid
+    return when (read.receipt.verifyForRetry(record, now, RemoteRecoveryProtocol.expectedProduct(), revision.id)) {
+      RemoteEraseReceipt.Verification.Valid, RemoteEraseReceipt.Verification.Expired -> true
+      is RemoteEraseReceipt.Verification.Invalid -> false
+    }
   }
 
   private fun decideLocked(context: Context, body: ByteArray): DecideAction {

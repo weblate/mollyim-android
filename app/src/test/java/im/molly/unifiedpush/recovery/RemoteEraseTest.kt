@@ -325,6 +325,23 @@ class RemoteEraseTest {
   }
 
   @Test
+  fun `a verified expired erase permits fresh commands without restarting`() {
+    pairWith(lock = true, erase = true)
+    phone.eraseWorks = false
+    val first = UUID.randomUUID().toString()
+    assertEquals("erase_failed", RemoteErase.onCommand(context, command(RemoteRecoveryProtocol.Action.ERASE, first, untilCancelled = true)))
+    phone.time += RemoteEraseProtocol.FRESH_SECONDS + 1
+    phone.actions.clear()
+
+    assertEquals("locked", RemoteErase.onCommand(context, command(RemoteRecoveryProtocol.Action.LOCK)))
+    assertEquals(first, RemoteEraseRecord.read(context, TestSealer)!!.pendingEraseId)
+    val next = UUID.randomUUID().toString()
+    assertEquals("erase_failed", RemoteErase.onCommand(context, command(RemoteRecoveryProtocol.Action.ERASE, next)))
+    assertEquals(next, RemoteEraseRecord.read(context, TestSealer)!!.pendingEraseId)
+    assertEquals(listOf("lock", "erase", "lock"), phone.actions)
+  }
+
+  @Test
   fun `refused erase can be sent again after a newer one replaced it`() {
     pairWith(erase = true)
     phone.eraseWorks = false
