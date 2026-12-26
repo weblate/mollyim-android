@@ -51,7 +51,7 @@
     <string name="UsbLockSettings__accessory">אביזר USB</string>
     <string name="UsbLockSettings__accessory_description">ערכות רכב ותחנות עגינה תואמות (AOA); לא מתאמי שמע USB-C</string>
     <string name="UsbLockSettings__host_non_audio">התקנים היקפיים שאינם לשמע</string>
-    <string name="UsbLockSettings__host_non_audio_description">כוננים, ציוד MIDI, מתאמי שמע משולבים והתקני מארח אחרים ש־Android מדווח עליהם. Android מסנן רכזות עצמאיות ומקלדות או עכברים רגילים משידורי חיבור USB; מדלג על מתאמי שמע USB-C טהורים ואינו יכול למנוע ניצול פגיעויות במנהלי התקנים של המערכת או קלט מיידי לפני הנעילה.</string>
+    <string name="UsbLockSettings__host_non_audio_description">כוננים, ציוד MIDI, מתאמים משולבים והתקני מארח אחרים ש־Android מדווח עליהם. לא כולל מתאמי שמע USB-C טהורים; Android מסנן את רוב הרכזות ומקלדות/עכברים בסיסיים.</string>
     <string name="UsbLockSettings__host_audio">התקני שמע בלבד</string>
     <string name="UsbLockSettings__host_audio_description">אוזניות USB-C דיגיטליות ומתאמי שמע USB. מתאמים אנלוגיים פסיביים לא מדווחים על ידי Android.</string>
     <string name="CollieSettings__protect_backup_key">הגנה על מפתח שחזור הגיבוי</string>

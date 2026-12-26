@@ -51,7 +51,7 @@
     <string name="UsbLockSettings__accessory">USB-Zubehör</string>
     <string name="UsbLockSettings__accessory_description">Kompatible Kfz-Kits und Docks (AOA); keine USB-C-Audio-Adapter</string>
     <string name="UsbLockSettings__host_non_audio">Nicht-Audio-Peripherie</string>
-    <string name="UsbLockSettings__host_non_audio_description">Laufwerke, MIDI-Geräte, kombinierte Audio-Adapter und andere Host-Geräte, die Android meldet. Android filtert reine Hubs sowie Standard-Tastaturen und -Mäuse aus USB-Anschlussmeldungen; überspringt reine USB-C-Audio-Adapter und kann weder OS-Treiber-Sicherheitslücken noch sofortige Eingaben vor der Sperre verhindern.</string>
+    <string name="UsbLockSettings__host_non_audio_description">Laufwerke, MIDI-Geräte, Kombi-Adapter und andere Host-Geräte, die Android meldet. Reine USB-C-Audio-Adapter sind ausgenommen; Android filtert die meisten Hubs sowie einfache Tastaturen und Mäuse.</string>
     <string name="UsbLockSettings__host_audio">Reine Audio-Geräte</string>
     <string name="UsbLockSettings__host_audio_description">Digitale USB-C-Kopfhörer und USB-Audio-Adapter. Passive analoge Adapter werden von Android nicht gemeldet.</string>
     <string name="CollieSettings__protect_backup_key">Backup-Wiederherstellungsschlüssel schützen</string>

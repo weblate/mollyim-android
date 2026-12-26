@@ -51,7 +51,7 @@
     <string name="UsbLockSettings__accessory">USB 액세서리</string>
     <string name="UsbLockSettings__accessory_description">호환 차량용 키트 및 독 (AOA). USB-C 오디오 어댑터 제외</string>
     <string name="UsbLockSettings__host_non_audio">비오디오 주변 기기</string>
-    <string name="UsbLockSettings__host_non_audio_description">드라이브, MIDI 장비, 복합 오디오 어댑터 및 Android가 보고하는 기타 호스트 기기입니다. Android는 단독 허브와 표준 부트 키보드·마우스를 USB 연결 알림에서 걸러 내고 순수 USB-C 오디오 어댑터는 건너뛰며, OS 드라이버 취약점이나 잠금 전 즉시 입력은 막을 수 없습니다.</string>
+    <string name="UsbLockSettings__host_non_audio_description">드라이브, MIDI 장비, 복합 어댑터 및 Android가 보고하는 기타 호스트 기기입니다. 순수 USB-C 오디오 어댑터는 제외되며, Android는 대부분의 허브와 기본 키보드·마우스를 걸러 냅니다.</string>
     <string name="UsbLockSettings__host_audio">오디오 전용 기기</string>
     <string name="UsbLockSettings__host_audio_description">디지털 USB-C 헤드폰 및 USB 오디오 어댑터입니다. 패시브 아날로그 어댑터는 Android에서 보고되지 않습니다.</string>
     <string name="CollieSettings__protect_backup_key">백업 복구 키 보호</string>

@@ -51,7 +51,7 @@
     <string name="UsbLockSettings__accessory">Accessoire USB</string>
     <string name="UsbLockSettings__accessory_description">Kits voiture et stations compatibles (AOA) ; pas les adaptateurs audio USB-C</string>
     <string name="UsbLockSettings__host_non_audio">Périphériques non audio</string>
-    <string name="UsbLockSettings__host_non_audio_description">Clés USB, matériel MIDI, adaptateurs audio mixtes et autres périphériques hôtes signalés par Android. Android filtre les hubs autonomes et les claviers ou souris standard de démarrage ; il ignore les adaptateurs audio USB-C purs et ne bloque ni les failles de pilotes ni les saisies instantanées avant verrouillage.</string>
+    <string name="UsbLockSettings__host_non_audio_description">Clés, matériel MIDI, adaptateurs mixtes et autres périphériques hôtes signalés par Android. Exclut les adaptateurs audio USB-C purs ; Android filtre la plupart des hubs et les claviers/souris basiques.</string>
     <string name="UsbLockSettings__host_audio">Périphériques audio seuls</string>
     <string name="UsbLockSettings__host_audio_description">Écouteurs USB-C numériques et adaptateurs audio USB. Les adaptateurs analogiques passifs ne sont pas signalés par Android.</string>
     <string name="CollieSettings__protect_backup_key">Protéger la clé de récupération</string>

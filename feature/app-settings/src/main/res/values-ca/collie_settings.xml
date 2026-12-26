@@ -51,7 +51,7 @@
     <string name="UsbLockSettings__accessory">Accessori USB</string>
     <string name="UsbLockSettings__accessory_description">Bases i kits de cotxe compatibles (AOA); no adaptadors d\'àudio USB-C</string>
     <string name="UsbLockSettings__host_non_audio">Perifèrics no d\'àudio</string>
-    <string name="UsbLockSettings__host_non_audio_description">Unitats, equips MIDI, adaptadors d\'àudio mixtos i altres dispositius amfitrió que informi Android. Android filtra concentradors independents i teclats o ratolins estàndard; omet adaptadors d\'àudio USB-C purs i no pot evitar vulnerabilitats de controladors del sistema ni entrada instantània abans del bloqueig.</string>
+    <string name="UsbLockSettings__host_non_audio_description">Unitats, equips MIDI, adaptadors mixtos i altres dispositius amfitrió que informi Android. Exclou els adaptadors d\'àudio USB-C purs; Android filtra la majoria de concentradors i teclats/ratolins bàsics.</string>
     <string name="UsbLockSettings__host_audio">Dispositius només d\'àudio</string>
     <string name="UsbLockSettings__host_audio_description">Auriculars USB-C digitals i adaptadors d\'àudio USB. Android no informa dels adaptadors analògics passius.</string>
     <string name="CollieSettings__protect_backup_key">Protegeix la clau de recuperació</string>

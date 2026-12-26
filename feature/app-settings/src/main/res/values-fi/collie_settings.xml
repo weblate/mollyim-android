@@ -51,7 +51,7 @@
     <string name="UsbLockSettings__accessory">USB-lisälaite</string>
     <string name="UsbLockSettings__accessory_description">Yhteensopivat autosarjat ja telakat (AOA); ei USB-C-äänisovittimia</string>
     <string name="UsbLockSettings__host_non_audio">Muut kuin ääni-oheislaitteet</string>
-    <string name="UsbLockSettings__host_non_audio_description">Asemat, MIDI-laitteet, yhdistetyt äänisovittimet ja muut Androidin ilmoittamat isäntälaitteet. Android suodattaa erilliset USB-keskittimet sekä tavalliset käynnistysnäppäimistöt ja -hiiret USB-liitäntäilmoituksista, ohittaa pelkät USB-C-äänisovittimet eikä voi estää käyttöjärjestelmän ajurihaavoittuvuuksia tai välitöntä syötettä ennen lukitusta.</string>
+    <string name="UsbLockSettings__host_non_audio_description">Asemat, MIDI-laitteet, yhdistelmäsovittimet ja muut Androidin ilmoittamat isäntälaitteet. Ei sisällä pelkkiä USB-C-äänisovittimia; Android suodattaa useimmat keskittimet sekä perusnäppäimistöt ja -hiiret.</string>
     <string name="UsbLockSettings__host_audio">Vain äänilaitteet</string>
     <string name="UsbLockSettings__host_audio_description">Digitaaliset USB-C-kuulokkeet ja USB-äänisovittimet. Android ei ilmoita passiivisia analogisia sovittimia.</string>
     <string name="CollieSettings__protect_backup_key">Suojaa varmuuskopion palautusavain</string>

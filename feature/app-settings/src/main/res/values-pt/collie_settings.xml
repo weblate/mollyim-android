@@ -51,7 +51,7 @@
     <string name="UsbLockSettings__accessory">Acessório USB</string>
     <string name="UsbLockSettings__accessory_description">Kits de automóvel e bases compatíveis (AOA); não inclui adaptadores de áudio USB-C</string>
     <string name="UsbLockSettings__host_non_audio">Periféricos não áudio</string>
-    <string name="UsbLockSettings__host_non_audio_description">Discos, equipamento MIDI, adaptadores de áudio mistos e outros dispositivos anfitriões comunicados pelo Android. O Android filtra concentradores USB autónomos e teclados ou ratos padrão das notificações de ligação USB; ignora adaptadores de áudio USB-C puros e não impede a exploração de falhas nos controladores do SO nem entrada imediata antes do bloqueio.</string>
+    <string name="UsbLockSettings__host_non_audio_description">Discos, equipamento MIDI, adaptadores mistos e outros dispositivos anfitriões comunicados pelo Android. Exclui adaptadores de áudio USB-C puros; o Android filtra a maioria dos concentradores e teclados/ratos básicos.</string>
     <string name="UsbLockSettings__host_audio">Dispositivos só de áudio</string>
     <string name="UsbLockSettings__host_audio_description">Auscultadores digitais USB-C e adaptadores de áudio USB. Os adaptadores analógicos passivos não são comunicados pelo Android.</string>
     <string name="CollieSettings__protect_backup_key">Proteger chave de recuperação das cópias</string>

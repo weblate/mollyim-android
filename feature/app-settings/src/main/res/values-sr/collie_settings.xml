@@ -51,7 +51,7 @@
     <string name="UsbLockSettings__accessory">USB додатак</string>
     <string name="UsbLockSettings__accessory_description">Компатибилни комплети за ауто и прикључне станице (AOA); не и USB-C аудио адаптери</string>
     <string name="UsbLockSettings__host_non_audio">Неаудио периферије</string>
-    <string name="UsbLockSettings__host_non_audio_description">Дискови, MIDI опрема, комбиновани аудио адаптери и други хост уређаји које Android пријављује. Android филтрира самостална USB чворишта и стандардне тастатуре или мишеве из обавештења о прикључењу USB-а; прескаче чисте USB-C аудио адаптере и не може да заустави рањивости драјвера оперативног система нити тренутни унос пре закључавања.</string>
+    <string name="UsbLockSettings__host_non_audio_description">Дискови, MIDI опрема, комбиновани адаптери и други хост уређаји које Android пријављује. Искључује чисте USB-C аудио адаптере; Android филтрира већину чворишта и основне тастатуре/мишеве.</string>
     <string name="UsbLockSettings__host_audio">Искључиво аудио уређаји</string>
     <string name="UsbLockSettings__host_audio_description">Дигиталне USB-C слушалице и USB аудио адаптери. Android не пријављује пасивне аналогне адаптере.</string>
     <string name="CollieSettings__protect_backup_key">Заштити кључ за опоравак копије</string>

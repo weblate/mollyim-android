@@ -51,7 +51,7 @@
     <string name="UsbLockSettings__accessory">Αξεσουάρ USB</string>
     <string name="UsbLockSettings__accessory_description">Συμβατά κιτ αυτοκινήτου και βάσεις σύνδεσης (AOA)· όχι προσαρμογείς ήχου USB-C</string>
     <string name="UsbLockSettings__host_non_audio">Περιφερειακά εκτός ήχου</string>
-    <string name="UsbLockSettings__host_non_audio_description">Δίσκοι, εξοπλισμός MIDI, μικτοί προσαρμογείς ήχου και άλλες κεντρικές συσκευές που αναφέρει το Android. Το Android φιλτράρει αυτόνομους διανομείς USB και τυπικά πληκτρολόγια ή ποντίκια εκκίνησης από τις ειδοποιήσεις σύνδεσης USB· παραλείπει αμιγείς προσαρμογείς ήχου USB-C και δεν μπορεί να σταματήσει ευπάθειες οδηγών λειτουργικού ή στιγμιαία είσοδο πριν το κλείδωμα.</string>
+    <string name="UsbLockSettings__host_non_audio_description">Δίσκοι, εξοπλισμός MIDI, μικτοί προσαρμογείς και άλλες κεντρικές συσκευές που αναφέρει το Android. Εξαιρούνται οι αμιγείς προσαρμογείς ήχου USB-C· το Android φιλτράρει τους περισσότερους διανομείς και βασικά πληκτρολόγια/ποντίκια.</string>
     <string name="UsbLockSettings__host_audio">Συσκευές μόνο ήχου</string>
     <string name="UsbLockSettings__host_audio_description">Ψηφιακά ακουστικά USB-C και προσαρμογείς ήχου USB. Οι παθητικοί αναλογικοί προσαρμογείς δεν αναφέρονται από το Android.</string>
     <string name="CollieSettings__protect_backup_key">Προστασία κλειδιού ανάκτησης αντιγράφων</string>

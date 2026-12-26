@@ -51,7 +51,7 @@
     <string name="UsbLockSettings__accessory">USB-lisaseade</string>
     <string name="UsbLockSettings__accessory_description">Ühilduvad autokomplektid ja dokid (AOA); mitte USB-C heliadapterid</string>
     <string name="UsbLockSettings__host_non_audio">Helivälised välisseadmed</string>
-    <string name="UsbLockSettings__host_non_audio_description">Andmekandjad, MIDI-seadmed, sega-heliadapterid ja muud Androidi teatatud hostseadmed. Android filtreerib eraldiseisvad USB-jaoturid ning tavalised klaviatuurid või hiired USB ühendamisteavitustest välja; jätab vahele puhtad USB-C heliadapterid ega suuda peatada OS-i draiverite ründeid ega kohest sisendit enne lukustumist.</string>
+    <string name="UsbLockSettings__host_non_audio_description">Andmekandjad, MIDI-seadmed, segaadapterid ja muud Androidi teatatud hostseadmed. Välistab puhtad USB-C heliadapterid; Android filtreerib enamiku jaotureid ning tavalised klaviatuurid ja hiired.</string>
     <string name="UsbLockSettings__host_audio">Ainult heli seadmed</string>
     <string name="UsbLockSettings__host_audio_description">Digitaalsed USB-C kõrvaklapid ja USB-heliadapterid. Android ei teata passiivsetest analoogadapteritest.</string>
     <string name="CollieSettings__protect_backup_key">Kaitse varukoopia taastevõtit</string>

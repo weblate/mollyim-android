@@ -51,7 +51,7 @@
     <string name="UsbLockSettings__accessory">USB piederums</string>
     <string name="UsbLockSettings__accessory_description">Saderīgi auto komplekti un dokstacijas (AOA); ne USB-C audio adapteri</string>
     <string name="UsbLockSettings__host_non_audio">Ar skaņu nesaistītas ierīces</string>
-    <string name="UsbLockSettings__host_non_audio_description">Diski, MIDI iekārtas, jauktie audio adapteri un citas Android ziņotās USB ierīces. Android filtrē atsevišķus centrmezglus un standarta tastatūras vai peles; izlaiž tīrus USB-C audio adapterus un nevar novērst OS draiveru ievainojamības vai tūlītēju ievadi pirms bloķēšanas.</string>
+    <string name="UsbLockSettings__host_non_audio_description">Diski, MIDI iekārtas, jauktie adapteri un citas Android ziņotās USB ierīces. Neattiecas uz tīriem USB-C audio adapteriem; Android filtrē lielāko daļu centrmezglu un pamata tastatūru/peļu.</string>
     <string name="UsbLockSettings__host_audio">Tikai audio ierīces</string>
     <string name="UsbLockSettings__host_audio_description">Digitālās USB-C austiņas un USB audio adapteri. Pasīvos analogos adapterus Android neziņo.</string>
     <string name="CollieSettings__protect_backup_key">Aizsargāt atkopšanas atslēgu</string>

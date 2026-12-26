@@ -51,7 +51,7 @@
     <string name="UsbLockSettings__accessory">USBアクセサリ</string>
     <string name="UsbLockSettings__accessory_description">対応カーキット・ドック（AOA）。USB-Cオーディオアダプタは対象外</string>
     <string name="UsbLockSettings__host_non_audio">非オーディオ周辺機器</string>
-    <string name="UsbLockSettings__host_non_audio_description">Androidが通知するストレージ、MIDI機器、複合オーディオアダプタなどのホスト機器。単体ハブや標準のキーボード・マウスはAndroidのUSB接続通知から除外されます。USB-Cオーディオ専用アダプタも除外され、OSドライバの脆弱性やロック前の即時入力は防げません。</string>
+    <string name="UsbLockSettings__host_non_audio_description">Androidが通知するストレージ、MIDI機器、複合アダプタなどのホスト機器。USB-Cオーディオ専用アダプタは除外されます。Androidはほとんどのハブや基本的なキーボード・マウスを除外します。</string>
     <string name="UsbLockSettings__host_audio">オーディオ専用機器</string>
     <string name="UsbLockSettings__host_audio_description">デジタルUSB-CヘッドフォンやUSBオーディオアダプタ。パッシブなアナログアダプタはAndroidに通知されません。</string>
     <string name="CollieSettings__protect_backup_key">バックアップの回復キーを保護</string>

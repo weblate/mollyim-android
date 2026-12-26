@@ -51,7 +51,7 @@
     <string name="UsbLockSettings__accessory">Akcesorium USB</string>
     <string name="UsbLockSettings__accessory_description">Zgodne zestawy samochodowe i stacje dokujące (AOA); nie dotyczy adapterów audio USB-C</string>
     <string name="UsbLockSettings__host_non_audio">Urządzenia inne niż audio</string>
-    <string name="UsbLockSettings__host_non_audio_description">Dyski, sprzęt MIDI, mieszane adaptery audio i inne urządzenia hosta zgłaszane przez Android. Android odfiltrowuje samodzielne huby oraz standardowe klawiatury i myszy; pomija zwykłe adaptery audio USB-C i nie chroni przed błędami sterowników systemu ani natychmiastowym wprowadzeniem danych przed blokadą.</string>
+    <string name="UsbLockSettings__host_non_audio_description">Dyski, sprzęt MIDI, mieszane adaptery i inne urządzenia hosta zgłaszane przez Android. Pomija czyste adaptery audio USB-C; Android odfiltrowuje większość hubów oraz podstawowe klawiatury i myszy.</string>
     <string name="UsbLockSettings__host_audio">Urządzenia tylko audio</string>
     <string name="UsbLockSettings__host_audio_description">Cyfrowe słuchawki USB-C i adaptery audio USB. Pasywne adaptery analogowe nie są zgłaszane przez Android.</string>
     <string name="CollieSettings__protect_backup_key">Chroń kod odzyskiwania kopii</string>

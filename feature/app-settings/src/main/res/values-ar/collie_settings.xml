@@ -51,7 +51,7 @@
     <string name="UsbLockSettings__accessory">ملحق USB</string>
     <string name="UsbLockSettings__accessory_description">أطقم السيارات وقواعد الإرساء المتوافقة (AOA)؛ وليس محولات صوت USB-C</string>
     <string name="UsbLockSettings__host_non_audio">الأجهزة الطرفية غير الصوتية</string>
-    <string name="UsbLockSettings__host_non_audio_description">وحدات التخزين ومعدات MIDI ومحولات الصوت المختلطة وغيرها من الأجهزة المضيفة التي يُبلغ عنها Android. يستبعد Android الموزّعات المستقلة ولوحات المفاتيح أو الفئران القياسية من إشعارات توصيل USB؛ ويتجاهل محولات صوت USB-C الخالصة ولا يمكنه إيقاف ثغرات تعريفات النظام أو الإدخال الفوري قبل القفل.</string>
+    <string name="UsbLockSettings__host_non_audio_description">وحدات التخزين ومعدات MIDI والمحولات المختلطة وغيرها من الأجهزة المضيفة التي يُبلغ عنها Android. يستثني محولات صوت USB-C الخالصة؛ ويستبعد Android معظم الموزّعات ولوحات المفاتيح والفئران الأساسية.</string>
     <string name="UsbLockSettings__host_audio">أجهزة صوتية فقط</string>
     <string name="UsbLockSettings__host_audio_description">سماعات USB-C الرقمية ومحولات صوت USB. لا يُبلغ Android عن المحولات التناظرية السلبية.</string>
     <string name="CollieSettings__protect_backup_key">حماية مفتاح استعادة النسخة الاحتياطية</string>

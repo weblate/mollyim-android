@@ -51,7 +51,7 @@
     <string name="UsbLockSettings__accessory">USB-аксесуар</string>
     <string name="UsbLockSettings__accessory_description">Сумісні автомобільні комплекти й док-станції (AOA); не аудіоадаптери USB-C</string>
     <string name="UsbLockSettings__host_non_audio">Неаудіопериферія</string>
-    <string name="UsbLockSettings__host_non_audio_description">Накопичувачі, MIDI-пристрої, комбіновані аудіоадаптери й інші хост-пристрої, про які повідомляє Android. Android відфільтровує окремі USB-хаби й стандартні клавіатури чи миші зі сповіщень про підключення USB; пропускає суто аудіоадаптери USB-C і не зупиняє експлойти драйверів ОС чи миттєве введення до блокування.</string>
+    <string name="UsbLockSettings__host_non_audio_description">Накопичувачі, MIDI-обладнання, комбіновані адаптери й інші хост-пристрої, про які повідомляє Android. Виключає суто аудіоадаптери USB-C; Android відфільтровує більшість хабів і базові клавіатури та миші.</string>
     <string name="UsbLockSettings__host_audio">Лише аудіопристрої</string>
     <string name="UsbLockSettings__host_audio_description">Цифрові навушники USB-C та аудіоадаптери USB. Пасивні аналогові адаптери Android не фіксує.</string>
     <string name="CollieSettings__protect_backup_key">Захист ключа відновлення</string>

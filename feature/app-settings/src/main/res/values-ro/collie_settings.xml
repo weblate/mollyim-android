@@ -51,7 +51,7 @@
     <string name="UsbLockSettings__accessory">Accesoriu USB</string>
     <string name="UsbLockSettings__accessory_description">Kituri auto și dockuri compatibile (AOA); nu adaptoare audio USB-C</string>
     <string name="UsbLockSettings__host_non_audio">Periferice non-audio</string>
-    <string name="UsbLockSettings__host_non_audio_description">Unități de stocare, echipamente MIDI, adaptoare audio mixte și alte dispozitive gazdă raportate de Android. Android filtrează huburile independente și tastaturile sau mouse-urile standard de boot din notificările USB; ignoră adaptoarele audio USB-C pure și nu poate opri exploit-urile driverelor sau comenzile instantanee înainte de blocare.</string>
+    <string name="UsbLockSettings__host_non_audio_description">Unități de stocare, echipamente MIDI, adaptoare mixte și alte dispozitive gazdă raportate de Android. Exclude adaptoarele audio USB-C pure; Android filtrează majoritatea huburilor și tastaturile/mouse-urile de bază.</string>
     <string name="UsbLockSettings__host_audio">Dispozitive strict audio</string>
     <string name="UsbLockSettings__host_audio_description">Căști digitale USB-C și adaptoare audio USB. Adaptoarele analogice pasive nu sunt raportate de Android.</string>
     <string name="CollieSettings__protect_backup_key">Protejează codul de recuperare</string>

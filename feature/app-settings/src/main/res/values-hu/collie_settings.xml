@@ -51,7 +51,7 @@
     <string name="UsbLockSettings__accessory">USB-tartozék</string>
     <string name="UsbLockSettings__accessory_description">Kompatibilis autós készletek és dokkolók (AOA); nem USB-C hangadapterek</string>
     <string name="UsbLockSettings__host_non_audio">Nem hangalapú perifériák</string>
-    <string name="UsbLockSettings__host_non_audio_description">Meghajtók, MIDI-eszközök, vegyes hangadapterek és más gazdaeszközök, amelyeket az Android jelez. Az Android kiszűri az önálló hubokat és a szabványos billentyűzeteket/egereket a csatlakozási értesítésekből; kihagyja a tiszta USB-C hangadaptereket, és nem tudja megállítani az operációs rendszer illesztőprogram-hibáit vagy a zárolás előtti azonnali bevitelt.</string>
+    <string name="UsbLockSettings__host_non_audio_description">Meghajtók, MIDI-eszközök, vegyes adapterek és más, az Android által jelzett gazdaeszközök. Nem vonatkozik a tiszta USB-C hangadapterekre; az Android kiszűri a legtöbb hubot és alapvető billentyűzetet/egeret.</string>
     <string name="UsbLockSettings__host_audio">Csak hangalapú eszközök</string>
     <string name="UsbLockSettings__host_audio_description">Digitális USB-C fejhallgatók és USB hangadapterek. A passzív analóg adaptereket az Android nem jelzi.</string>
     <string name="CollieSettings__protect_backup_key">Mentési helyreállítási kulcs védelme</string>

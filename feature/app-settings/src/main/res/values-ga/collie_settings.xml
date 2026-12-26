@@ -51,7 +51,7 @@
     <string name="UsbLockSettings__accessory">Cúlpháirtí USB</string>
     <string name="UsbLockSettings__accessory_description">Trealamh carranna agus dugaí comhoiriúnacha (AOA); ní cuibheoirí fuaime USB-C</string>
     <string name="UsbLockSettings__host_non_audio">Forimeallaigh neamhfhuaime</string>
-    <string name="UsbLockSettings__host_non_audio_description">Tiomántáin, trealamh MIDI, cuibheoirí measctha fuaime, agus óstghléasanna eile a thuairiscíonn Android. Scagann Android moil neamhspleácha agus méarchláir nó lucha caighdeánacha tosaithe ó chraoltaí ceangail USB; scipeálann sé cuibheoirí fuaime USB-C íona agus ní féidir leis bac a chur ar ionsaithe ar thiománaithe OS ná ar ionchur láithreach roimh ghlasáil.</string>
+    <string name="UsbLockSettings__host_non_audio_description">Tiomántáin, trealamh MIDI, cuibheoirí measctha agus óstghléasanna eile a thuairiscíonn Android. Fágtar cuibheoirí fuaime USB-C íona as; scagann Android formhór na mol agus bunmhéarchláir/lucha.</string>
     <string name="UsbLockSettings__host_audio">Gléasanna fuaime amháin</string>
     <string name="UsbLockSettings__host_audio_description">Cluasáin dhigiteacha USB-C agus cuibheoirí fuaime USB. Ní thuairiscíonn Android cuibheoirí analógacha éighníomhacha.</string>
     <string name="CollieSettings__protect_backup_key">Cosain eochair athshlánaithe an chúltaca</string>

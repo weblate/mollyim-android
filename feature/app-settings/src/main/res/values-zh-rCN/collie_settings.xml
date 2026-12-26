@@ -51,7 +51,7 @@
     <string name="UsbLockSettings__accessory">USB 配件</string>
     <string name="UsbLockSettings__accessory_description">兼容的车载套件和扩展坞（AOA）；不包括 USB-C 音频转接器</string>
     <string name="UsbLockSettings__host_non_audio">非音频外设</string>
-    <string name="UsbLockSettings__host_non_audio_description">存储盘、MIDI 设备、混合音频转接器及 Android 报告的其他主机设备。Android 会从 USB 接入广播中过滤独立集线器和标准启动键盘或鼠标；跳过纯 USB-C 音频转接器，且无法阻止操作系统驱动漏洞或锁定前的即时输入。</string>
+    <string name="UsbLockSettings__host_non_audio_description">存储盘、MIDI 设备、混合转接器及 Android 报告的其他主机设备。排除纯 USB-C 音频转接器；Android 会过滤大多数集线器和基础键盘/鼠标。</string>
     <string name="UsbLockSettings__host_audio">纯音频设备</string>
     <string name="UsbLockSettings__host_audio_description">数字 USB-C 耳机和 USB 音频转接器。Android 不会报告无源模拟转接器。</string>
     <string name="CollieSettings__protect_backup_key">保护备份恢复密钥</string>

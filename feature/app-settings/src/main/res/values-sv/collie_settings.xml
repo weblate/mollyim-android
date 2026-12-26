@@ -51,7 +51,7 @@
     <string name="UsbLockSettings__accessory">USB-tillbehör</string>
     <string name="UsbLockSettings__accessory_description">Kompatibla bilsatser och dockor (AOA); inte USB-C-ljudadaptrar</string>
     <string name="UsbLockSettings__host_non_audio">Övriga tillbehör (ej ljud)</string>
-    <string name="UsbLockSettings__host_non_audio_description">Lagringsenheter, MIDI-utrustning, kombinerade ljudadaptrar och andra värdenheter som Android rapporterar. Android filtrerar bort fristående hubbar och vanliga tangentbord eller möss från USB-anslutningsaviseringar, hoppar över rena USB-C-ljudadaptrar och kan inte stoppa sårbarheter i operativsystemets drivrutiner eller omedelbar inmatning före låsning.</string>
+    <string name="UsbLockSettings__host_non_audio_description">Lagringsenheter, MIDI-utrustning, kombinerade adaptrar och andra värdenheter som Android rapporterar. Undantar rena USB-C-ljudadaptrar; Android filtrerar bort de flesta hubbar och enkla tangentbord/möss.</string>
     <string name="UsbLockSettings__host_audio">Endast ljudenheter</string>
     <string name="UsbLockSettings__host_audio_description">Digitala USB-C-hörlurar och USB-ljudadaptrar. Passiva analoga adaptrar rapporteras inte av Android.</string>
     <string name="CollieSettings__protect_backup_key">Skydda återställningsnyckel</string>

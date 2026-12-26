@@ -51,7 +51,7 @@
     <string name="UsbLockSettings__accessory">USB ਐਕਸੈਸਰੀ</string>
     <string name="UsbLockSettings__accessory_description">ਅਨੁਕੂਲ ਕਾਰ ਕਿੱਟਾਂ ਤੇ ਡੌਕ (AOA); USB-C ਆਡੀਓ ਅਡੈਪਟਰ ਨਹੀਂ</string>
     <string name="UsbLockSettings__host_non_audio">ਗੈਰ-ਆਡੀਓ ਪੈਰੀਫਿਰਲ</string>
-    <string name="UsbLockSettings__host_non_audio_description">ਡਰਾਈਵਾਂ, MIDI ਉਪਕਰਨ, ਮਿਕਸਡ ਆਡੀਓ ਅਡੈਪਟਰ ਤੇ ਹੋਰ ਹੋਸਟ ਡਿਵਾਈਸ ਜੋ Android ਦੱਸਦਾ ਹੈ। Android USB ਕਨੈਕਟ ਸੂਚਨਾਵਾਂ ਵਿੱਚੋਂ ਵੱਖਰੇ ਹੱਬ ਤੇ ਮਿਆਰੀ ਬੂਟ ਕੀਬੋਰਡ ਜਾਂ ਮਾਊਸ ਛਾਣ ਦਿੰਦਾ ਹੈ; ਇਹ ਸ਼ੁੱਧ USB-C ਆਡੀਓ ਅਡੈਪਟਰ ਛੱਡਦਾ ਹੈ ਤੇ OS ਡਰਾਈਵਰ ਖ਼ਤਰਿਆਂ ਜਾਂ ਲੌਕ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਤੁਰੰਤ ਇਨਪੁੱਟ ਨੂੰ ਨਹੀਂ ਰੋਕ ਸਕਦਾ।</string>
+    <string name="UsbLockSettings__host_non_audio_description">ਡਰਾਈਵਾਂ, MIDI ਉਪਕਰਨ, ਮਿਕਸਡ ਅਡੈਪਟਰ ਤੇ ਹੋਰ ਹੋਸਟ ਡਿਵਾਈਸ ਜੋ Android ਦੱਸਦਾ ਹੈ। ਸ਼ੁੱਧ USB-C ਆਡੀਓ ਅਡੈਪਟਰ ਸ਼ਾਮਲ ਨਹੀਂ; Android ਜ਼ਿਆਦਾਤਰ ਹੱਬ ਤੇ ਆਮ ਕੀਬੋਰਡ/ਮਾਊਸ ਛਾਣ ਦਿੰਦਾ ਹੈ।</string>
     <string name="UsbLockSettings__host_audio">ਸਿਰਫ਼-ਆਡੀਓ ਡਿਵਾਈਸ</string>
     <string name="UsbLockSettings__host_audio_description">ਡਿਜੀਟਲ USB-C ਹੈੱਡਫੋਨ ਤੇ USB ਆਡੀਓ ਅਡੈਪਟਰ। ਪੈਸਿਵ ਐਨਾਲਾਗ ਅਡੈਪਟਰ Android ਨਹੀਂ ਦੱਸਦਾ।</string>
     <string name="CollieSettings__protect_backup_key">ਬੈਕਅੱਪ ਰਿਕਵਰੀ ਕੀ ਸੁਰੱਖਿਅਤ ਕਰੋ</string>

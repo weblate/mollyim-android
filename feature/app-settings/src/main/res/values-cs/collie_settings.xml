@@ -51,7 +51,7 @@
     <string name="UsbLockSettings__accessory">Příslušenství USB</string>
     <string name="UsbLockSettings__accessory_description">Kompatibilní sady do auta a doky (AOA); netýká se zvukových adaptérů USB-C</string>
     <string name="UsbLockSettings__host_non_audio">Nezvukové periferie</string>
-    <string name="UsbLockSettings__host_non_audio_description">Disky, zařízení MIDI, kombinované zvukové adaptéry a další hostitelská zařízení hlášená systémem Android. Android filtruje samostatné rozbočovače a běžné klávesnice či myši; vynechává čistě zvukové adaptéry USB-C a nemůže zastavit chyby ovladačů OS ani okamžitý vstup před zamčením.</string>
+    <string name="UsbLockSettings__host_non_audio_description">Disky, zařízení MIDI, kombinované adaptéry a další hostitelská zařízení hlášená systémem Android. Nezahrnuje čistě zvukové adaptéry USB-C; Android filtruje většinu rozbočovačů a základních klávesnic či myší.</string>
     <string name="UsbLockSettings__host_audio">Pouze zvuková zařízení</string>
     <string name="UsbLockSettings__host_audio_description">Digitální sluchátka USB-C a zvukové adaptéry USB. Pasivní analogové adaptéry Android nehlásí.</string>
     <string name="CollieSettings__protect_backup_key">Chránit klíč pro obnovení záloh</string>
