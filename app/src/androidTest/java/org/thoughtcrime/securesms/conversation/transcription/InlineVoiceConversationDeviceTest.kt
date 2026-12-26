@@ -5,9 +5,12 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ApplicationInfo
 import android.graphics.Bitmap
 import android.graphics.Color
+import android.net.ConnectivityManager
 import android.os.Build
+import android.os.ParcelFileDescriptor
 import android.os.SystemClock
 import android.view.View
 import android.view.ViewGroup
@@ -15,6 +18,8 @@ import android.view.WindowManager
 import android.widget.LinearLayout
 import androidx.compose.ui.platform.ComposeView
 import androidx.core.view.descendants
+import androidx.recyclerview.widget.ConcatAdapter
+import androidx.recyclerview.widget.RecyclerView
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
@@ -22,7 +27,12 @@ import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.Until
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
+import org.collie.translation.ipc.v1.SubmitAck
+import org.collie.translation.ipc.v1.TranslationContract
+import org.collie.translation.ipc.v1.TranslationRequest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -38,8 +48,14 @@ import org.thoughtcrime.securesms.ScreenLockController
 import org.thoughtcrime.securesms.conversation.ConversationIntents
 import org.thoughtcrime.securesms.conversation.textonly.ChatTextOnlyMode
 import org.thoughtcrime.securesms.conversation.textonly.ChatTextOnlyModeDialogs
+import org.thoughtcrime.securesms.conversation.translation.CollieglotIdentity
+import org.thoughtcrime.securesms.conversation.translation.InlineTranslationPreferences
 import org.thoughtcrime.securesms.conversation.translation.InlineTranslationRowView
+import org.thoughtcrime.securesms.conversation.translation.InlineTranslationSession
 import org.thoughtcrime.securesms.conversation.translation.InlineTranslationUiState
+import org.thoughtcrime.securesms.conversation.translation.TranslationDirection
+import org.thoughtcrime.securesms.conversation.translation.TranslationProviderConnection
+import org.thoughtcrime.securesms.conversation.v2.ConversationAdapterV2
 import org.thoughtcrime.securesms.database.AttachmentTable
 import org.thoughtcrime.securesms.database.MessageType
 import org.thoughtcrime.securesms.database.SignalDatabase
@@ -714,6 +730,172 @@ class InlineVoiceConversationDeviceTest {
       }
     } finally {
       SignalDatabase.messages.deleteMessage(message)
+    }
+  }
+
+  /** Uses the real broker, keyboard and translation provider installed by tooling/offline-voice. */
+  @Test fun offlineVoiceNoteAndDictatedReply() {
+    assumeTrue(InstrumentationRegistry.getArguments().getString("offlineVoiceFixture") == "true")
+    val context = harness.context
+    val device = UiDevice.getInstance(instrumentation)
+    val identity = SpeechDogIdentity(context, SpeechDogPolicy.configured())
+    check(requireNotNull(context.getSystemService(ConnectivityManager::class.java)).activeNetwork == null)
+    val service = requireNotNull(identity.service())
+    val app = context.packageManager.getApplicationInfo(service.component.packageName, 0)
+    check(app.flags and ApplicationInfo.FLAG_TEST_ONLY != 0 && !service.unofficialAllowed)
+    val translator = CollieglotIdentity(context)
+    assertNotNull(translator.service())
+    val recipient = harness.others.single()
+    SignalDatabase.recipients.setProfileSharing(recipient, true)
+    val preferences = InlineTranslationPreferences(context, recipient)
+    val thread = SignalDatabase.threads.getOrCreateThreadIdFor(Recipient.resolved(recipient))
+    val audio = File(requireNotNull(context.getExternalFilesDir(null)), "incoming.aac").readBytes()
+    val message = insert(thread, audio, voiceNote = true)
+    audio.fill(0)
+    val count = SignalDatabase.messages.getMessageCountForThread(thread)
+    val transcribe = By.desc(context.getString(R.string.CollieVoiceTranscription__transcribe))
+    val original = By.textContains("plaza de San Pedro")
+    val translated = By.textContains("Peter’s Square")
+    val capture = InstrumentationRegistry.getArguments().getString("speechDogScreenshots") == "true"
+    val security = SignalStore.settings.isScreenSecurityEnabled
+    val keyboard = "${SpeechDogIdentity.PACKAGE}/dev.notune.transcribe.RustInputMethodService"
+    fun shell(command: String): String {
+      val output = instrumentation.uiAutomation.executeShellCommand(command)
+      return ParcelFileDescriptor.AutoCloseInputStream(output).bufferedReader().use { it.readText().trim() }
+    }
+    val previousKeyboard = shell("settings get secure default_input_method")
+    check(previousKeyboard in shell("ime list -s").lines())
+    val enabled = keyboard in shell("ime list -s").lines()
+    try {
+      if (capture) instrumentation.runOnMainSync { SignalStore.settings.isScreenSecurityEnabled = false }
+      val request = requireNotNull(translator.onboardingIntent())
+      ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+        @Suppress("DEPRECATION")
+        scenario.onActivity { it.startActivityForResult(request, 101) }
+        val allow = By.pkg(CollieglotIdentity.PACKAGE).text(Pattern.compile("Allow access", Pattern.CASE_INSENSITIVE))
+        device.wait(Until.findObject(allow), 10_000)?.click()
+        assertTrue(device.wait(Until.hasObject(By.pkg(context.packageName)), 15_000))
+      }
+      instrumentation.runOnMainSync { preferences.save(TranslationDirection("es", "en"), setOf("auto", "preview")) }
+      withConversation(thread) { scenario ->
+        checkNotNull(device.wait(Until.findObject(transcribe), 30_000)) { "SpeechDog not ready" }.click()
+        assertTrue("No Spanish transcript", device.wait(Until.hasObject(original), 120_000))
+        assertTrue("No English translation", device.wait(Until.hasObject(translated), 60_000))
+        if (capture) captureConversationScreenshot(scenario, "received.png")
+        whileVaultLocked {
+          assertTrue("Transcript survived lock", device.wait(Until.gone(original), 10_000))
+          assertTrue("Translation survived lock", device.wait(Until.gone(translated), 10_000))
+        }
+      }
+      shell("ime enable $keyboard")
+      shell("ime set $keyboard")
+      assertEquals(keyboard, shell("settings get secure default_input_method"))
+      withConversation(thread) { scenario ->
+        assertTrue("SpeechDog unavailable after reopening", device.wait(Until.hasObject(transcribe), 30_000))
+        assertTrue("Stale voice result after reopening", !device.hasObject(original) && !device.hasObject(translated))
+        fun editor(action: (android.widget.EditText) -> Unit) {
+          scenario.onActivity { action(it.findViewById(R.id.embedded_text_editor)) }
+        }
+        checkNotNull(device.wait(Until.findObject(By.res(context.packageName, "embedded_text_editor")), 15_000)).click()
+        val record = By.pkg(SpeechDogIdentity.PACKAGE).desc("Record")
+        checkNotNull(device.wait(Until.findObject(record), 15_000)) { "SpeechDog keyboard unavailable" }.click()
+        val replace = By.desc(context.getString(R.string.InlineTranslation__replace))
+        checkNotNull(device.wait(Until.findObject(replace), 120_000)) { "No translated dictation preview" }
+        val preview = checkNotNull(device.findObject(By.textContains("país"))).text
+        editor {
+          assertTrue("Keyboard failed to dictate the English reply", it.text.contains("country", ignoreCase = true))
+          assertTrue(!it.text.contains("país"))
+        }
+        if (capture) captureConversationScreenshot(scenario, "review.png")
+        checkNotNull(device.findObject(replace)).click()
+        val undo = By.text(context.getString(R.string.InlineTranslation__undo))
+        assertTrue(device.wait(Until.hasObject(undo), 10_000))
+        editor { assertEquals(preview, it.text.toString()) }
+        whileVaultLocked {
+          scenario.onActivity { activity ->
+            assertTrue("Undo retained the original dictation after lock", !activity.findViewById<View>(R.id.reply_translation_preview).isShown)
+          }
+        }
+        editor {
+          assertEquals(preview, it.text.toString())
+          it.append(" ¡Gracias!")
+          assertEquals("$preview ¡Gracias!", it.text.toString())
+        }
+        if (capture) captureConversationScreenshot(scenario, "edited.png")
+        assertLatePreviewDiscarded(scenario)
+        editor { it.text.clear() }
+        assertEquals("Review or editing sent a message", count, SignalDatabase.messages.getMessageCountForThread(thread))
+      }
+    } finally {
+      shell("ime set $previousKeyboard")
+      if (!enabled) shell("ime disable $keyboard")
+      instrumentation.runOnMainSync {
+        preferences.write(null)
+        SignalStore.settings.isScreenSecurityEnabled = security
+      }
+      SignalDatabase.messages.deleteMessage(message)
+    }
+  }
+
+  /** Hold the acknowledgement until the real provider replies and the vault locks and unlocks. */
+  @OptIn(ExperimentalCoroutinesApi::class)
+  private fun assertLatePreviewDiscarded(scenario: ActivityScenario<MainActivity>) {
+    fun Any.field(name: String) = javaClass.getDeclaredField(name).apply { isAccessible = true }
+    val answered = CountDownLatch(1)
+    val release = CountDownLatch(1)
+    val returned = CountDownLatch(1)
+    lateinit var session: InlineTranslationSession
+    scenario.onActivity { activity ->
+      val recycler = activity.findViewById<RecyclerView>(R.id.conversation_item_recycler)
+      val adapter = (recycler.adapter as ConcatAdapter).adapters.filterIsInstance<ConversationAdapterV2>().single()
+      val rows = requireNotNull(adapter.inlineTranslationRows)
+      session = rows.field("session").get(rows) as InlineTranslationSession
+      val provider = session.field("provider")
+      val real = provider.get(session) as TranslationProviderConnection
+      provider.set(session, object : TranslationProviderConnection by real {
+        override fun submitTranslation(request: TranslationRequest): SubmitAck {
+          val pending = requireNotNull(session.field("pending").get(session))
+          val result = pending.field("result").get(pending) as CompletableDeferred<*>
+          val ack = requireNotNull(real.submitTranslation(request))
+          if (ack.statusCode == TranslationContract.STATUS_ACCEPTED) {
+            result.invokeOnCompletion { error ->
+              if (error == null && (result.getCompleted() as? String)?.contains("Buenos días") == true) answered.countDown()
+            }
+            release.await(5, TimeUnit.SECONDS)
+            returned.countDown()
+          }
+          return ack
+        }
+      })
+      activity.findViewById<android.widget.EditText>(R.id.embedded_text_editor).setText("Good morning.")
+    }
+    try {
+      assertTrue("No preview reply in flight", answered.await(15, TimeUnit.SECONDS))
+      whileVaultLocked { assertEquals("Reply was already released", 1L, returned.count) }
+    } finally {
+      release.countDown()
+    }
+    assertTrue(returned.await(5, TimeUnit.SECONDS))
+    waitUntil("Retired preview still pending") { session.field("pending").get(session) == null }
+    instrumentation.waitForIdleSync()
+    scenario.onActivity { activity ->
+      assertTrue("Stale preview restored after unlock", !activity.findViewById<View>(R.id.reply_translation_preview).isShown)
+      assertEquals("Good morning.", activity.findViewById<android.widget.EditText>(R.id.embedded_text_editor).text.toString())
+    }
+  }
+
+  private fun whileVaultLocked(check: () -> Unit) {
+    val secret = KeyCachingService.getMasterSecret()
+    try {
+      instrumentation.runOnMainSync {
+        KeyCachingService.clearMasterSecret()
+        VoiceTranscriptionUiSessions.onLock()
+      }
+      assertTrue(KeyCachingService.isLocked())
+      check()
+    } finally {
+      KeyCachingService.setMasterSecret(secret)
+      instrumentation.runOnMainSync { TranscriptionSessions.onUnlock() }
     }
   }
 
