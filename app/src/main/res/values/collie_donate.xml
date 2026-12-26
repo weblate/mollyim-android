@@ -15,7 +15,7 @@
     <string name="CollieDonate__letter">Hi, I’m Kaia. I use Collie every day, and I’ve worked on it more than full time since November 2026.</string>
 
     <!-- The placeholder is an amount of money, e.g. $3 -->
-    <string name="CollieDonate__covers_part_of_a_day">%1$s covers over half a day of development tools</string>
+    <string name="CollieDonate__covers_part_of_a_day">%1$s covers over half a day’s tool costs</string>
     <!-- The first placeholder is an amount of money, e.g. $10. The second is a number of days. -->
     <plurals name="CollieDonate__covers_days">
         <item quantity="one">%1$s covers a full day of development tools</item>

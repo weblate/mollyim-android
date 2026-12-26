@@ -7,6 +7,9 @@ package org.thoughtcrime.securesms.donate
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.VisibleForTesting
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -51,14 +54,15 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -68,6 +72,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
@@ -264,9 +269,23 @@ private fun Hero(progress: DonateProgress?, onClose: () -> Unit) {
         } else {
           Spacer(modifier = Modifier.weight(1f))
         }
-        Dog(modifier = Modifier.size(140.dp))
+        Dog(modifier = Modifier.size(140.dp).perkUp())
       }
     }
+  }
+}
+
+/** A single tilt and spring back, leaving the artwork at its original size and angle. */
+@Composable
+private fun Modifier.perkUp(): Modifier {
+  val tilt = remember { Animatable(1f) }
+  LaunchedEffect(Unit) {
+    tilt.animateTo(0f, spring(dampingRatio = 0.5f, stiffness = 90f))
+  }
+  return graphicsLayer {
+    rotationZ = 16f * tilt.value
+    scaleX = 1f - 0.16f * tilt.value
+    scaleY = scaleX
   }
 }
 
@@ -316,13 +335,17 @@ private fun MonthOfDays(coveredDays: Float) {
   val empty = MaterialTheme.colorScheme.background
   val line = MaterialTheme.colorScheme.outlineVariant
   val columns = DonateOptions.DAYS_PER_MONTH / 2
+  val days = remember { Animatable(0f) }
+  LaunchedEffect(coveredDays) {
+    days.animateTo(coveredDays, tween(durationMillis = 450))
+  }
 
   Canvas(modifier = Modifier.fillMaxWidth().aspectRatio(columns / 2f)) {
     val cell = size.width / columns
     val radius = cell * 0.36f
     repeat(DonateOptions.DAYS_PER_MONTH) { day ->
       val center = Offset(x = (day % columns + 0.5f) * cell, y = (day / columns + 0.5f) * cell)
-      val covered = (coveredDays - day).coerceIn(0f, 1f)
+      val covered = (days.value - day).coerceIn(0f, 1f)
       drawCircle(empty, radius, center)
       if (covered > 0f) {
         clipPath(Path().apply { addOval(Rect(center, radius)) }) {
@@ -457,10 +480,19 @@ private fun AfterDonation(
       Box {
         Dog(modifier = Modifier.padding(horizontal = 24.dp).size(200.dp))
         if (showBone) {
+          val bounce = remember { Animatable(0f) }
+          LaunchedEffect(Unit) {
+            bounce.animateTo(1f, spring(dampingRatio = 0.55f, stiffness = 150f))
+          }
           Image(
             painter = painterResource(R.drawable.collie_donate_bone),
             contentDescription = null,
-            modifier = Modifier.align(Alignment.BottomEnd).rotate(-14f)
+            modifier = Modifier.align(Alignment.BottomEnd).graphicsLayer {
+              rotationZ = 18f - 32f * bounce.value
+              scaleX = bounce.value
+              scaleY = scaleX
+              translationY = size.height * (1f - bounce.value)
+            }
           )
         }
       }
