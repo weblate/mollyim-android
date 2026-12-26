@@ -27,8 +27,8 @@ import org.unifiedpush.android.connector.data.PushMessage
 /**
  * Runtime entry point for `remote-control/v1` push commands and startup pending-erase recovery.
  *
- * All evaluation, final revalidation, and execution run in a single critical section under
- * [UnifiedPushLifecycle.monitor] and fail closed when [CollieFlags.remoteRecovery] is disabled,
+ * Evaluation and attempt reservation run under [UnifiedPushLifecycle.monitor]. The platform
+ * call runs after releasing it. Fail closed when [CollieFlags.remoteRecovery] is disabled,
  * during Android Direct Boot before first user unlock, on scope mismatches, or on OS clear failure.
  */
 object RemoteRecoveryHandler {
@@ -510,11 +510,6 @@ object RemoteRecoveryHandler {
     var lockFailClosed = false
     val attempt = synchronized(UnifiedPushLifecycle.monitor) {
       InstallationRecovery.admission.transact(context, InstallationRecovery.Operation.RETRY_PENDING) { tx ->
-        val currentState = (RemoteRecoveryStore.snapshotLocked(context, sealer) as? RemoteRecoveryStore.Snapshot.Loaded)?.state
-        if (currentState == null || !attemptScopeValidator(currentState)) {
-          return@transact null
-        }
-
         val reval = RemoteRecoveryStore.revalidatePendingEraseResultLocked(
           context = context,
           now = now,
@@ -522,9 +517,9 @@ object RemoteRecoveryHandler {
           sealer = sealer,
           tx = tx,
           importOnStartup = importOnStartup,
+          scopeAllowed = attemptScopeValidator,
         )
-        val validated = (reval as? RemoteRecoveryStore.RevalidationResult.Valid)?.pending
-        if (validated == null || (expectedCommandId != null && validated.commandId != expectedCommandId)) {
+        if (reval !is RemoteRecoveryStore.RevalidationResult.Valid || (expectedCommandId != null && reval.pending.commandId != expectedCommandId)) {
           Log.w(TAG, "Aborted remote erase: pending-erase revalidation failed ($reval).")
           if (reval is RemoteRecoveryStore.RevalidationResult.Exhausted ||
             reval is RemoteRecoveryStore.RevalidationResult.PersistenceFailed
@@ -540,14 +535,7 @@ object RemoteRecoveryHandler {
         }
         claimed = true
 
-        val started = RemoteRecoveryStore.beginEraseAttemptLocked(
-          context = context,
-          now = now,
-          maxAttempts = MAX_ERASE_ATTEMPTS,
-          expectedProduct = expectedProduct,
-          sealer = sealer,
-          tx = tx,
-        )
+        val started = RemoteRecoveryStore.beginEraseAttemptLocked(context, reval, sealer)
         if (started == null) {
           InstallationRecovery.releaseEraseExecution()
           claimed = false

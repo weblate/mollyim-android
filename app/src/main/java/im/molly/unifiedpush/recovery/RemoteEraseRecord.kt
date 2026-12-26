@@ -22,7 +22,8 @@ import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
 /**
- * The only remote lock and erase data kept outside the encrypted database, because a locked phone needs it.
+ * The locked phone's fixed-size replay record. The separate revision and optional receipt
+ * also live outside the encrypted database so a restart can verify pending work.
  *
  * It always exists with the same size, filled with random digests when nothing is paired, so its presence says nothing.
  * It holds no account, name, address, key or readable permission. It is sealed by a key of its own in Android's

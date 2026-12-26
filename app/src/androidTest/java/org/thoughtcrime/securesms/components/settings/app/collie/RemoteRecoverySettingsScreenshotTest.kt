@@ -59,6 +59,39 @@ class RemoteRecoverySettingsScreenshotTest {
   }
 
   @Test
+  fun unavailableEvidenceDoesNotOfferRemovalOrPairing() {
+    showRecoveryIssue(RemoteRecoveryStatus.UNAVAILABLE)
+    composeRule.onNodeWithText("Pending requests are preserved.", substring = true).assertIsDisplayed()
+    composeRule.onNodeWithTag(RemoteRecoverySettingsTestTags.ROW_REMOVE).assertDoesNotExist()
+    capture("unavailable.png")
+  }
+
+  @Test
+  fun pendingEraseRequiresConfirmationToCancel() {
+    showRecoveryIssue(RemoteRecoveryStatus.PENDING)
+    composeRule.onNodeWithText("A remote erase request is pending.", substring = true).assertIsDisplayed()
+    capture("pending.png")
+    composeRule.onNodeWithTag(RemoteRecoverySettingsTestTags.ROW_REMOVE).performClick()
+    composeRule.onNodeWithText("cancels pending requests", substring = true).assertIsDisplayed()
+    composeRule.onNodeWithText("Cancel").performClick()
+    composeRule.onNodeWithText("Remove pairing?").assertDoesNotExist()
+  }
+
+  private fun showRecoveryIssue(status: RemoteRecoveryStatus) {
+    composeRule.setContent {
+      SignalTheme {
+        RemoteRecoverySettingsScreen(
+          state = RemoteRecoverySettingsState(isLoading = false, status = status),
+          onEvent = { error("No action should have been taken") },
+        )
+      }
+    }
+    composeRule.onNodeWithTag(RemoteRecoverySettingsTestTags.ROW_SCAN).assertDoesNotExist()
+    composeRule.onNodeWithTag(RemoteRecoverySettingsTestTags.ROW_ENTER_KEY).assertDoesNotExist()
+    composeRule.onNodeWithTag(RemoteRecoverySettingsTestTags.ROW_ERASE_TOGGLE).assertDoesNotExist()
+  }
+
+  @Test
   fun newPairingShowsOutstandingEarlierPairing() {
     composeRule.setContent {
       SignalTheme {

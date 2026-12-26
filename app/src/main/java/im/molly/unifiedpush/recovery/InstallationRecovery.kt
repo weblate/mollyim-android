@@ -19,7 +19,6 @@ import org.thoughtcrime.securesms.flags.CollieFlags
 import java.io.File
 import java.nio.file.Files
 import java.util.concurrent.atomic.AtomicBoolean
-import java.util.concurrent.atomic.AtomicReference
 
 /**
  * Installation-level recovery authority boundary shared by `remote-control/v1` and `remote-control/v2`.
@@ -27,10 +26,7 @@ import java.util.concurrent.atomic.AtomicReference
  * Strict lock order (acyclic DAG):
  *   RemoteErase.lock -> UnifiedPushLifecycle.monitor -> InstallationAdmission.transact
  *
- * This boundary owns status computation, single-flight erase execution claims, and durable recovery
- * revision tracking without depending on account storage. A journal-backed [InstallationAdmission]
- * can be installed later; once adopted, missing or unreadable state must never fall back to
- * [SingleInstallationAdmission].
+ * Tracks the revisions committed by both recovery protocols and serializes erase attempts.
  */
 object InstallationRecovery {
 
@@ -69,7 +65,6 @@ object InstallationRecovery {
   )
 
   internal interface Transaction {
-    val membershipRevision: Long
     /** A null revision proves absence only when this is true. */
     val revisionsReadable: Boolean
     val legacyPairingAllowed: Boolean
@@ -122,7 +117,6 @@ object InstallationRecovery {
     ): T = synchronized(stateLock) {
       var diskState = readDisk(context)
       val tx = object : Transaction {
-        override val membershipRevision: Long = 0L
         override val revisionsReadable: Boolean
           get() = diskState !is DiskRevisions.Unreadable
         override val legacyPairingAllowed: Boolean
@@ -132,11 +126,25 @@ object InstallationRecovery {
         override val canResolveFencedRecovery: Boolean
           get() = operation == Operation.RESOLVE_FENCED && diskState !is DiskRevisions.Unreadable
 
-        // Single-installation pairings can predate the revision file. The protocol still verifies
-        // the sealed record, and a retry also requires the exact published pending revision.
-        override fun authorizesCommand(source: Source, expected: ProtectedRevision?): Boolean =
-          (operation == Operation.ACCEPT_COMMAND || operation == Operation.RETRY_PENDING) &&
-            !requiresRepair(source) && (expected == null || expected.source == source)
+        override fun authorizesCommand(source: Source, expected: ProtectedRevision?): Boolean {
+          if (operation != Operation.ACCEPT_COMMAND && operation != Operation.RETRY_PENDING) return false
+          if (requiresRepair(source)) return false
+          val published = currentRevision(source)
+          // Older pairings have no revision. Only a fresh verified delivery can use one.
+          // Startup import verifies and publishes the signed V1 envelope before retrying.
+          if (published == null) {
+            return operation == Operation.ACCEPT_COMMAND && when (source) {
+              Source.V1 -> expected?.source == source && expected.status == RecoveryStatus.PAIRED
+              Source.V2 -> expected == null
+            }
+          }
+          // Versions before record hashes still bind the pending request and revision id.
+          return if (source == Source.V2 && published.recordDigestHex == null) {
+            published == expected?.copy(recordDigestHex = null)
+          } else {
+            published == expected
+          }
+        }
 
         override fun currentRevision(source: Source): ProtectedRevision? {
           val revisions = (diskState as? DiskRevisions.Loaded)?.revisions ?: return null
@@ -170,8 +178,7 @@ object InstallationRecovery {
       check(Thread.holdsLock(UnifiedPushLifecycle.monitor))
       if (readDisk(context) !is DiskRevisions.Unreadable) return true
       val v1 = inspectV1Locked(context, v1Sealer)
-      if (v1 == RecoveryStatus.RECOVERY_REQUIRED || v1 == RecoveryStatus.PENDING) return false
-      if (!RemoteErase.canDiscardRevisionsLocked(context)) return false
+      if (!canReplaceDamagedRevisions(context, v1)) return false
 
       // While either removal is incomplete, a restart must preserve its fence. This is
       // never a shortcut to a new pairing or proof that the old grant was already revoked.
@@ -259,32 +266,15 @@ object InstallationRecovery {
     }
   }
 
-  private val activeAdmission = AtomicReference<InstallationAdmission>(SingleInstallationAdmission())
   private val eraseInFlight = AtomicBoolean(false)
 
   @Volatile
-  private var adopted: Boolean = false
-
-  internal val admission: InstallationAdmission
-    get() = activeAdmission.get()
-
-  /**
-   * Installs a durable journal-backed [InstallationAdmission]. Once installed, the process will
-   * not fall back to [SingleInstallationAdmission].
-   */
-  internal fun installAdoptedAdmission(admission: InstallationAdmission) {
-    adopted = true
-    activeAdmission.set(admission)
-  }
+  internal var admission: InstallationAdmission = SingleInstallationAdmission()
+    private set
 
   @VisibleForTesting
   internal fun setAdmissionForTest(admission: InstallationAdmission?) {
-    if (admission == null) {
-      adopted = false
-      activeAdmission.set(SingleInstallationAdmission())
-    } else {
-      activeAdmission.set(admission)
-    }
+    this.admission = admission ?: SingleInstallationAdmission()
   }
 
   @VisibleForTesting
@@ -293,8 +283,6 @@ object InstallationRecovery {
     File(context.noBackupFilesDir, REVISION_FILE_NAME).delete()
     setAdmissionForTest(null)
   }
-
-  internal fun isAdopted(): Boolean = adopted
 
   /** Installation-wide single-flight execution claim shared by v1 and v2 erase paths. */
   internal fun tryClaimEraseExecution(): Boolean = eraseInFlight.compareAndSet(false, true)
@@ -316,35 +304,41 @@ object InstallationRecovery {
       }
     }
 
-  /**
-   * Computes authoritative installation recovery status across both `remote-control/v1` and
-   * `remote-control/v2`. Fails closed to [RecoveryStatus.RECOVERY_REQUIRED] whenever state is
-   * unreadable, corrupt, unreconciled, or cannot prove absence of authority.
-   */
-  internal fun inspectStatus(
+  internal class Inspection(
+    val status: RecoveryStatus,
+    val pairing: RemoteErasePairing?,
+    val earlierPairing: Boolean,
+    val canRemove: Boolean,
+  )
+
+  /** Read both generations and the actions the owner can take in the same transaction. */
+  internal fun inspect(
     context: Context,
     v1Sealer: RemoteRecoveryStore.Sealer = RemoteRecoveryStore.KeyStoreSealer,
     v2Sealer: RemoteEraseRecord.Sealer = RemoteErase.sealer,
-  ): RecoveryStatus = withRecoveryLocked(context) {
+  ): Inspection = withRecoveryLocked(context) {
     admission.transact(context, Operation.INSPECT) { tx ->
-      inspectStatusLocked(context, tx, v1Sealer, v2Sealer)
+      val v1 = inspectV1Locked(context, v1Sealer)
+      val parsed = if (RemoteErase.host.isUnlocked()) RemoteErase.readPairingLocked() else null
+      val status = when {
+        tx.requiresRepair(Source.V1) || tx.requiresRepair(Source.V2) -> RecoveryStatus.RECOVERY_REQUIRED
+        tx.currentRevision(Source.V1)?.status == RecoveryStatus.PENDING && v1 != RecoveryStatus.PENDING -> RecoveryStatus.RECOVERY_REQUIRED
+        else -> combine(v1, inspectV2Locked(context, tx, v2Sealer, parsed))
+      }
+      Inspection(
+        status = status,
+        pairing = (parsed as? RemoteErasePairing.ParseResult.Loaded)?.pairing?.takeUnless { it.removed },
+        earlierPairing = v1 != RecoveryStatus.CLEAR,
+        canRemove = parsed != null && parsed !is RemoteErasePairing.ParseResult.Malformed && !isEraseInFlight() &&
+          (tx.revisionsReadable || canReplaceDamagedRevisions(context, v1)),
+      )
     }
   }
 
-  internal fun inspectStatusLocked(
-    context: Context,
-    tx: Transaction,
-    v1Sealer: RemoteRecoveryStore.Sealer = RemoteRecoveryStore.KeyStoreSealer,
-    v2Sealer: RemoteEraseRecord.Sealer = RemoteErase.sealer,
-  ): RecoveryStatus {
-    check(Thread.holdsLock(UnifiedPushLifecycle.monitor))
-    if (tx.requiresRepair(Source.V1) || tx.requiresRepair(Source.V2)) return RecoveryStatus.RECOVERY_REQUIRED
-    val v1 = inspectV1Locked(context, v1Sealer)
-    val v2 = inspectV2Locked(context, tx, v2Sealer)
-    return combine(v1, v2)
-  }
+  private fun canReplaceDamagedRevisions(context: Context, v1: RecoveryStatus): Boolean =
+    v1 != RecoveryStatus.RECOVERY_REQUIRED && v1 != RecoveryStatus.PENDING && RemoteErase.canDiscardRevisionsLocked(context)
 
-  internal fun combine(first: RecoveryStatus, second: RecoveryStatus): RecoveryStatus = when {
+  private fun combine(first: RecoveryStatus, second: RecoveryStatus): RecoveryStatus = when {
     first == RecoveryStatus.RECOVERY_REQUIRED || second == RecoveryStatus.RECOVERY_REQUIRED -> RecoveryStatus.RECOVERY_REQUIRED
     first == RecoveryStatus.PENDING || second == RecoveryStatus.PENDING -> RecoveryStatus.PENDING
     first == RecoveryStatus.PAIRED || second == RecoveryStatus.PAIRED -> RecoveryStatus.PAIRED
@@ -367,19 +361,7 @@ object InstallationRecovery {
     return when (val snap = RemoteRecoveryStore.snapshotLocked(context, sealer)) {
       is RemoteRecoveryStore.Snapshot.Uninitialized -> RecoveryStatus.CLEAR
       is RemoteRecoveryStore.Snapshot.Corrupt -> RecoveryStatus.RECOVERY_REQUIRED
-      is RemoteRecoveryStore.Snapshot.Loaded -> {
-        val state = snap.state
-        when {
-          state.eraseFailedLocked -> RecoveryStatus.RECOVERY_REQUIRED
-          state.pendingErase != null -> RecoveryStatus.PENDING
-          state.controllerPublicKey != null ||
-            state.enabled ||
-            state.eraseAfterUnlinkConsented ||
-            state.unlinkedEraseOnly ||
-            state.deviceIdentity != null -> RecoveryStatus.PAIRED
-          else -> RecoveryStatus.CLEAR
-        }
-      }
+      is RemoteRecoveryStore.Snapshot.Loaded -> RemoteRecoveryStore.statusForState(snap.state)
     }
   }
 
@@ -387,6 +369,7 @@ object InstallationRecovery {
     context: Context,
     tx: Transaction,
     sealer: RemoteEraseRecord.Sealer,
+    parsed: RemoteErasePairing.ParseResult?,
   ): RecoveryStatus {
     if (RemoteErase.needsReconciliation) {
       return RecoveryStatus.RECOVERY_REQUIRED
@@ -403,51 +386,25 @@ object InstallationRecovery {
     if (!RemoteEraseReceipt.reconcileStaging(context, sealer, record, tx)) {
       return RecoveryStatus.RECOVERY_REQUIRED
     }
-    val receiptResult = RemoteEraseReceipt.readResult(
-      context = context,
-      sealer = sealer,
-      expectedCommandId = record?.pendingEraseId,
-      expectedUsableUntil = record?.pendingEraseUntil,
-      expectedRevisionId = v2Rev?.takeIf {
-        it.status == RecoveryStatus.PENDING && it.pendingRef == record?.pendingEraseId
-      }?.id,
-    )
-    if (receiptResult is RemoteEraseReceipt.ReadResult.Unreadable) {
-      return RecoveryStatus.RECOVERY_REQUIRED
-    }
-    val receipt = (receiptResult as? RemoteEraseReceipt.ReadResult.Loaded)?.receipt
-
-    if (record?.pendingEraseId != null || receipt != null || RemoteEraseReceipt.exists(context)) {
-      if (record?.pendingEraseId == null ||
-        receipt == null ||
-        v2Rev == null ||
-        v2Rev.status != RecoveryStatus.PENDING ||
-        v2Rev.pendingRef != record.pendingEraseId ||
-        receipt.protectedRevision != v2Rev.id ||
-        receipt.commandId != record.pendingEraseId ||
-        receipt.usableUntil != record.pendingEraseUntil ||
-        record.handled.none { it.commandId == record.pendingEraseId }
-      ) {
-        return RecoveryStatus.RECOVERY_REQUIRED
+    if (record?.pendingEraseId != null) {
+      return if (RemoteErase.hasPendingProof(context, record, v2Rev, RemoteErase.host.now(), sealer)) {
+        RecoveryStatus.PENDING
+      } else {
+        RecoveryStatus.RECOVERY_REQUIRED
       }
-      return RecoveryStatus.PENDING
     }
+    if (v2Rev?.status == RecoveryStatus.PENDING || RemoteEraseReceipt.exists(context) ||
+      (record != null && v2Rev?.recordDigestHex != null && v2Rev.recordDigestHex != RemoteEraseRecord.contentHashHex(record))
+    ) return RecoveryStatus.RECOVERY_REQUIRED
 
-    // Without the unlocked database, v2 cannot prove absence of a pairing stored inside the encrypted database.
-    if (!RemoteErase.host.isUnlocked()) {
-      return RecoveryStatus.RECOVERY_REQUIRED
-    }
-
-    return when (val parsed = RemoteErase.readPairingLocked()) {
-      is RemoteErasePairing.ParseResult.Malformed -> RecoveryStatus.RECOVERY_REQUIRED
+    return when (parsed) {
+      null, is RemoteErasePairing.ParseResult.Malformed -> RecoveryStatus.RECOVERY_REQUIRED
       is RemoteErasePairing.ParseResult.Absent -> {
         if (record == null) {
           RecoveryStatus.CLEAR
         } else {
           // A readable non-pending record only proves CLEAR if its exact digest matches a verified cleared revision.
-          val v2Rev = tx.currentRevision(Source.V2)
-          val recordHash = RemoteEraseRecord.contentHashHex(record)
-          if (v2Rev != null && v2Rev.status == RecoveryStatus.CLEAR && v2Rev.recordDigestHex == recordHash) {
+          if (v2Rev?.status == RecoveryStatus.CLEAR && v2Rev.recordDigestHex != null) {
             RecoveryStatus.CLEAR
           } else {
             RecoveryStatus.RECOVERY_REQUIRED
@@ -463,7 +420,7 @@ object InstallationRecovery {
             RecoveryStatus.PAIRED
           }
         } else {
-          if (record != null && (pairing.lockAllowed || pairing.eraseAllowed) && !RemoteErase.recordMatchesPairing(pairing, record)) {
+          if (record == null || !RemoteErase.recordMatchesPairing(pairing, record)) {
             RecoveryStatus.RECOVERY_REQUIRED
           } else {
             RecoveryStatus.PAIRED
@@ -475,10 +432,6 @@ object InstallationRecovery {
 
   internal fun removalFence(source: Source): ProtectedRevision =
     ProtectedRevision(source, "removing:${source.name}", RecoveryStatus.RECOVERY_REQUIRED)
-
-  internal fun requiresLocalRepair(context: Context): Boolean = withRecoveryLocked(context) {
-    admission.transact(context, Operation.INSPECT) { tx -> tx.requiresRepair(Source.V1) || tx.requiresRepair(Source.V2) }
-  }
 
   /** Called only by the confirmed Remove action, after local phone authentication. */
   internal fun removeAfterAuthentication(

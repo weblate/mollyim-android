@@ -366,6 +366,8 @@ def execute(args):
                 required = {
                     'damagedSettingsOfferConfirmedRemovalWithoutEnablingPairing': 'repair.png',
                     'newPairingShowsOutstandingEarlierPairing': 'earlier-pairing.png',
+                    'unavailableEvidenceDoesNotOfferRemovalOrPairing': 'unavailable.png',
+                    'pendingEraseRequiresConfirmationToCancel': 'pending.png',
                 }
                 images = [required[method] for method in passing_tests if method in required]
                 if images:

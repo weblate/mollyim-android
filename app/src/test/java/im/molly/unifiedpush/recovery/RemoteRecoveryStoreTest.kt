@@ -149,7 +149,7 @@ class RemoteRecoveryStoreTest {
   }
 
   @Test
-  fun `unreadable admission does not consume a v1 lock command`() {
+  fun `unreadable or mismatched revision does not consume a v1 lock command`() {
     val vec = vectors["positive"][0]
     val product = vec["expected_product"].asText()
     seedVectorState(product = product, generation = vec["expected_generation"].asLong())
@@ -160,6 +160,10 @@ class RemoteRecoveryStoreTest {
     )
 
     revision.writeText("{")
+    assertEquals(RemoteRecoveryStore.CommandDecision.Rejected("recovery_unavailable"), submit())
+    val stale = mapper.readTree(saved)
+    (stale["v1"] as com.fasterxml.jackson.databind.node.ObjectNode).put("id", "v1:another-pairing")
+    revision.writeBytes(mapper.writeValueAsBytes(stale))
     assertEquals(RemoteRecoveryStore.CommandDecision.Rejected("recovery_unavailable"), submit())
     revision.writeBytes(saved)
     assertTrue(submit() is RemoteRecoveryStore.CommandDecision.ExecuteLock)

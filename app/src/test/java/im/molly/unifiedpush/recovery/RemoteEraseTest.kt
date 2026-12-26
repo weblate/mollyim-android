@@ -28,7 +28,9 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.signal.appsettings.collie.RemoteRecoveryStatus
 import org.signal.core.util.logging.Log
+import org.thoughtcrime.securesms.components.settings.app.collie.loadRemoteRecoverySettings
 import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.testutil.EmptyLogger
 import org.unifiedpush.android.connector.data.PublicKeySet
@@ -235,6 +237,29 @@ class RemoteEraseTest {
   }
 
   @Test
+  fun `an older readable record cannot roll back a published lock or pending erase`() {
+    pairWith(lock = true, erase = true)
+    val file = RemoteEraseRecord.file(context)
+    val original = file.readBytes()
+    val lock = command(RemoteRecoveryProtocol.Action.LOCK)
+    assertEquals("locked", RemoteErase.onCommand(context, lock))
+    val latest = file.readBytes()
+    phone.actions.clear()
+    file.writeBytes(original)
+    assertEquals("not_saved", RemoteErase.onCommand(context, lock))
+    assertTrue(phone.actions.isEmpty())
+
+    file.writeBytes(latest)
+    phone.eraseWorks = false
+    assertEquals("erase_failed", RemoteErase.onCommand(context, command(RemoteRecoveryProtocol.Action.ERASE)))
+    val pending = checkNotNull(RemoteEraseRecord.read(context, TestSealer))
+    phone.actions.clear()
+    assertTrue(RemoteEraseRecord.write(context, pending.copy(clockHighWater = 0), TestSealer))
+    assertTrue(RemoteErase.retryPendingErase(context) is RemoteErase.RetryResult.Unresolved)
+    assertTrue(phone.actions.isEmpty())
+  }
+
+  @Test
   fun `same command acts once even after a restart`() {
     pairWith(lock = true)
     val body = command(RemoteRecoveryProtocol.Action.LOCK)
@@ -330,6 +355,14 @@ class RemoteEraseTest {
     phone.eraseWorks = false
     val first = UUID.randomUUID().toString()
     assertEquals("erase_failed", RemoteErase.onCommand(context, command(RemoteRecoveryProtocol.Action.ERASE, first, untilCancelled = true)))
+    val original = checkNotNull(phone.pairing)
+    assertEquals(RemoteRecoveryStatus.PENDING, loadRemoteRecoverySettings(context).status)
+    endpoint("$ENDPOINT-refreshed")
+    assertNull(RemoteErase.reconciledPairingForCopy(context))
+    assertNull(RemoteErase.offerToSend(context))
+    assertFalse(RemoteErase.isOfferStillCurrent(context, original))
+    confirm(original)
+    assertEquals(original, phone.pairing)
     phone.time += RemoteEraseProtocol.FRESH_SECONDS + 1
     phone.actions.clear()
 
@@ -523,6 +556,8 @@ class RemoteEraseTest {
       }
       val evidence = file.readBytes()
       RemoteErase.resetStateForTest()
+      endpoint("$ENDPOINT-refreshed")
+      assertTrue(RemoteErase.needsReconciliation)
       assertEquals("reconciliation_required", RemoteErase.onCommand(context, command(RemoteRecoveryProtocol.Action.ERASE)))
       assertTrue(record.contentEquals(RemoteEraseRecord.file(context).readBytes()))
       assertTrue(evidence.contentEquals(file.readBytes()))
@@ -542,12 +577,12 @@ class RemoteEraseTest {
     assertTrue(before.contentEquals(RemoteEraseRecord.file(context).readBytes()))
     assertTrue(RemoteEraseReceipt.exists(context))
     interruptPublication(afterCommit = true) { assertFalse(RemoteErase.remove(context)) }
-    assertTrue(InstallationRecovery.requiresLocalRepair(context))
+    assertEquals(RemoteRecoveryStatus.REPAIR_REQUIRED, loadRemoteRecoverySettings(context).status)
     RemoteErase.onUnlocked(context)
     assertEquals(RemoteErase.RetryResult.Unresolved("recovery_unavailable"), RemoteErase.retryPendingErase(context))
     assertTrue(phone.actions.isEmpty())
     assertTrue(RemoteErase.remove(context))
-    assertFalse(InstallationRecovery.requiresLocalRepair(context))
+    assertEquals(RemoteRecoveryStatus.NOT_PAIRED, loadRemoteRecoverySettings(context).status)
     assertFalse(RemoteEraseReceipt.exists(context))
     assertEquals(RemoteErase.RetryResult.NoPending, RemoteErase.retryPendingErase(context))
   }
@@ -861,7 +896,6 @@ class RemoteEraseTest {
           block: (InstallationRecovery.Transaction) -> T,
         ): T = block(
           object : InstallationRecovery.Transaction {
-            override val membershipRevision: Long = 1L
             override val revisionsReadable: Boolean = true
             override val legacyPairingAllowed: Boolean = true
             override fun currentRevision(source: InstallationRecovery.Source): InstallationRecovery.ProtectedRevision =
