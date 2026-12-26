@@ -71,6 +71,16 @@
     <string name="CollieSetup__notifications_todo">Turn them on so you see new messages.</string>
     <string name="CollieSetup__notifications_skipped">Off. Open Collie to see new messages.</string>
 
+    <string name="CollieSetup__notification_privacy_title">What notifications show</string>
+    <string name="CollieSetup__notification_privacy_todo">Choose whether names and messages show in notifications.</string>
+    <string name="CollieSetup__notification_privacy_skipped">Kept %1$s.</string>
+    <string name="CollieSetup__notification_privacy_sheet_body">Choose how much appears on your lock screen. You can change this anytime in Settings.</string>
+    <string name="CollieSetup__notification_privacy_all_summary">Shows who sent it and the message text.</string>
+    <string name="CollieSetup__notification_privacy_contact_summary">Shows who sent it, hides the message text.</string>
+    <string name="CollieSetup__notification_privacy_message_summary">Shows the message text, hides who sent it.</string>
+    <string name="CollieSetup__notification_privacy_none_summary">Shows only that you have a new message.</string>
+    <string name="CollieSetup__notification_privacy_done">Done</string>
+
     <string name="CollieSetup__delivery_title">How messages reach you</string>
     <string name="CollieSetup__delivery_settings_hint">Tap Delivery service. To use UnifiedPush, choose it and scan your relay’s QR code.</string>
     <string name="CollieSetup__delivery_google">Google push</string>

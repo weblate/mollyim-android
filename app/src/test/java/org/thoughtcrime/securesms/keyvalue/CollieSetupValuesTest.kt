@@ -38,4 +38,13 @@ class CollieSetupValuesTest {
     assertTrue(values.isDeclined(SetupItem.NOTIFICATIONS))
     assertEquals(SetupChoice.NONE, values.choice(SetupItem.BACKUPS))
   }
+
+  @Test
+  fun `notification privacy chosen defaults true for existing installs`() {
+    val values = values()
+    assertTrue(values.notificationPrivacyChosen)
+
+    values.notificationPrivacyChosen = false
+    assertEquals(false, values.notificationPrivacyChosen)
+  }
 }

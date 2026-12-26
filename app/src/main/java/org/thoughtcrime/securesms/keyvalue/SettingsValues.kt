@@ -147,6 +147,9 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
   }
 
   public override fun onFirstEverAppLaunch() {
+    if (!store.containsKey(MESSAGE_NOTIFICATION_PRIVACY)) {
+      messageNotificationsPrivacy = NotificationPrivacyPreference("all")
+    }
     if (!store.containsKey(LINK_PREVIEWS)) {
       isLinkPreviewsEnabled = true
     }
@@ -848,7 +851,9 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
       writer.putInteger(MESSAGE_REPEAT_ALERTS, LegacySharedPrefs.getIntegerFromString(context, "pref_repeat_alerts", 0))
     }
     if (!store.containsKey(MESSAGE_NOTIFICATION_PRIVACY)) {
-      writer.putString(MESSAGE_NOTIFICATION_PRIVACY, LegacySharedPrefs.getString(context, "pref_notification_privacy", "none"))
+      LegacySharedPrefs.getString(context, "pref_notification_privacy", "").takeIf { it.isNotEmpty() }?.let {
+        writer.putString(MESSAGE_NOTIFICATION_PRIVACY, it)
+      }
     }
     if (!store.containsKey(CALL_NOTIFICATIONS_ENABLED)) {
       writer.putBoolean(CALL_NOTIFICATIONS_ENABLED, LegacySharedPrefs.getBoolean(context, "pref_call_notifications", true))
