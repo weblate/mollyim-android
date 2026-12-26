@@ -1351,6 +1351,17 @@ class RemoteRecoveryStoreTest {
       RemoteRecoveryStore.evaluateAndCommitCommand(context, eraseCmd, now, false, product, testSealer),
     )
 
+    // Scope changes between the initial startup check and the attempt under the writer.
+    var scopeChecks = 0
+    assertFalse(
+      RemoteRecoveryHandler.resumePendingEraseIfAuthorized(
+        context, { now + 5 }, product, testSealer, scopeValidator = { ++scopeChecks == 1 },
+        executeErase = { throw AssertionError("Unexpected erase after scope change") },
+        onEraseAttemptFailed = { throw AssertionError("Unexpected lock after scope change") },
+      ),
+    )
+    assertEquals(2, scopeChecks)
+
     // Simulate process restart clearing in-memory persistenceUncertain flag: persisted revision is still PAIRED, not PENDING.
     RemoteRecoveryStore.resetStateForTest()
     InstallationRecovery.setAdmissionForTest(null)

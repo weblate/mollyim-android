@@ -1057,7 +1057,6 @@ object RemoteRecoveryStore {
     scopeAllowed: (State) -> Boolean = { true },
   ): RevalidationResult {
     check(Thread.holdsLock(UnifiedPushLifecycle.monitor))
-    if (persistenceUncertain) return RevalidationResult.PersistenceFailed
     val state = when (val snap = readSnapshotLocked(context, sealer)) {
       is Snapshot.Uninitialized -> return RevalidationResult.Absent
       is Snapshot.Corrupt -> return RevalidationResult.Invalid("corrupt_state")
@@ -1065,6 +1064,8 @@ object RemoteRecoveryStore {
     }
     val pending = state.pendingErase ?: return RevalidationResult.Absent
     if (!scopeAllowed(state)) return RevalidationResult.Invalid("scope_mismatch")
+    // This outcome can lock the app. It must still belong to the authorized scope.
+    if (persistenceUncertain) return RevalidationResult.PersistenceFailed
 
     val publishedRev = tx.currentRevision(InstallationRecovery.Source.V1)
     val importLegacy = importOnStartup && !pending.requiresRevision && publishedRev == null && tx.canImportLegacyV1
