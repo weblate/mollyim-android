@@ -13,9 +13,9 @@
     <string name="CollieCalls__all_disabled">Kaikki puhelut on poistettu käytöstä tässä laitteessa. Poista laiterajoitus käytöstä kohdassa Asetukset → Collie → Lisäsuojaus → Puhelut muuttaaksesi saapuvien puhelujen oikeuksia.</string>
     <string name="CollieCalls__defaults">Laitteen oletukset</string>
     <string name="CollieCalls__incoming">Saapuvat puhelut</string>
-    <string name="CollieCalls__direct_default_description">Oletus yksittäisille yhteystiedoille, ellei sitä ole ohitettu keskusteluasetuksissa. Voit silti soittaa estetyille yhteystiedoille.</string>
+    <string name="CollieCalls__direct_default_description">Oletus yksittäisille yhteystiedoille, ellei sitä ole ohitettu keskusteluasetuksissa. Saapuvien puhelujen estäminen antaa sinun silti soittaa heille.</string>
     <string name="CollieCalls__groups">Ryhmäpuhelut</string>
-    <string name="CollieCalls__group_default_description">Oletus saapuville ryhmäpuheluille, ellei sitä ole ohitettu ryhmäasetuksissa. Voit silti liittyä manuaalisesti; jäsenet eivät voi soittaa sinulle kahdenkeskisesti.</string>
+    <string name="CollieCalls__group_default_description">Oletus saapuville ryhmäpuheluille, ellei sitä ole ohitettu ryhmäasetuksissa. Voit silti liittyä manuaalisesti; tämä ei muuta jäsenten kahdenkeskisiä puheluja.</string>
     <string name="CollieCalls__allow_incoming">Salli saapuvat puhelut</string>
     <string name="CollieCalls__block_incoming">Estä saapuvat puhelut</string>
     <string name="CollieCalls__allow_group">Salli ryhmäpuhelut</string>
@@ -26,7 +26,7 @@
     <string name="CollieCalls__allow_short">Salli</string>
     <string name="CollieCalls__block_short">Estä</string>
     <string name="CollieCalls__direct_override_description">Salli tai estä tämän yhteystiedon saapuvat puhelut. Voit silti soittaa hänelle. Tämän muuttaminen katkaisee käynnissä olevan puhelun.</string>
-    <string name="CollieCalls__group_override_description">Koskee vain tämän ryhmän saapuvia puheluja. Voit silti liittyä manuaalisesti, eivätkä jäsenet voi edelleenkään soittaa sinulle kahdenkeskisesti. Tämän muuttaminen katkaisee käynnissä olevan puhelun.</string>
+    <string name="CollieCalls__group_override_description">Koskee vain tämän ryhmän saapuvia puheluja. Voit silti liittyä manuaalisesti; tämä ei muuta jäsenten kahdenkeskisiä puheluja. Tämän muuttaminen katkaisee käynnissä olevan puhelun.</string>
     <string name="CollieCalls__loading">Ladataan puheluoikeuksia…</string>
     <string name="CollieCalls__unavailable">Puheluoikeudet eivät ole saatavilla. Puhelut pysyvät estettyinä, kunnes ne voidaan lukea.</string>
     <string name="CollieCalls__save_failed_title">Puheluasetusta ei voitu tallentaa</string>

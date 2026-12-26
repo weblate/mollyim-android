@@ -13,9 +13,9 @@
     <string name="CollieCalls__all_disabled">이 기기에서 모든 통화가 꺼져 있습니다. 수신 통화 권한을 바꾸려면 설정 → Collie → 보안 강화 → 통화에서 기기 제한을 끄세요.</string>
     <string name="CollieCalls__defaults">기기 기본값</string>
     <string name="CollieCalls__incoming">수신 통화</string>
-    <string name="CollieCalls__direct_default_description">대화 설정에서 변경하지 않은 개별 연락처의 기본값입니다. 차단한 연락처에도 계속 전화를 걸 수 있습니다.</string>
+    <string name="CollieCalls__direct_default_description">대화 설정에서 변경하지 않은 개별 연락처의 기본값입니다. 수신 통화를 차단해도 상대방에게 계속 전화를 걸 수 있습니다.</string>
     <string name="CollieCalls__groups">그룹 통화</string>
-    <string name="CollieCalls__group_default_description">그룹 설정에서 변경하지 않은 그룹 수신 통화의 기본값입니다. 직접 참여할 수는 있으며, 멤버가 개별적으로 전화를 걸 수는 없습니다.</string>
+    <string name="CollieCalls__group_default_description">그룹 설정에서 변경하지 않은 그룹 수신 통화의 기본값입니다. 직접 참여할 수 있으며, 멤버의 개별 통화에는 영향을 주지 않습니다.</string>
     <string name="CollieCalls__allow_incoming">수신 통화 허용</string>
     <string name="CollieCalls__block_incoming">수신 통화 차단</string>
     <string name="CollieCalls__allow_group">그룹 통화 허용</string>
@@ -26,7 +26,7 @@
     <string name="CollieCalls__allow_short">허용</string>
     <string name="CollieCalls__block_short">차단</string>
     <string name="CollieCalls__direct_override_description">이 연락처의 수신 통화를 허용하거나 차단합니다. 직접 전화를 걸 수는 있습니다. 변경하면 진행 중인 통화가 종료됩니다.</string>
-    <string name="CollieCalls__group_override_description">이 그룹의 수신 통화에만 적용됩니다. 직접 참여할 수는 있으며, 멤버는 여전히 개별적으로 전화를 걸 수 없습니다. 변경하면 진행 중인 통화가 종료됩니다.</string>
+    <string name="CollieCalls__group_override_description">이 그룹의 수신 통화에만 적용됩니다. 직접 참여할 수 있으며, 멤버의 개별 통화에는 영향을 주지 않습니다. 변경하면 진행 중인 통화가 종료됩니다.</string>
     <string name="CollieCalls__loading">통화 권한 불러오는 중…</string>
     <string name="CollieCalls__unavailable">통화 권한을 사용할 수 없습니다. 읽을 수 있을 때까지 통화가 차단된 상태로 유지됩니다.</string>
     <string name="CollieCalls__save_failed_title">통화 설정을 저장하지 못했습니다</string>

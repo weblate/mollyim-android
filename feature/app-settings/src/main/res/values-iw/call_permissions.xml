@@ -13,9 +13,9 @@
     <string name="CollieCalls__all_disabled">כל השיחות מושבתות במכשיר הזה. יש לכבות את הגבלת המכשיר בהגדרות ← Collie ← הגנה מוגברת ← שיחות כדי לשנות הרשאות לשיחות נכנסות.</string>
     <string name="CollieCalls__defaults">ברירות המחדל של המכשיר</string>
     <string name="CollieCalls__incoming">שיחות נכנסות</string>
-    <string name="CollieCalls__direct_default_description">ברירת מחדל לאנשי קשר בודדים אלא אם שונתה בהגדרות הצ׳אט. עדיין אפשר להתקשר לאנשי קשר חסומים.</string>
+    <string name="CollieCalls__direct_default_description">ברירת מחדל לאנשי קשר בודדים אלא אם שונתה בהגדרות הצ׳אט. חסימת שיחות נכנסות עדיין מאפשרת להתקשר אליהם.</string>
     <string name="CollieCalls__groups">שיחות קבוצתיות</string>
-    <string name="CollieCalls__group_default_description">ברירת מחדל לשיחות קבוצתיות נכנסות אלא אם שונתה בהגדרות הקבוצה. עדיין אפשר להצטרף ידנית; חברים לא יכולים להתקשר בפרטי.</string>
+    <string name="CollieCalls__group_default_description">ברירת מחדל לשיחות קבוצתיות נכנסות אלא אם שונתה בהגדרות הקבוצה. עדיין אפשר להצטרף ידנית; זה לא משנה שיחות פרטיות מחברים.</string>
     <string name="CollieCalls__allow_incoming">לאפשר שיחות נכנסות</string>
     <string name="CollieCalls__block_incoming">לחסום שיחות נכנסות</string>
     <string name="CollieCalls__allow_group">לאפשר שיחות קבוצתיות</string>
@@ -26,7 +26,7 @@
     <string name="CollieCalls__allow_short">מתן הרשאה</string>
     <string name="CollieCalls__block_short">חסימה</string>
     <string name="CollieCalls__direct_override_description">לאפשר או לחסום שיחות נכנסות מאיש הקשר הזה. עדיין אפשר להתקשר אליו. שינוי ההגדרה מסיים כל שיחה פעילה.</string>
-    <string name="CollieCalls__group_override_description">חל רק על שיחות נכנסות בקבוצה הזו. עדיין אפשר להצטרף ידנית, וחברים עדיין לא יכולים להתקשר בפרטי. שינוי ההגדרה מסיים כל שיחה פעילה.</string>
+    <string name="CollieCalls__group_override_description">חל רק על שיחות נכנסות בקבוצה הזו. עדיין אפשר להצטרף ידנית; זה לא משנה שיחות פרטיות מחברים. שינוי ההגדרה מסיים כל שיחה פעילה.</string>
     <string name="CollieCalls__loading">טוען הרשאות שיחה…</string>
     <string name="CollieCalls__unavailable">הרשאות השיחה אינן זמינות. שיחות נשארות חסומות עד שניתן יהיה לקרוא אותן.</string>
     <string name="CollieCalls__save_failed_title">לא ניתן היה לשמור את הגדרת השיחה</string>

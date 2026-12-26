@@ -13,9 +13,9 @@
     <string name="CollieCalls__all_disabled">Todas as ligações estão desativadas neste dispositivo. Desative a restrição em Configurações → Collie → Proteção reforçada → Ligações para alterar as permissões.</string>
     <string name="CollieCalls__defaults">Padrões do dispositivo</string>
     <string name="CollieCalls__incoming">Ligações recebidas</string>
-    <string name="CollieCalls__direct_default_description">Padrão para contatos individuais, a menos que alterado nas configurações da conversa. Você ainda pode ligar para contatos bloqueados.</string>
+    <string name="CollieCalls__direct_default_description">Padrão para contatos individuais, a menos que alterado nas configurações da conversa. Bloquear ligações recebidas ainda permite que você ligue para eles.</string>
     <string name="CollieCalls__groups">Ligações em grupo</string>
-    <string name="CollieCalls__group_default_description">Padrão para ligações em grupo recebidas, a menos que alterado nas configurações do grupo. Você ainda pode entrar manualmente; membros não podem ligar para você no privado.</string>
+    <string name="CollieCalls__group_default_description">Padrão para ligações em grupo recebidas, a menos que alterado nas configurações do grupo. Você ainda pode entrar manualmente; isso não altera ligações privadas de membros.</string>
     <string name="CollieCalls__allow_incoming">Permitir ligações recebidas</string>
     <string name="CollieCalls__block_incoming">Bloquear ligações recebidas</string>
     <string name="CollieCalls__allow_group">Permitir ligações em grupo</string>
@@ -26,7 +26,7 @@
     <string name="CollieCalls__allow_short">Permitir</string>
     <string name="CollieCalls__block_short">Bloquear</string>
     <string name="CollieCalls__direct_override_description">Permita ou bloqueie ligações recebidas deste contato. Você ainda pode ligar para ele. Alterar isso encerra qualquer ligação ativa.</string>
-    <string name="CollieCalls__group_override_description">Aplica-se apenas a ligações recebidas neste grupo. Você ainda pode entrar manualmente, e membros ainda não podem ligar para você no privado. Alterar isso encerra qualquer ligação ativa.</string>
+    <string name="CollieCalls__group_override_description">Aplica-se apenas a ligações recebidas neste grupo. Você ainda pode entrar manualmente; isso não altera ligações privadas de membros. Alterar isso encerra qualquer ligação ativa.</string>
     <string name="CollieCalls__loading">Carregando permissões de ligação…</string>
     <string name="CollieCalls__unavailable">As permissões de ligação estão indisponíveis. As ligações ficam bloqueadas até que possam ser lidas.</string>
     <string name="CollieCalls__save_failed_title">Não foi possível salvar a configuração</string>

@@ -13,9 +13,9 @@
     <string name="CollieCalls__all_disabled">Visi skambučiai šiame įrenginyje išjungti. Išjunkite įrenginio apribojimą per Nustatymai → Collie → Sustiprinta apsauga → Skambučiai, kad pakeistumėte gaunamų skambučių leidimus.</string>
     <string name="CollieCalls__defaults">Įrenginio numatytieji</string>
     <string name="CollieCalls__incoming">Gaunami skambučiai</string>
-    <string name="CollieCalls__direct_default_description">Numatytasis nustatymas atskiriems adresatams, nebent pakeista pokalbio nustatymuose. Užblokuotiems adresatams vis tiek galite skambinti.</string>
+    <string name="CollieCalls__direct_default_description">Numatytasis nustatymas atskiriems adresatams, nebent pakeista pokalbio nustatymuose. Užblokavus gaunamus skambučius, vis tiek galite jiems skambinti.</string>
     <string name="CollieCalls__groups">Grupiniai skambučiai</string>
-    <string name="CollieCalls__group_default_description">Numatytasis nustatymas gaunamiems grupiniams skambučiams, nebent pakeista grupės nustatymuose. Vis tiek galite prisijungti rankiniu būdu; nariai negali jums skambinti privačiai.</string>
+    <string name="CollieCalls__group_default_description">Numatytasis nustatymas gaunamiems grupiniams skambučiams, nebent pakeista grupės nustatymuose. Vis tiek galite prisijungti rankiniu būdu; tai nekeičia privačių narių skambučių.</string>
     <string name="CollieCalls__allow_incoming">Leisti gaunamus skambučius</string>
     <string name="CollieCalls__block_incoming">Blokuoti gaunamus skambučius</string>
     <string name="CollieCalls__allow_group">Leisti grupinius skambučius</string>
@@ -26,7 +26,7 @@
     <string name="CollieCalls__allow_short">Leisti</string>
     <string name="CollieCalls__block_short">Užblokuoti</string>
     <string name="CollieCalls__direct_override_description">Leiskite arba blokuokite gaunamus šio adresato skambučius. Vis tiek galite jam skambinti. Pakeitus šį nustatymą, baigiamas bet kuris vykstantis skambutis.</string>
-    <string name="CollieCalls__group_override_description">Galioja tik gaunamiems skambučiams šioje grupėje. Vis tiek galite prisijungti rankiniu būdu, o nariai vis tiek negali jums skambinti privačiai. Pakeitus šį nustatymą, baigiamas bet kuris vykstantis skambutis.</string>
+    <string name="CollieCalls__group_override_description">Galioja tik gaunamiems skambučiams šioje grupėje. Vis tiek galite prisijungti rankiniu būdu; tai nekeičia privačių narių skambučių. Pakeitus šį nustatymą, baigiamas bet kuris vykstantis skambutis.</string>
     <string name="CollieCalls__loading">Įkeliami skambučių leidimai…</string>
     <string name="CollieCalls__unavailable">Skambučių leidimai nepasiekiami. Skambučiai lieka užblokuoti, kol jų nepavyks perskaityti.</string>
     <string name="CollieCalls__save_failed_title">Nepavyko įrašyti skambučių nustatymo</string>

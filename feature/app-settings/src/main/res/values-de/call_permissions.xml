@@ -13,9 +13,9 @@
     <string name="CollieCalls__all_disabled">Alle Anrufe sind auf diesem Gerät deaktiviert. Schalte die Gerätebeschränkung unter Einstellungen → Collie → Absicherung → Anrufe aus, um Berechtigungen für eingehende Anrufe zu ändern.</string>
     <string name="CollieCalls__defaults">Gerätestandards</string>
     <string name="CollieCalls__incoming">Eingehende Anrufe</string>
-    <string name="CollieCalls__direct_default_description">Standard für einzelne Kontakte, sofern in den Chat-Einstellungen nicht überschrieben. Du kannst blockierte Kontakte weiterhin anrufen.</string>
+    <string name="CollieCalls__direct_default_description">Standard für einzelne Kontakte, sofern in den Chat-Einstellungen nicht überschrieben. Wenn du eingehende Anrufe blockierst, kannst du sie weiterhin anrufen.</string>
     <string name="CollieCalls__groups">Gruppenanrufe</string>
-    <string name="CollieCalls__group_default_description">Standard für eingehende Gruppenanrufe, sofern in den Gruppeneinstellungen nicht überschrieben. Du kannst weiterhin manuell beitreten; Mitglieder können dich nicht privat anrufen.</string>
+    <string name="CollieCalls__group_default_description">Standard für eingehende Gruppenanrufe, sofern in den Gruppeneinstellungen nicht überschrieben. Du kannst weiterhin manuell beitreten; private Anrufe von Mitgliedern ändert das nicht.</string>
     <string name="CollieCalls__allow_incoming">Eingehende Anrufe zulassen</string>
     <string name="CollieCalls__block_incoming">Eingehende Anrufe blockieren</string>
     <string name="CollieCalls__allow_group">Gruppenanrufe zulassen</string>
@@ -26,7 +26,7 @@
     <string name="CollieCalls__allow_short">Zulassen</string>
     <string name="CollieCalls__block_short">Blockieren</string>
     <string name="CollieCalls__direct_override_description">Eingehende Anrufe dieses Kontakts erlauben oder blockieren. Du kannst ihn weiterhin anrufen. Eine Änderung beendet laufende Anrufe.</string>
-    <string name="CollieCalls__group_override_description">Gilt nur für eingehende Anrufe in dieser Gruppe. Du kannst weiterhin manuell beitreten und Mitglieder können dich weiter nicht privat anrufen. Eine Änderung beendet laufende Anrufe.</string>
+    <string name="CollieCalls__group_override_description">Gilt nur für eingehende Anrufe in dieser Gruppe. Du kannst weiterhin manuell beitreten; private Anrufe von Mitgliedern ändert das nicht. Eine Änderung beendet laufende Anrufe.</string>
     <string name="CollieCalls__loading">Anrufberechtigungen werden geladen…</string>
     <string name="CollieCalls__unavailable">Anrufberechtigungen sind nicht verfügbar. Anrufe bleiben blockiert, bis sie gelesen werden können.</string>
     <string name="CollieCalls__save_failed_title">Anrufeinstellung nicht gespeichert</string>

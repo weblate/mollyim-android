@@ -13,9 +13,9 @@
     <string name="CollieCalls__all_disabled">இச்சாதனத்தில் எல்லா அழைப்புகளும் முடக்கப்பட்டுள்ளன. உள்வரும் அழைப்பு அனுமதிகளை மாற்ற, அமைப்புகள் → Collie → கூடுதல் பாதுகாப்பு → அழைப்புகள் பகுதியில் சாதனக் கட்டுப்பாட்டை அணைக்கவும்.</string>
     <string name="CollieCalls__defaults">சாதன இயல்புநிலைகள்</string>
     <string name="CollieCalls__incoming">உள்வரும் அழைப்புகள்</string>
-    <string name="CollieCalls__direct_default_description">சாட் அமைப்புகளில் மாற்றியிருந்தாலொழிய தனித் தொடர்புகளுக்கான இயல்புநிலை. தடுத்த தொடர்புகளையும் நீங்கள் அழைக்கலாம்.</string>
+    <string name="CollieCalls__direct_default_description">சாட் அமைப்புகளில் மாற்றியிருந்தாலொழிய தனித் தொடர்புகளுக்கான இயல்புநிலை. உள்வரும் அழைப்புகளைத் தடுத்தாலும் அவர்களை நீங்கள் அழைக்கலாம்.</string>
     <string name="CollieCalls__groups">குழு அழைப்புகள்</string>
-    <string name="CollieCalls__group_default_description">குழு அமைப்புகளில் மாற்றியிருந்தாலொழிய உள்வரும் குழு அழைப்புகளுக்கான இயல்புநிலை. நீங்களே சேரலாம்; உறுப்பினர்கள் உங்களைத் தனியாக அழைக்க முடியாது.</string>
+    <string name="CollieCalls__group_default_description">குழு அமைப்புகளில் மாற்றியிருந்தாலொழிய உள்வரும் குழு அழைப்புகளுக்கான இயல்புநிலை. நீங்களே சேரலாம்; இது உறுப்பினர்களின் தனிப்பட்ட அழைப்புகளை மாற்றாது.</string>
     <string name="CollieCalls__allow_incoming">உள்வரும் அழைப்பை அனுமதி</string>
     <string name="CollieCalls__block_incoming">உள்வரும் அழைப்பைத் தடு</string>
     <string name="CollieCalls__allow_group">குழு அழைப்பை அனுமதி</string>
@@ -26,7 +26,7 @@
     <string name="CollieCalls__allow_short">அனுமதி</string>
     <string name="CollieCalls__block_short">தடைசெய்</string>
     <string name="CollieCalls__direct_override_description">இத்தொடர்பின் உள்வரும் அழைப்புகளை அனுமதிக்கவும் அல்லது தடுக்கவும். நீங்களே அழைக்கலாம். இதை மாற்றினால் நடப்பு அழைப்பு முடியும்.</string>
-    <string name="CollieCalls__group_override_description">இக்குழுவின் உள்வரும் அழைப்புகளுக்கு மட்டுமே. நீங்களே சேரலாம்; உறுப்பினர்கள் உங்களைத் தனியாக அழைக்க முடியாது. இதை மாற்றினால் நடப்பு அழைப்பு முடியும்.</string>
+    <string name="CollieCalls__group_override_description">இக்குழுவின் உள்வரும் அழைப்புகளுக்கு மட்டுமே. நீங்களே சேரலாம்; இது உறுப்பினர்களின் தனிப்பட்ட அழைப்புகளை மாற்றாது. இதை மாற்றினால் நடப்பு அழைப்பு முடியும்.</string>
     <string name="CollieCalls__loading">அழைப்பு அனுமதிகள் ஏற்றப்படுகின்றன…</string>
     <string name="CollieCalls__unavailable">அழைப்பு அனுமதிகள் கிடைக்கவில்லை. படிக்க முடியாத வரை அழைப்புகள் தடுக்கப்படும்.</string>
     <string name="CollieCalls__save_failed_title">அழைப்பு அமைப்பைச் சேமிக்க முடியவில்லை</string>

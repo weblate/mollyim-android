@@ -13,9 +13,9 @@
     <string name="CollieCalls__all_disabled">Bu cihazda tüm aramalar devre dışı. Gelen arama izinlerini değiştirmek için Ayarlar → Collie → Güçlendirme → Aramalar bölümünde cihaz kısıtlamasını kapat.</string>
     <string name="CollieCalls__defaults">Cihaz varsayılanları</string>
     <string name="CollieCalls__incoming">Gelen aramalar</string>
-    <string name="CollieCalls__direct_default_description">Sohbet ayarlarında değiştirilmedikçe bireysel kişiler için varsayılan. Engellenen kişileri yine de arayabilirsin.</string>
+    <string name="CollieCalls__direct_default_description">Sohbet ayarlarında değiştirilmedikçe bireysel kişiler için varsayılan. Gelen aramaları engellesen de onları arayabilirsin.</string>
     <string name="CollieCalls__groups">Grup aramaları</string>
-    <string name="CollieCalls__group_default_description">Grup ayarlarında değiştirilmedikçe gelen grup aramaları için varsayılan. Yine de elle katılabilirsin; üyeler seni özel olarak arayamaz.</string>
+    <string name="CollieCalls__group_default_description">Grup ayarlarında değiştirilmedikçe gelen grup aramaları için varsayılan. Yine de elle katılabilirsin; bu, üyelerden gelen özel aramaları değiştirmez.</string>
     <string name="CollieCalls__allow_incoming">Gelen aramalara izin ver</string>
     <string name="CollieCalls__block_incoming">Gelen aramaları engelle</string>
     <string name="CollieCalls__allow_group">Grup aramalarına izin ver</string>
@@ -26,7 +26,7 @@
     <string name="CollieCalls__allow_short">İzin ver</string>
     <string name="CollieCalls__block_short">Engelle</string>
     <string name="CollieCalls__direct_override_description">Bu kişiden gelen aramalara izin ver veya engelle. Onu yine de arayabilirsin. Bunu değiştirmek aktif aramayı sonlandırır.</string>
-    <string name="CollieCalls__group_override_description">Yalnızca bu gruptaki gelen aramalar için geçerlidir. Yine de elle katılabilirsin ve üyeler seni hâlâ özel olarak arayamaz. Bunu değiştirmek aktif aramayı sonlandırır.</string>
+    <string name="CollieCalls__group_override_description">Yalnızca bu gruptaki gelen aramalar için geçerlidir. Yine de elle katılabilirsin; bu, üyelerden gelen özel aramaları değiştirmez. Bunu değiştirmek aktif aramayı sonlandırır.</string>
     <string name="CollieCalls__loading">Arama izinleri yükleniyor…</string>
     <string name="CollieCalls__unavailable">Arama izinleri kullanılamıyor. Okunana kadar arama engelli kalır.</string>
     <string name="CollieCalls__save_failed_title">Arama ayarı kaydedilemedi</string>

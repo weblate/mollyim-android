@@ -13,9 +13,9 @@
     <string name="CollieCalls__all_disabled">Tá gach glao díchumasaithe ar an ngléas seo. Múch an srian gléis i Socruithe → Collie → Cosaint bhreise → Glaonna chun ceadanna glaonna isteach a athrú.</string>
     <string name="CollieCalls__defaults">Réamhshocruithe an ghléis</string>
     <string name="CollieCalls__incoming">Glaonna isteach</string>
-    <string name="CollieCalls__direct_default_description">Réamhshocrú do theagmhálaithe aonair mura sáraítear i socruithe comhrá é. Is féidir leat glaoch ar theagmhálaithe bactha fós.</string>
+    <string name="CollieCalls__direct_default_description">Réamhshocrú do theagmhálaithe aonair mura sáraítear i socruithe comhrá é. Má chuirtear bac ar ghlaonna isteach, is féidir leat glaoch orthu fós.</string>
     <string name="CollieCalls__groups">Glaonna grúpa</string>
-    <string name="CollieCalls__group_default_description">Réamhshocrú do ghlaonna grúpa isteach mura sáraítear i socruithe grúpa é. Is féidir leat dul isteach de láimh fós; ní féidir le baill glaoch ort go príobháideach.</string>
+    <string name="CollieCalls__group_default_description">Réamhshocrú do ghlaonna grúpa isteach mura sáraítear i socruithe grúpa é. Is féidir leat dul isteach de láimh fós; ní athraíonn sé seo glaonna príobháideacha ó bhaill.</string>
     <string name="CollieCalls__allow_incoming">Ceadaigh glaonna isteach</string>
     <string name="CollieCalls__block_incoming">Cuir bac ar ghlaonna isteach</string>
     <string name="CollieCalls__allow_group">Ceadaigh glaonna grúpa</string>
@@ -26,7 +26,7 @@
     <string name="CollieCalls__allow_short">Ceadaigh</string>
     <string name="CollieCalls__block_short">Cuir bac</string>
     <string name="CollieCalls__direct_override_description">Ceadaigh nó cuir bac ar ghlaonna isteach ón teagmhálaí seo. Is féidir leat glaoch orthu fós. Cuireann athrú air seo deireadh le haon ghlao reatha.</string>
-    <string name="CollieCalls__group_override_description">Ní bhaineann sé seo ach le glaonna isteach sa ghrúpa seo. Is féidir leat dul isteach de láimh fós, agus ní féidir le baill glaoch ort go príobháideach fós. Cuireann athrú air seo deireadh le haon ghlao reatha.</string>
+    <string name="CollieCalls__group_override_description">Ní bhaineann sé seo ach le glaonna isteach sa ghrúpa seo. Is féidir leat dul isteach de láimh fós; ní athraíonn sé seo glaonna príobháideacha ó bhaill. Cuireann athrú air seo deireadh le haon ghlao reatha.</string>
     <string name="CollieCalls__loading">Ceadanna glaonna á lódáil…</string>
     <string name="CollieCalls__unavailable">Níl ceadanna glaonna ar fáil. Fanann glaonna bactha go dtí go bhféadfar iad a léamh.</string>
     <string name="CollieCalls__save_failed_title">Níorbh fhéidir an socrú glaonna a shábháil</string>

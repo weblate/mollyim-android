@@ -13,9 +13,9 @@
     <string name="CollieCalls__all_disabled">Alle anrop er slått av på denne enheten. Slå av enhetsbegrensningen i Innstillinger → Collie → Ekstra sikkerhet → Anrop for å endre tillatelser for innkommende anrop.</string>
     <string name="CollieCalls__defaults">Forvalgte enhetsverdier</string>
     <string name="CollieCalls__incoming">Innkommende anrop</string>
-    <string name="CollieCalls__direct_default_description">Standard for enkeltkontakter med mindre annet er valgt i samtaleinnstillingene. Du kan fortsatt ringe blokkerte kontakter.</string>
+    <string name="CollieCalls__direct_default_description">Standard for enkeltkontakter med mindre annet er valgt i samtaleinnstillingene. Å blokkere innkommende anrop lar deg fortsatt ringe dem.</string>
     <string name="CollieCalls__groups">Gruppeanrop</string>
-    <string name="CollieCalls__group_default_description">Standard for innkommende gruppeanrop med mindre annet er valgt i gruppeinnstillingene. Du kan fortsatt bli med manuelt; medlemmer kan ikke ringe deg privat.</string>
+    <string name="CollieCalls__group_default_description">Standard for innkommende gruppeanrop med mindre annet er valgt i gruppeinnstillingene. Du kan fortsatt bli med manuelt; dette endrer ikke private anrop fra medlemmer.</string>
     <string name="CollieCalls__allow_incoming">Tillat innkommende anrop</string>
     <string name="CollieCalls__block_incoming">Blokker innkommende anrop</string>
     <string name="CollieCalls__allow_group">Tillat gruppeanrop</string>
@@ -26,7 +26,7 @@
     <string name="CollieCalls__allow_short">Tillat</string>
     <string name="CollieCalls__block_short">Blokker</string>
     <string name="CollieCalls__direct_override_description">Tillat eller blokker innkommende anrop fra denne kontakten. Du kan fortsatt ringe dem. Endring av dette avslutter pågående anrop.</string>
-    <string name="CollieCalls__group_override_description">Gjelder bare innkommende anrop i denne gruppen. Du kan fortsatt bli med manuelt, og medlemmer kan fortsatt ikke ringe deg privat. Endring av dette avslutter pågående anrop.</string>
+    <string name="CollieCalls__group_override_description">Gjelder bare innkommende anrop i denne gruppen. Du kan fortsatt bli med manuelt; dette endrer ikke private anrop fra medlemmer. Endring av dette avslutter pågående anrop.</string>
     <string name="CollieCalls__loading">Laster anropstillatelser…</string>
     <string name="CollieCalls__unavailable">Anropstillatelser er utilgjengelige. Anrop forblir blokkert til de kan leses.</string>
     <string name="CollieCalls__save_failed_title">Kunne ikke lagre anropsinnstilling</string>

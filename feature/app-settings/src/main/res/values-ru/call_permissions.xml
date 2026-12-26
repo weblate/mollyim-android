@@ -13,9 +13,9 @@
     <string name="CollieCalls__all_disabled">Все звонки на этом устройстве отключены. Снимите ограничение в разделе «Настройки → Collie → Усиленная защита → Звонки», чтобы изменить разрешения входящих звонков.</string>
     <string name="CollieCalls__defaults">Настройки по умолчанию</string>
     <string name="CollieCalls__incoming">Входящие звонки</string>
-    <string name="CollieCalls__direct_default_description">По умолчанию для отдельных контактов, если в настройках чата не задано иное. Вы по-прежнему можете звонить заблокированным контактам.</string>
+    <string name="CollieCalls__direct_default_description">По умолчанию для отдельных контактов, если в настройках чата не задано иное. Блокировка входящих звонков всё равно позволяет вам звонить им.</string>
     <string name="CollieCalls__groups">Групповые звонки</string>
-    <string name="CollieCalls__group_default_description">По умолчанию для входящих групповых звонков, если в настройках группы не задано иное. Вы по-прежнему можете присоединиться вручную; участники не смогут звонить вам лично.</string>
+    <string name="CollieCalls__group_default_description">По умолчанию для входящих групповых звонков, если в настройках группы не задано иное. Вы по-прежнему можете присоединиться вручную; это не меняет личные звонки от участников.</string>
     <string name="CollieCalls__allow_incoming">Разрешать входящие звонки</string>
     <string name="CollieCalls__block_incoming">Блокировать входящие звонки</string>
     <string name="CollieCalls__allow_group">Разрешать групповые звонки</string>
@@ -26,7 +26,7 @@
     <string name="CollieCalls__allow_short">Разрешить</string>
     <string name="CollieCalls__block_short">Заблокировать</string>
     <string name="CollieCalls__direct_override_description">Разрешите или заблокируйте входящие звонки от этого контакта. Вы по-прежнему можете звонить ему. Изменение завершает текущий звонок.</string>
-    <string name="CollieCalls__group_override_description">Действует только для входящих звонков в этой группе. Вы по-прежнему можете присоединиться вручную, а участники всё равно не смогут звонить вам лично. Изменение завершает текущий звонок.</string>
+    <string name="CollieCalls__group_override_description">Действует только для входящих звонков в этой группе. Вы по-прежнему можете присоединиться вручную; это не меняет личные звонки от участников. Изменение завершает текущий звонок.</string>
     <string name="CollieCalls__loading">Загрузка разрешений звонков…</string>
     <string name="CollieCalls__unavailable">Разрешения звонков недоступны. Звонки остаются заблокированными, пока их нельзя прочитать.</string>
     <string name="CollieCalls__save_failed_title">Не удалось сохранить настройку</string>

@@ -13,9 +13,9 @@
     <string name="CollieCalls__all_disabled">جميع المكالمات مُعطَّلة على هذا الجهاز. أوقف تقييد الجهاز في الإعدادات ← Collie ← تعزيز الحماية ← المُكالمات لتغيير أذونات المكالمات الواردة.</string>
     <string name="CollieCalls__defaults">الإعدادات الافتراضية للجهاز</string>
     <string name="CollieCalls__incoming">المكالمات الواردة</string>
-    <string name="CollieCalls__direct_default_description">الإعداد الافتراضي لجهات الاتصال الفردية ما لم يُعدَّل في إعدادات الدردشة. يمكنك مع ذلك الاتصال بجهات الاتصال المحظورة.</string>
+    <string name="CollieCalls__direct_default_description">الإعداد الافتراضي لجهات الاتصال الفردية ما لم يُعدَّل في إعدادات الدردشة. حظر المكالمات الواردة يظل يتيح لك الاتصال بهم.</string>
     <string name="CollieCalls__groups">مكالمات المجموعات</string>
-    <string name="CollieCalls__group_default_description">الإعداد الافتراضي لمكالمات المجموعات الواردة ما لم يُعدَّل في إعدادات المجموعة. يمكنك مع ذلك الانضمام يدويًا؛ ولا يمكن للأعضاء الاتصال بك بشكل خاص.</string>
+    <string name="CollieCalls__group_default_description">الإعداد الافتراضي لمكالمات المجموعات الواردة ما لم يُعدَّل في إعدادات المجموعة. يمكنك مع ذلك الانضمام يدويًا؛ ولا يغيّر هذا المكالمات الخاصة من الأعضاء.</string>
     <string name="CollieCalls__allow_incoming">السماح بالمكالمات الواردة</string>
     <string name="CollieCalls__block_incoming">حظر المكالمات الواردة</string>
     <string name="CollieCalls__allow_group">السماح بمكالمات المجموعات</string>
@@ -26,7 +26,7 @@
     <string name="CollieCalls__allow_short">السماح</string>
     <string name="CollieCalls__block_short">حظر</string>
     <string name="CollieCalls__direct_override_description">اسمح بالمكالمات الواردة من جهة الاتصال هذه أو احظرها. يمكنك مع ذلك الاتصال بها. تغيير هذا الإعداد يُنهي أي مكالمة جارية.</string>
-    <string name="CollieCalls__group_override_description">ينطبق فقط على المكالمات الواردة في هذه المجموعة. يمكنك مع ذلك الانضمام يدويًا، ولا يزال لا يمكن للأعضاء الاتصال بك بشكل خاص. تغيير هذا الإعداد يُنهي أي مكالمة جارية.</string>
+    <string name="CollieCalls__group_override_description">ينطبق فقط على المكالمات الواردة في هذه المجموعة. يمكنك مع ذلك الانضمام يدويًا؛ ولا يغيّر هذا المكالمات الخاصة من الأعضاء. تغيير هذا الإعداد يُنهي أي مكالمة جارية.</string>
     <string name="CollieCalls__loading">جارٍ تحميل أذونات المكالمات…</string>
     <string name="CollieCalls__unavailable">أذونات المكالمات غير متاحة. تبقى المكالمات محظورة حتى يمكن قراءتها.</string>
     <string name="CollieCalls__save_failed_title">تعذّر حفظ إعداد المكالمات</string>

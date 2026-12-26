@@ -13,9 +13,9 @@
     <string name="CollieCalls__all_disabled">Όλες οι κλήσεις είναι απενεργοποιημένες σε αυτή τη συσκευή. Απενεργοποίησε τον περιορισμό συσκευής στο Ρυθμίσεις → Collie → Θωράκιση → Κλήσεις για να αλλάξεις δικαιώματα εισερχόμενων κλήσεων.</string>
     <string name="CollieCalls__defaults">Προκαθορισμένα συσκευής</string>
     <string name="CollieCalls__incoming">Εισερχόμενες κλήσεις</string>
-    <string name="CollieCalls__direct_default_description">Προεπιλογή για μεμονωμένες επαφές εκτός αν αλλάξει στις ρυθμίσεις συνομιλίας. Μπορείς ακόμα να καλείς αποκλεισμένες επαφές.</string>
+    <string name="CollieCalls__direct_default_description">Προεπιλογή για μεμονωμένες επαφές εκτός αν αλλάξει στις ρυθμίσεις συνομιλίας. Ο αποκλεισμός εισερχόμενων κλήσεων εξακολουθεί να σου επιτρέπει να τις καλείς.</string>
     <string name="CollieCalls__groups">Ομαδικές κλήσεις</string>
-    <string name="CollieCalls__group_default_description">Προεπιλογή για εισερχόμενες ομαδικές κλήσεις εκτός αν αλλάξει στις ρυθμίσεις ομάδας. Μπορείς ακόμα να συμμετέχεις χειροκίνητα· τα μέλη δεν μπορούν να σε καλούν ιδιωτικά.</string>
+    <string name="CollieCalls__group_default_description">Προεπιλογή για εισερχόμενες ομαδικές κλήσεις εκτός αν αλλάξει στις ρυθμίσεις ομάδας. Μπορείς ακόμα να συμμετέχεις χειροκίνητα· αυτό δεν αλλάζει τις ιδιωτικές κλήσεις από μέλη.</string>
     <string name="CollieCalls__allow_incoming">Επιτρέπονται εισερχόμενες</string>
     <string name="CollieCalls__block_incoming">Αποκλεισμός εισερχόμενων κλήσεων</string>
     <string name="CollieCalls__allow_group">Επιτρέπονται ομαδικές</string>
@@ -26,7 +26,7 @@
     <string name="CollieCalls__allow_short">Να επιτρέπεται</string>
     <string name="CollieCalls__block_short">Αποκλεισμός</string>
     <string name="CollieCalls__direct_override_description">Επίτρεψε ή απόκλεισε εισερχόμενες κλήσεις από αυτή την επαφή. Μπορείς ακόμα να την καλείς. Η αλλαγή τερματίζει τυχόν ενεργή κλήση.</string>
-    <string name="CollieCalls__group_override_description">Ισχύει μόνο για εισερχόμενες κλήσεις σε αυτή την ομάδα. Μπορείς ακόμα να συμμετέχεις χειροκίνητα και τα μέλη εξακολουθούν να μην μπορούν να σε καλούν ιδιωτικά. Η αλλαγή τερματίζει τυχόν ενεργή κλήση.</string>
+    <string name="CollieCalls__group_override_description">Ισχύει μόνο για εισερχόμενες κλήσεις σε αυτή την ομάδα. Μπορείς ακόμα να συμμετέχεις χειροκίνητα· αυτό δεν αλλάζει τις ιδιωτικές κλήσεις από μέλη. Η αλλαγή τερματίζει τυχόν ενεργή κλήση.</string>
     <string name="CollieCalls__loading">Φόρτωση δικαιωμάτων κλήσεων…</string>
     <string name="CollieCalls__unavailable">Τα δικαιώματα κλήσεων δεν είναι διαθέσιμα. Οι κλήσεις παραμένουν αποκλεισμένες μέχρι να διαβαστούν.</string>
     <string name="CollieCalls__save_failed_title">Αποτυχία αποθήκευσης ρύθμισης</string>

@@ -13,9 +13,9 @@
     <string name="CollieCalls__all_disabled">Alla samtal är inaktiverade på den här enheten. Slå av enhetsbegränsningen i Inställningar → Collie → Förstärkt skydd → Samtal för att ändra behörigheter för inkommande samtal.</string>
     <string name="CollieCalls__defaults">Enhetsstandarder</string>
     <string name="CollieCalls__incoming">Inkommande samtal</string>
-    <string name="CollieCalls__direct_default_description">Standard för enskilda kontakter om inget annat väljs i chattinställningarna. Du kan fortfarande ringa blockerade kontakter.</string>
+    <string name="CollieCalls__direct_default_description">Standard för enskilda kontakter om inget annat väljs i chattinställningarna. Att blockera inkommande samtal låter dig fortfarande ringa dem.</string>
     <string name="CollieCalls__groups">Gruppsamtal</string>
-    <string name="CollieCalls__group_default_description">Standard för inkommande gruppsamtal om inget annat väljs i gruppinställningarna. Du kan fortfarande gå med manuellt; medlemmar kan inte ringa dig privat.</string>
+    <string name="CollieCalls__group_default_description">Standard för inkommande gruppsamtal om inget annat väljs i gruppinställningarna. Du kan fortfarande gå med manuellt; detta ändrar inte privata samtal från medlemmar.</string>
     <string name="CollieCalls__allow_incoming">Tillåt inkommande samtal</string>
     <string name="CollieCalls__block_incoming">Blockera inkommande samtal</string>
     <string name="CollieCalls__allow_group">Tillåt gruppsamtal</string>
@@ -26,7 +26,7 @@
     <string name="CollieCalls__allow_short">Tillåt</string>
     <string name="CollieCalls__block_short">Blockera</string>
     <string name="CollieCalls__direct_override_description">Tillåt eller blockera inkommande samtal från den här kontakten. Du kan fortfarande ringa dem. Att ändra detta avslutar pågående samtal.</string>
-    <string name="CollieCalls__group_override_description">Gäller bara inkommande samtal i den här gruppen. Du kan fortfarande gå med manuellt, och medlemmar kan fortfarande inte ringa dig privat. Att ändra detta avslutar pågående samtal.</string>
+    <string name="CollieCalls__group_override_description">Gäller bara inkommande samtal i den här gruppen. Du kan fortfarande gå med manuellt; detta ändrar inte privata samtal från medlemmar. Att ändra detta avslutar pågående samtal.</string>
     <string name="CollieCalls__loading">Läser in samtalsbehörigheter…</string>
     <string name="CollieCalls__unavailable">Samtalsbehörigheter är otillgängliga. Samtal förblir blockerade tills de kan läsas.</string>
     <string name="CollieCalls__save_failed_title">Kunde inte spara samtalsinställning</string>

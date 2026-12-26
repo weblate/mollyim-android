@@ -13,9 +13,9 @@
     <string name="CollieCalls__all_disabled">Todas as chamadas estão desativadas neste dispositivo. Desative a restrição em Definições → Collie → Segurança reforçada → Chamadas para alterar as permissões de chamadas recebidas.</string>
     <string name="CollieCalls__defaults">Predefinições</string>
     <string name="CollieCalls__incoming">Chamadas recebidas</string>
-    <string name="CollieCalls__direct_default_description">Predefinição para contactos individuais, salvo alteração nas definições do chat. Pode continuar a ligar a contactos bloqueados.</string>
+    <string name="CollieCalls__direct_default_description">Predefinição para contactos individuais, salvo alteração nas definições do chat. Bloquear chamadas recebidas continua a permitir-lhe ligar-lhes.</string>
     <string name="CollieCalls__groups">Chamadas de grupo</string>
-    <string name="CollieCalls__group_default_description">Predefinição para chamadas de grupo recebidas, salvo alteração nas definições do grupo. Pode continuar a entrar manualmente; os membros não lhe podem ligar em privado.</string>
+    <string name="CollieCalls__group_default_description">Predefinição para chamadas de grupo recebidas, salvo alteração nas definições do grupo. Pode continuar a entrar manualmente; isto não altera chamadas privadas de membros.</string>
     <string name="CollieCalls__allow_incoming">Permitir chamadas recebidas</string>
     <string name="CollieCalls__block_incoming">Bloquear chamadas recebidas</string>
     <string name="CollieCalls__allow_group">Permitir chamadas de grupo</string>
@@ -26,7 +26,7 @@
     <string name="CollieCalls__allow_short">Permitir</string>
     <string name="CollieCalls__block_short">Bloquear</string>
     <string name="CollieCalls__direct_override_description">Permita ou bloqueie chamadas recebidas deste contacto. Pode continuar a ligar-lhe. Alterar isto termina qualquer chamada ativa.</string>
-    <string name="CollieCalls__group_override_description">Aplica-se apenas a chamadas recebidas neste grupo. Pode continuar a entrar manualmente e os membros continuam sem lhe poder ligar em privado. Alterar isto termina qualquer chamada ativa.</string>
+    <string name="CollieCalls__group_override_description">Aplica-se apenas a chamadas recebidas neste grupo. Pode continuar a entrar manualmente; isto não altera chamadas privadas de membros. Alterar isto termina qualquer chamada ativa.</string>
     <string name="CollieCalls__loading">A carregar permissões de chamada…</string>
     <string name="CollieCalls__unavailable">As permissões de chamada estão indisponíveis. As chamadas permanecem bloqueadas até poderem ser lidas.</string>
     <string name="CollieCalls__save_failed_title">Não foi possível guardar a definição</string>

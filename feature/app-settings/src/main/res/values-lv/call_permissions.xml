@@ -13,9 +13,9 @@
     <string name="CollieCalls__all_disabled">Visi zvani šajā ierīcē ir izslēgti. Lai mainītu ienākošo zvanu atļaujas, izslēdziet ierīces ierobežojumu sadaļā Iestatījumi → Collie → Pastiprināta aizsardzība → Zvani.</string>
     <string name="CollieCalls__defaults">Ierīces noklusējumi</string>
     <string name="CollieCalls__incoming">Ienākošie zvani</string>
-    <string name="CollieCalls__direct_default_description">Noklusējums atsevišķiem kontaktiem, ja vien tas nav mainīts sarunas iestatījumos. Jūs joprojām varat zvanīt bloķētiem kontaktiem.</string>
+    <string name="CollieCalls__direct_default_description">Noklusējums atsevišķiem kontaktiem, ja vien tas nav mainīts sarunas iestatījumos. Ienākošo zvanu bloķēšana joprojām ļauj jums viņiem zvanīt.</string>
     <string name="CollieCalls__groups">Grupu zvani</string>
-    <string name="CollieCalls__group_default_description">Noklusējums ienākošajiem grupu zvaniem, ja vien tas nav mainīts grupas iestatījumos. Jūs joprojām varat pievienoties manuāli; dalībnieki nevar jums zvanīt privāti.</string>
+    <string name="CollieCalls__group_default_description">Noklusējums ienākošajiem grupu zvaniem, ja vien tas nav mainīts grupas iestatījumos. Jūs joprojām varat pievienoties manuāli; tas nemaina privātos zvanus no dalībniekiem.</string>
     <string name="CollieCalls__allow_incoming">Atļaut ienākošos zvanus</string>
     <string name="CollieCalls__block_incoming">Bloķēt ienākošos zvanus</string>
     <string name="CollieCalls__allow_group">Atļaut grupu zvanus</string>
@@ -26,7 +26,7 @@
     <string name="CollieCalls__allow_short">Atļaut</string>
     <string name="CollieCalls__block_short">Bloķēt</string>
     <string name="CollieCalls__direct_override_description">Atļaujiet vai bloķējiet ienākošos zvanus no šī kontakta. Jūs joprojām varat viņam zvanīt. Mainot šo iestatījumu, tiek pārtraukts jebkurš aktīvais zvans.</string>
-    <string name="CollieCalls__group_override_description">Attiecas tikai uz ienākošajiem zvaniem šajā grupā. Jūs joprojām varat pievienoties manuāli, un dalībnieki joprojām nevar jums zvanīt privāti. Mainot šo iestatījumu, tiek pārtraukts jebkurš aktīvais zvans.</string>
+    <string name="CollieCalls__group_override_description">Attiecas tikai uz ienākošajiem zvaniem šajā grupā. Jūs joprojām varat pievienoties manuāli; tas nemaina privātos zvanus no dalībniekiem. Mainot šo iestatījumu, tiek pārtraukts jebkurš aktīvais zvans.</string>
     <string name="CollieCalls__loading">Ielādē zvanu atļaujas…</string>
     <string name="CollieCalls__unavailable">Zvanu atļaujas nav pieejamas. Zvanīšana paliek bloķēta, līdz tās varēs nolasīt.</string>
     <string name="CollieCalls__save_failed_title">Neizdevās saglabāt zvanu iestatījumu</string>

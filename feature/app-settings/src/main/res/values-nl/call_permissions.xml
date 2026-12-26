@@ -13,9 +13,9 @@
     <string name="CollieCalls__all_disabled">Alle oproepen zijn uitgeschakeld op dit apparaat. Zet de apparaatbeperking uit in Instellingen → Collie → Extra beveiliging → Oproepen om rechten voor inkomende oproepen te wijzigen.</string>
     <string name="CollieCalls__defaults">Apparaatstandaarden</string>
     <string name="CollieCalls__incoming">Inkomende oproepen</string>
-    <string name="CollieCalls__direct_default_description">Standaard voor individuele contacten, tenzij aangepast in de chatinstellingen. Je kunt geblokkeerde contacten nog steeds bellen.</string>
+    <string name="CollieCalls__direct_default_description">Standaard voor individuele contacten, tenzij aangepast in de chatinstellingen. Als je inkomende oproepen blokkeert, kun je hen nog steeds bellen.</string>
     <string name="CollieCalls__groups">Groepsoproepen</string>
-    <string name="CollieCalls__group_default_description">Standaard voor inkomende groepsoproepen, tenzij aangepast in de groepsinstellingen. Je kunt nog steeds handmatig deelnemen; leden kunnen je niet privé bellen.</string>
+    <string name="CollieCalls__group_default_description">Standaard voor inkomende groepsoproepen, tenzij aangepast in de groepsinstellingen. Je kunt nog steeds handmatig deelnemen; dit verandert niets aan privéoproepen van leden.</string>
     <string name="CollieCalls__allow_incoming">Inkomende oproepen toestaan</string>
     <string name="CollieCalls__block_incoming">Inkomende oproepen blokkeren</string>
     <string name="CollieCalls__allow_group">Groepsoproepen toestaan</string>
@@ -26,7 +26,7 @@
     <string name="CollieCalls__allow_short">Toestaan</string>
     <string name="CollieCalls__block_short">Blokkeren</string>
     <string name="CollieCalls__direct_override_description">Sta inkomende oproepen van dit contact toe of blokkeer ze. Je kunt hen nog steeds bellen. Als je dit wijzigt, wordt een actieve oproep beëindigd.</string>
-    <string name="CollieCalls__group_override_description">Geldt alleen voor inkomende oproepen in deze groep. Je kunt nog steeds handmatig deelnemen, en leden kunnen je nog steeds niet privé bellen. Als je dit wijzigt, wordt een actieve oproep beëindigd.</string>
+    <string name="CollieCalls__group_override_description">Geldt alleen voor inkomende oproepen in deze groep. Je kunt nog steeds handmatig deelnemen; dit verandert niets aan privéoproepen van leden. Als je dit wijzigt, wordt een actieve oproep beëindigd.</string>
     <string name="CollieCalls__loading">Belrechten laden…</string>
     <string name="CollieCalls__unavailable">Belrechten zijn niet beschikbaar. Bellen blijft geblokkeerd totdat ze gelezen kunnen worden.</string>
     <string name="CollieCalls__save_failed_title">Kon belinstelling niet opslaan</string>

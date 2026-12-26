@@ -13,9 +13,9 @@
     <string name="CollieCalls__all_disabled">ਇਸ ਡਿਵਾਈਸ \'ਤੇ ਸਾਰੀਆਂ ਕਾਲਾਂ ਬੰਦ ਹਨ। ਆਉਣ ਵਾਲੀਆਂ ਕਾਲਾਂ ਦੀਆਂ ਇਜਾਜ਼ਤਾਂ ਬਦਲਣ ਲਈ ਸੈਟਿੰਗਾਂ → Collie → ਸਖ਼ਤ ਸੁਰੱਖਿਆ → ਕਾਲਾਂ ਵਿੱਚ ਪਾਬੰਦੀ ਬੰਦ ਕਰੋ।</string>
     <string name="CollieCalls__defaults">ਡਿਵਾਈਸ ਡਿਫ਼ਾਲਟ</string>
     <string name="CollieCalls__incoming">ਆਉਣ ਵਾਲੀਆਂ ਕਾਲਾਂ</string>
-    <string name="CollieCalls__direct_default_description">ਵੱਖਰੇ ਸੰਪਰਕਾਂ ਲਈ ਡਿਫਾਲਟ, ਜਦੋਂ ਤੱਕ ਚੈਟ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਨਾ ਬਦਲਿਆ ਜਾਵੇ। ਤੁਸੀਂ ਬਲਾਕ ਕੀਤੇ ਸੰਪਰਕਾਂ ਨੂੰ ਫਿਰ ਵੀ ਕਾਲ ਕਰ ਸਕਦੇ ਹੋ।</string>
+    <string name="CollieCalls__direct_default_description">ਵੱਖਰੇ ਸੰਪਰਕਾਂ ਲਈ ਡਿਫਾਲਟ, ਜਦੋਂ ਤੱਕ ਚੈਟ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਨਾ ਬਦਲਿਆ ਜਾਵੇ। ਆਉਣ ਵਾਲੀਆਂ ਕਾਲਾਂ ਬਲਾਕ ਕਰਨ \'ਤੇ ਵੀ ਤੁਸੀਂ ਉਹਨਾਂ ਨੂੰ ਕਾਲ ਕਰ ਸਕਦੇ ਹੋ।</string>
     <string name="CollieCalls__groups">ਗਰੁੱਪ ਕਾਲਾਂ</string>
-    <string name="CollieCalls__group_default_description">ਆਉਣ ਵਾਲੀਆਂ ਗਰੁੱਪ ਕਾਲਾਂ ਲਈ ਡਿਫਾਲਟ, ਜਦੋਂ ਤੱਕ ਗਰੁੱਪ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਨਾ ਬਦਲਿਆ ਜਾਵੇ। ਤੁਸੀਂ ਫਿਰ ਵੀ ਆਪ ਸ਼ਾਮਲ ਹੋ ਸਕਦੇ ਹੋ; ਮੈਂਬਰ ਤੁਹਾਨੂੰ ਨਿੱਜੀ ਕਾਲ ਨਹੀਂ ਕਰ ਸਕਦੇ।</string>
+    <string name="CollieCalls__group_default_description">ਆਉਣ ਵਾਲੀਆਂ ਗਰੁੱਪ ਕਾਲਾਂ ਲਈ ਡਿਫਾਲਟ, ਜਦੋਂ ਤੱਕ ਗਰੁੱਪ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਨਾ ਬਦਲਿਆ ਜਾਵੇ। ਤੁਸੀਂ ਫਿਰ ਵੀ ਆਪ ਸ਼ਾਮਲ ਹੋ ਸਕਦੇ ਹੋ; ਇਸ ਨਾਲ ਮੈਂਬਰਾਂ ਦੀਆਂ ਨਿੱਜੀ ਕਾਲਾਂ ਨਹੀਂ ਬਦਲਦੀਆਂ।</string>
     <string name="CollieCalls__allow_incoming">ਆਉਣ ਵਾਲੀਆਂ ਕਾਲਾਂ ਮਨਜ਼ੂਰ ਕਰੋ</string>
     <string name="CollieCalls__block_incoming">ਆਉਣ ਵਾਲੀਆਂ ਕਾਲਾਂ ਬਲਾਕ ਕਰੋ</string>
     <string name="CollieCalls__allow_group">ਗਰੁੱਪ ਕਾਲਾਂ ਮਨਜ਼ੂਰ ਕਰੋ</string>
@@ -26,7 +26,7 @@
     <string name="CollieCalls__allow_short">ਇਜਾਜ਼ਤ</string>
     <string name="CollieCalls__block_short">ਬਲਾਕ</string>
     <string name="CollieCalls__direct_override_description">ਇਸ ਸੰਪਰਕ ਤੋਂ ਆਉਣ ਵਾਲੀਆਂ ਕਾਲਾਂ ਨੂੰ ਇਜਾਜ਼ਤ ਦਿਓ ਜਾਂ ਬਲਾਕ ਕਰੋ। ਤੁਸੀਂ ਉਹਨਾਂ ਨੂੰ ਫਿਰ ਵੀ ਕਾਲ ਕਰ ਸਕਦੇ ਹੋ। ਇਹ ਬਦਲਣ ਨਾਲ ਚੱਲ ਰਹੀ ਕੋਈ ਵੀ ਕਾਲ ਕੱਟ ਜਾਂਦੀ ਹੈ।</string>
-    <string name="CollieCalls__group_override_description">ਸਿਰਫ਼ ਇਸ ਗਰੁੱਪ ਵਿੱਚ ਆਉਣ ਵਾਲੀਆਂ ਕਾਲਾਂ \'ਤੇ ਲਾਗੂ ਹੁੰਦਾ ਹੈ। ਤੁਸੀਂ ਫਿਰ ਵੀ ਆਪ ਸ਼ਾਮਲ ਹੋ ਸਕਦੇ ਹੋ, ਅਤੇ ਮੈਂਬਰ ਫਿਰ ਵੀ ਤੁਹਾਨੂੰ ਨਿੱਜੀ ਕਾਲ ਨਹੀਂ ਕਰ ਸਕਦੇ। ਇਹ ਬਦਲਣ ਨਾਲ ਚੱਲ ਰਹੀ ਕੋਈ ਵੀ ਕਾਲ ਕੱਟ ਜਾਂਦੀ ਹੈ।</string>
+    <string name="CollieCalls__group_override_description">ਸਿਰਫ਼ ਇਸ ਗਰੁੱਪ ਵਿੱਚ ਆਉਣ ਵਾਲੀਆਂ ਕਾਲਾਂ \'ਤੇ ਲਾਗੂ ਹੁੰਦਾ ਹੈ। ਤੁਸੀਂ ਫਿਰ ਵੀ ਆਪ ਸ਼ਾਮਲ ਹੋ ਸਕਦੇ ਹੋ; ਇਸ ਨਾਲ ਮੈਂਬਰਾਂ ਦੀਆਂ ਨਿੱਜੀ ਕਾਲਾਂ ਨਹੀਂ ਬਦਲਦੀਆਂ। ਇਹ ਬਦਲਣ ਨਾਲ ਚੱਲ ਰਹੀ ਕੋਈ ਵੀ ਕਾਲ ਕੱਟ ਜਾਂਦੀ ਹੈ।</string>
     <string name="CollieCalls__loading">ਕਾਲ ਇਜਾਜ਼ਤਾਂ ਲੋਡ ਹੋ ਰਹੀਆਂ ਹਨ…</string>
     <string name="CollieCalls__unavailable">ਕਾਲ ਇਜਾਜ਼ਤਾਂ ਉਪਲਬਧ ਨਹੀਂ ਹਨ। ਪੜ੍ਹੇ ਜਾਣ ਤੱਕ ਕਾਲਿੰਗ ਬਲਾਕ ਰਹੇਗੀ।</string>
     <string name="CollieCalls__save_failed_title">ਕਾਲ ਸੈਟਿੰਗ ਨਹੀਂ ਸੰਭਾਲੀ ਜਾ ਸਕੀ</string>

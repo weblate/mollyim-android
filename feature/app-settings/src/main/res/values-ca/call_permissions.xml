@@ -13,9 +13,9 @@
     <string name="CollieCalls__all_disabled">Totes les trucades estan desactivades en aquest dispositiu. Desactiva la restricció a Ajustos → Collie → Seguretat reforçada → Trucades per canviar els permisos de trucades entrants.</string>
     <string name="CollieCalls__defaults">Per defecte del dispositiu</string>
     <string name="CollieCalls__incoming">Trucades entrants</string>
-    <string name="CollieCalls__direct_default_description">Valor per defecte per a contactes individuals tret que es modifiqui als ajustos del xat. Pots continuar trucant als contactes bloquejats.</string>
+    <string name="CollieCalls__direct_default_description">Valor per defecte per a contactes individuals tret que es modifiqui als ajustos del xat. Bloquejar les trucades entrants et continua permetent trucar-los.</string>
     <string name="CollieCalls__groups">Trucades de grup</string>
-    <string name="CollieCalls__group_default_description">Valor per defecte per a trucades entrants de grup tret que es modifiqui als ajustos del grup. Pots unir-t\'hi manualment; els membres no poden trucar-te en privat.</string>
+    <string name="CollieCalls__group_default_description">Valor per defecte per a trucades entrants de grup tret que es modifiqui als ajustos del grup. Pots continuar unint-t\'hi manualment; això no canvia les trucades privades dels membres.</string>
     <string name="CollieCalls__allow_incoming">Permet trucades entrants</string>
     <string name="CollieCalls__block_incoming">Bloqueja trucades entrants</string>
     <string name="CollieCalls__allow_group">Permet trucades de grup</string>
@@ -26,7 +26,7 @@
     <string name="CollieCalls__allow_short">Permet</string>
     <string name="CollieCalls__block_short">Bloqueja</string>
     <string name="CollieCalls__direct_override_description">Permet o bloqueja les trucades entrants d\'aquest contacte. Pots continuar trucant-hi. Canviar-ho finalitza qualsevol trucada activa.</string>
-    <string name="CollieCalls__group_override_description">Només s\'aplica a trucades entrants d\'aquest grup. Pots continuar unint-t\'hi manualment i els membres segueixen sense poder trucar-te en privat. Canviar-ho finalitza qualsevol trucada activa.</string>
+    <string name="CollieCalls__group_override_description">Només s\'aplica a trucades entrants d\'aquest grup. Pots continuar unint-t\'hi manualment; això no canvia les trucades privades dels membres. Canviar-ho finalitza qualsevol trucada activa.</string>
     <string name="CollieCalls__loading">Carregant permisos…</string>
     <string name="CollieCalls__unavailable">Els permisos de trucada no estan disponibles. Les trucades es mantenen bloquejades fins que es puguin llegir.</string>
     <string name="CollieCalls__save_failed_title">No s\'ha pogut desar l\'ajust de trucada</string>

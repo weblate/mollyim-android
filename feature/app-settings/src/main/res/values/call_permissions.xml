@@ -13,9 +13,9 @@
     <string name="CollieCalls__all_disabled">All calling is disabled on this device. Turn off the device restriction in Settings → Collie → Hardening → Calls to change incoming-call permissions.</string>
     <string name="CollieCalls__defaults">Device defaults</string>
     <string name="CollieCalls__incoming">Incoming calls</string>
-    <string name="CollieCalls__direct_default_description">Default for individual contacts unless overridden in chat settings. You can still call blocked contacts.</string>
+    <string name="CollieCalls__direct_default_description">Default for individual contacts unless overridden in chat settings. Blocking incoming calls still lets you call them.</string>
     <string name="CollieCalls__groups">Group calls</string>
-    <string name="CollieCalls__group_default_description">Default for incoming group calls unless overridden in group settings. You can still join manually; members cannot call you privately.</string>
+    <string name="CollieCalls__group_default_description">Default for incoming group calls unless overridden in group settings. You can still join manually; this doesn’t change private calls from members.</string>
     <string name="CollieCalls__allow_incoming">Allow incoming calls</string>
     <string name="CollieCalls__block_incoming">Block incoming calls</string>
     <string name="CollieCalls__allow_group">Allow group calls</string>
@@ -26,7 +26,7 @@
     <string name="CollieCalls__allow_short">Allow</string>
     <string name="CollieCalls__block_short">Block</string>
     <string name="CollieCalls__direct_override_description">Allow or block incoming calls from this contact. You can still call them. Changing this ends any active call.</string>
-    <string name="CollieCalls__group_override_description">Applies only to incoming calls in this group. You can still join manually, and members still cannot call you privately. Changing this ends any active call.</string>
+    <string name="CollieCalls__group_override_description">Applies only to incoming calls in this group. You can still join manually; this doesn’t change private calls from members. Changing this ends any active call.</string>
     <string name="CollieCalls__loading">Loading call permissions…</string>
     <string name="CollieCalls__unavailable">Call permissions are unavailable. Calling stays blocked until they can be read.</string>
     <string name="CollieCalls__save_failed_title">Couldn’t save call setting</string>

@@ -13,9 +13,9 @@
     <string name="CollieCalls__all_disabled">بۇ ئۈسكۈنىدە بارلىق چاقىرىش چەكلەنگەن. كەلگەن چاقىرىش ئىجازىتىنى ئۆزگەرتىش ئۈچۈن تەڭشەكلەر ← Collie ← كۈچەيتىش ← چاقىرىشلار دا ئۈسكۈنە چەكلىمىسىنى تاقاڭ.</string>
     <string name="CollieCalls__defaults">ئۈسكۈنە كۆڭۈلدىكىلىرى</string>
     <string name="CollieCalls__incoming">كەلگەن چاقىرىشلار</string>
-    <string name="CollieCalls__direct_default_description">پاراڭ تەڭشەكلىرىدە ئۆزگەرتىلمىسە يەككە ئالاقەداشلار ئۈچۈن كۆڭۈلدىكى تەڭشەك. چەكلەنگەن ئالاقەداشلارغا يەنىلا تېلېفون قىلالايسىز.</string>
+    <string name="CollieCalls__direct_default_description">پاراڭ تەڭشەكلىرىدە ئۆزگەرتىلمىسە يەككە ئالاقەداشلار ئۈچۈن كۆڭۈلدىكى تەڭشەك. كەلگەن چاقىرىشلارنى چەكلىسىڭىزمۇ ئۇلارغا يەنىلا تېلېفون قىلالايسىز.</string>
     <string name="CollieCalls__groups">گۇرۇپپا چاقىرىشلىرى</string>
-    <string name="CollieCalls__group_default_description">گۇرۇپپا تەڭشەكلىرىدە ئۆزگەرتىلمىسە كەلگەن گۇرۇپپا چاقىرىشلىرى ئۈچۈن كۆڭۈلدىكى تەڭشەك. يەنىلا قولدا قوشۇلالايسىز؛ ئەزالار سىزگە ئايرىم تېلېفون قىلالمايدۇ.</string>
+    <string name="CollieCalls__group_default_description">گۇرۇپپا تەڭشەكلىرىدە ئۆزگەرتىلمىسە كەلگەن گۇرۇپپا چاقىرىشلىرى ئۈچۈن كۆڭۈلدىكى تەڭشەك. يەنىلا قولدا قوشۇلالايسىز؛ بۇ ئەزالاردىن كەلگەن شەخسىي چاقىرىشلارنى ئۆزگەرتمەيدۇ.</string>
     <string name="CollieCalls__allow_incoming">كەلگەن چاقىرىشلارغا يول قوي</string>
     <string name="CollieCalls__block_incoming">كەلگەن چاقىرىشلارنى چەكلە</string>
     <string name="CollieCalls__allow_group">گۇرۇپپا چاقىرىشلىرىغا يول قوي</string>
@@ -26,7 +26,7 @@
     <string name="CollieCalls__allow_short">رۇخسەت قىلىش</string>
     <string name="CollieCalls__block_short">چەكلەش</string>
     <string name="CollieCalls__direct_override_description">بۇ ئالاقەداشتىن كەلگەن چاقىرىشلارغا يول قويۇڭ ياكى چەكلەڭ. ئۇنىڭغا يەنىلا تېلېفون قىلالايسىز. بۇنى ئۆزگەرتىش نۆۋەتتىكى چاقىرىشنى ئاخىرلاشتۇرىدۇ.</string>
-    <string name="CollieCalls__group_override_description">پەقەت بۇ گۇرۇپپىدىكى كەلگەن چاقىرىشلارغىلا قوللىنىلىدۇ. يەنىلا قولدا قوشۇلالايسىز، ئەزالار يەنىلا سىزگە ئايرىم تېلېفون قىلالمايدۇ. بۇنى ئۆزگەرتىش نۆۋەتتىكى چاقىرىشنى ئاخىرلاشتۇرىدۇ.</string>
+    <string name="CollieCalls__group_override_description">پەقەت بۇ گۇرۇپپىدىكى كەلگەن چاقىرىشلارغىلا قوللىنىلىدۇ. يەنىلا قولدا قوشۇلالايسىز؛ بۇ ئەزالاردىن كەلگەن شەخسىي چاقىرىشلارنى ئۆزگەرتمەيدۇ. بۇنى ئۆزگەرتىش نۆۋەتتىكى چاقىرىشنى ئاخىرلاشتۇرىدۇ.</string>
     <string name="CollieCalls__loading">چاقىرىش ئىجازەتلىرىنى يۈكلەۋاتىدۇ…</string>
     <string name="CollieCalls__unavailable">چاقىرىش ئىجازەتلىرىنى ئىشلەتكىلى بولمايدۇ. ئوقۇغىلى بولغۇچە چاقىرىش چەكلىنىپ تۇرىدۇ.</string>
     <string name="CollieCalls__save_failed_title">چاقىرىش تەڭشىكىنى ساقلىيالمىدى</string>

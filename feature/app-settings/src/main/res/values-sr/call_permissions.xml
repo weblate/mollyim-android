@@ -13,9 +13,9 @@
     <string name="CollieCalls__all_disabled">Сви позиви су искључени на овом уређају. Искључите ограничење уређаја у Подешавања → Collie → Појачана заштита → Позиви да промените дозволе за долазне позиве.</string>
     <string name="CollieCalls__defaults">Подразумевано на уређају</string>
     <string name="CollieCalls__incoming">Долазни позиви</string>
-    <string name="CollieCalls__direct_default_description">Подразумевано за појединачне контакте осим ако није измењено у подешавањима ћаскања. И даље можете да зовете блокиране контакте.</string>
+    <string name="CollieCalls__direct_default_description">Подразумевано за појединачне контакте осим ако није измењено у подешавањима ћаскања. Блокирање долазних позива и даље вам омогућава да их зовете.</string>
     <string name="CollieCalls__groups">Групни позиви</string>
-    <string name="CollieCalls__group_default_description">Подразумевано за долазне групне позиве осим ако није измењено у подешавањима групе. И даље можете ручно да се придружите; чланови не могу да вас зову приватно.</string>
+    <string name="CollieCalls__group_default_description">Подразумевано за долазне групне позиве осим ако није измењено у подешавањима групе. И даље можете ручно да се придружите; ово не мења приватне позиве од чланова.</string>
     <string name="CollieCalls__allow_incoming">Дозволи долазне позиве</string>
     <string name="CollieCalls__block_incoming">Блокирај долазне позиве</string>
     <string name="CollieCalls__allow_group">Дозволи групне позиве</string>
@@ -26,7 +26,7 @@
     <string name="CollieCalls__allow_short">Дозволи</string>
     <string name="CollieCalls__block_short">Блокирај</string>
     <string name="CollieCalls__direct_override_description">Дозволите или блокирајте долазне позиве од овог контакта. И даље можете да га зовете. Промена овога прекида сваки активан позив.</string>
-    <string name="CollieCalls__group_override_description">Важи само за долазне позиве у овој групи. И даље можете ручно да се придружите, а чланови и даље не могу да вас зову приватно. Промена овога прекида сваки активан позив.</string>
+    <string name="CollieCalls__group_override_description">Важи само за долазне позиве у овој групи. И даље можете ручно да се придружите; ово не мења приватне позиве од чланова. Промена овога прекида сваки активан позив.</string>
     <string name="CollieCalls__loading">Учитавање дозвола за позиве…</string>
     <string name="CollieCalls__unavailable">Дозволе за позиве нису доступне. Позиви остају блокирани док се не учитају.</string>
     <string name="CollieCalls__save_failed_title">Није могуће сачувати подешавање позива</string>

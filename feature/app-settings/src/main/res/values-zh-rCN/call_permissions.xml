@@ -13,9 +13,9 @@
     <string name="CollieCalls__all_disabled">此设备已禁用所有通话。如需更改来电权限，请在“设置 → Collie → 安全强化 → 通话”中关闭设备限制。</string>
     <string name="CollieCalls__defaults">设备默认值</string>
     <string name="CollieCalls__incoming">来电</string>
-    <string name="CollieCalls__direct_default_description">适用于个人联系人的默认设置，除非在聊天设置中另有指定。您仍可呼叫被屏蔽的联系人。</string>
+    <string name="CollieCalls__direct_default_description">适用于个人联系人的默认设置，除非在聊天设置中另有指定。屏蔽来电后，您仍可呼叫对方。</string>
     <string name="CollieCalls__groups">群组通话</string>
-    <string name="CollieCalls__group_default_description">适用于群组来电的默认设置，除非在群组设置中另有指定。您仍可手动加入；成员无法私下呼叫您。</string>
+    <string name="CollieCalls__group_default_description">适用于群组来电的默认设置，除非在群组设置中另有指定。您仍可手动加入；这不会更改来自成员的私人通话。</string>
     <string name="CollieCalls__allow_incoming">允许来电</string>
     <string name="CollieCalls__block_incoming">屏蔽来电</string>
     <string name="CollieCalls__allow_group">允许群组通话</string>
@@ -26,7 +26,7 @@
     <string name="CollieCalls__allow_short">允许</string>
     <string name="CollieCalls__block_short">屏蔽</string>
     <string name="CollieCalls__direct_override_description">允许或屏蔽来自此联系人的来电。您仍可呼叫对方。更改此项会结束当前通话。</string>
-    <string name="CollieCalls__group_override_description">仅适用于此群组的来电。您仍可手动加入，且成员仍无法私下呼叫您。更改此项会结束当前通话。</string>
+    <string name="CollieCalls__group_override_description">仅适用于此群组的来电。您仍可手动加入；这不会更改来自成员的私人通话。更改此项会结束当前通话。</string>
     <string name="CollieCalls__loading">正在加载通话权限…</string>
     <string name="CollieCalls__unavailable">通话权限不可用。在可读取前，通话将保持屏蔽状态。</string>
     <string name="CollieCalls__save_failed_title">无法保存通话设置</string>

@@ -13,9 +13,9 @@
     <string name="CollieCalls__all_disabled">Toate apelurile sunt dezactivate pe acest dispozitiv. Dezactivează restricția din Setări → Collie → Protecție sporită → Apeluri pentru a schimba permisiunile.</string>
     <string name="CollieCalls__defaults">Setări implicite dispozitiv</string>
     <string name="CollieCalls__incoming">Apeluri primite</string>
-    <string name="CollieCalls__direct_default_description">Implicit pentru contactele individuale, dacă nu e schimbat în setările conversației. Poți suna în continuare contactele blocate.</string>
+    <string name="CollieCalls__direct_default_description">Implicit pentru contactele individuale, dacă nu e schimbat în setările conversației. Blocarea apelurilor primite îți permite în continuare să le suni.</string>
     <string name="CollieCalls__groups">Apeluri de grup</string>
-    <string name="CollieCalls__group_default_description">Implicit pentru apelurile de grup primite, dacă nu e schimbat în setările grupului. Poți intra în continuare manual; membrii nu te pot suna în privat.</string>
+    <string name="CollieCalls__group_default_description">Implicit pentru apelurile de grup primite, dacă nu e schimbat în setările grupului. Poți intra în continuare manual; aceasta nu schimbă apelurile private de la membri.</string>
     <string name="CollieCalls__allow_incoming">Permite apelurile primite</string>
     <string name="CollieCalls__block_incoming">Blochează apelurile primite</string>
     <string name="CollieCalls__allow_group">Permite apelurile de grup</string>
@@ -26,7 +26,7 @@
     <string name="CollieCalls__allow_short">Permite</string>
     <string name="CollieCalls__block_short">Blochează</string>
     <string name="CollieCalls__direct_override_description">Permite sau blochează apelurile primite de la acest contact. Îl poți suna în continuare. Schimbarea încheie orice apel activ.</string>
-    <string name="CollieCalls__group_override_description">Se aplică doar apelurilor primite în acest grup. Poți intra în continuare manual, iar membrii tot nu te pot suna în privat. Schimbarea încheie orice apel activ.</string>
+    <string name="CollieCalls__group_override_description">Se aplică doar apelurilor primite în acest grup. Poți intra în continuare manual; aceasta nu schimbă apelurile private de la membri. Schimbarea încheie orice apel activ.</string>
     <string name="CollieCalls__loading">Se încarcă permisiunile de apel…</string>
     <string name="CollieCalls__unavailable">Permisiunile de apel nu sunt disponibile. Apelurile rămân blocate până pot fi citite.</string>
     <string name="CollieCalls__save_failed_title">Nu s-a putut salva setarea</string>

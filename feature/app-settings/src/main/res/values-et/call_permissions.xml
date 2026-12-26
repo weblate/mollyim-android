@@ -13,9 +13,9 @@
     <string name="CollieCalls__all_disabled">Kõik kõned on selles seadmes keelatud. Sissetulevate kõnede lubade muutmiseks lülita seadmepiirang välja jaotises Sätted → Collie → Lisakaitse → Kõned.</string>
     <string name="CollieCalls__defaults">Seadme vaikesätted</string>
     <string name="CollieCalls__incoming">Sissetulevad kõned</string>
-    <string name="CollieCalls__direct_default_description">Vaikesäte üksikutele kontaktidele, kui vestluse sätetes pole teisiti määratud. Saad siiski blokeeritud kontaktidele helistada.</string>
+    <string name="CollieCalls__direct_default_description">Vaikesäte üksikutele kontaktidele, kui vestluse sätetes pole teisiti määratud. Sissetulevate kõnede blokeerimine laseb sul neile siiski helistada.</string>
     <string name="CollieCalls__groups">Grupikõned</string>
-    <string name="CollieCalls__group_default_description">Vaikesäte sissetulevatele grupikõnedele, kui grupi sätetes pole teisiti määratud. Saad siiski käsitsi liituda; liikmed ei saa sulle privaatselt helistada.</string>
+    <string name="CollieCalls__group_default_description">Vaikesäte sissetulevatele grupikõnedele, kui grupi sätetes pole teisiti määratud. Saad siiski käsitsi liituda; see ei muuda liikmete privaatseid kõnesid.</string>
     <string name="CollieCalls__allow_incoming">Luba sissetulevad kõned</string>
     <string name="CollieCalls__block_incoming">Blokeeri sissetulevad kõned</string>
     <string name="CollieCalls__allow_group">Luba grupikõned</string>
@@ -26,7 +26,7 @@
     <string name="CollieCalls__allow_short">Luba</string>
     <string name="CollieCalls__block_short">Blokeeri</string>
     <string name="CollieCalls__direct_override_description">Luba või blokeeri selle kontakti sissetulevad kõned. Saad talle siiski helistada. Selle muutmine lõpetab käimasoleva kõne.</string>
-    <string name="CollieCalls__group_override_description">Kehtib ainult selle grupi sissetulevatele kõnedele. Saad siiski käsitsi liituda ja liikmed ei saa sulle endiselt privaatselt helistada. Selle muutmine lõpetab käimasoleva kõne.</string>
+    <string name="CollieCalls__group_override_description">Kehtib ainult selle grupi sissetulevatele kõnedele. Saad siiski käsitsi liituda; see ei muuda liikmete privaatseid kõnesid. Selle muutmine lõpetab käimasoleva kõne.</string>
     <string name="CollieCalls__loading">Kõnelubade laadimine…</string>
     <string name="CollieCalls__unavailable">Kõneload pole saadaval. Helistamine jääb blokeerituks, kuni neid saab lugeda.</string>
     <string name="CollieCalls__save_failed_title">Kõnesätet ei saanud salvestada</string>

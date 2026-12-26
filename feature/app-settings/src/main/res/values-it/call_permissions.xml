@@ -13,9 +13,9 @@
     <string name="CollieCalls__all_disabled">Tutte le chiamate sono disattivate su questo dispositivo. Disattiva il limite in Impostazioni → Collie → Protezione avanzata → Chiamate per cambiare i permessi in arrivo.</string>
     <string name="CollieCalls__defaults">Impostazioni predefinite</string>
     <string name="CollieCalls__incoming">Chiamate in arrivo</string>
-    <string name="CollieCalls__direct_default_description">Predefinito per i singoli contatti, salvo eccezioni nelle impostazioni della chat. Puoi comunque chiamare i contatti bloccati.</string>
+    <string name="CollieCalls__direct_default_description">Predefinito per i singoli contatti, salvo eccezioni nelle impostazioni della chat. Bloccare le chiamate in arrivo ti consente comunque di chiamarli.</string>
     <string name="CollieCalls__groups">Chiamate di gruppo</string>
-    <string name="CollieCalls__group_default_description">Predefinito per le chiamate di gruppo in arrivo, salvo eccezioni nelle impostazioni del gruppo. Puoi comunque unirti manualmente; i membri non possono chiamarti in privato.</string>
+    <string name="CollieCalls__group_default_description">Predefinito per le chiamate di gruppo in arrivo, salvo eccezioni nelle impostazioni del gruppo. Puoi comunque unirti manualmente; questo non modifica le chiamate private dei membri.</string>
     <string name="CollieCalls__allow_incoming">Consenti chiamate in arrivo</string>
     <string name="CollieCalls__block_incoming">Blocca chiamate in arrivo</string>
     <string name="CollieCalls__allow_group">Consenti chiamate di gruppo</string>
@@ -26,7 +26,7 @@
     <string name="CollieCalls__allow_short">Consenti</string>
     <string name="CollieCalls__block_short">Blocca</string>
     <string name="CollieCalls__direct_override_description">Consenti o blocca le chiamate in arrivo da questo contatto. Puoi comunque chiamarlo. Modificare questa opzione termina eventuali chiamate in corso.</string>
-    <string name="CollieCalls__group_override_description">Vale solo per le chiamate in arrivo in questo gruppo. Puoi comunque unirti manualmente e i membri continuano a non poterti chiamare in privato. Modificare questa opzione termina eventuali chiamate in corso.</string>
+    <string name="CollieCalls__group_override_description">Vale solo per le chiamate in arrivo in questo gruppo. Puoi comunque unirti manualmente; questo non modifica le chiamate private dei membri. Modificare questa opzione termina eventuali chiamate in corso.</string>
     <string name="CollieCalls__loading">Caricamento permessi chiamata…</string>
     <string name="CollieCalls__unavailable">Permessi chiamata non disponibili. Le chiamate restano bloccate finché non possono essere letti.</string>
     <string name="CollieCalls__save_failed_title">Impossibile salvare impostazione chiamata</string>

@@ -13,9 +13,9 @@
     <string name="CollieCalls__all_disabled">Minden hívás le van tiltva ezen az eszközön. Kapcsold ki az eszközkorlátozást a Beállítások → Collie → Fokozott védelem → Hívások részben a bejövő hívásengedélyek módosításához.</string>
     <string name="CollieCalls__defaults">Eszköz alapértelmezései</string>
     <string name="CollieCalls__incoming">Bejövő hívások</string>
-    <string name="CollieCalls__direct_default_description">Alapértelmezés az egyes kontaktoknál, hacsak a beszélgetés beállításaiban felül nem bírálod. Továbbra is felhívhatod a letiltott kontaktokat.</string>
+    <string name="CollieCalls__direct_default_description">Alapértelmezés az egyes kontaktoknál, hacsak a beszélgetés beállításaiban felül nem bírálod. A bejövő hívások letiltása mellett is felhívhatod őket.</string>
     <string name="CollieCalls__groups">Csoportos hívások</string>
-    <string name="CollieCalls__group_default_description">Alapértelmezés a bejövő csoportos hívásoknál, hacsak a csoport beállításaiban felül nem bírálod. Továbbra is csatlakozhatsz manuálisan; a tagok nem hívhatnak privátban.</string>
+    <string name="CollieCalls__group_default_description">Alapértelmezés a bejövő csoportos hívásoknál, hacsak a csoport beállításaiban felül nem bírálod. Továbbra is csatlakozhatsz manuálisan; ez nem változtatja meg a tagok privát hívásait.</string>
     <string name="CollieCalls__allow_incoming">Bejövő hívások engedélyezése</string>
     <string name="CollieCalls__block_incoming">Bejövő hívások tiltása</string>
     <string name="CollieCalls__allow_group">Csoporthívás engedélyezése</string>
@@ -26,7 +26,7 @@
     <string name="CollieCalls__allow_short">Engedélyezés</string>
     <string name="CollieCalls__block_short">Letiltás</string>
     <string name="CollieCalls__direct_override_description">Engedélyezd vagy tiltsd le a bejövő hívásokat ettől a kontakttól. Továbbra is felhívhatod. A módosítás megszakít minden folyamatban lévő hívást.</string>
-    <string name="CollieCalls__group_override_description">Csak a csoport bejövő hívásaira vonatkozik. Továbbra is csatlakozhatsz manuálisan, és a tagok továbbra sem hívhatnak privátban. A módosítás megszakít minden folyamatban lévő hívást.</string>
+    <string name="CollieCalls__group_override_description">Csak a csoport bejövő hívásaira vonatkozik. Továbbra is csatlakozhatsz manuálisan; ez nem változtatja meg a tagok privát hívásait. A módosítás megszakít minden folyamatban lévő hívást.</string>
     <string name="CollieCalls__loading">Hívásengedélyek betöltése…</string>
     <string name="CollieCalls__unavailable">A hívásengedélyek nem érhetők el. A hívások tiltva maradnak, amíg beolvashatóvá nem válnak.</string>
     <string name="CollieCalls__save_failed_title">Nem sikerült menteni a hívásbeállítást</string>
