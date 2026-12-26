@@ -12,9 +12,9 @@
     <string name="GroupPrivacySettings__selected_description">Dozvoli dodavanja samo od osoba navedenih ispod. Svi ostali zahtijevaju vaš pregled.</string>
     <string name="GroupPrivacySettings__ask">Pitaj svaki put</string>
     <string name="GroupPrivacySettings__ask_description">Pregledajte svako novo dodavanje u grupu prije korištenja grupe na ovom uređaju.</string>
-    <string name="GroupPrivacySettings__local_scope">Ove kontrole odnose se samo na ovu instalaciju aplikacije Collie. Ne sprječavaju nekoga da doda vaš račun na servisu niti mijenjaju ponašanje vaših uvezanih uređaja.</string>
-    <string name="GroupPrivacySettings__review_scope">Grupe zadržane na pregled ostaju zadržane kada promijenite ovu postavku. Otvorite grupu da je pregledate. Pozivnice koje već traže Prihvati i dalje zahtijevaju vaše odobrenje, čak i od osobe koju odaberete.</string>
-    <string name="GroupPrivacySettings__contacts_permission">Pristup kontaktima je isključen. Collie ne može provjeriti ko je pohranjen na ovom uređaju, pa će nova dodavanja zahtijevati vaš pregled. Pristup kontaktima možete dozvoliti u Android dozvolama aplikacije.</string>
+    <string name="GroupPrivacySettings__local_scope">Odnosi se samo na Collie na ovom uređaju, ne i na uvezane uređaje.</string>
+    <string name="GroupPrivacySettings__review_scope">Već zadržane grupe ostaju zadržane dok ih ne pregledate. Signal pozivnice koje zahtijevaju Prihvati i dalje trebaju vaše odobrenje.</string>
+    <string name="GroupPrivacySettings__contacts_permission">Pristup kontaktima je isključen, pa će sva nova dodavanja trebati pregled. Omogućite ga u Android dozvolama aplikacije da biste koristili ovu opciju.</string>
     <string name="GroupPrivacySettings__unknown_actor">Ako Collie ne može utvrditi ko vas je dodao, grupa zahtijeva vaš pregled. Odabir osobe nikada ne nadjačava blokiranje.</string>
     <string name="GroupPrivacySettings__chosen_people">Odabrane osobe</string>
     <string name="GroupPrivacySettings__choose_people">Odaberi osobe</string>

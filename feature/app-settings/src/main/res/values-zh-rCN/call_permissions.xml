@@ -2,20 +2,20 @@
 <resources>
     <string name="CollieCalls__title">通话</string>
     <string name="CollieCalls__summary">选择谁可以呼叫您、控制通话引擎启动时机，或在此设备上关闭通话。</string>
-    <string name="CollieCalls__local_description">这些设置仅适用于此设备，与聊天静音和通知设置相互独立。更改通话权限会结束此设备上的当前通话。</string>
+    <string name="CollieCalls__local_description">仅适用于此设备，与聊天静音和通知相互独立。更改权限会结束当前通话。</string>
     <string name="CollieCalls__device_restriction">设备限制</string>
     <string name="CollieCalls__disable_all">在此设备上禁用所有通话</string>
     <string name="CollieCalls__disable_all_description">阻止来电和去电、群组通话及通话链接。联系人和群组例外设置无法覆盖此项。</string>
     <string name="CollieCalls__startup">通话启动</string>
     <string name="CollieCalls__on_demand">按需启动通话</string>
     <string name="CollieCalls__on_demand_description">仅在允许的通话和操作时才启动通话引擎。可减少后台通话活动，但接通时间可能会稍长。</string>
-    <string name="CollieCalls__engine_lifetime">一旦启动，通话引擎会常驻内存直至应用进程结束。此设置不会结束当前通话，也不会在通话后卸载引擎。禁用所有通话会始终阻止通话引擎在新应用进程中启动。</string>
+    <string name="CollieCalls__engine_lifetime">一旦启动，通话引擎会保持加载，直至 Collie 重启。关闭所有通话可阻止其在下次启动时加载。</string>
     <string name="CollieCalls__all_disabled">此设备已禁用所有通话。如需更改来电权限，请在“设置 → Collie → 安全强化 → 通话”中关闭设备限制。</string>
     <string name="CollieCalls__defaults">设备默认值</string>
     <string name="CollieCalls__incoming">来电</string>
-    <string name="CollieCalls__direct_default_description">适用于个人联系人，除非您在其对话设置中另有指定。即使屏蔽了某联系人的来电，您仍可主动呼叫对方。</string>
+    <string name="CollieCalls__direct_default_description">适用于个人联系人的默认设置，除非在聊天设置中另有指定。屏蔽来电后，您仍可呼叫对方。</string>
     <string name="CollieCalls__groups">群组通话</string>
-    <string name="CollieCalls__group_default_description">适用于群组来电，除非您在该群组的对话设置中另有指定。您仍可主动加入群组通话。允许某个群组不会允许其成员私下呼叫您。</string>
+    <string name="CollieCalls__group_default_description">适用于群组来电的默认设置，除非在群组设置中另有指定。您仍可手动加入；这不会更改来自成员的私人通话。</string>
     <string name="CollieCalls__allow_incoming">允许来电</string>
     <string name="CollieCalls__block_incoming">屏蔽来电</string>
     <string name="CollieCalls__allow_group">允许群组通话</string>
@@ -25,8 +25,8 @@
     <string name="CollieCalls__default_short">默认</string>
     <string name="CollieCalls__allow_short">允许</string>
     <string name="CollieCalls__block_short">屏蔽</string>
-    <string name="CollieCalls__direct_override_description">选择是否允许此联系人呼叫您。现有的屏蔽和身份验证规则仍会生效。屏蔽来电不会阻止您主动呼叫对方。更改此权限会结束此设备上的当前通话。</string>
-    <string name="CollieCalls__group_override_description">此权限仅适用于此群组的来电。您仍可主动加入群组通话。它不会改变群成员能否私下呼叫您，也不影响其他群组。更改此权限会结束此设备上的当前通话。</string>
+    <string name="CollieCalls__direct_override_description">允许或屏蔽来自此联系人的来电。您仍可呼叫对方。更改此项会结束当前通话。</string>
+    <string name="CollieCalls__group_override_description">仅适用于此群组的来电。您仍可手动加入；这不会更改来自成员的私人通话。更改此项会结束当前通话。</string>
     <string name="CollieCalls__loading">正在加载通话权限…</string>
     <string name="CollieCalls__unavailable">通话权限不可用。在可读取前，通话将保持屏蔽状态。</string>
     <string name="CollieCalls__save_failed_title">无法保存通话设置</string>

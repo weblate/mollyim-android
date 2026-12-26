@@ -6,9 +6,9 @@
     <string name="CollieSettings__swipe_to_archive_description">Проведіть по чату в списку, щоб перемістити його в архів.</string>
     <string name="CollieSettings__hardening">Посилений захист</string>
     <string name="CollieSettings__isolate_media_decoding">Ізолювати декодування медіа</string>
-    <string name="CollieSettings__isolate_media_decoding_description">Декодувати статичні зображення в ізольованій пісочниці поза основним застосунком. Охоплює мініатюри чатів, аватари й попередній перегляд зображень Glide із невеликою затримкою першого завантаження. Попередній перегляд HEIC і AVIF не завантажується, поки це ввімкнено; повноекранне масштабування, анімація, відео й аудіо все одно використовують стандартні декодери.</string>
+    <string name="CollieSettings__isolate_media_decoding_description">Декодувати попередні перегляди статичних зображень і аватари в ізольованому процесі. Додає невелику затримку першого завантаження; попередні перегляди HEIC/AVIF не завантажуватимуться, а повноекранне масштабування, анімація, аудіо й відео все одно використовують стандартні декодери.</string>
     <string name="CollieSettings__deleted_message_cleanup">Очищати дані видалених повідомлень</string>
-    <string name="CollieSettings__deleted_message_cleanup_description">Очищати базу чатів цього пристрою швидше після видалення чи зникнення повідомлень. Це не гарантує повного стирання і не видаляє копії з резервних копій чи інших пристроїв.</string>
+    <string name="CollieSettings__deleted_message_cleanup_description">Очищати локальний журнал бази даних і пошуковий індекс Collie невдовзі після видалення чи зникнення повідомлень, щоб залишкові зашифровані дані не зберігалися до перезапису. Не впливає на наявні резервні копії чи інші пристрої.</string>
     <string name="UsbLockSettings__title">USB-блокування</string>
     <string name="UsbLockSettings__summary">Виберіть, які USB-підключення блокують Collie.</string>
     <string name="UsbLockSettings__description">Позначте події, які мають блокувати Collie, коли вони починаються. Зніміть усі позначки, щоб вимкнути USB-блокування. Android може повідомляти про кілька подій для одного кабелю; підтримка залежить від пристрою.</string>
@@ -51,13 +51,13 @@
     <string name="UsbLockSettings__accessory">USB-аксесуар</string>
     <string name="UsbLockSettings__accessory_description">Сумісні автомобільні комплекти й док-станції (AOA); не аудіоадаптери USB-C</string>
     <string name="UsbLockSettings__host_non_audio">Неаудіопериферія</string>
-    <string name="UsbLockSettings__host_non_audio_description">Накопичувачі, MIDI-пристрої, комбіновані аудіоадаптери й інші хост-пристрої, про які повідомляє Android. Android відфільтровує окремі USB-хаби й стандартні клавіатури чи миші зі сповіщень про підключення USB; пропускає суто аудіоадаптери USB-C і не зупиняє експлойти драйверів ОС чи миттєве введення до блокування.</string>
+    <string name="UsbLockSettings__host_non_audio_description">Накопичувачі, MIDI-обладнання, комбіновані адаптери й інші хост-пристрої, про які повідомляє Android. Виключає суто аудіоадаптери USB-C; Android відфільтровує більшість хабів і базові клавіатури та миші.</string>
     <string name="UsbLockSettings__host_audio">Лише аудіопристрої</string>
     <string name="UsbLockSettings__host_audio_description">Цифрові навушники USB-C та аудіоадаптери USB. Пасивні аналогові адаптери Android не фіксує.</string>
     <string name="CollieSettings__protect_backup_key">Захист ключа відновлення</string>
     <string name="CollieSettings__protect_backup_key_description">Вимагати автентифікацію на телефоні для перегляду або зміни ключа відновлення зашифрованих резервних копій.</string>
     <string name="CollieSettings__recovery_pin_guard">Вимагати PIN-код для змін відновлення</string>
-    <string name="CollieSettings__recovery_pin_guard_description">Вимагати поточний PIN-код для його зміни чи вимкнення в цьому застосунку, а також для ввімкнення чи вимкнення цього параметра. Запам\'ятайте PIN-код: «Забули PIN?» не обходить цю перевірку. Вимкнення PIN-коду також вимикає цей параметр. Захищає лише цей застосунок; скопійовані облікові дані можна використати напряму на сервісі.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">Вимагати поточний PIN-код для його зміни чи вимкнення або для перемикання цього параметра. «Забули PIN-код?» не обходить цю перевірку. Захищає лише цей застосунок.</string>
     <string name="CollieSettings__labs">Лабораторія</string>
     <string name="CollieSettings__labs_description">Спробуйте експериментальні функції Signal. Вони можуть змінюватися під час розробки.</string>
     <string name="CollieSettings__story_archive">Архів історій</string>

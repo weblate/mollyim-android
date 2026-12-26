@@ -6,9 +6,9 @@
     <string name="CollieSettings__swipe_to_archive_description">Vuốt cuộc trò chuyện trong danh sách để chuyển vào Đã lưu trữ.</string>
     <string name="CollieSettings__hardening">Tăng cường bảo mật</string>
     <string name="CollieSettings__isolate_media_decoding">Cô lập giải mã ảnh</string>
-    <string name="CollieSettings__isolate_media_decoding_description">Giải mã ảnh tĩnh trong tiến trình cô lập tách khỏi ứng dụng chính. Áp dụng cho ảnh thu nhỏ, ảnh đại diện và ảnh xem trước Glide, có thể hơi chậm ở lần tải đầu. Ảnh xem trước HEIC và AVIF sẽ không tải khi bật; phóng to toàn màn hình, ảnh động, video và âm thanh vẫn dùng bộ giải mã thông thường.</string>
+    <string name="CollieSettings__isolate_media_decoding_description">Giải mã ảnh tĩnh xem trước và ảnh đại diện trong tiến trình cô lập. Gây trễ nhẹ ở lần tải đầu; ảnh xem trước HEIC/AVIF sẽ không tải, còn phóng to toàn màn hình, ảnh động, âm thanh và video vẫn dùng bộ giải mã chuẩn.</string>
     <string name="CollieSettings__deleted_message_cleanup">Dọn dữ liệu tin nhắn đã xóa</string>
-    <string name="CollieSettings__deleted_message_cleanup_description">Dọn cơ sở dữ liệu trò chuyện trên thiết bị này sớm hơn sau khi tin nhắn bị xóa hoặc hết hạn. Điều này không đảm bảo xóa sạch hoàn toàn hay xóa bản sao trong bản sao lưu hiện có hoặc thiết bị khác.</string>
+    <string name="CollieSettings__deleted_message_cleanup_description">Dọn nhật ký cơ sở dữ liệu cục bộ và chỉ mục tìm kiếm của Collie ngay sau khi tin nhắn bị xóa hoặc hết hạn, để dữ liệu mã hóa còn sót lại không bị giữ cho đến khi ghi đè. Không ảnh hưởng đến bản sao lưu hiện có hoặc thiết bị khác.</string>
     <string name="UsbLockSettings__title">Khóa USB</string>
     <string name="UsbLockSettings__summary">Chọn kết nối USB nào sẽ khóa Collie.</string>
     <string name="UsbLockSettings__description">Chọn các sự kiện sẽ khóa Collie khi bắt đầu. Bỏ chọn tất cả để tắt khóa USB. Android có thể báo nhiều sự kiện cho cùng một cáp, và khả năng hỗ trợ tùy thuộc từng thiết bị.</string>
@@ -51,13 +51,13 @@
     <string name="UsbLockSettings__accessory">Phụ kiện USB</string>
     <string name="UsbLockSettings__accessory_description">Bộ kit xe hơi và đế kết nối tương thích (AOA); không gồm bộ chuyển âm thanh USB-C</string>
     <string name="UsbLockSettings__host_non_audio">Thiết bị ngoại vi không âm thanh</string>
-    <string name="UsbLockSettings__host_non_audio_description">Ổ lưu trữ, thiết bị MIDI, bộ chuyển âm thanh hỗn hợp và thiết bị USB chủ khác mà Android báo. Android lọc các hub rời và bàn phím/chuột tiêu chuẩn khỏi sự kiện cắm USB; bỏ qua bộ chuyển âm thanh USB-C thuần và không ngăn được khai thác lỗ hổng trình điều khiển hệ điều hành hoặc thao tác nhập tức thời trước khi khóa.</string>
+    <string name="UsbLockSettings__host_non_audio_description">Ổ lưu trữ, thiết bị MIDI, bộ chuyển đổi hỗn hợp và thiết bị chủ khác mà Android báo. Loại trừ bộ chuyển âm thanh USB-C thuần; Android lọc hầu hết hub và bàn phím/chuột cơ bản.</string>
     <string name="UsbLockSettings__host_audio">Thiết bị chỉ âm thanh</string>
     <string name="UsbLockSettings__host_audio_description">Tai nghe USB-C kỹ thuật số và bộ chuyển âm thanh USB. Bộ chuyển analog thụ động không được Android báo.</string>
     <string name="CollieSettings__protect_backup_key">Bảo vệ mã khóa khôi phục sao lưu</string>
     <string name="CollieSettings__protect_backup_key_description">Yêu cầu khóa màn hình điện thoại để xem hoặc đổi mã khóa khôi phục của bản sao lưu được mã hóa.</string>
     <string name="CollieSettings__recovery_pin_guard">Yêu cầu mã PIN khi đổi khôi phục</string>
-    <string name="CollieSettings__recovery_pin_guard_description">Yêu cầu nhập mã PIN hiện tại để đổi hoặc tắt mã PIN trong ứng dụng này, và để bật hoặc tắt cài đặt này. Hãy nhớ mã PIN: Quên mã PIN không thể bỏ qua bước kiểm tra này. Tắt mã PIN cũng tắt cài đặt này. Điều này chỉ bảo vệ ứng dụng này; thông tin khôi phục đã sao chép vẫn có thể dùng trực tiếp với dịch vụ.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">Yêu cầu mã PIN hiện tại để đổi hoặc tắt mã PIN, hoặc để bật/tắt cài đặt này. Quên mã PIN không thể bỏ qua bước kiểm tra này. Chỉ bảo vệ ứng dụng này.</string>
     <string name="CollieSettings__labs">Thử nghiệm</string>
     <string name="CollieSettings__labs_description">Dùng thử các tính năng thử nghiệm từ Signal. Các tính năng này có thể thay đổi trong quá trình phát triển.</string>
     <string name="CollieSettings__story_archive">Lưu trữ Story</string>

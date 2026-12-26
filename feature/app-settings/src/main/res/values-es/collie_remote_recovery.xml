@@ -34,7 +34,7 @@
     <string name="RemoteRecoverySettings__remove_confirm_title">¿Quitar emparejamiento?</string>
     <string name="RemoteRecoverySettings__remove_confirm_body">Tu computadora ya no podrá bloquear Collie ni borrar sus datos en este teléfono.</string>
     <string name="RemoteRecoverySettings__remove_confirm_action">Eliminar</string>
-    <string name="RemoteRecoverySettings__delivery_note">Los comandos llegan cuando el teléfono está en línea. Collie Pack puede mostrar que se envió un comando, pero no que el teléfono lo ejecutó. Un borrado cancelado puede seguir ejecutándose durante unas 6 horas si ya se había enviado.</string>
+    <string name="RemoteRecoverySettings__delivery_note">Los comandos llegan cuando el teléfono está en línea. Collie Pack confirma el envío, no la ejecución; un borrado cancelado aún puede ejecutarse durante unas 6 horas si ya se envió.</string>
     <string name="RemoteRecoverySettings__scan_instructions">Escanea el código que muestra Collie Pack en Bloqueo y borrado remotos.</string>
     <string name="RemoteRecoverySettings__error_no_push">Configura primero las notificaciones push en Collie.</string>
     <string name="RemoteRecoverySettings__error_no_account">Registra o vincula Signal en este teléfono primero.</string>

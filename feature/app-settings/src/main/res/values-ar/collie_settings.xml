@@ -6,9 +6,9 @@
     <string name="CollieSettings__swipe_to_archive_description">اسحب دردشة في قائمة الدردشات لنقلها إلى الدردشات المؤرشفة.</string>
     <string name="CollieSettings__hardening">تعزيز الحماية</string>
     <string name="CollieSettings__isolate_media_decoding">عزل فك ترميز الوسائط</string>
-    <string name="CollieSettings__isolate_media_decoding_description">فك ترميز الصور الثابتة في عملية معزولة خارج التطبيق الرئيسي. يشمل صور الدردشة المصغّرة والصور الشخصية ومعاينات Glide مع تأخير طفيف عند التحميل الأول. لا تُحمَّل معاينات HEIC وAVIF أثناء التفعيل؛ بينما يستمر التكبير بملء الشاشة والرسوم المتحركة وتشغيل الفيديو أو الصوت في استخدام وحدات فك الترميز المعتادة.</string>
+    <string name="CollieSettings__isolate_media_decoding_description">فك ترميز معاينات الصور الثابتة والصور الشخصية في عملية معزولة. يضيف تأخيرًا طفيفًا عند التحميل الأول؛ لا تُحمَّل معاينات HEIC/AVIF، بينما يستمر التكبير بملء الشاشة والرسوم المتحركة والصوت والفيديو في استخدام وحدات فك الترميز المعتادة.</string>
     <string name="CollieSettings__deleted_message_cleanup">تنظيف بيانات الرسائل المحذوفة</string>
-    <string name="CollieSettings__deleted_message_cleanup_description">تنظيف قاعدة بيانات الدردشات على هذا الجهاز بشكل أسرع بعد حذف الرسائل أو انتهاء صلاحيتها. لا يضمن هذا المحو الكامل ولا يزيل النسخ من النسخ الاحتياطية الحالية أو الأجهزة الأخرى.</string>
+    <string name="CollieSettings__deleted_message_cleanup_description">تصفية سجل قاعدة البيانات المحلية وفهرس البحث في Collie سريعاً بعد حذف الرسائل أو انتهاء صلاحيتها، حتى لا تبقى البيانات المشفّرة المتبقية حتى يُعاد الكتابة فوقها. لا يؤثر ذلك في النسخ الاحتياطية الحالية أو الأجهزة الأخرى.</string>
     <string name="UsbLockSettings__title">قفل USB</string>
     <string name="UsbLockSettings__summary">اختر اتصالات USB التي تقفل Collie.</string>
     <string name="UsbLockSettings__description">حدّد الأحداث التي تقفل Collie عند بدئها. اترك كل الخيارات غير محدَّدة لإيقاف قفل USB. قد يُبلغ Android عن عدة أحداث لكابل واحد، ويختلف الدعم حسب الجهاز.</string>
@@ -51,13 +51,13 @@
     <string name="UsbLockSettings__accessory">ملحق USB</string>
     <string name="UsbLockSettings__accessory_description">أطقم السيارات وقواعد الإرساء المتوافقة (AOA)؛ وليس محولات صوت USB-C</string>
     <string name="UsbLockSettings__host_non_audio">الأجهزة الطرفية غير الصوتية</string>
-    <string name="UsbLockSettings__host_non_audio_description">وحدات التخزين ومعدات MIDI ومحولات الصوت المختلطة وغيرها من الأجهزة المضيفة التي يُبلغ عنها Android. يستبعد Android الموزّعات المستقلة ولوحات المفاتيح أو الفئران القياسية من إشعارات توصيل USB؛ ويتجاهل محولات صوت USB-C الخالصة ولا يمكنه إيقاف ثغرات تعريفات النظام أو الإدخال الفوري قبل القفل.</string>
+    <string name="UsbLockSettings__host_non_audio_description">وحدات التخزين ومعدات MIDI والمحولات المختلطة وغيرها من الأجهزة المضيفة التي يُبلغ عنها Android. يستثني محولات صوت USB-C الخالصة؛ ويستبعد Android معظم الموزّعات ولوحات المفاتيح والفئران الأساسية.</string>
     <string name="UsbLockSettings__host_audio">أجهزة صوتية فقط</string>
     <string name="UsbLockSettings__host_audio_description">سماعات USB-C الرقمية ومحولات صوت USB. لا يُبلغ Android عن المحولات التناظرية السلبية.</string>
     <string name="CollieSettings__protect_backup_key">حماية مفتاح استعادة النسخة الاحتياطية</string>
     <string name="CollieSettings__protect_backup_key_description">اشتراط قفل شاشة الهاتف لعرض أو تغيير مفتاح الاستعادة المستخدم في النسخ الاحتياطية المشفّرة.</string>
     <string name="CollieSettings__recovery_pin_guard">اشتراط PIN لتغييرات الاستعادة</string>
-    <string name="CollieSettings__recovery_pin_guard_description">اشتراط رقم التعريف الشخصي (PIN) الحالي لتغييره أو تعطيله في هذا التطبيق، ولتفعيل هذا الإعداد أو إيقافه. تذكّر رقم التعريف الشخصي (PIN): لا يمكن لخيار نسيان PIN تجاوز هذا الفحص. ويؤدي تعطيل PIN أيضًا إلى إيقاف هذا الإعداد. يحمي هذا الإعداد هذا التطبيق فقط؛ أمّا بيانات الاستعادة المنسوخة فيمكن استخدامها مباشرة مع الخدمة.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">اشتراط رقم التعريف الشخصي (PIN) الحالي لتغييره أو تعطيله، أو لتبديل هذا الإعداد. لا يمكن لخيار «هل نسيت رقم التعريف الشخصي (PIN)؟» تجاوز هذا الفحص. يحمي هذا التطبيق فقط.</string>
     <string name="CollieSettings__labs">المختبر</string>
     <string name="CollieSettings__labs_description">جرّب ميزات تجريبية من سيجنال. قد تتغيّر هذه الميزات أثناء تطويرها.</string>
     <string name="CollieSettings__story_archive">أرشيف القصص</string>

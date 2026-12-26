@@ -6,9 +6,9 @@
     <string name="CollieSettings__swipe_to_archive_description">Csúsztass el egy csevegést a listában az Archivált csevegések közé helyezéshez.</string>
     <string name="CollieSettings__hardening">Fokozott védelem</string>
     <string name="CollieSettings__isolate_media_decoding">Médiadekódolás elkülönítése</string>
-    <string name="CollieSettings__isolate_media_decoding_description">Állóképek dekódolása elszigetelt folyamatban, a fő alkalmazáson kívül. A csevegési bélyegképekre, profilképekre és Glide kép-előnézetekre vonatkozik, első betöltéskor kis késleltetéssel. Bekapcsolva a HEIC- és AVIF-előnézetek nem töltődnek be; a teljes képernyős nagyítás, az animációk, valamint a videó- és hanglejátszás a hagyományos dekódereket használja.</string>
+    <string name="CollieSettings__isolate_media_decoding_description">Állóképek előnézeteinek és profilképeknek a dekódolása elszigetelt folyamatban. Első betöltéskor kis késleltetést okoz; a HEIC/AVIF előnézetek nem töltődnek be, a teljes képernyős nagyítás, az animációk, a hang és a videó pedig a hagyományos dekódereket használja.</string>
     <string name="CollieSettings__deleted_message_cleanup">Törölt üzenetadatok tisztítása</string>
-    <string name="CollieSettings__deleted_message_cleanup_description">Hamarabb megtisztítja az eszköz csevegés-adatbázisát az üzenetek törlése vagy lejárata után. Ez nem garantálja a végleges törlést, és nem távolítja el a meglévő mentésekben vagy más eszközökön lévő másolatokat.</string>
+    <string name="CollieSettings__deleted_message_cleanup_description">Kiüríti a Collie helyi adatbázisnaplóját és keresési indexét röviddel az üzenetek törlése vagy lejárata után, hogy a visszamaradt titkosított adatok ne maradjanak meg felülírásig. Nem érinti a meglévő mentéseket vagy más eszközöket.</string>
     <string name="UsbLockSettings__title">USB-zár</string>
     <string name="UsbLockSettings__summary">Válaszd ki, mely USB-csatlakozások zárolják a Collie-t.</string>
     <string name="UsbLockSettings__description">Jelöld be az eseményeket, amelyek elindulásukkor zárolják a Collie-t. Hagyd mindet bejelöletlenül az USB-zár kikapcsolásához. Az Android egy kábelnél több ilyen eseményt is jelenthet, és a támogatás eszközönként eltér.</string>
@@ -51,13 +51,13 @@
     <string name="UsbLockSettings__accessory">USB-tartozék</string>
     <string name="UsbLockSettings__accessory_description">Kompatibilis autós készletek és dokkolók (AOA); nem USB-C hangadapterek</string>
     <string name="UsbLockSettings__host_non_audio">Nem hangalapú perifériák</string>
-    <string name="UsbLockSettings__host_non_audio_description">Meghajtók, MIDI-eszközök, vegyes hangadapterek és más gazdaeszközök, amelyeket az Android jelez. Az Android kiszűri az önálló hubokat és a szabványos billentyűzeteket/egereket a csatlakozási értesítésekből; kihagyja a tiszta USB-C hangadaptereket, és nem tudja megállítani az operációs rendszer illesztőprogram-hibáit vagy a zárolás előtti azonnali bevitelt.</string>
+    <string name="UsbLockSettings__host_non_audio_description">Meghajtók, MIDI-eszközök, vegyes adapterek és más, az Android által jelzett gazdaeszközök. Nem vonatkozik a tiszta USB-C hangadapterekre; az Android kiszűri a legtöbb hubot és alapvető billentyűzetet/egeret.</string>
     <string name="UsbLockSettings__host_audio">Csak hangalapú eszközök</string>
     <string name="UsbLockSettings__host_audio_description">Digitális USB-C fejhallgatók és USB hangadapterek. A passzív analóg adaptereket az Android nem jelzi.</string>
     <string name="CollieSettings__protect_backup_key">Mentési helyreállítási kulcs védelme</string>
     <string name="CollieSettings__protect_backup_key_description">A telefon képernyőzárának feloldását kéri a titkosított mentések helyreállítási kulcsának megtekintéséhez vagy módosításához.</string>
     <string name="CollieSettings__recovery_pin_guard">PIN kérése a helyreállítási módosításokhoz</string>
-    <string name="CollieSettings__recovery_pin_guard_description">Jelenlegi PIN kérése a PIN módosításához vagy kikapcsolásához az alkalmazásban, valamint e beállítás ki- és bekapcsolásához. Jegyezd meg a PIN-ed: az Elfelejtett PIN nem tudja megkerülni ezt az ellenőrzést. A PIN kikapcsolása ezt a beállítást is kikapcsolja. Ez csak ezt az alkalmazást védi; a kimásolt helyreállítási adatok közvetlenül a szolgáltatással továbbra is használhatók.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">Jelenlegi PIN kérése a módosításához, kikapcsolásához vagy e beállítás átkapcsolásához. Az Elfelejtett PIN nem tudja megkerülni ezt az ellenőrzést. Csak ezt az alkalmazást védi.</string>
     <string name="CollieSettings__labs">Kísérleti</string>
     <string name="CollieSettings__labs_description">Próbáld ki a Signal kísérleti funkcióit. Ezek fejlesztés közben változhatnak.</string>
     <string name="CollieSettings__story_archive">Történetarchívum</string>

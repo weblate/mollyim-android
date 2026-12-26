@@ -12,9 +12,9 @@
     <string name="GroupPrivacySettings__selected_description">Luba lisamine ainult allpool loetletud inimestelt. Kõik teised vajavad ülevaatamist.</string>
     <string name="GroupPrivacySettings__ask">Küsi iga kord</string>
     <string name="GroupPrivacySettings__ask_description">Vaata iga uus gruppi lisamine üle enne grupi kasutamist selles seadmes.</string>
-    <string name="GroupPrivacySettings__local_scope">Need sätted kehtivad ainult sellele Collie paigaldusele. Need ei takista kellelgi sinu kontot teenuses lisamast ega muuda sinu ühendatud seadmete käitumist.</string>
-    <string name="GroupPrivacySettings__review_scope">Ülevaatamiseks ootel grupid jäävad selle sätte muutmisel ootele. Ava grupp selle ülevaatamiseks. Kutsed, mis nõuavad juba nõustumist, vajavad sinu kinnitust ka valitud inimeselt.</string>
-    <string name="GroupPrivacySettings__contacts_permission">Kontaktide juurdepääs on väljas. Collie ei saa kontrollida, kes on sellesse seadmesse salvestatud, seega vajavad uued lisamised ülevaatamist. Kontaktide juurdepääsu saad lubada Androidi rakenduse lubades.</string>
+    <string name="GroupPrivacySettings__local_scope">Kehtib ainult Collie jaoks selles seadmes, mitte ühendatud seadmetes.</string>
+    <string name="GroupPrivacySettings__review_scope">Juba ootel grupid jäävad ootele, kuni sa need üle vaatad. Signal-i kutsed, mis nõuavad valikut Nõustun, vajavad endiselt sinu kinnitust.</string>
+    <string name="GroupPrivacySettings__contacts_permission">Kontaktide juurdepääs on väljas, seega vajavad kõik uued lisamised ülevaatamist. Selle valiku kasutamiseks luba see Androidi rakenduse lubades.</string>
     <string name="GroupPrivacySettings__unknown_actor">Kui Collie ei suuda tuvastada, kes sind lisas, vajab grupp ülevaatamist. Inimese valimine ei alista kunagi blokeerimist.</string>
     <string name="GroupPrivacySettings__chosen_people">Valitud inimesed</string>
     <string name="GroupPrivacySettings__choose_people">Vali inimesed</string>

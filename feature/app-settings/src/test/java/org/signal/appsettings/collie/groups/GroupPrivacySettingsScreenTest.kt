@@ -57,8 +57,8 @@ class GroupPrivacySettingsScreenTest {
   @Test
   fun `contact mode explains the effect of missing contacts permission`() {
     setContent(GroupPrivacySettingsState(mode = GroupPrivacyMode.DEVICE_CONTACTS, isLoading = false, hasContactsPermission = false))
-    scrollToText("Contacts access is off.")
-    composeTestRule.onNodeWithText("Contacts access is off.", substring = true).assertIsDisplayed()
+    scrollToText("Contacts access is off")
+    composeTestRule.onNodeWithText("Contacts access is off", substring = true).assertIsDisplayed()
   }
 
   @Test
@@ -112,18 +112,18 @@ class GroupPrivacySettingsScreenTest {
   @Test
   fun `Signal default does not claim that every unknown inviter requires review`() {
     setContent(GroupPrivacySettingsState(isLoading = false))
-    scrollToText("Groups held for review stay held")
+    scrollToText("Groups already held stay held")
     composeTestRule.onNodeWithText("If Collie cannot identify who added you", substring = true).assertDoesNotExist()
   }
 
   @Test
   fun `review explanation distinguishes held groups from real invitations and linked devices`() {
     setContent(GroupPrivacySettingsState(mode = GroupPrivacyMode.ASK_EVERY_TIME, isLoading = false))
-    composeTestRule.onNodeWithText("These controls apply only to this Collie installation.", substring = true).assertIsDisplayed()
+    composeTestRule.onNodeWithText("Applies only to Collie on this device, not linked devices.", substring = true).assertIsDisplayed()
     scrollToText("If Collie cannot identify who added you")
     composeTestRule.onNodeWithText("If Collie cannot identify who added you", substring = true).assertIsDisplayed()
-    scrollToText("Groups held for review stay held")
-    composeTestRule.onNodeWithText("Invitations that already require Accept still need your approval", substring = true).assertIsDisplayed()
+    scrollToText("Groups already held stay held")
+    composeTestRule.onNodeWithText("Signal invitations that require Accept still need your approval.", substring = true).assertIsDisplayed()
   }
 
   private fun setContent(state: GroupPrivacySettingsState) {

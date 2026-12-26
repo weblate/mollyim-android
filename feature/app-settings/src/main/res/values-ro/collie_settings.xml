@@ -6,9 +6,9 @@
     <string name="CollieSettings__swipe_to_archive_description">Glisează o conversație în listă pentru a o muta în Conversații arhivate.</string>
     <string name="CollieSettings__hardening">Protecție sporită</string>
     <string name="CollieSettings__isolate_media_decoding">Izolează decodarea media</string>
-    <string name="CollieSettings__isolate_media_decoding_description">Decodează imaginile statice într-un proces izolat, separat de aplicația principală. Acoperă miniaturile, avatarele și previzualizările Glide, cu o mică întârziere la prima încărcare. Previzualizările HEIC și AVIF nu se încarcă când opțiunea e activă; mărirea pe tot ecranul, animațiile și redarea video/audio folosesc decodoarele standard.</string>
+    <string name="CollieSettings__isolate_media_decoding_description">Decodează previzualizările imaginilor statice și avatarele într-un proces izolat. Adaugă o mică întârziere la prima încărcare; previzualizările HEIC/AVIF nu se încarcă, iar mărirea pe tot ecranul, animațiile, audio și video folosesc în continuare decodoarele standard.</string>
     <string name="CollieSettings__deleted_message_cleanup">Curăță datele mesajelor șterse</string>
-    <string name="CollieSettings__deleted_message_cleanup_description">Curăță mai repede baza de date a conversațiilor de pe acest dispozitiv după ștergerea sau expirarea mesajelor. Nu garantează ștergerea definitivă și nu elimină copiile din backup-urile existente sau de pe alte dispozitive.</string>
+    <string name="CollieSettings__deleted_message_cleanup_description">Golește jurnalul bazei de date locale și indexul de căutare al Collie la scurt timp după ștergerea sau expirarea mesajelor, astfel încât datele criptate rămase să nu fie păstrate până la suprascriere. Nu afectează backup-urile existente sau alte dispozitive.</string>
     <string name="UsbLockSettings__title">Blocare USB</string>
     <string name="UsbLockSettings__summary">Alege ce conexiuni USB blochează Collie.</string>
     <string name="UsbLockSettings__description">Selectează evenimentele care blochează Collie când încep. Lasă toate opțiunile debifate pentru a dezactiva blocarea USB. Android poate raporta mai multe evenimente pentru același cablu, iar suportul variază în funcție de dispozitiv.</string>
@@ -51,13 +51,13 @@
     <string name="UsbLockSettings__accessory">Accesoriu USB</string>
     <string name="UsbLockSettings__accessory_description">Kituri auto și dockuri compatibile (AOA); nu adaptoare audio USB-C</string>
     <string name="UsbLockSettings__host_non_audio">Periferice non-audio</string>
-    <string name="UsbLockSettings__host_non_audio_description">Unități de stocare, echipamente MIDI, adaptoare audio mixte și alte dispozitive gazdă raportate de Android. Android filtrează huburile independente și tastaturile sau mouse-urile standard de boot din notificările USB; ignoră adaptoarele audio USB-C pure și nu poate opri exploit-urile driverelor sau comenzile instantanee înainte de blocare.</string>
+    <string name="UsbLockSettings__host_non_audio_description">Unități de stocare, echipamente MIDI, adaptoare mixte și alte dispozitive gazdă raportate de Android. Exclude adaptoarele audio USB-C pure; Android filtrează majoritatea huburilor și tastaturile/mouse-urile de bază.</string>
     <string name="UsbLockSettings__host_audio">Dispozitive strict audio</string>
     <string name="UsbLockSettings__host_audio_description">Căști digitale USB-C și adaptoare audio USB. Adaptoarele analogice pasive nu sunt raportate de Android.</string>
     <string name="CollieSettings__protect_backup_key">Protejează codul de recuperare</string>
     <string name="CollieSettings__protect_backup_key_description">Cere deblocarea ecranului telefonului pentru a vedea sau schimba codul de recuperare al backup-urilor criptate.</string>
     <string name="CollieSettings__recovery_pin_guard">Cere PIN pentru modificări de recuperare</string>
-    <string name="CollieSettings__recovery_pin_guard_description">Cere PIN-ul actual pentru a-l schimba sau dezactiva aici și pentru a activa sau dezactiva această setare. Reține PIN-ul: opțiunea Am uitat PIN-ul nu poate ocoli această verificare. Dezactivarea PIN-ului dezactivează și această setare. Protejează doar această aplicație; credențialele copiate pot fi folosite direct cu serviciul.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">Cere PIN-ul actual pentru a-l schimba sau dezactiva, ori pentru a comuta această setare. Am uitat PIN-ul nu poate ocoli această verificare. Protejează doar această aplicație.</string>
     <string name="CollieSettings__labs">Labs</string>
     <string name="CollieSettings__labs_description">Încearcă funcții experimentale de la Signal. Acestea se pot schimba pe măsură ce sunt dezvoltate.</string>
     <string name="CollieSettings__story_archive">Arhivă povești</string>

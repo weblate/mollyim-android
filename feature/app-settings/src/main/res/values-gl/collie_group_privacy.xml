@@ -12,9 +12,9 @@
     <string name="GroupPrivacySettings__selected_description">Permite que te engadan só as persoas listadas abaixo. Todas as demais precisan revisión.</string>
     <string name="GroupPrivacySettings__ask">Preguntar sempre</string>
     <string name="GroupPrivacySettings__ask_description">Revisa cada novo engadido a un grupo antes de usar o grupo neste dispositivo.</string>
-    <string name="GroupPrivacySettings__local_scope">Estes controis aplícanse só a esta instalación de Collie. Non impiden que alguén engada a túa conta no servizo nin cambian o que fan os teus dispositivos vinculados.</string>
-    <string name="GroupPrivacySettings__review_scope">Os grupos retidos para revisión seguen retidos aínda que cambies este axuste. Abre o grupo para revisalo. As invitacións que xa requiren Aceptar seguen necesitando a túa aprobación, incluso de persoas escollidas.</string>
-    <string name="GroupPrivacySettings__contacts_permission">O acceso aos contactos está desactivado. Collie non pode verificar quen está gardado neste dispositivo, así que os novos engadidos precisarán revisión. Podes permitilo nos permisos da app en Android.</string>
+    <string name="GroupPrivacySettings__local_scope">Aplícase só a Collie neste dispositivo, non aos dispositivos vinculados.</string>
+    <string name="GroupPrivacySettings__review_scope">Os grupos xa retidos seguen retidos ata que os revises. As invitacións de Signal que requiren Aceptar seguen necesitando a túa aprobación.</string>
+    <string name="GroupPrivacySettings__contacts_permission">O acceso aos contactos está desactivado, polo que todos os novos engadidos precisarán revisión. Actívao nos permisos da app en Android para usar esta opción.</string>
     <string name="GroupPrivacySettings__unknown_actor">Se Collie non pode identificar quen te engadiu, o grupo precisa revisión. Escoller a alguén nunca anula un bloqueo.</string>
     <string name="GroupPrivacySettings__chosen_people">Persoas escollidas</string>
     <string name="GroupPrivacySettings__choose_people">Escoller persoas</string>

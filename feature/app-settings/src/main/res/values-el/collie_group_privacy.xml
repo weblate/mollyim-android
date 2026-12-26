@@ -12,9 +12,9 @@
     <string name="GroupPrivacySettings__selected_description">Να επιτρέπονται προσθήκες μόνο από τα άτομα στη λίστα παρακάτω. Όλοι οι άλλοι χρειάζονται τον έλεγχό σου.</string>
     <string name="GroupPrivacySettings__ask">Ερώτηση κάθε φορά</string>
     <string name="GroupPrivacySettings__ask_description">Έλεγχος κάθε νέας προσθήκης σε ομάδα πριν χρησιμοποιήσεις την ομάδα σε αυτή τη συσκευή.</string>
-    <string name="GroupPrivacySettings__local_scope">Αυτές οι ρυθμίσεις ισχύουν μόνο για αυτή την εγκατάσταση του Collie. Δεν εμποδίζουν κάποιον να προσθέσει τον λογαριασμό σου στην υπηρεσία ούτε αλλάζουν τι κάνουν οι συνδεμένες συσκευές σου.</string>
-    <string name="GroupPrivacySettings__review_scope">Οι ομάδες σε αναμονή ελέγχου παραμένουν σε αναμονή όταν αλλάζεις αυτή τη ρύθμιση. Άνοιξε την ομάδα για να την ελέγξεις. Οι προσκλήσεις που απαιτούν ήδη Αποδοχή εξακολουθούν να χρειάζονται την έγκρισή σου, ακόμα και από κάποιον που επιλέγεις.</string>
-    <string name="GroupPrivacySettings__contacts_permission">Η πρόσβαση στις επαφές είναι ανενεργή. Το Collie δεν μπορεί να επαληθεύσει ποιος είναι αποθηκευμένος σε αυτή τη συσκευή, οπότε οι νέες προσθήκες θα χρειάζονται έλεγχο. Μπορείς να επιτρέψεις την πρόσβαση στις επαφές στα δικαιώματα εφαρμογών του Android.</string>
+    <string name="GroupPrivacySettings__local_scope">Ισχύει μόνο για το Collie σε αυτή τη συσκευή, όχι για συνδεμένες συσκευές.</string>
+    <string name="GroupPrivacySettings__review_scope">Οι ομάδες που είναι ήδη σε αναμονή παραμένουν μέχρι να τις ελέγξεις. Οι προσκλήσεις Signal που απαιτούν Αποδοχή χρειάζονται ακόμα την έγκρισή σου.</string>
+    <string name="GroupPrivacySettings__contacts_permission">Η πρόσβαση στις επαφές είναι ανενεργή, οπότε όλες οι νέες προσθήκες θα χρειάζονται έλεγχο. Ενεργοποίησέ την στα δικαιώματα εφαρμογών Android για αυτή την επιλογή.</string>
     <string name="GroupPrivacySettings__unknown_actor">Αν το Collie δεν μπορεί να αναγνωρίσει ποιος σε πρόσθεσε, η ομάδα χρειάζεται τον έλεγχό σου. Η επιλογή κάποιου δεν παρακάμπτει ποτέ τον αποκλεισμό.</string>
     <string name="GroupPrivacySettings__chosen_people">Επιλεγμένα άτομα</string>
     <string name="GroupPrivacySettings__choose_people">Επιλογή ατόμων</string>

@@ -6,9 +6,9 @@
     <string name="CollieSettings__swipe_to_archive_description">Превуците ћаскање на листи да га преместите у Архивирана ћаскања.</string>
     <string name="CollieSettings__hardening">Појачана заштита</string>
     <string name="CollieSettings__isolate_media_decoding">Изолуј декодирање медија</string>
-    <string name="CollieSettings__isolate_media_decoding_description">Декодира непокретне слике у изолованом заштићеном процесу ван главне апликације. Обухвата сличице у ћаскању, аватаре и Glide прегледе слика, уз мало кашњење при првом учитавању. HEIC и AVIF прегледи се не учитавају док је ово укључено; увећање преко целог екрана, анимације и репродукција видеа или звука и даље користе стандардне декодере.</string>
+    <string name="CollieSettings__isolate_media_decoding_description">Декодира прегледе непокретних слика и аватаре у изолованом процесу. Додаје мало кашњење при првом учитавању; HEIC/AVIF прегледи се неће учитавати, а увећање преко целог екрана, анимације, звук и видео и даље користе стандардне декодере.</string>
     <string name="CollieSettings__deleted_message_cleanup">Очисти податке избрисаних порука</string>
-    <string name="CollieSettings__deleted_message_cleanup_description">Раније чисти базу ћаскања на овом уређају након што се поруке избришу или истекну. Ово не гарантује трајно брисање нити уклања копије из постојећих резервних копија или других уређаја.</string>
+    <string name="CollieSettings__deleted_message_cleanup_description">Испразни локални дневник базе података и индекс претраге апликације Collie убрзо након што се поруке избришу или истекну, тако да преостали шифровани подаци не остају док се не препишу. Не утиче на постојеће резервне копије ни на друге уређаје.</string>
     <string name="UsbLockSettings__title">USB закључавање</string>
     <string name="UsbLockSettings__summary">Изаберите које USB везе закључавају Collie.</string>
     <string name="UsbLockSettings__description">Изаберите догађаје који треба да закључају Collie када почну. Оставите све опције неозначене да искључите USB закључавање. Android може да пријави више ових догађаја за један кабл, а подршка зависи од уређаја.</string>
@@ -51,13 +51,13 @@
     <string name="UsbLockSettings__accessory">USB додатак</string>
     <string name="UsbLockSettings__accessory_description">Компатибилни комплети за ауто и прикључне станице (AOA); не и USB-C аудио адаптери</string>
     <string name="UsbLockSettings__host_non_audio">Неаудио периферије</string>
-    <string name="UsbLockSettings__host_non_audio_description">Дискови, MIDI опрема, комбиновани аудио адаптери и други хост уређаји које Android пријављује. Android филтрира самостална USB чворишта и стандардне тастатуре или мишеве из обавештења о прикључењу USB-а; прескаче чисте USB-C аудио адаптере и не може да заустави рањивости драјвера оперативног система нити тренутни унос пре закључавања.</string>
+    <string name="UsbLockSettings__host_non_audio_description">Дискови, MIDI опрема, комбиновани адаптери и други хост уређаји које Android пријављује. Искључује чисте USB-C аудио адаптере; Android филтрира већину чворишта и основне тастатуре/мишеве.</string>
     <string name="UsbLockSettings__host_audio">Искључиво аудио уређаји</string>
     <string name="UsbLockSettings__host_audio_description">Дигиталне USB-C слушалице и USB аудио адаптери. Android не пријављује пасивне аналогне адаптере.</string>
     <string name="CollieSettings__protect_backup_key">Заштити кључ за опоравак копије</string>
     <string name="CollieSettings__protect_backup_key_description">Захтева закључавање екрана телефона за преглед или измену кључа за опоравак који користе шифроване резервне копије.</string>
     <string name="CollieSettings__recovery_pin_guard">Захтевај PIN за измене опоравка</string>
-    <string name="CollieSettings__recovery_pin_guard_description">Захтева тренутни PIN за измену или искључивање PIN-а у овој апликацији и за укључивање или искључивање овог подешавања. Запамтите свој PIN: „Заборавили сте PIN?“ не може да заобиђе ову проверу. Искључивање PIN-а такође искључује ово подешавање. Ово штити само ову апликацију; копирани акредитиви за опоравак и даље могу да се користе директно на сервису.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">Захтева тренутни PIN за његову измену или искључивање, као и за укључивање или искључивање овог подешавања. „Заборавили сте PIN?“ не може да заобиђе ову проверу. Штити само ову апликацију.</string>
     <string name="CollieSettings__labs">Лабораторија</string>
     <string name="CollieSettings__labs_description">Испробајте експерименталне функције из Signal-а. Ове функције могу да се мењају током развоја.</string>
     <string name="CollieSettings__story_archive">Архива прича</string>

@@ -6,9 +6,9 @@
     <string name="CollieSettings__swipe_to_archive_description">Svaidhpeáil comhrá i liosta na gcomhráite chun é a bhogadh chuig Comhráite cartlannaithe.</string>
     <string name="CollieSettings__hardening">Cosaint bhreise</string>
     <string name="CollieSettings__isolate_media_decoding">Aonraigh díchódú meán</string>
-    <string name="CollieSettings__isolate_media_decoding_description">Díchódaigh íomhánna statacha i bpróiseas bosca gainimh aonraithe lasmuigh den phríomhaip. Clúdaíonn sé mionsamhlacha comhrá, abhatáir agus réamhamhairc íomhánna Glide, le moill bheag ar an gcéad lódáil. Ní lódáiltear réamhamhairc HEIC agus AVIF fad a bhíonn sé cumasaithe; úsáideann zúmáil lánscáileáin, beochana agus seinm físe nó fuaime díchódóirí caighdeánacha fós.</string>
+    <string name="CollieSettings__isolate_media_decoding_description">Díchódaigh réamhamhairc íomhánna statacha agus abhatáir i bpróiseas aonraithe. Cuireann sé moill bheag ar an gcéad lódáil; ní lódáilfear réamhamhairc HEIC/AVIF, agus úsáideann zúmáil lánscáileáin, beochana, fuaim agus físeáin díchódóirí caighdeánacha fós.</string>
     <string name="CollieSettings__deleted_message_cleanup">Glan sonraí teachtaireachtaí scriosta</string>
-    <string name="CollieSettings__deleted_message_cleanup_description">Glan bunachar sonraí comhrá an ghléis seo níos luaithe tar éis do theachtaireachtaí a bheith scriosta nó imithe in éag. Ní ráthaíonn sé seo scriosadh ná ní bhaineann sé cóipeanna ó chúltacaí reatha ná ó ghléasanna eile.</string>
+    <string name="CollieSettings__deleted_message_cleanup_description">Folmhaigh loga an bhunachair sonraí áitiúil agus innéacs cuardaigh Collie go luath tar éis do theachtaireachtaí a bheith scriosta nó imithe in éag, ionas nach gcoimeádfar sonraí criptithe fágtha go dtí go bhforscríobhtar iad. Ní dhéanann sé seo difear do chúltacaí reatha ná do ghléasanna eile.</string>
     <string name="UsbLockSettings__title">Glas USB</string>
     <string name="UsbLockSettings__summary">Roghnaigh cé na naisc USB a chuireann glas ar Collie.</string>
     <string name="UsbLockSettings__description">Roghnaigh na teagmhais ar cheart dóibh glas a chur ar Collie nuair a thosaíonn siad. Fág gach rogha gan tic chun glas USB a mhúchadh. Féadfaidh Android roinnt de na teagmhais seo a thuairisciú le haghaidh cábla amháin, agus athraíonn an tacaíocht ó ghléas go gléas.</string>
@@ -51,13 +51,13 @@
     <string name="UsbLockSettings__accessory">Cúlpháirtí USB</string>
     <string name="UsbLockSettings__accessory_description">Trealamh carranna agus dugaí comhoiriúnacha (AOA); ní cuibheoirí fuaime USB-C</string>
     <string name="UsbLockSettings__host_non_audio">Forimeallaigh neamhfhuaime</string>
-    <string name="UsbLockSettings__host_non_audio_description">Tiomántáin, trealamh MIDI, cuibheoirí measctha fuaime, agus óstghléasanna eile a thuairiscíonn Android. Scagann Android moil neamhspleácha agus méarchláir nó lucha caighdeánacha tosaithe ó chraoltaí ceangail USB; scipeálann sé cuibheoirí fuaime USB-C íona agus ní féidir leis bac a chur ar ionsaithe ar thiománaithe OS ná ar ionchur láithreach roimh ghlasáil.</string>
+    <string name="UsbLockSettings__host_non_audio_description">Tiomántáin, trealamh MIDI, cuibheoirí measctha agus óstghléasanna eile a thuairiscíonn Android. Fágtar cuibheoirí fuaime USB-C íona as; scagann Android formhór na mol agus bunmhéarchláir/lucha.</string>
     <string name="UsbLockSettings__host_audio">Gléasanna fuaime amháin</string>
     <string name="UsbLockSettings__host_audio_description">Cluasáin dhigiteacha USB-C agus cuibheoirí fuaime USB. Ní thuairiscíonn Android cuibheoirí analógacha éighníomhacha.</string>
     <string name="CollieSettings__protect_backup_key">Cosain eochair athshlánaithe an chúltaca</string>
     <string name="CollieSettings__protect_backup_key_description">Éiligh glas scáileáin an ghutháin chun an eochair athshlánaithe a úsáideann cúltacaí criptithe a fheiceáil nó a athrú.</string>
     <string name="CollieSettings__recovery_pin_guard">Éiligh PIN le haghaidh athruithe athshlánaithe</string>
-    <string name="CollieSettings__recovery_pin_guard_description">Éiligh do PIN reatha chun é a athrú nó a dhíchumasú san aip seo, agus chun an socrú seo a chur ar siúl nó a mhúchadh. Cuimhnigh ar do PIN: ní féidir le PIN dearmadta an tseiceáil seo a sheachaint. Múchann díchumasú an PIN an socrú seo freisin. Ní chosnaíonn sé seo ach an aip seo; is féidir dintiúir athshlánaithe cóipeáilte a úsáid go díreach leis an tseirbhís fós.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">Éiligh do PIN reatha chun é a athrú nó a dhíchumasú, nó chun an socrú seo a athrú. Ní féidir le PIN dearmadta an tseiceáil seo a sheachaint. Ní chosnaíonn sé ach an aip seo.</string>
     <string name="CollieSettings__labs">Saotharlann</string>
     <string name="CollieSettings__labs_description">Bain triail as gnéithe turgnamhacha ó Signal. D’fhéadfadh na gnéithe seo athrú agus iad á bhforbairt.</string>
     <string name="CollieSettings__story_archive">Cartlann Scéalta</string>

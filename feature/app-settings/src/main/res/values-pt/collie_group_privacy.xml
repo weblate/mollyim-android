@@ -12,9 +12,9 @@
     <string name="GroupPrivacySettings__selected_description">Permitir adições apenas das pessoas listadas abaixo. Todas as outras requerem revisão.</string>
     <string name="GroupPrivacySettings__ask">Perguntar sempre</string>
     <string name="GroupPrivacySettings__ask_description">Rever cada nova adição a grupo antes de usar o grupo neste dispositivo.</string>
-    <string name="GroupPrivacySettings__local_scope">Estes controlos aplicam-se apenas a esta instalação do Collie. Não impedem alguém de adicionar a sua conta no serviço nem alteram o comportamento dos dispositivos associados.</string>
-    <string name="GroupPrivacySettings__review_scope">Os grupos retidos para revisão continuam retidos ao alterar esta definição. Abra o grupo para o rever. Os convites que já exigem Aceitar continuam a precisar da sua aprovação, mesmo de alguém escolhido por si.</string>
-    <string name="GroupPrivacySettings__contacts_permission">O acesso aos contactos está desativado. O Collie não consegue verificar quem está guardado neste dispositivo, por isso as novas adições precisarão de revisão. Pode permitir o acesso aos contactos nas permissões da app no Android.</string>
+    <string name="GroupPrivacySettings__local_scope">Aplica-se apenas ao Collie neste dispositivo, não aos dispositivos associados.</string>
+    <string name="GroupPrivacySettings__review_scope">Os grupos já retidos permanecem retidos até os rever. Os convites do Signal que exigem Aceitar continuam a precisar da sua aprovação.</string>
+    <string name="GroupPrivacySettings__contacts_permission">O acesso aos contactos está desativado, pelo que todas as novas adições precisarão de revisão. Ative-o nas permissões da app no Android para usar esta opção.</string>
     <string name="GroupPrivacySettings__unknown_actor">Se o Collie não conseguir identificar quem o adicionou, o grupo precisa de revisão. Escolher alguém nunca se sobrepõe ao bloqueio.</string>
     <string name="GroupPrivacySettings__chosen_people">Pessoas escolhidas</string>
     <string name="GroupPrivacySettings__choose_people">Escolher pessoas</string>

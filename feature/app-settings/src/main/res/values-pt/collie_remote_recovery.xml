@@ -34,7 +34,7 @@
     <string name="RemoteRecoverySettings__remove_confirm_title">Remover emparelhamento?</string>
     <string name="RemoteRecoverySettings__remove_confirm_body">O seu computador deixará de poder bloquear o Collie ou apagar os respetivos dados neste telemóvel.</string>
     <string name="RemoteRecoverySettings__remove_confirm_action">Remover</string>
-    <string name="RemoteRecoverySettings__delivery_note">Os comandos chegam quando o telemóvel está ligado à Internet. O Collie Pack pode mostrar que um comando foi enviado, mas não se foi executado. Uma limpeza cancelada pode ainda ser executada durante cerca de 6 horas se já tiver sido enviada.</string>
+    <string name="RemoteRecoverySettings__delivery_note">Os comandos chegam quando o telemóvel está online. O Collie Pack confirma o envio, não a conclusão; uma limpeza cancelada ainda pode correr durante cerca de 6 horas se já tiver sido enviada.</string>
     <string name="RemoteRecoverySettings__scan_instructions">Leia o código mostrado no Collie Pack em Bloqueio e limpeza remotos.</string>
     <string name="RemoteRecoverySettings__error_no_push">Configure primeiro as notificações push no Collie.</string>
     <string name="RemoteRecoverySettings__error_no_account">Registe ou associe primeiro o Signal neste telemóvel.</string>

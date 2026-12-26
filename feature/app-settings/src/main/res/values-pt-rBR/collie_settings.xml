@@ -6,9 +6,9 @@
     <string name="CollieSettings__swipe_to_archive_description">Deslize uma conversa na lista para movê-la para Conversas arquivadas.</string>
     <string name="CollieSettings__hardening">Proteção reforçada</string>
     <string name="CollieSettings__isolate_media_decoding">Isolar decodificação de mídia</string>
-    <string name="CollieSettings__isolate_media_decoding_description">Decodifica imagens estáticas em um processo isolado fora do app principal. Cobre miniaturas de conversa, avatares e prévias do Glide, com pequeno atraso no primeiro carregamento. Prévias HEIC e AVIF não carregam com esta opção ativa; zoom em tela cheia, animações e vídeo ou áudio continuam usando os decodificadores padrão.</string>
+    <string name="CollieSettings__isolate_media_decoding_description">Decodifica prévias de imagens estáticas e avatares em um processo isolado. Adiciona um leve atraso no primeiro carregamento; prévias HEIC/AVIF não carregam, e zoom em tela cheia, animações, áudio e vídeo continuam usando decodificadores padrão.</string>
     <string name="CollieSettings__deleted_message_cleanup">Limpar dados de mensagens excluídas</string>
-    <string name="CollieSettings__deleted_message_cleanup_description">Limpa o banco de dados de conversas deste dispositivo mais cedo após mensagens serem excluídas ou expirarem. Isso não garante apagamento total nem remove cópias de backups existentes ou de outros dispositivos.</string>
+    <string name="CollieSettings__deleted_message_cleanup_description">Limpa o registro do banco de dados local e o índice de pesquisa do Collie logo após mensagens serem excluídas ou expirarem, para que dados criptografados restantes não fiquem guardados até serem sobrescritos. Não afeta backups existentes nem outros dispositivos.</string>
     <string name="UsbLockSettings__title">Bloqueio USB</string>
     <string name="UsbLockSettings__summary">Escolha quais conexões USB bloqueiam o Collie.</string>
     <string name="UsbLockSettings__description">Selecione os eventos que devem bloquear o Collie ao iniciar. Deixe tudo desmarcado para desativar o bloqueio USB. O Android pode relatar vários desses eventos para um único cabo, e o suporte varia conforme o dispositivo.</string>
@@ -51,13 +51,13 @@
     <string name="UsbLockSettings__accessory">Acessório USB</string>
     <string name="UsbLockSettings__accessory_description">Kits automotivos e docks compatíveis (AOA); não inclui adaptadores de áudio USB-C</string>
     <string name="UsbLockSettings__host_non_audio">Periféricos não de áudio</string>
-    <string name="UsbLockSettings__host_non_audio_description">Pendrives, equipamentos MIDI, adaptadores de áudio mistos e outros dispositivos host relatados pelo Android. O Android filtra hubs independentes e teclados ou mouses padrão de inicialização dos avisos de conexão USB; ignora adaptadores de áudio USB-C puros e não impede exploração de falhas em drivers do sistema nem entrada instantânea antes do bloqueio.</string>
+    <string name="UsbLockSettings__host_non_audio_description">Pendrives, equipamentos MIDI, adaptadores mistos e outros dispositivos host relatados pelo Android. Exclui adaptadores de áudio USB-C puros; o Android filtra a maioria dos hubs e teclados/mouses básicos.</string>
     <string name="UsbLockSettings__host_audio">Dispositivos só de áudio</string>
     <string name="UsbLockSettings__host_audio_description">Fones USB-C digitais e adaptadores de áudio USB. Adaptadores analógicos passivos não são relatados pelo Android.</string>
     <string name="CollieSettings__protect_backup_key">Proteger chave de recuperação do backup</string>
     <string name="CollieSettings__protect_backup_key_description">Exige o bloqueio de tela do telefone para ver ou alterar a chave de recuperação usada em backups criptografados.</string>
     <string name="CollieSettings__recovery_pin_guard">Exigir PIN para alterações de recuperação</string>
-    <string name="CollieSettings__recovery_pin_guard_description">Exige seu PIN atual para alterá-lo ou desativá-lo neste app e para ativar ou desativar esta opção. Lembre-se do seu PIN: Esqueci o PIN não ignora esta verificação. Desativar o PIN também desativa esta opção. Isso protege apenas este app; credenciais de recuperação copiadas ainda podem ser usadas diretamente no serviço.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">Exige seu PIN atual para alterá-lo ou desativá-lo, ou para mudar esta opção. Esqueci o PIN não ignora esta verificação. Protege apenas este app.</string>
     <string name="CollieSettings__labs">Laboratório</string>
     <string name="CollieSettings__labs_description">Experimente recursos em teste do Signal. Eles podem mudar durante o desenvolvimento.</string>
     <string name="CollieSettings__story_archive">Arquivo de stories</string>

@@ -6,9 +6,9 @@
     <string name="CollieSettings__swipe_to_archive_description">சாட்டைக் காப்பகப்படுத்த சாட் பட்டியலில் இழுக்கவும்.</string>
     <string name="CollieSettings__hardening">கூடுதல் பாதுகாப்பு</string>
     <string name="CollieSettings__isolate_media_decoding">ஊடகச் செயலாக்கத்தைத் தனிமைப்படுத்து</string>
-    <string name="CollieSettings__isolate_media_decoding_description">அசையாப் படங்களை முக்கியச் செயலிக்கு வெளியே தனிமைப்படுத்திய சூழலில் செயலாக்கும். சிறுபடங்கள், சுயவிவரப் படங்கள், Glide முன்னோட்டங்களுக்குப் பொருந்தும்; முதல்முறை சற்றுத் தாமதமாகலாம். இயக்கத்தில் HEIC, AVIF முன்னோட்டங்கள் ஏறாது; முழுத்திரை பெரிதாக்கம், அனிமேஷன், காணொளி, ஆடியோ வழக்கமான செயலாக்கத்தைப் பயன்படுத்தும்.</string>
+    <string name="CollieSettings__isolate_media_decoding_description">அசையாப் பட முன்னோட்டங்களையும் சுயவிவரப் படங்களையும் தனிமைப்படுத்திய செயல்முறையில் செயலாக்கும். முதல் ஏற்றத்தில் சிறிய தாமதம் இருக்கும்; HEIC/AVIF முன்னோட்டங்கள் ஏறாது; முழுத்திரை பெரிதாக்கம், அனிமேஷன், ஆடியோ, காணொளி வழக்கமான செயலாக்கத்தைப் பயன்படுத்தும்.</string>
     <string name="CollieSettings__deleted_message_cleanup">நீக்கிய செய்தித் தரவைச் சுத்தம் செய்</string>
-    <string name="CollieSettings__deleted_message_cleanup_description">செய்திகள் நீக்கப்பட்டதும் அல்லது காலாவதியானதும் இச்சாதனத் தரவுத்தளத்தை விரைவில் சுத்தம் செய். இது அழிப்பை உறுதிப்படுத்தாது; உள்ள காப்புப்பிரதிகள் அல்லது பிற சாதன நகல்களை நீக்காது.</string>
+    <string name="CollieSettings__deleted_message_cleanup_description">செய்திகள் நீக்கப்பட்டதும் அல்லது காலாவதியானதும் Collie உள்ளூர் தரவுத்தளப் பதிவையும் தேடல் அட்டவணையையும் விரைவில் காலி செய், இதனால் மீதமுள்ள மறையாக்கப்பட்ட தரவு மேலெழுதப்படும் வரை தங்காது. உள்ள காப்புப்பிரதிகளையோ பிற சாதனங்களையோ பாதிக்காது.</string>
     <string name="UsbLockSettings__title">USB பூட்டு</string>
     <string name="UsbLockSettings__summary">எந்த USB இணைப்புகள் Collie-ஐப் பூட்டும் எனத் தேர்க.</string>
     <string name="UsbLockSettings__description">தொடங்கும்போது Collie-ஐப் பூட்டும் நிகழ்வுகளைத் தேர்க. அணைக்க அனைத்தையும் தேர்வு நீக்கவும். ஒரு கேபிளுக்குப் பல நிகழ்வுகளை Android அறிவிக்கலாம்; ஆதரவு சாதனம் தோறும் மாறுபடும்.</string>
@@ -51,13 +51,13 @@
     <string name="UsbLockSettings__accessory">USB துணைக்கருவி</string>
     <string name="UsbLockSettings__accessory_description">பொருந்தும் கார் கிட், டாக் (AOA); USB-C ஆடியோ அடாப்டர் அல்ல</string>
     <string name="UsbLockSettings__host_non_audio">ஆடியோ அல்லாத புறக்கருவிகள்</string>
-    <string name="UsbLockSettings__host_non_audio_description">டிரைவ், MIDI, கலப்பு ஆடியோ அடாப்டர்கள் மற்றும் Android அறிவிக்கும் பிற ஹோஸ்ட் சாதனங்கள். USB இணைப்பு அறிவிப்புகளிலிருந்து தனி ஹப்கள், வழக்கமான விசைப்பலகைகள், சுட்டிகளை Android வடிகட்டும்; தனி USB-C ஆடியோ அடாப்டர்களைத் தவிர்க்கும்; இயக்க முறைமை இயக்கிப் பாதிப்புச் சுரண்டல்கள் அல்லது பூட்டுக்கு முந்தைய உடனடி உள்ளீட்டைத் தடுக்க முடியாது.</string>
+    <string name="UsbLockSettings__host_non_audio_description">டிரைவ்கள், MIDI கருவிகள், கலப்பு அடாப்டர்கள் மற்றும் Android அறிவிக்கும் பிற ஹோஸ்ட் சாதனங்கள். தூய USB-C ஆடியோ அடாப்டர்களைத் தவிர்க்கும்; பெரும்பாலான ஹப்களையும் அடிப்படை விசைப்பலகை/சுட்டிகளையும் Android வடிகட்டும்.</string>
     <string name="UsbLockSettings__host_audio">ஆடியோ மட்டும் சாதனங்கள்</string>
     <string name="UsbLockSettings__host_audio_description">டிஜிட்டல் USB-C ஹெட்ஃபோன்கள், USB ஆடியோ அடாப்டர்கள். செயலற்ற அனலாக் அடாப்டர்களை Android அறிவிக்காது.</string>
     <string name="CollieSettings__protect_backup_key">காப்புப்பிரதி மீட்புக் குறியீட்டைப் பாதுகா</string>
     <string name="CollieSettings__protect_backup_key_description">மறைகுறியாக்கப்பட்ட காப்புப்பிரதிகளின் மீட்புக் குறியீட்டைக் காண அல்லது மாற்றத் தொலைபேசியின் திரைப் பூட்டு தேவை.</string>
     <string name="CollieSettings__recovery_pin_guard">மீட்பு மாற்றங்களுக்கு PIN தேவை</string>
-    <string name="CollieSettings__recovery_pin_guard_description">இச்செயலியில் PIN மாற்ற/அணைக்க மற்றும் இவ்வமைப்பை மாற்றத் தற்போதைய PIN தேவை. நினைவில் கொள்ளவும்: “PIN மறந்துவிட்டதா?” இச்சரிபார்ப்பைத் தாண்ட முடியாது. PIN அணைத்தால் இதுவும் அணையும். இது இச்செயலிக்கு மட்டுமே; நகலெடுத்த மீட்புச் சான்றுகள் சேவையில் நேரடியாகப் பயன்படும்.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">PIN மாற்றவோ அணைக்கவோ, இவ்வமைப்பை மாற்றவோ தற்போதைய PIN தேவை. “பின் மறந்துவிட்டீர்களா?” இச்சரிபார்ப்பைத் தாண்ட முடியாது. இச்செயலியை மட்டுமே பாதுகாக்கும்.</string>
     <string name="CollieSettings__labs">ஆய்வகம்</string>
     <string name="CollieSettings__labs_description">Signal-இன் பரிசோதனை அம்சங்களை முயலுங்கள். உருவாக்கத்தில் இவை மாறலாம்.</string>
     <string name="CollieSettings__story_archive">ஸ்டோரி காப்பகம்</string>

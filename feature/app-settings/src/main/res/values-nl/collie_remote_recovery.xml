@@ -34,7 +34,7 @@
     <string name="RemoteRecoverySettings__remove_confirm_title">Koppeling verwijderen?</string>
     <string name="RemoteRecoverySettings__remove_confirm_body">Je computer kan Collie dan niet meer vergrendelen of de gegevens van Collie op deze telefoon wissen.</string>
     <string name="RemoteRecoverySettings__remove_confirm_action">Verwijderen</string>
-    <string name="RemoteRecoverySettings__delivery_note">Opdrachten komen aan zodra de telefoon online is. Collie Pack kan tonen dat een opdracht is verstuurd, maar niet dat de telefoon die heeft uitgevoerd. Een wisopdracht die je annuleert, kan nog ongeveer 6 uur worden uitgevoerd als die al was verstuurd.</string>
+    <string name="RemoteRecoverySettings__delivery_note">Opdrachten komen binnen zodra de telefoon online is. Collie Pack bevestigt verzending, niet uitvoering; een geannuleerde wisopdracht kan nog ongeveer 6 uur worden uitgevoerd als die al was verstuurd.</string>
     <string name="RemoteRecoverySettings__scan_instructions">Scan de code die Collie Pack toont onder Vergrendelen en wissen op afstand.</string>
     <string name="RemoteRecoverySettings__error_no_push">Stel eerst pushmeldingen in Collie in.</string>
     <string name="RemoteRecoverySettings__error_no_account">Registreer of koppel Signal eerst op deze telefoon.</string>

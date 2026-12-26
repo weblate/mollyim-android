@@ -12,9 +12,9 @@
     <string name="GroupPrivacySettings__selected_description">Tillåt bara att personerna i listan nedan lägger till dig. Alla andra kräver din granskning.</string>
     <string name="GroupPrivacySettings__ask">Fråga varje gång</string>
     <string name="GroupPrivacySettings__ask_description">Granska varje ny grupp du läggs till i innan du använder den på den här enheten.</string>
-    <string name="GroupPrivacySettings__local_scope">De här kontrollerna gäller bara den här Collie-installationen. De hindrar inte någon från att lägga till ditt konto i tjänsten och ändrar inte vad dina länkade enheter gör.</string>
-    <string name="GroupPrivacySettings__review_scope">Grupper som satts på vänt för granskning förblir på vänt när du ändrar den här inställningen. Öppna gruppen för att granska den. Inbjudningar som redan kräver att du accepterar kräver fortfarande ditt godkännande, även från någon du väljer.</string>
-    <string name="GroupPrivacySettings__contacts_permission">Kontaktåtkomst är av. Collie kan inte verifiera vilka som är sparade på den här enheten, så nya grupper du läggs till i kräver din granskning. Du kan tillåta kontaktåtkomst i Androids appbehörigheter.</string>
+    <string name="GroupPrivacySettings__local_scope">Gäller bara Collie på den här enheten, inte länkade enheter.</string>
+    <string name="GroupPrivacySettings__review_scope">Grupper som redan satts på vänt förblir på vänt tills du granskar dem. Signal-inbjudningar som kräver Acceptera behöver fortfarande ditt godkännande.</string>
+    <string name="GroupPrivacySettings__contacts_permission">Kontaktåtkomst är av, så alla nya tillägg behöver granskas. Aktivera den i Androids appbehörigheter för att använda det här alternativet.</string>
     <string name="GroupPrivacySettings__unknown_actor">Om Collie inte kan identifiera vem som lade till dig behöver gruppen granskas. Att välja någon åsidosätter aldrig blockering.</string>
     <string name="GroupPrivacySettings__chosen_people">Valda personer</string>
     <string name="GroupPrivacySettings__choose_people">Välj personer</string>

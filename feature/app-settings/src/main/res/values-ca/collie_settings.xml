@@ -6,9 +6,9 @@
     <string name="CollieSettings__swipe_to_archive_description">Llisca un xat a la llista de xats per moure\'l a Xats arxivats.</string>
     <string name="CollieSettings__hardening">Seguretat reforçada</string>
     <string name="CollieSettings__isolate_media_decoding">Aïlla la descodificació multimèdia</string>
-    <string name="CollieSettings__isolate_media_decoding_description">Descodifica imatges estàtiques en un procés aïllat fora de l\'app principal. Cobreix miniatures, avatars i previsualitzacions de Glide, amb un petit retard en la primera càrrega. Les previsualitzacions HEIC i AVIF no carreguen mentre està activat; el zoom a pantalla completa, les animacions i el vídeo o àudio continuen fent servir els descodificadors estàndard.</string>
+    <string name="CollieSettings__isolate_media_decoding_description">Descodifica previsualitzacions d\'imatges estàtiques i avatars en un procés aïllat. Afegeix un petit retard inicial; les previsualitzacions HEIC/AVIF no es carreguen, i el zoom a pantalla completa, les animacions, l\'àudio i el vídeo usen descodificadors estàndard.</string>
     <string name="CollieSettings__deleted_message_cleanup">Neteja les dades de missatges esborrats</string>
-    <string name="CollieSettings__deleted_message_cleanup_description">Neteja més aviat la base de dades de xats d\'aquest dispositiu després d\'esborrar o caducar missatges. Això no garanteix l\'eliminació total ni suprimeix còpies en altres dispositius o còpies de seguretat existents.</string>
+    <string name="CollieSettings__deleted_message_cleanup_description">Buida el registre de la base de dades local i l’índex de cerca de Collie poc després que els missatges s’esborrin o caduquin, perquè les dades xifrades restants no es mantinguin fins que se sobreescriguin. No afecta les còpies de seguretat existents ni altres dispositius.</string>
     <string name="UsbLockSettings__title">Bloqueig USB</string>
     <string name="UsbLockSettings__summary">Tria quines connexions USB bloquegen Collie.</string>
     <string name="UsbLockSettings__description">Selecciona els esdeveniments que han de bloquejar Collie quan s\'iniciïn. Deixa totes les opcions desmarcades per desactivar el bloqueig USB. Android pot informar de diversos esdeveniments per un sol cable i la compatibilitat varia segons el dispositiu.</string>
@@ -51,13 +51,13 @@
     <string name="UsbLockSettings__accessory">Accessori USB</string>
     <string name="UsbLockSettings__accessory_description">Bases i kits de cotxe compatibles (AOA); no adaptadors d\'àudio USB-C</string>
     <string name="UsbLockSettings__host_non_audio">Perifèrics no d\'àudio</string>
-    <string name="UsbLockSettings__host_non_audio_description">Unitats, equips MIDI, adaptadors d\'àudio mixtos i altres dispositius amfitrió que informi Android. Android filtra concentradors independents i teclats o ratolins estàndard; omet adaptadors d\'àudio USB-C purs i no pot evitar vulnerabilitats de controladors del sistema ni entrada instantània abans del bloqueig.</string>
+    <string name="UsbLockSettings__host_non_audio_description">Unitats, equips MIDI, adaptadors mixtos i altres dispositius amfitrió que informi Android. Exclou els adaptadors d\'àudio USB-C purs; Android filtra la majoria de concentradors i teclats/ratolins bàsics.</string>
     <string name="UsbLockSettings__host_audio">Dispositius només d\'àudio</string>
     <string name="UsbLockSettings__host_audio_description">Auriculars USB-C digitals i adaptadors d\'àudio USB. Android no informa dels adaptadors analògics passius.</string>
     <string name="CollieSettings__protect_backup_key">Protegeix la clau de recuperació</string>
     <string name="CollieSettings__protect_backup_key_description">Demana el bloqueig de pantalla del telèfon per veure o canviar la clau de recuperació de les còpies encriptades.</string>
     <string name="CollieSettings__recovery_pin_guard">Demana PIN per a canvis de recuperació</string>
-    <string name="CollieSettings__recovery_pin_guard_description">Demana el PIN actual per canviar-lo o desactivar-lo en aquesta app, i per activar o desactivar aquest ajust. Recorda el PIN: «He oblidat el PIN» no pot saltar aquesta comprovació. Desactivar el PIN també desactiva aquest ajust. Només protegeix aquesta app; les credencials copiades encara es poden usar directament amb el servei.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">Demana el PIN actual per canviar-lo o desactivar-lo, o per commutar aquest ajust. «Heu oblidat el PIN?» no pot saltar aquesta comprovació. Només protegeix aquesta app.</string>
     <string name="CollieSettings__labs">Laboratori</string>
     <string name="CollieSettings__labs_description">Prova funcions experimentals de Signal. Poden canviar a mesura que es desenvolupin.</string>
     <string name="CollieSettings__story_archive">Arxiu d\'històries</string>

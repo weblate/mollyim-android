@@ -34,7 +34,7 @@
     <string name="RemoteRecoverySettings__remove_confirm_title">Usunąć parowanie?</string>
     <string name="RemoteRecoverySettings__remove_confirm_body">Komputer nie będzie już mógł zablokować Collie ani wymazać jego danych na tym telefonie.</string>
     <string name="RemoteRecoverySettings__remove_confirm_action">Usuń</string>
-    <string name="RemoteRecoverySettings__delivery_note">Polecenia docierają, gdy telefon jest online. Collie Pack może pokazać, że polecenie zostało wysłane, ale nie to, że telefon je wykonał. Anulowane wymazywanie może nadal się wykonać przez ok. 6 godzin, jeśli zostało już wysłane.</string>
+    <string name="RemoteRecoverySettings__delivery_note">Polecenia docierają, gdy telefon jest online. Collie Pack potwierdza wysłanie, nie wykonanie; anulowane wymazywanie może nadal się wykonać przez około 6 godzin, jeśli zostało już wysłane.</string>
     <string name="RemoteRecoverySettings__scan_instructions">Zeskanuj kod wyświetlany w Collie Pack w sekcji Zdalna blokada i wymazywanie.</string>
     <string name="RemoteRecoverySettings__error_no_push">Najpierw skonfiguruj powiadomienia push w Collie.</string>
     <string name="RemoteRecoverySettings__error_no_account">Najpierw zarejestruj lub połącz Signal na tym telefonie.</string>

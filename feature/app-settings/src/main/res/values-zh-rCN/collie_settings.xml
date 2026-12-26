@@ -6,9 +6,9 @@
     <string name="CollieSettings__swipe_to_archive_description">在聊天列表中滑动聊天即可将其移至“已存档聊天”。</string>
     <string name="CollieSettings__hardening">安全强化</string>
     <string name="CollieSettings__isolate_media_decoding">隔离媒体解码</string>
-    <string name="CollieSettings__isolate_media_decoding_description">在主应用之外的独立沙盒进程中解码静态图片，覆盖聊天缩略图、头像和 Glide 图片预览，首次加载会有轻微延迟。开启期间不会加载 HEIC 和 AVIF 预览；全屏缩放、动图以及视频或音频播放仍使用标准解码器。</string>
+    <string name="CollieSettings__isolate_media_decoding_description">在隔离进程中解码静态图片预览和头像。首次加载会有轻微延迟；HEIC/AVIF 预览无法加载，全屏缩放、动画、音频和视频仍使用标准解码器。</string>
     <string name="CollieSettings__deleted_message_cleanup">清理已删除消息数据</string>
-    <string name="CollieSettings__deleted_message_cleanup_description">在消息删除或过期后更快地清理此设备的聊天数据库。这不保证彻底擦除，也不会移除现有备份或其他设备中的副本。</string>
+    <string name="CollieSettings__deleted_message_cleanup_description">在消息删除或过期后尽快清理 Collie 的本地数据库日志和搜索索引，避免残留的加密数据一直保留到被覆盖。不影响现有备份或其他设备。</string>
     <string name="UsbLockSettings__title">USB 锁定</string>
     <string name="UsbLockSettings__summary">选择哪些 USB 连接会锁定 Collie。</string>
     <string name="UsbLockSettings__description">选择开始时应锁定 Collie 的事件。全部取消勾选即可关闭 USB 锁定。Android 可能会为同一根线缆报告多个事件，不同设备的支持情况可能有所不同。</string>
@@ -51,13 +51,13 @@
     <string name="UsbLockSettings__accessory">USB 配件</string>
     <string name="UsbLockSettings__accessory_description">兼容的车载套件和扩展坞（AOA）；不包括 USB-C 音频转接器</string>
     <string name="UsbLockSettings__host_non_audio">非音频外设</string>
-    <string name="UsbLockSettings__host_non_audio_description">存储盘、MIDI 设备、混合音频转接器及 Android 报告的其他主机设备。Android 会从 USB 接入广播中过滤独立集线器和标准启动键盘或鼠标；跳过纯 USB-C 音频转接器，且无法阻止操作系统驱动漏洞或锁定前的即时输入。</string>
+    <string name="UsbLockSettings__host_non_audio_description">存储盘、MIDI 设备、混合转接器及 Android 报告的其他主机设备。排除纯 USB-C 音频转接器；Android 会过滤大多数集线器和基础键盘/鼠标。</string>
     <string name="UsbLockSettings__host_audio">纯音频设备</string>
     <string name="UsbLockSettings__host_audio_description">数字 USB-C 耳机和 USB 音频转接器。Android 不会报告无源模拟转接器。</string>
     <string name="CollieSettings__protect_backup_key">保护备份恢复密钥</string>
     <string name="CollieSettings__protect_backup_key_description">查看或更改加密备份所用的恢复密钥时，需要验证手机锁屏。</string>
     <string name="CollieSettings__recovery_pin_guard">更改恢复设置时需要 PIN 码</string>
-    <string name="CollieSettings__recovery_pin_guard_description">在本应用中更改或关闭 PIN 码以及开关此设置时，需要输入当前 PIN 码。请牢记您的 PIN 码：“忘记 PIN 码”无法绕过此检查。关闭 PIN 码也会同时关闭此设置。此功能仅保护本应用；已复制的恢复凭证仍可直接在服务端使用。</string>
+    <string name="CollieSettings__recovery_pin_guard_description">更改或关闭 PIN 码以及开关此设置时需要输入当前 PIN 码。“忘记 PIN 码”无法绕过此检查。仅保护本应用。</string>
     <string name="CollieSettings__labs">实验室</string>
     <string name="CollieSettings__labs_description">体验来自 Signal 的实验性功能。这些功能可能会在开发过程中发生变化。</string>
     <string name="CollieSettings__story_archive">动态存档</string>

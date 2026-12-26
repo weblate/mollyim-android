@@ -6,9 +6,9 @@
     <string name="CollieSettings__swipe_to_archive_description">チャット一覧でチャットをスワイプして「アーカイブ済みのチャット」に移動します。</string>
     <string name="CollieSettings__hardening">セキュリティ強化</string>
     <string name="CollieSettings__isolate_media_decoding">メディアデコードの分離</string>
-    <string name="CollieSettings__isolate_media_decoding_description">静止画をメインアプリ外の分離サンドボックスプロセスでデコードします。チャットのサムネイル、アバター、Glide画像プレビューが対象で、初回読み込みが少し遅くなります。有効中はHEICとAVIFのプレビューは読み込まれず、全画面ズーム、アニメーション、動画・音声の再生には標準デコーダーが使われます。</string>
+    <string name="CollieSettings__isolate_media_decoding_description">静止画のプレビューとアバターを分離されたプロセスでデコードします。初回読み込みが少し遅くなります。HEIC/AVIFプレビューは読み込まれず、全画面ズーム、アニメーション、音声、動画は引き続き標準デコーダーを使います。</string>
     <string name="CollieSettings__deleted_message_cleanup">消去済みメッセージのデータを整理</string>
-    <string name="CollieSettings__deleted_message_cleanup_description">メッセージの消去や期限切れのあと、この端末のチャットデータベースを早めに整理します。完全な消去は保証されず、既存のバックアップや他の端末のコピーは削除されません。</string>
+    <string name="CollieSettings__deleted_message_cleanup_description">メッセージの削除や期限切れの直後にCollieのローカルデータベースログと検索インデックスを整理し、残った暗号化データが上書きされるまで保持されないようにします。既存のバックアップや他の端末には影響しません。</string>
     <string name="UsbLockSettings__title">USBロック</string>
     <string name="UsbLockSettings__summary">CollieをロックするUSB接続を選択します。</string>
     <string name="UsbLockSettings__description">開始時にCollieをロックするイベントを選択してください。すべて未チェックにするとUSBロックは無効になります。Androidは1本のケーブルで複数のイベントを通知することがあり、対応状況は端末によって異なります。</string>
@@ -51,13 +51,13 @@
     <string name="UsbLockSettings__accessory">USBアクセサリ</string>
     <string name="UsbLockSettings__accessory_description">対応カーキット・ドック（AOA）。USB-Cオーディオアダプタは対象外</string>
     <string name="UsbLockSettings__host_non_audio">非オーディオ周辺機器</string>
-    <string name="UsbLockSettings__host_non_audio_description">Androidが通知するストレージ、MIDI機器、複合オーディオアダプタなどのホスト機器。単体ハブや標準のキーボード・マウスはAndroidのUSB接続通知から除外されます。USB-Cオーディオ専用アダプタも除外され、OSドライバの脆弱性やロック前の即時入力は防げません。</string>
+    <string name="UsbLockSettings__host_non_audio_description">Androidが通知するストレージ、MIDI機器、複合アダプタなどのホスト機器。USB-Cオーディオ専用アダプタは除外されます。Androidはほとんどのハブや基本的なキーボード・マウスを除外します。</string>
     <string name="UsbLockSettings__host_audio">オーディオ専用機器</string>
     <string name="UsbLockSettings__host_audio_description">デジタルUSB-CヘッドフォンやUSBオーディオアダプタ。パッシブなアナログアダプタはAndroidに通知されません。</string>
     <string name="CollieSettings__protect_backup_key">バックアップの回復キーを保護</string>
     <string name="CollieSettings__protect_backup_key_description">暗号化バックアップで使う回復キーの表示や変更に端末認証を必須にします。</string>
     <string name="CollieSettings__recovery_pin_guard">回復設定の変更にPINを必須にする</string>
-    <string name="CollieSettings__recovery_pin_guard_description">このアプリでのPIN変更・無効化、およびこの設定の切り替えに現在のPINを必須にします。PINを忘れないでください。「PINを忘れた場合」ではこの確認を回避できません。PINを無効にするとこの設定も無効になります。保護はこのアプリ内のみで、コピー済みの回復情報はサービスで直接使えます。</string>
+    <string name="CollieSettings__recovery_pin_guard_description">PINの変更・無効化やこの設定の切り替えに現在のPINを必須にします。「PINを忘れた場合」ではこの確認を回避できません。このアプリのみを保護します。</string>
     <string name="CollieSettings__labs">ラボ</string>
     <string name="CollieSettings__labs_description">Signalの実験的な機能を試せます。開発状況によって変更される場合があります。</string>
     <string name="CollieSettings__story_archive">ストーリーアーカイブ</string>
