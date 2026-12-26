@@ -109,12 +109,13 @@ object ConnectedDeviceNotificationBridge {
     try {
       val manager = ServiceUtil.getNotificationManager(context)
       for (posted in manager.activeNotifications) {
+        // Both failure ID ranges also carry neutral verification prompts. Only the marker
+        // identifies a story failure that may include a sender name or avatar.
         val reminderOrStory = posted.id in NotificationIds.UNREAD_REMINDER until NotificationIds.STORY_THREAD ||
-          posted.id >= NotificationIds.STORY_MESSAGE_DELIVERY_FAILURE ||
           posted.notification.extras?.getBoolean(EXTRA_STORY_FAILURE) == true
         val message = includeGroup && posted.notification.group == DefaultMessageNotifier.NOTIFICATION_GROUP
-        // Generic failures and verification prompts are outside the group a refresh rebuilds.
-        val failure = includeDeliveryFailures && posted.id in NotificationIds.MESSAGE_DELIVERY_FAILURE until NotificationIds.UNREAD_REMINDER
+        val failure = includeDeliveryFailures && (posted.id in NotificationIds.MESSAGE_DELIVERY_FAILURE until NotificationIds.UNREAD_REMINDER ||
+          posted.id >= NotificationIds.STORY_MESSAGE_DELIVERY_FAILURE)
         if (reminderOrStory || message || failure) {
           manager.cancel(posted.tag, posted.id)
         }

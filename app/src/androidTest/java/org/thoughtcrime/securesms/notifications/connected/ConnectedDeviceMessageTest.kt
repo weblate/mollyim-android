@@ -179,10 +179,13 @@ class ConnectedDeviceMessageTest {
     val manager = ServiceUtil.getNotificationManager(context)
     val reminder = NotificationIds.getNotificationIdForUnreadReminder(threadId)
     val story = NotificationIds.getNotificationIdForMessageDeliveryFailed(conversationId)
-    val verification = NotificationIds.getNotificationIdForMessageDeliveryFailed(ConversationId.forConversation(threadId + 1))
+    val verification = setOf(
+      NotificationIds.getNotificationIdForMessageDeliveryFailed(ConversationId.forConversation(threadId + 1)),
+      NotificationIds.getNotificationIdForMessageDeliveryFailed(ConversationId(threadId, groupStoryId = 42L))
+    )
     val message = NotificationIds.getNotificationIdForThread(conversationId)
-    val call = NotificationIds.WEBRTC_CALL_RINGING
-    val testIds = setOf(reminder, story, message, verification, call)
+    val keep = verification + NotificationIds.WEBRTC_CALL_RINGING
+    val testIds = keep + setOf(reminder, story, message)
     val tag = "test-connected-privacy"
     fun posted() = manager.activeNotifications.filter { it.tag == tag }.map { it.id }.toSet()
     val wasAutoLock = ScreenLockController.autoLock
@@ -194,7 +197,7 @@ class ConnectedDeviceMessageTest {
           .setSmallIcon(R.drawable.ic_notification)
           .setSilent(true)
           .setGroup(if (id == message) DefaultMessageNotifier.NOTIFICATION_GROUP else null)
-          .setContentText(if (id == verification) context.getString(R.string.MessageNotifier_verify_to_continue_messaging_on_signal) else "Synthetic notification")
+          .setContentText(if (id in verification) context.getString(R.string.MessageNotifier_verify_to_continue_messaging_on_signal) else "Synthetic notification")
           .build()
         if (id == story) notification.extras.putBoolean(ConnectedDeviceNotificationBridge.EXTRA_STORY_FAILURE, true)
         manager.notify(tag, id, notification)
@@ -205,7 +208,7 @@ class ConnectedDeviceMessageTest {
       ScreenLockController.enableAutoLock(true)
       assertEquals(!CollieFlags.androidAuto, previous.isCurrent())
       if (CollieFlags.androidAuto) {
-        await { posted() == setOf(call, verification) }
+        await { posted() == keep }
       } else {
         assertEquals(testIds, posted())
       }
