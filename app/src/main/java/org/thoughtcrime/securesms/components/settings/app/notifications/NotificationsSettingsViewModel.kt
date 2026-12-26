@@ -126,6 +126,8 @@ class NotificationsSettingsViewModel : ViewModel(), RecipientForeverObserver {
 
   fun setMessageNotificationPrivacy(preference: String) {
     SignalStore.settings.messageNotificationsPrivacy = NotificationPrivacyPreference(preference)
+    SignalStore.collieSetup.notificationPrivacyChosen = true
+    org.thoughtcrime.securesms.main.setup.SetupStatusRepository.refresh()
     refresh()
   }
 

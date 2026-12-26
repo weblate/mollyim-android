@@ -22,6 +22,7 @@ import org.thoughtcrime.securesms.keyvalue.SettingsValues.NotificationDeliveryMe
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.notifications.NotificationChannels
 import org.thoughtcrime.securesms.notifications.SlowNotificationHeuristics
+import org.thoughtcrime.securesms.preferences.widgets.NotificationPrivacyPreference
 import org.thoughtcrime.securesms.util.PowerManagerCompat
 import kotlin.time.Duration.Companion.days
 
@@ -43,6 +44,7 @@ object SetupStatusRepository {
   /** Facts the checklist rows show next to their titles. */
   data class Details(
     val delivery: Delivery = Delivery.WEBSOCKET,
+    val notificationPrivacy: NotificationPrivacyPreference = NotificationPrivacyPreference("all"),
     val pushTestResult: PushHealth.Hop? = null,
     val pushTestAtSeconds: Long = 0,
     val lastUpdateCheckMs: Long = 0,
@@ -139,6 +141,8 @@ object SetupStatusRepository {
 
     val inputs = SetupInputs(
       notificationsEnabled = notificationsEnabled,
+      messageNotificationsActive = SignalStore.settings.isMessageNotificationsEnabled && systemAllowsNotifications,
+      notificationPrivacyChosen = values.notificationPrivacyChosen,
       delivery = delivery,
       deliveryChosen = SignalStore.settings.hasChosenNotificationMethod,
       unifiedPushReady = unifiedPushEnabled && distributorActive && !health.fallback,
@@ -160,6 +164,7 @@ object SetupStatusRepository {
     forgetSettledChoices(inputs)
     val details = Details(
       delivery = delivery,
+      notificationPrivacy = SignalStore.settings.messageNotificationsPrivacy,
       pushTestResult = PushHealth.Hop.fromCode(health.lastResult),
       pushTestAtSeconds = health.lastResultAt,
       lastUpdateCheckMs = SignalStore.apkUpdate.lastSuccessfulCheck,
@@ -175,6 +180,7 @@ object SetupStatusRepository {
     val values = SignalStore.collieSetup
     val enabled = mapOf(
       SetupItem.NOTIFICATIONS to inputs.notificationsEnabled,
+      SetupItem.NOTIFICATION_PRIVACY to inputs.notificationPrivacyChosen,
       SetupItem.BATTERY to inputs.batteryUnrestricted,
       SetupItem.UPDATE_CHECKS to inputs.updateChecksEnabled,
       SetupItem.BACKUPS to inputs.backupsEnabled

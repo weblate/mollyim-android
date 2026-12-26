@@ -187,4 +187,21 @@ class SetupRulesTest {
     assertTrue(state.remaining.isEmpty())
     assertEquals(SetupItem.BACKUPS, state.orderedRows().first().item)
   }
+
+  @Test
+  fun `notification privacy appears only when notifications are enabled and never raises a problem`() {
+    assertNull(statusOf(SetupItem.NOTIFICATION_PRIVACY, ready.copy(notificationsEnabled = false, notificationPrivacyChosen = false)))
+    assertNull(statusOf(SetupItem.NOTIFICATION_PRIVACY, ready.copy(notificationsEnabled = true, messageNotificationsActive = false, notificationPrivacyChosen = false)))
+
+    val pending = ready.copy(notificationsEnabled = true, notificationPrivacyChosen = false)
+    assertEquals(ItemStatus.TODO, statusOf(SetupItem.NOTIFICATION_PRIVACY, pending))
+    assertNull(SetupRules.problem(pending))
+    assertEquals(StatusLine.Setup(1), SetupRules.evaluate(pending).statusLine)
+
+    val declined = pending.copy(choices = mapOf(SetupItem.NOTIFICATION_PRIVACY to SetupChoice.DECLINED))
+    assertEquals(ItemStatus.SKIPPED, statusOf(SetupItem.NOTIFICATION_PRIVACY, declined))
+    assertEquals(StatusLine.None, SetupRules.evaluate(declined).statusLine)
+
+    assertEquals(ItemStatus.DONE, statusOf(SetupItem.NOTIFICATION_PRIVACY, ready.copy(notificationPrivacyChosen = true)))
+  }
 }
