@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Donate to Collie screen, and the reminder that opens it -->
+    <string name="CollieDonate__github_url" translatable="false">https://github.com/sponsors/0cwa</string>
+    <string name="CollieDonate__liberapay_url" translatable="false">https://liberapay.com/Collie/donate</string>
+    <string name="CollieDonate__monero_url" translatable="false">https://collie.im/#donate-title</string>
+
+    <string name="CollieDonate__title">Donate to Collie</string>
+    <!-- Shown under a large number, e.g. 111 / improvements since November 2026. The placeholder is a month and year. -->
+    <plurals name="CollieDonate__improvements_since">
+        <item quantity="one">improvement since %1$s</item>
+        <item quantity="other">improvements since %1$s</item>
+    </plurals>
+    <!-- Collie's developer, Kaia, is speaking. -->
+    <string name="CollieDonate__letter">Hi, I’m Kaia. I use Collie every day, and I’ve worked on it more than full time since November 2026.</string>
+
+    <!-- The placeholder is an amount of money, e.g. $3 -->
+    <string name="CollieDonate__covers_part_of_a_day">%1$s covers over half a day of development tools</string>
+    <!-- The first placeholder is an amount of money, e.g. $10. The second is a number of days. -->
+    <plurals name="CollieDonate__covers_days">
+        <item quantity="one">%1$s covers a full day of development tools</item>
+        <item quantity="other">%1$s covers %2$d days of development tools</item>
+    </plurals>
+    <!-- The placeholder is an amount of money, e.g. $150. Kaia is speaking. -->
+    <string name="CollieDonate__monthly_cost">The tools cost about %1$s a month, before any pay for my time.</string>
+
+    <string name="CollieDonate__monthly">Monthly</string>
+    <string name="CollieDonate__once">Once</string>
+    <!-- The placeholder is an amount of money, e.g. $5 -->
+    <string name="CollieDonate__give_monthly">Give %1$s a month</string>
+    <string name="CollieDonate__give_once">Give %1$s once</string>
+    <string name="CollieDonate__github_details">GitHub Sponsors: no fees, account needed</string>
+    <string name="CollieDonate__liberapay_details">Liberapay: card, bank or PayPal</string>
+    <string name="CollieDonate__send_monero">Send Monero</string>
+    <string name="CollieDonate__monero_details">Any amount, no account</string>
+    <string name="CollieDonate__stays_free">Collie stays free, with every feature, either way.</string>
+
+    <!-- Shown when the person comes back from the browser -->
+    <string name="CollieDonate__did_you_donate">Did you donate?</string>
+    <string name="CollieDonate__did_you_donate_body">Payment happens outside Collie, so the app can’t tell. If you did, we’ll take your word for it and stop asking.</string>
+    <string name="CollieDonate__i_donated">I donated</string>
+    <string name="CollieDonate__not_this_time">Not this time</string>
+    <string name="CollieDonate__thank_you">Thank you!</string>
+    <string name="CollieDonate__thank_you_body">That really helps. We’ll stop asking.</string>
+    <string name="CollieDonate__done">Done</string>
+
+    <!-- Title of the reminder in the chat list. The placeholders are a number, and a month and year. -->
+    <plurals name="CollieDonate__reminder_title">
+        <item quantity="one">%1$d improvement since %2$s</item>
+        <item quantity="other">%1$d improvements since %2$s</item>
+    </plurals>
+    <!-- The placeholder is an amount of money, e.g. $5 -->
+    <string name="CollieDonate__reminder_body">Collie is free. If it’s useful to you, %1$s covers a day of development tools.</string>
+</resources>
