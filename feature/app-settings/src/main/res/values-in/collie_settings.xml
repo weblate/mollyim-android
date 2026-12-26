@@ -8,7 +8,7 @@
     <string name="CollieSettings__isolate_media_decoding">Isolasi dekode media</string>
     <string name="CollieSettings__isolate_media_decoding_description">Dekode gambar diam di proses sandbox terisolasi di luar aplikasi utama. Mencakup gambar mini obrolan, avatar, dan pratinjau gambar Glide, dengan sedikit jeda saat pertama kali dimuat. Pratinjau HEIC dan AVIF tidak dimuat saat aktif; perbesaran layar penuh, animasi, serta pemutaran video atau audio tetap memakai dekoder standar.</string>
     <string name="CollieSettings__deleted_message_cleanup">Bersihkan data pesan terhapus</string>
-    <string name="CollieSettings__deleted_message_cleanup_description">Bersihkan basis data obrolan perangkat ini lebih cepat setelah pesan dihapus atau kedaluwarsa. Ini tidak menjamin penghapusan permanen atau menghapus salinan dari cadangan yang ada maupun perangkat lain.</string>
+    <string name="CollieSettings__deleted_message_cleanup_description">Kosongkan log basis data lokal dan indeks pencarian Collie segera setelah pesan dihapus atau kedaluwarsa, agar sisa data terenkripsi tidak tersimpan hingga tertimpa. Tidak memengaruhi cadangan yang ada atau perangkat lain.</string>
     <string name="UsbLockSettings__title">Kunci USB</string>
     <string name="UsbLockSettings__summary">Pilih koneksi USB mana yang mengunci Collie.</string>
     <string name="UsbLockSettings__description">Pilih kejadian yang harus mengunci Collie saat dimulai. Kosongkan semua opsi untuk mematikan kunci USB. Android dapat melaporkan beberapa kejadian untuk satu kabel, dan dukungan bervariasi per perangkat.</string>

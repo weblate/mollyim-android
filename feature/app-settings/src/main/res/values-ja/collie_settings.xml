@@ -8,7 +8,7 @@
     <string name="CollieSettings__isolate_media_decoding">メディアデコードの分離</string>
     <string name="CollieSettings__isolate_media_decoding_description">静止画をメインアプリ外の分離サンドボックスプロセスでデコードします。チャットのサムネイル、アバター、Glide画像プレビューが対象で、初回読み込みが少し遅くなります。有効中はHEICとAVIFのプレビューは読み込まれず、全画面ズーム、アニメーション、動画・音声の再生には標準デコーダーが使われます。</string>
     <string name="CollieSettings__deleted_message_cleanup">消去済みメッセージのデータを整理</string>
-    <string name="CollieSettings__deleted_message_cleanup_description">メッセージの消去や期限切れのあと、この端末のチャットデータベースを早めに整理します。完全な消去は保証されず、既存のバックアップや他の端末のコピーは削除されません。</string>
+    <string name="CollieSettings__deleted_message_cleanup_description">メッセージの削除や期限切れの直後にCollieのローカルデータベースログと検索インデックスを整理し、残った暗号化データが上書きされるまで保持されないようにします。既存のバックアップや他の端末には影響しません。</string>
     <string name="UsbLockSettings__title">USBロック</string>
     <string name="UsbLockSettings__summary">CollieをロックするUSB接続を選択します。</string>
     <string name="UsbLockSettings__description">開始時にCollieをロックするイベントを選択してください。すべて未チェックにするとUSBロックは無効になります。Androidは1本のケーブルで複数のイベントを通知することがあり、対応状況は端末によって異なります。</string>

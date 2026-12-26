@@ -8,7 +8,7 @@
     <string name="CollieSettings__isolate_media_decoding">Izolovat dekódování médií</string>
     <string name="CollieSettings__isolate_media_decoding_description">Dekóduje statické obrázky v izolovaném procesu mimo hlavní aplikaci. Týká se náhledů v chatu, avatarů a náhledů Glide, s malým zpožděním při prvním načtení. Náhledy HEIC a AVIF se při zapnutí nenačítají; přiblížení na celou obrazovku, animace a přehrávání videa či zvuku dál používají standardní dekodéry.</string>
     <string name="CollieSettings__deleted_message_cleanup">Vyčistit data smazaných zpráv</string>
-    <string name="CollieSettings__deleted_message_cleanup_description">Dříve vyčistí databázi chatů v tomto zařízení po smazání nebo vypršení zpráv. Nezaručuje to úplné vymazání ani neodstraní kopie z existujících záloh nebo jiných zařízení.</string>
+    <string name="CollieSettings__deleted_message_cleanup_description">Vyprázdní místní protokol databáze a vyhledávací index aplikace Collie krátce po smazání nebo vypršení zpráv, aby zbytková šifrovaná data nezůstávala až do přepsání. Nemá vliv na existující zálohy ani jiná zařízení.</string>
     <string name="UsbLockSettings__title">Zámek USB</string>
     <string name="UsbLockSettings__summary">Vyberte, která připojení USB zamknou Collie.</string>
     <string name="UsbLockSettings__description">Vyberte události, které mají zamknout Collie, když nastanou. Pokud nic nezaškrtnete, zámek USB se vypne. Android může pro jeden kabel nahlásit více událostí a podpora se liší podle zařízení.</string>

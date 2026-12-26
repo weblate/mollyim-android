@@ -8,7 +8,7 @@
     <string name="CollieSettings__isolate_media_decoding">Izoluj dekodowanie multimediów</string>
     <string name="CollieSettings__isolate_media_decoding_description">Dekoduj nieruchome obrazy w izolowanym procesie poza główną aplikacją. Obejmuje miniatury czatów, awatary i podglądy Glide, z niewielkim opóźnieniem przy pierwszym wczytaniu. Podglądy HEIC i AVIF nie wczytują się po włączeniu; pełnoekranowe powiększanie, animacje oraz odtwarzanie wideo i audio nadal używają zwykłych dekoderów.</string>
     <string name="CollieSettings__deleted_message_cleanup">Czyść dane usuniętych wiadomości</string>
-    <string name="CollieSettings__deleted_message_cleanup_description">Czyść bazę czatów na tym urządzeniu szybciej po usunięciu lub wygaśnięciu wiadomości. Nie gwarantuje to całkowitego wymazania ani nie usuwa kopii z istniejących kopii zapasowych lub innych urządzeń.</string>
+    <string name="CollieSettings__deleted_message_cleanup_description">Opróżniaj lokalny dziennik bazy danych i indeks wyszukiwania Collie wkrótce po usunięciu lub wygaśnięciu wiadomości, aby pozostałe zaszyfrowane dane nie były przechowywane do czasu nadpisania. Nie wpływa na istniejące kopie zapasowe ani inne urządzenia.</string>
     <string name="UsbLockSettings__title">Blokada USB</string>
     <string name="UsbLockSettings__summary">Wybierz, które połączenia USB blokują Collie.</string>
     <string name="UsbLockSettings__description">Zaznacz zdarzenia, które mają blokować Collie po ich rozpoczęciu. Odznacz wszystkie opcje, aby wyłączyć blokadę USB. Android może zgłaszać kilka zdarzeń dla jednego kabla, a obsługa zależy od urządzenia.</string>

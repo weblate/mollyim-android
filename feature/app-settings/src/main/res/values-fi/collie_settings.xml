@@ -8,7 +8,7 @@
     <string name="CollieSettings__isolate_media_decoding">Eristä median purku</string>
     <string name="CollieSettings__isolate_media_decoding_description">Pura liikkumattomat kuvat eristetyssä hiekkalaatikkoprosessissa pääsovelluksen ulkopuolella. Kattaa keskustelujen pikkukuvat, profiilikuvat ja Glide-kuvien esikatselut pienellä viiveellä ensimmäisellä latauksella. HEIC- ja AVIF-esikatselut eivät lataudu, kun tämä on käytössä; koko näytön zoomaus, animaatiot sekä video- ja äänitoisto käyttävät yhä tavallisia purkajia.</string>
     <string name="CollieSettings__deleted_message_cleanup">Siivoa poistettujen viestien tiedot</string>
-    <string name="CollieSettings__deleted_message_cleanup_description">Siivoa tämän laitteen keskustelutietokanta nopeammin viestien poiston tai vanhenemisen jälkeen. Tämä ei takaa tietojen täydellistä tuhoamista eikä poista kopioita olemassa olevista varmuuskopioista tai muista laitteista.</string>
+    <string name="CollieSettings__deleted_message_cleanup_description">Tyhjennä Collien paikallisen tietokannan loki ja hakuindeksi pian viestien poiston tai vanhenemisen jälkeen, jotta jäljelle jääneet salatut tiedot eivät säily ylikirjoitukseen saakka. Ei vaikuta olemassa oleviin varmuuskopioihin tai muihin laitteisiin.</string>
     <string name="UsbLockSettings__title">USB-lukitus</string>
     <string name="UsbLockSettings__summary">Valitse, mitkä USB-yhteydet lukitsevat Collien.</string>
     <string name="UsbLockSettings__description">Valitse tapahtumat, joiden alkaessa Collie lukitaan. Jätä kaikki valinnat pois poistaaksesi USB-lukituksen käytöstä. Android voi ilmoittaa yhdestä kaapelista useita tapahtumia, ja tuki vaihtelee laitteittain.</string>

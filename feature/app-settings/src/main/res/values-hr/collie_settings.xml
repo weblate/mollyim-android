@@ -8,7 +8,7 @@
     <string name="CollieSettings__isolate_media_decoding">Izoliraj dekodiranje medija</string>
     <string name="CollieSettings__isolate_media_decoding_description">Dekodira statične slike u izoliranom procesu izvan glavne aplikacije. Pokriva sličice, avatare i Glide preglede uz kratku odgodu pri prvom učitavanju. HEIC i AVIF pregledi ne učitavaju se dok je uključeno; uvećanje preko cijelog zaslona, animacije i reprodukcija videa ili zvuka i dalje koriste standardne dekodere.</string>
     <string name="CollieSettings__deleted_message_cleanup">Čisti podatke izbrisanih poruka</string>
-    <string name="CollieSettings__deleted_message_cleanup_description">Čisti bazu podataka razgovora ovog uređaja brže nakon brisanja ili isteka poruka. To ne jamči brisanje niti uklanja kopije iz postojećih sigurnosnih kopija ili s drugih uređaja.</string>
+    <string name="CollieSettings__deleted_message_cleanup_description">Isprazni lokalni zapisnik baze podataka i indeks pretraživanja aplikacije Collie ubrzo nakon brisanja ili isteka poruka, tako da preostali šifrirani podaci ne ostaju dok se ne prepišu. Ne utječe na postojeće sigurnosne kopije ni druge uređaje.</string>
     <string name="UsbLockSettings__title">USB zaključavanje</string>
     <string name="UsbLockSettings__summary">Odaberite koje USB veze zaključavaju Collie.</string>
     <string name="UsbLockSettings__description">Odaberite događaje koji trebaju zaključati Collie kad započnu. Ostavite sve neoznačeno za isključivanje USB zaključavanja. Android može prijaviti više događaja za jedan kabel, a podrška ovisi o uređaju.</string>

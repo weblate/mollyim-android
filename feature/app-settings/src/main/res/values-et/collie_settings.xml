@@ -8,7 +8,7 @@
     <string name="CollieSettings__isolate_media_decoding">Eralda meedia dekodeerimine</string>
     <string name="CollieSettings__isolate_media_decoding_description">Dekodeeri staatilised pildid eraldatud liivakastiprotsessis väljaspool põhirakendust. Hõlmab vestluste pisipilte, avatare ja Glide’i pildi eelvaateid väikese viivitusega esmasel laadimisel. HEIC- ja AVIF-eelvaateid ei laadita, kui see on sisse lülitatud; täisekraani suum, animatsioonid ning video või heli taasesitus kasutavad endiselt tavalisi dekoodereid.</string>
     <string name="CollieSettings__deleted_message_cleanup">Puhasta kustutatud sõnumite andmed</string>
-    <string name="CollieSettings__deleted_message_cleanup_description">Puhasta selle seadme vestluste andmebaas kiiremini pärast sõnumite kustutamist või aegumist. See ei taga täielikku kustutamist ega eemalda koopiaid olemasolevatest varukoopiatest või teistest seadmetest.</string>
+    <string name="CollieSettings__deleted_message_cleanup_description">Tühjenda Collie kohaliku andmebaasi logi ja otsinguindeks varsti pärast sõnumite kustutamist või aegumist, et allesjäänud krüpteeritud andmeid ei hoitaks ülekirjutamiseni. Ei mõjuta olemasolevaid varukoopiaid ega teisi seadmeid.</string>
     <string name="UsbLockSettings__title">USB-lukk</string>
     <string name="UsbLockSettings__summary">Vali, millised USB-ühendused lukustavad Collie.</string>
     <string name="UsbLockSettings__description">Vali sündmused, mis peaksid käivitudes Collie lukustama. USB-luku väljalülitamiseks jäta kõik valikud märkimata. Android võib ühe kaabli kohta teatada mitmest sündmusest ja tugi erineb seadmeti.</string>

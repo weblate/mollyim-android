@@ -8,7 +8,7 @@
     <string name="CollieSettings__isolate_media_decoding">בידוד פענוח מדיה</string>
     <string name="CollieSettings__isolate_media_decoding_description">פענוח תמונות סטטיות בתהליך מבודד (sandbox) מחוץ לאפליקציה הראשית. כולל תמונות ממוזערות בצ׳אטים, אווטארים ותצוגות מקדימות של Glide, עם השהיה קצרה בטעינה הראשונה. תצוגות מקדימות של HEIC ו־AVIF אינן נטענות כשהגדרה זו פועלת; זום במסך מלא, אנימציות והשמעת וידאו או שמע ממשיכים להשתמש במפענחים הרגילים.</string>
     <string name="CollieSettings__deleted_message_cleanup">ניקוי נתוני הודעות שנמחקו</string>
-    <string name="CollieSettings__deleted_message_cleanup_description">ניקוי מסד הנתונים של הצ׳אטים במכשיר הזה מוקדם יותר לאחר שהודעות נמחקות או שפג תוקפן. פעולה זו לא מבטיחה מחיקה מוחלטת ולא מסירה עותקים מגיבויים קיימים או ממכשירים אחרים.</string>
+    <string name="CollieSettings__deleted_message_cleanup_description">ניקוי יומן מסד הנתונים המקומי ואינדקס החיפוש של Collie זמן קצר לאחר שהודעות נמחקות או שפג תוקפן, כדי שנתונים מוצפנים שנותרו לא יישמרו עד לשכתובם. לא משפיע על גיבויים קיימים או על מכשירים אחרים.</string>
     <string name="UsbLockSettings__title">נעילת USB</string>
     <string name="UsbLockSettings__summary">בחירה אילו חיבורי USB נועלים את Collie.</string>
     <string name="UsbLockSettings__description">יש לבחור את האירועים שינעלו את Collie כשהם מתחילים. השארת כל האפשרויות לא מסומנות מכבה את נעילת ה־USB. ייתכן ש־Android ידווח על כמה אירועים עבור כבל אחד, והתמיכה משתנה בין מכשירים.</string>

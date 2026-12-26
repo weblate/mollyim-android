@@ -8,7 +8,7 @@
     <string name="CollieSettings__isolate_media_decoding">Mediadecodering isoleren</string>
     <string name="CollieSettings__isolate_media_decoding_description">Decodeer stilstaande afbeeldingen in een geïsoleerd sandbox-proces buiten de hoofdapp. Geldt voor chatminiaturen, profielfoto’s en Glide-afbeeldingsvoorbeelden, met een kleine vertraging bij het eerste laden. HEIC- en AVIF-voorbeelden laden niet zolang dit aanstaat; volledig scherm inzoomen, animaties en video- of audioweergave gebruiken nog steeds standaarddecoders.</string>
     <string name="CollieSettings__deleted_message_cleanup">Gegevens van verwijderde berichten opschonen</string>
-    <string name="CollieSettings__deleted_message_cleanup_description">Schoon de chatdatabase op dit apparaat eerder op nadat berichten zijn verwijderd of verlopen. Dit garandeert geen definitief wissen en verwijdert geen kopieën uit bestaande back-ups of op andere apparaten.</string>
+    <string name="CollieSettings__deleted_message_cleanup_description">Leeg het lokale databaselogboek en de zoekindex van Collie kort nadat berichten zijn verwijderd of verlopen, zodat overgebleven versleutelde gegevens niet bewaard blijven tot ze worden overschreven. Heeft geen invloed op bestaande back-ups of andere apparaten.</string>
     <string name="UsbLockSettings__title">USB-vergrendeling</string>
     <string name="UsbLockSettings__summary">Kies welke USB-verbindingen Collie vergrendelen.</string>
     <string name="UsbLockSettings__description">Selecteer de gebeurtenissen waarbij Collie wordt vergrendeld. Laat alles uitgevinkt om USB-vergrendeling uit te schakelen. Android kan meerdere gebeurtenissen melden voor één kabel en ondersteuning verschilt per apparaat.</string>

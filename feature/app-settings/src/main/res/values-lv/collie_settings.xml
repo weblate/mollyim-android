@@ -8,7 +8,7 @@
     <string name="CollieSettings__isolate_media_decoding">Izolēt multivides dekodēšanu</string>
     <string name="CollieSettings__isolate_media_decoding_description">Dekodēt nekustīgus attēlus izolētā smilškastes procesā ārpus galvenās lietotnes. Aptver sarunu sīktēlus, profila attēlus un Glide priekšskatījumus ar nelielu aizkavi pirmajā ielādē. Kamēr ieslēgts, HEIC un AVIF priekšskatījumi neielādējas; pilnekrāna tālummaiņa, animācijas un video vai audio atskaņošana joprojām izmanto standarta dekodētājus.</string>
     <string name="CollieSettings__deleted_message_cleanup">Iztīrīt dzēsto ziņu datus</string>
-    <string name="CollieSettings__deleted_message_cleanup_description">Ātrāk iztīrīt šīs ierīces sarunu datubāzi pēc ziņu dzēšanas vai termiņa beigām. Tas negarantē pilnīgu izdzēšanu un nenoņem kopijas no esošajām rezerves kopijām vai citām ierīcēm.</string>
+    <string name="CollieSettings__deleted_message_cleanup_description">Drīz pēc ziņu dzēšanas vai termiņa beigām iztīrīt Collie vietējās datubāzes žurnālu un meklēšanas indeksu, lai atlikušie šifrētie dati netiktu glabāti līdz pārrakstīšanai. Neietekmē esošās rezerves kopijas vai citas ierīces.</string>
     <string name="UsbLockSettings__title">USB bloķēšana</string>
     <string name="UsbLockSettings__summary">Izvēlieties, kuri USB savienojumi bloķē Collie.</string>
     <string name="UsbLockSettings__description">Izvēlieties notikumus, kuriem sākoties jābloķē Collie. Lai izslēgtu USB bloķēšanu, atstājiet visas opcijas neatzīmētas. Android vienam kabelim var ziņot vairākus notikumus, un atbalsts dažādās ierīcēs atšķiras.</string>

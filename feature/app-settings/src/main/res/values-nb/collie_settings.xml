@@ -8,7 +8,7 @@
     <string name="CollieSettings__isolate_media_decoding">Isoler mediedekoding</string>
     <string name="CollieSettings__isolate_media_decoding_description">Dekod stillbilder i en isolert sandkasseprosess utenfor hovedappen. Dekker miniatyrbilder i samtaler, profilbilder og Glide-bildeforhåndsvisninger, med en liten forsinkelse ved første lasting. HEIC- og AVIF-forhåndsvisninger lastes ikke mens dette er på; fullskjermzoom, animasjoner og video- eller lydavspilling bruker fortsatt vanlige dekodere.</string>
     <string name="CollieSettings__deleted_message_cleanup">Rydd opp slettede meldingsdata</string>
-    <string name="CollieSettings__deleted_message_cleanup_description">Rydd opp denne enhetens samtaledatabase raskere etter at meldinger slettes eller utløper. Dette garanterer ikke fullstendig sletting og fjerner ikke kopier fra eksisterende sikkerhetskopier eller andre enheter.</string>
+    <string name="CollieSettings__deleted_message_cleanup_description">Tøm Collies lokale databaselogg og søkeindeks kort tid etter at meldinger slettes eller utløper, slik at gjenværende krypterte data ikke lagres til de overskrives. Påvirker ikke eksisterende sikkerhetskopier eller andre enheter.</string>
     <string name="UsbLockSettings__title">USB-lås</string>
     <string name="UsbLockSettings__summary">Velg hvilke USB-tilkoblinger som låser Collie.</string>
     <string name="UsbLockSettings__description">Velg hendelsene som skal låse Collie når de starter. La alle valg stå uavhuket for å slå av USB-lås. Android kan rapportere flere av disse hendelsene for én kabel, og støtten varierer mellom enheter.</string>

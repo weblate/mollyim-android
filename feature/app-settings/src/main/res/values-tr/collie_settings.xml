@@ -8,7 +8,7 @@
     <string name="CollieSettings__isolate_media_decoding">Medya kod çözmeyi yalıt</string>
     <string name="CollieSettings__isolate_media_decoding_description">Hareketsiz görüntülerin kodunu ana uygulama dışındaki yalıtılmış bir korumalı alanda çöz. Sohbet küçük resimlerini, avatarları ve Glide görsel önizlemelerini kapsar; ilk yüklemede küçük bir gecikme olur. Açıkken HEIC ve AVIF önizlemeleri yüklenmez; tam ekran yakınlaştırma, animasyonlar ve video veya ses oynatma standart kod çözücüleri kullanmaya devam eder.</string>
     <string name="CollieSettings__deleted_message_cleanup">Silinen mesaj verilerini temizle</string>
-    <string name="CollieSettings__deleted_message_cleanup_description">Mesajlar silindikten veya süresi dolduktan sonra bu cihazın sohbet veritabanını daha erken temizle. Bu, tamamen silinmeyi garanti etmez ve mevcut yedeklerdeki veya diğer cihazlardaki kopyaları kaldırmaz.</string>
+    <string name="CollieSettings__deleted_message_cleanup_description">Mesajlar silindikten veya süresi dolduktan kısa süre sonra Collie yerel veritabanı günlüğünü ve arama dizinini temizle, böylece kalan şifreli veriler üzerine yazılana kadar saklanmaz. Mevcut yedekleri veya diğer cihazları etkilemez.</string>
     <string name="UsbLockSettings__title">USB kilidi</string>
     <string name="UsbLockSettings__summary">Collie\'yi hangi USB bağlantılarının kilitleyeceğini seç.</string>
     <string name="UsbLockSettings__description">Başladıklarında Collie\'yi kilitlemesi gereken olayları seç. USB kilidini kapatmak için tüm seçeneklerin işaretini kaldır. Android tek bir kablo için bu olaylardan birkaçını bildirebilir ve destek cihaza göre değişir.</string>

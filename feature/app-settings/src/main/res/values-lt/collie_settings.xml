@@ -8,7 +8,7 @@
     <string name="CollieSettings__isolate_media_decoding">Izoliuoti medijos dekodavimą</string>
     <string name="CollieSettings__isolate_media_decoding_description">Dekoduoti nejudančius vaizdus izoliuotame smėliadėžės procese už pagrindinės programėlės ribų. Apima pokalbių miniatiūras, avatarus ir „Glide“ vaizdų peržiūras, su nedideliu vėlavimu pirmą kartą įkeliant. Kai įjungta, HEIC ir AVIF peržiūros neįkeliamos; viso ekrano priartinimas, animacijos ir vaizdo ar garso atkūrimas vis tiek naudoja įprastus dekoderius.</string>
     <string name="CollieSettings__deleted_message_cleanup">Išvalyti ištrintų žinučių duomenis</string>
-    <string name="CollieSettings__deleted_message_cleanup_description">Ištrynus žinutes arba joms pasibaigus, greičiau išvalyti šio įrenginio pokalbių duomenų bazę. Tai neužtikrina visiško ištrynimo ir nepašalina kopijų iš esamų atsarginių kopijų ar kitų įrenginių.</string>
+    <string name="CollieSettings__deleted_message_cleanup_description">Ištrynus žinutes arba joms pasibaigus, greitai išvalyti „Collie“ vietinės duomenų bazės žurnalą ir paieškos indeksą, kad likę šifruoti duomenys nebūtų laikomi, kol bus perrašyti. Neturi įtakos esamoms atsarginėms kopijoms ar kitiems įrenginiams.</string>
     <string name="UsbLockSettings__title">USB užraktas</string>
     <string name="UsbLockSettings__summary">Pasirinkite, kurie USB ryšiai užrakina „Collie“.</string>
     <string name="UsbLockSettings__description">Pasirinkite įvykius, kurie prasidėję turėtų užrakinti „Collie“. Palikite visas parinktis nepažymėtas, kad išjungtumėte USB užraktą. „Android“ vienam kabeliui gali pranešti kelis iš šių įvykių, o palaikymas priklauso nuo įrenginio.</string>

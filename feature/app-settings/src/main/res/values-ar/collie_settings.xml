@@ -8,7 +8,7 @@
     <string name="CollieSettings__isolate_media_decoding">عزل فك ترميز الوسائط</string>
     <string name="CollieSettings__isolate_media_decoding_description">فك ترميز الصور الثابتة في عملية معزولة خارج التطبيق الرئيسي. يشمل صور الدردشة المصغّرة والصور الشخصية ومعاينات Glide مع تأخير طفيف عند التحميل الأول. لا تُحمَّل معاينات HEIC وAVIF أثناء التفعيل؛ بينما يستمر التكبير بملء الشاشة والرسوم المتحركة وتشغيل الفيديو أو الصوت في استخدام وحدات فك الترميز المعتادة.</string>
     <string name="CollieSettings__deleted_message_cleanup">تنظيف بيانات الرسائل المحذوفة</string>
-    <string name="CollieSettings__deleted_message_cleanup_description">تنظيف قاعدة بيانات الدردشات على هذا الجهاز بشكل أسرع بعد حذف الرسائل أو انتهاء صلاحيتها. لا يضمن هذا المحو الكامل ولا يزيل النسخ من النسخ الاحتياطية الحالية أو الأجهزة الأخرى.</string>
+    <string name="CollieSettings__deleted_message_cleanup_description">تصفية سجل قاعدة البيانات المحلية وفهرس البحث في Collie سريعاً بعد حذف الرسائل أو انتهاء صلاحيتها، حتى لا تبقى البيانات المشفّرة المتبقية حتى يُعاد الكتابة فوقها. لا يؤثر ذلك في النسخ الاحتياطية الحالية أو الأجهزة الأخرى.</string>
     <string name="UsbLockSettings__title">قفل USB</string>
     <string name="UsbLockSettings__summary">اختر اتصالات USB التي تقفل Collie.</string>
     <string name="UsbLockSettings__description">حدّد الأحداث التي تقفل Collie عند بدئها. اترك كل الخيارات غير محدَّدة لإيقاف قفل USB. قد يُبلغ Android عن عدة أحداث لكابل واحد، ويختلف الدعم حسب الجهاز.</string>

@@ -8,7 +8,7 @@
     <string name="CollieSettings__isolate_media_decoding">ਮੀਡੀਆ ਡੀਕੋਡਿੰਗ ਵੱਖਰੀ ਕਰੋ</string>
     <string name="CollieSettings__isolate_media_decoding_description">ਮੁੱਖ ਐਪ ਤੋਂ ਬਾਹਰ ਸੈਂਡਬਾਕਸ ਪ੍ਰੋਸੈੱਸ ਵਿੱਚ ਸਥਿਰ ਤਸਵੀਰਾਂ ਡੀਕੋਡ ਕਰੋ। ਚੈਟ ਥੰਬਨੇਲ, ਅਵਤਾਰ ਤੇ Glide ਝਲਕਾਂ ਸ਼ਾਮਲ, ਪਹਿਲੀ ਵਾਰ ਲੋਡ ਹੋਣ \'ਤੇ ਥੋੜ੍ਹੀ ਦੇਰੀ ਨਾਲ। ਚਾਲੂ ਹੋਣ \'ਤੇ HEIC ਤੇ AVIF ਝਲਕਾਂ ਲੋਡ ਨਹੀਂ ਹੁੰਦੀਆਂ; ਪੂਰੀ-ਸਕ੍ਰੀਨ ਜ਼ੂਮ, ਐਨੀਮੇਸ਼ਨ, ਵੀਡੀਓ ਤੇ ਆਡੀਓ ਆਮ ਡੀਕੋਡਰ ਵਰਤਦੇ ਹਨ।</string>
     <string name="CollieSettings__deleted_message_cleanup">ਮਿਟਾਏ ਸੁਨੇਹਿਆਂ ਦਾ ਡੇਟਾ ਸਾਫ਼ ਕਰੋ</string>
-    <string name="CollieSettings__deleted_message_cleanup_description">ਸੁਨੇਹੇ ਮਿਟਣ ਜਾਂ ਮਿਆਦ ਪੁੱਗਣ ਤੋਂ ਬਾਅਦ ਇਸ ਡਿਵਾਈਸ ਦਾ ਚੈਟ ਡੇਟਾਬੇਸ ਜਲਦੀ ਸਾਫ਼ ਕਰੋ। ਇਹ ਪੱਕਾ ਮਿਟਾਉਣ ਦੀ ਗਰੰਟੀ ਨਹੀਂ ਦਿੰਦਾ ਨਾ ਮੌਜੂਦਾ ਬੈਕਅੱਪਾਂ ਜਾਂ ਹੋਰ ਡਿਵਾਈਸਾਂ ਤੋਂ ਕਾਪੀਆਂ ਹਟਾਉਂਦਾ ਹੈ।</string>
+    <string name="CollieSettings__deleted_message_cleanup_description">ਸੁਨੇਹੇ ਮਿਟਣ ਜਾਂ ਮਿਆਦ ਪੁੱਗਣ ਤੋਂ ਤੁਰੰਤ ਬਾਅਦ Collie ਦਾ ਲੋਕਲ ਡੇਟਾਬੇਸ ਲੌਗ ਅਤੇ ਖੋਜ ਸੂਚਕ-ਅੰਕ ਸਾਫ਼ ਕਰੋ, ਤਾਂ ਜੋ ਬਚਿਆ ਹੋਇਆ ਇਨਕ੍ਰਿਪਟਡ ਡੇਟਾ ਓਵਰਰਾਈਟ ਹੋਣ ਤੱਕ ਨਾ ਰਹੇ। ਮੌਜੂਦਾ ਬੈਕਅੱਪਾਂ ਜਾਂ ਹੋਰ ਡਿਵਾਈਸਾਂ \'ਤੇ ਕੋਈ ਅਸਰ ਨਹੀਂ ਪੈਂਦਾ।</string>
     <string name="UsbLockSettings__title">USB ਲੌਕ</string>
     <string name="UsbLockSettings__summary">ਚੁਣੋ ਕਿ ਕਿਹੜੇ USB ਕਨੈਕਸ਼ਨ Collie ਲੌਕ ਕਰਨ।</string>
     <string name="UsbLockSettings__description">ਉਹ ਘਟਨਾਵਾਂ ਚੁਣੋ ਜੋ ਸ਼ੁਰੂ ਹੋਣ \'ਤੇ Collie ਲੌਕ ਕਰਨ। USB ਲੌਕ ਬੰਦ ਕਰਨ ਲਈ ਸਭ ਅਣਚੁਣਿਆ ਛੱਡੋ। Android ਇੱਕ ਕੇਬਲ ਲਈ ਕਈ ਘਟਨਾਵਾਂ ਦੱਸ ਸਕਦਾ ਹੈ ਤੇ ਸਹਾਇਤਾ ਡਿਵਾਈਸ ਅਨੁਸਾਰ ਬਦਲਦੀ ਹੈ।</string>

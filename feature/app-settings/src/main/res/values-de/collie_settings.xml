@@ -8,7 +8,7 @@
     <string name="CollieSettings__isolate_media_decoding">Mediendekodierung isolieren</string>
     <string name="CollieSettings__isolate_media_decoding_description">Dekodiert Standbilder in einer isolierten Sandbox außerhalb der Haupt-App. Gilt für Chat-Vorschaubilder, Avatare und Glide-Bildvorschauen mit einer kurzen Verzögerung beim ersten Laden. HEIC- und AVIF-Vorschauen laden dabei nicht; Vollbild-Zoom, Animationen sowie Video- oder Audiowiedergabe nutzen weiterhin Standard-Decoder.</string>
     <string name="CollieSettings__deleted_message_cleanup">Daten gelöschter Nachrichten bereinigen</string>
-    <string name="CollieSettings__deleted_message_cleanup_description">Bereinigt die Chat-Datenbank dieses Geräts früher, nachdem Nachrichten gelöscht wurden oder abgelaufen sind. Das garantiert keine vollständige Löschung und entfernt keine Kopien aus bestehenden Backups oder auf anderen Geräten.</string>
+    <string name="CollieSettings__deleted_message_cleanup_description">Leert das lokale Datenbankprotokoll und den Suchindex von Collie kurz nach dem Löschen oder Ablaufen von Nachrichten, damit verbleibende verschlüsselte Daten nicht bis zum Überschreiben erhalten bleiben. Bestehende Backups und andere Geräte bleiben unberührt.</string>
     <string name="UsbLockSettings__title">USB-Sperre</string>
     <string name="UsbLockSettings__summary">Wähle, welche USB-Verbindungen Collie sperren.</string>
     <string name="UsbLockSettings__description">Wähle die Ereignisse, die Collie sperren sollen, sobald sie auftreten. Lasse alle Optionen abgewählt, um die USB-Sperre auszuschalten. Android meldet für ein Kabel möglicherweise mehrere Ereignisse, und die Unterstützung hängt vom Gerät ab.</string>

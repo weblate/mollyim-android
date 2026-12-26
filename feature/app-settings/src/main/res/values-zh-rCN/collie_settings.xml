@@ -8,7 +8,7 @@
     <string name="CollieSettings__isolate_media_decoding">隔离媒体解码</string>
     <string name="CollieSettings__isolate_media_decoding_description">在主应用之外的独立沙盒进程中解码静态图片，覆盖聊天缩略图、头像和 Glide 图片预览，首次加载会有轻微延迟。开启期间不会加载 HEIC 和 AVIF 预览；全屏缩放、动图以及视频或音频播放仍使用标准解码器。</string>
     <string name="CollieSettings__deleted_message_cleanup">清理已删除消息数据</string>
-    <string name="CollieSettings__deleted_message_cleanup_description">在消息删除或过期后更快地清理此设备的聊天数据库。这不保证彻底擦除，也不会移除现有备份或其他设备中的副本。</string>
+    <string name="CollieSettings__deleted_message_cleanup_description">在消息删除或过期后尽快清理 Collie 的本地数据库日志和搜索索引，避免残留的加密数据一直保留到被覆盖。不影响现有备份或其他设备。</string>
     <string name="UsbLockSettings__title">USB 锁定</string>
     <string name="UsbLockSettings__summary">选择哪些 USB 连接会锁定 Collie。</string>
     <string name="UsbLockSettings__description">选择开始时应锁定 Collie 的事件。全部取消勾选即可关闭 USB 锁定。Android 可能会为同一根线缆报告多个事件，不同设备的支持情况可能有所不同。</string>

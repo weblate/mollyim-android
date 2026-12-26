@@ -9,7 +9,8 @@
     <string name="CollieSettings__isolate_media_decoding">Isolate media decoding</string>
     <string name="CollieSettings__isolate_media_decoding_description">Decode still images in an isolated sandbox process outside the main app. Covers chat thumbnails, avatars, and Glide image previews, with a small delay on first load. HEIC and AVIF previews do not load while enabled; full-screen zoom, animations, and video or audio playback still use standard decoders.</string>
     <string name="CollieSettings__deleted_message_cleanup">Clean up deleted message data</string>
-    <string name="CollieSettings__deleted_message_cleanup_description">Clean up this device’s chat database sooner after messages are deleted or expire. This does not guarantee erasure or remove copies from existing backups or other devices.</string>
+    <!-- Refers only to Collie's local SQLite write-ahead log (WAL) and search index after messages are deleted or expire, not phone factory resets. -->
+    <string name="CollieSettings__deleted_message_cleanup_description">Flush Collie’s local database log and search index soon after messages are deleted or expire, so leftover encrypted data isn’t kept until overwritten. Does not affect existing backups or other devices.</string>
     <string name="UsbLockSettings__title">USB lock</string>
     <string name="UsbLockSettings__summary">Choose which USB connections lock Collie.</string>
     <!-- "They" are the USB events. This does not lock Collie when Collie starts. -->

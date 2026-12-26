@@ -8,7 +8,7 @@
     <string name="CollieSettings__isolate_media_decoding">Aïlla la descodificació multimèdia</string>
     <string name="CollieSettings__isolate_media_decoding_description">Descodifica imatges estàtiques en un procés aïllat fora de l\'app principal. Cobreix miniatures, avatars i previsualitzacions de Glide, amb un petit retard en la primera càrrega. Les previsualitzacions HEIC i AVIF no carreguen mentre està activat; el zoom a pantalla completa, les animacions i el vídeo o àudio continuen fent servir els descodificadors estàndard.</string>
     <string name="CollieSettings__deleted_message_cleanup">Neteja les dades de missatges esborrats</string>
-    <string name="CollieSettings__deleted_message_cleanup_description">Neteja més aviat la base de dades de xats d\'aquest dispositiu després d\'esborrar o caducar missatges. Això no garanteix l\'eliminació total ni suprimeix còpies en altres dispositius o còpies de seguretat existents.</string>
+    <string name="CollieSettings__deleted_message_cleanup_description">Buida el registre de la base de dades local i l’índex de cerca de Collie poc després que els missatges s’esborrin o caduquin, perquè les dades xifrades restants no es mantinguin fins que se sobreescriguin. No afecta les còpies de seguretat existents ni altres dispositius.</string>
     <string name="UsbLockSettings__title">Bloqueig USB</string>
     <string name="UsbLockSettings__summary">Tria quines connexions USB bloquegen Collie.</string>
     <string name="UsbLockSettings__description">Selecciona els esdeveniments que han de bloquejar Collie quan s\'iniciïn. Deixa totes les opcions desmarcades per desactivar el bloqueig USB. Android pot informar de diversos esdeveniments per un sol cable i la compatibilitat varia segons el dispositiu.</string>

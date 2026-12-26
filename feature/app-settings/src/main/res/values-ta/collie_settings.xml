@@ -8,7 +8,7 @@
     <string name="CollieSettings__isolate_media_decoding">ஊடகச் செயலாக்கத்தைத் தனிமைப்படுத்து</string>
     <string name="CollieSettings__isolate_media_decoding_description">அசையாப் படங்களை முக்கியச் செயலிக்கு வெளியே தனிமைப்படுத்திய சூழலில் செயலாக்கும். சிறுபடங்கள், சுயவிவரப் படங்கள், Glide முன்னோட்டங்களுக்குப் பொருந்தும்; முதல்முறை சற்றுத் தாமதமாகலாம். இயக்கத்தில் HEIC, AVIF முன்னோட்டங்கள் ஏறாது; முழுத்திரை பெரிதாக்கம், அனிமேஷன், காணொளி, ஆடியோ வழக்கமான செயலாக்கத்தைப் பயன்படுத்தும்.</string>
     <string name="CollieSettings__deleted_message_cleanup">நீக்கிய செய்தித் தரவைச் சுத்தம் செய்</string>
-    <string name="CollieSettings__deleted_message_cleanup_description">செய்திகள் நீக்கப்பட்டதும் அல்லது காலாவதியானதும் இச்சாதனத் தரவுத்தளத்தை விரைவில் சுத்தம் செய். இது அழிப்பை உறுதிப்படுத்தாது; உள்ள காப்புப்பிரதிகள் அல்லது பிற சாதன நகல்களை நீக்காது.</string>
+    <string name="CollieSettings__deleted_message_cleanup_description">செய்திகள் நீக்கப்பட்டதும் அல்லது காலாவதியானதும் Collie உள்ளூர் தரவுத்தளப் பதிவையும் தேடல் அட்டவணையையும் விரைவில் காலி செய், இதனால் மீதமுள்ள மறையாக்கப்பட்ட தரவு மேலெழுதப்படும் வரை தங்காது. உள்ள காப்புப்பிரதிகளையோ பிற சாதனங்களையோ பாதிக்காது.</string>
     <string name="UsbLockSettings__title">USB பூட்டு</string>
     <string name="UsbLockSettings__summary">எந்த USB இணைப்புகள் Collie-ஐப் பூட்டும் எனத் தேர்க.</string>
     <string name="UsbLockSettings__description">தொடங்கும்போது Collie-ஐப் பூட்டும் நிகழ்வுகளைத் தேர்க. அணைக்க அனைத்தையும் தேர்வு நீக்கவும். ஒரு கேபிளுக்குப் பல நிகழ்வுகளை Android அறிவிக்கலாம்; ஆதரவு சாதனம் தோறும் மாறுபடும்.</string>
