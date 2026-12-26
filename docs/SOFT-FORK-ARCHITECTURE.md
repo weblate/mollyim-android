@@ -59,6 +59,13 @@ The existing required edit limits and all other checks remain in force. A
 grade. The grade is not a correctness, security, or release approval. An F can
 be the best overall implementation if the benefits justify the extra work.
 
+In shallow checkouts, preflight runs `python3 tooling/ci/local_rebase_grade.py
+--base origin/main` (or the selected base). It reads cached history first,
+fetches missing ancestry without file contents from GitHub or a configured
+`blob:none` remote, and loads file contents on demand. Worktrees share the
+cache and keep their shallow boundaries. Set `GIT_NO_LAZY_FETCH=1` for offline
+grading. If history is unavailable, check the PR’s Fork footprint report.
+
 The versioned `shadow-v1` rubric operates on Git trees and histories, not PR
 body text. It finds both upstream snapshots at the PR's merge base, examines
 recent historical upstream ownership, counts non-restoring modifications,

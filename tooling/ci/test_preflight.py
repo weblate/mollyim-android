@@ -22,7 +22,7 @@ class PreflightTests(unittest.TestCase):
     def invoke(self, outcomes, argv=None, expected_base="origin/main"):
         def run(command, **kwargs):
             if command[:3] == ["git", "diff", "--no-ext-diff"]:
-                return subprocess.CompletedProcess(command, 0, outcomes.get("diff", ""), "")
+                return subprocess.CompletedProcess(command, outcomes.get("diff_status", 0), outcomes.get("diff", ""), "")
             if command[:3] == ["git", "remote", "-v"]:
                 return subprocess.CompletedProcess(command, 0, outcomes.get("remotes", ""), "")
             if command[:2] == ["git", "for-each-ref"]:
@@ -47,7 +47,7 @@ class PreflightTests(unittest.TestCase):
             elif "check_upstream_hotspots.py" in command[1]:
                 check = "hotspots"
                 self.assertEqual(command[2:], ["--base", expected_base, "--head", "HEAD"])
-            elif "rebase_grade.py" in command[1]:
+            elif "local_rebase_grade.py" in command[1]:
                 check = "rebase_grade"
                 self.assertEqual(command[2:], ["--base", expected_base, "--head", "HEAD"])
             else:
@@ -91,6 +91,12 @@ class PreflightTests(unittest.TestCase):
         self.assertEqual(result, 0)
         self.assertIn("Rebase burden: ? (advisory unavailable)", output)
         self.assertIn("ImportError: broken grader", errors.getvalue())
+        self.assertIn("Fork footprint report", output)
+
+    def test_shallow_diff_failure_still_reports_grade(self):
+        result, output = self.invoke({"diff_status": 1, "rebase_grade_output": "## Rebase burden: A (advisory)"})
+        self.assertEqual(result, 0)
+        self.assertIn("Rebase burden: A", output)
 
     def test_canonical_remote_wins_over_upstream_and_fork_origin(self):
         for url in (
