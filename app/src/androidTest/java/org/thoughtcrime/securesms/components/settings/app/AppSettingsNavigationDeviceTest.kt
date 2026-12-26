@@ -49,6 +49,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.signal.appsettings.account.AccountSettingsTestTags
 import org.signal.appsettings.appearance.AppearanceSettingsTestTags
+import org.signal.appsettings.collie.CallsSettingsTestTags
 import org.signal.appsettings.collie.CollieSettingsTestTags
 import org.signal.appsettings.collie.UsbLockMode
 import org.signal.appsettings.collie.UsbLockPreset
@@ -279,6 +280,33 @@ class AppSettingsNavigationDeviceTest {
       withScreenSecurityTemporarilyDisabled(scenario) {
         captureScreenshot(scenario, "event-expiry-chat")
       }
+    }
+  }
+
+  @Test
+  fun callsOpensFromSettingsAfterBackingOutOfNotifications() {
+    // Notifications leaves the fragment-based Settings home on the back stack.
+    ActivityScenario.launch<AppSettingsActivity>(AppSettingsActivity.notifications(harness.context)).use { scenario ->
+      val enableNotifications = harness.context.getString(AppSettingsR.string.preferences__enable_notifications)
+      compose.waitUntil(15_000) {
+        compose.onAllNodesWithText(enableNotifications).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
+      }
+      pressBack()
+      awaitNode(AppSettingsTestTags.SCROLLER)
+      compose.onNodeWithTag(AppSettingsTestTags.SCROLLER).performScrollToNode(hasTestTag(AppSettingsTestTags.ROW_COLLIE))
+      compose.onNodeWithTag(AppSettingsTestTags.ROW_COLLIE).performClick()
+      awaitNode(CollieSettingsTestTags.SCROLLER)
+      compose.onNodeWithTag(CollieSettingsTestTags.SCROLLER).performScrollToNode(hasTestTag(CollieSettingsTestTags.ROW_CALLS))
+      withScreenSecurityTemporarilyDisabled(scenario) {
+        captureScreenshot(scenario, "legacy-collie-privacy")
+        compose.onNodeWithTag(CollieSettingsTestTags.ROW_CALLS).performClick()
+        awaitNode(CallsSettingsTestTags.SCROLLER)
+        compose.onNodeWithTag(CallsSettingsTestTags.SCROLLER).assertIsDisplayed()
+        captureScreenshot(scenario, "legacy-collie-calls")
+      }
+      pressBack()
+      awaitNode(CollieSettingsTestTags.SCROLLER)
+      compose.onNodeWithTag(CollieSettingsTestTags.ROW_CALLS).assertIsDisplayed()
     }
   }
 
