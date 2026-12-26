@@ -189,26 +189,55 @@ internal data class RemoteEraseReceipt(
     }
 
     /**
+     * Discards a staging-only receipt left by a crash before revision publication when the
+     * committed record has no pending erase, no committed receipt exists, and the published
+     * v2 revision is authoritatively non-pending. Preserves unreadable staging and returns false.
+     */
+    internal fun reconcileUncommittedStaging(
+      context: Context,
+      sealer: RemoteEraseRecord.Sealer,
+      committedRecord: RemoteEraseRecord?,
+      publishedRevision: InstallationRecovery.ProtectedRevision?,
+    ): Boolean {
+      val stagedFile = stagingFile(context)
+      if (!stagedFile.exists() || file(context).exists()) return true
+      if (committedRecord?.pendingEraseId != null) return true
+      if (publishedRevision == null || publishedRevision.status == InstallationRecovery.RecoveryStatus.PENDING) {
+        return true
+      }
+      return when (readSingleFile(stagedFile, sealer)) {
+        is ReadResult.Unreadable -> false
+        is ReadResult.Missing -> true
+        is ReadResult.Loaded -> discardStaging(context)
+      }
+    }
+
+    /**
      * Ensures any previously published staged receipt matching the active pending record and
      * revision is promoted to the committed receipt file before staging is reused. Returns false
-     * if staging holds the active receipt and promotion fails.
+     * if staging exists and cannot be classified against authoritative revision state, is
+     * unreadable, or promotion fails.
      */
     internal fun ensurePublishedStagedPromoted(
       context: Context,
       sealer: RemoteEraseRecord.Sealer,
       expectedCommandId: String?,
       expectedUsableUntil: Long?,
-      expectedRevisionId: String?,
+      publishedRevision: InstallationRecovery.ProtectedRevision?,
     ): Boolean {
       val stagedFile = stagingFile(context)
       if (!stagedFile.exists()) return true
-      if (expectedCommandId == null || expectedUsableUntil == null || expectedRevisionId == null) return true
+      if (publishedRevision == null) return false
       val stagedRead = readSingleFile(stagedFile, sealer)
       if (stagedRead is ReadResult.Unreadable) return false
       val matchesCurrent = stagedRead is ReadResult.Loaded &&
+        publishedRevision.status == InstallationRecovery.RecoveryStatus.PENDING &&
+        expectedCommandId != null &&
+        expectedUsableUntil != null &&
+        publishedRevision.pendingRef == expectedCommandId &&
         stagedRead.receipt.commandId == expectedCommandId &&
         stagedRead.receipt.usableUntil == expectedUsableUntil &&
-        stagedRead.receipt.protectedRevision == expectedRevisionId
+        stagedRead.receipt.protectedRevision == publishedRevision.id
       if (!matchesCurrent) return true
       return promoteStaged(context)
     }

@@ -87,6 +87,7 @@ class RemoteEraseRecord internal constructor(
   companion object {
     private val TAG = Log.tag(RemoteEraseRecord::class.java)
     const val FILE_NAME = "collie-aux-state"
+    const val STAGING_FILE_NAME = "collie-aux-state.staging"
     const val MAX_HANDLED = 32
     private const val DIGEST = RemoteEraseProtocol.COMMITMENT_BYTES
     private const val VERSION: Byte = 1
@@ -101,6 +102,8 @@ class RemoteEraseRecord internal constructor(
 
     // Android never backs up or transfers this directory.
     internal fun file(context: Context) = File(context.noBackupFilesDir, FILE_NAME)
+
+    internal fun stagingFile(context: Context) = File(context.noBackupFilesDir, STAGING_FILE_NAME)
 
     fun exists(context: Context): Boolean = file(context).exists()
 
@@ -119,8 +122,81 @@ class RemoteEraseRecord internal constructor(
     fun read(context: Context, sealer: Sealer = KeyStoreSealer): RemoteEraseRecord? =
       (readResult(context, sealer) as? ReadResult.Loaded)?.record
 
-    fun write(context: Context, record: RemoteEraseRecord, sealer: Sealer = KeyStoreSealer): Boolean {
-      val target = AtomicFile(file(context))
+    fun write(context: Context, record: RemoteEraseRecord, sealer: Sealer = KeyStoreSealer): Boolean =
+      writeToFile(file(context), record, sealer)
+
+    /** Stages a sealed record without modifying the currently committed record file. */
+    internal fun stage(context: Context, record: RemoteEraseRecord, sealer: Sealer = KeyStoreSealer): Boolean =
+      writeToFile(stagingFile(context), record, sealer)
+
+    internal fun discardStaging(context: Context): Boolean {
+      val staged = stagingFile(context)
+      val backup = File(staged.path + ".bak")
+      val a = !staged.exists() || staged.delete()
+      val b = !backup.exists() || backup.delete()
+      return a && b
+    }
+
+    internal fun promoteStaged(context: Context): Boolean {
+      val staged = stagingFile(context)
+      val target = file(context)
+      if (!staged.exists()) return false
+      if (staged.renameTo(target)) {
+        return target.exists() && !staged.exists()
+      }
+      return try {
+        val bytes = AtomicFile(staged).readFully()
+        val atomic = AtomicFile(target)
+        val stream = atomic.startWrite()
+        try {
+          stream.write(bytes)
+          stream.fd.sync()
+          atomic.finishWrite(stream)
+        } catch (e: Exception) {
+          atomic.failWrite(stream)
+          throw e
+        }
+        val ok = atomic.readFully().contentEquals(bytes)
+        if (ok) discardStaging(context)
+        ok
+      } catch (e: Exception) {
+        Log.w(TAG, "Unable to promote staged remote erase record.", e)
+        false
+      }
+    }
+
+    /**
+     * Reconciles a staged record left by a crash around revision publication:
+     * - If staging is unreadable or [publishedRevision] is unavailable, preserves staging and returns false (fail closed).
+     * - If staging matches [publishedRevision]'s record digest, promotes it to the committed file.
+     * - If staging is readable and does not match the published revision digest, discards stale staging.
+     */
+    internal fun reconcileStaged(
+      context: Context,
+      sealer: Sealer = KeyStoreSealer,
+      publishedRevision: InstallationRecovery.ProtectedRevision?,
+    ): Boolean {
+      val staged = stagingFile(context)
+      if (!staged.exists()) return true
+      val stagedRecord = try {
+        decode(sealer.unseal(AtomicFile(staged).readFully()))
+      } catch (e: Exception) {
+        Log.w(TAG, "Staged remote lock and erase record is unreadable.", e)
+        return false
+      }
+      if (publishedRevision == null) return false
+      val expectedDigest = publishedRevision.recordDigestHex
+      if (expectedDigest != null && contentHashHex(stagedRecord) == expectedDigest) {
+        return promoteStaged(context)
+      }
+      // Every two-phase staged publication writes a non-null recordDigestHex; a readable staged
+      // record that does not match a readable published revision (including a legacy revision
+      // without recordDigestHex) is uncommitted and safe to discard.
+      return discardStaging(context)
+    }
+
+    private fun writeToFile(file: File, record: RemoteEraseRecord, sealer: Sealer): Boolean {
+      val target = AtomicFile(file)
       return try {
         val sealed = sealer.seal(record.encode())
         val stream = target.startWrite()
@@ -146,12 +222,13 @@ class RemoteEraseRecord internal constructor(
      */
     internal fun resetResult(context: Context, sealer: Sealer = KeyStoreSealer): ResetResult {
       runCatching { sealer.destroyKey() }
+      val stagingCleared = discardStaging(context)
       val receiptCleared = RemoteEraseReceipt.clear(context)
       if (write(context, unused(), sealer)) {
-        return if (receiptCleared) ResetResult.REPLACED else ResetResult.FAILED
+        return if (receiptCleared && stagingCleared) ResetResult.REPLACED else ResetResult.FAILED
       }
       val fileDeleted = !exists(context) || file(context).delete()
-      return if (fileDeleted && receiptCleared) ResetResult.DELETED_FALLBACK else ResetResult.FAILED
+      return if (fileDeleted && receiptCleared && stagingCleared) ResetResult.DELETED_FALLBACK else ResetResult.FAILED
     }
 
     /** Makes every earlier copy of the record unreadable, then writes an unused one. */

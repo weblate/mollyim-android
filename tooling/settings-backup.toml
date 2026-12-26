@@ -567,7 +567,7 @@ storage = "no_backup_files"
 owner = "installation"
 v2_backup = false
 device_export = false
-match_keys = ["collie-aux-state"]
+match_keys = ["collie-aux-state", "collie-aux-state.staging"]
 reason = "Digests that recognize remote lock and erase commands, sealed with Android Keystore; bound to this device install"
 
 [settings."collie-aux-receipt"]

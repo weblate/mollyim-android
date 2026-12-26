@@ -92,28 +92,42 @@ object InstallationRecovery {
       val v2: ProtectedRevision?,
     )
 
+    private sealed interface DiskRevisions {
+      data object Missing : DiskRevisions
+      data object Unreadable : DiskRevisions
+      data class Loaded(val revisions: StoredRevisions) : DiskRevisions
+    }
+
     override fun <T> transact(
       context: Context,
       operation: Operation,
       block: (Transaction) -> T,
     ): T = synchronized(stateLock) {
-      var loaded = readDisk(context)
+      var diskState = readDisk(context)
       val tx = object : Transaction {
         override val membershipRevision: Long = 0L
         override val legacyPairingAllowed: Boolean = true
 
-        override fun currentRevision(source: Source): ProtectedRevision? = when (source) {
-          Source.V1 -> loaded.v1
-          Source.V2 -> loaded.v2
+        override fun currentRevision(source: Source): ProtectedRevision? {
+          val revisions = (diskState as? DiskRevisions.Loaded)?.revisions ?: return null
+          return when (source) {
+            Source.V1 -> revisions.v1
+            Source.V2 -> revisions.v2
+          }
         }
 
         override fun publishRecovery(revision: ProtectedRevision): Boolean {
+          val base = when (val current = diskState) {
+            is DiskRevisions.Unreadable -> return false
+            is DiskRevisions.Missing -> StoredRevisions(null, null)
+            is DiskRevisions.Loaded -> current.revisions
+          }
           val next = when (revision.source) {
-            Source.V1 -> loaded.copy(v1 = revision)
-            Source.V2 -> loaded.copy(v2 = revision)
+            Source.V1 -> base.copy(v1 = revision)
+            Source.V2 -> base.copy(v2 = revision)
           }
           if (!writeDisk(context, next)) return false
-          loaded = next
+          diskState = DiskRevisions.Loaded(next)
           return true
         }
       }
@@ -122,19 +136,23 @@ object InstallationRecovery {
 
     private fun file(context: Context): File = File(context.noBackupFilesDir, REVISION_FILE_NAME)
 
-    private fun readDisk(context: Context): StoredRevisions {
+    private fun readDisk(context: Context): DiskRevisions {
       val f = file(context)
-      if (!f.exists()) return StoredRevisions(null, null)
+      if (!f.exists()) return DiskRevisions.Missing
       return try {
-        val root = mapper.readTree(AtomicFile(f).readFully()) ?: return StoredRevisions(null, null)
-        if (!root.isObject || root["version"]?.asInt() != 1) return StoredRevisions(null, null)
-        StoredRevisions(
-          v1 = parseRev(root["v1"], Source.V1),
-          v2 = parseRev(root["v2"], Source.V2),
-        )
+        val root = mapper.readTree(AtomicFile(f).readFully()) ?: return DiskRevisions.Unreadable
+        val versionNode = root["version"]
+        if (!root.isObject || versionNode == null || !versionNode.isIntegralNumber || versionNode.asInt() != 1) {
+          return DiskRevisions.Unreadable
+        }
+        val v1Node = root["v1"]
+        val v2Node = root["v2"]
+        val v1 = if (v1Node == null || v1Node.isNull) null else parseRev(v1Node, Source.V1) ?: return DiskRevisions.Unreadable
+        val v2 = if (v2Node == null || v2Node.isNull) null else parseRev(v2Node, Source.V2) ?: return DiskRevisions.Unreadable
+        DiskRevisions.Loaded(StoredRevisions(v1 = v1, v2 = v2))
       } catch (e: Exception) {
         Log.w(TAG, "Unable to read installation recovery revision state.", e)
-        StoredRevisions(null, null)
+        DiskRevisions.Unreadable
       }
     }
 
@@ -169,13 +187,25 @@ object InstallationRecovery {
         if (rev.recordDigestHex != null) put("record_digest_hex", rev.recordDigestHex) else putNull("record_digest_hex")
       }
 
+    private val sha256HexRegex = Regex("^[0-9a-fA-F]{64}$")
+
     private fun parseRev(node: JsonNode?, source: Source): ProtectedRevision? {
       if (node == null || !node.isObject) return null
       val id = node["id"]?.takeIf { it.isTextual }?.asText()?.takeIf { it.isNotEmpty() } ?: return null
       val statusName = node["status"]?.takeIf { it.isTextual }?.asText() ?: return null
       val status = runCatching { RecoveryStatus.valueOf(statusName) }.getOrNull() ?: return null
-      val pendingRef = node["pending_ref"]?.takeIf { it.isTextual }?.asText()?.takeIf { it.isNotEmpty() }
-      val digestHex = node["record_digest_hex"]?.takeIf { it.isTextual }?.asText()?.takeIf { it.isNotEmpty() }
+      val pendingRefNode = node["pending_ref"]
+      val pendingRef = if (pendingRefNode == null || pendingRefNode.isNull) {
+        null
+      } else {
+        pendingRefNode.takeIf { it.isTextual }?.asText()?.takeIf { it.isNotEmpty() } ?: return null
+      }
+      val digestNode = node["record_digest_hex"]
+      val digestHex = if (digestNode == null || digestNode.isNull) {
+        null
+      } else {
+        digestNode.takeIf { it.isTextual }?.asText()?.takeIf { sha256HexRegex.matches(it) } ?: return null
+      }
       return ProtectedRevision(source, id, status, pendingRef, digestHex)
     }
   }
@@ -305,12 +335,18 @@ object InstallationRecovery {
     if (RemoteErase.needsReconciliation) {
       return RecoveryStatus.RECOVERY_REQUIRED
     }
+    val v2Rev = tx.currentRevision(Source.V2)
+    if (!RemoteEraseRecord.reconcileStaged(context, sealer, v2Rev)) {
+      return RecoveryStatus.RECOVERY_REQUIRED
+    }
     val recordResult = RemoteEraseRecord.readResult(context, sealer)
     if (recordResult is RemoteEraseRecord.ReadResult.Unreadable) {
       return RecoveryStatus.RECOVERY_REQUIRED
     }
     val record = (recordResult as? RemoteEraseRecord.ReadResult.Loaded)?.record
-    val v2Rev = tx.currentRevision(Source.V2)
+    if (!RemoteEraseReceipt.reconcileUncommittedStaging(context, sealer, record, v2Rev)) {
+      return RecoveryStatus.RECOVERY_REQUIRED
+    }
     val receiptResult = RemoteEraseReceipt.readResult(
       context = context,
       sealer = sealer,

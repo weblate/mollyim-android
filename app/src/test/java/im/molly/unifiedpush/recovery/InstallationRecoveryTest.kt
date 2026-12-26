@@ -239,6 +239,72 @@ class InstallationRecoveryTest {
   }
 
   @Test
+  fun `unreadable revision file rejects publication without overwriting existing state`() {
+    val revFile = java.io.File(context.noBackupFilesDir, InstallationRecovery.REVISION_FILE_NAME)
+    val corruptBytes = "{corrupt-revision-json".toByteArray()
+    revFile.writeBytes(corruptBytes)
+
+    val published = InstallationRecovery.admission.transact(context, InstallationRecovery.Operation.RECONCILE) { tx ->
+      assertEquals(null, tx.currentRevision(InstallationRecovery.Source.V1))
+      assertEquals(null, tx.currentRevision(InstallationRecovery.Source.V2))
+      tx.publishRecovery(
+        InstallationRecovery.ProtectedRevision(
+          source = InstallationRecovery.Source.V2,
+          id = "v2:new",
+          status = InstallationRecovery.RecoveryStatus.PAIRED,
+        ),
+      )
+    }
+    assertFalse(published)
+    assertTrue(revFile.readBytes().contentEquals(corruptBytes))
+
+    // Malformed non-null v1 entry also rejects v2 publication instead of wiping v1.
+    val malformedEntryBytes = """{"version":1,"v1":{"id":123},"v2":null}""".toByteArray()
+    revFile.writeBytes(malformedEntryBytes)
+    val publishedMalformed = InstallationRecovery.admission.transact(context, InstallationRecovery.Operation.RECONCILE) { tx ->
+      tx.publishRecovery(
+        InstallationRecovery.ProtectedRevision(
+          source = InstallationRecovery.Source.V2,
+          id = "v2:new",
+          status = InstallationRecovery.RecoveryStatus.PAIRED,
+        ),
+      )
+    }
+    assertFalse(publishedMalformed)
+    assertTrue(revFile.readBytes().contentEquals(malformedEntryBytes))
+    // Malformed non-null optional fields (integer pending_ref, invalid record_digest_hex) also reject publication.
+    val malformedPendingRef = """{"version":1,"v1":{"id":"v1:1","status":"PENDING","pending_ref":42,"record_digest_hex":null},"v2":null}""".toByteArray()
+    revFile.writeBytes(malformedPendingRef)
+    val publishedBadPendingRef = InstallationRecovery.admission.transact(context, InstallationRecovery.Operation.RECONCILE) { tx ->
+      assertEquals(null, tx.currentRevision(InstallationRecovery.Source.V1))
+      tx.publishRecovery(
+        InstallationRecovery.ProtectedRevision(
+          source = InstallationRecovery.Source.V2,
+          id = "v2:new",
+          status = InstallationRecovery.RecoveryStatus.PAIRED,
+        ),
+      )
+    }
+    assertFalse(publishedBadPendingRef)
+    assertTrue(revFile.readBytes().contentEquals(malformedPendingRef))
+
+    val malformedDigest = """{"version":1,"v1":null,"v2":{"id":"v2:1","status":"PAIRED","pending_ref":null,"record_digest_hex":"not-hex"}}""".toByteArray()
+    revFile.writeBytes(malformedDigest)
+    val publishedBadDigest = InstallationRecovery.admission.transact(context, InstallationRecovery.Operation.RECONCILE) { tx ->
+      assertEquals(null, tx.currentRevision(InstallationRecovery.Source.V2))
+      tx.publishRecovery(
+        InstallationRecovery.ProtectedRevision(
+          source = InstallationRecovery.Source.V1,
+          id = "v1:new",
+          status = InstallationRecovery.RecoveryStatus.PAIRED,
+        ),
+      )
+    }
+    assertFalse(publishedBadDigest)
+    assertTrue(revFile.readBytes().contentEquals(malformedDigest))
+  }
+
+  @Test
   fun `unpublished v2 staged receipt reports RECOVERY_REQUIRED instead of PENDING`() {
     val (pub, _) = generateKey()
     assertEquals(RemoteErase.PairResult.PAIRED, RemoteErase.pair(context, pub))
