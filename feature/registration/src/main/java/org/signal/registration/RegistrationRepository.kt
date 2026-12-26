@@ -1528,13 +1528,10 @@ class RegistrationRepository(
     }
   }
 
-  /**
-   * A server response may already contain both identifiers when the local commit was refused.
-   */
+  /** The server response precedes local commit. A completed account may have no phone number. */
   suspend fun isRegistered(): Boolean = withContext(Dispatchers.IO) {
     val data = storageController.readInProgressRegistrationData()
-    val accountData = data.accountData
-    data.accountDataCommitted && accountData != null && accountData.aci.isNotEmpty() && !accountData.pni.isNullOrEmpty()
+    data.accountDataCommitted && !data.accountData?.aci.isNullOrEmpty()
   }
 
   fun restoreV1Backup(rootUri: Uri, backupUri: Uri, passphrase: String): Flow<LocalBackupRestoreProgress> {

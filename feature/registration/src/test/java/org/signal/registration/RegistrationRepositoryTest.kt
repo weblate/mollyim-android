@@ -369,6 +369,16 @@ class RegistrationRepositoryTest {
   // ==================== registerAccountWithSession ====================
 
   @Test
+  fun `numberless registration resumes only after the local account was committed`() = runTest {
+    storageController.updateInProgressRegistrationData {
+      accountData = AccountData(aci = ACI.from(UUID.randomUUID()).toString(), servicePassword = "test-password")
+    }
+    assertThat(numberlessRepository.isRegistered()).isEqualTo(false)
+    storageController.updateInProgressRegistrationData { accountDataCommitted = true }
+    assertThat(numberlessRepository.isRegistered()).isEqualTo(true)
+  }
+
+  @Test
   fun `a rejected primary commit leaves the session unregistered and retryable`() = runTest {
     networkController.onRegisterAccount = { request -> RequestResult.Success(networkController.registerAccountResponse(request.e164, reregistration = false)) }
     storageController.blockAccountChange = true

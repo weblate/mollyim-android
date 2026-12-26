@@ -154,6 +154,43 @@ class RegistrationDataOperationOrderingTest {
   }
 
   @Test
+  fun `refusal after acquiring the writer leaves registration incomplete until a successful retry`() {
+    val target = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"
+    mockkObject(CollieFlags, InstallationRecovery)
+    every { CollieFlags.remoteRecovery } returns true
+    every { InstallationRecovery.canChangeAccount(any(), target) } returns true
+    every { SignalStore.account.prepareAciChange(any()) } answers {
+      assertThat(unifiedPush.hasIncompleteAccountTransition).isTrue()
+      throw org.signal.registration.AccountChangeBlocked()
+    }
+    runBlocking {
+      controller.updateInProgressRegistrationData {
+        accountData = AccountData(aci = target, servicePassword = "test-password")
+      }
+    }
+    controller.applyAccountEntropyPoolForCommit = { error("must refuse before the first write") }
+    controller.applyAccountDataForCommit = { _, _, _, _, _ -> error("must refuse before the first write") }
+
+    repeat(2) {
+      assertThrows(org.signal.registration.AccountChangeBlocked::class.java) { runBlocking { controller.commitRegistrationData() } }
+      assertThat(unifiedPush.hasIncompleteAccountTransition).isTrue()
+      assertThat(runBlocking { controller.readInProgressRegistrationData().accountDataCommitted }).isFalse()
+      UnifiedPushAccountTransition.initializeFromSignalStore()
+      assertThat(UnifiedPushLifecycle.isReady()).isFalse()
+    }
+
+    var applied = false
+    every { SignalStore.account.prepareAciChange(any()) } returns { applied = true }
+    controller.applyAccountEntropyPoolForCommit = { null }
+    controller.applyAccountDataForCommit = { _, _, _, _, commitAci -> commitAci() }
+    runBlocking { controller.commitRegistrationData() }
+    assertThat(applied).isTrue()
+    assertThat(runBlocking { controller.readInProgressRegistrationData().accountDataCommitted }).isTrue()
+    assertThat(unifiedPush.hasIncompleteAccountTransition).isFalse()
+    assertThat(UnifiedPushLifecycle.isReady()).isTrue()
+  }
+
+  @Test
   fun `restore planning waits for the production commit to persist its committed flag`() {
     runBlocking {
       controller.updateInProgressRegistrationData {
