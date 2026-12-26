@@ -352,7 +352,7 @@ class RemoteEraseTest {
     assertEquals("erased", RemoteErase.onCommand(context, command(RemoteRecoveryProtocol.Action.ERASE, first, untilCancelled = true)))
   }
 
-  private fun interruptPublication(afterCommit: Boolean, block: () -> Unit) {
+  private fun interruptPublication(afterCommit: Boolean, restart: Boolean = true, block: () -> Unit) {
     val original = InstallationRecovery.admission
     var reached = false
     InstallationRecovery.setAdmissionForTest(
@@ -379,20 +379,31 @@ class RemoteEraseTest {
       assertTrue(reached)
     } finally {
       InstallationRecovery.setAdmissionForTest(original)
-      RemoteErase.resetStateForTest()
+      if (restart) RemoteErase.resetStateForTest()
     }
   }
 
   @Test
   fun `first unpublished command on pre-revision pairing recovers only after storage is readable`() {
+    checkFirstUnpublishedCommand(restart = true)
+  }
+
+  @Test
+  fun `first unpublished command recovers while locked without restarting`() {
+    checkFirstUnpublishedCommand(restart = false)
+  }
+
+  private fun checkFirstUnpublishedCommand(restart: Boolean) {
     pairWith(erase = true)
     val revision = java.io.File(context.noBackupFilesDir, InstallationRecovery.REVISION_FILE_NAME)
     assertTrue(revision.delete())
     val body = command(RemoteRecoveryProtocol.Action.ERASE)
     phone.actions.clear()
-    interruptPublication(afterCommit = false) {
+    phone.unlocked = false
+    interruptPublication(afterCommit = false, restart = restart) {
       assertEquals("not_saved", RemoteErase.onCommand(context, body))
     }
+    if (!restart) assertTrue(RemoteErase.needsReconciliation)
     revision.writeText("{")
     assertEquals(RemoteErase.RetryResult.Unresolved("recovery_unavailable"), RemoteErase.retryPendingErase(context))
     assertTrue(RemoteEraseRecord.stagingFile(context).exists())
@@ -403,6 +414,23 @@ class RemoteEraseTest {
     assertFalse(RemoteEraseReceipt.exists(context))
     assertTrue(phone.actions.isEmpty())
     assertEquals("erased", RemoteErase.onCommand(context, body))
+    assertFalse(RemoteErase.needsReconciliation)
+  }
+
+  @Test
+  fun `fresh delivery reconciles an unpublished first command against the existing pairing`() {
+    pairWith(erase = true)
+    val body = command(RemoteRecoveryProtocol.Action.ERASE)
+    phone.unlocked = false
+    phone.actions.clear()
+    interruptPublication(afterCommit = false, restart = false) {
+      assertEquals("not_saved", RemoteErase.onCommand(context, body))
+    }
+    assertTrue(RemoteErase.needsReconciliation)
+    assertTrue(phone.actions.isEmpty())
+    assertEquals("erased", RemoteErase.onCommand(context, body))
+    assertFalse(RemoteErase.needsReconciliation)
+    assertEquals(listOf("erase"), phone.actions)
   }
 
   @Test
@@ -751,6 +779,12 @@ class RemoteEraseTest {
     endpoint("$ENDPOINT-late")
     assertEquals(emptyList<String>(), phone.actions)
     assertNull(RemoteErase.reconciledPairingForCopy(context))
+
+    RemoteErase.sealer = TestSealer
+    phone.unlocked = false
+    assertEquals(RemoteErase.RetryResult.NoPending, RemoteErase.retryPendingErase(context))
+    assertTrue(RemoteErase.needsReconciliation)
+    assertTrue(phone.actions.isEmpty())
   }
 
   @Test
