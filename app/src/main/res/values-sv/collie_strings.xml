@@ -101,4 +101,7 @@
     <string name="PassphrasePromptActivity_device_must_be_unlocked_again">Lås din telefon, lås upp den med din PIN-kod, ditt mönster eller ditt lösenord och försök sedan igen.</string>
     <string name="PassphrasePromptActivity_confirm_screen_lock">Bekräfta ditt skärmlås</string>
     <string name="PassphrasePromptActivity_confirm_screen_lock_explanation">Android har låst nyckeln till dina meddelanden. Ange telefonens PIN-kod, mönster eller lösenord för att låsa upp den.</string>
+    <string name="UnifiedPushSettingsFragment__remove_relay_access_primary_message">Detta ändrar leveransmetoden till WebSocket och öppnar ”Länkade enheter”, där du kan koppla bort reläet för att återkalla dess åtkomst till Signal.</string>
+    <string name="UnifiedPushSettingsFragment__remove_relay_access_primary_confirm">Ändra till WebSocket</string>
+    <string name="UnifiedPushSettingsFragment__remove_relay_access_unavailable_message">För att återkalla reläets åtkomst till Signal, ändra leveransmetoden till WebSocket i inställningarna för aviseringar. Gå därefter till Inställningar &gt; Länkade enheter på din primära telefon och ta bort kopplingen till reläet.</string>
 </resources>
