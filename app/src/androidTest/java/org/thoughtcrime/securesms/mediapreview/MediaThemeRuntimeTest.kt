@@ -26,8 +26,10 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performTouchInput
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
 import androidx.core.view.descendants
@@ -183,7 +185,10 @@ class MediaThemeRuntimeTest {
         }
         val activity = awaitReady(scenario, dynamic, captureName, composeContent = true) { media ->
           val state = ViewModelProvider(media)[MediaViewerViewModel::class.java].state.value
-          decodedMediaReady(media, sample) && state.loadState == MediaViewerState.LoadState.MEDIA_READY && state.currentCaption?.text == CAPTION && state.chromeVisible
+          decodedMediaReady(media, sample) &&
+            state.loadState == MediaViewerState.LoadState.MEDIA_READY &&
+            state.currentCaption?.text == CAPTION &&
+            (sample == Sample.VIDEO || state.chromeVisible)
         }
         assertSame(harness.application, activity.application)
         assertEquals(processId, Process.myPid())
@@ -200,6 +205,13 @@ class MediaThemeRuntimeTest {
           assertEquals(Color.TRANSPARENT, ThemeUtil.getThemedColor(media, android.R.attr.windowBackground))
           assertEquals(surface, backgroundColor(media.findViewById(R.id.background_scrim)))
         }
+        // Recreated videos can resume playing and auto-hide the controls before awaitReady
+        // observes the new palette. Prove the decoded RGB frame and pause first, then reveal
+        // the controls through the actual video page if playback already hid them.
+        if (sample == Sample.VIDEO) {
+          captureDecodedMedia(activity, "$captureName-before-chrome", sample, composeContent = true).recycle()
+          ensurePausedVideoChromeVisible(scenario)
+        }
         compose.onNodeWithTag(if (sample == Sample.VIDEO) MediaViewerScreenTestTags.PAGE_VIDEO else MediaViewerScreenTestTags.PAGE_IMAGE).assertIsDisplayed()
         compose.onNodeWithTag(MediaViewerScreenTestTags.CAPTION).assertIsDisplayed()
         if (sample == Sample.VIDEO) {
@@ -210,6 +222,34 @@ class MediaThemeRuntimeTest {
         assertScreenshot(activity, captureName, sample, surface, intArrayOf(toolbarY, captionY), composeContent = true)
         previousActivity = activity
       }
+    }
+  }
+
+  @androidx.annotation.OptIn(markerClass = [UnstableApi::class])
+  private fun ensurePausedVideoChromeVisible(scenario: ActivityScenario<MediaViewerActivity>) {
+    compose.waitUntil(5_000) {
+      var paused = false
+      scenario.onActivity { activity ->
+        val video = findVideoPlayer(activity)
+        val player = video?.findViewById<PlayerView>(VideoR.id.video_view)?.player
+        paused = video === pausedVideo && player != null && !player.playWhenReady && !player.isPlaying
+      }
+      paused
+    }
+    compose.waitForIdle()
+    var chromeVisible = false
+    scenario.onActivity { activity ->
+      chromeVisible = ViewModelProvider(activity)[MediaViewerViewModel::class.java].state.value.chromeVisible
+    }
+    if (!chromeVisible) {
+      compose.onNodeWithTag(MediaViewerScreenTestTags.PAGE_VIDEO).performTouchInput { click(center) }
+    }
+    compose.waitUntil(5_000) {
+      var visible = false
+      scenario.onActivity { activity ->
+        visible = ViewModelProvider(activity)[MediaViewerViewModel::class.java].state.value.chromeVisible
+      }
+      visible
     }
   }
 
@@ -383,7 +423,8 @@ class MediaThemeRuntimeTest {
     }
     val video = findVideoPlayer(activity) ?: return false
     val player = video.findViewById<PlayerView>(VideoR.id.video_view)?.player
-    return video.duration > 0 && player?.playbackState == Player.STATE_READY
+    // A thumbnail or a player stuck on its initial paused frame must not satisfy readiness.
+    return video.duration > 0 && player?.playbackState == Player.STATE_READY && player.isPlaying
   }
 
   private fun mediaIntent(sample: Sample, activityClass: Class<out Activity>): Intent {
