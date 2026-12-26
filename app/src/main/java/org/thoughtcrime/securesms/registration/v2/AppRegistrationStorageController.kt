@@ -283,12 +283,12 @@ class AppRegistrationStorageController(private val context: Context) : StorageCo
     val shouldCommitAccountData = !data.accountDataCommitted && accountData != null && accountData.isComplete()
     val hasAccountEntropyPool = data.accountEntropyPool.isNotEmpty()
 
-    suspend fun applyCommitChanges() {
+    suspend fun applyCommitChanges(commitAci: (() -> Unit)? = null) {
       val masterKey = applyAccountEntropyPoolForCommit(data)
 
       // We only want to apply account data a single time
       if (shouldCommitAccountData) {
-        applyAccountDataForCommit(checkNotNull(accountData), data.pin, data.registrationLockEnabled, masterKey)
+        applyAccountDataForCommit(checkNotNull(accountData), data.pin, data.registrationLockEnabled, masterKey, checkNotNull(commitAci))
         updateInProgressRegistrationDataWhileOperationLocked { accountDataCommitted = true }
       }
 
@@ -315,10 +315,12 @@ class AppRegistrationStorageController(private val context: Context) : StorageCo
       }
     }
 
-    if (shouldCommitAccountData || hasAccountEntropyPool) {
-      UnifiedPushAccountTransition.withTransition(completesAccountRegistration = shouldCommitAccountData) {
-        applyCommitChanges()
+    if (shouldCommitAccountData) {
+      UnifiedPushAccountTransition.withRegistration(checkNotNull(accountData).aci) { commitAci ->
+        applyCommitChanges(commitAci)
       }
+    } else if (hasAccountEntropyPool) {
+      UnifiedPushAccountTransition.withTransition { applyCommitChanges() }
     } else {
       applyCommitChanges()
     }
@@ -804,10 +806,8 @@ class AppRegistrationStorageController(private val context: Context) : StorageCo
 
   /** Narrow seam for testing the real commit lock/committed-flag ordering without native account storage. */
   @VisibleForTesting
-  internal var applyAccountDataForCommit: suspend (AccountData, String, Boolean, MasterKey?) -> Unit =
-    { accountData, pin, registrationLockEnabled, masterKey ->
-      applyAccountDataInTransition(accountData, pin, registrationLockEnabled, masterKey)
-    }
+  internal var applyAccountDataForCommit: suspend (AccountData, String, Boolean, MasterKey?, () -> Unit) -> Unit =
+    ::applyAccountDataInTransition
 
   /** Replaces only the native AEP effect in tests; lifecycle entry, durable marker and lock stay production code. */
   @VisibleForTesting
@@ -891,7 +891,7 @@ class AppRegistrationStorageController(private val context: Context) : StorageCo
    * Applies the one-time [AccountData] to permanent storage, registering the account locally. This must only run once
    * per registration, guarded by [RegistrationData.accountDataCommitted].
    */
-  private suspend fun applyAccountDataInTransition(accountData: AccountData, pin: String, registrationLockEnabled: Boolean, masterKey: MasterKey?) {
+  private suspend fun applyAccountDataInTransition(accountData: AccountData, pin: String, registrationLockEnabled: Boolean, masterKey: MasterKey?, commitAci: () -> Unit) {
     Log.i(TAG, "[applyAccountData] Registering account locally.")
 
     SignalStore.account.registrationId = accountData.aciRegistrationId
@@ -925,7 +925,7 @@ class AppRegistrationStorageController(private val context: Context) : StorageCo
       SignalStore.account.clearE164AndPni()
     }
 
-    SignalStore.account.setAci(aci)
+    commitAci()
     if (pni != null) {
       SignalStore.account.setPni(pni)
     }

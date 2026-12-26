@@ -1269,6 +1269,55 @@ class RemoteRecoveryStoreTest {
   }
 
   @Test
+  fun `startup imports only a verified legacy v1 envelope and preserves attempt count and v2 authority`() {
+    val (pub, priv) = generateEd25519KeyPair()
+    val product = RemoteRecoveryProtocol.PRODUCT_TRAILBLAZER
+    val installation = "11111111-2222-4333-8444-555555555555"
+    val now = 1_766_300_000L
+    seedVectorState(actionLock = false, actionErase = true, product = product, installationId = installation, publicKeyB64Url = pub)
+    val payload = signPayload(priv, RemoteRecoveryProtocol.Action.ERASE, product = product, installationId = installation, generation = 1L, issuedAt = now, expiresAt = now + 3600L)
+    val decision = RemoteRecoveryStore.evaluateAndCommitCommand(context, payload, now, false, product, testSealer)
+    assertTrue(decision is RemoteRecoveryStore.CommandDecision.ExecuteErase)
+    val sealed = context.getSharedPreferences(RemoteRecoveryStore.PREFS_NAME, Context.MODE_PRIVATE).getString("sealed_state", null)!!
+    val root = mapper.readTree(testSealer.unseal(sealed))
+    val pending = root["pending_erase"] as com.fasterxml.jackson.databind.node.ObjectNode
+    assertTrue(pending["requires_revision"].booleanValue())
+    InstallationRecovery.resetForTest(context)
+    val v2 = InstallationRecovery.ProtectedRevision(InstallationRecovery.Source.V2, "paired", InstallationRecovery.RecoveryStatus.PAIRED)
+    assertTrue(InstallationRecovery.admission.transact(context, InstallationRecovery.Operation.PAIR) { it.publishRecovery(v2) })
+
+    var attempts = 0
+    fun startup(scope: Boolean) = RemoteRecoveryHandler.resumePendingEraseIfAuthorized(
+      context, { now + 5 }, product, testSealer, scopeValidator = { scope },
+      executeErase = { attempts++; true },
+      onEraseAttemptFailed = { throw AssertionError("Unexpected attempt failure") },
+    )
+
+    // New-format acceptance with no published pointer can never fall back to migration.
+    assertFalse(startup(true))
+    pending.remove("requires_revision")
+    pending.put("attempts", 1)
+    val original = pending["envelope_json"].asText()
+    pending.put("envelope_json", "{}")
+    assertTrue(RemoteRecoveryStore.overwriteRawSealedJsonForTest(context, root.toString(), testSealer))
+    assertFalse(startup(true))
+    pending.put("envelope_json", original)
+    assertTrue(RemoteRecoveryStore.overwriteRawSealedJsonForTest(context, root.toString(), testSealer))
+    assertFalse(startup(false))
+    assertNull(RemoteRecoveryStore.revalidatePendingErase(context, now + 5, product, testSealer))
+    assertEquals(0, attempts)
+    assertTrue(startup(true))
+    assertEquals(1, attempts)
+    val imported = (RemoteRecoveryStore.snapshot(context, testSealer) as RemoteRecoveryStore.Snapshot.Loaded).state.pendingErase!!
+    assertEquals(2, imported.attempts)
+    assertTrue(imported.requiresRevision)
+    InstallationRecovery.admission.transact(context, InstallationRecovery.Operation.INSPECT) {
+      assertEquals(imported.commandId, it.currentRevision(InstallationRecovery.Source.V1)?.pendingRef)
+      assertEquals(v2, it.currentRevision(InstallationRecovery.Source.V2))
+    }
+  }
+
+  @Test
   fun `v1 failed revision publication rejects pending erase after simulated restart`() {
     val (pubB64, priv) = generateEd25519KeyPair()
     val product = RemoteRecoveryProtocol.PRODUCT_TRAILBLAZER

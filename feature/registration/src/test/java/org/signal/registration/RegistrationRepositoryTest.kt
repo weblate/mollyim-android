@@ -29,6 +29,7 @@ import org.signal.core.util.billing.OneTimePurchaseApi
 import org.signal.core.util.logging.Log
 import org.signal.libsignal.net.RequestResult
 import org.signal.libsignal.protocol.IdentityKeyPair
+import org.signal.network.api.RegistrationApiV2.LinkDeviceResponse
 import org.signal.network.api.RegistrationApiV2.RegisterAsLinkedDeviceError
 import org.signal.network.api.RegistrationApiV2.SvrCredentials
 import org.signal.registration.NetworkController.GetBackupInfoError
@@ -354,7 +355,33 @@ class RegistrationRepositoryTest {
     assertThat(networkController.lastRegisterAsLinkedDeviceAttributes?.capabilities?.optionalPhoneNumber).isEqualTo(false)
   }
 
+  @Test
+  fun `refused linked account commit reports an error without post-registration work`() = runTest {
+    networkController.onRegisterAsLinkedDevice = { RequestResult.Success(LinkDeviceResponse(deviceId = 2)) }
+    storageController.blockAccountChange = true
+
+    val result = numberlessRepository.registerAsLinkedDevice(linkProvisioningMessage(phoneNumberData = null), "Device")
+
+    assertThat(result).isInstanceOf(RequestResult.ApplicationError::class)
+    assertThat(storageController.committedData).isNull()
+  }
+
   // ==================== registerAccountWithSession ====================
+
+  @Test
+  fun `a rejected primary commit leaves the session unregistered and retryable`() = runTest {
+    networkController.onRegisterAccount = { request -> RequestResult.Success(networkController.registerAccountResponse(request.e164, reregistration = false)) }
+    storageController.blockAccountChange = true
+
+    val result = repository.registerAccountWithSession(e164 = "+15551234567", sessionId = "session-id", preExistingRegistrationData = null)
+
+    assertThat(result).isInstanceOf(RequestResult.ApplicationError::class)
+    assertThat(storageController.committedData).isNull()
+    assertThat(repository.isRegistered()).isEqualTo(false)
+    storageController.blockAccountChange = false
+    storageController.commitRegistrationData()
+    assertThat(repository.isRegistered()).isEqualTo(true)
+  }
 
   @Test
   fun `registerAccountWithSession re-uses the pre-existing key material when re-registering`() = runTest {

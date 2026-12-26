@@ -167,15 +167,16 @@ class RemoteEraseRecord internal constructor(
 
     /**
      * Reconciles a staged record left by a crash around revision publication:
-     * - If staging is unreadable or [publishedRevision] is unavailable, preserves staging and returns false (fail closed).
-     * - If staging matches [publishedRevision]'s record digest, promotes it to the committed file.
-     * - If staging is readable and does not match the published revision digest, discards stale staging.
+     * - If staging or the revision store is unreadable, preserve the evidence.
+     * - If the published revision names this staged record, promote it to the committed file.
+     * - Otherwise discard the unpublished stage, including a failed first publication on a legacy pairing.
      */
     internal fun reconcileStaged(
       context: Context,
       sealer: Sealer = KeyStoreSealer,
-      publishedRevision: InstallationRecovery.ProtectedRevision?,
+      tx: InstallationRecovery.Transaction,
     ): Boolean {
+      if (!tx.revisionsReadable) return false
       val staged = stagingFile(context)
       if (!staged.exists()) return true
       val stagedRecord = try {
@@ -184,14 +185,12 @@ class RemoteEraseRecord internal constructor(
         Log.w(TAG, "Staged remote lock and erase record is unreadable.", e)
         return false
       }
-      if (publishedRevision == null) return false
-      val expectedDigest = publishedRevision.recordDigestHex
+      val expectedDigest = tx.currentRevision(InstallationRecovery.Source.V2)?.recordDigestHex
       if (expectedDigest != null && contentHashHex(stagedRecord) == expectedDigest) {
         return promoteStaged(context)
       }
       // Every two-phase staged publication writes a non-null recordDigestHex; a readable staged
-      // record that does not match a readable published revision (including a legacy revision
-      // without recordDigestHex) is uncommitted and safe to discard.
+      // record that does not match a readable publication is uncommitted and safe to discard.
       return discardStaging(context)
     }
 

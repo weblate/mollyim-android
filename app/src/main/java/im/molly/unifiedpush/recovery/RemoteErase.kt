@@ -159,12 +159,16 @@ object RemoteErase {
 
   fun pair(context: Context, controllerPublicKey: String): PairResult = synchronized(lock) {
     synchronized(UnifiedPushLifecycle.monitor) {
-      if (!host.isUnlocked() || InstallationRecovery.isEraseInFlight()) return PairResult.NOT_SAVED
+      if (!host.isUnlocked() || InstallationRecovery.isEraseInFlight() || UnifiedPushLifecycle.isTransitionInProgressLocked()) return PairResult.NOT_SAVED
       val account = host.accountId() ?: return PairResult.NO_ACCOUNT
       val created = RemoteErasePairing.create(account, Build.MODEL.orEmpty(), controllerPublicKey) ?: return PairResult.INVALID_KEY
 
       val allowed = InstallationRecovery.admission.transact(context, InstallationRecovery.Operation.PAIR) { tx ->
-        if (!tx.legacyPairingAllowed) return@transact false
+        if (!tx.legacyPairingAllowed || !InstallationRecovery.canReplaceV1Locked(context) ||
+          tx.currentRevision(InstallationRecovery.Source.V1)?.status == InstallationRecovery.RecoveryStatus.PENDING ||
+          tx.currentRevision(InstallationRecovery.Source.V2)?.status == InstallationRecovery.RecoveryStatus.PENDING ||
+          RemoteEraseRecord.stagingFile(context).exists()
+        ) return@transact false
         when (val existingRecord = RemoteEraseRecord.readResult(context, sealer)) {
           is RemoteEraseRecord.ReadResult.Unreadable -> {
             needsReconciliation = true
@@ -245,7 +249,7 @@ object RemoteErase {
     if (lock && !current.lockAllowed && !host.isPassphraseReady(context)) return null
 
     return InstallationRecovery.admission.transact(context, InstallationRecovery.Operation.CHANGE_PERMISSIONS) { tx ->
-      if ((lock || erase) && !tx.legacyPairingAllowed) return@transact null
+      if (!tx.legacyPairingAllowed) return@transact null
 
       // Fence permission/commitment mutations while an accepted pending erase or unreadable authority exists.
       if (hasPendingOrUnreadableAuthorityLocked(context)) {
@@ -315,7 +319,8 @@ object RemoteErase {
     synchronized(UnifiedPushLifecycle.monitor) {
       if (!host.isUnlocked() || InstallationRecovery.isEraseInFlight()) return false
       val nextPairing: Pair<Boolean, RemoteErasePairing?> =
-        InstallationRecovery.admission.transact(context, InstallationRecovery.Operation.REVOKE) { tx ->
+        InstallationRecovery.admission.transact(context, InstallationRecovery.Operation.RESOLVE_FENCED) { tx ->
+          if (!tx.canResolveFencedRecovery) return@transact false to null
           val current = when (val parsed = readPairingLocked()) {
             is RemoteErasePairing.ParseResult.Loaded -> parsed.pairing
             is RemoteErasePairing.ParseResult.Absent -> null
@@ -324,7 +329,11 @@ object RemoteErase {
               return@transact false to null
             }
           }
-          // The pairing stays visible after a failure, so the user can try again.
+          // Fence both cold-start execution and automatic pairing repair before destroying
+          // either artifact. Only another authenticated local removal may finish a failure.
+          if (!tx.publishRecovery(InstallationRecovery.removalFence(InstallationRecovery.Source.V2))) {
+            return@transact false to null
+          }
           val reset = RemoteEraseRecord.resetResult(context, sealer)
           if (reset == RemoteEraseRecord.ResetResult.FAILED) {
             needsReconciliation = true
@@ -399,10 +408,9 @@ object RemoteErase {
     check(Thread.holdsLock(UnifiedPushLifecycle.monitor))
     if (!host.isUnlocked()) return false
     val stagingOk = InstallationRecovery.admission.transact(context, InstallationRecovery.Operation.INSPECT) { tx ->
-      val v2Rev = tx.currentRevision(InstallationRecovery.Source.V2)
-      if (!RemoteEraseRecord.reconcileStaged(context, sealer, v2Rev)) return@transact false
+      if (tx.requiresRepair(InstallationRecovery.Source.V2) || !RemoteEraseRecord.reconcileStaged(context, sealer, tx)) return@transact false
       val committedRecord = (RemoteEraseRecord.readResult(context, sealer) as? RemoteEraseRecord.ReadResult.Loaded)?.record
-      RemoteEraseReceipt.reconcileUncommittedStaging(context, sealer, committedRecord, v2Rev)
+      RemoteEraseReceipt.reconcileStaging(context, sealer, committedRecord, tx)
     }
     if (!stagingOk) {
       needsReconciliation = true
@@ -517,8 +525,9 @@ object RemoteErase {
     val decision: RetryResult? = synchronized(lock) {
       synchronized(UnifiedPushLifecycle.monitor) {
         InstallationRecovery.admission.transact(context, InstallationRecovery.Operation.RETRY_PENDING) { tx ->
+          if (tx.requiresRepair(InstallationRecovery.Source.V2)) return@transact RetryResult.Unresolved("recovery_unavailable")
           val currentRev = tx.currentRevision(InstallationRecovery.Source.V2)
-          if (!RemoteEraseRecord.reconcileStaged(context, sealer, currentRev)) {
+          if (!RemoteEraseRecord.reconcileStaged(context, sealer, tx)) {
             needsReconciliation = true
             return@transact RetryResult.Unresolved("record_staging_failed")
           }
@@ -537,7 +546,7 @@ object RemoteErase {
             }
             is RemoteEraseRecord.ReadResult.Loaded -> read.record
           }
-          if (!RemoteEraseReceipt.reconcileUncommittedStaging(context, sealer, record, currentRev)) {
+          if (!RemoteEraseReceipt.reconcileStaging(context, sealer, record, tx)) {
             needsReconciliation = true
             return@transact RetryResult.Unresolved("receipt_unreadable")
           }
@@ -556,33 +565,6 @@ object RemoteErase {
 
           if (!tx.authorizesRecord(record, currentRev)) {
             return@transact RetryResult.Unresolved("recovery_unavailable")
-          }
-
-          if (!record.hasPendingErase(now)) {
-            // The owner may have cancelled it since. If not, the computer sends it again.
-            Log.i(TAG, "Dropped an erase that is too old to try again.")
-            val handled = record.handled.filter { it.commandId != pendingId }
-            val updated = record.copy(pendingEraseId = null, pendingEraseUntil = 0, handled = handled)
-            val recordSaved = RemoteEraseRecord.write(context, updated, sealer)
-            val receiptCleared = if (recordSaved) RemoteEraseReceipt.clear(context) else false
-            if (!recordSaved || !receiptCleared) {
-              needsReconciliation = true
-              return@transact RetryResult.PersistenceFailed
-            }
-            val revOk = tx.publishRecovery(
-              InstallationRecovery.ProtectedRevision(
-                source = InstallationRecovery.Source.V2,
-                id = currentRev?.id ?: "v2:expired:$pendingId",
-                status = InstallationRecovery.RecoveryStatus.PAIRED,
-                pendingRef = null,
-                recordDigestHex = RemoteEraseRecord.contentHashHex(updated),
-              ),
-            )
-            if (!revOk) {
-              needsReconciliation = true
-              return@transact RetryResult.PersistenceFailed
-            }
-            return@transact RetryResult.ExpiredCleared
           }
 
           if (record.handled.none { it.commandId == pendingId }) {
@@ -625,6 +607,32 @@ object RemoteErase {
             expectedRevision = currentRev.id,
           )
           if (check is RemoteEraseReceipt.Verification.Invalid) {
+            if (check.reason == "expired" && !record.hasPendingErase(now)) {
+              // Keep the accepted record and receipt intact until the non-pending revision
+              // is durable. A restart can then promote the exact stage and finish cleanup.
+              val updated = record.copy(
+                pendingEraseId = null,
+                pendingEraseUntil = 0,
+                handled = record.handled.filter { it.commandId != pendingId },
+              )
+              val expired = currentRev.copy(
+                status = InstallationRecovery.RecoveryStatus.PAIRED,
+                pendingRef = null,
+                recordDigestHex = RemoteEraseRecord.contentHashHex(updated),
+              )
+              if (!RemoteEraseReceipt.ensurePublishedStagedPromoted(context, sealer, pendingId, record.pendingEraseUntil, currentRev) ||
+                !RemoteEraseRecord.stage(context, updated, sealer) ||
+                !tx.publishRecovery(expired) ||
+                !RemoteEraseRecord.promoteStaged(context) ||
+                !RemoteEraseReceipt.clear(context)
+              ) {
+                needsReconciliation = true
+                return@transact RetryResult.PersistenceFailed
+              }
+              needsReconciliation = false
+              Log.i(TAG, "Dropped an erase that is too old to try again.")
+              return@transact RetryResult.ExpiredCleared
+            }
             needsReconciliation = true
             Log.w(TAG, "Pending remote erase failed revalidation: ${check.reason}")
             return@transact RetryResult.Unresolved(check.reason)
@@ -874,13 +882,29 @@ object RemoteErase {
     return authorizesCommand(InstallationRecovery.Source.V2, expected)
   }
 
+  /** A newly delivered command must not overwrite an unresolved command just because a file exists. */
+  private fun hasPendingProof(
+    context: Context,
+    record: RemoteEraseRecord,
+    revision: InstallationRecovery.ProtectedRevision?,
+    now: Long,
+  ): Boolean {
+    val pending = record.pendingEraseId ?: return false
+    if (revision?.status != InstallationRecovery.RecoveryStatus.PENDING || revision.pendingRef != pending) return false
+    if (revision.recordDigestHex != null && revision.recordDigestHex != RemoteEraseRecord.contentHashHex(record)) return false
+    val read = RemoteEraseReceipt.readResult(context, sealer, pending, record.pendingEraseUntil, revision.id)
+    if (read !is RemoteEraseReceipt.ReadResult.Loaded) return false
+    return read.receipt.verifyForRetry(record, now, RemoteRecoveryProtocol.expectedProduct(), revision.id) == RemoteEraseReceipt.Verification.Valid
+  }
+
   private fun decideLocked(context: Context, body: ByteArray): DecideAction {
     check(Thread.holdsLock(lock))
     check(Thread.holdsLock(UnifiedPushLifecycle.monitor))
 
     return InstallationRecovery.admission.transact(context, InstallationRecovery.Operation.ACCEPT_COMMAND) { tx ->
+      if (tx.requiresRepair(InstallationRecovery.Source.V2)) return@transact DecideAction.Rejected("not_saved")
       val currentRev = tx.currentRevision(InstallationRecovery.Source.V2)
-      if (!RemoteEraseRecord.reconcileStaged(context, sealer, currentRev)) {
+      if (!RemoteEraseRecord.reconcileStaged(context, sealer, tx)) {
         needsReconciliation = true
         return@transact DecideAction.Rejected("not_saved")
       }
@@ -890,7 +914,7 @@ object RemoteErase {
         is RemoteEraseRecord.ReadResult.Unreadable,
         -> return@transact DecideAction.Rejected("record_unavailable")
       }
-      if (!RemoteEraseReceipt.reconcileUncommittedStaging(context, sealer, record, currentRev)) {
+      if (!RemoteEraseReceipt.reconcileStaging(context, sealer, record, tx)) {
         needsReconciliation = true
         return@transact DecideAction.Rejected("not_saved")
       }
@@ -908,22 +932,26 @@ object RemoteErase {
       val isErase = command.action == RemoteRecoveryProtocol.Action.ERASE
       // Gate fresh commands when unreconciled, except allowing a freshly authenticated ERASE delivery
       // to resolve an existing readable pending record whose verification receipt was missing/unresolved.
-      if (needsReconciliation && !(isErase && record.pendingEraseId == command.commandId)) {
+      val samePendingErase = isErase && record.pendingEraseId == command.commandId
+      // Classify and protect any published staged receipt before reading proof. A failed
+      // unseal must end this attempt, even for a fresh delivery of the same command.
+      if (isErase && !RemoteEraseReceipt.ensurePublishedStagedPromoted(context, sealer, record.pendingEraseId, record.pendingEraseUntil, currentRev)) {
+        needsReconciliation = true
+        return@transact DecideAction.Rejected("not_saved")
+      }
+      val pendingWithoutProof = record.pendingEraseId != null && !hasPendingProof(context, record, currentRev, now)
+      if ((needsReconciliation || pendingWithoutProof) && !samePendingErase) {
         return@transact DecideAction.Rejected("reconciliation_required")
       }
       val forgetAfter = (if (command.expiresAt == 0L) now + 2 * RemoteEraseProtocol.FRESH_SECONDS else command.expiresAt) + 2 * tolerance
 
       // The computer repeats an erase until it is cancelled. That is a reason to try again, not a replay.
-      if (isErase && record.pendingEraseId == command.commandId) {
+      if (samePendingErase) {
         if (InstallationRecovery.isEraseInFlight()) return@transact DecideAction.Rejected("erase_in_flight")
-        val until = maxOf(record.pendingEraseUntil, accepted.usableUntil)
+        // A pre-receipt installation cannot attest the earlier deadline.
+        val until = if (pendingWithoutProof) accepted.usableUntil else maxOf(record.pendingEraseUntil, accepted.usableUntil)
         val refreshedHandled = refreshPendingHandled(record.handled, command.commandId, forgetAfter, now)
           ?: return@transact DecideAction.Rejected("replay_capacity")
-        val activeRev = tx.currentRevision(InstallationRecovery.Source.V2)
-        if (!RemoteEraseReceipt.ensurePublishedStagedPromoted(context, sealer, record.pendingEraseId, record.pendingEraseUntil, activeRev)) {
-          needsReconciliation = true
-          return@transact DecideAction.Rejected("not_saved")
-        }
         val nextRevisionId = "v2:pending:${command.commandId}:$until:${java.util.UUID.randomUUID()}"
         val receipt = buildReceipt(record, accepted, until, nextRevisionId)
         val updated = record.copy(
@@ -991,11 +1019,6 @@ object RemoteErase {
 
       if (isErase) {
         if (InstallationRecovery.isEraseInFlight()) return@transact DecideAction.Rejected("erase_in_flight")
-        val activeRev = tx.currentRevision(InstallationRecovery.Source.V2)
-        if (!RemoteEraseReceipt.ensurePublishedStagedPromoted(context, sealer, record.pendingEraseId, record.pendingEraseUntil, activeRev)) {
-          needsReconciliation = true
-          return@transact DecideAction.Rejected("not_saved")
-        }
         val nextRevisionId = "v2:pending:${command.commandId}:${accepted.usableUntil}:${java.util.UUID.randomUUID()}"
         val receipt = buildReceipt(updated, accepted, accepted.usableUntil, nextRevisionId)
         // Stage both receipt and record before publication so any crash or failure leaves the
@@ -1107,6 +1130,14 @@ object RemoteErase {
       is RemoteEraseRecord.ReadResult.Missing,
       -> false
     }
+  }
+
+  /** Read both files without reconciling or discarding evidence from a damaged installation. */
+  internal fun canDiscardRevisionsLocked(context: Context): Boolean {
+    check(Thread.holdsLock(lock))
+    check(Thread.holdsLock(UnifiedPushLifecycle.monitor))
+    return host.isUnlocked() && readPairingLocked() !is RemoteErasePairing.ParseResult.Malformed &&
+      !RemoteEraseRecord.stagingFile(context).exists() && !hasPendingOrUnreadableAuthorityLocked(context)
   }
 
   private fun hasPendingOrUnreadableAuthorityLocked(context: Context): Boolean {

@@ -74,6 +74,7 @@
       "test_apk": "app/build/outputs/apk/androidTest/prodWebsite/beta/app-prod-website-beta-androidTest.apk",
       "gradle_property": "-PcollieBetaInstrumentation=true",
       "classes": [
+        "org.thoughtcrime.securesms.components.settings.app.collie.RemoteRecoverySettingsScreenshotTest",
         "org.thoughtcrime.securesms.wallpaper.crop.PhotoWallpaperAutomaticColorTest",
         "org.thoughtcrime.securesms.conversation.colors.SystemChatColorDeviceTest",
         "org.thoughtcrime.securesms.components.settings.app.StoriesSettingsNavigationTest",
@@ -94,6 +95,7 @@
         "org.thoughtcrime.securesms.conversation.colors.SystemChatColorDeviceTest": ["systemColorRendersAnOutgoingQuoteLinkAndReaction"],
         "org.thoughtcrime.securesms.components.settings.app.StoriesSettingsNavigationTest": ["storiesFollowsChatsAndOpensFromSettingsHome"],
         "org.thoughtcrime.securesms.components.settings.app.AppSettingsNavigationDeviceTest": ["settingsHomeOpensAppearanceAndBackMatchesLayout", "navigationOpensNotificationsStorageAndLinkedDevices", "callsOpensFromSettingsAfterBackingOutOfNotifications", "deletedMessageCleanupIsBetaOnlyAndPersists"],
+        "org.thoughtcrime.securesms.components.settings.app.collie.RemoteRecoverySettingsScreenshotTest": ["phoneWaitingForApprovalShowsItsCodeAndCanBeRemoved", "damagedSettingsOfferConfirmedRemovalWithoutEnablingPairing", "newPairingShowsOutstandingEarlierPairing"],
         "org.thoughtcrime.securesms.database.DeletedMessageWalDeviceTest": ["busyTruncateLeavesWalForRetryAndSuccessfulRetryPreservesLiveData"],
         "org.thoughtcrime.securesms.database.DeletedMessageCleanupIntegrationTest": ["localAndSyncedDeletesMarkEachCommitAndKeepLiveSearchResults", "remoteDeleteAndExpiryPreserveUntouchedMessages"],
         "org.thoughtcrime.securesms.components.settings.app.DonationLinksTest": ["colliePrecedesMollyAndEachLinkOpensItsOwnRecipient"],
@@ -122,7 +124,9 @@
           "reason": "promptContentClearsActionBarWithoutAccumulatingMargin failed at PassphrasePromptActivityTest.kt:60: expected 28 px clearance but observed 172 px."
         }
       ],
-      "instrumentation_args": {}
+      "instrumentation_args": {
+        "org.thoughtcrime.securesms.components.settings.app.collie.RemoteRecoverySettingsScreenshotTest": {"remoteRecoveryProof": "true"}
+      }
     }
   }
 }

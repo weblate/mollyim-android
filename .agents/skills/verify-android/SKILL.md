@@ -39,6 +39,7 @@ agent-heavy --mem 8G -- python3 tooling/ci/collieglot_dev_pins.py --apk /path/to
 python3 tooling/ci/run_ui_smoke.py --edition stable
 python3 tooling/ci/run_ui_smoke.py --edition beta
 ```
+- The Beta suite includes `RemoteRecoverySettingsScreenshotTest`. With `remoteRecoveryProof=true`, the smoke runner retrieves the repair and earlier-pairing screens under `remote-recovery-proof/screenshots/` in its output directory. Both use synthetic state and perform no recovery actions.
 - Real APK upgrade & passphrase verification:
 ```sh
 python3 tooling/upgrade-test/run.py --old <published.apk> --new <candidate.apk> --test <androidTest.apk>

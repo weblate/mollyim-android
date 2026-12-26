@@ -85,7 +85,7 @@ public class PassphraseCreateActivity extends PassphraseActivity {
 
     PlainTextKeyValueStore.setPassphraseLockEnabled(enabled);
     if (!enabled && CollieFlags.INSTANCE.getRemoteRecovery()) {
-      im.molly.unifiedpush.recovery.InstallationRecovery.onPassphraseLockDisabled(this);
+      RemoteRecoveryStore.onPassphraseLockDisabled(this);
     }
   }
 

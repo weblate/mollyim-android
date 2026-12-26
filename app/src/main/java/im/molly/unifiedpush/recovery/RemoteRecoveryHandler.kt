@@ -391,6 +391,7 @@ object RemoteRecoveryHandler {
       expectedProduct = expectedProduct,
       sealer = sealer,
       expectedCommandId = null,
+      importOnStartup = true,
       attemptScopeValidator = { st -> scopeValidator?.invoke(st) ?: isStartupScopeAllowedLocked(st) },
       executeErase = executeErase,
       onEraseAttemptFailed = onEraseAttemptFailed,
@@ -500,7 +501,8 @@ object RemoteRecoveryHandler {
     expectedProduct: String,
     sealer: RemoteRecoveryStore.Sealer,
     expectedCommandId: String?,
-    attemptScopeValidator: ((RemoteRecoveryStore.State) -> Boolean)? = null,
+    importOnStartup: Boolean = false,
+    attemptScopeValidator: (RemoteRecoveryStore.State) -> Boolean,
     executeErase: () -> Boolean,
     onEraseAttemptFailed: () -> Unit,
   ): Boolean {
@@ -509,7 +511,7 @@ object RemoteRecoveryHandler {
     val attempt = synchronized(UnifiedPushLifecycle.monitor) {
       InstallationRecovery.admission.transact(context, InstallationRecovery.Operation.RETRY_PENDING) { tx ->
         val currentState = (RemoteRecoveryStore.snapshotLocked(context, sealer) as? RemoteRecoveryStore.Snapshot.Loaded)?.state
-        if (currentState == null || (attemptScopeValidator != null && !attemptScopeValidator(currentState))) {
+        if (currentState == null || !attemptScopeValidator(currentState)) {
           return@transact null
         }
 
@@ -519,6 +521,7 @@ object RemoteRecoveryHandler {
           expectedProduct = expectedProduct,
           sealer = sealer,
           tx = tx,
+          importOnStartup = importOnStartup,
         )
         val validated = (reval as? RemoteRecoveryStore.RevalidationResult.Valid)?.pending
         if (validated == null || (expectedCommandId != null && validated.commandId != expectedCommandId)) {

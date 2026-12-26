@@ -594,13 +594,7 @@ class RegistrationViewModel : ViewModel() {
     when (registrationResult) {
       is RegisterAccountResult.Success -> {
         Log.i(TAG, "Register account result: Success! Registration lock: $reglockEnabled", true)
-        store.update {
-          it.copy(
-            registrationCheckpoint = RegistrationCheckpoint.SERVICE_REGISTRATION_COMPLETED
-          )
-        }
-        onSuccessfulRegistration(context, registrationData, registrationResult.accountRegistrationResult, reglockEnabled)
-        return true
+        return onSuccessfulRegistration(context, registrationData, registrationResult.accountRegistrationResult, reglockEnabled)
       }
 
       is RegisterAccountResult.IncorrectRecoveryPassword -> {
@@ -915,11 +909,16 @@ class RegistrationViewModel : ViewModel() {
     handleRegistrationResult(context, registrationData, result, reglockEnabled)
   }
 
-  private suspend fun onSuccessfulRegistration(context: Context, registrationData: RegistrationData, remoteResult: AccountRegistrationResult, reglockEnabled: Boolean) = withContext(Dispatchers.IO) {
+  private suspend fun onSuccessfulRegistration(context: Context, registrationData: RegistrationData, remoteResult: AccountRegistrationResult, reglockEnabled: Boolean): Boolean = withContext(Dispatchers.IO) {
     Log.v(TAG, "onSuccessfulRegistration()", true)
     val metadata = LocalRegistrationMetadataUtil.createLocalRegistrationMetadata(SignalStore.account.aciIdentityKey, SignalStore.account.pniIdentityKey, registrationData, remoteResult, reglockEnabled)
-    SignalStore.registration.localRegistrationMetadata = metadata
-    RegistrationRepository.registerAccountLocally(context, metadata)
+    RegistrationRepository.registerAccountLocally(context, metadata) {
+      store.update { it.copy(registrationCheckpoint = RegistrationCheckpoint.SERVICE_REGISTRATION_COMPLETED) }
+      SignalStore.registration.localRegistrationMetadata = metadata
+    }.onFailure {
+      handleGenericError(it)
+      return@withContext false
+    }
 
     try {
       AppDependencies.authWebSocket.connect()
@@ -978,6 +977,7 @@ class RegistrationViewModel : ViewModel() {
         registrationCheckpoint = checkpoint
       )
     }
+    true
   }
 
   fun resetRestoreDecision() {
@@ -1155,11 +1155,11 @@ class RegistrationViewModel : ViewModel() {
           )
         )
 
-        if (message.readReceipts != null) {
-          SignalStore.settings.isReadReceiptsEnabled = message.readReceipts!!
-        }
-
-        RegistrationRepository.registerAccountLocally(context, data)
+        RegistrationRepository.registerAccountLocally(context, data) {
+          if (message.readReceipts != null) {
+            SignalStore.settings.isReadReceiptsEnabled = message.readReceipts!!
+          }
+        }.onFailure { return RegisterLinkDeviceResult.UnexpectedException(it) }
       }
 
       is NetworkResult.ApplicationError -> return RegisterLinkDeviceResult.UnexpectedException(result.throwable)

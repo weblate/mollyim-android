@@ -91,6 +91,9 @@ object RemoteRecoveryStore {
     val enrollmentGeneration: Long,
     val expiresAt: Long,
     val attempts: Int = 0,
+    // Legacy sealed envelopes predate the separate revision store. New saves always need
+    // publication, even if the first revision write fails and the process restarts.
+    val requiresRevision: Boolean = true,
   )
 
   data class State(
@@ -182,7 +185,7 @@ object RemoteRecoveryStore {
 
     return synchronized(UnifiedPushLifecycle.monitor) {
       InstallationRecovery.admission.transact(context, InstallationRecovery.Operation.PAIR) { tx ->
-        if (!tx.legacyPairingAllowed) {
+        if (UnifiedPushLifecycle.isTransitionInProgressLocked() || !tx.legacyPairingAllowed) {
           return@transact MutationResult.Failed("legacy_pairing_disallowed")
         }
         if (InstallationRecovery.isEraseInFlight()) {
@@ -433,7 +436,8 @@ object RemoteRecoveryStore {
     check(Thread.holdsLock(UnifiedPushLifecycle.monitor))
     val operation = if (allowClearingPending) InstallationRecovery.Operation.RESOLVE_FENCED else InstallationRecovery.Operation.REVOKE
     return InstallationRecovery.admission.transact(context, operation) { tx ->
-      if (allowClearingPending && !tx.canResolveFencedRecovery) {
+      val authorized = if (allowClearingPending) tx.canResolveFencedRecovery else !tx.requiresRepair(InstallationRecovery.Source.V1)
+      if (!authorized) {
         return@transact MutationResult.Failed("recovery_unavailable")
       }
       if (InstallationRecovery.isEraseInFlight()) {
@@ -460,6 +464,9 @@ object RemoteRecoveryStore {
         everEnrolled = true,
         deviceIdentity = null,
       )
+      if (allowClearingPending && !tx.publishRecovery(InstallationRecovery.removalFence(InstallationRecovery.Source.V1))) {
+        return@transact MutationResult.Failed("persistence_failed")
+      }
       if (!writeStateLocked(context, updated, sealer)) {
         MutationResult.Failed("persistence_failed")
       } else if (!publishV1Revision(tx, updated)) {
@@ -472,10 +479,9 @@ object RemoteRecoveryStore {
     }
   }
 
+  /** All settings and startup callers use this hook. Update both protocols in lock order. */
   @JvmStatic
-  fun onPassphraseLockDisabled(context: Context) {
-    onPassphraseLockDisabled(context, RemoteRecoveryProtocol.expectedProduct(), KeyStoreSealer)
-  }
+  fun onPassphraseLockDisabled(context: Context): Boolean = InstallationRecovery.onPassphraseLockDisabled(context)
 
   internal fun onPassphraseLockDisabled(
     context: Context,
@@ -602,7 +608,7 @@ object RemoteRecoveryStore {
     }
     return synchronized(UnifiedPushLifecycle.monitor) {
       InstallationRecovery.admission.transact(context, InstallationRecovery.Operation.PAIR) { tx ->
-        if (!tx.legacyPairingAllowed || persistenceUncertain || InstallationRecovery.isEraseInFlight()) {
+        if (UnifiedPushLifecycle.isTransitionInProgressLocked() || !tx.legacyPairingAllowed || persistenceUncertain || InstallationRecovery.isEraseInFlight()) {
           return@transact null
         }
         val current = when (val snap = readSnapshotLocked(context, sealer)) {
@@ -863,7 +869,9 @@ object RemoteRecoveryStore {
         return@transact MutationResult.Failed("erase_in_flight")
       }
       val fresh = newInitialState(expectedProduct)
-      if (!writeStateLocked(context, fresh, sealer) || !publishV1Revision(tx, fresh)) {
+      if (!tx.publishRecovery(InstallationRecovery.removalFence(InstallationRecovery.Source.V1)) ||
+        !writeStateLocked(context, fresh, sealer) || !publishV1Revision(tx, fresh)
+      ) {
         persistenceUncertain = true
         MutationResult.Failed("persistence_failed")
       } else {
@@ -1080,6 +1088,7 @@ object RemoteRecoveryStore {
     expectedProduct: String = RemoteRecoveryProtocol.expectedProduct(),
     sealer: Sealer = KeyStoreSealer,
     tx: InstallationRecovery.Transaction? = null,
+    importOnStartup: Boolean = false,
   ): RevalidationResult {
     check(Thread.holdsLock(UnifiedPushLifecycle.monitor))
     if (tx == null) {
@@ -1096,12 +1105,9 @@ object RemoteRecoveryStore {
     val pending = state.pendingErase ?: return RevalidationResult.Absent
 
     val publishedRev = tx.currentRevision(InstallationRecovery.Source.V1)
-    if (publishedRev == null ||
-      publishedRev.status != InstallationRecovery.RecoveryStatus.PENDING ||
-      publishedRev.pendingRef != pending.commandId ||
-      publishedRev.id != revisionId(state) ||
-      !tx.authorizesCommand(InstallationRecovery.Source.V1, v1Revision(state))
-    ) {
+    val importLegacy = importOnStartup && !pending.requiresRevision && publishedRev == null && tx.canImportLegacyV1
+    val expected = v1Revision(state)
+    if (!importLegacy && (publishedRev != expected || !tx.authorizesCommand(InstallationRecovery.Source.V1, expected))) {
       return RevalidationResult.Invalid("revision_not_published")
     }
 
@@ -1145,6 +1151,16 @@ object RemoteRecoveryStore {
       (pending.expiresAt != 0L && cmd.deliveryMode != RemoteRecoveryProtocol.DeliveryMode.BOUNDED_TTL)
     ) {
       return RevalidationResult.Invalid("envelope_mismatch")
+    }
+    if (importLegacy) {
+      // Only startup can get here, after the live receiver and account scope check. Do
+      // not synthesize a revision from a preference until its signed envelope is verified.
+      if (!tx.publishRecovery(expected) || tx.currentRevision(InstallationRecovery.Source.V1) != expected ||
+        !tx.authorizesCommand(InstallationRecovery.Source.V1, expected)
+      ) return RevalidationResult.PersistenceFailed
+      val imported = pending.copy(requiresRevision = true)
+      if (!writeStateLocked(context, state.copy(pendingErase = imported), sealer)) return RevalidationResult.PersistenceFailed
+      return RevalidationResult.Valid(imported)
     }
     return RevalidationResult.Valid(pending)
   }
@@ -1353,6 +1369,7 @@ object RemoteRecoveryStore {
       pe.put("enrollment_generation", state.pendingErase.enrollmentGeneration)
       pe.put("expires_at", state.pendingErase.expiresAt)
       pe.put("attempts", state.pendingErase.attempts)
+      if (state.pendingErase.requiresRevision) pe.put("requires_revision", true)
       root.set<JsonNode>("pending_erase", pe)
     } else {
       root.putNull("pending_erase")
@@ -1450,7 +1467,11 @@ object RemoteRecoveryStore {
               if (!node.isIntegralNumber || !node.canConvertToInt()) return null
               node.asInt().takeIf { it >= 0 } ?: return null
             } ?: 0
-            PendingErase(env, cmdId, instId, peGen, peExp, attempts)
+            val requiresRevision = peNode["requires_revision"]?.let { node ->
+              if (!node.isBoolean || !node.booleanValue()) return null
+              true
+            } ?: false
+            PendingErase(env, cmdId, instId, peGen, peExp, attempts, requiresRevision)
           }
           else -> return null
         }

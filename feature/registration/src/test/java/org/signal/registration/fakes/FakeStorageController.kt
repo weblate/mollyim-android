@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
 import org.signal.archive.LocalBackupRestoreProgress
 import org.signal.core.models.AccountEntropyPool
+import org.signal.registration.AccountChangeBlocked
 import org.signal.registration.PreExistingRegistrationData
 import org.signal.registration.RestoreDecision
 import org.signal.registration.StorageController
@@ -105,7 +106,10 @@ class FakeStorageController : StorageController {
     }
   }
 
+  var blockAccountChange = false
+
   override suspend fun commitRegistrationData() {
+    if (blockAccountChange) throw AccountChangeBlocked()
     synchronized(dataLock) {
       val accountData = inProgressData.accountData
       val accountDataComplete = accountData != null && !accountData.e164.isNullOrEmpty() && accountData.aci.isNotEmpty() && !accountData.pni.isNullOrEmpty() && accountData.servicePassword.isNotEmpty()

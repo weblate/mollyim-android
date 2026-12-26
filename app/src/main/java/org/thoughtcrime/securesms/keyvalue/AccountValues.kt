@@ -11,6 +11,7 @@ import org.signal.core.util.Util
 import org.signal.core.util.UuidUtil
 import org.signal.core.util.logging.Log
 import org.signal.core.util.nullIfBlank
+import org.signal.registration.AccountChangeBlocked
 import org.signal.core.util.toByteArray
 import org.signal.libsignal.protocol.IdentityKey
 import org.signal.libsignal.protocol.IdentityKeyPair
@@ -228,18 +229,28 @@ class AccountValues internal constructor(store: KeyValueStore, context: Context)
   }
 
   fun setAci(aci: ACI) {
-    val previousAci = this.aci
-    val changed = previousAci != aci
+    prepareAciChange(aci).invoke()
+  }
+
+  /** Registration checks recovery before changing secrets, then writes the ACI at its usual point. */
+  internal fun prepareAciChange(aci: ACI): () -> Unit {
+    val previous = this.aci
+    if (previous != aci && org.thoughtcrime.securesms.flags.CollieFlags.remoteRecovery && org.thoughtcrime.securesms.dependencies.AppDependencies.isInitialized) {
+      val allowed = im.molly.unifiedpush.recovery.InstallationRecovery.onAccountChanging(
+        org.thoughtcrime.securesms.dependencies.AppDependencies.application,
+        previous?.toString(),
+        aci.toString(),
+      )
+      if (!allowed) throw AccountChangeBlocked()
+    }
+    return {
+      check(this.aci == previous) { "Account changed during registration" }
+      persistAci(aci, changed = previous != aci)
+    }
+  }
+
+  private fun persistAci(aci: ACI, changed: Boolean) {
     if (changed) {
-      if (org.thoughtcrime.securesms.flags.CollieFlags.remoteRecovery && org.thoughtcrime.securesms.dependencies.AppDependencies.isInitialized) {
-        check(
-          im.molly.unifiedpush.recovery.InstallationRecovery.onAccountChanging(
-            org.thoughtcrime.securesms.dependencies.AppDependencies.application,
-            previousAci?.toString(),
-            aci.toString(),
-          ),
-        ) { "Remote recovery invalidation failed before account change" }
-      }
       org.thoughtcrime.securesms.calls.permissions.CallPermissions.onAccountRegistrationChanged()
     }
     if (changed) BackupOffers.endingRequests { putString(KEY_ACI, aci.toString()) } else putString(KEY_ACI, aci.toString())

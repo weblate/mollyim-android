@@ -15,17 +15,22 @@ import assertk.assertions.isTrue
 import io.mockk.every
 import io.mockk.justRun
 import io.mockk.mockk
+import io.mockk.mockkObject
 import io.mockk.mockkStatic
+import io.mockk.verify
 import io.mockk.unmockkAll
 import im.molly.unifiedpush.lifecycle.UnifiedPushAccountTransition
 import im.molly.unifiedpush.lifecycle.UnifiedPushLifecycle
+import im.molly.unifiedpush.recovery.InstallationRecovery
 import kotlinx.coroutines.runBlocking
 import org.junit.After
+import org.junit.Assert.assertThrows
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.signal.core.models.ServiceId
+import org.signal.storage.protos.LocalRegistrationMetadata
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.signal.core.util.contentproviders.BlobProvider
@@ -35,6 +40,8 @@ import org.signal.storage.keyvalue.MockKeyValuePersistentStorage
 import org.signal.registration.proto.AccountData
 import org.signal.registration.proto.RegistrationData
 import org.thoughtcrime.securesms.dependencies.AppDependencies
+import org.thoughtcrime.securesms.flags.CollieFlags
+import org.thoughtcrime.securesms.registration.data.RegistrationRepository
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.keyvalue.UnifiedPushValues
 import org.thoughtcrime.securesms.registration.util.RegistrationUtil
@@ -112,6 +119,42 @@ class RegistrationDataOperationOrderingTest {
   }
 
   @Test
+  fun `neither registration writes identity or backup secrets after a recovery refusal`() {
+    val target = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"
+    mockkObject(CollieFlags, InstallationRecovery)
+    every { CollieFlags.remoteRecovery } returns true
+    every { InstallationRecovery.canChangeAccount(any(), target) } returns false
+    runBlocking {
+      controller.updateInProgressRegistrationData {
+        accountData = AccountData(aci = target, servicePassword = "test-password")
+        accountDataCommitted = false
+        accountEntropyPool = "synthetic-account-entropy-pool"
+      }
+    }
+    var applied = false
+    controller.applyAccountEntropyPoolForCommit = { applied = true; null }
+    controller.applyAccountDataForCommit = { _, _, _, _, _ -> applied = true }
+    assertThrows(org.signal.registration.AccountChangeBlocked::class.java) { runBlocking { controller.commitRegistrationData() } }
+    assertThat(applied).isFalse()
+    assertThat(runBlocking { controller.readInProgressRegistrationData().accountDataCommitted }).isFalse()
+    assertThat(unifiedPush.hasIncompleteAccountTransition).isFalse()
+    val refusal = runBlocking {
+      RegistrationRepository.registerAccountLocally(context, LocalRegistrationMetadata(aci = target)) { applied = true }
+    }
+    assertThat(refusal.exceptionOrNull() is org.signal.registration.AccountChangeBlocked).isTrue()
+    assertThat(applied).isFalse()
+    verify(exactly = 2) { InstallationRecovery.canChangeAccount(any(), target) }
+    val account = SignalStore.account
+    val registration = SignalStore.registration
+    verify(exactly = 0) {
+      account.restoreAciIdentityKeyFromBackup(any(), any())
+      account.restorePniIdentityKeyFromBackup(any(), any())
+      registration.clearRegistrationComplete()
+    }
+    assertThat(unifiedPush.hasIncompleteAccountTransition).isFalse()
+  }
+
+  @Test
   fun `restore planning waits for the production commit to persist its committed flag`() {
     runBlocking {
       controller.updateInProgressRegistrationData {
@@ -122,7 +165,7 @@ class RegistrationDataOperationOrderingTest {
 
     val accountApplyEntered = CountDownLatch(1)
     val allowAccountApplyToFinish = CountDownLatch(1)
-    controller.applyAccountDataForCommit = { _, _, _, _ ->
+    controller.applyAccountDataForCommit = { _, _, _, _, _ ->
       accountApplyEntered.countDown()
       check(allowAccountApplyToFinish.await(5, TimeUnit.SECONDS))
     }
@@ -174,7 +217,7 @@ class RegistrationDataOperationOrderingTest {
       check(allowAep.await(5, TimeUnit.SECONDS))
       null
     }
-    controller.applyAccountDataForCommit = { _, _, _, _ ->
+    controller.applyAccountDataForCommit = { _, _, _, _, _ ->
       accountApplyEntered.countDown()
       check(allowAccountApply.await(5, TimeUnit.SECONDS))
     }
@@ -219,7 +262,7 @@ class RegistrationDataOperationOrderingTest {
       check(allowAep.await(5, TimeUnit.SECONDS))
       null
     }
-    controller.applyAccountDataForCommit = { _, _, _, _ -> error("committed account data must not be applied again") }
+    controller.applyAccountDataForCommit = { _, _, _, _, _ -> error("committed account data must not be applied again") }
 
     val executor = Executors.newSingleThreadExecutor()
     try {
@@ -251,7 +294,7 @@ class RegistrationDataOperationOrderingTest {
       assertThat(unifiedPush.hasIncompleteAccountTransition).isTrue()
       null
     }
-    controller.applyAccountDataForCommit = { _, _, _, _ -> error("committed account data must not be applied again") }
+    controller.applyAccountDataForCommit = { _, _, _, _, _ -> error("committed account data must not be applied again") }
 
     runBlocking { controller.commitRegistrationData() }
 

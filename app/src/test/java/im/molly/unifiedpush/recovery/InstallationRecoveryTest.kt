@@ -199,6 +199,81 @@ class InstallationRecoveryTest {
   }
 
   @Test
+  fun `a pending v1 request prevents account replacement before v2 is reset`() {
+    val (pub, priv) = generateKey()
+    val product = RemoteRecoveryProtocol.expectedProduct()
+    val now = 1_766_300_000L
+    assertEquals(RemoteErase.PairResult.PAIRED, RemoteErase.pair(context, pub))
+    assertTrue(RemoteErase.setAllowed(context, erase = true))
+    val original = phone.pairing
+    val record = RemoteEraseRecord.file(context).readBytes()
+    assertTrue(RemoteRecoveryStore.pairControllerKey(context, pub, null, product, v1Sealer) is RemoteRecoveryStore.MutationResult.Updated)
+    val state = (RemoteRecoveryStore.setEraseEnabled(context, true, product, v1Sealer) as RemoteRecoveryStore.MutationResult.Updated).state
+    val accepted = RemoteRecoveryStore.evaluateAndCommitCommand(context, signV1Erase(priv, state, now), now, false, product, v1Sealer)
+    assertTrue(accepted is RemoteRecoveryStore.CommandDecision.ExecuteErase)
+    assertFalse(InstallationRecovery.onAccountChanging(context, phone.account, UUID.randomUUID().toString(), v1Sealer))
+    assertEquals(RemoteErase.PairResult.NOT_SAVED, RemoteErase.pair(context, pub))
+    assertEquals(original, phone.pairing)
+    assertTrue(record.contentEquals(RemoteEraseRecord.file(context).readBytes()))
+    assertNotNull(RemoteRecoveryStore.revalidatePendingErase(context, now, product, v1Sealer))
+
+    // Older builds and a failed publication can leave no revision file at all.
+    InstallationRecovery.resetForTest(context)
+    InstallationRecovery.withRecoveryLocked(context) {
+      assertFalse(InstallationRecovery.canReplaceV1Locked(context, v1Sealer))
+    }
+    assertEquals(RemoteErase.PairResult.NOT_SAVED, RemoteErase.pair(context, pub))
+    assertEquals(original, phone.pairing)
+    assertTrue(record.contentEquals(RemoteEraseRecord.file(context).readBytes()))
+  }
+
+  @Test
+  fun `interruption after removing a pending v1 pairing keeps the repair action reachable`() {
+    val (pub, priv) = generateKey()
+    val product = RemoteRecoveryProtocol.expectedProduct()
+    val now = phone.time
+    assertTrue(RemoteRecoveryStore.pairControllerKey(context, pub, null, product, v1Sealer) is RemoteRecoveryStore.MutationResult.Updated)
+    val state = (RemoteRecoveryStore.setEraseEnabled(context, true, product, v1Sealer) as RemoteRecoveryStore.MutationResult.Updated).state
+    val accepted = RemoteRecoveryStore.evaluateAndCommitCommand(context, signV1Erase(priv, state, now), now, false, product, v1Sealer)
+    assertTrue(accepted is RemoteRecoveryStore.CommandDecision.ExecuteErase)
+    val owner = InstallationRecovery.admission
+    var interrupted = false
+    InstallationRecovery.setAdmissionForTest(
+      object : InstallationRecovery.InstallationAdmission {
+        override fun <T> transact(
+          context: Context,
+          operation: InstallationRecovery.Operation,
+          block: (InstallationRecovery.Transaction) -> T,
+        ): T = owner.transact(context, operation) { tx ->
+          block(
+            object : InstallationRecovery.Transaction by tx {
+              override fun publishRecovery(revision: InstallationRecovery.ProtectedRevision): Boolean {
+                if (revision.source == InstallationRecovery.Source.V1 && revision.status == InstallationRecovery.RecoveryStatus.CLEAR) {
+                  interrupted = true
+                  return false
+                }
+                return tx.publishRecovery(revision)
+              }
+            },
+          )
+        }
+      },
+    )
+    try {
+      assertFalse(InstallationRecovery.removeAfterAuthentication(context, v1Sealer))
+      assertTrue(interrupted)
+    } finally {
+      InstallationRecovery.setAdmissionForTest(null)
+      RemoteRecoveryStore.resetStateForTest()
+    }
+    assertTrue(InstallationRecovery.requiresLocalRepair(context))
+    assertFalse(InstallationRecovery.canChangeAccount(context, UUID.randomUUID().toString()))
+    assertTrue(InstallationRecovery.removeAfterAuthentication(context, v1Sealer))
+    assertFalse(InstallationRecovery.requiresLocalRepair(context))
+    assertEquals(InstallationRecovery.RecoveryStatus.CLEAR, InstallationRecovery.inspectStatus(context, v1Sealer, v2Sealer))
+  }
+
+  @Test
   fun `legacy pairing denied when InstallationAdmission sets legacyPairingAllowed false`() {
     InstallationRecovery.setAdmissionForTest(
       object : InstallationRecovery.InstallationAdmission {
@@ -209,6 +284,7 @@ class InstallationRecoveryTest {
         ): T = block(
           object : InstallationRecovery.Transaction {
             override val membershipRevision: Long = 2L
+            override val revisionsReadable: Boolean = true
             override val legacyPairingAllowed: Boolean = false
             override fun currentRevision(source: InstallationRecovery.Source): InstallationRecovery.ProtectedRevision? = null
             override fun publishRecovery(revision: InstallationRecovery.ProtectedRevision): Boolean = true
@@ -236,6 +312,47 @@ class InstallationRecoveryTest {
       RemoteRecoveryStore.pairControllerKey(context, pub, "Laptop", sealer = failingSealer),
     )
     assertEquals(InstallationRecovery.RecoveryStatus.RECOVERY_REQUIRED, InstallationRecovery.inspectStatus(context, v1Sealer, v2Sealer))
+  }
+
+  @Test
+  fun `isolated unreadable revision requires confirmed local removal even without a pairing`() {
+    val file = java.io.File(context.noBackupFilesDir, InstallationRecovery.REVISION_FILE_NAME)
+    file.writeText("{")
+    assertEquals(InstallationRecovery.RecoveryStatus.RECOVERY_REQUIRED, InstallationRecovery.inspectStatus(context, v1Sealer, v2Sealer))
+    assertTrue(InstallationRecovery.requiresLocalRepair(context))
+    phone.unlocked = false
+    assertFalse(InstallationRecovery.removeAfterAuthentication(context, v1Sealer))
+    assertEquals("{", file.readText())
+    phone.unlocked = true
+    assertTrue(InstallationRecovery.removeAfterAuthentication(context, v1Sealer))
+    assertFalse(InstallationRecovery.requiresLocalRepair(context))
+    assertEquals(InstallationRecovery.RecoveryStatus.CLEAR, InstallationRecovery.inspectStatus(context, v1Sealer, v2Sealer))
+  }
+
+  @Test
+  fun `repair of unreadable revisions preserves pending v1 and v2 staging evidence`() {
+    val (pub, priv) = generateKey()
+    val now = 1_766_300_000L
+    val product = RemoteRecoveryProtocol.expectedProduct()
+    val file = java.io.File(context.noBackupFilesDir, InstallationRecovery.REVISION_FILE_NAME)
+    val stage = RemoteEraseRecord.stagingFile(context)
+    file.writeText("{")
+    stage.writeText("interrupted")
+    assertFalse(InstallationRecovery.removeAfterAuthentication(context, v1Sealer))
+    assertEquals("interrupted", stage.readText())
+    assertEquals("{", file.readText())
+    assertTrue(stage.delete())
+    assertTrue(file.delete())
+    assertTrue(RemoteRecoveryStore.pairControllerKey(context, pub, null, product, v1Sealer) is RemoteRecoveryStore.MutationResult.Updated)
+    val state = (RemoteRecoveryStore.setEraseEnabled(context, true, product, v1Sealer) as RemoteRecoveryStore.MutationResult.Updated).state
+    val accepted = RemoteRecoveryStore.evaluateAndCommitCommand(context, signV1Erase(priv, state, now), now, false, product, v1Sealer)
+    assertTrue(accepted is RemoteRecoveryStore.CommandDecision.ExecuteErase)
+    val prefs = context.getSharedPreferences(RemoteRecoveryStore.PREFS_NAME, Context.MODE_PRIVATE)
+    val sealed = prefs.getString("sealed_state", null)
+    file.writeText("{")
+    assertFalse(InstallationRecovery.removeAfterAuthentication(context, v1Sealer))
+    assertEquals(sealed, prefs.getString("sealed_state", null))
+    assertEquals("{", file.readText())
   }
 
   @Test
@@ -348,7 +465,7 @@ class InstallationRecoveryTest {
     val (pub, _) = generateKey()
     assertEquals(RemoteErase.PairResult.PAIRED, RemoteErase.pair(context, pub))
     assertTrue(RemoteErase.setAllowed(context, lock = true, erase = true))
-    assertTrue(InstallationRecovery.onPassphraseLockDisabled(context))
+    assertTrue(RemoteRecoveryStore.onPassphraseLockDisabled(context))
     assertFalse(phone.pairing!!.lockAllowed)
     assertTrue(phone.pairing!!.eraseAllowed)
   }

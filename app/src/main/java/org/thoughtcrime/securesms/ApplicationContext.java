@@ -173,6 +173,7 @@ import im.molly.app.base.ApkInfo;
 import im.molly.app.base.ApplicationInstance;
 import im.molly.unifiedpush.UnifiedPushDistributor;
 import im.molly.unifiedpush.enrollment.EnrollmentExporter;
+import im.molly.unifiedpush.recovery.InstallationRecovery;
 import im.molly.unifiedpush.recovery.RemoteErase;
 import im.molly.unifiedpush.recovery.RemoteRecoveryHandler;
 import im.molly.unifiedpush.recovery.RemoteRecoveryStore;
@@ -254,11 +255,7 @@ public class ApplicationContext extends Application implements AppForegroundObse
               })
               .addBlocking("signal-store", () -> SignalStore.init(this))
               .addBlocking("unified-push-lifecycle", UnifiedPushAccountTransition::initializeFromSignalStore)
-              .addBlocking("remote-recovery-reconcile", () -> {
-                if (CollieFlags.INSTANCE.getRemoteRecovery()) {
-                  im.molly.unifiedpush.recovery.InstallationRecovery.reconcileAuthorityAfterUnlock(this);
-                }
-              })
+              .addBlocking("remote-recovery-reconcile", () -> InstallationRecovery.reconcileAuthorityAfterUnlock(this))
               .addBlocking("logging", () -> {
                 initializeLogging(false);
                 Log.i(TAG, "onCreateUnlock()");
@@ -266,11 +263,7 @@ public class ApplicationContext extends Application implements AppForegroundObse
               .addBlocking("security-provider", this::initializeSecurityProvider)
               .addBlocking("remote-config-dependencies", this::initializeRemoteConfigDependencies)
               .addBlocking("app-dependencies", this::initializeAppDependencies)
-              .addBlocking("remote-recovery-publish", () -> {
-                if (CollieFlags.INSTANCE.getRemoteRecovery()) {
-                  im.molly.unifiedpush.recovery.InstallationRecovery.publishAfterAppDependencies(this);
-                }
-              })
+              .addBlocking("remote-recovery-publish", () -> InstallationRecovery.publishAfterAppDependencies(this))
               .addBlocking("crash-handling", this::initializeCrashHandling)
               .addBlocking("rx-init", this::initializeRx)
               .addBlocking("scrubber", () -> Scrubber.setIdentifierHmacKeyProvider(() -> SignalStore.svr().getMasterKey().deriveLoggingKey()))
@@ -577,7 +570,7 @@ public class ApplicationContext extends Application implements AppForegroundObse
                 MasterSecretUtil.getUnencryptedPassphrase()));
         PlainTextKeyValueStore.setPassphraseLockEnabled(false);
         if (CollieFlags.INSTANCE.getRemoteRecovery()) {
-          im.molly.unifiedpush.recovery.InstallationRecovery.onPassphraseLockDisabled(this);
+          RemoteRecoveryStore.onPassphraseLockDisabled(this);
         }
         onUnlock();
       } catch (InvalidPassphraseException | UnrecoverableKeyException e) {

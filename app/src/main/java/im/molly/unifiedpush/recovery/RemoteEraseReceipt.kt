@@ -70,7 +70,6 @@ internal data class RemoteEraseReceipt(
     if (record.clockHighWater > now + RemoteRecoveryProtocol.CLOCK_TOLERANCE_SECONDS) {
       return Verification.Invalid("clock_rollback")
     }
-    if (!record.hasPendingErase(now)) return Verification.Invalid("expired")
 
     val pubKey = RemoteRecoveryProtocol.parseCanonicalPublicKey(controllerPublicKey)
       ?: return Verification.Invalid("invalid_controller_key")
@@ -94,6 +93,7 @@ internal data class RemoteEraseReceipt(
     if (!RemoteRecoveryProtocol.verifyEd25519(pubKey, transcript, signature)) {
       return Verification.Invalid("invalid_signature")
     }
+    if (!record.hasPendingErase(now)) return Verification.Invalid("expired")
     if (decoded.deliveryMode == RemoteRecoveryProtocol.DeliveryMode.BOUNDED_TTL) {
       if (decoded.expiresAt <= decoded.issuedAt || now >= decoded.expiresAt) {
         return Verification.Invalid("expired")
@@ -189,27 +189,47 @@ internal data class RemoteEraseReceipt(
     }
 
     /**
-     * Discards a staging-only receipt left by a crash before revision publication when the
-     * committed record has no pending erase, no committed receipt exists, and the published
-     * v2 revision is authoritatively non-pending. Preserves unreadable staging and returns false.
+     * Reconcile a first, unpublished erase or finish a published expiry. A normal paired
+     * revision cannot erase an orphaned receipt. Only the exact expired publication retains
+     * that receipt's revision id and binds the now non-pending record.
      */
-    internal fun reconcileUncommittedStaging(
+    internal fun reconcileStaging(
       context: Context,
       sealer: RemoteEraseRecord.Sealer,
       committedRecord: RemoteEraseRecord?,
-      publishedRevision: InstallationRecovery.ProtectedRevision?,
+      tx: InstallationRecovery.Transaction,
     ): Boolean {
-      val stagedFile = stagingFile(context)
-      if (!stagedFile.exists() || file(context).exists()) return true
-      if (committedRecord?.pendingEraseId != null) return true
-      if (publishedRevision == null || publishedRevision.status == InstallationRecovery.RecoveryStatus.PENDING) {
-        return true
+      if (!tx.revisionsReadable) return false
+      if (committedRecord == null) return true
+      val revision = tx.currentRevision(InstallationRecovery.Source.V2)
+      if (revision?.status == InstallationRecovery.RecoveryStatus.PENDING) return true
+
+      val committed = file(context)
+      if (committedRecord.pendingEraseId != null) {
+        // A pre-receipt installation may have crashed staging its first matching delivery.
+        // With no publication and no committed receipt, only that readable stage is expendable.
+        if (revision != null || committed.exists()) return true
+        val stage = stagingFile(context)
+        if (!stage.exists()) return true
+        val receipt = (readSingleFile(stage, sealer) as? ReadResult.Loaded)?.receipt ?: return false
+        if (receipt.commandId != committedRecord.pendingEraseId) return false
+        return discardStaging(context)
       }
-      return when (readSingleFile(stagedFile, sealer)) {
-        is ReadResult.Unreadable -> false
-        is ReadResult.Missing -> true
-        is ReadResult.Loaded -> discardStaging(context)
+      if (committed.exists()) {
+        if (revision?.status != InstallationRecovery.RecoveryStatus.PAIRED ||
+          revision.recordDigestHex != RemoteEraseRecord.contentHashHex(committedRecord)
+        ) return true
+        val receipt = (readSingleFile(committed, sealer) as? ReadResult.Loaded)?.receipt ?: return false
+        if (receipt.protectedRevision != revision.id ||
+          !revision.id.startsWith("v2:pending:${receipt.commandId}:${receipt.usableUntil}:")
+        ) return true
+        if (!committed.delete()) return false
       }
+
+      val staged = stagingFile(context)
+      if (!staged.exists()) return true
+      if (readSingleFile(staged, sealer) !is ReadResult.Loaded) return false
+      return discardStaging(context)
     }
 
     /**

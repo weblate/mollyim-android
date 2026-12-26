@@ -16,6 +16,10 @@
     <string name="RemoteRecoverySettings__status_address">Waiting for an address from your push app.</string>
     <string name="RemoteRecoverySettings__status_approve">Approve this phone in Collie Pack. Check that it shows the same phone code.</string>
     <string name="RemoteRecoverySettings__status_ready">Ready</string>
+    <string name="RemoteRecoverySettings__new_pairing_ready">New pairing ready</string>
+    <string name="RemoteRecoverySettings__earlier_pairing_remains">The earlier pairing may still work. After you approve the new pairing, Collie retries removal when you unlock the app. Remove pairing disconnects both setups.</string>
+    <string name="RemoteRecoverySettings__repair_required">Collie couldn’t verify the remote lock and erase settings. Remove the pairing before setting it up again. You’ll need to authenticate on this phone.</string>
+    <string name="RemoteRecoverySettings__remove_all_confirm_body">This disconnects all remote lock and erase pairings on this phone and cancels pending requests. Removing pairings does not delete your messages.</string>
     <string name="RemoteRecoverySettings__status_title">Status</string>
     <string name="RemoteRecoverySettings__phone_code">Phone code</string>
     <string name="RemoteRecoverySettings__computer_code">Computer code</string>

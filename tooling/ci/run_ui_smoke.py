@@ -361,6 +361,17 @@ def execute(args):
                 raise ValueError(f'expected test methods {expected_tests}; observed {passing_tests}')
             if result.returncode != 0:
                 raise ValueError(f'adb exited {result.returncode}')
+            if instrumentation_args.get('remoteRecoveryProof') == 'true':
+                proof_dir = f'/sdcard/Android/data/{edition["application_id"]}/files/remote-recovery-proof'
+                required = {
+                    'damagedSettingsOfferConfirmedRemovalWithoutEnablingPairing': 'repair.png',
+                    'newPairingShowsOutstandingEarlierPairing': 'earlier-pairing.png',
+                }
+                images = [required[method] for method in passing_tests if method in required]
+                if images:
+                    retain_download_screenshots(
+                        output / 'remote-recovery-proof', args.serial, source=proof_dir, required=images,
+                    )
             if instrumentation_args.get('voiceNotePauseProof') == 'true':
                 # The next class clears the app sandbox, including external app files.
                 proof_dir = f'/sdcard/Android/data/{edition["application_id"]}/files/voice-note-pause-proof'

@@ -982,7 +982,7 @@ class RegistrationRepository(
       }
 
       // Commits the account locally (writes keys, identity, the LinkedDeviceInfo and read-receipts pref built from linkedDeviceData).
-      storageController.commitRegistrationData()
+      storageController.commitUnlessBlocked()?.let { return@withContext RequestResult.ApplicationError(it) }
 
       // Network post-registration work: refresh remote config and request the initial sync from the primary.
       // The link-and-sync backup restore and storage-service restore are sequenced separately by the caller.
@@ -1281,7 +1281,7 @@ class RegistrationRepository(
             this.pniRegistrationId = 0
           }
         }
-        storageController.commitRegistrationData()
+        storageController.commitUnlessBlocked()?.let { return@withContext RequestResult.ApplicationError(it) }
 
         RequestResult.Success(RegisteredAccountData(result.result, keyMaterial.copy(pni = pniKeyMaterialToKeep), ACI.parseOrThrow(result.result.aci)))
       }
@@ -1529,12 +1529,12 @@ class RegistrationRepository(
   }
 
   /**
-   * Checks whether the in-progress registration data indicates a completed registration
-   * (i.e. both ACI and PNI have been saved).
+   * A server response may already contain both identifiers when the local commit was refused.
    */
   suspend fun isRegistered(): Boolean = withContext(Dispatchers.IO) {
-    val accountData = storageController.readInProgressRegistrationData().accountData
-    accountData != null && accountData.aci.isNotEmpty() && !accountData.pni.isNullOrEmpty()
+    val data = storageController.readInProgressRegistrationData()
+    val accountData = data.accountData
+    data.accountDataCommitted && accountData != null && accountData.aci.isNotEmpty() && !accountData.pni.isNullOrEmpty()
   }
 
   fun restoreV1Backup(rootUri: Uri, backupUri: Uri, passphrase: String): Flow<LocalBackupRestoreProgress> {
