@@ -34,7 +34,7 @@
     <string name="RemoteRecoverySettings__remove_confirm_title">Видалити сполучення?</string>
     <string name="RemoteRecoverySettings__remove_confirm_body">Ваш комп\'ютер більше не зможе блокувати Collie або стирати його дані на цьому телефоні.</string>
     <string name="RemoteRecoverySettings__remove_confirm_action">Видалити</string>
-    <string name="RemoteRecoverySettings__delivery_note">Команди виконуються, коли телефон у мережі. Collie Pack підтверджує надсилання, а не виконання; скасоване очищення все одно може виконатися протягом до 6 годин, якщо його вже надіслано.</string>
+    <string name="RemoteRecoverySettings__delivery_note">Команди надходять, коли телефон у мережі. Collie Pack підтверджує надсилання, а не виконання; скасоване очищення все одно може виконатися протягом приблизно 6 годин, якщо його вже надіслано.</string>
     <string name="RemoteRecoverySettings__scan_instructions">Зіскануйте код, який Collie Pack показує в розділі «Віддалене блокування й очищення».</string>
     <string name="RemoteRecoverySettings__error_no_push">Спершу налаштуйте push-сповіщення в Collie.</string>
     <string name="RemoteRecoverySettings__error_no_account">Спершу зареєструйте або зв\'яжіть Signal на цьому телефоні.</string>

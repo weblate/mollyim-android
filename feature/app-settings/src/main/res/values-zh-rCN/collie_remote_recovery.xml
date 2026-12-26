@@ -34,7 +34,7 @@
     <string name="RemoteRecoverySettings__remove_confirm_title">移除配对？</string>
     <string name="RemoteRecoverySettings__remove_confirm_body">您的电脑将无法再锁定 Collie 或擦除此手机上的数据。</string>
     <string name="RemoteRecoverySettings__remove_confirm_action">移除</string>
-    <string name="RemoteRecoverySettings__delivery_note">指令会在手机联网后执行。Collie Pack 仅确认已发送，不确认已完成；已发送的擦除指令即使被取消，仍可能在最多 6 小时内执行。</string>
+    <string name="RemoteRecoverySettings__delivery_note">指令会在手机联网后送达。Collie Pack 仅确认已发送，不确认已完成；已发送的擦除指令即使被取消，仍可能在约 6 小时内执行。</string>
     <string name="RemoteRecoverySettings__scan_instructions">扫描 Collie Pack 在“远程锁定与擦除”下显示的二维码。</string>
     <string name="RemoteRecoverySettings__error_no_push">请先在 Collie 中设置推送通知。</string>
     <string name="RemoteRecoverySettings__error_no_account">请先在此手机上注册或关联 Signal。</string>

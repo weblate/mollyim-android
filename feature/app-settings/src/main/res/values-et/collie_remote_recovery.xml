@@ -34,7 +34,7 @@
     <string name="RemoteRecoverySettings__remove_confirm_title">Kas eemaldada sidumine?</string>
     <string name="RemoteRecoverySettings__remove_confirm_body">Sinu arvuti ei saa enam Collie’t selles telefonis lukustada ega selle andmeid kustutada.</string>
     <string name="RemoteRecoverySettings__remove_confirm_action">Eemalda</string>
-    <string name="RemoteRecoverySettings__delivery_note">Käsud käivituvad, kui telefon on võrgus. Collie Pack kinnitab saatmise, mitte täitmise; tühistatud kustutamine võib siiski käivituda kuni 6 tundi, kui see oli juba saadetud.</string>
+    <string name="RemoteRecoverySettings__delivery_note">Käsud jõuavad kohale, kui telefon on võrgus. Collie Pack kinnitab saatmise, mitte täitmise; tühistatud kustutamine võib siiski käivituda umbes 6 tunni jooksul, kui see oli juba saadetud.</string>
     <string name="RemoteRecoverySettings__scan_instructions">Skanni kood, mida Collie Pack näitab jaotises Kauglukustamine ja -kustutamine.</string>
     <string name="RemoteRecoverySettings__error_no_push">Seadista Collie’s esmalt tõuketeavitused.</string>
     <string name="RemoteRecoverySettings__error_no_account">Registreeri või ühenda Signal selles telefonis esmalt.</string>

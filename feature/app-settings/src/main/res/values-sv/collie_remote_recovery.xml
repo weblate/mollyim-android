@@ -34,7 +34,7 @@
     <string name="RemoteRecoverySettings__remove_confirm_title">Ta bort parkoppling?</string>
     <string name="RemoteRecoverySettings__remove_confirm_body">Din dator kommer inte längre att kunna låsa Collie eller radera dess data på den här telefonen.</string>
     <string name="RemoteRecoverySettings__remove_confirm_action">Ta bort</string>
-    <string name="RemoteRecoverySettings__delivery_note">Kommandon körs när telefonen är online. Collie Pack bekräftar att kommandot skickats, inte att det slutförts; en avbruten radering kan fortfarande köras i upp till 6 timmar om den redan skickats.</string>
+    <string name="RemoteRecoverySettings__delivery_note">Kommandon kommer fram när telefonen är online. Collie Pack bekräftar att kommandot skickats, inte att det slutförts; en avbruten radering kan fortfarande köras i ungefär 6 timmar om den redan skickats.</string>
     <string name="RemoteRecoverySettings__scan_instructions">Skanna koden som Collie Pack visar under Fjärrlåsning och radering.</string>
     <string name="RemoteRecoverySettings__error_no_push">Konfigurera pushaviseringar i Collie först.</string>
     <string name="RemoteRecoverySettings__error_no_account">Registrera eller länka Signal på den här telefonen först.</string>

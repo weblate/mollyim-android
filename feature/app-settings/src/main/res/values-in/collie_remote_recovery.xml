@@ -34,7 +34,7 @@
     <string name="RemoteRecoverySettings__remove_confirm_title">Hapus pemasangan?</string>
     <string name="RemoteRecoverySettings__remove_confirm_body">Komputer Anda tidak lagi dapat mengunci Collie atau menghapus datanya di ponsel ini.</string>
     <string name="RemoteRecoverySettings__remove_confirm_action">Hapus</string>
-    <string name="RemoteRecoverySettings__delivery_note">Perintah berjalan saat ponsel daring. Collie Pack mengonfirmasi pengiriman, bukan penyelesaian; penghapusan yang dibatalkan tetap dapat berjalan hingga 6 jam jika sudah dikirim.</string>
+    <string name="RemoteRecoverySettings__delivery_note">Perintah tiba saat ponsel daring. Collie Pack mengonfirmasi pengiriman, bukan penyelesaian; penghapusan yang dibatalkan tetap dapat berjalan selama sekitar 6 jam jika sudah dikirim.</string>
     <string name="RemoteRecoverySettings__scan_instructions">Pindai kode yang ditampilkan Collie Pack di bawah Kunci dan hapus jarak jauh.</string>
     <string name="RemoteRecoverySettings__error_no_push">Siapkan notifikasi push di Collie terlebih dahulu.</string>
     <string name="RemoteRecoverySettings__error_no_account">Daftar atau tautkan Signal di ponsel ini terlebih dahulu.</string>

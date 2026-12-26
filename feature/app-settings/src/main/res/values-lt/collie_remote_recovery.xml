@@ -34,7 +34,7 @@
     <string name="RemoteRecoverySettings__remove_confirm_title">Pašalinti suporavimą?</string>
     <string name="RemoteRecoverySettings__remove_confirm_body">Jūsų kompiuteris nebegalės užrakinti „Collie“ ar ištrinti jos duomenų šiame telefone.</string>
     <string name="RemoteRecoverySettings__remove_confirm_action">Šalinti</string>
-    <string name="RemoteRecoverySettings__delivery_note">Komandos įvykdomos telefonui prisijungus prie interneto. „Collie Pack“ patvirtina išsiuntimą, o ne įvykdymą; atšauktas ištrynimas dar gali įvykti iki 6 valandų, jei jau buvo išsiųstas.</string>
+    <string name="RemoteRecoverySettings__delivery_note">Komandos gaunamos, kai telefonas prisijungęs prie interneto. „Collie Pack“ patvirtina išsiuntimą, o ne įvykdymą; atšauktas ištrynimas dar gali įvykti apie 6 valandas, jei jau buvo išsiųstas.</string>
     <string name="RemoteRecoverySettings__scan_instructions">Nuskaitykite kodą, kurį „Collie Pack“ rodo skiltyje „Nuotolinis užrakinimas ir ištrynimas“.</string>
     <string name="RemoteRecoverySettings__error_no_push">Pirmiausia „Collie“ nustatykite tiesioginius pranešimus.</string>
     <string name="RemoteRecoverySettings__error_no_account">Pirmiausia šiame telefone užregistruokite arba susiekite „Signal“.</string>

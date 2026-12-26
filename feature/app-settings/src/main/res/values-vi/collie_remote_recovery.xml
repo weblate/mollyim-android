@@ -34,7 +34,7 @@
     <string name="RemoteRecoverySettings__remove_confirm_title">Gỡ ghép nối?</string>
     <string name="RemoteRecoverySettings__remove_confirm_body">Máy tính của bạn sẽ không thể khóa Collie hoặc xóa dữ liệu của Collie trên điện thoại này nữa.</string>
     <string name="RemoteRecoverySettings__remove_confirm_action">Gỡ</string>
-    <string name="RemoteRecoverySettings__delivery_note">Lệnh sẽ chạy khi điện thoại trực tuyến. Collie Pack chỉ xác nhận đã gửi chứ không xác nhận đã hoàn tất; lệnh xóa đã hủy vẫn có thể chạy trong tối đa 6 giờ nếu đã được gửi.</string>
+    <string name="RemoteRecoverySettings__delivery_note">Lệnh sẽ đến khi điện thoại trực tuyến. Collie Pack chỉ xác nhận đã gửi chứ không xác nhận đã hoàn tất; lệnh xóa đã hủy vẫn có thể chạy trong khoảng 6 giờ nếu đã được gửi.</string>
     <string name="RemoteRecoverySettings__scan_instructions">Quét mã hiển thị trong Collie Pack tại mục Khóa và xóa từ xa.</string>
     <string name="RemoteRecoverySettings__error_no_push">Hãy thiết lập thông báo đẩy trong Collie trước.</string>
     <string name="RemoteRecoverySettings__error_no_account">Hãy đăng ký hoặc liên kết Signal trên điện thoại này trước.</string>

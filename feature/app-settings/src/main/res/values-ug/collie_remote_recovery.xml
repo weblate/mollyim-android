@@ -34,7 +34,7 @@
     <string name="RemoteRecoverySettings__remove_confirm_title">جۈپلەشنى چىقىرىۋېتەمسىز؟</string>
     <string name="RemoteRecoverySettings__remove_confirm_body">كومپيۇتېرىڭىز ئەمدى بۇ تېلېفوندا Collie نى قۇلۇپلىيالمايدۇ ياكى سانلىق مەلۇماتىنى ئۆچۈرەلمەيدۇ.</string>
     <string name="RemoteRecoverySettings__remove_confirm_action">چىقىرىۋەت</string>
-    <string name="RemoteRecoverySettings__delivery_note">تېلېفون توردا بولغاندا بۇيرۇقلار ئىجرا بولىدۇ. Collie Pack ئەۋەتىلگەنلىكىنى جەزملەشتۈرىدۇ، تاماملانغانلىقىنى ئەمەس؛ بۇرۇن ئەۋەتىلگەن بولسا بىكار قىلىنغان ئۆچۈرۈش 6 سائەتكىچە يەنىلا ئىجرا بولۇشى مۇمكىن.</string>
+    <string name="RemoteRecoverySettings__delivery_note">تېلېفون توردا بولغاندا بۇيرۇقلار يېتىپ كېلىدۇ. Collie Pack ئەۋەتىلگەنلىكىنى جەزملەشتۈرىدۇ، تاماملانغانلىقىنى ئەمەس؛ بۇرۇن ئەۋەتىلگەن بولسا بىكار قىلىنغان ئۆچۈرۈش تەخمىنەن 6 سائەتكىچە يەنىلا ئىجرا بولۇشى مۇمكىن.</string>
     <string name="RemoteRecoverySettings__scan_instructions">Collie Pack نىڭ «يىراقتىن قۇلۇپلاش ۋە ئۆچۈرۈش» بۆلىكىدە كۆرسەتكەن كودنى تاراڭ.</string>
     <string name="RemoteRecoverySettings__error_no_push">ئالدى بىلەن Collie دا ئۇقتۇرۇش يەتكۈزۈشنى تەڭشەڭ.</string>
     <string name="RemoteRecoverySettings__error_no_account">ئالدى بىلەن بۇ تېلېفوندا Signal نى تىزىملىتىڭ ياكى باغلاڭ.</string>

@@ -34,7 +34,7 @@
     <string name="RemoteRecoverySettings__remove_confirm_title">Eşleştirme kaldırılsın mı?</string>
     <string name="RemoteRecoverySettings__remove_confirm_body">Bilgisayarın artık bu telefonda Collie\'yi kilitleyemeyecek veya verilerini silemeyecek.</string>
     <string name="RemoteRecoverySettings__remove_confirm_action">Kaldır</string>
-    <string name="RemoteRecoverySettings__delivery_note">Komutlar telefon çevrimiçi olduğunda çalışır. Collie Pack gönderildiğini doğrular, tamamlandığını değil; iptal edilen bir silme, zaten gönderildiyse 6 saate kadar yine de çalışabilir.</string>
+    <string name="RemoteRecoverySettings__delivery_note">Komutlar telefon çevrimiçi olduğunda ulaşır. Collie Pack gönderildiğini doğrular, tamamlandığını değil; iptal edilen bir silme, zaten gönderildiyse yaklaşık 6 saat boyunca yine de çalışabilir.</string>
     <string name="RemoteRecoverySettings__scan_instructions">Collie Pack\'in Uzaktan kilitleme ve silme altında gösterdiği kodu tara.</string>
     <string name="RemoteRecoverySettings__error_no_push">Önce Collie\'de anlık bildirimleri kur.</string>
     <string name="RemoteRecoverySettings__error_no_account">Önce bu telefonda Signal\'i kaydet veya bağla.</string>
