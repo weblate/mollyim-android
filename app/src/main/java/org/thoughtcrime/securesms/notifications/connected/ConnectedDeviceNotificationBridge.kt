@@ -49,6 +49,8 @@ import org.thoughtcrime.securesms.util.ConversationUtil
  */
 object ConnectedDeviceNotificationBridge {
 
+  private const val TAG = "ConnectedDevice"
+
   const val EXTRA_ACTION_TOKEN = "collie_notification_action_token"
   const val EXTRA_STORY_FAILURE = "collie_story_delivery_failure"
 
@@ -75,7 +77,7 @@ object ConnectedDeviceNotificationBridge {
       removePublishedContent(context.applicationContext)
     } catch (e: RuntimeException) {
       // A shutting-down executor must never prevent authorized platform cleanup.
-      Log.w("ConnectedDevice", "Unable to schedule notification cleanup", e)
+      Log.w(TAG, "Unable to schedule notification cleanup", e)
     }
   }
 
@@ -85,7 +87,7 @@ object ConnectedDeviceNotificationBridge {
       try {
         ConversationUtil.clearAllShortcuts(context)
       } catch (e: RuntimeException) {
-        Log.w("ConnectedDevice", "Unable to clear conversation shortcuts", e)
+        Log.w(TAG, "Unable to clear conversation shortcuts", e)
       }
     }
   }
@@ -121,7 +123,7 @@ object ConnectedDeviceNotificationBridge {
         }
       }
     } catch (e: RuntimeException) {
-      Log.w("ConnectedDevice", "Unable to clear posted message notifications", e)
+      Log.w(TAG, "Unable to clear posted message notifications", e)
     }
   }
 
