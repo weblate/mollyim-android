@@ -10,6 +10,8 @@ import android.graphics.Bitmap
 import android.graphics.Color
 import android.net.ConnectivityManager
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.os.ParcelFileDescriptor
 import android.os.SystemClock
 import android.view.View
@@ -18,6 +20,9 @@ import android.view.WindowManager
 import android.widget.LinearLayout
 import androidx.compose.ui.platform.ComposeView
 import androidx.core.view.descendants
+import androidx.core.widget.doAfterTextChanged
+import androidx.fragment.app.findFragment
+import androidx.lifecycle.Lifecycle
 import androidx.recyclerview.widget.ConcatAdapter
 import androidx.recyclerview.widget.RecyclerView
 import androidx.test.core.app.ActivityScenario
@@ -29,6 +34,7 @@ import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.Until
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.collie.translation.ipc.v1.SubmitAck
 import org.collie.translation.ipc.v1.TranslationContract
@@ -56,7 +62,9 @@ import org.thoughtcrime.securesms.conversation.translation.InlineTranslationUiSt
 import org.thoughtcrime.securesms.conversation.translation.TranslationDirection
 import org.thoughtcrime.securesms.conversation.translation.TranslationProviderConnection
 import org.thoughtcrime.securesms.conversation.v2.ConversationAdapterV2
+import org.thoughtcrime.securesms.conversation.v2.ConversationFragment
 import org.thoughtcrime.securesms.database.AttachmentTable
+import org.thoughtcrime.securesms.database.DraftTable
 import org.thoughtcrime.securesms.database.MessageType
 import org.thoughtcrime.securesms.database.SignalDatabase
 import org.thoughtcrime.securesms.database.UriAttachmentBuilder
@@ -790,6 +798,8 @@ class InlineVoiceConversationDeviceTest {
       shell("ime enable $keyboard")
       shell("ime set $keyboard")
       assertEquals(keyboard, shell("settings get secure default_input_method"))
+      lateinit var dictated: String
+      lateinit var reviewed: String
       withConversation(thread) { scenario ->
         assertTrue("SpeechDog unavailable after reopening", device.wait(Until.hasObject(transcribe), 30_000))
         assertTrue("Stale voice result after reopening", !device.hasObject(original) && !device.hasObject(translated))
@@ -802,7 +812,9 @@ class InlineVoiceConversationDeviceTest {
         val replace = By.desc(context.getString(R.string.InlineTranslation__replace))
         checkNotNull(device.wait(Until.findObject(replace), 120_000)) { "No translated dictation preview" }
         val preview = checkNotNull(device.findObject(By.textContains("país"))).text
+        reviewed = preview
         editor {
+          dictated = it.text.toString()
           assertTrue("Keyboard failed to dictate the English reply", it.text.contains("country", ignoreCase = true))
           assertTrue(!it.text.contains("país"))
         }
@@ -818,14 +830,17 @@ class InlineVoiceConversationDeviceTest {
         }
         editor {
           assertEquals(preview, it.text.toString())
+          it.onTextContextMenuItem(android.R.id.undo)
+          assertEquals("Native Undo changed the reviewed draft after lock", preview, it.text.toString())
           it.append(" ¡Gracias!")
           assertEquals("$preview ¡Gracias!", it.text.toString())
         }
         if (capture) captureConversationScreenshot(scenario, "edited.png")
         assertLatePreviewDiscarded(scenario)
         editor { it.text.clear() }
-        assertEquals("Review or editing sent a message", count, SignalDatabase.messages.getMessageCountForThread(thread))
       }
+      assertRapidLockKeepsReviewedDraft(thread, dictated, reviewed)
+      assertEquals("Review or editing sent a message", count, SignalDatabase.messages.getMessageCountForThread(thread))
     } finally {
       shell("ime set $previousKeyboard")
       if (!enabled) shell("ime disable $keyboard")
@@ -837,6 +852,53 @@ class InlineVoiceConversationDeviceTest {
     }
   }
 
+  /** Destroy the conversation immediately after replacing a draft already saved by the editor. */
+  private fun assertRapidLockKeepsReviewedDraft(thread: Long, dictated: String, reviewed: String) {
+    val device = UiDevice.getInstance(instrumentation)
+    val context = harness.context
+    val secret = KeyCachingService.getMasterSecret()
+    fun saved() = SignalDatabase.drafts.getDrafts(thread).getDraftOfType(DraftTable.Draft.TEXT)?.value
+    try {
+      withConversation(thread) { scenario ->
+        val editor = By.res(context.packageName, "embedded_text_editor")
+        requireNotNull(device.wait(Until.findObject(editor), 15_000)).click()
+        scenario.onActivity { activity ->
+          val input = activity.findViewById<android.widget.EditText>(R.id.embedded_text_editor)
+          input.setText(dictated)
+          input.doAfterTextChanged { text ->
+            if (text.toString() == reviewed) {
+              Handler(Looper.getMainLooper()).postAtFrontOfQueue {
+                KeyCachingService.clearMasterSecret()
+                VoiceTranscriptionUiSessions.onLock()
+                activity.finish()
+              }
+            }
+          }
+        }
+        waitUntil("Original draft was never saved") { saved() == dictated }
+        val replace = By.desc(context.getString(R.string.InlineTranslation__replace))
+        requireNotNull(device.wait(Until.findObject(replace), 30_000)).click()
+        waitUntil("Conversation did not finish on lock") { scenario.state == Lifecycle.State.DESTROYED }
+        assertTrue(KeyCachingService.isLocked())
+      }
+    } finally {
+      KeyCachingService.setMasterSecret(secret)
+      instrumentation.runOnMainSync { TranscriptionSessions.onUnlock() }
+    }
+    withConversation(thread) { scenario ->
+      waitUntil("No draft restored on reopening") {
+        var restored = false
+        scenario.onActivity { activity ->
+          val input = activity.findViewById<android.widget.EditText>(R.id.embedded_text_editor)
+          restored = input.text.isNotEmpty()
+          if (restored) assertTrue("Original dictation restored after rapid lock", input.text.toString() == reviewed)
+        }
+        restored
+      }
+      assertTrue("Reviewed draft was not saved", saved() == reviewed)
+    }
+  }
+
   /** Hold the acknowledgement until the real provider replies and the vault locks and unlocks. */
   @OptIn(ExperimentalCoroutinesApi::class)
   private fun assertLatePreviewDiscarded(scenario: ActivityScenario<MainActivity>) {
@@ -844,9 +906,13 @@ class InlineVoiceConversationDeviceTest {
     val answered = CountDownLatch(1)
     val release = CountDownLatch(1)
     val returned = CountDownLatch(1)
+    val finished = CountDownLatch(1)
+    lateinit var reply: Any
     lateinit var session: InlineTranslationSession
     scenario.onActivity { activity ->
       val recycler = activity.findViewById<RecyclerView>(R.id.conversation_item_recycler)
+      val fragment = recycler.findFragment<ConversationFragment>()
+      reply = requireNotNull(fragment.field("replyTranslation").get(fragment))
       val adapter = (recycler.adapter as ConcatAdapter).adapters.filterIsInstance<ConversationAdapterV2>().single()
       val rows = requireNotNull(adapter.inlineTranslationRows)
       session = rows.field("session").get(rows) as InlineTranslationSession
@@ -861,7 +927,7 @@ class InlineVoiceConversationDeviceTest {
             result.invokeOnCompletion { error ->
               if (error == null && (result.getCompleted() as? String)?.contains("Buenos días") == true) answered.countDown()
             }
-            release.await(5, TimeUnit.SECONDS)
+            release.await(2, TimeUnit.SECONDS)
             returned.countDown()
           }
           return ack
@@ -871,12 +937,18 @@ class InlineVoiceConversationDeviceTest {
     }
     try {
       assertTrue("No preview reply in flight", answered.await(15, TimeUnit.SECONDS))
-      whileVaultLocked { assertEquals("Reply was already released", 1L, returned.count) }
+      whileVaultLocked(beforeLock = {
+        assertNotNull("RPC timed out before lock", session.field("pending").get(session))
+        val job = reply.field("job").get(reply) as Job
+        assertTrue("Preview finished before lock", job.isActive)
+        job.invokeOnCompletion { finished.countDown() }
+      }) { assertEquals("Reply was already released", 1L, returned.count) }
     } finally {
       release.countDown()
     }
     assertTrue(returned.await(5, TimeUnit.SECONDS))
-    waitUntil("Retired preview still pending") { session.field("pending").get(session) == null }
+    assertTrue("Preview job did not finish", finished.await(5, TimeUnit.SECONDS))
+    instrumentation.runOnMainSync { assertNull(session.field("pending").get(session)) }
     instrumentation.waitForIdleSync()
     scenario.onActivity { activity ->
       assertTrue("Stale preview restored after unlock", !activity.findViewById<View>(R.id.reply_translation_preview).isShown)
@@ -884,10 +956,11 @@ class InlineVoiceConversationDeviceTest {
     }
   }
 
-  private fun whileVaultLocked(check: () -> Unit) {
+  private fun whileVaultLocked(beforeLock: () -> Unit = {}, check: () -> Unit) {
     val secret = KeyCachingService.getMasterSecret()
     try {
       instrumentation.runOnMainSync {
+        beforeLock()
         KeyCachingService.clearMasterSecret()
         VoiceTranscriptionUiSessions.onLock()
       }

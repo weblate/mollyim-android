@@ -6097,12 +6097,19 @@ class ConversationFragment :
     }
 
     private fun handleSaveDraftOnTextChange(text: CharSequence) {
-      textDraftSaveDebouncer.publish {
+      val save = Runnable {
         if (inputPanel.inEditMessageMode()) {
           draftViewModel.setMessageEditDraft(inputPanel.editMessageId!!, text.toString(), MentionAnnotation.getMentionsFromAnnotations(text), getStyling(text))
         } else {
           draftViewModel.setTextDraft(text.toString(), MentionAnnotation.getMentionsFromAnnotations(text), getStyling(text))
         }
+      }
+      if (replyTranslation?.isReplacing == true) {
+        // View teardown cancels the debounce. Persist an explicit replacement or Undo immediately.
+        textDraftSaveDebouncer.clear()
+        save.run()
+      } else {
+        textDraftSaveDebouncer.publish(save)
       }
     }
 

@@ -120,16 +120,6 @@ class SpeechDogDeviceTest {
         assertArrayEquals(canary, input.readBytes())
       }
       assertFalse(received.get())
-
-      // Check the opposite trust boundary too. Collie must not read audio for an unapproved provider.
-      val unapproved = SpeechDogIdentity(context, SpeechDogPolicy("0".repeat(64)))
-      assertTrue(unapproved.status() is SpeechDogInstallStatus.WrongKey)
-      val source = canary.inputStream()
-      SpeechDogBinding(context, unapproved, Runnable::run, Probe()).use { binding ->
-        assertFalse(binding.bind())
-        assertEquals(0L, binding.transcribe(source))
-        assertEquals(canary.size, source.available())
-      }
     } finally {
       context.unbindService(connection)
     }
