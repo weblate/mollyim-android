@@ -45,6 +45,18 @@ class RemoteEraseRecord internal constructor(
   /** [forgetAfter] is when no push for this command can be accepted any more. */
   data class Handled(val commandId: String, val forgetAfter: Long)
 
+  internal sealed interface ReadResult {
+    data object Missing : ReadResult
+    data object Unreadable : ReadResult
+    data class Loaded(val record: RemoteEraseRecord) : ReadResult
+  }
+
+  internal enum class ResetResult {
+    REPLACED,
+    DELETED_FALLBACK,
+    FAILED,
+  }
+
   interface Sealer {
     fun seal(plaintext: ByteArray): ByteArray
     fun unseal(sealed: ByteArray): ByteArray
@@ -84,18 +96,28 @@ class RemoteEraseRecord internal constructor(
 
     fun unused() = RemoteEraseRecord(randomDigest(), randomDigest())
 
+    internal fun contentHashHex(record: RemoteEraseRecord): String =
+      RemoteEraseReceipt.encodeHex(java.security.MessageDigest.getInstance("SHA-256").digest(record.encode()))
+
     // Android never backs up or transfers this directory.
     internal fun file(context: Context) = File(context.noBackupFilesDir, FILE_NAME)
 
     fun exists(context: Context): Boolean = file(context).exists()
 
-    /** Null when the record is missing or cannot be opened. Commands are then refused. */
-    fun read(context: Context, sealer: Sealer = KeyStoreSealer): RemoteEraseRecord? = try {
-      if (exists(context)) decode(sealer.unseal(AtomicFile(file(context)).readFully())) else null
-    } catch (e: Exception) {
-      Log.w(TAG, "Remote lock and erase record is unreadable.", e)
-      null
+    /** Typed read distinguishing a missing record from an unreadable or malformed one. */
+    internal fun readResult(context: Context, sealer: Sealer = KeyStoreSealer): ReadResult {
+      if (!exists(context)) return ReadResult.Missing
+      return try {
+        ReadResult.Loaded(decode(sealer.unseal(AtomicFile(file(context)).readFully())))
+      } catch (e: Exception) {
+        Log.w(TAG, "Remote lock and erase record is unreadable.", e)
+        ReadResult.Unreadable
+      }
     }
+
+    /** Null when the record is missing or cannot be opened. Commands are then refused. */
+    fun read(context: Context, sealer: Sealer = KeyStoreSealer): RemoteEraseRecord? =
+      (readResult(context, sealer) as? ReadResult.Loaded)?.record
 
     fun write(context: Context, record: RemoteEraseRecord, sealer: Sealer = KeyStoreSealer): Boolean {
       val target = AtomicFile(file(context))
@@ -118,12 +140,23 @@ class RemoteEraseRecord internal constructor(
       }
     }
 
-    /** Makes every earlier copy of the record unreadable, then writes an unused one. */
-    fun reset(context: Context, sealer: Sealer = KeyStoreSealer): Boolean {
+    /**
+     * Makes every earlier copy of the record unreadable, then writes an unused replacement.
+     * Distinguishes a verified replacement write from a deletion-only fallback.
+     */
+    internal fun resetResult(context: Context, sealer: Sealer = KeyStoreSealer): ResetResult {
       runCatching { sealer.destroyKey() }
-      if (write(context, unused(), sealer)) return true
-      return !exists(context) || file(context).delete()
+      val receiptCleared = RemoteEraseReceipt.clear(context)
+      if (write(context, unused(), sealer)) {
+        return if (receiptCleared) ResetResult.REPLACED else ResetResult.FAILED
+      }
+      val fileDeleted = !exists(context) || file(context).delete()
+      return if (fileDeleted && receiptCleared) ResetResult.DELETED_FALLBACK else ResetResult.FAILED
     }
+
+    /** Makes every earlier copy of the record unreadable, then writes an unused one. */
+    fun reset(context: Context, sealer: Sealer = KeyStoreSealer): Boolean =
+      resetResult(context, sealer) != ResetResult.FAILED
 
     internal fun decode(bytes: ByteArray): RemoteEraseRecord {
       require(bytes.size == SIZE && bytes[0] == VERSION)
@@ -131,12 +164,34 @@ class RemoteEraseRecord internal constructor(
       val lock = ByteArray(DIGEST).also(input::get)
       val erase = ByteArray(DIGEST).also(input::get)
       val highWater = input.getLong()
+      require(highWater >= 0L)
       val pending = input.getUuid()
       val pendingUntil = input.getLong()
-      val handled = List(MAX_HANDLED) { input.getUuid() to input.getLong() }
-        .mapNotNull { (id, until) -> id?.let { Handled(it, until) } }
+      require(pendingUntil >= 0L)
+      if (pending == null) {
+        require(pendingUntil == 0L)
+      } else {
+        require(pendingUntil > 0L && isValidUuid(pending))
+      }
+      val handled = ArrayList<Handled>(MAX_HANDLED)
+      val seen = HashSet<String>(MAX_HANDLED)
+      repeat(MAX_HANDLED) {
+        val id = input.getUuid()
+        val until = input.getLong()
+        if (id == null) {
+          require(until == 0L)
+        } else {
+          require(until >= 0L && isValidUuid(id) && seen.add(id))
+          handled += Handled(id, until)
+        }
+      }
       return RemoteEraseRecord(lock, erase, highWater, pending, pendingUntil, handled)
     }
+
+    private fun isValidUuid(value: String): Boolean = runCatching {
+      val parsed = UUID.fromString(value)
+      parsed.toString() == value && (parsed.mostSignificantBits != 0L || parsed.leastSignificantBits != 0L)
+    }.getOrDefault(false)
 
     private fun ByteBuffer.putUuid(value: String?): ByteBuffer {
       val uuid = value?.let(UUID::fromString) ?: UUID(0, 0)

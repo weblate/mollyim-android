@@ -35,6 +35,39 @@ object RemoteRecoveryStore {
 
   private val mapper = ObjectMapper(JsonFactory().enable(JsonParser.Feature.STRICT_DUPLICATE_DETECTION))
 
+  @Volatile
+  private var persistenceUncertain: Boolean = false
+
+  internal fun isPersistenceUncertain(): Boolean = persistenceUncertain
+
+  @VisibleForTesting
+  internal fun resetStateForTest() {
+    synchronized(UnifiedPushLifecycle.monitor) {
+      persistenceUncertain = false
+    }
+  }
+
+  internal sealed interface HookOutcome {
+    data object NoChange : HookOutcome
+    data object Updated : HookOutcome
+    data object Cleared : HookOutcome
+    data class Failed(val reason: String) : HookOutcome
+  }
+
+  internal sealed interface RevalidationResult {
+    data class Valid(val pending: PendingErase) : RevalidationResult
+    data object Absent : RevalidationResult
+    data class Invalid(val reason: String) : RevalidationResult
+    data object Exhausted : RevalidationResult
+    data object PersistenceFailed : RevalidationResult
+  }
+
+  internal enum class AttemptFailureResult {
+    RETRY_REMAINING,
+    LOCKED_OUT,
+    PERSISTENCE_FAILED,
+  }
+
   interface Sealer {
     fun seal(plaintext: ByteArray): String
     fun unseal(serialized: String): ByteArray
@@ -148,33 +181,49 @@ object RemoteRecoveryStore {
     val sanitizedLabel = sanitizeLabel(label)
 
     return synchronized(UnifiedPushLifecycle.monitor) {
-      val current = when (val snap = readSnapshotLocked(context, sealer)) {
-        is Snapshot.Loaded -> snap.state
-        is Snapshot.Uninitialized -> newInitialState(expectedProduct)
-        is Snapshot.Corrupt -> return@synchronized MutationResult.Failed("corrupt_state")
-      }
-      if (current.eraseFailedLocked) {
-        return@synchronized MutationResult.Failed("erase_failed_locked")
-      }
-      val bumpGeneration = current.controllerPublicKey != null || current.everEnrolled || current.enabled
-      val nextGeneration = if (bumpGeneration) nextGeneration(current.enrollmentGeneration) else current.enrollmentGeneration
-      val updated = current.copy(
-        product = expectedProduct,
-        enrollmentGeneration = nextGeneration,
-        controllerPublicKey = canonicalKey,
-        controllerLabel = sanitizedLabel,
-        pendingErase = null,
-        unlinkedEraseOnly = false,
-        everEnrolled = true,
-        deviceIdentity = if (current.controllerPublicKey != canonicalKey) null else current.deviceIdentity,
-      )
-      if (!writeStateLocked(context, updated, sealer)) {
-        MutationResult.Failed("persistence_failed")
-      } else {
-        if (current.controllerPublicKey != canonicalKey) {
-          RemoteRecoveryReconnectJob.cancel(context)
+      InstallationRecovery.admission.transact(context, InstallationRecovery.Operation.PAIR) { tx ->
+        if (!tx.legacyPairingAllowed) {
+          return@transact MutationResult.Failed("legacy_pairing_disallowed")
         }
-        MutationResult.Updated(updated)
+        if (InstallationRecovery.isEraseInFlight()) {
+          return@transact MutationResult.Failed("erase_in_flight")
+        }
+        if (persistenceUncertain) {
+          return@transact MutationResult.Failed("persistence_uncertain")
+        }
+        val current = when (val snap = readSnapshotLocked(context, sealer)) {
+          is Snapshot.Loaded -> snap.state
+          is Snapshot.Uninitialized -> newInitialState(expectedProduct)
+          is Snapshot.Corrupt -> return@transact MutationResult.Failed("corrupt_state")
+        }
+        if (current.eraseFailedLocked) {
+          return@transact MutationResult.Failed("erase_failed_locked")
+        }
+        if (current.pendingErase != null) {
+          return@transact MutationResult.Failed("pending_erase_active")
+        }
+        val bumpGeneration = current.controllerPublicKey != null || current.everEnrolled || current.enabled
+        val nextGeneration = if (bumpGeneration) nextGeneration(current.enrollmentGeneration) else current.enrollmentGeneration
+        val updated = current.copy(
+          product = expectedProduct,
+          enrollmentGeneration = nextGeneration,
+          controllerPublicKey = canonicalKey,
+          controllerLabel = sanitizedLabel,
+          unlinkedEraseOnly = false,
+          everEnrolled = true,
+          deviceIdentity = if (current.controllerPublicKey != canonicalKey) null else current.deviceIdentity,
+        )
+        if (!writeStateLocked(context, updated, sealer)) {
+          MutationResult.Failed("persistence_failed")
+        } else if (!publishV1Revision(tx, updated)) {
+          persistenceUncertain = true
+          MutationResult.Failed("persistence_failed")
+        } else {
+          if (current.controllerPublicKey != canonicalKey) {
+            RemoteRecoveryReconnectJob.cancel(context)
+          }
+          MutationResult.Updated(updated)
+        }
       }
     }
   }
@@ -186,35 +235,52 @@ object RemoteRecoveryStore {
     expectedProduct: String = RemoteRecoveryProtocol.expectedProduct(),
     sealer: Sealer = KeyStoreSealer,
   ): MutationResult = synchronized(UnifiedPushLifecycle.monitor) {
-    val current = when (val snap = readSnapshotLocked(context, sealer)) {
-      is Snapshot.Loaded -> snap.state
-      is Snapshot.Uninitialized -> newInitialState(expectedProduct)
-      is Snapshot.Corrupt -> return@synchronized MutationResult.Failed("corrupt_state")
-    }
-    if (current.eraseFailedLocked) {
-      return@synchronized MutationResult.Failed("erase_failed_locked")
-    }
-    if (enabled && current.unlinkedEraseOnly) {
-      return@synchronized MutationResult.Failed("unlinked_erase_only")
-    }
-    if (enabled && current.controllerPublicKey == null) {
-      return@synchronized MutationResult.Failed("controller_key_required")
-    }
-    if (enabled && !passphraseReady) {
-      return@synchronized MutationResult.Failed("passphrase_required")
-    }
-    if (current.lockEnabled == enabled) {
-      return@synchronized MutationResult.Updated(current)
-    }
-    val updated = current.copy(
-      lockEnabled = enabled,
-      enrollmentGeneration = nextGeneration(current.enrollmentGeneration),
-      everEnrolled = true,
-    )
-    if (!writeStateLocked(context, updated, sealer)) {
-      MutationResult.Failed("persistence_failed")
-    } else {
-      MutationResult.Updated(updated)
+    InstallationRecovery.admission.transact(context, InstallationRecovery.Operation.CHANGE_PERMISSIONS) { tx ->
+      if (enabled && !tx.legacyPairingAllowed) {
+        return@transact MutationResult.Failed("legacy_pairing_disallowed")
+      }
+      if (InstallationRecovery.isEraseInFlight()) {
+        return@transact MutationResult.Failed("erase_in_flight")
+      }
+      if (persistenceUncertain) {
+        return@transact MutationResult.Failed("persistence_uncertain")
+      }
+      val current = when (val snap = readSnapshotLocked(context, sealer)) {
+        is Snapshot.Loaded -> snap.state
+        is Snapshot.Uninitialized -> newInitialState(expectedProduct)
+        is Snapshot.Corrupt -> return@transact MutationResult.Failed("corrupt_state")
+      }
+      if (current.eraseFailedLocked) {
+        return@transact MutationResult.Failed("erase_failed_locked")
+      }
+      if (current.pendingErase != null) {
+        return@transact MutationResult.Failed("pending_erase_active")
+      }
+      if (enabled && current.unlinkedEraseOnly) {
+        return@transact MutationResult.Failed("unlinked_erase_only")
+      }
+      if (enabled && current.controllerPublicKey == null) {
+        return@transact MutationResult.Failed("controller_key_required")
+      }
+      if (enabled && !passphraseReady) {
+        return@transact MutationResult.Failed("passphrase_required")
+      }
+      if (current.lockEnabled == enabled) {
+        return@transact MutationResult.Updated(current)
+      }
+      val updated = current.copy(
+        lockEnabled = enabled,
+        enrollmentGeneration = nextGeneration(current.enrollmentGeneration),
+        everEnrolled = true,
+      )
+      if (!writeStateLocked(context, updated, sealer)) {
+        MutationResult.Failed("persistence_failed")
+      } else if (!publishV1Revision(tx, updated)) {
+        persistenceUncertain = true
+        MutationResult.Failed("persistence_failed")
+      } else {
+        MutationResult.Updated(updated)
+      }
     }
   }
 
@@ -224,35 +290,51 @@ object RemoteRecoveryStore {
     expectedProduct: String = RemoteRecoveryProtocol.expectedProduct(),
     sealer: Sealer = KeyStoreSealer,
   ): MutationResult = synchronized(UnifiedPushLifecycle.monitor) {
-    val current = when (val snap = readSnapshotLocked(context, sealer)) {
-      is Snapshot.Loaded -> snap.state
-      is Snapshot.Uninitialized -> newInitialState(expectedProduct)
-      is Snapshot.Corrupt -> return@synchronized MutationResult.Failed("corrupt_state")
-    }
-    if (current.eraseFailedLocked) {
-      return@synchronized MutationResult.Failed("erase_failed_locked")
-    }
-    if (enabled && current.controllerPublicKey == null) {
-      return@synchronized MutationResult.Failed("controller_key_required")
-    }
-    if (current.eraseEnabled == enabled) {
-      return@synchronized MutationResult.Updated(current)
-    }
-    val updated = current.copy(
-      eraseEnabled = enabled,
-      eraseAfterUnlinkConsented = if (!enabled) false else current.eraseAfterUnlinkConsented,
-      unlinkedEraseOnly = if (!enabled) false else current.unlinkedEraseOnly,
-      enrollmentGeneration = nextGeneration(current.enrollmentGeneration),
-      pendingErase = if (!enabled) null else current.pendingErase,
-      everEnrolled = true,
-    )
-    if (!writeStateLocked(context, updated, sealer)) {
-      MutationResult.Failed("persistence_failed")
-    } else {
-      if (!enabled) {
-        RemoteRecoveryReconnectJob.cancel(context)
+    InstallationRecovery.admission.transact(context, InstallationRecovery.Operation.CHANGE_PERMISSIONS) { tx ->
+      if (enabled && !tx.legacyPairingAllowed) {
+        return@transact MutationResult.Failed("legacy_pairing_disallowed")
       }
-      MutationResult.Updated(updated)
+      if (InstallationRecovery.isEraseInFlight()) {
+        return@transact MutationResult.Failed("erase_in_flight")
+      }
+      if (persistenceUncertain) {
+        return@transact MutationResult.Failed("persistence_uncertain")
+      }
+      val current = when (val snap = readSnapshotLocked(context, sealer)) {
+        is Snapshot.Loaded -> snap.state
+        is Snapshot.Uninitialized -> newInitialState(expectedProduct)
+        is Snapshot.Corrupt -> return@transact MutationResult.Failed("corrupt_state")
+      }
+      if (current.eraseFailedLocked) {
+        return@transact MutationResult.Failed("erase_failed_locked")
+      }
+      if (current.pendingErase != null) {
+        return@transact MutationResult.Failed("pending_erase_active")
+      }
+      if (enabled && current.controllerPublicKey == null) {
+        return@transact MutationResult.Failed("controller_key_required")
+      }
+      if (current.eraseEnabled == enabled) {
+        return@transact MutationResult.Updated(current)
+      }
+      val updated = current.copy(
+        eraseEnabled = enabled,
+        eraseAfterUnlinkConsented = if (!enabled) false else current.eraseAfterUnlinkConsented,
+        unlinkedEraseOnly = if (!enabled) false else current.unlinkedEraseOnly,
+        enrollmentGeneration = nextGeneration(current.enrollmentGeneration),
+        everEnrolled = true,
+      )
+      if (!writeStateLocked(context, updated, sealer)) {
+        MutationResult.Failed("persistence_failed")
+      } else if (!publishV1Revision(tx, updated)) {
+        persistenceUncertain = true
+        MutationResult.Failed("persistence_failed")
+      } else {
+        if (!enabled) {
+          RemoteRecoveryReconnectJob.cancel(context)
+        }
+        MutationResult.Updated(updated)
+      }
     }
   }
 
@@ -262,41 +344,57 @@ object RemoteRecoveryStore {
     expectedProduct: String = RemoteRecoveryProtocol.expectedProduct(),
     sealer: Sealer = KeyStoreSealer,
   ): MutationResult = synchronized(UnifiedPushLifecycle.monitor) {
-    val current = when (val snap = readSnapshotLocked(context, sealer)) {
-      is Snapshot.Loaded -> snap.state
-      is Snapshot.Uninitialized -> newInitialState(expectedProduct)
-      is Snapshot.Corrupt -> return@synchronized MutationResult.Failed("corrupt_state")
-    }
-    if (current.eraseFailedLocked) {
-      return@synchronized MutationResult.Failed("erase_failed_locked")
-    }
-    if (consented && current.controllerPublicKey == null) {
-      return@synchronized MutationResult.Failed("controller_key_required")
-    }
-    if (consented && !current.eraseEnabled) {
-      return@synchronized MutationResult.Failed("erase_required")
-    }
-    if (current.eraseAfterUnlinkConsented == consented) {
-      return@synchronized MutationResult.Updated(current)
-    }
-    val revokingUnlinked = !consented && current.unlinkedEraseOnly
-    val updated = current.copy(
-      eraseAfterUnlinkConsented = consented,
-      eraseEnabled = if (revokingUnlinked) false else current.eraseEnabled,
-      unlinkedEraseOnly = if (!consented) false else current.unlinkedEraseOnly,
-      enrollmentGeneration = nextGeneration(current.enrollmentGeneration),
-      pendingErase = if (revokingUnlinked) null else current.pendingErase,
-      everEnrolled = true,
-    )
-    if (!writeStateLocked(context, updated, sealer)) {
-      MutationResult.Failed("persistence_failed")
-    } else {
-      if (!consented) {
-        RemoteRecoveryReconnectJob.cancel(context)
-      } else if (updated.deviceIdentity != null && updated.eraseEnabled) {
-        RemoteRecoveryReconnectJob.ensurePeriodicScheduled(context)
+    InstallationRecovery.admission.transact(context, InstallationRecovery.Operation.CHANGE_PERMISSIONS) { tx ->
+      if (consented && !tx.legacyPairingAllowed) {
+        return@transact MutationResult.Failed("legacy_pairing_disallowed")
       }
-      MutationResult.Updated(updated)
+      if (InstallationRecovery.isEraseInFlight()) {
+        return@transact MutationResult.Failed("erase_in_flight")
+      }
+      if (persistenceUncertain) {
+        return@transact MutationResult.Failed("persistence_uncertain")
+      }
+      val current = when (val snap = readSnapshotLocked(context, sealer)) {
+        is Snapshot.Loaded -> snap.state
+        is Snapshot.Uninitialized -> newInitialState(expectedProduct)
+        is Snapshot.Corrupt -> return@transact MutationResult.Failed("corrupt_state")
+      }
+      if (current.eraseFailedLocked) {
+        return@transact MutationResult.Failed("erase_failed_locked")
+      }
+      if (current.pendingErase != null) {
+        return@transact MutationResult.Failed("pending_erase_active")
+      }
+      if (consented && current.controllerPublicKey == null) {
+        return@transact MutationResult.Failed("controller_key_required")
+      }
+      if (consented && !current.eraseEnabled) {
+        return@transact MutationResult.Failed("erase_required")
+      }
+      if (current.eraseAfterUnlinkConsented == consented) {
+        return@transact MutationResult.Updated(current)
+      }
+      val revokingUnlinked = !consented && current.unlinkedEraseOnly
+      val updated = current.copy(
+        eraseAfterUnlinkConsented = consented,
+        eraseEnabled = if (revokingUnlinked) false else current.eraseEnabled,
+        unlinkedEraseOnly = if (!consented) false else current.unlinkedEraseOnly,
+        enrollmentGeneration = nextGeneration(current.enrollmentGeneration),
+        everEnrolled = true,
+      )
+      if (!writeStateLocked(context, updated, sealer)) {
+        MutationResult.Failed("persistence_failed")
+      } else if (!publishV1Revision(tx, updated)) {
+        persistenceUncertain = true
+        MutationResult.Failed("persistence_failed")
+      } else {
+        if (!consented) {
+          RemoteRecoveryReconnectJob.cancel(context)
+        } else if (updated.deviceIdentity != null && updated.eraseEnabled) {
+          RemoteRecoveryReconnectJob.ensurePeriodicScheduled(context)
+        }
+        MutationResult.Updated(updated)
+      }
     }
   }
 
@@ -304,30 +402,76 @@ object RemoteRecoveryStore {
     context: Context,
     expectedProduct: String = RemoteRecoveryProtocol.expectedProduct(),
     sealer: Sealer = KeyStoreSealer,
+  ): MutationResult = revokeGrants(context, allowClearingPending = false, expectedProduct = expectedProduct, sealer = sealer)
+
+  /**
+   * Explicit authenticated resolution that clears fenced pending-erase, corrupt, or failure-lock
+   * state after the user authenticates locally on the device.
+   */
+  internal fun resolveFencedRecovery(
+    context: Context,
+    expectedProduct: String = RemoteRecoveryProtocol.expectedProduct(),
+    sealer: Sealer = KeyStoreSealer,
   ): MutationResult = synchronized(UnifiedPushLifecycle.monitor) {
-    val current = when (val snap = readSnapshotLocked(context, sealer)) {
-      is Snapshot.Loaded -> snap.state
-      is Snapshot.Uninitialized -> newInitialState(expectedProduct)
-      is Snapshot.Corrupt -> return@synchronized MutationResult.Failed("corrupt_state")
+    if (InstallationRecovery.isEraseInFlight()) {
+      return@synchronized MutationResult.Failed("erase_in_flight")
     }
-    val updated = current.copy(
-      lockEnabled = false,
-      eraseEnabled = false,
-      eraseAfterUnlinkConsented = false,
-      unlinkedEraseOnly = false,
-      eraseFailedLocked = false,
-      enrollmentGeneration = nextGeneration(current.enrollmentGeneration),
-      controllerPublicKey = null,
-      controllerLabel = null,
-      pendingErase = null,
-      everEnrolled = true,
-      deviceIdentity = null,
-    )
-    if (!writeStateLocked(context, updated, sealer)) {
-      MutationResult.Failed("persistence_failed")
-    } else {
-      RemoteRecoveryReconnectJob.cancel(context)
-      MutationResult.Updated(updated)
+    when (readSnapshotLocked(context, sealer)) {
+      is Snapshot.Corrupt -> resetCorruptStateLocked(context, expectedProduct, sealer)
+      else -> revokeGrantsLocked(context, allowClearingPending = true, expectedProduct = expectedProduct, sealer = sealer)
+    }
+  }
+
+  internal fun revokeGrants(
+    context: Context,
+    allowClearingPending: Boolean,
+    expectedProduct: String = RemoteRecoveryProtocol.expectedProduct(),
+    sealer: Sealer = KeyStoreSealer,
+  ): MutationResult = synchronized(UnifiedPushLifecycle.monitor) {
+    revokeGrantsLocked(context, allowClearingPending, expectedProduct, sealer)
+  }
+
+  private fun revokeGrantsLocked(
+    context: Context,
+    allowClearingPending: Boolean,
+    expectedProduct: String,
+    sealer: Sealer,
+  ): MutationResult {
+    check(Thread.holdsLock(UnifiedPushLifecycle.monitor))
+    return InstallationRecovery.admission.transact(context, InstallationRecovery.Operation.REVOKE) { tx ->
+      if (InstallationRecovery.isEraseInFlight()) {
+        return@transact MutationResult.Failed("erase_in_flight")
+      }
+      val current = when (val snap = readSnapshotLocked(context, sealer)) {
+        is Snapshot.Loaded -> snap.state
+        is Snapshot.Uninitialized -> newInitialState(expectedProduct)
+        is Snapshot.Corrupt -> return@transact MutationResult.Failed("corrupt_state")
+      }
+      if (!allowClearingPending && current.pendingErase != null) {
+        return@transact MutationResult.Failed("pending_erase_active")
+      }
+      val updated = current.copy(
+        lockEnabled = false,
+        eraseEnabled = false,
+        eraseAfterUnlinkConsented = false,
+        unlinkedEraseOnly = false,
+        eraseFailedLocked = false,
+        enrollmentGeneration = nextGeneration(current.enrollmentGeneration),
+        controllerPublicKey = null,
+        controllerLabel = null,
+        pendingErase = if (allowClearingPending) null else current.pendingErase,
+        everEnrolled = true,
+        deviceIdentity = null,
+      )
+      if (!writeStateLocked(context, updated, sealer)) {
+        MutationResult.Failed("persistence_failed")
+      } else if (!publishV1Revision(tx, updated)) {
+        persistenceUncertain = true
+        MutationResult.Failed("persistence_failed")
+      } else {
+        RemoteRecoveryReconnectJob.cancel(context)
+        MutationResult.Updated(updated)
+      }
     }
   }
 
@@ -341,14 +485,39 @@ object RemoteRecoveryStore {
     expectedProduct: String = RemoteRecoveryProtocol.expectedProduct(),
     sealer: Sealer = KeyStoreSealer,
   ): Boolean = synchronized(UnifiedPushLifecycle.monitor) {
-    val current = (readSnapshotLocked(context, sealer) as? Snapshot.Loaded)?.state ?: return@synchronized false
-    if (!current.lockEnabled) return@synchronized false
-    val updated = current.copy(
-      lockEnabled = false,
-      product = current.product.ifEmpty { expectedProduct },
-      enrollmentGeneration = nextGeneration(current.enrollmentGeneration),
-    )
-    writeStateLocked(context, updated, sealer)
+    onPassphraseLockDisabledOutcomeLocked(context, expectedProduct, sealer) == HookOutcome.Updated
+  }
+
+  internal fun onPassphraseLockDisabledOutcomeLocked(
+    context: Context,
+    expectedProduct: String = RemoteRecoveryProtocol.expectedProduct(),
+    sealer: Sealer = KeyStoreSealer,
+  ): HookOutcome {
+    check(Thread.holdsLock(UnifiedPushLifecycle.monitor))
+    return InstallationRecovery.admission.transact(context, InstallationRecovery.Operation.CHANGE_PERMISSIONS) { tx ->
+      if (persistenceUncertain) return@transact HookOutcome.Failed("persistence_uncertain")
+      val current = when (val snap = readSnapshotLocked(context, sealer)) {
+        is Snapshot.Uninitialized -> return@transact HookOutcome.NoChange
+        is Snapshot.Corrupt -> return@transact HookOutcome.Failed("corrupt_state")
+        is Snapshot.Loaded -> snap.state
+      }
+      if (!current.lockEnabled) return@transact HookOutcome.NoChange
+      // Never bump enrollmentGeneration while an accepted erase is pending (that would invalidate it).
+      if (current.pendingErase != null) return@transact HookOutcome.Failed("pending_erase_active")
+      val updated = current.copy(
+        lockEnabled = false,
+        product = current.product.ifEmpty { expectedProduct },
+        enrollmentGeneration = nextGeneration(current.enrollmentGeneration),
+      )
+      if (!writeStateLocked(context, updated, sealer)) {
+        HookOutcome.Failed("persistence_failed")
+      } else if (!publishV1Revision(tx, updated)) {
+        persistenceUncertain = true
+        HookOutcome.Failed("persistence_failed")
+      } else {
+        HookOutcome.Updated
+      }
+    }
   }
 
   @JvmStatic
@@ -362,28 +531,58 @@ object RemoteRecoveryStore {
     expectedProduct: String = RemoteRecoveryProtocol.expectedProduct(),
     sealer: Sealer = KeyStoreSealer,
   ): Boolean = synchronized(UnifiedPushLifecycle.monitor) {
-    val current = (readSnapshotLocked(context, sealer) as? Snapshot.Loaded)?.state ?: return@synchronized false
-    if (current.eraseEnabled && current.eraseAfterUnlinkConsented && current.controllerPublicKey != null && !current.eraseFailedLocked) {
-      val retainedReplay = current.replayIds.filter { it.expiresAt == 0L || it.expiresAt + REPLAY_GRACE_SECONDS > now }
-      val retainedPendingErase = current.pendingErase?.takeIf { pe ->
-        pe.installationId == current.installationId &&
-          pe.enrollmentGeneration == current.enrollmentGeneration &&
-          (pe.expiresAt == 0L || now < pe.expiresAt)
+    onAccountUnlinkedOutcomeLocked(context, now, expectedProduct, sealer) == HookOutcome.Updated
+  }
+
+  internal fun onAccountUnlinkedOutcomeLocked(
+    context: Context,
+    now: Long,
+    expectedProduct: String = RemoteRecoveryProtocol.expectedProduct(),
+    sealer: Sealer = KeyStoreSealer,
+  ): HookOutcome {
+    check(Thread.holdsLock(UnifiedPushLifecycle.monitor))
+    return InstallationRecovery.admission.transact(context, InstallationRecovery.Operation.REVOKE) { tx ->
+      if (persistenceUncertain) return@transact HookOutcome.Failed("persistence_uncertain")
+      val current = when (val snap = readSnapshotLocked(context, sealer)) {
+        is Snapshot.Uninitialized -> return@transact HookOutcome.NoChange
+        is Snapshot.Corrupt -> return@transact HookOutcome.Failed("corrupt_state")
+        is Snapshot.Loaded -> snap.state
       }
-      val nextClockHighWater = if (now > 0L) maxOf(current.clockHighWater, now) else current.clockHighWater
-      val updated = current.copy(
-        lockEnabled = false,
-        eraseEnabled = true,
-        eraseAfterUnlinkConsented = true,
-        unlinkedEraseOnly = true,
-        product = current.product.ifEmpty { expectedProduct },
-        replayIds = retainedReplay,
-        clockHighWater = nextClockHighWater,
-        pendingErase = retainedPendingErase,
-      )
-      return@synchronized writeStateLocked(context, updated, sealer)
+      if (current.eraseEnabled && current.eraseAfterUnlinkConsented && current.controllerPublicKey != null && !current.eraseFailedLocked) {
+        if (current.pendingErase != null) {
+          val existingRev = tx.currentRevision(InstallationRecovery.Source.V1)
+          if (existingRev == null ||
+            existingRev.status != InstallationRecovery.RecoveryStatus.PENDING ||
+            existingRev.pendingRef != current.pendingErase.commandId ||
+            existingRev.id != revisionId(current)
+          ) {
+            return@transact HookOutcome.Failed("unpublished_pending_erase")
+          }
+        }
+        val retainedReplay = current.replayIds.filter { it.expiresAt == 0L || it.expiresAt + REPLAY_GRACE_SECONDS > now || it.commandId == current.pendingErase?.commandId }
+        val nextClockHighWater = if (now > 0L) maxOf(current.clockHighWater, now) else current.clockHighWater
+        val updated = current.copy(
+          lockEnabled = false,
+          eraseEnabled = true,
+          eraseAfterUnlinkConsented = true,
+          unlinkedEraseOnly = true,
+          product = current.product.ifEmpty { expectedProduct },
+          replayIds = retainedReplay,
+          clockHighWater = nextClockHighWater,
+          pendingErase = current.pendingErase,
+        )
+        return@transact if (writeStateLocked(context, updated, sealer) && publishV1Revision(tx, updated)) {
+          HookOutcome.Updated
+        } else {
+          persistenceUncertain = true
+          HookOutcome.Failed("persistence_failed")
+        }
+      }
+      if (current.pendingErase != null) {
+        return@transact HookOutcome.Failed("pending_erase_active")
+      }
+      revokeAllOutcomeLocked(context, current, expectedProduct, sealer, tx)
     }
-    revokeAllLocked(context, current, expectedProduct, sealer)
   }
 
   /**
@@ -405,27 +604,32 @@ object RemoteRecoveryStore {
       return null
     }
     return synchronized(UnifiedPushLifecycle.monitor) {
-      val current = when (val snap = readSnapshotLocked(context, sealer)) {
-        is Snapshot.Loaded -> snap.state
-        is Snapshot.Uninitialized -> newInitialState(expectedProduct)
-        is Snapshot.Corrupt -> return@synchronized null
-      }
-      if (current.eraseFailedLocked || current.controllerPublicKey == null) {
-        return@synchronized null
-      }
-      val updated = current.copy(
-        deviceIdentity = identity.toSealedState(),
-        enrollmentGeneration = if (current.deviceIdentity != null) nextGeneration(current.enrollmentGeneration) else current.enrollmentGeneration,
-        pendingErase = if (current.deviceIdentity != null) null else current.pendingErase,
-        everEnrolled = true,
-      )
-      if (!writeStateLocked(context, updated, sealer)) {
-        null
-      } else {
-        if (updated.eraseEnabled && updated.eraseAfterUnlinkConsented) {
-          RemoteRecoveryReconnectJob.schedule(context)
+      InstallationRecovery.admission.transact(context, InstallationRecovery.Operation.PAIR) { tx ->
+        if (!tx.legacyPairingAllowed || persistenceUncertain || InstallationRecovery.isEraseInFlight()) {
+          return@transact null
         }
-        identity to updated
+        val current = when (val snap = readSnapshotLocked(context, sealer)) {
+          is Snapshot.Loaded -> snap.state
+          is Snapshot.Uninitialized -> newInitialState(expectedProduct)
+          is Snapshot.Corrupt -> return@transact null
+        }
+        if (current.eraseFailedLocked || current.controllerPublicKey == null || current.pendingErase != null) {
+          return@transact null
+        }
+        val updated = current.copy(
+          deviceIdentity = identity.toSealedState(),
+          enrollmentGeneration = if (current.deviceIdentity != null) nextGeneration(current.enrollmentGeneration) else current.enrollmentGeneration,
+          everEnrolled = true,
+        )
+        if (!writeStateLocked(context, updated, sealer) || !publishV1Revision(tx, updated)) {
+          persistenceUncertain = true
+          null
+        } else {
+          if (updated.eraseEnabled && updated.eraseAfterUnlinkConsented) {
+            RemoteRecoveryReconnectJob.schedule(context)
+          }
+          identity to updated
+        }
       }
     }
   }
@@ -479,16 +683,29 @@ object RemoteRecoveryStore {
     }
   }
 
-  fun isPaired(context: Context): Boolean =
-    hasSealedState(context) && (snapshot(context) as? Snapshot.Loaded)?.state?.controllerPublicKey != null
+  fun isPaired(context: Context): Boolean = synchronized(UnifiedPushLifecycle.monitor) {
+    if (persistenceUncertain) return@synchronized true
+    when (val snap = readSnapshotLocked(context, KeyStoreSealer)) {
+      is Snapshot.Loaded -> snap.state.controllerPublicKey != null || snap.state.pendingErase != null || snap.state.eraseFailedLocked
+      is Snapshot.Corrupt -> true
+      is Snapshot.Uninitialized -> false
+    }
+  }
 
-  /** The phone is paired the newer way, so the old enrollment must not accept anything any more. False if that failed. */
+  /**
+   * The phone is paired the newer way, so the old enrollment must not accept anything any more.
+   * Never silently deletes corrupt or uncertain state (which could conceal a pending command);
+   * returns false so explicit authenticated resolution is required.
+   */
   fun removeAfterReplacement(context: Context, sealer: Sealer = KeyStoreSealer): Boolean = synchronized(UnifiedPushLifecycle.monitor) {
+    if (persistenceUncertain || InstallationRecovery.isEraseInFlight()) return@synchronized false
     when (val snap = readSnapshotLocked(context, sealer)) {
       is Snapshot.Uninitialized -> true
-      is Snapshot.Loaded -> snap.state.controllerPublicKey == null || revokeGrants(context, sealer = sealer) is MutationResult.Updated
-      // It may become readable again with its permissions intact, so it is deleted.
-      is Snapshot.Corrupt -> runCatching { clearSealedStateFailClosedLocked(context) }.isSuccess
+      is Snapshot.Loaded -> {
+        if (snap.state.pendingErase != null || snap.state.eraseFailedLocked) return@synchronized false
+        snap.state.controllerPublicKey == null || revokeGrantsLocked(context, allowClearingPending = false, expectedProduct = snap.state.product, sealer = sealer) is MutationResult.Updated
+      }
+      is Snapshot.Corrupt -> false
     }
   }
 
@@ -528,17 +745,19 @@ object RemoteRecoveryStore {
       Log.w(TAG, "Unable to remove sealed recovery key via SharedPreferences.", t)
       false
     }
-    val cleared = removed || try {
-      context.deleteSharedPreferences(PREFS_NAME)
+    val cleared = (removed && !hasSealedState(context)) || try {
+      context.deleteSharedPreferences(PREFS_NAME) && !hasSealedState(context)
     } catch (t: Throwable) {
       Log.w(TAG, "Unable to delete dedicated recovery SharedPreferences file.", t)
       false
     }
     if (!cleared) {
+      persistenceUncertain = true
       Log.e(TAG, "Failed to invalidate dedicated recovery preferences file; failing closed.")
       RemoteRecoveryReconnectJob.cancel(context)
       throw IllegalStateException("Unable to clear remote recovery authority during account reset.")
     }
+    persistenceUncertain = false
     RemoteRecoveryReconnectJob.cancel(context)
     return true
   }
@@ -548,34 +767,55 @@ object RemoteRecoveryStore {
     expectedProduct: String = RemoteRecoveryProtocol.expectedProduct(),
     sealer: Sealer = KeyStoreSealer,
   ): Boolean = synchronized(UnifiedPushLifecycle.monitor) {
-    val snap = readSnapshotLocked(context, sealer)
-    val current = when (snap) {
-      is Snapshot.Loaded -> snap.state
-      is Snapshot.Uninitialized -> {
-        RemoteRecoveryReconnectJob.cancel(context)
-        return@synchronized false
-      }
-      is Snapshot.Corrupt -> {
-        // Temporary Keystore read errors can clear later; fail closed by clearing
-        // only the dedicated recovery prefs file (never touching shared KeyStoreHelper keys).
-        clearSealedStateFailClosedLocked(context)
-        return@synchronized false
-      }
-    }
-    revokeAllLocked(context, current, expectedProduct, sealer)
+    onAccountOrReceiverResetOutcomeLocked(context, expectedProduct, sealer) == HookOutcome.Updated
   }
 
-  private fun revokeAllLocked(
+  internal fun onAccountOrReceiverResetOutcomeLocked(
+    context: Context,
+    expectedProduct: String = RemoteRecoveryProtocol.expectedProduct(),
+    sealer: Sealer = KeyStoreSealer,
+  ): HookOutcome {
+    check(Thread.holdsLock(UnifiedPushLifecycle.monitor))
+    return InstallationRecovery.admission.transact(context, InstallationRecovery.Operation.REVOKE) { tx ->
+      if (InstallationRecovery.isEraseInFlight()) {
+        return@transact HookOutcome.Failed("erase_in_flight")
+      }
+      if (persistenceUncertain) {
+        // Prior persistence failed: do not silently delete potentially pending authority.
+        return@transact HookOutcome.Failed("persistence_uncertain")
+      }
+      val snap = readSnapshotLocked(context, sealer)
+      val current = when (snap) {
+        is Snapshot.Loaded -> snap.state
+        is Snapshot.Uninitialized -> {
+          RemoteRecoveryReconnectJob.cancel(context)
+          return@transact HookOutcome.NoChange
+        }
+        is Snapshot.Corrupt -> {
+          // A transient Keystore failure could conceal an accepted pending erase.
+          // Fail closed without silent deletion; require explicit authenticated resolution.
+          return@transact HookOutcome.Failed("corrupt_state")
+        }
+      }
+      if (current.pendingErase != null) {
+        return@transact HookOutcome.Failed("pending_erase_active")
+      }
+      revokeAllOutcomeLocked(context, current, expectedProduct, sealer, tx)
+    }
+  }
+
+  private fun revokeAllOutcomeLocked(
     context: Context,
     current: State,
     expectedProduct: String,
     sealer: Sealer,
-  ): Boolean {
+    tx: InstallationRecovery.Transaction,
+  ): HookOutcome {
     check(Thread.holdsLock(UnifiedPushLifecycle.monitor))
-    if (!current.enabled && current.controllerPublicKey == null && current.pendingErase == null &&
+    if (!persistenceUncertain && !current.enabled && current.controllerPublicKey == null && current.pendingErase == null &&
       !current.unlinkedEraseOnly && !current.eraseAfterUnlinkConsented && !current.eraseFailedLocked
     ) {
-      return false
+      return HookOutcome.NoChange
     }
     val updated = current.copy(
       lockEnabled = false,
@@ -587,17 +827,29 @@ object RemoteRecoveryStore {
       enrollmentGeneration = nextGeneration(current.enrollmentGeneration),
       controllerPublicKey = null,
       controllerLabel = null,
-      pendingErase = null,
       everEnrolled = true,
       deviceIdentity = null,
     )
     val ok = writeStateLocked(context, updated, sealer)
     if (!ok) {
-      clearSealedStateFailClosedLocked(context)
-    } else {
-      RemoteRecoveryReconnectJob.cancel(context)
+      return try {
+        clearSealedStateFailClosedLocked(context)
+        if (!publishClearedV1Revision(tx)) {
+          persistenceUncertain = true
+          HookOutcome.Failed("persistence_failed")
+        } else {
+          HookOutcome.Cleared
+        }
+      } catch (_: IllegalStateException) {
+        HookOutcome.Failed("clear_failed")
+      }
     }
-    return ok
+    if (!publishV1Revision(tx, updated)) {
+      persistenceUncertain = true
+      return HookOutcome.Failed("persistence_failed")
+    }
+    RemoteRecoveryReconnectJob.cancel(context)
+    return HookOutcome.Updated
   }
 
   fun resetCorruptState(
@@ -605,12 +857,27 @@ object RemoteRecoveryStore {
     expectedProduct: String = RemoteRecoveryProtocol.expectedProduct(),
     sealer: Sealer = KeyStoreSealer,
   ): MutationResult = synchronized(UnifiedPushLifecycle.monitor) {
-    val fresh = newInitialState(expectedProduct)
-    if (!writeStateLocked(context, fresh, sealer)) {
-      MutationResult.Failed("persistence_failed")
-    } else {
-      RemoteRecoveryReconnectJob.cancel(context)
-      MutationResult.Updated(fresh)
+    resetCorruptStateLocked(context, expectedProduct, sealer)
+  }
+
+  private fun resetCorruptStateLocked(
+    context: Context,
+    expectedProduct: String,
+    sealer: Sealer,
+  ): MutationResult {
+    check(Thread.holdsLock(UnifiedPushLifecycle.monitor))
+    return InstallationRecovery.admission.transact(context, InstallationRecovery.Operation.REVOKE) { tx ->
+      if (InstallationRecovery.isEraseInFlight()) {
+        return@transact MutationResult.Failed("erase_in_flight")
+      }
+      val fresh = newInitialState(expectedProduct)
+      if (!writeStateLocked(context, fresh, sealer) || !publishV1Revision(tx, fresh)) {
+        persistenceUncertain = true
+        MutationResult.Failed("persistence_failed")
+      } else {
+        RemoteRecoveryReconnectJob.cancel(context)
+        MutationResult.Updated(fresh)
+      }
     }
   }
 
@@ -645,127 +912,145 @@ object RemoteRecoveryStore {
     sealer: Sealer = KeyStoreSealer,
   ): CommandDecision {
     check(Thread.holdsLock(UnifiedPushLifecycle.monitor))
-    val state = when (val snap = readSnapshotLocked(context, sealer)) {
-      is Snapshot.Loaded -> snap.state
-      is Snapshot.Uninitialized -> return CommandDecision.Rejected("not_enrolled")
-      is Snapshot.Corrupt -> return CommandDecision.Rejected("corrupt_state")
-    }
-
-    if (state.eraseFailedLocked) {
-      return CommandDecision.Rejected("erase_failed_locked")
-    }
-    if (state.product != expectedProduct) {
-      return CommandDecision.Rejected("product_mismatch")
-    }
-    val pubKeyB64 = state.controllerPublicKey ?: return CommandDecision.Rejected("not_enrolled")
-    val pubKeyBytes = RemoteRecoveryProtocol.parseCanonicalPublicKey(pubKeyB64)
-      ?: return CommandDecision.Rejected("invalid_controller_key")
-
-    val verified = when (
-      val res = RemoteRecoveryProtocol.parseAndVerify(
-        payloadBytes = payloadBytes,
-        publicKeyBytes = pubKeyBytes,
-        expectedProduct = state.product,
-        expectedInstallationId = state.installationId,
-        expectedGeneration = state.enrollmentGeneration,
-        now = now,
-      )
-    ) {
-      is RemoteRecoveryProtocol.VerifyResult.Verified -> res
-      is RemoteRecoveryProtocol.VerifyResult.Rejected -> return CommandDecision.Rejected(res.errorCode)
-    }
-
-    val cmd = verified.command
-    when (cmd.action) {
-      RemoteRecoveryProtocol.Action.LOCK -> {
-        if (state.unlinkedEraseOnly) {
-          return CommandDecision.Rejected("unlinked_erase_only")
-        }
-        if (!passphraseReady) {
-          if (state.lockEnabled) {
-            val revoked = state.copy(
-              lockEnabled = false,
-              enrollmentGeneration = nextGeneration(state.enrollmentGeneration),
-            )
-            writeStateLocked(context, revoked, sealer)
-          }
-          return CommandDecision.Rejected("passphrase_lock_disabled")
-        }
-        if (!state.lockEnabled) {
-          return CommandDecision.Rejected("lock_not_enabled")
-        }
+    return InstallationRecovery.admission.transact(context, InstallationRecovery.Operation.ACCEPT_COMMAND) { tx ->
+      if (persistenceUncertain) {
+        return@transact CommandDecision.Rejected("persistence_uncertain")
       }
-      RemoteRecoveryProtocol.Action.ERASE -> {
-        if (!state.eraseEnabled) {
-          return CommandDecision.Rejected("erase_not_enabled")
-        }
-        if (cmd.deliveryMode == RemoteRecoveryProtocol.DeliveryMode.UNTIL_RECONNECT && !state.eraseAfterUnlinkConsented) {
-          return CommandDecision.Rejected("until_reconnect_requires_consent")
-        }
+      val state = when (val snap = readSnapshotLocked(context, sealer)) {
+        is Snapshot.Loaded -> snap.state
+        is Snapshot.Uninitialized -> return@transact CommandDecision.Rejected("not_enrolled")
+        is Snapshot.Corrupt -> return@transact CommandDecision.Rejected("corrupt_state")
       }
-    }
 
-    if (state.clockHighWater > now + CLOCK_TOLERANCE_SECONDS) {
-      return CommandDecision.Rejected("clock_rollback")
-    }
-
-    val retained = state.replayIds.filter { it.expiresAt == 0L || it.expiresAt + REPLAY_GRACE_SECONDS > now }
-    if (retained.any { it.commandId == cmd.commandId }) {
-      return CommandDecision.Rejected("replay")
-    }
-    if (retained.size >= MAX_REPLAY_RECORDS) {
-      return CommandDecision.Rejected("replay_capacity")
-    }
-
-    val nextClockHighWater = maxOf(state.clockHighWater, now)
-    val updatedReplay = retained + ReplayEntry(cmd.commandId, cmd.expiresAt)
-
-    when (cmd.action) {
-      RemoteRecoveryProtocol.Action.LOCK -> {
-        val nextState = state.copy(
-          replayIds = updatedReplay,
-          clockHighWater = nextClockHighWater,
-        )
-        return if (!writeStateLocked(context, nextState, sealer)) {
-          CommandDecision.Rejected("persistence_failed")
-        } else {
-          CommandDecision.ExecuteLock(cmd, nextState)
-        }
+      if (state.eraseFailedLocked) {
+        return@transact CommandDecision.Rejected("erase_failed_locked")
       }
-      RemoteRecoveryProtocol.Action.ERASE -> {
-        // Re-verify immediately before persisting pendingErase.
-        val recheck = RemoteRecoveryProtocol.parseAndVerify(
-          payloadBytes = verified.unpaddedWrapperJson.toByteArray(Charsets.UTF_8),
+      if (state.product != expectedProduct) {
+        return@transact CommandDecision.Rejected("product_mismatch")
+      }
+      val pubKeyB64 = state.controllerPublicKey ?: return@transact CommandDecision.Rejected("not_enrolled")
+      val pubKeyBytes = RemoteRecoveryProtocol.parseCanonicalPublicKey(pubKeyB64)
+        ?: return@transact CommandDecision.Rejected("invalid_controller_key")
+
+      val verified = when (
+        val res = RemoteRecoveryProtocol.parseAndVerify(
+          payloadBytes = payloadBytes,
           publicKeyBytes = pubKeyBytes,
           expectedProduct = state.product,
           expectedInstallationId = state.installationId,
           expectedGeneration = state.enrollmentGeneration,
           now = now,
         )
-        if (recheck !is RemoteRecoveryProtocol.VerifyResult.Verified ||
-          recheck.command.action != RemoteRecoveryProtocol.Action.ERASE ||
-          recheck.command.commandId != cmd.commandId ||
-          recheck.command.deliveryMode != cmd.deliveryMode
-        ) {
-          return CommandDecision.Rejected("recheck_failed")
+      ) {
+        is RemoteRecoveryProtocol.VerifyResult.Verified -> res
+        is RemoteRecoveryProtocol.VerifyResult.Rejected -> return@transact CommandDecision.Rejected(res.errorCode)
+      }
+
+      val cmd = verified.command
+      when (cmd.action) {
+        RemoteRecoveryProtocol.Action.LOCK -> {
+          if (state.unlinkedEraseOnly) {
+            return@transact CommandDecision.Rejected("unlinked_erase_only")
+          }
+          if (!passphraseReady) {
+            // Never bump enrollmentGeneration while an accepted erase is pending.
+            if (state.lockEnabled && state.pendingErase == null) {
+              val revoked = state.copy(
+                lockEnabled = false,
+                enrollmentGeneration = nextGeneration(state.enrollmentGeneration),
+              )
+              if (!writeStateLocked(context, revoked, sealer) || !publishV1Revision(tx, revoked)) {
+                persistenceUncertain = true
+                return@transact CommandDecision.Rejected("persistence_failed")
+              }
+            }
+            return@transact CommandDecision.Rejected("passphrase_lock_disabled")
+          }
+          if (!state.lockEnabled) {
+            return@transact CommandDecision.Rejected("lock_not_enabled")
+          }
         }
-        val pending = PendingErase(
-          envelopeJson = verified.unpaddedWrapperJson,
-          commandId = cmd.commandId,
-          installationId = state.installationId,
-          enrollmentGeneration = state.enrollmentGeneration,
-          expiresAt = cmd.expiresAt,
-          attempts = 0,
-        )
-        val nextState = state.copy(
-          replayIds = updatedReplay,
-          clockHighWater = nextClockHighWater,
-          pendingErase = pending,
-        )
-        return if (!writeStateLocked(context, nextState, sealer)) {
-          CommandDecision.Rejected("persistence_failed")
-        } else {
-          CommandDecision.ExecuteErase(cmd, pending, nextState)
+        RemoteRecoveryProtocol.Action.ERASE -> {
+          if (InstallationRecovery.isEraseInFlight()) {
+            return@transact CommandDecision.Rejected("erase_in_flight")
+          }
+          if (state.pendingErase != null) {
+            return@transact CommandDecision.Rejected("pending_erase_active")
+          }
+          if (!state.eraseEnabled) {
+            return@transact CommandDecision.Rejected("erase_not_enabled")
+          }
+          if (cmd.deliveryMode == RemoteRecoveryProtocol.DeliveryMode.UNTIL_RECONNECT && !state.eraseAfterUnlinkConsented) {
+            return@transact CommandDecision.Rejected("until_reconnect_requires_consent")
+          }
+        }
+      }
+
+      if (state.clockHighWater > now + CLOCK_TOLERANCE_SECONDS) {
+        return@transact CommandDecision.Rejected("clock_rollback")
+      }
+
+      val retained = state.replayIds.filter {
+        it.expiresAt == 0L || it.expiresAt + REPLAY_GRACE_SECONDS > now || it.commandId == state.pendingErase?.commandId
+      }
+      if (retained.any { it.commandId == cmd.commandId }) {
+        return@transact CommandDecision.Rejected("replay")
+      }
+      if (retained.size >= MAX_REPLAY_RECORDS) {
+        return@transact CommandDecision.Rejected("replay_capacity")
+      }
+
+      val nextClockHighWater = maxOf(state.clockHighWater, now)
+      val updatedReplay = retained + ReplayEntry(cmd.commandId, cmd.expiresAt)
+
+      when (cmd.action) {
+        RemoteRecoveryProtocol.Action.LOCK -> {
+          val nextState = state.copy(
+            replayIds = updatedReplay,
+            clockHighWater = nextClockHighWater,
+          )
+          if (!writeStateLocked(context, nextState, sealer)) {
+            CommandDecision.Rejected("persistence_failed")
+          } else {
+            CommandDecision.ExecuteLock(cmd, nextState)
+          }
+        }
+        RemoteRecoveryProtocol.Action.ERASE -> {
+          // Re-verify immediately before persisting pendingErase.
+          val recheck = RemoteRecoveryProtocol.parseAndVerify(
+            payloadBytes = verified.unpaddedWrapperJson.toByteArray(Charsets.UTF_8),
+            publicKeyBytes = pubKeyBytes,
+            expectedProduct = state.product,
+            expectedInstallationId = state.installationId,
+            expectedGeneration = state.enrollmentGeneration,
+            now = now,
+          )
+          if (recheck !is RemoteRecoveryProtocol.VerifyResult.Verified ||
+            recheck.command.action != RemoteRecoveryProtocol.Action.ERASE ||
+            recheck.command.commandId != cmd.commandId ||
+            recheck.command.deliveryMode != cmd.deliveryMode
+          ) {
+            return@transact CommandDecision.Rejected("recheck_failed")
+          }
+          val pending = PendingErase(
+            envelopeJson = verified.unpaddedWrapperJson,
+            commandId = cmd.commandId,
+            installationId = state.installationId,
+            enrollmentGeneration = state.enrollmentGeneration,
+            expiresAt = cmd.expiresAt,
+            attempts = 0,
+          )
+          val nextState = state.copy(
+            replayIds = updatedReplay,
+            clockHighWater = nextClockHighWater,
+            pendingErase = pending,
+          )
+          if (!writeStateLocked(context, nextState, sealer) || !publishV1Revision(tx, nextState)) {
+            persistenceUncertain = true
+            CommandDecision.Rejected("persistence_failed")
+          } else {
+            CommandDecision.ExecuteErase(cmd, pending, nextState)
+          }
         }
       }
     }
@@ -774,7 +1059,8 @@ object RemoteRecoveryStore {
   /**
    * Revalidates a persisted [PendingErase] against the stored installation, generation, opt-in,
    * clock high-water mark, replay log membership, expiry, and cryptographic Ed25519 signature.
-   * Never authorizes erasure from a bare boolean flag; clears any invalid/stale pending erase.
+   * Never authorizes erasure from a bare boolean flag; invalid or expired commands remain fenced
+   * pending explicit authenticated resolution rather than being silently cancelled.
    */
   fun revalidatePendingErase(
     context: Context,
@@ -782,7 +1068,7 @@ object RemoteRecoveryStore {
     expectedProduct: String = RemoteRecoveryProtocol.expectedProduct(),
     sealer: Sealer = KeyStoreSealer,
   ): PendingErase? = synchronized(UnifiedPushLifecycle.monitor) {
-    revalidatePendingEraseLocked(context, now, expectedProduct, sealer)
+    (revalidatePendingEraseResultLocked(context, now, expectedProduct, sealer) as? RevalidationResult.Valid)?.pending
   }
 
   internal fun revalidatePendingEraseLocked(
@@ -790,30 +1076,52 @@ object RemoteRecoveryStore {
     now: Long,
     expectedProduct: String = RemoteRecoveryProtocol.expectedProduct(),
     sealer: Sealer = KeyStoreSealer,
-  ): PendingErase? {
+  ): PendingErase? =
+    (revalidatePendingEraseResultLocked(context, now, expectedProduct, sealer) as? RevalidationResult.Valid)?.pending
+
+  internal fun revalidatePendingEraseResultLocked(
+    context: Context,
+    now: Long,
+    expectedProduct: String = RemoteRecoveryProtocol.expectedProduct(),
+    sealer: Sealer = KeyStoreSealer,
+    tx: InstallationRecovery.Transaction? = null,
+  ): RevalidationResult {
     check(Thread.holdsLock(UnifiedPushLifecycle.monitor))
-    val state = (readSnapshotLocked(context, sealer) as? Snapshot.Loaded)?.state ?: return null
-    val pending = state.pendingErase ?: return null
+    if (persistenceUncertain) return RevalidationResult.PersistenceFailed
+    val state = when (val snap = readSnapshotLocked(context, sealer)) {
+      is Snapshot.Uninitialized -> return RevalidationResult.Absent
+      is Snapshot.Corrupt -> return RevalidationResult.Invalid("corrupt_state")
+      is Snapshot.Loaded -> snap.state
+    }
+    val pending = state.pendingErase ?: return RevalidationResult.Absent
 
-    fun clearAndReject(): PendingErase? {
-      writeStateLocked(context, state.copy(pendingErase = null), sealer)
-      return null
+    val publishedRev = tx?.currentRevision(InstallationRecovery.Source.V1)
+      ?: InstallationRecovery.admission.transact(context, InstallationRecovery.Operation.INSPECT) { it.currentRevision(InstallationRecovery.Source.V1) }
+    if (publishedRev == null ||
+      publishedRev.status != InstallationRecovery.RecoveryStatus.PENDING ||
+      publishedRev.pendingRef != pending.commandId ||
+      publishedRev.id != revisionId(state)
+    ) {
+      return RevalidationResult.Invalid("revision_not_published")
     }
 
-    if (state.eraseFailedLocked) return clearAndReject()
+    if (state.eraseFailedLocked) return RevalidationResult.Invalid("erase_failed_locked")
     if (pending.attempts >= MAX_ERASE_ATTEMPTS) {
-      writeStateLocked(context, state.copy(pendingErase = null, eraseFailedLocked = true), sealer)
-      return null
+      return if (writeStateLocked(context, state.copy(pendingErase = null, eraseFailedLocked = true), sealer)) {
+        RevalidationResult.Exhausted
+      } else {
+        RevalidationResult.PersistenceFailed
+      }
     }
-    if (!state.eraseEnabled) return clearAndReject()
-    if (state.product != expectedProduct) return clearAndReject()
-    val pubKeyB64 = state.controllerPublicKey ?: return clearAndReject()
-    val pubKeyBytes = RemoteRecoveryProtocol.parseCanonicalPublicKey(pubKeyB64) ?: return clearAndReject()
-    if (pending.installationId != state.installationId) return clearAndReject()
-    if (pending.enrollmentGeneration != state.enrollmentGeneration) return clearAndReject()
-    if (pending.expiresAt != 0L && now >= pending.expiresAt) return clearAndReject()
-    if (state.clockHighWater > now + CLOCK_TOLERANCE_SECONDS) return clearAndReject()
-    if (state.replayIds.none { it.commandId == pending.commandId }) return clearAndReject()
+    if (!state.eraseEnabled) return RevalidationResult.Invalid("erase_not_enabled")
+    if (state.product != expectedProduct) return RevalidationResult.Invalid("product_mismatch")
+    val pubKeyB64 = state.controllerPublicKey ?: return RevalidationResult.Invalid("not_enrolled")
+    val pubKeyBytes = RemoteRecoveryProtocol.parseCanonicalPublicKey(pubKeyB64) ?: return RevalidationResult.Invalid("invalid_controller_key")
+    if (pending.installationId != state.installationId) return RevalidationResult.Invalid("installation_mismatch")
+    if (pending.enrollmentGeneration != state.enrollmentGeneration) return RevalidationResult.Invalid("generation_mismatch")
+    if (pending.expiresAt != 0L && now >= pending.expiresAt) return RevalidationResult.Invalid("expired")
+    if (state.clockHighWater > now + CLOCK_TOLERANCE_SECONDS) return RevalidationResult.Invalid("clock_rollback")
+    if (state.replayIds.none { it.commandId == pending.commandId }) return RevalidationResult.Invalid("missing_replay_membership")
 
     val verified = RemoteRecoveryProtocol.parseAndVerify(
       payloadBytes = pending.envelopeJson.toByteArray(Charsets.UTF_8),
@@ -824,7 +1132,7 @@ object RemoteRecoveryStore {
       now = now,
     )
     if (verified !is RemoteRecoveryProtocol.VerifyResult.Verified) {
-      return clearAndReject()
+      return RevalidationResult.Invalid((verified as RemoteRecoveryProtocol.VerifyResult.Rejected).errorCode)
     }
     val cmd = verified.command
     if (cmd.action != RemoteRecoveryProtocol.Action.ERASE ||
@@ -836,9 +1144,9 @@ object RemoteRecoveryStore {
       (pending.expiresAt == 0L && cmd.deliveryMode != RemoteRecoveryProtocol.DeliveryMode.UNTIL_RECONNECT) ||
       (pending.expiresAt != 0L && cmd.deliveryMode != RemoteRecoveryProtocol.DeliveryMode.BOUNDED_TTL)
     ) {
-      return clearAndReject()
+      return RevalidationResult.Invalid("envelope_mismatch")
     }
-    return pending
+    return RevalidationResult.Valid(pending)
   }
 
   internal fun beginEraseAttemptLocked(
@@ -847,9 +1155,11 @@ object RemoteRecoveryStore {
     maxAttempts: Int = MAX_ERASE_ATTEMPTS,
     expectedProduct: String = RemoteRecoveryProtocol.expectedProduct(),
     sealer: Sealer = KeyStoreSealer,
+    tx: InstallationRecovery.Transaction? = null,
   ): PendingErase? {
     check(Thread.holdsLock(UnifiedPushLifecycle.monitor))
-    val validated = revalidatePendingEraseLocked(context, now, expectedProduct, sealer) ?: return null
+    val validated = (revalidatePendingEraseResultLocked(context, now, expectedProduct, sealer, tx) as? RevalidationResult.Valid)?.pending
+      ?: return null
     val state = (readSnapshotLocked(context, sealer) as? Snapshot.Loaded)?.state ?: return null
     if (validated.attempts >= maxAttempts) {
       writeStateLocked(context, state.copy(pendingErase = null, eraseFailedLocked = true), sealer)
@@ -867,11 +1177,19 @@ object RemoteRecoveryStore {
     failedPending: PendingErase,
     maxAttempts: Int = MAX_ERASE_ATTEMPTS,
     sealer: Sealer = KeyStoreSealer,
-  ): Boolean {
+  ): AttemptFailureResult {
     check(Thread.holdsLock(UnifiedPushLifecycle.monitor))
-    if (failedPending.attempts < maxAttempts) return false
-    val state = (readSnapshotLocked(context, sealer) as? Snapshot.Loaded)?.state ?: return true
-    writeStateLocked(
+    val state = (readSnapshotLocked(context, sealer) as? Snapshot.Loaded)?.state
+      ?: return AttemptFailureResult.PERSISTENCE_FAILED
+    val currentPending = state.pendingErase
+    if (currentPending == null ||
+      currentPending.commandId != failedPending.commandId ||
+      currentPending.attempts != failedPending.attempts
+    ) {
+      return AttemptFailureResult.PERSISTENCE_FAILED
+    }
+    if (failedPending.attempts < maxAttempts) return AttemptFailureResult.RETRY_REMAINING
+    val saved = writeStateLocked(
       context,
       state.copy(
         pendingErase = null,
@@ -879,7 +1197,7 @@ object RemoteRecoveryStore {
       ),
       sealer,
     )
-    return true
+    return if (saved) AttemptFailureResult.LOCKED_OUT else AttemptFailureResult.PERSISTENCE_FAILED
   }
 
   @VisibleForTesting
@@ -888,7 +1206,13 @@ object RemoteRecoveryStore {
     state: State,
     sealer: Sealer = KeyStoreSealer,
   ): Boolean = synchronized(UnifiedPushLifecycle.monitor) {
-    writeStateLocked(context, state, sealer)
+    val ok = writeStateLocked(context, state, sealer)
+    if (ok) {
+      InstallationRecovery.admission.transact(context, InstallationRecovery.Operation.RECONCILE) { tx ->
+        publishV1Revision(tx, state)
+      }
+    }
+    ok
   }
 
   @VisibleForTesting
@@ -930,11 +1254,42 @@ object RemoteRecoveryStore {
     return ascii.ifEmpty { null }
   }
 
+  private fun revisionId(state: State): String =
+    "v1:${state.installationId}:${state.enrollmentGeneration}:${state.pendingErase?.commandId ?: "none"}"
+
+  private fun publishV1Revision(tx: InstallationRecovery.Transaction, state: State): Boolean =
+    tx.publishRecovery(
+      InstallationRecovery.ProtectedRevision(
+        source = InstallationRecovery.Source.V1,
+        id = revisionId(state),
+        status = statusForState(state),
+        pendingRef = state.pendingErase?.commandId,
+      ),
+    )
+
+  private fun publishClearedV1Revision(tx: InstallationRecovery.Transaction): Boolean =
+    tx.publishRecovery(
+      InstallationRecovery.ProtectedRevision(
+        source = InstallationRecovery.Source.V1,
+        id = "v1:cleared:${System.currentTimeMillis() / 1000L}",
+        status = InstallationRecovery.RecoveryStatus.CLEAR,
+      ),
+    )
+
+  private fun statusForState(state: State): InstallationRecovery.RecoveryStatus = when {
+    state.eraseFailedLocked -> InstallationRecovery.RecoveryStatus.RECOVERY_REQUIRED
+    state.pendingErase != null -> InstallationRecovery.RecoveryStatus.PENDING
+    state.controllerPublicKey != null || state.enabled || state.eraseAfterUnlinkConsented ||
+      state.unlinkedEraseOnly || state.deviceIdentity != null -> InstallationRecovery.RecoveryStatus.PAIRED
+    else -> InstallationRecovery.RecoveryStatus.CLEAR
+  }
+
   private fun readSnapshotLocked(context: Context, sealer: Sealer): Snapshot {
     check(Thread.holdsLock(UnifiedPushLifecycle.monitor))
-    val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-    val sealed = prefs.getString(KEY_SEALED_STATE, null) ?: return Snapshot.Uninitialized
     return try {
+      val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+      if (!prefs.contains(KEY_SEALED_STATE)) return Snapshot.Uninitialized
+      val sealed = prefs.getString(KEY_SEALED_STATE, null) ?: return Snapshot.Corrupt
       val plaintext = sealer.unseal(sealed)
       val state = parseStateJson(String(plaintext, Charsets.UTF_8)) ?: return Snapshot.Corrupt
       Snapshot.Loaded(state)
@@ -949,11 +1304,14 @@ object RemoteRecoveryStore {
     return try {
       val json = serializeStateJson(state)
       val sealed = sealer.seal(json.toByteArray(Charsets.UTF_8))
-      context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+      val committed = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         .edit()
         .putString(KEY_SEALED_STATE, sealed)
         .commit()
+      persistenceUncertain = !committed
+      committed
     } catch (e: Throwable) {
+      persistenceUncertain = true
       Log.w(TAG, "Unable to persist sealed remote recovery state.", e)
       false
     }

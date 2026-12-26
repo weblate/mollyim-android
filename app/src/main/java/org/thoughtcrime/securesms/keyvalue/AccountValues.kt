@@ -228,12 +228,18 @@ class AccountValues internal constructor(store: KeyValueStore, context: Context)
   }
 
   fun setAci(aci: ACI) {
-    val changed = this.aci != aci
+    val previousAci = this.aci
+    val changed = previousAci != aci
     if (changed) {
-      if (this.aci != null) {
-        im.molly.unifiedpush.recovery.RemoteRecoveryStore.onIdentityChanging()
+      if (org.thoughtcrime.securesms.flags.CollieFlags.remoteRecovery && org.thoughtcrime.securesms.dependencies.AppDependencies.isInitialized) {
+        check(
+          im.molly.unifiedpush.recovery.InstallationRecovery.onAccountChanging(
+            org.thoughtcrime.securesms.dependencies.AppDependencies.application,
+            previousAci?.toString(),
+            aci.toString(),
+          ),
+        ) { "Remote recovery invalidation failed before account change" }
       }
-      im.molly.unifiedpush.recovery.RemoteErase.onAccountChanging(aci.toString())
       org.thoughtcrime.securesms.calls.permissions.CallPermissions.onAccountRegistrationChanged()
     }
     if (changed) BackupOffers.endingRequests { putString(KEY_ACI, aci.toString()) } else putString(KEY_ACI, aci.toString())

@@ -109,11 +109,12 @@ fun RemoteRecoverySettingsEntry(parentEventEmitter: (AppSettingsNavigationEvent)
         is RemoteRecoverySettingsEvent.EraseToggled -> allow(erase = event.enabled)
         RemoteRecoverySettingsEvent.CopyDetailsClicked -> authenticate {
           scope.launch {
-            withContext(Dispatchers.IO) { RemoteErase.pairing()?.signedOffer() }?.let { copyPrivately(context, it) }
+            withContext(Dispatchers.IO) { RemoteErase.reconciledPairingForCopy(context)?.signedOffer() }?.let { copyPrivately(context, it) }
           }
         }
         RemoteRecoverySettingsEvent.RemoveConfirmed -> change {
-          val oldRemoved = RemoteRecoveryStore.removeAfterReplacement(context)
+          val oldRemoved = RemoteRecoveryStore.removeAfterReplacement(context) ||
+            RemoteRecoveryStore.resolveFencedRecovery(context) is RemoteRecoveryStore.MutationResult.Updated
           val removed = RemoteErase.remove(context)
           if (oldRemoved && removed) null else AppSettingsR.string.RemoteRecoverySettings__error_save_failed
         }

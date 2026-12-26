@@ -570,6 +570,24 @@ device_export = false
 match_keys = ["collie-aux-state"]
 reason = "Digests that recognize remote lock and erase commands, sealed with Android Keystore; bound to this device install"
 
+[settings."collie-aux-receipt"]
+layer = "remote-recovery"
+storage = "no_backup_files"
+owner = "installation"
+v2_backup = false
+device_export = false
+match_keys = ["collie-aux-receipt", "collie-aux-receipt.staging"]
+reason = "Sealed verification receipt for an accepted pending remote-control/v2 erase command, bound to this device install"
+
+[settings."collie-recovery-revision"]
+layer = "remote-recovery"
+storage = "no_backup_files"
+owner = "installation"
+v2_backup = false
+device_export = false
+match_keys = ["collie-recovery-revision"]
+reason = "Installation-local durable revision pointer binding remote recovery state across process restarts"
+
 [settings."up.remoteErase.pairing"]
 layer = "remote-recovery"
 storage = "signal_store"

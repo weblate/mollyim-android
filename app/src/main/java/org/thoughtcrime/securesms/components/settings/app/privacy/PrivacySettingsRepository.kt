@@ -75,8 +75,7 @@ object PrivacySettingsRepository {
   fun setPassphraseLockEnabled(enabled: Boolean) {
     PlainTextKeyValueStore.passphraseLockEnabled = enabled
     if (!enabled && CollieFlags.remoteRecovery) {
-      RemoteRecoveryStore.onPassphraseLockDisabled(AppDependencies.application)
-      RemoteErase.onPassphraseDisabled(AppDependencies.application)
+      im.molly.unifiedpush.recovery.InstallationRecovery.onPassphraseLockDisabled(AppDependencies.application)
     }
   }
 

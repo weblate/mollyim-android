@@ -254,6 +254,11 @@ public class ApplicationContext extends Application implements AppForegroundObse
               })
               .addBlocking("signal-store", () -> SignalStore.init(this))
               .addBlocking("unified-push-lifecycle", UnifiedPushAccountTransition::initializeFromSignalStore)
+              .addBlocking("remote-recovery-reconcile", () -> {
+                if (CollieFlags.INSTANCE.getRemoteRecovery()) {
+                  im.molly.unifiedpush.recovery.InstallationRecovery.reconcileAuthorityAfterUnlock(this);
+                }
+              })
               .addBlocking("logging", () -> {
                 initializeLogging(false);
                 Log.i(TAG, "onCreateUnlock()");
@@ -261,6 +266,11 @@ public class ApplicationContext extends Application implements AppForegroundObse
               .addBlocking("security-provider", this::initializeSecurityProvider)
               .addBlocking("remote-config-dependencies", this::initializeRemoteConfigDependencies)
               .addBlocking("app-dependencies", this::initializeAppDependencies)
+              .addBlocking("remote-recovery-publish", () -> {
+                if (CollieFlags.INSTANCE.getRemoteRecovery()) {
+                  im.molly.unifiedpush.recovery.InstallationRecovery.publishAfterAppDependencies(this);
+                }
+              })
               .addBlocking("crash-handling", this::initializeCrashHandling)
               .addBlocking("rx-init", this::initializeRx)
               .addBlocking("scrubber", () -> Scrubber.setIdentifierHmacKeyProvider(() -> SignalStore.svr().getMasterKey().deriveLoggingKey()))
@@ -567,7 +577,7 @@ public class ApplicationContext extends Application implements AppForegroundObse
                 MasterSecretUtil.getUnencryptedPassphrase()));
         PlainTextKeyValueStore.setPassphraseLockEnabled(false);
         if (CollieFlags.INSTANCE.getRemoteRecovery()) {
-          RemoteRecoveryStore.onPassphraseLockDisabled(this);
+          im.molly.unifiedpush.recovery.InstallationRecovery.onPassphraseLockDisabled(this);
         }
         onUnlock();
       } catch (InvalidPassphraseException | UnrecoverableKeyException e) {

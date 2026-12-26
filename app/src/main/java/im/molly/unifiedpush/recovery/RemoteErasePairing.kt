@@ -97,10 +97,31 @@ data class RemoteErasePairing(
 
   override fun toString(): String = "RemoteErasePairing(generation=$generation, sequence=$sequence)"
 
+  internal sealed interface ParseResult {
+    data object Absent : ParseResult
+    data object Malformed : ParseResult
+    data class Loaded(val pairing: RemoteErasePairing) : ParseResult
+  }
+
   companion object {
     private val mapper = jacksonObjectMapper()
 
-    fun parse(text: String?): RemoteErasePairing? = text?.let { runCatching { mapper.readValue<RemoteErasePairing>(it) }.getOrNull() }
+    internal fun parseResult(text: String?): ParseResult {
+      if (text == null) return ParseResult.Absent
+      if (text.isBlank()) return ParseResult.Malformed
+      val parsed = runCatching { mapper.readValue<RemoteErasePairing>(text) }.getOrNull() ?: return ParseResult.Malformed
+      val valid = parsed.accountId.isNotBlank() &&
+        parsed.product.isNotBlank() &&
+        RemoteRecoveryProtocol.isValidUuidV4(parsed.installationId) &&
+        parsed.generation >= 1L &&
+        parsed.sequence >= 1L &&
+        RemoteRecoveryProtocol.parseCanonicalPublicKey(parsed.controllerPublicKey) != null &&
+        RemoteRecoveryProtocol.parseCanonicalPublicKey(parsed.devicePublicKey) != null &&
+        RemoteRecoveryProtocol.decodeCanonicalBase64Url(parsed.pairingSecret)?.size == RemoteEraseProtocol.SECRET_BYTES
+      return if (valid) ParseResult.Loaded(parsed) else ParseResult.Malformed
+    }
+
+    fun parse(text: String?): RemoteErasePairing? = (parseResult(text) as? ParseResult.Loaded)?.pairing
 
     fun create(accountId: String, label: String, controllerPublicKey: String, product: String = RemoteRecoveryProtocol.expectedProduct()): RemoteErasePairing? {
       val controller = RemoteRecoveryProtocol.parseCanonicalPublicKey(controllerPublicKey.trim()) ?: return null

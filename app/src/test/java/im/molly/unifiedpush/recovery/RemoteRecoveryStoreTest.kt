@@ -64,12 +64,18 @@ class RemoteRecoveryStoreTest {
     Log.initialize(EmptyLogger())
     context = ApplicationProvider.getApplicationContext()
     context.getSharedPreferences(RemoteRecoveryStore.PREFS_NAME, Context.MODE_PRIVATE).edit().clear().commit()
+    RemoteRecoveryStore.resetStateForTest()
+    RemoteRecoveryHandler.resetStateForTest()
+    InstallationRecovery.resetForTest(context)
     KeyCachingService.clearMasterSecret()
   }
 
   @After
   fun tearDown() {
     unmockkObject(CollieFlags)
+    InstallationRecovery.resetForTest(context)
+    RemoteRecoveryStore.resetStateForTest()
+    RemoteRecoveryHandler.resetStateForTest()
     KeyCachingService.clearMasterSecret()
   }
 
@@ -300,6 +306,7 @@ class RemoteRecoveryStoreTest {
       passphraseReady = false,
       expectedProduct = product,
       sealer = testSealer,
+      scopeValidator = { _, _ -> true },
       executeLock = {},
       executeErase = {
         val snap = RemoteRecoveryStore.snapshot(context, testSealer) as RemoteRecoveryStore.Snapshot.Loaded
@@ -315,11 +322,14 @@ class RemoteRecoveryStoreTest {
     val validPending = RemoteRecoveryStore.revalidatePendingErase(context, now + 10, product, testSealer)
     assertNotNull(validPending)
 
-    // Expiry fails revalidation and clears pendingErase.
+    // Expiry fails revalidation and keeps pendingErase fenced pending authenticated resolution (no implicit clear).
     val expiresAt = eraseVec["command"]["expires_at"].asLong()
     assertNull(RemoteRecoveryStore.revalidatePendingErase(context, expiresAt, product, testSealer))
-    val afterClear = (RemoteRecoveryStore.snapshot(context, testSealer) as RemoteRecoveryStore.Snapshot.Loaded).state
-    assertNull(afterClear.pendingErase)
+    val afterExpiry = (RemoteRecoveryStore.snapshot(context, testSealer) as RemoteRecoveryStore.Snapshot.Loaded).state
+    assertNotNull(afterExpiry.pendingErase)
+    assertTrue(RemoteRecoveryStore.resolveFencedRecovery(context, product, testSealer) is RemoteRecoveryStore.MutationResult.Updated)
+    val afterResolve = (RemoteRecoveryStore.snapshot(context, testSealer) as RemoteRecoveryStore.Snapshot.Loaded).state
+    assertNull(afterResolve.pendingErase)
 
     // Stale generation (e.g. after disabling/re-enabling erase) fails revalidation.
     val (pubB64, priv) = generateEd25519KeyPair()
@@ -335,10 +345,12 @@ class RemoteRecoveryStoreTest {
     seedVectorState(actionLock = false, actionErase = true, product = product, installationId = installId, generation = 1L, publicKeyB64Url = pubB64)
     val staged = RemoteRecoveryStore.evaluateAndCommitCommand(context, freshPayload, now, false, product, testSealer)
     assertTrue(staged is RemoteRecoveryStore.CommandDecision.ExecuteErase)
-    // Bump generation (disable + enable erase -> gen 3).
-    assertTrue(RemoteRecoveryStore.setEraseEnabled(context, false, product, testSealer) is RemoteRecoveryStore.MutationResult.Updated)
-    assertTrue(RemoteRecoveryStore.setEraseEnabled(context, true, product, testSealer) is RemoteRecoveryStore.MutationResult.Updated)
-    // Note setEraseEnabled(false) cleared pendingErase, so also test a manually planted stale-gen pendingErase:
+    // Implicit cancellation via setEraseEnabled(false) is refused while pendingErase is active.
+    assertEquals(
+      RemoteRecoveryStore.MutationResult.Failed("pending_erase_active"),
+      RemoteRecoveryStore.setEraseEnabled(context, false, product, testSealer),
+    )
+    // Manually planted stale-gen pendingErase fails revalidation and remains fenced.
     val loaded = (RemoteRecoveryStore.snapshot(context, testSealer) as RemoteRecoveryStore.Snapshot.Loaded).state
     val stalePending = RemoteRecoveryStore.PendingErase(
       envelopeJson = String(freshPayload, Charsets.UTF_8),
@@ -347,7 +359,7 @@ class RemoteRecoveryStoreTest {
       enrollmentGeneration = 1L,
       expiresAt = now + 3600L,
     )
-    RemoteRecoveryStore.overwriteStateForTest(context, loaded.copy(pendingErase = stalePending), testSealer)
+    RemoteRecoveryStore.overwriteStateForTest(context, loaded.copy(enrollmentGeneration = 3L, pendingErase = stalePending), testSealer)
     assertNull(RemoteRecoveryStore.revalidatePendingErase(context, now + 1, product, testSealer))
 
     // Bare boolean flag in JSON (no valid envelope) is rejected as Corrupt and never erases.
@@ -422,6 +434,7 @@ class RemoteRecoveryStoreTest {
       passphraseReady = true,
       expectedProduct = product,
       sealer = testSealer,
+      scopeValidator = { _, _ -> true },
       executeLock = { locked = true },
       executeErase = { true },
     )
@@ -441,6 +454,7 @@ class RemoteRecoveryStoreTest {
       passphraseReady = false,
       expectedProduct = product,
       sealer = testSealer,
+      scopeValidator = { _, _ -> true },
       executeLock = { lockedWithoutPassphrase = true },
       executeErase = { true },
     )
@@ -563,8 +577,12 @@ class RemoteRecoveryStoreTest {
     assertTrue(RemoteRecoveryStore.onAccountUnlinked(context, now + 100L, product, testSealer))
     assertNotNull(RemoteRecoveryStore.revalidatePendingErase(context, now + 200_000L, product, testSealer))
 
-    // Explicit reset/relink revokes everything including pendingErase and bumps generation.
-    assertTrue(RemoteRecoveryStore.onAccountOrReceiverReset(context, product, testSealer))
+    // Implicit reset cannot silently cancel an accepted pendingErase.
+    assertFalse(RemoteRecoveryStore.onAccountOrReceiverReset(context, product, testSealer))
+    assertNotNull((RemoteRecoveryStore.snapshot(context, testSealer) as RemoteRecoveryStore.Snapshot.Loaded).state.pendingErase)
+
+    // Explicit authenticated resolution revokes everything including pendingErase and bumps generation.
+    assertTrue(RemoteRecoveryStore.resolveFencedRecovery(context, product, testSealer) is RemoteRecoveryStore.MutationResult.Updated)
     val afterReset = (RemoteRecoveryStore.snapshot(context, testSealer) as RemoteRecoveryStore.Snapshot.Loaded).state
     assertFalse(afterReset.enabled)
     assertFalse(afterReset.unlinkedEraseOnly)
@@ -763,7 +781,8 @@ class RemoteRecoveryStoreTest {
     assertTrue(RemoteRecoveryStore.setEraseAfterUnlinkConsented(context, true, product, testSealer) is RemoteRecoveryStore.MutationResult.Updated)
     assertNotNull(RemoteRecoveryStore.enrollDeviceIdentity(context, acct, recv, origin, product, testSealer))
 
-    // Transient connectivity failure returns Failed so RemoteRecoveryReconnectJob reschedules with backoff.
+    // Transient connectivity failure returns Failed when scope is valid (explicit consented unlink).
+    assertTrue(RemoteRecoveryStore.onAccountUnlinked(context, 1_766_300_000L, product, testSealer))
     val failingOutcome = RemoteRecoveryHandler.checkPendingReconnectDetailed(
       context = context,
       nowProvider = { 1_766_300_000L },
@@ -816,20 +835,24 @@ class RemoteRecoveryStoreTest {
   }
 
   @Test
-  fun `replaced enrollment that cannot be read is deleted, not reported as absent`() {
+  fun `automatic replacement quarantines unreadable v1 state while authenticated resolution clears it`() {
     val product = RemoteRecoveryProtocol.PRODUCT_TRAILBLAZER
     val key = "iojj3XQJ8ZX9UtstPLpdcspnCb8dlBIb83SIAbQPb1w"
     assertTrue(RemoteRecoveryStore.pairControllerKey(context, key, null, product, testSealer) is RemoteRecoveryStore.MutationResult.Updated)
     val unreadable = object : RemoteRecoveryStore.Sealer by testSealer {
       override fun unseal(serialized: String): ByteArray = error("keystore unavailable")
     }
-    assertTrue(RemoteRecoveryStore.removeAfterReplacement(context, unreadable))
-    // Readable again: nothing of the old enrollment may come back.
+    // Automatic replacement must not silently delete corrupt state (could conceal an accepted pending erase).
+    assertFalse(RemoteRecoveryStore.removeAfterReplacement(context, unreadable))
+    assertTrue(RemoteRecoveryStore.hasSealedState(context))
+
+    // Explicit authenticated resolution resets the corrupt state cleanly.
+    assertTrue(RemoteRecoveryStore.resolveFencedRecovery(context, product, testSealer) is RemoteRecoveryStore.MutationResult.Updated)
     assertTrue(RemoteRecoveryStore.snapshot(context, testSealer).let { (it as? RemoteRecoveryStore.Snapshot.Loaded)?.state?.controllerPublicKey == null })
   }
 
   @Test
-  fun `temporary corrupt keystore read on reset still clears sealed recovery prefs fail-closed`() {
+  fun `temporary corrupt keystore read on reset quarantines state without silent deletion until authenticated resolution`() {
     val (pubB64, _priv) = generateEd25519KeyPair()
     val product = RemoteRecoveryProtocol.PRODUCT_TRAILBLAZER
     val acct = "11111111-1111-4111-8111-111111111111"
@@ -846,8 +869,12 @@ class RemoteRecoveryStoreTest {
       override fun unseal(sealed: String): ByteArray = throw java.io.IOException("temporary keystore read error")
     }
 
+    // Must fail closed without deleting potentially pending authority hidden by a transient Keystore error.
     assertFalse(RemoteRecoveryStore.onAccountOrReceiverReset(context, product, tempCorruptSealer))
-    assertFalse(RemoteRecoveryStore.hasSealedState(context))
+    assertTrue(RemoteRecoveryStore.hasSealedState(context))
+
+    // Explicit authenticated resolution clears the state cleanly.
+    assertTrue(RemoteRecoveryStore.resolveFencedRecovery(context, product, testSealer) is RemoteRecoveryStore.MutationResult.Updated)
     val after = RemoteRecoveryHandler.checkPendingReconnectDetailed(
       context = context,
       nowProvider = { 1_766_300_030L },
@@ -895,6 +922,7 @@ class RemoteRecoveryStoreTest {
       passphraseReady = false,
       expectedProduct = product,
       sealer = testSealer,
+      scopeValidator = { _, _ -> true },
       executeLock = {},
       executeErase = {
         eraseCalls++
@@ -916,6 +944,7 @@ class RemoteRecoveryStoreTest {
         nowProvider = { now + 10L },
         expectedProduct = product,
         sealer = testSealer,
+        scopeValidator = { true },
         executeErase = {
           eraseCalls++
           false
@@ -936,6 +965,7 @@ class RemoteRecoveryStoreTest {
         nowProvider = { now + 20L },
         expectedProduct = product,
         sealer = testSealer,
+        scopeValidator = { true },
         executeErase = {
           eraseCalls++
           false
@@ -956,6 +986,7 @@ class RemoteRecoveryStoreTest {
         nowProvider = { now + 30L },
         expectedProduct = product,
         sealer = testSealer,
+        scopeValidator = { true },
         executeErase = {
           eraseCalls++
           true
@@ -1006,5 +1037,267 @@ class RemoteRecoveryStoreTest {
     assertFalse(lockExecuted)
     val state = (RemoteRecoveryStore.snapshot(context, testSealer) as RemoteRecoveryStore.Snapshot.Loaded).state
     assertTrue(state.replayIds.isEmpty())
+  }
+
+  @Test
+  fun `production default scope refuses delivery and defers startup when SignalStore is uninitialized`() {
+    val eraseVec = vectors["positive"][2]
+    val now = eraseVec["now"].asLong()
+    val product = eraseVec["expected_product"].asText()
+    val installId = eraseVec["expected_installation_id"].asText()
+    val gen = eraseVec["expected_generation"].asLong()
+    val payload = eraseVec["payload"].toString().toByteArray(Charsets.UTF_8)
+    seedVectorState(actionLock = false, actionErase = true, product = product, installationId = installId, generation = gen)
+
+    var eraseCalls = 0
+    val decision = RemoteRecoveryHandler.handleDecryptedPayload(
+      context = context,
+      payloadBytes = payload,
+      nowProvider = { now },
+      passphraseReady = false,
+      expectedProduct = product,
+      sealer = testSealer,
+      executeLock = {},
+      executeErase = {
+        eraseCalls++
+        true
+      },
+    )
+    assertEquals(RemoteRecoveryStore.CommandDecision.Rejected("scope_mismatch"), decision)
+    assertEquals(0, eraseCalls)
+
+    // Seed an accepted pending erase and verify startup resume defers when SignalStore is uninitialized.
+    assertTrue(RemoteRecoveryStore.evaluateAndCommitCommand(context, payload, now, false, product, testSealer) is RemoteRecoveryStore.CommandDecision.ExecuteErase)
+    assertFalse(
+      RemoteRecoveryHandler.resumePendingEraseIfAuthorized(
+        context = context,
+        nowProvider = { now + 5 },
+        expectedProduct = product,
+        sealer = testSealer,
+        executeErase = {
+          eraseCalls++
+          true
+        },
+      ),
+    )
+    assertEquals(0, eraseCalls)
+    assertTrue(RemoteRecoveryHandler.hasDeferredStartupReconcile())
+  }
+
+  @Test
+  fun `auto-revoke lock returns persistence_failed on seal failure and wrong-type prefs become Corrupt`() {
+    val (pubB64, priv) = generateEd25519KeyPair()
+    val product = RemoteRecoveryProtocol.PRODUCT_TRAILBLAZER
+    val installId = "11111111-2222-4333-8444-555555555555"
+    val now = 1_766_300_000L
+    seedVectorState(actionLock = true, product = product, installationId = installId, generation = 1L, publicKeyB64Url = pubB64)
+
+    val failingSealer = object : RemoteRecoveryStore.Sealer {
+      override fun seal(plaintext: ByteArray): String = throw java.io.IOException("disk full")
+      override fun unseal(serialized: String): ByteArray = testSealer.unseal(serialized)
+    }
+    val lockCmd = signPayload(priv, RemoteRecoveryProtocol.Action.LOCK, product = product, installationId = installId, generation = 1L, issuedAt = now, expiresAt = now + 3600L)
+    assertEquals(
+      RemoteRecoveryStore.CommandDecision.Rejected("persistence_failed"),
+      RemoteRecoveryStore.evaluateAndCommitCommand(context, lockCmd, now, passphraseReady = false, expectedProduct = product, sealer = failingSealer),
+    )
+    assertTrue(RemoteRecoveryStore.isPersistenceUncertain())
+
+    // Wrong-type value in SharedPreferences fails closed as Snapshot.Corrupt.
+    RemoteRecoveryStore.resetStateForTest()
+    context.getSharedPreferences(RemoteRecoveryStore.PREFS_NAME, Context.MODE_PRIVATE)
+      .edit()
+      .putInt("sealed_state", 42)
+      .commit()
+    assertTrue(RemoteRecoveryStore.snapshot(context, testSealer) is RemoteRecoveryStore.Snapshot.Corrupt)
+  }
+
+  @Test
+  fun `final erase attempt checks write failure and does not report locked out when persistence fails`() {
+    val (pubB64, priv) = generateEd25519KeyPair()
+    val product = RemoteRecoveryProtocol.PRODUCT_TRAILBLAZER
+    val installId = "11111111-2222-4333-8444-555555555555"
+    val now = 1_766_300_000L
+    seedVectorState(actionLock = false, actionErase = true, product = product, installationId = installId, generation = 1L, publicKeyB64Url = pubB64)
+    val eraseCmd = signPayload(priv, RemoteRecoveryProtocol.Action.ERASE, product = product, installationId = installId, generation = 1L, issuedAt = now, expiresAt = now + 3600L)
+    val staged = RemoteRecoveryStore.evaluateAndCommitCommand(context, eraseCmd, now, false, product, testSealer) as RemoteRecoveryStore.CommandDecision.ExecuteErase
+    val state = (RemoteRecoveryStore.snapshot(context, testSealer) as RemoteRecoveryStore.Snapshot.Loaded).state
+    val thirdAttempt = staged.pendingErase.copy(attempts = RemoteRecoveryStore.MAX_ERASE_ATTEMPTS)
+    assertTrue(RemoteRecoveryStore.overwriteStateForTest(context, state.copy(pendingErase = thirdAttempt), testSealer))
+
+    val failingSealer = object : RemoteRecoveryStore.Sealer {
+      override fun seal(plaintext: ByteArray): String = throw java.io.IOException("disk full")
+      override fun unseal(serialized: String): ByteArray = testSealer.unseal(serialized)
+    }
+    val outcome = synchronized(im.molly.unifiedpush.lifecycle.UnifiedPushLifecycle.monitor) {
+      RemoteRecoveryStore.markEraseFailedAfterAttemptLocked(context, thirdAttempt, RemoteRecoveryStore.MAX_ERASE_ATTEMPTS, failingSealer)
+    }
+    assertEquals(RemoteRecoveryStore.AttemptFailureResult.PERSISTENCE_FAILED, outcome)
+    assertTrue(RemoteRecoveryStore.isPersistenceUncertain())
+  }
+
+  @Test
+  fun `reconnect check rejects nonempty envelope when enrollment rotated during HTTPS check`() {
+    val (pubB64, priv) = generateEd25519KeyPair()
+    val product = RemoteRecoveryProtocol.PRODUCT_TRAILBLAZER
+    val acct = "11111111-1111-4111-8111-111111111111"
+    val recv = "22222222-2222-4222-8222-222222222222"
+    val origin = "https://recovery.example.org"
+    val now = 1_766_300_000L
+
+    assertTrue(RemoteRecoveryStore.pairControllerKey(context, pubB64, "Desk", product, testSealer) is RemoteRecoveryStore.MutationResult.Updated)
+    assertTrue(RemoteRecoveryStore.setEraseEnabled(context, true, product, testSealer) is RemoteRecoveryStore.MutationResult.Updated)
+    assertTrue(RemoteRecoveryStore.setEraseAfterUnlinkConsented(context, true, product, testSealer) is RemoteRecoveryStore.MutationResult.Updated)
+    val (_, enrolledState) = RemoteRecoveryStore.enrollDeviceIdentity(context, acct, recv, origin, product, testSealer)!!
+
+    var eraseCalls = 0
+    val outcome = RemoteRecoveryHandler.checkPendingReconnectDetailed(
+      context = context,
+      nowProvider = { now },
+      expectedProduct = product,
+      sealer = testSealer,
+      scopeValidator = { _, _ -> true },
+      transportFactory = { _, _, _ ->
+        mockk<RemoteRecoveryTransport>().also { mockTransport ->
+          every { mockTransport.checkPending() } answers {
+            // Rotate device identity while the HTTPS call is in flight (bumping generation & fingerprint).
+            val (_, rotatedState) = RemoteRecoveryStore.enrollDeviceIdentity(context, acct, recv, origin, product, testSealer)!!
+            // Even if the server returns an envelope matching the new generation, the captured identity no longer matches.
+            signPayload(
+              privateKey = priv,
+              action = RemoteRecoveryProtocol.Action.ERASE,
+              deliveryMode = RemoteRecoveryProtocol.DeliveryMode.UNTIL_RECONNECT,
+              product = product,
+              installationId = rotatedState.installationId,
+              generation = rotatedState.enrollmentGeneration,
+              issuedAt = now,
+              expiresAt = 0L,
+            )
+          }
+          every { mockTransport.acknowledge(any(), any()) } returns Unit
+        }
+      },
+      executeErase = {
+        eraseCalls++
+        true
+      },
+    )
+    assertEquals(RemoteRecoveryHandler.ReconnectCheckOutcome.Failed("envelope_rejected"), outcome)
+    assertEquals(0, eraseCalls)
+  }
+
+  @Test
+  fun `reconnect defers when SignalStore uninitialized for linked account and rejects competing erase while in flight`() {
+    val (pubB64, priv) = generateEd25519KeyPair()
+    val product = RemoteRecoveryProtocol.PRODUCT_TRAILBLAZER
+    val acct = "11111111-1111-4111-8111-111111111111"
+    val recv = "22222222-2222-4222-8222-222222222222"
+    val origin = "https://recovery.example.org"
+    val now = 1_766_300_000L
+
+    assertTrue(RemoteRecoveryStore.pairControllerKey(context, pubB64, "Desk", product, testSealer) is RemoteRecoveryStore.MutationResult.Updated)
+    assertTrue(RemoteRecoveryStore.setEraseEnabled(context, true, product, testSealer) is RemoteRecoveryStore.MutationResult.Updated)
+    assertTrue(RemoteRecoveryStore.setEraseAfterUnlinkConsented(context, true, product, testSealer) is RemoteRecoveryStore.MutationResult.Updated)
+    val (_, enrolledState) = RemoteRecoveryStore.enrollDeviceIdentity(context, acct, recv, origin, product, testSealer)!!
+
+    // Linked (not unlinkedEraseOnly) + uninitialized SignalStore -> NotEligible + deferred flag set.
+    val deferred = RemoteRecoveryHandler.checkPendingReconnectDetailed(
+      context = context,
+      nowProvider = { now },
+      expectedProduct = product,
+      sealer = testSealer,
+    )
+    assertTrue(deferred is RemoteRecoveryHandler.ReconnectCheckOutcome.NotEligible)
+    assertTrue(RemoteRecoveryHandler.hasDeferredReconnectReconcile())
+
+    // While an erase execution claim is held, competing erase acceptance and authenticated resolution are rejected.
+    val cmd1 = signPayload(priv, RemoteRecoveryProtocol.Action.ERASE, product = product, installationId = enrolledState.installationId, generation = enrolledState.enrollmentGeneration, issuedAt = now, expiresAt = now + 3600L)
+    val cmd2 = signPayload(priv, RemoteRecoveryProtocol.Action.ERASE, product = product, installationId = enrolledState.installationId, generation = enrolledState.enrollmentGeneration, issuedAt = now + 1, expiresAt = now + 3600L)
+    var competingDecision: RemoteRecoveryStore.CommandDecision? = null
+    var competingResolve: RemoteRecoveryStore.MutationResult? = null
+    val res = RemoteRecoveryHandler.handleDecryptedPayload(
+      context = context,
+      payloadBytes = cmd1,
+      nowProvider = { now },
+      passphraseReady = false,
+      expectedProduct = product,
+      sealer = testSealer,
+      scopeValidator = { _, _ -> true },
+      executeLock = {},
+      executeErase = {
+        competingDecision = RemoteRecoveryStore.evaluateAndCommitCommand(context, cmd2, now + 1, false, product, testSealer)
+        competingResolve = RemoteRecoveryStore.resolveFencedRecovery(context, product, testSealer)
+        true
+      },
+    )
+    assertTrue(res is RemoteRecoveryStore.CommandDecision.ExecuteErase)
+    assertEquals(RemoteRecoveryStore.CommandDecision.Rejected("erase_in_flight"), competingDecision)
+    assertEquals(RemoteRecoveryStore.MutationResult.Failed("erase_in_flight"), competingResolve)
+  }
+
+  @Test
+  fun `passphrase disable does not bump v1 enrollmentGeneration while pending erase is active`() {
+    val (pubB64, priv) = generateEd25519KeyPair()
+    val product = RemoteRecoveryProtocol.PRODUCT_TRAILBLAZER
+    val installId = "11111111-2222-4333-8444-555555555555"
+    val now = 1_766_300_000L
+    seedVectorState(actionLock = true, actionErase = true, product = product, installationId = installId, generation = 1L, publicKeyB64Url = pubB64)
+    val eraseCmd = signPayload(priv, RemoteRecoveryProtocol.Action.ERASE, product = product, installationId = installId, generation = 1L, issuedAt = now, expiresAt = now + 3600L)
+    assertTrue(RemoteRecoveryStore.evaluateAndCommitCommand(context, eraseCmd, now, true, product, testSealer) is RemoteRecoveryStore.CommandDecision.ExecuteErase)
+
+    assertFalse(RemoteRecoveryStore.onPassphraseLockDisabled(context, product, testSealer))
+    val after = (RemoteRecoveryStore.snapshot(context, testSealer) as RemoteRecoveryStore.Snapshot.Loaded).state
+    assertEquals(1L, after.enrollmentGeneration)
+    assertNotNull(RemoteRecoveryStore.revalidatePendingErase(context, now + 5, product, testSealer))
+  }
+
+  @Test
+  fun `v1 failed revision publication rejects pending erase after simulated restart`() {
+    val (pubB64, priv) = generateEd25519KeyPair()
+    val product = RemoteRecoveryProtocol.PRODUCT_TRAILBLAZER
+    val installId = "11111111-2222-4333-8444-555555555555"
+    val now = 1_766_300_000L
+    seedVectorState(actionLock = false, actionErase = true, product = product, installationId = installId, generation = 1L, publicKeyB64Url = pubB64)
+    val eraseCmd = signPayload(priv, RemoteRecoveryProtocol.Action.ERASE, product = product, installationId = installId, generation = 1L, issuedAt = now, expiresAt = now + 3600L)
+
+    val originalAdmission = InstallationRecovery.admission
+    InstallationRecovery.setAdmissionForTest(
+      object : InstallationRecovery.InstallationAdmission {
+        override fun <T> transact(
+          context: Context,
+          operation: InstallationRecovery.Operation,
+          block: (InstallationRecovery.Transaction) -> T,
+        ): T = originalAdmission.transact(context, operation) { inner ->
+          block(
+            object : InstallationRecovery.Transaction by inner {
+              override fun publishRecovery(revision: InstallationRecovery.ProtectedRevision): Boolean = false
+            },
+          )
+        }
+      },
+    )
+    assertEquals(
+      RemoteRecoveryStore.CommandDecision.Rejected("persistence_failed"),
+      RemoteRecoveryStore.evaluateAndCommitCommand(context, eraseCmd, now, false, product, testSealer),
+    )
+
+    // Simulate process restart clearing in-memory persistenceUncertain flag: persisted revision is still PAIRED, not PENDING.
+    RemoteRecoveryStore.resetStateForTest()
+    InstallationRecovery.setAdmissionForTest(null)
+    assertNull(RemoteRecoveryStore.revalidatePendingErase(context, now + 5, product, testSealer))
+
+    // Consented unlink must NOT authorize or republish that unpublished pending erase either.
+    val stateWithConsent = (RemoteRecoveryStore.snapshot(context, testSealer) as RemoteRecoveryStore.Snapshot.Loaded).state
+      .copy(eraseAfterUnlinkConsented = true)
+    // Write raw prefs directly without publishing PENDING revision.
+    val serialized = testSealer.seal(
+      mapper.writeValueAsBytes(
+        mapper.readTree(String(testSealer.unseal(context.getSharedPreferences(RemoteRecoveryStore.PREFS_NAME, Context.MODE_PRIVATE).getString("sealed_state", null)!!), Charsets.UTF_8))
+          .let { node -> (node as com.fasterxml.jackson.databind.node.ObjectNode).put("erase_after_unlink_consented", true) },
+      ),
+    )
+    assertTrue(context.getSharedPreferences(RemoteRecoveryStore.PREFS_NAME, Context.MODE_PRIVATE).edit().putString("sealed_state", serialized).commit())
+    assertFalse(RemoteRecoveryStore.onAccountUnlinked(context, now + 10, product, testSealer))
+    assertNull(RemoteRecoveryStore.revalidatePendingErase(context, now + 15, product, testSealer))
   }
 }
