@@ -189,7 +189,7 @@ private fun ChooseDonation(
         Spacer(modifier = Modifier.height(16.dp))
         DonateButtons(frequency = frequency, amount = amount, onOpenLink = onOpenLink)
         Text(
-          text = stringResource(R.string.CollieDonate__stays_free),
+          text = stringResource(if (frequency == DonateFrequency.MONTHLY) R.string.CollieDonate__stays_free_cancel_any_time else R.string.CollieDonate__stays_free),
           style = MaterialTheme.typography.bodyMedium,
           color = MaterialTheme.colorScheme.onSurfaceVariant,
           textAlign = TextAlign.Center,

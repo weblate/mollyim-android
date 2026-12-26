@@ -128,11 +128,13 @@ internal fun DonationLinks(onDonateToCollie: (() -> Unit)? = null) {
       },
       onClick = onDonateToCollie ?: { CommunicationActions.openBrowserLink(context, collieUrl) }
     )
-    Rows.TextRow(
-      text = stringResource(R.string.AppSettingsFragment__donate_to_molly),
-      icon = painterResource(R.drawable.symbol_heart_24),
-      onClick = { CommunicationActions.openBrowserLink(context, mollyUrl) }
-    )
+    if (onDonateToCollie == null) {
+      Rows.TextRow(
+        text = stringResource(R.string.AppSettingsFragment__donate_to_molly),
+        icon = painterResource(R.drawable.symbol_heart_24),
+        onClick = { CommunicationActions.openBrowserLink(context, mollyUrl) }
+      )
+    }
   }
 }
 

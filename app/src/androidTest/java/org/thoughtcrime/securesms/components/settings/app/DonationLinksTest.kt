@@ -50,4 +50,13 @@ class DonationLinksTest {
     verify(exactly = 1) { CommunicationActions.openBrowserLink(any(), "https://liberapay.com/Collie") }
     verify(exactly = 1) { CommunicationActions.openBrowserLink(any(), "https://opencollective.com/mollyim") }
   }
+
+  @Test fun theDonateScreenReplacesBothLinks() {
+    var opened = 0
+    composeRule.setContent { SignalTheme { DonationLinks(onDonateToCollie = { opened++ }) } }
+    composeRule.onNodeWithText("Donate to Molly").assertDoesNotExist()
+    composeRule.onNodeWithText("Donate to Collie 🦴").performClick()
+    assertThat(opened).isEqualTo(1)
+    verify(exactly = 0) { CommunicationActions.openBrowserLink(any(), any()) }
+  }
 }

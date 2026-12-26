@@ -136,6 +136,7 @@ import org.thoughtcrime.securesms.conversationlist.RestoreCompleteBottomSheetDia
 import org.thoughtcrime.securesms.conversationlist.model.ConversationFilter
 import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.thoughtcrime.securesms.devicetransfer.olddevice.OldDeviceExitActivity
+import org.thoughtcrime.securesms.donate.DonateDialogFragment
 import org.thoughtcrime.securesms.donate.DonateMegaphone
 import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.grouphub.GroupHubActivity
@@ -1220,6 +1221,10 @@ class MainActivity :
 
     override fun onWhatsNewClick() {
       if (CollieFlags.setupChecklist) SetupActions.showWhatsNew(this@MainActivity)
+    }
+
+    override fun onDonateClick() {
+      if (CollieFlags.donateScreen) DonateDialogFragment.show(supportFragmentManager)
     }
 
     override fun onNotificationProfileClick() {

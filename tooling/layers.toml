@@ -711,8 +711,9 @@ kind = "feature"
 about = "Per-chat device-local shorter disappearing message timers"
 edition = "beta"
 flag = "localDisappearingMessages"
+
 [layers.donate-screen]
 kind = "feature"
-about = "In-app Donate to Collie screen opened from Settings, setup and the donation reminder"
+about = "In-app Donate to Collie screen opened from Settings, the main menus, setup and the donation reminder"
 edition = "beta"
 flag = "donateScreen"

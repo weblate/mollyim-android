@@ -33,6 +33,8 @@
     <string name="CollieDonate__liberapay_details">Liberapay: card, bank or PayPal</string>
     <string name="CollieDonate__send_monero">Send Monero</string>
     <string name="CollieDonate__monero_details">Any amount, no account</string>
+    <!-- Shown under the monthly donation buttons -->
+    <string name="CollieDonate__stays_free_cancel_any_time">Cancel any time.\nCollie stays free, with every feature, either way.</string>
     <string name="CollieDonate__stays_free">Collie stays free, with every feature, either way.</string>
 
     <!-- Shown when the person comes back from the browser -->
