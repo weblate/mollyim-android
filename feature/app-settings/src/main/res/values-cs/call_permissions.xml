@@ -2,20 +2,20 @@
 <resources>
     <string name="CollieCalls__title">Volání</string>
     <string name="CollieCalls__summary">Určete, kdo vám může volat, nastavte spouštění volání nebo volání v tomto zařízení vypněte.</string>
-    <string name="CollieCalls__local_description">Tato nastavení platí jen pro toto zařízení. Jsou nezávislá na ztlumení chatů a nastavení upozornění. Změna oprávnění k volání ukončí případný probíhající hovor v tomto zařízení.</string>
+    <string name="CollieCalls__local_description">Platí jen pro toto zařízení, nezávisle na ztlumení chatů a oznámeních. Změna oprávnění ukončí případný aktivní hovor.</string>
     <string name="CollieCalls__device_restriction">Omezení zařízení</string>
     <string name="CollieCalls__disable_all">Zakázat veškeré volání v tomto zařízení</string>
     <string name="CollieCalls__disable_all_description">Zastaví příchozí i odchozí hovory, skupinové hovory a odkazy na hovory. Výjimky pro kontakty a skupiny to nemohou přepsat.</string>
     <string name="CollieCalls__startup">Spouštění volání</string>
     <string name="CollieCalls__on_demand">Spouštět volání na vyžádání</string>
     <string name="CollieCalls__on_demand_description">Spustí engine volání jen pro povolené hovory a akce. Snižuje aktivitu volání na pozadí, ale hovory se mohou spojovat déle.</string>
-    <string name="CollieCalls__engine_lifetime">Po spuštění zůstává engine volání v paměti až do ukončení procesu aplikace. Toto nastavení neukončuje probíhající hovor ani engine po hovoru neuvolňuje. Zakázání veškerého volání vždy zabrání spuštění enginu v novém procesu aplikace.</string>
+    <string name="CollieCalls__engine_lifetime">Po spuštění zůstane engine volání načtený až do restartu Collie. Vypnutím veškerého volání zabráníte jeho spuštění při příštím startu.</string>
     <string name="CollieCalls__all_disabled">Veškeré volání je v tomto zařízení zakázáno. Pro změnu oprávnění příchozích hovorů vypněte omezení zařízení v Nastavení → Collie → Zvýšená ochrana → Volání.</string>
     <string name="CollieCalls__defaults">Výchozí pro zařízení</string>
     <string name="CollieCalls__incoming">Příchozí hovory</string>
-    <string name="CollieCalls__direct_default_description">Platí pro jednotlivé kontakty, pokud v nastavení konverzace nevyberete jiné oprávnění. Stále můžete zavolat kontaktu, jehož příchozí hovory jsou blokovány.</string>
+    <string name="CollieCalls__direct_default_description">Výchozí pro jednotlivé kontakty, pokud není v nastavení chatu přepsáno. Blokovaným kontaktům můžete stále volat.</string>
     <string name="CollieCalls__groups">Skupinové hovory</string>
-    <string name="CollieCalls__group_default_description">Platí pro příchozí skupinové hovory, pokud v nastavení skupiny nevyberete jiné oprávnění. Ke skupinovému hovoru se stále můžete připojit. Povolení skupiny nedovoluje jejím členům volat vám soukromě.</string>
+    <string name="CollieCalls__group_default_description">Výchozí pro příchozí skupinové hovory, pokud není v nastavení skupiny přepsáno. Stále se můžete připojit ručně; členové vám nemohou volat soukromě.</string>
     <string name="CollieCalls__allow_incoming">Povolit příchozí hovory</string>
     <string name="CollieCalls__block_incoming">Blokovat příchozí hovory</string>
     <string name="CollieCalls__allow_group">Povolit skupinové hovory</string>
@@ -25,8 +25,8 @@
     <string name="CollieCalls__default_short">Výchozí</string>
     <string name="CollieCalls__allow_short">Povolit</string>
     <string name="CollieCalls__block_short">Blokovat</string>
-    <string name="CollieCalls__direct_override_description">Určete, zda vám tento kontakt může volat. Stávající blokování a kontroly identity dál platí. Blokování příchozích hovorů vám nebrání mu zavolat. Změna tohoto oprávnění ukončí případný probíhající hovor v tomto zařízení.</string>
-    <string name="CollieCalls__group_override_description">Toto oprávnění platí jen pro příchozí hovory v této skupině. Ke skupinovému hovoru se stále můžete připojit. Nemění, zda vám členové mohou volat soukromě, ani nepovoluje hovory v jiných skupinách. Změna tohoto oprávnění ukončí případný probíhající hovor v tomto zařízení.</string>
+    <string name="CollieCalls__direct_override_description">Povolte nebo zablokujte příchozí hovory od tohoto kontaktu. Stále mu můžete volat. Změna ukončí případný aktivní hovor.</string>
+    <string name="CollieCalls__group_override_description">Platí jen pro příchozí hovory v této skupině. Stále se můžete připojit ručně a členové vám dál nemohou volat soukromě. Změna ukončí případný aktivní hovor.</string>
     <string name="CollieCalls__loading">Načítání oprávnění k volání…</string>
     <string name="CollieCalls__unavailable">Oprávnění k volání nejsou dostupná. Dokud je nelze přečíst, volání zůstává blokováno.</string>
     <string name="CollieCalls__save_failed_title">Nastavení volání se nepodařilo uložit</string>

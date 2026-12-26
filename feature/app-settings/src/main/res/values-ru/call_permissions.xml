@@ -2,20 +2,20 @@
 <resources>
     <string name="CollieCalls__title">Звонки</string>
     <string name="CollieCalls__summary">Выберите, кто может вам звонить, настройте запуск модуля звонков или отключите звонки на этом устройстве.</string>
-    <string name="CollieCalls__local_description">Эти настройки действуют только на этом устройстве. Они не зависят от отключения звука в чатах и настроек уведомлений. Изменение разрешения завершает текущий звонок на этом устройстве.</string>
+    <string name="CollieCalls__local_description">Действует только на этом устройстве, отдельно от отключения звука в чатах и уведомлений. Изменение разрешения завершает текущий звонок.</string>
     <string name="CollieCalls__device_restriction">Ограничение на устройстве</string>
     <string name="CollieCalls__disable_all">Отключить все звонки на устройстве</string>
     <string name="CollieCalls__disable_all_description">Останавливает входящие и исходящие звонки, групповые звонки и ссылки на звонки. Исключения для контактов и групп не могут это обойти.</string>
     <string name="CollieCalls__startup">Запуск модуля звонков</string>
     <string name="CollieCalls__on_demand">Запускать звонки по требованию</string>
     <string name="CollieCalls__on_demand_description">Запускает модуль звонков только для разрешённых звонков и действий. Снижает фоновую активность, но соединение может устанавливаться дольше.</string>
-    <string name="CollieCalls__engine_lifetime">После запуска модуль звонков остаётся в памяти до завершения процесса приложения. Эта настройка не завершает текущий звонок и не выгружает модуль после звонков. Полное отключение звонков всегда запрещает запуск модуля в новом процессе приложения.</string>
+    <string name="CollieCalls__engine_lifetime">После запуска модуль звонков остаётся в памяти до перезапуска Collie. Полное отключение звонков не даёт ему запускаться при следующем старте.</string>
     <string name="CollieCalls__all_disabled">Все звонки на этом устройстве отключены. Снимите ограничение в разделе «Настройки → Collie → Усиленная защита → Звонки», чтобы изменить разрешения входящих звонков.</string>
     <string name="CollieCalls__defaults">Настройки по умолчанию</string>
     <string name="CollieCalls__incoming">Входящие звонки</string>
-    <string name="CollieCalls__direct_default_description">Применяется ко всем контактам, если для чата не задано другое разрешение. Вы по-прежнему можете звонить контакту, чьи входящие звонки заблокированы.</string>
+    <string name="CollieCalls__direct_default_description">По умолчанию для отдельных контактов, если в настройках чата не задано иное. Вы по-прежнему можете звонить заблокированным контактам.</string>
     <string name="CollieCalls__groups">Групповые звонки</string>
-    <string name="CollieCalls__group_default_description">Применяется к входящим групповым звонкам, если для группы не задано другое разрешение. Вы по-прежнему можете присоединиться к групповому звонку. Разрешение для группы не разрешает её участникам звонить вам лично.</string>
+    <string name="CollieCalls__group_default_description">По умолчанию для входящих групповых звонков, если в настройках группы не задано иное. Вы по-прежнему можете присоединиться вручную; участники не смогут звонить вам лично.</string>
     <string name="CollieCalls__allow_incoming">Разрешать входящие звонки</string>
     <string name="CollieCalls__block_incoming">Блокировать входящие звонки</string>
     <string name="CollieCalls__allow_group">Разрешать групповые звонки</string>
@@ -25,8 +25,8 @@
     <string name="CollieCalls__default_short">По умолчанию</string>
     <string name="CollieCalls__allow_short">Разрешить</string>
     <string name="CollieCalls__block_short">Заблокировать</string>
-    <string name="CollieCalls__direct_override_description">Выберите, может ли этот контакт вам звонить. Существующие блокировки и проверки подлинности сохраняются. Блокировка входящих не мешает вам звонить этому контакту. Изменение разрешения завершает текущий звонок на этом устройстве.</string>
-    <string name="CollieCalls__group_override_description">Это разрешение действует только для входящих звонков в этой группе. Вы по-прежнему можете присоединиться к групповому звонку. Оно не меняет правила личных звонков от участников и не влияет на другие группы. Изменение разрешения завершает текущий звонок на этом устройстве.</string>
+    <string name="CollieCalls__direct_override_description">Разрешите или заблокируйте входящие звонки от этого контакта. Вы по-прежнему можете звонить ему. Изменение завершает текущий звонок.</string>
+    <string name="CollieCalls__group_override_description">Действует только для входящих звонков в этой группе. Вы по-прежнему можете присоединиться вручную, а участники всё равно не смогут звонить вам лично. Изменение завершает текущий звонок.</string>
     <string name="CollieCalls__loading">Загрузка разрешений звонков…</string>
     <string name="CollieCalls__unavailable">Разрешения звонков недоступны. Звонки остаются заблокированными, пока их нельзя прочитать.</string>
     <string name="CollieCalls__save_failed_title">Не удалось сохранить настройку</string>

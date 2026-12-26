@@ -2,20 +2,20 @@
 <resources>
     <string name="CollieCalls__title">Calls</string>
     <string name="CollieCalls__summary">Choose who can call you, control calling startup, or turn off calling on this device.</string>
-    <string name="CollieCalls__local_description">These settings apply only to this device. They are separate from muting chats and notification settings. Changing a call permission ends any current call on this device.</string>
+    <string name="CollieCalls__local_description">Applies only to this device, separate from chat mute and notifications. Changing a permission ends any active call.</string>
     <string name="CollieCalls__device_restriction">Device restriction</string>
     <string name="CollieCalls__disable_all">Disable all calling on this device</string>
     <string name="CollieCalls__disable_all_description">Stops incoming and outgoing calls, group calls and call links. Contact and group exceptions cannot override this.</string>
     <string name="CollieCalls__startup">Calling startup</string>
     <string name="CollieCalls__on_demand">Start calling on demand</string>
     <string name="CollieCalls__on_demand_description">Start the calling engine only for allowed calls and actions. Reduces background calling activity, but calls may take longer to connect.</string>
-    <string name="CollieCalls__engine_lifetime">Once started, the calling engine stays in memory until the app process ends. This setting does not end a current call or unload the engine after calls. Disabling all calling always prevents the engine from starting in a new app process.</string>
+    <string name="CollieCalls__engine_lifetime">Once started, the calling engine stays loaded until Collie restarts. Turning off all calling prevents it from starting next launch.</string>
     <string name="CollieCalls__all_disabled">All calling is disabled on this device. Turn off the device restriction in Settings → Collie → Hardening → Calls to change incoming-call permissions.</string>
     <string name="CollieCalls__defaults">Device defaults</string>
     <string name="CollieCalls__incoming">Incoming calls</string>
-    <string name="CollieCalls__direct_default_description">Applies to individual contacts unless you choose a different permission in their conversation settings. You can still choose to call a contact whose incoming calls are blocked.</string>
+    <string name="CollieCalls__direct_default_description">Default for individual contacts unless overridden in chat settings. You can still call blocked contacts.</string>
     <string name="CollieCalls__groups">Group calls</string>
-    <string name="CollieCalls__group_default_description">Applies to incoming group calls unless you choose a different permission in that group’s conversation settings. You can still choose to join a group call. Allowing a group does not allow its members to call you privately.</string>
+    <string name="CollieCalls__group_default_description">Default for incoming group calls unless overridden in group settings. You can still join manually; members cannot call you privately.</string>
     <string name="CollieCalls__allow_incoming">Allow incoming calls</string>
     <string name="CollieCalls__block_incoming">Block incoming calls</string>
     <string name="CollieCalls__allow_group">Allow group calls</string>
@@ -25,8 +25,8 @@
     <string name="CollieCalls__default_short">Default</string>
     <string name="CollieCalls__allow_short">Allow</string>
     <string name="CollieCalls__block_short">Block</string>
-    <string name="CollieCalls__direct_override_description">Choose whether this contact may call you. Existing blocks and identity checks still apply. Blocking incoming calls does not stop you from calling them. Changing this permission ends any current call on this device.</string>
-    <string name="CollieCalls__group_override_description">This permission applies only to incoming calls in this group. You can still choose to join a group call. It does not change whether members can call you privately, or allow calls in other groups. Changing this permission ends any current call on this device.</string>
+    <string name="CollieCalls__direct_override_description">Allow or block incoming calls from this contact. You can still call them. Changing this ends any active call.</string>
+    <string name="CollieCalls__group_override_description">Applies only to incoming calls in this group. You can still join manually, and members still cannot call you privately. Changing this ends any active call.</string>
     <string name="CollieCalls__loading">Loading call permissions…</string>
     <string name="CollieCalls__unavailable">Call permissions are unavailable. Calling stays blocked until they can be read.</string>
     <string name="CollieCalls__save_failed_title">Couldn’t save call setting</string>

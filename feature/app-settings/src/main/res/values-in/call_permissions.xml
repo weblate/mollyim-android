@@ -2,20 +2,20 @@
 <resources>
     <string name="CollieCalls__title">Panggilan</string>
     <string name="CollieCalls__summary">Pilih siapa yang dapat menelepon Anda, atur awal layanan panggilan, atau matikan panggilan di perangkat ini.</string>
-    <string name="CollieCalls__local_description">Pengaturan ini hanya berlaku di perangkat ini. Pengaturan ini terpisah dari pembisuan obrolan dan notifikasi. Mengubah izin panggilan akan mengakhiri panggilan yang sedang berlangsung di perangkat ini.</string>
+    <string name="CollieCalls__local_description">Hanya berlaku di perangkat ini, terpisah dari pembisuan obrolan dan notifikasi. Mengubah izin akan mengakhiri panggilan yang sedang berlangsung.</string>
     <string name="CollieCalls__device_restriction">Pembatasan perangkat</string>
     <string name="CollieCalls__disable_all">Nonaktifkan semua panggilan di perangkat ini</string>
     <string name="CollieCalls__disable_all_description">Menghentikan panggilan masuk dan keluar, panggilan grup, dan tautan panggilan. Pengecualian kontak dan grup tidak dapat mengesampingkannya.</string>
     <string name="CollieCalls__startup">Awal layanan panggilan</string>
     <string name="CollieCalls__on_demand">Mulai panggilan sesuai permintaan</string>
     <string name="CollieCalls__on_demand_description">Jalankan mesin panggilan hanya untuk panggilan dan tindakan yang diizinkan. Mengurangi aktivitas latar belakang, tetapi panggilan mungkin lebih lama tersambung.</string>
-    <string name="CollieCalls__engine_lifetime">Setelah berjalan, mesin panggilan tetap berada di memori hingga proses aplikasi berakhir. Pengaturan ini tidak mengakhiri panggilan yang sedang berjalan atau menghentikan mesin setelah panggilan. Menonaktifkan semua panggilan selalu mencegah mesin berjalan di proses aplikasi baru.</string>
+    <string name="CollieCalls__engine_lifetime">Setelah dimulai, mesin panggilan tetap dimuat hingga Collie dimulai ulang. Mematikan semua panggilan mencegahnya berjalan saat peluncuran berikutnya.</string>
     <string name="CollieCalls__all_disabled">Semua panggilan dinonaktifkan di perangkat ini. Nonaktifkan pembatasan perangkat di Pengaturan → Collie → Penguatan keamanan → Panggilan untuk mengubah izin panggilan masuk.</string>
     <string name="CollieCalls__defaults">Default perangkat</string>
     <string name="CollieCalls__incoming">Panggilan masuk</string>
-    <string name="CollieCalls__direct_default_description">Berlaku untuk kontak perorangan kecuali Anda memilih izin lain di pengaturan percakapannya. Anda tetap dapat menelepon kontak yang panggilan masuknya diblokir.</string>
+    <string name="CollieCalls__direct_default_description">Bawaan untuk kontak perorangan kecuali diubah di pengaturan obrolan. Anda tetap dapat menelepon kontak yang diblokir.</string>
     <string name="CollieCalls__groups">Panggilan grup</string>
-    <string name="CollieCalls__group_default_description">Berlaku untuk panggilan grup masuk kecuali Anda memilih izin lain di pengaturan percakapan grup itu. Anda tetap dapat bergabung ke panggilan grup. Mengizinkan grup tidak mengizinkan anggotanya menelepon Anda secara pribadi.</string>
+    <string name="CollieCalls__group_default_description">Bawaan untuk panggilan grup masuk kecuali diubah di pengaturan grup. Anda tetap dapat bergabung secara manual; anggota tidak dapat menelepon Anda secara pribadi.</string>
     <string name="CollieCalls__allow_incoming">Izinkan panggilan masuk</string>
     <string name="CollieCalls__block_incoming">Blokir panggilan masuk</string>
     <string name="CollieCalls__allow_group">Izinkan panggilan grup</string>
@@ -25,8 +25,8 @@
     <string name="CollieCalls__default_short">Default</string>
     <string name="CollieCalls__allow_short">Izinkan</string>
     <string name="CollieCalls__block_short">Blokir</string>
-    <string name="CollieCalls__direct_override_description">Pilih apakah kontak ini boleh menelepon Anda. Blokir dan pemeriksaan identitas yang ada tetap berlaku. Memblokir panggilan masuk tidak mencegah Anda menelepon mereka. Mengubah izin ini mengakhiri panggilan yang sedang berlangsung di perangkat ini.</string>
-    <string name="CollieCalls__group_override_description">Izin ini hanya berlaku untuk panggilan masuk di grup ini. Anda tetap dapat bergabung ke panggilan grup. Ini tidak mengubah apakah anggota boleh menelepon Anda secara pribadi, maupun mengizinkan panggilan di grup lain. Mengubah izin ini mengakhiri panggilan yang sedang berlangsung di perangkat ini.</string>
+    <string name="CollieCalls__direct_override_description">Izinkan atau blokir panggilan masuk dari kontak ini. Anda tetap dapat menelepon mereka. Mengubah ini mengakhiri panggilan yang sedang berlangsung.</string>
+    <string name="CollieCalls__group_override_description">Hanya berlaku untuk panggilan masuk di grup ini. Anda tetap dapat bergabung secara manual, dan anggota tetap tidak dapat menelepon Anda secara pribadi. Mengubah ini mengakhiri panggilan yang sedang berlangsung.</string>
     <string name="CollieCalls__loading">Memuat izin panggilan…</string>
     <string name="CollieCalls__unavailable">Izin panggilan tidak tersedia. Panggilan tetap diblokir sampai izin dapat dibaca.</string>
     <string name="CollieCalls__save_failed_title">Gagal menyimpan pengaturan</string>

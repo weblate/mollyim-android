@@ -2,20 +2,20 @@
 <resources>
     <string name="CollieCalls__title">Виклики</string>
     <string name="CollieCalls__summary">Виберіть, хто може вам телефонувати, керуйте запуском викликів або вимкніть їх на цьому пристрої.</string>
-    <string name="CollieCalls__local_description">Ці налаштування діють лише на цьому пристрої. Вони окремі від вимкнення звуку й сповіщень чатів. Зміна дозволу завершує поточний виклик на цьому пристрої.</string>
+    <string name="CollieCalls__local_description">Діє лише на цьому пристрої, окремо від вимкнення звуку в чатах і сповіщень. Зміна дозволу завершує поточний виклик.</string>
     <string name="CollieCalls__device_restriction">Обмеження пристрою</string>
     <string name="CollieCalls__disable_all">Вимкнути всі виклики на цьому пристрої</string>
     <string name="CollieCalls__disable_all_description">Зупиняє вхідні й вихідні виклики, групові виклики та посилання на виклики. Винятки контактів і груп не скасовують це.</string>
     <string name="CollieCalls__startup">Запуск викликів</string>
     <string name="CollieCalls__on_demand">Запускати виклики на вимогу</string>
     <string name="CollieCalls__on_demand_description">Запускати модуль викликів лише для дозволених викликів і дій. Зменшує фонову активність, але з\'єднання може тривати довше.</string>
-    <string name="CollieCalls__engine_lifetime">Після запуску модуль викликів залишається в пам\'яті до завершення процесу застосунку. Це налаштування не завершує поточний виклик і не вивантажує модуль після виклику. Вимкнення всіх викликів завжди блокує запуск модуля в новому процесі.</string>
+    <string name="CollieCalls__engine_lifetime">Після запуску модуль викликів залишається завантаженим до перезапуску Collie. Вимкнення всіх викликів не дає йому запускатися під час наступного запуску.</string>
     <string name="CollieCalls__all_disabled">Усі виклики на цьому пристрої вимкнено. Вимкніть обмеження пристрою в Налаштування → Collie → Посилений захист → Виклики, щоб змінити дозволи вхідних викликів.</string>
     <string name="CollieCalls__defaults">Типово для пристрою</string>
     <string name="CollieCalls__incoming">Вхідні виклики</string>
-    <string name="CollieCalls__direct_default_description">Діє для окремих контактів, якщо в налаштуваннях їхнього чату не вибрано інше. Ви все одно можете телефонувати контакту, вхідні виклики від якого заблоковано.</string>
+    <string name="CollieCalls__direct_default_description">Типово для окремих контактів, якщо в налаштуваннях чату не вибрано інше. Ви все одно можете телефонувати заблокованим контактам.</string>
     <string name="CollieCalls__groups">Групові виклики</string>
-    <string name="CollieCalls__group_default_description">Діє для вхідних групових викликів, якщо в налаштуваннях групи не вибрано інше. Ви все одно можете приєднатися до групового виклику. Дозвіл для групи не дозволяє її учасникам телефонувати вам особисто.</string>
+    <string name="CollieCalls__group_default_description">Типово для вхідних групових викликів, якщо в налаштуваннях групи не вибрано інше. Ви все одно можете приєднатися вручну; учасники не можуть телефонувати вам особисто.</string>
     <string name="CollieCalls__allow_incoming">Дозволити вхідні виклики</string>
     <string name="CollieCalls__block_incoming">Блокувати вхідні виклики</string>
     <string name="CollieCalls__allow_group">Дозволити групові виклики</string>
@@ -25,8 +25,8 @@
     <string name="CollieCalls__default_short">Типово</string>
     <string name="CollieCalls__allow_short">Дозволити</string>
     <string name="CollieCalls__block_short">Заблокувати</string>
-    <string name="CollieCalls__direct_override_description">Виберіть, чи може цей контакт вам телефонувати. Наявні блокування й перевірки ідентичності й далі діють. Блокування вхідних не заважає вам телефонувати йому. Зміна цього дозволу завершує поточний виклик на цьому пристрої.</string>
-    <string name="CollieCalls__group_override_description">Цей дозвіл діє лише для вхідних викликів у цій групі. Ви все одно можете приєднатися до групового виклику. Він не впливає на особисті виклики учасників і виклики в інших групах. Зміна завершує поточний виклик на цьому пристрої.</string>
+    <string name="CollieCalls__direct_override_description">Дозвольте або заблокуйте вхідні виклики від цього контакту. Ви все одно можете йому телефонувати. Зміна завершує поточний виклик.</string>
+    <string name="CollieCalls__group_override_description">Діє лише для вхідних викликів у цій групі. Ви все одно можете приєднатися вручну, а учасники все ще не можуть телефонувати вам особисто. Зміна завершує поточний виклик.</string>
     <string name="CollieCalls__loading">Завантаження дозволів викликів…</string>
     <string name="CollieCalls__unavailable">Дозволи викликів недоступні. Виклики заблоковано, доки їх не вдасться прочитати.</string>
     <string name="CollieCalls__save_failed_title">Не вдалося зберегти налаштування викликів</string>

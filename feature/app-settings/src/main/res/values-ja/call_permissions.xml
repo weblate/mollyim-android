@@ -2,20 +2,20 @@
 <resources>
     <string name="CollieCalls__title">通話</string>
     <string name="CollieCalls__summary">通話できる相手の設定、通話機能の起動方法、またはこの端末での通話無効化を選べます。</string>
-    <string name="CollieCalls__local_description">これらの設定はこの端末にのみ適用されます。チャットのミュートや通知設定とは別です。通話権限を変更すると、この端末の通話中の通話は終了します。</string>
+    <string name="CollieCalls__local_description">この端末にのみ適用され、チャットのミュートや通知とは別です。権限を変更すると、通話中の通話は終了します。</string>
     <string name="CollieCalls__device_restriction">端末の制限</string>
     <string name="CollieCalls__disable_all">この端末での通話をすべて無効にする</string>
     <string name="CollieCalls__disable_all_description">着信・発信、グループ通話、通話リンクを停止します。連絡先やグループの例外設定よりも優先されます。</string>
     <string name="CollieCalls__startup">通話の起動</string>
     <string name="CollieCalls__on_demand">必要なときだけ通話機能を起動</string>
     <string name="CollieCalls__on_demand_description">許可された通話や操作のときだけ通話エンジンを起動します。バックグラウンドでの通話関連動作を減らせますが、接続に少し時間がかかる場合があります。</string>
-    <string name="CollieCalls__engine_lifetime">一度起動すると、アプリのプロセスが終了するまで通話エンジンはメモリに残ります。この設定で通話中の通話が切れたり、通話後にエンジンが解放されたりすることはありません。すべての通話を無効にすると、新しいアプリプロセスでエンジンが起動することはありません。</string>
+    <string name="CollieCalls__engine_lifetime">一度起動すると、Collieを再起動するまで通話エンジンは読み込まれたままになります。すべての通話をオフにすると、次回起動時に起動しなくなります。</string>
     <string name="CollieCalls__all_disabled">この端末ではすべての通話が無効です。着信権限を変更するには、設定 → Collie → セキュリティ強化 → 通話で端末の制限を無効にしてください。</string>
     <string name="CollieCalls__defaults">端末の既定設定</string>
     <string name="CollieCalls__incoming">着信通話</string>
-    <string name="CollieCalls__direct_default_description">会話設定で個別に変更していない連絡先に適用されます。着信をブロックした相手でも、こちらから発信することはできます。</string>
+    <string name="CollieCalls__direct_default_description">チャット設定で変更しない限り、個別の連絡先に適用されます。ブロックした連絡先にも引き続き発信できます。</string>
     <string name="CollieCalls__groups">グループ通話</string>
-    <string name="CollieCalls__group_default_description">グループの会話設定で個別に変更していない着信グループ通話に適用されます。グループ通話に参加することは引き続きできます。グループを許可しても、メンバーからの個別通話を許可することにはなりません。</string>
+    <string name="CollieCalls__group_default_description">グループ設定で変更しない限り、着信グループ通話に適用されます。手動で参加することは引き続きでき、メンバーから個別に電話をかけることはできません。</string>
     <string name="CollieCalls__allow_incoming">着信を許可</string>
     <string name="CollieCalls__block_incoming">着信をブロック</string>
     <string name="CollieCalls__allow_group">グループ通話を許可</string>
@@ -25,8 +25,8 @@
     <string name="CollieCalls__default_short">既定</string>
     <string name="CollieCalls__allow_short">許可</string>
     <string name="CollieCalls__block_short">ブロック</string>
-    <string name="CollieCalls__direct_override_description">この相手からの通話を許可するか選択してください。既存のブロックや本人確認は引き続き適用されます。着信をブロックしてもこちらからの発信は妨げません。この権限を変更すると、この端末の通話中の通話は終了します。</string>
-    <string name="CollieCalls__group_override_description">この権限はこのグループの着信通話にのみ適用されます。グループ通話に参加することは引き続きできます。メンバーからの個別通話や他グループの通話許可は変わりません。この権限を変更すると、この端末の通話中の通話は終了します。</string>
+    <string name="CollieCalls__direct_override_description">この連絡先からの着信を許可またはブロックします。こちらからは引き続き発信できます。変更すると通話中の通話は終了します。</string>
+    <string name="CollieCalls__group_override_description">このグループの着信通話にのみ適用されます。手動で参加することは引き続きでき、メンバーから個別に電話をかけることも引き続きできません。変更すると通話中の通話は終了します。</string>
     <string name="CollieCalls__loading">通話権限を読み込み中…</string>
     <string name="CollieCalls__unavailable">通話権限を利用できません。読み込めるまで通話はブロックされます。</string>
     <string name="CollieCalls__save_failed_title">通話設定を保存できませんでした</string>

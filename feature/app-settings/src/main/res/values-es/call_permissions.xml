@@ -2,20 +2,20 @@
 <resources>
     <string name="CollieCalls__title">Llamadas</string>
     <string name="CollieCalls__summary">Elige quién puede llamarte, controla el inicio de llamadas o desactívalas en este dispositivo.</string>
-    <string name="CollieCalls__local_description">Estos ajustes solo se aplican a este dispositivo. Son independientes de silenciar chats y de las notificaciones. Cambiar un permiso de llamada termina cualquier llamada activa en este dispositivo.</string>
+    <string name="CollieCalls__local_description">Solo se aplica a este dispositivo, aparte de silenciar chats y las notificaciones. Cambiar un permiso termina cualquier llamada activa.</string>
     <string name="CollieCalls__device_restriction">Restricción del dispositivo</string>
     <string name="CollieCalls__disable_all">Desactivar todas las llamadas en este dispositivo</string>
     <string name="CollieCalls__disable_all_description">Bloquea llamadas entrantes y salientes, llamadas grupales y enlaces de llamada. Las excepciones de contactos y grupos no pueden anular esto.</string>
     <string name="CollieCalls__startup">Inicio de llamadas</string>
     <string name="CollieCalls__on_demand">Iniciar llamadas bajo demanda</string>
     <string name="CollieCalls__on_demand_description">Inicia el motor de llamadas solo para llamadas y acciones permitidas. Reduce la actividad en segundo plano, aunque las llamadas pueden tardar más en conectar.</string>
-    <string name="CollieCalls__engine_lifetime">Una vez iniciado, el motor de llamadas permanece en memoria hasta que termina el proceso de la app. Este ajuste no corta una llamada en curso ni descarga el motor al colgar. Desactivar todas las llamadas impide siempre que se inicie en un proceso nuevo.</string>
+    <string name="CollieCalls__engine_lifetime">Una vez iniciado, el motor de llamadas sigue cargado hasta que Collie se reinicia. Desactivar todas las llamadas impide que inicie la próxima vez.</string>
     <string name="CollieCalls__all_disabled">Todas las llamadas están desactivadas en este dispositivo. Desactiva la restricción en Ajustes → Collie → Protección reforzada → Llamadas para cambiar los permisos de entrada.</string>
     <string name="CollieCalls__defaults">Del dispositivo</string>
     <string name="CollieCalls__incoming">Llamadas entrantes</string>
-    <string name="CollieCalls__direct_default_description">Se aplica a contactos individuales salvo que elijas otro permiso en su conversación. Puedes seguir llamando a un contacto con llamadas entrantes bloqueadas.</string>
+    <string name="CollieCalls__direct_default_description">Valor predeterminado para contactos individuales salvo que se cambie en el chat. Puedes seguir llamando a contactos bloqueados.</string>
     <string name="CollieCalls__groups">Llamadas grupales</string>
-    <string name="CollieCalls__group_default_description">Se aplica a llamadas grupales entrantes salvo que elijas otro permiso en ese grupo. Puedes seguir uniéndote a una llamada grupal. Permitir un grupo no permite a sus miembros llamarte en privado.</string>
+    <string name="CollieCalls__group_default_description">Valor predeterminado para llamadas grupales entrantes salvo que se cambie en el grupo. Puedes unirte manualmente; los miembros no pueden llamarte en privado.</string>
     <string name="CollieCalls__allow_incoming">Permitir llamadas entrantes</string>
     <string name="CollieCalls__block_incoming">Bloquear llamadas entrantes</string>
     <string name="CollieCalls__allow_group">Permitir llamadas grupales</string>
@@ -25,8 +25,8 @@
     <string name="CollieCalls__default_short">Predeterminado</string>
     <string name="CollieCalls__allow_short">Permitir</string>
     <string name="CollieCalls__block_short">Bloquear</string>
-    <string name="CollieCalls__direct_override_description">Elige si este contacto puede llamarte. Los bloqueos y comprobaciones de identidad existentes siguen vigentes. Bloquear llamadas entrantes no te impide llamar a esta persona. Cambiar este permiso termina cualquier llamada activa en este dispositivo.</string>
-    <string name="CollieCalls__group_override_description">Este permiso solo se aplica a llamadas entrantes en este grupo. Puedes seguir uniéndote a una llamada grupal. No cambia si sus miembros pueden llamarte en privado ni permite llamadas en otros grupos. Cambiar este permiso termina cualquier llamada activa en este dispositivo.</string>
+    <string name="CollieCalls__direct_override_description">Permite o bloquea las llamadas entrantes de este contacto. Puedes seguir llamándolo. Cambiar esto termina cualquier llamada activa.</string>
+    <string name="CollieCalls__group_override_description">Solo se aplica a llamadas entrantes de este grupo. Puedes seguir uniéndote manualmente y los miembros siguen sin poder llamarte en privado. Cambiar esto termina cualquier llamada activa.</string>
     <string name="CollieCalls__loading">Cargando permisos de llamadas…</string>
     <string name="CollieCalls__unavailable">Los permisos de llamadas no están disponibles. Las llamadas siguen bloqueadas hasta poder leerlos.</string>
     <string name="CollieCalls__save_failed_title">No se pudo guardar el ajuste de llamadas</string>

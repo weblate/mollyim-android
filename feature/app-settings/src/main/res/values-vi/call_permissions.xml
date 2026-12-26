@@ -2,20 +2,20 @@
 <resources>
     <string name="CollieCalls__title">Cuộc gọi</string>
     <string name="CollieCalls__summary">Chọn ai có thể gọi bạn, kiểm soát khởi động gọi điện, hoặc tắt gọi điện trên thiết bị này.</string>
-    <string name="CollieCalls__local_description">Các cài đặt này chỉ áp dụng trên thiết bị này. Chúng tách biệt với tắt tiếng trò chuyện và cài đặt thông báo. Thay đổi quyền cuộc gọi sẽ kết thúc mọi cuộc gọi đang diễn ra trên thiết bị này.</string>
+    <string name="CollieCalls__local_description">Chỉ áp dụng trên thiết bị này, tách biệt với tắt tiếng trò chuyện và thông báo. Thay đổi quyền sẽ kết thúc mọi cuộc gọi đang diễn ra.</string>
     <string name="CollieCalls__device_restriction">Giới hạn trên thiết bị</string>
     <string name="CollieCalls__disable_all">Tắt tất cả cuộc gọi trên thiết bị này</string>
     <string name="CollieCalls__disable_all_description">Ngừng cuộc gọi đến, gọi đi, cuộc gọi nhóm và liên kết cuộc gọi. Ngoại lệ của liên hệ và nhóm không thể ghi đè cài đặt này.</string>
     <string name="CollieCalls__startup">Khởi động gọi điện</string>
     <string name="CollieCalls__on_demand">Khởi động gọi điện theo yêu cầu</string>
     <string name="CollieCalls__on_demand_description">Chỉ khởi động trình gọi điện khi có cuộc gọi hoặc thao tác được phép. Giảm hoạt động nền nhưng cuộc gọi có thể kết nối chậm hơn.</string>
-    <string name="CollieCalls__engine_lifetime">Khi đã khởi động, trình gọi điện sẽ ở trong bộ nhớ cho đến khi tiến trình ứng dụng kết thúc. Cài đặt này không kết thúc cuộc gọi hiện tại hay giải phóng trình gọi sau cuộc gọi. Tắt tất cả cuộc gọi sẽ luôn ngăn trình gọi khởi động trong tiến trình mới.</string>
+    <string name="CollieCalls__engine_lifetime">Khi đã khởi động, trình gọi điện sẽ tiếp tục chạy trong bộ nhớ cho đến khi Collie khởi động lại. Tắt tất cả cuộc gọi sẽ ngăn trình gọi khởi động ở lần mở tiếp theo.</string>
     <string name="CollieCalls__all_disabled">Tất cả cuộc gọi đang tắt trên thiết bị này. Tắt giới hạn trong Cài đặt → Collie → Tăng cường bảo mật → Cuộc gọi để đổi quyền cuộc gọi đến.</string>
     <string name="CollieCalls__defaults">Mặc định thiết bị</string>
     <string name="CollieCalls__incoming">Cuộc gọi đến</string>
-    <string name="CollieCalls__direct_default_description">Áp dụng cho từng liên hệ trừ khi bạn chọn quyền khác trong cài đặt cuộc trò chuyện của họ. Bạn vẫn có thể chủ động gọi liên hệ bị chặn cuộc gọi đến.</string>
+    <string name="CollieCalls__direct_default_description">Mặc định cho từng liên hệ trừ khi được thay đổi trong cài đặt trò chuyện. Bạn vẫn có thể gọi cho các liên hệ bị chặn.</string>
     <string name="CollieCalls__groups">Cuộc gọi nhóm</string>
-    <string name="CollieCalls__group_default_description">Áp dụng cho cuộc gọi nhóm đến trừ khi bạn chọn quyền khác trong cài đặt nhóm đó. Bạn vẫn có thể chủ động tham gia cuộc gọi nhóm. Cho phép một nhóm không cho phép thành viên gọi riêng cho bạn.</string>
+    <string name="CollieCalls__group_default_description">Mặc định cho cuộc gọi nhóm đến trừ khi được thay đổi trong cài đặt nhóm. Bạn vẫn có thể tham gia thủ công; thành viên không thể gọi riêng cho bạn.</string>
     <string name="CollieCalls__allow_incoming">Cho phép cuộc gọi đến</string>
     <string name="CollieCalls__block_incoming">Chặn cuộc gọi đến</string>
     <string name="CollieCalls__allow_group">Cho phép cuộc gọi nhóm</string>
@@ -25,8 +25,8 @@
     <string name="CollieCalls__default_short">Mặc định</string>
     <string name="CollieCalls__allow_short">Cho phép</string>
     <string name="CollieCalls__block_short">Chặn</string>
-    <string name="CollieCalls__direct_override_description">Chọn liên hệ này có được gọi cho bạn không. Các cài đặt chặn và kiểm tra danh tính hiện có vẫn áp dụng. Chặn cuộc gọi đến không ngăn bạn gọi cho họ. Thay đổi quyền này sẽ kết thúc mọi cuộc gọi đang diễn ra trên thiết bị này.</string>
-    <string name="CollieCalls__group_override_description">Quyền này chỉ áp dụng cho cuộc gọi đến trong nhóm này. Bạn vẫn có thể chủ động tham gia cuộc gọi nhóm. Nó không thay đổi việc thành viên có thể gọi riêng cho bạn hay không, và cũng không cho phép cuộc gọi ở các nhóm khác. Thay đổi quyền này sẽ kết thúc mọi cuộc gọi đang diễn ra trên thiết bị này.</string>
+    <string name="CollieCalls__direct_override_description">Cho phép hoặc chặn cuộc gọi đến từ liên hệ này. Bạn vẫn có thể gọi cho họ. Thay đổi tùy chọn này sẽ kết thúc mọi cuộc gọi đang diễn ra.</string>
+    <string name="CollieCalls__group_override_description">Chỉ áp dụng cho cuộc gọi đến trong nhóm này. Bạn vẫn có thể tham gia thủ công và thành viên vẫn không thể gọi riêng cho bạn. Thay đổi tùy chọn này sẽ kết thúc mọi cuộc gọi đang diễn ra.</string>
     <string name="CollieCalls__loading">Đang tải quyền cuộc gọi…</string>
     <string name="CollieCalls__unavailable">Quyền cuộc gọi không khả dụng. Cuộc gọi tạm thời bị chặn cho đến khi đọc được cài đặt.</string>
     <string name="CollieCalls__save_failed_title">Không thể lưu cài đặt cuộc gọi</string>
