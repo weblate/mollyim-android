@@ -101,6 +101,7 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
     private const val SWIPE_TO_REPLY_TOWARD_START = "settings.swipeToReplyTowardStart"
     private const val THREAD_TRIM_SYNC_TO_LINKED_DEVICES = "settings.storage.syncThreadTrimDeletes"
     private const val EXPIRE_TIMER_NOTICES = "settings.storage.expire_timer_notices"
+    private const val CHAT_LOCAL_EXPIRE_TIMER = "collie.chat.local_expire_timer"
     private const val CHAT_TEXT_ONLY_MODE = "collie.chat.text_only_mode"
     private const val PASSPHRASE_TIMEOUT_ENABLED = "settings.passphrase.timeout.enabled"
     private const val PASSPHRASE_TIMEOUT = "settings.passphrase.timeout"
@@ -279,6 +280,27 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
     val key = "$CHAT_TEXT_ONLY_MODE.$recipientId"
     if (enabled) {
       putBoolean(key, true)
+    } else {
+      store.beginWrite().remove(key).commit()
+    }
+  }
+
+  /**
+   * Returns the per-chat device-local disappearing message cap in seconds, or 0 when unset.
+   */
+  fun getLocalExpireTimerOverride(recipientId: Long): Int {
+    if (recipientId <= 0L) return 0
+    return getInteger("$CHAT_LOCAL_EXPIRE_TIMER.$recipientId", 0).coerceAtLeast(0)
+  }
+
+  /**
+   * Persists a per-chat device-local disappearing message cap in seconds, or clears it when [seconds] <= 0.
+   */
+  fun setLocalExpireTimerOverride(recipientId: Long, seconds: Int) {
+    if (recipientId <= 0L) return
+    val key = "$CHAT_LOCAL_EXPIRE_TIMER.$recipientId"
+    if (seconds > 0) {
+      putInteger(key, seconds)
     } else {
       store.beginWrite().remove(key).commit()
     }

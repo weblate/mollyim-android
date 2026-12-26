@@ -579,3 +579,27 @@ v2_backup = false
 device_export = false
 match_keys = ["collie_speechdog_unofficial_approval"]
 reason = "Device-local explicit consent to use an unofficially signed SpeechDog APK, bound to this installation's package name, signing certificate digest, and firstInstallTime"
+
+[settings."collie.chat.local_expire_timer"]
+layer = "local-disappearing-messages"
+storage = "signal_store"
+owner = "account"
+v2_backup = false
+device_export = false
+category = "per_chat_overrides"
+keying = "recipient_stable"
+runtime_effect = "none"
+match_keys = ["collie.chat.local_expire_timer*"]
+reason = "Device-local per-chat disappearing message timer overrides must stay on the source phone per docs/agents/backups.md"
+
+[settings."collie.database.local_message_expiry"]
+layer = "local-disappearing-messages"
+storage = "database"
+owner = "account"
+v2_backup = false
+device_export = false
+category = "per_chat_overrides"
+keying = "recipient_stable"
+runtime_effect = "none"
+match_keys = ["local_expires_in", "local_expire_started"]
+reason = "Device-local per-message disappearing timer metadata must stay on the source phone per docs/agents/backups.md"

@@ -36,7 +36,7 @@ object CollieDatabaseMigrations {
   private const val LEGACY_DOWNGRADE_MIN_VERSION = 334
   private const val LEGACY_DOWNGRADE_MAX_VERSION = 335
 
-  const val DATABASE_VERSION = 5
+  const val DATABASE_VERSION = 6
 
   private const val CREATE_META_TABLE = """
     CREATE TABLE IF NOT EXISTS $META_TABLE_NAME (
@@ -54,7 +54,8 @@ object CollieDatabaseMigrations {
     2 to C002_AddLocalEventExpiry,
     3 to C003_AddDeletedMessageCleanupState,
     4 to C004_IndexSharedLinks,
-    5 to C005_IndexSharedLinksByThread
+    5 to C005_IndexSharedLinksByThread,
+    6 to C006_AddLocalMessageExpiry
   )
 
   @JvmStatic
@@ -253,6 +254,19 @@ object CollieDatabaseMigrations {
   private object C005_IndexSharedLinksByThread : Migration {
     override fun migrate(context: Application, db: SignalSqliteDatabase) {
       db.execSQL(MessageTable.CREATE_THREAD_SHARED_LINK_INDEX)
+    }
+  }
+
+  private object C006_AddLocalMessageExpiry : Migration {
+    override fun migrate(context: Application, db: SignalSqliteDatabase) {
+      val columns = SqlUtil.getAllColumns(db, MessageTable.TABLE_NAME)
+      if (MessageTable.LOCAL_EXPIRES_IN !in columns) {
+        db.execSQL("ALTER TABLE ${MessageTable.TABLE_NAME} ADD COLUMN ${MessageTable.LOCAL_EXPIRES_IN} INTEGER NOT NULL DEFAULT 0")
+      }
+      if (MessageTable.LOCAL_EXPIRE_STARTED !in columns) {
+        db.execSQL("ALTER TABLE ${MessageTable.TABLE_NAME} ADD COLUMN ${MessageTable.LOCAL_EXPIRE_STARTED} INTEGER NOT NULL DEFAULT 0")
+      }
+      db.execSQL(MessageTable.CREATE_LOCAL_MESSAGE_EXPIRY_INDEX)
     }
   }
 }

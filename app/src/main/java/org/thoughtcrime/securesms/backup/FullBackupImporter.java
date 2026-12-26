@@ -226,6 +226,14 @@ public class FullBackupImporter extends FullBackupBase {
       values.putNull(MessageTable.SOURCE_DEVICE_ID);
       predicates.add(MessageTable.SOURCE_DEVICE_ID + " IS NOT NULL");
     }
+    if (SqlUtil.columnExists(db, MessageTable.TABLE_NAME, MessageTable.LOCAL_EXPIRES_IN)) {
+      values.put(MessageTable.LOCAL_EXPIRES_IN, 0);
+      predicates.add(MessageTable.LOCAL_EXPIRES_IN + " IS NOT 0");
+    }
+    if (SqlUtil.columnExists(db, MessageTable.TABLE_NAME, MessageTable.LOCAL_EXPIRE_STARTED)) {
+      values.put(MessageTable.LOCAL_EXPIRE_STARTED, 0);
+      predicates.add(MessageTable.LOCAL_EXPIRE_STARTED + " IS NOT 0");
+    }
     if (values.size() > 0) {
       db.update(MessageTable.TABLE_NAME, SQLiteDatabase.CONFLICT_NONE, values, String.join(" OR ", predicates), null);
     }

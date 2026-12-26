@@ -645,10 +645,12 @@ class ConversationViewModel(
   }
 
   fun startExpirationTimeout(messageRecord: MessageRecord) {
+    val effectiveExpiresIn = messageRecord.effectiveExpiresIn
+    if (effectiveExpiresIn <= 0L) return
     startExpiration.onNext(
       MessageTable.ExpirationInfo(
         id = messageRecord.id,
-        expiresIn = messageRecord.expiresIn,
+        expiresIn = effectiveExpiresIn,
         expireStarted = System.currentTimeMillis(),
         isMms = messageRecord.isMms
       )

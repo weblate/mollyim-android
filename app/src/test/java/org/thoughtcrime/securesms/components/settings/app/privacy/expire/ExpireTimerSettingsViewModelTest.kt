@@ -37,9 +37,12 @@ import org.signal.appsettings.expiretimer.ExpireTimerSettingsEvent
 import org.signal.appsettings.expiretimer.ExpireTimerSettingsState
 import org.signal.appsettings.routes.AppSettingsNavigationEvent
 import org.signal.core.models.recipients.RecipientId
+import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.testing.CoroutineDispatcherRule
+import kotlin.time.Duration
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.hours
+import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -58,9 +61,14 @@ class ExpireTimerSettingsViewModelTest {
   fun setUp() {
     Dispatchers.setMain(testDispatcher)
     mockkObject(ExpireTimerSettingsRepository)
+    mockkObject(CollieFlags)
 
+    every { CollieFlags.localDisappearingMessages } returns false
     every { ExpireTimerSettingsRepository.getUniversalExpireTimer() } returns 0
     every { ExpireTimerSettingsRepository.observeExpiration(recipientId) } returns recipientExpiration
+    every { ExpireTimerSettingsRepository.getLocalExpiration(any()) } returns 0
+    coEvery { ExpireTimerSettingsRepository.canEditSharedExpiration(any()) } returns true
+    coEvery { ExpireTimerSettingsRepository.setLocalExpiration(any(), any()) } just runs
     coEvery { ExpireTimerSettingsRepository.setUniversalExpireTimer(any()) } just runs
     coEvery { ExpireTimerSettingsRepository.setExpiration(any(), any()) } returns ExpireTimerSettingsRepository.SetExpirationResult.Success
   }
@@ -68,6 +76,7 @@ class ExpireTimerSettingsViewModelTest {
   @After
   fun tearDown() {
     Dispatchers.resetMain()
+    unmockkObject(CollieFlags)
     unmockkObject(ExpireTimerSettingsRepository)
   }
 
@@ -215,6 +224,50 @@ class ExpireTimerSettingsViewModelTest {
 
     viewModel.onEvent(ExpireTimerSettingsEvent.NavigateBackClicked)
 
+    assertThat(navigationEvents).containsExactly(AppSettingsNavigationEvent.NavigateBack())
+  }
+
+  @Test
+  fun `Beta recipient mode loads and saves local timer without touching shared timer`() = runTest(testDispatcher) {
+    every { CollieFlags.localDisappearingMessages } returns true
+    every { ExpireTimerSettingsRepository.getLocalExpiration(recipientId) } returns 0
+    recipientExpiration.value = 86400
+
+    val viewModel = createViewModel(ExpireTimerSettingsViewModel.Config(recipientId = recipientId))
+    assertThat(viewModel.state.value.showLocalTimerSection).isEqualTo(true)
+    assertThat(viewModel.state.value.currentLocalTimer).isEqualTo(Duration.ZERO)
+
+    viewModel.onEvent(ExpireTimerSettingsEvent.LocalTimeClicked)
+    assertThat(viewModel.state.value.dialog).isEqualTo(ExpireTimerSettingsState.Dialog.LocalTimer)
+
+    viewModel.onEvent(ExpireTimerSettingsEvent.LocalTimerSelected(5.minutes))
+    assertThat(viewModel.state.value.dialog).isEqualTo(ExpireTimerSettingsState.Dialog.None)
+    assertThat(viewModel.state.value.currentLocalTimer).isEqualTo(5.minutes)
+
+    viewModel.onEvent(ExpireTimerSettingsEvent.SaveClicked)
+
+    coVerify(exactly = 1) { ExpireTimerSettingsRepository.setLocalExpiration(recipientId, 300) }
+    coVerify(exactly = 0) { ExpireTimerSettingsRepository.setExpiration(any(), any()) }
+    assertThat(navigationEvents).containsExactly(AppSettingsNavigationEvent.NavigateBack())
+  }
+
+  @Test
+  fun `non-admin group blocks shared timer edits while allowing local timer save`() = runTest(testDispatcher) {
+    every { CollieFlags.localDisappearingMessages } returns true
+    coEvery { ExpireTimerSettingsRepository.canEditSharedExpiration(recipientId) } returns false
+    recipientExpiration.value = 7 * 86400
+
+    val viewModel = createViewModel(ExpireTimerSettingsViewModel.Config(recipientId = recipientId))
+    assertThat(viewModel.state.value.canEditSharedTimer).isFalse()
+
+    viewModel.onEvent(ExpireTimerSettingsEvent.TimerSelected(1.hours))
+    assertThat(viewModel.state.value.currentTimer).isEqualTo(7.days)
+
+    viewModel.onEvent(ExpireTimerSettingsEvent.LocalTimerSelected(1.hours))
+    viewModel.onEvent(ExpireTimerSettingsEvent.SaveClicked)
+
+    coVerify(exactly = 1) { ExpireTimerSettingsRepository.setLocalExpiration(recipientId, 3600) }
+    coVerify(exactly = 0) { ExpireTimerSettingsRepository.setExpiration(any(), any()) }
     assertThat(navigationEvents).containsExactly(AppSettingsNavigationEvent.NavigateBack())
   }
 

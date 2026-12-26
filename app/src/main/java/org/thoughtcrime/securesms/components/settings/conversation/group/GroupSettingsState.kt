@@ -30,6 +30,7 @@ data class GroupSettingsState(
   val starredMessagesCount: Int = 0,
   val groupHubRoomCount: Int = 0,
   val disappearingMessagesLifespan: Int = 0,
+  val localDisappearingMessagesLifespan: Int = 0,
   val canModifyBlockedState: Boolean = false,
   val isArchived: Boolean = false,
   val mediaRail: RecentMediaRailState = RecentMediaRailState(),

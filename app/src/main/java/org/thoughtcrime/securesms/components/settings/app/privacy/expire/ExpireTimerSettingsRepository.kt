@@ -17,6 +17,7 @@ import org.signal.core.util.groups.GroupChangeException
 import org.signal.core.util.logging.Log
 import org.thoughtcrime.securesms.database.SignalDatabase
 import org.thoughtcrime.securesms.dependencies.AppDependencies
+import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.groups.GroupManager
 import org.thoughtcrime.securesms.groups.ui.GroupChangeFailureReason
 import org.thoughtcrime.securesms.groups.ui.GroupErrors
@@ -42,6 +43,30 @@ object ExpireTimerSettingsRepository {
     return Recipient.observable(recipientId).asFlow()
       .map { it.expiresInSeconds }
       .distinctUntilChanged()
+  }
+
+  /** The device-local shorter disappearing timer cap in seconds for [recipientId], or 0 when unset. */
+  fun getLocalExpiration(recipientId: RecipientId): Int {
+    if (!CollieFlags.localDisappearingMessages) return 0
+    return SignalStore.settings.getLocalExpireTimerOverride(recipientId.toLong())
+  }
+
+  /** Saves the device-local shorter disappearing timer cap for [recipientId] and notifies observers. */
+  suspend fun setLocalExpiration(recipientId: RecipientId, seconds: Int) = withContext(Dispatchers.IO) {
+    if (!CollieFlags.localDisappearingMessages) return@withContext
+    SignalStore.settings.setLocalExpireTimerOverride(recipientId.toLong(), seconds.coerceAtLeast(0))
+    Recipient.live(recipientId).refresh()
+  }
+
+  /** Whether the user is allowed to edit the shared chat timer for [recipientId]. */
+  suspend fun canEditSharedExpiration(recipientId: RecipientId): Boolean = withContext(Dispatchers.IO) {
+    val recipient = Recipient.resolved(recipientId)
+    if (recipient.isBlocked) return@withContext false
+    val groupId = recipient.groupId.orElse(null) ?: return@withContext true
+    if (!groupId.isPush) return@withContext false
+    val groupRecord = SignalDatabase.groups.getGroup(groupId).orElse(null) ?: return@withContext false
+    val selfMemberLevel = groupRecord.memberLevel(Recipient.self())
+    groupRecord.isActive && groupRecord.attributesAccessControl.allows(selfMemberLevel)
   }
 
   suspend fun setUniversalExpireTimer(seconds: Int) = withContext(Dispatchers.Default) {

@@ -36,6 +36,7 @@ import org.thoughtcrime.securesms.database.KyberPreKeyTable;
 import org.thoughtcrime.securesms.database.LastResortKeyTupleTable;
 import org.thoughtcrime.securesms.database.MentionTable;
 import org.thoughtcrime.securesms.database.MessageTable;
+import org.thoughtcrime.securesms.database.ThreadTable;
 import org.thoughtcrime.securesms.database.OneTimePreKeyTable;
 import org.thoughtcrime.securesms.database.PendingRetryReceiptTable;
 import org.thoughtcrime.securesms.database.PollTables;
@@ -106,7 +107,10 @@ public class FullBackupExporter extends FullBackupBase {
       RemappedRecordTables.Recipients.TABLE_NAME,
       RemappedRecordTables.Threads.TABLE_NAME,
       RemoteMegaphoneTable.TABLE_NAME,
-      BackupMediaSnapshotTable.TABLE_NAME
+      BackupMediaSnapshotTable.TABLE_NAME,
+      "msl_payload",
+      "msl_message",
+      "msl_recipient"
   );
 
   public static BackupEvent export(@NonNull Context context,
@@ -420,7 +424,12 @@ public class FullBackupExporter extends FullBackupBase {
       for (int i = 0; i < cursor.getColumnCount(); i++) {
         if (table.equals(MessageTable.TABLE_NAME)) {
           String name = cursor.getColumnName(i);
-          if (MessageTable.SOURCE_KIND.equals(name) || MessageTable.SOURCE_DEVICE_ID.equals(name)) continue;
+          if (MessageTable.SOURCE_KIND.equals(name) ||
+              MessageTable.SOURCE_DEVICE_ID.equals(name) ||
+              MessageTable.LOCAL_EXPIRES_IN.equals(name) ||
+              MessageTable.LOCAL_EXPIRE_STARTED.equals(name)) {
+            continue;
+          }
         }
         columns.add(i);
       }
@@ -433,10 +442,13 @@ public class FullBackupExporter extends FullBackupBase {
         template = "INSERT INTO " + table + " (" + TextUtils.join(",", columnNames) + ") VALUES ";
       }
 
+      boolean isThreadTable = table.equals(ThreadTable.TABLE_NAME);
+
       while (cursor.moveToNext()) {
         throwIfCanceled(cancellationSignal);
 
         if (predicate == null || predicate.test(cursor)) {
+          boolean scrubThreadSnippet = isThreadTable && threadHasStartedLocalExpiry(input, cursor);
           StringBuilder        statement        = new StringBuilder(template);
           SqlStatement.Builder statementBuilder = new SqlStatement.Builder();
 
@@ -448,7 +460,9 @@ public class FullBackupExporter extends FullBackupBase {
             if (!statementBuilder.parameters.isEmpty()) statement.append(',');
             statement.append('?');
 
-            if (cursor.getType(i) == Cursor.FIELD_TYPE_STRING) {
+            if (scrubThreadSnippet && isThreadSnippetColumn(cursor.getColumnName(i))) {
+              statementBuilder.parameters.add(new SqlStatement.SqlParameter.Builder().nullparameter(true).build());
+            } else if (cursor.getType(i) == Cursor.FIELD_TYPE_STRING) {
               statementBuilder.parameters.add(new SqlStatement.SqlParameter.Builder().stringParamter(cursor.getString(i)).build());
             } else if (cursor.getType(i) == Cursor.FIELD_TYPE_FLOAT) {
               statementBuilder.parameters.add(new SqlStatement.SqlParameter.Builder().doubleParameter(cursor.getDouble(i)).build());
@@ -647,18 +661,38 @@ public class FullBackupExporter extends FullBackupBase {
 
   @VisibleForTesting
   static boolean isNonExpiringMessage(@NonNull SQLiteDatabase db, @NonNull Cursor cursor) {
+    int  localExpiresInIndex     = cursor.getColumnIndex(MessageTable.LOCAL_EXPIRES_IN);
+    int  localExpireStartedIndex = cursor.getColumnIndex(MessageTable.LOCAL_EXPIRE_STARTED);
+    long localExpiresIn          = localExpiresInIndex >= 0 ? cursor.getLong(localExpiresInIndex) : 0L;
+    long localExpireStarted      = localExpireStartedIndex >= 0 ? cursor.getLong(localExpireStartedIndex) : 0L;
     return isNonExpiringMessage(db,
                                 CursorUtil.requireLong(cursor, MessageTable.ID),
                                 CursorUtil.requireLong(cursor, MessageTable.EXPIRE_STARTED),
                                 CursorUtil.requireLong(cursor, MessageTable.EXPIRES_IN),
+                                localExpireStarted,
+                                localExpiresIn,
                                 CursorUtil.requireLong(cursor, MessageTable.LATEST_REVISION_ID));
   }
 
   /**
    * Corrupt data can contain a cycle in {@link MessageTable#LATEST_REVISION_ID}, so the walk tracks visited ids.
    */
-  private static boolean isNonExpiringMessage(@NonNull SQLiteDatabase db, long id, long expireStarted, long expiresIn, long latestRevisionId) {
-    String[] columns = new String[] { MessageTable.ID, MessageTable.EXPIRE_STARTED, MessageTable.EXPIRES_IN, MessageTable.LATEST_REVISION_ID };
+  private static boolean isNonExpiringMessage(@NonNull SQLiteDatabase db,
+                                              long id,
+                                              long expireStarted,
+                                              long expiresIn,
+                                              long localExpireStarted,
+                                              long localExpiresIn,
+                                              long latestRevisionId)
+  {
+    String[] columns = new String[] {
+      MessageTable.ID,
+      MessageTable.EXPIRE_STARTED,
+      MessageTable.EXPIRES_IN,
+      MessageTable.LOCAL_EXPIRE_STARTED,
+      MessageTable.LOCAL_EXPIRES_IN,
+      MessageTable.LATEST_REVISION_ID
+    };
     String   where   = MessageTable.ID + " = ?";
 
     Set<Long> visited = new HashSet<>();
@@ -674,20 +708,32 @@ public class FullBackupExporter extends FullBackupBase {
           return false;
         }
 
-        id               = CursorUtil.requireLong(cursor, MessageTable.ID);
-        expireStarted    = CursorUtil.requireLong(cursor, MessageTable.EXPIRE_STARTED);
-        expiresIn        = CursorUtil.requireLong(cursor, MessageTable.EXPIRES_IN);
-        latestRevisionId = CursorUtil.requireLong(cursor, MessageTable.LATEST_REVISION_ID);
+        id                 = CursorUtil.requireLong(cursor, MessageTable.ID);
+        expireStarted      = CursorUtil.requireLong(cursor, MessageTable.EXPIRE_STARTED);
+        expiresIn          = CursorUtil.requireLong(cursor, MessageTable.EXPIRES_IN);
+        localExpireStarted = CursorUtil.requireLong(cursor, MessageTable.LOCAL_EXPIRE_STARTED);
+        localExpiresIn     = CursorUtil.requireLong(cursor, MessageTable.LOCAL_EXPIRES_IN);
+        latestRevisionId   = CursorUtil.requireLong(cursor, MessageTable.LATEST_REVISION_ID);
       }
     }
 
     // MOLLY: Exclude any message whose expire timer has started regardless of remaining time,
     // which is stricter than upstream's one-day threshold. The revision walk above is upstream's.
-    return expiresIn <= 0 || expireStarted <= 0;
+    // COLLIE: Also exclude messages whose device-only timer is actively counting down.
+    boolean sharedStarted = expiresIn > 0 && expireStarted > 0;
+    boolean localStarted  = localExpiresIn > 0 && localExpireStarted > 0;
+    return !sharedStarted && !localStarted;
   }
 
   private static boolean isForNonExpiringMessage(@NonNull SQLiteDatabase db, long messageId) {
-    String[] columns = new String[] { MessageTable.ID, MessageTable.EXPIRE_STARTED, MessageTable.EXPIRES_IN, MessageTable.LATEST_REVISION_ID };
+    String[] columns = new String[] {
+      MessageTable.ID,
+      MessageTable.EXPIRE_STARTED,
+      MessageTable.EXPIRES_IN,
+      MessageTable.LOCAL_EXPIRE_STARTED,
+      MessageTable.LOCAL_EXPIRES_IN,
+      MessageTable.LATEST_REVISION_ID
+    };
     String   where   = MessageTable.ID + " = ?";
     String[] args    = SqlUtil.buildArgs(messageId);
 
@@ -698,6 +744,33 @@ public class FullBackupExporter extends FullBackupBase {
     }
 
     return false;
+  }
+
+  private static boolean isThreadSnippetColumn(@NonNull String columnName) {
+    return ThreadTable.SNIPPET.equals(columnName) ||
+           ThreadTable.SNIPPET_URI.equals(columnName) ||
+           ThreadTable.SNIPPET_CONTENT_TYPE.equals(columnName) ||
+           ThreadTable.SNIPPET_EXTRAS.equals(columnName);
+  }
+
+  private static boolean threadHasStartedLocalExpiry(@NonNull SQLiteDatabase db, @NonNull Cursor threadCursor) {
+    int threadIdIndex = threadCursor.getColumnIndex(ThreadTable.ID);
+    if (threadIdIndex < 0) return false;
+    long threadId = threadCursor.getLong(threadIdIndex);
+    try (Cursor cursor = db.query(
+        MessageTable.TABLE_NAME,
+        new String[] { "1" },
+        MessageTable.THREAD_ID + " = ? AND " + MessageTable.LOCAL_EXPIRE_STARTED + " > 0 AND " + MessageTable.LOCAL_EXPIRES_IN + " > 0",
+        SqlUtil.buildArgs(threadId),
+        null,
+        null,
+        null,
+        "1"
+    )) {
+      return cursor != null && cursor.moveToFirst();
+    } catch (Exception e) {
+      return false;
+    }
   }
 
   private static boolean isForNonExpiringCall(@NonNull SQLiteDatabase db, @NonNull Cursor cursor) {
