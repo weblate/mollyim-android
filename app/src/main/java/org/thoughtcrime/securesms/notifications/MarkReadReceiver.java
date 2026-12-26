@@ -11,7 +11,6 @@ import java.util.stream.Collectors;
 import org.signal.core.models.recipients.RecipientId;
 import org.signal.core.util.concurrent.SignalExecutors;
 import org.signal.core.util.logging.Log;
-import org.thoughtcrime.securesms.ScreenLockController;
 import org.thoughtcrime.securesms.database.CallTable;
 import org.thoughtcrime.securesms.database.MessageTable.ExpirationInfo;
 import org.thoughtcrime.securesms.database.MessageTable.MarkedMessageInfo;
@@ -22,16 +21,9 @@ import org.thoughtcrime.securesms.flags.CollieFlags;
 import org.thoughtcrime.securesms.jobs.CallLogEventSendJob;
 import org.thoughtcrime.securesms.jobs.MultiDeviceReadUpdateJob;
 import org.thoughtcrime.securesms.jobs.SendReadReceiptJob;
-import org.thoughtcrime.securesms.keyvalue.AndroidAutoValues;
-import org.thoughtcrime.securesms.notifications.connected.ActionExecutionDecision;
-import org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBridge;
-import org.thoughtcrime.securesms.notifications.connected.ConversationExposureDecision;
-import org.thoughtcrime.securesms.notifications.connected.NotificationActionGuard;
-import org.thoughtcrime.securesms.notifications.connected.NotificationActionKind;
+import org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceActions;
 import org.thoughtcrime.securesms.notifications.v2.ConversationId;
-import org.thoughtcrime.securesms.recipients.Recipient;
 import org.thoughtcrime.securesms.service.ExportedBroadcastReceiver;
-import org.thoughtcrime.securesms.service.KeyCachingService;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -52,114 +44,37 @@ public class MarkReadReceiver extends ExportedBroadcastReceiver {
       return;
 
     final ArrayList<ConversationId> threads = intent.getParcelableArrayListExtra(THREADS_EXTRA);
-    final String actionToken = intent.getStringExtra(ConnectedDeviceNotificationBridge.EXTRA_ACTION_TOKEN);
-
-    if (CollieFlags.INSTANCE.getAndroidAuto() &&
-        (NotificationActionGuard.isAccountRevoked() || ScreenLockController.getLockScreenAtStart())) {
-      Log.w(TAG, "Rejecting mark-as-read action because account is revoked or screen-locked.");
-      return;
-    }
 
     if (threads != null) {
+      if (CollieFlags.INSTANCE.getAndroidAuto()) {
+        ConnectedDeviceActions.markRead(context, intent, threads, goAsync());
+        return;
+      }
+
       MessageNotifier notifier = AppDependencies.getMessageNotifier();
+      for (ConversationId thread : threads) {
+        notifier.removeStickyThread(thread);
+      }
+
       int notificationId = intent.getIntExtra(NOTIFICATION_ID_EXTRA, -1);
 
       PendingResult finisher = goAsync();
       SignalExecutors.BOUNDED.execute(() -> {
-        try {
-          if (CollieFlags.INSTANCE.getAndroidAuto()) {
-            NotificationActionGuard.ActionGrant grant = NotificationActionGuard.peekGrant(actionToken);
-            if (grant == null) {
-              Log.w(TAG, "Rejected stale or unknown mark-as-read action token.");
-              AppDependencies.getMessageNotifier().updateNotification(context);
-              return;
-            }
+        NotificationCancellationHelper.cancel(context, notificationId);
 
-            List<MarkedMessageInfo> syncSafeMessages = new LinkedList<>();
-            List<MarkedMessageInfo> localOnlyReadMessages = new LinkedList<>();
-            List<ConversationId> processedThreads = new ArrayList<>();
+        List<MarkedMessageInfo> messageIdsCollection = new LinkedList<>();
 
-            for (ConversationId thread : threads) {
-              if (thread.getGroupStoryId() != null) {
-                Log.w(TAG, "Skipping mark-as-read for group story conversation; bounded story read is unsupported.");
-                continue;
-              }
-
-              Recipient recipient = SignalDatabase.threads().getRecipientForThreadId(thread.getThreadId());
-              if (recipient == null) continue;
-
-              List<Long> offeredIds = grant.getConversationsToMessageIds().get(thread);
-              if (offeredIds == null || offeredIds.isEmpty()) continue;
-
-              ConversationExposureDecision currentDecision = ConnectedDeviceNotificationBridge.evaluateThreadForAction(
-                  context, thread, recipient, offeredIds);
-
-              // Re-read lock state, account identity, and policy revision right at each write boundary.
-              ActionExecutionDecision guardDecision = NotificationActionGuard.validateAndConsume(
-                  actionToken,
-                  NotificationActionKind.MARK_READ,
-                  thread,
-                  KeyCachingService.isLocked(),
-                  ScreenLockController.getLockScreenAtStart(),
-                  currentDecision,
-                  AndroidAutoValues.getPolicyRevision(),
-                  AndroidAutoValues.currentAccountIdentity());
-
-              if (guardDecision instanceof ActionExecutionDecision.Allow) {
-                List<Long> allowedIds = ((ActionExecutionDecision.Allow) guardDecision).getAllowedMessageIds();
-                notifier.removeStickyThread(thread);
-                Log.i(TAG, "Marking bounded subset as read for thread " + thread.getThreadId() + " (" + allowedIds.size() + " messages)");
-                List<MarkedMessageInfo> messageIds = SignalDatabase.threads().setReadByMessageIds(
-                    thread.getThreadId(),
-                    allowedIds,
-                    grant.getClearReactionsAndVotes());
-                long maxReceived = messageIds.stream().mapToLong(MarkedMessageInfo::getDateReceived).max().orElse(-1L);
-                boolean hasOlderExcluded = maxReceived >= 0L &&
-                    SignalDatabase.messages().hasUnreadExcludedMessageThrough(thread.getThreadId(), maxReceived, allowedIds);
-                if (hasOlderExcluded) {
-                  Log.i(TAG, "Skipping linked-device read sync for thread " + thread.getThreadId() + " to avoid widening across older excluded messages.");
-                  localOnlyReadMessages.addAll(messageIds);
-                } else {
-                  syncSafeMessages.addAll(messageIds);
-                }
-                processedThreads.add(thread);
-              } else {
-                Log.w(TAG, "Rejected mark-as-read for thread " + thread.getThreadId() + ": " + ((ActionExecutionDecision.Reject) guardDecision).getReason());
-              }
-            }
-
-            NotificationActionGuard.consumeGrant(actionToken);
-            if (!processedThreads.isEmpty()) {
-              NotificationCancellationHelper.cancel(context, notificationId);
-              process(syncSafeMessages, true);
-              process(localOnlyReadMessages, false);
-              processCallEvents(processedThreads, System.currentTimeMillis());
-            }
-            AppDependencies.getMessageNotifier().updateNotification(context);
-            return;
-          }
-
-          for (ConversationId thread : threads) {
-            notifier.removeStickyThread(thread);
-          }
-
-          NotificationCancellationHelper.cancel(context, notificationId);
-
-          List<MarkedMessageInfo> messageIdsCollection = new LinkedList<>();
-
-          for (ConversationId thread : threads) {
-            Log.i(TAG, "Marking as read: " + thread);
-            List<MarkedMessageInfo> messageIds = SignalDatabase.threads().setRead(thread);
-            messageIdsCollection.addAll(messageIds);
-          }
-
-          process(messageIdsCollection);
-          processCallEvents(threads, System.currentTimeMillis());
-
-          AppDependencies.getMessageNotifier().updateNotification(context);
-        } finally {
-          finisher.finish();
+        for (ConversationId thread : threads) {
+          Log.i(TAG, "Marking as read: " + thread);
+          List<MarkedMessageInfo> messageIds = SignalDatabase.threads().setRead(thread);
+          messageIdsCollection.addAll(messageIds);
         }
+
+        process(messageIdsCollection);
+        processCallEvents(threads, System.currentTimeMillis());
+
+        AppDependencies.getMessageNotifier().updateNotification(context);
+        finisher.finish();
       });
     }
   }

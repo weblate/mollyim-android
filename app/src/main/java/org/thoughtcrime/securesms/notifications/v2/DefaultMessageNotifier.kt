@@ -19,6 +19,7 @@ import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.ScreenLockController
 import org.thoughtcrime.securesms.database.SignalDatabase
 import org.thoughtcrime.securesms.dependencies.AppDependencies
+import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.notifications.MessageNotifier
 import org.thoughtcrime.securesms.notifications.MessageNotifier.ReminderReceiver
@@ -157,6 +158,17 @@ class DefaultMessageNotifier(context: Application) : MessageNotifier {
     defaultBubbleState: BubbleState,
     deferNewIncomingNotifications: Boolean = false
   ) {
+    if (!ConnectedDeviceNotificationBridge.canPublish()) {
+      NotificationActionGuard.invalidateAll()
+      stickyThreads.clear()
+      previousState = NotificationState.EMPTY
+      cancelDelayedNotifications()
+      clearReminderInternal(context)
+      ConnectedDeviceNotificationBridge.clearPublishedMessages(context)
+      updateBadge(context, 0)
+      return
+    }
+
     NotificationChannels.getInstance().ensureCustomChannelConsistency()
 
     if (!Recipient.isSelfSet) {
@@ -168,6 +180,14 @@ class DefaultMessageNotifier(context: Application) : MessageNotifier {
     val currentPrivacyPreference: NotificationPrivacyPreference = SignalStore.settings.messageNotificationsPrivacy
     val currentScreenLockState: Boolean = ScreenLockController.lockScreenAtStart
     val currentConnectedConfig = ConnectedDeviceNotificationBridge.currentConfigurationSnapshot(context)
+    // Independent reminders and story failures are outside the message group rebuilt below.
+    // On a cold start also remove any old ones if the current policy can hide their sender.
+    if (CollieFlags.androidAuto && currentConnectedConfig != previousConnectedConfig &&
+      (previousConnectedConfig != null || currentConnectedConfig.projectionState.requiresConnectedRestriction ||
+        currentScreenLockState || !currentPrivacyPreference.isDisplayContact || SignalStore.androidAuto.alwaysWithholdExcluded)
+    ) {
+      ConnectedDeviceNotificationBridge.clearPublishedMessages(context, includeGroup = false, includeDeliveryFailures = false)
+    }
     val notificationConfigurationChanged: Boolean = (
       currentLockStatus != previousLockedStatus ||
         currentPrivacyPreference != previousPrivacyPreference ||
@@ -248,9 +268,11 @@ class DefaultMessageNotifier(context: Application) : MessageNotifier {
       notificationConfigurationChanged = notificationConfigurationChanged,
       alertOverrides = alertOverrides,
       previousState = previousState,
-      lastThreadNotification = lastThreadNotification
+      lastThreadNotification = lastThreadNotification,
+      connectedConfig = currentConnectedConfig
     )
 
+    if (!currentConnectedConfig.isCurrent()) return
     previousState = state
     val updatedAt = System.currentTimeMillis()
     if (notifications.playedInChatSound || notifications.threadsWithNewAlerts.isNotEmpty()) {
@@ -282,7 +304,12 @@ class DefaultMessageNotifier(context: Application) : MessageNotifier {
   override fun clearNotifications(context: Context): Boolean {
     cancelDelayedNotifications()
     val activeNotifications = getDisplayedNotificationIds(context)
-    NotificationCancellationHelper.cancelAllMessageNotifications(context)
+    if (CollieFlags.androidAuto && KeyCachingService.isLocked()) {
+      // The passphrase lock shuts down the process. Include standalone notifications now.
+      ConnectedDeviceNotificationBridge.clearPublishedMessages(context)
+    } else {
+      NotificationCancellationHelper.cancelAllMessageNotifications(context)
+    }
     updateBadge(context, 0)
     clearReminderInternal(context)
     return activeNotifications.isNotEmpty()
@@ -299,7 +326,7 @@ class DefaultMessageNotifier(context: Application) : MessageNotifier {
   }
 
   private fun isLinkedDeviceRecentlyActive(): Boolean {
-    return System.currentTimeMillis() - SignalStore.misc.lastSyncMessageSeenTimeMs < DESKTOP_ACTIVITY_PERIOD
+    return ConnectedDeviceNotificationBridge.canPublish() && System.currentTimeMillis() - SignalStore.misc.lastSyncMessageSeenTimeMs < DESKTOP_ACTIVITY_PERIOD
   }
 
   private fun updateReminderTimestamps(context: Context, alertOverrides: Set<ConversationId>, threadsThatAlerted: Set<ConversationId>, updatedAt: Long) {

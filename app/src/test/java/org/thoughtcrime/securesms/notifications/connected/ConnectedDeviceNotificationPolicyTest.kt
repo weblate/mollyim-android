@@ -55,12 +55,9 @@ class ConnectedDeviceNotificationPolicyTest {
     isViewOnce: Boolean = false,
     isEphemeralEvent: Boolean = false,
     hasQuotedSensitiveContent: Boolean = false,
-    isReaction: Boolean = false,
     canReply: Boolean = true
   ) = MessagePolicyContext(
     id = id,
-    timestamp = 1_000L + id,
-    isReaction = isReaction,
     isDisappearingMessage = isDisappearingMessage,
     hasDisappearingExpiry = hasDisappearingExpiry,
     isViewOnce = isViewOnce,
@@ -139,6 +136,22 @@ class ConnectedDeviceNotificationPolicyTest {
     assertEquals(VisibleFields.NONE, decision.visibility)
     assertFalse(decision.allowReply)
     assertFalse(decision.allowMarkAsRead)
+  }
+
+  @Test
+  fun linkedRepliesNeedOptInOnlyWhereConnectedRestrictionsApply() {
+    val linked = consentedFullSettings(allowVoiceReplies = false).copy(hasLinkedDevices = true)
+    fun canReply(projection: ProjectionState, settings: ConnectedDevicePolicySettings = linked) =
+      ConnectedDeviceNotificationPolicy.evaluateConversation(
+        true, projection, false, false, GlobalNotificationPrivacy.ALL, settings, false, baseConversation(), listOf(msg(1))
+      ).allowReply
+
+    assertFalse(canReply(ProjectionState.CONNECTED))
+    assertFalse(canReply(ProjectionState.INDETERMINATE))
+    assertTrue(canReply(ProjectionState.DISCONNECTED))
+    assertTrue(canReply(ProjectionState.UNAVAILABLE))
+    assertFalse(canReply(ProjectionState.DISCONNECTED, linked.copy(alwaysWithholdExcluded = true)))
+    assertTrue(canReply(ProjectionState.CONNECTED, linked.copy(allowVoiceReplies = true)))
   }
 
   @Test
@@ -260,9 +273,7 @@ class ConnectedDeviceNotificationPolicyTest {
     assertEquals(listOf(1L, 7L), decision.eligibleItemIds)
     assertEquals(setOf(2L, 3L, 5L, 6L), decision.excludedItemIds)
     assertTrue(decision.localOnly)
-    // Excluded items exist in this thread while withholding is active, so both Mark as Read and
-    // Reply are omitted to prevent linked-device read sync / sent-message transcript widening.
-    assertFalse(decision.allowMarkAsRead)
+    assertTrue(decision.allowMarkAsRead)
     assertFalse(decision.allowReply)
   }
 
@@ -320,8 +331,7 @@ class ConnectedDeviceNotificationPolicyTest {
 
     assertEquals(VisibleFields.NONE, summary.visibility)
     assertFalse(summary.allowMarkAllAsRead)
-    assertEquals(listOf(1L), summary.eligibleThreadIds)
-    assertEquals(setOf(2L), summary.excludedThreadIds)
+    assertTrue(summary.localOnly)
   }
 
   @Test
@@ -491,7 +501,7 @@ class ConnectedDeviceNotificationPolicyTest {
   }
 
   @Test
-  fun olderExcludedMessageOmitsMarkAsReadAndMarksSummaryLocalOnly() {
+  fun olderHiddenMessageDoesNotBlockExactReadOrAllowSummaryBridging() {
     val mixedThread = ConnectedDeviceNotificationPolicy.evaluateConversation(
       flagEnabled = true,
       projectionState = ProjectionState.CONNECTED,
@@ -503,8 +513,8 @@ class ConnectedDeviceNotificationPolicyTest {
       conversation = baseConversation(threadId = 1L),
       items = listOf(msg(1L, isDisappearingMessage = true), msg(2L))
     )
-    assertTrue(mixedThread.hasExcludedAtOrBeforeEligible)
-    assertFalse(mixedThread.allowMarkAsRead)
+    assertEquals(listOf(2L), mixedThread.eligibleItemIds)
+    assertTrue(mixedThread.allowMarkAsRead)
     assertTrue(mixedThread.localOnly)
 
     val normalThread = ConnectedDeviceNotificationPolicy.evaluateConversation(
@@ -520,7 +530,7 @@ class ConnectedDeviceNotificationPolicyTest {
     )
     val summary = ConnectedDeviceNotificationPolicy.evaluateSummary(true, listOf(mixedThread, normalThread))
     assertTrue(summary.localOnly)
-    assertTrue(summary.hasAnyExcludedItems)
+    assertTrue(summary.allowMarkAllAsRead)
   }
 
   @Test
@@ -588,13 +598,54 @@ class ConnectedDeviceNotificationPolicyTest {
       NotificationActionGuard.validateWithoutConsuming(secondToken, NotificationActionKind.REPLY, conv, false, false, decision, rev, "aci-different", now)
     )
 
-    // Advancing monotonic clock past TTL expires the grant.
-    now += NotificationActionGuard.DEFAULT_GRANT_TTL_MS + 1L
+    // The deadline itself is already outside the allowed window.
+    now += NotificationActionGuard.DEFAULT_GRANT_TTL_MS
     assertFalse(NotificationActionGuard.hasLiveGrantFor(conv, now))
     assertEquals(
       ActionExecutionDecision.Reject(ActionRejectionReason.TOKEN_UNKNOWN_OR_EXPIRED),
       NotificationActionGuard.validateAndConsume(secondToken, NotificationActionKind.REPLY, conv, false, false, decision, rev, testAccount, now)
     )
+  }
+
+  @Test
+  fun replacingTheSummaryWithNoOfferedMessagesRetiresTheOldSnapshot() {
+    val conversation = ConversationId.forConversation(4)
+    val offered = mutableListOf(1L, 2L)
+    val summary = NotificationActionGuard.issueSummaryGrant(
+      NotificationActionKind.MARK_READ, mapOf(conversation to offered), accountIdentity = testAccount
+    )
+    offered += 3L
+    assertEquals(listOf(1L, 2L), NotificationActionGuard.peekGrant(summary)?.conversationsToMessageIds?.get(conversation))
+    assertNull(NotificationActionGuard.issueSummaryGrant(NotificationActionKind.MARK_READ, emptyMap(), accountIdentity = testAccount))
+    assertNull(NotificationActionGuard.peekGrant(summary))
+  }
+
+  @Test
+  fun readingBeforeVoiceReplyDoesNotConsumeTheIndependentReply() {
+    val conversation = ConversationId.forConversation(10)
+    val settings = consentedFullSettings()
+    val current = ConnectedDeviceNotificationPolicy.evaluateConversation(
+      true, ProjectionState.CONNECTED, false, false, GlobalNotificationPrivacy.ALL, settings, false, baseConversation(), listOf(msg(1))
+    )
+    val read = NotificationActionGuard.issueSingleConversationGrant(NotificationActionKind.MARK_READ, conversation, listOf(1L), accountIdentity = testAccount)
+    val reply = NotificationActionGuard.issueSingleConversationGrant(NotificationActionKind.REPLY, conversation, listOf(1L), accountIdentity = testAccount)
+    fun consume(token: String?, kind: NotificationActionKind) = NotificationActionGuard.validateAndConsume(
+      token, kind, conversation, false, false, current, currentAccountIdentity = testAccount
+    )
+    val allowed = ActionExecutionDecision.Allow(listOf(1L))
+    assertEquals(allowed, consume(read, NotificationActionKind.MARK_READ))
+    val newer = NotificationActionGuard.issueSingleConversationGrant(NotificationActionKind.REPLY, conversation, listOf(2L), accountIdentity = testAccount)
+    assertEquals(allowed, consume(reply, NotificationActionKind.REPLY))
+    assertTrue(consume(reply, NotificationActionKind.REPLY) is ActionExecutionDecision.Reject)
+    assertNotNull(NotificationActionGuard.peekGrant(newer))
+
+    var now = 1234L
+    NotificationActionGuard.resetForTesting { now }
+    val secondRead = NotificationActionGuard.issueSingleConversationGrant(NotificationActionKind.MARK_READ, conversation, listOf(1L), accountIdentity = testAccount)
+    val secondReply = NotificationActionGuard.issueSingleConversationGrant(NotificationActionKind.REPLY, conversation, listOf(1L), accountIdentity = testAccount)
+    assertEquals(allowed, consume(secondRead, NotificationActionKind.MARK_READ))
+    now += NotificationActionGuard.REPLY_AFTER_READ_MS
+    assertTrue(consume(secondReply, NotificationActionKind.REPLY) is ActionExecutionDecision.Reject)
   }
 
   @Test

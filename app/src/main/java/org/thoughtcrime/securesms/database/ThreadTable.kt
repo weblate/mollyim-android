@@ -681,12 +681,7 @@ class ThreadTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
    * Marks only the given [messageIds] in [threadId] as read, leaving any excluded or newly
    * arrived messages unread and preserving the thread's unread status when unread messages remain.
    */
-  @JvmOverloads
-  fun setReadByMessageIds(
-    threadId: Long,
-    messageIds: Collection<Long>,
-    clearReactionsAndVotes: Boolean = false
-  ): List<MarkedMessageInfo> {
+  fun setReadByMessageIds(threadId: Long, messageIds: Collection<Long>): List<MarkedMessageInfo> {
     if (messageIds.isEmpty()) {
       return emptyList()
     }
@@ -696,7 +691,8 @@ class ThreadTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
 
     writableDatabase.withinTransaction { db ->
       val previous = getRecipientIdAndRead(threadId)
-      messageRecords += messages.setMessagesReadByIds(threadId, messageIds, clearReactionsAndVotes)
+      messageRecords += messages.setMessagesReadByIds(threadId, messageIds)
+      if (messageRecords.isEmpty()) return@withinTransaction
 
       val unreadCount = messages.getUnreadCount(threadId)
       val unreadMentionsCount = messages.getUnreadMentionCount(threadId)
@@ -720,6 +716,7 @@ class ThreadTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
       }
     }
 
+    if (messageRecords.isEmpty()) return emptyList()
     notifyVerboseConversationListeners(setOf(threadId))
     notifyConversationListListeners()
 
@@ -727,7 +724,8 @@ class ThreadTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
       StorageSyncHelper.scheduleSyncForDataChange()
     }
 
-    return messageRecords
+    val releaseChannel = SignalStore.releaseChannel.releaseChannelRecipientId
+    return messageRecords.filterNot { it.syncMessageId.recipientId == releaseChannel }
   }
 
   fun setForcedUnread(threadIds: Collection<Long>) {

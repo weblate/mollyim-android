@@ -21,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -58,6 +59,7 @@ data class AndroidAutoSettingsState(
   val visibilityChoice: AndroidAutoVisibilityChoice = AndroidAutoVisibilityChoice.HIDE_DETAILS,
   val accountDisclosureConsent: Boolean = false,
   val allowVoiceReplies: Boolean = true,
+  val hasLinkedDevices: Boolean = false,
   val excludeDisappearing: Boolean = true,
   val excludeViewOnce: Boolean = true,
   val excludeArchived: Boolean = true,
@@ -76,6 +78,7 @@ object AndroidAutoSettingsTestTags {
   const val MODE_SENDER = "collie-android-auto-mode-sender"
   const val MODE_FULL = "collie-android-auto-mode-full"
   const val ALLOW_REPLIES = "collie-android-auto-allow-replies"
+  const val PRIVACY_OPTIONS = "collie-android-auto-privacy-options"
   const val EXCLUDE_DISAPPEARING = "collie-android-auto-exclude-disappearing"
   const val EXCLUDE_VIEW_ONCE = "collie-android-auto-exclude-view-once"
   const val EXCLUDE_ARCHIVED = "collie-android-auto-exclude-archived"
@@ -100,6 +103,7 @@ fun AndroidAutoSettingsScreen(
   onOpenCallSettings: () -> Unit,
   onBack: () -> Unit
 ) {
+  var privacyOptionsExpanded by rememberSaveable { mutableStateOf(false) }
   var pendingConsentChoice by remember { mutableStateOf<AndroidAutoVisibilityChoice?>(null) }
 
   pendingConsentChoice?.let { pendingChoice ->
@@ -127,7 +131,7 @@ fun AndroidAutoSettingsScreen(
 
   fun requestMode(choice: AndroidAutoVisibilityChoice) {
     if (choice == AndroidAutoVisibilityChoice.HIDE_DETAILS) {
-      onVisibilitySelected(choice, state.accountDisclosureConsent)
+      onVisibilitySelected(choice, false)
     } else if (state.accountDisclosureConsent) {
       onVisibilitySelected(choice, true)
     } else {
@@ -153,42 +157,9 @@ fun AndroidAutoSettingsScreen(
       modifier = Modifier.testTag(AndroidAutoSettingsTestTags.SCROLLER)
     ) {
       item {
-        OutlinedCard(
-          modifier = Modifier
-            .fillMaxWidth()
-            .horizontalGutters()
-            .padding(top = 12.dp, bottom = 8.dp)
-            .testTag(AndroidAutoSettingsTestTags.DISCLOSURE_CARD)
-        ) {
-          Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-          ) {
-            Text(
-              text = stringResource(R.string.AndroidAutoSettings__disclosure_title),
-              style = MaterialTheme.typography.titleSmall
-            )
-            Text(
-              text = stringResource(R.string.AndroidAutoSettings__disclosure_body),
-              style = MaterialTheme.typography.bodyMedium,
-              color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            TextButton(onClick = onOpenVoiceActivityControls) {
-              Text(
-                text = stringResource(R.string.AndroidAutoSettings__voice_activity_link),
-                textDecoration = TextDecoration.Underline
-              )
-            }
-          }
-        }
-      }
-
-      item {
         Rows.TextRow(
-          text = stringResource(R.string.AndroidAutoSettings__status_title),
-          label = statusLabel,
-          onClick = {},
-          enabled = false,
+          text = statusLabel,
+          label = stringResource(R.string.AndroidAutoSettings__status_summary),
           modifier = Modifier.testTag(AndroidAutoSettingsTestTags.STATUS_ROW)
         )
       }
@@ -232,90 +203,153 @@ fun AndroidAutoSettingsScreen(
         )
       }
 
-      item {
-        Rows.ToggleRow(
-          checked = state.allowVoiceReplies,
-          text = stringResource(R.string.AndroidAutoSettings__allow_voice_replies),
-          label = stringResource(R.string.AndroidAutoSettings__allow_voice_replies_summary),
-          enabled = state.visibilityChoice == AndroidAutoVisibilityChoice.NAME_AND_MESSAGE,
-          onCheckChanged = onAllowVoiceRepliesChanged,
-          modifier = Modifier.testTag(AndroidAutoSettingsTestTags.ALLOW_REPLIES)
-        )
+      if (state.visibilityChoice == AndroidAutoVisibilityChoice.NAME_AND_MESSAGE) {
+        item {
+          Rows.ToggleRow(
+            checked = state.allowVoiceReplies,
+            text = stringResource(R.string.AndroidAutoSettings__allow_voice_replies),
+            label = stringResource(
+              if (state.hasLinkedDevices) R.string.AndroidAutoSettings__linked_voice_replies_summary
+              else R.string.AndroidAutoSettings__allow_voice_replies_summary
+            ),
+            onCheckChanged = onAllowVoiceRepliesChanged,
+            modifier = Modifier.testTag(AndroidAutoSettingsTestTags.ALLOW_REPLIES)
+          )
+        }
       }
 
       item { Dividers.Default() }
 
       item {
-        Texts.SectionHeader(text = stringResource(R.string.AndroidAutoSettings__section_sensitive_content))
-      }
-
-      item {
-        Rows.ToggleRow(
-          checked = state.excludeDisappearing,
-          text = stringResource(R.string.AndroidAutoSettings__exclude_disappearing),
-          label = stringResource(R.string.AndroidAutoSettings__exclude_disappearing_summary),
-          onCheckChanged = onExcludeDisappearingChanged,
-          modifier = Modifier.testTag(AndroidAutoSettingsTestTags.EXCLUDE_DISAPPEARING)
+        val defaults = state.excludeDisappearing && state.excludeViewOnce && state.excludeArchived &&
+          state.excludeMessageRequests && !state.alwaysWithholdExcluded && state.suppressWatchBridgingForExcluded
+        Rows.TextRow(
+          text = stringResource(R.string.AndroidAutoSettings__privacy_options_title),
+          label = stringResource(
+            if (defaults) R.string.AndroidAutoSettings__privacy_options_default
+            else R.string.AndroidAutoSettings__privacy_options_custom
+          )
         )
+        OutlinedButton(
+          onClick = { privacyOptionsExpanded = !privacyOptionsExpanded },
+          modifier = Modifier
+            .horizontalGutters()
+            .padding(bottom = 8.dp)
+            .testTag(AndroidAutoSettingsTestTags.PRIVACY_OPTIONS)
+        ) {
+          Text(
+            text = stringResource(
+              if (privacyOptionsExpanded) R.string.AndroidAutoSettings__hide_privacy_options
+              else R.string.AndroidAutoSettings__show_privacy_options
+            )
+          )
+        }
+      }
+
+      if (privacyOptionsExpanded) {
+        item {
+          Texts.SectionHeader(text = stringResource(R.string.AndroidAutoSettings__section_sensitive_content))
+        }
+
+        item {
+          Rows.ToggleRow(
+            checked = state.excludeDisappearing,
+            text = stringResource(R.string.AndroidAutoSettings__exclude_disappearing),
+            label = stringResource(R.string.AndroidAutoSettings__exclude_disappearing_summary),
+            onCheckChanged = onExcludeDisappearingChanged,
+            modifier = Modifier.testTag(AndroidAutoSettingsTestTags.EXCLUDE_DISAPPEARING)
+          )
+        }
+
+        item {
+          Rows.ToggleRow(
+            checked = state.excludeViewOnce,
+            text = stringResource(R.string.AndroidAutoSettings__exclude_view_once),
+            label = stringResource(R.string.AndroidAutoSettings__exclude_view_once_summary),
+            onCheckChanged = onExcludeViewOnceChanged,
+            modifier = Modifier.testTag(AndroidAutoSettingsTestTags.EXCLUDE_VIEW_ONCE)
+          )
+        }
+
+        item {
+          Rows.ToggleRow(
+            checked = state.excludeArchived,
+            text = stringResource(R.string.AndroidAutoSettings__exclude_archived),
+            label = stringResource(R.string.AndroidAutoSettings__exclude_archived_summary),
+            onCheckChanged = onExcludeArchivedChanged,
+            modifier = Modifier.testTag(AndroidAutoSettingsTestTags.EXCLUDE_ARCHIVED)
+          )
+        }
+
+        item {
+          Rows.ToggleRow(
+            checked = state.excludeMessageRequests,
+            text = stringResource(R.string.AndroidAutoSettings__exclude_message_requests),
+            label = stringResource(R.string.AndroidAutoSettings__exclude_message_requests_summary),
+            onCheckChanged = onExcludeMessageRequestsChanged,
+            modifier = Modifier.testTag(AndroidAutoSettingsTestTags.EXCLUDE_REQUESTS)
+          )
+        }
+
+        item { Dividers.Default() }
+
+        item {
+          Texts.SectionHeader(text = stringResource(R.string.AndroidAutoSettings__section_timing_and_watches))
+        }
+
+        item {
+          Rows.ToggleRow(
+            checked = state.alwaysWithholdExcluded,
+            text = stringResource(R.string.AndroidAutoSettings__always_withhold),
+            label = stringResource(R.string.AndroidAutoSettings__always_withhold_summary),
+            onCheckChanged = onAlwaysWithholdChanged,
+            modifier = Modifier.testTag(AndroidAutoSettingsTestTags.ALWAYS_WITHHOLD)
+          )
+        }
+
+        item {
+          Rows.ToggleRow(
+            checked = state.suppressWatchBridgingForExcluded,
+            text = stringResource(R.string.AndroidAutoSettings__suppress_watch_bridging),
+            label = stringResource(R.string.AndroidAutoSettings__suppress_watch_bridging_summary),
+            onCheckChanged = onSuppressWatchBridgingChanged,
+            modifier = Modifier.testTag(AndroidAutoSettingsTestTags.SUPPRESS_WATCH)
+          )
+        }
+
+        item { Dividers.Default() }
       }
 
       item {
-        Rows.ToggleRow(
-          checked = state.excludeViewOnce,
-          text = stringResource(R.string.AndroidAutoSettings__exclude_view_once),
-          label = stringResource(R.string.AndroidAutoSettings__exclude_view_once_summary),
-          onCheckChanged = onExcludeViewOnceChanged,
-          modifier = Modifier.testTag(AndroidAutoSettingsTestTags.EXCLUDE_VIEW_ONCE)
-        )
+        OutlinedCard(
+          modifier = Modifier
+            .fillMaxWidth()
+            .horizontalGutters()
+            .padding(top = 12.dp, bottom = 8.dp)
+            .testTag(AndroidAutoSettingsTestTags.DISCLOSURE_CARD)
+        ) {
+          Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+          ) {
+            Text(
+              text = stringResource(R.string.AndroidAutoSettings__disclosure_title),
+              style = MaterialTheme.typography.titleSmall
+            )
+            Text(
+              text = stringResource(R.string.AndroidAutoSettings__disclosure_body),
+              style = MaterialTheme.typography.bodyMedium,
+              color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            TextButton(onClick = onOpenVoiceActivityControls) {
+              Text(
+                text = stringResource(R.string.AndroidAutoSettings__voice_activity_link),
+                textDecoration = TextDecoration.Underline
+              )
+            }
+          }
+        }
       }
-
-      item {
-        Rows.ToggleRow(
-          checked = state.excludeArchived,
-          text = stringResource(R.string.AndroidAutoSettings__exclude_archived),
-          label = stringResource(R.string.AndroidAutoSettings__exclude_archived_summary),
-          onCheckChanged = onExcludeArchivedChanged,
-          modifier = Modifier.testTag(AndroidAutoSettingsTestTags.EXCLUDE_ARCHIVED)
-        )
-      }
-
-      item {
-        Rows.ToggleRow(
-          checked = state.excludeMessageRequests,
-          text = stringResource(R.string.AndroidAutoSettings__exclude_message_requests),
-          label = stringResource(R.string.AndroidAutoSettings__exclude_message_requests_summary),
-          onCheckChanged = onExcludeMessageRequestsChanged,
-          modifier = Modifier.testTag(AndroidAutoSettingsTestTags.EXCLUDE_REQUESTS)
-        )
-      }
-
-      item { Dividers.Default() }
-
-      item {
-        Texts.SectionHeader(text = stringResource(R.string.AndroidAutoSettings__section_timing_and_watches))
-      }
-
-      item {
-        Rows.ToggleRow(
-          checked = state.alwaysWithholdExcluded,
-          text = stringResource(R.string.AndroidAutoSettings__always_withhold),
-          label = stringResource(R.string.AndroidAutoSettings__always_withhold_summary),
-          onCheckChanged = onAlwaysWithholdChanged,
-          modifier = Modifier.testTag(AndroidAutoSettingsTestTags.ALWAYS_WITHHOLD)
-        )
-      }
-
-      item {
-        Rows.ToggleRow(
-          checked = state.suppressWatchBridgingForExcluded,
-          text = stringResource(R.string.AndroidAutoSettings__suppress_watch_bridging),
-          label = stringResource(R.string.AndroidAutoSettings__suppress_watch_bridging_summary),
-          onCheckChanged = onSuppressWatchBridgingChanged,
-          modifier = Modifier.testTag(AndroidAutoSettingsTestTags.SUPPRESS_WATCH)
-        )
-      }
-
-      item { Dividers.Default() }
 
       item {
         Texts.SectionHeader(text = stringResource(R.string.AndroidAutoSettings__section_lock_and_calls))
@@ -324,18 +358,14 @@ fun AndroidAutoSettingsScreen(
       item {
         Rows.TextRow(
           text = stringResource(R.string.AndroidAutoSettings__locking_info_title),
-          label = stringResource(R.string.AndroidAutoSettings__locking_info_summary),
-          onClick = {},
-          enabled = false
+          label = stringResource(R.string.AndroidAutoSettings__locking_info_summary)
         )
       }
 
       item {
         Rows.TextRow(
           text = stringResource(R.string.AndroidAutoSettings__calls_info_title),
-          label = stringResource(R.string.AndroidAutoSettings__calls_info_summary),
-          onClick = {},
-          enabled = false
+          label = stringResource(R.string.AndroidAutoSettings__calls_info_summary)
         )
       }
 
@@ -356,9 +386,7 @@ fun AndroidAutoSettingsScreen(
       item {
         Rows.TextRow(
           text = stringResource(R.string.AndroidAutoSettings__sideload_note_title),
-          label = stringResource(R.string.AndroidAutoSettings__sideload_note_summary),
-          onClick = {},
-          enabled = false
+          label = stringResource(R.string.AndroidAutoSettings__sideload_note_summary)
         )
       }
     }

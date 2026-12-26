@@ -33,11 +33,10 @@ import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.notifications.NotificationChannels
 import org.thoughtcrime.securesms.notifications.NotificationIds
+import org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBatch
 import org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBridge
-import org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationPolicy
+import org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBridge.ConfigurationSnapshot
 import org.thoughtcrime.securesms.notifications.connected.NotificationActionGuard
-import org.thoughtcrime.securesms.notifications.connected.NotificationActionKind
-import org.thoughtcrime.securesms.notifications.connected.VisibleFields
 import org.thoughtcrime.securesms.recipients.Recipient
 import org.thoughtcrime.securesms.stories.my.MyStoriesActivity
 import org.thoughtcrime.securesms.util.BubbleUtil
@@ -70,13 +69,15 @@ object NotificationFactory {
     notificationConfigurationChanged: Boolean,
     alertOverrides: Set<ConversationId>,
     previousState: NotificationState,
-    lastThreadNotification: MutableMap<ConversationId, Long>
+    lastThreadNotification: MutableMap<ConversationId, Long>,
+    connectedConfig: ConfigurationSnapshot = ConnectedDeviceNotificationBridge.currentConfigurationSnapshot(context)
   ): Result {
-    if (state.isEmpty) {
-      Log.d(TAG, "State is empty, bailing")
+    if (state.isEmpty || !connectedConfig.isCurrent()) {
+      Log.d(TAG, "Nothing current to post")
       return Result(emptySet(), false)
     }
 
+    val batch = ConnectedDeviceNotificationBatch(context, connectedConfig)
     val nonVisibleThreadCount: Int = state.conversations.count { it.thread != visibleThread }
     val visibleConversation = state.conversations.find { it.thread == visibleThread }
     val playedInChatSound = visibleConversation != null && playInChatSound(context, visibleConversation, lastAudibleNotification)
@@ -89,7 +90,8 @@ object NotificationFactory {
         defaultBubbleState = defaultBubbleState,
         alertOverrides = alertOverrides,
         nonVisibleThreadCount = nonVisibleThreadCount,
-        lastThreadNotification = lastThreadNotification
+        lastThreadNotification = lastThreadNotification,
+        batch = batch
       )
     } else {
       notify24(
@@ -102,7 +104,8 @@ object NotificationFactory {
         alertOverrides = alertOverrides,
         nonVisibleThreadCount = nonVisibleThreadCount,
         previousState = previousState,
-        lastThreadNotification = lastThreadNotification
+        lastThreadNotification = lastThreadNotification,
+        batch = batch
       )
     }
     return Result(threadsWithNewAlerts, playedInChatSound)
@@ -117,7 +120,8 @@ object NotificationFactory {
     defaultBubbleState: BubbleUtil.BubbleState,
     alertOverrides: Set<ConversationId>,
     nonVisibleThreadCount: Int,
-    lastThreadNotification: MutableMap<ConversationId, Long>
+    lastThreadNotification: MutableMap<ConversationId, Long>,
+    batch: ConnectedDeviceNotificationBatch
   ): Set<ConversationId> {
     val threadsThatNewlyAlerted: MutableSet<ConversationId> = mutableSetOf()
 
@@ -130,9 +134,10 @@ object NotificationFactory {
 
         notifyForConversation(
           context = context,
-          conversation = conversation,
+          input = conversation,
           targetThread = targetThread,
           defaultBubbleState = defaultBubbleState,
+          batch = batch,
           shouldAlert = shouldAlert
         )
         if (conversation.getAlertItem() != null) {
@@ -142,7 +147,7 @@ object NotificationFactory {
     } else if (nonVisibleThreadCount > 1) {
       val nonVisibleConversations: List<NotificationConversation> = state.getNonVisibleConversation(visibleThread)
       threadsThatNewlyAlerted += nonVisibleConversations.filter { it.getAlertItem() != null }.map { it.thread }
-      notifySummary(context = context, state = state.copy(conversations = nonVisibleConversations))
+      notifySummary(context = context, batch = batch, input = state.copy(conversations = nonVisibleConversations))
     }
 
     return threadsThatNewlyAlerted
@@ -160,11 +165,13 @@ object NotificationFactory {
     alertOverrides: Set<ConversationId>,
     nonVisibleThreadCount: Int,
     previousState: NotificationState,
-    lastThreadNotification: MutableMap<ConversationId, Long>
+    lastThreadNotification: MutableMap<ConversationId, Long>,
+    batch: ConnectedDeviceNotificationBatch
   ): Set<ConversationId> {
     val threadsThatNewlyAlerted: MutableSet<ConversationId> = mutableSetOf()
 
-    state.getNonVisibleConversation(visibleThread).forEach { conversation ->
+    val enabledChildren = batch.enabledChildren(state.getNonVisibleConversation(visibleThread))
+    enabledChildren.forEach { conversation ->
       val needsGrantRefresh = CollieFlags.androidAuto && !NotificationActionGuard.hasLiveGrantFor(conversation.thread)
       if (notificationConfigurationChanged || needsGrantRefresh || conversation.hasNewNotifications() || alertOverrides.contains(conversation.thread) || !conversation.hasSameContent(previousState.getConversation(conversation.thread))) {
         if (conversation.getAlertItem() != null) {
@@ -184,9 +191,10 @@ object NotificationFactory {
 
           notifyForConversation(
             context = context,
-            conversation = conversation,
+            input = conversation,
             targetThread = targetThread,
             defaultBubbleState = defaultBubbleState,
+            batch = batch,
             shouldAlert = shouldAlert
           )
         } catch (e: SecurityException) {
@@ -196,7 +204,7 @@ object NotificationFactory {
     }
 
     if (nonVisibleThreadCount > 1 || ServiceUtil.getNotificationManager(context).isDisplayingSummaryNotification()) {
-      notifySummary(context = context, state = state.copy(conversations = state.getNonVisibleConversation(visibleThread)))
+      notifySummary(context = context, batch = batch, input = state.copy(conversations = enabledChildren))
     }
 
     return threadsThatNewlyAlerted
@@ -218,90 +226,18 @@ object NotificationFactory {
   @WorkerThread
   private fun notifyForConversation(
     context: Context,
-    conversation: NotificationConversation,
+    input: NotificationConversation,
     targetThread: ConversationId?,
     defaultBubbleState: BubbleUtil.BubbleState,
+    batch: ConnectedDeviceNotificationBatch,
     shouldAlert: Boolean
   ) {
-    if (conversation.notificationItems.isEmpty()) {
-      return
-    }
+    if (input.notificationItems.isEmpty() || !batch.config.isCurrent()) return
 
-    val notificationId: Int = if (Build.VERSION.SDK_INT < 24) NotificationIds.MESSAGE_SUMMARY else conversation.notificationId
-
-    val decision = if (CollieFlags.androidAuto) {
-      ConnectedDeviceNotificationBridge.evaluateConversation(context, conversation)
-    } else {
-      null
-    }
-
-    if (decision != null) {
-      if (decision.suppressCompletely) {
-        NotificationActionGuard.retireForConversation(conversation.thread)
-        NotificationManagerCompat.from(context).cancel(notificationId)
-        return
-      }
-      if (decision.policyApplied && !decision.visibility.showsMessage) {
-        NotificationActionGuard.retireForConversation(conversation.thread)
-        val reduced = ConnectedDeviceNotificationBridge.buildReducedConversationNotification(
-          context = context,
-          conversation = conversation,
-          decision = decision,
-          shouldAlert = shouldAlert
-        )
-        NotificationManagerCompat.from(context).safelyNotify(conversation.recipient, notificationId, reduced)
-        return
-      }
-    }
-
-    val effectiveConversation = if (decision != null && decision.hasExclusions && decision.eligibleItemIds.isNotEmpty()) {
-      val allowedIds = decision.eligibleItemIds.toSet()
-      val filteredItems = conversation.notificationItems.filter { it.id in allowedIds }
-      if (filteredItems.isEmpty()) {
-        NotificationActionGuard.retireForConversation(conversation.thread)
-        val reduced = ConnectedDeviceNotificationBridge.buildReducedConversationNotification(
-          context = context,
-          conversation = conversation,
-          decision = decision.copy(visibility = VisibleFields.NONE),
-          shouldAlert = shouldAlert
-        )
-        NotificationManagerCompat.from(context).safelyNotify(conversation.recipient, notificationId, reduced)
-        return
-      }
-      conversation.copy(notificationItems = filteredItems)
-    } else {
-      conversation
-    }
-
-    val markReadToken = if (decision != null && decision.allowMarkAsRead) {
-      NotificationActionGuard.issueSingleConversationGrant(
-        kind = NotificationActionKind.MARK_READ,
-        conversationId = effectiveConversation.thread,
-        eligibleMessageIds = decision.eligibleItemIds,
-        clearReactionsAndVotes = false
-      )
-    } else {
-      if (decision != null) {
-        NotificationActionGuard.retireForConversation(effectiveConversation.thread, NotificationActionKind.MARK_READ)
-      }
-      null
-    }
-
-    val replyToken = if (decision != null && decision.allowReply) {
-      NotificationActionGuard.issueSingleConversationGrant(
-        kind = NotificationActionKind.REPLY,
-        conversationId = effectiveConversation.thread,
-        eligibleMessageIds = decision.eligibleItemIds,
-        clearReactionsAndVotes = false
-      )
-    } else {
-      if (decision != null) {
-        NotificationActionGuard.retireForConversation(effectiveConversation.thread, NotificationActionKind.REPLY)
-      }
-      null
-    }
-
-    val builder: NotificationBuilder = NotificationBuilder.create(context)
+    val notificationId: Int = if (Build.VERSION.SDK_INT < 24) NotificationIds.MESSAGE_SUMMARY else input.notificationId
+    val post = batch.conversation(input, shouldAlert)
+    val conversation = post.content ?: return postRestricted(context, input.recipient, notificationId, post.reduced, batch.config)
+    val builder: NotificationBuilder = NotificationBuilder.create(context, post.markReadToken, post.replyToken)
 
     builder.apply {
       setSmallIcon(R.drawable.ic_notification)
@@ -309,132 +245,48 @@ object NotificationFactory {
       setCategory(NotificationCompat.CATEGORY_MESSAGE)
       setGroup(DefaultMessageNotifier.NOTIFICATION_GROUP)
       setGroupAlertBehavior(NotificationCompat.GROUP_ALERT_CHILDREN)
-      setChannelId(effectiveConversation.getChannelId())
-      setContentTitle(effectiveConversation.getContentTitle(context))
-      setLargeIcon(effectiveConversation.getContactLargeIcon(context).toLargeBitmap(context))
-      addPerson(effectiveConversation.recipient)
+      setChannelId(conversation.getChannelId())
+      setContentTitle(conversation.getContentTitle(context))
+      setLargeIcon(conversation.getContactLargeIcon(context).toLargeBitmap(context))
+      addPerson(conversation.recipient)
 
-      if (effectiveConversation.thread.groupStoryId == null) {
-        setShortcutId(ConversationUtil.getShortcutId(effectiveConversation.recipient))
-        setLocusId(ConversationUtil.getShortcutId(effectiveConversation.recipient))
+      if (conversation.thread.groupStoryId == null) {
+        setShortcutId(ConversationUtil.getShortcutId(conversation.recipient))
+        setLocusId(ConversationUtil.getShortcutId(conversation.recipient))
       }
 
-      setContentInfo(effectiveConversation.messageCount.toString())
-      setNumber(effectiveConversation.messageCount)
-      setContentText(effectiveConversation.getContentText(context))
-      setContentIntent(effectiveConversation.getPendingIntent(context))
-      setDeleteIntent(effectiveConversation.getDeleteIntent(context))
-      setSortKey(effectiveConversation.sortKey.toString())
-      setWhen(effectiveConversation)
-      addReplyActions(
-        conversation = effectiveConversation,
-        allowReply = decision?.allowReply ?: true,
-        allowMarkAsRead = decision?.allowMarkAsRead ?: true,
-        markReadToken = markReadToken,
-        replyToken = replyToken
-      )
+      setContentInfo(conversation.messageCount.toString())
+      setNumber(conversation.messageCount)
+      setContentText(conversation.getContentText(context))
+      setContentIntent(conversation.getPendingIntent(context))
+      setDeleteIntent(conversation.getDeleteIntent(context))
+      setSortKey(conversation.sortKey.toString())
+      setWhen(conversation)
+      addReplyActions(conversation)
       setOnlyAlertOnce(!shouldAlert)
       setSilent(!shouldAlert)
-      setLocalOnly(decision?.localOnly ?: false)
-      addMessages(effectiveConversation)
+      setLocalOnly(post.localOnly)
+      addMessages(conversation)
       setPriority(SignalStore.settings.messageNotificationPriority)
       setLights()
-      setAlarms(effectiveConversation.recipient)
-      setTicker(effectiveConversation.mostRecentNotification.getStyledPrimaryText(context, true))
-      setBubbleMetadata(effectiveConversation, if (targetThread == effectiveConversation.thread) defaultBubbleState else BubbleUtil.BubbleState.HIDDEN)
+      setAlarms(conversation.recipient)
+      setTicker(conversation.mostRecentNotification.getStyledPrimaryText(context, true))
+      setBubbleMetadata(conversation, if (targetThread == conversation.thread) defaultBubbleState else BubbleUtil.BubbleState.HIDDEN)
     }
 
-    if (effectiveConversation.isOnlyContactJoinedEvent) {
-      builder.addTurnOffJoinedNotificationsAction(effectiveConversation.getTurnOffJoinedNotificationsIntent(context))
+    if (conversation.isOnlyContactJoinedEvent) {
+      builder.addTurnOffJoinedNotificationsAction(conversation.getTurnOffJoinedNotificationsIntent(context))
     }
 
-    NotificationManagerCompat.from(context).safelyNotify(effectiveConversation.recipient, notificationId, builder.build())
+    NotificationManagerCompat.from(context).safelyNotify(conversation.recipient, notificationId, builder.build(), batch.config)
   }
 
-  private fun notifySummary(context: Context, state: NotificationState) {
-    if (state.messageCount == 0) {
-      return
-    }
-
-    val hasNewAlerts: Boolean = state.conversations.any { it.getAlertItem() != null }
-
-    val summaryDecision = if (CollieFlags.androidAuto) {
-      val pairedDecisions = state.conversations.map { it to ConnectedDeviceNotificationBridge.evaluateConversation(context, it) }
-      val summary = ConnectedDeviceNotificationPolicy.evaluateSummary(flagEnabled = true, decisions = pairedDecisions.map { it.second })
-      Pair(summary, pairedDecisions)
-    } else {
-      null
-    }
-
-    if (summaryDecision != null) {
-      val (summary, _) = summaryDecision
-      if (summary.suppressCompletely) {
-        NotificationActionGuard.retireSummary()
-        NotificationManagerCompat.from(context).cancel(NotificationIds.MESSAGE_SUMMARY)
-        return
-      }
-      if (summary.policyApplied && !summary.visibility.showsMessage) {
-        NotificationActionGuard.retireSummary()
-        val reduced = ConnectedDeviceNotificationBridge.buildReducedSummaryNotification(
-          context = context,
-          state = state,
-          decision = summary,
-          hasNewAlerts = hasNewAlerts
-        )
-        NotificationManagerCompat.from(context).safelyNotify(null, NotificationIds.MESSAGE_SUMMARY, reduced)
-        return
-      }
-    }
-
-    val effectiveState = if (summaryDecision != null && (summaryDecision.first.excludedThreadIds.isNotEmpty() || summaryDecision.first.hasAnyExcludedItems)) {
-      val decisionsByConversation = summaryDecision.second.associate { (conv, dec) -> conv.thread to dec }
-      val filteredConvs = state.conversations.mapNotNull { conv ->
-        val d = decisionsByConversation[conv.thread] ?: return@mapNotNull conv
-        if (d.suppressCompletely || !d.visibility.showsMessage) {
-          return@mapNotNull null
-        }
-        if (d.hasExclusions) {
-          val allowedIds = d.eligibleItemIds.toSet()
-          val keptItems = conv.notificationItems.filter { it.id in allowedIds }
-          if (keptItems.isEmpty()) null else conv.copy(notificationItems = keptItems)
-        } else {
-          conv
-        }
-      }
-      if (filteredConvs.isEmpty()) {
-        NotificationActionGuard.retireSummary()
-        val reduced = ConnectedDeviceNotificationBridge.buildReducedSummaryNotification(
-          context = context,
-          state = state,
-          decision = summaryDecision.first.copy(visibility = VisibleFields.NONE),
-          hasNewAlerts = hasNewAlerts
-        )
-        NotificationManagerCompat.from(context).safelyNotify(null, NotificationIds.MESSAGE_SUMMARY, reduced)
-        return
-      }
-      state.copy(conversations = filteredConvs)
-    } else {
-      state
-    }
-
-    val summaryMarkReadToken = if (summaryDecision != null && summaryDecision.first.allowMarkAllAsRead) {
-      val allowedConvs = effectiveState.conversations.map { it.thread }.toSet()
-      val convToIds = summaryDecision.second
-        .filter { (conv, d) -> conv.thread in allowedConvs && d.allowMarkAsRead && d.eligibleItemIds.isNotEmpty() }
-        .associate { (conv, d) -> conv.thread to d.eligibleItemIds }
-      NotificationActionGuard.issueSummaryGrant(
-        kind = NotificationActionKind.MARK_READ,
-        conversationsToMessageIds = convToIds,
-        clearReactionsAndVotes = false
-      )
-    } else {
-      if (summaryDecision != null) {
-        NotificationActionGuard.retireSummary()
-      }
-      null
-    }
-
-    val builder: NotificationBuilder = NotificationBuilder.create(context)
+  private fun notifySummary(context: Context, input: NotificationState, batch: ConnectedDeviceNotificationBatch) {
+    if (!batch.config.isCurrent() || (input.isEmpty && !CollieFlags.androidAuto)) return
+    val hasNewAlerts: Boolean = input.conversations.any { it.getAlertItem() != null }
+    val post = batch.summary(input, hasNewAlerts)
+    val state = post.content ?: return postRestricted(context, null, NotificationIds.MESSAGE_SUMMARY, post.reduced, batch.config)
+    val builder: NotificationBuilder = NotificationBuilder.create(context, post.markReadToken)
 
     builder.apply {
       setSmallIcon(R.drawable.ic_notification)
@@ -442,31 +294,29 @@ object NotificationFactory {
       setCategory(NotificationCompat.CATEGORY_MESSAGE)
       setGroup(DefaultMessageNotifier.NOTIFICATION_GROUP)
       setGroupAlertBehavior(NotificationCompat.GROUP_ALERT_CHILDREN)
-      setChannelId(effectiveState.getSummaryChannelId())
+      setChannelId(state.getSummaryChannelId())
       setContentTitle(context.getString(R.string.app_name))
       setContentIntent(NotificationPendingIntentHelper.getActivity(context, 0, MainActivity.clearTop(context), PendingIntentFlags.mutable()))
       setGroupSummary(true)
-      setSubText(context.buildSummaryString(effectiveState.messageCount, effectiveState.threadCount))
-      setContentInfo(effectiveState.messageCount.toString())
-      setNumber(effectiveState.messageCount)
-      setSummaryContentText(effectiveState.mostRecentSender)
-      setDeleteIntent(effectiveState.getDeleteIntent(context))
-      setWhen(effectiveState.mostRecentNotification)
-      if (summaryDecision == null || summaryDecision.first.allowMarkAllAsRead) {
-        addMarkAsReadAction(effectiveState, summaryMarkReadToken)
-      }
-      addMessages(effectiveState)
+      setSubText(context.buildSummaryString(state.messageCount, state.threadCount))
+      setContentInfo(state.messageCount.toString())
+      setNumber(state.messageCount)
+      setSummaryContentText(state.mostRecentSender)
+      setDeleteIntent(state.getDeleteIntent(context))
+      setWhen(state.mostRecentNotification)
+      addMarkAsReadAction(state)
+      addMessages(state)
       setOnlyAlertOnce(!hasNewAlerts)
       setSilent(!hasNewAlerts)
-      setLocalOnly(summaryDecision?.first?.localOnly ?: false)
+      setLocalOnly(post.localOnly)
       setPriority(SignalStore.settings.messageNotificationPriority)
       setLights()
-      setAlarms(effectiveState.mostRecentSender)
-      setTicker(effectiveState.mostRecentNotification?.getStyledPrimaryText(context, true))
+      setAlarms(state.mostRecentSender)
+      setTicker(state.mostRecentNotification?.getStyledPrimaryText(context, true))
     }
 
     Log.d(TAG, "showing summary notification")
-    NotificationManagerCompat.from(context).safelyNotify(null, NotificationIds.MESSAGE_SUMMARY, builder.build())
+    NotificationManagerCompat.from(context).safelyNotify(null, NotificationIds.MESSAGE_SUMMARY, builder.build(), batch.config)
   }
 
   private fun Context.buildSummaryString(messageCount: Int, threadCount: Int): String {
@@ -561,9 +411,15 @@ object NotificationFactory {
   }
 
   fun notifyStoryDeliveryFailed(context: Context, recipient: Recipient, thread: ConversationId) {
+    if (!ConnectedDeviceNotificationBridge.canPublish()) return
     val intent = Intent(context, MyStoriesActivity::class.java).makeUniqueToPreventMerging()
+    val configuration = ConnectedDeviceNotificationBridge.currentConfigurationSnapshot(context)
+    if (!configuration.isCurrent()) return
+    val decision = if (CollieFlags.androidAuto) ConnectedDeviceNotificationBridge.evaluateUnreadReminder(configuration.projectionState, thread.threadId, recipient) else null
+    if (decision?.suppressCompletely == true) return
+    val showContact = SignalStore.settings.messageNotificationsPrivacy.isDisplayContact && decision?.visibility?.showsSender != false
 
-    val contentTitle = if (SignalStore.settings.messageNotificationsPrivacy.isDisplayContact) {
+    val contentTitle = if (showContact) {
       if (recipient.isGroup) {
         context.getString(R.string.MessageNotifier_group_story_title, recipient.getDisplayName(context))
       } else {
@@ -573,7 +429,7 @@ object NotificationFactory {
       context.getString(R.string.SingleRecipientNotificationBuilder_signal)
     }
 
-    val largeIcon = if (SignalStore.settings.messageNotificationsPrivacy.isDisplayContact) {
+    val largeIcon = if (showContact) {
       if (recipient.isMyStory) {
         Recipient.self().getContactDrawable(context)
       } else {
@@ -589,6 +445,7 @@ object NotificationFactory {
       setSmallIcon(R.drawable.ic_notification)
       setLargeIcon(largeIcon)
       setContentTitle(contentTitle)
+      setLocalOnly(decision?.localOnly ?: false)
       setContentText(String.format("%s %s", EmojiStrings.FAILED_STORY, context.getString(R.string.MessageNotifier_story_delivery_failed)))
       setTicker(context.getString(R.string.MessageNotifier_story_delivery_failed))
       setContentIntent(NotificationPendingIntentHelper.getActivity(context, 0, intent, PendingIntentFlags.mutable()))
@@ -597,7 +454,9 @@ object NotificationFactory {
       setChannelId(NotificationChannels.getInstance().FAILURES)
     }
 
-    NotificationManagerCompat.from(context).safelyNotify(recipient, NotificationIds.getNotificationIdForMessageDeliveryFailed(thread), builder.build())
+    val notification = builder.build()
+    if (CollieFlags.androidAuto) notification.extras.putBoolean(ConnectedDeviceNotificationBridge.EXTRA_STORY_FAILURE, true)
+    NotificationManagerCompat.from(context).safelyNotify(recipient, NotificationIds.getNotificationIdForMessageDeliveryFailed(thread), notification, configuration)
   }
 
   fun notifyProofRequired(context: Context, recipient: Recipient, thread: ConversationId, visibleThread: ConversationId?) {
@@ -633,6 +492,7 @@ object NotificationFactory {
   @WorkerThread
   @JvmStatic
   fun notifyToBubbleConversation(context: Context, recipient: Recipient, threadId: Long) {
+    if (!ConnectedDeviceNotificationBridge.canPublish()) return
     val builder: NotificationBuilder = NotificationBuilder.create(context)
 
     val conversation = NotificationConversation(
@@ -646,29 +506,9 @@ object NotificationFactory {
       )
     )
 
-    val bubbleDecision = if (CollieFlags.androidAuto) {
-      ConnectedDeviceNotificationBridge.evaluateConversation(context, conversation)
-    } else {
-      null
-    }
-
-    if (bubbleDecision != null) {
-      if (bubbleDecision.suppressCompletely) {
-        NotificationActionGuard.retireForConversation(conversation.thread)
-        return
-      }
-      if (bubbleDecision.policyApplied && !bubbleDecision.visibility.showsMessage) {
-        NotificationActionGuard.retireForConversation(conversation.thread)
-        val reduced = ConnectedDeviceNotificationBridge.buildReducedConversationNotification(
-          context = context,
-          conversation = conversation,
-          decision = bubbleDecision,
-          shouldAlert = false
-        )
-        NotificationManagerCompat.from(context).safelyNotify(recipient, conversation.notificationId, reduced)
-        return
-      }
-    }
+    val connectedConfig = ConnectedDeviceNotificationBridge.currentConfigurationSnapshot(context)
+    val post = ConnectedDeviceNotificationBatch(context, connectedConfig).conversation(conversation, shouldAlert = false, bubbleOnly = true)
+    if (post.content == null) return postRestricted(context, recipient, conversation.notificationId, post.reduced, connectedConfig)
 
     builder.apply {
       setSmallIcon(R.drawable.ic_notification)
@@ -681,18 +521,36 @@ object NotificationFactory {
       addPerson(conversation.recipient)
       setShortcutId(ConversationUtil.getShortcutId(conversation.recipient))
       setLocusId(ConversationUtil.getShortcutId(conversation.recipient))
-      setLocalOnly(bubbleDecision?.localOnly ?: false)
+      setLocalOnly(post.localOnly)
       addMessages(conversation)
       setBubbleMetadata(conversation, BubbleUtil.BubbleState.SHOWN)
     }
 
     Log.d(TAG, "Posting Notification for requested bubble")
-    NotificationManagerCompat.from(context).safelyNotify(recipient, conversation.notificationId, builder.build())
+    NotificationManagerCompat.from(context).safelyNotify(recipient, conversation.notificationId, builder.build(), connectedConfig)
   }
 
-  private fun NotificationManagerCompat.safelyNotify(threadRecipient: Recipient?, notificationId: Int, notification: Notification) {
+  private fun postRestricted(context: Context, recipient: Recipient?, id: Int, reduced: Notification?, config: ConfigurationSnapshot) {
+    val manager = NotificationManagerCompat.from(context)
+    if (reduced == null) manager.cancel(id) else manager.safelyNotify(recipient, id, reduced, config)
+  }
+
+  private fun NotificationManagerCompat.safelyNotify(
+    threadRecipient: Recipient?,
+    notificationId: Int,
+    notification: Notification,
+    connectedConfig: ConfigurationSnapshot? = null
+  ) {
+    if (connectedConfig?.isCurrent() == false || !ConnectedDeviceNotificationBridge.canPublish()) {
+      cancel(notificationId)
+      return
+    }
     try {
       notify(notificationId, notification)
+      if (connectedConfig?.isCurrent() == false || !ConnectedDeviceNotificationBridge.canPublish()) {
+        cancel(notificationId)
+        return
+      }
       Log.internal().i(TAG, "Posted notification: $notification")
     } catch (e: SecurityException) {
       Log.w(TAG, "Security exception when posting notification, clearing ringtone", e)

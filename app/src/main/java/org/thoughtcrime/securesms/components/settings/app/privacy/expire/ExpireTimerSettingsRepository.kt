@@ -21,11 +21,13 @@ import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.groups.GroupManager
 import org.thoughtcrime.securesms.groups.ui.GroupChangeFailureReason
 import org.thoughtcrime.securesms.groups.ui.GroupErrors
+import org.thoughtcrime.securesms.keyvalue.AndroidAutoValues
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.mms.OutgoingMessage
 import org.thoughtcrime.securesms.recipients.Recipient
 import org.thoughtcrime.securesms.sms.MessageSender
 import org.thoughtcrime.securesms.storage.StorageSyncHelper
+import org.thoughtcrime.securesms.util.ConversationUtil
 import java.io.IOException
 
 /**
@@ -56,6 +58,11 @@ object ExpireTimerSettingsRepository {
     if (!CollieFlags.localDisappearingMessages) return@withContext
     SignalStore.settings.setLocalExpireTimerOverride(recipientId.toLong(), seconds.coerceAtLeast(0))
     Recipient.live(recipientId).refresh()
+    if (CollieFlags.androidAuto && SignalStore.androidAuto.excludeDisappearing) {
+      AndroidAutoValues.bumpPolicyRevision()
+      AppDependencies.messageNotifier.updateNotification(AppDependencies.application)
+      ConversationUtil.refreshRecipientShortcuts()
+    }
   }
 
   /** Whether the user is allowed to edit the shared chat timer for [recipientId]. */

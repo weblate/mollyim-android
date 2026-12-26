@@ -9,6 +9,7 @@ import org.signal.storage.keyvalue.KeyValueStore
 import org.signal.storage.keyvalue.SignalStoreValues
 import org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceExposureMode
 import org.thoughtcrime.securesms.notifications.connected.ConnectedDevicePolicySettings
+import org.thoughtcrime.securesms.service.KeyCachingService
 import java.util.concurrent.atomic.AtomicLong
 
 /**
@@ -21,6 +22,7 @@ class AndroidAutoValues(store: KeyValueStore) : SignalStoreValues(store) {
   companion object {
     internal const val CONNECTED_MODE = "collie.android_auto.connected_mode"
     internal const val ALLOW_VOICE_REPLIES = "collie.android_auto.allow_voice_replies"
+    internal const val LINKED_REPLY_CONSENT = "collie.android_auto.linked_reply_consent"
     internal const val ALWAYS_WITHHOLD_EXCLUDED = "collie.android_auto.always_withhold_excluded"
     internal const val SUPPRESS_WATCH_BRIDGING_FOR_EXCLUDED = "collie.android_auto.suppress_watch_bridging_for_excluded"
     internal const val EXCLUDE_DISAPPEARING = "collie.android_auto.exclude_disappearing"
@@ -41,8 +43,10 @@ class AndroidAutoValues(store: KeyValueStore) : SignalStoreValues(store) {
 
     @JvmStatic
     fun currentAccountIdentity(): String? {
-      if (!SignalStore.isInitialized) return null
-      return SignalStore.account.aci?.toString()
+      if (KeyCachingService.isLocked() || !SignalStore.isInitialized) return null
+      val account = SignalStore.account
+      if (!account.isRegistered || account.isUnauthorizedReceived) return null
+      return account.aci?.toString()
     }
   }
 
@@ -57,12 +61,21 @@ class AndroidAutoValues(store: KeyValueStore) : SignalStoreValues(store) {
       bumpPolicyRevision()
     }
 
-  var allowVoiceReplies: Boolean
-    get() = getBoolean(ALLOW_VOICE_REPLIES, true)
-    set(value) {
-      putBoolean(ALLOW_VOICE_REPLIES, value)
-      bumpPolicyRevision()
-    }
+  // The phone's ordinary preference must not silently opt a newly linked account into
+  // a transcript that marks the entire chat read on another device.
+  fun voiceRepliesAllowed(linked: Boolean, accountIdentity: String? = currentAccountIdentity()): Boolean =
+    getBoolean(ALLOW_VOICE_REPLIES, true) &&
+      (!linked || (hasAccountDisclosureConsentFor(accountIdentity) && getBoolean(LINKED_REPLY_CONSENT, false)))
+
+  fun setVoiceReplies(allowed: Boolean, linkedWarningShown: Boolean) {
+    val consent = allowed && linkedWarningShown && accountDisclosureConsent && SignalStore.account.isMultiDevice &&
+      connectedMode == ConnectedDeviceExposureMode.NAME_AND_MESSAGE
+    store.beginWrite()
+      .putBoolean(ALLOW_VOICE_REPLIES, allowed)
+      .putBoolean(LINKED_REPLY_CONSENT, consent)
+      .apply()
+    bumpPolicyRevision()
+  }
 
   var alwaysWithholdExcluded: Boolean
     get() = getBoolean(ALWAYS_WITHHOLD_EXCLUDED, false)
@@ -124,13 +137,19 @@ class AndroidAutoValues(store: KeyValueStore) : SignalStoreValues(store) {
   }
 
   fun setAccountDisclosureConsent(consented: Boolean, accountIdentity: String?) {
-    if (consented && !accountIdentity.isNullOrBlank()) {
-      putBoolean(ACCOUNT_DISCLOSURE_CONSENT, true)
-      putString(ACCOUNT_DISCLOSURE_CONSENT_ACCOUNT, accountIdentity)
-    } else {
-      putBoolean(ACCOUNT_DISCLOSURE_CONSENT, false)
-      putString(ACCOUNT_DISCLOSURE_CONSENT_ACCOUNT, "")
-    }
+    setDisclosure(connectedMode, consented, accountIdentity)
+  }
+
+  fun setDisclosure(mode: ConnectedDeviceExposureMode, consented: Boolean, accountIdentity: String? = currentAccountIdentity()) {
+    val allowed = consented && !accountIdentity.isNullOrBlank()
+    val retainLinkedConsent = allowed && mode == ConnectedDeviceExposureMode.NAME_AND_MESSAGE &&
+      hasAccountDisclosureConsentFor(accountIdentity) && getBoolean(LINKED_REPLY_CONSENT, false)
+    store.beginWrite()
+      .putBoolean(LINKED_REPLY_CONSENT, retainLinkedConsent)
+      .putString(CONNECTED_MODE, mode.storageKey)
+      .putBoolean(ACCOUNT_DISCLOSURE_CONSENT, allowed)
+      .putString(ACCOUNT_DISCLOSURE_CONSENT_ACCOUNT, if (allowed) accountIdentity else "")
+      .apply()
     bumpPolicyRevision()
   }
 
@@ -139,9 +158,11 @@ class AndroidAutoValues(store: KeyValueStore) : SignalStoreValues(store) {
   }
 
   fun snapshot(accountIdentity: String? = currentAccountIdentity()): ConnectedDevicePolicySettings {
+    val linked = SignalStore.account.isMultiDevice
     return ConnectedDevicePolicySettings(
       connectedMode = connectedMode,
-      allowVoiceReplies = allowVoiceReplies,
+      allowVoiceReplies = voiceRepliesAllowed(linked, accountIdentity),
+      hasLinkedDevices = linked,
       alwaysWithholdExcluded = alwaysWithholdExcluded,
       suppressWatchBridgingForExcluded = suppressWatchBridgingForExcluded,
       excludeDisappearing = excludeDisappearing,

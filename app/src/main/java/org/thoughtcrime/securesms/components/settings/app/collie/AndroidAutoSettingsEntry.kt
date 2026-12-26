@@ -12,6 +12,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.signal.appsettings.collie.AndroidAutoConnectionStatus
@@ -40,11 +43,14 @@ fun AndroidAutoSettingsEntry(parentEventEmitter: (AppSettingsNavigationEvent) ->
 
   fun buildState(status: AndroidAutoConnectionStatus): AndroidAutoSettingsState {
     val store = SignalStore.androidAuto
+    val consented = store.accountDisclosureConsent
+    val linked = SignalStore.account.isMultiDevice
     return AndroidAutoSettingsState(
       connectionStatus = status,
-      visibilityChoice = store.connectedMode.toUiChoice(),
-      accountDisclosureConsent = store.accountDisclosureConsent,
-      allowVoiceReplies = store.allowVoiceReplies,
+      visibilityChoice = if (consented) store.connectedMode.toUiChoice() else AndroidAutoVisibilityChoice.HIDE_DETAILS,
+      accountDisclosureConsent = consented,
+      hasLinkedDevices = linked,
+      allowVoiceReplies = store.voiceRepliesAllowed(linked),
       excludeDisappearing = store.excludeDisappearing,
       excludeViewOnce = store.excludeViewOnce,
       excludeArchived = store.excludeArchived,
@@ -55,16 +61,17 @@ fun AndroidAutoSettingsEntry(parentEventEmitter: (AppSettingsNavigationEvent) ->
     )
   }
 
-  var connectionStatus by remember { mutableStateOf(CarProjectionDetector.currentCachedState().toUiStatus()) }
-  var state by remember { mutableStateOf(buildState(connectionStatus)) }
+  val projection by CarProjectionDetector.state.collectAsStateWithLifecycle()
+  val connectionStatus = projection.toUiStatus()
+  var state by remember(connectionStatus) { mutableStateOf(buildState(connectionStatus)) }
+
+  LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { state = buildState(connectionStatus) }
 
   LaunchedEffect(Unit) {
-    val queried = withContext(Dispatchers.IO) {
+    withContext(Dispatchers.IO) {
       CarProjectionDetector.ensureObserving(context)
       CarProjectionDetector.queryState(context)
     }
-    connectionStatus = queried.toUiStatus()
-    state = buildState(connectionStatus)
   }
 
   fun refreshNotificationsAndShortcuts(refreshShortcuts: Boolean = false) {
@@ -80,13 +87,12 @@ fun AndroidAutoSettingsEntry(parentEventEmitter: (AppSettingsNavigationEvent) ->
   AndroidAutoSettingsScreen(
     state = state,
     onVisibilitySelected = { choice, consented ->
-      SignalStore.androidAuto.accountDisclosureConsent = consented
-      SignalStore.androidAuto.connectedMode = choice.toStorageMode()
+      SignalStore.androidAuto.setDisclosure(choice.toStorageMode(), consented)
       state = buildState(connectionStatus)
       refreshNotificationsAndShortcuts()
     },
     onAllowVoiceRepliesChanged = { allowed ->
-      SignalStore.androidAuto.allowVoiceReplies = allowed
+      SignalStore.androidAuto.setVoiceReplies(allowed, linkedWarningShown = state.hasLinkedDevices)
       state = buildState(connectionStatus)
       refreshNotificationsAndShortcuts()
     },

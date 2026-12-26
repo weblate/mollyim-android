@@ -20,11 +20,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.isDialog
+import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
@@ -34,6 +39,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.signal.appsettings.R as SettingsR
 import org.signal.appsettings.collie.AndroidAutoConnectionStatus
 import org.signal.appsettings.collie.AndroidAutoSettingsScreen
 import org.signal.appsettings.collie.AndroidAutoSettingsState
@@ -56,12 +62,16 @@ class AndroidAutoSettingsScreenshotTest {
   fun lightModeDefaultStateAndScrollControls() {
     renderScreen(isDarkMode = false, isPureBlack = false)
 
-    composeRule.onNodeWithTag(AndroidAutoSettingsTestTags.DISCLOSURE_CARD).assertIsDisplayed()
+    composeRule.onNodeWithTag(AndroidAutoSettingsTestTags.MODE_HIDE).assertIsDisplayed()
+    composeRule.onNodeWithTag(AndroidAutoSettingsTestTags.ALLOW_REPLIES).assertDoesNotExist()
     captureScreenshot("android-auto-light.png")
 
     composeRule.onNodeWithTag(AndroidAutoSettingsTestTags.SCROLLER)
       .performScrollToNode(hasTestTag(AndroidAutoSettingsTestTags.MODE_FULL))
     composeRule.onNodeWithTag(AndroidAutoSettingsTestTags.MODE_FULL).assertIsDisplayed()
+    composeRule.onNodeWithTag(AndroidAutoSettingsTestTags.SCROLLER)
+      .performScrollToNode(hasTestTag(AndroidAutoSettingsTestTags.DISCLOSURE_CARD))
+    composeRule.onNodeWithTag(AndroidAutoSettingsTestTags.DISCLOSURE_CARD).assertIsDisplayed()
     composeRule.onNodeWithTag(AndroidAutoSettingsTestTags.SCROLLER)
       .performScrollToNode(hasTestTag(AndroidAutoSettingsTestTags.CALLS_BUTTON))
     composeRule.onNodeWithTag(AndroidAutoSettingsTestTags.CALLS_BUTTON).assertIsDisplayed()
@@ -72,16 +82,30 @@ class AndroidAutoSettingsScreenshotTest {
     renderScreen(isDarkMode = true, isPureBlack = false)
 
     composeRule.onNodeWithTag(AndroidAutoSettingsTestTags.SCROLLER)
+      .performScrollToNode(hasTestTag(AndroidAutoSettingsTestTags.PRIVACY_OPTIONS))
+    composeRule.onNodeWithTag(AndroidAutoSettingsTestTags.EXCLUDE_DISAPPEARING).assertDoesNotExist()
+    composeRule.onNodeWithTag(AndroidAutoSettingsTestTags.PRIVACY_OPTIONS).performClick()
+    composeRule.onNodeWithTag(AndroidAutoSettingsTestTags.SCROLLER)
       .performScrollToNode(hasTestTag(AndroidAutoSettingsTestTags.SUPPRESS_WATCH))
     composeRule.onNodeWithTag(AndroidAutoSettingsTestTags.SUPPRESS_WATCH).assertIsDisplayed()
     captureScreenshot("android-auto-dark.png")
+    val watch = composeRule.onNode(isToggleable() and hasAnyAncestor(hasTestTag(AndroidAutoSettingsTestTags.SUPPRESS_WATCH)), useUnmergedTree = true)
+    watch.assertIsOn().performClick().assertIsOff()
+    composeRule.onNodeWithTag(AndroidAutoSettingsTestTags.SCROLLER)
+      .performScrollToNode(hasTestTag(AndroidAutoSettingsTestTags.PRIVACY_OPTIONS))
+    composeRule.onNodeWithTag(AndroidAutoSettingsTestTags.PRIVACY_OPTIONS).performClick()
+    composeRule.onNodeWithText(composeRule.activity.getString(SettingsR.string.AndroidAutoSettings__privacy_options_custom)).assertIsDisplayed()
+    composeRule.onNodeWithTag(AndroidAutoSettingsTestTags.PRIVACY_OPTIONS).performClick()
+    composeRule.onNodeWithTag(AndroidAutoSettingsTestTags.SCROLLER)
+      .performScrollToNode(hasTestTag(AndroidAutoSettingsTestTags.SUPPRESS_WATCH))
+    watch.assertIsOff()
   }
 
   @Test
   fun pureBlackModeDefaultState() {
     renderScreen(isDarkMode = true, isPureBlack = true)
 
-    composeRule.onNodeWithTag(AndroidAutoSettingsTestTags.DISCLOSURE_CARD).assertIsDisplayed()
+    composeRule.onNodeWithTag(AndroidAutoSettingsTestTags.MODE_HIDE).assertIsDisplayed()
     captureScreenshot("android-auto-pure-black.png")
   }
 
@@ -98,12 +122,32 @@ class AndroidAutoSettingsScreenshotTest {
     composeRule.onNodeWithTag(AndroidAutoSettingsTestTags.MODE_FULL).performClick()
     composeRule.waitForIdle()
     captureScreenshot("android-auto-consent-dialog.png", captureDialog = true)
+    composeRule.onNodeWithText(composeRule.activity.getString(SettingsR.string.AndroidAutoSettings__consent_dialog_confirm)).performClick()
+    composeRule.onNode(isDialog()).assertDoesNotExist()
+    composeRule.onNodeWithTag(AndroidAutoSettingsTestTags.SCROLLER)
+      .performScrollToNode(hasTestTag(AndroidAutoSettingsTestTags.MODE_HIDE))
+    composeRule.onNodeWithTag(AndroidAutoSettingsTestTags.MODE_HIDE).performClick()
+    composeRule.onNodeWithTag(AndroidAutoSettingsTestTags.MODE_SENDER).performClick()
+    composeRule.onNode(isDialog()).assertIsDisplayed()
+  }
+
+  @Test
+  fun linkedRepliesExplainTheReadEffectBeforeOptIn() {
+    renderScreen(isDarkMode = true, isPureBlack = false, linked = true)
+    composeRule.onNodeWithTag(AndroidAutoSettingsTestTags.SCROLLER)
+      .performScrollToNode(hasTestTag(AndroidAutoSettingsTestTags.ALLOW_REPLIES))
+    composeRule.onNodeWithText(composeRule.activity.getString(SettingsR.string.AndroidAutoSettings__linked_voice_replies_summary)).assertIsDisplayed()
+    val toggle = composeRule.onNode(isToggleable() and hasAnyAncestor(hasTestTag(AndroidAutoSettingsTestTags.ALLOW_REPLIES)), useUnmergedTree = true)
+    toggle.assertIsOff()
+    captureScreenshot("android-auto-linked-replies.png")
+    toggle.performClick().assertIsOn()
   }
 
   private fun renderScreen(
     isDarkMode: Boolean,
     isPureBlack: Boolean,
-    connectionStatus: AndroidAutoConnectionStatus = AndroidAutoConnectionStatus.CONNECTED
+    connectionStatus: AndroidAutoConnectionStatus = AndroidAutoConnectionStatus.CONNECTED,
+    linked: Boolean = false
   ) {
     composeRule.setContent {
       val baseContext = LocalContext.current
@@ -118,8 +162,10 @@ class AndroidAutoSettingsScreenshotTest {
         mutableStateOf(
           AndroidAutoSettingsState(
             connectionStatus = connectionStatus,
-            visibilityChoice = AndroidAutoVisibilityChoice.HIDE_DETAILS,
-            accountDisclosureConsent = false
+            visibilityChoice = if (linked) AndroidAutoVisibilityChoice.NAME_AND_MESSAGE else AndroidAutoVisibilityChoice.HIDE_DETAILS,
+            accountDisclosureConsent = linked,
+            hasLinkedDevices = linked,
+            allowVoiceReplies = !linked
           )
         )
       }

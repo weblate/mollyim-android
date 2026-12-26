@@ -29,7 +29,7 @@ import org.thoughtcrime.securesms.database.model.databaseprotos.BodyRangeList
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.mms.Slide
 import org.thoughtcrime.securesms.mms.SlideDeck
-import org.thoughtcrime.securesms.notifications.connected.MessagePolicyContext
+import org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBridge
 import org.thoughtcrime.securesms.polls.PollVote
 import org.thoughtcrime.securesms.recipients.Recipient
 import org.thoughtcrime.securesms.recipients.RecipientUtil
@@ -77,21 +77,7 @@ sealed class NotificationItem(val threadRecipient: Recipient, protected val reco
   abstract fun getThumbnailInfo(context: Context): ThumbnailInfo
   abstract fun canReply(context: Context): Boolean
 
-  internal fun toPolicyContext(context: Context): MessagePolicyContext {
-    val quote = (record as? MmsMessageRecord)?.quote
-    val hasQuotedSensitive = quote != null && (quote.isOriginalMissing || quote.attachment?.slides?.any { it.isVideoGif.not() && record.isViewOnce } == true)
-    return MessagePolicyContext(
-      id = id,
-      timestamp = timestamp,
-      isReaction = this is ReactionNotification,
-      isDisappearingMessage = record.expiresIn > 0,
-      hasDisappearingExpiry = record.expireStarted > 0,
-      isViewOnce = record.isViewOnce,
-      isEphemeralEvent = record.isExpirationTimerUpdate,
-      hasQuotedSensitiveContent = hasQuotedSensitive,
-      canReply = canReply(context)
-    )
-  }
+  internal fun toPolicyContext(context: Context) = ConnectedDeviceNotificationBridge.messagePolicy(record, canReply(context))
 
   protected fun getMessageContentType(messageRecord: MmsMessageRecord): String? {
     val thumbnailSlide: Slide? = messageRecord.slideDeck.thumbnailSlide

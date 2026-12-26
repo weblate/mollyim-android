@@ -628,6 +628,17 @@ v2_backup = false
 device_export = false
 reason = "Device-local Android Auto reply restriction; never transferred across devices automatically"
 
+[settings."collie.android_auto.linked_reply_consent"]
+layer = "android-auto"
+storage = "signal_store"
+owner = "account"
+v2_backup = false
+device_export = false
+category = "privacy"
+keying = "global"
+runtime_effect = "none"
+reason = "Permission for replies that may mark a linked chat read belongs to this registration on this phone"
+
 [settings."collie.android_auto.always_withhold_excluded"]
 layer = "android-auto"
 storage = "signal_store"

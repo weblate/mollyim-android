@@ -1,12 +1,10 @@
 package org.thoughtcrime.securesms.jobs
 
-import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import androidx.annotation.VisibleForTesting
 import androidx.core.app.NotificationCompat
 import androidx.core.app.Person
-import androidx.core.content.ContextCompat
 import androidx.core.content.LocusIdCompat
 import org.signal.core.models.recipients.RecipientId
 import org.signal.core.util.PendingIntentFlags
@@ -22,11 +20,13 @@ import org.thoughtcrime.securesms.conversation.colors.AvatarColor
 import org.thoughtcrime.securesms.database.RecipientTable
 import org.thoughtcrime.securesms.database.SignalDatabase
 import org.thoughtcrime.securesms.dependencies.AppDependencies
+import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.jobmanager.Job
 import org.thoughtcrime.securesms.jobs.protos.UnreadReminderJobData
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.notifications.NotificationChannels
 import org.thoughtcrime.securesms.notifications.NotificationIds
+import org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBridge
 import org.thoughtcrime.securesms.notifications.v2.getContactDrawable
 import org.thoughtcrime.securesms.notifications.v2.makeUniqueToPreventMerging
 import org.thoughtcrime.securesms.notifications.v2.toLargeBitmap
@@ -81,7 +81,7 @@ class UnreadReminderJob(private val threadId: Long, private val lastReminderTime
 
   override fun run(): Result {
     val stopwatch = Stopwatch("unread-reminder")
-    if (!SignalStore.account.isRegistered) {
+    if (!ConnectedDeviceNotificationBridge.canPublish() || !SignalStore.account.isRegistered) {
       Log.w(TAG, "Not registered. Skipping.")
       return Result.success()
     }
@@ -103,8 +103,10 @@ class UnreadReminderJob(private val threadId: Long, private val lastReminderTime
       return Result.success()
     }
 
-    val connectedDecision = if (org.thoughtcrime.securesms.flags.CollieFlags.androidAuto) {
-      org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBridge.evaluateUnreadReminder(context, threadId, recipient)
+    val configuration = ConnectedDeviceNotificationBridge.currentConfigurationSnapshot(context)
+    if (!configuration.isCurrent()) return Result.success()
+    val connectedDecision = if (CollieFlags.androidAuto) {
+      ConnectedDeviceNotificationBridge.evaluateUnreadReminder(configuration.projectionState, threadId, recipient)
     } else {
       null
     }
@@ -153,7 +155,11 @@ class UnreadReminderJob(private val threadId: Long, private val lastReminderTime
         .setAutoCancel(true)
       org.thoughtcrime.securesms.notifications.v2.NotificationMessageOnlyPrivacy.applyUnreadReminderRecipientMetadata(context, builder, recipient, summary, hideAuthors)
 
-      ContextCompat.getSystemService(context, NotificationManager::class.java)!!.notify(notificationId, builder.build())
+      val notification = builder.build()
+      val manager = ServiceUtil.getNotificationManager(context)
+      if (!configuration.isCurrent()) return Result.success()
+      manager.notify(notificationId, notification)
+      if (!configuration.isCurrent()) manager.cancel(notificationId)
     }
 
     SignalDatabase.threads.setUnreadReminderTime(threadId, System.currentTimeMillis())

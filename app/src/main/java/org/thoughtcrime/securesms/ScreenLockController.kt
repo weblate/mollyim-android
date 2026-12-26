@@ -14,8 +14,10 @@ import org.signal.core.util.logging.Log
 import org.signal.storage.keyvalue.PlainTextKeyValueStore
 import org.thoughtcrime.securesms.biometric.BiometricDialogFragment
 import org.thoughtcrime.securesms.dependencies.AppDependencies
+import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.migrations.ApplicationMigrations
+import org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBridge
 
 private val TAG = Log.tag(ScreenLockController.javaClass)
 
@@ -33,9 +35,11 @@ object ScreenLockController {
     private set
 
   @JvmStatic
+  @Volatile
   var lockScreenAtStart: Boolean = false
     set(value) {
       field = value
+      if (value && CollieFlags.androidAuto) ConnectedDeviceNotificationBridge.onScreenLock()
       // Drop any pending grace deadline so it cannot later undo this request. startScreenLock() sets a new one.
       graceTimeElapsed = 0
     }
@@ -91,7 +95,7 @@ object ScreenLockController {
   fun onAppBackgrounded(context: Context) {
     if (autoLock) {
       startScreenLock(timeoutFor(context) - APP_BACKGROUNDED_EVENT_DELAY_MS)
-      clearReplyActionFromNotifications(context)
+      refreshNotificationsOnLock(context)
     }
   }
 
@@ -119,8 +123,8 @@ object ScreenLockController {
       }
       .mapNotNull { it.topActivity }
 
-  private fun clearReplyActionFromNotifications(context: Context) {
-    if (!ApplicationMigrations.isUpdate(context) && SignalStore.settings.messageNotificationsPrivacy.isDisplayMessage) {
+  private fun refreshNotificationsOnLock(context: Context) {
+    if (!ApplicationMigrations.isUpdate(context) && (CollieFlags.androidAuto || SignalStore.settings.messageNotificationsPrivacy.isDisplayMessage)) {
       SignalExecutors.BOUNDED.execute {
         AppDependencies.messageNotifier.updateNotification(context)
       }

@@ -18,7 +18,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.thoughtcrime.securesms.database.SignalDatabase
 import org.thoughtcrime.securesms.database.model.InMemoryMessageRecord
 import org.thoughtcrime.securesms.keyvalue.AndroidAutoValues
 import org.thoughtcrime.securesms.keyvalue.SignalStore
@@ -26,7 +25,6 @@ import org.thoughtcrime.securesms.notifications.v2.ConversationId
 import org.thoughtcrime.securesms.notifications.v2.MessageNotification
 import org.thoughtcrime.securesms.notifications.v2.NotificationConversation
 import org.thoughtcrime.securesms.recipients.Recipient
-import org.thoughtcrime.securesms.testing.SignalActivityRule
 
 /**
  * On-device API 35 runtime verification for Android Auto and connected-device notification privacy:
@@ -34,8 +32,6 @@ import org.thoughtcrime.securesms.testing.SignalActivityRule
  * - Clean-room reduced notifications strip MessagingStyle, RemoteInput, shortcuts, and previews,
  *   and set FLAG_LOCAL_ONLY when watch bridging suppression applies.
  * - Account-bound disclosure consent and NotificationActionGuard reject stale/cross-account/revoked grants.
- * - Bounded SQLite read marking leaves excluded disappearing messages unread and detects older
- *   excluded rows to block linked-device read sync widening.
  */
 @RunWith(AndroidJUnit4::class)
 class ConnectedDeviceRuntimeVerificationTest {
@@ -87,8 +83,7 @@ class ConnectedDeviceRuntimeVerificationTest {
       allowReply = false,
       eligibleItemIds = emptyList(),
       excludedItemIds = setOf(1L),
-      hasOfferedReactions = false,
-      hasExcludedAtOrBeforeEligible = true,
+      requireCompleteReplyOffer = false,
       suppressCompletely = false,
       policyApplied = true
     )
@@ -109,7 +104,7 @@ class ConnectedDeviceRuntimeVerificationTest {
 
   @Test
   fun accountBoundConsentAndActionGuardEnforceIdentityAndRevocation() {
-    if (!SignalStore.isInitialized) return
+    assertTrue(SignalStore.isInitialized)
     val store = SignalStore.androidAuto
     val originalMode = store.connectedMode
     try {
@@ -137,8 +132,7 @@ class ConnectedDeviceRuntimeVerificationTest {
         allowReply = true,
         eligibleItemIds = listOf(10L, 11L, 12L),
         excludedItemIds = emptySet(),
-        hasOfferedReactions = false,
-        hasExcludedAtOrBeforeEligible = false,
+        requireCompleteReplyOffer = false,
         suppressCompletely = false,
         policyApplied = true
       )
@@ -177,16 +171,5 @@ class ConnectedDeviceRuntimeVerificationTest {
       store.clearAccountDisclosureConsent()
       store.connectedMode = originalMode
     }
-  }
-
-  @Test
-  fun hasUnreadExcludedMessageThroughQueryExecutesCleanlyOnRealDatabase() {
-    // Verifies the real SQLCipher query compiles and executes on Android 15 SQLite without schema errors.
-    val result = SignalDatabase.messages.hasUnreadExcludedMessageThrough(
-      threadId = -99999L,
-      maxDateReceived = System.currentTimeMillis(),
-      allowedMessageIds = listOf(1L, 2L)
-    )
-    assertFalse(result)
   }
 }

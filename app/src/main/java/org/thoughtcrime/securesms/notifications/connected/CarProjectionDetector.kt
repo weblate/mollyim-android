@@ -13,24 +13,28 @@ import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.content.pm.ProviderInfo
 import android.database.ContentObserver
+import android.database.Cursor
 import android.net.Uri
 import android.os.Build
 import android.os.CancellationSignal
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import androidx.annotation.VisibleForTesting
 import androidx.annotation.WorkerThread
 import androidx.core.content.ContextCompat
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import org.signal.core.util.concurrent.SignalExecutors
 import org.signal.core.util.logging.Log
 import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.thoughtcrime.securesms.flags.CollieFlags
 import java.security.MessageDigest
 import java.util.concurrent.Callable
+import java.util.concurrent.Future
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.TimeoutException
 import java.util.concurrent.atomic.AtomicBoolean
-import java.util.concurrent.atomic.AtomicReference
 
 /**
  * Detects Android Auto projection state via the standard `androidx.car.app.connection`
@@ -79,53 +83,78 @@ object CarProjectionDetector {
   }
 
   private val observerRegistered = AtomicBoolean(false)
-  private val lastKnownState = AtomicReference(ProjectionState.UNAVAILABLE)
+  private class PendingQuery(context: Context) {
+    val deadline = SystemClock.elapsedRealtime() + QUERY_DEADLINE_MS
+    val cancellation = CancellationSignal()
+    val result: Future<ProjectionState> = SignalExecutors.UNBOUNDED.submit(Callable { resolveState(context, cancellation) })
+    var refreshRequested = false
+  }
+
+  private val queryLock = Any()
+  private var pendingQuery: PendingQuery? = null
+  private val observedState = MutableStateFlow(ProjectionState.INDETERMINATE)
+  val state = observedState.asStateFlow()
+  private var hasObservation = false
 
   @Volatile
   private var testStateOverride: ProjectionState? = null
-
-  @JvmStatic
-  fun currentCachedState(): ProjectionState {
-    return testStateOverride ?: lastKnownState.get()
-  }
 
   @WorkerThread
   @JvmStatic
   fun queryState(context: Context): ProjectionState {
     testStateOverride?.let { return it }
+    if (!CollieFlags.androidAuto) return ProjectionState.UNAVAILABLE
 
-    if (!CollieFlags.androidAuto) {
-      lastKnownState.set(ProjectionState.UNAVAILABLE)
-      return ProjectionState.UNAVAILABLE
+    val appContext = context.applicationContext
+    // Share the deadline as well as the result. Provider I/O never runs under the publication lock.
+    val query = synchronized(queryLock) {
+      pendingQuery ?: PendingQuery(appContext).also { pendingQuery = it }
     }
+    val observed = try {
+      query.result.get((query.deadline - SystemClock.elapsedRealtime()).coerceAtLeast(0L), TimeUnit.MILLISECONDS)
+    } catch (e: Exception) {
+      if (e is InterruptedException) Thread.currentThread().interrupt()
+      if (query.result.cancel(true)) {
+        // Cancellation itself can make a blocking call to the provider.
+        SignalExecutors.UNBOUNDED.execute { runCatching { query.cancellation.cancel() } }
+      }
+      if (e is TimeoutException) Log.w(TAG, "Car connection lookup timed out")
+      ProjectionState.INDETERMINATE
+    }
+    val changed: Boolean
+    val current = synchronized(queryLock) {
+      if (pendingQuery !== query) return observedState.value
+      pendingQuery = null
+      val result = if (query.refreshRequested) ProjectionState.INDETERMINATE else observed
+      changed = hasObservation && observedState.value != result
+      hasObservation = true
+      if (changed) NotificationActionGuard.invalidateAll()
+      observedState.value = result
+      result
+    }
+    if (query.refreshRequested) SignalExecutors.BOUNDED.execute { queryState(appContext) }
+    if (changed && AppDependencies.isInitialized && ConnectedDeviceNotificationBridge.canPublish()) {
+      AppDependencies.messageNotifier.updateNotification(context.applicationContext)
+    }
+    return current
+  }
 
-    val resolution = resolveProvider(context.packageManager)
-    val providerInfo = when (resolution) {
-      ProviderResolution.Absent -> {
-        lastKnownState.set(ProjectionState.UNAVAILABLE)
-        return ProjectionState.UNAVAILABLE
-      }
-      ProviderResolution.Error -> {
-        lastKnownState.set(ProjectionState.INDETERMINATE)
-        return ProjectionState.INDETERMINATE
-      }
+  private fun resolveState(context: Context, cancellation: CancellationSignal): ProjectionState {
+    val provider = when (val resolution = resolveProvider(context.packageManager)) {
+      ProviderResolution.Absent -> return ProjectionState.UNAVAILABLE
+      ProviderResolution.Error -> return ProjectionState.INDETERMINATE
       is ProviderResolution.Present -> resolution.info
     }
-
-    if (!isVerifiedGearheadProvider(context.packageManager, providerInfo)) {
+    if (!isVerifiedGearheadProvider(context.packageManager, provider)) {
       Log.w(TAG, "Unverified car connection provider; failing closed to INDETERMINATE.")
-      lastKnownState.set(ProjectionState.INDETERMINATE)
       return ProjectionState.INDETERMINATE
     }
-
-    val state = queryWithDeadline(context)
-    lastKnownState.set(state)
-    return state
+    return readConnection(context, cancellation)
   }
 
   @JvmStatic
   fun ensureObserving(context: Context) {
-    if (!CollieFlags.androidAuto || testStateOverride != null) {
+    if (!CollieFlags.androidAuto || testStateOverride != null || observerRegistered.get()) {
       return
     }
     val resolution = resolveProvider(context.packageManager)
@@ -137,18 +166,15 @@ object CarProjectionDetector {
     }
 
     val appContext = context.applicationContext
-    val triggerRefresh = {
-      SignalExecutors.BOUNDED.execute {
-        val previous = lastKnownState.get()
-        val current = queryState(appContext)
-        if (current != previous) {
-          Log.i(TAG, "Car projection state changed: $previous -> $current")
-          if (current.requiresConnectedRestriction) {
-            NotificationActionGuard.invalidateAll()
-          }
-          AppDependencies.messageNotifier.updateNotification(appContext)
+    fun triggerRefresh() {
+      synchronized(queryLock) {
+        pendingQuery?.let {
+          // A change during an older query needs a fresh result, even if several callbacks arrive.
+          it.refreshRequested = true
+          return
         }
       }
+      SignalExecutors.BOUNDED.execute { queryState(appContext) }
     }
 
     val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
@@ -167,15 +193,20 @@ object CarProjectionDetector {
 
     try {
       appContext.contentResolver.registerContentObserver(CAR_CONNECTION_URI, false, observer)
+    } catch (e: RuntimeException) {
+      Log.w(TAG, "Unable to observe the car connection provider. Listening for broadcasts.", e)
+    }
+    try {
       ContextCompat.registerReceiver(
         appContext,
         receiver,
         IntentFilter(ACTION_CAR_CONNECTION_UPDATED),
         ContextCompat.RECEIVER_EXPORTED
       )
-    } catch (t: Throwable) {
+    } catch (e: RuntimeException) {
+      runCatching { appContext.contentResolver.unregisterContentObserver(observer) }
       observerRegistered.set(false)
-      Log.w(TAG, "Unable to register car connection observer/receiver.", t)
+      Log.w(TAG, "Unable to register car connection receiver.", e)
     }
   }
 
@@ -188,38 +219,23 @@ object CarProjectionDetector {
     }
   }
 
-  private fun queryWithDeadline(context: Context): ProjectionState {
-    val cancellationSignal = CancellationSignal()
-    val future = SignalExecutors.UNBOUNDED.submit(Callable {
-      context.contentResolver.query(
-        CAR_CONNECTION_URI,
-        arrayOf(CAR_CONNECTION_COLUMN),
-        null,
-        null,
-        null,
-        cancellationSignal
-      )?.use { cursor ->
-        val columnIndex = cursor.getColumnIndex(CAR_CONNECTION_COLUMN)
-        if (columnIndex < 0 || !cursor.moveToFirst() || cursor.isNull(columnIndex)) {
-          ProjectionState.INDETERMINATE
-        } else {
-          parseConnectionType(cursor.getInt(columnIndex))
-        }
-      } ?: ProjectionState.INDETERMINATE
-    })
-
-    return try {
-      future.get(QUERY_DEADLINE_MS, TimeUnit.MILLISECONDS)
-    } catch (_: TimeoutException) {
-      cancellationSignal.cancel()
-      future.cancel(true)
-      Log.w(TAG, "Car connection query timed out after ${QUERY_DEADLINE_MS}ms; failing closed to INDETERMINATE.")
-      ProjectionState.INDETERMINATE
-    } catch (t: Throwable) {
-      cancellationSignal.cancel()
-      Log.w(TAG, "Car connection query failed; failing closed to INDETERMINATE.", t)
-      ProjectionState.INDETERMINATE
-    }
+  private fun readConnection(context: Context, cancellationSignal: CancellationSignal): ProjectionState {
+    return context.contentResolver.query(
+      CAR_CONNECTION_URI,
+      arrayOf(CAR_CONNECTION_COLUMN),
+      null,
+      null,
+      null,
+      cancellationSignal
+    )?.use { cursor ->
+      val columnIndex = cursor.getColumnIndex(CAR_CONNECTION_COLUMN)
+      if (columnIndex < 0 || !cursor.moveToFirst() || cursor.getType(columnIndex) != Cursor.FIELD_TYPE_INTEGER) {
+        ProjectionState.INDETERMINATE
+      } else {
+        val raw = cursor.getLong(columnIndex)
+        if (raw in 0L..2L) parseConnectionType(raw.toInt()) else ProjectionState.INDETERMINATE
+      }
+    } ?: ProjectionState.INDETERMINATE
   }
 
   private fun resolveProvider(pm: PackageManager): ProviderResolution {
@@ -274,9 +290,11 @@ object CarProjectionDetector {
   @VisibleForTesting
   @JvmStatic
   fun setStateOverrideForTesting(state: ProjectionState?) {
-    testStateOverride = state
-    if (state != null) {
-      lastKnownState.set(state)
+    synchronized(queryLock) {
+      pendingQuery = null
+      testStateOverride = state
+      hasObservation = state != null
+      observedState.value = state ?: ProjectionState.INDETERMINATE
     }
   }
 }

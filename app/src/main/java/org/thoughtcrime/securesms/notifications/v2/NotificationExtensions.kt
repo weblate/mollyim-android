@@ -20,7 +20,9 @@ import org.thoughtcrime.securesms.contacts.avatars.ContactPhoto
 import org.thoughtcrime.securesms.contacts.avatars.ProfileContactPhoto
 import org.thoughtcrime.securesms.conversation.colors.AvatarGradientColors
 import org.thoughtcrime.securesms.notifications.NotificationIds
+import org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBridge
 import org.thoughtcrime.securesms.recipients.Recipient
+import java.util.UUID
 import java.util.concurrent.ExecutionException
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.TimeoutException
@@ -80,6 +82,13 @@ fun Uri.toBitmap(context: Context, dimension: Int): Bitmap {
   } catch (e: TimeoutException) {
     Bitmap.createBitmap(dimension, dimension, Bitmap.Config.RGB_565)
   }
+}
+
+/** Intent extras do not distinguish PendingIntents. Never update an earlier offer in place. */
+internal fun Intent.bindActionGrant(token: String?): Intent {
+  if (token == null) return makeUniqueToPreventMerging()
+  putExtra(ConnectedDeviceNotificationBridge.EXTRA_ACTION_TOKEN, token)
+  return setData(Uri.fromParts("collie-action", UUID.randomUUID().toString(), null))
 }
 
 fun Intent.makeUniqueToPreventMerging(): Intent {

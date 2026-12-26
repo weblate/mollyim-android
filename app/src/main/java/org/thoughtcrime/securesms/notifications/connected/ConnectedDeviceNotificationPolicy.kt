@@ -74,6 +74,7 @@ enum class VisibleFields(val showsSender: Boolean, val showsMessage: Boolean) {
 data class ConnectedDevicePolicySettings(
   val connectedMode: ConnectedDeviceExposureMode = ConnectedDeviceExposureMode.HIDE_DETAILS,
   val allowVoiceReplies: Boolean = true,
+  val hasLinkedDevices: Boolean = false,
   val alwaysWithholdExcluded: Boolean = false,
   val suppressWatchBridgingForExcluded: Boolean = true,
   val excludeDisappearing: Boolean = true,
@@ -88,8 +89,6 @@ data class ConversationPolicyContext(
   val isArchived: Boolean = false,
   val isMessageRequestUnaccepted: Boolean = false,
   val isBlocked: Boolean = false,
-  val isMuted: Boolean = false,
-  val isGroup: Boolean = false,
   val isPushV1Group: Boolean = false,
   val isAnnouncementNonAdmin: Boolean = false,
   val isGroupStory: Boolean = false,
@@ -98,8 +97,6 @@ data class ConversationPolicyContext(
 
 data class MessagePolicyContext(
   val id: Long,
-  val timestamp: Long,
-  val isReaction: Boolean = false,
   val isDisappearingMessage: Boolean = false,
   val hasDisappearingExpiry: Boolean = false,
   val isViewOnce: Boolean = false,
@@ -116,8 +113,7 @@ data class ConversationExposureDecision(
   val allowReply: Boolean,
   val eligibleItemIds: List<Long>,
   val excludedItemIds: Set<Long>,
-  val hasOfferedReactions: Boolean,
-  val hasExcludedAtOrBeforeEligible: Boolean,
+  val requireCompleteReplyOffer: Boolean,
   val suppressCompletely: Boolean,
   val policyApplied: Boolean
 ) {
@@ -129,10 +125,6 @@ data class SummaryExposureDecision(
   val visibility: VisibleFields,
   val localOnly: Boolean,
   val allowMarkAllAsRead: Boolean,
-  val eligibleThreadIds: List<Long>,
-  val excludedThreadIds: Set<Long>,
-  val eligibleMessageCount: Int,
-  val hasAnyExcludedItems: Boolean,
   val suppressCompletely: Boolean,
   val policyApplied: Boolean
 )
@@ -149,7 +141,6 @@ enum class ActionRejectionReason {
   POLICY_CHANGED,
   TOKEN_UNKNOWN_OR_EXPIRED,
   DUPLICATE_ACTION,
-  CONSENT_MISSING,
   ACTION_NOT_ALLOWED,
   NO_ELIGIBLE_MESSAGES
 }
@@ -192,8 +183,7 @@ object ConnectedDeviceNotificationPolicy {
         allowReply = canReply,
         eligibleItemIds = items.map { it.id },
         excludedItemIds = emptySet(),
-        hasOfferedReactions = items.any { it.isReaction },
-        hasExcludedAtOrBeforeEligible = false,
+        requireCompleteReplyOffer = false,
         suppressCompletely = false,
         policyApplied = false
       )
@@ -208,8 +198,7 @@ object ConnectedDeviceNotificationPolicy {
         allowReply = false,
         eligibleItemIds = emptyList(),
         excludedItemIds = items.map { it.id }.toSet(),
-        hasOfferedReactions = false,
-        hasExcludedAtOrBeforeEligible = items.isNotEmpty(),
+        requireCompleteReplyOffer = false,
         suppressCompletely = true,
         policyApplied = true
       )
@@ -252,10 +241,6 @@ object ConnectedDeviceNotificationPolicy {
     }
 
     val exposedItems = if (withholdExcludedNow) eligibleItems else items
-    val maxExposedTimestamp = exposedItems.maxOfOrNull { it.timestamp }
-    val hasExcludedAtOrBeforeEligible = hasAnyExcluded &&
-      maxExposedTimestamp != null &&
-      items.any { it.id in excludedIds && it.timestamp <= maxExposedTimestamp }
 
     val canMutate = !passphraseLocked &&
       !screenLocked &&
@@ -265,21 +250,19 @@ object ConnectedDeviceNotificationPolicy {
       !conversation.isPushV1Group &&
       exposedItems.isNotEmpty()
 
-    // Omit Mark as Read for group stories (cannot be bounded safely by message ID) and when
-    // an older/same-timestamp excluded message exists in the thread (linked-device read sync
-    // would widen through the newer timestamp and start the older excluded message's timer).
-    val allowMarkAsRead = canMutate &&
-      !conversation.isGroupStory &&
-      !(withholdExcludedNow && hasExcludedAtOrBeforeEligible)
+    // A bounded read does not forward the timestamp-based linked read update. Older hidden
+    // messages therefore do not veto reading an offered message. Group stories lack exact reads.
+    val allowMarkAsRead = canMutate && !conversation.isGroupStory
 
-    // Also omit quick/voice reply when withholding is active and the thread has any excluded
-    // messages: sending a reply emits a sent-message sync transcript that marks the entire
-    // conversation read on linked Android devices, which would start timers on excluded messages.
+    // A linked Android receiver can read the entire chat on a sent transcript. In protected
+    // modes, also check unread rows outside the displayed window before offering or sending.
+    val requireCompleteReplyOffer = settings.hasLinkedDevices && withholdExcludedNow
+    val requireVoiceConsent = connectedRestrictionActive || requireCompleteReplyOffer
     val allowReply = canMutate &&
       !(withholdExcludedNow && hasAnyExcluded) &&
       !conversation.isAnnouncementNonAdmin &&
       exposedItems.lastOrNull()?.canReply == true &&
-      (!connectedRestrictionActive || settings.allowVoiceReplies)
+      (!requireVoiceConsent || settings.allowVoiceReplies)
 
     val policyApplied = connectedRestrictionActive ||
       (withholdExcludedNow && hasAnyExcluded) ||
@@ -293,8 +276,7 @@ object ConnectedDeviceNotificationPolicy {
       allowReply = allowReply,
       eligibleItemIds = if (allowMarkAsRead || allowReply || visibility.showsMessage) exposedItems.map { it.id } else emptyList(),
       excludedItemIds = excludedIds,
-      hasOfferedReactions = exposedItems.any { it.isReaction },
-      hasExcludedAtOrBeforeEligible = hasExcludedAtOrBeforeEligible,
+      requireCompleteReplyOffer = requireCompleteReplyOffer,
       suppressCompletely = false,
       policyApplied = policyApplied
     )
@@ -304,60 +286,14 @@ object ConnectedDeviceNotificationPolicy {
     flagEnabled: Boolean,
     decisions: List<ConversationExposureDecision>
   ): SummaryExposureDecision {
-    if (decisions.isEmpty()) {
-      return SummaryExposureDecision(
-        visibility = VisibleFields.NONE,
-        localOnly = false,
-        allowMarkAllAsRead = false,
-        eligibleThreadIds = emptyList(),
-        excludedThreadIds = emptySet(),
-        eligibleMessageCount = 0,
-        hasAnyExcludedItems = false,
-        suppressCompletely = true,
-        policyApplied = flagEnabled
-      )
-    }
-
-    if (decisions.all { it.suppressCompletely }) {
-      return SummaryExposureDecision(
-        visibility = VisibleFields.NONE,
-        localOnly = true,
-        allowMarkAllAsRead = false,
-        eligibleThreadIds = emptyList(),
-        excludedThreadIds = decisions.map { it.threadId }.toSet(),
-        eligibleMessageCount = 0,
-        hasAnyExcludedItems = true,
-        suppressCompletely = true,
-        policyApplied = flagEnabled
-      )
-    }
-
     val active = decisions.filterNot { it.suppressCompletely }
-    val minVisibility = active.fold(VisibleFields.NAME_AND_MESSAGE) { acc, d -> acc.intersect(d.visibility) }
-    // Suppress watch bridging on the summary whenever ANY child notification represents excluded
-    // local-only content, so the summary cannot leak excluded chat metadata to paired watches.
-    val anyLocalOnly = active.any { it.localOnly }
-    val hasAnyExcludedItems = active.any { it.hasExclusions }
-    val eligibleForRead = active.filter { it.allowMarkAsRead && it.eligibleItemIds.isNotEmpty() }
-    val excludedThreads = active.filterNot { it.allowMarkAsRead && it.eligibleItemIds.isNotEmpty() }.map { it.threadId }.toSet()
-
-    val allowMarkAllAsRead = eligibleForRead.isNotEmpty() && minVisibility.showsMessage
-    val eligibleMessageCount = if (minVisibility == VisibleFields.NONE) {
-      active.size
-    } else {
-      active.sumOf { it.eligibleItemIds.size.coerceAtLeast(if (it.visibility != VisibleFields.NONE) 1 else 0) }
-    }
-
+    val visibility = active.fold(VisibleFields.NAME_AND_MESSAGE) { acc, d -> acc.intersect(d.visibility) }
     return SummaryExposureDecision(
-      visibility = minVisibility,
-      localOnly = anyLocalOnly,
-      allowMarkAllAsRead = allowMarkAllAsRead,
-      eligibleThreadIds = eligibleForRead.map { it.threadId },
-      excludedThreadIds = excludedThreads,
-      eligibleMessageCount = eligibleMessageCount,
-      hasAnyExcludedItems = hasAnyExcludedItems,
-      suppressCompletely = false,
-      policyApplied = flagEnabled && active.any { it.policyApplied }
+      visibility = if (active.isEmpty()) VisibleFields.NONE else visibility,
+      localOnly = active.any { it.localOnly } || (decisions.isNotEmpty() && active.isEmpty()),
+      allowMarkAllAsRead = visibility.showsMessage && active.any { it.allowMarkAsRead && it.eligibleItemIds.isNotEmpty() },
+      suppressCompletely = active.isEmpty(),
+      policyApplied = flagEnabled && (active.isEmpty() || active.any { it.policyApplied })
     )
   }
 

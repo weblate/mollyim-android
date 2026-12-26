@@ -23,7 +23,6 @@ import org.thoughtcrime.securesms.notifications.NotificationChannels
 import org.thoughtcrime.securesms.notifications.NotificationIds
 import org.thoughtcrime.securesms.notifications.RemoteReplyReceiver
 import org.thoughtcrime.securesms.notifications.ReplyMethod
-import org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBridge
 import org.thoughtcrime.securesms.preferences.widgets.NotificationPrivacyPreference
 import org.thoughtcrime.securesms.recipients.Recipient
 import org.thoughtcrime.securesms.service.KeyCachingService
@@ -197,18 +196,13 @@ data class NotificationConversation(
       .setAction(MarkReadReceiver.CLEAR_ACTION)
       .putParcelableArrayListExtra(MarkReadReceiver.THREADS_EXTRA, arrayListOf(mostRecentNotification.thread))
       .putExtra(MarkReadReceiver.NOTIFICATION_ID_EXTRA, notificationId)
-      .apply {
-        if (actionToken != null) {
-          putExtra(ConnectedDeviceNotificationBridge.EXTRA_ACTION_TOKEN, actionToken)
-        }
-      }
-      .makeUniqueToPreventMerging()
+      .bindActionGrant(actionToken)
 
     return NotificationPendingIntentHelper.getBroadcast(
       context,
       (thread.threadId * 2).toInt(),
       intent,
-      PendingIntentFlags.immutable() or PendingIntent.FLAG_UPDATE_CURRENT
+      if (actionToken != null) PendingIntentFlags.immutable() else PendingIntentFlags.updateCurrent()
     )
   }
 
@@ -227,14 +221,14 @@ data class NotificationConversation(
       .putExtra(RemoteReplyReceiver.REPLY_METHOD, replyMethod)
       .putExtra(RemoteReplyReceiver.EARLIEST_TIMESTAMP, notificationItems.first().timestamp)
       .putExtra(RemoteReplyReceiver.GROUP_STORY_ID_EXTRA, notificationItems.first().thread.groupStoryId ?: Long.MIN_VALUE)
-      .apply {
-        if (actionToken != null) {
-          putExtra(ConnectedDeviceNotificationBridge.EXTRA_ACTION_TOKEN, actionToken)
-        }
-      }
-      .makeUniqueToPreventMerging()
+      .bindActionGrant(actionToken)
 
-    return NotificationPendingIntentHelper.getBroadcast(context, (thread.threadId * 2).toInt() + 1, intent, PendingIntentFlags.updateCurrent())
+    return NotificationPendingIntentHelper.getBroadcast(
+      context,
+      (thread.threadId * 2).toInt() + 1,
+      intent,
+      if (actionToken != null) PendingIntentFlags.mutable() else PendingIntentFlags.updateCurrent()
+    )
   }
 
   fun getTurnOffJoinedNotificationsIntent(context: Context): PendingIntent? {
