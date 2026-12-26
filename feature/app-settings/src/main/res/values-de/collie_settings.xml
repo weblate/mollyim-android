@@ -57,7 +57,7 @@
     <string name="CollieSettings__protect_backup_key">Backup-Wiederherstellungsschlüssel schützen</string>
     <string name="CollieSettings__protect_backup_key_description">Displaysperre abfragen, bevor der Wiederherstellungsschlüssel für verschlüsselte Backups angezeigt oder geändert wird.</string>
     <string name="CollieSettings__recovery_pin_guard">PIN für Wiederherstellungsänderungen verlangen</string>
-    <string name="CollieSettings__recovery_pin_guard_description">Verlangt deine aktuelle PIN, um sie in dieser App zu ändern oder zu deaktivieren und um diese Einstellung ein- oder auszuschalten. Merk dir deine PIN: „PIN vergessen“ kann diese Prüfung nicht umgehen. Das Deaktivieren der PIN schaltet diese Einstellung ebenfalls aus. Dies schützt nur diese App; kopierte Wiederherstellungsdaten können weiterhin direkt beim Dienst verwendet werden.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">Verlangt deine aktuelle PIN zum Ändern, Deaktivieren oder Umschalten dieser Einstellung. „PIN vergessen?“ kann diese Prüfung nicht umgehen. Schützt nur diese App.</string>
     <string name="CollieSettings__labs">Labs</string>
     <string name="CollieSettings__labs_description">Probiere experimentelle Funktionen von Signal aus. Diese können sich während der Entwicklung ändern.</string>
     <string name="CollieSettings__story_archive">Story-Archiv</string>

@@ -57,7 +57,7 @@
     <string name="CollieSettings__protect_backup_key">Skydda återställningsnyckel</string>
     <string name="CollieSettings__protect_backup_key_description">Kräv telefonens skärmlås för att visa eller ändra återställningsnyckeln som används för krypterade säkerhetskopior.</string>
     <string name="CollieSettings__recovery_pin_guard">Kräv PIN-kod för återställningsändringar</string>
-    <string name="CollieSettings__recovery_pin_guard_description">Kräv din nuvarande PIN-kod för att ändra eller inaktivera den i den här appen, samt för att slå på eller av den här inställningen. Kom ihåg din PIN-kod: Glömd PIN-kod kan inte kringgå den här kontrollen. Om du inaktiverar PIN-koden slås även den här inställningen av. Detta skyddar bara den här appen; kopierade återställningsuppgifter kan fortfarande användas direkt mot tjänsten.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">Kräv din nuvarande PIN-kod för att ändra eller inaktivera den, eller för att slå på eller av den här inställningen. Glömt PIN-kod? kan inte kringgå den här kontrollen. Skyddar bara den här appen.</string>
     <string name="CollieSettings__labs">Labs</string>
     <string name="CollieSettings__labs_description">Testa experimentella funktioner från Signal. Dessa funktioner kan ändras under utvecklingen.</string>
     <string name="CollieSettings__story_archive">Berättelsearkiv</string>

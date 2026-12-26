@@ -57,7 +57,7 @@
     <string name="CollieSettings__protect_backup_key">Protegeix la clau de recuperació</string>
     <string name="CollieSettings__protect_backup_key_description">Demana el bloqueig de pantalla del telèfon per veure o canviar la clau de recuperació de les còpies encriptades.</string>
     <string name="CollieSettings__recovery_pin_guard">Demana PIN per a canvis de recuperació</string>
-    <string name="CollieSettings__recovery_pin_guard_description">Demana el PIN actual per canviar-lo o desactivar-lo en aquesta app, i per activar o desactivar aquest ajust. Recorda el PIN: «He oblidat el PIN» no pot saltar aquesta comprovació. Desactivar el PIN també desactiva aquest ajust. Només protegeix aquesta app; les credencials copiades encara es poden usar directament amb el servei.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">Demana el PIN actual per canviar-lo o desactivar-lo, o per commutar aquest ajust. «Heu oblidat el PIN?» no pot saltar aquesta comprovació. Només protegeix aquesta app.</string>
     <string name="CollieSettings__labs">Laboratori</string>
     <string name="CollieSettings__labs_description">Prova funcions experimentals de Signal. Poden canviar a mesura que es desenvolupin.</string>
     <string name="CollieSettings__story_archive">Arxiu d\'històries</string>

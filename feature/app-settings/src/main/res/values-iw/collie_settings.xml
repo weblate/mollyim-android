@@ -57,7 +57,7 @@
     <string name="CollieSettings__protect_backup_key">הגנה על מפתח שחזור הגיבוי</string>
     <string name="CollieSettings__protect_backup_key_description">לדרוש את נעילת המסך של הטלפון כדי לצפות במפתח השחזור של גיבויים מוצפנים או לשנות אותו.</string>
     <string name="CollieSettings__recovery_pin_guard">דרישת PIN לשינויי שחזור</string>
-    <string name="CollieSettings__recovery_pin_guard_description">לדרוש את ה־PIN הנוכחי כדי לשנות או להשבית אותו באפליקציה הזו, וכדי להפעיל או לכבות את ההגדרה הזו. חשוב לזכור את ה־PIN: ״שכחתי PIN״ לא עוקף את הבדיקה הזו. השבתת ה־PIN מכבה גם את ההגדרה הזו. הדבר מגן רק על האפליקציה הזו; עדיין אפשר להשתמש בפרטי שחזור שהועתקו ישירות מול השירות.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">לדרוש את ה־PIN הנוכחי כדי לשנות או להשבית אותו, או כדי לשנות את ההגדרה הזו. ״שכחתי PIN״ לא יכול לעקוף את הבדיקה הזו. מגן על האפליקציה הזו בלבד.</string>
     <string name="CollieSettings__labs">מעבדה</string>
     <string name="CollieSettings__labs_description">לנסות תכונות ניסיוניות של Signal. תכונות אלה עשויות להשתנות תוך כדי פיתוח.</string>
     <string name="CollieSettings__story_archive">ארכיון סטוריז</string>

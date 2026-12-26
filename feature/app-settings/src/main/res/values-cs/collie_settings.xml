@@ -57,7 +57,7 @@
     <string name="CollieSettings__protect_backup_key">Chránit klíč pro obnovení záloh</string>
     <string name="CollieSettings__protect_backup_key_description">Vyžadovat zámek obrazovky telefonu pro zobrazení nebo změnu klíče pro obnovení šifrovaných záloh.</string>
     <string name="CollieSettings__recovery_pin_guard">Vyžadovat PIN pro změny obnovení</string>
-    <string name="CollieSettings__recovery_pin_guard_description">Vyžaduje aktuální PIN pro jeho změnu nebo vypnutí v této aplikaci a pro zapnutí či vypnutí tohoto nastavení. PIN si zapamatujte: možnost „Zapomněli jste PIN?“ tuto kontrolu neobejde. Vypnutím PIN se vypne i toto nastavení. Chrání to jen tuto aplikaci; zkopírované údaje pro obnovení lze dál použít přímo se službou.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">Vyžaduje aktuální PIN pro jeho změnu či vypnutí nebo pro přepnutí tohoto nastavení. „Zapomněli jste PIN?“ tuto kontrolu neobejde. Chrání jen tuto aplikaci.</string>
     <string name="CollieSettings__labs">Laboratoř</string>
     <string name="CollieSettings__labs_description">Vyzkoušejte experimentální funkce ze Signal. Během vývoje se mohou měnit.</string>
     <string name="CollieSettings__story_archive">Archiv příběhů</string>

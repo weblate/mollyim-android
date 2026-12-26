@@ -57,7 +57,7 @@
     <string name="CollieSettings__protect_backup_key">Protéger la clé de récupération</string>
     <string name="CollieSettings__protect_backup_key_description">Exiger le verrouillage de l’écran du téléphone pour voir ou modifier la clé de récupération des sauvegardes chiffrées.</string>
     <string name="CollieSettings__recovery_pin_guard">Exiger le code PIN pour la récupération</string>
-    <string name="CollieSettings__recovery_pin_guard_description">Exige votre code PIN actuel pour le modifier ou le désactiver dans cette appli, et pour activer ou désactiver ce réglage. Mémorisez-le : « Code PIN oublié » ne peut pas contourner ce contrôle. Désactiver le code PIN désactive aussi ce réglage. Ceci protège uniquement cette appli ; les identifiants de récupération copiés restent utilisables directement auprès du service.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">Exige votre code PIN actuel pour le modifier, le désactiver ou changer ce réglage. « Code PIN oublié ? » ne peut pas contourner ce contrôle. Protège uniquement cette appli.</string>
     <string name="CollieSettings__labs">Labs</string>
     <string name="CollieSettings__labs_description">Essayez des fonctions expérimentales de Signal. Elles peuvent évoluer au fil de leur développement.</string>
     <string name="CollieSettings__story_archive">Archive des stories</string>

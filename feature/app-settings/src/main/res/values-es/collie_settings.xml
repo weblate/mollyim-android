@@ -57,7 +57,7 @@
     <string name="CollieSettings__protect_backup_key">Proteger clave de recuperación</string>
     <string name="CollieSettings__protect_backup_key_description">Requiere el bloqueo de pantalla del teléfono para ver o cambiar la clave de recuperación de las copias cifradas.</string>
     <string name="CollieSettings__recovery_pin_guard">Pedir PIN para cambios de recuperación</string>
-    <string name="CollieSettings__recovery_pin_guard_description">Requiere tu PIN actual para cambiarlo o desactivarlo en esta app y para activar o desactivar este ajuste. Recuerda tu PIN: “¿No recuerdas el PIN?” no puede omitir esta comprobación. Desactivar el PIN también desactiva este ajuste. Esto protege solo esta app; las credenciales copiadas aún pueden usarse directamente en el servicio.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">Requiere tu PIN actual para cambiarlo o desactivarlo, o para cambiar este ajuste. “¿No recuerdas el PIN?” no puede omitir esta comprobación. Solo protege esta app.</string>
     <string name="CollieSettings__labs">Laboratorio</string>
     <string name="CollieSettings__labs_description">Prueba funciones experimentales de Signal. Pueden cambiar mientras se desarrollan.</string>
     <string name="CollieSettings__story_archive">Archivo de historias</string>

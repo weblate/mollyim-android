@@ -57,7 +57,7 @@
     <string name="CollieSettings__protect_backup_key">ਬੈਕਅੱਪ ਰਿਕਵਰੀ ਕੀ ਸੁਰੱਖਿਅਤ ਕਰੋ</string>
     <string name="CollieSettings__protect_backup_key_description">ਇਨਕ੍ਰਿਪਟਡ ਬੈਕਅੱਪ ਦੀ ਰਿਕਵਰੀ ਕੀ ਵੇਖਣ ਜਾਂ ਬਦਲਣ ਲਈ ਫ਼ੋਨ ਦਾ ਸਕ੍ਰੀਨ ਲਾਕ ਲਾਜ਼ਮੀ ਕਰੋ।</string>
     <string name="CollieSettings__recovery_pin_guard">ਰਿਕਵਰੀ ਤਬਦੀਲੀਆਂ ਲਈ PIN ਲਾਜ਼ਮੀ</string>
-    <string name="CollieSettings__recovery_pin_guard_description">ਇਸ ਐਪ ਵਿੱਚ PIN ਬਦਲਣ/ਬੰਦ ਕਰਨ ਤੇ ਇਹ ਸੈਟਿੰਗ ਬਦਲਣ ਲਈ ਮੌਜੂਦਾ PIN ਲਾਜ਼ਮੀ ਕਰੋ। ਆਪਣਾ PIN ਯਾਦ ਰੱਖੋ: “PIN ਭੁੱਲ ਗਏ” ਇਸ ਜਾਂਚ ਨੂੰ ਬਾਈਪਾਸ ਨਹੀਂ ਕਰ ਸਕਦਾ। PIN ਬੰਦ ਕਰਨ ਨਾਲ ਇਹ ਸੈਟਿੰਗ ਵੀ ਬੰਦ ਹੁੰਦੀ ਹੈ। ਇਹ ਸਿਰਫ਼ ਇਸ ਐਪ ਦੀ ਰਾਖੀ ਕਰਦਾ ਹੈ; ਕਾਪੀ ਕੀਤੇ ਰਿਕਵਰੀ ਕ੍ਰੈਡੈਂਸ਼ਿਅਲ ਸੇਵਾ ਨਾਲ ਸਿੱਧੇ ਵਰਤੇ ਜਾ ਸਕਦੇ ਹਨ।</string>
+    <string name="CollieSettings__recovery_pin_guard_description">PIN ਬਦਲਣ ਜਾਂ ਬੰਦ ਕਰਨ, ਜਾਂ ਇਹ ਸੈਟਿੰਗ ਬਦਲਣ ਲਈ ਆਪਣਾ ਮੌਜੂਦਾ PIN ਲਾਜ਼ਮੀ ਕਰੋ। PIN ਭੁੱਲ ਗਏ ਇਸ ਜਾਂਚ ਨੂੰ ਬਾਈਪਾਸ ਨਹੀਂ ਕਰ ਸਕਦਾ। ਸਿਰਫ਼ ਇਸ ਐਪ ਦੀ ਰਾਖੀ ਕਰਦਾ ਹੈ।</string>
     <string name="CollieSettings__labs">ਲੈਬਸ</string>
     <string name="CollieSettings__labs_description">Signal ਦੀਆਂ ਪ੍ਰਯੋਗਾਤਮਕ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਅਜ਼ਮਾਓ। ਵਿਕਾਸ ਦੌਰਾਨ ਇਹ ਬਦਲ ਸਕਦੀਆਂ ਹਨ।</string>
     <string name="CollieSettings__story_archive">ਸਟੋਰੀ ਆਰਕਾਈਵ</string>

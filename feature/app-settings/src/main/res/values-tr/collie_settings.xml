@@ -57,7 +57,7 @@
     <string name="CollieSettings__protect_backup_key">Yedek kurtarma anahtarını koru</string>
     <string name="CollieSettings__protect_backup_key_description">Şifreli yedeklerin kullandığı kurtarma anahtarını görmek veya değiştirmek için telefonun ekran kilidini iste.</string>
     <string name="CollieSettings__recovery_pin_guard">Kurtarma değişiklikleri için PIN iste</string>
-    <string name="CollieSettings__recovery_pin_guard_description">Bu uygulamada PIN\'i değiştirmek veya devre dışı bırakmak ve bu ayarı açıp kapatmak için mevcut PIN\'ini iste. PIN\'ini unutma: PIN\'i unuttum seçeneği bu kontrolü atlayamaz. PIN\'i devre dışı bırakmak bu ayarı da kapatır. Bu yalnızca bu uygulamayı korur; kopyalanmış kurtarma kimlik bilgileri servisle doğrudan kullanılmaya devam edebilir.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">PIN\'i değiştirmek, devre dışı bırakmak veya bu ayarı açıp kapatmak için mevcut PIN\'ini iste. PIN\'inizi mi unuttunuz? bu kontrolü atlayamaz. Yalnızca bu uygulamayı korur.</string>
     <string name="CollieSettings__labs">Deneysel</string>
     <string name="CollieSettings__labs_description">Signal\'in deneysel özelliklerini dene. Bu özellikler geliştirilirken değişebilir.</string>
     <string name="CollieSettings__story_archive">Hikaye Arşivi</string>

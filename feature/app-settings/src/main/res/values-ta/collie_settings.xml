@@ -57,7 +57,7 @@
     <string name="CollieSettings__protect_backup_key">காப்புப்பிரதி மீட்புக் குறியீட்டைப் பாதுகா</string>
     <string name="CollieSettings__protect_backup_key_description">மறைகுறியாக்கப்பட்ட காப்புப்பிரதிகளின் மீட்புக் குறியீட்டைக் காண அல்லது மாற்றத் தொலைபேசியின் திரைப் பூட்டு தேவை.</string>
     <string name="CollieSettings__recovery_pin_guard">மீட்பு மாற்றங்களுக்கு PIN தேவை</string>
-    <string name="CollieSettings__recovery_pin_guard_description">இச்செயலியில் PIN மாற்ற/அணைக்க மற்றும் இவ்வமைப்பை மாற்றத் தற்போதைய PIN தேவை. நினைவில் கொள்ளவும்: “PIN மறந்துவிட்டதா?” இச்சரிபார்ப்பைத் தாண்ட முடியாது. PIN அணைத்தால் இதுவும் அணையும். இது இச்செயலிக்கு மட்டுமே; நகலெடுத்த மீட்புச் சான்றுகள் சேவையில் நேரடியாகப் பயன்படும்.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">PIN மாற்றவோ அணைக்கவோ, இவ்வமைப்பை மாற்றவோ தற்போதைய PIN தேவை. “பின் மறந்துவிட்டீர்களா?” இச்சரிபார்ப்பைத் தாண்ட முடியாது. இச்செயலியை மட்டுமே பாதுகாக்கும்.</string>
     <string name="CollieSettings__labs">ஆய்வகம்</string>
     <string name="CollieSettings__labs_description">Signal-இன் பரிசோதனை அம்சங்களை முயலுங்கள். உருவாக்கத்தில் இவை மாறலாம்.</string>
     <string name="CollieSettings__story_archive">ஸ்டோரி காப்பகம்</string>

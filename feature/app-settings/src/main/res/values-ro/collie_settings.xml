@@ -57,7 +57,7 @@
     <string name="CollieSettings__protect_backup_key">Protejează codul de recuperare</string>
     <string name="CollieSettings__protect_backup_key_description">Cere deblocarea ecranului telefonului pentru a vedea sau schimba codul de recuperare al backup-urilor criptate.</string>
     <string name="CollieSettings__recovery_pin_guard">Cere PIN pentru modificări de recuperare</string>
-    <string name="CollieSettings__recovery_pin_guard_description">Cere PIN-ul actual pentru a-l schimba sau dezactiva aici și pentru a activa sau dezactiva această setare. Reține PIN-ul: opțiunea Am uitat PIN-ul nu poate ocoli această verificare. Dezactivarea PIN-ului dezactivează și această setare. Protejează doar această aplicație; credențialele copiate pot fi folosite direct cu serviciul.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">Cere PIN-ul actual pentru a-l schimba sau dezactiva, ori pentru a comuta această setare. Am uitat PIN-ul nu poate ocoli această verificare. Protejează doar această aplicație.</string>
     <string name="CollieSettings__labs">Labs</string>
     <string name="CollieSettings__labs_description">Încearcă funcții experimentale de la Signal. Acestea se pot schimba pe măsură ce sunt dezvoltate.</string>
     <string name="CollieSettings__story_archive">Arhivă povești</string>

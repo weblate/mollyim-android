@@ -57,7 +57,7 @@
     <string name="CollieSettings__protect_backup_key">Apsaugoti atsarginių kopijų atkūrimo raktą</string>
     <string name="CollieSettings__protect_backup_key_description">Reikalauti telefono ekrano užrakto norint peržiūrėti arba pakeisti šifruotų atsarginių kopijų atkūrimo raktą.</string>
     <string name="CollieSettings__recovery_pin_guard">Reikalauti PIN atkūrimo pakeitimams</string>
-    <string name="CollieSettings__recovery_pin_guard_description">Reikalauti dabartinio PIN kodo norint jį pakeisti ar išjungti šioje programėlėje ir norint įjungti ar išjungti šį nustatymą. Nepamirškite PIN kodo: „Pamiršau PIN“ negali apeiti šios patikros. Išjungus PIN kodą, šis nustatymas taip pat išsijungia. Tai saugo tik šią programėlę; nukopijuotus atkūrimo duomenis vis tiek galima naudoti tiesiogiai su paslauga.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">Reikalauti dabartinio PIN kodo norint jį pakeisti ar išjungti arba perjungti šį nustatymą. „Pamiršau PIN“ negali apeiti šios patikros. Saugo tik šią programėlę.</string>
     <string name="CollieSettings__labs">Laboratorija</string>
     <string name="CollieSettings__labs_description">Išbandykite eksperimentines „Signal“ funkcijas. Vystant jos gali keistis.</string>
     <string name="CollieSettings__story_archive">Istorijų archyvas</string>

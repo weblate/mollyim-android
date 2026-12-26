@@ -57,7 +57,7 @@
     <string name="CollieSettings__protect_backup_key">Cosain eochair athshlánaithe an chúltaca</string>
     <string name="CollieSettings__protect_backup_key_description">Éiligh glas scáileáin an ghutháin chun an eochair athshlánaithe a úsáideann cúltacaí criptithe a fheiceáil nó a athrú.</string>
     <string name="CollieSettings__recovery_pin_guard">Éiligh PIN le haghaidh athruithe athshlánaithe</string>
-    <string name="CollieSettings__recovery_pin_guard_description">Éiligh do PIN reatha chun é a athrú nó a dhíchumasú san aip seo, agus chun an socrú seo a chur ar siúl nó a mhúchadh. Cuimhnigh ar do PIN: ní féidir le PIN dearmadta an tseiceáil seo a sheachaint. Múchann díchumasú an PIN an socrú seo freisin. Ní chosnaíonn sé seo ach an aip seo; is féidir dintiúir athshlánaithe cóipeáilte a úsáid go díreach leis an tseirbhís fós.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">Éiligh do PIN reatha chun é a athrú nó a dhíchumasú, nó chun an socrú seo a athrú. Ní féidir le PIN dearmadta an tseiceáil seo a sheachaint. Ní chosnaíonn sé ach an aip seo.</string>
     <string name="CollieSettings__labs">Saotharlann</string>
     <string name="CollieSettings__labs_description">Bain triail as gnéithe turgnamhacha ó Signal. D’fhéadfadh na gnéithe seo athrú agus iad á bhforbairt.</string>
     <string name="CollieSettings__story_archive">Cartlann Scéalta</string>

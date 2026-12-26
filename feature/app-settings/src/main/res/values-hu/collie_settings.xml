@@ -57,7 +57,7 @@
     <string name="CollieSettings__protect_backup_key">Mentési helyreállítási kulcs védelme</string>
     <string name="CollieSettings__protect_backup_key_description">A telefon képernyőzárának feloldását kéri a titkosított mentések helyreállítási kulcsának megtekintéséhez vagy módosításához.</string>
     <string name="CollieSettings__recovery_pin_guard">PIN kérése a helyreállítási módosításokhoz</string>
-    <string name="CollieSettings__recovery_pin_guard_description">Jelenlegi PIN kérése a PIN módosításához vagy kikapcsolásához az alkalmazásban, valamint e beállítás ki- és bekapcsolásához. Jegyezd meg a PIN-ed: az Elfelejtett PIN nem tudja megkerülni ezt az ellenőrzést. A PIN kikapcsolása ezt a beállítást is kikapcsolja. Ez csak ezt az alkalmazást védi; a kimásolt helyreállítási adatok közvetlenül a szolgáltatással továbbra is használhatók.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">Jelenlegi PIN kérése a módosításához, kikapcsolásához vagy e beállítás átkapcsolásához. Az Elfelejtett PIN nem tudja megkerülni ezt az ellenőrzést. Csak ezt az alkalmazást védi.</string>
     <string name="CollieSettings__labs">Kísérleti</string>
     <string name="CollieSettings__labs_description">Próbáld ki a Signal kísérleti funkcióit. Ezek fejlesztés közben változhatnak.</string>
     <string name="CollieSettings__story_archive">Történetarchívum</string>

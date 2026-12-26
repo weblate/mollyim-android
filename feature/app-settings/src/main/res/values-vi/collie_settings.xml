@@ -57,7 +57,7 @@
     <string name="CollieSettings__protect_backup_key">Bảo vệ mã khóa khôi phục sao lưu</string>
     <string name="CollieSettings__protect_backup_key_description">Yêu cầu khóa màn hình điện thoại để xem hoặc đổi mã khóa khôi phục của bản sao lưu được mã hóa.</string>
     <string name="CollieSettings__recovery_pin_guard">Yêu cầu mã PIN khi đổi khôi phục</string>
-    <string name="CollieSettings__recovery_pin_guard_description">Yêu cầu nhập mã PIN hiện tại để đổi hoặc tắt mã PIN trong ứng dụng này, và để bật hoặc tắt cài đặt này. Hãy nhớ mã PIN: Quên mã PIN không thể bỏ qua bước kiểm tra này. Tắt mã PIN cũng tắt cài đặt này. Điều này chỉ bảo vệ ứng dụng này; thông tin khôi phục đã sao chép vẫn có thể dùng trực tiếp với dịch vụ.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">Yêu cầu mã PIN hiện tại để đổi hoặc tắt mã PIN, hoặc để bật/tắt cài đặt này. Quên mã PIN không thể bỏ qua bước kiểm tra này. Chỉ bảo vệ ứng dụng này.</string>
     <string name="CollieSettings__labs">Thử nghiệm</string>
     <string name="CollieSettings__labs_description">Dùng thử các tính năng thử nghiệm từ Signal. Các tính năng này có thể thay đổi trong quá trình phát triển.</string>
     <string name="CollieSettings__story_archive">Lưu trữ Story</string>

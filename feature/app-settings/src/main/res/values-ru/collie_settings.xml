@@ -57,7 +57,7 @@
     <string name="CollieSettings__protect_backup_key">Защита ключа восстановления</string>
     <string name="CollieSettings__protect_backup_key_description">Требовать разблокировку экрана телефона для просмотра или смены ключа восстановления зашифрованных копий.</string>
     <string name="CollieSettings__recovery_pin_guard">Требовать PIN-код для настроек восстановления</string>
-    <string name="CollieSettings__recovery_pin_guard_description">Требовать текущий PIN-код для его изменения или отключения в приложении, а также для переключения этой настройки. Запомните PIN-код: «Забыли PIN?» не обходит эту проверку. Отключение PIN-кода также отключает эту настройку. Защита действует только в этом приложении; скопированные данные восстановления всё ещё можно использовать напрямую на сервере.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">Требовать текущий PIN-код для его изменения или отключения, а также для переключения этой настройки. «Забыли PIN-код?» не обходит эту проверку. Защищает только это приложение.</string>
     <string name="CollieSettings__labs">Эксперименты</string>
     <string name="CollieSettings__labs_description">Попробуйте экспериментальные функции Signal. Они могут меняться в ходе разработки.</string>
     <string name="CollieSettings__story_archive">Архив историй</string>

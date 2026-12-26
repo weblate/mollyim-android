@@ -57,7 +57,7 @@
     <string name="CollieSettings__protect_backup_key">Lindungi kunci pemulihan cadangan</string>
     <string name="CollieSettings__protect_backup_key_description">Wajibkan kunci layar ponsel untuk melihat atau mengubah kunci pemulihan yang dipakai cadangan terenkripsi.</string>
     <string name="CollieSettings__recovery_pin_guard">Wajibkan PIN untuk perubahan pemulihan</string>
-    <string name="CollieSettings__recovery_pin_guard_description">Wajibkan PIN saat ini untuk mengubah atau menonaktifkannya di aplikasi ini, serta untuk mengaktifkan atau menonaktifkan pengaturan ini. Ingat PIN Anda: Lupa PIN tidak dapat melewati pemeriksaan ini. Menonaktifkan PIN juga mematikan pengaturan ini. Ini hanya melindungi aplikasi ini; kredensial pemulihan yang disalin tetap dapat dipakai langsung di layanan.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">Wajibkan PIN saat ini untuk mengubah atau menonaktifkannya, atau untuk mengubah pengaturan ini. Lupa PIN tidak dapat melewati pemeriksaan ini. Hanya melindungi aplikasi ini.</string>
     <string name="CollieSettings__labs">Labs</string>
     <string name="CollieSettings__labs_description">Coba fitur eksperimental dari Signal. Fitur ini dapat berubah selama pengembangan.</string>
     <string name="CollieSettings__story_archive">Arsip Cerita</string>

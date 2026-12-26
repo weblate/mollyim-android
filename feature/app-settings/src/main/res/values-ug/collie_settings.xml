@@ -57,7 +57,7 @@
     <string name="CollieSettings__protect_backup_key">زاپاس ئەسلىگە كەلتۈرۈش ئاچقۇچىنى قوغداش</string>
     <string name="CollieSettings__protect_backup_key_description">شىفىرلىق زاپاسلار ئىشلىتىدىغان ئەسلىگە كەلتۈرۈش ئاچقۇچىنى كۆرۈش ياكى ئۆزگەرتىش ئۈچۈن تېلېفوننىڭ ئېكران قۇلۇپىنى تەلەپ قىلىدۇ.</string>
     <string name="CollieSettings__recovery_pin_guard">ئەسلىگە كەلتۈرۈش ئۆزگىرىشلىرىدە PIN تەلەپ قىلىش</string>
-    <string name="CollieSettings__recovery_pin_guard_description">بۇ ئەپتە PIN نى ئۆزگەرتىش ياكى تاقاش، ھەمدە بۇ تەڭشەكنى ئېچىش ياكى تاقاش ئۈچۈن نۆۋەتتىكى PIN نومۇرىڭىزنى تەلەپ قىلىدۇ. PIN نومۇرىڭىزنى ئەستە تۇتۇڭ: «PIN نى ئۇنتۇپ قالدىم» بۇ تەكشۈرۈشتىن ئۆتەلمەيدۇ. PIN نى تاقىسىڭىز بۇ تەڭشەكمۇ تاقىلىدۇ. بۇ پەقەت مۇشۇ ئەپنىلا قوغدايدۇ؛ كۆچۈرۈلگەن ئەسلىگە كەلتۈرۈش ئۇچۇرلىرىنى مۇلازىمەتتە بىۋاسىتە ئىشلەتكىلى بولىدۇ.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">PIN نى ئۆزگەرتىش ياكى تاقاش، ياكى بۇ تەڭشەكنى ئالماشتۇرۇش ئۈچۈن نۆۋەتتىكى PIN نومۇرىڭىزنى تەلەپ قىلىدۇ. «PINنى ئۇنۇتتىڭىز؟» بۇ تەكشۈرۈشتىن ئۆتەلمەيدۇ. پەقەت مۇشۇ ئەپنىلا قوغدايدۇ.</string>
     <string name="CollieSettings__labs">تەجرىبىخانا</string>
     <string name="CollieSettings__labs_description">Signal نىڭ سىناق ئىقتىدارلىرىنى سىناپ بېقىڭ. بۇ ئىقتىدارلار تەرەققىي قىلدۇرۇلۇۋاتقاندا ئۆزگىرىشى مۇمكىن.</string>
     <string name="CollieSettings__story_archive">ھېكايە ئارخىپى</string>

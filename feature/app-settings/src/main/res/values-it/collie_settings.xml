@@ -57,7 +57,7 @@
     <string name="CollieSettings__protect_backup_key">Proteggi chiave di ripristino backup</string>
     <string name="CollieSettings__protect_backup_key_description">Richiede lo sblocco del telefono per vedere o cambiare la chiave di ripristino usata dai backup crittografati.</string>
     <string name="CollieSettings__recovery_pin_guard">Richiedi PIN per modifiche di ripristino</string>
-    <string name="CollieSettings__recovery_pin_guard_description">Richiede il PIN attuale per modificarlo o disattivarlo in questa app, e per attivare o disattivare questa impostazione. Ricorda il PIN: PIN dimenticato non aggira questo controllo. Disattivare il PIN disattiva anche questa impostazione. Protegge solo questa app; le credenziali copiate restano utilizzabili direttamente sul servizio.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">Richiede il PIN attuale per modificarlo o disattivarlo, o per attivare o disattivare questa impostazione. PIN dimenticato non aggira questo controllo. Protegge solo questa app.</string>
     <string name="CollieSettings__labs">Labs</string>
     <string name="CollieSettings__labs_description">Prova funzioni sperimentali di Signal. Possono cambiare durante lo sviluppo.</string>
     <string name="CollieSettings__story_archive">Archivio storie</string>

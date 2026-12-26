@@ -57,7 +57,7 @@
     <string name="CollieSettings__protect_backup_key">Προστασία κλειδιού ανάκτησης αντιγράφων</string>
     <string name="CollieSettings__protect_backup_key_description">Απαίτηση του κλειδώματος οθόνης του τηλεφώνου για προβολή ή αλλαγή του κλειδιού ανάκτησης που χρησιμοποιούν τα κρυπτογραφημένα αντίγραφα.</string>
     <string name="CollieSettings__recovery_pin_guard">Απαίτηση PIN για αλλαγές ανάκτησης</string>
-    <string name="CollieSettings__recovery_pin_guard_description">Απαιτεί το τρέχον PIN σου για να το αλλάξεις ή να το απενεργοποιήσεις σε αυτή την εφαρμογή και για να ενεργοποιήσεις ή απενεργοποιήσεις αυτή τη ρύθμιση. Θυμήσου το PIN σου: η επιλογή «Ξέχασες το PIN;» δεν μπορεί να παρακάμψει αυτόν τον έλεγχο. Η απενεργοποίηση του PIN απενεργοποιεί και αυτή τη ρύθμιση. Αυτό προστατεύει μόνο αυτή την εφαρμογή· αντιγραμμένα διαπιστευτήρια ανάκτησης μπορούν ακόμα να χρησιμοποιηθούν απευθείας στην υπηρεσία.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">Απαιτεί το τρέχον PIN για αλλαγή ή απενεργοποίησή του ή για εναλλαγή αυτής της ρύθμισης. Το «Ξέχασες το PIN;» δεν παρακάμπτει αυτόν τον έλεγχο. Προστατεύει μόνο αυτή την εφαρμογή.</string>
     <string name="CollieSettings__labs">Εργαστήριο</string>
     <string name="CollieSettings__labs_description">Δοκίμασε πειραματικές λειτουργίες από το Signal. Αυτές οι λειτουργίες μπορεί να αλλάξουν καθώς αναπτύσσονται.</string>
     <string name="CollieSettings__story_archive">Αρχείο ιστοριών</string>

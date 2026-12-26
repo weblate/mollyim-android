@@ -57,7 +57,7 @@
     <string name="CollieSettings__protect_backup_key">Zaštiti ključ za oporavak rezervne kopije</string>
     <string name="CollieSettings__protect_backup_key_description">Zahtijevaj zaključavanje ekrana telefona za pregled ili promjenu ključa za oporavak koji koriste šifrovane rezervne kopije.</string>
     <string name="CollieSettings__recovery_pin_guard">Zahtijevaj PIN za promjene oporavka</string>
-    <string name="CollieSettings__recovery_pin_guard_description">Zahtijevaj trenutni PIN za njegovu promjenu ili isključivanje u ovoj aplikaciji te za uključivanje ili isključivanje ove postavke. Zapamtite svoj PIN: „Zaboravili ste PIN?“ ne može zaobići ovu provjeru. Isključivanje PIN-a također isključuje ovu postavku. Ovo štiti samo ovu aplikaciju; kopirani podaci za oporavak i dalje se mogu koristiti direktno na servisu.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">Zahtijeva trenutni PIN za njegovu promjenu ili isključivanje, ili za promjenu ove postavke. „Zaboravili ste PIN?“ ne može zaobići ovu provjeru. Štiti samo ovu aplikaciju.</string>
     <string name="CollieSettings__labs">Laboratorija</string>
     <string name="CollieSettings__labs_description">Isprobajte eksperimentalne funkcije iz Signala. Ove funkcije mogu se mijenjati tokom razvoja.</string>
     <string name="CollieSettings__story_archive">Arhiva priča</string>

@@ -57,7 +57,7 @@
     <string name="CollieSettings__protect_backup_key">Herstelsleutel voor back-ups beveiligen</string>
     <string name="CollieSettings__protect_backup_key_description">Vereis telefoonontgrendeling om de herstelsleutel voor versleutelde back-ups te bekijken of te wijzigen.</string>
     <string name="CollieSettings__recovery_pin_guard">Pincode vereisen voor herstelwijzigingen</string>
-    <string name="CollieSettings__recovery_pin_guard_description">Vereis je huidige pincode om die in deze app te wijzigen of uit te schakelen, en om deze instelling aan of uit te zetten. Onthoud je pincode: “Pincode vergeten” kan deze controle niet omzeilen. De pincode uitschakelen zet ook deze instelling uit. Dit beschermt alleen deze app; gekopieerde herstelgegevens kunnen nog steeds rechtstreeks bij de dienst worden gebruikt.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">Vereis je huidige pincode om die te wijzigen of uit te schakelen, of om deze instelling om te schakelen. Pincode vergeten kan deze controle niet omzeilen. Beschermt alleen deze app.</string>
     <string name="CollieSettings__labs">Labs</string>
     <string name="CollieSettings__labs_description">Probeer experimentele functies van Signal uit. Deze functies kunnen veranderen terwijl ze worden ontwikkeld.</string>
     <string name="CollieSettings__story_archive">Verhalenarchief</string>

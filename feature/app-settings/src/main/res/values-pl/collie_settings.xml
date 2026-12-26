@@ -57,7 +57,7 @@
     <string name="CollieSettings__protect_backup_key">Chroń kod odzyskiwania kopii</string>
     <string name="CollieSettings__protect_backup_key_description">Wymagaj blokady ekranu telefonu, aby wyświetlić lub zmienić kod odzyskiwania szyfrowanych kopii.</string>
     <string name="CollieSettings__recovery_pin_guard">Wymagaj PIN do zmian odzyskiwania</string>
-    <string name="CollieSettings__recovery_pin_guard_description">Wymagaj obecnego PIN-u do jego zmiany lub wyłączenia w tej aplikacji oraz do włączenia lub wyłączenia tego ustawienia. Pamiętaj swój PIN: „Nie pamiętasz PIN-u?” nie omija tej kontroli. Wyłączenie PIN-u wyłącza też to ustawienie. Chroni to tylko tę aplikację; skopiowane dane odzyskiwania mogą nadal działać bezpośrednio w usłudze.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">Wymagaj obecnego PIN-u, aby go zmienić, wyłączyć lub przełączyć to ustawienie. „Nie pamiętasz PIN-u?” nie omija tej kontroli. Chroni tylko tę aplikację.</string>
     <string name="CollieSettings__labs">Laboratorium</string>
     <string name="CollieSettings__labs_description">Wypróbuj eksperymentalne funkcje z Signal. Mogą się zmieniać w trakcie prac.</string>
     <string name="CollieSettings__story_archive">Archiwum relacji</string>

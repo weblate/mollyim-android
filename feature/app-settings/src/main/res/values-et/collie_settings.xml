@@ -57,7 +57,7 @@
     <string name="CollieSettings__protect_backup_key">Kaitse varukoopia taastevõtit</string>
     <string name="CollieSettings__protect_backup_key_description">Nõua krüptitud varukoopiate taastevõtme vaatamiseks või muutmiseks telefoni ekraanilukku.</string>
     <string name="CollieSettings__recovery_pin_guard">Nõua taastamise muutmiseks PIN-koodi</string>
-    <string name="CollieSettings__recovery_pin_guard_description">Nõua praegust PIN-koodi selle muutmiseks või keelamiseks selles rakenduses ning selle sätte sisse- või väljalülitamiseks. Pea oma PIN-kood meeles: „Unustasin PIN-koodi“ ei saa seda kontrolli vahele jätta. PIN-koodi keelamine lülitab ka selle sätte välja. See kaitseb ainult seda rakendust; kopeeritud taastemandaate saab endiselt otse teenusega kasutada.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">Nõua praegust PIN-koodi selle muutmiseks või keelamiseks või selle sätte lülitamiseks. „Unustasid PIN-koodi?“ ei saa seda kontrolli vahele jätta. Kaitseb ainult seda rakendust.</string>
     <string name="CollieSettings__labs">Labor</string>
     <string name="CollieSettings__labs_description">Proovi Signali katsefunktsioone. Need funktsioonid võivad arendamise käigus muutuda.</string>
     <string name="CollieSettings__story_archive">Lugude arhiiv</string>

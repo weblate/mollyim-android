@@ -57,7 +57,7 @@
     <string name="CollieSettings__protect_backup_key">バックアップの回復キーを保護</string>
     <string name="CollieSettings__protect_backup_key_description">暗号化バックアップで使う回復キーの表示や変更に端末認証を必須にします。</string>
     <string name="CollieSettings__recovery_pin_guard">回復設定の変更にPINを必須にする</string>
-    <string name="CollieSettings__recovery_pin_guard_description">このアプリでのPIN変更・無効化、およびこの設定の切り替えに現在のPINを必須にします。PINを忘れないでください。「PINを忘れた場合」ではこの確認を回避できません。PINを無効にするとこの設定も無効になります。保護はこのアプリ内のみで、コピー済みの回復情報はサービスで直接使えます。</string>
+    <string name="CollieSettings__recovery_pin_guard_description">PINの変更・無効化やこの設定の切り替えに現在のPINを必須にします。「PINを忘れた場合」ではこの確認を回避できません。このアプリのみを保護します。</string>
     <string name="CollieSettings__labs">ラボ</string>
     <string name="CollieSettings__labs_description">Signalの実験的な機能を試せます。開発状況によって変更される場合があります。</string>
     <string name="CollieSettings__story_archive">ストーリーアーカイブ</string>

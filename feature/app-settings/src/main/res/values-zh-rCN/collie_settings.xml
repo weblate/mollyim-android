@@ -57,7 +57,7 @@
     <string name="CollieSettings__protect_backup_key">保护备份恢复密钥</string>
     <string name="CollieSettings__protect_backup_key_description">查看或更改加密备份所用的恢复密钥时，需要验证手机锁屏。</string>
     <string name="CollieSettings__recovery_pin_guard">更改恢复设置时需要 PIN 码</string>
-    <string name="CollieSettings__recovery_pin_guard_description">在本应用中更改或关闭 PIN 码以及开关此设置时，需要输入当前 PIN 码。请牢记您的 PIN 码：“忘记 PIN 码”无法绕过此检查。关闭 PIN 码也会同时关闭此设置。此功能仅保护本应用；已复制的恢复凭证仍可直接在服务端使用。</string>
+    <string name="CollieSettings__recovery_pin_guard_description">更改或关闭 PIN 码以及开关此设置时需要输入当前 PIN 码。“忘记 PIN 码”无法绕过此检查。仅保护本应用。</string>
     <string name="CollieSettings__labs">实验室</string>
     <string name="CollieSettings__labs_description">体验来自 Signal 的实验性功能。这些功能可能会在开发过程中发生变化。</string>
     <string name="CollieSettings__story_archive">动态存档</string>

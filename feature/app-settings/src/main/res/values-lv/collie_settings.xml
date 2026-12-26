@@ -57,7 +57,7 @@
     <string name="CollieSettings__protect_backup_key">Aizsargāt atkopšanas atslēgu</string>
     <string name="CollieSettings__protect_backup_key_description">Pieprasīt tālruņa ekrāna bloķēšanu, lai skatītu vai mainītu šifrēto rezerves kopiju atkopšanas atslēgu.</string>
     <string name="CollieSettings__recovery_pin_guard">Pieprasīt PIN atkopšanas izmaiņām</string>
-    <string name="CollieSettings__recovery_pin_guard_description">Pieprasīt pašreizējo PIN, lai to mainītu vai izslēgtu šajā lietotnē un lai ieslēgtu vai izslēgtu šo iestatījumu. Atcerieties PIN: „Aizmirsu PIN“ nevar apiet šo pārbaudi. Izslēdzot PIN, izslēdzas arī šis iestatījums. Tas aizsargā tikai šo lietotni; nokopētos atkopšanas datus joprojām var izmantot tieši pakalpojumā.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">Pieprasīt pašreizējo PIN, lai to mainītu vai izslēgtu vai pārslēgtu šo iestatījumu. „Aizmirsu PIN“ nevar apiet šo pārbaudi. Aizsargā tikai šo lietotni.</string>
     <string name="CollieSettings__labs">Laboratorija</string>
     <string name="CollieSettings__labs_description">Izmēģiniet eksperimentālas Signal funkcijas. Izstrādes gaitā tās var mainīties.</string>
     <string name="CollieSettings__story_archive">Stāstu arhīvs</string>

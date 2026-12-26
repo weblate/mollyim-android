@@ -57,7 +57,7 @@
     <string name="CollieSettings__protect_backup_key">حماية مفتاح استعادة النسخة الاحتياطية</string>
     <string name="CollieSettings__protect_backup_key_description">اشتراط قفل شاشة الهاتف لعرض أو تغيير مفتاح الاستعادة المستخدم في النسخ الاحتياطية المشفّرة.</string>
     <string name="CollieSettings__recovery_pin_guard">اشتراط PIN لتغييرات الاستعادة</string>
-    <string name="CollieSettings__recovery_pin_guard_description">اشتراط رقم التعريف الشخصي (PIN) الحالي لتغييره أو تعطيله في هذا التطبيق، ولتفعيل هذا الإعداد أو إيقافه. تذكّر رقم التعريف الشخصي (PIN): لا يمكن لخيار نسيان PIN تجاوز هذا الفحص. ويؤدي تعطيل PIN أيضًا إلى إيقاف هذا الإعداد. يحمي هذا الإعداد هذا التطبيق فقط؛ أمّا بيانات الاستعادة المنسوخة فيمكن استخدامها مباشرة مع الخدمة.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">اشتراط رقم التعريف الشخصي (PIN) الحالي لتغييره أو تعطيله، أو لتبديل هذا الإعداد. لا يمكن لخيار «هل نسيت رقم التعريف الشخصي (PIN)؟» تجاوز هذا الفحص. يحمي هذا التطبيق فقط.</string>
     <string name="CollieSettings__labs">المختبر</string>
     <string name="CollieSettings__labs_description">جرّب ميزات تجريبية من سيجنال. قد تتغيّر هذه الميزات أثناء تطويرها.</string>
     <string name="CollieSettings__story_archive">أرشيف القصص</string>

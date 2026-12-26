@@ -57,7 +57,7 @@
     <string name="CollieSettings__protect_backup_key">Suojaa varmuuskopion palautusavain</string>
     <string name="CollieSettings__protect_backup_key_description">Vaadi puhelimen näytön lukituksen avaaminen, kun salattujen varmuuskopioiden palautusavainta katsotaan tai vaihdetaan.</string>
     <string name="CollieSettings__recovery_pin_guard">Vaadi tunnusluku palautusmuutoksiin</string>
-    <string name="CollieSettings__recovery_pin_guard_description">Vaadi nykyinen tunnuslukusi sen muuttamiseen tai käytöstä poistoon tässä sovelluksessa sekä tämän asetuksen kytkemiseen. Muista tunnuslukusi: ”Unohdin tunnusluvun” -toiminto ei voi ohittaa tätä tarkistusta. Tunnusluvun poisto käytöstä sammuttaa myös tämän asetuksen. Tämä suojaa vain tätä sovellusta; kopioituja palautustietoja voi silti käyttää suoraan palvelussa.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">Vaadi nykyinen tunnuslukusi sen muuttamiseen tai poistamiseen käytöstä tai tämän asetuksen vaihtamiseen. ”Unohditko tunnusluvun?” ei voi ohittaa tarkistusta. Suojaa vain tätä sovellusta.</string>
     <string name="CollieSettings__labs">Kokeelliset</string>
     <string name="CollieSettings__labs_description">Kokeile Signalin kokeellisia ominaisuuksia. Ne voivat muuttua kehityksen aikana.</string>
     <string name="CollieSettings__story_archive">Tarina-arkisto</string>
