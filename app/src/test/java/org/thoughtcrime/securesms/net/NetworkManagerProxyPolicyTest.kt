@@ -206,16 +206,30 @@ class NetworkManagerProxyPolicyTest {
   }
 
   @Test
+  fun `proxy replacement waits for orbot package verification`() {
+    assertReplacementWaits { helper, pause ->
+      every { helper.isInstalled(any()) } answers { pause() }
+    }
+  }
+
+  @Test
   fun `proxy replacement waits for orbot start dispatch`() {
+    assertReplacementWaits { helper, pause ->
+      every { helper.isInstalled(any()) } returns true
+      every { helper.requestStart(any()) } answers { pause() }
+    }
+  }
+
+  private fun assertReplacementWaits(arrange: (OrbotHelper, () -> Boolean) -> Unit) {
     val helper = mockk<OrbotHelper>(relaxed = true)
     val subject = manager(helper)
-    val checkEntered = CountDownLatch(1)
-    val releaseCheck = CountDownLatch(1)
+    val paused = CountDownLatch(1)
+    val resume = CountDownLatch(1)
     val replacementEntered = CountDownLatch(1)
     val replacementDone = CountDownLatch(1)
-    every { helper.isInstalled(any()) } answers {
-      checkEntered.countDown()
-      check(releaseCheck.await(10, TimeUnit.SECONDS))
+    arrange(helper) {
+      paused.countDown()
+      check(resume.await(30, TimeUnit.SECONDS))
       true
     }
     val start = Thread { subject.setProxyChoice(ProxyType.ORBOT) }
@@ -226,15 +240,15 @@ class NetworkManagerProxyPolicyTest {
     }
     try {
       start.start()
-      assertTrue(checkEntered.await(10, TimeUnit.SECONDS))
+      assertTrue(paused.await(10, TimeUnit.SECONDS))
       replacement.start()
       assertTrue(replacementEntered.await(10, TimeUnit.SECONDS))
       val deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(10)
-      while (replacement.state != Thread.State.BLOCKED && System.nanoTime() < deadline) Thread.yield()
+      while (replacement.isAlive && replacement.state != Thread.State.BLOCKED && System.nanoTime() < deadline) Thread.yield()
       assertEquals(Thread.State.BLOCKED, replacement.state)
-      verify(exactly = 0) { helper.requestStart(any()) }
+      assertEquals(1L, replacementDone.count)
     } finally {
-      releaseCheck.countDown()
+      resume.countDown()
       start.join(10_000)
       replacement.join(10_000)
     }
