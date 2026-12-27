@@ -48,6 +48,20 @@ python3 tooling/upgrade-test/run.py --old <published.apk> --new <candidate.apk> 
 python3 tooling/explore/monkey.py --app <debug.apk> --test <androidTest.apk> --minutes 10 --seed 314 --output-dir build/explore
 ```
 
+## Fresh Beta restore from Collie Pack
+Follow [the isolated restore guide](../../../docs/BARKUP-FRESH-RESTORE.md) for the pinned local services and private output directory. This test clears app data between cases, so the driver creates its own disposable API 35 emulator in a network namespace. Do not target a shared AVD.
+
+```sh
+agent-heavy --mem 8G -- tooling/ci/gradle-local.sh -PcollieBetaInstrumentation=true \
+  :app:assembleProdWebsiteBeta :app:assembleProdWebsiteBetaAndroidTest
+agent-heavy --mem 8G -- python3 tooling/ci/barkup_fresh_restore.py \
+  app/build/outputs/apk/prodWebsite/beta/app-prod-website-beta.apk \
+  app/build/outputs/apk/androidTest/prodWebsite/beta/app-prod-website-beta-androidTest.apk \
+  --pack "$PACK" --sidecars "$SIDECARS" --out "$OUTPUT"
+```
+
+Check `summary.txt` for one passing test in each of seven phases, the active restore notification and a clean privacy scan.
+
 ## Repro-first and incident-to-check discipline
 - Make a bug fail in a focused unit, property, or instrumentation test before patching production code.
 - Before closing a bug fix, check whether a `fast-lint` rule, `Property.kt` suite, or regression test prevents the entire class of bug.

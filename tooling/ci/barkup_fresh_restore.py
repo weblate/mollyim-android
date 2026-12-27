@@ -115,7 +115,10 @@ class Scanner:
             self.exact[kind].add(value)
 
     def add_recovery_key(self, value):
-        self.compact["recovery key"].add(re.sub(r"[\s-]", "", value).lower())
+        storage = re.sub(r"[\s-]", "", value).lower()
+        # Match AccountEntropyPool.CHARACTER_DISPLAY_MAP as well as the stored key.
+        display = storage.replace("o", "#").replace("0", "=")
+        self.compact["recovery key"].update((storage, display))
 
     def add_phone(self, value):
         self.add("phone number", value)
@@ -173,11 +176,15 @@ class Scanner:
 def scanner_self_test():
     scanner = Scanner()
     token = secrets.token_hex(16)
-    key = secrets.token_hex(32)
+    key = "ab0o" * 16
     scanner.add_account({"e164": "+15555550123", "aep": key, "messageBody": "planted synthetic message"})
     scanner.add("QR token", "PlantedQrToken0123456789abcdefgh")
     scanner.token_hashes.add(hashlib.sha256(token.encode()).hexdigest())
     spaced = " ".join(key.upper()[i:i + 4] for i in range(0, 64, 4))
+    displayed = "-".join(["AB=#"] * 16)
+    for variant in (key, spaced, displayed):
+        require(scanner.scan(variant) == {"recovery key": 1}, "scanner missed a recovery key format")
+        require(scanner.redact(variant) == "[redacted]", "redaction missed a recovery key format")
     planted = (f"key {spaced}\nqr=PlantedQrToken0123456789abcdefgh\nbody: planted synthetic message\n"
                f"to 15555550123\nraw{token}tail\nAuthorization: Bearer abcdefgh12345678\n")
     found = scanner.scan(planted)
