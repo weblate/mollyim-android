@@ -26,10 +26,13 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.signal.core.models.recipients.RecipientId
 import org.signal.core.ui.compose.theme.SignalTheme
 import org.signal.core.util.concurrent.SignalExecutors
 import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.components.voice.VoiceNotePlaybackState
+import org.thoughtcrime.securesms.conversation.translation.InlineTranslationRowView
+import org.thoughtcrime.securesms.conversation.translation.InlineTranslationUiState
 import org.thoughtcrime.securesms.database.DatabaseObserver
 import org.thoughtcrime.securesms.database.model.MessageRecord
 import org.thoughtcrime.securesms.database.model.MmsMessageRecord
@@ -44,6 +47,21 @@ internal interface InlineVoiceController : AutoCloseable {
   fun transcribe(source: VoiceNoteSource)
   fun retry()
   fun allowUnofficial(wrongKey: SpeechDogState.WrongKey): Boolean
+}
+
+/** Narrow in-memory bridge from completed voice transcripts to conversation-scoped translation. */
+internal interface VoiceTranscriptTranslationBridge {
+  fun bindTranscript(
+    root: View,
+    output: InlineTranslationRowView,
+    source: VoiceNoteSource,
+    sender: RecipientId?,
+    isOutgoing: Boolean,
+    transcript: String?
+  )
+  fun unbindTranscript(root: View)
+  fun invalidateSource(source: VoiceNoteSource)
+  fun clearTranscripts()
 }
 
 private class RealInlineVoiceController(context: Context) : InlineVoiceController {
@@ -74,12 +92,14 @@ internal class InlineVoiceRows(
   private val playbackToken: (Uri) -> Pair<Long, Long> = { 0L to 0L },
   private val playbackState: LiveData<VoiceNotePlaybackState>? = null,
   private val openSpeechDog: (Context) -> Unit = ::launchSpeechDog,
+  private val translationBridge: VoiceTranscriptTranslationBridge? = null,
   private val controllerFactory: (Context) -> InlineVoiceController = { context ->
     testControllerFactory?.invoke(context) ?: RealInlineVoiceController(context)
   }
 ) : DefaultLifecycleObserver {
   private class Row(
     val source: VoiceNoteSource,
+    val senderId: RecipientId?,
     val audioUri: Uri?,
     val view: ComposeView,
     val parent: LinearLayout,
@@ -88,6 +108,27 @@ internal class InlineVoiceRows(
   ) {
     var playbackPositionMs by mutableStateOf<Long?>(null)
     var bodyTextColor by mutableStateOf<Int?>(null)
+    var translationState by mutableStateOf<InlineTranslationUiState>(InlineTranslationUiState.Hidden)
+    var onTranslationHideOrCancel: () -> Unit = {}
+    var onTranslationRetry: () -> Unit = {}
+    var onTranslationDismiss: () -> Unit = {}
+    val translationOutput = object : InlineTranslationRowView {
+      override fun render(
+        state: InlineTranslationUiState,
+        onHideOrCancel: () -> Unit,
+        onRetry: () -> Unit,
+        onDismiss: () -> Unit,
+        announceResult: Boolean
+      ) {
+        translationState = state
+        onTranslationHideOrCancel = onHideOrCancel
+        onTranslationRetry = onRetry
+        onTranslationDismiss = onDismiss
+        if (announceResult && state is InlineTranslationUiState.Translated && !state.collapsed && view.isAttachedToWindow) {
+          view.announceForAccessibility(view.context.getString(R.string.InlineTranslation__ready))
+        }
+      }
+    }
   }
   private val rows = mutableMapOf<View, Row>()
   private val results = mutableMapOf<VoiceNoteSource, VoiceTranscriptionState.Complete>()
@@ -150,6 +191,7 @@ internal class InlineVoiceRows(
         running.remove(source)
         expanded.remove(source)
         if (failedSource == source) failedSource = null
+        translationBridge?.invalidateSource(source)
       }
       rows.filterValues { it.source in invalid }.keys.toList().forEach { unbind(it) }
       if (activeSource?.let { it in invalid } == true || pendingSource?.let { it in invalid } == true) resetController() else renderVersion++
@@ -168,12 +210,15 @@ internal class InlineVoiceRows(
         existing.bodyTextColor = resolvedBodyTextColor
       }
       existing.playbackPositionMs = resolveScopedPlaybackPositionMs(latestPlayback, source.messageId, source.threadId, existing.audioUri)
+      if (existing.attached) {
+        syncTranscriptTranslation(root, existing)
+      }
       return
     }
     unbind(root)
     if (source == null || audio == null || parent == null) return
     val compose = ComposeView(root.context)
-    val row = Row(source, audioUri, compose, parent, isOutgoing = record.isOutgoing).apply {
+    val row = Row(source, record.fromRecipient.id, audioUri, compose, parent, isOutgoing = record.isOutgoing).apply {
       bodyTextColor = resolvedBodyTextColor
       playbackPositionMs = resolveScopedPlaybackPositionMs(latestPlayback, source.messageId, source.threadId, audioUri)
     }
@@ -230,10 +275,20 @@ internal class InlineVoiceRows(
             transcriptionBusy = activeSource != null && activeSource != source,
             playbackPositionMs = row.playbackPositionMs,
             colors = bubbleColors,
-            showTopDivider = true
+            showTopDivider = true,
+            translationState = row.translationState,
+            onTranslationHideOrCancel = { row.onTranslationHideOrCancel() },
+            onTranslationRetry = { row.onTranslationRetry() },
+            onTranslationDismiss = { row.onTranslationDismiss() },
+            onCopyTranslation = { text ->
+              if (!KeyCachingService.isLocked()) {
+                copySensitiveTranscript(root.context, text)
+              }
+            }
           )
         }
       }
+      syncTranscriptTranslation(root, row)
       if (controller == null) resetController()
     }
   }
@@ -253,6 +308,8 @@ internal class InlineVoiceRows(
 
   fun unbind(root: View) {
     rows.remove(root)?.let { row ->
+      translationBridge?.unbindTranscript(root)
+      row.translationState = InlineTranslationUiState.Hidden
       row.view.disposeComposition()
       (row.view.parent as? ViewGroup)?.removeView(row.view)
       if (KeyCachingService.isLocked()) return@let
@@ -263,6 +320,7 @@ internal class InlineVoiceRows(
           results.remove(row.source)
           running.remove(row.source)
           expanded.remove(row.source)
+          translationBridge?.invalidateSource(row.source)
           if (activeSource == row.source) resetController() else renderVersion++
         }
       }
@@ -295,6 +353,7 @@ internal class InlineVoiceRows(
     val retry = failedSource == source
     activeSource = source
     results.remove(source)
+    translationBridge?.invalidateSource(source)
     failedSource = null
     val current = controller
     val reusable = current != null && (current.state.value is SpeechDogState.Ready || current.state.value is SpeechDogState.Result)
@@ -354,6 +413,7 @@ internal class InlineVoiceRows(
           } else {
             VoiceTranscriptionState.Complete(segments, fullText = state.text)
           }
+          syncTranscriptTranslationsForSource(state.source)
         } else if (state == SpeechDogState.Ready) {
           failedSource = null
         } else if (state is SpeechDogState.Transcribing) {
@@ -399,6 +459,26 @@ internal class InlineVoiceRows(
     return if (failedSource == source) VoiceTranscriptionState.Failed else VoiceTranscriptionState.Idle
   }
 
+  private fun syncTranscriptTranslationsForSource(source: VoiceNoteSource) {
+    val bridge = translationBridge ?: return
+    val complete = results[source]
+    val canonicalText = complete?.let { buildVoiceTranscriptPresentation(it.segments, it.fullText)?.canonicalText }
+    if (canonicalText == null) {
+      bridge.invalidateSource(source)
+      return
+    }
+    rows.entries.filter { it.value.source == source && it.value.attached }.forEach { (root, row) ->
+      bridge.bindTranscript(root, row.translationOutput, source, row.senderId, row.isOutgoing, canonicalText)
+    }
+  }
+
+  private fun syncTranscriptTranslation(root: View, row: Row) {
+    val bridge = translationBridge ?: return
+    val complete = results[row.source]
+    val canonicalText = complete?.let { buildVoiceTranscriptPresentation(it.segments, it.fullText)?.canonicalText }
+    bridge.bindTranscript(root, row.translationOutput, row.source, row.senderId, row.isOutgoing, canonicalText)
+  }
+
   private fun clear() {
     generation++
     sourceGeneration++
@@ -416,9 +496,11 @@ internal class InlineVoiceRows(
     failedSource = null
     latestPlayback = null
     model = VoiceModelState.Unavailable
+    translationBridge?.clearTranscripts()
     renderVersion++
     rows.values.forEach { row ->
       row.playbackPositionMs = null
+      row.translationState = InlineTranslationUiState.Hidden
       row.view.disposeComposition()
       (row.view.parent as? ViewGroup)?.removeView(row.view)
     }
@@ -441,5 +523,9 @@ internal class InlineVoiceRows(
     @VisibleForTesting
     @Volatile
     internal var testConfiguredOverride: Boolean? = null
+
+    @VisibleForTesting
+    @Volatile
+    internal var testTranslationBridgeFactory: (() -> VoiceTranscriptTranslationBridge)? = null
   }
 }

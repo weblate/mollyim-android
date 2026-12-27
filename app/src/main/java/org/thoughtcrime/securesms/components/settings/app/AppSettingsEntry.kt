@@ -36,6 +36,7 @@ import org.signal.appsettings.routes.openSection
 import org.signal.core.ui.compose.CollectActions
 import org.signal.core.ui.compose.Rows
 import org.signal.core.ui.compose.Rows.TextAndLabel
+import org.signal.core.ui.compose.requireFragmentActivity
 import org.signal.core.ui.R as CoreUiR
 import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.avatar.AvatarImage
@@ -43,6 +44,8 @@ import org.thoughtcrime.securesms.banner.BannerManager
 import org.thoughtcrime.securesms.banner.banners.DeprecatedBuildBanner
 import org.thoughtcrime.securesms.banner.banners.UnauthorizedBanner
 import org.thoughtcrime.securesms.components.settings.app.subscription.BadgeImageMedium
+import org.thoughtcrime.securesms.donate.DonateDialogFragment
+import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.recipients.Recipient
 import org.thoughtcrime.securesms.recipients.rememberRecipientField
 import org.thoughtcrime.securesms.util.CommunicationActions
@@ -82,7 +85,12 @@ fun AppSettingsEntry(
     onEvent = viewModel::onEvent,
     selectedRoute = selectedRoute,
     donationContent = {
-      DonationLinks()
+      if (CollieFlags.donateScreen) {
+        val activity = requireFragmentActivity()
+        DonationLinks(onDonateToCollie = { DonateDialogFragment.show(activity.supportFragmentManager) })
+      } else {
+        DonationLinks()
+      }
     },
     avatar = { self?.let { SelfAvatar(it) } },
     banner = { bannerManager.Banner() }
@@ -90,7 +98,7 @@ fun AppSettingsEntry(
 }
 
 @Composable
-internal fun DonationLinks() {
+internal fun DonationLinks(onDonateToCollie: (() -> Unit)? = null) {
   val context = LocalContext.current
   val collieUrl = stringResource(R.string.donate_collie_url)
   val mollyUrl = stringResource(R.string.donate_molly_url)
@@ -118,13 +126,15 @@ internal fun DonationLinks() {
           tint = collieHeartTint
         )
       },
-      onClick = { CommunicationActions.openBrowserLink(context, collieUrl) }
+      onClick = onDonateToCollie ?: { CommunicationActions.openBrowserLink(context, collieUrl) }
     )
-    Rows.TextRow(
-      text = stringResource(R.string.AppSettingsFragment__donate_to_molly),
-      icon = painterResource(R.drawable.symbol_heart_24),
-      onClick = { CommunicationActions.openBrowserLink(context, mollyUrl) }
-    )
+    if (onDonateToCollie == null) {
+      Rows.TextRow(
+        text = stringResource(R.string.AppSettingsFragment__donate_to_molly),
+        icon = painterResource(R.drawable.symbol_heart_24),
+        onClick = { CommunicationActions.openBrowserLink(context, mollyUrl) }
+      )
+    }
   }
 }
 

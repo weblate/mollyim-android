@@ -12,9 +12,9 @@
     <string name="GroupPrivacySettings__selected_description">پەقەت تۆۋەندە تىزىلغان كىشىلەرنىڭ قوشۇشىغىلا يول قوي. باشقا ھەممەيلەن تەكشۈرۈشىڭىزنى تەلەپ قىلىدۇ.</string>
     <string name="GroupPrivacySettings__ask">ھەر قېتىم سورا</string>
     <string name="GroupPrivacySettings__ask_description">بۇ ئۈسكۈنىدە گۇرۇپپىنى ئىشلىتىشتىن بۇرۇن ھەر بىر يېڭى گۇرۇپپا قوشۇشنى تەكشۈر.</string>
-    <string name="GroupPrivacySettings__local_scope">بۇ تەڭشەكلەر پەقەت مۇشۇ Collie قاچىلىمىسىغىلا قوللىنىلىدۇ. ئۇلار بىرەر كىشىنىڭ مۇلازىمەتتە ھېساباتىڭىزنى قوشۇشىنى توسمايدۇ ياكى باغلانغان ئۈسكۈنىلىرىڭىزنىڭ ھەرىكىتىنى ئۆزگەرتمەيدۇ.</string>
-    <string name="GroupPrivacySettings__review_scope">بۇ تەڭشەكنى ئۆزگەرتكەندە تەكشۈرۈش ئۈچۈن تۇتۇپ قېلىنغان گۇرۇپپىلار شۇ پېتى قالىدۇ. تەكشۈرۈش ئۈچۈن گۇرۇپپىنى ئېچىڭ. قوبۇل قىلىشنى تەلەپ قىلىدىغان تەكلىپلەر، سىز تاللىغان كىشىدىن بولسىمۇ، يەنىلا تەستىقىڭىزغا موھتاج.</string>
-    <string name="GroupPrivacySettings__contacts_permission">ئالاقەداش زىيارىتى تاقاق. Collie بۇ ئۈسكۈنىدە كىملەرنىڭ ساقلانغانلىقىنى دەلىللىيەلمەيدۇ، شۇڭا يېڭى قوشۇشلار تەكشۈرۈشىڭىزگە موھتاج بولىدۇ. Android نىڭ ئەپ ئىجازەتلىرىدە ئالاقەداش زىيارىتىگە يول قويالايسىز.</string>
+    <string name="GroupPrivacySettings__local_scope">پەقەت بۇ ئۈسكۈنىدىكى Collie غىلا قوللىنىلىدۇ، باغلانغان ئۈسكۈنىلەرگە ئەمەس.</string>
+    <string name="GroupPrivacySettings__review_scope">بۇرۇن تۇتۇپ قېلىنغان گۇرۇپپىلار سىز تەكشۈرگۈچە تۇتۇپ قېلىنىدۇ. «قوبۇل قىل» نى تەلەپ قىلىدىغان Signal تەكلىپلىرى يەنىلا تەستىقىڭىزغا موھتاج.</string>
+    <string name="GroupPrivacySettings__contacts_permission">ئالاقەداشلار زىيارىتى تاقاق، شۇڭا بارلىق يېڭى قوشۇشلار تەكشۈرۈشكە موھتاج بولىدۇ. بۇ تاللانمىنى ئىشلىتىش ئۈچۈن Android ئەپ ئىجازەتلىرىدە ئېچىڭ.</string>
     <string name="GroupPrivacySettings__unknown_actor">ئەگەر Collie سىزنى كىمنىڭ قوشقانلىقىنى تونۇيالمىسا، گۇرۇپپا تەكشۈرۈشىڭىزنى تەلەپ قىلىدۇ. بىرەرسىنى تاللاش چەكلەشنى ھەرگىز بىكار قىلمايدۇ.</string>
     <string name="GroupPrivacySettings__chosen_people">تاللانغان كىشىلەر</string>
     <string name="GroupPrivacySettings__choose_people">كىشىلەرنى تاللا</string>

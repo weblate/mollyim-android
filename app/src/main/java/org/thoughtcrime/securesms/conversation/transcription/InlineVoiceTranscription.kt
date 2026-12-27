@@ -39,6 +39,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -83,11 +85,15 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.signal.core.ui.compose.SignalIcon
 import org.signal.core.ui.compose.SignalIcons
 import org.thoughtcrime.securesms.R
+import org.thoughtcrime.securesms.conversation.translation.InlineTranslationUiState
+import java.util.Locale
+import org.signal.core.ui.R as CoreUiR
 
 /** A transcript fragment. [timestampMs] and [endTimestampMs] must come from the transcription result, if present. */
 data class VoiceTranscriptSegment(
@@ -264,11 +270,17 @@ fun InlineVoiceTranscription(
   colors: InlineVoiceBubbleColors = defaultInlineVoiceBubbleColors(),
   showTopDivider: Boolean = false,
   reducedMotion: Boolean = rememberReducedMotion(),
-  underlineActiveSegment: Boolean = rememberVisualAidEnabled()
+  underlineActiveSegment: Boolean = rememberVisualAidEnabled(),
+  translationState: InlineTranslationUiState = InlineTranslationUiState.Hidden,
+  onTranslationHideOrCancel: () -> Unit = {},
+  onTranslationRetry: () -> Unit = {},
+  onTranslationDismiss: () -> Unit = {},
+  onCopyTranslation: (String) -> Unit = {}
 ) {
   var localExpanded by remember(messageKey) { mutableStateOf(false) }
   val isExpanded = expanded ?: localExpanded
   val setExpanded: (Boolean) -> Unit = { localExpanded = it; onExpandedChange?.invoke(it) }
+  var translationOverflowsCollapsed by remember(messageKey, translationState) { mutableStateOf(false) }
   var reviewingWrongKey by remember(messageKey) { mutableStateOf(false) }
   val currentLongPress by rememberUpdatedState(onLongPress)
 
@@ -336,6 +348,7 @@ fun InlineVoiceTranscription(
             messageKey = messageKey,
             isExpanded = isExpanded,
             onExpandedChange = setExpanded,
+            forceShowExpandToggle = translationOverflowsCollapsed,
             playbackPositionMs = playbackPositionMs,
             onSeekToTimestamp = onSeekToTimestamp,
             onLongPress = onLongPress,
@@ -343,6 +356,21 @@ fun InlineVoiceTranscription(
             reducedMotion = reducedMotion,
             underlineActiveSegment = underlineActiveSegment
           )
+          if (translationState != InlineTranslationUiState.Hidden) {
+            InlineTranscriptTranslationSection(
+              translationState = translationState,
+              messageKey = messageKey,
+              isExpanded = isExpanded,
+              onOverflowChanged = { translationOverflowsCollapsed = it },
+              onHideOrCancel = onTranslationHideOrCancel,
+              onRetry = onTranslationRetry,
+              onDismiss = onTranslationDismiss,
+              onCopyTranslation = onCopyTranslation,
+              onLongPress = onLongPress,
+              colors = colors,
+              reducedMotion = reducedMotion
+            )
+          }
         }
       }
 
@@ -551,6 +579,7 @@ private fun CompletedTranscriptBlock(
   messageKey: Any,
   isExpanded: Boolean,
   onExpandedChange: (Boolean) -> Unit,
+  forceShowExpandToggle: Boolean,
   playbackPositionMs: Long?,
   onSeekToTimestamp: (Long) -> Unit,
   onLongPress: (() -> Unit)?,
@@ -604,7 +633,7 @@ private fun CompletedTranscriptBlock(
   }
   val singleSeekSegment = seekableAligned.singleOrNull()
 
-  val canExpand = presentation.exceedsCollapsedThreshold || textOverflowsCollapsed
+  val canExpand = presentation.exceedsCollapsedThreshold || textOverflowsCollapsed || forceShowExpandToggle
   // Compose can measure a row at provisional widths before placing it in the bubble.
   // Only the placed width may decide whether the transcript actually overflows.
   val placedWidth = remember(messageKey, presentation.canonicalText) { intArrayOf(0) }
@@ -773,6 +802,265 @@ private fun ExpandChevronToggle(
       tint = colors.secondaryText,
       modifier = Modifier.size(16.dp)
     )
+  }
+}
+
+@Composable
+private fun InlineTranscriptTranslationSection(
+  translationState: InlineTranslationUiState,
+  messageKey: Any,
+  isExpanded: Boolean,
+  onOverflowChanged: (Boolean) -> Unit,
+  onHideOrCancel: () -> Unit,
+  onRetry: () -> Unit,
+  onDismiss: () -> Unit,
+  onCopyTranslation: (String) -> Unit,
+  onLongPress: (() -> Unit)?,
+  colors: InlineVoiceBubbleColors,
+  reducedMotion: Boolean
+) {
+  val currentLongPress by rememberUpdatedState(onLongPress)
+  HorizontalDivider(
+    thickness = 0.5.dp,
+    color = colors.divider.copy(alpha = colors.divider.alpha * 0.70f)
+  )
+
+  when (translationState) {
+    InlineTranslationUiState.Hidden -> Unit
+
+    InlineTranslationUiState.Pending -> {
+      Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp)
+      ) {
+        Row(
+          modifier = Modifier.weight(1f),
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+          CompactInlineSpinner(colors = colors, reducedMotion = reducedMotion, sizeDp = 12)
+          Text(
+            text = stringResource(R.string.InlineTranslation__header_translating),
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.secondaryText,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
+          )
+        }
+        CompactTextAction(
+          label = stringResource(R.string.InlineTranslation__cancel),
+          colors = colors,
+          alignment = Alignment.CenterEnd,
+          onClick = onHideOrCancel,
+          onLongPress = onLongPress
+        )
+      }
+    }
+
+    is InlineTranslationUiState.Translated -> {
+      if (translationState.collapsed) {
+        val showLabel = stringResource(R.string.InlineTranslation__show)
+        Row(
+          modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(6.dp))
+            .combinedClickable(
+              role = Role.Button,
+              onClick = onHideOrCancel,
+              onLongClick = onLongPress
+            )
+            .padding(vertical = 2.dp),
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(5.dp)
+        ) {
+          Icon(
+            painter = painterResource(R.drawable.collie_symbol_globe_24),
+            contentDescription = null,
+            tint = colors.secondaryText,
+            modifier = Modifier.size(14.dp)
+          )
+          Text(
+            text = showLabel,
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.secondaryText,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+          )
+        }
+      } else {
+        var menuOpen by remember(messageKey, translationState.text) { mutableStateOf(false) }
+        val placedWidth = remember(messageKey, translationState.text) { intArrayOf(0) }
+        val layoutsByWidth = remember(messageKey, translationState.text, isExpanded) { linkedMapOf<Int, TextLayoutResult>() }
+        Row(
+          modifier = Modifier.fillMaxWidth(),
+          verticalAlignment = Alignment.Bottom,
+          horizontalArrangement = Arrangement.spacedBy(2.dp)
+        ) {
+          Text(
+            text = translationState.text,
+            style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Content),
+            color = colors.primaryText,
+            maxLines = if (isExpanded) Int.MAX_VALUE else COLLAPSED_TRANSCRIPT_MAX_LINES,
+            overflow = TextOverflow.Ellipsis,
+            onTextLayout = { layout ->
+              layoutsByWidth[layout.size.width] = layout
+              if (layoutsByWidth.size > 8) layoutsByWidth.remove(layoutsByWidth.keys.first())
+              if (layout.size.width == placedWidth[0] && !isExpanded) {
+                onOverflowChanged(layout.hasVisualOverflow)
+              }
+            },
+            modifier = Modifier
+              .weight(1f)
+              .onGloballyPositioned { coordinates ->
+                placedWidth[0] = coordinates.size.width
+                layoutsByWidth[placedWidth[0]]?.let { layout ->
+                  if (!isExpanded) onOverflowChanged(layout.hasVisualOverflow)
+                }
+              }
+              .then(
+                if (onLongPress != null) {
+                  Modifier.pointerInput(messageKey, translationState.text) {
+                    detectTapGestures(onLongPress = { currentLongPress?.invoke() })
+                  }
+                } else {
+                  Modifier
+                }
+              )
+          )
+          Box {
+            val hideLabel = stringResource(R.string.InlineTranslation__hide)
+            val optionsLabel = stringResource(R.string.InlineTranslation__options)
+            Box(
+              modifier = Modifier
+                .size(22.dp)
+                .clip(RoundedCornerShape(6.dp))
+                .combinedClickable(
+                  role = Role.Button,
+                  onClick = onHideOrCancel,
+                  onLongClick = { menuOpen = true },
+                  onLongClickLabel = optionsLabel
+                )
+                .semantics {
+                  contentDescription = hideLabel
+                },
+              contentAlignment = Alignment.Center
+            ) {
+              Icon(
+                painter = painterResource(R.drawable.collie_symbol_globe_24),
+                contentDescription = null,
+                tint = colors.secondaryText,
+                modifier = Modifier.size(15.dp)
+              )
+            }
+            DropdownMenu(
+              expanded = menuOpen,
+              onDismissRequest = { menuOpen = false }
+            ) {
+              val headerText = translationState.source?.let {
+                stringResource(R.string.InlineTranslation__from, Locale.forLanguageTag(it).displayName)
+              } ?: stringResource(R.string.InlineTranslation__header_translated)
+              DropdownMenuItem(
+                text = {
+                  Text(
+                    text = headerText,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                  )
+                },
+                enabled = false,
+                onClick = {}
+              )
+              DropdownMenuItem(
+                text = { Text(stringResource(R.string.conversation_selection__menu_copy)) },
+                onClick = {
+                  menuOpen = false
+                  onCopyTranslation(translationState.text)
+                }
+              )
+              DropdownMenuItem(
+                text = { Text(hideLabel) },
+                onClick = {
+                  menuOpen = false
+                  onHideOrCancel()
+                }
+              )
+            }
+          }
+        }
+      }
+    }
+
+    InlineTranslationUiState.Unavailable -> {
+      Row(
+        modifier = Modifier
+          .fillMaxWidth()
+          .clip(RoundedCornerShape(10.dp))
+          .background(colors.errorContainer)
+          .padding(horizontal = 8.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp)
+      ) {
+        Icon(
+          imageVector = SignalIcons.ErrorCircleOutline.imageVector,
+          contentDescription = null,
+          tint = colors.errorText,
+          modifier = Modifier.size(15.dp)
+        )
+        Text(
+          text = stringResource(R.string.InlineTranslation__error_unavailable),
+          style = MaterialTheme.typography.bodySmall,
+          color = colors.errorText,
+          maxLines = 2,
+          overflow = TextOverflow.Ellipsis,
+          modifier = Modifier
+            .weight(1f)
+            .semantics { liveRegion = LiveRegionMode.Polite }
+        )
+        Box(
+          modifier = Modifier
+            .clip(RoundedCornerShape(12.dp))
+            .background(colors.pillContainer)
+            .border(0.75.dp, colors.pillBorder, RoundedCornerShape(12.dp))
+            .combinedClickable(
+              role = Role.Button,
+              onClick = onRetry,
+              onLongClick = onLongPress
+            )
+            .padding(horizontal = 8.dp, vertical = 3.dp),
+          contentAlignment = Alignment.Center
+        ) {
+          Text(
+            text = stringResource(R.string.InlineTranslation__retry),
+            style = MaterialTheme.typography.labelMedium,
+            fontWeight = FontWeight.Medium,
+            color = colors.primaryText,
+            maxLines = 1
+          )
+        }
+        val dismissLabel = stringResource(R.string.InlineTranslation__dismiss)
+        Box(
+          modifier = Modifier
+            .size(22.dp)
+            .clip(RoundedCornerShape(6.dp))
+            .combinedClickable(
+              role = Role.Button,
+              onClick = onDismiss,
+              onLongClick = onLongPress
+            )
+            .semantics { contentDescription = dismissLabel },
+          contentAlignment = Alignment.Center
+        ) {
+          Icon(
+            painter = painterResource(CoreUiR.drawable.symbol_x_24),
+            contentDescription = null,
+            tint = colors.errorText,
+            modifier = Modifier.size(14.dp)
+          )
+        }
+      }
+    }
   }
 }
 

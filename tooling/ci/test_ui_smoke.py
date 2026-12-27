@@ -27,6 +27,7 @@ runner = load('run_ui_smoke', HERE / 'run_ui_smoke.py')
 validator = load('check_ui_smoke_results', HERE.parents[1] / '.github/scripts/check-ui-smoke-results.py')
 
 NAVIGATION_CLASS = 'org.thoughtcrime.securesms.components.settings.app.AppSettingsNavigationDeviceTest'
+PRIVACY_CLASS = 'org.thoughtcrime.securesms.main.setup.NotificationPrivacySetupDeviceTest'
 PHONE_NAVIGATION_METHODS = [
     'settingsHomeOpensAppearanceAndBackMatchesLayout',
     'navigationOpensNotificationsStorageAndLinkedDevices',
@@ -163,6 +164,8 @@ class RunnerTests(unittest.TestCase):
             ('beta', NAVIGATION_CLASS, None, False),
             ('stable', NAVIGATION_CLASS, None, True),
             ('stable', NAVIGATION_CLASS, TABLET_NAVIGATION_METHOD, False),
+            ('stable', PRIVACY_CLASS, None, True),
+            ('beta', PRIVACY_CLASS, 'pickNotificationPrivacyFromFinishSetupInlineSheet', True),
         )
         for edition, classname, method, allow_unlisted in selections:
             config = manifest['editions'][edition]
@@ -203,10 +206,20 @@ class RunnerTests(unittest.TestCase):
                     selector=selector, output_dir=output,
                     app_apk=app_apk, test_apk=test_apk, serial='emulator-5560', skip_install=False,
                     allow_unlisted_classes=allow_unlisted,
+                    retain_screenshots=classname == PRIVACY_CLASS,
                     recover_pixel_launcher_anr=True)
                 with mock.patch.object(runner, 'run', side_effect=fake_run), \
+                        mock.patch.object(runner, 'retain_download_screenshots') as retain, \
                         mock.patch.object(runner, 'manifest_xml', side_effect=fake_manifest):
                     self.assertEqual(runner.execute(args), 0)
+                if classname == PRIVACY_CLASS:
+                    retain.assert_called_once()
+                    self.assertEqual(retain.call_args.args, (output.resolve() / f'{edition}-notification-privacy', args.serial))
+                    self.assertEqual(retain.call_args.kwargs.get('source'),
+                                     f'/sdcard/Android/data/{config["application_id"]}/files/screenshots/setup_notification_privacy')
+                    self.assertIn('02_notification_privacy_picker.png', retain.call_args.kwargs['required'])
+                    self.assertEqual('03_notification_privacy_picker_message_only.png' in retain.call_args.kwargs['required'],
+                                     edition == 'beta')
 
                 instrumentation = next(call for call in calls if 'instrument' in call)
                 guard = next(call for call in calls if 'tooling/ci/recover-pixel-launcher-anr.sh' in call)

@@ -97,29 +97,36 @@ class SettingsValuesMigrationTest {
   }
 
   @Test
-  fun `first ever app launch defaults notification privacy to all without overwriting legacy or transferred preference`() {
-    val freshValues = createValues()
-    freshValues.onFirstEverAppLaunch()
-    assertEquals("all", freshValues.messageNotificationsPrivacy.toString())
+  fun `first launch hides sender and message without storing a preview choice`() {
+    val store = KeyValueStore(MockKeyValuePersistentStorage.withDataSet(KeyValueDataSet()), DirectExecutor())
+    val values = SettingsValues(store, context)
 
-    legacyPreferences().edit().putString("pref_notification_privacy", "none").commit()
+    values.onFirstEverAppLaunch()
+
+    assertEquals("none", values.messageNotificationsPrivacy.toString())
+    assertFalse(store.containsKey(SettingsValues.MESSAGE_NOTIFICATION_PRIVACY))
+  }
+
+  @Test
+  fun `first launch preserves legacy and transferred notification privacy choices`() {
+    legacyPreferences().edit().putString("pref_notification_privacy", "contact").commit()
     val migratedValues = createValues()
     migratedValues.onFirstEverAppLaunch()
-    assertEquals("none", migratedValues.messageNotificationsPrivacy.toString())
+    assertEquals("contact", migratedValues.messageNotificationsPrivacy.toString())
 
     clearLegacyPrivacyValues()
     val transferredStore = KeyValueStore(
       MockKeyValuePersistentStorage.withDataSet(
         KeyValueDataSet().apply {
           putBoolean(SettingsValues.SCREEN_SECURITY_ENABLED, true)
-          putString(SettingsValues.MESSAGE_NOTIFICATION_PRIVACY, "none")
+          putString(SettingsValues.MESSAGE_NOTIFICATION_PRIVACY, "all")
         }
       ),
       DirectExecutor()
     )
     val transferredValues = SettingsValues(transferredStore, context)
     transferredValues.onFirstEverAppLaunch()
-    assertEquals("none", transferredValues.messageNotificationsPrivacy.toString())
+    assertEquals("all", transferredValues.messageNotificationsPrivacy.toString())
   }
 
   private fun createValues(): SettingsValues {

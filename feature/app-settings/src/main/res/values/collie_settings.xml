@@ -7,9 +7,10 @@
     <string name="CollieSettings__swipe_to_archive_description">Swipe a chat in the chat list to move it to Archived chats.</string>
     <string name="CollieSettings__hardening">Hardening</string>
     <string name="CollieSettings__isolate_media_decoding">Isolate media decoding</string>
-    <string name="CollieSettings__isolate_media_decoding_description">Decode still images in an isolated sandbox process outside the main app. Covers chat thumbnails, avatars, and Glide image previews, with a small delay on first load. HEIC and AVIF previews do not load while enabled; full-screen zoom, animations, and video or audio playback still use standard decoders.</string>
+    <string name="CollieSettings__isolate_media_decoding_description">Decode still image previews and avatars in an isolated process. Adds a slight first-load delay; HEIC/AVIF previews won’t load, and full-screen zoom, animations, audio, and video still use standard decoders.</string>
     <string name="CollieSettings__deleted_message_cleanup">Clean up deleted message data</string>
-    <string name="CollieSettings__deleted_message_cleanup_description">Clean up this device’s chat database sooner after messages are deleted or expire. This does not guarantee erasure or remove copies from existing backups or other devices.</string>
+    <!-- Refers only to Collie's local SQLite write-ahead log (WAL) and search index after messages are deleted or expire, not phone factory resets. -->
+    <string name="CollieSettings__deleted_message_cleanup_description">Flush Collie’s local database log and search index soon after messages are deleted or expire, so leftover encrypted data isn’t kept until overwritten. Does not affect existing backups or other devices.</string>
     <string name="UsbLockSettings__title">USB lock</string>
     <string name="UsbLockSettings__summary">Choose which USB connections lock Collie.</string>
     <!-- "They" are the USB events. This does not lock Collie when Collie starts. -->
@@ -53,14 +54,14 @@
     <string name="UsbLockSettings__accessory">USB accessory</string>
     <string name="UsbLockSettings__accessory_description">Compatible car kits and docks (AOA); not USB-C audio adapters</string>
     <string name="UsbLockSettings__host_non_audio">Non-audio peripherals</string>
-    <string name="UsbLockSettings__host_non_audio_description">Drives, MIDI gear, mixed audio adapters, and other host devices Android reports. Android filters standalone hubs and standard boot keyboards or mice from USB attach broadcasts; skips pure USB-C audio adapters and cannot stop OS driver exploits or instant input before lock.</string>
+    <string name="UsbLockSettings__host_non_audio_description">Drives, MIDI gear, mixed adapters, and other host devices Android reports. Excludes pure USB-C audio adapters; Android filters most hubs and basic keyboards/mice.</string>
     <string name="UsbLockSettings__host_audio">Audio-only devices</string>
     <string name="UsbLockSettings__host_audio_description">Digital USB-C headphones and USB audio adapters. Passive analog adapters are not reported by Android.</string>
     <string name="CollieSettings__protect_backup_key">Protect backup recovery key</string>
     <!-- Phone authentication: unlocking with this phone's fingerprint, face or screen lock. Not a call or text message. -->
     <string name="CollieSettings__protect_backup_key_description">Require phone authentication to view or change the recovery key used by encrypted backups.</string>
     <string name="CollieSettings__recovery_pin_guard">Require PIN for recovery changes</string>
-    <string name="CollieSettings__recovery_pin_guard_description">Require your current PIN to change or disable it in this app, and to turn this setting on or off. Remember your PIN: Forgot PIN cannot bypass this check. Disabling the PIN also turns off this setting. This protects only this app; copied recovery credentials can still be used directly with the service.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">Require your current PIN to change or disable it, or to toggle this setting. Forgot PIN cannot bypass this check. Protects this app only.</string>
     <string name="CollieSettings__labs">Labs</string>
     <string name="CollieSettings__labs_description">Try experimental features from Signal. These features may change as they are developed.</string>
     <string name="CollieSettings__story_archive">Story Archive</string>

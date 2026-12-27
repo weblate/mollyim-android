@@ -6,9 +6,9 @@
     <string name="CollieSettings__swipe_to_archive_description">Pavelciet sarunu sarakstā, lai pārvietotu to uz Arhivētajām sarunām.</string>
     <string name="CollieSettings__hardening">Pastiprināta aizsardzība</string>
     <string name="CollieSettings__isolate_media_decoding">Izolēt multivides dekodēšanu</string>
-    <string name="CollieSettings__isolate_media_decoding_description">Dekodēt nekustīgus attēlus izolētā smilškastes procesā ārpus galvenās lietotnes. Aptver sarunu sīktēlus, profila attēlus un Glide priekšskatījumus ar nelielu aizkavi pirmajā ielādē. Kamēr ieslēgts, HEIC un AVIF priekšskatījumi neielādējas; pilnekrāna tālummaiņa, animācijas un video vai audio atskaņošana joprojām izmanto standarta dekodētājus.</string>
+    <string name="CollieSettings__isolate_media_decoding_description">Dekodēt nekustīgu attēlu priekšskatījumus un profila attēlus izolētā procesā. Rada nelielu pirmās ielādes aizkavi; HEIC/AVIF priekšskatījumi neielādējas, bet pilnekrāna tālummaiņa, animācijas, audio un video joprojām izmanto standarta dekodētājus.</string>
     <string name="CollieSettings__deleted_message_cleanup">Iztīrīt dzēsto ziņu datus</string>
-    <string name="CollieSettings__deleted_message_cleanup_description">Ātrāk iztīrīt šīs ierīces sarunu datubāzi pēc ziņu dzēšanas vai termiņa beigām. Tas negarantē pilnīgu izdzēšanu un nenoņem kopijas no esošajām rezerves kopijām vai citām ierīcēm.</string>
+    <string name="CollieSettings__deleted_message_cleanup_description">Drīz pēc ziņu dzēšanas vai termiņa beigām iztīrīt Collie vietējās datubāzes žurnālu un meklēšanas indeksu, lai atlikušie šifrētie dati netiktu glabāti līdz pārrakstīšanai. Neietekmē esošās rezerves kopijas vai citas ierīces.</string>
     <string name="UsbLockSettings__title">USB bloķēšana</string>
     <string name="UsbLockSettings__summary">Izvēlieties, kuri USB savienojumi bloķē Collie.</string>
     <string name="UsbLockSettings__description">Izvēlieties notikumus, kuriem sākoties jābloķē Collie. Lai izslēgtu USB bloķēšanu, atstājiet visas opcijas neatzīmētas. Android vienam kabelim var ziņot vairākus notikumus, un atbalsts dažādās ierīcēs atšķiras.</string>
@@ -51,13 +51,13 @@
     <string name="UsbLockSettings__accessory">USB piederums</string>
     <string name="UsbLockSettings__accessory_description">Saderīgi auto komplekti un dokstacijas (AOA); ne USB-C audio adapteri</string>
     <string name="UsbLockSettings__host_non_audio">Ar skaņu nesaistītas ierīces</string>
-    <string name="UsbLockSettings__host_non_audio_description">Diski, MIDI iekārtas, jauktie audio adapteri un citas Android ziņotās USB ierīces. Android filtrē atsevišķus centrmezglus un standarta tastatūras vai peles; izlaiž tīrus USB-C audio adapterus un nevar novērst OS draiveru ievainojamības vai tūlītēju ievadi pirms bloķēšanas.</string>
+    <string name="UsbLockSettings__host_non_audio_description">Diski, MIDI iekārtas, jauktie adapteri un citas Android ziņotās USB ierīces. Neattiecas uz tīriem USB-C audio adapteriem; Android filtrē lielāko daļu centrmezglu un pamata tastatūru/peļu.</string>
     <string name="UsbLockSettings__host_audio">Tikai audio ierīces</string>
     <string name="UsbLockSettings__host_audio_description">Digitālās USB-C austiņas un USB audio adapteri. Pasīvos analogos adapterus Android neziņo.</string>
     <string name="CollieSettings__protect_backup_key">Aizsargāt atkopšanas atslēgu</string>
     <string name="CollieSettings__protect_backup_key_description">Pieprasīt tālruņa ekrāna bloķēšanu, lai skatītu vai mainītu šifrēto rezerves kopiju atkopšanas atslēgu.</string>
     <string name="CollieSettings__recovery_pin_guard">Pieprasīt PIN atkopšanas izmaiņām</string>
-    <string name="CollieSettings__recovery_pin_guard_description">Pieprasīt pašreizējo PIN, lai to mainītu vai izslēgtu šajā lietotnē un lai ieslēgtu vai izslēgtu šo iestatījumu. Atcerieties PIN: „Aizmirsu PIN“ nevar apiet šo pārbaudi. Izslēdzot PIN, izslēdzas arī šis iestatījums. Tas aizsargā tikai šo lietotni; nokopētos atkopšanas datus joprojām var izmantot tieši pakalpojumā.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">Pieprasīt pašreizējo PIN, lai to mainītu vai izslēgtu vai pārslēgtu šo iestatījumu. „Aizmirsu PIN“ nevar apiet šo pārbaudi. Aizsargā tikai šo lietotni.</string>
     <string name="CollieSettings__labs">Laboratorija</string>
     <string name="CollieSettings__labs_description">Izmēģiniet eksperimentālas Signal funkcijas. Izstrādes gaitā tās var mainīties.</string>
     <string name="CollieSettings__story_archive">Stāstu arhīvs</string>

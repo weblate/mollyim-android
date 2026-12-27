@@ -12,9 +12,9 @@
     <string name="GroupPrivacySettings__selected_description">Дозволите додавања само од особа наведених испод. Сви остали захтевају преглед.</string>
     <string name="GroupPrivacySettings__ask">Питај сваки пут</string>
     <string name="GroupPrivacySettings__ask_description">Прегледајте свако ново додавање у групу пре коришћења групе на овом уређају.</string>
-    <string name="GroupPrivacySettings__local_scope">Ове контроле важе само за ову инсталацију Collie-ја. Не спречавају некога да дода ваш налог на сервису нити мењају шта раде ваши повезани уређаји.</string>
-    <string name="GroupPrivacySettings__review_scope">Групе задржане на преглед остају задржане када промените ово подешавање. Отворите групу да је прегледате. Позивнице које већ траже „Прихвати“ и даље захтевају ваше одобрење, чак и од особе коју изаберете.</string>
-    <string name="GroupPrivacySettings__contacts_permission">Приступ контактима је искључен. Collie не може да провери ко је сачуван на овом уређају, па ће нова додавања захтевати преглед. Приступ контактима можете дозволити у дозволама апликације у Android-у.</string>
+    <string name="GroupPrivacySettings__local_scope">Важи само за Collie на овом уређају, не и за повезане уређаје.</string>
+    <string name="GroupPrivacySettings__review_scope">Већ задржане групе остају задржане док их не прегледате. Signal позивнице које захтевају „Прихвати“ и даље траже ваше одобрење.</string>
+    <string name="GroupPrivacySettings__contacts_permission">Приступ контактима је искључен, па ће сва нова додавања захтевати преглед. Укључите га у дозволама апликације у Android-у да бисте користили ову опцију.</string>
     <string name="GroupPrivacySettings__unknown_actor">Ако Collie не може да препозна ко вас је додао, група захтева ваш преглед. Избор особе никад не заобилази блокирање.</string>
     <string name="GroupPrivacySettings__chosen_people">Изабране особе</string>
     <string name="GroupPrivacySettings__choose_people">Изабери особе</string>

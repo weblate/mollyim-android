@@ -6,9 +6,9 @@
     <string name="CollieSettings__swipe_to_archive_description">Přejetím přes chat v seznamu jej přesunete do Archivovaných chatů.</string>
     <string name="CollieSettings__hardening">Zvýšená ochrana</string>
     <string name="CollieSettings__isolate_media_decoding">Izolovat dekódování médií</string>
-    <string name="CollieSettings__isolate_media_decoding_description">Dekóduje statické obrázky v izolovaném procesu mimo hlavní aplikaci. Týká se náhledů v chatu, avatarů a náhledů Glide, s malým zpožděním při prvním načtení. Náhledy HEIC a AVIF se při zapnutí nenačítají; přiblížení na celou obrazovku, animace a přehrávání videa či zvuku dál používají standardní dekodéry.</string>
+    <string name="CollieSettings__isolate_media_decoding_description">Dekóduje náhledy statických obrázků a avatary v izolovaném procesu. Přidává drobné zpoždění při prvním načtení; náhledy HEIC/AVIF se nenačtou a přiblížení na celou obrazovku, animace, zvuk i video dál používají standardní dekodéry.</string>
     <string name="CollieSettings__deleted_message_cleanup">Vyčistit data smazaných zpráv</string>
-    <string name="CollieSettings__deleted_message_cleanup_description">Dříve vyčistí databázi chatů v tomto zařízení po smazání nebo vypršení zpráv. Nezaručuje to úplné vymazání ani neodstraní kopie z existujících záloh nebo jiných zařízení.</string>
+    <string name="CollieSettings__deleted_message_cleanup_description">Vyprázdní místní protokol databáze a vyhledávací index aplikace Collie krátce po smazání nebo vypršení zpráv, aby zbytková šifrovaná data nezůstávala až do přepsání. Nemá vliv na existující zálohy ani jiná zařízení.</string>
     <string name="UsbLockSettings__title">Zámek USB</string>
     <string name="UsbLockSettings__summary">Vyberte, která připojení USB zamknou Collie.</string>
     <string name="UsbLockSettings__description">Vyberte události, které mají zamknout Collie, když nastanou. Pokud nic nezaškrtnete, zámek USB se vypne. Android může pro jeden kabel nahlásit více událostí a podpora se liší podle zařízení.</string>
@@ -51,13 +51,13 @@
     <string name="UsbLockSettings__accessory">Příslušenství USB</string>
     <string name="UsbLockSettings__accessory_description">Kompatibilní sady do auta a doky (AOA); netýká se zvukových adaptérů USB-C</string>
     <string name="UsbLockSettings__host_non_audio">Nezvukové periferie</string>
-    <string name="UsbLockSettings__host_non_audio_description">Disky, zařízení MIDI, kombinované zvukové adaptéry a další hostitelská zařízení hlášená systémem Android. Android filtruje samostatné rozbočovače a běžné klávesnice či myši; vynechává čistě zvukové adaptéry USB-C a nemůže zastavit chyby ovladačů OS ani okamžitý vstup před zamčením.</string>
+    <string name="UsbLockSettings__host_non_audio_description">Disky, zařízení MIDI, kombinované adaptéry a další hostitelská zařízení hlášená systémem Android. Nezahrnuje čistě zvukové adaptéry USB-C; Android filtruje většinu rozbočovačů a základních klávesnic či myší.</string>
     <string name="UsbLockSettings__host_audio">Pouze zvuková zařízení</string>
     <string name="UsbLockSettings__host_audio_description">Digitální sluchátka USB-C a zvukové adaptéry USB. Pasivní analogové adaptéry Android nehlásí.</string>
     <string name="CollieSettings__protect_backup_key">Chránit klíč pro obnovení záloh</string>
     <string name="CollieSettings__protect_backup_key_description">Vyžadovat zámek obrazovky telefonu pro zobrazení nebo změnu klíče pro obnovení šifrovaných záloh.</string>
     <string name="CollieSettings__recovery_pin_guard">Vyžadovat PIN pro změny obnovení</string>
-    <string name="CollieSettings__recovery_pin_guard_description">Vyžaduje aktuální PIN pro jeho změnu nebo vypnutí v této aplikaci a pro zapnutí či vypnutí tohoto nastavení. PIN si zapamatujte: možnost „Zapomněli jste PIN?“ tuto kontrolu neobejde. Vypnutím PIN se vypne i toto nastavení. Chrání to jen tuto aplikaci; zkopírované údaje pro obnovení lze dál použít přímo se službou.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">Vyžaduje aktuální PIN pro jeho změnu či vypnutí nebo pro přepnutí tohoto nastavení. „Zapomněli jste PIN?“ tuto kontrolu neobejde. Chrání jen tuto aplikaci.</string>
     <string name="CollieSettings__labs">Laboratoř</string>
     <string name="CollieSettings__labs_description">Vyzkoušejte experimentální funkce ze Signal. Během vývoje se mohou měnit.</string>
     <string name="CollieSettings__story_archive">Archiv příběhů</string>

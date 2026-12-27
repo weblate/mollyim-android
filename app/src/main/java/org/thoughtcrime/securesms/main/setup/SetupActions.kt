@@ -11,6 +11,8 @@ import androidx.fragment.app.FragmentActivity
 import org.signal.core.util.logging.Log
 import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.components.settings.app.AppSettingsActivity
+import org.thoughtcrime.securesms.donate.DonateDialogFragment
+import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.notifications.TurnOnNotificationsBottomSheet
 import org.thoughtcrime.securesms.util.CommunicationActions
 import org.thoughtcrime.securesms.util.PowerManagerCompat
@@ -75,6 +77,10 @@ object SetupActions {
   }
 
   fun openSupport(activity: FragmentActivity) {
+    if (CollieFlags.donateScreen) {
+      DonateDialogFragment.show(activity.supportFragmentManager)
+      return
+    }
     CommunicationActions.openBrowserLink(activity, activity.getString(R.string.donate_collie_url))
   }
 

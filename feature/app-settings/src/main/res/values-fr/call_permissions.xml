@@ -2,20 +2,20 @@
 <resources>
     <string name="CollieCalls__title">Appels</string>
     <string name="CollieCalls__summary">Choisissez qui peut vous appeler, gérez le démarrage des appels ou désactivez-les sur cet appareil.</string>
-    <string name="CollieCalls__local_description">Ces paramètres s’appliquent uniquement à cet appareil. Ils sont indépendants de la sourdine et des notifications. Modifier une autorisation met fin à tout appel en cours sur cet appareil.</string>
+    <string name="CollieCalls__local_description">S’applique uniquement à cet appareil, indépendamment de la sourdine et des notifications. Modifier une autorisation met fin à tout appel en cours.</string>
     <string name="CollieCalls__device_restriction">Restriction de l’appareil</string>
     <string name="CollieCalls__disable_all">Désactiver tous les appels ici</string>
     <string name="CollieCalls__disable_all_description">Arrête les appels entrants et sortants, les appels de groupe et les liens d’appel. Les exceptions ne peuvent pas contourner ce réglage.</string>
     <string name="CollieCalls__startup">Démarrage des appels</string>
     <string name="CollieCalls__on_demand">Démarrer les appels à la demande</string>
     <string name="CollieCalls__on_demand_description">Démarre le moteur d’appel uniquement pour les appels et actions autorisés. Réduit l’activité en arrière-plan, mais la connexion peut prendre plus de temps.</string>
-    <string name="CollieCalls__engine_lifetime">Une fois démarré, le moteur d’appel reste en mémoire jusqu’à l’arrêt de l’appli. Ce réglage ne coupe pas un appel en cours et ne décharge pas le moteur ensuite. Désactiver tous les appels empêche toujours son démarrage dans un nouveau processus.</string>
+    <string name="CollieCalls__engine_lifetime">Une fois démarré, le moteur d’appel reste chargé jusqu’au redémarrage de Collie. Désactiver tous les appels l’empêche de démarrer au prochain lancement.</string>
     <string name="CollieCalls__all_disabled">Tous les appels sont désactivés sur cet appareil. Désactivez la restriction dans Paramètres → Collie → Sécurité renforcée → Appels pour modifier les autorisations d’appels entrants.</string>
     <string name="CollieCalls__defaults">Réglages par défaut</string>
     <string name="CollieCalls__incoming">Appels entrants</string>
-    <string name="CollieCalls__direct_default_description">S’applique aux contacts individuels sauf exception dans les paramètres de la conversation. Vous pouvez toujours appeler un contact dont les appels entrants sont bloqués.</string>
+    <string name="CollieCalls__direct_default_description">Réglage par défaut pour les contacts individuels sauf exception dans les paramètres de la conversation. Bloquer les appels entrants vous permet toujours de les appeler.</string>
     <string name="CollieCalls__groups">Appels de groupe</string>
-    <string name="CollieCalls__group_default_description">S’applique aux appels de groupe entrants sauf exception dans les paramètres du groupe. Vous pouvez toujours rejoindre un appel de groupe. Autoriser un groupe n’autorise pas ses membres à vous appeler en privé.</string>
+    <string name="CollieCalls__group_default_description">Réglage par défaut pour les appels de groupe entrants sauf exception dans les paramètres du groupe. Vous pouvez toujours rejoindre manuellement ; cela ne modifie pas les appels privés des membres.</string>
     <string name="CollieCalls__allow_incoming">Autoriser les appels entrants</string>
     <string name="CollieCalls__block_incoming">Bloquer les appels entrants</string>
     <string name="CollieCalls__allow_group">Autoriser les appels de groupe</string>
@@ -25,8 +25,8 @@
     <string name="CollieCalls__default_short">Par défaut</string>
     <string name="CollieCalls__allow_short">Autoriser</string>
     <string name="CollieCalls__block_short">Bloquer</string>
-    <string name="CollieCalls__direct_override_description">Choisissez si ce contact peut vous appeler. Les blocages et vérifications d’identité existants s’appliquent toujours. Bloquer les appels entrants ne vous empêche pas de l’appeler. Modifier cette autorisation met fin à tout appel en cours sur cet appareil.</string>
-    <string name="CollieCalls__group_override_description">Cette autorisation s’applique uniquement aux appels entrants de ce groupe. Vous pouvez toujours rejoindre un appel de groupe. Elle ne change pas les appels privés de ses membres ni les autres groupes. Modifier cette autorisation met fin à tout appel en cours sur cet appareil.</string>
+    <string name="CollieCalls__direct_override_description">Autorisez ou bloquez les appels entrants de ce contact. Vous pouvez toujours l’appeler. Modifier ce réglage met fin à tout appel en cours.</string>
+    <string name="CollieCalls__group_override_description">S’applique uniquement aux appels entrants de ce groupe. Vous pouvez toujours rejoindre manuellement ; cela ne modifie pas les appels privés des membres. Modifier ce réglage met fin à tout appel en cours.</string>
     <string name="CollieCalls__loading">Chargement des autorisations…</string>
     <string name="CollieCalls__unavailable">Les autorisations d’appel sont indisponibles. Les appels restent bloqués jusqu’à leur lecture.</string>
     <string name="CollieCalls__save_failed_title">Impossible d’enregistrer</string>

@@ -40,6 +40,7 @@ python3 tooling/ci/run_ui_smoke.py --edition stable
 python3 tooling/ci/run_ui_smoke.py --edition beta
 ```
 - The Beta suite includes `RemoteRecoverySettingsScreenshotTest`. With `remoteRecoveryProof=true`, the smoke runner retrieves the repair, unavailable, pending and earlier-pairing screens under `remote-recovery-proof/screenshots/` in its output directory. The tests use synthetic state and perform no recovery actions.
+- With `--selector org.thoughtcrime.securesms.main.setup.NotificationPrivacySetupDeviceTest --allow-unlisted-classes --retain-screenshots`, the runner copies setup screenshots from the fresh app sandbox to `<output-dir>/<edition>-notification-privacy/screenshots/`.
 - Real APK upgrade & passphrase verification:
 ```sh
 python3 tooling/upgrade-test/run.py --old <published.apk> --new <candidate.apk> --test <androidTest.apk>

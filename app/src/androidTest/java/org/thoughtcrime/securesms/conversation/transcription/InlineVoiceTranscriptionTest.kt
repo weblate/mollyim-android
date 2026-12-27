@@ -29,6 +29,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.thoughtcrime.securesms.R
+import org.thoughtcrime.securesms.conversation.translation.InlineTranslationUiState
+import java.util.Locale
 
 class InlineVoiceTranscriptionTest {
   @get:Rule val compose = createComposeRule()
@@ -345,5 +347,100 @@ class InlineVoiceTranscriptionTest {
     compose.onNodeWithText("Already transcribed.").assertIsDisplayed()
     compose.onNodeWithText(text(R.string.CollieVoiceTranscription__model_unavailable)).assertDoesNotExist()
     compose.onAllNodesWithText(text(R.string.CollieVoiceTranscription__retry)).assertCountEquals(0)
+  }
+
+  @Test fun translatedTranscriptRendersCompactBlockTogglesAndOpensGlobeMenu() {
+    var translationState by mutableStateOf<InlineTranslationUiState>(
+      InlineTranslationUiState.Translated("Hey, are we still meeting for dinner tonight?", collapsed = false, source = "es")
+    )
+    var copied: String? = null
+    var longPressed = 0
+
+    compose.setContent {
+      MaterialTheme {
+        InlineVoiceTranscription(
+          state = VoiceTranscriptionState.Complete(
+            segments = listOf(VoiceTranscriptSegment("Oye, ¿todavía nos vemos para cenar esta noche?", 0L, 2_500L)),
+            fullText = "Oye, ¿todavía nos vemos para cenar esta noche?"
+          ),
+          modelState = VoiceModelState.Ready,
+          onTranscribe = {},
+          onCancel = {},
+          onSeekToTimestamp = {},
+          onOpenSpeechDog = {},
+          onManageModel = {},
+          onLongPress = { longPressed++ },
+          messageKey = 41,
+          translationState = translationState,
+          onTranslationHideOrCancel = {
+            val current = translationState as? InlineTranslationUiState.Translated ?: return@InlineVoiceTranscription
+            translationState = current.copy(collapsed = !current.collapsed)
+          },
+          onCopyTranslation = { copied = it }
+        )
+      }
+    }
+
+    compose.onNodeWithText("Oye, ¿todavía nos vemos para cenar esta noche?").assertIsDisplayed()
+    compose.onNodeWithText("Hey, are we still meeting for dinner tonight?").assertIsDisplayed()
+
+    // Long-pressing translated text forwards to the bubble long-press handler.
+    compose.onNodeWithText("Hey, are we still meeting for dinner tonight?").performTouchInput { longClick() }
+    assertEquals(1, longPressed)
+
+    // Long-pressing the globe button opens the menu with language header, Copy, and Hide.
+    compose.onNodeWithContentDescription(text(R.string.InlineTranslation__hide)).performTouchInput { longClick() }
+    val expectedFrom = context.getString(R.string.InlineTranslation__from, Locale.forLanguageTag("es").displayName)
+    compose.onNodeWithText(expectedFrom).assertIsDisplayed()
+    compose.onNodeWithText(text(R.string.conversation_selection__menu_copy)).performClick()
+    assertEquals("Hey, are we still meeting for dinner tonight?", copied)
+
+    // Tapping globe collapses to a slim Show translation strip, and tapping again re-expands.
+    compose.onNodeWithContentDescription(text(R.string.InlineTranslation__hide)).performClick()
+    compose.onNodeWithText(text(R.string.InlineTranslation__show)).assertIsDisplayed()
+    compose.onNodeWithText("Hey, are we still meeting for dinner tonight?").assertDoesNotExist()
+
+    compose.onNodeWithText(text(R.string.InlineTranslation__show)).performClick()
+    compose.onNodeWithText("Hey, are we still meeting for dinner tonight?").assertIsDisplayed()
+  }
+
+  @Test fun pendingAndUnavailableTranscriptTranslationStatesWireActions() {
+    var translationState by mutableStateOf<InlineTranslationUiState>(InlineTranslationUiState.Pending)
+    var cancelled = 0
+    var retried = 0
+    var dismissed = 0
+
+    compose.setContent {
+      MaterialTheme {
+        InlineVoiceTranscription(
+          state = VoiceTranscriptionState.Complete(
+            segments = listOf(VoiceTranscriptSegment("¿Puedes traer las llaves?", 0L, 1_500L)),
+            fullText = "¿Puedes traer las llaves?"
+          ),
+          modelState = VoiceModelState.Ready,
+          onTranscribe = {},
+          onCancel = {},
+          onSeekToTimestamp = {},
+          onOpenSpeechDog = {},
+          onManageModel = {},
+          messageKey = 42,
+          translationState = translationState,
+          onTranslationHideOrCancel = { cancelled++ },
+          onTranslationRetry = { retried++ },
+          onTranslationDismiss = { dismissed++ }
+        )
+      }
+    }
+
+    compose.onNodeWithText(text(R.string.InlineTranslation__header_translating)).assertIsDisplayed()
+    compose.onNodeWithText(text(R.string.InlineTranslation__cancel)).performClick()
+    assertEquals(1, cancelled)
+
+    translationState = InlineTranslationUiState.Unavailable
+    compose.onNodeWithText(text(R.string.InlineTranslation__error_unavailable)).assertIsDisplayed()
+    compose.onNodeWithText(text(R.string.InlineTranslation__retry)).performClick()
+    assertEquals(1, retried)
+    compose.onNodeWithContentDescription(text(R.string.InlineTranslation__dismiss)).performClick()
+    assertEquals(1, dismissed)
   }
 }

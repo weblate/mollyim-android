@@ -238,7 +238,11 @@ class AppSettingsNavigationDeviceTest {
       withScreenSecurityTemporarilyDisabled(scenario) {
         home.performScrollToNode(hasText(collieSupport))
         compose.onNodeWithText(collieSupport).assertIsDisplayed()
-        compose.onNodeWithText(mollySupport).assertExists()
+        if (CollieFlags.donateScreen) {
+          compose.onNodeWithText(mollySupport).assertDoesNotExist()
+        } else {
+          compose.onNodeWithText(mollySupport).assertExists()
+        }
         captureScreenshot(scenario, "settings-support")
 
         home.performScrollToNode(hasTestTag(AppSettingsTestTags.ROW_ACCOUNT))

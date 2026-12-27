@@ -417,7 +417,16 @@ def execute(args):
                     animation_restore_failures.append(f'{setting}: {error}')
     if getattr(args, 'retain_screenshots', False) or os.environ.get('RETAIN_SCREENSHOTS') == 'true':
         try:
-            retain_download_screenshots(output, args.serial)
+            if selector and selected_class == 'org.thoughtcrime.securesms.main.setup.NotificationPrivacySetupDeviceTest':
+                # This selector runs alone. Its fresh app sandbox still holds only this edition's captures.
+                source = f'/sdcard/Android/data/{edition["application_id"]}/files/screenshots/setup_notification_privacy'
+                required = ['01_finish_setup_todo.png', '02_notification_privacy_picker.png', '04_finish_setup_done.png']
+                if args.edition == 'beta':
+                    required.append('03_notification_privacy_picker_message_only.png')
+                retain_download_screenshots(output / f'{args.edition}-notification-privacy', args.serial,
+                                            source=source, required=required)
+            else:
+                retain_download_screenshots(output, args.serial)
         except (OSError, ValueError, subprocess.SubprocessError) as error:
             run_failures.append(f'screenshot retention failed: {error}')
     if animation_restore_failures:
@@ -457,7 +466,7 @@ def main(argv=None):
     parser.add_argument('--source-identity-file', help='read the source SHA and tree from a two-line file')
     parser.add_argument('--skip-install', action='store_true')
     parser.add_argument('--retain-screenshots', action='store_true',
-                        help='copy at most 20 MiB of PNGs from the emulator Download directory')
+                        help='copy at most 20 MiB of PNGs from the selected test or the emulator Download directory')
     args = parser.parse_args(argv)
     try:
         return execute(args)

@@ -2,20 +2,20 @@
 <resources>
     <string name="CollieCalls__title">Kõned</string>
     <string name="CollieCalls__summary">Vali, kes saab sulle helistada, juhi kõnede käivitamist või lülita helistamine selles seadmes välja.</string>
-    <string name="CollieCalls__local_description">Need sätted kehtivad ainult selles seadmes. Need on eraldi vestluste vaigistamisest ja teavitussätetest. Kõneloa muutmine lõpetab selles seadmes käimasoleva kõne.</string>
+    <string name="CollieCalls__local_description">Kehtib ainult selles seadmes, eraldi vestluste vaigistamisest ja teavitustest. Loa muutmine lõpetab käimasoleva kõne.</string>
     <string name="CollieCalls__device_restriction">Seadmepiirang</string>
     <string name="CollieCalls__disable_all">Keela selles seadmes kõik kõned</string>
     <string name="CollieCalls__disable_all_description">Peatab sissetulevad ja väljaminevad kõned, grupikõned ja kõnelingid. Kontakti ja grupi erandid ei saa seda alistada.</string>
     <string name="CollieCalls__startup">Kõnede käivitamine</string>
     <string name="CollieCalls__on_demand">Käivita kõned nõudmisel</string>
     <string name="CollieCalls__on_demand_description">Käivita kõnemootor ainult lubatud kõnede ja toimingute jaoks. Vähendab taustal kõnetegevust, kuid kõnede ühendamine võib võtta kauem.</string>
-    <string name="CollieCalls__engine_lifetime">Kui kõnemootor on käivitatud, jääb see mällu, kuni rakenduse protsess lõppeb. See säte ei lõpeta käimasolevat kõnet ega laadi mootorit pärast kõnesid maha. Kõigi kõnede keelamine takistab mootori käivitumist igas uues rakenduse protsessis.</string>
+    <string name="CollieCalls__engine_lifetime">Kui kõnemootor on käivitatud, jääb see laetuks kuni Collie taaskäivitamiseni. Kõigi kõnede väljalülitamine takistab selle käivitumist järgmisel avamisel.</string>
     <string name="CollieCalls__all_disabled">Kõik kõned on selles seadmes keelatud. Sissetulevate kõnede lubade muutmiseks lülita seadmepiirang välja jaotises Sätted → Collie → Lisakaitse → Kõned.</string>
     <string name="CollieCalls__defaults">Seadme vaikesätted</string>
     <string name="CollieCalls__incoming">Sissetulevad kõned</string>
-    <string name="CollieCalls__direct_default_description">Kehtib üksikutele kontaktidele, kui sa ei vali nende vestlussätetes teistsugust luba. Saad siiski helistada kontaktile, kelle sissetulevad kõned on blokeeritud.</string>
+    <string name="CollieCalls__direct_default_description">Vaikesäte üksikutele kontaktidele, kui vestluse sätetes pole teisiti määratud. Sissetulevate kõnede blokeerimine laseb sul neile siiski helistada.</string>
     <string name="CollieCalls__groups">Grupikõned</string>
-    <string name="CollieCalls__group_default_description">Kehtib sissetulevatele grupikõnedele, kui sa ei vali grupi vestlussätetes teistsugust luba. Saad siiski grupikõnega liituda. Grupi lubamine ei luba selle liikmetel sulle eraldi helistada.</string>
+    <string name="CollieCalls__group_default_description">Vaikesäte sissetulevatele grupikõnedele, kui grupi sätetes pole teisiti määratud. Saad siiski käsitsi liituda; see ei muuda liikmete privaatseid kõnesid.</string>
     <string name="CollieCalls__allow_incoming">Luba sissetulevad kõned</string>
     <string name="CollieCalls__block_incoming">Blokeeri sissetulevad kõned</string>
     <string name="CollieCalls__allow_group">Luba grupikõned</string>
@@ -25,8 +25,8 @@
     <string name="CollieCalls__default_short">Vaikimisi</string>
     <string name="CollieCalls__allow_short">Luba</string>
     <string name="CollieCalls__block_short">Blokeeri</string>
-    <string name="CollieCalls__direct_override_description">Vali, kas see kontakt võib sulle helistada. Olemasolevad blokeeringud ja isikukontrollid kehtivad endiselt. Sissetulevate kõnede blokeerimine ei takista sul talle helistamist. Selle loa muutmine lõpetab selles seadmes käimasoleva kõne.</string>
-    <string name="CollieCalls__group_override_description">See luba kehtib ainult selle grupi sissetulevatele kõnedele. Saad siiski grupikõnega liituda. See ei muuda, kas liikmed võivad sulle eraldi helistada, ega luba kõnesid teistes gruppides. Selle loa muutmine lõpetab selles seadmes käimasoleva kõne.</string>
+    <string name="CollieCalls__direct_override_description">Luba või blokeeri selle kontakti sissetulevad kõned. Saad talle siiski helistada. Selle muutmine lõpetab käimasoleva kõne.</string>
+    <string name="CollieCalls__group_override_description">Kehtib ainult selle grupi sissetulevatele kõnedele. Saad siiski käsitsi liituda; see ei muuda liikmete privaatseid kõnesid. Selle muutmine lõpetab käimasoleva kõne.</string>
     <string name="CollieCalls__loading">Kõnelubade laadimine…</string>
     <string name="CollieCalls__unavailable">Kõneload pole saadaval. Helistamine jääb blokeerituks, kuni neid saab lugeda.</string>
     <string name="CollieCalls__save_failed_title">Kõnesätet ei saanud salvestada</string>

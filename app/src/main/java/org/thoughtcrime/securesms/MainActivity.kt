@@ -136,6 +136,8 @@ import org.thoughtcrime.securesms.conversationlist.RestoreCompleteBottomSheetDia
 import org.thoughtcrime.securesms.conversationlist.model.ConversationFilter
 import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.thoughtcrime.securesms.devicetransfer.olddevice.OldDeviceExitActivity
+import org.thoughtcrime.securesms.donate.DonateDialogFragment
+import org.thoughtcrime.securesms.donate.DonateMegaphone
 import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.grouphub.GroupHubActivity
 import org.thoughtcrime.securesms.groups.ui.creategroup.CreateGroupActivity
@@ -585,7 +587,8 @@ class MainActivity :
   ) {
     val mainToolbarState by toolbarViewModel.state.collectAsStateWithLifecycle()
     val mainNavigationState by mainNavigationViewModel.mainNavigationBarState.collectAsStateWithLifecycle()
-    val megaphone by mainNavigationViewModel.megaphone.collectAsStateWithLifecycle()
+    val currentMegaphone by mainNavigationViewModel.megaphone.collectAsStateWithLifecycle()
+    val megaphone = if (CollieFlags.donateScreen) DonateMegaphone.visibleReminder(currentMegaphone) else currentMegaphone
 
     val isSplitPane = LocalResources.current.rememberIsSplitPane()
     val contentLayoutData = rememberListDetailPaneMetrics(listPaddingStart = mainToolbarState.mode.listPaddingStart)
@@ -1206,6 +1209,10 @@ class MainActivity :
 
     override fun onWhatsNewClick() {
       if (CollieFlags.setupChecklist) SetupActions.showWhatsNew(this@MainActivity)
+    }
+
+    override fun onDonateClick() {
+      if (CollieFlags.donateScreen) DonateDialogFragment.show(supportFragmentManager)
     }
 
     override fun onNotificationProfileClick() {

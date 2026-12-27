@@ -1,6 +1,7 @@
 /* Copyright 2026 Collie contributors. SPDX-License-Identifier: AGPL-3.0-only */
 package org.thoughtcrime.securesms.conversation.transcription
 
+import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
@@ -30,12 +31,15 @@ import org.junit.Assume.assumeTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.signal.core.models.recipients.RecipientId
 import org.thoughtcrime.securesms.MainActivity
 import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.ScreenLockController
 import org.thoughtcrime.securesms.conversation.ConversationIntents
 import org.thoughtcrime.securesms.conversation.textonly.ChatTextOnlyMode
 import org.thoughtcrime.securesms.conversation.textonly.ChatTextOnlyModeDialogs
+import org.thoughtcrime.securesms.conversation.translation.InlineTranslationRowView
+import org.thoughtcrime.securesms.conversation.translation.InlineTranslationUiState
 import org.thoughtcrime.securesms.database.AttachmentTable
 import org.thoughtcrime.securesms.database.MessageType
 import org.thoughtcrime.securesms.database.SignalDatabase
@@ -52,6 +56,7 @@ import org.thoughtcrime.securesms.recipients.Recipient
 import org.thoughtcrime.securesms.service.KeyCachingService
 import org.thoughtcrime.securesms.testing.SignalActivityRule
 import java.io.File
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
@@ -268,6 +273,191 @@ class InlineVoiceConversationDeviceTest {
       SignalDatabase.messages.deleteMessage(incomingShort)
       SignalDatabase.messages.deleteMessage(outgoingLong)
       SignalDatabase.messages.deleteMessage(outgoingThird)
+    }
+  }
+
+  @Test fun translatedVoiceTranscriptStatesAndGlobeMenuProof() {
+    assumeTrue("Requires TrailBlazer Beta", CollieFlags.voiceTranscription && CollieFlags.inlineTranslation)
+    val recipient = harness.others.single()
+    val contact = Recipient.resolved(recipient)
+    val previousScreenSecurity = SignalStore.settings.isScreenSecurityEnabled
+    val previousAutoLock = ScreenLockController.autoLock
+    val previousLockAtStart = ScreenLockController.lockScreenAtStart
+    val captureProof = InstrumentationRegistry.getArguments().getString("speechDogScreenshots") == "true"
+    val thread = SignalDatabase.threads.getOrCreateThreadIdFor(contact)
+    val incomingShort = insert(thread, byteArrayOf(21, 22, 23, 24), voiceNote = true)
+    val incomingLong = insert(thread, byteArrayOf(25, 26, 27, 28), voiceNote = true)
+    val incomingPending = insert(thread, byteArrayOf(29, 30, 31, 32), voiceNote = true)
+    val controllers = CopyOnWriteArrayList<FakeController>()
+    val outputs = ConcurrentHashMap<VoiceNoteSource, InlineTranslationRowView>()
+    val boundTranscripts = ConcurrentHashMap<VoiceNoteSource, String>()
+    try {
+      SignalStore.settings.isScreenSecurityEnabled = false
+      ScreenLockController.enableAutoLock(false)
+      ScreenLockController.lockScreenAtStart = false
+      SignalDatabase.recipients.setProfileName(recipient, ProfileName.fromParts("Elena", ""))
+      InlineVoiceRows.testConfiguredOverride = true
+      InlineVoiceRows.testControllerFactory = { FakeController(initialBoundState = SpeechDogState.Ready).also { controllers.add(it) } }
+      InlineVoiceRows.testTranslationBridgeFactory = {
+        object : VoiceTranscriptTranslationBridge {
+          override fun bindTranscript(
+            root: View,
+            output: InlineTranslationRowView,
+            source: VoiceNoteSource,
+            sender: RecipientId?,
+            isOutgoing: Boolean,
+            transcript: String?
+          ) {
+            if (isOutgoing || transcript == null) {
+              output.render(InlineTranslationUiState.Hidden)
+              return
+            }
+            outputs[source] = output
+            boundTranscripts[source] = transcript
+          }
+          override fun unbindTranscript(root: View) = Unit
+          override fun invalidateSource(source: VoiceNoteSource) {
+            outputs.remove(source)?.render(InlineTranslationUiState.Hidden)
+            boundTranscripts.remove(source)
+          }
+          override fun clearTranscripts() {
+            outputs.values.forEach { it.render(InlineTranslationUiState.Hidden) }
+            outputs.clear()
+            boundTranscripts.clear()
+          }
+        }
+      }
+
+      val shortSource = requireNotNull(VoiceNoteSource.from(requireNotNull(SignalDatabase.messages.getMessageRecordOrNull(incomingShort)).withAttachments()))
+      val longSource = requireNotNull(VoiceNoteSource.from(requireNotNull(SignalDatabase.messages.getMessageRecordOrNull(incomingLong)).withAttachments()))
+      val pendingSource = requireNotNull(VoiceNoteSource.from(requireNotNull(SignalDatabase.messages.getMessageRecordOrNull(incomingPending)).withAttachments()))
+
+      withConversation(thread) { scenario ->
+        val device = UiDevice.getInstance(instrumentation)
+        val transcribe = By.desc(harness.context.getString(R.string.CollieVoiceTranscription__transcribe))
+        assertTrue("Transcribe buttons missing", device.wait(Until.hasObject(transcribe), 20_000))
+
+        val activeController = controllers.last()
+        instrumentation.runOnMainSync {
+          activeController.state.value = SpeechDogState.Result(
+            shortSource,
+            "Oye, ¿todavía nos vemos para cenar esta noche?",
+            listOf(SpeechDogSegment(0L, 2_500L, "Oye, ¿todavía nos vemos para cenar esta noche?"))
+          )
+        }
+        waitUntil("Short transcript not bridged to translation") { boundTranscripts[shortSource] != null }
+        instrumentation.runOnMainSync {
+          activeController.state.value = SpeechDogState.Result(
+            longSource,
+            "Salí un poco tarde de la oficina porque hubo un problema con el tren. Paso por la panadería a comprar pan y llego en unos veinte minutos si todavía tienes hambre.",
+            listOf(
+              SpeechDogSegment(0L, 3_000L, "Salí un poco tarde de la oficina porque hubo un problema con el tren."),
+              SpeechDogSegment(3_500L, 8_000L, "Paso por la panadería a comprar pan y llego en unos veinte minutos si todavía tienes hambre.")
+            )
+          )
+        }
+        waitUntil("Long transcript not bridged to translation") { boundTranscripts[longSource] != null }
+        instrumentation.runOnMainSync {
+          activeController.state.value = SpeechDogState.Result(
+            pendingSource,
+            "¿Puedes traer las llaves de repuesto?",
+            listOf(SpeechDogSegment(0L, 2_000L, "¿Puedes traer las llaves de repuesto?"))
+          )
+        }
+        waitUntil("Third transcript not bridged to translation") { boundTranscripts[pendingSource] != null }
+
+        var shortCollapsed = false
+        lateinit var renderShort: () -> Unit
+        renderShort = {
+          outputs[shortSource]?.render(
+            state = InlineTranslationUiState.Translated(
+              text = "Hey, are we still meeting for dinner tonight?",
+              collapsed = shortCollapsed,
+              source = "es"
+            ),
+            onHideOrCancel = {
+              shortCollapsed = !shortCollapsed
+              renderShort()
+            }
+          )
+        }
+        instrumentation.runOnMainSync {
+          renderShort()
+          outputs[longSource]?.render(
+            state = InlineTranslationUiState.Translated(
+              text = "I left the office a bit late because there was an issue with the train. I'll stop by the bakery to grab bread and get there in about twenty minutes if you're still hungry.",
+              collapsed = false,
+              source = "es"
+            )
+          )
+          outputs[pendingSource]?.render(
+            state = InlineTranslationUiState.Pending,
+            onHideOrCancel = { outputs[pendingSource]?.render(InlineTranslationUiState.Hidden) }
+          )
+        }
+
+        assertTrue("Short translation missing", device.wait(Until.hasObject(By.text("Hey, are we still meeting for dinner tonight?")), 10_000))
+        assertTrue("Pending translating label missing", device.wait(Until.hasObject(By.text(harness.context.getString(R.string.InlineTranslation__header_translating))), 10_000))
+        if (captureProof) captureConversationScreenshot(scenario, "08-translated-and-pending.png")
+
+        // Expand long voice note: original + translation expand together.
+        val expandChevron = By.desc(harness.context.getString(R.string.CollieVoiceTranscription__expand))
+        val collapseChevron = By.desc(harness.context.getString(R.string.CollieVoiceTranscription__collapse))
+        val longTranslated = By.textContains("bakery to grab bread")
+        assertTrue("Expand chevron missing", device.wait(Until.hasObject(expandChevron), 10_000))
+        val collapsedHeight = requireNotNull(device.wait(Until.findObject(longTranslated), 10_000)).visibleBounds.height()
+        device.findObject(expandChevron).click()
+        assertTrue("Collapse chevron missing after expand", device.wait(Until.hasObject(collapseChevron), 10_000))
+        val expandedHeight = requireNotNull(device.wait(Until.findObject(longTranslated), 10_000)).visibleBounds.height()
+        assertTrue("Expected expanded translation height ($expandedHeight) > collapsed ($collapsedHeight)", expandedHeight > collapsedHeight)
+        if (captureProof) captureConversationScreenshot(scenario, "08b-translated-expanded.png")
+        device.findObject(collapseChevron).click()
+        assertTrue("Expand chevron missing after collapse", device.wait(Until.hasObject(expandChevron), 10_000))
+        val recollapsedHeight = requireNotNull(device.wait(Until.findObject(longTranslated), 10_000)).visibleBounds.height()
+        assertTrue("Expected recollapsed translation height ($recollapsedHeight) < expanded ($expandedHeight)", recollapsedHeight < expandedHeight)
+
+        // Long-press globe on short translated voice note -> Copy translation.
+        val hideDesc = By.desc(harness.context.getString(R.string.InlineTranslation__hide))
+        scenario.onActivity { activity ->
+          val clipboard = activity.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+          clipboard.setPrimaryClip(ClipData.newPlainText("sentinel", "sentinel-${System.nanoTime()}"))
+        }
+        device.findObjects(hideDesc).first().longClick()
+        val copyMenuItem = By.text(harness.context.getString(R.string.conversation_selection__menu_copy))
+        assertTrue("Globe menu Copy item missing", device.wait(Until.hasObject(copyMenuItem), 10_000))
+        if (captureProof) captureConversationScreenshot(scenario, "08c-globe-menu.png")
+        device.findObject(copyMenuItem).click()
+        assertTrue("Globe menu did not dismiss", device.wait(Until.gone(copyMenuItem), 10_000))
+        var copiedText: String? = null
+        scenario.onActivity { activity ->
+          val clipboard = activity.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+          copiedText = clipboard.primaryClip?.getItemAt(0)?.text?.toString()
+        }
+        assertEquals("Hey, are we still meeting for dinner tonight?", copiedText)
+
+        // Tap globe collapses to Show translation; show error state on third bubble.
+        device.findObjects(hideDesc).first().click()
+        assertTrue("Show translation strip missing", device.wait(Until.hasObject(By.text(harness.context.getString(R.string.InlineTranslation__show))), 10_000))
+        instrumentation.runOnMainSync {
+          outputs[pendingSource]?.render(
+            state = InlineTranslationUiState.Unavailable,
+            onRetry = { outputs[pendingSource]?.render(InlineTranslationUiState.Pending) },
+            onDismiss = { outputs[pendingSource]?.render(InlineTranslationUiState.Hidden) }
+          )
+        }
+        assertTrue("Translation unavailable error missing", device.wait(Until.hasObject(By.text(harness.context.getString(R.string.InlineTranslation__error_unavailable))), 10_000))
+        if (captureProof) captureConversationScreenshot(scenario, "08d-collapsed-and-error.png")
+      }
+    } finally {
+      InlineVoiceRows.testTranslationBridgeFactory = null
+      InlineVoiceRows.testControllerFactory = null
+      InlineVoiceRows.testConfiguredOverride = null
+      SignalStore.settings.isScreenSecurityEnabled = previousScreenSecurity
+      ScreenLockController.enableAutoLock(previousAutoLock)
+      ScreenLockController.lockScreenAtStart = previousLockAtStart
+      SignalDatabase.messages.deleteMessage(incomingShort)
+      SignalDatabase.messages.deleteMessage(incomingLong)
+      SignalDatabase.messages.deleteMessage(incomingPending)
     }
   }
 
