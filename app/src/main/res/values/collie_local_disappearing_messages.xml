@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ConversationSettingsFragment__disappearing_messages_local_only">%1$s on this device</string>
+    <string name="ConversationSettingsFragment__disappearing_messages_shared_and_local">%1$s · %2$s on this device</string>
+    <string name="ConversationTitleView__local_disappearing_badge">%1$s · local</string>
+    <string name="ConversationTitleView__local_disappearing_content_description">Disappearing messages: %1$s on this device</string>
+</resources>

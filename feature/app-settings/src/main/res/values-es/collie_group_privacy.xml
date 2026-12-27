@@ -12,9 +12,9 @@
     <string name="GroupPrivacySettings__selected_description">Permite incorporaciones solo de la lista inferior. El resto requerirá tu revisión.</string>
     <string name="GroupPrivacySettings__ask">Preguntar siempre</string>
     <string name="GroupPrivacySettings__ask_description">Revisa cada nueva incorporación a un grupo antes de usarlo en este dispositivo.</string>
-    <string name="GroupPrivacySettings__local_scope">Estos controles solo se aplican a esta instalación de Collie. No impiden que añadan tu cuenta en el servicio ni cambian qué hacen tus dispositivos vinculados.</string>
-    <string name="GroupPrivacySettings__review_scope">Los grupos retenidos para revisión siguen retenidos al cambiar este ajuste. Abre el grupo para revisarlo. Las invitaciones que ya piden Aceptar siguen necesitando tu aprobación, incluso de quien elijas.</string>
-    <string name="GroupPrivacySettings__contacts_permission">El acceso a contactos está desactivado. Collie no puede verificar quién está guardado en este dispositivo, así que las nuevas incorporaciones necesitarán revisión. Puedes permitirlo en los permisos de Android.</string>
+    <string name="GroupPrivacySettings__local_scope">Solo se aplica a Collie en este dispositivo, no a dispositivos vinculados.</string>
+    <string name="GroupPrivacySettings__review_scope">Los grupos ya retenidos siguen retenidos hasta que los revises. Las invitaciones de Signal que requieren Aceptar siguen necesitando tu aprobación.</string>
+    <string name="GroupPrivacySettings__contacts_permission">El acceso a contactos está desactivado, así que toda nueva adición necesitará revisión. Actívalo en los permisos de Android para usar esta opción.</string>
     <string name="GroupPrivacySettings__unknown_actor">Si Collie no puede identificar quién te añadió, el grupo necesita revisión. Elegir a alguien nunca anula el bloqueo.</string>
     <string name="GroupPrivacySettings__chosen_people">Personas elegidas</string>
     <string name="GroupPrivacySettings__choose_people">Elegir personas</string>

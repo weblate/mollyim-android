@@ -195,6 +195,7 @@ def report_soft_fork_advisories(base):
     )
     if result.returncode:
         print(f"Soft-fork advisory unavailable: {result.stderr.strip()}")
+        report_rebase_grade(base)
         return
     changed_path = ""
     inline_strings = []
@@ -209,12 +210,18 @@ def report_soft_fork_advisories(base):
     for path in sorted(set(inline_strings)):
         print(f"WARN: inline addition in upstream strings file {path}; consider isolated Collie strings.")
     report_busy_upstream_files(base)
+    report_rebase_grade(base)
+
+
+def report_rebase_grade(base):
     # Grading is advisory and does not participate in the pass count.
-    result = subprocess.run([sys.executable, "tooling/ci/rebase_grade.py", "--base", base, "--head", "HEAD"],
+    result = subprocess.run([sys.executable, "tooling/ci/local_rebase_grade.py", "--base", base, "--head", "HEAD"],
                             text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     print(result.stdout.strip() if result.returncode == 0 else "Rebase burden: ? (advisory unavailable)")
     if result.stderr:
         print(result.stderr.strip(), file=sys.stderr)
+    if result.returncode or "Rebase burden: ?" in result.stdout:
+        print("Check the PR’s Fork footprint report after pushing.")
 
 
 def report_busy_upstream_files(base):

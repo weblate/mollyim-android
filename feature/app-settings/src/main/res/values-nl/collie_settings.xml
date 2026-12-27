@@ -6,9 +6,9 @@
     <string name="CollieSettings__swipe_to_archive_description">Veeg over een chat in de chatlijst om die naar Gearchiveerde chats te verplaatsen.</string>
     <string name="CollieSettings__hardening">Extra beveiliging</string>
     <string name="CollieSettings__isolate_media_decoding">Mediadecodering isoleren</string>
-    <string name="CollieSettings__isolate_media_decoding_description">Decodeer stilstaande afbeeldingen in een geïsoleerd sandbox-proces buiten de hoofdapp. Geldt voor chatminiaturen, profielfoto’s en Glide-afbeeldingsvoorbeelden, met een kleine vertraging bij het eerste laden. HEIC- en AVIF-voorbeelden laden niet zolang dit aanstaat; volledig scherm inzoomen, animaties en video- of audioweergave gebruiken nog steeds standaarddecoders.</string>
+    <string name="CollieSettings__isolate_media_decoding_description">Decodeer voorbeelden van stilstaande afbeeldingen en profielfoto’s in een geïsoleerd proces. Geeft een kleine vertraging bij het eerste laden; HEIC/AVIF-voorbeelden laden niet, en volledig scherm inzoomen, animaties, audio en video gebruiken nog steeds standaarddecoders.</string>
     <string name="CollieSettings__deleted_message_cleanup">Gegevens van verwijderde berichten opschonen</string>
-    <string name="CollieSettings__deleted_message_cleanup_description">Schoon de chatdatabase op dit apparaat eerder op nadat berichten zijn verwijderd of verlopen. Dit garandeert geen definitief wissen en verwijdert geen kopieën uit bestaande back-ups of op andere apparaten.</string>
+    <string name="CollieSettings__deleted_message_cleanup_description">Leeg het lokale databaselogboek en de zoekindex van Collie kort nadat berichten zijn verwijderd of verlopen, zodat overgebleven versleutelde gegevens niet bewaard blijven tot ze worden overschreven. Heeft geen invloed op bestaande back-ups of andere apparaten.</string>
     <string name="UsbLockSettings__title">USB-vergrendeling</string>
     <string name="UsbLockSettings__summary">Kies welke USB-verbindingen Collie vergrendelen.</string>
     <string name="UsbLockSettings__description">Selecteer de gebeurtenissen waarbij Collie wordt vergrendeld. Laat alles uitgevinkt om USB-vergrendeling uit te schakelen. Android kan meerdere gebeurtenissen melden voor één kabel en ondersteuning verschilt per apparaat.</string>
@@ -51,13 +51,13 @@
     <string name="UsbLockSettings__accessory">USB-accessoire</string>
     <string name="UsbLockSettings__accessory_description">Compatibele carkits en docks (AOA); geen USB-C-audioadapters</string>
     <string name="UsbLockSettings__host_non_audio">Niet-audio randapparatuur</string>
-    <string name="UsbLockSettings__host_non_audio_description">Drives, MIDI-apparatuur, gemengde audioadapters en andere hostapparaten die Android meldt. Android filtert losse hubs en standaard opstarttoetsenborden of -muizen uit USB-aansluitmeldingen; slaat pure USB-C-audioadapters over en kan geen OS-driverlekken of directe invoer vóór vergrendeling tegenhouden.</string>
+    <string name="UsbLockSettings__host_non_audio_description">Drives, MIDI-apparatuur, gemengde adapters en andere hostapparaten die Android meldt. Sluit pure USB-C-audioadapters uit; Android filtert de meeste hubs en standaard toetsenborden/muizen.</string>
     <string name="UsbLockSettings__host_audio">Alleen audioapparaten</string>
     <string name="UsbLockSettings__host_audio_description">Digitale USB-C-koptelefoons en USB-audioadapters. Passieve analoge adapters worden niet door Android gemeld.</string>
     <string name="CollieSettings__protect_backup_key">Herstelsleutel voor back-ups beveiligen</string>
     <string name="CollieSettings__protect_backup_key_description">Vereis telefoonontgrendeling om de herstelsleutel voor versleutelde back-ups te bekijken of te wijzigen.</string>
     <string name="CollieSettings__recovery_pin_guard">Pincode vereisen voor herstelwijzigingen</string>
-    <string name="CollieSettings__recovery_pin_guard_description">Vereis je huidige pincode om die in deze app te wijzigen of uit te schakelen, en om deze instelling aan of uit te zetten. Onthoud je pincode: “Pincode vergeten” kan deze controle niet omzeilen. De pincode uitschakelen zet ook deze instelling uit. Dit beschermt alleen deze app; gekopieerde herstelgegevens kunnen nog steeds rechtstreeks bij de dienst worden gebruikt.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">Vereis je huidige pincode om die te wijzigen of uit te schakelen, of om deze instelling om te schakelen. Pincode vergeten kan deze controle niet omzeilen. Beschermt alleen deze app.</string>
     <string name="CollieSettings__labs">Labs</string>
     <string name="CollieSettings__labs_description">Probeer experimentele functies van Signal uit. Deze functies kunnen veranderen terwijl ze worden ontwikkeld.</string>
     <string name="CollieSettings__story_archive">Verhalenarchief</string>

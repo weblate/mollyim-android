@@ -12,9 +12,9 @@
     <string name="GroupPrivacySettings__selected_description">Csoporthoz adás engedélyezése csak az alább felsoroltaktól. Mindenki másét felül kell vizsgálnod.</string>
     <string name="GroupPrivacySettings__ask">Mindig kérdezzen</string>
     <string name="GroupPrivacySettings__ask_description">Minden új csoporthoz adás felülvizsgálata, mielőtt használnád a csoportot ezen az eszközön.</string>
-    <string name="GroupPrivacySettings__local_scope">Ezek a vezérlők csak erre a Collie-telepítésre vonatkoznak. Nem akadályozzák meg, hogy valaki felvegye a fiókodat a szolgáltatáson, és nem módosítják a társított eszközeid működését.</string>
-    <string name="GroupPrivacySettings__review_scope">A felülvizsgálatra visszatartott csoportok a beállítás módosítása után is visszatartva maradnak. Nyisd meg a csoportot a felülvizsgálathoz. A már elfogadást igénylő meghívások továbbra is jóváhagyást kérnek, még a kiválasztottaktól is.</string>
-    <string name="GroupPrivacySettings__contacts_permission">A kontaktokhoz való hozzáférés ki van kapcsolva. A Collie nem tudja ellenőrizni, ki szerepel ezen az eszközön, így az új hozzáadások felülvizsgálatot igényelnek. A hozzáférést az Android alkalmazásengedélyeiben engedélyezheted.</string>
+    <string name="GroupPrivacySettings__local_scope">Csak az ezen az eszközön lévő Collie-ra vonatkozik, a társított eszközökre nem.</string>
+    <string name="GroupPrivacySettings__review_scope">A már visszatartott csoportok visszatartva maradnak, amíg felül nem vizsgálod őket. Az Elfogadást igénylő Signal-meghívások továbbra is jóváhagyást kérnek.</string>
+    <string name="GroupPrivacySettings__contacts_permission">A kontaktokhoz való hozzáférés ki van kapcsolva, így minden új hozzáadás felülvizsgálatot igényel. Engedélyezd az Android alkalmazásengedélyeiben ehhez a lehetőséghez.</string>
     <string name="GroupPrivacySettings__unknown_actor">Ha a Collie nem tudja azonosítani, ki adott hozzá, a csoport felülvizsgálatot igényel. Valaki kiválasztása soha nem bírálja felül a tiltást.</string>
     <string name="GroupPrivacySettings__chosen_people">Kiválasztott emberek</string>
     <string name="GroupPrivacySettings__choose_people">Emberek kiválasztása</string>

@@ -34,7 +34,7 @@
     <string name="RemoteRecoverySettings__remove_confirm_title">Elimini împerecherea?</string>
     <string name="RemoteRecoverySettings__remove_confirm_body">Computerul tău nu va mai putea bloca Collie sau șterge datele Collie de pe acest telefon.</string>
     <string name="RemoteRecoverySettings__remove_confirm_action">Elimină</string>
-    <string name="RemoteRecoverySettings__delivery_note">Comenzile sosesc când telefonul este conectat la internet. Collie Pack poate arăta că o comandă a fost trimisă, dar nu că telefonul a executat-o. O ștergere anulată poate rula încă vreo 6 ore dacă a fost deja trimisă.</string>
+    <string name="RemoteRecoverySettings__delivery_note">Comenzile ajung când telefonul este online. Collie Pack confirmă trimiterea, nu finalizarea; o ștergere anulată poate rula în continuare aproximativ 6 ore dacă a fost deja trimisă.</string>
     <string name="RemoteRecoverySettings__scan_instructions">Scanează codul afișat de Collie Pack la Blocare și ștergere la distanță.</string>
     <string name="RemoteRecoverySettings__error_no_push">Configurează mai întâi notificările push în Collie.</string>
     <string name="RemoteRecoverySettings__error_no_account">Înregistrează sau asociază Signal pe acest telefon mai întâi.</string>

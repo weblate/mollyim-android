@@ -195,8 +195,11 @@ jobs:
           cores: 2
           disable-animations: true
           # Decode video in the guest to avoid invalid color buffers from the host decoder.
-          emulator-options: -no-window -gpu swiftshader_indirect -feature -HardwareDecoder -no-snapshot -noaudio -no-boot-anim -camera-back none
-          script: touch "$RUNNER_TEMP/device-script-started" && python3 tooling/ci/run_ui_smoke.py --edition stable --output-dir build/ui-smoke --recover-pixel-launcher-anr --retain-screenshots
+          # The pinned runner launches the emulator under sh. Preserve host output separately
+          # from guest logcat; the smoke script snapshots offsets around instrumentation only.
+          pre-emulator-launch-script: mkdir -p build/ui-smoke
+          emulator-options: -no-window -gpu swiftshader_indirect -feature -HardwareDecoder -no-snapshot -noaudio -no-boot-anim -camera-back none >build/ui-smoke/emulator-host.log 2>&1
+          script: touch "$RUNNER_TEMP/device-script-started" && python3 tooling/ci/run_ui_smoke.py --edition stable --output-dir build/ui-smoke --emulator-host-log build/ui-smoke/emulator-host.log --recover-pixel-launcher-anr --retain-screenshots
       - name: Decide whether to retry on a fresh emulator
         id: device_retry_check
         if: steps.device.outcome == 'failure'
@@ -332,8 +335,11 @@ jobs:
           cores: 2
           disable-animations: true
           # Match the Stable smoke emulator's guest video decoding.
-          emulator-options: -no-window -gpu swiftshader_indirect -feature -HardwareDecoder -no-snapshot -noaudio -no-boot-anim -camera-back none
-          script: touch "$RUNNER_TEMP/device-script-started" && python3 tooling/ci/run_ui_smoke.py --edition beta --output-dir build/ui-smoke --recover-pixel-launcher-anr && bash tooling/ci/run_deleted_message_restart.sh
+          # The pinned runner launches the emulator under sh. Preserve host output separately
+          # from guest logcat; the smoke script snapshots offsets around instrumentation only.
+          pre-emulator-launch-script: mkdir -p build/ui-smoke
+          emulator-options: -no-window -gpu swiftshader_indirect -feature -HardwareDecoder -no-snapshot -noaudio -no-boot-anim -camera-back none >build/ui-smoke/emulator-host.log 2>&1
+          script: touch "$RUNNER_TEMP/device-script-started" && python3 tooling/ci/run_ui_smoke.py --edition beta --output-dir build/ui-smoke --emulator-host-log build/ui-smoke/emulator-host.log --recover-pixel-launcher-anr && bash tooling/ci/run_deleted_message_restart.sh
       - name: Decide whether to retry on a fresh emulator
         id: device_retry_check
         if: steps.device.outcome == 'failure'

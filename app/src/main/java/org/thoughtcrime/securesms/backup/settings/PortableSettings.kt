@@ -37,6 +37,7 @@ object PortableSettings {
   private const val REPLY = "settings.swipeToReplyTowardStart"
   private const val ARCHIVE = "collie.settings.swipeToArchive"
   private const val TIMER = "settings.storage.expire_timer_notices"
+  private const val REDACT_NOTIFICATION_MENTIONS = "collie.notifications.redact_mentions_in_message_only"
   private const val MUSIC = "voice_note_recording.keep_music_playing"
   private const val FILTERS = "settings.text_filters"
   private const val REACTION_RULES = CollieReactionNotificationValues.RULES
@@ -55,6 +56,7 @@ object PortableSettings {
     if (CollieFlags.configurableReplySwipe) put(REPLY, SignalStore.settings.swipeToReplyTowardStart.toString())
     if (CollieFlags.disableSwipeToArchive) put(ARCHIVE, SignalStore.settings.swipeToArchive.toString())
     if (CollieFlags.eventRetention) put(TIMER, SignalStore.settings.expireTimerNotices.toString())
+    if (CollieFlags.notificationMessageOnly) put(REDACT_NOTIFICATION_MENTIONS, SignalStore.settings.redactNotificationMentions.toString())
     if (CollieFlags.voiceNoteAudioFocus) put(MUSIC, SignalStore.voiceNoteRecording.keepMusicPlayingWhileRecording.toString())
     if (CollieFlags.textFilters) put(FILTERS, SignalStore.settings.globalTextFilters)
     // Only the System override belongs here. The stock V2 ChatStyle carries the readable preset.
@@ -129,6 +131,7 @@ object PortableSettings {
       REPLY -> value.takeIf { CollieFlags.configurableReplySwipe }?.toBooleanStrictOrNull()?.toString()
       ARCHIVE -> value.takeIf { CollieFlags.disableSwipeToArchive }?.toBooleanStrictOrNull()?.toString()
       TIMER -> value.takeIf { CollieFlags.eventRetention }?.toBooleanStrictOrNull()?.toString()
+      REDACT_NOTIFICATION_MENTIONS -> value.takeIf { CollieFlags.notificationMessageOnly }?.toBooleanStrictOrNull()?.toString()
       MUSIC -> value.takeIf { CollieFlags.voiceNoteAudioFocus }?.toBooleanStrictOrNull()?.toString()
       else -> null
     }
@@ -167,6 +170,7 @@ object PortableSettings {
         REPLY -> SignalStore.settings.swipeToReplyTowardStart = value.toBooleanStrict()
         ARCHIVE -> SignalStore.settings.swipeToArchive = value.toBooleanStrict()
         TIMER -> SignalStore.settings.expireTimerNotices = value.toBooleanStrict()
+        REDACT_NOTIFICATION_MENTIONS -> SignalStore.settings.redactNotificationMentions = value.toBooleanStrict()
         MUSIC -> SignalStore.voiceNoteRecording.keepMusicPlayingWhileRecording = value.toBooleanStrict()
         FILTERS -> if (identity == null) {
           SignalStore.settings.globalTextFilters = value

@@ -37,9 +37,9 @@ class QrImageSelectionActivity : AppCompatActivity(), MediaGalleryFragment.Callb
   }
 
   override fun onCreate(savedInstanceState: Bundle?) {
-    super.onCreate(savedInstanceState)
     theme.onCreate(this)
     enableEdgeToEdge()
+    super.onCreate(savedInstanceState)
     setContentView(R.layout.username_qr_image_selection_activity)
   }
 

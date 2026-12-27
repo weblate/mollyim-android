@@ -47,6 +47,18 @@ def run(argv, *, serial=None, timeout=120, check=True, capture=True):
                           stderr=subprocess.STDOUT if capture else None, timeout=timeout, check=check)
 
 
+class InstrumentationNotClean(ValueError):
+    def __init__(self, message, *, starts, passed, failures, skips, run_codes):
+        super().__init__(message)
+        self.result = {
+            'started': [event['test'] for event in starts],
+            'passed': [event['test'] for event in passed],
+            'failed': [event['test'] for event in failures],
+            'skipped': [event['test'] for event in skips],
+            'run_codes': run_codes,
+        }
+
+
 def parse_instrumentation(raw, classname):
     status = {}
     events = []
@@ -98,7 +110,10 @@ def parse_instrumentation(raw, classname):
         raise ValueError('instrumentation ended without a terminal result for the active test')
     if (not starts or len(starts) != len(ended) or failures or skips or len(passed) != len(starts)
             or len({event['test'] for event in passed}) != len(passed) or run_codes != ['-1']):
-        raise ValueError(f'instrumentation not clean: started={len(starts)} passed={len(passed)} failures={len(failures)} skips={len(skips)} run_codes={run_codes}')
+        raise InstrumentationNotClean(
+            f'instrumentation not clean: started={len(starts)} passed={len(passed)} failures={len(failures)} skips={len(skips)} run_codes={run_codes}',
+            starts=starts, passed=passed, failures=failures, skips=skips, run_codes=run_codes,
+        )
     return [event['test'] for event in passed]
 
 
@@ -199,6 +214,34 @@ def validate_png(path):
         raise ValueError(f'pulled screenshot is incomplete PNG data: {path.name}')
 
 
+def emulator_log_offset(path):
+    """Snapshot the end of the append-only host log, not guest logcat."""
+    if path is not None:
+        try:
+            return path.stat().st_size
+        except OSError:
+            pass
+    return None
+
+
+def retain_emulator_log_window(path, start, end, target):
+    """Keep only host output emitted during one call to am instrument.
+
+    A missing, empty, truncated or excessively large window cannot authorize a retry.
+    The complete host log remains in the evidence directory.
+    """
+    if start is None or end is None or not 0 < end - start <= 1024 * 1024:
+        return
+    try:
+        with path.open('rb') as stream:
+            stream.seek(start)
+            data = stream.read(end - start)
+        if len(data) == end - start:
+            target.write_bytes(data)
+    except OSError:
+        pass
+
+
 def execute(args):
     manifest = json.loads(MANIFEST.read_text())
     edition = manifest['editions'][args.edition]
@@ -270,11 +313,16 @@ def execute(args):
     summary = []
     run_failures = []
     animation_restore_failures = []
+    host_log = getattr(args, 'emulator_host_log', None)
+    failed_host_windows = []
     (output / 'classes.json').write_text(json.dumps(classes, indent=2) + '\n')
     for classname in classes:
         started = time.monotonic()
         log = output / (classname.replace('.', '_') + '.log')
+        host_window = log.with_suffix('.host-emulator.log')
+        host_window.unlink(missing_ok=True)
         raw = ''
+        host_started = host_ended = None
         try:
             for setting in ANIMATION_SETTINGS:
                 run(['adb', 'shell', 'settings', 'put', 'global', setting, '0'], serial=args.serial)
@@ -302,7 +350,10 @@ def execute(args):
             for key, value in sorted(instrumentation_args.items()):
                 command.extend(['-e', key, value])
             command.append(f'{edition["test_application_id"]}/{edition["runner"]}')
+            host_started = emulator_log_offset(host_log)
             result = run(command, serial=args.serial, timeout=600, check=False)
+            if result.returncode == 0:
+                host_ended = emulator_log_offset(host_log)
             raw = result.stdout or ''
             log.write_text(raw)
             passing_tests = parse_instrumentation(result.stdout or '', classname)
@@ -327,7 +378,12 @@ def execute(args):
             log.write_text(raw)
             elapsed = round(time.monotonic() - started, 3)
             run_failures.append(f'{classname}: {error}')
-            summary.append({'class': classname, 'passed': 0, 'seconds': elapsed, 'error': str(error)})
+            if host_started is not None and host_ended is not None:
+                failed_host_windows.append((host_window, host_started, host_ended))
+            entry = {'class': classname, 'passed': 0, 'seconds': elapsed, 'error': str(error)}
+            if isinstance(error, InstrumentationNotClean):
+                entry['instrumentation'] = error.result
+            summary.append(entry)
             try:
                 diagnostics = run(['adb', 'logcat', '-b', 'all', '-d', '-t', '8000', '-v', 'threadtime'],
                                   serial=args.serial, check=False, timeout=60)
@@ -353,6 +409,11 @@ def execute(args):
             run_failures.append(f'screenshot retention failed: {error}')
     if animation_restore_failures:
         run_failures.append('could not restore device animation settings: ' + '; '.join(animation_restore_failures))
+    # Do not create class-scoped retry evidence if there were any additional failures,
+    # including screenshot retention and animation-setting restore failures.
+    if len(run_failures) == 1 and len(failed_host_windows) == 1:
+        target, start, end = failed_host_windows[0]
+        retain_emulator_log_window(host_log, start, end, target)
     (output / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     after = {apk_names[0]: digest(app_apk), apk_names[1]: digest(test_apk)}
     (output / 'apk-after.txt').write_text(''.join(f'{sha}  {path}\n' for path, sha in after.items()))
@@ -371,6 +432,8 @@ def main(argv=None):
     parser.add_argument('--recover-pixel-launcher-anr', action='store_true',
                         help='Clear a focused Pixel Launcher ANR before each hosted emulator test class')
     parser.add_argument('--output-dir', default='build/ui-smoke')
+    parser.add_argument('--emulator-host-log', type=Path,
+                        help='append-only host emulator stdout/stderr for scoped failure evidence')
     parser.add_argument('--classes', nargs='+')
     parser.add_argument('--selector', help='one fully qualified class or class#method')
     parser.add_argument('--allow-unlisted-classes', action='store_true',

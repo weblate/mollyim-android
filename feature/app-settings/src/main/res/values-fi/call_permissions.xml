@@ -2,20 +2,20 @@
 <resources>
     <string name="CollieCalls__title">Puhelut</string>
     <string name="CollieCalls__summary">Valitse, kuka voi soittaa sinulle, hallitse puhelujen käynnistystä tai poista puhelut käytöstä tässä laitteessa.</string>
-    <string name="CollieCalls__local_description">Nämä asetukset koskevat vain tätä laitetta. Ne ovat erillisiä keskustelujen mykistyksestä ja ilmoitusasetuksista. Puheluoikeuden muuttaminen katkaisee käynnissä olevan puhelun tässä laitteessa.</string>
+    <string name="CollieCalls__local_description">Koskee vain tätä laitetta, erillään keskustelujen mykistyksestä ja ilmoituksista. Oikeuden muuttaminen katkaisee käynnissä olevan puhelun.</string>
     <string name="CollieCalls__device_restriction">Laiterajoitus</string>
     <string name="CollieCalls__disable_all">Poista kaikki puhelut käytöstä tässä laitteessa</string>
     <string name="CollieCalls__disable_all_description">Estää saapuvat ja lähtevät puhelut, ryhmäpuhelut ja puhelulinkit. Yhteystieto- ja ryhmäpoikkeukset eivät voi ohittaa tätä.</string>
     <string name="CollieCalls__startup">Puhelujen käynnistys</string>
     <string name="CollieCalls__on_demand">Käynnistä puhelut tarpeen mukaan</string>
     <string name="CollieCalls__on_demand_description">Käynnistä puhelumoottori vain sallittuja puheluja ja toimintoja varten. Vähentää puhelujen taustatoimintaa, mutta puhelujen yhdistäminen voi kestää kauemmin.</string>
-    <string name="CollieCalls__engine_lifetime">Käynnistyttyään puhelumoottori pysyy muistissa, kunnes sovellusprosessi päättyy. Tämä asetus ei katkaise meneillään olevaa puhelua eikä poista moottoria muistista puhelujen jälkeen. Kaikkien puhelujen käytöstä poisto estää moottorin käynnistymisen uudessa sovellusprosessissa.</string>
+    <string name="CollieCalls__engine_lifetime">Käynnistyttyään puhelumoottori pysyy ladattuna, kunnes Collie käynnistyy uudelleen. Kaikkien puhelujen poistaminen käytöstä estää sen käynnistymisen seuraavalla kerralla.</string>
     <string name="CollieCalls__all_disabled">Kaikki puhelut on poistettu käytöstä tässä laitteessa. Poista laiterajoitus käytöstä kohdassa Asetukset → Collie → Lisäsuojaus → Puhelut muuttaaksesi saapuvien puhelujen oikeuksia.</string>
     <string name="CollieCalls__defaults">Laitteen oletukset</string>
     <string name="CollieCalls__incoming">Saapuvat puhelut</string>
-    <string name="CollieCalls__direct_default_description">Koskee yksittäisiä yhteystietoja, ellet valitse eri oikeutta niiden keskusteluasetuksissa. Voit silti soittaa yhteystiedolle, jonka saapuvat puhelut on estetty.</string>
+    <string name="CollieCalls__direct_default_description">Oletus yksittäisille yhteystiedoille, ellei sitä ole ohitettu keskusteluasetuksissa. Saapuvien puhelujen estäminen antaa sinun silti soittaa heille.</string>
     <string name="CollieCalls__groups">Ryhmäpuhelut</string>
-    <string name="CollieCalls__group_default_description">Koskee saapuvia ryhmäpuheluja, ellet valitse eri oikeutta kyseisen ryhmän keskusteluasetuksissa. Voit silti liittyä ryhmäpuheluun. Ryhmän salliminen ei salli sen jäsenten soittaa sinulle kahdenkeskisesti.</string>
+    <string name="CollieCalls__group_default_description">Oletus saapuville ryhmäpuheluille, ellei sitä ole ohitettu ryhmäasetuksissa. Voit silti liittyä manuaalisesti; tämä ei muuta jäsenten kahdenkeskisiä puheluja.</string>
     <string name="CollieCalls__allow_incoming">Salli saapuvat puhelut</string>
     <string name="CollieCalls__block_incoming">Estä saapuvat puhelut</string>
     <string name="CollieCalls__allow_group">Salli ryhmäpuhelut</string>
@@ -25,8 +25,8 @@
     <string name="CollieCalls__default_short">Oletus</string>
     <string name="CollieCalls__allow_short">Salli</string>
     <string name="CollieCalls__block_short">Estä</string>
-    <string name="CollieCalls__direct_override_description">Valitse, saako tämä yhteystieto soittaa sinulle. Nykyiset estot ja henkilöllisyystarkistukset pätevät edelleen. Saapuvien puhelujen estäminen ei estä sinua soittamasta hänelle. Tämän oikeuden muuttaminen katkaisee käynnissä olevan puhelun tässä laitteessa.</string>
-    <string name="CollieCalls__group_override_description">Tämä oikeus koskee vain saapuvia puheluja tässä ryhmässä. Voit silti liittyä ryhmäpuheluun. Se ei muuta jäsenten oikeutta soittaa sinulle kahdenkeskisesti eikä salli puheluja muissa ryhmissä. Tämän oikeuden muuttaminen katkaisee käynnissä olevan puhelun tässä laitteessa.</string>
+    <string name="CollieCalls__direct_override_description">Salli tai estä tämän yhteystiedon saapuvat puhelut. Voit silti soittaa hänelle. Tämän muuttaminen katkaisee käynnissä olevan puhelun.</string>
+    <string name="CollieCalls__group_override_description">Koskee vain tämän ryhmän saapuvia puheluja. Voit silti liittyä manuaalisesti; tämä ei muuta jäsenten kahdenkeskisiä puheluja. Tämän muuttaminen katkaisee käynnissä olevan puhelun.</string>
     <string name="CollieCalls__loading">Ladataan puheluoikeuksia…</string>
     <string name="CollieCalls__unavailable">Puheluoikeudet eivät ole saatavilla. Puhelut pysyvät estettyinä, kunnes ne voidaan lukea.</string>
     <string name="CollieCalls__save_failed_title">Puheluasetusta ei voitu tallentaa</string>

@@ -543,17 +543,19 @@ open class V2ConversationItemTextOnlyViewHolder<Model : MappingModel<Model>>(
   private fun presentFooterExpiry() {
     val timer = binding.footerExpiry
     val record = conversationMessage.messageRecord
-    if (record.expiresIn > 0) {
+    val effectiveExpiresIn = record.effectiveExpiresIn
+    val effectiveExpireStarted = record.effectiveExpireStarted
+    if (effectiveExpiresIn > 0) {
       timer.setColorFilter(themeDelegate.getFooterForegroundColor(conversationMessage), PorterDuff.Mode.SRC_IN)
 
       timer.visible = true
       timer.setPercentComplete(0f)
 
-      if (record.expireStarted > 0) {
-        timer.setExpirationTime(record.expireStarted, record.expiresIn)
+      if (effectiveExpireStarted > 0) {
+        timer.setExpirationTime(effectiveExpireStarted, effectiveExpiresIn)
         timer.startAnimation()
 
-        if (record.expireStarted + record.expiresIn <= System.currentTimeMillis()) {
+        if (effectiveExpireStarted + effectiveExpiresIn <= System.currentTimeMillis()) {
           AppDependencies.expiringMessageManager.checkSchedule()
         }
       } else if (!record.isOutgoing && !record.isMediaPending) {

@@ -2,20 +2,20 @@
 <resources>
     <string name="CollieCalls__title">Połączenia</string>
     <string name="CollieCalls__summary">Wybierz, kto może do Ciebie dzwonić, kontroluj uruchamianie lub wyłącz połączenia na tym urządzeniu.</string>
-    <string name="CollieCalls__local_description">Te ustawienia dotyczą tylko tego urządzenia. Są niezależne od wyciszenia czatów i powiadomień. Zmiana uprawnień połączeń kończy aktywne połączenie na tym urządzeniu.</string>
+    <string name="CollieCalls__local_description">Dotyczy tylko tego urządzenia, niezależnie od wyciszenia czatów i powiadomień. Zmiana uprawnienia kończy aktywne połączenie.</string>
     <string name="CollieCalls__device_restriction">Ograniczenie urządzenia</string>
     <string name="CollieCalls__disable_all">Wyłącz wszystkie połączenia na tym urządzeniu</string>
     <string name="CollieCalls__disable_all_description">Blokuje połączenia przychodzące i wychodzące, grupowe oraz linki do połączeń. Wyjątki kontaktów i grup nie mogą tego nadpisać.</string>
     <string name="CollieCalls__startup">Uruchamianie połączeń</string>
     <string name="CollieCalls__on_demand">Uruchamiaj połączenia na żądanie</string>
     <string name="CollieCalls__on_demand_description">Uruchamiaj silnik połączeń tylko dla dozwolonych połączeń i akcji. Zmniejsza aktywność w tle, ale nawiązywanie połączeń może trwać dłużej.</string>
-    <string name="CollieCalls__engine_lifetime">Po uruchomieniu silnik połączeń pozostaje w pamięci do zakończenia procesu aplikacji. To ustawienie nie kończy aktywnego połączenia ani nie zwalnia silnika po rozmowie. Wyłączenie wszystkich połączeń zawsze blokuje uruchomienie silnika w nowym procesie.</string>
+    <string name="CollieCalls__engine_lifetime">Po uruchomieniu silnik połączeń pozostaje załadowany do ponownego uruchomienia Collie. Wyłączenie wszystkich połączeń zapobiega jego uruchomieniu przy kolejnym starcie.</string>
     <string name="CollieCalls__all_disabled">Wszystkie połączenia są wyłączone na tym urządzeniu. Wyłącz ograniczenie w Ustawienia → Collie → Wzmocniona ochrona → Połączenia, aby zmienić uprawnienia przychodzące.</string>
     <string name="CollieCalls__defaults">Domyślne urządzenia</string>
     <string name="CollieCalls__incoming">Połączenia przychodzące</string>
-    <string name="CollieCalls__direct_default_description">Dotyczy poszczególnych kontaktów, chyba że wybierzesz inne uprawnienie w ustawieniach rozmowy. Nadal możesz zadzwonić do kontaktu z zablokowanymi połączeniami przychodzącymi.</string>
+    <string name="CollieCalls__direct_default_description">Domyślne dla pojedynczych kontaktów, chyba że zmieniono w ustawieniach czatu. Zablokowanie połączeń przychodzących nadal pozwala Ci do nich dzwonić.</string>
     <string name="CollieCalls__groups">Połączenia grupowe</string>
-    <string name="CollieCalls__group_default_description">Dotyczy przychodzących połączeń grupowych, chyba że wybierzesz inne uprawnienie w ustawieniach grupy. Nadal możesz dołączyć do połączenia grupowego. Zezwolenie grupie nie pozwala jej członkom dzwonić prywatnie.</string>
+    <string name="CollieCalls__group_default_description">Domyślne dla przychodzących połączeń grupowych, chyba że zmieniono w ustawieniach grupy. Nadal możesz dołączyć ręcznie; nie zmienia to prywatnych połączeń od członków.</string>
     <string name="CollieCalls__allow_incoming">Zezwól na przychodzące</string>
     <string name="CollieCalls__block_incoming">Blokuj przychodzące</string>
     <string name="CollieCalls__allow_group">Zezwól na grupowe</string>
@@ -25,8 +25,8 @@
     <string name="CollieCalls__default_short">Domyślne</string>
     <string name="CollieCalls__allow_short">Zezwól</string>
     <string name="CollieCalls__block_short">Zablokuj</string>
-    <string name="CollieCalls__direct_override_description">Wybierz, czy ten kontakt może do Ciebie dzwonić. Istniejące blokady i weryfikacje tożsamości nadal obowiązują. Blokowanie połączeń przychodzących nie uniemożliwia oddzwonienia. Zmiana tego uprawnienia kończy aktywne połączenie na tym urządzeniu.</string>
-    <string name="CollieCalls__group_override_description">To uprawnienie dotyczy tylko połączeń przychodzących w tej grupie. Nadal możesz dołączyć do połączenia grupowego. Nie zmienia to, czy członkowie mogą dzwonić do Ciebie prywatnie, ani nie zezwala na połączenia w innych grupach. Zmiana tego uprawnienia kończy aktywne połączenie na tym urządzeniu.</string>
+    <string name="CollieCalls__direct_override_description">Zezwalaj na połączenia przychodzące od tego kontaktu lub je blokuj. Nadal możesz do niego dzwonić. Zmiana tego ustawienia kończy aktywne połączenie.</string>
+    <string name="CollieCalls__group_override_description">Dotyczy tylko połączeń przychodzących w tej grupie. Nadal możesz dołączyć ręcznie; nie zmienia to prywatnych połączeń od członków. Zmiana tego ustawienia kończy aktywne połączenie.</string>
     <string name="CollieCalls__loading">Ładowanie uprawnień połączeń…</string>
     <string name="CollieCalls__unavailable">Uprawnienia połączeń są niedostępne. Połączenia pozostają zablokowane do czasu ich odczytania.</string>
     <string name="CollieCalls__save_failed_title">Nie udało się zapisać ustawienia</string>

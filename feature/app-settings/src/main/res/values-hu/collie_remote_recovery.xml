@@ -34,7 +34,7 @@
     <string name="RemoteRecoverySettings__remove_confirm_title">Eltávolítod a párosítást?</string>
     <string name="RemoteRecoverySettings__remove_confirm_body">A számítógéped többé nem tudja zárolni a Collie-t vagy törölni az adatait ezen a telefonon.</string>
     <string name="RemoteRecoverySettings__remove_confirm_action">Eltávolítás</string>
-    <string name="RemoteRecoverySettings__delivery_note">A parancsok akkor érkeznek meg, amikor a telefon online van. A Collie Pack azt tudja mutatni, hogy a parancs el lett küldve, de azt nem, hogy a telefon végrehajtotta-e. A megszakított törlés még kb. 6 órán át lefuthat, ha már elküldték.</string>
+    <string name="RemoteRecoverySettings__delivery_note">A parancsok akkor érkeznek meg, amikor a telefon online van. A Collie Pack a küldést erősíti meg, nem a végrehajtást; a megszakított törlés még körülbelül 6 órán át lefuthat, ha már elküldték.</string>
     <string name="RemoteRecoverySettings__scan_instructions">Olvasd be a kódot, amelyet a Collie Pack a Távoli zárolás és törlés alatt mutat.</string>
     <string name="RemoteRecoverySettings__error_no_push">Előbb állítsd be a push-értesítéseket a Collie-ban.</string>
     <string name="RemoteRecoverySettings__error_no_account">Előbb regisztrálj vagy társíts Signalt ezen a telefonon.</string>

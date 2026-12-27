@@ -112,6 +112,56 @@ class ExpireTimerSettingsScreenTest {
     composeTestRule.onNodeWithText("When enabled, new messages sent and received in this chat will disappear after they have been seen.").assertIsDisplayed()
   }
 
+  @Test
+  fun `clicking local timer row emits LocalTimeClicked and shows helper when active`() {
+    setContent(
+      ExpireTimerSettingsState(
+        mode = ExpireTimerSettingsState.Mode.RECIPIENT,
+        initialTimer = 7.days,
+        showLocalTimerSection = true,
+        initialLocalTimer = 1.hours
+      )
+    )
+
+    scrollTo(ExpireTimerSettingsTestTags.ROW_LOCAL_TIME)
+    composeTestRule.onNodeWithTag(ExpireTimerSettingsTestTags.LOCAL_HELPER, useUnmergedTree = true).assertIsDisplayed()
+    composeTestRule.onNodeWithTag(ExpireTimerSettingsTestTags.ROW_LOCAL_TIME).performClick()
+
+    assertThat(events).containsExactly(ExpireTimerSettingsEvent.LocalTimeClicked)
+  }
+
+  @Test
+  fun `non-admin group shows admin-only banner and disables shared timer clicks`() {
+    setContent(
+      ExpireTimerSettingsState(
+        mode = ExpireTimerSettingsState.Mode.RECIPIENT,
+        canEditSharedTimer = false,
+        showLocalTimerSection = true
+      )
+    )
+
+    composeTestRule.onNodeWithTag(ExpireTimerSettingsTestTags.ADMIN_ONLY_BANNER).assertIsDisplayed()
+    scrollTo(ExpireTimerSettingsTestTags.preset(1.days))
+    composeTestRule.onNodeWithTag(ExpireTimerSettingsTestTags.preset(1.days)).performClick()
+
+    assertThat(events).containsExactly()
+  }
+
+  @Test
+  fun `selecting a preset in the local timer dialog emits LocalTimerSelected`() {
+    setContent(
+      ExpireTimerSettingsState(
+        mode = ExpireTimerSettingsState.Mode.RECIPIENT,
+        showLocalTimerSection = true,
+        dialog = ExpireTimerSettingsState.Dialog.LocalTimer
+      )
+    )
+
+    composeTestRule.onNodeWithTag(ExpireTimerSettingsTestTags.localPreset(1.hours)).performClick()
+
+    assertThat(events).containsExactly(ExpireTimerSettingsEvent.LocalTimerSelected(1.hours))
+  }
+
   private fun setContent(state: ExpireTimerSettingsState) {
     composeTestRule.setContent {
       ExpireTimerSettingsScreen(

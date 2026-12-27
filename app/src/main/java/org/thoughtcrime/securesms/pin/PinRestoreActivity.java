@@ -24,8 +24,8 @@ public final class PinRestoreActivity extends AppCompatActivity {
 
   @Override
   protected void onCreate(@Nullable Bundle savedInstanceState) {
-    EdgeToEdge.enable(this);
     dynamicTheme.onCreate(this);
+    EdgeToEdge.enable(this);
     super.onCreate(savedInstanceState);
     setContentView(R.layout.pin_restore_activity);
 

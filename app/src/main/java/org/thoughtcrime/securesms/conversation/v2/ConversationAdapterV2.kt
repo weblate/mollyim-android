@@ -229,7 +229,7 @@ class ConversationAdapterV2(
     if (holder is FilteredMessageViewHolder) {
       val message = (getItem(position) as? ConversationMessageElement)?.conversationMessage
       val record = message?.messageRecord
-      if (record != null && record.expiresIn > 0 && record.expireStarted == 0L && !record.isOutgoing && !record.isMediaPending) {
+      if (record != null && record.effectiveExpiresIn > 0 && record.effectiveExpireStarted == 0L && !record.isOutgoing && !record.isMediaPending) {
         onStartExpirationTimeout(record)
       }
       holder.bind(FilteredMessage(record?.id))

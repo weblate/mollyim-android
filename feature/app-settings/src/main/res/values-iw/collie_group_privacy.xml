@@ -12,9 +12,9 @@
     <string name="GroupPrivacySettings__selected_description">לאפשר צירופים רק מהאנשים שמופיעים ברשימה למטה. כל השאר ידרשו בדיקה שלך.</string>
     <string name="GroupPrivacySettings__ask">לשאול בכל פעם</string>
     <string name="GroupPrivacySettings__ask_description">בדיקה של כל צירוף חדש לקבוצה לפני השימוש בקבוצה במכשיר הזה.</string>
-    <string name="GroupPrivacySettings__local_scope">בקרות אלה חלות רק על התקנת Collie זו. הן לא מונעות מאדם לצרף את החשבון שלך בשירות ולא משנות את הפעילות של המכשירים המקושרים שלך.</string>
-    <string name="GroupPrivacySettings__review_scope">קבוצות שעוכבו לבדיקה נשארות מעוכבות גם כשההגדרה הזו משתנה. יש לפתוח את הקבוצה כדי לבדוק אותה. הזמנות שכבר דורשות אישור עדיין מצריכות את האישור שלך, גם ממי שבחרת.</string>
-    <string name="GroupPrivacySettings__contacts_permission">הגישה לאנשי קשר כבויה. Collie לא יכול לאמת מי שמור במכשיר הזה, כך שצירופים חדשים ידרשו בדיקה שלך. אפשר לאשר גישה לאנשי קשר בהרשאות האפליקציה של Android.</string>
+    <string name="GroupPrivacySettings__local_scope">חל רק על Collie במכשיר הזה, לא על מכשירים מקושרים.</string>
+    <string name="GroupPrivacySettings__review_scope">קבוצות שכבר מעוכבות נשארות מעוכבות עד לבדיקתן. הזמנות Signal הדורשות אישור עדיין מצריכות את אישורך.</string>
+    <string name="GroupPrivacySettings__contacts_permission">הגישה לאנשי קשר כבויה, לכן כל הצירופים החדשים ידרשו בדיקה. יש להפעיל אותה בהרשאות האפליקציה של Android כדי להשתמש באפשרות זו.</string>
     <string name="GroupPrivacySettings__unknown_actor">אם Collie לא יכול לזהות מי צירף אותך, הקבוצה דורשת בדיקה שלך. בחירה באדם אף פעם לא עוקפת חסימה.</string>
     <string name="GroupPrivacySettings__chosen_people">אנשים שנבחרו</string>
     <string name="GroupPrivacySettings__choose_people">בחירת אנשים</string>

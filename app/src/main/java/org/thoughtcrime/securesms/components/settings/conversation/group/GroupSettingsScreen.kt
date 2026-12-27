@@ -67,6 +67,7 @@ import org.thoughtcrime.securesms.components.settings.conversation.shared.callLo
 import org.thoughtcrime.securesms.components.settings.conversation.shared.collieConversationSection
 import org.thoughtcrime.securesms.components.settings.conversation.shared.previewRecipient
 import org.thoughtcrime.securesms.components.settings.conversation.shared.sharedMediaSection
+import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.groups.memberlabel.MemberLabelPill
 import org.thoughtcrime.securesms.groups.memberlabel.StyledMemberLabel
 import org.thoughtcrime.securesms.profiles.ProfileName
@@ -188,7 +189,8 @@ fun GroupSettingsScreen(
       item {
         DisappearingMessagesRow(
           lifespanSeconds = state.disappearingMessagesLifespan,
-          enabled = state.canEditDisappearingMessages && !state.isDeprecatedOrUnregistered,
+          localLifespanSeconds = state.localDisappearingMessagesLifespan,
+          enabled = (state.canEditDisappearingMessages || (CollieFlags.localDisappearingMessages && state.canConfigureCollieOverrides)) && !state.isDeprecatedOrUnregistered,
           onClick = { onEvent(GroupSettingsEvent.DisappearingMessagesClicked) }
         )
       }

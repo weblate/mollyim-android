@@ -23,6 +23,7 @@ object SetupActions {
   fun openItem(activity: FragmentActivity, item: SetupItem) {
     when (item) {
       SetupItem.NOTIFICATIONS -> turnOnNotifications(activity)
+      SetupItem.NOTIFICATION_PRIVACY -> NotificationPrivacySetupBottomSheet.show(activity.supportFragmentManager)
       SetupItem.DELIVERY -> activity.startActivity(AppSettingsActivity.pushNotifications(activity))
       SetupItem.BATTERY -> allowBackgroundUse(activity)
       SetupItem.UPDATE_CHECKS -> activity.startActivity(AppSettingsActivity.appUpdates(activity))

@@ -2,6 +2,14 @@
 
 Scope: app networking when using direct connections or an explicitly selected SOCKS5/Orbot proxy. This records the existing policy, keeping the Molly behavior adopted in Collie. It is not a claim that every Android process, DNS library, or call transport has been tested.
 
+## Tor via Orbot
+
+Start Orbot and confirm its SOCKS listener is running on `localhost:9050` before using this preset. For a different port, select **SOCKS5** and enter the host and port yourself. This also applies if an older Orbot version previously reported a custom port automatically.
+
+Collie verifies the installed Orbot package against its signing certificate pins. On versions with a legacy start receiver, Collie sends one explicit start request without requesting a reply. A missing or untrusted installation leaves a saved Orbot choice blocked. The preset does not switch to a direct connection if the listener is unavailable.
+
+The package check cannot identify the process listening on the local port or confirm a Tor connection. Another local listener could receive SOCKS requests and destination metadata. Keep the route independent of incoming broadcasts when merging upstream changes. `OrbotHelperDetectionTest` checks that startup registers no status receiver and `NetworkManagerProxyPolicyTest` checks that only the manual SOCKS5 choice uses a configured custom port.
+
 ## Separate the network stacks
 
 | Path | Existing policy |

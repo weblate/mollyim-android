@@ -12,9 +12,9 @@
     <string name="GroupPrivacySettings__selected_description">下で選んだ相手からの追加のみ許可します。それ以外は確認が必要です。</string>
     <string name="GroupPrivacySettings__ask">毎回確認する</string>
     <string name="GroupPrivacySettings__ask_description">この端末でグループを使う前に、新しいグループへの追加を毎回確認します。</string>
-    <string name="GroupPrivacySettings__local_scope">これらの設定はこの端末のCollieにのみ適用されます。サービス上でアカウントが追加されることや、他のリンク済み端末の動作は変わりません。</string>
-    <string name="GroupPrivacySettings__review_scope">この設定を変更しても、確認待ちで保留中のグループは保留のままです。グループを開いて確認してください。すでに承諾が必要な招待は、選んだ相手からでも承認が必要です。</string>
-    <string name="GroupPrivacySettings__contacts_permission">連絡先へのアクセスが無効です。Collieはこの端末に保存されている相手を確認できないため、新しい追加には確認が必要です。Androidのアプリ権限で許可できます。</string>
+    <string name="GroupPrivacySettings__local_scope">この端末のCollieにのみ適用され、リンク済み端末には適用されません。</string>
+    <string name="GroupPrivacySettings__review_scope">すでに保留中のグループは、確認するまで保留のままになります。「承認」が必要なSignalの招待は、引き続き承認が必要です。</string>
+    <string name="GroupPrivacySettings__contacts_permission">連絡先へのアクセスがオフのため、新しい追加はすべて確認が必要です。このオプションを使うには、Androidのアプリ権限で有効にしてください。</string>
     <string name="GroupPrivacySettings__unknown_actor">Collieが追加した相手を特定できない場合、そのグループは確認が必要です。相手を選んでもブロック設定より優先されることはありません。</string>
     <string name="GroupPrivacySettings__chosen_people">選択した相手</string>
     <string name="GroupPrivacySettings__choose_people">相手を選択</string>
