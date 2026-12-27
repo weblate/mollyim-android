@@ -110,13 +110,13 @@ class LocalBackupRestoreViewModel(
   }
 
   private var selectedSource: Uri? = null
-  private var registeredForComputerRestore = false
+  private var computerBackupToRetry: Uri? = null
   private var scanJob: Job? = null
 
   private fun releaseSource() {
     scanJob?.cancel()
     selectedSource?.let { (repository.storageController as? ComputerBackupSource)?.releaseComputerBackup(it) }
-    registeredForComputerRestore = false
+    computerBackupToRetry = null
     selectedSource = null
   }
 
@@ -149,7 +149,7 @@ class LocalBackupRestoreViewModel(
       LocalBackupInfo.BackupType.V1 -> RegistrationRoute.EnterLocalBackupV1Passphrase
       LocalBackupInfo.BackupType.V2 -> RegistrationRoute.EnterAepForLocalBackup(
         // The first attempt can register successfully before the computer disconnects during import.
-        isPreRegistration = isPreRegistration && !registeredForComputerRestore,
+        isPreRegistration = isPreRegistration && computerBackupToRetry == null,
         backupUri = backup.uri.toString()
       )
     }
@@ -159,10 +159,6 @@ class LocalBackupRestoreViewModel(
   private fun applyPassphraseSubmitted(state: LocalBackupRestoreState, credential: String, stateEmitter: (LocalBackupRestoreState) -> Unit) {
     val backup = state.backupInfo ?: return
     val aep = if (backup.type == LocalBackupInfo.BackupType.V2) AccountEntropyPool(credential) else null
-    // Pre-registration V2 key entry only returns a credential after registration succeeds.
-    if (isPreRegistration && aep != null && state.selectedFolderUri?.scheme == "barkup") {
-      registeredForComputerRestore = true
-    }
     val updatedState = when (backup.type) {
       LocalBackupInfo.BackupType.V1 -> state.copy(v1Passphrase = credential)
       LocalBackupInfo.BackupType.V2 -> state.copy(aep = aep)
@@ -226,15 +222,19 @@ class LocalBackupRestoreViewModel(
     scanJob = viewModelScope.launch {
       try {
         val backups = repository.scanLocalBackupFolder(uri)
-        val mostRecent = backups.firstOrNull()
-        if (mostRecent != null) {
+        // Retry the chosen snapshot even if a newer one arrived. If it disappeared, ask for a source again.
+        val retryUri = computerBackupToRetry
+        val selected = if (retryUri == null) backups.firstOrNull() else backups.find { it.uri == retryUri }
+        if (selected != null) {
           _state.value = LocalBackupRestoreState(
             restorePhase = LocalBackupRestoreState.RestorePhase.BackupFound,
-            backupInfo = mostRecent,
+            backupInfo = selected,
             allBackups = backups,
             selectedFolderUri = uri,
             storageCapable = _state.value.storageCapable
           )
+        } else if (retryUri != null) {
+          _state.value = LocalBackupRestoreState(storageCapable = _state.value.storageCapable)
         } else {
           _state.value = LocalBackupRestoreState(
             restorePhase = LocalBackupRestoreState.RestorePhase.NoBackupFound,
@@ -290,6 +290,10 @@ class LocalBackupRestoreViewModel(
           }
           is LocalBackupRestoreProgress.Error -> {
             Log.w(TAG, "Restore failed", progress.cause)
+            // Pre-registration V2 key entry already registered the phone before this import.
+            if (backup.type == LocalBackupInfo.BackupType.V2 && rootUri?.scheme == "barkup") {
+              computerBackupToRetry = backup.uri
+            }
             LocalBackupRestoreState(
               restorePhase = LocalBackupRestoreState.RestorePhase.Error,
               selectedFolderUri = rootUri,
