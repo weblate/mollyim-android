@@ -557,6 +557,97 @@ class RemoteEraseTest {
   }
 
   @Test
+  fun `repeated retry failures after published expiry still recover without unlock`() {
+    pairWith(erase = true)
+    phone.eraseWorks = false
+    assertEquals("erase_failed", RemoteErase.onCommand(context, command(RemoteRecoveryProtocol.Action.ERASE)))
+    phone.time = RemoteEraseRecord.read(context, TestSealer)!!.pendingEraseUntil + 1
+    phone.unlocked = false
+    phone.actions.clear()
+
+    // First expiry cleanup publishes the revision, then fails promotion/cleanup, setting Repair.COMMAND.
+    interruptPublication(afterCommit = true, restart = false) {
+      assertEquals(RemoteErase.RetryResult.PersistenceFailed, RemoteErase.retryPendingErase(context))
+    }
+    assertTrue(RemoteErase.needsReconciliation)
+
+    // A second retry fails record staging reconciliation transiently (must NOT escalate to Repair.PAIRING).
+    RemoteErase.sealer = object : RemoteEraseRecord.Sealer by TestSealer {
+      override fun unseal(ciphertext: ByteArray): ByteArray = throw java.io.IOException("transient staging failure")
+    }
+    assertEquals(RemoteErase.RetryResult.Unresolved("record_staging_failed"), RemoteErase.retryPendingErase(context))
+    assertTrue(RemoteErase.needsReconciliation)
+
+    // Promote the committed record, then fail receipt cleanup transiently on a third retry.
+    RemoteErase.sealer = TestSealer
+    assertTrue(RemoteEraseRecord.promoteStaged(context))
+    RemoteErase.sealer = object : RemoteEraseRecord.Sealer by TestSealer {
+      var calls = 0
+      override fun unseal(ciphertext: ByteArray): ByteArray {
+        calls++
+        if (calls == 2) throw java.io.IOException("transient receipt failure")
+        return TestSealer.unseal(ciphertext)
+      }
+    }
+    assertEquals(RemoteErase.RetryResult.Unresolved("receipt_unreadable"), RemoteErase.retryPendingErase(context))
+    assertTrue(RemoteErase.needsReconciliation)
+
+    // Once storage recovers, retry clears Repair.COMMAND and a fresh command succeeds while locked.
+    RemoteErase.sealer = TestSealer
+    assertEquals(RemoteErase.RetryResult.NoPending, RemoteErase.retryPendingErase(context))
+    assertFalse(RemoteErase.needsReconciliation)
+    assertFalse(RemoteEraseReceipt.exists(context))
+    phone.eraseWorks = true
+    assertEquals("erased", RemoteErase.onCommand(context, command(RemoteRecoveryProtocol.Action.ERASE)))
+  }
+
+  @Test
+  fun `endpoint refresh after expiry preserves an unreadable staged record`() {
+    pairWith(erase = true)
+    phone.eraseWorks = false
+    assertEquals("erase_failed", RemoteErase.onCommand(context, command(RemoteRecoveryProtocol.Action.ERASE)))
+    phone.time = RemoteEraseRecord.read(context, TestSealer)!!.pendingEraseUntil + 1
+    val unreadableStage = byteArrayOf(0x01, 0x02, 0x03, 0x04, 0x05)
+    RemoteEraseRecord.stagingFile(context).writeBytes(unreadableStage)
+    phone.actions.clear()
+
+    endpoint("$ENDPOINT-blocked-by-stage")
+    assertTrue(RemoteErase.needsReconciliation)
+    assertNull(RemoteErase.offerToSend(context))
+    assertTrue(phone.actions.isEmpty())
+    assertTrue(RemoteEraseRecord.stagingFile(context).readBytes().contentEquals(unreadableStage))
+    assertNotNull(RemoteEraseRecord.read(context, TestSealer)!!.pendingEraseId)
+  }
+
+  @Test
+  fun `failed endpoint save during pending erase does not block commands`() {
+    pairWith(lock = true, erase = true)
+    confirm(checkNotNull(phone.pairing))
+    phone.eraseWorks = false
+    assertEquals("erase_failed", RemoteErase.onCommand(context, command(RemoteRecoveryProtocol.Action.ERASE)))
+    phone.actions.clear()
+
+    // Failing to persist the new push address during an active pending erase must not poison command authority.
+    phone.savePairingWorks = false
+    endpoint("$ENDPOINT-save-failed")
+    assertFalse(RemoteErase.needsReconciliation)
+    assertEquals(ENDPOINT, phone.pairing?.endpoint)
+
+    // A later registration can retry saving the address, and a fresh command still runs while locked after expiry.
+    phone.savePairingWorks = true
+    endpoint("$ENDPOINT-save-recovered")
+    assertEquals("$ENDPOINT-save-recovered", phone.pairing?.endpoint)
+    assertFalse(RemoteErase.needsReconciliation)
+
+    phone.time = RemoteEraseRecord.read(context, TestSealer)!!.pendingEraseUntil + 1
+    phone.unlocked = false
+    assertEquals("locked", RemoteErase.onCommand(context, command(RemoteRecoveryProtocol.Action.LOCK)))
+    phone.unlocked = true
+    RemoteErase.onUnlocked(context)
+    assertEquals("$ENDPOINT-save-recovered", RemoteErase.offerToSend(context)?.endpoint)
+  }
+
+  @Test
   fun `pre-receipt pending work accepts only fresh matching delivery and its new deadline`() {
     pairWith(erase = true)
     phone.eraseWorks = false
