@@ -1927,6 +1927,71 @@ class RemoteEraseTest {
   }
 
   @Test
+  fun `passphrase loss on unlock does not let stale pairing overwrite newer erase revocation`() {
+    pairWith(lock = true, erase = true)
+    val stalePairing = checkNotNull(phone.pairing)
+    val staleRecordBytes = RemoteEraseRecord.file(context).readBytes()
+    val staleErase = command(RemoteRecoveryProtocol.Action.ERASE)
+
+    // Publish the erase revocation revision, then fail saving the encrypted pairing so lock+erase remains stale.
+    phone.savePairingWorks = false
+    assertFalse(RemoteErase.setAllowed(context, erase = false))
+    assertTrue(RemoteErase.needsReconciliation)
+    val publishedRevAfterRevoke = InstallationRecovery.inspect(context, v2Sealer = TestSealer)
+    val revokedRecordBytes = RemoteEraseRecord.file(context).readBytes()
+    RemoteEraseRecord.file(context).writeBytes(staleRecordBytes)
+
+    // Unlock without a passphrase: setAllowedLocked(lock = false) must refuse before writing either store.
+    RemoteErase.resetStateForTest()
+    InstallationRecovery.setAdmissionForTest(null)
+    phone.savePairingWorks = true
+    phone.passphrase = false
+    phone.actions.clear()
+    RemoteErase.onUnlocked(context)
+
+    assertTrue(RemoteErase.needsReconciliation)
+    assertEquals(stalePairing, phone.pairing)
+    assertTrue(RemoteEraseRecord.file(context).readBytes().contentEquals(staleRecordBytes))
+    assertEquals(publishedRevAfterRevoke.status, InstallationRecovery.inspect(context, v2Sealer = TestSealer).status)
+    assertFalse(revokedRecordBytes.contentEquals(staleRecordBytes))
+    assertNull(RemoteErase.offerToSend(context))
+    assertEquals("not_saved", RemoteErase.onCommand(context, staleErase))
+    assertTrue(RemoteErase.remove(context))
+  }
+
+  @Test
+  fun `expired pending revision blocks unlock repair when pairing and record rolled back before revocation`() {
+    pairWith(lock = true, erase = true)
+    val stalePairing = checkNotNull(phone.pairing)
+    val staleRecordBytes = RemoteEraseRecord.file(context).readBytes()
+
+    // Revoke lock, accept an erase on the newer generation, and clear it after expiry so a v2:pending: PAIRED revision survives.
+    assertTrue(RemoteErase.setAllowed(context, lock = false))
+    phone.eraseWorks = false
+    assertEquals("erase_failed", RemoteErase.onCommand(context, command(RemoteRecoveryProtocol.Action.ERASE)))
+    phone.time = RemoteEraseRecord.read(context, TestSealer)!!.pendingEraseUntil + 1
+    assertEquals(RemoteErase.RetryResult.ExpiredCleared, RemoteErase.retryPendingErase(context))
+    assertFalse(RemoteEraseReceipt.exists(context))
+
+    // Roll back both the encrypted pairing and sealed record to the pre-revocation lock+erase state.
+    phone.pairing = stalePairing
+    RemoteEraseRecord.file(context).writeBytes(staleRecordBytes)
+
+    // Unlock must refuse automatic repair because the expired revision digest does not match the rolled-back record.
+    RemoteErase.resetStateForTest()
+    InstallationRecovery.setAdmissionForTest(null)
+    phone.actions.clear()
+    RemoteErase.onUnlocked(context)
+
+    assertTrue(RemoteErase.needsReconciliation)
+    assertEquals(stalePairing, phone.pairing)
+    assertNull(RemoteErase.offerToSend(context))
+    assertTrue(phone.actions.isEmpty())
+    assertEquals("not_saved", RemoteErase.onCommand(context, command(RemoteRecoveryProtocol.Action.LOCK)))
+    assertTrue(RemoteErase.remove(context))
+  }
+
+  @Test
   fun `revoking v2 erase invalidates locked-phone record before encrypted pairing save`() {
     pairWith(erase = true)
     val oldErase = command(RemoteRecoveryProtocol.Action.ERASE)

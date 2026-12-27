@@ -244,7 +244,9 @@ object RemoteErase {
     if (lock && !current.lockAllowed && !host.isPassphraseReady(context)) return null
 
     return InstallationRecovery.admission.transact(context, InstallationRecovery.Operation.CHANGE_PERMISSIONS) { tx ->
-      if (!tx.legacyPairingAllowed || tx.currentRevision(InstallationRecovery.Source.V2)?.status == InstallationRecovery.RecoveryStatus.PENDING) return@transact null
+      if (!tx.legacyPairingAllowed || tx.requiresRepair(InstallationRecovery.Source.V2)) return@transact null
+      val existingRev = tx.currentRevision(InstallationRecovery.Source.V2)
+      if (existingRev?.status == InstallationRecovery.RecoveryStatus.PENDING) return@transact null
 
       // Fence permission/commitment mutations while an accepted pending erase or unreadable authority exists.
       if (hasPendingOrUnreadableAuthorityLocked(context)) {
@@ -253,6 +255,12 @@ object RemoteErase {
 
       if (lock == current.lockAllowed && erase == current.eraseAllowed) {
         return@transact verifyOrRepairConsistencyLocked(context, current, tx)
+      }
+
+      val record = (RemoteEraseRecord.readResult(context, sealer) as? RemoteEraseRecord.ReadResult.Loaded)?.record
+      if (!publishedRevisionAllowsPairing(current, existingRev, record)) {
+        repair = Repair.PAIRING
+        return@transact null
       }
 
       val updated = current.withPermissions(lock, erase)
@@ -1192,17 +1200,10 @@ object RemoteErase {
       }
       return if (writeRecordFor(context, pairing) != null) pairing else null
     }
-    if (existingRev != null) {
-      if (existingRev.status == InstallationRecovery.RecoveryStatus.CLEAR) return null
-      if (!existingRev.id.startsWith("v2:pending:")) {
-        val published = publishedPairingGeneration(existingRev) ?: return null
-        if (published.first != pairing.installationId || published.second > pairing.generation) {
-          // Do not let an older encrypted pairing rotate over a newer published revision (e.g. a revocation).
-          return null
-        }
-      }
-    }
     val record = (recordRead as? RemoteEraseRecord.ReadResult.Loaded)?.record
+    if (!publishedRevisionAllowsPairing(pairing, existingRev, record)) {
+      return null
+    }
     // Every permission change also changes the secret, so comparing what is allowed also finds what is not any more.
     val matches = record != null && recordMatchesPairing(pairing, record)
     if (matches) {
@@ -1275,6 +1276,25 @@ object RemoteErase {
 
   private fun revisionIdFor(pairing: RemoteErasePairing): String =
     "v2:${pairing.installationId}:${pairing.generation}:${pairing.sequence}"
+
+  private fun publishedRevisionAllowsPairing(
+    pairing: RemoteErasePairing,
+    existingRev: InstallationRecovery.ProtectedRevision?,
+    record: RemoteEraseRecord?,
+  ): Boolean {
+    if (existingRev == null) return true
+    if (existingRev.status != InstallationRecovery.RecoveryStatus.PAIRED) return false
+    if (existingRev.id.startsWith("v2:pending:")) {
+      // An expired pending revision carries no pairing generation; trust it only when the committed
+      // record matches both the published digest and this pairing's active commitments.
+      return record != null &&
+        existingRev.recordDigestHex != null &&
+        existingRev.recordDigestHex == RemoteEraseRecord.contentHashHex(record) &&
+        recordMatchesPairing(pairing, record)
+    }
+    val published = publishedPairingGeneration(existingRev) ?: return false
+    return published.first == pairing.installationId && published.second <= pairing.generation
+  }
 
   private fun publishedPairingGeneration(revision: InstallationRecovery.ProtectedRevision): Pair<String, Long>? {
     if (revision.status != InstallationRecovery.RecoveryStatus.PAIRED) return null
