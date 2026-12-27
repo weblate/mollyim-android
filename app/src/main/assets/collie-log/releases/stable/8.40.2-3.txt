@@ -1,5 +1,6 @@
 version: 8.40.2-3
 date: 2026-12-27
+tag: v8.40.2-3
 
 topic: setup
 pr: 673
