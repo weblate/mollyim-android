@@ -161,8 +161,7 @@ class BarkupFreshRestoreDeviceTest {
       sentTimestamp = sentTimestamp,
       attachmentSha256 = sha256(attachment),
       attachmentSize = attachment.size.toLong(),
-      attachmentContentType = ATTACHMENT_TYPE,
-      seedPid = Process.myPid()
+      attachmentContentType = ATTACHMENT_TYPE
     )
     publish("account.json", seed.toJson())
   }
@@ -251,7 +250,7 @@ class BarkupFreshRestoreDeviceTest {
   }
 
   @Test
-  fun restoreFromComputer() = freshRegistration { flow ->
+  fun restoreFromComputer() = freshRegistration(pauseAtRegistration = true) { flow ->
     flow.openComputerPicker()
     chooseFoundBackup()
     enterRecoveryKey(flow.seed.aep)

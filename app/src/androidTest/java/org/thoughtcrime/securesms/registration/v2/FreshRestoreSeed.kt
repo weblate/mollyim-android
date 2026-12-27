@@ -16,8 +16,7 @@ internal class FreshRestoreSeed(
   val sentTimestamp: Long,
   val attachmentSha256: String,
   val attachmentSize: Long,
-  val attachmentContentType: String,
-  val seedPid: Int
+  val attachmentContentType: String
 ) {
   fun toJson(): String = JSONObject()
     .put("aci", aci)
@@ -29,7 +28,6 @@ internal class FreshRestoreSeed(
     .put("attachmentSha256", attachmentSha256)
     .put("attachmentSize", attachmentSize)
     .put("attachmentContentType", attachmentContentType)
-    .put("seedPid", seedPid)
     .toString()
 
   companion object {
@@ -44,8 +42,7 @@ internal class FreshRestoreSeed(
         sentTimestamp = json.getLong("sentTimestamp"),
         attachmentSha256 = json.getString("attachmentSha256"),
         attachmentSize = json.getLong("attachmentSize"),
-        attachmentContentType = json.getString("attachmentContentType"),
-        seedPid = json.getInt("seedPid")
+        attachmentContentType = json.getString("attachmentContentType")
       )
     }
   }

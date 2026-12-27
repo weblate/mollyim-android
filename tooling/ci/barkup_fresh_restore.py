@@ -37,6 +37,7 @@ RUNNER = TEST_PKG + "/org.thoughtcrime.securesms.testing.SignalTestRunner"
 TEST_CLASS = "org.thoughtcrime.securesms.registration.v2.BarkupFreshRestoreDeviceTest"
 EXCHANGE = "barkup-fresh-restore"
 MEDIA = f"/data/media/0/Android/data/{PKG}"
+HIDDEN_PATHS = ("/run", "/tmp", "/dev/shm", "/dev/bus/usb")
 HOST_IP = "192.168.53.1"
 ROUTE = f"https://{HOST_IP}:18083"
 ADB_PORT = 5047
@@ -251,7 +252,7 @@ def isolate():
     require(os.readlink("/proc/self/ns/net") != os.environ["BFR_OUTER_NET"], "still in the host network namespace")
     require([name for _, name in socket.if_nameindex()] == ["lo"], "expected a new network namespace with only lo")
     # Unix sockets in these folders lead to the host (DNS resolver, D-Bus, PipeWire, Wayland). USB would reach phones.
-    for folder in ("/run", "/tmp", "/dev/shm", "/dev/bus/usb"):
+    for folder in HIDDEN_PATHS:
         if Path(folder).is_dir():
             subprocess.run(["mount", "-t", "tmpfs", "-o", "mode=0700", "tmpfs", folder], check=True)
     for command in (["link", "set", "lo", "up"], ["link", "add", "bfr0", "type", "dummy"],
@@ -827,7 +828,30 @@ class Run:
         finish("disconnectDuringRestoreThenRetry", disconnect)
 
         fresh()
-        finish("restoreFromComputer")
+
+        def capture_restore(wait_marker):
+            wait_marker("at-registration")
+            # Keep the download in progress until Android posts its deferred foreground notification.
+            pid = self.status()["barkup"]["service"]["pid"]
+            require(pid > 1 and Path(f"/proc/{pid}/exe").samefile(self.state / "bin/collie-barkup"),
+                    "Pack did not identify the local Barkup process")
+            os.kill(pid, signal.SIGSTOP)
+            try:
+                self.push("continue", b"")
+
+                def progress_visible():
+                    self.collect_notifications()
+                    # NotificationIds.BACKUP_PROGRESS. Match the app's active record, not notification history.
+                    active = self.notifications[-1].partition("Notification List:")[2].split("Enqueued Notification List:")[0]
+                    return any(f"pkg={PKG} " in record and " id=100 " in record and "android.title=" in record
+                               for record in active.split("NotificationRecord(")[1:])
+
+                wait_for(progress_visible, "active restore notification", 30, 0.5)
+                self.note("privacy: captured active backup progress notification during restore")
+            finally:
+                os.kill(pid, signal.SIGCONT)
+
+        finish("restoreFromComputer", capture_restore)
         self.shell(f"am force-stop {PKG}")
         require(self.exists("result.json"), "restoreFromComputer left no result.json")
         finish("verifyAfterRestart")
@@ -966,7 +990,11 @@ def parse():
     for name in ("app", "test", "out", "pack", "pack_libs", "sidecars", "sdk", "java", "openssl"):
         value = getattr(arguments, name)
         if value is not None:
-            setattr(arguments, name, value.resolve())
+            path = value.resolve()
+            if any(path.is_relative_to(folder) for folder in HIDDEN_PATHS):
+                parser.error(f"{name} is hidden by the isolated runner. Use a directory under your home outside "
+                             + ", ".join(HIDDEN_PATHS))
+            setattr(arguments, name, path)
     return arguments
 
 
