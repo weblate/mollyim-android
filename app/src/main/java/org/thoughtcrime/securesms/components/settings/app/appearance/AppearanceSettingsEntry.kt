@@ -8,6 +8,7 @@ package org.thoughtcrime.securesms.components.settings.app.appearance
 import androidx.activity.compose.LocalActivity
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.signal.appsettings.appearance.AppearanceSettingsAction
@@ -27,6 +28,9 @@ fun AppearanceSettingsEntry(
   val viewModel: AppearanceSettingsViewModel = viewModel { AppearanceSettingsViewModel(parentEventEmitter) }
   val state by viewModel.state.collectAsStateWithLifecycle()
   val activity = LocalActivity.current
+  // The navigation entry retains the new selection across recreation. Keep this activity's
+  // checkmark and System note paired with its theme until the replacement takes over.
+  val appliedPalette = remember(activity) { state.palette }
 
   CollectActions(viewModel.actions) { action ->
     when (action) {
@@ -35,7 +39,7 @@ fun AppearanceSettingsEntry(
   }
 
   AppearanceSettingsScreen(
-    state = state,
+    state = state.copy(palette = appliedPalette),
     onEvent = viewModel::onEvent
   )
 }
