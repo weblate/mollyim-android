@@ -15,8 +15,10 @@ import com.google.firebase.messaging.FirebaseMessaging;
 
 import org.signal.core.util.logging.Log;
 
+import java.io.File;
 import java.io.IOException;
 import java.util.Optional;
+import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
 
 public final class FcmUtil {
@@ -41,37 +43,68 @@ public final class FcmUtil {
   }
 
   @WorkerThread
-  public static Optional<String> getTokenWithoutAvailCheck(Context context) {
+  public static synchronized Optional<String> getTokenWithoutAvailCheck(Context context) {
     String token = null;
 
     FirebaseApp.initializeApp(context);
 
     try {
-      token = Tasks.await(FirebaseMessaging.getInstance().getToken());
+      FirebaseMessaging messaging = FirebaseMessaging.getInstance();
+      File pending = pendingTokenDeletion(context);
+      if (pending.exists()) {
+        Tasks.await(messaging.deleteToken());
+        if (!pending.delete()) {
+          Log.w(TAG, "Unable to finish pending FCM token cleanup.");
+          return Optional.empty();
+        }
+      }
+      token = Tasks.await(messaging.getToken());
     } catch (InterruptedException e) {
       Log.w(TAG, "Was interrupted while waiting for the token.");
-    } catch (ExecutionException e) {
-      Log.w(TAG, "Failed to get the token.", e.getCause());
+    } catch (ExecutionException | CancellationException e) {
+      Log.w(TAG, "Failed to prepare the FCM token.", e.getCause());
     }
 
     return Optional.ofNullable(TextUtils.isEmpty(token) ? null : token);
   }
 
+  private static File pendingTokenDeletion(Context context) {
+    return new File(context.getNoBackupFilesDir(), "fcm-token-deletion-pending");
+  }
+
   @WorkerThread
-  public static void deleteFirebaseInstallationId(Context context) throws IOException {
+  public static synchronized void deleteFirebaseInstallationId(Context context) throws IOException {
     FirebaseApp firebaseApp = FirebaseApp.initializeApp(context);
 
     if (firebaseApp != null) {
+      // Messaging caches its token separately from Installations. Retire it while its FID
+      // still exists. If offline, keep the privacy cleanup and retry before any future token read.
       try {
-        Tasks.await(FirebaseInstallations.getInstance(firebaseApp).delete());
-      } catch (InterruptedException e) {
-        Log.w(TAG, "FID deletion interrupted");
-      } catch (ExecutionException e) {
-        Throwable cause = e.getCause();
-        Log.w(TAG, "Failed to delete FID", cause);
-        if (cause instanceof FirebaseInstallationsException) {
-          throw new IOException(cause);
+        File pending = pendingTokenDeletion(context);
+        if (!pending.exists()) {
+          try {
+            Tasks.await(FirebaseMessaging.getInstance().deleteToken());
+          } catch (InterruptedException | ExecutionException | CancellationException e) {
+            Log.w(TAG, "Deferring FCM token deletion until FCM is used again.");
+            pending.createNewFile();
+          }
         }
+      } finally {
+        deleteInstallation(firebaseApp);
+      }
+    }
+  }
+
+  private static void deleteInstallation(FirebaseApp firebaseApp) throws IOException {
+    try {
+      Tasks.await(FirebaseInstallations.getInstance(firebaseApp).delete());
+    } catch (InterruptedException e) {
+      Log.w(TAG, "FID deletion interrupted");
+    } catch (ExecutionException e) {
+      Throwable cause = e.getCause();
+      Log.w(TAG, "Failed to delete FID", cause);
+      if (cause instanceof FirebaseInstallationsException) {
+        throw new IOException(cause);
       }
     }
   }
