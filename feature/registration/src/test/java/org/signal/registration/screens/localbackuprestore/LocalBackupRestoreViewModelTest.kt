@@ -177,15 +177,25 @@ class LocalBackupRestoreViewModelTest {
 
     val replacement = mockk<Uri>()
     every { replacement.scheme } returns "barkup"
-    coEvery { mockRepository.scanLocalBackupFolder(replacement) } returns listOf(other)
+    val legacy = other.copy(type = LocalBackupInfo.BackupType.V1, uri = mockk())
+    coEvery { mockRepository.scanLocalBackupFolder(replacement) } returns listOf(legacy, other)
     viewModel.onEvent(LocalBackupRestoreEvents.BackupFolderSelected(replacement))
     assertThat(viewModel.state.value.backupInfo).isEqualTo(other)
+    assertThat(viewModel.state.value.allBackups).isEqualTo(listOf(other))
     viewModel.onEvent(LocalBackupRestoreEvents.RestoreBackup)
     assertThat(emittedParentEvents.single())
       .isInstanceOf<RegistrationFlowEvent.NavigateToScreen>()
       .prop(RegistrationFlowEvent.NavigateToScreen::route)
       .isInstanceOf<RegistrationRoute.EnterAepForLocalBackup>()
       .prop(RegistrationRoute.EnterAepForLocalBackup::isPreRegistration).isEqualTo(false)
+
+    every { mockRepository.restoreV2Backup(replacement, other.uri, any()) } returns flowOf(LocalBackupRestoreProgress.Preparing)
+    viewModel.onEvent(LocalBackupRestoreEvents.PassphraseSubmitted("a".repeat(64)))
+    assertThat(viewModel.state.value.restorePhase).isEqualTo(LocalBackupRestoreState.RestorePhase.IncorrectCredential)
+    coVerify(exactly = 0) { mockRepository.restoreV2Backup(replacement, any(), any()) }
+
+    viewModel.onEvent(LocalBackupRestoreEvents.PassphraseSubmitted(VALID_AEP))
+    coVerify(exactly = 1) { mockRepository.restoreV2Backup(replacement, other.uri, any()) }
   }
 
   @Test
