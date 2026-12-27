@@ -110,6 +110,7 @@ interface MainToolbarCallback {
   fun onStatusLineClick()
   fun onFinishSetupClick()
   fun onWhatsNewClick()
+  fun onDonateClick()
   fun onNotificationProfileClick()
   fun onProxyClick()
   fun onSearchClick()
@@ -142,6 +143,7 @@ interface MainToolbarCallback {
     override fun onStatusLineClick() = Unit
     override fun onFinishSetupClick() = Unit
     override fun onWhatsNewClick() = Unit
+    override fun onDonateClick() = Unit
     override fun onNotificationProfileClick() = Unit
     override fun onProxyClick() = Unit
     override fun onSearchClick() = Unit
@@ -673,6 +675,24 @@ private fun HeadsUpIndicator(state: MainToolbarState, modifier: Modifier = Modif
 }
 
 @Composable
+private fun DonateDropdownItem(callback: MainToolbarCallback, onOptionSelected: () -> Unit) {
+  if (!CollieFlags.donateScreen) return
+
+  DropdownMenus.Item(
+    leadingIconResId = R.drawable.symbol_heart_24,
+    text = {
+      Text(
+        text = stringResource(R.string.MainToolbar__donate)
+      )
+    },
+    onClick = {
+      callback.onDonateClick()
+      onOptionSelected()
+    }
+  )
+}
+
+@Composable
 private fun StoryDropDownItems(callback: MainToolbarCallback, onOptionSelected: () -> Unit) {
   DropdownMenus.Item(
     leadingIconResId = CoreUiR.drawable.symbol_lock_24,
@@ -687,6 +707,7 @@ private fun StoryDropDownItems(callback: MainToolbarCallback, onOptionSelected: 
     }
   )
 
+  DonateDropdownItem(callback, onOptionSelected)
 }
 
 @Composable
@@ -744,6 +765,8 @@ private fun CallDropdownItems(callFilter: CallLogFilter, callback: MainToolbarCa
       onOptionSelected()
     }
   )
+
+  DonateDropdownItem(callback, onOptionSelected)
 
   DropdownMenus.Item(
     leadingIconResId = CoreUiR.drawable.symbol_settings_android_24,
@@ -898,6 +921,8 @@ internal fun ChatDropdownItems(state: MainToolbarState, callback: MainToolbarCal
       }
     )
   }
+
+  DonateDropdownItem(callback, onOptionSelected)
 
   DropdownMenus.Item(
     leadingIconResId = CoreUiR.drawable.symbol_settings_android_24,
