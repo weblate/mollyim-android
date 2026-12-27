@@ -1,0 +1,6 @@
+- New installs hide names and messages in notifications until you choose what to show.
+- Fix missed notifications when switching from UnifiedPush back to Google push notifications.
+- Open InviZible from SOCKS5 settings when the F-Droid version is installed.
+- Choose text-only mode per chat on this device. Collie asks before opening media.
+- Pause the inactivity lock during active calls.
+- Prompt for unlock again if Android drops the passphrase key.
