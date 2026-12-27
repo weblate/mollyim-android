@@ -111,6 +111,7 @@ class LocalBackupRestoreViewModel(
 
   private var selectedSource: Uri? = null
   private var computerBackupToRetry: Uri? = null
+  private var needsRegistration = isPreRegistration
   private var scanJob: Job? = null
 
   private fun releaseSource() {
@@ -148,8 +149,7 @@ class LocalBackupRestoreViewModel(
     val credentialRoute = when (backup.type) {
       LocalBackupInfo.BackupType.V1 -> RegistrationRoute.EnterLocalBackupV1Passphrase
       LocalBackupInfo.BackupType.V2 -> RegistrationRoute.EnterAepForLocalBackup(
-        // The first attempt can register successfully before the computer disconnects during import.
-        isPreRegistration = isPreRegistration && computerBackupToRetry == null,
+        isPreRegistration = needsRegistration,
         backupUri = backup.uri.toString()
       )
     }
@@ -292,6 +292,7 @@ class LocalBackupRestoreViewModel(
             Log.w(TAG, "Restore failed", progress.cause)
             // Pre-registration V2 key entry already registered the phone before this import.
             if (backup.type == LocalBackupInfo.BackupType.V2 && rootUri?.scheme == "barkup") {
+              needsRegistration = false
               computerBackupToRetry = backup.uri
             }
             LocalBackupRestoreState(

@@ -174,6 +174,18 @@ class LocalBackupRestoreViewModelTest {
     assertThat(viewModel.state.value.backupInfo).isNull()
     viewModel.onEvent(LocalBackupRestoreEvents.RestoreBackup)
     assertThat(emittedParentEvents).isEmpty()
+
+    val replacement = mockk<Uri>()
+    every { replacement.scheme } returns "barkup"
+    coEvery { mockRepository.scanLocalBackupFolder(replacement) } returns listOf(other)
+    viewModel.onEvent(LocalBackupRestoreEvents.BackupFolderSelected(replacement))
+    assertThat(viewModel.state.value.backupInfo).isEqualTo(other)
+    viewModel.onEvent(LocalBackupRestoreEvents.RestoreBackup)
+    assertThat(emittedParentEvents.single())
+      .isInstanceOf<RegistrationFlowEvent.NavigateToScreen>()
+      .prop(RegistrationFlowEvent.NavigateToScreen::route)
+      .isInstanceOf<RegistrationRoute.EnterAepForLocalBackup>()
+      .prop(RegistrationRoute.EnterAepForLocalBackup::isPreRegistration).isEqualTo(false)
   }
 
   @Test
