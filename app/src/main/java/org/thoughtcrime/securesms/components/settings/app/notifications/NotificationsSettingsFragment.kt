@@ -579,6 +579,8 @@ fun NotificationsSettingsScreen(
   deviceState: DeviceState = remember { DeviceState() },
   focusPushNotifications: Boolean = false
 ) {
+  val ringtoneSummary by callbacks.rememberRingtoneSummary(state.callNotificationsState.ringtone)
+  val messageSoundSummary = if (deviceState.apiLevel < 30) callbacks.rememberRingtoneSummary(state.messageNotificationsState.sound) else null
   var showDialog by remember { mutableStateOf(false) }
   var hasFocusedPushNotifications by rememberSaveable { mutableStateOf(false) }
 
@@ -718,9 +720,7 @@ fun NotificationsSettingsScreen(
         item {
           Rows.TextRow(
             text = stringResource(AppSettingsR.string.preferences__sound),
-            label = remember(state.messageNotificationsState.sound) {
-              callbacks.getRingtoneSummary(state.messageNotificationsState.sound)
-            },
+            label = messageSoundSummary?.value,
             enabled = state.messageNotificationsState.notificationsEnabled,
             onClick = callbacks::launchMessageSoundSelectionIntent
           )
@@ -831,10 +831,6 @@ fun NotificationsSettingsScreen(
       }
 
       item {
-        val ringtoneSummary = remember(state.callNotificationsState.ringtone) {
-          callbacks.getRingtoneSummary(state.callNotificationsState.ringtone)
-        }
-
         Rows.TextRow(
           text = stringResource(AppSettingsR.string.preferences_notifications__ringtone),
           label = ringtoneSummary,
