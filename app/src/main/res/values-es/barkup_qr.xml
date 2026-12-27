@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="BarkupQr__instructions">En Collie Pack, abre Copias de seguridad cifradas. Escanea el código en tu computadora o pega un código de emparejamiento. Conéctate solo a una computadora de confianza.</string>
+    <string name="BarkupQr__instructions">En Collie Pack, abre «Resumen» y busca Collie Barkup. Si es necesario, elige «Activar copias del teléfono» y luego «Emparejar un teléfono». Escanea el código en tu computadora o pega un código de emparejamiento. Conéctate solo a una computadora de confianza.</string>
     <string name="BarkupQr__scan">Escanear código QR</string>
     <string name="BarkupQr__stop">Cerrar cámara</string>
     <string name="BarkupQr__camera">Permite el acceso a la cámara para escanear un código o pégalo abajo.</string>

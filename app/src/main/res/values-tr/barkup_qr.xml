@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="BarkupQr__instructions">Collie Pack\'te Şifreli yedekler bölümünü aç. Bilgisayarındaki kodu tara veya bir eşleştirme kodu yapıştır. Yalnızca güvendiğin bir bilgisayara bağlan.</string>
+    <string name="BarkupQr__instructions">Collie Pack’te “Genel Bakış” bölümünü aç ve Collie Barkup’ı bul. Gerekirse “Telefon yedeklemelerini aç” seçeneğini, ardından “Telefon eşleştir” seçeneğini seç. Bilgisayarındaki kodu tara veya bir eşleştirme kodu yapıştır. Yalnızca güvendiğin bir bilgisayara bağlan.</string>
     <string name="BarkupQr__scan">QR kodunu tara</string>
     <string name="BarkupQr__stop">Kamerayı kapat</string>
     <string name="BarkupQr__camera">Kod taramak için kamera erişimine izin ver veya kodu aşağıya yapıştır.</string>
