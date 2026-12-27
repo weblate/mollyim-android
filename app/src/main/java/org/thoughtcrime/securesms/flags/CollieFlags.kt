@@ -11,7 +11,7 @@ import org.thoughtcrime.securesms.BuildConfig
 object CollieFlags {
   /** Shows a shortcut to InviZible in the SOCKS5 proxy settings. */
   val inviZibleProxy: Boolean
-    get() = BuildConfig.TRAILBLAZER_BETA
+    get() = true
 
   /** Gates shared model delivery in TrailBlazer Beta. */
   val modelDelivery: Boolean
