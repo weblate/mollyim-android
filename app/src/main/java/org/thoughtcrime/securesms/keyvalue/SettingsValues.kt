@@ -147,9 +147,6 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
   }
 
   public override fun onFirstEverAppLaunch() {
-    if (!store.containsKey(MESSAGE_NOTIFICATION_PRIVACY)) {
-      messageNotificationsPrivacy = NotificationPrivacyPreference("all")
-    }
     if (!store.containsKey(LINK_PREVIEWS)) {
       isLinkPreviewsEnabled = true
     }

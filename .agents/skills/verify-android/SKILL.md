@@ -39,6 +39,7 @@ agent-heavy --mem 8G -- python3 tooling/ci/collieglot_dev_pins.py --apk /path/to
 python3 tooling/ci/run_ui_smoke.py --edition stable
 python3 tooling/ci/run_ui_smoke.py --edition beta
 ```
+- With `--selector org.thoughtcrime.securesms.main.setup.NotificationPrivacySetupDeviceTest --allow-unlisted-classes --retain-screenshots`, the runner copies setup screenshots from the fresh app sandbox to `<output-dir>/<edition>-notification-privacy/screenshots/`.
 - Real APK upgrade & passphrase verification:
 ```sh
 python3 tooling/upgrade-test/run.py --old <published.apk> --new <candidate.apk> --test <androidTest.apk>

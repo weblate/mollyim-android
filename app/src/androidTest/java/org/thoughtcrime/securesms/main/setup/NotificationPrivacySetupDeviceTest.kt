@@ -7,7 +7,7 @@ package org.thoughtcrime.securesms.main.setup
 import android.Manifest
 import android.content.Intent
 import android.graphics.Bitmap
-import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onLast
@@ -24,6 +24,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.signal.appsettings.R as AppSettingsR
 import org.thoughtcrime.securesms.MainActivity
 import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.flags.CollieFlags
@@ -50,7 +51,7 @@ class NotificationPrivacySetupDeviceTest {
 
   private val context get() = harness.context
   private var previousScreenSecurity = true
-  private var previousPrivacy = NotificationPrivacyPreference("all")
+  private lateinit var previousPrivacy: NotificationPrivacyPreference
   private var previousRedactMentions = false
   private var previousChosen = true
 
@@ -67,7 +68,6 @@ class NotificationPrivacySetupDeviceTest {
 
     SignalStore.settings.isScreenSecurityEnabled = false
     SignalStore.settings.isMessageNotificationsEnabled = true
-    SignalStore.settings.messageNotificationsPrivacy = NotificationPrivacyPreference("all")
     SignalStore.settings.redactNotificationMentions = false
     SignalStore.collieSetup.notificationPrivacyChosen = false
     SetupItem.entries.forEach { SignalStore.collieSetup.setChoice(it, SetupChoice.NONE) }
@@ -86,6 +86,8 @@ class NotificationPrivacySetupDeviceTest {
 
   @Test
   fun pickNotificationPrivacyFromFinishSetupInlineSheet() {
+    // The smoke runner clears app data before this class. Exercise the real first-launch default.
+    assertEquals("none", SignalStore.settings.messageNotificationsPrivacy.toString())
     val intent = Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     val scenario = ActivityScenario.launch<MainActivity>(intent)
     try {
@@ -99,12 +101,15 @@ class NotificationPrivacySetupDeviceTest {
       compose.waitUntil(10_000) {
         compose.onAllNodesWithText(rowTitle).fetchSemanticsNodes().isNotEmpty()
       }
+      compose.onAllNodesWithText(rowTitle).onLast().performScrollTo()
       captureScreenshot("01_finish_setup_todo.png")
 
       compose.onAllNodesWithText(rowTitle).onLast().performClick()
       compose.waitUntil(10_000) {
         compose.onAllNodesWithText(doneLabel).fetchSemanticsNodes().isNotEmpty()
       }
+      val hiddenLabel = context.getString(AppSettingsR.string.arrays__no_name_or_message)
+      compose.onAllNodesWithText(hiddenLabel).onLast().performScrollTo().assertIsSelected()
       captureScreenshot("02_notification_privacy_picker.png")
 
       if (CollieFlags.notificationMessageOnly) {
@@ -116,9 +121,12 @@ class NotificationPrivacySetupDeviceTest {
         }
         compose.onAllNodesWithText(redactTitle).onLast().performClick()
         captureScreenshot("03_notification_privacy_picker_message_only.png")
+      } else {
+        val nameAndMessage = context.getString(AppSettingsR.string.arrays__name_and_message)
+        compose.onAllNodesWithText(nameAndMessage).onLast().performScrollTo().performClick()
       }
 
-      compose.onAllNodesWithText(doneLabel).onLast().performClick()
+      compose.onAllNodesWithText(doneLabel).onLast().performScrollTo().performClick()
       val sheetBody = context.getString(R.string.CollieSetup__notification_privacy_sheet_body)
       compose.waitUntil(10_000) {
         SignalStore.collieSetup.notificationPrivacyChosen &&
@@ -133,6 +141,8 @@ class NotificationPrivacySetupDeviceTest {
           compose.onAllNodesWithText(messageOnlyLabel).fetchSemanticsNodes().isNotEmpty()
         }
         compose.onAllNodesWithText(messageOnlyLabel).onLast().assertExists()
+      } else {
+        assertEquals("all", SignalStore.settings.messageNotificationsPrivacy.toString())
       }
       captureScreenshot("04_finish_setup_done.png")
     } finally {
