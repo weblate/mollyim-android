@@ -29,7 +29,6 @@ import org.thoughtcrime.securesms.database.model.databaseprotos.BodyRangeList
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.mms.Slide
 import org.thoughtcrime.securesms.mms.SlideDeck
-import org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBridge
 import org.thoughtcrime.securesms.polls.PollVote
 import org.thoughtcrime.securesms.recipients.Recipient
 import org.thoughtcrime.securesms.recipients.RecipientUtil
@@ -77,7 +76,7 @@ sealed class NotificationItem(val threadRecipient: Recipient, protected val reco
   abstract fun getThumbnailInfo(context: Context): ThumbnailInfo
   abstract fun canReply(context: Context): Boolean
 
-  internal fun toPolicyContext(context: Context) = ConnectedDeviceNotificationBridge.messagePolicy(record, canReply(context))
+  internal fun toPolicyContext(context: Context) = org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBridge.messagePolicy(record, canReply(context))
 
   protected fun getMessageContentType(messageRecord: MmsMessageRecord): String? {
     val thumbnailSlide: Slide? = messageRecord.slideDeck.thumbnailSlide

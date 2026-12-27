@@ -22,7 +22,6 @@ import org.thoughtcrime.securesms.conversation.ConversationIntents
 import org.thoughtcrime.securesms.database.RecipientTable
 import org.thoughtcrime.securesms.database.SignalDatabase
 import org.thoughtcrime.securesms.database.model.GroupRecord
-import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.notifications.NotificationChannels
 import org.thoughtcrime.securesms.notifications.ReplyMethod
@@ -72,7 +71,6 @@ sealed class NotificationBuilder(protected val context: Context) {
   abstract fun setTicker(ticker: CharSequence?)
   abstract fun addTurnOffJoinedNotificationsAction(pendingIntent: PendingIntent?)
   abstract fun setAutoCancel(autoCancel: Boolean)
-  abstract fun setLocalOnly(localOnly: Boolean)
   abstract fun setLocusIdActual(locusId: String)
   abstract fun build(): Notification
 
@@ -190,27 +188,20 @@ sealed class NotificationBuilder(protected val context: Context) {
   }
 
   companion object {
-    /** The notification and its action grants must use the same visible window. */
-    internal fun displayedItems(items: List<NotificationItem>): List<NotificationItem> = items.takeLast(25)
-
-    internal fun displayedMessageIds(conversation: NotificationConversation): List<Long> =
-      displayedItems(conversation.notificationItems).filterIsInstance<MessageNotification>().map { it.id }
-
-    fun create(context: Context, markReadToken: String? = null, replyToken: String? = null): NotificationBuilder {
-      return NotificationBuilderCompat(context, markReadToken, replyToken)
+    fun create(context: Context): NotificationBuilder {
+      return NotificationBuilderCompat(context)
     }
   }
 
   /**
    * Notification builder using solely androidx/compat libraries.
    */
-  private class NotificationBuilderCompat(
-    context: Context,
-    private val markReadToken: String?,
-    private val replyToken: String?
-  ) : NotificationBuilder(context) {
+  private class NotificationBuilderCompat(context: Context) : NotificationBuilder(context) {
     companion object {
       private const val BIG_PICTURE_DIMEN = 500
+
+      /** Cap on messages rendered into a single notification. */
+      private const val MAX_DISPLAYED_MESSAGES = 25
     }
 
     val builder: NotificationCompat.Builder = NotificationCompat.Builder(context, NotificationChannels.getInstance().messagesChannel)
@@ -224,9 +215,9 @@ sealed class NotificationBuilder(protected val context: Context) {
         extender.addAction(markAsReadAction)
       }
 
-      if ((!CollieFlags.androidAuto || replyToken != null) && conversation.mostRecentNotification.canReply(context)) {
+      if (org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceActions.canAddReplyAction(conversation.mostRecentNotification.canReply(context))) {
         val quickReply: PendingIntent? = conversation.getQuickReplyIntent(context)
-        val remoteReply: PendingIntent? = conversation.getRemoteReplyIntent(context, replyMethod, replyToken)
+        val remoteReply: PendingIntent? = org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceActions.remoteReplyPendingIntent(context, conversation, replyMethod)
 
         val actionName: String = context.getString(R.string.MessageNotifier_reply)
         val label: String = context.getString(replyMethod.toLongDescription())
@@ -264,8 +255,7 @@ sealed class NotificationBuilder(protected val context: Context) {
     }
 
     private fun buildMarkAsReadAction(conversation: NotificationConversation): NotificationCompat.Action? {
-      if (CollieFlags.androidAuto && markReadToken == null) return null
-      val markAsRead: PendingIntent = conversation.getMarkAsReadIntent(context, markReadToken) ?: return null
+      val markAsRead: PendingIntent = org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceActions.markAsReadPendingIntent(context, conversation) ?: return null
 
       return NotificationCompat.Action.Builder(CoreUiR.drawable.symbol_check_24, context.getString(R.string.MessageNotifier_mark_read), markAsRead)
         .setSemanticAction(NotificationCompat.Action.SEMANTIC_ACTION_MARK_AS_READ)
@@ -274,8 +264,7 @@ sealed class NotificationBuilder(protected val context: Context) {
     }
 
     override fun addMarkAsReadActionActual(state: NotificationState) {
-      if (CollieFlags.androidAuto && markReadToken == null) return
-      val markAsRead: PendingIntent? = state.getMarkAsReadIntent(context, markReadToken)
+      val markAsRead: PendingIntent? = org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceActions.summaryMarkAsReadPendingIntent(context, state)
 
       if (markAsRead != null) {
         val markAllAsReadAction = NotificationCompat.Action(CoreUiR.drawable.symbol_check_24, context.getString(R.string.MessageNotifier_mark_all_as_read), markAsRead)
@@ -321,7 +310,7 @@ sealed class NotificationBuilder(protected val context: Context) {
       messagingStyle.conversationTitle = conversation.getConversationTitle(context)
       messagingStyle.isGroupConversation = conversation.isGroup
 
-      displayedItems(conversation.notificationItems).forEach { notificationItem ->
+      conversation.notificationItems.takeLast(MAX_DISPLAYED_MESSAGES).forEach { notificationItem ->
         var person: PersonCompat? = null
         val isNoteToSelf = notificationItem.isPersonSelf && conversation.recipient.isSelf
 
@@ -354,7 +343,7 @@ sealed class NotificationBuilder(protected val context: Context) {
 
       val style: NotificationCompat.InboxStyle = NotificationCompat.InboxStyle()
 
-      for (notificationItem: NotificationItem in displayedItems(state.notificationItems)) {
+      for (notificationItem: NotificationItem in state.notificationItems.takeLast(MAX_DISPLAYED_MESSAGES)) {
         val line: CharSequence? = notificationItem.getInboxLine(context)
         if (line != null) {
           style.addLine(line)
@@ -511,12 +500,8 @@ sealed class NotificationBuilder(protected val context: Context) {
       builder.setAutoCancel(autoCancel)
     }
 
-    override fun setLocalOnly(localOnly: Boolean) {
-      builder.setLocalOnly(localOnly)
-    }
-
     override fun build(): Notification {
-      return builder.build()
+      return org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBatch.finalizeNotification(builder)
     }
 
     override fun addPersonActual(recipient: Recipient) {

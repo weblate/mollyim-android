@@ -3015,74 +3015,6 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
     return setMessagesRead(query, args.toTypedArray(), index = INDEX_THREAD_DATE_RECEIVED_UNREAD, releaseChannelId = releaseChannelId)
   }
 
-  /**
-   * Marks only the specified [messageIds] in [threadId] as read so later arrivals and excluded
-   * messages in the same conversation remain unread with their expiration timers untouched.
-   * Reactions and votes are separate events and may have arrived after the offer.
-   */
-  internal fun setMessagesReadByIds(threadId: Long, messageIds: Collection<Long>): List<MarkedMessageInfo> {
-    val results = mutableListOf<MarkedMessageInfo>()
-
-    SqlUtil.buildCollectionQuery(ID, messageIds).forEach { idQuery ->
-      val query = """
-        $THREAD_ID = ? AND
-        (${idQuery.where}) AND
-        $STORY_TYPE = 0 AND
-        $PARENT_STORY_ID <= 0 AND
-        (
-          $ORIGINAL_MESSAGE_ID IS NULL OR
-          $LATEST_REVISION_ID IS NULL
-        ) AND
-        $READ = 0
-      """.trimIndent()
-      val args = arrayOf(threadId.toString()) + idQuery.whereArgs
-      // ThreadTable needs every changed row to distinguish a stale action from a release-channel
-      // read. It filters the release channel before returning receipt and timer work to the caller.
-      results += setMessagesRead(query, args, releaseChannelId = null, clearEvents = false)
-    }
-
-    return results
-  }
-
-  /**
-   * A sent transcript clears the entire thread on a linked device. Check even unread rows
-   * omitted for length before offering or accepting a reply.
-   */
-  fun hasUnreadOutsideOffer(threadId: Long, offeredIds: Collection<Long>): Boolean {
-    val allowed = offeredIds.toSet()
-    readableDatabase.select(ID)
-      .from(TABLE_NAME)
-      .where("$THREAD_ID = ? AND $STORY_TYPE = 0 AND $PARENT_STORY_ID <= 0 AND $READ = 0", threadId)
-      .limit(allowed.size + 1)
-      .run()
-      .use { cursor ->
-        while (cursor.moveToNext()) {
-          if (cursor.requireLong(ID) !in allowed) return true
-        }
-      }
-    return false
-  }
-
-  /** Unread reminders have no message records. Apply only the enabled exclusions. */
-  fun hasUnreadExcludedMessage(threadId: Long, disappearing: Boolean, viewOnce: Boolean): Boolean {
-    val exclusions = mutableListOf<String>()
-    if (disappearing) {
-      exclusions += "$EXPIRES_IN > 0 OR $EXPIRE_STARTED > 0"
-      if (CollieFlags.localDisappearingMessages) {
-        exclusions += "$LOCAL_EXPIRES_IN > 0 OR $LOCAL_EXPIRE_STARTED > 0"
-      }
-    }
-    if (viewOnce) exclusions += "$VIEW_ONCE = 1"
-    if (exclusions.isEmpty()) return false
-
-    return readableDatabase.select(ID)
-      .from(TABLE_NAME)
-      .where("$THREAD_ID = ? AND $STORY_TYPE = 0 AND $PARENT_STORY_ID <= 0 AND $READ = 0 AND (${exclusions.joinToString(" OR ")})", threadId)
-      .limit(1)
-      .run()
-      .use { it.moveToFirst() }
-  }
-
   fun setGroupStoryMessagesReadSince(threadId: Long, groupStoryId: Long, sinceTimestamp: Long): List<MarkedMessageInfo> {
     var query = """
       $THREAD_ID = ? AND 
@@ -3145,23 +3077,17 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
     return setMessagesRead("$STORY_TYPE = 0 AND $PARENT_STORY_ID <= 0 AND ($READ = 0 OR ($REACTIONS_UNREAD = 1 AND ($outgoingTypeClause)) OR ($VOTES_UNREAD = 1 AND ($outgoingTypeClause)))", null)
   }
 
-  private fun setMessagesRead(
+  internal fun setMessagesRead(
     where: String,
     arguments: Array<String>?,
     index: String = INDEX_THREAD_STORY_SCHEDULED_DATE_LATEST_REVISION_ID,
-    releaseChannelId: RecipientId? = SignalStore.releaseChannel.releaseChannelRecipientId,
-    clearEvents: Boolean = true
+    releaseChannelId: RecipientId? = SignalStore.releaseChannel.releaseChannelRecipientId, clearEvents: Boolean = true
   ): List<MarkedMessageInfo> {
     val startTime = System.currentTimeMillis()
-    val updates = if (clearEvents) {
-      "$NOTIFIED = 1, $REACTIONS_UNREAD = 0, $REACTIONS_LAST_SEEN = $startTime, $VOTES_UNREAD = 0, $VOTES_LAST_SEEN = $startTime"
-    } else {
-      "$NOTIFIED = CASE WHEN $REACTIONS_UNREAD = 1 OR $VOTES_UNREAD = 1 THEN $NOTIFIED ELSE 1 END"
-    }
     val results = writableDatabase.rawQuery(
       """
           UPDATE $TABLE_NAME INDEXED BY $index
-          SET $READ = 1, $updates
+          SET $READ = 1, ${if (clearEvents) "$NOTIFIED = 1, $REACTIONS_UNREAD = 0, $REACTIONS_LAST_SEEN = $startTime, $VOTES_UNREAD = 0, $VOTES_LAST_SEEN = $startTime" else "$NOTIFIED = CASE WHEN $REACTIONS_UNREAD = 1 OR $VOTES_UNREAD = 1 THEN $NOTIFIED ELSE 1 END"}
           WHERE $where
           RETURNING $ID, $FROM_RECIPIENT_ID, $DATE_SENT, $DATE_RECEIVED, $TYPE, $EXPIRES_IN, $EXPIRE_STARTED, $LOCAL_EXPIRES_IN, $LOCAL_EXPIRE_STARTED, $THREAD_ID, $STORY_TYPE
         """,

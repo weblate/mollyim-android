@@ -125,9 +125,7 @@ public class KeyCachingService extends Service {
       masterSecret = null;
     }
     locking = false;
-    if (CollieFlags.INSTANCE.getAndroidAuto()) {
-      org.thoughtcrime.securesms.notifications.connected.NotificationActionGuard.onLock();
-    }
+    org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBridge.onPassphraseLock();
   }
 
   public static void onAppInteraction() {
@@ -275,9 +273,7 @@ public class KeyCachingService extends Service {
     org.thoughtcrime.securesms.conversation.transcription.TranscriptionSessions.cancelAll();
     BackupOffers.whileLockingApp(() -> KeyCachingService.locking = true);
     lockGeneration.incrementAndGet();
-    if (CollieFlags.INSTANCE.getAndroidAuto()) {
-      org.thoughtcrime.securesms.notifications.connected.NotificationActionGuard.onLock();
-    }
+    org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBridge.onPassphraseLock();
     if (CollieFlags.INSTANCE.getIsolatedImageThumbnails()) {
       IsolatedThumbnailDecoder.onVaultLocked();
     }

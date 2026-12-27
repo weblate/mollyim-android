@@ -31,10 +31,8 @@ import org.thoughtcrime.securesms.database.MessageTable.MarkedMessageInfo;
 import org.thoughtcrime.securesms.database.SignalDatabase;
 import org.thoughtcrime.securesms.database.model.ParentStoryId;
 import org.thoughtcrime.securesms.dependencies.AppDependencies;
-import org.thoughtcrime.securesms.flags.CollieFlags;
 import org.thoughtcrime.securesms.mms.OutgoingMessage;
 import org.thoughtcrime.securesms.mms.SlideDeck;
-import org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceActions;
 import org.thoughtcrime.securesms.notifications.v2.ConversationId;
 import org.thoughtcrime.securesms.notifications.v2.DefaultMessageNotifier;
 import org.thoughtcrime.securesms.recipients.Recipient;
@@ -81,12 +79,11 @@ public class RemoteReplyReceiver extends ExportedBroadcastReceiver {
         try {
           long threadId;
 
-          ConnectedDeviceActions.Reply access = null;
-          if (CollieFlags.INSTANCE.getAndroidAuto()) {
-            access = ConnectedDeviceActions.prepareReply(context, intent, recipientId, groupStoryId);
+          org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceActions.Reply access = null;
+          if (org.thoughtcrime.securesms.flags.CollieFlags.INSTANCE.getAndroidAuto()) {
+            access = org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceActions.prepareReply(context, intent, recipientId, groupStoryId);
             if (access == null) return;
           }
-
           String                  body          = responseText.toString();
           ParentStoryId           parentStoryId = groupStoryId != Long.MIN_VALUE ? ParentStoryId.deserialize(groupStoryId) : null;
           MessageUtil.SplitResult splitMessage  = MessageUtil.getSplitMessage(context, body);

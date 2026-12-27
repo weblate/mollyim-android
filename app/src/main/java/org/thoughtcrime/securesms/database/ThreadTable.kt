@@ -677,57 +677,6 @@ class ThreadTable(context: Context, databaseHelper: SignalDatabase) : DatabaseTa
     return messageRecords
   }
 
-  /**
-   * Marks only the given [messageIds] in [threadId] as read, leaving any excluded or newly
-   * arrived messages unread and preserving the thread's unread status when unread messages remain.
-   */
-  fun setReadByMessageIds(threadId: Long, messageIds: Collection<Long>): List<MarkedMessageInfo> {
-    if (messageIds.isEmpty()) {
-      return emptyList()
-    }
-
-    val messageRecords: MutableList<MarkedMessageInfo> = LinkedList()
-    var needsSync = false
-
-    writableDatabase.withinTransaction { db ->
-      val previous = getRecipientIdAndRead(threadId)
-      messageRecords += messages.setMessagesReadByIds(threadId, messageIds)
-      if (messageRecords.isEmpty()) return@withinTransaction
-
-      val unreadCount = messages.getUnreadCount(threadId)
-      val unreadMentionsCount = messages.getUnreadMentionCount(threadId)
-      val lastSeenTimestamp = messages.getMostRecentReadMessageDateReceived(threadId) ?: System.currentTimeMillis()
-
-      val contentValues = contentValuesOf(
-        READ to if (unreadCount == 0) ReadStatus.Read.serialize() else ReadStatus.Unread.serialize(),
-        UNREAD_COUNT to unreadCount,
-        UNREAD_SELF_MENTION_COUNT to unreadMentionsCount,
-        LAST_SEEN to lastSeenTimestamp
-      )
-
-      db.update(TABLE_NAME)
-        .values(contentValues)
-        .where("$ID = ?", threadId)
-        .run()
-
-      if (unreadCount == 0 && previous != null && previous.read == ReadStatus.ForcedUnread) {
-        recipients.markNeedsSync(previous.recipientId)
-        needsSync = true
-      }
-    }
-
-    if (messageRecords.isEmpty()) return emptyList()
-    notifyVerboseConversationListeners(setOf(threadId))
-    notifyConversationListListeners()
-
-    if (needsSync) {
-      StorageSyncHelper.scheduleSyncForDataChange()
-    }
-
-    val releaseChannel = SignalStore.releaseChannel.releaseChannelRecipientId
-    return messageRecords.filterNot { it.syncMessageId.recipientId == releaseChannel }
-  }
-
   fun setForcedUnread(threadIds: Collection<Long>) {
     var recipientIds: List<RecipientId> = emptyList()
 

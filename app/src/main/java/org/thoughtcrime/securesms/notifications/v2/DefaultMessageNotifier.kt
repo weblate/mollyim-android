@@ -19,15 +19,12 @@ import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.ScreenLockController
 import org.thoughtcrime.securesms.database.SignalDatabase
 import org.thoughtcrime.securesms.dependencies.AppDependencies
-import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.notifications.MessageNotifier
 import org.thoughtcrime.securesms.notifications.MessageNotifier.ReminderReceiver
 import org.thoughtcrime.securesms.notifications.NotificationCancellationHelper
 import org.thoughtcrime.securesms.notifications.NotificationChannels
 import org.thoughtcrime.securesms.notifications.NotificationIds
-import org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBridge
-import org.thoughtcrime.securesms.notifications.connected.NotificationActionGuard
 import org.thoughtcrime.securesms.notifications.profiles.NotificationProfile
 import org.thoughtcrime.securesms.notifications.profiles.NotificationProfiles
 import org.thoughtcrime.securesms.preferences.widgets.NotificationPrivacyPreference
@@ -64,8 +61,6 @@ class DefaultMessageNotifier(context: Application) : MessageNotifier {
   @Volatile private var previousScreenLockState: Boolean = ScreenLockController.lockScreenAtStart
 
   @Volatile private var previousPrivacyPreference: NotificationPrivacyPreference = SignalStore.settings.messageNotificationsPrivacy
-
-  @Volatile private var previousConnectedConfig: ConnectedDeviceNotificationBridge.ConfigurationSnapshot? = null
 
   @Volatile private var previousState: NotificationState = NotificationState.EMPTY
 
@@ -158,14 +153,10 @@ class DefaultMessageNotifier(context: Application) : MessageNotifier {
     defaultBubbleState: BubbleState,
     deferNewIncomingNotifications: Boolean = false
   ) {
-    if (!ConnectedDeviceNotificationBridge.canPublish()) {
-      NotificationActionGuard.invalidateAll()
+    if (!org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBridge.canPublish()) {
       stickyThreads.clear()
       previousState = NotificationState.EMPTY
-      cancelDelayedNotifications()
-      clearReminderInternal(context)
-      ConnectedDeviceNotificationBridge.clearPublishedMessages(context)
-      updateBadge(context, 0)
+      clearNotifications(context)
       return
     }
 
@@ -179,30 +170,16 @@ class DefaultMessageNotifier(context: Application) : MessageNotifier {
     val currentLockStatus: Boolean = KeyCachingService.isLocked()
     val currentPrivacyPreference: NotificationPrivacyPreference = SignalStore.settings.messageNotificationsPrivacy
     val currentScreenLockState: Boolean = ScreenLockController.lockScreenAtStart
-    val currentConnectedConfig = ConnectedDeviceNotificationBridge.currentConfigurationSnapshot(context)
-    // Independent reminders and story failures are outside the message group rebuilt below.
-    // On a cold start also remove any old ones if the current policy can hide their sender.
-    if (CollieFlags.androidAuto && currentConnectedConfig != previousConnectedConfig &&
-      (previousConnectedConfig != null || currentConnectedConfig.projectionState.requiresConnectedRestriction ||
-        currentScreenLockState || !currentPrivacyPreference.isDisplayContact || SignalStore.androidAuto.alwaysWithholdExcluded)
-    ) {
-      ConnectedDeviceNotificationBridge.clearPublishedMessages(context, includeGroup = false, includeDeliveryFailures = false)
-    }
+    val connectedUpdate = org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBridge.beginNotifierUpdate(this, context, currentLockStatus, currentPrivacyPreference, currentScreenLockState)
     val notificationConfigurationChanged: Boolean = (
       currentLockStatus != previousLockedStatus ||
         currentPrivacyPreference != previousPrivacyPreference ||
         currentScreenLockState != previousScreenLockState ||
-        (previousConnectedConfig != null && currentConnectedConfig != previousConnectedConfig)
+        connectedUpdate.changed
       )
-    if (currentLockStatus || currentScreenLockState || currentConnectedConfig.accountRevoked ||
-      (previousConnectedConfig != null && currentConnectedConfig != previousConnectedConfig)
-    ) {
-      NotificationActionGuard.invalidateAll()
-    }
     previousLockedStatus = currentLockStatus
     previousPrivacyPreference = currentPrivacyPreference
     previousScreenLockState = currentScreenLockState
-    previousConnectedConfig = currentConnectedConfig
 
     if (notificationConfigurationChanged) {
       stickyThreads.clear()
@@ -258,6 +235,7 @@ class DefaultMessageNotifier(context: Application) : MessageNotifier {
 
     val alertOverrides: Set<ConversationId> = threadReminders.filter { (_, reminder) -> reminder.lastNotified < System.currentTimeMillis() - REMINDER_TIMEOUT }.keys
 
+    org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBatch.attachPendingConfig(connectedUpdate.config)
     val notifications = NotificationFactory.notify(
       context = ContextThemeWrapper(context, R.style.TextSecure_LightTheme),
       state = state,
@@ -268,11 +246,10 @@ class DefaultMessageNotifier(context: Application) : MessageNotifier {
       notificationConfigurationChanged = notificationConfigurationChanged,
       alertOverrides = alertOverrides,
       previousState = previousState,
-      lastThreadNotification = lastThreadNotification,
-      connectedConfig = currentConnectedConfig
+      lastThreadNotification = lastThreadNotification
     )
 
-    if (!currentConnectedConfig.isCurrent()) return
+    if (!connectedUpdate.config.isCurrent()) return
     previousState = state
     val updatedAt = System.currentTimeMillis()
     if (notifications.playedInChatSound || notifications.threadsWithNewAlerts.isNotEmpty()) {
@@ -304,12 +281,7 @@ class DefaultMessageNotifier(context: Application) : MessageNotifier {
   override fun clearNotifications(context: Context): Boolean {
     cancelDelayedNotifications()
     val activeNotifications = getDisplayedNotificationIds(context)
-    if (CollieFlags.androidAuto && KeyCachingService.isLocked()) {
-      // The passphrase lock shuts down the process. Include standalone notifications now.
-      ConnectedDeviceNotificationBridge.clearPublishedMessages(context)
-    } else {
-      NotificationCancellationHelper.cancelAllMessageNotifications(context)
-    }
+    org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBridge.cancelAllOnClear(context)
     updateBadge(context, 0)
     clearReminderInternal(context)
     return activeNotifications.isNotEmpty()
@@ -326,7 +298,7 @@ class DefaultMessageNotifier(context: Application) : MessageNotifier {
   }
 
   private fun isLinkedDeviceRecentlyActive(): Boolean {
-    return ConnectedDeviceNotificationBridge.canPublish() && System.currentTimeMillis() - SignalStore.misc.lastSyncMessageSeenTimeMs < DESKTOP_ACTIVITY_PERIOD
+    return org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBridge.canPublish() && System.currentTimeMillis() - SignalStore.misc.lastSyncMessageSeenTimeMs < DESKTOP_ACTIVITY_PERIOD
   }
 
   private fun updateReminderTimestamps(context: Context, alertOverrides: Set<ConversationId>, threadsThatAlerted: Set<ConversationId>, updatedAt: Long) {

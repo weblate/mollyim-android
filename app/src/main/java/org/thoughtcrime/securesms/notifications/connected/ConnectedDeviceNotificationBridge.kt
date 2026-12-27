@@ -22,6 +22,7 @@ import org.thoughtcrime.securesms.MainActivity
 import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.ScreenLockController
 import org.thoughtcrime.securesms.conversation.LocalDisappearingMessages
+import org.thoughtcrime.securesms.database.ConnectedDeviceReadStore
 import org.thoughtcrime.securesms.database.SignalDatabase
 import org.thoughtcrime.securesms.database.model.MessageRecord
 import org.thoughtcrime.securesms.database.model.MmsMessageRecord
@@ -29,6 +30,7 @@ import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.keyvalue.AndroidAutoValues
 import org.thoughtcrime.securesms.keyvalue.SignalStore
+import org.thoughtcrime.securesms.notifications.NotificationCancellationHelper
 import org.thoughtcrime.securesms.notifications.NotificationChannels
 import org.thoughtcrime.securesms.notifications.NotificationIds
 import org.thoughtcrime.securesms.notifications.v2.ConversationId
@@ -42,6 +44,7 @@ import org.thoughtcrime.securesms.recipients.Recipient
 import org.thoughtcrime.securesms.recipients.RecipientUtil
 import org.thoughtcrime.securesms.service.KeyCachingService
 import org.thoughtcrime.securesms.util.ConversationUtil
+import java.util.WeakHashMap
 
 /**
  * Connects Android/Collie runtime state to [ConnectedDeviceNotificationPolicy] and builds
@@ -82,6 +85,7 @@ object ConnectedDeviceNotificationBridge {
   }
 
   private fun removePublishedContent(context: Context) {
+    clearPublishedMessages(context)
     SignalExecutors.BOUNDED.execute {
       clearPublishedMessages(context)
       try {
@@ -92,8 +96,113 @@ object ConnectedDeviceNotificationBridge {
     }
   }
 
+  private val previousNotifierConfigs = WeakHashMap<Any, ConfigurationSnapshot>()
+
+  data class NotifierUpdate(
+    val config: ConfigurationSnapshot,
+    val changed: Boolean
+  )
+
+  data class UnreadReminderPlan(
+    val configuration: ConfigurationSnapshot,
+    val hideAuthors: Boolean,
+    val localOnly: Boolean
+  )
+
+  @JvmStatic
+  fun onPassphraseLock() {
+    if (CollieFlags.androidAuto) {
+      NotificationActionGuard.onLock()
+    }
+  }
+
+  /** Called when a chat's local disappearing timer changes so notifications and shortcuts recheck. */
+  fun onLocalExpireTimerChanged() {
+    if (CollieFlags.androidAuto && SignalStore.androidAuto.excludeDisappearing) {
+      AndroidAutoValues.bumpPolicyRevision()
+      AppDependencies.messageNotifier.updateNotification(AppDependencies.application)
+      ConversationUtil.refreshRecipientShortcuts()
+    }
+  }
+
+  /**
+   * Tracks per-notifier configuration transitions, clears standalone notifications when privacy
+   * tightens or starts restricted, and retires active grants on lock/revocation/change.
+   */
+  @WorkerThread
+  fun beginNotifierUpdate(
+    owner: Any,
+    context: Context,
+    currentLockStatus: Boolean,
+    currentPrivacyPreference: NotificationPrivacyPreference,
+    currentScreenLockState: Boolean
+  ): NotifierUpdate {
+    val current = currentConfigurationSnapshot(context)
+    val previous = synchronized(previousNotifierConfigs) { previousNotifierConfigs[owner] }
+    // Independent reminders and story failures are outside the message group rebuilt below.
+    // On a cold start also remove any old ones if the current policy can hide their sender.
+    if (CollieFlags.androidAuto && current != previous &&
+      (previous != null || current.projectionState.requiresConnectedRestriction ||
+        currentScreenLockState || !currentPrivacyPreference.isDisplayContact || SignalStore.androidAuto.alwaysWithholdExcluded)
+    ) {
+      clearPublishedMessages(context, includeGroup = false, includeDeliveryFailures = false)
+    }
+    val changed = previous != null && current != previous
+    if (currentLockStatus || currentScreenLockState || current.accountRevoked || changed) {
+      NotificationActionGuard.invalidateAll()
+    }
+    synchronized(previousNotifierConfigs) {
+      previousNotifierConfigs[owner] = current
+    }
+    return NotifierUpdate(current, changed)
+  }
+
+  /** On passphrase lock or revocation, clear standalone posts as well before process shutdown. */
+  fun cancelAllOnClear(context: Context) {
+    if (CollieFlags.androidAuto && (KeyCachingService.isLocked() || !canPublish())) {
+      NotificationActionGuard.invalidateAll()
+      // Preserve neutral verification prompts on temporary passphrase lock; sweep all failure ranges on revocation.
+      clearPublishedMessages(context, includeDeliveryFailures = !canPublish())
+    } else {
+      NotificationCancellationHelper.cancelAllMessageNotifications(context)
+    }
+  }
+
+  /** Returns null when the unread reminder must be skipped or suppressed completely. */
+  @WorkerThread
+  fun prepareUnreadReminder(context: Context, threadId: Long, recipient: Recipient): UnreadReminderPlan? {
+    val configuration = currentConfigurationSnapshot(context)
+    if (!configuration.isCurrent()) return null
+    val decision = if (CollieFlags.androidAuto) {
+      evaluateUnreadReminder(configuration.projectionState, threadId, recipient)
+    } else {
+      null
+    }
+    if (decision?.suppressCompletely == true) {
+      ServiceUtil.getNotificationManager(context).cancel(NotificationIds.getNotificationIdForUnreadReminder(threadId))
+      return null
+    }
+    val hideAuthors = decision != null && decision.policyApplied && !decision.visibility.showsSender
+    return UnreadReminderPlan(configuration, hideAuthors, decision?.localOnly == true)
+  }
+
+  fun publishUnreadReminder(
+    notificationId: Int,
+    builder: NotificationCompat.Builder,
+    plan: UnreadReminderPlan,
+    manager: NotificationManager
+  ): Boolean {
+    builder.setLocalOnly(plan.localOnly)
+    val notification = builder.build()
+    if (!plan.configuration.isCurrent()) return false
+    manager.notify(notificationId, notification)
+    if (!plan.configuration.isCurrent()) manager.cancel(notificationId)
+    return true
+  }
+
   /** A rate-limited refresh can lag the lock by seconds. Do not query the provider or database here. */
   internal fun onScreenLock() {
+    if (!CollieFlags.androidAuto) return
     NotificationActionGuard.onLock()
     if (AppDependencies.isInitialized) {
       // Even name-only standalone alerts can identify the sender. During projection remove
@@ -223,7 +332,7 @@ object ConnectedDeviceNotificationBridge {
   @WorkerThread
   internal fun canReplyToOffer(decision: ConversationExposureDecision, offeredIds: List<Long>): Boolean {
     return decision.allowReply && offeredIds.isNotEmpty() &&
-      (!decision.requireCompleteReplyOffer || !SignalDatabase.messages.hasUnreadOutsideOffer(decision.threadId, offeredIds))
+      (!decision.requireCompleteReplyOffer || !ConnectedDeviceReadStore.hasUnreadOutsideOffer(decision.threadId, offeredIds))
   }
 
   /** Android silently drops blocked children. Their content and actions must stay out of a summary. */
@@ -237,6 +346,11 @@ object ConnectedDeviceNotificationBridge {
     return Build.VERSION.SDK_INT < 28 || manager.getNotificationChannelGroup(group)?.isBlocked != true
   }
 
+  internal data class AuthorizedRead(
+    val ids: List<Long>,
+    val configuration: ConfigurationSnapshot
+  )
+
   /** Sending can take time. Recheck the separate read, including phone privacy and changed messages. */
   @WorkerThread
   fun eligibleReadAfterReply(
@@ -244,20 +358,29 @@ object ConnectedDeviceNotificationBridge {
     threadId: Long,
     grant: NotificationActionGuard.ActionGrant?,
     approvedIds: List<Long>
-  ): List<Long> {
-    if (grant == null || grant.kind != NotificationActionKind.REPLY || approvedIds.isEmpty()) return emptyList()
+  ): List<Long> = authorizeReadAfterReply(context, threadId, grant, approvedIds)?.ids.orEmpty()
+
+  @WorkerThread
+  internal fun authorizeReadAfterReply(
+    context: Context,
+    threadId: Long,
+    grant: NotificationActionGuard.ActionGrant?,
+    approvedIds: List<Long>
+  ): AuthorizedRead? {
+    if (grant == null || grant.kind != NotificationActionKind.REPLY || approvedIds.isEmpty()) return null
     val conversationId = ConversationId.forConversation(threadId)
-    val offered = grant.conversationsToMessageIds[conversationId] ?: return emptyList()
-    fun current() = canPublish() && !ScreenLockController.lockScreenAtStart &&
+    val offered = grant.conversationsToMessageIds[conversationId] ?: return null
+    fun current() = canPublish() && !KeyCachingService.isLocked() && !ScreenLockController.lockScreenAtStart &&
       grant.policyRevision == AndroidAutoValues.policyRevision && grant.accountIdentity == AndroidAutoValues.currentAccountIdentity()
 
-    if (!current()) return emptyList()
-    val recipient = SignalDatabase.threads.getRecipientForThreadId(threadId) ?: return emptyList()
+    if (!current()) return null
+    val recipient = SignalDatabase.threads.getRecipientForThreadId(threadId) ?: return null
     val configuration = currentConfigurationSnapshot(context)
-    if (!configuration.isCurrent()) return emptyList()
+    if (!configuration.isCurrent()) return null
     val decision = evaluateThreadForAction(context, conversationId, recipient, approvedIds, configuration.projectionState)
-    if (!decision.allowMarkAsRead || !configuration.isCurrent() || !current()) return emptyList()
-    return approvedIds.filter { it in offered && it in decision.eligibleItemIds }
+    if (!decision.allowMarkAsRead || !configuration.isCurrent() || !current()) return null
+    val eligible = approvedIds.filter { it in offered && it in decision.eligibleItemIds }
+    return if (eligible.isEmpty()) null else AuthorizedRead(eligible, configuration)
   }
 
   private fun evaluate(
@@ -291,7 +414,7 @@ object ConnectedDeviceNotificationBridge {
       recipient = recipient
     )
     val settings = SignalStore.androidAuto.snapshot()
-    val hasUnreadSensitive = SignalDatabase.messages.hasUnreadExcludedMessage(
+    val hasUnreadSensitive = ConnectedDeviceReadStore.hasUnreadExcludedMessage(
       threadId, settings.excludeDisappearing, settings.excludeViewOnce
     )
     val placeholder = MessagePolicyContext(

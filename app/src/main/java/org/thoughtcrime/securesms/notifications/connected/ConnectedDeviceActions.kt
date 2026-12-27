@@ -5,26 +5,113 @@
 
 package org.thoughtcrime.securesms.notifications.connected
 
+import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import androidx.annotation.WorkerThread
 import org.signal.core.models.recipients.RecipientId
+import org.signal.core.util.PendingIntentFlags
 import org.signal.core.util.concurrent.SignalExecutors
 import org.thoughtcrime.securesms.ScreenLockController
+import org.thoughtcrime.securesms.database.ConnectedDeviceReadStore
 import org.thoughtcrime.securesms.database.MessageTable.MarkedMessageInfo
 import org.thoughtcrime.securesms.database.SignalDatabase
 import org.thoughtcrime.securesms.dependencies.AppDependencies
+import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.notifications.MarkReadReceiver
 import org.thoughtcrime.securesms.notifications.NotificationCancellationHelper
+import org.thoughtcrime.securesms.notifications.NotificationIds
+import org.thoughtcrime.securesms.notifications.RemoteReplyReceiver
+import org.thoughtcrime.securesms.notifications.ReplyMethod
 import org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBridge.ConfigurationSnapshot
 import org.thoughtcrime.securesms.notifications.connected.NotificationActionGuard.ActionGrant
 import org.thoughtcrime.securesms.notifications.v2.ConversationId
+import org.thoughtcrime.securesms.notifications.v2.NotificationConversation
+import org.thoughtcrime.securesms.notifications.v2.NotificationPendingIntentHelper
+import org.thoughtcrime.securesms.notifications.v2.NotificationState
+import org.thoughtcrime.securesms.notifications.v2.makeUniqueToPreventMerging
 import org.thoughtcrime.securesms.recipients.Recipient
 import org.thoughtcrime.securesms.service.KeyCachingService
+import java.util.UUID
 
 /** Only the in-memory offer authorizes a notification action. Intent extras can narrow it. */
 object ConnectedDeviceActions {
+
+  /** Intent extras do not distinguish PendingIntents. Never update an earlier offer in place. */
+  private fun Intent.bindActionGrant(token: String?): Intent {
+    if (token == null) return makeUniqueToPreventMerging()
+    putExtra(ConnectedDeviceNotificationBridge.EXTRA_ACTION_TOKEN, token)
+    return setData(Uri.fromParts("collie-action", UUID.randomUUID().toString(), null))
+  }
+
+  internal fun canAddReplyAction(upstreamCanReply: Boolean): Boolean {
+    return upstreamCanReply && (!CollieFlags.androidAuto || ConnectedDeviceNotificationBatch.currentReplyToken() != null)
+  }
+
+  internal fun markAsReadPendingIntent(
+    context: Context,
+    conversation: NotificationConversation,
+    actionToken: String? = ConnectedDeviceNotificationBatch.currentMarkReadToken()
+  ): PendingIntent? {
+    if (!CollieFlags.androidAuto) return conversation.getMarkAsReadIntent(context)
+    val token = actionToken ?: return null
+    val intent = Intent(context, MarkReadReceiver::class.java)
+      .setAction(MarkReadReceiver.CLEAR_ACTION)
+      .putParcelableArrayListExtra(MarkReadReceiver.THREADS_EXTRA, arrayListOf(conversation.mostRecentNotification.thread))
+      .putExtra(MarkReadReceiver.NOTIFICATION_ID_EXTRA, conversation.notificationId)
+      .bindActionGrant(token)
+    return NotificationPendingIntentHelper.getBroadcast(
+      context,
+      (conversation.thread.threadId * 2).toInt(),
+      intent,
+      PendingIntentFlags.immutable()
+    )
+  }
+
+  internal fun remoteReplyPendingIntent(
+    context: Context,
+    conversation: NotificationConversation,
+    replyMethod: ReplyMethod,
+    actionToken: String? = ConnectedDeviceNotificationBatch.currentReplyToken()
+  ): PendingIntent? {
+    if (!CollieFlags.androidAuto) return conversation.getRemoteReplyIntent(context, replyMethod)
+    val token = actionToken ?: return null
+    val intent = Intent(context, RemoteReplyReceiver::class.java)
+      .setAction(RemoteReplyReceiver.REPLY_ACTION)
+      .putExtra(RemoteReplyReceiver.RECIPIENT_EXTRA, conversation.recipient.id)
+      .putExtra(RemoteReplyReceiver.REPLY_METHOD, replyMethod)
+      .putExtra(RemoteReplyReceiver.EARLIEST_TIMESTAMP, conversation.notificationItems.first().timestamp)
+      .putExtra(RemoteReplyReceiver.GROUP_STORY_ID_EXTRA, conversation.notificationItems.first().thread.groupStoryId ?: Long.MIN_VALUE)
+      .bindActionGrant(token)
+    return NotificationPendingIntentHelper.getBroadcast(
+      context,
+      (conversation.thread.threadId * 2).toInt() + 1,
+      intent,
+      PendingIntentFlags.mutable()
+    )
+  }
+
+  internal fun summaryMarkAsReadPendingIntent(
+    context: Context,
+    state: NotificationState,
+    actionToken: String? = ConnectedDeviceNotificationBatch.currentMarkReadToken()
+  ): PendingIntent? {
+    if (!CollieFlags.androidAuto) return state.getMarkAsReadIntent(context)
+    val token = actionToken ?: return null
+    val intent = Intent(context, MarkReadReceiver::class.java)
+      .setAction(MarkReadReceiver.CLEAR_ACTION)
+      .putParcelableArrayListExtra(MarkReadReceiver.THREADS_EXTRA, ArrayList(state.conversations.map { it.thread }))
+      .putExtra(MarkReadReceiver.NOTIFICATION_ID_EXTRA, NotificationIds.MESSAGE_SUMMARY)
+      .bindActionGrant(token)
+    return NotificationPendingIntentHelper.getBroadcast(
+      context,
+      0,
+      intent,
+      PendingIntentFlags.immutable()
+    )
+  }
 
   @JvmStatic
   fun markRead(context: Context, intent: Intent, threads: List<ConversationId>, finisher: BroadcastReceiver.PendingResult) {
@@ -44,7 +131,7 @@ object ConnectedDeviceActions {
             val ids = authorizedIds(context, grant, thread, recipient, config, consume = true)
             if (ids.isEmpty()) continue
             notifier.removeStickyThread(thread)
-            reads += SignalDatabase.threads.setReadByMessageIds(thread.threadId, ids)
+            reads += ConnectedDeviceReadStore.setReadByMessageIds(thread.threadId, ids) { canAct() && config.isCurrent() }
           }
           NotificationActionGuard.consumeGrant(grant.token)
           if (reads.isNotEmpty()) {
@@ -90,12 +177,16 @@ object ConnectedDeviceActions {
 
     @WorkerThread
     fun markReadAfterSend(context: Context, threadId: Long): List<MarkedMessageInfo> {
-      val ids = ConnectedDeviceNotificationBridge.eligibleReadAfterReply(context, threadId, grant, approvedIds)
-      return if (ids.isEmpty()) emptyList() else SignalDatabase.threads.setReadByMessageIds(threadId, ids)
+      val authorized = ConnectedDeviceNotificationBridge.authorizeReadAfterReply(context, threadId, grant, approvedIds) ?: return emptyList()
+      return ConnectedDeviceReadStore.setReadByMessageIds(threadId, authorized.ids) {
+        canAct() && authorized.configuration.isCurrent() &&
+          grant.policyRevision == org.thoughtcrime.securesms.keyvalue.AndroidAutoValues.policyRevision &&
+          grant.accountIdentity == org.thoughtcrime.securesms.keyvalue.AndroidAutoValues.currentAccountIdentity()
+      }
     }
   }
 
-  private fun canAct() = ConnectedDeviceNotificationBridge.canPublish() && !ScreenLockController.lockScreenAtStart
+  private fun canAct() = ConnectedDeviceNotificationBridge.canPublish() && !KeyCachingService.isLocked() && !ScreenLockController.lockScreenAtStart
 
   private fun grantFor(intent: Intent, kind: NotificationActionKind): ActionGrant? {
     val token = intent.getStringExtra(ConnectedDeviceNotificationBridge.EXTRA_ACTION_TOKEN)

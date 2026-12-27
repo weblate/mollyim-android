@@ -24,10 +24,8 @@ import org.thoughtcrime.securesms.database.GroupTable;
 import org.thoughtcrime.securesms.database.SignalDatabase;
 import org.thoughtcrime.securesms.groups.GroupId;
 import org.thoughtcrime.securesms.jobs.ConversationShortcutUpdateJob;
-import org.thoughtcrime.securesms.keyvalue.AndroidAutoValues;
 import org.signal.storage.keyvalue.PlainTextKeyValueStore;
 import org.thoughtcrime.securesms.notifications.NotificationChannels;
-import org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBridge;
 import org.signal.core.ui.permissions.Permissions;
 import org.thoughtcrime.securesms.recipients.Recipient;
 
@@ -59,9 +57,6 @@ public final class ConversationUtil {
 
   private static final int MAX_SHORTCUT_PERSON_COUNT = 10;
 
-  // Serialize just publication and removal. Resolving contacts and loading icons can be slow.
-  private static final Object SHORTCUT_PUBLICATION_LOCK = new Object();
-
   private ConversationUtil() {}
 
   /**
@@ -91,12 +86,7 @@ public final class ConversationUtil {
    */
   @WorkerThread
   public static boolean pushShortcutForRecipientSync(@NonNull Context context, @NonNull Recipient recipient, @NonNull Direction direction ) {
-    long policyRevision = AndroidAutoValues.getPolicyRevision();
-    if (ConnectedDeviceNotificationBridge.shouldExcludeShortcut(recipient)) {
-      removeLongLivedShortcuts(context, Collections.singletonList(recipient.getId()));
-      return true;
-    }
-    return pushShortcutForRecipientInternal(context, recipient, 0, direction, policyRevision);
+    return pushShortcutForRecipientInternal(context, recipient, 0, direction);
   }
 
   /**
@@ -108,11 +98,7 @@ public final class ConversationUtil {
     if (PlainTextKeyValueStore.getPassphraseLockEnabled()) {
       return;
     }
-
-    if (ConnectedDeviceNotificationBridge.shouldExcludeShortcut(recipient)) {
-      removeLongLivedShortcuts(context, Collections.singletonList(recipient.getId()));
-      return;
-    }
+    if (ConnectedDeviceShortcuts.removeIfExcluded(context, recipient)) return;
 
     String shortcutId = getShortcutId(recipient);
 
@@ -126,10 +112,7 @@ public final class ConversationUtil {
    * Clears all currently set dynamic shortcuts
    */
   public static void clearAllShortcuts(@NonNull Context context) {
-    synchronized (SHORTCUT_PUBLICATION_LOCK) {
-      List<ShortcutInfoCompat> shortcutInfos = ShortcutManagerCompat.getDynamicShortcuts(context);
-      ShortcutManagerCompat.removeLongLivedShortcuts(context, shortcutInfos.stream().map(ShortcutInfoCompat::getId).collect(Collectors.toList()));
-    }
+    ConnectedDeviceShortcuts.clearAll(context);
   }
 
   /**
@@ -199,44 +182,30 @@ public final class ConversationUtil {
    */
   @WorkerThread
   public static boolean setActiveShortcuts(@NonNull Context context, @NonNull List<Recipient> rankedRecipients) {
-    long policyRevision = AndroidAutoValues.getPolicyRevision();
-    List<Recipient> eligibleRecipients = new ArrayList<>(rankedRecipients.size());
-    List<RecipientId> excludedIds = new ArrayList<>();
-    for (Recipient recipient : rankedRecipients) {
-      if (ConnectedDeviceNotificationBridge.shouldExcludeShortcut(recipient)) {
-        excludedIds.add(recipient.getId());
-      } else {
-        eligibleRecipients.add(recipient);
-      }
-    }
-
-    if (!excludedIds.isEmpty()) {
-      removeLongLivedShortcuts(context, excludedIds);
-    }
+    long policyRevision = ConnectedDeviceShortcuts.currentPolicyRevision();
+    rankedRecipients = ConnectedDeviceShortcuts.filterActiveRecipients(context, rankedRecipients);
     if (ShortcutManagerCompat.isRateLimitingActive(context)) {
       return false;
     }
 
     int maxShortcuts = ShortcutManagerCompat.getMaxShortcutCountPerActivity(context);
-    if (eligibleRecipients.size() > maxShortcuts) {
-      Log.w(TAG, "Too many recipients provided! Provided: " + eligibleRecipients.size() + ", Max: " + maxShortcuts);
-      eligibleRecipients = eligibleRecipients.subList(0, maxShortcuts);
+
+    if (rankedRecipients.size() > maxShortcuts) {
+      Log.w(TAG, "Too many recipients provided! Provided: " + rankedRecipients.size() + ", Max: " + maxShortcuts);
+      rankedRecipients = rankedRecipients.subList(0, maxShortcuts);
     }
 
-    List<ShortcutInfoCompat> shortcuts = new ArrayList<>(eligibleRecipients.size());
+    List<ShortcutInfoCompat> shortcuts = new ArrayList<>(rankedRecipients.size());
 
     ComponentName activityName = new AppIconUtility(context).currentAppIconComponentName();
 
-    for (int i = 0; i < eligibleRecipients.size(); i++) {
-      ShortcutInfoCompat info = buildShortcutInfo(context, activityName, eligibleRecipients.get(i), i, Direction.NONE);
+    for (int i = 0; i < rankedRecipients.size(); i++) {
+      ShortcutInfoCompat info = buildShortcutInfo(context, activityName, rankedRecipients.get(i), i, Direction.NONE);
       shortcuts.add(info);
     }
 
     try {
-      synchronized (SHORTCUT_PUBLICATION_LOCK) {
-        if (!ConnectedDeviceNotificationBridge.canPublish() || policyRevision != AndroidAutoValues.getPolicyRevision()) return true;
-        return ShortcutManagerCompat.setDynamicShortcuts(context, shortcuts);
-      }
+      return ConnectedDeviceShortcuts.setDynamicShortcuts(context, rankedRecipients, shortcuts, policyRevision);
     } catch (IllegalArgumentException e) {
       Log.w(TAG, "Failed to set dynamic shortcuts, likely because one was too large. Skipping update.", e);
       return true;
@@ -249,17 +218,16 @@ public final class ConversationUtil {
    * @return True if it succeeded, or false if it was rate-limited.
    */
   @WorkerThread
-  private static boolean pushShortcutForRecipientInternal(@NonNull Context context, @NonNull Recipient recipient, int rank, @NonNull Direction direction, long policyRevision) {
+  private static boolean pushShortcutForRecipientInternal(@NonNull Context context, @NonNull Recipient recipient, int rank, @NonNull Direction direction) {
+    long policyRevision = ConnectedDeviceShortcuts.beginPush(context, recipient);
+    if (policyRevision < 0) return true;
 
     ComponentName activityName = new AppIconUtility(context).currentAppIconComponentName();
 
     ShortcutInfoCompat shortcutInfo = buildShortcutInfo(context, activityName, recipient, rank, direction);
 
     try {
-      synchronized (SHORTCUT_PUBLICATION_LOCK) {
-        if (!ConnectedDeviceNotificationBridge.canPublish() || policyRevision != AndroidAutoValues.getPolicyRevision()) return true;
-        return ShortcutManagerCompat.pushDynamicShortcut(context, shortcutInfo);
-      }
+      return ConnectedDeviceShortcuts.pushDynamicShortcut(context, recipient, shortcutInfo, policyRevision);
     } catch (IllegalArgumentException e) {
       Log.w(TAG, "Failed to push dynamic shortcut, likely because it was too large. Skipping update.", e);
       return true;

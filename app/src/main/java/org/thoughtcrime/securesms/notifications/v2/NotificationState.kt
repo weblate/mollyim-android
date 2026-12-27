@@ -77,18 +77,13 @@ data class NotificationState(
     return NotificationPendingIntentHelper.getBroadcast(context, 0, intent, PendingIntentFlags.updateCurrent())
   }
 
-  fun getMarkAsReadIntent(context: Context, actionToken: String? = null): PendingIntent? {
+  fun getMarkAsReadIntent(context: Context): PendingIntent? {
     val intent = Intent(context, MarkReadReceiver::class.java).setAction(MarkReadReceiver.CLEAR_ACTION)
       .putParcelableArrayListExtra(MarkReadReceiver.THREADS_EXTRA, ArrayList(conversations.map { it.thread }))
       .putExtra(MarkReadReceiver.NOTIFICATION_ID_EXTRA, NotificationIds.MESSAGE_SUMMARY)
-      .bindActionGrant(actionToken)
+      .makeUniqueToPreventMerging()
 
-    return NotificationPendingIntentHelper.getBroadcast(
-      context,
-      0,
-      intent,
-      if (actionToken != null) PendingIntentFlags.immutable() else PendingIntentFlags.updateCurrent()
-    )
+    return NotificationPendingIntentHelper.getBroadcast(context, 0, intent, PendingIntentFlags.updateCurrent())
   }
 
   fun getThreadsWithMostRecentNotificationFromSelf(): Set<ConversationId> {

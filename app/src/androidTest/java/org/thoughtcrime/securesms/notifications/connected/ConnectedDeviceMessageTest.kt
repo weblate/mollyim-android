@@ -36,6 +36,7 @@ import org.signal.core.models.recipients.RecipientId
 import org.signal.core.util.ServiceUtil
 import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.ScreenLockController
+import org.thoughtcrime.securesms.database.ConnectedDeviceReadStore
 import org.thoughtcrime.securesms.database.MessageTable
 import org.thoughtcrime.securesms.database.MessageType
 import org.thoughtcrime.securesms.database.SignalDatabase
@@ -133,10 +134,10 @@ class ConnectedDeviceMessageTest {
     assertEquals(expected, posting.eligibleItemIds)
     assertEquals(expected, execution.eligibleItemIds)
     assertEquals(restricted, posting.localOnly)
-    assertEquals(CollieFlags.localDisappearingMessages, SignalDatabase.messages.hasUnreadExcludedMessage(threadId, disappearing = true, viewOnce = false))
-    assertFalse(SignalDatabase.messages.hasUnreadExcludedMessage(threadId, disappearing = false, viewOnce = true))
-    assertTrue(SignalDatabase.messages.hasUnreadOutsideOffer(threadId, listOf(plain)))
-    assertFalse(SignalDatabase.messages.hasUnreadOutsideOffer(threadId, listOf(local, plain)))
+    assertEquals(CollieFlags.localDisappearingMessages, ConnectedDeviceReadStore.hasUnreadExcludedMessage(threadId, disappearing = true, viewOnce = false))
+    assertFalse(ConnectedDeviceReadStore.hasUnreadExcludedMessage(threadId, disappearing = false, viewOnce = true))
+    assertTrue(ConnectedDeviceReadStore.hasUnreadOutsideOffer(threadId, listOf(plain)))
+    assertFalse(ConnectedDeviceReadStore.hasUnreadOutsideOffer(threadId, listOf(local, plain)))
   }
 
   @Test
@@ -237,15 +238,19 @@ class ConnectedDeviceMessageTest {
     val context = harness.context
     val items = List(26) { MessageNotification(recipient, record(insert()), true) }
     val conversation = NotificationConversation(recipient, conversationId, items)
-    val displayed = NotificationBuilder.displayedItems(items).map { it.id }
+    val displayed = ConnectedDeviceNotificationBatch.displayedItems(items).map { it.id }
     assertEquals(ids.drop(1), displayed)
     val readToken = NotificationActionGuard.issueSingleConversationGrant(NotificationActionKind.MARK_READ, conversationId, displayed)
     val replyToken = NotificationActionGuard.issueSingleConversationGrant(NotificationActionKind.REPLY, conversationId, displayed)
     fun build(allowRead: Boolean): Notification {
-      return NotificationBuilder.create(context, readToken.takeIf { allowRead }, replyToken).apply {
-        addMessages(conversation)
-        addReplyActions(conversation)
-      }.build()
+      return ConnectedDeviceNotificationBatch.withPost(
+        ConnectedDeviceNotificationBatch.Post<Unit>(markReadToken = readToken.takeIf { allowRead }, replyToken = replyToken)
+      ) {
+        NotificationBuilder.create(context).apply {
+          addMessages(conversation)
+          addReplyActions(conversation)
+        }.build()
+      }
     }
     val full = build(true)
     assertEquals(25, requireNotNull(full.extras.getParcelableArray(Notification.EXTRA_MESSAGES)).size)
@@ -257,14 +262,16 @@ class ConnectedDeviceMessageTest {
     assertEquals(1, requireNotNull(reply.remoteInputs).size)
     if (Build.VERSION.SDK_INT >= 31) {
       assertFalse(requireNotNull(reply.actionIntent).isImmutable)
-      assertTrue(requireNotNull(read.actionIntent).isImmutable)
+      assertEquals(CollieFlags.androidAuto, requireNotNull(read.actionIntent).isImmutable)
     }
-    assertNotEquals(read.actionIntent, conversation.getMarkAsReadIntent(context, "different-offer"))
+    if (CollieFlags.androidAuto) {
+      assertNotEquals(read.actionIntent, ConnectedDeviceActions.markAsReadPendingIntent(context, conversation, "different-offer"))
+    }
     val replyOnly = build(false)
     assertEquals(if (CollieFlags.androidAuto) 1 else 2, NotificationCompat.getActionCount(replyOnly))
     val lastAction = requireNotNull(NotificationCompat.getAction(replyOnly, NotificationCompat.getActionCount(replyOnly) - 1))
     assertEquals(NotificationCompat.Action.SEMANTIC_ACTION_REPLY, lastAction.semanticAction)
-    assertTrue(SignalDatabase.messages.hasUnreadOutsideOffer(threadId, displayed))
+    assertTrue(ConnectedDeviceReadStore.hasUnreadOutsideOffer(threadId, displayed))
   }
 
   @Test
@@ -462,7 +469,7 @@ class ConnectedDeviceMessageTest {
     SignalStore.settings.setLocalExpireTimerOverride(author.toLong(), 300)
     val offered = insert(sharedTimer = 900_000L)
     val later = insert()
-    val marks = SignalDatabase.threads.setReadByMessageIds(threadId, listOf(offered))
+    val marks = ConnectedDeviceReadStore.setReadByMessageIds(threadId, listOf(offered))
     val expiry = requireNotNull(marks.single().expirationInfo)
     assertEquals(offered, expiry.id)
     assertEquals(if (CollieFlags.localDisappearingMessages) 300_000L else 900_000L, expiry.expiresIn)
@@ -476,7 +483,7 @@ class ConnectedDeviceMessageTest {
       assertEquals(0L, record(id).effectiveExpireStarted)
     }
     SignalDatabase.threads.setForcedUnread(listOf(threadId))
-    assertTrue(SignalDatabase.threads.setReadByMessageIds(threadId, listOf(offered)).isEmpty())
+    assertTrue(ConnectedDeviceReadStore.setReadByMessageIds(threadId, listOf(offered)).isEmpty())
     assertEquals(ThreadTable.ReadStatus.ForcedUnread, SignalDatabase.threads.getThreadRecord(threadId)?.read)
   }
 }

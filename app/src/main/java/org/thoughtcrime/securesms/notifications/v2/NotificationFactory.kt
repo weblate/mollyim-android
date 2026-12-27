@@ -29,14 +29,9 @@ import org.thoughtcrime.securesms.conversation.colors.AvatarColor
 import org.thoughtcrime.securesms.database.SignalDatabase
 import org.thoughtcrime.securesms.database.model.InMemoryMessageRecord
 import org.thoughtcrime.securesms.dependencies.AppDependencies
-import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.notifications.NotificationChannels
 import org.thoughtcrime.securesms.notifications.NotificationIds
-import org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBatch
-import org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBridge
-import org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBridge.ConfigurationSnapshot
-import org.thoughtcrime.securesms.notifications.connected.NotificationActionGuard
 import org.thoughtcrime.securesms.recipients.Recipient
 import org.thoughtcrime.securesms.stories.my.MyStoriesActivity
 import org.thoughtcrime.securesms.util.BubbleUtil
@@ -69,15 +64,29 @@ object NotificationFactory {
     notificationConfigurationChanged: Boolean,
     alertOverrides: Set<ConversationId>,
     previousState: NotificationState,
-    lastThreadNotification: MutableMap<ConversationId, Long>,
-    connectedConfig: ConfigurationSnapshot = ConnectedDeviceNotificationBridge.currentConfigurationSnapshot(context)
+    lastThreadNotification: MutableMap<ConversationId, Long>
+  ): Result = org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBatch.withBatch(context) {
+    notifyActual(context, state, visibleThread, targetThread, defaultBubbleState, lastAudibleNotification, notificationConfigurationChanged, alertOverrides, previousState, lastThreadNotification)
+  }
+
+  @WorkerThread
+  private fun notifyActual(
+    context: Context,
+    state: NotificationState,
+    visibleThread: ConversationId?,
+    targetThread: ConversationId?,
+    defaultBubbleState: BubbleUtil.BubbleState,
+    lastAudibleNotification: Long,
+    notificationConfigurationChanged: Boolean,
+    alertOverrides: Set<ConversationId>,
+    previousState: NotificationState,
+    lastThreadNotification: MutableMap<ConversationId, Long>
   ): Result {
-    if (state.isEmpty || !connectedConfig.isCurrent()) {
-      Log.d(TAG, "Nothing current to post")
+    if (state.isEmpty || !org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBatch.isCurrentBatchValid()) {
+      Log.d(TAG, "State is empty, bailing")
       return Result(emptySet(), false)
     }
 
-    val batch = ConnectedDeviceNotificationBatch(context, connectedConfig)
     val nonVisibleThreadCount: Int = state.conversations.count { it.thread != visibleThread }
     val visibleConversation = state.conversations.find { it.thread == visibleThread }
     val playedInChatSound = visibleConversation != null && playInChatSound(context, visibleConversation, lastAudibleNotification)
@@ -90,8 +99,7 @@ object NotificationFactory {
         defaultBubbleState = defaultBubbleState,
         alertOverrides = alertOverrides,
         nonVisibleThreadCount = nonVisibleThreadCount,
-        lastThreadNotification = lastThreadNotification,
-        batch = batch
+        lastThreadNotification = lastThreadNotification
       )
     } else {
       notify24(
@@ -104,8 +112,7 @@ object NotificationFactory {
         alertOverrides = alertOverrides,
         nonVisibleThreadCount = nonVisibleThreadCount,
         previousState = previousState,
-        lastThreadNotification = lastThreadNotification,
-        batch = batch
+        lastThreadNotification = lastThreadNotification
       )
     }
     return Result(threadsWithNewAlerts, playedInChatSound)
@@ -120,8 +127,7 @@ object NotificationFactory {
     defaultBubbleState: BubbleUtil.BubbleState,
     alertOverrides: Set<ConversationId>,
     nonVisibleThreadCount: Int,
-    lastThreadNotification: MutableMap<ConversationId, Long>,
-    batch: ConnectedDeviceNotificationBatch
+    lastThreadNotification: MutableMap<ConversationId, Long>
   ): Set<ConversationId> {
     val threadsThatNewlyAlerted: MutableSet<ConversationId> = mutableSetOf()
 
@@ -134,10 +140,9 @@ object NotificationFactory {
 
         notifyForConversation(
           context = context,
-          input = conversation,
+          conversation = conversation,
           targetThread = targetThread,
           defaultBubbleState = defaultBubbleState,
-          batch = batch,
           shouldAlert = shouldAlert
         )
         if (conversation.getAlertItem() != null) {
@@ -147,7 +152,7 @@ object NotificationFactory {
     } else if (nonVisibleThreadCount > 1) {
       val nonVisibleConversations: List<NotificationConversation> = state.getNonVisibleConversation(visibleThread)
       threadsThatNewlyAlerted += nonVisibleConversations.filter { it.getAlertItem() != null }.map { it.thread }
-      notifySummary(context = context, batch = batch, input = state.copy(conversations = nonVisibleConversations))
+      notifySummary(context = context, state = state.copy(conversations = nonVisibleConversations))
     }
 
     return threadsThatNewlyAlerted
@@ -165,15 +170,13 @@ object NotificationFactory {
     alertOverrides: Set<ConversationId>,
     nonVisibleThreadCount: Int,
     previousState: NotificationState,
-    lastThreadNotification: MutableMap<ConversationId, Long>,
-    batch: ConnectedDeviceNotificationBatch
+    lastThreadNotification: MutableMap<ConversationId, Long>
   ): Set<ConversationId> {
     val threadsThatNewlyAlerted: MutableSet<ConversationId> = mutableSetOf()
 
-    val enabledChildren = batch.enabledChildren(state.getNonVisibleConversation(visibleThread))
+    val enabledChildren = org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBatch.enabledChildren(state.getNonVisibleConversation(visibleThread))
     enabledChildren.forEach { conversation ->
-      val needsGrantRefresh = CollieFlags.androidAuto && !NotificationActionGuard.hasLiveGrantFor(conversation.thread)
-      if (notificationConfigurationChanged || needsGrantRefresh || conversation.hasNewNotifications() || alertOverrides.contains(conversation.thread) || !conversation.hasSameContent(previousState.getConversation(conversation.thread))) {
+      if (notificationConfigurationChanged || org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBatch.needsGrantRefresh(conversation.thread) || conversation.hasNewNotifications() || alertOverrides.contains(conversation.thread) || !conversation.hasSameContent(previousState.getConversation(conversation.thread))) {
         if (conversation.getAlertItem() != null) {
           threadsThatNewlyAlerted += conversation.thread
         }
@@ -191,10 +194,9 @@ object NotificationFactory {
 
           notifyForConversation(
             context = context,
-            input = conversation,
+            conversation = conversation,
             targetThread = targetThread,
             defaultBubbleState = defaultBubbleState,
-            batch = batch,
             shouldAlert = shouldAlert
           )
         } catch (e: SecurityException) {
@@ -204,7 +206,7 @@ object NotificationFactory {
     }
 
     if (nonVisibleThreadCount > 1 || ServiceUtil.getNotificationManager(context).isDisplayingSummaryNotification()) {
-      notifySummary(context = context, batch = batch, input = state.copy(conversations = enabledChildren))
+      notifySummary(context = context, state = state.copy(conversations = enabledChildren))
     }
 
     return threadsThatNewlyAlerted
@@ -226,18 +228,17 @@ object NotificationFactory {
   @WorkerThread
   private fun notifyForConversation(
     context: Context,
-    input: NotificationConversation,
+    conversation: NotificationConversation,
     targetThread: ConversationId?,
     defaultBubbleState: BubbleUtil.BubbleState,
-    batch: ConnectedDeviceNotificationBatch,
     shouldAlert: Boolean
   ) {
-    if (input.notificationItems.isEmpty() || !batch.config.isCurrent()) return
+    if (conversation.notificationItems.isEmpty()) {
+      return
+    }
+    val conversation = org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBatch.prepareConversation(conversation, shouldAlert) ?: return
 
-    val notificationId: Int = if (Build.VERSION.SDK_INT < 24) NotificationIds.MESSAGE_SUMMARY else input.notificationId
-    val post = batch.conversation(input, shouldAlert)
-    val conversation = post.content ?: return postRestricted(context, input.recipient, notificationId, post.reduced, batch.config)
-    val builder: NotificationBuilder = NotificationBuilder.create(context, post.markReadToken, post.replyToken)
+    val builder: NotificationBuilder = NotificationBuilder.create(context)
 
     builder.apply {
       setSmallIcon(R.drawable.ic_notification)
@@ -265,7 +266,6 @@ object NotificationFactory {
       addReplyActions(conversation)
       setOnlyAlertOnce(!shouldAlert)
       setSilent(!shouldAlert)
-      setLocalOnly(post.localOnly)
       addMessages(conversation)
       setPriority(SignalStore.settings.messageNotificationPriority)
       setLights()
@@ -278,15 +278,16 @@ object NotificationFactory {
       builder.addTurnOffJoinedNotificationsAction(conversation.getTurnOffJoinedNotificationsIntent(context))
     }
 
-    NotificationManagerCompat.from(context).safelyNotify(conversation.recipient, notificationId, builder.build(), batch.config)
+    val notificationId: Int = if (Build.VERSION.SDK_INT < 24) NotificationIds.MESSAGE_SUMMARY else conversation.notificationId
+
+    NotificationManagerCompat.from(context).safelyNotify(conversation.recipient, notificationId, builder.build())
   }
 
-  private fun notifySummary(context: Context, input: NotificationState, batch: ConnectedDeviceNotificationBatch) {
-    if (!batch.config.isCurrent() || (input.isEmpty && !CollieFlags.androidAuto)) return
-    val hasNewAlerts: Boolean = input.conversations.any { it.getAlertItem() != null }
-    val post = batch.summary(input, hasNewAlerts)
-    val state = post.content ?: return postRestricted(context, null, NotificationIds.MESSAGE_SUMMARY, post.reduced, batch.config)
-    val builder: NotificationBuilder = NotificationBuilder.create(context, post.markReadToken)
+  private fun notifySummary(context: Context, state: NotificationState) {
+    val state = org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBatch.prepareSummary(state) ?: return
+
+    val hasNewAlerts: Boolean = state.conversations.any { it.getAlertItem() != null }
+    val builder: NotificationBuilder = NotificationBuilder.create(context)
 
     builder.apply {
       setSmallIcon(R.drawable.ic_notification)
@@ -308,7 +309,6 @@ object NotificationFactory {
       addMessages(state)
       setOnlyAlertOnce(!hasNewAlerts)
       setSilent(!hasNewAlerts)
-      setLocalOnly(post.localOnly)
       setPriority(SignalStore.settings.messageNotificationPriority)
       setLights()
       setAlarms(state.mostRecentSender)
@@ -316,7 +316,7 @@ object NotificationFactory {
     }
 
     Log.d(TAG, "showing summary notification")
-    NotificationManagerCompat.from(context).safelyNotify(null, NotificationIds.MESSAGE_SUMMARY, builder.build(), batch.config)
+    NotificationManagerCompat.from(context).safelyNotify(null, NotificationIds.MESSAGE_SUMMARY, builder.build())
   }
 
   private fun Context.buildSummaryString(messageCount: Int, threadCount: Int): String {
@@ -410,14 +410,13 @@ object NotificationFactory {
     NotificationManagerCompat.from(context).safelyNotify(recipient, NotificationIds.getNotificationIdForMessageDeliveryFailed(thread), builder.build())
   }
 
-  fun notifyStoryDeliveryFailed(context: Context, recipient: Recipient, thread: ConversationId) {
-    if (!ConnectedDeviceNotificationBridge.canPublish()) return
+  fun notifyStoryDeliveryFailed(context: Context, recipient: Recipient, thread: ConversationId) = org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBatch.withBatch(context) {
+    notifyStoryDeliveryFailedActual(context, recipient, thread)
+  }
+
+  private fun notifyStoryDeliveryFailedActual(context: Context, recipient: Recipient, thread: ConversationId) {
+    val showContact = org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBatch.prepareStoryFailure(thread, recipient) ?: return
     val intent = Intent(context, MyStoriesActivity::class.java).makeUniqueToPreventMerging()
-    val configuration = ConnectedDeviceNotificationBridge.currentConfigurationSnapshot(context)
-    if (!configuration.isCurrent()) return
-    val decision = if (CollieFlags.androidAuto) ConnectedDeviceNotificationBridge.evaluateUnreadReminder(configuration.projectionState, thread.threadId, recipient) else null
-    if (decision?.suppressCompletely == true) return
-    val showContact = SignalStore.settings.messageNotificationsPrivacy.isDisplayContact && decision?.visibility?.showsSender != false
 
     val contentTitle = if (showContact) {
       if (recipient.isGroup) {
@@ -445,7 +444,6 @@ object NotificationFactory {
       setSmallIcon(R.drawable.ic_notification)
       setLargeIcon(largeIcon)
       setContentTitle(contentTitle)
-      setLocalOnly(decision?.localOnly ?: false)
       setContentText(String.format("%s %s", EmojiStrings.FAILED_STORY, context.getString(R.string.MessageNotifier_story_delivery_failed)))
       setTicker(context.getString(R.string.MessageNotifier_story_delivery_failed))
       setContentIntent(NotificationPendingIntentHelper.getActivity(context, 0, intent, PendingIntentFlags.mutable()))
@@ -454,9 +452,7 @@ object NotificationFactory {
       setChannelId(NotificationChannels.getInstance().FAILURES)
     }
 
-    val notification = builder.build()
-    if (CollieFlags.androidAuto) notification.extras.putBoolean(ConnectedDeviceNotificationBridge.EXTRA_STORY_FAILURE, true)
-    NotificationManagerCompat.from(context).safelyNotify(recipient, NotificationIds.getNotificationIdForMessageDeliveryFailed(thread), notification, configuration)
+    NotificationManagerCompat.from(context).safelyNotify(recipient, NotificationIds.getNotificationIdForMessageDeliveryFailed(thread), builder.build())
   }
 
   fun notifyProofRequired(context: Context, recipient: Recipient, thread: ConversationId, visibleThread: ConversationId?) {
@@ -491,8 +487,11 @@ object NotificationFactory {
 
   @WorkerThread
   @JvmStatic
-  fun notifyToBubbleConversation(context: Context, recipient: Recipient, threadId: Long) {
-    if (!ConnectedDeviceNotificationBridge.canPublish()) return
+  fun notifyToBubbleConversation(context: Context, recipient: Recipient, threadId: Long) = org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBatch.withBatch(context) {
+    notifyToBubbleConversationActual(context, recipient, threadId)
+  }
+
+  private fun notifyToBubbleConversationActual(context: Context, recipient: Recipient, threadId: Long) {
     val builder: NotificationBuilder = NotificationBuilder.create(context)
 
     val conversation = NotificationConversation(
@@ -506,9 +505,7 @@ object NotificationFactory {
       )
     )
 
-    val connectedConfig = ConnectedDeviceNotificationBridge.currentConfigurationSnapshot(context)
-    val post = ConnectedDeviceNotificationBatch(context, connectedConfig).conversation(conversation, shouldAlert = false, bubbleOnly = true)
-    if (post.content == null) return postRestricted(context, recipient, conversation.notificationId, post.reduced, connectedConfig)
+    if (!org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBatch.prepareBubble(recipient, conversation)) return
 
     builder.apply {
       setSmallIcon(R.drawable.ic_notification)
@@ -521,33 +518,22 @@ object NotificationFactory {
       addPerson(conversation.recipient)
       setShortcutId(ConversationUtil.getShortcutId(conversation.recipient))
       setLocusId(ConversationUtil.getShortcutId(conversation.recipient))
-      setLocalOnly(post.localOnly)
       addMessages(conversation)
       setBubbleMetadata(conversation, BubbleUtil.BubbleState.SHOWN)
     }
 
     Log.d(TAG, "Posting Notification for requested bubble")
-    NotificationManagerCompat.from(context).safelyNotify(recipient, conversation.notificationId, builder.build(), connectedConfig)
+    NotificationManagerCompat.from(context).safelyNotify(recipient, conversation.notificationId, builder.build())
   }
 
-  private fun postRestricted(context: Context, recipient: Recipient?, id: Int, reduced: Notification?, config: ConfigurationSnapshot) {
-    val manager = NotificationManagerCompat.from(context)
-    if (reduced == null) manager.cancel(id) else manager.safelyNotify(recipient, id, reduced, config)
-  }
-
-  private fun NotificationManagerCompat.safelyNotify(
-    threadRecipient: Recipient?,
-    notificationId: Int,
-    notification: Notification,
-    connectedConfig: ConfigurationSnapshot? = null
-  ) {
-    if (connectedConfig?.isCurrent() == false || !ConnectedDeviceNotificationBridge.canPublish()) {
+  internal fun NotificationManagerCompat.safelyNotify(threadRecipient: Recipient?, notificationId: Int, notification: Notification) {
+    if (!org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBatch.canPostNow()) {
       cancel(notificationId)
       return
     }
     try {
       notify(notificationId, notification)
-      if (connectedConfig?.isCurrent() == false || !ConnectedDeviceNotificationBridge.canPublish()) {
+      if (!org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBatch.canPostNow()) {
         cancel(notificationId)
         return
       }

@@ -191,19 +191,14 @@ data class NotificationConversation(
     return NotificationPendingIntentHelper.getBroadcast(context, 0, intent, PendingIntentFlags.updateCurrent())
   }
 
-  fun getMarkAsReadIntent(context: Context, actionToken: String? = null): PendingIntent? {
+  fun getMarkAsReadIntent(context: Context): PendingIntent? {
     val intent = Intent(context, MarkReadReceiver::class.java)
       .setAction(MarkReadReceiver.CLEAR_ACTION)
       .putParcelableArrayListExtra(MarkReadReceiver.THREADS_EXTRA, arrayListOf(mostRecentNotification.thread))
       .putExtra(MarkReadReceiver.NOTIFICATION_ID_EXTRA, notificationId)
-      .bindActionGrant(actionToken)
+      .makeUniqueToPreventMerging()
 
-    return NotificationPendingIntentHelper.getBroadcast(
-      context,
-      (thread.threadId * 2).toInt(),
-      intent,
-      if (actionToken != null) PendingIntentFlags.immutable() else PendingIntentFlags.updateCurrent()
-    )
+    return NotificationPendingIntentHelper.getBroadcast(context, (thread.threadId * 2).toInt(), intent, PendingIntentFlags.updateCurrent())
   }
 
   fun getQuickReplyIntent(context: Context): PendingIntent? {
@@ -214,21 +209,16 @@ data class NotificationConversation(
     return NotificationPendingIntentHelper.getActivity(context, (thread.threadId * 2).toInt() + 1, intent, PendingIntentFlags.updateCurrent())
   }
 
-  fun getRemoteReplyIntent(context: Context, replyMethod: ReplyMethod, actionToken: String? = null): PendingIntent? {
+  fun getRemoteReplyIntent(context: Context, replyMethod: ReplyMethod): PendingIntent? {
     val intent = Intent(context, RemoteReplyReceiver::class.java)
       .setAction(RemoteReplyReceiver.REPLY_ACTION)
       .putExtra(RemoteReplyReceiver.RECIPIENT_EXTRA, recipient.id)
       .putExtra(RemoteReplyReceiver.REPLY_METHOD, replyMethod)
       .putExtra(RemoteReplyReceiver.EARLIEST_TIMESTAMP, notificationItems.first().timestamp)
       .putExtra(RemoteReplyReceiver.GROUP_STORY_ID_EXTRA, notificationItems.first().thread.groupStoryId ?: Long.MIN_VALUE)
-      .bindActionGrant(actionToken)
+      .makeUniqueToPreventMerging()
 
-    return NotificationPendingIntentHelper.getBroadcast(
-      context,
-      (thread.threadId * 2).toInt() + 1,
-      intent,
-      if (actionToken != null) PendingIntentFlags.mutable() else PendingIntentFlags.updateCurrent()
-    )
+    return NotificationPendingIntentHelper.getBroadcast(context, (thread.threadId * 2).toInt() + 1, intent, PendingIntentFlags.updateCurrent())
   }
 
   fun getTurnOffJoinedNotificationsIntent(context: Context): PendingIntent? {

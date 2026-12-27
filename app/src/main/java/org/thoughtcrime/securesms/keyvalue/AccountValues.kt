@@ -31,7 +31,6 @@ import org.thoughtcrime.securesms.crypto.ProfileKeyUtil
 import org.thoughtcrime.securesms.crypto.storage.PreKeyMetadataStore
 import org.thoughtcrime.securesms.database.SignalDatabase
 import org.thoughtcrime.securesms.dependencies.AppDependencies
-import org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBridge
 import org.thoughtcrime.securesms.jobmanager.impl.RegisteredConstraint
 import org.thoughtcrime.securesms.jobs.PreKeysSyncJob
 import org.thoughtcrime.securesms.notifications.UnregisteredNotifier
@@ -236,7 +235,7 @@ class AccountValues internal constructor(store: KeyValueStore, context: Context)
       }
       im.molly.unifiedpush.recovery.RemoteErase.onAccountChanging(aci.toString())
       org.thoughtcrime.securesms.calls.permissions.CallPermissions.onAccountRegistrationChanged()
-      ConnectedDeviceNotificationBridge.onAccountRegistrationChanged()
+      org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBridge.onAccountRegistrationChanged()
     }
     if (changed) BackupOffers.endingRequests { putString(KEY_ACI, aci.toString()) } else putString(KEY_ACI, aci.toString())
     if (changed) {
@@ -546,7 +545,7 @@ class AccountValues internal constructor(store: KeyValueStore, context: Context)
     if (previous != registered || isAciChanged) {
       im.molly.unifiedpush.recovery.RemoteRecoveryStore.onRegistrationChanging(previous, registered, isAciChanged)
       org.thoughtcrime.securesms.calls.permissions.CallPermissions.onAccountRegistrationChanged()
-      ConnectedDeviceNotificationBridge.onAccountRegistrationChanged()
+      org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBridge.onAccountRegistrationChanged()
     }
     if (previous != registered || isAciChanged) {
       BackupOffers.endingRequests { putBoolean(KEY_IS_REGISTERED, registered) }
@@ -593,7 +592,7 @@ class AccountValues internal constructor(store: KeyValueStore, context: Context)
       if (previous != value) {
         im.molly.unifiedpush.recovery.RemoteRecoveryStore.onUnauthorizedChanging(previous, value)
         org.thoughtcrime.securesms.calls.permissions.CallPermissions.onAccountRegistrationChanged()
-        ConnectedDeviceNotificationBridge.onAccountRegistrationChanged()
+        org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBridge.onAccountRegistrationChanged()
       }
       if (previous != value) {
         BackupOffers.endingRequests { putBoolean(KEY_IS_UNAUTHORIZED_RECEIVED, value) }

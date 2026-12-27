@@ -17,11 +17,9 @@ import org.thoughtcrime.securesms.database.MessageTable.MarkedMessageInfo;
 import org.thoughtcrime.securesms.database.MessageTable.SyncMessageId;
 import org.thoughtcrime.securesms.database.SignalDatabase;
 import org.thoughtcrime.securesms.dependencies.AppDependencies;
-import org.thoughtcrime.securesms.flags.CollieFlags;
 import org.thoughtcrime.securesms.jobs.CallLogEventSendJob;
 import org.thoughtcrime.securesms.jobs.MultiDeviceReadUpdateJob;
 import org.thoughtcrime.securesms.jobs.SendReadReceiptJob;
-import org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceActions;
 import org.thoughtcrime.securesms.notifications.v2.ConversationId;
 import org.thoughtcrime.securesms.service.ExportedBroadcastReceiver;
 
@@ -46,11 +44,10 @@ public class MarkReadReceiver extends ExportedBroadcastReceiver {
     final ArrayList<ConversationId> threads = intent.getParcelableArrayListExtra(THREADS_EXTRA);
 
     if (threads != null) {
-      if (CollieFlags.INSTANCE.getAndroidAuto()) {
-        ConnectedDeviceActions.markRead(context, intent, threads, goAsync());
+      if (org.thoughtcrime.securesms.flags.CollieFlags.INSTANCE.getAndroidAuto()) {
+        org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceActions.markRead(context, intent, threads, goAsync());
         return;
       }
-
       MessageNotifier notifier = AppDependencies.getMessageNotifier();
       for (ConversationId thread : threads) {
         notifier.removeStickyThread(thread);
