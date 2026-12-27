@@ -23,7 +23,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import java.security.MessageDigest
-import java.util.concurrent.atomic.AtomicInteger
 
 @RunWith(RobolectricTestRunner::class)
 @Config(manifest = Config.NONE, application = Application::class)
@@ -42,19 +41,11 @@ class OrbotHelperDetectionTest {
   @Before
   fun setup() {
     app = ApplicationProvider.getApplicationContext()
-    resetOrbotHelperSingleton()
   }
 
   @After
   fun cleanup() {
     unmockkAll()
-    resetOrbotHelperSingleton()
-  }
-
-  private fun resetOrbotHelperSingleton() {
-    val field = OrbotHelper::class.java.getDeclaredField("instance")
-    field.isAccessible = true
-    field.set(null, null)
   }
 
   @Suppress("DEPRECATION")
@@ -103,64 +94,51 @@ class OrbotHelperDetectionTest {
   }
 
   @Test
-  fun `init returns false and notifies callback when Orbot is not installed`() {
-    val notInstalledCount = AtomicInteger()
-    val helper = OrbotHelper.get(app)
-    helper.addStatusCallback(object : OrbotHelper.SimpleStatusCallback() {
-      override fun onStatusTimeout() = Unit
-      override fun onNotYetInstalled() {
-        notInstalledCount.incrementAndGet()
-      }
-    })
-
-    assertFalse(helper.init())
-    assertFalse(helper.isInstalled)
-    assertFalse(helper.supportsStatusBroadcast())
-    assertEquals(1, notInstalledCount.get())
+  fun `missing orbot cannot be started`() {
+    val helper = OrbotHelper()
+    assertFalse(helper.isInstalled(app))
+    assertFalse(helper.requestStart(app))
     assertTrue(shadowOf(app).broadcastIntents.isEmpty())
   }
 
   @Test
-  fun `init rejects Orbot signed by untrusted certificate`() {
-    installPackage(OrbotHelper.ORBOT_PACKAGE_NAME, "untrusted".toByteArray(), withStartReceiver = false)
-    val helper = OrbotHelper.get(app)
-
-    assertFalse(helper.init())
-    assertFalse(helper.isInstalled)
-    assertFalse(helper.supportsStatusBroadcast())
+  fun `untrusted orbot with a start receiver cannot be started`() {
+    installPackage(OrbotHelper.ORBOT_PACKAGE_NAME, "untrusted".toByteArray(), withStartReceiver = true)
+    val helper = OrbotHelper()
+    assertFalse(helper.isInstalled(app))
+    assertFalse(helper.requestStart(app))
     assertTrue(shadowOf(app).broadcastIntents.isEmpty())
   }
 
   @Test
-  fun `init detects Orbot 17_9_6+ without StartTorReceiver and skips start broadcast`() {
+  fun `detects Orbot 17_9_6+ without StartTorReceiver and skips start broadcast`() {
     installPackage(OrbotHelper.ORBOT_PACKAGE_NAME, "orbot-17.9.9".toByteArray(), withStartReceiver = false)
     mockkStatic(SignatureUtils::class)
     every { SignatureUtils.getSignatureHash(any(), OrbotHelper.ORBOT_PACKAGE_NAME) } returns listOf(TOR_PROJECT_SIGNING_HASH)
 
-    val helper = OrbotHelper.get(app)
+    val helper = OrbotHelper()
 
-    assertTrue(helper.init())
-    assertTrue(helper.isInstalled)
-    assertFalse(helper.supportsStatusBroadcast())
+    assertTrue(helper.isInstalled(app))
+    assertFalse(helper.requestStart(app))
     assertTrue(shadowOf(app).broadcastIntents.isEmpty())
   }
 
   @Test
-  fun `init detects legacy Orbot with StartTorReceiver and sends start broadcast`() {
+  fun `detects legacy Orbot with StartTorReceiver and sends start broadcast`() {
     installPackage(OrbotHelper.ORBOT_PACKAGE_NAME, "orbot-17.9.5".toByteArray(), withStartReceiver = true)
     mockkStatic(SignatureUtils::class)
     every { SignatureUtils.getSignatureHash(any(), OrbotHelper.ORBOT_PACKAGE_NAME) } returns listOf(TOR_PROJECT_SIGNING_HASH)
 
-    val helper = OrbotHelper.get(app)
+    val helper = OrbotHelper()
 
-    assertTrue(helper.isTrustedOrbotInstalled())
+    assertTrue(helper.isInstalled(app))
     assertTrue(shadowOf(app).broadcastIntents.isEmpty())
-    assertTrue(helper.init())
-    assertTrue(helper.isInstalled)
-    assertTrue(helper.supportsStatusBroadcast())
+    assertTrue(helper.requestStart(app))
 
+    assertTrue(shadowOf(app).getReceiversForIntent(Intent("org.torproject.android.intent.action.STATUS")).isEmpty())
     val broadcasts = shadowOf(app).broadcastIntents
     assertEquals(1, broadcasts.size)
+    assertFalse(broadcasts[0].hasExtra("org.torproject.android.intent.extra.PACKAGE_NAME"))
     assertEquals(OrbotHelper.ACTION_START, broadcasts[0].action)
     assertEquals(OrbotHelper.ORBOT_PACKAGE_NAME, broadcasts[0].component?.packageName)
     assertEquals(START_TOR_RECEIVER, broadcasts[0].component?.className)
