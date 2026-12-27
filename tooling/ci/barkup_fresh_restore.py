@@ -447,7 +447,9 @@ class Run:
         return offer, json.dumps(offer, separators=(",", ":"), sort_keys=True, ensure_ascii=False).encode()
 
     def api(self, offer, method, path, body=None, token=None):
-        context = ssl.create_default_context(cadata=ssl.DER_cert_to_PEM_cert(base64.b64decode(offer["certificate"])))
+        context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+        context.minimum_version = ssl.TLSVersion.TLSv1_2
+        context.load_verify_locations(cadata=ssl.DER_cert_to_PEM_cert(base64.b64decode(offer["certificate"])))
         connection = http.client.HTTPSConnection("barkup.invalid", 18083, context=context, timeout=10)
         connection.sock = context.wrap_socket(socket.create_connection((HOST_IP, 18083), 10),
                                               server_hostname="barkup.invalid")
