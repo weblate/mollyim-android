@@ -4,7 +4,7 @@
 The script puts itself in new user, network, mount and PID namespaces, so it needs no root and nothing it starts can
 reach another host. Inside there is only loopback and a dummy interface with one private address. All data is made up.
 
-Run with --help for required inputs. Writes summary.txt, network.txt and emulator.log to OUT/<time>/ and removes the emulator disk and all service state.
+Run with --help for required inputs. Writes summary.txt and network.txt to OUT/<time>/ and removes the emulator disk and all service state.
 Nothing secret is printed or kept: secrets stay in memory, where logcat and notifications are compared with them.
 """
 import argparse
@@ -105,6 +105,8 @@ class Scanner:
 
     TOKEN_RUN = re.compile(r"[A-Za-z0-9]{32,}")
 
+    THREADTIME = re.compile(r"^\d\d-\d\d +\d\d:\d\d:\d\d\.\d+ +\d+ +\d+ +[VDIWEFA] +[^:\n]+: ?", re.M)
+
     def __init__(self):
         self.exact = collections.defaultdict(set)
         self.compact = collections.defaultdict(set)  # compared without spaces, dashes and case
@@ -144,18 +146,20 @@ class Scanner:
 
     def scan(self, text):
         found = collections.Counter()
+        if self.compact:
+            # Android repeats the threadtime prefix on each line of a multiline message.
+            messages = self.THREADTIME.sub("", text)
+            squeezed = re.sub(r"[\s-]", "", messages).lower()
+            for kind, values in self.compact.items():
+                found[kind] += sum(value in squeezed for value in values)
         for line in text.splitlines():
             for kind, values in self.exact.items():
                 found[kind] += sum(value in line for value in values)
-            if self.compact:
-                squeezed = re.sub(r"[\s-]", "", line).lower()
-                for kind, values in self.compact.items():
-                    found[kind] += sum(value in squeezed for value in values)
             if re.search(r"Bearer\s+[A-Za-z0-9._~+/=-]{8,}", line):
                 found["bearer header"] += 1
             if self.token_hashes:
                 for run in self.TOKEN_RUN.findall(line):
-                    for start in range(min(len(run), 256) - 31):
+                    for start in range(len(run) - 31):
                         if hashlib.sha256(run[start:start + 32].encode()).hexdigest() in self.token_hashes:
                             found["device token"] += 1
         return +found
@@ -168,6 +172,9 @@ class Scanner:
         for values in self.compact.values():
             for value in values:
                 text = re.sub(r"[\s-]*".join(map(re.escape, value)), "[redacted]", text, flags=re.I)
+        # A hash-only token or a key split by log prefixes cannot be removed by literal replacement.
+        if self.scan(text):
+            return "[redacted]"
         if not unknown:
             return text
         return re.sub(r"(?=[A-Za-z0-9+/=_]*\d)[A-Za-z0-9+/=_]{24,}|\+\d{7,}", "[redacted]", text)
@@ -182,9 +189,14 @@ def scanner_self_test():
     scanner.token_hashes.add(hashlib.sha256(token.encode()).hexdigest())
     spaced = " ".join(key.upper()[i:i + 4] for i in range(0, 64, 4))
     displayed = "-".join(["AB=#"] * 16)
-    for variant in (key, spaced, displayed):
+    for variant in (key, spaced, displayed, displayed.replace("-", "\n")):
         require(scanner.scan(variant) == {"recovery key": 1}, "scanner missed a recovery key format")
         require(scanner.redact(variant) == "[redacted]", "redaction missed a recovery key format")
+    require(scanner.scan("x" * 225 + token) == {"device token": 1}, "scanner missed a late device token")
+    logged = "\n".join(["12-27 08:04:03.123  1001  2002 I Restore : AB=#"] * 16)
+    require(scanner.scan(logged) == {"recovery key": 1}, "scanner missed a multiline logcat key")
+    require(scanner.redact(logged) == "[redacted]", "redaction missed a multiline logcat key")
+    require(scanner.redact(token + ".invalid") == "[redacted]", "redaction missed a hash-only device token")
     planted = (f"key {spaced}\nqr=PlantedQrToken0123456789abcdefgh\nbody: planted synthetic message\n"
                f"to 15555550123\nraw{token}tail\nAuthorization: Bearer abcdefgh12345678\n")
     found = scanner.scan(planted)
@@ -560,10 +572,10 @@ class Run:
                    "-partition-size", "6144", "-camera-back", "none", "-camera-front", "none", "-no-metrics",
                    "-dns-server", HOST_IP]
         started = time.monotonic()
-        self.emulator = self.spawn(command, self.out / "emulator.log")
+        self.emulator = self.spawn(command, self.state / "emulator.log")
 
         def booted():
-            require(self.emulator.poll() is None, "the emulator exited; see emulator.log")
+            require(self.emulator.poll() is None, "the emulator exited before boot completed")
             return self.shell("getprop sys.boot_completed", check=False, timeout=15) == "1"
         wait_for(booted, "Android to boot", 600, 2)
         self.note(f"emulator booted in {time.monotonic() - started:.0f} s as {SERIAL} on private adb port {ADB_PORT}")
@@ -746,20 +758,13 @@ class Run:
                   f"skipped {result['skipped']}{', process crashed' if result['crashed'] else ''} -> "
                   f"{'PASS' if ok else 'FAIL'}")
         if not ok:
-            detail = re.findall(r"^(?:INSTRUMENTATION_STATUS: stack=|INSTRUMENTATION_RESULT: |Error).*"
-                                r"(?:\n\s*at .*|\n.*){0,12}", output, re.M)
-            text = self.scanner.redact("\n".join(detail)[:4000], unknown=True)
-            if result["crashed"]:
-                # Keep only exception types and stack locations, never exception messages or intent extras.
-                frames = re.findall(r" E AndroidRuntime\s*:\s+(?:Caused by: )?((?:at )?[\w.$]+(?:Exception|Error|\([\w.]+:\d+\)))",
-                                    self.logcat_data.decode("utf-8", "replace"))
-                text += "\n" + "\n".join(frames[-60:])
-            (self.out / f"failure-{method}.txt").write_text(text + "\n")
+            # The seed can fail before its secrets are known. Retain only the phase and counts above.
+            self.remember_tokens()
             if problem:
                 raise Failed(f"{method}: {problem}")
             require(result["run"] > 0, f"{method}: am instrument ran 0 tests")
             require(not result["skipped"], f"{method}: a test was skipped")
-            raise PhaseFailed(f"{method} failed; see failure-{method}.txt")
+            raise PhaseFailed(f"{method} failed")
 
     def phases(self):
         failures = []
@@ -878,9 +883,12 @@ class Run:
         require("Notification" in notifications, "dumpsys notification gave nothing")
         self.remember_tokens()
         sources = {"logcat": logcat, "notifications": notifications, "instrumentation output": "\n".join(self.outputs)}
+        sources["emulator console"] = (self.state / "emulator.log").read_text("utf-8", "replace")
         sources["Pack console"] = (self.state / "pack.log").read_text("utf-8", "replace")
         logs = self.state / "data/collie-pack"
-        sources["Pack and Barkup logs"] = "\n".join(p.read_text("utf-8", "replace") for p in logs.rglob("*.log"))
+        log_files = list(logs.rglob("*.log"))
+        require(any(p.name == "barkup.log" and p.stat().st_size for p in log_files), "no Barkup log captured")
+        sources["Pack and Barkup logs"] = "\n".join(p.read_text("utf-8", "replace") for p in log_files)
         bad = {name: dict(found) for name, text in sources.items() if (found := self.scanner.scan(text))}
         self.note(f"privacy scan: {logcat.count(chr(10))} logcat lines, {len(notifications.splitlines())} notification "
                   f"dump lines; secrets found: {bad or 'none'}")
@@ -901,7 +909,10 @@ class Run:
         lines += [f"Destinations outside the private networks the emulator sent to ({self.captured_lines} packets seen;"
                   " none can leave the namespace):"]
         lines += [f"  {count} {name}" for name, count in sorted(self.outside.items())] or ["  none"]
-        (self.out / "network.txt").write_text(self.scanner.redact("\n".join(lines)) + "\n")
+        self.remember_tokens()
+        report = "\n".join(lines)
+        require(not self.scanner.scan(report), "a secret reached the network report")
+        (self.out / "network.txt").write_text(report + "\n")
 
     def cleanup(self):
         def step(action, name):
@@ -910,7 +921,8 @@ class Run:
             except Exception as error:  # every step must get its turn
                 self.note(f"cleanup: {name}: {type(error).__name__} {error}")
 
-        step(self.write_network, "network record")
+        if not (self.out / "network.txt").exists():
+            step(self.write_network, "network record")
         step(lambda: self.stop_process(self.capture, "tcpdump", 5), "tcpdump")
         step(lambda: self.stop_process(self.logcat, "logcat", 5), "logcat")
 
@@ -979,6 +991,8 @@ class Run:
         self.prepare_restart_checks()
         self.check_after_restart()
         self.check_privacy()
+        self.write_network()
+        require((self.out / "network.txt").stat().st_size > 0, "missing network report")
         require(not failures, ", ".join(failures))
 
 
