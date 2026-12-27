@@ -31,6 +31,7 @@ class CollieFlagsTest {
       CollieFlags.smartChatTabs,
       CollieFlags.criteriaRuleBuilder,
       CollieFlags.textFilters,
+      CollieFlags.textOnlyMode,
       CollieFlags.stillStickerPackImport,
       CollieFlags.deletedMessageCleanup,
       CollieFlags.backupMediaSelection,

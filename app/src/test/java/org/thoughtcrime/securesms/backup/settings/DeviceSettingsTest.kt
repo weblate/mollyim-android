@@ -53,6 +53,7 @@ class DeviceSettingsTest {
     SignalStore.testInject(SignalStore(context, KeyValueStore(MockKeyValuePersistentStorage.withDataSet(KeyValueDataSet()), DirectExecutor())))
     mockkObject(CollieFlags)
     every { CollieFlags.eventRetention } returns false
+    every { CollieFlags.textOnlyMode } returns false
     every { CollieFlags.callSafety } returns false
     every { CollieFlags.inlineTranslation } returns false
   }

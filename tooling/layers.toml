@@ -691,7 +691,7 @@ flag = "expandedMessageReactions"
 [layers.text-only-mode]
 kind = "feature"
 about = "Per-chat, device-local text-only and media-restriction mode"
-edition = "beta"
+edition = "stable"
 flag = "textOnlyMode"
 
 [layers.remote-recovery]

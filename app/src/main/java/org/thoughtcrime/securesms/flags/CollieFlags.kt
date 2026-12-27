@@ -178,9 +178,9 @@ object CollieFlags {
   val isolatedImageThumbnails: Boolean
     get() = true
 
-  /** Gates per-chat, device-local text-only and media-restriction mode in TrailBlazer Beta. */
+  /** Offers opt-in, device-local text-only mode per chat in both editions. */
   val textOnlyMode: Boolean
-    get() = BuildConfig.TRAILBLAZER_BETA
+    get() = true
 
   /**
    * Gates creating or switching to a second account in TrailBlazer Beta. The account-storage groundwork behind it
