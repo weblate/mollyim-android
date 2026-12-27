@@ -34,7 +34,7 @@
     <string name="RemoteRecoverySettings__remove_confirm_title">Удалить сопряжение?</string>
     <string name="RemoteRecoverySettings__remove_confirm_body">Компьютер больше не сможет блокировать Collie или стирать его данные на этом телефоне.</string>
     <string name="RemoteRecoverySettings__remove_confirm_action">Удалить</string>
-    <string name="RemoteRecoverySettings__delivery_note">Команды приходят, когда телефон в сети. Collie Pack показывает, что команда отправлена, но не подтверждает её выполнение на телефоне. Отменённое стирание всё равно может выполниться в течение примерно 6 часов, если уже было отправлено.</string>
+    <string name="RemoteRecoverySettings__delivery_note">Команды приходят, когда телефон в сети. Collie Pack подтверждает отправку, а не выполнение; отменённое стирание всё равно может выполниться в течение примерно 6 часов, если уже было отправлено.</string>
     <string name="RemoteRecoverySettings__scan_instructions">Отсканируйте код из раздела «Удалённая блокировка и стирание» в Collie Pack.</string>
     <string name="RemoteRecoverySettings__error_no_push">Сначала настройте push-уведомления в Collie.</string>
     <string name="RemoteRecoverySettings__error_no_account">Сначала зарегистрируйте или привяжите Signal на этом телефоне.</string>

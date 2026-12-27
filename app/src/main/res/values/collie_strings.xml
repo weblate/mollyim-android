@@ -14,6 +14,9 @@
     <string name="UnifiedPushSettingsFragment__remove_relay_access_title">Remove relay access</string>
     <string name="UnifiedPushSettingsFragment__remove_relay_access_summary">Use Linked devices on your primary phone</string>
     <string name="UnifiedPushSettingsFragment__remove_relay_access_message">Switch delivery to WebSocket first. On your primary phone, open Settings &gt; Linked devices and unlink the relay to revoke its access.</string>
+    <string name="UnifiedPushSettingsFragment__remove_relay_access_primary_message">This switches delivery to WebSocket and opens Linked devices, where you can unlink the relay to revoke its Signal access.</string>
+    <string name="UnifiedPushSettingsFragment__remove_relay_access_primary_confirm">Switch to WebSocket</string>
+    <string name="UnifiedPushSettingsFragment__remove_relay_access_unavailable_message">To revoke the relay’s Signal access, switch delivery to WebSocket in Notifications settings, then open Settings &gt; Linked devices on your primary phone and unlink the relay.</string>
     <string name="UnifiedPushSettingsFragment__remove_relay_access_linked_message">To revoke the relay’s Signal access, open Settings &gt; Linked devices on your primary phone and unlink the relay.\n\nClearing local relay setup only removes the saved relay state on this linked device, switches delivery to WebSocket if needed, and lets you pair again with a fresh QR code.</string>
     <string name="UnifiedPushSettingsFragment__remove_relay_access_linked_confirm">Clear local setup</string>
     <string name="UnifiedPushSettingsFragment__remove_relay_access_linked_done">Local relay setup cleared. You can now pair with a fresh QR code.</string>

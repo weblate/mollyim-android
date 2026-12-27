@@ -33,11 +33,13 @@ import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import org.signal.storage.keyvalue.KeyValuePersistenceException
+import org.thoughtcrime.securesms.ApplicationContext
 import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.thoughtcrime.securesms.jobs.UnifiedPushHealthJob
 import org.thoughtcrime.securesms.jobs.UnifiedPushRefreshJob
 import org.thoughtcrime.securesms.keyvalue.SettingsValues.ForceWebsocketMode
+import org.thoughtcrime.securesms.keyvalue.SettingsValues.NotificationDeliveryMethod
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.keyvalue.UnifiedPushValues
 import org.thoughtcrime.securesms.service.KeyCachingService
@@ -339,6 +341,10 @@ class UnifiedPushSettingsViewModel(private val application: Application) : ViewM
       encryptedEnrollment = pairing != null || controlRead?.key != null || receiverJson != null,
       awaitingPushConfirmation = awaitingV3 || awaitingV4,
       canResetLinkedRelayLocally = canResetLinkedRelayLocally,
+      canOpenLinkedDevices = SignalStore.account.isPrimaryDevice &&
+        SignalStore.account.isRegistered &&
+        !SignalStore.account.isUnauthorizedReceived &&
+        !SignalStore.misc.isClientDeprecated,
       pushFallback = values.health.fallback,
       pushTestResult = PushHealth.Hop.fromCode(values.health.lastResult),
       pushTestResultAt = values.health.lastResultAt,
@@ -451,6 +457,22 @@ class UnifiedPushSettingsViewModel(private val application: Application) : ViewM
       Toast.makeText(application, R.string.UnifiedPushSettingsFragment__control_state_reset_failed, Toast.LENGTH_LONG).show()
     }
     refresh()
+  }
+
+  /** Switches delivery away from UnifiedPush to WebSocket so the relay can be unlinked without re-registering. */
+  internal fun switchDeliveryToWebSocket(): Boolean {
+    if (pairingBusy || resetInProgress || KeyCachingService.isLocked()) return false
+    val switched = synchronized(UnifiedPushLifecycle.monitor) {
+      if (KeyCachingService.isLocked()) return@synchronized false
+      LockedPushState.revokeV4PairingConfirmationForUserChoice(application)
+      SignalStore.settings.preferredNotificationMethod = NotificationDeliveryMethod.WEBSOCKET
+      SignalStore.uiHints.setHasPromptedOptimizeDoze(false)
+      ApplicationContext.getInstance(application).updatePushNotificationServices()
+      AppDependencies.resetNetwork(true)
+      true
+    }
+    if (switched) refresh()
+    return switched
   }
 
   /** Clears stale local v4 receiver and relay state on a linked device so a fresh `add_receiver` QR can pair cleanly. */

@@ -33,6 +33,8 @@ import org.thoughtcrime.securesms.components.settings.conversation.shared.BlockA
 import org.thoughtcrime.securesms.components.settings.conversation.shared.CallBarState
 import org.thoughtcrime.securesms.components.settings.conversation.shared.SharedMediaLoader
 import org.thoughtcrime.securesms.components.settings.conversation.shared.toConversationSettingsAction
+import org.thoughtcrime.securesms.flags.CollieFlags
+import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.recipients.Recipient
 
 /**
@@ -346,6 +348,11 @@ class IndividualSettingsViewModel(
         isCallingDisabled = callBar.isCallingDisabled
       ),
       disappearingMessagesLifespan = recipient.expiresInSeconds,
+      localDisappearingMessagesLifespan = if (CollieFlags.localDisappearingMessages) {
+        SignalStore.settings.getLocalExpireTimerOverride(recipient.id.toLong())
+      } else {
+        0
+      },
       canModifyBlockedState = !recipient.isSelf && repository.isBlockable(recipient),
       contactLinkState = when {
         recipient.isSelf || recipient.isReleaseNotes || recipient.isBlocked -> ContactLinkState.NONE

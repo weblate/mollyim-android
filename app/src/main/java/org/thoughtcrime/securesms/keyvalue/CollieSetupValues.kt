@@ -6,6 +6,7 @@ package org.thoughtcrime.securesms.keyvalue
 
 import org.signal.storage.keyvalue.KeyValueStore
 import org.signal.storage.keyvalue.SignalStoreValues
+import org.signal.storage.keyvalue.booleanValue
 import org.signal.storage.keyvalue.longValue
 import org.signal.storage.keyvalue.stringValue
 import org.thoughtcrime.securesms.dependencies.AppDependencies
@@ -30,6 +31,7 @@ class CollieSetupValues(store: KeyValueStore) : SignalStoreValues(store) {
     private const val NOTES_PENDING_SINCE = "collie.whats_new.pending_since"
     private const val RELEASE_ACTION_DONE_ID = "collie.whats_new.action_done_id"
     private const val SNOOZED_PREFIX = "collie.setup.banner_snoozed_until."
+    private const val NOTIFICATION_PRIVACY_CHOSEN = "collie.setup.notification_privacy_chosen"
   }
 
   /** A new install has nothing to catch up on: its first notes are the ones already bundled. */
@@ -37,6 +39,7 @@ class CollieSetupValues(store: KeyValueStore) : SignalStoreValues(store) {
     val edition = CollieReleaseNotes.edition(ProjectLogRepository.load(AppDependencies.application).current.highlightsId)
     notesSeenId = edition?.id
     releaseActionDoneId = edition?.id
+    notificationPrivacyChosen = false
   }
 
   override val keysToIncludeInBackup: List<String> = emptyList()
@@ -73,4 +76,10 @@ class CollieSetupValues(store: KeyValueStore) : SignalStoreValues(store) {
   fun snoozeBanner(problem: Problem, untilMs: Long) {
     putLong(SNOOZED_PREFIX + problem.name, untilMs)
   }
+
+  /**
+   * Whether the person has confirmed what notifications show on this phone. Defaults to true when absent so existing
+   * installs that already completed setup are not re-prompted; [onFirstEverAppLaunch] sets it to false for new installs.
+   */
+  var notificationPrivacyChosen: Boolean by booleanValue(NOTIFICATION_PRIVACY_CHOSEN, true)
 }

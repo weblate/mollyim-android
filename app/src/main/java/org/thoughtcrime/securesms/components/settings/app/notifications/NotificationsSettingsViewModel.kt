@@ -126,6 +126,13 @@ class NotificationsSettingsViewModel : ViewModel(), RecipientForeverObserver {
 
   fun setMessageNotificationPrivacy(preference: String) {
     SignalStore.settings.messageNotificationsPrivacy = NotificationPrivacyPreference(preference)
+    SignalStore.collieSetup.notificationPrivacyChosen = true
+    org.thoughtcrime.securesms.main.setup.SetupStatusRepository.refresh()
+    refresh()
+  }
+
+  fun setRedactNotificationMentions(enabled: Boolean) {
+    SignalStore.settings.redactNotificationMentions = enabled
     refresh()
   }
 
@@ -234,6 +241,7 @@ class NotificationsSettingsViewModel : ViewModel(), RecipientForeverObserver {
     setMessageNotificationsSound(Settings.System.DEFAULT_NOTIFICATION_URI)
     SignalStore.settings.isMessageNotificationsInChatSoundsEnabled = true
     SignalStore.settings.messageNotificationsPrivacy = NotificationPrivacyPreference("all")
+    SignalStore.settings.redactNotificationMentions = false
     SignalStore.settings.allowCallsWhileMuted = false
     SignalStore.settings.allowMentionsWhileMuted = true
     SignalStore.settings.allowRepliesWhileMuted = true
@@ -276,6 +284,7 @@ class NotificationsSettingsViewModel : ViewModel(), RecipientForeverObserver {
         inChatSoundsEnabled = SignalStore.settings.isMessageNotificationsInChatSoundsEnabled,
         repeatAlerts = SignalStore.settings.messageNotificationsRepeatAlerts,
         messagePrivacy = SignalStore.settings.messageNotificationsPrivacy.toString(),
+        redactNotificationMentions = SignalStore.settings.redactNotificationMentions,
         priority = SignalStore.settings.messageNotificationPriority,
         troubleshootReason = if (calculateSlowNotifications) {
           NotificationsSettingsRepository.getTroubleshootReason()

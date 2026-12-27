@@ -84,6 +84,7 @@ fun NoteToSelfSettingsScreen(
     item {
       DisappearingMessagesRow(
         lifespanSeconds = state.disappearingMessagesLifespan,
+        localLifespanSeconds = state.localDisappearingMessagesLifespan,
         enabled = !state.isDeprecatedOrUnregistered,
         onClick = { onEvent(IndividualSettingsEvent.DisappearingMessagesClicked) }
       )

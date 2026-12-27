@@ -22,6 +22,7 @@ import org.thoughtcrime.securesms.R;
 import org.thoughtcrime.securesms.avatar.view.AvatarView;
 import org.thoughtcrime.securesms.badges.BadgeImageView;
 import org.thoughtcrime.securesms.database.model.StoryViewState;
+import org.thoughtcrime.securesms.keyvalue.SignalStore;
 import org.thoughtcrime.securesms.recipients.Recipient;
 import org.signal.core.util.DrawableUtil;
 import org.signal.core.ui.util.ExpirationUtil;
@@ -94,8 +95,21 @@ public class ConversationTitleView extends ConstraintLayout {
   public void showExpiring(@NonNull Recipient recipient) {
     isSelf = recipient.isSelf();
 
-    expirationBadgeTime.setText(ExpirationUtil.getExpirationAbbreviatedDisplayValue(getContext(), recipient.getExpiresInSeconds()));
-    expirationBadgeTime.setContentDescription(ExpirationUtil.getExpirationDisplayValue(getContext(), recipient.getExpiresInSeconds()));
+    int sharedSeconds = recipient.getExpiresInSeconds();
+    int localSeconds  = SignalStore.settings().getLocalExpireTimerOverride(recipient.getId().toLong());
+    int effective     = LocalDisappearingMessages.effectiveTimerSeconds(sharedSeconds, localSeconds);
+    boolean isLocal   = LocalDisappearingMessages.isLocalCapActive(sharedSeconds, localSeconds);
+
+    String abbreviated = ExpirationUtil.getExpirationAbbreviatedDisplayValue(getContext(), effective);
+    String full        = ExpirationUtil.getExpirationDisplayValue(getContext(), effective);
+
+    if (isLocal) {
+      expirationBadgeTime.setText(getContext().getString(R.string.ConversationTitleView__local_disappearing_badge, abbreviated));
+      expirationBadgeTime.setContentDescription(getContext().getString(R.string.ConversationTitleView__local_disappearing_content_description, full));
+    } else {
+      expirationBadgeTime.setText(abbreviated);
+      expirationBadgeTime.setContentDescription(full);
+    }
     expirationBadgeContainer.setVisibility(View.VISIBLE);
     updateSubtitleVisibility();
   }

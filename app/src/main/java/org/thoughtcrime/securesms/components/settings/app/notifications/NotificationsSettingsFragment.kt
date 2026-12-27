@@ -408,6 +408,10 @@ open class DefaultNotificationsSettingsCallbacks(
     viewModel.setMessageNotificationPrivacy(selection)
   }
 
+  override fun setRedactNotificationMentions(enabled: Boolean) {
+    viewModel.setRedactNotificationMentions(enabled)
+  }
+
   override fun onTroubleshootNotificationsClick() {
     if (viewModel.state.value.messageNotificationsState.troubleshootReason == NotificationsSettingsRepository.TroubleshootReason.DATA_SAVER) {
       DataSaverNotificationBottomSheet.show(activity.supportFragmentManager)
@@ -544,6 +548,7 @@ interface NotificationsSettingsCallbacks {
   fun setMessageNotificationInChatSoundsEnabled(enabled: Boolean) = Unit
   fun setMessageRepeatAlerts(selection: String) = Unit
   fun setMessageNotificationPrivacy(selection: String) = Unit
+  fun setRedactNotificationMentions(enabled: Boolean) = Unit
   fun onTroubleshootNotificationsClick() = Unit
   fun launchNotificationPriorityIntent() = Unit
   fun setMessageNotificationPriority(selection: String) = Unit
@@ -636,16 +641,7 @@ fun NotificationsSettingsScreen(
         )
       }
 
-      item {
-        Rows.RadioListRow(
-          text = stringResource(AppSettingsR.string.preferences_notifications__show),
-          labels = stringArrayResource(AppSettingsR.array.pref_notification_privacy_entries),
-          values = stringArrayResource(AppSettingsR.array.pref_notification_privacy_values),
-          selectedValue = state.messageNotificationsState.messagePrivacy,
-          enabled = state.messageNotificationsState.notificationsEnabled,
-          onSelected = callbacks::setMessageNotificationPrivacy
-        )
-      }
+      notificationPrivacyItems(state.messageNotificationsState, callbacks)
 
       item {
         Rows.TextRow(

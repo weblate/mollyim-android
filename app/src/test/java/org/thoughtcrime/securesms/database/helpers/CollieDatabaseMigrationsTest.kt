@@ -92,7 +92,7 @@ class CollieDatabaseMigrationsTest {
   @Test
   fun signalDatabaseVersionStaysAlignedWithUpstream342() {
     assertThat(SignalDatabaseMigrations.DATABASE_VERSION).isEqualTo(342)
-    assertThat(CollieDatabaseMigrations.DATABASE_VERSION).isEqualTo(5)
+    assertThat(CollieDatabaseMigrations.DATABASE_VERSION).isEqualTo(6)
   }
 
   @Test
@@ -104,10 +104,16 @@ class CollieDatabaseMigrationsTest {
     assertThat(SqlUtil.getAllColumns(db, MessageTable.TABLE_NAME)).containsAll(
       MessageTable.SOURCE_KIND,
       MessageTable.SOURCE_DEVICE_ID,
-      MessageTable.LOCAL_EVENT_EXPIRES_AT
+      MessageTable.LOCAL_EVENT_EXPIRES_AT,
+      MessageTable.LOCAL_EXPIRES_IN,
+      MessageTable.LOCAL_EXPIRE_STARTED
     )
     assertThat(hasLocalEventExpiryIndex(db)).isTrue()
-    assertThat(db.getIndexes().map { it.name }).containsAll(MessageTable.INDEX_SHARED_LINK_DATE, MessageTable.INDEX_THREAD_SHARED_LINK_DATE)
+    assertThat(db.getIndexes().map { it.name }).containsAll(
+      MessageTable.INDEX_SHARED_LINK_DATE,
+      MessageTable.INDEX_THREAD_SHARED_LINK_DATE,
+      MessageTable.INDEX_LOCAL_MESSAGE_EXPIRY
+    )
   }
 
   @Test

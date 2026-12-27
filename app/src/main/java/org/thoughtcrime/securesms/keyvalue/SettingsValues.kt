@@ -77,6 +77,7 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
     const val MESSAGE_IN_CHAT_SOUNDS_ENABLED = "settings.message.in.chats.sounds.enabled"
     const val MESSAGE_REPEAT_ALERTS = "settings.message.repeat.alerts"
     const val MESSAGE_NOTIFICATION_PRIVACY = "settings.message.notification.privacy"
+    const val REDACT_NOTIFICATION_MENTIONS = "collie.notifications.redact_mentions_in_message_only"
     const val MESSAGE_NOTIFICATION_REACTION = "settings.message.notification.reaction"
     const val MESSAGE_NOTIFICATION_MUTED_CALLS = "settings.message.notifications.muted.call"
     const val MESSAGE_NOTIFICATION_MUTED_MENTIONS = "settings.message.notifications.muted.mentions"
@@ -100,6 +101,7 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
     private const val SWIPE_TO_REPLY_TOWARD_START = "settings.swipeToReplyTowardStart"
     private const val THREAD_TRIM_SYNC_TO_LINKED_DEVICES = "settings.storage.syncThreadTrimDeletes"
     private const val EXPIRE_TIMER_NOTICES = "settings.storage.expire_timer_notices"
+    private const val CHAT_LOCAL_EXPIRE_TIMER = "collie.chat.local_expire_timer"
     private const val CHAT_TEXT_ONLY_MODE = "collie.chat.text_only_mode"
     private const val PASSPHRASE_TIMEOUT_ENABLED = "settings.passphrase.timeout.enabled"
     private const val PASSPHRASE_TIMEOUT = "settings.passphrase.timeout"
@@ -145,6 +147,9 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
   }
 
   public override fun onFirstEverAppLaunch() {
+    if (!store.containsKey(MESSAGE_NOTIFICATION_PRIVACY)) {
+      messageNotificationsPrivacy = NotificationPrivacyPreference("all")
+    }
     if (!store.containsKey(LINK_PREVIEWS)) {
       isLinkPreviewsEnabled = true
     }
@@ -278,6 +283,27 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
     val key = "$CHAT_TEXT_ONLY_MODE.$recipientId"
     if (enabled) {
       putBoolean(key, true)
+    } else {
+      store.beginWrite().remove(key).commit()
+    }
+  }
+
+  /**
+   * Returns the per-chat device-local disappearing message cap in seconds, or 0 when unset.
+   */
+  fun getLocalExpireTimerOverride(recipientId: Long): Int {
+    if (recipientId <= 0L) return 0
+    return getInteger("$CHAT_LOCAL_EXPIRE_TIMER.$recipientId", 0).coerceAtLeast(0)
+  }
+
+  /**
+   * Persists a per-chat device-local disappearing message cap in seconds, or clears it when [seconds] <= 0.
+   */
+  fun setLocalExpireTimerOverride(recipientId: Long, seconds: Int) {
+    if (recipientId <= 0L) return
+    val key = "$CHAT_LOCAL_EXPIRE_TIMER.$recipientId"
+    if (seconds > 0) {
+      putInteger(key, seconds)
     } else {
       store.beginWrite().remove(key).commit()
     }
@@ -491,10 +517,16 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
   var messageNotificationPriority: Int by integerValue(MESSAGE_NOTIFICATION_PRIORITY, NotificationCompat.PRIORITY_HIGH)
 
   var messageNotificationsPrivacy: NotificationPrivacyPreference
-    get() = NotificationPrivacyPreference(getString(MESSAGE_NOTIFICATION_PRIVACY, "none"))
+    get() {
+      val raw = getString(MESSAGE_NOTIFICATION_PRIVACY, "none")
+      val effective = if (raw == "message" && !CollieFlags.notificationMessageOnly) "none" else raw
+      return NotificationPrivacyPreference(effective)
+    }
     set(value) {
       putString(MESSAGE_NOTIFICATION_PRIVACY, value.toString())
     }
+
+  var redactNotificationMentions: Boolean by booleanValue(REDACT_NOTIFICATION_MENTIONS, false)
 
   var reactionNotifications: Boolean by booleanValue(MESSAGE_NOTIFICATION_REACTION, true)
 
@@ -819,7 +851,9 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
       writer.putInteger(MESSAGE_REPEAT_ALERTS, LegacySharedPrefs.getIntegerFromString(context, "pref_repeat_alerts", 0))
     }
     if (!store.containsKey(MESSAGE_NOTIFICATION_PRIVACY)) {
-      writer.putString(MESSAGE_NOTIFICATION_PRIVACY, LegacySharedPrefs.getString(context, "pref_notification_privacy", "none"))
+      LegacySharedPrefs.getString(context, "pref_notification_privacy", "").takeIf { it.isNotEmpty() }?.let {
+        writer.putString(MESSAGE_NOTIFICATION_PRIVACY, it)
+      }
     }
     if (!store.containsKey(CALL_NOTIFICATIONS_ENABLED)) {
       writer.putBoolean(CALL_NOTIFICATIONS_ENABLED, LegacySharedPrefs.getBoolean(context, "pref_call_notifications", true))

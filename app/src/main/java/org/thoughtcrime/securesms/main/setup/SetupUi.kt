@@ -49,7 +49,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.max
 import im.molly.unifiedpush.health.PushHealth
 import org.signal.core.ui.compose.SignalIcons
+import org.signal.appsettings.R as AppSettingsR
 import org.thoughtcrime.securesms.R
+import org.thoughtcrime.securesms.preferences.widgets.NotificationPrivacyPreference
 import org.thoughtcrime.securesms.banner.ui.compose.Action
 import org.thoughtcrime.securesms.banner.ui.compose.DefaultBanner
 import org.thoughtcrime.securesms.banner.ui.compose.Importance
@@ -383,6 +385,7 @@ private fun StatusMark(status: ItemStatus) {
 
 private fun titleOf(item: SetupItem): Int = when (item) {
   SetupItem.NOTIFICATIONS -> R.string.CollieSetup__notifications_title
+  SetupItem.NOTIFICATION_PRIVACY -> R.string.CollieSetup__notification_privacy_title
   SetupItem.DELIVERY -> R.string.CollieSetup__delivery_title
   SetupItem.BATTERY -> R.string.CollieSetup__battery_title
   SetupItem.UPDATE_CHECKS -> R.string.CollieSetup__updates_title
@@ -398,6 +401,11 @@ private fun descriptionOf(row: SetupRow, details: SetupStatusRepository.Details)
       ItemStatus.DONE, ItemStatus.FAILING -> null
       ItemStatus.TODO -> stringResource(R.string.CollieSetup__notifications_todo)
       ItemStatus.SKIPPED -> stringResource(R.string.CollieSetup__notifications_skipped)
+    }
+    SetupItem.NOTIFICATION_PRIVACY -> when (row.status) {
+      ItemStatus.TODO -> stringResource(R.string.CollieSetup__notification_privacy_todo)
+      ItemStatus.SKIPPED -> stringResource(R.string.CollieSetup__notification_privacy_skipped, notificationPrivacyLabel(details.notificationPrivacy))
+      ItemStatus.DONE, ItemStatus.FAILING -> notificationPrivacyLabel(details.notificationPrivacy)
     }
     SetupItem.DELIVERY -> when (details.delivery) {
       Delivery.GOOGLE -> stringResource(R.string.CollieSetup__delivery_google)
@@ -429,6 +437,14 @@ private fun descriptionOf(row: SetupRow, details: SetupStatusRepository.Details)
       ItemStatus.SKIPPED -> stringResource(R.string.CollieSetup__backups_skipped)
     }
   }
+}
+
+@Composable
+private fun notificationPrivacyLabel(privacy: NotificationPrivacyPreference): String = when {
+  privacy.isDisplayContact && privacy.isDisplayMessage -> stringResource(AppSettingsR.string.arrays__name_and_message)
+  privacy.isDisplayContact -> stringResource(AppSettingsR.string.arrays__name_only)
+  privacy.isDisplayMessage -> stringResource(R.string.CollieNotificationPrivacy__message_only)
+  else -> stringResource(AppSettingsR.string.arrays__no_name_or_message)
 }
 
 private fun relativeTime(timeMs: Long): String {

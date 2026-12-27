@@ -1,22 +1,14 @@
 package org.thoughtcrime.securesms.net;
 
-import android.app.Application;
 import android.content.Context;
-import android.content.Intent;
-import android.os.Handler;
-import android.os.Looper;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.webkit.ProxyConfig;
 import androidx.webkit.ProxyController;
 import androidx.webkit.WebViewFeature;
 
-import org.signal.core.util.AppForegroundObserver;
 import org.signal.core.util.WebViewProxyGate;
 import org.signal.core.util.eventbus.EventBus;
-import org.signal.core.util.logging.Log;
-import org.thoughtcrime.securesms.R;
 import org.thoughtcrime.securesms.backup.v2.barkup.BarkupNetworkPolicy;
 import org.thoughtcrime.securesms.dependencies.AppDependencies;
 import org.thoughtcrime.securesms.events.NetworkAvailableEvent;
@@ -28,14 +20,11 @@ import info.guardianproject.netcipher.proxy.OrbotHelper;
 
 public class NetworkManager {
 
-  private static final String TAG = Log.tag(NetworkManager.class);
-
-  private final Application application;
+  private final Context application;
   private final OrbotHelper orbotHelper;
 
   private static final Object ORBOT_LOCK = new Object();
   private static final Object POLICY_LOCK = new Object();
-  private static OrbotStatusCallback orbotStatusCallback;
   private static ProxyType proxyType = ProxyType.NONE;
   private static String proxySocksHost = SocksProxy.LOCAL_HOST;
   private static int proxySocksPort = SocksProxy.INVALID_PORT;
@@ -46,7 +35,6 @@ public class NetworkManager {
 
   static void resetForTesting() {
     synchronized (POLICY_LOCK) {
-      orbotStatusCallback = null;
       proxyType = ProxyType.NONE;
       proxySocksHost = SocksProxy.LOCAL_HOST;
       proxySocksPort = SocksProxy.INVALID_PORT;
@@ -59,15 +47,14 @@ public class NetworkManager {
 
   public enum ProxyApplyResult { APPLIED, UNCHANGED, SUPERSEDED }
 
-  private NetworkManager(@NonNull Application application,
-                         @NonNull OrbotHelper orbotHelper) {
+  NetworkManager(@NonNull Context application, @NonNull OrbotHelper orbotHelper) {
     this.application    = application;
     this.orbotHelper    = orbotHelper;
   }
 
   @NonNull
   public static NetworkManager create(@NonNull Context context) {
-    return new NetworkManager(AppDependencies.getApplication(), OrbotHelper.get(context));
+    return new NetworkManager(context.getApplicationContext(), new OrbotHelper());
   }
 
   public void setNetworkEnabled(boolean enabled) {
@@ -86,33 +73,19 @@ public class NetworkManager {
   }
 
   public boolean isOrbotAvailable() {
-    return orbotHelper.init();
+    return orbotHelper.isInstalled(application);
   }
 
   public void setProxyChoice(ProxyType type) {
     synchronized (ORBOT_LOCK) {
-      OrbotStatusCallback previous;
-      OrbotStatusCallback callback = type == ProxyType.ORBOT ? new OrbotStatusCallback() : null;
+      boolean trustedOrbot = type == ProxyType.ORBOT && isOrbotAvailable();
       synchronized (POLICY_LOCK) {
         proxyChoiceRevision++;
-        previous = orbotStatusCallback;
-        orbotStatusCallback = callback;
-        proxyOrbotPort = SocksProxy.INVALID_PORT;
+        proxyOrbotPort = trustedOrbot ? OrbotHelper.DEFAULT_PROXY_SOCKS_PORT : SocksProxy.INVALID_PORT;
         proxyType = type;
       }
-      if (previous != null) previous.remove();
-      if (callback != null && isOrbotAvailable()) {
-        if (!callback.isCurrent()) {
-          callback.remove();
-          return;
-        }
-        orbotHelper.addStatusCallback(callback);
-        if (!callback.isCurrent()) {
-          callback.remove();
-          return;
-        }
-        orbotHelper.requestStart(application);
-      }
+      // Startup is optional. Only the user's SOCKS5 settings can select a custom port.
+      if (trustedOrbot) orbotHelper.requestStart(application);
     }
   }
 
@@ -239,69 +212,6 @@ public class NetworkManager {
 
   static private boolean hasProxyChanged(SocksProxy existingProxy, SocksProxy newProxy) {
     return !Objects.equals(existingProxy, newProxy);
-  }
-
-  final class OrbotStatusCallback extends OrbotHelper.SimpleStatusCallback {
-
-    @Override
-    public void onEnabled(Intent statusIntent) {
-      Log.i(TAG, "[OrbotHelper] onEnabled");
-      int socksPort = getSocksPort(statusIntent);
-      boolean changed;
-      boolean useOrbot;
-      long revision;
-      synchronized (POLICY_LOCK) {
-        if (orbotStatusCallback != this || proxyType != ProxyType.ORBOT) {
-          changed = false;
-          useOrbot = false;
-          revision = proxyChoiceRevision;
-        } else {
-          changed = proxyOrbotPort != socksPort;
-          proxyOrbotPort = socksPort;
-          if (changed) proxyChoiceRevision++;
-          useOrbot = true;
-          revision = proxyChoiceRevision;
-        }
-      }
-      if (changed) {
-        if (useOrbot) new Handler(Looper.getMainLooper()).post(() -> {
-          if (configureProxy(new SocksProxy(OrbotHelper.DEFAULT_PROXY_HOST, socksPort), revision, false, false, false) == ProxyApplyResult.APPLIED) {
-            AppDependencies.resetNetwork(true);
-          }
-        });
-        if (AppForegroundObserver.isForegrounded()) {
-          Toast.makeText(application, R.string.ProxyManager_successfully_started_orbot, Toast.LENGTH_SHORT).show();
-        }
-      }
-      orbotHelper.removeStatusCallback(this);
-    }
-
-    @Override
-    public void onStatusTimeout() {
-      Log.i(TAG, "[OrbotHelper] onStatusTimeout");
-      synchronized (ORBOT_LOCK) {
-        if (!isCurrent() || !isOrbotAvailable() || !isCurrent()) {
-          remove();
-        } else {
-          orbotHelper.requestStart(application);
-        }
-      }
-    }
-
-    private boolean isCurrent() {
-      synchronized (POLICY_LOCK) {
-        return orbotStatusCallback == this && proxyType == ProxyType.ORBOT;
-      }
-    }
-
-    private void remove() {
-      orbotHelper.removeStatusCallback(this);
-    }
-
-    private int getSocksPort(Intent status) {
-      return status.getIntExtra(OrbotHelper.EXTRA_PROXY_PORT_SOCKS,
-                                OrbotHelper.DEFAULT_PROXY_SOCKS_PORT);
-    }
   }
 
   static private void onNetworkEnabled() {

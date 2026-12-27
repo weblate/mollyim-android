@@ -200,4 +200,12 @@ object CollieFlags {
   /** Gates owner-authorized remote lock and erase recovery in TrailBlazer Beta. */
   val remoteRecovery: Boolean
     get() = BuildConfig.TRAILBLAZER_BETA
+
+  /** Gates the Message only notification privacy option and mention redaction toggle in TrailBlazer Beta. */
+  val notificationMessageOnly: Boolean
+    get() = BuildConfig.TRAILBLAZER_BETA
+
+  /** Gates per-chat device-local shorter disappearing message timers in TrailBlazer Beta. */
+  val localDisappearingMessages: Boolean
+    get() = BuildConfig.TRAILBLAZER_BETA
 }

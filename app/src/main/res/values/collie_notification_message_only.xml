@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieNotificationPrivacy__message_only">Message only</string>
+    <string name="CollieNotificationPrivacy__redact_mentions_title">Hide @mention names</string>
+    <string name="CollieNotificationPrivacy__redact_mentions_summary">Replace mentioned names with @someone in message-only notifications</string>
+    <string name="CollieNotificationPrivacy__redacted_mention">\@someone</string>
+    <string name="CollieNotificationPrivacy__group_call">Group call</string>
+    <string name="CollieNotificationPrivacy__poll_vote_anonymous">%1$s New vote in poll: %2$s</string>
+    <string name="SettingsBackup__redact_notification_mentions">Hide @mention names in notifications</string>
+</resources>

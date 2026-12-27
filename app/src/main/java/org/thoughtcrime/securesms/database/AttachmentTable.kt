@@ -4558,6 +4558,13 @@ class AttachmentTable(
       $transferStateClause AND
       (${MessageTable.STORY_TYPE} IS NULL OR ${MessageTable.STORY_TYPE} = 0) AND 
       (${MessageTable.EXPIRES_IN} IS NULL OR ${MessageTable.EXPIRES_IN} <= 0 OR ${MessageTable.EXPIRES_IN} > ${ChatItemArchiveExporter.EXPIRATION_CUTOFF.inWholeMilliseconds}) AND
+      (${MessageTable.LOCAL_EXPIRE_STARTED} IS NULL OR ${MessageTable.LOCAL_EXPIRE_STARTED} <= 0 OR ${MessageTable.LOCAL_EXPIRES_IN} IS NULL OR ${MessageTable.LOCAL_EXPIRES_IN} <= 0) AND
+      NOT EXISTS (
+        SELECT 1 FROM ${MessageTable.TABLE_NAME} latest
+        WHERE latest.${MessageTable.ID} = ${MessageTable.TABLE_NAME}.${MessageTable.LATEST_REVISION_ID}
+          AND latest.${MessageTable.LOCAL_EXPIRE_STARTED} > 0
+          AND latest.${MessageTable.LOCAL_EXPIRES_IN} > 0
+      ) AND
       (${MessageTable.VIEW_ONCE} IS NULL OR ${MessageTable.VIEW_ONCE} = 0) AND
       $notReleaseChannelClause
       $CONTENT_TYPE != '${MediaUtil.LONG_TEXT}'

@@ -12,9 +12,9 @@
     <string name="GroupPrivacySettings__selected_description">Sta toevoegingen alleen toe van de mensen hieronder. Alle anderen vereisen je controle.</string>
     <string name="GroupPrivacySettings__ask">Elke keer vragen</string>
     <string name="GroupPrivacySettings__ask_description">Controleer elke nieuwe groepstoevoeging voordat je de groep op dit apparaat gebruikt.</string>
-    <string name="GroupPrivacySettings__local_scope">Deze instellingen gelden alleen voor deze Collie-installatie. Ze voorkomen niet dat iemand je account op de dienst toevoegt en veranderen niets aan wat je gekoppelde apparaten doen.</string>
-    <string name="GroupPrivacySettings__review_scope">Groepen die ter controle zijn tegengehouden, blijven tegengehouden als je deze instelling wijzigt. Open de groep om die te controleren. Uitnodigingen waarvoor je al op Accepteren moet tikken, vereisen nog steeds je goedkeuring, ook van iemand die je kiest.</string>
-    <string name="GroupPrivacySettings__contacts_permission">Toegang tot contacten staat uit. Collie kan niet controleren wie op dit apparaat is opgeslagen, dus nieuwe toevoegingen vereisen je controle. Je kunt toegang tot contacten toestaan in de app-rechten van Android.</string>
+    <string name="GroupPrivacySettings__local_scope">Geldt alleen voor Collie op dit apparaat, niet voor gekoppelde apparaten.</string>
+    <string name="GroupPrivacySettings__review_scope">Groepen die al zijn tegengehouden, blijven tegengehouden totdat je ze controleert. Signal-uitnodigingen die Accepteren vereisen, hebben nog steeds je goedkeuring nodig.</string>
+    <string name="GroupPrivacySettings__contacts_permission">Toegang tot contacten staat uit, dus alle nieuwe toevoegingen vereisen controle. Schakel dit in via de Android-app-rechten om deze optie te gebruiken.</string>
     <string name="GroupPrivacySettings__unknown_actor">Als Collie niet kan vaststellen wie je heeft toegevoegd, vereist de groep je controle. Iemand kiezen heft een blokkade nooit op.</string>
     <string name="GroupPrivacySettings__chosen_people">Gekozen mensen</string>
     <string name="GroupPrivacySettings__choose_people">Mensen kiezen</string>

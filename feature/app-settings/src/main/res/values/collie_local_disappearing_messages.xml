@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ExpireTimerSettingsScreen__local_timer_title">On this device only</string>
+    <string name="ExpireTimerSettingsScreen__local_timer_summary">Shorten how long new messages stay on this phone. Other people and your other devices aren\'t affected.</string>
+    <string name="ExpireTimerSettingsScreen__local_timer_active_helper">Active on this device: new messages disappear after %1$s once seen.</string>
+    <string name="ExpireTimerSettingsScreen__local_timer_longer_than_shared_helper">Currently using the shorter chat timer (%1$s). Your %2$s limit will apply if the chat timer is turned off or extended.</string>
+    <string name="ExpireTimerSettingsScreen__shared_timer_admin_only">Only group admins can change the shared chat timer. You can still set a shorter timer for this device below.</string>
+    <string name="ExpireTimerSettingsScreen__local_timer_dialog_description">Applies to new messages on this phone when shorter than the chat\'s timer.</string>
+    <string name="ExpireTimerSettingsScreen__local_timer_custom">Custom…</string>
+</resources>

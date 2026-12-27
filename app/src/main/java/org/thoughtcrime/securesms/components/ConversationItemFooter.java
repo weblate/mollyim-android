@@ -30,6 +30,7 @@ import org.signal.core.util.concurrent.SignalExecutors;
 import org.thoughtcrime.securesms.R;
 import org.thoughtcrime.securesms.animation.AnimationCompleteListener;
 import org.thoughtcrime.securesms.conversation.ConversationItemDisplayMode;
+import org.thoughtcrime.securesms.conversation.LocalDisappearingMessages;
 import org.thoughtcrime.securesms.conversation.v2.computed.FormattedDate;
 import org.thoughtcrime.securesms.database.SignalDatabase;
 import org.thoughtcrime.securesms.database.model.MessageRecord;
@@ -349,13 +350,16 @@ public class ConversationItemFooter extends ConstraintLayout {
   }
 
   static public void presentTimer(@NonNull final MessageRecord messageRecord, @NonNull ExpirationTimerView timerView) {
-    if (messageRecord.getExpiresIn() > 0 && !messageRecord.isPending()) {
+    long effectiveExpiresIn     = LocalDisappearingMessages.effectiveExpiresInMillis(messageRecord.getExpiresIn(), messageRecord.getLocalExpiresIn());
+    long effectiveExpireStarted = LocalDisappearingMessages.effectiveExpireStartedMillis(messageRecord.getExpiresIn(), messageRecord.getExpireStarted(), messageRecord.getLocalExpiresIn(), messageRecord.getLocalExpireStarted());
+
+    if (effectiveExpiresIn > 0 && !messageRecord.isPending()) {
       timerView.setVisibility(View.VISIBLE);
       timerView.setPercentComplete(0);
 
-      if (messageRecord.getExpireStarted() > 0) {
-        timerView.setExpirationTime(messageRecord.getExpireStarted(),
-                                    messageRecord.getExpiresIn());
+      if (effectiveExpireStarted > 0) {
+        timerView.setExpirationTime(effectiveExpireStarted,
+                                    effectiveExpiresIn);
         timerView.startAnimation();
 
         if (timerView.isExpired()) {
@@ -367,7 +371,7 @@ public class ConversationItemFooter extends ConstraintLayout {
           long    now = System.currentTimeMillis();
 
           SignalDatabase.messages().markExpireStarted(id, now);
-          AppDependencies.getExpiringMessageManager().scheduleDeletion(id, true, now, messageRecord.getExpiresIn());
+          AppDependencies.getExpiringMessageManager().scheduleDeletion(id, true, now, effectiveExpiresIn);
         });
       }
     } else {

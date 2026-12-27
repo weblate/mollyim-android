@@ -7,6 +7,7 @@ package org.thoughtcrime.securesms.main.setup
 /** The steps that make Collie reliable, in the order the checklist shows them. */
 enum class SetupItem {
   NOTIFICATIONS,
+  NOTIFICATION_PRIVACY,
   DELIVERY,
   BATTERY,
   UPDATE_CHECKS,
@@ -84,6 +85,10 @@ sealed interface StatusLine {
 /** Everything the rules read. Gathered by [SetupStatusRepository]; plain values so the rules run on the JVM. */
 data class SetupInputs(
   val notificationsEnabled: Boolean = true,
+  /** Both Collie's message notifications toggle and OS notification permission allow message alerts. */
+  val messageNotificationsActive: Boolean = true,
+  /** The person confirmed or chose what notifications show on this phone. */
+  val notificationPrivacyChosen: Boolean = true,
   val delivery: Delivery = Delivery.WEBSOCKET,
   /** The stored delivery choice is the one in effect, rather than a default. */
   val deliveryChosen: Boolean = false,
@@ -146,6 +151,9 @@ object SetupRules {
 
   fun rows(inputs: SetupInputs): List<SetupRow> = buildList {
     add(SetupRow(SetupItem.NOTIFICATIONS, optional(SetupItem.NOTIFICATIONS, inputs.notificationsEnabled, inputs)))
+    if (inputs.notificationsEnabled && inputs.messageNotificationsActive) {
+      add(SetupRow(SetupItem.NOTIFICATION_PRIVACY, optional(SetupItem.NOTIFICATION_PRIVACY, inputs.notificationPrivacyChosen, inputs)))
+    }
     add(SetupRow(SetupItem.DELIVERY, delivery(inputs)))
     if (usesOwnConnection(inputs)) {
       add(SetupRow(SetupItem.BATTERY, battery(inputs)))

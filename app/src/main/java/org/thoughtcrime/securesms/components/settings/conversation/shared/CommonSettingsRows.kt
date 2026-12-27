@@ -39,14 +39,28 @@ fun DisappearingMessagesRow(
   lifespanSeconds: Int,
   onClick: () -> Unit,
   modifier: Modifier = Modifier,
+  localLifespanSeconds: Int = 0,
   enabled: Boolean = true
 ) {
   val context = LocalContext.current
-  val icon = if (lifespanSeconds <= 0) R.drawable.symbol_timer_slash_24 else R.drawable.symbol_timer_24
+  val effectiveActive = lifespanSeconds > 0 || localLifespanSeconds > 0
+  val icon = if (!effectiveActive) R.drawable.symbol_timer_slash_24 else R.drawable.symbol_timer_24
+  val label = when {
+    localLifespanSeconds > 0 && lifespanSeconds > 0 -> stringResource(
+      R.string.ConversationSettingsFragment__disappearing_messages_shared_and_local,
+      formatDisappearingMessagesLifespan(context, lifespanSeconds),
+      formatDisappearingMessagesLifespan(context, localLifespanSeconds)
+    )
+    localLifespanSeconds > 0 -> stringResource(
+      R.string.ConversationSettingsFragment__disappearing_messages_local_only,
+      formatDisappearingMessagesLifespan(context, localLifespanSeconds)
+    )
+    else -> formatDisappearingMessagesLifespan(context, lifespanSeconds)
+  }
 
   Rows.TextRow(
     text = stringResource(R.string.ConversationSettingsFragment__disappearing_messages),
-    label = formatDisappearingMessagesLifespan(context, lifespanSeconds),
+    label = label,
     icon = painterResource(icon),
     enabled = enabled,
     onClick = onClick,
