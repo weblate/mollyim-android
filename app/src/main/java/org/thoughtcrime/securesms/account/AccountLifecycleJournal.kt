@@ -682,7 +682,10 @@ internal class AccountLifecycleJournal private constructor(
   }
 
   private val Operation.commitsImmediately: Boolean
-    get() = this == Operation.ACCEPT_COMMAND || this == Operation.RETRY_PENDING || this == Operation.RESOLVE_FENCED
+    get() = this == Operation.ACCEPT_COMMAND ||
+      this == Operation.RETRY_PENDING ||
+      this == Operation.RESOLVE_FENCED ||
+      this == Operation.CHANGE_PERMISSIONS
 
   /** The catalog writer and process lock span the entire callback, even for read-only checks. */
   override fun <T> transact(
@@ -743,9 +746,16 @@ internal class AccountLifecycleJournal private constructor(
         commandAuthorized = false
         authorizedSource = null
         authorizedBaseline = null
+        val snap = snapshot ?: return false
         if (operation != Operation.ACCEPT_COMMAND && operation != Operation.RETRY_PENDING) return false
-        if (snapshot == null || !originalScope || requiresRepair(source)) return false
-        if (state.recoveryState == RecoveryStatus.RECOVERY_REQUIRED) return false
+        if (!originalScope || requiresRepair(source)) return false
+        val hasDurableFence = snap.inspected == RecoveryStatus.RECOVERY_REQUIRED ||
+          snap.revisions.values.any { it.status == RecoveryStatus.RECOVERY_REQUIRED }
+        if (operation == Operation.ACCEPT_COMMAND) {
+          if (state.recoveryState == RecoveryStatus.RECOVERY_REQUIRED) return false
+        } else if (hasDurableFence) {
+          return false
+        }
         val published = currentRevision(source)
         val allowed = if (published == null) {
           // Older pairings have no revision. Only a fresh verified delivery can use one.
@@ -863,8 +873,9 @@ internal class AccountLifecycleJournal private constructor(
           sourceExternal = nextSourceExternal,
           revisions = previous.revisions + (revision.source to revision),
         )
-        // Command and fenced-removal callers promote staged files, destroy local artifacts, or take
-        // the execution claim as soon as publishRecovery returns. Commit first under both catalog locks.
+        // Command, fenced-removal, and permission-change callers promote staged files, anchor a
+        // post-expiry generation before mutating the pairing, destroy local artifacts, or take the
+        // execution claim as soon as publishRecovery returns. Commit first under both catalog locks.
         val persisted = try {
           if (operation.commitsImmediately) {
             writeTransaction(db) { persistSnapshot(it, next) }

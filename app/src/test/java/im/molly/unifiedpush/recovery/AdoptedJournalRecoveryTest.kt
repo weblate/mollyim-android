@@ -248,16 +248,97 @@ class AdoptedJournalRecoveryTest {
       assertEquals(RecoveryStatus.PAIRED, reopened.installationState().recoveryState)
       assertTrue(RemoteEraseRecord.stagingFile(context).exists())
 
+      // Reconciling while Repair.COMMAND is active persists transient RECOVERY_REQUIRED, which must
+      // not block retryPendingErase from promoting the staged record and verifying the exact revision.
+      assertEquals(RecoveryStatus.RECOVERY_REQUIRED, reopened.reconcileRecovery())
+      assertEquals(RecoveryStatus.RECOVERY_REQUIRED, reopened.installationState().recoveryState)
+
       // Next retry reconciles the staged expired record, validates the published PAIRED revision
       // under Repair.COMMAND (RemoteErase.kt:555), clears Repair.COMMAND, and returns NoPending.
       assertEquals(RemoteErase.RetryResult.NoPending, RemoteErase.retryPendingErase(context))
       assertFalse(RemoteEraseReceipt.exists(context))
+      assertEquals(RecoveryStatus.PAIRED, reopened.reconcileRecovery())
       assertEquals(RecoveryStatus.PAIRED, reopened.installationState().recoveryState)
 
       // Subsequent LOCK command verifies against the post-expiry record digest and executes.
       phone.actions.clear()
       pushV2(v2Command(RemoteRecoveryProtocol.Action.LOCK, id = UUID.randomUUID().toString()))
       assertEquals(listOf("lock"), phone.actions)
+    }
+
+  @Test
+  fun v2PendingErasePromotionFailureReconcilesAndStillRetriesWhenStorageRecovers() =
+    withAdoptedJournal(context, v1Sealer = TestV1Sealer, v2Sealer = TestV2Sealer) { journal ->
+      pairV2(lock = true, erase = true)
+      phone.eraseWorks = true
+      val cmdId = UUID.randomUUID().toString()
+
+      // Fail staging promotion after the journal commits PENDING so RemoteErase sets Repair.COMMAND.
+      mockkObject(RemoteEraseRecord)
+      try {
+        every { RemoteEraseRecord.promoteStaged(any()) } returns false
+        pushV2(v2Command(RemoteRecoveryProtocol.Action.ERASE, id = cmdId))
+      } finally {
+        unmockkObject(RemoteEraseRecord)
+      }
+      assertTrue(phone.actions.none { it == "erase" })
+      assertTrue(RemoteEraseRecord.stagingFile(context).exists())
+      assertEquals(RecoveryStatus.PENDING, journal.installationState().recoveryState)
+
+      // An inspection while Repair.COMMAND is active persists transient RECOVERY_REQUIRED.
+      val reopened = openAdoptedJournal(context, journal.directory, v1Sealer = TestV1Sealer, v2Sealer = TestV2Sealer)
+      InstallationRecovery.setAdmissionForTest(reopened)
+      assertEquals(RecoveryStatus.RECOVERY_REQUIRED, reopened.reconcileRecovery())
+      assertEquals(RecoveryStatus.RECOVERY_REQUIRED, reopened.installationState().recoveryState)
+
+      // Once storage recovers, retry promotes the staged record, authorizes the exact published
+      // PENDING revision, verifies the receipt, and executes the accepted erase.
+      phone.actions.clear()
+      assertEquals(RemoteErase.RetryResult.Erased, RemoteErase.retryPendingErase(context))
+      assertEquals(listOf("erase"), phone.actions)
+    }
+
+  @Test
+  fun v2PostExpiryGrantCommitsGenerationAnchorBeforePairingChanges() =
+    withAdoptedJournal(context, v1Sealer = TestV1Sealer, v2Sealer = TestV2Sealer) { journal ->
+      pairV2(lock = false, erase = true)
+      val anchoredGeneration = checkNotNull(phone.pairing).generation
+      phone.eraseWorks = false
+      val cmdId = UUID.randomUUID().toString()
+      pushV2(v2Command(RemoteRecoveryProtocol.Action.ERASE, id = cmdId))
+      assertEquals(RecoveryStatus.PENDING, journal.installationState().recoveryState)
+
+      phone.time += 700
+      assertEquals(RemoteErase.RetryResult.ExpiredCleared, RemoteErase.retryPendingErase(context))
+      val postExpiryRev = journal.transact(context, Operation.INSPECT) { it.currentRevision(Source.V2) }
+      assertTrue("Expected post-expiry v2:pending revision, got $postExpiryRev", postExpiryRev?.id?.startsWith("v2:pending:") == true)
+
+      // Crash/abort after the generation anchor is published and the updated pairing is saved,
+      // before the updated record and second revision publish finish.
+      mockkObject(RemoteEraseRecord)
+      try {
+        every { RemoteEraseRecord.write(any(), any(), any()) } throws RuntimeException("Simulated process death after pairing save")
+        assertThrows(RuntimeException::class.java) {
+          RemoteErase.setAllowed(context, lock = true, erase = true)
+        }
+      } finally {
+        unmockkObject(RemoteEraseRecord)
+      }
+      assertTrue(checkNotNull(phone.pairing).lockAllowed)
+      assertTrue(checkNotNull(phone.pairing).generation > anchoredGeneration)
+
+      // Reopen the journal as after process death: the generation anchor must already be durable,
+      // allowing unlock repair to accept and reconcile the updated pairing.
+      val reopened = openAdoptedJournal(context, journal.directory, v1Sealer = TestV1Sealer, v2Sealer = TestV2Sealer)
+      InstallationRecovery.setAdmissionForTest(reopened)
+      val durableAnchor = reopened.transact(context, Operation.INSPECT) { it.currentRevision(Source.V2) }
+      assertNotNull(durableAnchor)
+      assertFalse("Generation anchor was rolled back: $durableAnchor", durableAnchor!!.id.startsWith("v2:pending:"))
+      assertTrue("Expected anchor for generation $anchoredGeneration, got ${durableAnchor.id}", durableAnchor.id.endsWith(":$anchoredGeneration"))
+
+      RemoteErase.onUnlocked(context)
+      assertEquals(RecoveryStatus.PAIRED, reopened.reconcileRecovery())
+      assertEquals(RecoveryStatus.PAIRED, reopened.installationState().recoveryState)
     }
 
   @Test

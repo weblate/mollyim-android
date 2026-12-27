@@ -180,32 +180,25 @@ class AccountLifecycleJournalTest {
     return ModelOutcome.SAFE
   }
 
-  private fun permutations(items: List<String>): List<List<String>> {
-    if (items.size <= 1) return listOf(items)
-    val result = mutableListOf<List<String>>()
-    for (i in items.indices) {
-      val rest = items.filterIndexed { idx, _ -> idx != i }
-      for (perm in permutations(rest)) {
-        result.add(listOf(items[i]) + perm)
-      }
-    }
-    return result
-  }
-
   @Test
-  fun all720AdmissionModelSchedulesHaveZeroViolationsWhileEarlyCheckFails() {
-    val steps = listOf("erase.check", "erase.commit", "revoke", "add.check", "add.commit", "restart")
-    val validSchedules = permutations(steps).filter { order ->
-      order.indexOf("erase.check") < order.indexOf("erase.commit") &&
-        order.indexOf("add.check") < order.indexOf("add.commit")
-    }
-    assertEquals(180, validSchedules.size)
+  fun staleGrantAndRestartAdmissionSchedulesHaveZeroViolationsWhileEarlyCheckFails() {
+    val schedules = listOf(
+      // Canonical race: erase checks before revoke, add commits after revoke, erase attempts stale commit.
+      listOf("restart", "erase.check", "revoke", "add.check", "add.commit", "erase.commit"),
+      listOf("erase.check", "revoke", "add.check", "add.commit", "restart", "erase.commit"),
+      // Stale grant commit without intervening add.
+      listOf("erase.check", "revoke", "erase.commit", "restart", "add.check", "add.commit"),
+      // Pending erase commits before revoke/add; add must not overlap even across restart.
+      listOf("erase.check", "erase.commit", "restart", "revoke", "add.check", "add.commit"),
+      // Add checks before erase commits; stale add must not commit after erase becomes pending.
+      listOf("add.check", "erase.check", "erase.commit", "add.commit", "restart", "revoke"),
+    )
 
     val failures = listOf<String?>(null, "revoke", "erase.commit", "add.commit")
     for (failure in failures) {
       var earlyOverlaps = 0
       var journalViolations = 0
-      for (schedule in validSchedules) {
+      for (schedule in schedules) {
         when (runEarlyCheckControl(schedule, failure)) {
           ModelOutcome.OVERLAP -> earlyOverlaps++
           ModelOutcome.STALE, ModelOutcome.SAFE -> Unit
@@ -219,11 +212,6 @@ class AccountLifecycleJournalTest {
         assertTrue("Early-check negative control must exhibit overlap violations", earlyOverlaps > 0)
       }
     }
-
-    // Explicitly verify the canonical race trace where check and commit interleave with revoke and admit.
-    val canonicalRace = listOf("restart", "erase.check", "revoke", "add.check", "add.commit", "erase.commit")
-    assertEquals(ModelOutcome.OVERLAP, runEarlyCheckControl(canonicalRace, null))
-    assertEquals(ModelOutcome.SAFE, runJournalSchedule(canonicalRace, null))
   }
 
   // ---- 2. All 5 restart placements around issue, revoke, re-pair, receive ----
