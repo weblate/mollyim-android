@@ -35,14 +35,18 @@ import kotlinx.coroutines.withContext
 import org.signal.core.models.recipients.RecipientId
 import org.signal.core.ui.util.ThemeUtil
 import org.thoughtcrime.securesms.R
+import org.thoughtcrime.securesms.conversation.transcription.VoiceNoteSource
+import org.thoughtcrime.securesms.conversation.transcription.VoiceTranscriptTranslationBridge
 import org.thoughtcrime.securesms.database.SignalDatabase
 import org.thoughtcrime.securesms.database.model.MessageRecord
 import org.thoughtcrime.securesms.database.model.MmsMessageRecord
 import org.thoughtcrime.securesms.database.model.databaseprotos.BodyRangeList
+import org.thoughtcrime.securesms.database.withAttachments
 import org.thoughtcrime.securesms.databinding.CollieInlineTranslationBlockBinding
 import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.mms.ImageSlide
 import org.thoughtcrime.securesms.mms.VideoSlide
+import org.thoughtcrime.securesms.service.KeyCachingService
 import java.util.Collections
 
 internal data class InlineTranslationDismissKey(val id: Long, val revision: Long, val bodyHash: Int) {
@@ -187,8 +191,16 @@ internal class InlineTranslationRows(
   /** Replies, link previews and captioned media use the upstream bubble, which gets its block on first use. */
   fun bindMedia(root: View, record: MessageRecord, hasWallpaper: Boolean, canInteract: () -> Boolean, onInteractionBlocked: () -> Unit) {
     var output = root.getTag(R.id.conversation_item_translation_container) as? InlineTranslationBlockViews
+    val message = InlineTranslationMessage.from(record)
+    if (message == null) {
+      output?.render(InlineTranslationUiState.Hidden)
+      cache.snapshot().keys.filter { it.id == record.id && it.voiceSource == null }.forEach(cache::remove)
+      if (rows[root]?.message?.voiceSource == null) {
+        unbind(root)
+      }
+      return
+    }
     if (output == null) {
-      if (InlineTranslationMessage.from(record) == null) return
       val body = root.findViewById<TextView>(R.id.conversation_item_body) ?: return
       val bubble = body.parent as? LinearLayout ?: return
       val block = CollieInlineTranslationBlockBinding.inflate(LayoutInflater.from(root.context), bubble, false)
@@ -209,17 +221,109 @@ internal class InlineTranslationRows(
     bind(root, output, record)
   }
 
+  fun bindTranscript(
+    view: View,
+    output: InlineTranslationRowView,
+    source: VoiceNoteSource,
+    sender: RecipientId?,
+    isOutgoing: Boolean,
+    transcript: String?
+  ) {
+    val message = if (!isEnabled() || KeyCachingService.isLocked() || transcript == null) {
+      null
+    } else {
+      InlineTranslationMessage.fromTranscript(source, isOutgoing, transcript)?.takeIf { it.threadId == threadId }
+    }
+    val existing = rows[view]
+    if (message != null && existing?.message == message && existing.output === output) {
+      if (permitted && foregroundHost() && lastDirection == activeDirection()) existing.restore()
+      recycler.invalidate()
+      return
+    }
+    unbind(view)
+    cache.snapshot().keys.filter { it.id == source.messageId && it != message }.forEach(cache::remove)
+    if (message != null) {
+      val row = Row(view, output, message, sender)
+      rows[view] = row
+      if (permitted && foregroundHost() && lastDirection == activeDirection()) row.restore()
+      recycler.invalidate()
+    } else {
+      output.render(InlineTranslationUiState.Hidden)
+    }
+  }
+
+  fun invalidateTranscriptSource(source: VoiceNoteSource) {
+    val matchingViews = synchronized(rows) {
+      rows.entries.filter { it.value.message.voiceSource == source }.map { it.key }
+    }
+    matchingViews.forEach(::unbind)
+    cache.snapshot().keys.filter { it.voiceSource == source }.forEach(cache::remove)
+    collapsed.removeAll { it.id == source.messageId && it.revision == source.revision }
+    dismissedMessages.removeAll { it.id == source.messageId && it.revision == source.revision }
+  }
+
+  fun clearTranscripts() {
+    val transcriptEntries = synchronized(rows) {
+      rows.entries.filter { it.value.message.voiceSource != null }.map { it.key to it.value.message }
+    }
+    val keysToClear = HashSet<Pair<Long, Long>>()
+    transcriptEntries.forEach { (view, message) ->
+      keysToClear.add(message.id to message.revision)
+      unbind(view)
+    }
+    cache.snapshot().keys.filter { it.voiceSource != null }.forEach { message ->
+      keysToClear.add(message.id to message.revision)
+      cache.remove(message)
+    }
+    if (keysToClear.isNotEmpty()) {
+      collapsed.removeAll { (it.id to it.revision) in keysToClear }
+      dismissedMessages.removeAll { (it.id to it.revision) in keysToClear }
+    }
+  }
+
+  fun asVoiceTranscriptBridge(): VoiceTranscriptTranslationBridge = object : VoiceTranscriptTranslationBridge {
+    override fun bindTranscript(
+      root: View,
+      output: InlineTranslationRowView,
+      source: VoiceNoteSource,
+      sender: RecipientId?,
+      isOutgoing: Boolean,
+      transcript: String?
+    ) = this@InlineTranslationRows.bindTranscript(root, output, source, sender, isOutgoing, transcript)
+
+    override fun unbindTranscript(root: View) {
+      if (rows[root]?.message?.voiceSource != null) {
+        unbind(root)
+      }
+    }
+
+    override fun invalidateSource(source: VoiceNoteSource) = invalidateTranscriptSource(source)
+
+    override fun clearTranscripts() = this@InlineTranslationRows.clearTranscripts()
+  }
+
+  private fun findTranslatableRow(record: MessageRecord): Row? {
+    val textMessage = InlineTranslationMessage.from(record)?.takeIf { it.threadId == threadId }
+    if (textMessage != null) {
+      return synchronized(rows) { rows.values.firstOrNull { it.message == textMessage } }
+    }
+    if (record.isOutgoing || KeyCachingService.isLocked()) return null
+    val source = VoiceNoteSource.from(record)?.takeIf { it.threadId == threadId } ?: return null
+    return synchronized(rows) { rows.values.firstOrNull { it.message.voiceSource == source } }
+  }
+
   fun canTranslate(record: MessageRecord): Boolean {
-    val message = InlineTranslationMessage.from(record) ?: return false
-    return activeDirection() != null && message.threadId == threadId && TranslationHints.hasWords(message.body) &&
-      rows.values.any { it.message == message }
+    if (activeDirection() == null) return false
+    val row = findTranslatableRow(record) ?: return false
+    return TranslationHints.hasWords(row.message.body)
   }
 
   fun translateManually(record: MessageRecord) {
-    if (!canTranslate(record)) return
-    val message = InlineTranslationMessage.from(record) ?: return
-    cache.remove(message)
-    rows.values.firstOrNull { it.message == message }?.forceTranslation()
+    if (activeDirection() == null) return
+    val row = findTranslatableRow(record) ?: return
+    if (!TranslationHints.hasWords(row.message.body)) return
+    cache.remove(row.message)
+    row.forceTranslation()
   }
 
   fun unbind(view: View) {
@@ -433,71 +537,104 @@ internal class InlineTranslationRows(
     }
 
     private suspend fun translateRow(direction: TranslationDirection, announceResult: Boolean) {
-      requestLock.withLock {
-        if (!mayRender(direction) || dismissKey in dismissedMessages) {
+      if (!mayRender(direction) || dismissKey in dismissedMessages) {
+        renderState(InlineTranslationUiState.Hidden)
+        return
+      }
+
+      val chunks = if (message.voiceSource != null) {
+        TranscriptChunker.chunk(message.body) ?: run {
           renderState(InlineTranslationUiState.Hidden)
-          return@withLock
+          return
         }
+      } else {
+        listOf(message.body)
+      }
 
-        if (translateRunner != null) {
-          val translated = translateRunner.invoke(
-            direction,
-            message,
-            { canSend(direction) },
-            { mayRender(direction) }
-          )
-          if (translated == null) {
-            showUnavailableIfStillEligible(direction, announceResult)
-            return@withLock
-          }
-          val current = withContext(ioDispatcher) { isCurrentInDb(message) }
-          if (current && mayRender(direction) && dismissKey !in dismissedMessages) {
-            complete(translated, announceResult, direction.source)
-          } else {
-            renderState(InlineTranslationUiState.Hidden)
-          }
-          return@withLock
-        }
-
+      val source: String
+      val route: TranslationDirection
+      val remote: InlineTranslationSession?
+      if (translateRunner != null) {
+        source = direction.source
+        route = direction
+        remote = null
+      } else {
         val auto = !manual && "auto" in flags
         val prior = languages[sender]?.second
         val detected = if (auto) detect(message.body, direction, prior) else direction.source
-        val source = detected ?: TranslationHints.assumedSource(message.body, prior, direction)
-        if (source == null || source == direction.target) {
+        val resolved = detected ?: TranslationHints.assumedSource(message.body, prior, direction)
+        if (resolved == null || resolved == direction.target) {
           complete(message.body, false)
-          return@withLock
+          return
         }
+        source = resolved
         if (detected != null && sender != null && message.revision >= (languages[sender]?.first ?: 0L)) {
           languages[sender] = message.revision to detected
         }
-        val route = when {
+        route = when {
           source == direction.source -> direction
           "via-$source" in flags -> TranslationDirection(source, direction.target, TranslationMode.VIA_ENGLISH)
           else -> TranslationDirection(source, direction.target)
         }
-        val remote = getSession(route.mode)
+        remote = requestLock.withLock {
+          if (!mayRender(direction) || dismissKey in dismissedMessages) return@withLock null
+          getSession(route.mode)
+        }
         if (remote == null) {
           showUnavailableIfStillEligible(direction, announceResult)
-          return@withLock
+          return
         }
-        val translated = remote.translate(
-          route,
-          message.body,
-          isCurrentMessage = { isCurrentInDb(message) },
-          maySend = { canSend(direction) },
-          stillVisible = { mayRender(direction) }
-        )
-        if (translated == null) {
-          showUnavailableIfStillEligible(direction, announceResult)
-          return@withLock
-        }
+      }
 
-        val current = remote.revalidate(route) && withContext(ioDispatcher) { isCurrentInDb(message) }
-        if (current && mayRender(direction) && dismissKey !in dismissedMessages && sessions[route.mode] === remote && remote.isCurrent()) {
-          complete(translated, announceResult, source)
-        } else {
-          showUnavailableIfStillEligible(direction, announceResult)
+      val translatedParts = ArrayList<String>(chunks.size)
+      for (chunk in chunks) {
+        val part = requestLock.withLock {
+          if (!mayRender(direction) || dismissKey in dismissedMessages) return@withLock null
+          if (translateRunner != null) {
+            val partMessage = if (chunks.size == 1) message else message.copy(body = chunk)
+            translateRunner.invoke(
+              direction,
+              partMessage,
+              { canSend(direction) },
+              { mayRender(direction) }
+            )
+          } else {
+            val session = remote!!
+            if (sessions[route.mode] !== session || !session.isCurrent()) return@withLock null
+            session.translate(
+              route,
+              chunk,
+              isCurrentMessage = { isCurrentInDb(message) },
+              maySend = { canSend(direction) },
+              stillVisible = { mayRender(direction) }
+            )
+          }
         }
+        if (part == null) {
+          showUnavailableIfStillEligible(direction, announceResult)
+          return
+        }
+        translatedParts.add(part)
+      }
+
+      val allUnchanged = chunks.indices.all { TranslationHints.unchanged(chunks[it], translatedParts[it]) }
+      val translated = if (allUnchanged) message.body else translatedParts.joinToString(" ")
+      val revalidated = if (remote != null) {
+        requestLock.withLock {
+          sessions[route.mode] === remote && remote.isCurrent() && remote.revalidate(route)
+        }
+      } else {
+        true
+      }
+      val current = revalidated && withContext(ioDispatcher) { isCurrentInDb(message) }
+      if (current && mayRender(direction) && dismissKey !in dismissedMessages &&
+        (remote == null || (sessions[route.mode] === remote && remote.isCurrent()))
+      ) {
+        complete(translated, announceResult, source)
+      } else if (translateRunner != null) {
+        renderState(InlineTranslationUiState.Hidden)
+      } else {
+        showUnavailableIfStillEligible(direction, announceResult)
       }
     }
 
@@ -605,8 +742,19 @@ internal class InlineTranslationRows(
   }
 }
 
-internal data class InlineTranslationMessage(val id: Long, val threadId: Long, val revision: Long, val body: String) {
+internal data class InlineTranslationMessage(
+  val id: Long,
+  val threadId: Long,
+  val revision: Long,
+  val body: String,
+  val voiceSource: VoiceNoteSource? = null
+) {
   fun isCurrentInDatabase(): Boolean {
+    if (voiceSource != null) {
+      if (KeyCachingService.isLocked()) return false
+      val current = SignalDatabase.messages.getMessageRecordOrNull(id)?.withAttachments() ?: return false
+      return !current.isOutgoing && VoiceNoteSource.from(current) == voiceSource
+    }
     val current = SignalDatabase.messages.getMessageRecordOrNull(id) ?: return false
     return from(current) == this && SignalDatabase.mentions.getMentionsForMessage(id).isEmpty()
   }
@@ -625,6 +773,13 @@ internal data class InlineTranslationMessage(val id: Long, val threadId: Long, v
       val body = record.body
       if (body.isNullOrBlank() || body.length > org.collie.translation.ipc.v1.TranslationContract.MAX_INPUT_UTF16 || '\uFFFC' in body) return null
       return InlineTranslationMessage(record.id, record.threadId, record.dateSent, body)
+    }
+
+    fun fromTranscript(source: VoiceNoteSource, isOutgoing: Boolean, transcript: String): InlineTranslationMessage? {
+      if (isOutgoing) return null
+      val trimmed = transcript.trim()
+      if (TranscriptChunker.chunk(trimmed) == null) return null
+      return InlineTranslationMessage(source.messageId, source.threadId, source.revision, trimmed, voiceSource = source)
     }
 
     /** Bold and similar styles keep their meaning in plain text. A spoiler would be revealed. */
