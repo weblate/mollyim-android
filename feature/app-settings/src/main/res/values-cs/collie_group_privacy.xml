@@ -12,9 +12,9 @@
     <string name="GroupPrivacySettings__selected_description">Povolit přidání jen od lidí uvedených níže. Všichni ostatní vyžadují vaši kontrolu.</string>
     <string name="GroupPrivacySettings__ask">Vždy se zeptat</string>
     <string name="GroupPrivacySettings__ask_description">Před použitím každé nové skupiny v tomto zařízení její přidání zkontrolovat.</string>
-    <string name="GroupPrivacySettings__local_scope">Tato omezení platí jen pro tuto instalaci Collie. Nebrání někomu přidat váš účet ve službě ani nemění chování vašich propojených zařízení.</string>
-    <string name="GroupPrivacySettings__review_scope">Skupiny pozastavené ke kontrole zůstanou pozastavené i po změně tohoto nastavení. Pro kontrolu skupinu otevřete. Pozvánky, které už vyžadují přijetí, stále potřebují vaše schválení, i když jsou od vybrané osoby.</string>
-    <string name="GroupPrivacySettings__contacts_permission">Přístup ke kontaktům je vypnutý. Collie nemůže ověřit, kdo je v tomto zařízení uložen, takže nová přidání budou vyžadovat vaši kontrolu. Přístup ke kontaktům můžete povolit v oprávněních aplikace v Android.</string>
+    <string name="GroupPrivacySettings__local_scope">Platí jen pro Collie v tomto zařízení, ne pro propojená zařízení.</string>
+    <string name="GroupPrivacySettings__review_scope">Již pozastavené skupiny zůstanou pozastavené, dokud je nezkontrolujete. Pozvánky Signal vyžadující Přijmout stále potřebují vaše schválení.</string>
+    <string name="GroupPrivacySettings__contacts_permission">Přístup ke kontaktům je vypnutý, takže všechna nová přidání budou vyžadovat kontrolu. Pro použití této možnosti jej povolte v oprávněních aplikace Android.</string>
     <string name="GroupPrivacySettings__unknown_actor">Pokud Collie nemůže zjistit, kdo vás přidal, skupina vyžaduje vaši kontrolu. Výběr osoby nikdy nepřepisuje blokování.</string>
     <string name="GroupPrivacySettings__chosen_people">Vybraní lidé</string>
     <string name="GroupPrivacySettings__choose_people">Vybrat lidi</string>

@@ -34,7 +34,7 @@
     <string name="RemoteRecoverySettings__remove_confirm_title">להסיר צימוד?</string>
     <string name="RemoteRecoverySettings__remove_confirm_body">המחשב שלך לא יוכל עוד לנעול את Collie או למחוק את הנתונים שלו בטלפון הזה.</string>
     <string name="RemoteRecoverySettings__remove_confirm_action">הסרה</string>
-    <string name="RemoteRecoverySettings__delivery_note">פקודות מגיעות כשהטלפון מחובר לרשת. Collie Pack יכול להראות שפקודה נשלחה, אך לא שהטלפון ביצע אותה. מחיקה שבוטלה עדיין עשויה להתבצע במשך כ־6 שעות אם כבר נשלחה.</string>
+    <string name="RemoteRecoverySettings__delivery_note">פקודות מגיעות כשהטלפון מחובר לרשת. Collie Pack מאשר שליחה, לא השלמה; מחיקה שבוטלה עדיין עשויה לרוץ במשך כ-6 שעות אם כבר נשלחה.</string>
     <string name="RemoteRecoverySettings__scan_instructions">יש לסרוק את הקוד ש־Collie Pack מציג תחת נעילה ומחיקה מרחוק.</string>
     <string name="RemoteRecoverySettings__error_no_push">יש להגדיר קודם התראות דחיפה ב־Collie.</string>
     <string name="RemoteRecoverySettings__error_no_account">יש לרשום או לקשר קודם את Signal בטלפון הזה.</string>

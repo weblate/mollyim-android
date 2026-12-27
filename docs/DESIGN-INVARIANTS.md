@@ -61,9 +61,10 @@ matching Collie’s shared IA:
 10. **Data and storage**
 11. _— divider —_
 12. **Collie** _(dedicated Collie settings hub)_
-13. **Help**
-14. _— divider —_
-15. **Internal** _(when enabled)_
+13. **Donate to Collie**
+14. **Help**
+15. _— divider —_
+16. **Internal** _(when enabled)_
 
 Notes:
 
@@ -71,7 +72,8 @@ Notes:
   messages belong in primary chat-list chrome and per-chat entry points
   (Conversation Settings `Collie` section and Conversation overflow menu).
 - **Do not restore Signal Donate prompts.** See
-  [SIGNAL-DONATION-REMOVAL.md](SIGNAL-DONATION-REMOVAL.md).
+  [SIGNAL-DONATION-REMOVAL.md](SIGNAL-DONATION-REMOVAL.md). **Donate** in the
+  main ⋮ menus opens Collie's own donate screen.
 
 ### 2.2 Dedicated Collie Settings screen
 

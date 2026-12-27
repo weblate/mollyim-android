@@ -12,9 +12,9 @@
     <string name="GroupPrivacySettings__selected_description">Yalnızca aşağıda listelenen kişilerin eklemelerine izin ver. Diğer herkes incelemeni gerektirir.</string>
     <string name="GroupPrivacySettings__ask">Her seferinde sor</string>
     <string name="GroupPrivacySettings__ask_description">Grubu bu cihazda kullanmadan önce her yeni gruba eklenmeyi incele.</string>
-    <string name="GroupPrivacySettings__local_scope">Bu denetimler yalnızca bu Collie kurulumu için geçerlidir. Birinin hesabını serviste eklemesini engellemez veya bağlı cihazlarının ne yaptığını değiştirmez.</string>
-    <string name="GroupPrivacySettings__review_scope">Bu ayarı değiştirdiğinde inceleme için bekletilen gruplar bekletilmeye devam eder. İncelemek için grubu aç. Zaten Kabul et gerektiren davetler, seçtiğin birinden gelse bile onayını gerektirir.</string>
-    <string name="GroupPrivacySettings__contacts_permission">Kişiler erişimi kapalı. Collie bu cihazda kimlerin kayıtlı olduğunu doğrulayamaz, bu yüzden yeni eklemeler incelemeni gerektirir. Android uygulama izinlerinden kişiler erişimine izin verebilirsin.</string>
+    <string name="GroupPrivacySettings__local_scope">Yalnızca bu cihazdaki Collie için geçerlidir, bağlı cihazlar için değil.</string>
+    <string name="GroupPrivacySettings__review_scope">Zaten bekletilen gruplar sen inceleyene kadar bekletilmeye devam eder. Kabul et gerektiren Signal davetleri yine de onayını gerektirir.</string>
+    <string name="GroupPrivacySettings__contacts_permission">Kişiler erişimi kapalı olduğundan tüm yeni eklemeler inceleme gerektirir. Bu seçeneği kullanmak için Android uygulama izinlerinden etkinleştir.</string>
     <string name="GroupPrivacySettings__unknown_actor">Collie seni kimin eklediğini belirleyemezse grup incelemeni gerektirir. Birini seçmek engellemeyi asla geçersiz kılmaz.</string>
     <string name="GroupPrivacySettings__chosen_people">Seçilen kişiler</string>
     <string name="GroupPrivacySettings__choose_people">Kişi seç</string>

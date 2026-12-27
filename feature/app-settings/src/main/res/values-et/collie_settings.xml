@@ -6,9 +6,9 @@
     <string name="CollieSettings__swipe_to_archive_description">Libista vestlust vestlusloendis, et see arhiivi liigutada.</string>
     <string name="CollieSettings__hardening">Lisakaitse</string>
     <string name="CollieSettings__isolate_media_decoding">Eralda meedia dekodeerimine</string>
-    <string name="CollieSettings__isolate_media_decoding_description">Dekodeeri staatilised pildid eraldatud liivakastiprotsessis väljaspool põhirakendust. Hõlmab vestluste pisipilte, avatare ja Glide’i pildi eelvaateid väikese viivitusega esmasel laadimisel. HEIC- ja AVIF-eelvaateid ei laadita, kui see on sisse lülitatud; täisekraani suum, animatsioonid ning video või heli taasesitus kasutavad endiselt tavalisi dekoodereid.</string>
+    <string name="CollieSettings__isolate_media_decoding_description">Dekodeeri staatiliste piltide eelvaated ja avatarid eraldatud protsessis. Lisab esmasel laadimisel väikese viivituse; HEIC/AVIF-eelvaateid ei laadita ning täisekraani suum, animatsioonid, heli ja video kasutavad endiselt tavalisi dekoodereid.</string>
     <string name="CollieSettings__deleted_message_cleanup">Puhasta kustutatud sõnumite andmed</string>
-    <string name="CollieSettings__deleted_message_cleanup_description">Puhasta selle seadme vestluste andmebaas kiiremini pärast sõnumite kustutamist või aegumist. See ei taga täielikku kustutamist ega eemalda koopiaid olemasolevatest varukoopiatest või teistest seadmetest.</string>
+    <string name="CollieSettings__deleted_message_cleanup_description">Tühjenda Collie kohaliku andmebaasi logi ja otsinguindeks varsti pärast sõnumite kustutamist või aegumist, et allesjäänud krüpteeritud andmeid ei hoitaks ülekirjutamiseni. Ei mõjuta olemasolevaid varukoopiaid ega teisi seadmeid.</string>
     <string name="UsbLockSettings__title">USB-lukk</string>
     <string name="UsbLockSettings__summary">Vali, millised USB-ühendused lukustavad Collie.</string>
     <string name="UsbLockSettings__description">Vali sündmused, mis peaksid käivitudes Collie lukustama. USB-luku väljalülitamiseks jäta kõik valikud märkimata. Android võib ühe kaabli kohta teatada mitmest sündmusest ja tugi erineb seadmeti.</string>
@@ -51,13 +51,13 @@
     <string name="UsbLockSettings__accessory">USB-lisaseade</string>
     <string name="UsbLockSettings__accessory_description">Ühilduvad autokomplektid ja dokid (AOA); mitte USB-C heliadapterid</string>
     <string name="UsbLockSettings__host_non_audio">Helivälised välisseadmed</string>
-    <string name="UsbLockSettings__host_non_audio_description">Andmekandjad, MIDI-seadmed, sega-heliadapterid ja muud Androidi teatatud hostseadmed. Android filtreerib eraldiseisvad USB-jaoturid ning tavalised klaviatuurid või hiired USB ühendamisteavitustest välja; jätab vahele puhtad USB-C heliadapterid ega suuda peatada OS-i draiverite ründeid ega kohest sisendit enne lukustumist.</string>
+    <string name="UsbLockSettings__host_non_audio_description">Andmekandjad, MIDI-seadmed, segaadapterid ja muud Androidi teatatud hostseadmed. Välistab puhtad USB-C heliadapterid; Android filtreerib enamiku jaotureid ning tavalised klaviatuurid ja hiired.</string>
     <string name="UsbLockSettings__host_audio">Ainult heli seadmed</string>
     <string name="UsbLockSettings__host_audio_description">Digitaalsed USB-C kõrvaklapid ja USB-heliadapterid. Android ei teata passiivsetest analoogadapteritest.</string>
     <string name="CollieSettings__protect_backup_key">Kaitse varukoopia taastevõtit</string>
     <string name="CollieSettings__protect_backup_key_description">Nõua krüptitud varukoopiate taastevõtme vaatamiseks või muutmiseks telefoni ekraanilukku.</string>
     <string name="CollieSettings__recovery_pin_guard">Nõua taastamise muutmiseks PIN-koodi</string>
-    <string name="CollieSettings__recovery_pin_guard_description">Nõua praegust PIN-koodi selle muutmiseks või keelamiseks selles rakenduses ning selle sätte sisse- või väljalülitamiseks. Pea oma PIN-kood meeles: „Unustasin PIN-koodi“ ei saa seda kontrolli vahele jätta. PIN-koodi keelamine lülitab ka selle sätte välja. See kaitseb ainult seda rakendust; kopeeritud taastemandaate saab endiselt otse teenusega kasutada.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">Nõua praegust PIN-koodi selle muutmiseks või keelamiseks või selle sätte lülitamiseks. „Unustasid PIN-koodi?“ ei saa seda kontrolli vahele jätta. Kaitseb ainult seda rakendust.</string>
     <string name="CollieSettings__labs">Labor</string>
     <string name="CollieSettings__labs_description">Proovi Signali katsefunktsioone. Need funktsioonid võivad arendamise käigus muutuda.</string>
     <string name="CollieSettings__story_archive">Lugude arhiiv</string>

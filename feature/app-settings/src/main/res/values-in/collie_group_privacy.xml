@@ -12,9 +12,9 @@
     <string name="GroupPrivacySettings__selected_description">Izinkan penambahan hanya dari orang yang tercantum di bawah. Semua orang lain perlu tinjauan Anda.</string>
     <string name="GroupPrivacySettings__ask">Tanya setiap kali</string>
     <string name="GroupPrivacySettings__ask_description">Tinjau setiap penambahan grup baru sebelum memakai grup itu di perangkat ini.</string>
-    <string name="GroupPrivacySettings__local_scope">Kontrol ini hanya berlaku untuk pemasangan Collie ini. Ini tidak mencegah seseorang menambahkan akun Anda di layanan atau mengubah perilaku perangkat terhubung Anda.</string>
-    <string name="GroupPrivacySettings__review_scope">Grup yang ditahan untuk ditinjau tetap ditahan saat Anda mengubah pengaturan ini. Buka grup untuk meninjaunya. Undangan yang sudah memerlukan Terima tetap butuh persetujuan Anda, bahkan dari orang yang Anda pilih.</string>
-    <string name="GroupPrivacySettings__contacts_permission">Akses kontak mati. Collie tidak dapat memverifikasi siapa yang tersimpan di perangkat ini, sehingga penambahan baru perlu tinjauan Anda. Anda dapat mengizinkan akses kontak di izin aplikasi Android.</string>
+    <string name="GroupPrivacySettings__local_scope">Hanya berlaku untuk Collie di perangkat ini, bukan perangkat terhubung.</string>
+    <string name="GroupPrivacySettings__review_scope">Grup yang sudah ditahan tetap ditahan hingga Anda meninjaunya. Undangan Signal yang memerlukan Terima tetap membutuhkan persetujuan Anda.</string>
+    <string name="GroupPrivacySettings__contacts_permission">Akses kontak mati, sehingga semua penambahan baru perlu ditinjau. Aktifkan di izin aplikasi Android untuk menggunakan opsi ini.</string>
     <string name="GroupPrivacySettings__unknown_actor">Jika Collie tidak dapat mengenali siapa yang menambahkan Anda, grup perlu tinjauan Anda. Memilih seseorang tidak pernah mengesampingkan pemblokiran.</string>
     <string name="GroupPrivacySettings__chosen_people">Orang yang dipilih</string>
     <string name="GroupPrivacySettings__choose_people">Pilih orang</string>

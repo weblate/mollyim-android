@@ -208,4 +208,8 @@ object CollieFlags {
   /** Gates per-chat device-local shorter disappearing message timers in TrailBlazer Beta. */
   val localDisappearingMessages: Boolean
     get() = BuildConfig.TRAILBLAZER_BETA
+
+  /** Gates the in-app Donate to Collie screen, which replaces the direct Liberapay link, in TrailBlazer Beta. */
+  val donateScreen: Boolean
+    get() = BuildConfig.TRAILBLAZER_BETA
 }

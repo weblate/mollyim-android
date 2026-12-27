@@ -2998,24 +2998,6 @@ class ConversationFragment :
       displayDialogFragment = { it.show(childFragmentManager, null) }
     )
 
-    if (!args.isIncognito && CollieFlags.voiceTranscription) {
-      val rows = InlineVoiceRows(
-        owner = viewLifecycleOwner,
-        threadId = args.threadId,
-        seek = { uri, messageId, positionMs -> getVoiceNoteMediaController().startSinglePlaybackAt(uri, messageId, positionMs) },
-        confirmMedia = { action ->
-          ChatTextOnlyModeDialogs.confirmOpenIfNeeded(requireContext(), viewModel.recipientSnapshot?.id ?: args.recipientId) { action() }
-        },
-        playbackToken = { getVoiceNoteMediaController().playbackToken(it) },
-        playbackState = getVoiceNoteMediaController().voiceNotePlaybackState
-      )
-      inlineVoiceRows = rows
-      adapter.bindInlineVoiceRow = { view, record ->
-        if (adapter.isMessageRequestAccepted) rows.bind(view, record) else rows.unbind(view)
-      }
-      adapter.unbindInlineVoiceRow = rows::unbind
-    }
-
     if (!args.isIncognito && CollieFlags.inlineTranslation && CollieglotIdentity.configured) {
       adapter.inlineTranslationRows = InlineTranslationRows(
         recycler = binding.conversationItemRecycler,
@@ -3064,6 +3046,26 @@ class ConversationFragment :
           preferences.preferences.unregisterOnSharedPreferenceChangeListener(strongListener)
         }
       })
+    }
+
+    if (!args.isIncognito && CollieFlags.voiceTranscription) {
+      val rows = InlineVoiceRows(
+        owner = viewLifecycleOwner,
+        threadId = args.threadId,
+        seek = { uri, messageId, positionMs -> getVoiceNoteMediaController().startSinglePlaybackAt(uri, messageId, positionMs) },
+        confirmMedia = { action ->
+          ChatTextOnlyModeDialogs.confirmOpenIfNeeded(requireContext(), viewModel.recipientSnapshot?.id ?: args.recipientId) { action() }
+        },
+        playbackToken = { getVoiceNoteMediaController().playbackToken(it) },
+        playbackState = getVoiceNoteMediaController().voiceNotePlaybackState,
+        translationBridge = InlineVoiceRows.testTranslationBridgeFactory?.invoke()
+          ?: adapter.inlineTranslationRows?.asVoiceTranscriptBridge()
+      )
+      inlineVoiceRows = rows
+      adapter.bindInlineVoiceRow = { view, record ->
+        if (adapter.isMessageRequestAccepted) rows.bind(view, record) else rows.unbind(view)
+      }
+      adapter.unbindInlineVoiceRow = rows::unbind
     }
 
     typingIndicatorAdapter = ConversationTypingIndicatorAdapter(Glide.with(this))

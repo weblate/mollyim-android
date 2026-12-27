@@ -29,6 +29,8 @@ import org.thoughtcrime.securesms.database.SignalDatabase;
 import org.thoughtcrime.securesms.database.model.MegaphoneRecord;
 import org.thoughtcrime.securesms.database.model.RemoteMegaphoneRecord;
 import org.thoughtcrime.securesms.dependencies.AppDependencies;
+import org.thoughtcrime.securesms.donate.DonateMegaphone;
+import org.thoughtcrime.securesms.flags.CollieFlags;
 import org.thoughtcrime.securesms.jobmanager.impl.NetworkConstraint;
 import org.signal.storage.keyvalue.PhoneNumberPrivacyValues.PhoneNumberDiscoverabilityMode;
 import org.thoughtcrime.securesms.keyvalue.PinValuesUtil;
@@ -183,7 +185,7 @@ public final class Megaphones {
       case ENABLE_APP_UPDATES:
         return buildEnableAppUpdatesMegaphone(context);
       case DONATE_MOLLY:
-        return buildDonateQ2Megaphone(context);
+        return CollieFlags.INSTANCE.getDonateScreen() ? DonateMegaphone.build(context) : buildDonateQ2Megaphone(context);
       case TURN_OFF_CENSORSHIP_CIRCUMVENTION:
         return buildTurnOffCircumventionMegaphone(context);
       case LINKED_DEVICE_INACTIVE:

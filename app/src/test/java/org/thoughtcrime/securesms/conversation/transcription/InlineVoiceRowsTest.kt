@@ -34,7 +34,9 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.signal.core.models.database.AttachmentId
+import org.signal.core.models.recipients.RecipientId
 import org.thoughtcrime.securesms.R
+import org.thoughtcrime.securesms.conversation.translation.InlineTranslationRowView
 import org.thoughtcrime.securesms.database.DatabaseObserver
 import org.thoughtcrime.securesms.database.model.MessageRecord
 import org.thoughtcrime.securesms.dependencies.AppDependencies
@@ -303,5 +305,50 @@ class InlineVoiceRowsTest {
     every { KeyCachingService.isLocked() } returns true
     assertNull(rows.transcriptFor(record))
     assertFalse(rows.copyTranscript(app, record))
+  }
+
+  @Test
+  fun `completed transcript binds to translation bridge and clears on retry and lock`() {
+    val controller = FakeController()
+    val bound = mutableListOf<String?>()
+    val invalidated = mutableListOf<VoiceNoteSource>()
+    var cleared = 0
+    val bridge = object : VoiceTranscriptTranslationBridge {
+      override fun bindTranscript(
+        root: View,
+        output: InlineTranslationRowView,
+        source: VoiceNoteSource,
+        sender: RecipientId?,
+        isOutgoing: Boolean,
+        transcript: String?
+      ) {
+        bound += transcript
+      }
+      override fun unbindTranscript(root: View) = Unit
+      override fun invalidateSource(source: VoiceNoteSource) { invalidated += source }
+      override fun clearTranscripts() { cleared++ }
+    }
+    val rows = InlineVoiceRows(
+      owner = owner,
+      threadId = 7L,
+      seek = { _, _, _ -> },
+      configured = true,
+      translationBridge = bridge
+    ) { controller }
+
+    rows.bind(createRoot(), record)
+    drain(rows)
+    assertEquals(listOf<String?>(null), bound)
+
+    startOf(rows, source)
+    drain(rows)
+    assertEquals(listOf(source), invalidated)
+
+    controller.state.value = SpeechDogState.Result(source, "  Hola mundo  ", emptyList())
+    drain(rows)
+    assertEquals("Hola mundo", bound.last())
+
+    VoiceTranscriptionUiSessions.onLock()
+    assertTrue(cleared >= 1)
   }
 }

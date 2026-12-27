@@ -12,9 +12,9 @@
     <string name="GroupPrivacySettings__selected_description">Leisti pridėjimus tik iš žemiau išvardytų žmonių. Visus kitus reikės peržiūrėti.</string>
     <string name="GroupPrivacySettings__ask">Klausti kiekvieną kartą</string>
     <string name="GroupPrivacySettings__ask_description">Peržiūrėti kiekvieną naują pridėjimą į grupę prieš naudojant grupę šiame įrenginyje.</string>
-    <string name="GroupPrivacySettings__local_scope">Šie nustatymai galioja tik šiam „Collie“ diegimui. Jie netrukdo kam nors pridėti jūsų paskyros pačioje paslaugoje ir nekeičia susietų įrenginių veiklos.</string>
-    <string name="GroupPrivacySettings__review_scope">Peržiūrai sulaikytos grupės lieka sulaikytos pakeitus šį nustatymą. Atverkite grupę, kad ją peržiūrėtumėte. Kvietimams, kuriems jau reikia sutikimo, vis tiek reikės jūsų patvirtinimo, net iš pasirinkto žmogaus.</string>
-    <string name="GroupPrivacySettings__contacts_permission">Prieiga prie adresatų išjungta. „Collie“ negali patikrinti, kas išsaugota šiame įrenginyje, todėl naujus pridėjimus reikės peržiūrėti. Prieigą galite leisti „Android“ programėlės leidimuose.</string>
+    <string name="GroupPrivacySettings__local_scope">Galioja tik „Collie“ šiame įrenginyje, ne susietuose įrenginiuose.</string>
+    <string name="GroupPrivacySettings__review_scope">Jau sulaikytos grupės lieka sulaikytos, kol jas peržiūrėsite. „Signal“ kvietimams, kuriems reikia pasirinkti „Priimti“, vis tiek reikės jūsų patvirtinimo.</string>
+    <string name="GroupPrivacySettings__contacts_permission">Prieiga prie adresatų išjungta, todėl visus naujus pridėjimus reikės peržiūrėti. Norėdami naudoti šią parinktį, įjunkite prieigą „Android“ programėlės leidimuose.</string>
     <string name="GroupPrivacySettings__unknown_actor">Jei „Collie“ negali nustatyti, kas jus pridėjo, grupę reikės peržiūrėti. Žmogaus pasirinkimas niekada nepanaikina blokavimo.</string>
     <string name="GroupPrivacySettings__chosen_people">Pasirinkti žmonės</string>
     <string name="GroupPrivacySettings__choose_people">Pasirinkti žmones</string>

@@ -12,9 +12,9 @@
     <string name="GroupPrivacySettings__selected_description">Allow additions only from the people listed below. Everyone else needs your review.</string>
     <string name="GroupPrivacySettings__ask">Ask every time</string>
     <string name="GroupPrivacySettings__ask_description">Review each new group addition before using the group on this device.</string>
-    <string name="GroupPrivacySettings__local_scope">These controls apply only to this Collie installation. They do not prevent someone from adding your account on the service or change what your linked devices do.</string>
-    <string name="GroupPrivacySettings__review_scope">Groups held for review stay held when you change this setting. Open the group to review it. Invitations that already require Accept still need your approval, even from someone you choose.</string>
-    <string name="GroupPrivacySettings__contacts_permission">Contacts access is off. Collie cannot verify who is saved on this device, so new additions will need your review. You can allow contacts access in Android’s app permissions.</string>
+    <string name="GroupPrivacySettings__local_scope">Applies only to Collie on this device, not linked devices.</string>
+    <string name="GroupPrivacySettings__review_scope">Groups already held stay held until you review them. Signal invitations that require Accept still need your approval.</string>
+    <string name="GroupPrivacySettings__contacts_permission">Contacts access is off, so all new additions will need review. Enable it in Android app permissions to use this option.</string>
     <string name="GroupPrivacySettings__unknown_actor">If Collie cannot identify who added you, the group needs your review. Choosing someone never overrides blocking.</string>
     <string name="GroupPrivacySettings__chosen_people">Chosen people</string>
     <string name="GroupPrivacySettings__choose_people">Choose people</string>
