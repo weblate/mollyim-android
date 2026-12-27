@@ -578,9 +578,16 @@ class RemoteEraseTest {
     assertEquals(RemoteErase.RetryResult.Unresolved("record_staging_failed"), RemoteErase.retryPendingErase(context))
     assertTrue(RemoteErase.needsReconciliation)
 
-    // Promote the committed record, then fail receipt cleanup transiently on a third retry.
+    // Promote the committed record, then fail reading the committed record transiently (must NOT escalate to Repair.PAIRING).
     RemoteErase.sealer = TestSealer
     assertTrue(RemoteEraseRecord.promoteStaged(context))
+    RemoteErase.sealer = object : RemoteEraseRecord.Sealer by TestSealer {
+      override fun unseal(ciphertext: ByteArray): ByteArray = throw java.io.IOException("transient record read failure")
+    }
+    assertEquals(RemoteErase.RetryResult.Unresolved("record_unreadable"), RemoteErase.retryPendingErase(context))
+    assertTrue(RemoteErase.needsReconciliation)
+
+    // Then fail receipt cleanup transiently on a fourth retry.
     RemoteErase.sealer = object : RemoteEraseRecord.Sealer by TestSealer {
       var calls = 0
       override fun unseal(ciphertext: ByteArray): ByteArray {
@@ -1886,6 +1893,37 @@ class RemoteEraseTest {
     assertEquals(InstallationRecovery.RecoveryStatus.PAIRED, InstallationRecovery.inspect(context, v2Sealer = TestSealer).status)
     assertEquals("installation_mismatch", RemoteErase.onCommand(context, staleErase))
     assertEquals("erased", RemoteErase.onCommand(context, command(RemoteRecoveryProtocol.Action.ERASE)))
+  }
+
+  @Test
+  fun `interrupted revocation with rolled-back record does not restore revoked permission on unlock`() {
+    pairWith(lock = false, erase = true)
+    val stalePairing = checkNotNull(phone.pairing)
+    val staleRecordBytes = RemoteEraseRecord.file(context).readBytes()
+    val staleErase = command(RemoteRecoveryProtocol.Action.ERASE)
+
+    // Publish the revocation revision, then fail saving the encrypted pairing so the older pairing remains on disk.
+    phone.savePairingWorks = false
+    assertFalse(RemoteErase.setAllowed(context, erase = false))
+    assertTrue(RemoteErase.needsReconciliation)
+
+    // Roll back the sealed record so the stale pairing and stale record still match each other,
+    // while the published revision holds the newer revocation generation and digest.
+    RemoteEraseRecord.file(context).writeBytes(staleRecordBytes)
+
+    // Unlock must refuse automatic repair rather than rotating and republishing the revoked erase permission.
+    RemoteErase.resetStateForTest()
+    InstallationRecovery.setAdmissionForTest(null)
+    phone.savePairingWorks = true
+    phone.actions.clear()
+    RemoteErase.onUnlocked(context)
+
+    assertTrue(RemoteErase.needsReconciliation)
+    assertEquals(stalePairing, phone.pairing)
+    assertNull(RemoteErase.offerToSend(context))
+    assertTrue(phone.actions.isEmpty())
+    assertEquals("not_saved", RemoteErase.onCommand(context, staleErase))
+    assertTrue(RemoteErase.remove(context))
   }
 
   @Test

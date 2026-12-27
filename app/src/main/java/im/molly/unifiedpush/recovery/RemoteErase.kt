@@ -537,7 +537,7 @@ object RemoteErase {
               }
             }
             is RemoteEraseRecord.ReadResult.Unreadable -> {
-              repair = Repair.PAIRING
+              if (repair != Repair.COMMAND) repair = Repair.PAIRING
               return@transact RetryResult.Unresolved("record_unreadable")
             }
             is RemoteEraseRecord.ReadResult.Loaded -> read.record
@@ -1170,7 +1170,7 @@ object RemoteErase {
     pairing: RemoteErasePairing,
     tx: InstallationRecovery.Transaction,
   ): RemoteErasePairing? {
-    if (!tx.revisionsReadable) return null
+    if (tx.requiresRepair(InstallationRecovery.Source.V2)) return null
     val existingRev = tx.currentRevision(InstallationRecovery.Source.V2)
     if (existingRev?.status == InstallationRecovery.RecoveryStatus.PENDING) return null
     if (RemoteEraseReceipt.exists(context)) return null
@@ -1191,6 +1191,16 @@ object RemoteErase {
         return pairing
       }
       return if (writeRecordFor(context, pairing) != null) pairing else null
+    }
+    if (existingRev != null) {
+      if (existingRev.status == InstallationRecovery.RecoveryStatus.CLEAR) return null
+      if (!existingRev.id.startsWith("v2:pending:")) {
+        val published = publishedPairingGeneration(existingRev) ?: return null
+        if (published.first != pairing.installationId || published.second > pairing.generation) {
+          // Do not let an older encrypted pairing rotate over a newer published revision (e.g. a revocation).
+          return null
+        }
+      }
     }
     val record = (recordRead as? RemoteEraseRecord.ReadResult.Loaded)?.record
     // Every permission change also changes the secret, so comparing what is allowed also finds what is not any more.
@@ -1265,6 +1275,14 @@ object RemoteErase {
 
   private fun revisionIdFor(pairing: RemoteErasePairing): String =
     "v2:${pairing.installationId}:${pairing.generation}:${pairing.sequence}"
+
+  private fun publishedPairingGeneration(revision: InstallationRecovery.ProtectedRevision): Pair<String, Long>? {
+    if (revision.status != InstallationRecovery.RecoveryStatus.PAIRED) return null
+    val parts = revision.id.split(':')
+    if (parts.size != 4 || parts[0] != "v2" || parts[1] == "pending" || parts[1] == "cleared") return null
+    val generation = parts[2].toLongOrNull() ?: return null
+    return parts[1] to generation
+  }
 
   // Used by settings and the job that sends the offer.
 
