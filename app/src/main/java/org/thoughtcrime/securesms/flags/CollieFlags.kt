@@ -209,6 +209,10 @@ object CollieFlags {
   val localDisappearingMessages: Boolean
     get() = BuildConfig.TRAILBLAZER_BETA
 
+  /** Gates the in-app Donate to Collie screen, which replaces the direct Liberapay link, in TrailBlazer Beta. */
+  val donateScreen: Boolean
+    get() = BuildConfig.TRAILBLAZER_BETA
+
   /** Gates Android Auto and connected-device notification privacy controls and enforcement in TrailBlazer Beta. */
   val androidAuto: Boolean
     get() = BuildConfig.TRAILBLAZER_BETA

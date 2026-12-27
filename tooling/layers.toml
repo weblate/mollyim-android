@@ -716,3 +716,9 @@ kind = "feature"
 about = "Android Auto and connected-device notification privacy, projection detection, and action hardening"
 edition = "beta"
 flag = "androidAuto"
+
+[layers.donate-screen]
+kind = "feature"
+about = "In-app Donate to Collie screen opened from Settings, the main menus, setup and the donation reminder"
+edition = "beta"
+flag = "donateScreen"

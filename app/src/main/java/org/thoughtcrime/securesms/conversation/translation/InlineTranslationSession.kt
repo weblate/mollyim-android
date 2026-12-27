@@ -143,7 +143,7 @@ internal class InlineTranslationSession(
         if (status != TranslationContract.STATUS_BUSY && status != TranslationContract.STATUS_RATE_LIMITED) break
         request.dispatched = false
         delay(wait)
-        if (invalid || !stillVisible()) return null
+        if (invalid || !withContext(Dispatchers.IO) { maySend() && isCurrentMessage() } || !stillVisible()) return null
         ack = submit()
       }
 
