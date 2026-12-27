@@ -34,6 +34,11 @@ COLLIE_PROPERTY_SEED=<seed> agent-heavy --mem 8G -- tooling/ci/gradle-local.sh :
 python3 tooling/ci/collieglot_dev_pins.py --apk /path/to/collieglot-dev.apk
 agent-heavy --mem 8G -- python3 tooling/ci/collieglot_dev_pins.py --apk /path/to/collieglot-dev.apk --exec-gradle -- :app:assembleProdWebsiteBeta :app:assembleProdWebsiteBetaAndroidTest
 ```
+- For a real offline voice note and dictated reply, follow [the cross-app fixture](../../../tooling/offline-voice/README.md). Use a dedicated, empty API 35 emulator. The fixture temporarily selects the SpeechDog keyboard, stops the test provider and removes its APKs.
+```sh
+agent-heavy --mem 10G -- tooling/offline-voice/build.sh
+agent-heavy --mem 1G -- tooling/offline-voice/run.sh
+```
 - Curated smoke suites:
 ```sh
 python3 tooling/ci/run_ui_smoke.py --edition stable

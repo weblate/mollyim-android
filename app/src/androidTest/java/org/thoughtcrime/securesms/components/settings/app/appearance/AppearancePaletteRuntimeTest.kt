@@ -11,6 +11,7 @@ import android.graphics.Color
 import android.util.TypedValue
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertTextEquals
@@ -121,6 +122,37 @@ class AppearancePaletteRuntimeTest {
       ScreenLockController.lockScreenAtStart = previousLockAtStart
       AppCompatDelegate.setDefaultNightMode(previousNightMode)
     }
+  }
+
+  @Test
+  fun switchingPresetsAtTheBottomPreservesScrollPosition() {
+    setInitial(SettingsValues.Theme.LIGHT, "blue_tonal_spot", pureBlack = false)
+    ActivityScenario.launch(MainActivity::class.java).use { main ->
+      var settings = openAppearance(main, directRoute = true)
+      val lastRow = compose.onNodeWithTag(AppearanceSettingsTestTags.ROW_NAVIGATION_BAR_SIZE)
+      scrollTo(AppearanceSettingsTestTags.ROW_NAVIGATION_BAR_SIZE)
+      lastRow.performScrollTo()
+      // Compare window coordinates because the Compose root can move by the status bar inset.
+      val bounds = lastRow.assertIsDisplayed().fetchSemanticsNode().boundsInWindow
+      val position = scrollPosition()
+
+      // The first swatches can scroll out of view when the picker wraps on smaller screens.
+      for (id in listOf("plum_expressive", "slate_neutral", "plum_expressive")) {
+        // Scrolling to a swatch here would hide a lost offset on the previous recreation.
+        val option = compose.onNodeWithTag(AppearanceSettingsTestTags.paletteOption(id))
+        option.assertIsDisplayed().performClick()
+        settings = awaitResumed<AppSettingsNavigationActivity>(Configuration.UI_MODE_NIGHT_NO, previous = settings) { paletteMarker(it) == id }
+        awaitComposeNode(AppearanceSettingsTestTags.ROW_COLOR)
+        option.assertIsSelected()
+        assertEquals(position, scrollPosition(), 0f)
+        assertEquals(bounds, lastRow.assertIsDisplayed().fetchSemanticsNode().boundsInWindow)
+      }
+    }
+  }
+
+  private fun scrollPosition(): Float {
+    val range = compose.onNodeWithTag(AppearanceSettingsTestTags.SCROLLER).fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange]
+    return compose.runOnIdle { range.value() }
   }
 
   @Test

@@ -1,0 +1,15 @@
+// Apply only to the SpeechDog checkout. The debug broker must have the package Collie queries.
+gradle.beforeProject { project ->
+  if (project.path == ':app') {
+    project.pluginManager.withPlugin('com.android.application') {
+      project.androidComponents.finalizeDsl { android ->
+        def fixture = new File(System.getenv('VOICE_FIXTURE'), 'speechdog')
+        android.buildTypes.debug.applicationIdSuffix = ''
+        def variant = android.sourceSets.maybeCreate('fdroidDebug')
+        variant.manifest.srcFile(new File(fixture, 'AndroidManifest.xml'))
+        variant.kotlin.srcDir(new File(fixture, 'java'))
+        variant.assets.srcDir(System.getenv('VOICE_AUDIO'))
+      }
+    }
+  }
+}

@@ -107,7 +107,7 @@ fun AppearanceSettingsScreen(
   ) { paddingValues ->
     AppSettingsLazyColumn(
       scaffoldPadding = paddingValues,
-      modifier = Modifier.testTag(AppearanceSettingsTestTags.SCROLLER)
+      modifier = Modifier.preserveViewportOnRecreation().testTag(AppearanceSettingsTestTags.SCROLLER)
     ) {
       item {
         Rows.RadioListRow(

@@ -1,0 +1,6 @@
+// Apply only to Collieglot. Neither the model importer nor the extra assets enter the provider APK.
+gradle.projectsEvaluated {
+  def tests = gradle.rootProject.project(':app').android.sourceSets.androidTest
+  tests.java.srcDir(new File(System.getenv('VOICE_FIXTURE'), 'collieglot'))
+  tests.assets.srcDir(new File(System.getenv('VOICE_WORK'), 'models'))
+}
