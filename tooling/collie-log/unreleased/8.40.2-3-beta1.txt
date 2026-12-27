@@ -1,0 +1,71 @@
+topic: privacy
+pr: 653
+Show the message without the sender in notifications, with an option to hide mentions.
+
+topic: privacy
+pr: 655
+Set a shorter disappearing message timer for a chat on this device without changing anyone else's timer.
+
+topic: backups
+pr: 672
+Retry a computer restore with the same snapshot without registering twice.
+
+topic: fixes
+pr: 648
+Translate incoming voice note transcripts directly in the chat with Collieglot.
+
+topic: fixes
+pr: 675
+Keep a reviewed voice reply when Collie locks and clear its Undo history.
+
+topic: settings
+pr: 654
+Find ways to support Collie on the new Donate screen.
+
+topic: setup
+pr: 656
+Choose how much notification detail to show in Finish Setup.
+
+topic: notifications
+pr: 673
+New installations keep names and messages hidden until you choose otherwise.
+
+topic: push
+pr: 680
+Fix missed notifications when returning to Google push notifications from UnifiedPush.
+
+topic: push
+pr: 652
+Confirming Remove relay access on the primary phone switches to WebSocket and opens Linked devices.
+
+topic: settings
+pr: 665
+Fix opening Calls after returning from Notifications.
+
+topic: settings
+pr: 676
+Keep Notifications scrolling smoothly while loading ringtone names.
+
+topic: look
+pr: 678
+Keep the scroll position steady when switching color presets.
+
+topic: look
+pr: 649
+Improve text contrast in phone number settings in dark mode.
+
+topic: fixes
+pr: 659
+Recognize newer Orbot installations.
+
+topic: fixes
+pr: 666
+Keep the configured SOCKS port when Orbot sends status updates.
+
+topic: settings
+pr: 669
+Clarify how call permissions, USB lock and remote recovery work on this device.
+
+topic: look
+pr: 677
+Reuse custom colors when reopening Appearance settings.
