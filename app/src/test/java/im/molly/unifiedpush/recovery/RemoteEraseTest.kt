@@ -2042,6 +2042,56 @@ class RemoteEraseTest {
   }
 
   @Test
+  fun `interrupted revocation after verified expiry stays fenced on unlock`() {
+    pairWith(lock = false, erase = true)
+    val stalePairing = checkNotNull(phone.pairing)
+    phone.eraseWorks = false
+    assertEquals("erase_failed", RemoteErase.onCommand(context, command(RemoteRecoveryProtocol.Action.ERASE)))
+    phone.time = RemoteEraseRecord.read(context, TestSealer)!!.pendingEraseUntil + 1
+    assertEquals(RemoteErase.RetryResult.ExpiredCleared, RemoteErase.retryPendingErase(context))
+    assertFalse(RemoteEraseReceipt.exists(context))
+
+    // Revoke erase: record is replaced with revoked digests, then revision publication fails.
+    val originalAdmission = InstallationRecovery.admission
+    var publishAttempts = 0
+    InstallationRecovery.setAdmissionForTest(
+      object : InstallationRecovery.InstallationAdmission {
+        override fun <T> transact(
+          context: Context,
+          operation: InstallationRecovery.Operation,
+          block: (InstallationRecovery.Transaction) -> T,
+        ): T = originalAdmission.transact(context, operation) { inner ->
+          block(
+            object : InstallationRecovery.Transaction by inner {
+              override fun publishRecovery(revision: InstallationRecovery.ProtectedRevision): Boolean {
+                publishAttempts++
+                return false
+              }
+            },
+          )
+        }
+      },
+    )
+    assertFalse(RemoteErase.setAllowed(context, erase = false))
+    assertEquals(1, publishAttempts)
+    assertTrue(RemoteErase.needsReconciliation)
+    assertEquals(stalePairing, phone.pairing)
+
+    // Unlock must stay fenced rather than republishing the revoked erase permission.
+    RemoteErase.resetStateForTest()
+    InstallationRecovery.setAdmissionForTest(null)
+    phone.actions.clear()
+    RemoteErase.onUnlocked(context)
+
+    assertTrue(RemoteErase.needsReconciliation)
+    assertEquals(stalePairing, phone.pairing)
+    assertNull(RemoteErase.offerToSend(context))
+    assertTrue(phone.actions.isEmpty())
+    assertEquals("installation_mismatch", RemoteErase.onCommand(context, command(RemoteRecoveryProtocol.Action.ERASE)))
+    assertTrue(RemoteErase.remove(context))
+  }
+
+  @Test
   fun `revoking v2 erase invalidates locked-phone record before encrypted pairing save`() {
     pairWith(erase = true)
     val oldErase = command(RemoteRecoveryProtocol.Action.ERASE)

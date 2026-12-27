@@ -262,7 +262,9 @@ object RemoteErase {
         repair = Repair.PAIRING
         return@transact null
       }
-      if (existingRev != null && existingRev.id.startsWith("v2:pending:")) {
+      val updated = current.withPermissions(lock, erase)
+      val revokingPermission = (!lock && current.lockAllowed) || (!erase && current.eraseAllowed)
+      if (!revokingPermission && existingRev != null && existingRev.id.startsWith("v2:pending:")) {
         // Anchor the current pairing's generation before mutating either store so an interrupted
         // follow-up grant can still be reconciled against the published generation on unlock.
         if (!tx.publishPairing(current, RemoteEraseRecord.contentHashHex(checkNotNull(record)))) {
@@ -270,9 +272,6 @@ object RemoteErase {
           return@transact null
         }
       }
-
-      val updated = current.withPermissions(lock, erase)
-      val revokingPermission = (!lock && current.lockAllowed) || (!erase && current.eraseAllowed)
       // Revoke on the locked phone first. Grant only after the encrypted pairing is durable.
       fun publishRecord() = tx.publishPairing(updated, writeRecordFor(context, updated))
       val saved = if (revokingPermission) {
