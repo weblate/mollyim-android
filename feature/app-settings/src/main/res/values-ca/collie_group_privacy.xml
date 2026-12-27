@@ -12,9 +12,9 @@
     <string name="GroupPrivacySettings__selected_description">Permet incorporacions només de les persones llistades a sota. Tota la resta necessitaran revisió.</string>
     <string name="GroupPrivacySettings__ask">Pregunta cada vegada</string>
     <string name="GroupPrivacySettings__ask_description">Revisa cada nova incorporació a un grup abans d\'utilitzar-lo en aquest dispositiu.</string>
-    <string name="GroupPrivacySettings__local_scope">Aquests controls només s\'apliquen a aquesta instal·lació de Collie. No impedeixen que algú afegeixi el teu compte al servei ni canvien què fan els dispositius enllaçats.</string>
-    <string name="GroupPrivacySettings__review_scope">Els grups retinguts per revisar continuen retinguts quan canvies aquest ajust. Obre el grup per revisar-lo. Les invitacions que ja demanen Acceptar continuen necessitant aprovació, fins i tot de persones escollides.</string>
-    <string name="GroupPrivacySettings__contacts_permission">L\'accés als contactes està desactivat. Collie no pot verificar qui està desat en aquest dispositiu, així que les noves incorporacions necessitaran revisió. Pots permetre l\'accés als permisos de l\'app a Android.</string>
+    <string name="GroupPrivacySettings__local_scope">Només s\'aplica a Collie en aquest dispositiu, no als dispositius enllaçats.</string>
+    <string name="GroupPrivacySettings__review_scope">Els grups ja retinguts continuen retinguts fins que els revisis. Les invitacions de Signal que requereixen «Ho accepto» continuen necessitant la teva aprovació.</string>
+    <string name="GroupPrivacySettings__contacts_permission">L\'accés als contactes està desactivat, així que totes les incorporacions noves necessitaran revisió. Activa\'l als permisos de l\'app a Android per usar aquesta opció.</string>
     <string name="GroupPrivacySettings__unknown_actor">Si Collie no pot identificar qui t\'ha afegit, el grup necessitarà revisió. Escollir algú no anul·la mai un bloqueig.</string>
     <string name="GroupPrivacySettings__chosen_people">Persones escollides</string>
     <string name="GroupPrivacySettings__choose_people">Tria persones</string>

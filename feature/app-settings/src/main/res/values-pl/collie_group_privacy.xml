@@ -12,9 +12,9 @@
     <string name="GroupPrivacySettings__selected_description">Zezwalaj tylko osobom wymienionym poniżej. Wszyscy inni wymagają sprawdzenia.</string>
     <string name="GroupPrivacySettings__ask">Pytaj za każdym razem</string>
     <string name="GroupPrivacySettings__ask_description">Sprawdzaj każde nowe dodanie do grupy przed użyciem jej na tym urządzeniu.</string>
-    <string name="GroupPrivacySettings__local_scope">Te ustawienia dotyczą tylko tej instalacji Collie. Nie uniemożliwiają dodania konta w usłudze ani nie zmieniają działania połączonych urządzeń.</string>
-    <string name="GroupPrivacySettings__review_scope">Grupy wstrzymane do sprawdzenia zostają wstrzymane po zmianie tego ustawienia. Otwórz grupę, aby ją sprawdzić. Zaproszenia wymagające akceptacji nadal jej wymagają, nawet od wybranej osoby.</string>
-    <string name="GroupPrivacySettings__contacts_permission">Dostęp do kontaktów jest wyłączony. Collie nie sprawdzi, kto jest zapisany na urządzeniu, więc nowe dodania będą wymagać sprawdzenia. Możesz włączyć dostęp w uprawnieniach aplikacji Android.</string>
+    <string name="GroupPrivacySettings__local_scope">Dotyczy tylko Collie na tym urządzeniu, a nie połączonych urządzeń.</string>
+    <string name="GroupPrivacySettings__review_scope">Już wstrzymane grupy pozostają wstrzymane, dopóki ich nie sprawdzisz. Zaproszenia Signal wymagające kliknięcia Zaakceptuj nadal wymagają Twojej zgody.</string>
+    <string name="GroupPrivacySettings__contacts_permission">Dostęp do kontaktów jest wyłączony, więc wszystkie nowe dodania będą wymagać sprawdzenia. Włącz go w uprawnieniach aplikacji Android, aby użyć tej opcji.</string>
     <string name="GroupPrivacySettings__unknown_actor">Jeśli Collie nie rozpozna, kto Cię dodał, grupa wymaga sprawdzenia. Wybranie osoby nigdy nie znosi blokady.</string>
     <string name="GroupPrivacySettings__chosen_people">Wybrane osoby</string>
     <string name="GroupPrivacySettings__choose_people">Wybierz osoby</string>

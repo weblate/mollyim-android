@@ -1,7 +1,6 @@
 package org.thoughtcrime.securesms.net
 
 import android.app.Application
-import android.content.Intent
 import androidx.webkit.WebViewFeature
 import info.guardianproject.netcipher.proxy.OrbotHelper
 import io.mockk.every
@@ -31,9 +30,7 @@ import java.util.concurrent.atomic.AtomicInteger
 @Config(application = Application::class)
 class NetworkManagerProxyPolicyTest {
   private fun manager(helper: OrbotHelper = mockk(relaxed = true)): NetworkManager {
-    val constructor = NetworkManager::class.java.getDeclaredConstructor(Application::class.java, OrbotHelper::class.java)
-    constructor.isAccessible = true
-    return constructor.newInstance(Application(), helper)
+    return NetworkManager(Application(), helper)
   }
 
   @Before
@@ -124,46 +121,17 @@ class NetworkManagerProxyPolicyTest {
   }
 
   @Test
-  fun `delayed Orbot callback from older manager is ignored`() {
-    val older = manager()
-    val newer = manager()
-    older.setProxyChoice(ProxyType.ORBOT)
-    val field = NetworkManager::class.java.getDeclaredField("orbotStatusCallback").apply { isAccessible = true }
-    val callback = field.get(null) as OrbotHelper.SimpleStatusCallback
-    newer.setProxyChoice(ProxyType.SOCKS5)
-    newer.setProxySocksPort(1234)
-    assertEquals(NetworkManager.ProxyApplyResult.APPLIED, newer.applyProxyConfig(false, false))
-    val route = Networking.socksProxy
-    callback.onEnabled(Intent().putExtra(OrbotHelper.EXTRA_PROXY_PORT_SOCKS, 9999))
-    assertEquals(route, Networking.socksProxy)
-    assertFalse(Networking.isEnabled)
-  }
-
-  @Test
-  fun `orbot callback superseded during registration is removed without start`() {
-    val helper = mockk<OrbotHelper>(relaxed = true)
-    val older = manager(helper)
-    val newer = manager(helper)
-    every { helper.init() } returns true
-    every { helper.supportsStatusBroadcast() } returns true
-    every { helper.addStatusCallback(any()) } answers { newer.setProxyChoice(ProxyType.NONE); helper }
-    older.setProxyChoice(ProxyType.ORBOT)
-    verify(exactly = 2) { helper.removeStatusCallback(any()) }
-    verify(exactly = 0) { helper.requestStart(any()) }
-  }
-
-  @Test
   fun `checking orbot availability does not start a status request`() {
     val helper = mockk<OrbotHelper>(relaxed = true)
-    every { helper.isTrustedOrbotInstalled() } returns true
+    every { helper.isInstalled(any()) } returns true
     assertTrue(manager(helper).isOrbotAvailable)
-    verify(exactly = 0) { helper.init() }
+    verify(exactly = 0) { helper.requestStart(any()) }
   }
 
   @Test
   fun `saved orbot choice with missing or untrusted package retains blocked proxy`() {
     val helper = mockk<OrbotHelper>(relaxed = true)
-    every { helper.init() } returns false
+    every { helper.isInstalled(any()) } returns false
     val subject = manager(helper)
     subject.setProxyChoice(ProxyType.ORBOT)
     subject.applyProxyConfig()
@@ -173,73 +141,23 @@ class NetworkManagerProxyPolicyTest {
   }
 
   @Test
-  fun `orbot without status broadcast uses default socks port without starting orbot`() {
-    val helper = mockk<OrbotHelper>(relaxed = true)
+  fun `orbot always uses the fixed endpoint and preserves manual socks settings`() {
+    val helper = mockk<OrbotHelper>()
+    every { helper.isInstalled(any()) } returns true
+    every { helper.requestStart(any()) } returnsMany listOf(true, false)
     val subject = manager(helper)
-    every { helper.init() } returns true
-    every { helper.supportsStatusBroadcast() } returns false
+    subject.setProxySocksHost("proxy.example")
+    subject.setProxySocksPort(9150)
 
-    subject.setProxyChoice(ProxyType.ORBOT)
-
-    assertEquals(NetworkManager.ProxyApplyResult.APPLIED, subject.applyProxyConfig(false, false))
-    assertEquals(SocksProxy(OrbotHelper.DEFAULT_PROXY_HOST, OrbotHelper.DEFAULT_PROXY_SOCKS_PORT), Networking.socksProxy)
-    verify(exactly = 0) { helper.addStatusCallback(any()) }
-    verify(exactly = 0) { helper.requestStart(any()) }
-  }
-
-  @Test
-  fun `legacy orbot uses the custom port reported in its status reply`() {
-    val helper = mockk<OrbotHelper>(relaxed = true)
-    val subject = manager(helper)
-    every { helper.init() } returns true
-    every { helper.supportsStatusBroadcast() } returns true
-    val callback = io.mockk.slot<info.guardianproject.netcipher.proxy.StatusCallback>()
-    every { helper.addStatusCallback(capture(callback)) } returns helper
-
-    subject.setProxyChoice(ProxyType.ORBOT)
-    subject.applyProxyConfig()
-    assertEquals(Networking.DUMMY_PROXY, Networking.proxy)
-    callback.captured.onEnabled(Intent().putExtra(OrbotHelper.EXTRA_PROXY_PORT_SOCKS, 9150))
-    org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
-
-    assertEquals(SocksProxy(OrbotHelper.DEFAULT_PROXY_HOST, 9150), Networking.socksProxy)
-    verify(exactly = 1) { AppDependencies.resetNetwork(true) }
-  }
-
-  @Test
-  fun `orbot timeout falls back to default socks port when status broadcast disappears`() {
-    val helper = mockk<OrbotHelper>(relaxed = true)
-    val subject = manager(helper)
-    every { helper.init() } returns true
-    every { helper.supportsStatusBroadcast() } returns true
-
-    subject.setProxyChoice(ProxyType.ORBOT)
-    val field = NetworkManager::class.java.getDeclaredField("orbotStatusCallback").apply { isAccessible = true }
-    val callback = field.get(null) as OrbotHelper.SimpleStatusCallback
-    assertEquals(NetworkManager.ProxyApplyResult.APPLIED, subject.applyProxyConfig(false, false))
-    assertEquals(SocksProxy(OrbotHelper.DEFAULT_PROXY_HOST, SocksProxy.INVALID_PORT), Networking.socksProxy)
-
-    every { helper.supportsStatusBroadcast() } returns false
-    callback.onStatusTimeout()
-    org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
-
-    assertEquals(SocksProxy(OrbotHelper.DEFAULT_PROXY_HOST, OrbotHelper.DEFAULT_PROXY_SOCKS_PORT), Networking.socksProxy)
-    verify(exactly = 1) { helper.removeStatusCallback(callback) }
-    verify(exactly = 1) { helper.requestStart(any()) }
-    verify(exactly = 1) { AppDependencies.resetNetwork(true) }
-  }
-
-  @Test
-  fun `obsolete orbot timeout removes callback without start`() {
-    val helper = mockk<OrbotHelper>(relaxed = true)
-    val older = manager(helper)
-    older.setProxyChoice(ProxyType.ORBOT)
-    val field = NetworkManager::class.java.getDeclaredField("orbotStatusCallback").apply { isAccessible = true }
-    val callback = field.get(null) as OrbotHelper.SimpleStatusCallback
-    manager(helper).setProxyChoice(ProxyType.NONE)
-    callback.onStatusTimeout()
-    verify(exactly = 2) { helper.removeStatusCallback(any()) }
-    verify(exactly = 0) { helper.requestStart(any()) }
+    repeat(2) {
+      subject.setProxyChoice(ProxyType.ORBOT)
+      subject.applyProxyConfig()
+      assertEquals(SocksProxy("localhost", 9050), Networking.socksProxy)
+      subject.setProxyChoice(ProxyType.SOCKS5)
+      subject.applyProxyConfig()
+      assertEquals(SocksProxy("proxy.example", 9150), Networking.socksProxy)
+    }
+    verify(exactly = 2) { helper.requestStart(any()) }
   }
 
   @Test
@@ -288,19 +206,32 @@ class NetworkManagerProxyPolicyTest {
   }
 
   @Test
+  fun `proxy replacement waits for orbot package verification`() {
+    assertReplacementWaits { helper, pause ->
+      every { helper.isInstalled(any()) } answers { pause() }
+    }
+  }
+
+  @Test
   fun `proxy replacement waits for orbot start dispatch`() {
+    assertReplacementWaits { helper, pause ->
+      every { helper.isInstalled(any()) } returns true
+      every { helper.requestStart(any()) } answers { pause() }
+    }
+  }
+
+  private fun assertReplacementWaits(arrange: (OrbotHelper, () -> Boolean) -> Unit) {
     val helper = mockk<OrbotHelper>(relaxed = true)
     val subject = manager(helper)
-    val initEntered = CountDownLatch(1)
-    val releaseInit = CountDownLatch(1)
+    val paused = CountDownLatch(1)
+    val resume = CountDownLatch(1)
     val replacementEntered = CountDownLatch(1)
     val replacementDone = CountDownLatch(1)
-    every { helper.init() } answers {
-      initEntered.countDown()
-      check(releaseInit.await(10, TimeUnit.SECONDS))
+    arrange(helper) {
+      paused.countDown()
+      check(resume.await(30, TimeUnit.SECONDS))
       true
     }
-    every { helper.supportsStatusBroadcast() } returns true
     val start = Thread { subject.setProxyChoice(ProxyType.ORBOT) }
     val replacement = Thread {
       replacementEntered.countDown()
@@ -309,15 +240,15 @@ class NetworkManagerProxyPolicyTest {
     }
     try {
       start.start()
-      assertTrue(initEntered.await(10, TimeUnit.SECONDS))
+      assertTrue(paused.await(10, TimeUnit.SECONDS))
       replacement.start()
       assertTrue(replacementEntered.await(10, TimeUnit.SECONDS))
       val deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(10)
-      while (replacement.state != Thread.State.BLOCKED && System.nanoTime() < deadline) Thread.yield()
+      while (replacement.isAlive && replacement.state != Thread.State.BLOCKED && System.nanoTime() < deadline) Thread.yield()
       assertEquals(Thread.State.BLOCKED, replacement.state)
-      verify(exactly = 0) { helper.requestStart(any()) }
+      assertEquals(1L, replacementDone.count)
     } finally {
-      releaseInit.countDown()
+      resume.countDown()
       start.join(10_000)
       replacement.join(10_000)
     }

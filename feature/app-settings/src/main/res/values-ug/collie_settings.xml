@@ -6,9 +6,9 @@
     <string name="CollieSettings__swipe_to_archive_description">ئارخىپلانغان پاراڭلارغا يۆتكەش ئۈچۈن پاراڭ تىزىملىكىدىكى پاراڭنى سۈرۈڭ.</string>
     <string name="CollieSettings__hardening">كۈچەيتىش</string>
     <string name="CollieSettings__isolate_media_decoding">ۋاسىتە يېشىشنى يەكلەش</string>
-    <string name="CollieSettings__isolate_media_decoding_description">ھەرىكەتسىز سۈرەتلەرنى ئاساسىي ئەپ سىرتىدىكى يەكلەنگەن مۇھىت جەريانىدا يېشىدۇ. پاراڭ كىچىك سۈرەتلىرى، ئارخىپ سۈرەتلىرى ۋە Glide سۈرەت ئالدىن كۆرۈنۈشلىرىگە قوللىنىلىدۇ؛ تۇنجى يۈكلىگەندە ئازراق كېچىكىدۇ. ئوچۇق تۇرغاندا HEIC ۋە AVIF ئالدىن كۆرۈنۈشلىرى يۈكلەنمەيدۇ؛ پۈتۈن ئېكراندا چوڭايتىش، جانلاندۇرمىلار ۋە سىن ياكى ئاۋاز قويۇش يەنىلا ئۆلچەملىك يەشكۈچلەرنى ئىشلىتىدۇ.</string>
+    <string name="CollieSettings__isolate_media_decoding_description">ھەرىكەتسىز سۈرەت ئالدىن كۆرۈنۈشلىرى ۋە ئارخىپ سۈرەتلىرىنى يەكلەنگەن جەرياندا يېشىدۇ. تۇنجى يۈكلىگەندە ئازراق كېچىكىدۇ؛ HEIC/AVIF ئالدىن كۆرۈنۈشلىرى يۈكلەنمەيدۇ، پۈتۈن ئېكراندا چوڭايتىش، جانلاندۇرمىلار، ئاۋاز ۋە سىن يەنىلا ئۆلچەملىك يەشكۈچلەرنى ئىشلىتىدۇ.</string>
     <string name="CollieSettings__deleted_message_cleanup">ئۆچۈرۈلگەن ئۇچۇر سانلىق مەلۇماتلىرىنى تازىلاش</string>
-    <string name="CollieSettings__deleted_message_cleanup_description">ئۇچۇرلار ئۆچۈرۈلگەندىن ياكى ۋاقتى توشقاندىن كېيىن بۇ ئۈسكۈنىنىڭ پاراڭ ساندانىنى تېزرەك تازىلايدۇ. بۇ تولۇق ئۆچۈرۈلۈشكە كاپالەتلىك قىلمايدۇ ياكى مەۋجۇت زاپاسلار ۋە باشقا ئۈسكۈنىلەردىكى نۇسخىلارنى چىقىرىۋەتمەيدۇ.</string>
+    <string name="CollieSettings__deleted_message_cleanup_description">ئۇچۇرلار ئۆچۈرۈلگەندىن ياكى ۋاقتى توشقاندىن كېيىن، قالدۇق شىفىرلانغان سانلىق مەلۇماتلار ئۈستىگە يېزىلغۇچە ساقلىنىپ قالماسلىقى ئۈچۈن Collie نىڭ يەرلىك ساندان خاتىرىسى ۋە ئىزدەش مۇندەرىجىسىنى تېز تازىلايدۇ. مەۋجۇت زاپاسلار ياكى باشقا ئۈسكۈنىلەرگە تەسىر قىلمايدۇ.</string>
     <string name="UsbLockSettings__title">USB قۇلۇپى</string>
     <string name="UsbLockSettings__summary">قايسى USB باغلىنىشلىرىنىڭ Collie نى قۇلۇپلايدىغانلىقىنى تاللاڭ.</string>
     <string name="UsbLockSettings__description">باشلانغاندا Collie نى قۇلۇپلاشقا تېگىشلىك ھادىسىلەرنى تاللاڭ. USB قۇلۇپىنى تاقاش ئۈچۈن بارلىق تاللاشلارنىڭ بەلگىسىنى ئېلىۋېتىڭ. Android بىر سىم ئۈچۈن بىر نەچچە ھادىسىنى مەلۇم قىلىشى مۇمكىن، قوللاش ئەھۋالى ئۈسكۈنىگە قاراپ پەرقلىنىدۇ.</string>
@@ -51,13 +51,13 @@
     <string name="UsbLockSettings__accessory">USB قوشۇمچە ئۈسكۈنىسى</string>
     <string name="UsbLockSettings__accessory_description">ماس كېلىدىغان ماشىنا ئۈسكۈنىلىرى ۋە تىرەكلەر (AOA)؛ USB-C ئاۋاز ماسلاشتۇرغۇچلىرى ئەمەس</string>
     <string name="UsbLockSettings__host_non_audio">ئاۋازسىز سىرتقى ئۈسكۈنىلەر</string>
-    <string name="UsbLockSettings__host_non_audio_description">دىسكىلار، MIDI ئۈسكۈنىلىرى، ئارىلاش ئاۋاز ماسلاشتۇرغۇچلىرى ۋە Android مەلۇم قىلغان باشقا ئۇلىغۇچى ئۈسكۈنىلەر. Android مۇستەقىل كۆپەيتكۈچلەر ۋە ئۆلچەملىك كۇنۇپكا تاختىسى ياكى مائۇسلارنى USB ئۇلاش خەۋەرلىرىدىن سۈزىدۇ؛ ساپ USB-C ئاۋاز ماسلاشتۇرغۇچلىرىنى ئاتلايدۇ، سىستېما قوزغاتقۇچ يوچۇقلىرى ياكى قۇلۇپتىن بۇرۇنقى دەرھال كىرگۈزۈشنى توسالمايدۇ.</string>
+    <string name="UsbLockSettings__host_non_audio_description">دىسكىلار، MIDI ئۈسكۈنىلىرى، ئارىلاش ماسلاشتۇرغۇچلار ۋە Android مەلۇم قىلغان باشقا ئۇلىغۇچى ئۈسكۈنىلەر. ساپ USB-C ئاۋاز ماسلاشتۇرغۇچلىرىنى چىقىرىۋېتىدۇ؛ Android كۆپىنچە كۆپەيتكۈچلەر ۋە ئاساسىي كۇنۇپكا تاختىسى/مائۇسلارنى سۈزىدۇ.</string>
     <string name="UsbLockSettings__host_audio">پەقەت ئاۋاز ئۈسكۈنىلىرى</string>
     <string name="UsbLockSettings__host_audio_description">رەقەملىك USB-C تىڭشىغۇچ ۋە USB ئاۋاز ماسلاشتۇرغۇچلىرى. پاسسىپ ئانالوگ ماسلاشتۇرغۇچلارنى Android مەلۇم قىلمايدۇ.</string>
     <string name="CollieSettings__protect_backup_key">زاپاس ئەسلىگە كەلتۈرۈش ئاچقۇچىنى قوغداش</string>
     <string name="CollieSettings__protect_backup_key_description">شىفىرلىق زاپاسلار ئىشلىتىدىغان ئەسلىگە كەلتۈرۈش ئاچقۇچىنى كۆرۈش ياكى ئۆزگەرتىش ئۈچۈن تېلېفوننىڭ ئېكران قۇلۇپىنى تەلەپ قىلىدۇ.</string>
     <string name="CollieSettings__recovery_pin_guard">ئەسلىگە كەلتۈرۈش ئۆزگىرىشلىرىدە PIN تەلەپ قىلىش</string>
-    <string name="CollieSettings__recovery_pin_guard_description">بۇ ئەپتە PIN نى ئۆزگەرتىش ياكى تاقاش، ھەمدە بۇ تەڭشەكنى ئېچىش ياكى تاقاش ئۈچۈن نۆۋەتتىكى PIN نومۇرىڭىزنى تەلەپ قىلىدۇ. PIN نومۇرىڭىزنى ئەستە تۇتۇڭ: «PIN نى ئۇنتۇپ قالدىم» بۇ تەكشۈرۈشتىن ئۆتەلمەيدۇ. PIN نى تاقىسىڭىز بۇ تەڭشەكمۇ تاقىلىدۇ. بۇ پەقەت مۇشۇ ئەپنىلا قوغدايدۇ؛ كۆچۈرۈلگەن ئەسلىگە كەلتۈرۈش ئۇچۇرلىرىنى مۇلازىمەتتە بىۋاسىتە ئىشلەتكىلى بولىدۇ.</string>
+    <string name="CollieSettings__recovery_pin_guard_description">PIN نى ئۆزگەرتىش ياكى تاقاش، ياكى بۇ تەڭشەكنى ئالماشتۇرۇش ئۈچۈن نۆۋەتتىكى PIN نومۇرىڭىزنى تەلەپ قىلىدۇ. «PINنى ئۇنۇتتىڭىز؟» بۇ تەكشۈرۈشتىن ئۆتەلمەيدۇ. پەقەت مۇشۇ ئەپنىلا قوغدايدۇ.</string>
     <string name="CollieSettings__labs">تەجرىبىخانا</string>
     <string name="CollieSettings__labs_description">Signal نىڭ سىناق ئىقتىدارلىرىنى سىناپ بېقىڭ. بۇ ئىقتىدارلار تەرەققىي قىلدۇرۇلۇۋاتقاندا ئۆزگىرىشى مۇمكىن.</string>
     <string name="CollieSettings__story_archive">ھېكايە ئارخىپى</string>

@@ -34,7 +34,7 @@
     <string name="RemoteRecoverySettings__remove_confirm_title">إزالة الإقران؟</string>
     <string name="RemoteRecoverySettings__remove_confirm_body">لن يتمكن جهاز الكمبيوتر بعد الآن من قفل Collie أو مسح بياناته على هذا الهاتف.</string>
     <string name="RemoteRecoverySettings__remove_confirm_action">إزالة</string>
-    <string name="RemoteRecoverySettings__delivery_note">تصل الأوامر عندما يكون الهاتف متصلًا بالإنترنت. يستطيع Collie Pack إظهار أن أمرًا قد أُرسل، لكن لا يستطيع إظهار أن الهاتف نفّذه. وقد يستمر تنفيذ أمر مسح ألغيته لمدة تقارب 6 ساعات إذا كان قد أُرسل بالفعل.</string>
+    <string name="RemoteRecoverySettings__delivery_note">تصل الأوامر عندما يكون الهاتف متصلًا بالإنترنت. يؤكد Collie Pack الإرسال لا التنفيذ؛ وقد يُنفَّذ أمر المسح الملغى لنحو 6 ساعات إذا كان قد أُرسل بالفعل.</string>
     <string name="RemoteRecoverySettings__scan_instructions">امسح الرمز الذي يعرضه Collie Pack تحت القفل والمسح عن بُعد.</string>
     <string name="RemoteRecoverySettings__error_no_push">أعِدّ الإشعارات الفورية في Collie أولًا.</string>
     <string name="RemoteRecoverySettings__error_no_account">سجّل أو اربط سيجنال على هذا الهاتف أولًا.</string>
