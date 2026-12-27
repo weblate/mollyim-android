@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="BarkupQr__instructions">Open in Collie Pack “Versleutelde back-ups”. Scan de code op je computer of plak een koppelcode. Verbind alleen met een computer die je vertrouwt.</string>
+    <string name="BarkupQr__instructions">Open in Collie Pack ‘Overzicht’ en zoek Collie Barkup. Kies zo nodig ‘Telefoonback-ups inschakelen’ en daarna ‘Een telefoon koppelen’. Scan de code op je computer of plak een koppelcode. Verbind alleen met een computer die je vertrouwt.</string>
     <string name="BarkupQr__scan">QR-code scannen</string>
     <string name="BarkupQr__stop">Camera sluiten</string>
     <string name="BarkupQr__camera">Geef toegang tot de camera om een code te scannen, of plak de koppelcode hieronder.</string>

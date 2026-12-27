@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="BarkupQr__instructions">W aplikacji Collie Pack otwórz Zaszyfrowane kopie zapasowe. Zeskanuj kod z komputera lub wklej kod parowania. Łącz się tylko z komputerem, któremu ufasz.</string>
+    <string name="BarkupQr__instructions">W aplikacji Collie Pack otwórz „Przegląd” i znajdź Collie Barkup. W razie potrzeby wybierz „Włącz kopie zapasowe telefonu”, a następnie „Sparuj telefon”. Zeskanuj kod z komputera lub wklej kod parowania. Łącz się tylko z komputerem, któremu ufasz.</string>
     <string name="BarkupQr__scan">Zeskanuj kod QR</string>
     <string name="BarkupQr__stop">Zamknij aparat</string>
     <string name="BarkupQr__camera">Zezwól na dostęp do aparatu, aby zeskanować kod, lub wklej kod poniżej.</string>

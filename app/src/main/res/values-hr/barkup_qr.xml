@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="BarkupQr__instructions">U Collie Packu otvorite Šifrirane sigurnosne kopije. Skenirajte kôd na računalu ili zalijepite kôd za uparivanje. Povezujte se samo s računalom kojem vjerujete.</string>
+    <string name="BarkupQr__instructions">U Collie Packu otvorite „Pregled” i pronađite Collie Barkup. Po potrebi odaberite „Uključi sigurnosno kopiranje telefona”, a zatim „Upari telefon”. Skenirajte kôd na računalu ili zalijepite kôd za uparivanje. Povezujte se samo s računalom kojem vjerujete.</string>
     <string name="BarkupQr__scan">Skeniraj QR kôd</string>
     <string name="BarkupQr__stop">Zatvori kameru</string>
     <string name="BarkupQr__camera">Dopustite pristup kameri za skeniranje kôda ili zalijepite kôd za uparivanje ispod.</string>

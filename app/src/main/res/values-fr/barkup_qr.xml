@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="BarkupQr__instructions">Dans Collie Pack, ouvrez Sauvegardes chiffrées. Scannez le code affiché sur votre ordinateur ou collez un code de jumelage. Ne vous connectez qu’à un ordinateur de confiance.</string>
+    <string name="BarkupQr__instructions">Dans Collie Pack, ouvrez « Aperçu » et cherchez Collie Barkup. Si nécessaire, choisissez « Activer les sauvegardes du téléphone », puis « Jumeler un téléphone ». Scannez le code affiché sur votre ordinateur ou collez un code de jumelage. Ne vous connectez qu’à un ordinateur de confiance.</string>
     <string name="BarkupQr__scan">Scanner le code QR</string>
     <string name="BarkupQr__stop">Fermer la caméra</string>
     <string name="BarkupQr__camera">Autorisez l’accès à la caméra pour scanner un code, ou collez-le ci-dessous.</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="BarkupQr__instructions">在 Collie Pack 中打开“加密备份”，扫描电脑上的二维码或粘贴配对码。请仅连接到您信任的电脑。</string>
+    <string name="BarkupQr__instructions">在 Collie Pack 的“概览”中找到 Collie Barkup。如有需要，先选择“启用手机备份”，然后选择“配对手机”。扫描电脑上的二维码或粘贴配对码。请仅连接到您信任的电脑。</string>
     <string name="BarkupQr__scan">扫描二维码</string>
     <string name="BarkupQr__stop">关闭相机</string>
     <string name="BarkupQr__camera">请允许相机权限以扫描二维码，或在下方粘贴配对码。</string>

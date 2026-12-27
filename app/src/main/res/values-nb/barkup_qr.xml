@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="BarkupQr__instructions">Åpne Krypterte sikkerhetskopier i Collie Pack. Skann koden på datamaskinen eller lim inn en sammenkoblingskode. Koble bare til en datamaskin du stoler på.</string>
+    <string name="BarkupQr__instructions">Åpne «Oversikt» i Collie Pack og finn Collie Barkup. Velg «Slå på sikkerhetskopiering av telefon» om nødvendig, og deretter «Koble sammen en telefon». Skann koden på datamaskinen eller lim inn en sammenkoblingskode. Koble bare til en datamaskin du stoler på.</string>
     <string name="BarkupQr__scan">Skann QR-kode</string>
     <string name="BarkupQr__stop">Lukk kamera</string>
     <string name="BarkupQr__camera">Gi tilgang til kameraet for å skanne en kode, eller lim inn koden nedenfor.</string>

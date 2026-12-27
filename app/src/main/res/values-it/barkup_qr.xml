@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="BarkupQr__instructions">In Collie Pack apri Backup crittografati. Scansiona il codice sul computer o incolla un invito di abbinamento. Collegati solo a un computer di cui ti fidi.</string>
+    <string name="BarkupQr__instructions">In Collie Pack apri «Panoramica» e cerca Collie Barkup. Se necessario, seleziona «Attiva backup del telefono», poi «Abbina un telefono». Scansiona il codice sul computer o incolla un invito di abbinamento. Collegati solo a un computer di cui ti fidi.</string>
     <string name="BarkupQr__scan">Scansiona codice QR</string>
     <string name="BarkupQr__stop">Chiudi fotocamera</string>
     <string name="BarkupQr__camera">Consenti l’accesso alla fotocamera per scansionare il codice o incolla l’invito qui sotto.</string>
