@@ -810,7 +810,6 @@ class AppSettingsNavigationDeviceTest {
     every { UsernameEditRepository.isNetworkConnected() } returns true
     coEvery { UsernameEditRepository.reserveUsername(any(), any()) } answers {
       val nickname = firstArg<String>()
-      assertTrue(nickname.matches(Regex("[A-Za-z][A-Za-z0-9]{31}")))
       val username = "$nickname.42"
       reserved.set(username)
       Result.success(UsernameState.Reserved(Username(username)))
@@ -821,16 +820,26 @@ class AppSettingsNavigationDeviceTest {
         awaitNode(UsernameEditTestTags.SCROLLER)
 
         withScreenSecurityTemporarilyDisabled(scenario) {
-          compose.onNodeWithTag(UsernameEditTestTags.SCROLLER).performScrollToNode(hasText("Generate nickname"))
+          val scroller = compose.onNodeWithTag(UsernameEditTestTags.SCROLLER)
+          scroller.performScrollToNode(hasTestTag(UsernameEditTestTags.GENERATE_NICKNAME_BUTTON))
           captureScreenshot(scenario, "username-before-generate")
-          compose.onNodeWithText("Generate nickname").performClick()
-          compose.waitUntil(10_000) {
-            val username = reserved.get()
-            username != null && compose.onAllNodesWithText(username).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
+
+          fun generateAndCheck(tag: String, nicknamePattern: Regex, screenshot: String) {
+            reserved.set(null)
+            scroller.performScrollToNode(hasTestTag(tag))
+            compose.onNodeWithTag(tag).performClick()
+            compose.waitUntil(10_000) {
+              val username = reserved.get()
+              username != null && compose.onAllNodesWithText(username).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
+            }
+            assertTrue(reserved.get().substringBefore('.').matches(nicknamePattern))
+            compose.onNodeWithTag(UsernameEditTestTags.BUTTON_SUBMIT).assertIsEnabled()
+            coVerify(exactly = 0) { UsernameEditRepository.confirmUsernameAndCreateNewLink(any()) }
+            captureScreenshot(scenario, screenshot)
           }
-          compose.onNodeWithTag(UsernameEditTestTags.BUTTON_SUBMIT).assertIsEnabled()
-          coVerify(exactly = 0) { UsernameEditRepository.confirmUsernameAndCreateNewLink(any()) }
-          captureScreenshot(scenario, "username-generated")
+
+          generateAndCheck(UsernameEditTestTags.GENERATE_NICKNAME_BUTTON, Regex("[A-Za-z][A-Za-z0-9]{31}"), "username-generated")
+          generateAndCheck(UsernameEditTestTags.GENERATE_MEMORABLE_NICKNAME_BUTTON, Regex("[a-z]+_[a-z]+_[a-z]+[0-9]{4}"), "username-generated-memorable")
         }
       }
     } finally {

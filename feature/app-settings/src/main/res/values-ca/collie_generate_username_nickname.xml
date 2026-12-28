@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="UsernameEditScreen__random_characters">Caràcters aleatoris</string>
+    <string name="UsernameEditScreen__words_and_digits">Paraules i xifres</string>
     <string name="UsernameEditScreen__generated_announcement">Àlies generat: %1$s</string>
 </resources>

@@ -7,10 +7,8 @@ package org.signal.appsettings.usernameedit
 
 import androidx.annotation.VisibleForTesting
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -37,7 +35,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldLabelPosition
 import androidx.compose.material3.VerticalDivider
@@ -54,10 +51,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
@@ -85,6 +78,7 @@ object UsernameEditTestTags {
   const val SCROLLER = "scroller"
   const val USERNAME = "username"
   const val GENERATE_NICKNAME_BUTTON = "generate-nickname-button"
+  const val GENERATE_MEMORABLE_NICKNAME_BUTTON = "generate-memorable-nickname-button"
   const val GENERATED_NICKNAME_ANNOUNCEMENT = "generated-nickname-announcement"
   const val NICKNAME_INPUT = "nickname-input"
   const val DISCRIMINATOR_INPUT = "discriminator-input"
@@ -162,37 +156,7 @@ fun UsernameEditScreen(
         )
 
         if (state.canGenerateNickname) {
-          FlowRow(
-            horizontalArrangement = Arrangement.End,
-            itemVerticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier
-              .fillMaxWidth()
-              .horizontalGutters()
-              .padding(top = 16.dp)
-          ) {
-            TextButton(
-              onClick = { onEvent(UsernameEditEvent.GenerateNicknameClicked) },
-              enabled = state.inputEnabled,
-              modifier = Modifier.testTag(UsernameEditTestTags.GENERATE_NICKNAME_BUTTON)
-            ) {
-              Text(stringResource(R.string.UsernameEditScreen__generate_nickname))
-            }
-          }
-
-          val announcement = state.generatedNickname?.let {
-            stringResource(R.string.UsernameEditScreen__generated_announcement, it)
-          }
-          Box(
-            modifier = Modifier
-              .size(1.dp)
-              .testTag(UsernameEditTestTags.GENERATED_NICKNAME_ANNOUNCEMENT)
-              .semantics {
-                liveRegion = LiveRegionMode.Polite
-                if (announcement != null) {
-                  contentDescription = announcement
-                }
-              }
-          )
+          NicknameGenerator(state, onEvent)
         }
 
         UsernameField(

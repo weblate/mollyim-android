@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="UsernameEditScreen__random_characters">ランダムな文字列</string>
+    <string name="UsernameEditScreen__words_and_digits">単語と数字</string>
     <string name="UsernameEditScreen__generated_announcement">ニックネーム「%1$s」を生成しました</string>
 </resources>

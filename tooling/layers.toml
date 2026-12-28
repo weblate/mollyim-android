@@ -604,7 +604,7 @@ flag = "systemChatColor"
 
 [layers.generate-username-nickname]
 kind = "feature"
-about = "Generate random ASCII nicknames in username setup"
+about = "Generate random characters or memorable words and digits in username setup"
 edition = "beta"
 flag = "generateUsernameNickname"
 
