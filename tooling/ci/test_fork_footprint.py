@@ -147,6 +147,7 @@ class ForkFootprintTests(unittest.TestCase):
         dispatch_comment_block = consumer.split("  dispatch-comment:\n", 1)[1]
         self.assertNotIn("  dispatch-status:", consumer)
         self.assertIn("  workflow_dispatch:", header)
+        self.assertIn("cache-mode: none", header)
         self.assertIn("      pr_number:", header)
         self.assertIn("      only_missing_or_stale:", header)
         self.assertIn(

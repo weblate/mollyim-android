@@ -17,6 +17,7 @@ on:
         default: false
 permissions:
   contents: read
+cache-mode: none
 jobs:
   # Completion order is independent of PR revision order. Let validation
   # reject stale or unidentifiable runs without sharing a canceling group.
