@@ -10,6 +10,7 @@ import android.content.ContentValues
 import android.content.Context
 import android.database.Cursor
 import android.database.SQLException
+import android.database.sqlite.SQLiteException
 import androidx.test.core.app.ApplicationProvider
 import io.mockk.clearMocks
 import io.mockk.every
@@ -1004,6 +1005,129 @@ class AttachmentTableTest_removeLocally {
     verify(exactly = 0) { databaseObserver.notifyAttachmentUpdatedObservers() }
     verify(exactly = 0) { databaseObserver.notifyConversationListeners(any<Long>()) }
     verify(exactly = 0) { databaseObserver.notifyConversationListListeners() }
+  }
+
+  @Test
+  fun `CollieAttachmentRemoval runs reader inside transaction and deletes files only after commit`() {
+    val data = file()
+    val id = attachment(message("Direct transaction boundary"), data = data)
+    val loaded = attachments.getAttachment(id)!!
+
+    var checkReaderInTx = false
+    val checkResult = CollieAttachmentRemoval.isLocallyRemovable(attachments, id) { txDb, attachmentId ->
+      assertEquals(id, attachmentId)
+      checkReaderInTx = txDb.inTransaction()
+      loaded to data.absolutePath
+    }
+    assertTrue(checkResult)
+    assertTrue("Expected isLocallyRemovable reader to run inside SQLite transaction", checkReaderInTx)
+
+    var removeReaderInTx = false
+    var deleteFilesCalled = false
+    var deleteFilesInTx = true
+    var transferStateDuringDelete: Long? = null
+    val removeResult = runBlocking(Dispatchers.IO) {
+      CollieAttachmentRemoval.removeLocally(
+        table = attachments,
+        id = id,
+        readAttachmentWithDataFile = { txDb, attachmentId ->
+          assertEquals(id, attachmentId)
+          removeReaderInTx = txDb.inTransaction()
+          loaded to data.absolutePath
+        },
+        deleteDataFiles = { paths, _ ->
+          deleteFilesCalled = true
+          deleteFilesInTx = db.inTransaction()
+          transferStateDuringDelete = row(AttachmentTable.TABLE_NAME, id.id)?.get(AttachmentTable.TRANSFER_STATE) as Long?
+          assertEquals(setOf(data.absolutePath), paths)
+          true
+        }
+      )
+    }
+
+    assertTrue(removeResult)
+    assertTrue("Expected removeLocally reader to run inside SQLite writer transaction", removeReaderInTx)
+    assertTrue("Expected deleteDataFiles callback to run after commit", deleteFilesCalled)
+    assertFalse("Expected deleteDataFiles to run outside SQLite writer transaction", deleteFilesInTx)
+    assertEquals(8L, transferStateDuringDelete)
+  }
+
+  @Test
+  fun `eligibility marker write rolls back with tombstone when metadata cleanup fails`() {
+    val messageId = message("Same transaction eligibility rollback")
+    val data = file()
+    val thumbnail = file()
+    val transfer = file()
+    val metadataId = SignalDatabase.attachmentMetadata.insert("eligibility-rollback-metadata-hash", ByteArray(32) { 23 })
+    val id = attachment(messageId, data = data, thumbnail = thumbnail, transfer = transfer, metadataId = metadataId)
+    val loaded = attachments.getAttachment(id)!!
+    val beforeRow = row(AttachmentTable.TABLE_NAME, id.id)!!
+    val beforeMessage = row(MessageTable.TABLE_NAME, messageId)!!
+    val markerTable = "_test_eligibility_tx_marker"
+    val triggerName = "test_abort_eligibility_tx_metadata_delete"
+    var readerCalled = false
+    var readerInTx = false
+    var deleteCalled = false
+
+    db.execSQL("CREATE TABLE IF NOT EXISTS $markerTable (marker INTEGER NOT NULL)")
+    try {
+      db.execSQL(
+        """
+        CREATE TEMP TRIGGER $triggerName
+        BEFORE DELETE ON ${AttachmentMetadataTable.TABLE_NAME}
+        WHEN (SELECT ${AttachmentTable.TRANSFER_STATE} FROM ${AttachmentTable.TABLE_NAME} WHERE ${AttachmentTable.ID} = ${id.id}) = 8
+        BEGIN
+          SELECT RAISE(ABORT, 'injected metadata cleanup failure');
+        END
+        """.trimIndent()
+      )
+      try {
+        val thrown = assertThrows(SQLiteException::class.java) {
+          runBlocking(Dispatchers.IO) {
+            CollieAttachmentRemoval.removeLocally(
+              table = attachments,
+              id = id,
+              readAttachmentWithDataFile = { txDb, attachmentId ->
+                assertEquals(id, attachmentId)
+                readerCalled = true
+                readerInTx = txDb.inTransaction()
+                assertTrue("Expected eligibility reader to run inside SQLite writer transaction", readerInTx)
+                txDb.execSQL("INSERT INTO $markerTable (marker) VALUES (1)")
+                loaded to data.absolutePath
+              },
+              deleteDataFiles = { _, _ ->
+                deleteCalled = true
+                true
+              }
+            )
+          }
+        }
+        assertTrue("Unexpected SQLite failure: ${thrown.message}", thrown.message?.contains("injected metadata cleanup failure") == true)
+      } finally {
+        db.execSQL("DROP TRIGGER IF EXISTS $triggerName")
+      }
+
+      val markerCount = db.query("SELECT COUNT(*) FROM $markerTable").use { cursor ->
+        assertTrue(cursor.moveToFirst())
+        cursor.getLong(0)
+      }
+      assertTrue("Expected eligibility reader to be invoked", readerCalled)
+      assertTrue("Expected eligibility reader to observe active SQLite writer transaction", readerInTx)
+      assertEquals(
+        "Expected marker written during eligibility check to roll back with metadata cleanup failure",
+        0L,
+        markerCount
+      )
+      assertFalse("Expected deleteDataFiles not to run after transaction rollback", deleteCalled)
+      assertEquals(beforeRow, row(AttachmentTable.TABLE_NAME, id.id))
+      assertEquals(beforeMessage, row(MessageTable.TABLE_NAME, messageId))
+      assertTrue(db.exists(AttachmentMetadataTable.TABLE_NAME).where("${AttachmentMetadataTable.ID} = ?", metadataId).run())
+      assertTrue(data.exists())
+      assertTrue(thumbnail.exists())
+      assertTrue(transfer.exists())
+    } finally {
+      db.execSQL("DROP TABLE IF EXISTS $markerTable")
+    }
   }
 
   private fun message(body: String = "Message text", type: Long = MessageTypes.BASE_INBOX_TYPE): Long = MessageRowTestHelper.insert(
