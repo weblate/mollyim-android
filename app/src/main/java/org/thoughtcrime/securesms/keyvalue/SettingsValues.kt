@@ -77,6 +77,7 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
     const val MESSAGE_IN_CHAT_SOUNDS_ENABLED = "settings.message.in.chats.sounds.enabled"
     const val MESSAGE_REPEAT_ALERTS = "settings.message.repeat.alerts"
     const val MESSAGE_NOTIFICATION_PRIVACY = "settings.message.notification.privacy"
+    internal const val DEFAULT_MESSAGE_NOTIFICATION_PRIVACY = "none"
     const val REDACT_NOTIFICATION_MENTIONS = "collie.notifications.redact_mentions_in_message_only"
     const val MESSAGE_NOTIFICATION_REACTION = "settings.message.notification.reaction"
     const val MESSAGE_NOTIFICATION_MUTED_CALLS = "settings.message.notifications.muted.call"
@@ -515,7 +516,7 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
 
   var messageNotificationsPrivacy: NotificationPrivacyPreference
     get() {
-      val raw = getString(MESSAGE_NOTIFICATION_PRIVACY, "none")
+      val raw = getString(MESSAGE_NOTIFICATION_PRIVACY, DEFAULT_MESSAGE_NOTIFICATION_PRIVACY)
       val effective = if (raw == "message" && !CollieFlags.notificationMessageOnly) "none" else raw
       return NotificationPrivacyPreference(effective)
     }

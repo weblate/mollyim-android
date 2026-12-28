@@ -28,6 +28,7 @@ import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.jobs.UnifiedPushRefreshJob
 import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.signal.storage.keyvalue.PlainTextKeyValueStore
+import org.thoughtcrime.securesms.keyvalue.SettingsValues
 import org.thoughtcrime.securesms.keyvalue.SettingsValues.NotificationDeliveryMethod
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.notifications.NotificationChannels
@@ -240,7 +241,7 @@ class NotificationsSettingsViewModel : ViewModel(), RecipientForeverObserver {
     // Global
     setMessageNotificationsSound(Settings.System.DEFAULT_NOTIFICATION_URI)
     SignalStore.settings.isMessageNotificationsInChatSoundsEnabled = true
-    SignalStore.settings.messageNotificationsPrivacy = NotificationPrivacyPreference("all")
+    SignalStore.settings.messageNotificationsPrivacy = NotificationPrivacyPreference(SettingsValues.DEFAULT_MESSAGE_NOTIFICATION_PRIVACY)
     SignalStore.settings.redactNotificationMentions = false
     SignalStore.settings.allowCallsWhileMuted = false
     SignalStore.settings.allowMentionsWhileMuted = true
