@@ -259,7 +259,7 @@ def fetch_open_prs(
             seen_numbers.add(pr["number"])
             prs.append(pr)
         if capped_mid_page:
-            reason = f"Open PR listing capped at {max_prs}; re-run with only_missing_or_stale=true to continue"
+            reason = f"Open PR listing capped at {max_prs}; refresh remaining PRs individually with pr_number"
             if truncation is not None:
                 truncation["reason"] = reason
                 break
@@ -268,13 +268,13 @@ def fetch_open_prs(
             break
         _validate_api_url(next_url)
         if len(prs) >= max_prs:
-            reason = f"Open PR listing capped at {max_prs} with more pages remaining; re-run with only_missing_or_stale=true to continue"
+            reason = f"Open PR listing capped at {max_prs} with more pages remaining; refresh remaining PRs individually with pr_number"
             if truncation is not None:
                 truncation["reason"] = reason
                 break
             raise ValueError(reason)
         if page_num >= max_pages:
-            reason = f"Open PR pagination capped at {max_pages} pages; re-run with only_missing_or_stale=true to continue"
+            reason = f"Open PR pagination capped at {max_pages} pages; refresh remaining PRs individually with pr_number"
             if truncation is not None:
                 truncation["reason"] = reason
                 break

@@ -197,9 +197,21 @@ class ForkFootprintTests(unittest.TestCase):
         self.assertIn("python3 tooling/ci/dispatch_fork_footprint.py post --report-dir dispatch-reports", dispatch_comment_block)
         self.assertNotIn("git fetch", dispatch_comment_block)
         self.assertNotIn("refs/pull/", dispatch_comment_block)
+        in_run_block_indent = None
         for line in consumer.splitlines():
-            if line.strip().startswith("run:"):
+            stripped = line.strip()
+            indent = len(line) - len(line.lstrip(" "))
+            if in_run_block_indent is not None:
+                if stripped and indent <= in_run_block_indent:
+                    in_run_block_indent = None
+                else:
+                    self.assertNotIn("${{", line)
+                    continue
+            if stripped.startswith("run:"):
                 self.assertNotIn("${{", line)
+                value = stripped[len("run:"):].strip()
+                if value.startswith(("|", ">")):
+                    in_run_block_indent = indent
         self.assertIn(
             """  group: >-
     fork-footprint-report-pr-${{ github.event.pull_request.number }}${{
