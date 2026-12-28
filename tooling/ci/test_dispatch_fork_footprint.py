@@ -1011,6 +1011,69 @@ class DispatchForkFootprintTests(unittest.TestCase):
             self.assertEqual(code, 2)
             self.assertIn("unexpected GitHub comment PATCH response (status=201)", stderr.getvalue())
 
+    def test_dispatch_workflow_contract_and_isolation(self):
+        root = CI_DIR.parent.parent
+        workflow = (root / ".github/workflows/fork-footprint-dispatch.yml").read_text(encoding="utf-8")
+        self.assertIn("name: Fork footprint dispatch", workflow)
+        self.assertNotIn("pull_request_target", workflow)
+        self.assertNotIn("workflow_run:", workflow)
+        header, jobs = workflow.split("jobs:\n", 1)
+        self.assertIn("  workflow_dispatch:", header)
+        self.assertIn("      pr_number:", header)
+        self.assertIn("      only_missing_or_stale:", header)
+        self.assertIn("permissions:\n  contents: read", header)
+        self.assertIn("cache-mode: none", header)
+        self.assertNotIn("concurrency:", header)
+        dispatch_block, comment_block = jobs.split("  dispatch-comment:\n", 1)
+        self.assertIn("if: ${{ github.event_name == 'workflow_dispatch' }}", dispatch_block)
+        self.assertIn("permissions:\n      contents: read\n      pull-requests: read", dispatch_block)
+        self.assertNotIn("pull-requests: write", dispatch_block)
+        self.assertIn("fetch-depth: 0", dispatch_block)
+        self.assertIn("persist-credentials: false", dispatch_block)
+        self.assertIn("ref: ${{ github.event.repository.default_branch }}", dispatch_block)
+        self.assertIn("group: fork-footprint-dispatch\n", dispatch_block)
+        self.assertIn("queue: max", dispatch_block)
+        self.assertIn("upload_succeeded: ${{ steps.upload.outcome == 'success' && 'true' || 'false' }}", dispatch_block)
+        self.assertIn("actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1", dispatch_block)
+        self.assertIn("actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9", dispatch_block)
+        self.assertIn("python3 tooling/ci/dispatch_fork_footprint.py grade --report-dir dispatch-reports", dispatch_block)
+        self.assertIn("if: ${{ steps.grade.outputs.had_errors == 'true' }}", dispatch_block)
+        self.assertNotIn("download-artifact", dispatch_block)
+        self.assertNotIn("refs/pull/", dispatch_block)
+        self.assertIn(
+            "if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && (needs.dispatch.result == 'success' || needs.dispatch.result == 'failure') && needs.dispatch.outputs.upload_succeeded == 'true' }}",
+            comment_block,
+        )
+        self.assertIn("permissions:\n      contents: read\n      pull-requests: write", comment_block)
+        self.assertIn("fetch-depth: 1", comment_block)
+        self.assertIn("persist-credentials: false", comment_block)
+        self.assertIn("ref: ${{ github.event.repository.default_branch }}", comment_block)
+        self.assertIn("fromJSON(needs.dispatch.outputs.reports_matrix || '[]')", comment_block)
+        self.assertIn("group: fork-footprint-comment-pr-${{ matrix.pr_number }}", comment_block)
+        self.assertIn("queue: max", comment_block)
+        self.assertIn("actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333", comment_block)
+        self.assertNotIn("run-id:", comment_block)
+        self.assertIn("python3 tooling/ci/dispatch_fork_footprint.py post --report-dir dispatch-reports", comment_block)
+        self.assertNotIn("git fetch", comment_block)
+        self.assertNotIn("refs/pull/", comment_block)
+        self.assertEqual(workflow.count("actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"), 2)
+        self.assertEqual(workflow.count("persist-credentials: false"), 2)
+        in_run_block_indent = None
+        for line in workflow.splitlines():
+            stripped = line.strip()
+            indent = len(line) - len(line.lstrip(" "))
+            if in_run_block_indent is not None:
+                if stripped and indent <= in_run_block_indent:
+                    in_run_block_indent = None
+                else:
+                    self.assertNotIn("${{", line)
+                    continue
+            if stripped.startswith("run:"):
+                self.assertNotIn("${{", line)
+                value = stripped[len("run:"):].strip()
+                if value.startswith(("|", ">")):
+                    in_run_block_indent = indent
+
     def test_main_returns_2_on_invalid_input(self):
         stderr = io.StringIO()
         with patch.dict(

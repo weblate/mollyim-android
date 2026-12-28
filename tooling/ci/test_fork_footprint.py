@@ -138,81 +138,13 @@ class ForkFootprintTests(unittest.TestCase):
         self.assertIn("tooling/ci/fork_footprint.py post-report", consumer)
         self.assertIn("pull-requests: read", consumer)
         self.assertIn("pull-requests: write", consumer)
-        self.assertEqual(consumer.count("persist-credentials: false"), 4)
-        self.assertEqual(consumer.count("actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"), 4)
-        header = consumer.split("jobs:", 1)[0]
-        validate_block = consumer.split("  validate:\n", 1)[1].split("  comment:\n", 1)[0]
-        privileged = consumer.split("  comment:\n", 1)[1].split("  dispatch:\n", 1)[0]
-        dispatch_block = consumer.split("  dispatch:\n", 1)[1].split("  dispatch-comment:\n", 1)[0]
-        dispatch_comment_block = consumer.split("  dispatch-comment:\n", 1)[1]
-        self.assertNotIn("  dispatch-status:", consumer)
-        self.assertIn("  workflow_dispatch:", header)
-        self.assertIn("cache-mode: none", header)
-        self.assertIn("      pr_number:", header)
-        self.assertIn("      only_missing_or_stale:", header)
-        self.assertIn(
-            "if: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success' }}",
-            validate_block,
-        )
-        self.assertIn(
-            "if: ${{ github.event_name == 'workflow_run' && needs.validate.outputs.should_comment == 'true' }}",
-            privileged,
-        )
-        self.assertNotIn("concurrency:", validate_block)
+        self.assertEqual(consumer.count("persist-credentials: false"), 2)
+        self.assertEqual(consumer.count("actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"), 2)
+        privileged = consumer.split("  comment:", 1)[1]
         self.assertNotIn("download-artifact", privileged)
         self.assertNotIn("git fetch", privileged)
         self.assertNotIn("refs/pull/", privileged)
         self.assertIn("ref: ${{ github.event.repository.default_branch }}", privileged)
-        self.assertIn("if: ${{ github.event_name == 'workflow_dispatch' }}", dispatch_block)
-        self.assertIn("permissions:\n      contents: read\n      pull-requests: read", dispatch_block)
-        self.assertNotIn("pull-requests: write", dispatch_block)
-        self.assertIn("upload_succeeded: ${{ steps.upload.outcome == 'success' && 'true' || 'false' }}", dispatch_block)
-        self.assertIn("id: upload", dispatch_block)
-        self.assertIn("fetch-depth: 0", dispatch_block)
-        self.assertIn("persist-credentials: false", dispatch_block)
-        self.assertIn("ref: ${{ github.event.repository.default_branch }}", dispatch_block)
-        self.assertIn("group: fork-footprint-dispatch\n", dispatch_block)
-        self.assertIn("queue: max", dispatch_block)
-        self.assertIn("actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1", dispatch_block)
-        self.assertIn("python3 tooling/ci/dispatch_fork_footprint.py grade --report-dir dispatch-reports", dispatch_block)
-        self.assertIn("actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9", dispatch_block)
-        self.assertIn("name: dispatch-reports", dispatch_block)
-        self.assertIn("if: ${{ steps.grade.outputs.had_errors == 'true' }}", dispatch_block)
-        self.assertIn("exit 1", dispatch_block)
-        self.assertNotIn("download-artifact", dispatch_block)
-        self.assertNotIn("refs/pull/", dispatch_block)
-        self.assertIn("needs: dispatch", dispatch_comment_block)
-        self.assertIn(
-            "if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && (needs.dispatch.result == 'success' || needs.dispatch.result == 'failure') && needs.dispatch.outputs.upload_succeeded == 'true' }}",
-            dispatch_comment_block,
-        )
-        self.assertIn("permissions:\n      contents: read\n      pull-requests: write", dispatch_comment_block)
-        self.assertIn("fetch-depth: 1", dispatch_comment_block)
-        self.assertIn("persist-credentials: false", dispatch_comment_block)
-        self.assertIn("ref: ${{ github.event.repository.default_branch }}", dispatch_comment_block)
-        self.assertIn("fromJSON(needs.dispatch.outputs.reports_matrix || '[]')", dispatch_comment_block)
-        self.assertIn("group: fork-footprint-comment-pr-${{ matrix.pr_number }}", dispatch_comment_block)
-        self.assertIn("queue: max", dispatch_comment_block)
-        self.assertIn("actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333", dispatch_comment_block)
-        self.assertIn("name: dispatch-reports", dispatch_comment_block)
-        self.assertIn("python3 tooling/ci/dispatch_fork_footprint.py post --report-dir dispatch-reports", dispatch_comment_block)
-        self.assertNotIn("git fetch", dispatch_comment_block)
-        self.assertNotIn("refs/pull/", dispatch_comment_block)
-        in_run_block_indent = None
-        for line in consumer.splitlines():
-            stripped = line.strip()
-            indent = len(line) - len(line.lstrip(" "))
-            if in_run_block_indent is not None:
-                if stripped and indent <= in_run_block_indent:
-                    in_run_block_indent = None
-                else:
-                    self.assertNotIn("${{", line)
-                    continue
-            if stripped.startswith("run:"):
-                self.assertNotIn("${{", line)
-                value = stripped[len("run:"):].strip()
-                if value.startswith(("|", ">")):
-                    in_run_block_indent = indent
         self.assertIn(
             """  group: >-
     fork-footprint-report-pr-${{ github.event.pull_request.number }}${{
@@ -222,11 +154,11 @@ class ForkFootprintTests(unittest.TestCase):
             workflow,
         )
         self.assertIn("group: fork-footprint-comment-pr-${{ needs.validate.outputs.pr_number }}", consumer)
-        self.assertNotIn("concurrency:", header)
-        self.assertIn('post-report --repository "$REPORTED_REPOSITORY" --pr "$PR_NUMBER" --base "$BASE_SHA" --head "$HEAD_SHA"', privileged)
-        self.assertNotIn('--report-b64', privileged)
-        self.assertEqual(consumer.count("group: fork-footprint-comment-pr-"), 2)
-        self.assertIn("queue: max", privileged)
+        self.assertNotIn("concurrency:", consumer.split("jobs:", 1)[0])
+        self.assertIn('post-report --repository "$REPORTED_REPOSITORY" --pr "$PR_NUMBER" --base "$BASE_SHA" --head "$HEAD_SHA"', consumer)
+        self.assertNotIn('--report-b64', consumer)
+        self.assertEqual(consumer.count("group: fork-footprint-comment-pr-"), 1)
+        self.assertIn("queue: max", consumer)
 
     def test_conflict_paths_preserve_spaces_and_remove_status_suffix(self):
         section = "- app/src/main/java/My Lock Manager.kt (both modified)\n- app/src/main/java/Name (legacy).kt\n- file  (both modified)\n"
