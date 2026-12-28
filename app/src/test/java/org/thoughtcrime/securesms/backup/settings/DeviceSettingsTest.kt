@@ -21,6 +21,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.signal.core.models.recipients.RecipientId
+import org.signal.core.models.storage.KeepMessagesDuration
 import org.signal.storage.keyvalue.KeyValueDataSet
 import org.signal.storage.keyvalue.KeyValueStore
 import org.signal.storage.keyvalue.MockKeyValuePersistentStorage
@@ -210,8 +211,14 @@ class DeviceSettingsTest {
     )
     assertNull(DeviceSettings.validate(context, modes, "ADB,ADB"))
     assertNull(DeviceSettings.validate(context, modes, "UNKNOWN"))
+    assertNull(DeviceSettings.validate(context, days, "0"))
     assertNull(DeviceSettings.validate(context, days, "-1"))
+    assertNull(DeviceSettings.validate(context, days, (KeepMessagesDuration.MAX_CUSTOM_DAYS + 1).toString()))
+    assertNull(DeviceSettings.validate(context, days, "106751992"))
+    assertNull(DeviceSettings.validate(context, days, Int.MAX_VALUE.toString()))
+    assertNull(DeviceSettings.validate(context, days, "9999999999"))
     assertEquals("7", DeviceSettings.validate(context, days, "007"))
+    assertEquals(KeepMessagesDuration.MAX_CUSTOM_DAYS.toString(), DeviceSettings.validate(context, days, KeepMessagesDuration.MAX_CUSTOM_DAYS.toString()))
     assertTrue(DeviceSettings.warning(context, days, null, "7")!!.contains("7 days"))
     assertTrue(DeviceSettings.warning(context, DeviceCallSettings.DISABLED, "true", "false")!!.contains("Re-enables"))
     assertTrue(DeviceSettings.warning(context, DeviceCallSettings.GROUP, "BLOCK", "ALLOW")!!.contains("Confirm"))
