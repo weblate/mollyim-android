@@ -262,8 +262,8 @@ object CollieCriteriaEngine {
       }
 
       is Actual.Text -> {
-        val contains = Normalizer.normalize(actual.value, Normalizer.Form.NFC).lowercase(Locale.ROOT)
-          .contains(Normalizer.normalize((expected as CriteriaValue.Text).value, Normalizer.Form.NFC).lowercase(Locale.ROOT))
+        val contains = normalizeText(actual.value)
+          .contains(normalizeText((expected as CriteriaValue.Text).value))
         when (op) {
           CriteriaOperator.CONTAINS -> contains
           CriteriaOperator.NOT_CONTAINS -> !contains
@@ -273,7 +273,7 @@ object CollieCriteriaEngine {
     }
   }
 
-  private fun String.normalize(caseInsensitive: Boolean) = if (caseInsensitive) lowercase(Locale.ROOT) else this
+  private fun String.normalize(caseInsensitive: Boolean) = if (caseInsensitive) normalizeText(this) else this
 }
 
 /** Deterministic ordering shared with Desktop. */
@@ -310,7 +310,7 @@ object CriteriaSorter {
     is ChatCriteriaItem -> when (key) {
       SortKey.LAST_ACTIVITY -> item.lastActivityMs
       SortKey.UNREAD_FIRST -> item.isUnread
-      SortKey.ALPHABETICAL -> item.title?.lowercase(Locale.ROOT)
+      SortKey.ALPHABETICAL -> item.title?.let(::normalizeText)
       SortKey.GROUP_SIZE -> item.groupMemberCount
       else -> null
     }
@@ -338,3 +338,6 @@ object CriteriaSorter {
     else -> b.compareTo(a)
   }
 }
+
+private fun normalizeText(text: String): String =
+  Normalizer.normalize(text, Normalizer.Form.NFC).lowercase(Locale.ROOT)
