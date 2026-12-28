@@ -1,0 +1,7 @@
+- Translate voice note transcripts in chat with Collieglot.
+- Keep reviewed voice replies when Collie locks.
+- Choose Message only notifications and optionally hide mentions.
+- Set shorter disappearing message timers on this device.
+- Retry a computer restore without registering twice.
+- Fix missed notifications after switching back from UnifiedPush.
+- Improve scrolling and color presets in Settings.
