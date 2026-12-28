@@ -179,6 +179,8 @@ class AppearancePaletteRuntimeTest {
         baselineLanguage = checkNotNull(rects["Language"]) { "Missing Language in baseline: $rects" }
       }
 
+      val targetPalettes = listOf("slate_neutral", "blue_tonal_spot", "teal_vibrant")
+      val observedPalettes = mutableSetOf<String>()
       val observations = mutableListOf<String>()
       val jitters = mutableListOf<String>()
       val activeListeners = mutableMapOf<Activity, ViewTreeObserver.OnPreDrawListener>()
@@ -187,21 +189,27 @@ class AppearancePaletteRuntimeTest {
         override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {
           if (activity !is AppSettingsNavigationActivity) return
           val decor = activity.window.decorView
-          var frame = 0
+          var callbacksSeen = 0
+          var completeSamples = 0
           val listener = object : ViewTreeObserver.OnPreDrawListener {
             override fun onPreDraw(): Boolean {
-              frame++
+              callbacksSeen++
               val rects = findTextBoundsInScreen(decor, setOf("Appearance", "Language"))
               val lang = rects["Language"]
               val appBar = rects["Appearance"]
-              observations += "palette=${paletteMarker(activity)} frame=$frame appBar=$appBar lang=$lang"
-              if (lang != null && lang.top != baselineLanguage.top) {
-                jitters += "frame=$frame language.top=${lang.top} expected=${baselineLanguage.top} (dy=${lang.top - baselineLanguage.top}) appBar=$appBar"
+              val palette = paletteMarker(activity)
+              if (lang != null && appBar != null) {
+                completeSamples++
+                if (palette != null) observedPalettes += palette
+                observations += "palette=$palette sample=$completeSamples callback=$callbacksSeen appBar=$appBar lang=$lang"
+                if (lang.top != baselineLanguage.top) {
+                  jitters += "palette=$palette sample=$completeSamples language.top=${lang.top} expected=${baselineLanguage.top} (dy=${lang.top - baselineLanguage.top}) appBar=$appBar"
+                }
+                if (appBar.top != baselineAppearance.top) {
+                  jitters += "palette=$palette sample=$completeSamples appearance.top=${appBar.top} expected=${baselineAppearance.top} (dy=${appBar.top - baselineAppearance.top})"
+                }
               }
-              if (appBar != null && appBar.top != baselineAppearance.top) {
-                jitters += "frame=$frame appearance.top=${appBar.top} expected=${baselineAppearance.top} (dy=${appBar.top - baselineAppearance.top})"
-              }
-              if (frame >= 5) {
+              if (completeSamples >= 5 || callbacksSeen >= 60) {
                 decor.viewTreeObserver.removeOnPreDrawListener(this)
                 activeListeners.remove(activity)
               }
@@ -225,7 +233,7 @@ class AppearancePaletteRuntimeTest {
       }
       app.registerActivityLifecycleCallbacks(callbacks)
       try {
-        for (id in listOf("slate_neutral", "blue_tonal_spot", "teal_vibrant")) {
+        for (id in targetPalettes) {
           compose.onNodeWithTag(AppearanceSettingsTestTags.paletteOption(id)).assertIsDisplayed().performClick()
           settings = awaitResumed<AppSettingsNavigationActivity>(Configuration.UI_MODE_NIGHT_YES, previous = settings) { paletteMarker(it) == id }
           awaitComposeNode(AppearanceSettingsTestTags.ROW_COLOR)
@@ -242,7 +250,10 @@ class AppearancePaletteRuntimeTest {
         }
       }
 
-      assertTrue("Expected pre-draw observations", observations.isNotEmpty())
+      assertTrue(
+        "Expected complete pre-draw samples for $targetPalettes, observed $observedPalettes:\n${observations.joinToString("\n")}",
+        observedPalettes.containsAll(targetPalettes)
+      )
       assertTrue(
         "Detected layout jitter across preset switches:\n${jitters.joinToString("\n")}\n\nAll frames:\n${observations.joinToString("\n")}",
         jitters.isEmpty()
