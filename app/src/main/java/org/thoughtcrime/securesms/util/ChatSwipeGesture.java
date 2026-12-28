@@ -42,4 +42,9 @@ public final class ChatSwipeGesture extends RecyclerView.SimpleOnItemTouchListen
     if (startedAtSystemEdge) return 0;
     return towardStart ? ItemTouchHelper.START : ItemTouchHelper.END;
   }
+
+  public int archiveDirections(boolean archived, boolean swipeToArchiveEnabled) {
+    if (startedAtSystemEdge || (!archived && !swipeToArchiveEnabled)) return 0;
+    return ItemTouchHelper.END;
+  }
 }
