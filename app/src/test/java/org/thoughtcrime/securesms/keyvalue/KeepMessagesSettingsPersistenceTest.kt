@@ -61,6 +61,7 @@ class KeepMessagesSettingsPersistenceTest {
   fun `out of range persisted custom days fall back safely to FOREVER`() {
     for (invalidDays in listOf(0, -1, 106_751_992, Int.MAX_VALUE)) {
       val data = KeyValueDataSet().apply {
+        putBoolean(SettingsValues.SCREEN_SECURITY_ENABLED, true)
         putInteger(SettingsValues.KEEP_MESSAGES_DURATION, KeepMessagesDuration.FOREVER.id)
         putInteger(SettingsValues.KEEP_MESSAGES_CUSTOM_DAYS, invalidDays)
       }
