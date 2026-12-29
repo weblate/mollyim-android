@@ -128,7 +128,10 @@ internal class BarkupClient(
   private val checkActive: () -> Unit = {},
   private val downloadChunkBytes: Long = DEFAULT_DOWNLOAD_CHUNK_BYTES,
   private val privateRoutes: BarkupPrivateRoutes? = null,
-  private val abortTimeoutMillis: Long = DEFAULT_ABORT_TIMEOUT_MS
+  private val abortTimeoutMillis: Long = DEFAULT_ABORT_TIMEOUT_MS,
+  private val awaitAbortResult: (CountDownLatch, Long) -> Boolean = { done, timeoutNanos ->
+    done.await(timeoutNanos, TimeUnit.NANOSECONDS)
+  }
 ) {
   @Volatile var activeRoute: HttpUrl? = null
     private set
@@ -313,7 +316,7 @@ internal class BarkupClient(
     }
     try {
       val remainingNanos = deadline.remainingNanos()
-      if (remainingNanos <= 0L || !done.await(remainingNanos, TimeUnit.NANOSECONDS)) {
+      if (remainingNanos <= 0L || !awaitAbortResult(done, remainingNanos)) {
         deadline.expire()
         worker.interrupt()
         throw SocketTimeoutException("Barkup snapshot abort timed out")

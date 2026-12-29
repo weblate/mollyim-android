@@ -485,14 +485,19 @@ class BarkupRestoreAndPruneTest {
         }
       }
       val dnsHttp = tls.httpClient().newBuilder().dns(slowDns).build()
+      val sawDnsStart = AtomicBoolean(false)
       val client = BarkupClient(
         barkupApi("https://barkup.invalid"),
         "abort-token",
         dnsHttp,
-        abortTimeoutMillis = 120L
+        abortTimeoutMillis = 30_000L,
+        awaitAbortResult = { _, _ ->
+          sawDnsStart.set(dnsStarted.await(10, TimeUnit.SECONDS))
+          false
+        }
       )
       assertThrows(java.net.SocketTimeoutException::class.java) { client.abortSnapshot(ts) }
-      assertTrue("Expected DNS lookup to start before deadline", dnsStarted.await(1, TimeUnit.SECONDS))
+      assertTrue("Expected DNS lookup to start before deadline", sawDnsStart.get())
       assertEquals("Expected caller to return while DNS is still blocked", 1L, dnsFinished.count)
 
       val abortThreadsBefore = Thread.getAllStackTraces().keys.count { it.name.startsWith("barkup-abort-") }
@@ -555,18 +560,23 @@ class BarkupRestoreAndPruneTest {
         override fun createSocket(host: InetAddress, port: Int, local: InetAddress, localPort: Int): Socket = error("unexpected")
       }
       val base = tls.httpClient().newBuilder().socketFactory(factory).build()
+      val sawRoute1Start = AtomicBoolean(false)
       val client = BarkupClient(
         offer.api,
         "abort-token",
         base,
         privateRoutes = offer.privateRoutes,
-        abortTimeoutMillis = 150L
+        abortTimeoutMillis = 30_000L,
+        awaitAbortResult = { _, _ ->
+          sawRoute1Start.set(route1Started.await(10, TimeUnit.SECONDS))
+          false
+        }
       )
       assertThrows(java.net.SocketTimeoutException::class.java) { client.abortSnapshot(ts) }
+      assertTrue("Expected route 1 connect to start before deadline", sawRoute1Start.get())
     } finally {
       route1Release.countDown()
     }
-    assertTrue("Expected route 1 connect to start", route1Started.await(1, TimeUnit.SECONDS))
     assertTrue("Expected route 1 connect to exit", route1Finished.await(5, TimeUnit.SECONDS))
     assertTrue("Expected abort worker to become idle", BarkupClient.awaitAbortWorkerIdle(5_000L))
     assertEquals(listOf("192.168.1.2"), attemptedHosts)
