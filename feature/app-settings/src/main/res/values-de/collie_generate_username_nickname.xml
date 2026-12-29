@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="UsernameEditScreen__random_characters">Zufällige Zeichen</string>
+    <string name="UsernameEditScreen__words_and_digits">Wörter und Ziffern</string>
     <string name="UsernameEditScreen__generated_announcement">Erstellter Spitzname %1$s</string>
 </resources>

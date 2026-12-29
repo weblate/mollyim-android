@@ -7,17 +7,19 @@ package org.signal.appsettings.usernameedit
 
 import androidx.annotation.VisibleForTesting
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -37,7 +39,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldLabelPosition
 import androidx.compose.material3.VerticalDivider
@@ -54,10 +55,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
@@ -85,6 +82,7 @@ object UsernameEditTestTags {
   const val SCROLLER = "scroller"
   const val USERNAME = "username"
   const val GENERATE_NICKNAME_BUTTON = "generate-nickname-button"
+  const val GENERATE_MEMORABLE_NICKNAME_BUTTON = "generate-memorable-nickname-button"
   const val GENERATED_NICKNAME_ANNOUNCEMENT = "generated-nickname-announcement"
   const val NICKNAME_INPUT = "nickname-input"
   const val DISCRIMINATOR_INPUT = "discriminator-input"
@@ -98,6 +96,7 @@ object UsernameEditTestTags {
  * Lets the user choose, change, or delete their username. A username is a nickname and a number, written
  * `nickname.number`. The number is reserved for the user as they type, unless they choose their own.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun UsernameEditScreen(
   state: UsernameEditState,
@@ -127,6 +126,7 @@ fun UsernameEditScreen(
       modifier = Modifier
         .fillMaxSize()
         .padding(contentPadding)
+        .then(if (state.canGenerateNickname) Modifier.consumeWindowInsets(contentPadding) else Modifier)
         .imePadding()
         .appSettingsScreen(),
       horizontalAlignment = Alignment.End
@@ -139,14 +139,17 @@ fun UsernameEditScreen(
           .verticalScroll(rememberScrollState())
           .testTag(UsernameEditTestTags.SCROLLER)
       ) {
-        Box(
-          contentAlignment = Alignment.Center,
-          modifier = Modifier
-            .padding(top = 32.dp)
-            .size(64.dp)
-            .background(color = SignalTheme.colors.colorSurface2, shape = CircleShape)
-        ) {
-          Icon(imageVector = SignalIcons.At.imageVector, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface)
+        // Make room for both generator actions and the whole field above the keyboard.
+        if (!state.canGenerateNickname || !WindowInsets.isImeVisible) {
+          Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+              .padding(top = 32.dp)
+              .size(64.dp)
+              .background(color = SignalTheme.colors.colorSurface2, shape = CircleShape)
+          ) {
+            Icon(imageVector = SignalIcons.At.imageVector, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface)
+          }
         }
 
         Text(
@@ -162,37 +165,7 @@ fun UsernameEditScreen(
         )
 
         if (state.canGenerateNickname) {
-          FlowRow(
-            horizontalArrangement = Arrangement.End,
-            itemVerticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier
-              .fillMaxWidth()
-              .horizontalGutters()
-              .padding(top = 16.dp)
-          ) {
-            TextButton(
-              onClick = { onEvent(UsernameEditEvent.GenerateNicknameClicked) },
-              enabled = state.inputEnabled,
-              modifier = Modifier.testTag(UsernameEditTestTags.GENERATE_NICKNAME_BUTTON)
-            ) {
-              Text(stringResource(R.string.UsernameEditScreen__generate_nickname))
-            }
-          }
-
-          val announcement = state.generatedNickname?.let {
-            stringResource(R.string.UsernameEditScreen__generated_announcement, it)
-          }
-          Box(
-            modifier = Modifier
-              .size(1.dp)
-              .testTag(UsernameEditTestTags.GENERATED_NICKNAME_ANNOUNCEMENT)
-              .semantics {
-                liveRegion = LiveRegionMode.Polite
-                if (announcement != null) {
-                  contentDescription = announcement
-                }
-              }
-          )
+          NicknameGenerator(state, onEvent)
         }
 
         UsernameField(
@@ -203,7 +176,7 @@ fun UsernameEditScreen(
           modifier = Modifier
             .fillMaxWidth()
             .horizontalGutters()
-            .padding(top = if (state.canGenerateNickname) 4.dp else 24.dp)
+            .padding(top = if (state.canGenerateNickname) 8.dp else 24.dp)
         )
 
         val learnMore = stringResource(R.string.UsernameEditScreen__learn_more)

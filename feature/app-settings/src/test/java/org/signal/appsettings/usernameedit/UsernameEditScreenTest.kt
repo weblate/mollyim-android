@@ -30,6 +30,7 @@ import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.text.AnnotatedString
 import assertk.assertThat
 import assertk.assertions.contains
+import assertk.assertions.containsExactly
 import assertk.assertions.isLessThanOrEqualTo
 import org.junit.Rule
 import org.junit.Test
@@ -60,6 +61,7 @@ class UsernameEditScreenTest {
 
     composeTestRule.onNodeWithText("Generate nickname").assertDoesNotExist()
     composeTestRule.onNodeWithTag(UsernameEditTestTags.GENERATE_NICKNAME_BUTTON).assertDoesNotExist()
+    composeTestRule.onNodeWithTag(UsernameEditTestTags.GENERATE_MEMORABLE_NICKNAME_BUTTON).assertDoesNotExist()
     composeTestRule.onNodeWithTag(UsernameEditTestTags.GENERATED_NICKNAME_ANNOUNCEMENT).assertDoesNotExist()
   }
 
@@ -67,9 +69,17 @@ class UsernameEditScreenTest {
   fun givenCanGenerateNickname_whenIClickGenerate_thenIExpectGenerateNicknameClickedEvent() {
     setContent(UsernameEditState(canGenerateNickname = true))
 
-    composeTestRule.onNodeWithTag(UsernameEditTestTags.GENERATE_NICKNAME_BUTTON).performClick()
+    composeTestRule.onNodeWithContentDescription("Generate nickname, Random characters")
+      .assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.Text))
+      .performClick()
+    composeTestRule.onNodeWithContentDescription("Generate nickname, Words and digits")
+      .assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.Text))
+      .performClick()
 
-    assertThat(events).contains(UsernameEditEvent.GenerateNicknameClicked)
+    assertThat(events).containsExactly(
+      UsernameEditEvent.GenerateNicknameClicked.RANDOM_CHARACTERS,
+      UsernameEditEvent.GenerateNicknameClicked.WORDS_AND_DIGITS
+    )
   }
 
   @Test
@@ -80,11 +90,16 @@ class UsernameEditScreenTest {
       .assertIsDisplayed()
       .assertIsEnabled()
       .getUnclippedBoundsInRoot()
+    val memorableBounds = composeTestRule.onNodeWithTag(UsernameEditTestTags.GENERATE_MEMORABLE_NICKNAME_BUTTON)
+      .assertIsDisplayed()
+      .assertIsEnabled()
+      .getUnclippedBoundsInRoot()
     val fieldBounds = composeTestRule.onNodeWithTag(UsernameEditTestTags.NICKNAME_INPUT)
       .assertIsDisplayed()
       .getUnclippedBoundsInRoot()
 
     assertThat(generateBounds.bottom).isLessThanOrEqualTo(fieldBounds.top)
+    assertThat(memorableBounds.bottom).isLessThanOrEqualTo(fieldBounds.top)
   }
 
   @Test
@@ -233,8 +248,10 @@ class UsernameEditScreenTest {
 
   @Test
   fun givenASaveInFlight_whenIDisplayScreen_thenIExpectTheFieldsDisabled() {
-    setContent(reserved.copy(button = UsernameEditState.Button.SUBMIT_LOADING))
+    setContent(reserved.copy(button = UsernameEditState.Button.SUBMIT_LOADING, canGenerateNickname = true))
 
+    composeTestRule.onNodeWithTag(UsernameEditTestTags.GENERATE_NICKNAME_BUTTON).assertIsNotEnabled()
+    composeTestRule.onNodeWithTag(UsernameEditTestTags.GENERATE_MEMORABLE_NICKNAME_BUTTON).assertIsNotEnabled()
     nicknameInput().assertIsNotEnabled()
     composeTestRule.onNodeWithTag(UsernameEditTestTags.DISCRIMINATOR_INPUT).assertIsNotEnabled()
     composeTestRule.onNodeWithTag(UsernameEditTestTags.BUTTON_SUBMIT).assertIsNotEnabled()
