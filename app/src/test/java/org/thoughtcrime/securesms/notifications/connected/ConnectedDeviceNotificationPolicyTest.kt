@@ -197,6 +197,28 @@ class ConnectedDeviceNotificationPolicyTest {
   }
 
   @Test
+  fun hiddenPhonePreviewsOverrideFullConsentForChildrenAndSummary() {
+    val child = ConnectedDeviceNotificationPolicy.evaluateConversation(
+      flagEnabled = true,
+      projectionState = ProjectionState.CONNECTED,
+      passphraseLocked = false,
+      screenLocked = false,
+      globalPrivacy = GlobalNotificationPrivacy.NOTHING,
+      settings = consentedFullSettings(),
+      accountRevoked = false,
+      conversation = baseConversation(),
+      items = listOf(msg(1L))
+    )
+    val summary = ConnectedDeviceNotificationPolicy.evaluateSummary(true, listOf(child))
+
+    assertEquals(VisibleFields.NONE, child.visibility)
+    assertFalse(child.allowMarkAsRead)
+    assertFalse(child.allowReply)
+    assertEquals(VisibleFields.NONE, summary.visibility)
+    assertFalse(summary.allowMarkAllAsRead)
+  }
+
+  @Test
   fun globalNotificationPrivacyCapsConnectedMode() {
     val decision = ConnectedDeviceNotificationPolicy.evaluateConversation(
       flagEnabled = true,

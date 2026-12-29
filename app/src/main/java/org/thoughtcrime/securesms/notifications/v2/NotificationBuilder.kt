@@ -188,6 +188,9 @@ sealed class NotificationBuilder(protected val context: Context) {
   }
 
   companion object {
+    /** Actions may target only messages in the rendered window. */
+    internal const val MAX_DISPLAYED_MESSAGES = 25
+
     fun create(context: Context): NotificationBuilder {
       return NotificationBuilderCompat(context)
     }
@@ -199,9 +202,6 @@ sealed class NotificationBuilder(protected val context: Context) {
   private class NotificationBuilderCompat(context: Context) : NotificationBuilder(context) {
     companion object {
       private const val BIG_PICTURE_DIMEN = 500
-
-      /** Cap on messages rendered into a single notification. */
-      private const val MAX_DISPLAYED_MESSAGES = 25
     }
 
     val builder: NotificationCompat.Builder = NotificationCompat.Builder(context, NotificationChannels.getInstance().messagesChannel)

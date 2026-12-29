@@ -16,6 +16,7 @@ import org.thoughtcrime.securesms.notifications.NotificationIds
 import org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBridge.ConfigurationSnapshot
 import org.thoughtcrime.securesms.notifications.v2.ConversationId
 import org.thoughtcrime.securesms.notifications.v2.MessageNotification
+import org.thoughtcrime.securesms.notifications.v2.NotificationBuilder
 import org.thoughtcrime.securesms.notifications.v2.NotificationConversation
 import org.thoughtcrime.securesms.notifications.v2.NotificationFactory
 import org.thoughtcrime.securesms.notifications.v2.NotificationItem
@@ -120,25 +121,19 @@ internal class ConnectedDeviceNotificationBatch(private val context: Context, va
   }
 
   companion object {
-    /** Matches NotificationBuilderCompat.MAX_DISPLAYED_MESSAGES so actions bind to the visible window. */
-    const val MAX_DISPLAYED_MESSAGES = 25
-
-    internal fun displayedItems(items: List<NotificationItem>): List<NotificationItem> = items.takeLast(MAX_DISPLAYED_MESSAGES)
+    internal fun displayedItems(items: List<NotificationItem>): List<NotificationItem> = items.takeLast(NotificationBuilder.MAX_DISPLAYED_MESSAGES)
 
     internal fun displayedMessageIds(conversation: NotificationConversation): List<Long> =
       displayedItems(conversation.notificationItems).filterIsInstance<MessageNotification>().map { it.id }
 
     private val activeBatch = ThreadLocal<ConnectedDeviceNotificationBatch?>()
     private val activePost = ThreadLocal<Post<*>?>()
-    private val pendingConfig = ThreadLocal<ConfigurationSnapshot?>()
 
-    internal fun attachPendingConfig(config: ConfigurationSnapshot) {
-      pendingConfig.set(config)
-    }
-
-    internal fun <T> withBatch(context: Context, block: () -> T): T {
-      val config = pendingConfig.get().also { pendingConfig.remove() }
-        ?: ConnectedDeviceNotificationBridge.currentConfigurationSnapshot(context)
+    internal inline fun <T> withBatch(
+      context: Context,
+      config: ConfigurationSnapshot = ConnectedDeviceNotificationBridge.currentConfigurationSnapshot(context),
+      block: () -> T
+    ): T {
       val previousBatch = activeBatch.get()
       val previousPost = activePost.get()
       activeBatch.set(ConnectedDeviceNotificationBatch(context, config))

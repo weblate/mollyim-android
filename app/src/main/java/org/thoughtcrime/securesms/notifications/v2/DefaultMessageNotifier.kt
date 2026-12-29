@@ -235,7 +235,6 @@ class DefaultMessageNotifier(context: Application) : MessageNotifier {
 
     val alertOverrides: Set<ConversationId> = threadReminders.filter { (_, reminder) -> reminder.lastNotified < System.currentTimeMillis() - REMINDER_TIMEOUT }.keys
 
-    org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBatch.attachPendingConfig(connectedUpdate.config)
     val notifications = NotificationFactory.notify(
       context = ContextThemeWrapper(context, R.style.TextSecure_LightTheme),
       state = state,
@@ -244,6 +243,7 @@ class DefaultMessageNotifier(context: Application) : MessageNotifier {
       defaultBubbleState = defaultBubbleState,
       lastAudibleNotification = lastAudibleNotification,
       notificationConfigurationChanged = notificationConfigurationChanged,
+      configuration = connectedUpdate.config,
       alertOverrides = alertOverrides,
       previousState = previousState,
       lastThreadNotification = lastThreadNotification
