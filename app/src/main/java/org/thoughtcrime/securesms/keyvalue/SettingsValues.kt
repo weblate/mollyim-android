@@ -226,7 +226,7 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
     get() {
       val preset = KeepMessagesDuration.fromId(getInteger(KEEP_MESSAGES_DURATION, 0))
       val customDays = getInteger(KEEP_MESSAGES_CUSTOM_DAYS, 0)
-      return if (preset == KeepMessagesDuration.FOREVER && customDays > 0) KeepMessagesDuration.Custom(customDays) else preset
+      return if (preset == KeepMessagesDuration.FOREVER && KeepMessagesDuration.isValidCustomDays(customDays)) KeepMessagesDuration.Custom(customDays) else preset
     }
     set(value) {
       // Older versions only understand preset IDs. On restore, let them keep messages indefinitely.

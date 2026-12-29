@@ -45,7 +45,7 @@ public class TrimThreadsByDateManager extends TimedEventManager<TrimThreadsByDat
     }
 
     long    now                  = System.currentTimeMillis();
-    long    trimBeforeDate       = now - keepMessagesDuration.getDuration();
+    long    trimBeforeDate       = keepMessagesDuration.trimBeforeDate(now);
     long    lastTrimTime         = SignalStore.misc().getLastTrimByDateTime();
     boolean lastTrimSameDuration = keepMessagesDuration.getTrimId() == SignalStore.misc().getLastTrimByDateDurationId();
 
@@ -72,7 +72,7 @@ public class TrimThreadsByDateManager extends TimedEventManager<TrimThreadsByDat
     int trimLength = SignalStore.settings().isTrimByLengthEnabled() ? SignalStore.settings().getThreadTrimLength()
                                                                     : ThreadTable.NO_TRIM_MESSAGE_COUNT_SET;
 
-    long trimBeforeDate = keepMessagesDuration != KeepMessagesDuration.FOREVER ? System.currentTimeMillis() - keepMessagesDuration.getDuration()
+    long trimBeforeDate = keepMessagesDuration != KeepMessagesDuration.FOREVER ? keepMessagesDuration.trimBeforeDate(System.currentTimeMillis())
                                                                                : ThreadTable.NO_TRIM_BEFORE_DATE_SET;
 
     Log.i(TAG, "Trimming all threads with length: " + trimLength + " before: " + trimBeforeDate);
