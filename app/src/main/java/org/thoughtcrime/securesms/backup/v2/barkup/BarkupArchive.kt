@@ -244,9 +244,11 @@ internal class BarkupArchive(private val root: File, private val clock: Clock = 
       if (error.status == 404 || error.status == 409 || error.status == 422) {
         val next = TIMESTAMP.format(clock.instant())
         if (next > timestamp) {
+          val owned = claimed.isFile
           atomicText(File(pending, "timestamp"), next)
           attempt.deleteRecursively()
-          abortSnapshotBestEffort(client, timestamp)
+          // Only abort stages this device claimed; an unclaimed 409 may belong to another device.
+          if (owned) abortSnapshotBestEffort(client, timestamp)
         }
       }
       throw error

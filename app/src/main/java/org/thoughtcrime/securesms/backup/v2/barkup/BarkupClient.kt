@@ -36,6 +36,7 @@ import java.io.FileOutputStream
 import java.io.IOException
 import java.io.OutputStream
 import java.io.RandomAccessFile
+import java.net.SocketTimeoutException
 import java.nio.file.AtomicMoveNotSupportedException
 import java.nio.file.Files
 import java.nio.file.LinkOption
@@ -43,7 +44,9 @@ import java.nio.file.StandardCopyOption
 import java.time.Instant
 import java.time.format.DateTimeParseException
 import java.util.UUID
+import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicReference
 
 internal class BarkupOffer private constructor(val api: HttpUrl, val token: String, val privateRoutes: BarkupPrivateRoutes?) {
   companion object {
@@ -123,7 +126,8 @@ internal class BarkupClient(
   http: OkHttpClient = newHttpClient(),
   private val checkActive: () -> Unit = {},
   private val downloadChunkBytes: Long = DEFAULT_DOWNLOAD_CHUNK_BYTES,
-  private val privateRoutes: BarkupPrivateRoutes? = null
+  private val privateRoutes: BarkupPrivateRoutes? = null,
+  private val abortTimeoutMillis: Long = DEFAULT_ABORT_TIMEOUT_MS
 ) {
   @Volatile var activeRoute: HttpUrl? = null
     private set
@@ -153,6 +157,7 @@ internal class BarkupClient(
     private const val MAX_CONTROL_RESPONSE = 16 * 1024 * 1024L
     internal const val DEFAULT_DOWNLOAD_CHUNK_BYTES = 4L * 1024 * 1024
     internal const val DEFAULT_MAX_DOWNLOAD_BYTES = 4L * 1024 * 1024 * 1024
+    internal const val DEFAULT_ABORT_TIMEOUT_MS = 5_000L
 
     internal fun newHttpClient(): OkHttpClient {
       val dns = BarkupDns.create()
@@ -176,6 +181,7 @@ internal class BarkupClient(
     require(api.isHttps && api.query == null && api.fragment == null && api.username.isEmpty() && api.password.isEmpty())
     require(token == null || BEARER_TOKEN.matches(token))
     require(downloadChunkBytes > 0L) { "Invalid Barkup download chunk size" }
+    require(abortTimeoutMillis > 0L) { "Invalid Barkup abort timeout" }
   }
 
   fun redeem(offer: BarkupOffer): BarkupCredentials {
@@ -238,7 +244,39 @@ internal class BarkupClient(
 
   fun abortSnapshot(timestamp: String) {
     require(BARKUP_TIMESTAMP.matches(timestamp))
-    execute("DELETE", listOf("snapshots", timestamp)) { it.expect(200, 204, 404) }
+    checkActive()
+    val deadline = CallDeadline(System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(abortTimeoutMillis))
+    val failure = AtomicReference<Throwable?>()
+    val done = CountDownLatch(1)
+    val worker = Thread(
+      {
+        try {
+          execute("DELETE", listOf("snapshots", timestamp), deadline = deadline) { it.expect(204, 404) }
+        } catch (error: Throwable) {
+          failure.set(error)
+        } finally {
+          done.countDown()
+        }
+      },
+      "barkup-abort-$timestamp"
+    ).apply {
+      isDaemon = true
+      start()
+    }
+    try {
+      val remainingNanos = deadline.remainingNanos()
+      if (remainingNanos <= 0L || !done.await(remainingNanos, TimeUnit.NANOSECONDS)) {
+        deadline.expire()
+        worker.interrupt()
+        throw SocketTimeoutException("Barkup snapshot abort timed out")
+      }
+    } catch (interrupted: InterruptedException) {
+      deadline.expire()
+      worker.interrupt()
+      Thread.currentThread().interrupt()
+      throw SocketTimeoutException("Barkup snapshot abort interrupted").also { it.initCause(interrupted) }
+    }
+    failure.get()?.let { throw it }
   }
 
   fun uploadMedia(name: String, ciphertext: File, session: BarkupUploadSession, confirmed: (Long) -> Unit = {}) {
@@ -892,7 +930,7 @@ internal class BarkupClient(
   }
 
   private fun <T> execute(method: String, path: String, body: RequestBody? = null, offset: Long? = null, read: (Response) -> T): T {
-    return execute(method, path.split('/'), body, offset, null, read)
+    return execute(method, path.split('/'), body, offset, null, null, read)
   }
 
   private fun <T> execute(
@@ -901,6 +939,7 @@ internal class BarkupClient(
     body: RequestBody? = null,
     offset: Long? = null,
     range: BarkupByteRange? = null,
+    deadline: CallDeadline? = null,
     read: (Response) -> T
   ): T {
     checkActive()
@@ -917,11 +956,14 @@ internal class BarkupClient(
     val routes = privateRoutes?.ordered(activeRoute) ?: listOf(api)
     for ((index, route) in routes.withIndex()) {
       checkActive()
+      val remainingMillis = deadline?.remainingMillis()
       val attempt = BarkupPrivateRoutes.Attempt()
       val viaTunnel = route == privateRoutes?.tunnel
+      val baseClient = if (viaTunnel) requireNotNull(tunneled) else http
+      val client = if (remainingMillis != null) baseClient.withCallDeadline(remainingMillis) else baseClient
       val request = builder.url(if (viaTunnel) url else url.newBuilder().host(route.host).build()).tag(BarkupPrivateRoutes.Attempt::class.java, attempt).build()
       try {
-        return executeOnce(if (viaTunnel) requireNotNull(tunneled) else http, request, read).also { activeRoute = route }
+        return executeOnce(client, request, deadline, read).also { activeRoute = route }
       } catch (failure: IOException) {
         if (attempt.connected || index == routes.lastIndex) throw failure
       }
@@ -929,12 +971,13 @@ internal class BarkupClient(
     throw IOException("No Barkup route")
   }
 
-  private fun <T> executeOnce(http: OkHttpClient, request: Request, read: (Response) -> T): T {
+  private fun <T> executeOnce(http: OkHttpClient, request: Request, deadline: CallDeadline?, read: (Response) -> T): T {
     val call = synchronized(this) {
       if (canceled) throw IOException("Barkup client canceled")
       BarkupNetworkPolicy.newCall(http, networkGeneration, request).also { activeCalls.add(it) }
     }
     try {
+      deadline?.attach(call)
       val result = call.execute().use { response ->
         if (response.priorResponse != null) {
           throw IOException("Unexpected Barkup redirect")
@@ -948,8 +991,64 @@ internal class BarkupClient(
       }
       return result
     } finally {
+      deadline?.detach(call)
       BarkupNetworkPolicy.finish(call)
       synchronized(this) { activeCalls.remove(call) }
+    }
+  }
+
+  private fun OkHttpClient.withCallDeadline(timeoutMillis: Long): OkHttpClient {
+    fun clamp(current: Int): Long = if (current == 0) timeoutMillis else minOf(current.toLong(), timeoutMillis)
+    return newBuilder()
+      .callTimeout(timeoutMillis, TimeUnit.MILLISECONDS)
+      .connectTimeout(clamp(connectTimeoutMillis), TimeUnit.MILLISECONDS)
+      .readTimeout(clamp(readTimeoutMillis), TimeUnit.MILLISECONDS)
+      .writeTimeout(clamp(writeTimeoutMillis), TimeUnit.MILLISECONDS)
+      .build()
+  }
+
+  private class CallDeadline(private val deadlineNanos: Long) {
+    private val lock = Any()
+    private var expired = false
+    private var currentCall: Call? = null
+
+    fun remainingNanos(): Long = deadlineNanos - System.nanoTime()
+
+    fun remainingMillis(): Long {
+      if (synchronized(lock) { expired }) throw SocketTimeoutException("Barkup request timed out")
+      val millis = TimeUnit.NANOSECONDS.toMillis(remainingNanos())
+      if (millis <= 0L) {
+        expire()
+        throw SocketTimeoutException("Barkup request timed out")
+      }
+      return millis
+    }
+
+    fun attach(call: Call) {
+      val shouldCancel = synchronized(lock) {
+        if (expired) {
+          true
+        } else {
+          currentCall = call
+          false
+        }
+      }
+      if (shouldCancel) {
+        call.cancel()
+        throw SocketTimeoutException("Barkup request timed out")
+      }
+    }
+
+    fun detach(call: Call) = synchronized(lock) {
+      if (currentCall === call) currentCall = null
+    }
+
+    fun expire() {
+      val call = synchronized(lock) {
+        expired = true
+        currentCall.also { currentCall = null }
+      }
+      call?.cancel()
     }
   }
 
