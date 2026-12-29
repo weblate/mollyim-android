@@ -823,24 +823,39 @@ class AppSettingsNavigationDeviceTest {
         withScreenSecurityTemporarilyDisabled(scenario) {
           val scroller = compose.onNodeWithTag(UsernameEditTestTags.SCROLLER)
 
-          fun awaitKeyboard(visible: Boolean) {
+          fun setKeyboardVisible(visible: Boolean) {
+            val ime = WindowInsets.Type.ime()
+            scenario.onActivity {
+              val controller = checkNotNull(it.window.insetsController)
+              if (visible) controller.show(ime) else controller.hide(ime)
+            }
             compose.waitUntil(10_000) {
               var matches = false
               scenario.onActivity {
-                matches = it.window.decorView.rootWindowInsets?.isVisible(WindowInsets.Type.ime()) == visible
+                val insets = it.window.decorView.rootWindowInsets
+                matches = insets != null && insets.isVisible(ime) == visible && (insets.getInsets(ime).bottom > 0) == visible
               }
               matches
             }
+            compose.waitForIdle()
           }
 
           fun assertEditorVisible() {
-            val field = compose.onNodeWithTag(UsernameEditTestTags.NICKNAME_INPUT).fetchSemanticsNode()
-            assertEquals("The entire username field must be visible", field.size.height.toFloat(), field.boundsInRoot.height, 1f)
+            for (tag in listOf(
+              UsernameEditTestTags.USERNAME,
+              UsernameEditTestTags.GENERATE_NICKNAME_BUTTON,
+              UsernameEditTestTags.GENERATE_MEMORABLE_NICKNAME_BUTTON,
+              UsernameEditTestTags.NICKNAME_INPUT,
+              UsernameEditTestTags.BUTTON_SUBMIT
+            )) {
+              val node = compose.onNodeWithTag(tag).assertIsDisplayed().fetchSemanticsNode()
+              assertEquals("$tag must be fully visible", node.size.height.toFloat(), node.boundsInRoot.height, 1f)
+            }
             compose.onNodeWithText(reserved.get()).assertIsDisplayed()
-            compose.onNodeWithTag(UsernameEditTestTags.BUTTON_SUBMIT).assertIsDisplayed().assertIsEnabled()
+            compose.onNodeWithTag(UsernameEditTestTags.BUTTON_SUBMIT).assertIsEnabled()
           }
 
-          awaitKeyboard(true)
+          setKeyboardVisible(true)
           scroller.performScrollToNode(hasTestTag(UsernameEditTestTags.GENERATE_NICKNAME_BUTTON))
           captureScreenshot(scenario, "username-before-generate")
 
@@ -861,12 +876,13 @@ class AppSettingsNavigationDeviceTest {
           generateAndCheck(UsernameEditTestTags.GENERATE_NICKNAME_BUTTON, Regex("[A-Za-z][A-Za-z0-9]{31}"), "username-generated")
           generateAndCheck(UsernameEditTestTags.GENERATE_MEMORABLE_NICKNAME_BUTTON, Regex("[a-z]+_[a-z]+_[a-z]+[0-9]{4}"), "username-generated-memorable")
 
-          awaitKeyboard(true)
           assertEditorVisible()
-          scenario.onActivity { checkNotNull(it.window.insetsController).hide(WindowInsets.Type.ime()) }
-          awaitKeyboard(false)
+          val preview = compose.onNodeWithTag(UsernameEditTestTags.USERNAME)
+          val editingTop = preview.fetchSemanticsNode().positionInRoot.y
+          setKeyboardVisible(false)
           captureScreenshot(scenario, "username-generated-memorable-closed")
           assertEditorVisible()
+          assertTrue("Closing the keyboard should restore space for the emblem", preview.fetchSemanticsNode().positionInRoot.y > editingTop)
         }
       }
     } finally {
