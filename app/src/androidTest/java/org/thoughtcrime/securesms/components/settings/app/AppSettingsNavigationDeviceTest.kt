@@ -10,6 +10,7 @@ import android.graphics.Bitmap
 import android.os.Environment
 import android.provider.MediaStore
 import android.view.Window
+import android.view.WindowInsets
 import android.view.WindowManager
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -821,6 +822,25 @@ class AppSettingsNavigationDeviceTest {
 
         withScreenSecurityTemporarilyDisabled(scenario) {
           val scroller = compose.onNodeWithTag(UsernameEditTestTags.SCROLLER)
+
+          fun awaitKeyboard(visible: Boolean) {
+            compose.waitUntil(10_000) {
+              var matches = false
+              scenario.onActivity {
+                matches = it.window.decorView.rootWindowInsets?.isVisible(WindowInsets.Type.ime()) == visible
+              }
+              matches
+            }
+          }
+
+          fun assertEditorVisible() {
+            val field = compose.onNodeWithTag(UsernameEditTestTags.NICKNAME_INPUT).fetchSemanticsNode()
+            assertEquals("The entire username field must be visible", field.size.height.toFloat(), field.boundsInRoot.height, 1f)
+            compose.onNodeWithText(reserved.get()).assertIsDisplayed()
+            compose.onNodeWithTag(UsernameEditTestTags.BUTTON_SUBMIT).assertIsDisplayed().assertIsEnabled()
+          }
+
+          awaitKeyboard(true)
           scroller.performScrollToNode(hasTestTag(UsernameEditTestTags.GENERATE_NICKNAME_BUTTON))
           captureScreenshot(scenario, "username-before-generate")
 
@@ -840,6 +860,13 @@ class AppSettingsNavigationDeviceTest {
 
           generateAndCheck(UsernameEditTestTags.GENERATE_NICKNAME_BUTTON, Regex("[A-Za-z][A-Za-z0-9]{31}"), "username-generated")
           generateAndCheck(UsernameEditTestTags.GENERATE_MEMORABLE_NICKNAME_BUTTON, Regex("[a-z]+_[a-z]+_[a-z]+[0-9]{4}"), "username-generated-memorable")
+
+          awaitKeyboard(true)
+          assertEditorVisible()
+          scenario.onActivity { checkNotNull(it.window.insetsController).hide(WindowInsets.Type.ime()) }
+          awaitKeyboard(false)
+          captureScreenshot(scenario, "username-generated-memorable-closed")
+          assertEditorVisible()
         }
       }
     } finally {
