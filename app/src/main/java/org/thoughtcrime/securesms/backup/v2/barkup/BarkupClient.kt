@@ -236,6 +236,11 @@ internal class BarkupClient(
     execute("POST", "snapshots/$timestamp", EMPTY_BODY) { it.expect(201) }
   }
 
+  fun abortSnapshot(timestamp: String) {
+    require(BARKUP_TIMESTAMP.matches(timestamp))
+    execute("DELETE", listOf("snapshots", timestamp)) { it.expect(200, 204, 404) }
+  }
+
   fun uploadMedia(name: String, ciphertext: File, session: BarkupUploadSession, confirmed: (Long) -> Unit = {}) {
     require(BARKUP_MEDIA_NAME.matches(name))
     val path = "files/${name.take(2)}/$name"

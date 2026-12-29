@@ -98,7 +98,10 @@ import java.nio.file.Files
 import java.nio.file.LinkOption
 import java.security.KeyPairGenerator
 import java.security.KeyStore
+import java.time.Clock
 import java.time.Instant
+import java.time.ZoneId
+import java.time.ZoneOffset
 import java.util.Collections
 import java.util.Date
 import java.util.UUID
@@ -209,6 +212,201 @@ class BarkupRestoreAndPruneTest {
       assertEquals("100.64.1.1", client.activeRoute?.host)
       assertEquals(code.privateRoutes, BarkupRestoreSession.fromCredentials(code.api, credentials).privateRoutes)
       assertEquals(1, server.requestCount)
+    }
+  }
+
+  @Test
+  fun `abortSnapshot treats 200, 204, and 404 as cleaned up and rejects invalid timestamps`() {
+    val ts = "2026-12-29-01-00-00"
+    val authHeaders = CopyOnWriteArrayList<String?>()
+    val responses = ArrayDeque(
+      listOf(
+        MockResponse(200, ByteArray(0)),
+        MockResponse(204, ByteArray(0)),
+        MockResponse(404, ByteArray(0)),
+        MockResponse(405, ByteArray(0)),
+        MockResponse(409, ByteArray(0)),
+        MockResponse(500, ByteArray(0))
+      )
+    )
+    MockBarkupServer(tls) { exchange ->
+      assertEquals("DELETE", exchange.requestMethod)
+      assertEquals("/v1/snapshots/$ts", exchange.requestURI.rawPath)
+      authHeaders.add(exchange.requestHeaders.getFirst("Authorization"))
+      responses.removeFirst().writeTo(exchange)
+    }.use { server ->
+      val client = BarkupClient(server.api, "abort-token", tls.httpClient())
+      client.abortSnapshot(ts)
+      client.abortSnapshot(ts)
+      client.abortSnapshot(ts)
+      assertEquals(405, assertThrows(BarkupHttpException::class.java) { client.abortSnapshot(ts) }.status)
+      assertEquals(409, assertThrows(BarkupHttpException::class.java) { client.abortSnapshot(ts) }.status)
+      assertEquals(500, assertThrows(BarkupHttpException::class.java) { client.abortSnapshot(ts) }.status)
+      assertEquals(List(6) { "Bearer abort-token" }, authHeaders)
+
+      val countBeforeInvalid = server.requestCount
+      assertThrows(IllegalArgumentException::class.java) { client.abortSnapshot("../bad") }
+      assertEquals(countBeforeInvalid, server.requestCount)
+    }
+  }
+
+  @Test
+  fun `timestamp rollover issues DELETE for abandoned snapshot before starting the new snapshot timestamp`() {
+    val oldTs = "2026-12-29-01-00-00"
+    val newTs = "2026-12-29-01-00-05"
+    val currentTime = AtomicReference(Instant.parse("2026-12-29T01:00:00Z"))
+    val clock = object : Clock() {
+      override fun getZone(): ZoneId = ZoneOffset.UTC
+      override fun withZone(zone: ZoneId): Clock = this
+      override fun instant(): Instant = currentTime.get()
+    }
+    val events = CopyOnWriteArrayList<String>()
+    val authOnDelete = AtomicReference<String?>(null)
+    val published = CopyOnWriteArrayList<String>()
+
+    MockBarkupServer(tls) { exchange ->
+      val method = exchange.requestMethod
+      val path = exchange.requestURI.rawPath
+      events.add("$method $path")
+      when {
+        method == "GET" && path == "/v1/snapshots" -> {
+          val body = published.joinToString(",", "[", "]") { """"signal-backup-$it"""" }
+          MockResponse(200, body.toByteArray()).writeTo(exchange)
+        }
+        method == "GET" && path == "/v1/files" -> MockResponse(200, """{"files":{}}""".toByteArray()).writeTo(exchange)
+        method == "POST" && path == "/v1/snapshots/$oldTs" -> {
+          // Advance the clock after staging starts so the failure triggers timestamp rollover.
+          currentTime.set(Instant.parse("2026-12-29T01:00:05Z"))
+          MockResponse(201, ByteArray(0)).writeTo(exchange)
+        }
+        method == "PUT" && path == "/v1/snapshots/$oldTs/metadata" -> MockResponse(422, ByteArray(0)).writeTo(exchange)
+        method == "DELETE" && path == "/v1/snapshots/$oldTs" -> {
+          authOnDelete.set(exchange.requestHeaders.getFirst("Authorization"))
+          MockResponse(204, ByteArray(0)).writeTo(exchange)
+        }
+        method == "POST" && path == "/v1/snapshots/$newTs" -> MockResponse(201, ByteArray(0)).writeTo(exchange)
+        method == "PUT" && path.startsWith("/v1/snapshots/$newTs/") -> MockResponse(204, ByteArray(0)).writeTo(exchange)
+        method == "POST" && path == "/v1/snapshots/$newTs/finalize" -> {
+          published.add(newTs)
+          MockResponse(201, ByteArray(0)).writeTo(exchange)
+        }
+        else -> MockResponse(404, ByteArray(0)).writeTo(exchange)
+      }
+    }.use { server ->
+      val archive = BarkupArchive(temp.newFolder(), clock)
+      archive.prepare("scope-rollover", "enroll-1", emptyMap(), {}, byteArrayOf(1)) { main, _ -> main.write(2) }
+      val client = BarkupClient(server.api, "bearer-rollover", tls.httpClient())
+
+      assertEquals(422, assertThrows(BarkupHttpException::class.java) { archive.publish("scope-rollover", client) {} }.status)
+      archive.publish("scope-rollover", client) {}
+
+      assertEquals("Bearer bearer-rollover", authOnDelete.get())
+      val deleteIndex = events.indexOf("DELETE /v1/snapshots/$oldTs")
+      val newBeginIndex = events.indexOf("POST /v1/snapshots/$newTs")
+      assertTrue("Expected DELETE for old timestamp before POST for new timestamp: $events", deleteIndex >= 0 && newBeginIndex > deleteIndex)
+      assertEquals(listOf(newTs), published)
+    }
+  }
+
+  @Test
+  fun `timestamp rollover proceeds when DELETE returns 404, 405, or fails with a network error`() {
+    val cases = listOf(
+      "404" to { exchange: HttpExchange -> MockResponse(404, ByteArray(0)).writeTo(exchange) },
+      "405" to { exchange: HttpExchange -> MockResponse(405, ByteArray(0)).writeTo(exchange) },
+      "409" to { exchange: HttpExchange -> MockResponse(409, ByteArray(0)).writeTo(exchange) },
+      "network" to { exchange: HttpExchange -> exchange.close() }
+    )
+    for ((label, deleteHandler) in cases) {
+      val oldTs = "2026-12-29-02-00-00"
+      val newTs = "2026-12-29-02-00-10"
+      val currentTime = AtomicReference(Instant.parse("2026-12-29T02:00:00Z"))
+      val clock = object : Clock() {
+        override fun getZone(): ZoneId = ZoneOffset.UTC
+        override fun withZone(zone: ZoneId): Clock = this
+        override fun instant(): Instant = currentTime.get()
+      }
+      val events = CopyOnWriteArrayList<String>()
+      val published = CopyOnWriteArrayList<String>()
+
+      MockBarkupServer(tls) { exchange ->
+        val method = exchange.requestMethod
+        val path = exchange.requestURI.rawPath
+        events.add("$method $path")
+        when {
+          method == "GET" && path == "/v1/snapshots" -> {
+            val body = published.joinToString(",", "[", "]") { """"signal-backup-$it"""" }
+            MockResponse(200, body.toByteArray()).writeTo(exchange)
+          }
+          method == "GET" && path == "/v1/files" -> MockResponse(200, """{"files":{}}""".toByteArray()).writeTo(exchange)
+          method == "POST" && path == "/v1/snapshots/$oldTs" -> {
+            currentTime.set(Instant.parse("2026-12-29T02:00:10Z"))
+            MockResponse(409, ByteArray(0)).writeTo(exchange)
+          }
+          method == "DELETE" && path == "/v1/snapshots/$oldTs" -> deleteHandler(exchange)
+          method == "POST" && path == "/v1/snapshots/$newTs" -> MockResponse(201, ByteArray(0)).writeTo(exchange)
+          method == "PUT" && path.startsWith("/v1/snapshots/$newTs/") -> MockResponse(204, ByteArray(0)).writeTo(exchange)
+          method == "POST" && path == "/v1/snapshots/$newTs/finalize" -> {
+            published.add(newTs)
+            MockResponse(201, ByteArray(0)).writeTo(exchange)
+          }
+          else -> MockResponse(404, ByteArray(0)).writeTo(exchange)
+        }
+      }.use { server ->
+        val deleteAttempted = AtomicBoolean(false)
+        val http = if (label == "network") {
+          tls.httpClient().newBuilder().addInterceptor { chain ->
+            if (chain.request().method == "DELETE") {
+              deleteAttempted.set(true)
+              throw IOException("simulated DELETE transport failure")
+            }
+            chain.proceed(chain.request())
+          }.build()
+        } else {
+          tls.httpClient()
+        }
+        val archive = BarkupArchive(temp.newFolder(), clock)
+        archive.prepare("scope-$label", "enroll-$label", emptyMap(), {}, byteArrayOf(1)) { main, _ -> main.write(2) }
+        val client = BarkupClient(server.api, "bearer-$label", http)
+
+        assertEquals(409, assertThrows("case $label", BarkupHttpException::class.java) { archive.publish("scope-$label", client) {} }.status)
+        archive.publish("scope-$label", client) {}
+
+        if (label != "network") {
+          val deleteIndex = events.indexOf("DELETE /v1/snapshots/$oldTs")
+          val newBeginIndex = events.indexOf("POST /v1/snapshots/$newTs")
+          assertTrue("case $label: expected DELETE before new POST: $events", deleteIndex >= 0 && newBeginIndex > deleteIndex)
+        } else {
+          assertTrue("case $label: expected DELETE attempt before proceeding", deleteAttempted.get())
+          assertTrue("case $label: expected POST for new timestamp: $events", "POST /v1/snapshots/$newTs" in events)
+        }
+        assertEquals("case $label", listOf(newTs), published)
+      }
+    }
+  }
+
+  @Test
+  fun `no DELETE is sent when failure occurs within the same timestamp second`() {
+    val ts = "2026-12-29-03-00-00"
+    val clock = Clock.fixed(Instant.parse("2026-12-29T03:00:00Z"), ZoneOffset.UTC)
+    val events = CopyOnWriteArrayList<String>()
+
+    MockBarkupServer(tls) { exchange ->
+      val method = exchange.requestMethod
+      val path = exchange.requestURI.rawPath
+      events.add("$method $path")
+      when {
+        method == "GET" && path == "/v1/snapshots" -> MockResponse(200, "[]".toByteArray()).writeTo(exchange)
+        method == "GET" && path == "/v1/files" -> MockResponse(200, """{"files":{}}""".toByteArray()).writeTo(exchange)
+        method == "POST" && path == "/v1/snapshots/$ts" -> MockResponse(409, ByteArray(0)).writeTo(exchange)
+        else -> MockResponse(404, ByteArray(0)).writeTo(exchange)
+      }
+    }.use { server ->
+      val archive = BarkupArchive(temp.newFolder(), clock)
+      archive.prepare("scope-same-sec", "enroll-same-sec", emptyMap(), {}, byteArrayOf(1)) { main, _ -> main.write(2) }
+      val client = BarkupClient(server.api, "bearer-same-sec", tls.httpClient())
+
+      assertEquals(409, assertThrows(BarkupHttpException::class.java) { archive.publish("scope-same-sec", client) {} }.status)
+      assertFalse("Expected no DELETE when timestamp did not roll over: $events", events.any { it.startsWith("DELETE ") })
     }
   }
 

@@ -9,6 +9,7 @@ import org.signal.archive.local.ArchivedFilesWriter
 import org.signal.archive.local.proto.FilesFrame
 import org.signal.core.models.backup.MediaName
 import org.signal.core.util.StreamUtil
+import org.signal.core.util.logging.Log
 import org.thoughtcrime.securesms.backup.settings.SettingsBackup
 import org.thoughtcrime.securesms.backup.v2.BackupRepository
 import org.thoughtcrime.securesms.backup.v2.local.BackupMediaSelection
@@ -35,6 +36,7 @@ import java.util.concurrent.atomic.AtomicReference
 /** One durable, private V2 archive. Upload IDs are only ever reused with these exact ciphertext files. */
 internal class BarkupArchive(private val root: File, private val clock: Clock = Clock.systemUTC()) {
   companion object {
+    private val TAG = Log.tag(BarkupArchive::class)
     private val TIMESTAMP = DateTimeFormatter.ofPattern("uuuu-MM-dd-HH-mm-ss", Locale.US).withZone(ZoneOffset.UTC)
     private val MEMBERS = listOf(SnapshotFileSystem.METADATA_NAME, SnapshotFileSystem.MAIN_NAME, SnapshotFileSystem.FILES_NAME)
   }
@@ -244,11 +246,24 @@ internal class BarkupArchive(private val root: File, private val clock: Clock = 
         if (next > timestamp) {
           atomicText(File(pending, "timestamp"), next)
           attempt.deleteRecursively()
+          abortSnapshotBestEffort(client, timestamp)
         }
       }
       throw error
     } finally {
       BarkupProgress.latest.value = null
+    }
+  }
+
+  private fun abortSnapshotBestEffort(client: BarkupClient, timestamp: String) {
+    try {
+      client.abortSnapshot(timestamp)
+    } catch (_: BarkupInactive) {
+      // Leave abandoned stage cleanup to server expiry once enrollment is no longer active.
+    } catch (error: BarkupHttpException) {
+      Log.w(TAG, "Barkup snapshot abort returned HTTP ${error.status}; continuing rollover")
+    } catch (error: IOException) {
+      Log.w(TAG, "Barkup snapshot abort failed (${error.javaClass.simpleName}); continuing rollover")
     }
   }
 
