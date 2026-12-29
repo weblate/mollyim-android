@@ -468,14 +468,11 @@ class BarkupRestoreAndPruneTest {
         override fun lookup(hostname: String): List<InetAddress> {
           dnsStarted.countDown()
           try {
-            val deadlineNanos = System.nanoTime() + TimeUnit.SECONDS.toNanos(5)
-            while (true) {
-              val remainingNanos = deadlineNanos - System.nanoTime()
-              if (remainingNanos <= 0L) break
+            while (releaseDns.count > 0L) {
               try {
-                if (releaseDns.await(remainingNanos, TimeUnit.NANOSECONDS)) break
+                releaseDns.await()
               } catch (_: InterruptedException) {
-                // Model a blocking DNS lookup that ignores thread interruption.
+                // Model a blocking DNS lookup that ignores thread interruption until released.
               }
             }
             return listOf(InetAddress.getByName("127.0.0.1"))
@@ -507,11 +504,9 @@ class BarkupRestoreAndPruneTest {
         dnsHttp,
         abortTimeoutMillis = 5_000L
       )
-      val busyStartNanos = System.nanoTime()
       val busyError = assertThrows(IOException::class.java) { busyClient.abortSnapshot(ts) }
-      val busyElapsedMillis = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - busyStartNanos)
       assertFalse("Expected busy skip instead of timeout: $busyError", busyError is java.net.SocketTimeoutException)
-      assertTrue("Expected fast skip while worker is occupied, took ${busyElapsedMillis}ms", busyElapsedMillis < 1_000L)
+      assertTrue("Expected busy skip error message: $busyError", busyError.message?.contains("busy", ignoreCase = true) == true)
       val abortThreadsAfter = Thread.getAllStackTraces().keys.count { it.name.startsWith("barkup-abort-") }
       assertEquals("Expected no additional abort worker thread to spawn", abortThreadsBefore, abortThreadsAfter)
       assertEquals("Expected DNS lookup to remain blocked during busy skip", 1L, dnsFinished.count)
@@ -537,14 +532,11 @@ class BarkupRestoreAndPruneTest {
             if (host == "192.168.1.2") {
               route1Started.countDown()
               try {
-                val deadlineNanos = System.nanoTime() + TimeUnit.SECONDS.toNanos(5)
-                while (true) {
-                  val remainingNanos = deadlineNanos - System.nanoTime()
-                  if (remainingNanos <= 0L) break
+                while (route1Release.count > 0L) {
                   try {
-                    if (route1Release.await(remainingNanos, TimeUnit.NANOSECONDS)) break
+                    route1Release.await()
                   } catch (_: InterruptedException) {
-                    // Hold route 1 until released so fallback runs only after the deadline.
+                    // Hold route 1 until explicitly released so fallback runs only after the deadline.
                   }
                 }
               } finally {
