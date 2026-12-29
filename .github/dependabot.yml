@@ -1,0 +1,37 @@
+version: 2
+
+# Deliberate ecosystem scope choices:
+# - gradle is omitted: dependencies are largely upstream Signal/Molly-managed and verified
+#   via gradle/verification-metadata.xml (verify-metadata=true, including cross-platform
+#   variants via build-logic/plugins/src/main/java/dependency-verification.gradle.kts),
+#   tooling/ci/test_native_artifacts.py (build-inputs/native-artifacts.json),
+#   tooling/user-theming/generate.py, and .github/codeql/review-snapshots/.
+# - pip is omitted: only tooling/ci/png-requirements.txt exists (single hash-pinned package).
+# - docker is omitted: tooling/reproducible-builds/Dockerfile is digest-pinned for
+#   reproducible-build verification and upstream Molly recipe alignment.
+# - Dependabot PR commits still need a maintainer Layer: trailer and commit signature
+#   before merging under repository policy.
+
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "ci"
+    ignore:
+      # Pinned to the exact commit matching the current workflow blob by
+      # tooling/ci/check_modules_producer_pin.py.
+      - dependency-name: "0cwa/collieim-android/.github/workflows/modules-producer.yml"
+      - dependency-name: "0cwa/collieim-android"
+      # Exact 40-char SHAs asserted in tooling/ci/test_fork_footprint.py for
+      # fork-footprint.yml and fork-footprint-comment.yml (and actions/checkout and
+      # actions/upload-artifact also appear in codeql.yml, which is snapshot-hashed below).
+      - dependency-name: "actions/checkout"
+      - dependency-name: "actions/setup-python"
+      - dependency-name: "actions/upload-artifact"
+      - dependency-name: "actions/download-artifact"
+      # .github/workflows/codeql.yml is hashed into the collie-android-v1 review-snapshot
+      # anchors (tooling/codeql/review_snapshots.py, .github/codeql/review-snapshots.json).
+      - dependency-name: "github/codeql-action*"
