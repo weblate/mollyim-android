@@ -59,6 +59,27 @@ public class ChatSwipeGestureTest {
     assertEquals(ItemTouchHelper.START, gesture.replyDirections(true));
   }
 
+  @Test
+  public void disablingInboxArchiveKeepsUnarchiveInBothLayouts() {
+    assertEquals(0, gesture.archiveDirections(false, false));
+    for (int end : new int[] {relative(RIGHT, View.LAYOUT_DIRECTION_LTR), relative(LEFT, View.LAYOUT_DIRECTION_RTL)}) {
+      assertEquals(end, gesture.archiveDirections(false, true));
+      assertEquals(end, gesture.archiveDirections(true, false));
+    }
+  }
+
+  @Test
+  public void archiveAndUnarchiveYieldToBackFromEitherEdge() {
+    Insets edges = Insets.of(20, 0, 30, 0);
+    for (int downX : new int[] {0, 399}) {
+      gesture.onDown(downX, 0, 400, edges);
+      assertEquals(0, gesture.archiveDirections(false, true));
+      assertEquals(0, gesture.archiveDirections(true, false));
+    }
+    gesture.onDown(200, 0, 400, edges);
+    assertEquals(ItemTouchHelper.END, gesture.archiveDirections(false, true));
+  }
+
   private static int relative(int physicalDirection, int layoutDirection) {
     return ItemTouchHelper.Callback.convertToRelativeDirection(physicalDirection, layoutDirection);
   }

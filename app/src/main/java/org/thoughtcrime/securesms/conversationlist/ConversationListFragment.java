@@ -162,6 +162,7 @@ import org.thoughtcrime.securesms.search.SearchRepository;
 import org.thoughtcrime.securesms.sms.MessageSender;
 import org.thoughtcrime.securesms.util.AppStartup;
 import org.thoughtcrime.securesms.util.CachedInflater;
+import org.thoughtcrime.securesms.util.ChatSwipeGesture;
 import org.thoughtcrime.securesms.util.ConversationUtil;
 import org.thoughtcrime.securesms.util.SignalLocalMetrics;
 import org.thoughtcrime.securesms.util.SnapToTopDataObserver;
@@ -473,8 +474,13 @@ public class ConversationListFragment extends MainFragment implements Conversati
 
     snapToTopDataObserver = new SnapToTopDataObserver(list);
 
-    new ItemTouchHelper(new ArchiveListenerCallback(colorPrimary,
-                                                    colorPrimary)).attachToRecyclerView(list);
+    ArchiveListenerCallback archiveCallback = new ArchiveListenerCallback(colorPrimary, colorPrimary);
+    ItemTouchHelper archiveHelper = new ItemTouchHelper(archiveCallback);
+    if (CollieFlags.INSTANCE.getDisableSwipeToArchive()) {
+      archiveCallback.swipeGesture.attachArchive(list, archiveHelper, ConversationListItem.class);
+    } else {
+      archiveHelper.attachToRecyclerView(list);
+    }
 
     initializeViewModel();
     initializeListAdapters();
@@ -1892,6 +1898,7 @@ public class ConversationListFragment extends MainFragment implements Conversati
     private static final float MIN_ICON_SCALE = 0.85f;
     private static final float MAX_ICON_SCALE = 1f;
 
+    private final ChatSwipeGesture swipeGesture = new ChatSwipeGesture();
     private final int archiveColorStart;
     private final int archiveColorEnd;
 
@@ -1901,7 +1908,7 @@ public class ConversationListFragment extends MainFragment implements Conversati
     private WeakReference<RecyclerView.ViewHolder> lastTouched;
 
     ArchiveListenerCallback(@ColorInt int archiveColorStart, @ColorInt int archiveColorEnd) {
-      super(0, ItemTouchHelper.END);
+      super(0, 0);
       this.archiveColorStart = archiveColorStart;
       this.archiveColorEnd   = archiveColorEnd;
     }
@@ -1926,7 +1933,9 @@ public class ConversationListFragment extends MainFragment implements Conversati
 
     @Override
     public int getSwipeDirs(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder) {
-      if ((!isArchived() && CollieFlags.INSTANCE.getDisableSwipeToArchive() && !SignalStore.settings().getSwipeToArchive()) ||
+      boolean enabled = !CollieFlags.INSTANCE.getDisableSwipeToArchive() || SignalStore.settings().getSwipeToArchive();
+      int directions = swipeGesture.archiveDirections(isArchived(), enabled);
+      if (directions == 0 ||
           viewHolder.itemView instanceof ConversationListItemAction ||
           viewHolder instanceof ConversationListAdapter.HeaderViewHolder ||
           viewHolder instanceof ClearFilterViewHolder ||
@@ -1940,7 +1949,7 @@ public class ConversationListFragment extends MainFragment implements Conversati
 
       lastTouched = new WeakReference<>(viewHolder);
 
-      return super.getSwipeDirs(recyclerView, viewHolder);
+      return directions;
     }
 
     @Override
