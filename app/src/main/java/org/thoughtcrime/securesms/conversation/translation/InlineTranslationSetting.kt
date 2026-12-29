@@ -5,16 +5,27 @@
 
 package org.thoughtcrime.securesms.conversation.translation
 
+import android.app.Activity
+import android.content.ActivityNotFoundException
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import android.os.Parcelable
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.VisibleForTesting
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -47,15 +58,19 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -501,30 +516,114 @@ private fun ProviderStatusCard(status: CollieglotStatus, modifier: Modifier = Mo
   CollieglotStatusCard(stringResource(title), stringResource(body), modifier)
 }
 
+internal const val COLLIEGLOT_RELEASES_URL = "https://github.com/0cwa/Collieglot/releases"
+
+@VisibleForTesting
+internal object CollieglotSetupDialogTestTags {
+  const val STATUS_CARD = "collieglot-setup-status-card"
+  const val SIGNER_FINGERPRINT = "collieglot-setup-signer-fingerprint"
+  const val COPY_FINGERPRINT_BUTTON = "collieglot-setup-copy-fingerprint"
+  const val RELEASES_LINK = "collieglot-setup-releases-link"
+  const val CLOSE_BUTTON = "collieglot-setup-close-button"
+}
+
+internal fun canonicalCollieglotSignerFingerprint(sha256: String?): String =
+  sha256.orEmpty().filterNot { it == ':' || it.isWhitespace() }.lowercase(Locale.US)
+
+/**
+ * Formats a SHA-256 hex digest into space-separated 4-character uppercase groups so it wraps
+ * cleanly on narrow 360dp screens without splitting byte pairs or clipping horizontally.
+ */
+internal fun formatCollieglotSignerFingerprint(sha256: String?): String {
+  val normalized = canonicalCollieglotSignerFingerprint(sha256).uppercase(Locale.US)
+  if (normalized.isEmpty()) return ""
+  return normalized.chunked(4).joinToString(" ")
+}
+
+internal fun copyCollieglotFingerprint(context: Context, sha256: String?): Boolean {
+  val canonical = canonicalCollieglotSignerFingerprint(sha256)
+  if (canonical.isEmpty()) return false
+  val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager ?: return false
+  val label = context.getString(R.string.InlineTranslation__expected_signer_label)
+  return runCatching {
+    clipboard.setPrimaryClip(ClipData.newPlainText(label, canonical))
+  }.isSuccess
+}
+
+internal fun openCollieglotReleases(
+  context: Context,
+  url: String = COLLIEGLOT_RELEASES_URL
+): Boolean {
+  val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+  if (context !is Activity) {
+    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+  }
+  return try {
+    context.startActivity(intent)
+    true
+  } catch (_: ActivityNotFoundException) {
+    false
+  } catch (_: SecurityException) {
+    false
+  }
+}
+
 @Composable
 internal fun CollieglotSetupDialog(
   choices: ProviderChoices?,
   onLaunchOnboarding: () -> Unit,
   onRetry: () -> Unit,
-  onDismiss: () -> Unit
+  onDismiss: () -> Unit,
+  expectedSignerSha256: String? = CollieglotPolicy.configured().signer,
+  onOpenReleases: (() -> Unit)? = null,
+  onCopyFingerprint: ((String) -> Boolean)? = null
 ) {
+  val context = LocalContext.current
+  val canonicalSigner = remember(expectedSignerSha256) { canonicalCollieglotSignerFingerprint(expectedSignerSha256) }
+  val formattedSigner = remember(expectedSignerSha256) { formatCollieglotSignerFingerprint(expectedSignerSha256) }
+  var copied by remember(canonicalSigner) { mutableStateOf(false) }
+  val needsInstallOrUpdate = choices?.status == CollieglotStatus.NOT_INSTALLED ||
+    choices?.status == CollieglotStatus.INCOMPATIBLE_VERSION
+  val openReleases: () -> Unit = onOpenReleases ?: { openCollieglotReleases(context) }
+
   AlertDialog(
     onDismissRequest = onDismiss,
     title = { Text(stringResource(R.string.InlineTranslation__setup_title)) },
     text = {
       val scroll = remember(choices?.status) { ScrollState(0) }
       Column(
-        modifier = Modifier
-          .heightIn(max = 380.dp)
-          .verticalScroll(scroll)
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+        modifier = Modifier.verticalScroll(scroll)
       ) {
         Text(
           text = stringResource(R.string.InlineTranslation__setup_intro),
           style = MaterialTheme.typography.bodyMedium,
           color = MaterialTheme.colorScheme.onSurfaceVariant
         )
-        Spacer(Modifier.height(12.dp))
-        if (choices == null) CheckingCollieglot() else ProviderStatusCard(choices.status)
+        if (choices == null) {
+          CheckingCollieglot()
+        } else {
+          ProviderStatusCard(
+            status = choices.status,
+            modifier = Modifier.testTag(CollieglotSetupDialogTestTags.STATUS_CARD)
+          )
+        }
+        if (needsInstallOrUpdate) {
+          if (formattedSigner.isNotEmpty()) {
+            CollieglotExpectedSignerCard(
+              formattedSigner = formattedSigner,
+              copied = copied,
+              onCopyClick = {
+                val didCopy = onCopyFingerprint?.invoke(canonicalSigner)
+                  ?: copyCollieglotFingerprint(context, canonicalSigner)
+                if (didCopy) {
+                  copied = true
+                }
+              }
+            )
+          }
+          CollieglotExternalReleasesLink(onClick = openReleases)
+        }
       }
     },
     confirmButton = {
@@ -550,7 +649,10 @@ internal fun CollieglotSetupDialog(
           }
         }
         else -> {
-          TextButton(onClick = onDismiss) {
+          TextButton(
+            onClick = onDismiss,
+            modifier = Modifier.testTag(CollieglotSetupDialogTestTags.CLOSE_BUTTON)
+          ) {
             Text(stringResource(R.string.InlineTranslation__close))
           }
         }
@@ -561,7 +663,10 @@ internal fun CollieglotSetupDialog(
       choices?.status == CollieglotStatus.UNAVAILABLE
     ) {
       {
-        TextButton(onClick = onDismiss) {
+        TextButton(
+          onClick = onDismiss,
+          modifier = Modifier.testTag(CollieglotSetupDialogTestTags.CLOSE_BUTTON)
+        ) {
           Text(stringResource(R.string.InlineTranslation__close))
         }
       }
@@ -580,11 +685,12 @@ private fun CollieglotStatusCard(
   Surface(
     shape = RoundedCornerShape(12.dp),
     color = SignalTheme.colors.colorSurface2,
+    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     modifier = modifier.fillMaxWidth()
   ) {
     Column(
       verticalArrangement = Arrangement.spacedBy(4.dp),
-      modifier = Modifier.padding(14.dp)
+      modifier = Modifier.padding(12.dp)
     ) {
       Text(
         text = title,
@@ -597,6 +703,81 @@ private fun CollieglotStatusCard(
         color = MaterialTheme.colorScheme.onSurfaceVariant
       )
     }
+  }
+}
+
+@Composable
+private fun CollieglotExpectedSignerCard(
+  formattedSigner: String,
+  copied: Boolean,
+  onCopyClick: () -> Unit
+) {
+  Surface(
+    shape = RoundedCornerShape(12.dp),
+    color = SignalTheme.colors.colorSurface2,
+    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    modifier = Modifier.fillMaxWidth()
+  ) {
+    Column(
+      verticalArrangement = Arrangement.spacedBy(4.dp),
+      modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 2.dp)
+    ) {
+      Text(
+        text = stringResource(R.string.InlineTranslation__expected_signer_label),
+        style = MaterialTheme.typography.labelMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant
+      )
+      Text(
+        text = formattedSigner,
+        style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
+        color = MaterialTheme.colorScheme.onSurface,
+        modifier = Modifier
+          .fillMaxWidth()
+          .testTag(CollieglotSetupDialogTestTags.SIGNER_FINGERPRINT)
+      )
+      TextButton(
+        onClick = onCopyClick,
+        contentPadding = PaddingValues(horizontal = 0.dp, vertical = 8.dp),
+        modifier = Modifier
+          .defaultMinSize(minHeight = 48.dp)
+          .testTag(CollieglotSetupDialogTestTags.COPY_FINGERPRINT_BUTTON)
+      ) {
+        Text(
+          text = stringResource(
+            if (copied) {
+              R.string.InlineTranslation__copied
+            } else {
+              R.string.InlineTranslation__copy_fingerprint
+            }
+          )
+        )
+      }
+    }
+  }
+}
+
+@Composable
+private fun CollieglotExternalReleasesLink(onClick: () -> Unit) {
+  Column(
+    verticalArrangement = Arrangement.spacedBy(2.dp),
+    modifier = Modifier
+      .fillMaxWidth()
+      .defaultMinSize(minHeight = 48.dp)
+      .clip(RoundedCornerShape(8.dp))
+      .clickable(role = Role.Button, onClick = onClick)
+      .padding(horizontal = 4.dp, vertical = 6.dp)
+      .testTag(CollieglotSetupDialogTestTags.RELEASES_LINK)
+  ) {
+    Text(
+      text = stringResource(R.string.InlineTranslation__get_collieglot_releases),
+      style = MaterialTheme.typography.bodyMedium.copy(textDecoration = TextDecoration.Underline),
+      color = MaterialTheme.colorScheme.primary
+    )
+    Text(
+      text = COLLIEGLOT_RELEASES_URL,
+      style = MaterialTheme.typography.bodySmall,
+      color = MaterialTheme.colorScheme.onSurfaceVariant
+    )
   }
 }
 
