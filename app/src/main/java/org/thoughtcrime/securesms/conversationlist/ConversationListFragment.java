@@ -475,10 +475,12 @@ public class ConversationListFragment extends MainFragment implements Conversati
     snapToTopDataObserver = new SnapToTopDataObserver(list);
 
     ArchiveListenerCallback archiveCallback = new ArchiveListenerCallback(colorPrimary, colorPrimary);
+    ItemTouchHelper archiveHelper = new ItemTouchHelper(archiveCallback);
     if (CollieFlags.INSTANCE.getDisableSwipeToArchive()) {
-      list.addOnItemTouchListener(archiveCallback.swipeGesture);
+      archiveCallback.swipeGesture.attachArchive(list, archiveHelper, ConversationListItem.class);
+    } else {
+      archiveHelper.attachToRecyclerView(list);
     }
-    new ItemTouchHelper(archiveCallback).attachToRecyclerView(list);
 
     initializeViewModel();
     initializeListAdapters();
