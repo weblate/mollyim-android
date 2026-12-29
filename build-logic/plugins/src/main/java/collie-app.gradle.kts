@@ -7,6 +7,7 @@
 
 import com.android.build.api.dsl.ApplicationExtension
 import com.android.build.api.variant.ApplicationAndroidComponentsExtension
+import org.signal.buildtools.CollieglotPins
 import org.signal.buildtools.SpeechDogPins
 
 // Publication migration gate: remove only with reviewed public native inputs and
@@ -45,7 +46,27 @@ require(!collieReleasePrepared.get() || !betaInstrumentation) {
 }
 
 val collieglotDevSigner = providers.gradleProperty("collieglotDevSignerSha256").getOrElse("")
+val collieglotDevVersion = providers.gradleProperty("collieglotDevMinimumVersion").getOrElse("")
 val sha256 = Regex("[0-9a-f]{64}")
+val collieglotReleaseText = providers.fileContents(rootProject.layout.projectDirectory.file("tooling/collieglot/release-pins.properties")).asText.orElse("").get()
+val collieglotReleasePins = CollieglotPins.parse(collieglotReleaseText)
+if (collieglotDevSigner.isNotEmpty() || collieglotDevVersion.isNotEmpty()) {
+  require(
+    betaInstrumentation &&
+      sha256.matches(collieglotDevSigner) &&
+      (collieglotDevVersion.isEmpty() || (collieglotDevVersion.toLongOrNull() ?: -1L) >= 0L)
+  ) {
+    "Collieglot development pins require collieBetaInstrumentation=true, a lowercase SHA-256 signer pin, and an optional non-negative minimum version"
+  }
+}
+val collieglotDevPins = CollieglotPins.development(collieglotDevSigner, collieglotDevVersion)
+val collieglotBetaPins = CollieglotPins.select(
+  instrumentation = betaInstrumentation,
+  releasePrepared = collieReleasePrepared.get(),
+  release = collieglotReleasePins,
+  development = collieglotDevPins
+)
+val collieglotPackage = if (betaInstrumentation) "org.collieglot.translator.dev" else "org.collieglot.translator"
 val speechDogDevSigner = providers.gradleProperty("speechDogDevSignerSha256").getOrElse("")
 val speechDogDevVersion = providers.gradleProperty("speechDogDevMinimumVersion").getOrElse("")
 val speechDogReleaseText = providers.fileContents(rootProject.layout.projectDirectory.file("tooling/speechdog/release-pins.properties")).asText.orElse("").get()
@@ -61,17 +82,6 @@ if (speechDogDevSigner.isNotEmpty() || speechDogDevVersion.isNotEmpty()) {
 }
 val speechDogDevPins = SpeechDogPins.development(speechDogDevSigner, speechDogDevVersion)
 val speechDogBetaPins = SpeechDogPins.select(beta = true, instrumentation = betaInstrumentation, release = speechDogReleasePins, development = speechDogDevPins)
-if (collieglotDevSigner.isNotEmpty()) {
-  require(betaInstrumentation && sha256.matches(collieglotDevSigner)) {
-    "Collieglot development approval requires a lowercase SHA-256 signer pin and collieBetaInstrumentation=true"
-  }
-}
-val collieglotPackage = if (betaInstrumentation) "org.collieglot.translator.dev" else "org.collieglot.translator"
-val collieglotSigner = when {
-  betaInstrumentation -> collieglotDevSigner
-  collieReleasePrepared.get() -> "1bbe9d70013539dfa950f6042169b28c832cad61cd0dc547573cbdfe92c4ce25"
-  else -> ""
-}
 
 pluginManager.withPlugin("com.android.application") {
   extensions.configure<ApplicationExtension> { buildTypes.create("beta") }
@@ -80,6 +90,7 @@ pluginManager.withPlugin("com.android.application") {
     android.defaultConfig.buildConfigField("boolean", "TRAILBLAZER_BETA", "false")
     android.defaultConfig.buildConfigField("String", "COLLIEGLOT_PACKAGE", "\"\"")
     android.defaultConfig.buildConfigField("String", "COLLIEGLOT_SIGNER_SHA256", "\"\"")
+    android.defaultConfig.buildConfigField("long", "COLLIEGLOT_MINIMUM_VERSION", "0L")
     android.defaultConfig.buildConfigField("String", "SPEECHDOG_SIGNER_SHA256", "\"\"")
     android.defaultConfig.buildConfigField("long", "SPEECHDOG_MINIMUM_VERSION", "0L")
     android.productFlavors.getByName("store").buildConfigField("boolean", "MANAGE_COLLIE_UPDATES", "false")
@@ -102,7 +113,8 @@ pluginManager.withPlugin("com.android.application") {
       buildConfigField("boolean", "TRAILBLAZER_BETA", "true")
       manifestPlaceholders["collieglotProviderPackage"] = collieglotPackage
       buildConfigField("String", "COLLIEGLOT_PACKAGE", "\"$collieglotPackage\"")
-      buildConfigField("String", "COLLIEGLOT_SIGNER_SHA256", "\"$collieglotSigner\"")
+      buildConfigField("String", "COLLIEGLOT_SIGNER_SHA256", "\"${collieglotBetaPins.signer}\"")
+      buildConfigField("long", "COLLIEGLOT_MINIMUM_VERSION", "${collieglotBetaPins.minimumVersion}L")
       buildConfigField("String", "SPEECHDOG_SIGNER_SHA256", "\"${speechDogBetaPins.signer}\"")
       buildConfigField("long", "SPEECHDOG_MINIMUM_VERSION", "${speechDogBetaPins.minimumVersion}L")
     }
