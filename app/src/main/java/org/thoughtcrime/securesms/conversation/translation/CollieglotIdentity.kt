@@ -9,9 +9,10 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ApplicationInfo
+import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
-import android.content.pm.SigningInfo
 import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.annotation.WorkerThread
 import org.thoughtcrime.securesms.BuildConfig
 import org.thoughtcrime.securesms.flags.CollieFlags
@@ -39,6 +40,8 @@ internal data class CollieglotPolicy(
     packageName.isNotEmpty() &&
       SHA256_REGEX.matches(normalizedSigner) &&
       minimumVersion >= 0L
+
+  fun isApproved(certificateSha256: String): Boolean = certificateSha256.lowercase() == normalizedSigner
 
   fun isRevoked(certificateSha256: String): Boolean = certificateSha256.lowercase() in normalizedRevoked
 
@@ -119,7 +122,10 @@ internal class CollieglotIdentity(
   }
 
   private fun isConfigured(): Boolean =
-    sdkInt >= 28 && featureEnabled() && policy.isConfigured()
+    sdkInt >= 28 &&
+      Build.VERSION.SDK_INT >= 28 &&
+      featureEnabled() &&
+      policy.isConfigured()
 
   private fun enabled(component: ComponentName, manifestEnabled: Boolean): Boolean {
     return when (runCatching { packageManager.getComponentEnabledSetting(component) }.getOrNull()) {
@@ -129,6 +135,7 @@ internal class CollieglotIdentity(
     }
   }
 
+  @RequiresApi(28)
   private fun hasSigningCertificate(packageName: String, sha256Hex: String): Boolean? {
     val digest = hexToBytes(sha256Hex) ?: return null
     return runCatching {
@@ -136,19 +143,48 @@ internal class CollieglotIdentity(
     }.getOrNull()
   }
 
-  private fun hasRevokedCertificate(packageName: String, currentSha256: String, signing: SigningInfo): Boolean {
+  @RequiresApi(28)
+  private fun hasRevokedCertificate(
+    packageName: String,
+    currentSha256: String,
+    historySha256s: List<String>
+  ): Boolean {
     if (policy.isRevoked(currentSha256)) return true
-    val history = signing.signingCertificateHistory
-    if (history != null && history.any { policy.isRevoked(sha256(it.toByteArray())) }) return true
+    if (historySha256s.any { policy.isRevoked(it) }) return true
     return policy.revokedSigners.any { revokedHex ->
       // Fail closed if the revocation lookup throws or encounters a malformed digest.
       hasSigningCertificate(packageName, revokedHex) != false
     }
   }
 
+  @RequiresApi(28)
+  private fun matchesRevision(
+    expectedInfo: PackageInfo,
+    expectedApp: ApplicationInfo,
+    expectedSignerSha256: String,
+    actualInfo: PackageInfo
+  ): Boolean {
+    val actualApp = actualInfo.applicationInfo ?: return false
+    val actualSigning = actualInfo.signingInfo ?: return false
+    if (actualInfo.packageName != policy.packageName || actualApp.packageName != policy.packageName) return false
+    if (actualSigning.hasMultipleSigners()) return false
+    val actualSigner = actualSigning.apkContentsSigners?.singleOrNull() ?: return false
+    return actualInfo.longVersionCode == expectedInfo.longVersionCode &&
+      actualInfo.lastUpdateTime == expectedInfo.lastUpdateTime &&
+      actualApp.uid == expectedApp.uid &&
+      actualApp.sourceDir == expectedApp.sourceDir &&
+      sha256(actualSigner.toByteArray()) == expectedSignerSha256
+  }
+
   @WorkerThread
   private fun verifiedPackage(): ApplicationInfo? {
-    if (!isConfigured()) return null
+    if (!isConfigured() || Build.VERSION.SDK_INT < 28) return null
+    return verifiedPackageApi28()
+  }
+
+  @WorkerThread
+  @RequiresApi(28)
+  private fun verifiedPackageApi28(): ApplicationInfo? {
     return runCatching {
       val info = packageManager.getPackageInfo(policy.packageName, PackageManager.GET_SIGNING_CERTIFICATES)
       val app = info.applicationInfo ?: return null
@@ -162,10 +198,15 @@ internal class CollieglotIdentity(
 
       val currentSigner = signing.apkContentsSigners?.singleOrNull() ?: return null
       val currentSha256 = sha256(currentSigner.toByteArray())
-      if (hasRevokedCertificate(policy.packageName, currentSha256, signing)) return null
+      val historySha256s = signing.signingCertificateHistory?.map { sha256(it.toByteArray()) }.orEmpty()
+      if (!policy.isApproved(currentSha256) && historySha256s.none { policy.isApproved(it) }) return null
+      if (hasRevokedCertificate(policy.packageName, currentSha256, historySha256s)) return null
       if (hasSigningCertificate(policy.packageName, policy.signer) != true) return null
 
       if (policy.minimumVersion > 0L && info.longVersionCode < policy.minimumVersion) return null
+
+      val postInfo = packageManager.getPackageInfo(policy.packageName, PackageManager.GET_SIGNING_CERTIFICATES)
+      if (!matchesRevision(info, app, currentSha256, postInfo)) return null
 
       app
     }.getOrNull()

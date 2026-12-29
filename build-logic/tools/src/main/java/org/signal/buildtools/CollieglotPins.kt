@@ -29,13 +29,11 @@ data class CollieglotPins(val signer: String, val minimumVersion: Long = 0L) {
     }
 
     fun select(
-      beta: Boolean,
       instrumentation: Boolean,
       releasePrepared: Boolean,
       release: CollieglotPins,
       development: CollieglotPins
     ): CollieglotPins = when {
-      !beta -> DISABLED
       instrumentation -> development
       releasePrepared -> release
       else -> DISABLED

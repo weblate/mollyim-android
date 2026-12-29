@@ -44,15 +44,13 @@ class CollieglotPinsTest {
     }
   }
 
-  @Test fun `selection disables stable and unprepared beta and never falls back to release for instrumentation`() {
+  @Test fun `selection disables unprepared beta and never falls back to release for instrumentation`() {
     val release = CollieglotPins.parse(metadata())
     val dev = CollieglotPins.parse(metadata("c".repeat(64), "2"))
-    assertEquals(CollieglotPins.DISABLED, CollieglotPins.select(beta = false, instrumentation = false, releasePrepared = true, release = release, development = dev))
-    assertEquals(CollieglotPins.DISABLED, CollieglotPins.select(beta = false, instrumentation = true, releasePrepared = false, release = release, development = dev))
-    assertEquals(CollieglotPins.DISABLED, CollieglotPins.select(beta = true, instrumentation = false, releasePrepared = false, release = release, development = dev))
-    assertEquals(release, CollieglotPins.select(beta = true, instrumentation = false, releasePrepared = true, release = release, development = dev))
-    assertEquals(dev, CollieglotPins.select(beta = true, instrumentation = true, releasePrepared = false, release = release, development = dev))
-    assertEquals(CollieglotPins.DISABLED, CollieglotPins.select(beta = true, instrumentation = true, releasePrepared = false, release = release, development = CollieglotPins.DISABLED))
+    assertEquals(CollieglotPins.DISABLED, CollieglotPins.select(instrumentation = false, releasePrepared = false, release = release, development = dev))
+    assertEquals(release, CollieglotPins.select(instrumentation = false, releasePrepared = true, release = release, development = dev))
+    assertEquals(dev, CollieglotPins.select(instrumentation = true, releasePrepared = false, release = release, development = dev))
+    assertEquals(CollieglotPins.DISABLED, CollieglotPins.select(instrumentation = true, releasePrepared = false, release = release, development = CollieglotPins.DISABLED))
   }
 
   @Test fun `development versions allow empty zero or numeric values`() {

@@ -40,10 +40,50 @@ class CollieglotIdentityTest {
   private val approvedHex = CollieglotIdentity.sha256(approvedBytes)
   private val revokedHex = CollieglotIdentity.sha256(revokedBytes)
 
+  private fun buildPackageInfo(
+    versionCode: Long = 41L,
+    lastUpdateTime: Long = 1_700_000_000_000L,
+    uid: Int = 10_123,
+    sourceDir: String = "/data/app/$pkg/base.apk",
+    enabled: Boolean = true,
+    installedFlag: Boolean = true,
+    sharedUserId: String? = null,
+    splitSourceDirs: Array<String>? = null,
+    splitNames: Array<String>? = null,
+    hasMultipleSigners: Boolean = false,
+    currentSigners: List<ByteArray>? = listOf(approvedBytes),
+    signingHistory: List<ByteArray>? = listOf(approvedBytes)
+  ): PackageInfo {
+    val appInfo = ApplicationInfo().apply {
+      packageName = pkg
+      this.enabled = enabled
+      flags = if (installedFlag) ApplicationInfo.FLAG_INSTALLED else 0
+      this.uid = uid
+      this.sourceDir = sourceDir
+      this.splitSourceDirs = splitSourceDirs
+    }
+    val signing = mockk<SigningInfo>()
+    every { signing.hasMultipleSigners() } returns hasMultipleSigners
+    every { signing.apkContentsSigners } returns currentSigners?.map(::Signature)?.toTypedArray()
+    every { signing.signingCertificateHistory } returns signingHistory?.map(::Signature)?.toTypedArray()
+
+    return PackageInfo().apply {
+      packageName = pkg
+      applicationInfo = appInfo
+      this.signingInfo = signing
+      this.sharedUserId = sharedUserId
+      if (splitNames != null) this.splitNames = splitNames
+      longVersionCode = versionCode
+      this.lastUpdateTime = lastUpdateTime
+    }
+  }
+
   private fun mockContext(
     installed: Boolean = true,
     versionCode: Long = 41L,
+    lastUpdateTime: Long = 1_700_000_000_000L,
     uid: Int = 10_123,
+    sourceDir: String = "/data/app/$pkg/base.apk",
     enabled: Boolean = true,
     installedFlag: Boolean = true,
     sharedUserId: String? = null,
@@ -53,9 +93,11 @@ class CollieglotIdentityTest {
     hasMultipleSigners: Boolean = false,
     currentSigners: List<ByteArray>? = listOf(approvedBytes),
     signingHistory: List<ByteArray>? = listOf(approvedBytes),
+    postCheckPackageInfo: PackageInfo? = null,
     hasApprovedCert: Boolean = true,
     hasRevokedCert: Boolean = false,
     hasSigningCertError: Throwable? = null,
+    revokedCertError: Throwable? = null,
     serviceExported: Boolean = true,
     serviceEnabled: Boolean = true,
     serviceUid: Int = uid,
@@ -66,27 +108,28 @@ class CollieglotIdentityTest {
     if (!installed) {
       every { pm.getPackageInfo(pkg, any<Int>()) } throws PackageManager.NameNotFoundException(pkg)
     } else {
-      val appInfo = ApplicationInfo().apply {
-        packageName = pkg
-        this.enabled = enabled
-        flags = if (installedFlag) ApplicationInfo.FLAG_INSTALLED else 0
-        this.uid = uid
-        this.splitSourceDirs = splitSourceDirs
+      val pkgInfo = buildPackageInfo(
+        versionCode = versionCode,
+        lastUpdateTime = lastUpdateTime,
+        uid = uid,
+        sourceDir = sourceDir,
+        enabled = enabled,
+        installedFlag = installedFlag,
+        sharedUserId = sharedUserId,
+        splitSourceDirs = splitSourceDirs,
+        splitNames = splitNames,
+        hasMultipleSigners = hasMultipleSigners,
+        currentSigners = currentSigners,
+        signingHistory = signingHistory
+      )
+      if (postCheckPackageInfo == null) {
+        every { pm.getPackageInfo(pkg, PackageManager.GET_SIGNING_CERTIFICATES) } returns pkgInfo
+      } else {
+        var lookupCount = 0
+        every { pm.getPackageInfo(pkg, PackageManager.GET_SIGNING_CERTIFICATES) } answers {
+          if (lookupCount++ % 2 == 0) pkgInfo else postCheckPackageInfo
+        }
       }
-      val signing = mockk<SigningInfo>()
-      every { signing.hasMultipleSigners() } returns hasMultipleSigners
-      every { signing.apkContentsSigners } returns currentSigners?.map(::Signature)?.toTypedArray()
-      every { signing.signingCertificateHistory } returns signingHistory?.map(::Signature)?.toTypedArray()
-
-      val pkgInfo = PackageInfo().apply {
-        packageName = pkg
-        applicationInfo = appInfo
-        this.signingInfo = signing
-        this.sharedUserId = sharedUserId
-        if (splitNames != null) this.splitNames = splitNames
-        longVersionCode = versionCode
-      }
-      every { pm.getPackageInfo(pkg, PackageManager.GET_SIGNING_CERTIFICATES) } returns pkgInfo
       every { pm.getPackageInfo(pkg, 0) } returns pkgInfo
       every { pm.getPackagesForUid(uid) } returns packagesForUid
       every { pm.hasSigningCertificate(pkg, any<ByteArray>(), PackageManager.CERT_INPUT_SHA256) } answers {
@@ -94,7 +137,10 @@ class CollieglotIdentityTest {
         val digest = secondArg<ByteArray>()
         when {
           digest.contentEquals(CollieglotIdentity.hexToBytes(approvedHex)!!) -> hasApprovedCert
-          digest.contentEquals(CollieglotIdentity.hexToBytes(revokedHex)!!) -> hasRevokedCert
+          digest.contentEquals(CollieglotIdentity.hexToBytes(revokedHex)!!) -> {
+            revokedCertError?.let { throw it }
+            hasRevokedCert
+          }
           else -> false
         }
       }
@@ -244,9 +290,40 @@ class CollieglotIdentityTest {
     assertEquals(CollieglotInstallState.UNAPPROVED_VERSION, identity(ctx).installState())
     assertNull(identity(ctx).service())
 
+    val revokedErrorCtx = mockContext(
+      hasApprovedCert = true,
+      revokedCertError = RuntimeException("binder died")
+    )
     val policyWithRevoked = CollieglotPolicy(pkg, approvedHex, minimumVersion = 41L, revokedSigners = setOf(revokedHex))
-    assertEquals(CollieglotInstallState.UNAPPROVED_VERSION, identity(ctx, policyWithRevoked).installState())
-    assertNull(identity(ctx, policyWithRevoked).service())
+    assertEquals(CollieglotInstallState.UNAPPROVED_VERSION, identity(revokedErrorCtx, policyWithRevoked).installState())
+    assertNull(identity(revokedErrorCtx, policyWithRevoked).service())
+  }
+
+  @Test
+  fun approvedPinAbsentFromSigningSnapshotIsRejected() {
+    val ctx = mockContext(
+      currentSigners = listOf(wrongBytes),
+      signingHistory = listOf(wrongBytes),
+      hasApprovedCert = true
+    )
+    assertEquals(CollieglotInstallState.UNAPPROVED_VERSION, identity(ctx).installState())
+    assertNull(identity(ctx).service())
+  }
+
+  @Test
+  fun packageRevisionChangeAcrossLookupsIsRejected() {
+    val changedRevisions = listOf(
+      buildPackageInfo(versionCode = 42L),
+      buildPackageInfo(lastUpdateTime = 1_700_000_000_001L),
+      buildPackageInfo(uid = 10_999),
+      buildPackageInfo(sourceDir = "/data/app/$pkg-updated/base.apk"),
+      buildPackageInfo(currentSigners = listOf(rotatedBytes), signingHistory = listOf(approvedBytes, rotatedBytes))
+    )
+    changedRevisions.forEach { postInfo ->
+      val ctx = mockContext(postCheckPackageInfo = postInfo)
+      assertEquals(CollieglotInstallState.UNAPPROVED_VERSION, identity(ctx).installState())
+      assertNull(identity(ctx).service())
+    }
   }
 
   @Test

@@ -61,7 +61,6 @@ if (collieglotDevSigner.isNotEmpty() || collieglotDevVersion.isNotEmpty()) {
 }
 val collieglotDevPins = CollieglotPins.development(collieglotDevSigner, collieglotDevVersion)
 val collieglotBetaPins = CollieglotPins.select(
-  beta = true,
   instrumentation = betaInstrumentation,
   releasePrepared = collieReleasePrepared.get(),
   release = collieglotReleasePins,
