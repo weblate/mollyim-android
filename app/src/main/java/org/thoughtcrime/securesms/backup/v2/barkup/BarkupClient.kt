@@ -47,6 +47,7 @@ import java.util.UUID
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicReference
+import java.util.concurrent.locks.ReentrantLock
 
 internal class BarkupOffer private constructor(val api: HttpUrl, val token: String, val privateRoutes: BarkupPrivateRoutes?) {
   companion object {
@@ -158,6 +159,33 @@ internal class BarkupClient(
     internal const val DEFAULT_DOWNLOAD_CHUNK_BYTES = 4L * 1024 * 1024
     internal const val DEFAULT_MAX_DOWNLOAD_BYTES = 4L * 1024 * 1024 * 1024
     internal const val DEFAULT_ABORT_TIMEOUT_MS = 5_000L
+    private val ABORT_LOCK = ReentrantLock()
+    private val ABORT_IDLE = ABORT_LOCK.newCondition()
+    private var abortWorkerActive = false
+
+    private fun releaseAbortWorker() {
+      ABORT_LOCK.lock()
+      try {
+        abortWorkerActive = false
+        ABORT_IDLE.signalAll()
+      } finally {
+        ABORT_LOCK.unlock()
+      }
+    }
+
+    internal fun awaitAbortWorkerIdle(timeoutMillis: Long = DEFAULT_ABORT_TIMEOUT_MS): Boolean {
+      var remainingNanos = TimeUnit.MILLISECONDS.toNanos(timeoutMillis)
+      ABORT_LOCK.lock()
+      try {
+        while (abortWorkerActive) {
+          if (remainingNanos <= 0L) return false
+          remainingNanos = ABORT_IDLE.awaitNanos(remainingNanos)
+        }
+        return true
+      } finally {
+        ABORT_LOCK.unlock()
+      }
+    }
 
     internal fun newHttpClient(): OkHttpClient {
       val dns = BarkupDns.create()
@@ -245,23 +273,43 @@ internal class BarkupClient(
   fun abortSnapshot(timestamp: String) {
     require(BARKUP_TIMESTAMP.matches(timestamp))
     checkActive()
+    ABORT_LOCK.lock()
+    val acquired = try {
+      if (abortWorkerActive) {
+        false
+      } else {
+        abortWorkerActive = true
+        true
+      }
+    } finally {
+      ABORT_LOCK.unlock()
+    }
+    if (!acquired) {
+      throw IOException("Barkup snapshot abort worker busy")
+    }
     val deadline = CallDeadline(System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(abortTimeoutMillis))
     val failure = AtomicReference<Throwable?>()
     val done = CountDownLatch(1)
-    val worker = Thread(
-      {
-        try {
-          execute("DELETE", listOf("snapshots", timestamp), deadline = deadline) { it.expect(204, 404) }
-        } catch (error: Throwable) {
-          failure.set(error)
-        } finally {
-          done.countDown()
-        }
-      },
-      "barkup-abort-$timestamp"
-    ).apply {
-      isDaemon = true
-      start()
+    val worker = try {
+      Thread(
+        {
+          try {
+            execute("DELETE", listOf("snapshots", timestamp), deadline = deadline) { it.expect(204, 404) }
+          } catch (error: Throwable) {
+            failure.set(error)
+          } finally {
+            releaseAbortWorker()
+            done.countDown()
+          }
+        },
+        "barkup-abort-$timestamp"
+      ).apply {
+        isDaemon = true
+        start()
+      }
+    } catch (error: Throwable) {
+      releaseAbortWorker()
+      throw error
     }
     try {
       val remainingNanos = deadline.remainingNanos()

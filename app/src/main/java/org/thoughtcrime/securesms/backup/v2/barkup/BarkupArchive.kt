@@ -162,6 +162,7 @@ internal class BarkupArchive(private val root: File, private val clock: Clock = 
     val timestamp = timestamp()
     val attempt = File(pending, "remote-$timestamp")
     val claimed = File(attempt, "claimed")
+    var claimedInCurrentAttempt = false
     val members = MEMBERS.associateWith { File(pending, it) }.toMutableMap()
     val settings = File(pending, SnapshotFileSystem.SETTINGS_NAME)
     val unsupported = File(attempt, "settings.unsupported")
@@ -171,6 +172,7 @@ internal class BarkupArchive(private val root: File, private val clock: Clock = 
       if (members.values.all(File::isFile) && client.matchesSnapshot(timestamp, members)) return
       if (!claimed.isFile) {
         client.beginSnapshot(timestamp)
+        claimedInCurrentAttempt = true
         mark(claimed)
       }
 
@@ -244,11 +246,13 @@ internal class BarkupArchive(private val root: File, private val clock: Clock = 
       if (error.status == 404 || error.status == 409 || error.status == 422) {
         val next = TIMESTAMP.format(clock.instant())
         if (next > timestamp) {
-          val owned = claimed.isFile
+          // Only abort stages claimed in this publish() call; a saved marker can outlive server expiry.
+          if (claimedInCurrentAttempt) {
+            claimedInCurrentAttempt = false
+            abortSnapshotBestEffort(client, timestamp)
+          }
           atomicText(File(pending, "timestamp"), next)
           attempt.deleteRecursively()
-          // Only abort stages this device claimed; an unclaimed 409 may belong to another device.
-          if (owned) abortSnapshotBestEffort(client, timestamp)
         }
       }
       throw error
