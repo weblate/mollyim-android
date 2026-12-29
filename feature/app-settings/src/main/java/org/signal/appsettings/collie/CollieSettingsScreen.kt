@@ -9,6 +9,7 @@ import androidx.annotation.VisibleForTesting
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -23,6 +24,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
@@ -55,6 +57,7 @@ object CollieSettingsTestTags {
   const val ROW_SWIPE_TO_ARCHIVE = "collie-swipe-to-archive"
   const val ROW_TEXT_FILTERS = "collie-text-filters"
   const val ROW_OFFLINE_TRANSLATION = "collie-offline-translation"
+  const val ROW_OFFLINE_TRANSCRIPTION = "collie-offline-transcription"
   const val ROW_VOICE_NOTE_AUDIO_FOCUS = "collie-voice-note-audio-focus"
   const val SECTION_PRIVACY = "collie-privacy-section"
   const val ROW_GROUP_PRIVACY = "collie-group-privacy"
@@ -107,6 +110,9 @@ fun CollieSettingsScreen(
   textFiltersActiveCount: Int = 0,
   offlineTranslationStatus: String? = null,
   onOfflineTranslationClick: (() -> Unit)? = null,
+  showOfflineTranscription: Boolean = false,
+  offlineTranscriptionStatus: String? = null,
+  onOfflineTranscriptionClick: () -> Unit = {},
   showBluetoothVoiceNoteInput: Boolean = false,
   showDeletedMessageCleanup: Boolean = false,
   deletedMessageCleanupEnabled: Boolean = false,
@@ -127,6 +133,7 @@ fun CollieSettingsScreen(
       showSwipeToArchive ||
       onTextFiltersClick != null ||
       onOfflineTranslationClick != null ||
+      showOfflineTranscription ||
       showVoiceNoteAudioFocus
     val showPrivacy = showGroupPrivacy || showCalls
 
@@ -263,6 +270,57 @@ fun CollieSettingsScreen(
               },
               onClick = onOfflineTranslationClick,
               modifier = Modifier.testTag(CollieSettingsTestTags.ROW_OFFLINE_TRANSLATION)
+            )
+          }
+        }
+
+        if (showOfflineTranscription) {
+          item {
+            val stackStatusBelow = LocalDensity.current.fontScale >= 1.5f
+            Rows.TextRow(
+              text = {
+                if (stackStatusBelow && offlineTranscriptionStatus != null) {
+                  Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                      text = stringResource(R.string.CollieSettings__offline_transcription),
+                      style = MaterialTheme.typography.bodyLarge,
+                      color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Text(
+                      text = stringResource(R.string.CollieSettings__offline_transcription_summary),
+                      style = MaterialTheme.typography.bodyMedium,
+                      color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Text(
+                      text = offlineTranscriptionStatus,
+                      style = MaterialTheme.typography.bodyMedium,
+                      color = MaterialTheme.colorScheme.onSurfaceVariant,
+                      modifier = Modifier.padding(top = 4.dp)
+                    )
+                  }
+                } else {
+                  TextAndLabel(
+                    text = stringResource(R.string.CollieSettings__offline_transcription),
+                    label = stringResource(R.string.CollieSettings__offline_transcription_summary)
+                  )
+                }
+              },
+              trailingIcon = if (!stackStatusBelow) {
+                offlineTranscriptionStatus?.let { status ->
+                  {
+                    Text(
+                      text = status,
+                      style = MaterialTheme.typography.bodyMedium,
+                      color = MaterialTheme.colorScheme.onSurfaceVariant,
+                      modifier = Modifier.padding(start = 16.dp)
+                    )
+                  }
+                }
+              } else {
+                null
+              },
+              onClick = onOfflineTranscriptionClick,
+              modifier = Modifier.testTag(CollieSettingsTestTags.ROW_OFFLINE_TRANSCRIPTION)
             )
           }
         }

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="CollieSettings__offline_transcription">Offline transcription</string>
+    <string name="CollieSettings__offline_transcription_summary">Transcribe voice notes on this device with SpeechDog.</string>
+</resources>
