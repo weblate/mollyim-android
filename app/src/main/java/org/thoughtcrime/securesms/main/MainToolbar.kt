@@ -90,7 +90,7 @@ import org.thoughtcrime.securesms.components.settings.app.subscription.BadgeImag
 import org.thoughtcrime.securesms.conversationlist.model.ConversationFilter
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.flags.CollieFlags
-import org.thoughtcrime.securesms.main.setup.MainToolbarTitle
+import org.thoughtcrime.securesms.main.setup.SetupMainToolbarHooks
 import org.thoughtcrime.securesms.main.setup.StatusLine
 import org.thoughtcrime.securesms.recipients.Recipient
 import org.thoughtcrime.securesms.recipients.rememberRecipientField
@@ -107,9 +107,9 @@ interface MainToolbarCallback {
   fun onClearUnreadChatsFilterClick()
   fun onOpenArchiveClick()
   fun onSettingsClick()
-  fun onStatusLineClick()
-  fun onFinishSetupClick()
-  fun onWhatsNewClick()
+  fun onStatusLineClick() = Unit
+  fun onFinishSetupClick() = Unit
+  fun onWhatsNewClick() = Unit
   fun onDonateClick()
   fun onNotificationProfileClick()
   fun onProxyClick()
@@ -140,9 +140,6 @@ interface MainToolbarCallback {
     override fun onClearUnreadChatsFilterClick() = Unit
     override fun onOpenArchiveClick() = Unit
     override fun onSettingsClick() = Unit
-    override fun onStatusLineClick() = Unit
-    override fun onFinishSetupClick() = Unit
-    override fun onWhatsNewClick() = Unit
     override fun onDonateClick() = Unit
     override fun onNotificationProfileClick() = Unit
     override fun onProxyClick() = Unit
@@ -510,11 +507,8 @@ private fun PrimaryToolbar(
       }
     },
     title = {
-      if (CollieFlags.setupChecklist) MainToolbarTitle(
-        title = stringResource(R.string.app_name),
-        statusLine = if (state.destination == MainListRoute.Chats) state.statusLine else StatusLine.None,
-        onStatusLineClick = callback::onStatusLineClick
-      ) else Text(
+      if (CollieFlags.setupChecklist) SetupMainToolbarHooks.Title(state.destination == MainListRoute.Chats, state.statusLine, callback::onStatusLineClick)
+      else Text(
         text = stringResource(R.string.app_name)
       )
     },
@@ -644,10 +638,7 @@ private fun ProxyAction(
 
 @Composable
 private fun HeadsUpIndicator(state: MainToolbarState, modifier: Modifier = Modifier) {
-  // The status line already says it on Chats, so the dot would repeat it.
-  if (state.destination == MainListRoute.Chats && state.statusLine == StatusLine.BackupsFailing && !state.hasUnreadPayments) {
-    return
-  }
+  if (SetupMainToolbarHooks.shouldSuppressBackupHeadsUpDot(state.destination == MainListRoute.Chats, state.statusLine, state.hasUnreadPayments)) return
 
   if (!state.hasUnreadPayments && !state.hasFailedBackups && !state.isOutOfRemoteStorageSpace) {
     return
@@ -878,21 +869,12 @@ internal fun ChatDropdownItems(state: MainToolbarState, callback: MainToolbarCal
     }
   )
 
-  if (CollieFlags.setupChecklist && (state.hasSetupItems || state.hasSkippedSetupItems)) {
-    DropdownMenus.Item(
-      leadingIconResId = CoreUiR.drawable.symbol_check_circle_24,
-      text = { Text(text = stringResource(if (state.hasSetupItems) R.string.CollieMenu__finish_setup else R.string.CollieMenu__setup)) },
-      onClick = { callback.onFinishSetupClick(); onOptionSelected() }
-    )
-  }
-
-  if (CollieFlags.setupChecklist) {
-    DropdownMenus.Item(
-      leadingIconResId = CoreUiR.drawable.symbol_tada_24,
-      text = { Text(text = stringResource(R.string.CollieMenu__whats_new)) },
-      onClick = { callback.onWhatsNewClick(); onOptionSelected() }
-    )
-  }
+  SetupMainToolbarHooks.ChatDropdownItems(
+    hasSetupItems = state.hasSetupItems,
+    hasSkippedSetupItems = state.hasSkippedSetupItems,
+    onFinishSetupClick = { callback.onFinishSetupClick(); onOptionSelected() },
+    onWhatsNewClick = { callback.onWhatsNewClick(); onOptionSelected() }
+  )
 
   DropdownMenus.Item(
     leadingIconResId = R.drawable.symbol_archive_24,
