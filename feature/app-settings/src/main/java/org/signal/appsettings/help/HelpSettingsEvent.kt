@@ -42,6 +42,9 @@ sealed interface HelpSettingsEvent {
 
   data object ProjectLogClicked : HelpSettingsEvent
 
+  /** The user tapped the permissions help row. */
+  data object PermissionsClicked : HelpSettingsEvent
+
   /** The user tapped the terms and privacy policy row. */
   data object TermsAndPrivacyPolicyClicked : HelpSettingsEvent
 

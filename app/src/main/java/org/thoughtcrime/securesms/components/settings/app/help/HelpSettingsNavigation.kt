@@ -7,6 +7,7 @@ package org.thoughtcrime.securesms.components.settings.app.help
 
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
+import org.signal.appsettings.help.PermissionsHelpScreen
 import org.signal.appsettings.routes.AppSettingsNavigationEvent
 import org.signal.appsettings.routes.AppSettingsRoute
 import org.signal.appsettings.routes.navigateBack
@@ -33,6 +34,12 @@ fun EntryProviderScope<NavKey>.registerHelpRoutes(parentEventEmitter: (AppSettin
   detailEntry<AppSettingsRoute.HelpRoute.ProjectLog> {
     org.thoughtcrime.securesms.main.setup.ProjectLogEntry(
       onBack = { parentEventEmitter.navigateBack() }
+    )
+  }
+
+  detailEntry<AppSettingsRoute.HelpRoute.Permissions> {
+    PermissionsHelpScreen(
+      onNavigateBack = { parentEventEmitter.navigateBack() }
     )
   }
 }

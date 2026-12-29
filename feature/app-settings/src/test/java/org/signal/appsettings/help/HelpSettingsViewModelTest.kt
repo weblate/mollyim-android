@@ -85,6 +85,12 @@ class HelpSettingsViewModelTest {
   )
 
   @Test
+  fun `PermissionsClicked opens permissions help`() = assertEventNavigates(
+    HelpSettingsEvent.PermissionsClicked,
+    AppSettingsNavigationEvent.NavigateToScreen(AppSettingsRoute.HelpRoute.Permissions)
+  )
+
+  @Test
   fun `WebsiteClicked opens Molly's website`() = assertEventEmits(HelpSettingsEvent.WebsiteClicked, HelpSettingsAction.OpenWebsite)
 
   @Test

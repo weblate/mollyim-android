@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="HelpSettingsFragment__permissions">Permissions</string>
+
+    <string name="PermissionsHelp__title">Permissions</string>
+    <string name="PermissionsHelp__intro">Tap a permission to see what Collie uses it for and when you might be asked to allow it.</string>
+    <string name="PermissionsHelp__footer">You can review or change permissions at any time in Android’s App info settings.</string>
+    <string name="PermissionsHelp__expand">Expand details</string>
+    <string name="PermissionsHelp__collapse">Collapse details</string>
+    <string name="PermissionsHelp__state_expanded">Expanded</string>
+    <string name="PermissionsHelp__state_collapsed">Collapsed</string>
+    <string name="PermissionsHelp__why_label">Why it’s used</string>
+    <string name="PermissionsHelp__when_label">When you’re asked</string>
+
+    <string name="PermissionsHelp__section_device">Device access</string>
+    <string name="PermissionsHelp__section_system">Background &amp; system access</string>
+    <string name="PermissionsHelp__section_everyday">Messaging, media &amp; calls</string>
+
+    <string name="PermissionsHelp__sensors_title">Sensors (GrapheneOS)</string>
+    <string name="PermissionsHelp__sensors_summary">OS-added · Voice note earpiece &amp; camera rotation</string>
+    <string name="PermissionsHelp__sensors_why">Reads the proximity sensor during voice note playback to switch audio to the earpiece and turn off the screen when you hold the phone to your ear, and reads device orientation to rotate photos and videos correctly.</string>
+    <string name="PermissionsHelp__sensors_when">GrapheneOS adds this toggle and may notify you if Collie accesses a sensor while it is off.</string>
+
+    <string name="PermissionsHelp__nearby_title">Nearby devices</string>
+    <string name="PermissionsHelp__nearby_summary">Optional · Device transfer &amp; Bluetooth call routing</string>
+    <string name="PermissionsHelp__nearby_why">Finds your other phone over local Wi-Fi Direct during device-to-device account transfer (Android 13+, never used for location) and supports Bluetooth headset routing in Android’s calling framework.</string>
+    <string name="PermissionsHelp__nearby_when">Wi-Fi Direct access is requested only if you start an account transfer. Bluetooth access is declared by Android’s calling library and is not directly prompted by Collie.</string>
+
+    <string name="PermissionsHelp__location_title">Location</string>
+    <string name="PermissionsHelp__location_summary">Optional · Map sharing &amp; older device transfer</string>
+    <string name="PermissionsHelp__location_why">Centers the map when you choose to share a location in a chat, and is required by Android 12 and earlier for local Wi-Fi Direct device transfers.</string>
+    <string name="PermissionsHelp__location_when">Only when you attach a location in a chat or start a device transfer on Android 12 or earlier. Never accessed in the background.</string>
+
+    <string name="PermissionsHelp__phone_title">Phone</string>
+    <string name="PermissionsHelp__phone_summary">Optional · Registration &amp; cellular call handoff</string>
+    <string name="PermissionsHelp__phone_why">Can pre-fill your phone number during registration and detects active cellular calls so a Collie call can pause or avoid audio conflicts.</string>
+    <string name="PermissionsHelp__phone_when">Offered during registration and when placing or answering calls. You can skip it and enter your number manually.</string>
+
+    <string name="PermissionsHelp__battery_title">Unrestricted battery use</string>
+    <string name="PermissionsHelp__battery_summary">Optional · Reliable background delivery</string>
+    <string name="PermissionsHelp__battery_why">Prevents Android battery restrictions from delaying incoming messages when using WebSocket or UnifiedPush delivery without Google Play services.</string>
+    <string name="PermissionsHelp__battery_when">Suggested during setup or in delivery banners if background restrictions may delay messages.</string>
+
+    <string name="PermissionsHelp__alarms_title">Alarms &amp; reminders</string>
+    <string name="PermissionsHelp__alarms_summary">Optional · Scheduled messages, backups &amp; lock timers</string>
+    <string name="PermissionsHelp__alarms_why">Runs scheduled messages, local backups, and passphrase lock timers on time.</string>
+    <string name="PermissionsHelp__alarms_when">Collie can direct you to Android settings if exact-alarm access is unavailable and you use scheduled messages or backups.</string>
+
+    <string name="PermissionsHelp__fullscreen_title">Full-screen notifications</string>
+    <string name="PermissionsHelp__fullscreen_summary">Optional · Incoming calls on the lock screen</string>
+    <string name="PermissionsHelp__fullscreen_why">Shows incoming Collie calls full-screen when your device is locked so you can answer immediately.</string>
+    <string name="PermissionsHelp__fullscreen_when">Only prompted on Android 14 and newer if full-screen call alerts are turned off in system settings.</string>
+
+    <string name="PermissionsHelp__dnd_title">Do Not Disturb access</string>
+    <string name="PermissionsHelp__dnd_summary">Read-only check · Never requested</string>
+    <string name="PermissionsHelp__dnd_why">Checks your system Do Not Disturb rules so allowed priority or repeat callers ring as configured on your device.</string>
+    <string name="PermissionsHelp__dnd_when">Collie never asks you to grant Do Not Disturb override access.</string>
+
+    <string name="PermissionsHelp__contacts_title">Contacts</string>
+    <string name="PermissionsHelp__contacts_summary">Optional · Finding people &amp; contact names</string>
+    <string name="PermissionsHelp__contacts_why">Finds people from your address book, shows saved contact names, lets you share contact cards, and supports limiting group additions to saved contacts.</string>
+    <string name="PermissionsHelp__contacts_when">Offered during registration, when browsing contacts, or when sharing a contact card. Collie works with usernames and phone numbers without it.</string>
+
+    <string name="PermissionsHelp__media_title">Photos &amp; videos</string>
+    <string name="PermissionsHelp__media_summary">Optional · In-app media picker &amp; legacy saving</string>
+    <string name="PermissionsHelp__media_why">Shows recent photos and videos inside Collie’s media picker (or only items you pick on Android 14+) and saves attachments on older Android versions.</string>
+    <string name="PermissionsHelp__media_when">Collie can ask when you browse the in-app gallery or save attachments on older Android versions. The system file picker can share selected files without a media grant.</string>
+
+    <string name="PermissionsHelp__notifications_title">Notifications</string>
+    <string name="PermissionsHelp__notifications_summary">Optional · Message, call &amp; backup alerts</string>
+    <string name="PermissionsHelp__notifications_why">Shows alerts for new messages, incoming calls, active call controls, and backup progress.</string>
+    <string name="PermissionsHelp__notifications_when">Requested during setup on Android 13 and newer. Messages still arrive inside Collie if you leave it off.</string>
+
+    <string name="PermissionsHelp__microphone_title">Microphone</string>
+    <string name="PermissionsHelp__microphone_summary">Optional · Calls, voice notes &amp; video audio</string>
+    <string name="PermissionsHelp__microphone_why">Captures your voice during audio and video calls, voice notes, and recorded videos.</string>
+    <string name="PermissionsHelp__microphone_when">Only when you record a voice note or video, or start or answer a call.</string>
+
+    <string name="PermissionsHelp__camera_title">Camera</string>
+    <string name="PermissionsHelp__camera_summary">Optional · Photos, video calls &amp; QR codes</string>
+    <string name="PermissionsHelp__camera_why">Takes photos and videos, streams video in calls, and scans QR codes for linking devices, safety numbers, usernames, and push or backup pairing.</string>
+    <string name="PermissionsHelp__camera_when">Only when you open the camera, turn on video in a call, or open a QR scanner.</string>
+</resources>

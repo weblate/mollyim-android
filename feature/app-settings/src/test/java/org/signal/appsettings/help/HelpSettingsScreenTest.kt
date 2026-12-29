@@ -77,6 +77,9 @@ class HelpSettingsScreenTest {
   fun `clicking licenses emits LicensesClicked`() = assertClickEmits(HelpSettingsTestTags.ROW_LICENSES, HelpSettingsEvent.LicensesClicked)
 
   @Test
+  fun `clicking permissions emits PermissionsClicked`() = assertClickEmits(HelpSettingsTestTags.ROW_PERMISSIONS, HelpSettingsEvent.PermissionsClicked)
+
+  @Test
   fun `clicking terms and privacy policy emits TermsAndPrivacyPolicyClicked`() = assertClickEmits(HelpSettingsTestTags.ROW_TERMS_AND_PRIVACY_POLICY, HelpSettingsEvent.TermsAndPrivacyPolicyClicked)
 
   @Test

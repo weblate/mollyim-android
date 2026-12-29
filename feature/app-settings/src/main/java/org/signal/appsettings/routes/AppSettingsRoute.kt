@@ -368,6 +368,9 @@ sealed interface AppSettingsRoute : Parcelable, DetailNavKey {
 
     @Serializable
     data object ProjectLog : HelpRoute
+
+    @Serializable
+    data object Permissions : HelpRoute
   }
 
   @Serializable
