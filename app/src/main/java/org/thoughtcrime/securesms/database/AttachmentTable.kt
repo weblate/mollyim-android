@@ -107,13 +107,9 @@ import org.thoughtcrime.securesms.database.model.MessageId
 import org.thoughtcrime.securesms.database.model.MessageRecord
 import org.thoughtcrime.securesms.database.model.databaseprotos.AudioWaveFormData
 import org.thoughtcrime.securesms.dependencies.AppDependencies
-import org.thoughtcrime.securesms.flags.CollieFlags
-import org.thoughtcrime.securesms.jobs.AttachmentBackfill
 import org.thoughtcrime.securesms.jobs.AttachmentDownloadJob
 import org.thoughtcrime.securesms.jobs.AttachmentUploadJob
 import org.thoughtcrime.securesms.jobs.GenerateAudioWaveFormJob
-import org.thoughtcrime.securesms.jobs.RestoreAttachmentJob
-import org.thoughtcrime.securesms.jobs.RestoreAttachmentThumbnailJob
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.mms.MediaStream
 import org.thoughtcrime.securesms.mms.MmsException
@@ -2059,142 +2055,23 @@ class AttachmentTable(
     deleteDataFiles(filePathsToDelete, contentTypesToDelete)
   }
 
-  /**
-   * Whether this exact attachment may be removed locally. The mutation rechecks this under its
-   * writer transaction; a selection made before an edit or send cannot authorize newer state.
-   */
   @WorkerThread
-  fun isAttachmentLocallyRemovable(id: AttachmentId): Boolean = readableDatabase.withinTransaction { db ->
-    locallyRemovableAttachment(db, id) != null
-  }
+  fun isAttachmentLocallyRemovable(id: AttachmentId): Boolean =
+    CollieAttachmentRemoval.isLocallyRemovable(this, id, ::readAttachmentWithDataFile)
 
-  /**
-   * Removes this attachment's bytes and retrieval credentials, preserving the parent message and
-   * a terminal attachment row. Other messages and edit revisions that use the same file remain
-   * untouched. Does not enqueue any linked-device or remote-message deletion.
-   *
-   * @return true only when this call changed an eligible attachment; repeated/stale requests are no-ops.
-   */
   @WorkerThread
-  fun removeAttachmentLocally(id: AttachmentId): Boolean {
-    if (!CollieFlags.attachmentRemoval) return false
+  fun removeAttachmentLocally(id: AttachmentId): Boolean =
+    CollieAttachmentRemoval.removeLocally(this, id, ::readAttachmentWithDataFile, ::deleteDataFiles)
 
-    val paths = mutableSetOf<String>()
-    val contentTypes = mutableSetOf<String>()
-    var messageId = -1L
-    var threadId = -1L
-
-    val removed = writableDatabase.withinTransaction { db ->
-      val attachment = locallyRemovableAttachment(db, id) ?: return@withinTransaction false
-      messageId = attachment.mmsId
-      threadId = messages.getThreadIdForMessage(messageId)
-      attachment.contentType?.let { contentTypes += it }
-
-      val metadataId = db.select(DATA_FILE, THUMBNAIL_FILE, TRANSFER_FILE, METADATA_ID)
-        .from(TABLE_NAME)
-        .where("$ID = ?", id.id)
-        .run()
-        .readToSingleObject { cursor ->
-          listOf(DATA_FILE, THUMBNAIL_FILE, TRANSFER_FILE).mapNotNullTo(paths) { cursor.requireString(it) }
-          cursor.requireLongOrNull(METADATA_ID)
-        }
-
-      // Keep the end hash and remote digest for linked deletion requests that lack this row's UUID.
-      db.update(TABLE_NAME)
-        .values(
-          TRANSFER_STATE to TRANSFER_REMOVED_LOCALLY,
-          DATA_FILE to null,
-          DATA_RANDOM to null,
-          DATA_HASH_START to null,
-          DATA_SIZE to 0,
-          THUMBNAIL_FILE to null,
-          THUMBNAIL_RANDOM to null,
-          TRANSFER_FILE to null,
-          REMOTE_KEY to null,
-          REMOTE_LOCATION to null,
-          REMOTE_INCREMENTAL_DIGEST to null,
-          REMOTE_INCREMENTAL_DIGEST_CHUNK_SIZE to 0,
-          CDN_NUMBER to Cdn.CDN_0.serialize(),
-          ARCHIVE_CDN to null,
-          ARCHIVE_TRANSFER_STATE to ArchiveTransferState.PERMANENT_FAILURE.value,
-          ARCHIVE_THUMBNAIL_TRANSFER_STATE to ArchiveTransferState.PERMANENT_FAILURE.value,
-          THUMBNAIL_RESTORE_STATE to ThumbnailRestoreState.PERMANENT_FAILURE.value,
-          UPLOAD_TIMESTAMP to 0,
-          OFFLOAD_RESTORED_AT to 0,
-          FAST_PREFLIGHT_ID to null,
-          BLUR_HASH to null,
-          TRANSFORM_PROPERTIES to null,
-          METADATA_ID to null
-        )
-        .where("$ID = ?", id.id)
-        .run()
-
-      SignalDatabase.attachmentMetadata.cleanupById(listOfNotNull(metadataId))
-
-      // Test all path columns: a thumbnail or an edited/forwarded copy can share a file.
-      paths.removeAll { path ->
-        db.exists(TABLE_NAME)
-          .where("$DATA_FILE = ? OR $THUMBNAIL_FILE = ? OR $TRANSFER_FILE = ?", path, path, path)
-          .run()
-      }
-      true
-    }
-
-    if (!removed) return false
-
-    // Cancellation is best-effort. The terminal-state checks at every publication point below
-    // are what prevent a download/restore already in flight from bringing this row back.
-    try {
-      val jobManager = AppDependencies.jobManager
-      jobManager.cancelAllInQueue(AttachmentDownloadJob.constructQueueString(id))
-      jobManager.find { RestoreAttachmentJob.jobSpecMatchesAttachmentId(it, id) || RestoreAttachmentThumbnailJob.jobSpecMatchesAttachmentId(it, id) }
-        .forEach { jobManager.cancel(it.id) }
-    } catch (e: Exception) {
-      Log.w(TAG, "Could not cancel all jobs for locally removed attachment $id. Terminal publication guards remain active.", e)
-    }
-    try {
-      AttachmentBackfill.onAttachmentTerminal(id, messageId)
-    } catch (e: Exception) {
-      Log.w(TAG, "Could not clear backfill presentation state for locally removed attachment $id.", e)
-    }
-
-    val unlinked = deleteDataFiles(paths, contentTypes)
-    threads.update(threadId, unarchive = false, allowDeletion = false, syncThreadDelete = false)
-    AppDependencies.databaseObserver.notifyMessageUpdateObservers(MessageId(messageId))
-    AppDependencies.databaseObserver.notifyAttachmentDeletedObservers()
-    AppDependencies.databaseObserver.notifyAttachmentUpdatedObservers()
-    notifyConversationListeners(threadId)
-    notifyConversationListListeners()
-    if (!unlinked) throw IOException("Unable to unlink all local files for attachment $id")
-    return true
-  }
-
-  private fun locallyRemovableAttachment(db: SupportSQLiteDatabase, id: AttachmentId): DatabaseAttachment? {
-    val attachment = db.select(*PROJECTION).from(TABLE_NAME).where("$ID = ?", id.id).run()
-      .readToSingleObject { cursor ->
-        val path = cursor.requireString(DATA_FILE)
-        cursor.readAttachment().takeIf { path != null && File(path).isFile }
-      } ?: return null
-    val contentType = attachment.contentType ?: return null
-    if (attachment.transferState != TRANSFER_PROGRESS_DONE || attachment.quote || attachment.isSticker) return null
-    if (MediaUtil.isLongTextType(contentType) || contentType == MediaUtil.VIEW_ONCE) return null
-    if (!MediaUtil.isImageType(contentType) && !MediaUtil.isVideoType(contentType) && !MediaUtil.isAudioType(contentType) && !MediaUtil.isDocumentType(contentType)) return null
-
-    val eligible = db.select(MessageTable.TYPE)
-      .from(MessageTable.TABLE_NAME)
-      .where(
-        "${MessageTable.ID} = ? AND ${MessageTable.VIEW_ONCE} = 0 AND ${MessageTable.STORY_TYPE} = 0 AND " +
-          "${MessageTable.PARENT_STORY_ID} <= 0 AND ${MessageTable.SCHEDULED_DATE} = -1 AND ${MessageTable.LATEST_REVISION_ID} IS NULL AND " +
-          "${MessageTable.DELETED_BY} IS NULL AND ${MessageTable.LINK_PREVIEWS} IS NULL AND ${MessageTable.SHARED_CONTACTS} IS NULL",
-        attachment.mmsId
-      )
+  private fun readAttachmentWithDataFile(db: SupportSQLiteDatabase, id: AttachmentId): Pair<DatabaseAttachment, String?>? =
+    db.select(*PROJECTION)
+      .from(TABLE_NAME)
+      .where("$ID = ?", id.id)
       .run()
       .readToSingleObject { cursor ->
-        val type = cursor.requireLong(MessageTable.TYPE)
-        MessageTypes.isInboxType(type) || MessageTypes.isSentType(type)
-      } ?: false
-    return attachment.takeIf { eligible }
-  }
+        val path = cursor.requireString(DATA_FILE)
+        cursor.readAttachment() to path
+      }
 
   fun deleteAttachments(toDelete: List<SyncAttachmentId>): List<SyncMessageId> {
     val unhandled = mutableListOf<SyncMessageId>()
