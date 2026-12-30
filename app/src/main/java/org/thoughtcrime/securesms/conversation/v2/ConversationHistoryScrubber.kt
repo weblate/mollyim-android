@@ -1,20 +1,35 @@
 package org.thoughtcrime.securesms.conversation.v2
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
+import android.graphics.Rect
 import android.graphics.RectF
+import android.os.Build
+import android.os.Bundle
 import android.text.TextPaint
 import android.text.TextUtils
 import android.util.AttributeSet
+import android.util.TypedValue
 import android.view.MotionEvent
 import android.view.View
+import android.view.ViewConfiguration
+import android.view.WindowInsets
+import android.view.accessibility.AccessibilityEvent
+import android.view.accessibility.AccessibilityManager
+import android.view.accessibility.AccessibilityNodeInfo
+import android.widget.SeekBar
 import androidx.annotation.VisibleForTesting
+import androidx.core.graphics.Insets
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.RecyclerView
 import org.signal.core.ui.util.ThemeUtil
 import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.util.DateUtils
 import java.util.Locale
+import kotlin.math.abs
 import kotlin.math.max
 
 /** A lightweight thumb for seeking long conversation histories without requesting pages while dragging. */
@@ -25,6 +40,21 @@ class ConversationHistoryScrubber @JvmOverloads constructor(
 
   private val density = resources.displayMetrics.density
   private val thumbHeight = 42f * density
+  private val targetSize = 48f * density
+  private val touchSlop = ViewConfiguration.get(context).scaledTouchSlop
+  private val accessibility = requireNotNull(context.getSystemService(AccessibilityManager::class.java))
+  private val explorationListener = AccessibilityManager.TouchExplorationStateChangeListener { enabled ->
+    if (enabled && isEnabled) {
+      animate().cancel()
+      alpha = 1f
+    } else {
+      scheduleHide()
+    }
+  }
+  private val location = IntArray(2)
+  private var backInsets = Insets.NONE
+  private val track = RectF()
+  private val touchTarget = RectF()
   private val thumbPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
     color = ThemeUtil.getThemedColor(context, com.google.android.material.R.attr.colorOnSurfaceVariant)
     alpha = 180
@@ -34,7 +64,7 @@ class ConversationHistoryScrubber @JvmOverloads constructor(
   }
   private val textPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
     color = ThemeUtil.getThemedColor(context, com.google.android.material.R.attr.colorOnSurfaceVariant)
-    textSize = 14f * density
+    textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 14f, resources.displayMetrics)
   }
   private val thumb = RectF()
   private val bubble = RectF()
@@ -42,21 +72,39 @@ class ConversationHistoryScrubber @JvmOverloads constructor(
   internal var timestampRange: LongRange? = null
     private set
   private var fraction = 1f
-  private var dragging = false
+  private val dragging: Boolean get() = gestureSnapshot != null
+  private var downY = 0f
+  private var moved = false
   private var gestureSnapshot: ConversationHistoryScrubSnapshot? = null
   private var selectedTimestamp: Long? = null
-  private val hideRunnable = Runnable { if (!dragging) animate().alpha(0f).setDuration(250).start() }
+  private val hideRunnable = Runnable {
+    if (!dragging && !accessibility.isTouchExplorationEnabled && !isAccessibilityFocused) {
+      animate().alpha(0f).setDuration(250).start()
+    }
+  }
+
+  var keyboardVisible: Boolean = false
+    set(value) {
+      if (field != value) {
+        field = value
+        refresh()
+      }
+    }
+
+  var topInsetPx: Int = 0
+    set(value) {
+      if (field != value) {
+        field = value
+        updateTrack()
+      }
+    }
 
   var bottomInsetPx: Int = 0
     set(value) {
       val clamped = max(0, value)
       if (field != clamped) {
         field = clamped
-        if (dragging) {
-          cancelActiveScrub()
-        } else {
-          invalidate()
-        }
+        updateTrack()
       }
     }
 
@@ -80,144 +128,190 @@ class ConversationHistoryScrubber @JvmOverloads constructor(
 
   init {
     isEnabled = false
-    isClickable = true
-    importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_YES
+    importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
     contentDescription = context.getString(R.string.Conversation_history_scrubber)
     alpha = 0f
   }
 
   fun attachTo(recyclerView: RecyclerView, timestampRange: LongRange?) {
+    if (dragging && this.recyclerView !== recyclerView) cancelActiveScrub()
     this.recyclerView = recyclerView
-    this.timestampRange = timestampRange?.takeIf { it.first <= it.last }
-    if (dragging) return
-    isEnabled = this.timestampRange != null
-    updateFraction()
-    invalidate()
+    this.timestampRange = timestampRange?.takeIf { it.first < it.last }
+    updateTrack()
+    refresh()
   }
 
   fun updateFromScroll() {
-    if (isEnabled && !dragging) {
-      updateFraction()
-      animate().alpha(1f).setDuration(100).start()
+    if (dragging || keyboardVisible || timestampRange == null) return
+    refresh()
+    if (isEnabled) {
+      if (alpha < 1f) {
+        animate().cancel()
+        alpha = 1f
+      }
       scheduleHide()
-      invalidate()
     }
   }
 
-  private fun updateFraction() {
-    val list = recyclerView ?: return
-    val scrollable = max(1, list.computeVerticalScrollRange() - list.computeVerticalScrollExtent())
-    fraction = (list.computeVerticalScrollOffset().toFloat() / scrollable).coerceIn(0f, 1f)
+  override fun onApplyWindowInsets(insets: WindowInsets): WindowInsets {
+    if (Build.VERSION.SDK_INT >= 29) {
+      val gestures = WindowInsetsCompat.toWindowInsetsCompat(insets, this).getInsets(WindowInsetsCompat.Type.systemGestures())
+      if (gestures != backInsets) {
+        backInsets = gestures
+        updateTrack()
+      }
+    }
+    return super.onApplyWindowInsets(insets)
   }
 
-  internal fun trackBottom(): Float = max(thumbHeight, height - bottomInsetPx.toFloat())
+  override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
+    super.onLayout(changed, left, top, right, bottom)
+    if (Build.VERSION.SDK_INT >= 29) {
+      ViewCompat.getRootWindowInsets(this)?.let { backInsets = it.getInsets(WindowInsetsCompat.Type.systemGestures()) }
+    }
+    updateTrack()
+  }
 
-  private fun heightForThumb(trackBottom: Float = trackBottom()): Float = max(1f, trackBottom - thumbHeight)
+  private fun updateTrack() {
+    // Insets belong to the window. An inner pane edge is not a Back edge.
+    getLocationInWindow(location)
+    val left = (backInsets.left - location[0]).coerceAtLeast(0).toFloat()
+    val right = minOf(width, rootView.width - location[0] - backInsets.right).toFloat()
+    val top = max(topInsetPx, recyclerView?.paddingTop ?: 0).toFloat()
+    val bottom = height - bottomInsetPx.toFloat()
+    if (track.left != left || track.right != right || track.top != top || track.bottom != bottom) {
+      track.set(left, top, right, bottom)
+      if (dragging) cancelActiveScrub() else refresh()
+    }
+  }
 
-  internal fun thumbCenterY(): Float {
-    val trackBottom = trackBottom()
-    return thumbHeight / 2f + fraction * max(0f, trackBottom - thumbHeight)
+  private fun refresh() {
+    val list = recyclerView ?: return
+    val scrollable = list.computeVerticalScrollRange() - list.computeVerticalScrollExtent()
+    val usable = timestampRange != null && !keyboardVisible && scrollable > 0 && track.width() >= targetSize && track.height() >= targetSize
+    if (isEnabled != usable) {
+      isEnabled = usable
+      importantForAccessibility = if (usable) IMPORTANT_FOR_ACCESSIBILITY_YES else IMPORTANT_FOR_ACCESSIBILITY_NO
+      if (!usable) {
+        if (dragging) {
+          finishScrub()
+          onCancelScrub?.invoke()
+        }
+        removeCallbacks(hideRunnable)
+        animate().cancel()
+        alpha = 0f
+      } else if (accessibility.isTouchExplorationEnabled) {
+        alpha = 1f
+      }
+    }
+    if (usable && !dragging) {
+      fraction = (list.computeVerticalScrollOffset().toFloat() / scrollable).coerceIn(0f, 1f)
+    }
+    invalidate()
+  }
+
+  internal fun trackTop(): Float = track.top
+
+  internal fun trackBottom(): Float = track.bottom
+
+  private fun thumbTravel() = track.height() - thumbHeight
+
+  internal fun thumbCenterY(): Float = track.top + thumbHeight / 2f + fraction * thumbTravel()
+
+  internal fun thumbCenterX(): Float = if (layoutDirection == LAYOUT_DIRECTION_RTL) track.left + 7f * density else track.right - 7f * density
+
+  private fun targetBounds(): RectF {
+    val left = if (layoutDirection == LAYOUT_DIRECTION_RTL) track.left else track.right - targetSize
+    val top = (thumbCenterY() - targetSize / 2f).coerceIn(track.top, track.bottom - targetSize)
+    touchTarget.set(left, top, left + targetSize, top + targetSize)
+    return touchTarget
   }
 
   override fun onDraw(canvas: Canvas) {
     super.onDraw(canvas)
-    val usableBottom = height - bottomInsetPx.toFloat()
-    if (!isEnabled || height <= 0 || usableBottom < thumbHeight) {
-      lastDrawnLabel = null
-      return
-    }
+    lastDrawnLabel = null
+    if (!isEnabled) return
 
+    val centerX = thumbCenterX()
     val centerY = thumbCenterY()
-    thumb.set(width - 6f * density, centerY - thumbHeight / 2f, width - 2f * density, centerY + thumbHeight / 2f)
-    canvas.drawRoundRect(thumb, 4f * density, 4f * density, thumbPaint)
+    val halfWidth = 3f * density
+    thumb.set(centerX - halfWidth, centerY - thumbHeight / 2f, centerX + halfWidth, centerY + thumbHeight / 2f)
+    canvas.drawRoundRect(thumb, halfWidth, halfWidth, thumbPaint)
 
-    selectedTimestamp?.let { timestamp ->
-      val label = formatDate(timestamp)
-      val horizontalPadding = 12f * density
-      val bubbleHeight = 32f * density
-      val minLeft = 8f * density
-      val bubbleRight = max(minLeft, width - 18f * density)
-      val textWidth = textPaint.measureText(label)
-      val bubbleWidth = textWidth + horizontalPadding * 2f
-      val unclampedLeft = bubbleRight - bubbleWidth
-      val bubbleLeft = max(minLeft, unclampedLeft)
-      val drawnLabel = if (unclampedLeft < minLeft) {
-        val availableTextWidth = max(0f, bubbleRight - bubbleLeft - horizontalPadding * 2f)
-        TextUtils.ellipsize(label, textPaint, availableTextWidth, TextUtils.TruncateAt.END).toString()
-      } else {
-        label
-      }
-      bubble.set(bubbleLeft, centerY - bubbleHeight / 2f, bubbleRight, centerY + bubbleHeight / 2f)
-      lastDrawnLabel = drawnLabel
-      canvas.drawRoundRect(bubble, 16f * density, 16f * density, bubblePaint)
-      canvas.drawText(drawnLabel, bubble.left + horizontalPadding, centerY + textPaint.textSize * .35f, textPaint)
-    } ?: run {
-      lastDrawnLabel = null
-    }
+    val timestamp = selectedTimestamp ?: return
+    val rtl = layoutDirection == LAYOUT_DIRECTION_RTL
+    val left = track.left + (if (rtl) 18f else 8f) * density
+    val right = track.right - (if (rtl) 8f else 18f) * density
+    val padding = 12f * density
+    val available = right - left - 2f * padding
+    if (available <= 0f) return
+    val label = TextUtils.ellipsize(formatDate(timestamp), textPaint, available, TextUtils.TruncateAt.END).toString()
+    if (label.isEmpty()) return
+    val bubbleWidth = textPaint.measureText(label) + 2f * padding
+    val bubbleHeight = max(32f * density, textPaint.descent() - textPaint.ascent() + 8f * density).coerceAtMost(track.height())
+    val x = if (rtl) left else right - bubbleWidth
+    val y = (centerY - bubbleHeight / 2f).coerceIn(track.top, track.bottom - bubbleHeight)
+    bubble.set(x, y, x + bubbleWidth, y + bubbleHeight)
+    lastDrawnLabel = label
+    canvas.drawRoundRect(bubble, bubbleHeight / 2f, bubbleHeight / 2f, bubblePaint)
+    val baseline = bubble.centerY() - (textPaint.ascent() + textPaint.descent()) / 2f
+    canvas.drawText(label, bubble.left + padding, baseline, textPaint)
   }
 
+  // Accessibility uses range actions instead of a click on the full conversation overlay.
+  @SuppressLint("ClickableViewAccessibility")
   override fun onTouchEvent(event: MotionEvent): Boolean {
     if (!isEnabled) return false
     when (event.actionMasked) {
       MotionEvent.ACTION_DOWN -> {
-        val reservedTop = height - bottomInsetPx.toFloat()
-        if (reservedTop <= thumbHeight || event.x < width - 48f * density || event.y > reservedTop) return false
-        val thumbCenter = thumbCenterY()
-        if (alpha <= 0.05f || kotlin.math.abs(event.y - thumbCenter) > 24f * density) return false
+        if (alpha <= 0.05f || !targetBounds().contains(event.x, event.y)) return false
+        val range = timestampRange ?: return false
+        gestureSnapshot = ConversationHistoryScrubSnapshot(range.first, range.last)
+        recyclerView?.stopScroll()
         parent?.requestDisallowInterceptTouchEvent(true)
-        dragging = true
+        downY = event.y
         removeCallbacks(hideRunnable)
         animate().cancel()
         alpha = 1f
-        gestureSnapshot = timestampRange?.let { ConversationHistoryScrubSnapshot(it.first, it.last) }
-        updateSelection(event.y)
-        return true
-      }
-      MotionEvent.ACTION_MOVE -> {
-        if (!dragging) return false
-        updateSelection(event.y)
-        return true
-      }
-      MotionEvent.ACTION_UP -> {
-        if (!dragging) return false
-        updateSelection(event.y)
-        val target = selectedTimestamp
-        dragging = false
-        isEnabled = timestampRange != null
-        gestureSnapshot = null
-        selectedTimestamp = null
-        parent?.requestDisallowInterceptTouchEvent(false)
+        selectedTimestamp = gestureSnapshot?.timestampAt(fraction)
         invalidate()
-        if (target != null) onCommitTimestamp?.invoke(target)
-        scheduleHide()
-        performClick()
-        return true
       }
-      MotionEvent.ACTION_CANCEL -> {
+      MotionEvent.ACTION_MOVE, MotionEvent.ACTION_UP -> {
+        if (!dragging) return false
+        if (moved || abs(event.y - downY) > touchSlop) {
+          moved = true
+          fraction = ((event.y - track.top - thumbHeight / 2f) / thumbTravel()).coerceIn(0f, 1f)
+          selectedTimestamp = gestureSnapshot?.timestampAt(fraction)
+          invalidate()
+        }
+        if (event.actionMasked == MotionEvent.ACTION_UP) {
+          val target = selectedTimestamp.takeIf { moved }
+          finishScrub()
+          if (target != null) onCommitTimestamp?.invoke(target)
+        }
+      }
+      MotionEvent.ACTION_POINTER_DOWN, MotionEvent.ACTION_CANCEL -> {
         if (!dragging) return false
         cancelActiveScrub()
-        return true
       }
+      else -> return dragging
     }
     return true
   }
 
-  private fun cancelActiveScrub() {
-    dragging = false
-    isEnabled = timestampRange != null
+  private fun finishScrub() {
+    moved = false
     gestureSnapshot = null
     selectedTimestamp = null
     parent?.requestDisallowInterceptTouchEvent(false)
-    onCancelScrub?.invoke()
     scheduleHide()
     invalidate()
   }
 
-  private fun updateSelection(y: Float) {
-    val heightForThumb = heightForThumb()
-    fraction = ((y - thumbHeight / 2f) / heightForThumb).coerceIn(0f, 1f)
-    selectedTimestamp = gestureSnapshot?.timestampAt(fraction)
-    invalidate()
+  private fun cancelActiveScrub() {
+    finishScrub()
+    refresh()
+    onCancelScrub?.invoke()
   }
 
   private fun scheduleHide() {
@@ -225,14 +319,60 @@ class ConversationHistoryScrubber @JvmOverloads constructor(
     postDelayed(hideRunnable, 900)
   }
 
+  override fun onAttachedToWindow() {
+    super.onAttachedToWindow()
+    accessibility.addTouchExplorationStateChangeListener(explorationListener)
+  }
+
   override fun onDetachedFromWindow() {
+    accessibility.removeTouchExplorationStateChangeListener(explorationListener)
+    if (dragging) cancelActiveScrub()
     removeCallbacks(hideRunnable)
     animate().cancel()
     super.onDetachedFromWindow()
   }
 
-  override fun performClick(): Boolean {
-    super.performClick()
+  override fun dispatchHoverEvent(event: MotionEvent): Boolean {
+    if (event.actionMasked == MotionEvent.ACTION_HOVER_EXIT) return super.dispatchHoverEvent(event)
+    // Returning false outside the thumb makes the parent send HOVER_EXIT and try the message below.
+    if (!isEnabled || !targetBounds().contains(event.x, event.y)) return false
+    return super.dispatchHoverEvent(event) || accessibility.isTouchExplorationEnabled
+  }
+
+  override fun onInitializeAccessibilityNodeInfo(info: AccessibilityNodeInfo) {
+    super.onInitializeAccessibilityNodeInfo(info)
+    if (!isEnabled) return
+
+    // The overlay fills the conversation, but only the thumb is an accessibility target.
+    getLocationOnScreen(location)
+    val bounds = Rect()
+    targetBounds().roundOut(bounds)
+    bounds.offset(location[0], location[1])
+    info.setBoundsInScreen(bounds)
+    info.className = SeekBar::class.java.name
+    info.isScrollable = true
+    info.rangeInfo = AccessibilityNodeInfo.RangeInfo.obtain(AccessibilityNodeInfo.RangeInfo.RANGE_TYPE_FLOAT, 0f, 100f, fraction * 100f)
+    info.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SET_PROGRESS)
+    if (fraction < 1f) info.addAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)
+    if (fraction > 0f) info.addAction(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD)
+  }
+
+  override fun performAccessibilityAction(action: Int, arguments: Bundle?): Boolean {
+    val progress = when (action) {
+      AccessibilityNodeInfo.ACTION_SCROLL_FORWARD -> fraction + .05f
+      AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD -> fraction - .05f
+      AccessibilityNodeInfo.AccessibilityAction.ACTION_SET_PROGRESS.id ->
+        (arguments?.getFloat(AccessibilityNodeInfo.ACTION_ARGUMENT_PROGRESS_VALUE, Float.NaN) ?: return false) / 100f
+      else -> return super.performAccessibilityAction(action, arguments)
+    }
+    val range = timestampRange ?: return false
+    if (!isEnabled || dragging || !progress.isFinite()) return false
+    val next = progress.coerceIn(0f, 1f)
+    if (next == fraction) return false
+    fraction = next
+    onCommitTimestamp?.invoke(ConversationHistoryScrubSnapshot(range.first, range.last).timestampAt(next))
+    sendAccessibilityEvent(AccessibilityEvent.TYPE_VIEW_SELECTED)
+    invalidate()
     return true
   }
 }
