@@ -30,6 +30,17 @@ def reverse_merge_tree(repo, latest, revision, prior):
 
 def measure_window(repo, latest, prior, base, head, paths):
     targets = set(paths)
+    # Reverse replay can put a selected file's conflict at its old upstream
+    # name. Detect renames across the full trees before filtering by path.
+    renames = subprocess.check_output(
+        ["git", "diff", "--no-ext-diff", "--no-textconv", "--find-renames",
+         "--diff-filter=R", "--name-status", "-z", latest, prior, "--"],
+        cwd=repo,
+    )
+    fields = iter(renames.decode("utf-8", "surrogateescape").split("\0")[:-1])
+    for _, current, previous in zip(fields, fields, fields, strict=True):
+        if current in targets:
+            targets.add(previous)
     sides = []
     counts = []
     for rev in (base, head):

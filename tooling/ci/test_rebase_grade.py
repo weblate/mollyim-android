@@ -292,6 +292,23 @@ class GitFixture(unittest.TestCase):
         self.assertEqual(self.git("rev-parse", "HEAD"), head)
         self.assertEqual(self.git("status", "--porcelain"), "")
 
+    def test_reverse_replay_follows_selected_file_to_its_prior_name(self):
+        context = "".join(f"unchanged line {i}\n" for i in range(10))
+        self.write("old name.kt", "prior\n" + context)
+        prior = self.commit("prior name")
+        self.git("mv", "old name.kt", "new.kt")
+        self.write("new.kt", "latest\n" + context)
+        latest = self.commit("rename and edit upstream")
+        self.write("new.kt", "local\n" + context)
+        base = self.commit("fork edit")
+        self.write("new.kt", "first\nsecond\n" + context)
+        head = self.commit("expand fork edit")
+        args = ["--base", base, "--head", head, "--latest", latest, "--prior", prior]
+        for selection in ([], ["--paths", "new.kt"], ["--paths", "old name.kt"]):
+            with self.subTest(selection=selection), redirect_stdout(io.StringIO()) as output:
+                local_reverse_replay.main(args + selection)
+                self.assertIn("old name.kt: regions 1->1, body lines 2->3", output.getvalue())
+
     def test_magnitude_counts_new_and_changed_regions_and_unknowns(self):
         from collections import Counter
         fixtures = {
