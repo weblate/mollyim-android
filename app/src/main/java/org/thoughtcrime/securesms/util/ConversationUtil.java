@@ -98,6 +98,7 @@ public final class ConversationUtil {
     if (PlainTextKeyValueStore.getPassphraseLockEnabled()) {
       return;
     }
+    if (ConnectedDeviceShortcuts.removeIfExcluded(context, recipient)) return;
 
     String shortcutId = getShortcutId(recipient);
 
@@ -111,9 +112,7 @@ public final class ConversationUtil {
    * Clears all currently set dynamic shortcuts
    */
   public static void clearAllShortcuts(@NonNull Context context) {
-    List<ShortcutInfoCompat> shortcutInfos = ShortcutManagerCompat.getDynamicShortcuts(context);
-
-    ShortcutManagerCompat.removeLongLivedShortcuts(context, shortcutInfos.stream().map(ShortcutInfoCompat::getId).collect(Collectors.toList()));
+    ConnectedDeviceShortcuts.clearAll(context);
   }
 
   /**
@@ -183,6 +182,8 @@ public final class ConversationUtil {
    */
   @WorkerThread
   public static boolean setActiveShortcuts(@NonNull Context context, @NonNull List<Recipient> rankedRecipients) {
+    long policyRevision = ConnectedDeviceShortcuts.currentPolicyRevision();
+    rankedRecipients = ConnectedDeviceShortcuts.filterActiveRecipients(context, rankedRecipients);
     if (ShortcutManagerCompat.isRateLimitingActive(context)) {
       return false;
     }
@@ -204,7 +205,7 @@ public final class ConversationUtil {
     }
 
     try {
-      return ShortcutManagerCompat.setDynamicShortcuts(context, shortcuts);
+      return ConnectedDeviceShortcuts.setDynamicShortcuts(context, rankedRecipients, shortcuts, policyRevision);
     } catch (IllegalArgumentException e) {
       Log.w(TAG, "Failed to set dynamic shortcuts, likely because one was too large. Skipping update.", e);
       return true;
@@ -218,13 +219,15 @@ public final class ConversationUtil {
    */
   @WorkerThread
   private static boolean pushShortcutForRecipientInternal(@NonNull Context context, @NonNull Recipient recipient, int rank, @NonNull Direction direction) {
+    long policyRevision = ConnectedDeviceShortcuts.beginPush(context, recipient);
+    if (policyRevision < 0) return true;
 
     ComponentName activityName = new AppIconUtility(context).currentAppIconComponentName();
 
     ShortcutInfoCompat shortcutInfo = buildShortcutInfo(context, activityName, recipient, rank, direction);
 
     try {
-      return ShortcutManagerCompat.pushDynamicShortcut(context, shortcutInfo);
+      return ConnectedDeviceShortcuts.pushDynamicShortcut(context, recipient, shortcutInfo, policyRevision);
     } catch (IllegalArgumentException e) {
       Log.w(TAG, "Failed to push dynamic shortcut, likely because it was too large. Skipping update.", e);
       return true;

@@ -44,6 +44,10 @@ public class MarkReadReceiver extends ExportedBroadcastReceiver {
     final ArrayList<ConversationId> threads = intent.getParcelableArrayListExtra(THREADS_EXTRA);
 
     if (threads != null) {
+      if (org.thoughtcrime.securesms.flags.CollieFlags.INSTANCE.getAndroidAuto()) {
+        org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceActions.markRead(context, intent, threads, goAsync());
+        return;
+      }
       MessageNotifier notifier = AppDependencies.getMessageNotifier();
       for (ConversationId thread : threads) {
         notifier.removeStickyThread(thread);
@@ -73,6 +77,10 @@ public class MarkReadReceiver extends ExportedBroadcastReceiver {
   }
 
   public static void process(@NonNull List<MarkedMessageInfo> markedReadMessages) {
+    process(markedReadMessages, true);
+  }
+
+  public static void process(@NonNull List<MarkedMessageInfo> markedReadMessages, boolean enqueueLinkedDeviceSync) {
     if (markedReadMessages.isEmpty()) return;
 
     List<SyncMessageId>  syncMessageIds = markedReadMessages.stream()
@@ -85,7 +93,9 @@ public class MarkReadReceiver extends ExportedBroadcastReceiver {
 
     scheduleDeletion(expirationInfo);
 
-    MultiDeviceReadUpdateJob.enqueue(syncMessageIds);
+    if (enqueueLinkedDeviceSync) {
+      MultiDeviceReadUpdateJob.enqueue(syncMessageIds);
+    }
 
     Map<Long, List<MarkedMessageInfo>> threadToInfo = markedReadMessages.stream()
                                                                         .collect(Collectors.groupingBy(MarkedMessageInfo::getThreadId));

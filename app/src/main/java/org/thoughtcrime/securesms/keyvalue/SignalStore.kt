@@ -67,6 +67,7 @@ class SignalStore(context: Application, private val store: KeyValueStore) {
   val collieSetupValues = CollieSetupValues(store)
   val collieChatFolderValues = CollieChatFolderValues(store)
   val collieReactionNotificationValues = CollieReactionNotificationValues(store)
+  val androidAutoValues = AndroidAutoValues(store)
   val voiceNoteRecordingValues = VoiceNoteRecordingValues(store)
   val groupAdmissionValues = GroupAdmissionValues(store)
   val callPermissionValues = CallPermissionValues(store, context.noBackupFilesDir)
@@ -366,6 +367,12 @@ class SignalStore(context: Application, private val store: KeyValueStore) {
     @get:JvmName("collieReactionNotifications")
     val collieReactionNotifications: CollieReactionNotificationValues
       get() = instance!!.collieReactionNotificationValues
+
+    /** Android Auto and connected-device notification privacy controls and consent. */
+    @JvmStatic
+    @get:JvmName("androidAuto")
+    val androidAuto: AndroidAutoValues
+      get() = instance!!.androidAutoValues
 
     @JvmStatic
     @get:JvmName("voiceNoteRecording")

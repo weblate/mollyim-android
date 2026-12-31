@@ -3077,17 +3077,17 @@ open class MessageTable(context: Context?, databaseHelper: SignalDatabase) : Dat
     return setMessagesRead("$STORY_TYPE = 0 AND $PARENT_STORY_ID <= 0 AND ($READ = 0 OR ($REACTIONS_UNREAD = 1 AND ($outgoingTypeClause)) OR ($VOTES_UNREAD = 1 AND ($outgoingTypeClause)))", null)
   }
 
-  private fun setMessagesRead(
+  internal fun setMessagesRead(
     where: String,
     arguments: Array<String>?,
     index: String = INDEX_THREAD_STORY_SCHEDULED_DATE_LATEST_REVISION_ID,
-    releaseChannelId: RecipientId? = SignalStore.releaseChannel.releaseChannelRecipientId
+    releaseChannelId: RecipientId? = SignalStore.releaseChannel.releaseChannelRecipientId, clearEvents: Boolean = true
   ): List<MarkedMessageInfo> {
     val startTime = System.currentTimeMillis()
     val results = writableDatabase.rawQuery(
       """
           UPDATE $TABLE_NAME INDEXED BY $index
-          SET $READ = 1, $NOTIFIED = 1, $REACTIONS_UNREAD = 0, $REACTIONS_LAST_SEEN = ${System.currentTimeMillis()}, $VOTES_UNREAD = 0, $VOTES_LAST_SEEN = ${System.currentTimeMillis()}
+          SET $READ = 1, ${if (clearEvents) "$NOTIFIED = 1, $REACTIONS_UNREAD = 0, $REACTIONS_LAST_SEEN = $startTime, $VOTES_UNREAD = 0, $VOTES_LAST_SEEN = $startTime" else "$NOTIFIED = CASE WHEN $REACTIONS_UNREAD = 1 OR $VOTES_UNREAD = 1 THEN $NOTIFIED ELSE 1 END"}
           WHERE $where
           RETURNING $ID, $FROM_RECIPIENT_ID, $DATE_SENT, $DATE_RECEIVED, $TYPE, $EXPIRES_IN, $EXPIRE_STARTED, $LOCAL_EXPIRES_IN, $LOCAL_EXPIRE_STARTED, $THREAD_ID, $STORY_TYPE
         """,

@@ -99,6 +99,8 @@ sealed class NotificationItem(val threadRecipient: Recipient, protected val reco
     }
   }
 
+  internal fun toPolicyContext(context: Context) = org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBridge.messagePolicy(record, canReply(context))
+
   fun getStyledPrimaryText(context: Context, trimmed: Boolean = false): CharSequence {
     NotificationMessageOnlyPrivacy.styledPrimaryTextOverride(context, this, trimmed)?.let { return it }
     return if (SignalStore.settings.messageNotificationsPrivacy.isDisplayNothing) {

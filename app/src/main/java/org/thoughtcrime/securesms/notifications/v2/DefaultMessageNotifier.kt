@@ -153,6 +153,13 @@ class DefaultMessageNotifier(context: Application) : MessageNotifier {
     defaultBubbleState: BubbleState,
     deferNewIncomingNotifications: Boolean = false
   ) {
+    if (!org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBridge.canPublish()) {
+      stickyThreads.clear()
+      previousState = NotificationState.EMPTY
+      clearNotifications(context)
+      return
+    }
+
     NotificationChannels.getInstance().ensureCustomChannelConsistency()
 
     if (!Recipient.isSelfSet) {
@@ -163,10 +170,12 @@ class DefaultMessageNotifier(context: Application) : MessageNotifier {
     val currentLockStatus: Boolean = KeyCachingService.isLocked()
     val currentPrivacyPreference: NotificationPrivacyPreference = SignalStore.settings.messageNotificationsPrivacy
     val currentScreenLockState: Boolean = ScreenLockController.lockScreenAtStart
+    val connectedUpdate = org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBridge.beginNotifierUpdate(this, context, currentLockStatus, currentPrivacyPreference, currentScreenLockState)
     val notificationConfigurationChanged: Boolean = (
       currentLockStatus != previousLockedStatus ||
         currentPrivacyPreference != previousPrivacyPreference ||
-        currentScreenLockState != previousScreenLockState
+        currentScreenLockState != previousScreenLockState ||
+        connectedUpdate.changed
       )
     previousLockedStatus = currentLockStatus
     previousPrivacyPreference = currentPrivacyPreference
@@ -234,11 +243,13 @@ class DefaultMessageNotifier(context: Application) : MessageNotifier {
       defaultBubbleState = defaultBubbleState,
       lastAudibleNotification = lastAudibleNotification,
       notificationConfigurationChanged = notificationConfigurationChanged,
+      configuration = connectedUpdate.config,
       alertOverrides = alertOverrides,
       previousState = previousState,
       lastThreadNotification = lastThreadNotification
     )
 
+    if (!connectedUpdate.config.isCurrent()) return
     previousState = state
     val updatedAt = System.currentTimeMillis()
     if (notifications.playedInChatSound || notifications.threadsWithNewAlerts.isNotEmpty()) {
@@ -270,7 +281,7 @@ class DefaultMessageNotifier(context: Application) : MessageNotifier {
   override fun clearNotifications(context: Context): Boolean {
     cancelDelayedNotifications()
     val activeNotifications = getDisplayedNotificationIds(context)
-    NotificationCancellationHelper.cancelAllMessageNotifications(context)
+    org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBridge.cancelAllOnClear(context)
     updateBadge(context, 0)
     clearReminderInternal(context)
     return activeNotifications.isNotEmpty()
@@ -287,7 +298,7 @@ class DefaultMessageNotifier(context: Application) : MessageNotifier {
   }
 
   private fun isLinkedDeviceRecentlyActive(): Boolean {
-    return System.currentTimeMillis() - SignalStore.misc.lastSyncMessageSeenTimeMs < DESKTOP_ACTIVITY_PERIOD
+    return org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBridge.canPublish() && System.currentTimeMillis() - SignalStore.misc.lastSyncMessageSeenTimeMs < DESKTOP_ACTIVITY_PERIOD
   }
 
   private fun updateReminderTimestamps(context: Context, alertOverrides: Set<ConversationId>, threadsThatAlerted: Set<ConversationId>, updatedAt: Long) {

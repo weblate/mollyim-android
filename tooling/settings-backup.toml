@@ -638,6 +638,97 @@ runtime_effect = "none"
 match_keys = ["local_expires_in", "local_expire_started"]
 reason = "Device-local per-message disappearing timer metadata must stay on the source phone per docs/agents/backups.md"
 
+[settings."collie.android_auto.connected_mode"]
+layer = "android-auto"
+storage = "signal_store"
+owner = "installation"
+v2_backup = false
+device_export = false
+reason = "Device-local Android Auto visibility restriction; restored or new installs must start in Hide details until configured on this device"
+
+[settings."collie.android_auto.allow_voice_replies"]
+layer = "android-auto"
+storage = "signal_store"
+owner = "installation"
+v2_backup = false
+device_export = false
+reason = "Device-local Android Auto reply restriction; never transferred across devices automatically"
+
+[settings."collie.android_auto.linked_reply_consent"]
+layer = "android-auto"
+storage = "signal_store"
+owner = "account"
+v2_backup = false
+device_export = false
+category = "privacy"
+keying = "global"
+runtime_effect = "none"
+reason = "Permission for replies that may mark a linked chat read belongs to this registration on this phone"
+
+[settings."collie.android_auto.always_withhold_excluded"]
+layer = "android-auto"
+storage = "signal_store"
+owner = "installation"
+v2_backup = false
+device_export = false
+reason = "Device-local notification withholding preference affecting this phone and its paired accessories"
+
+[settings."collie.android_auto.suppress_watch_bridging_for_excluded"]
+layer = "android-auto"
+storage = "signal_store"
+owner = "installation"
+v2_backup = false
+device_export = false
+reason = "Device-local watch bridging suppression preference bound to this phone's connected accessories"
+
+[settings."collie.android_auto.exclude_disappearing"]
+layer = "android-auto"
+storage = "signal_store"
+owner = "installation"
+v2_backup = false
+device_export = false
+reason = "Device-local sensitive content exclusion for connected-device notifications"
+
+[settings."collie.android_auto.exclude_view_once"]
+layer = "android-auto"
+storage = "signal_store"
+owner = "installation"
+v2_backup = false
+device_export = false
+reason = "Device-local sensitive content exclusion for connected-device notifications"
+
+[settings."collie.android_auto.exclude_archived"]
+layer = "android-auto"
+storage = "signal_store"
+owner = "installation"
+v2_backup = false
+device_export = false
+reason = "Device-local sensitive content exclusion for connected-device notifications"
+
+[settings."collie.android_auto.exclude_message_requests"]
+layer = "android-auto"
+storage = "signal_store"
+owner = "installation"
+v2_backup = false
+device_export = false
+reason = "Device-local sensitive content exclusion for connected-device notifications"
+
+[settings."collie.android_auto.account_disclosure_consent_account"]
+layer = "android-auto"
+storage = "signal_store"
+owner = "account"
+v2_backup = false
+device_export = false
+reason = "Account identity bound to device-local Android Auto disclosure consent; invalidated automatically on account change"
+
+[settings."collie.android_auto.account_disclosure_consent"]
+layer = "android-auto"
+storage = "signal_store"
+owner = "account"
+v2_backup = false
+device_export = false
+reason = "Per-account explicit disclosure consent on this installation; new accounts and restored devices must re-consent before exposing message details to connected devices"
+
 [settings."account-storage"]
 layer = "account-storage"
 storage = "no_backup_files"
