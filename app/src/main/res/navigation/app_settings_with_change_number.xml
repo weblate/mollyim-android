@@ -758,6 +758,13 @@
             app:popEnterAnim="@anim/fragment_close_enter"
             app:popExitAnim="@anim/fragment_close_exit" />
         <action
+            android:id="@+id/action_helpSettingsFragment_to_permissionsHelpFragment"
+            app:destination="@id/permissionsHelpFragment"
+            app:enterAnim="@anim/fragment_open_enter"
+            app:exitAnim="@anim/fragment_open_exit"
+            app:popEnterAnim="@anim/fragment_close_enter"
+            app:popExitAnim="@anim/fragment_close_exit" />
+        <action
             android:id="@+id/action_helpSettingsFragment_to_licenseFragment"
             app:destination="@id/licenseFragment"
             app:enterAnim="@anim/fragment_open_enter"
@@ -789,6 +796,11 @@
         android:id="@+id/projectLogFragment"
         android:name="org.thoughtcrime.securesms.components.settings.app.help.ProjectLogFragment"
         android:label="project_log_fragment" />
+
+    <fragment
+        android:id="@+id/permissionsHelpFragment"
+        android:name="org.thoughtcrime.securesms.components.settings.app.help.PermissionsHelpFragment"
+        android:label="permissions_help_fragment" />
 
     <fragment
         android:id="@+id/licenseFragment"

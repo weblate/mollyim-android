@@ -29,6 +29,7 @@ class HelpSettingsFragment : ComposeFragment() {
       AppSettingsRoute.HelpRoute.DebugLog -> findNavController().safeNavigate(R.id.action_helpSettingsFragment_to_submitDebugLogActivity)
       AppSettingsRoute.HelpRoute.Licenses -> findNavController().safeNavigate(R.id.action_helpSettingsFragment_to_licenseFragment)
       AppSettingsRoute.HelpRoute.ProjectLog -> findNavController().safeNavigate(R.id.action_helpSettingsFragment_to_projectLogFragment)
+      AppSettingsRoute.HelpRoute.Permissions -> findNavController().safeNavigate(R.id.action_helpSettingsFragment_to_permissionsHelpFragment)
       else -> error("Unexpected route: ${route.javaClass.name}")
     }
   }

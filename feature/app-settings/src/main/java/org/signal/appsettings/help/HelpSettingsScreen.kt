@@ -44,6 +44,7 @@ object HelpSettingsTestTags {
   const val ROW_DEBUG_LOG = "row-debug-log"
   const val ROW_LICENSES = "row-licenses"
   const val ROW_PROJECT_LOG = "row-project-log"
+  const val ROW_PERMISSIONS = "row-permissions"
   const val ROW_TERMS_AND_PRIVACY_POLICY = "row-terms-and-privacy-policy"
 }
 
@@ -157,6 +158,14 @@ fun HelpSettingsScreen(
           text = stringResource(R.string.HelpSettingsFragment__project_log).asCollieSettingTitle(),
           onClick = { onEvent(HelpSettingsEvent.ProjectLogClicked) },
           modifier = Modifier.testTag(HelpSettingsTestTags.ROW_PROJECT_LOG)
+        )
+      }
+
+      item {
+        Rows.TextRow(
+          text = stringResource(R.string.HelpSettingsFragment__permissions).asCollieSettingTitle(),
+          onClick = { onEvent(HelpSettingsEvent.PermissionsClicked) },
+          modifier = Modifier.testTag(HelpSettingsTestTags.ROW_PERMISSIONS)
         )
       }
 
