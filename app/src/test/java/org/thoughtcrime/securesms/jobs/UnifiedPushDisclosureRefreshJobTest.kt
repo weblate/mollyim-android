@@ -33,14 +33,17 @@ import org.signal.core.util.logging.Log
 import org.signal.storage.keyvalue.KeyValueDataSet
 import org.signal.storage.keyvalue.KeyValueStore
 import org.signal.storage.keyvalue.MockKeyValuePersistentStorage
+import org.signal.storage.keyvalue.PlainTextKeyValueStore
 import org.thoughtcrime.securesms.ApplicationContext
 import org.thoughtcrime.securesms.dependencies.AppDependencies
 import org.thoughtcrime.securesms.jobmanager.Job
+import org.thoughtcrime.securesms.jobmanager.JobManager
 import org.thoughtcrime.securesms.jobmanager.JsonJobData
 import org.thoughtcrime.securesms.keyvalue.SettingsValues.NotificationDeliveryMethod
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.keyvalue.UnifiedPushValues
 import org.thoughtcrime.securesms.service.KeyCachingService
+import org.thoughtcrime.securesms.service.UnifiedPushHealthAlarmListener
 import org.thoughtcrime.securesms.testutil.DirectExecutor
 import org.thoughtcrime.securesms.testutil.MockSignalStoreRule
 import org.thoughtcrime.securesms.testutil.SystemOutLogger
@@ -216,6 +219,47 @@ class UnifiedPushDisclosureRefreshJobTest {
     verify(exactly = 0) { signalStore.settings.preferredNotificationMethod = any() }
     assertEquals(device, values.device)
     assertFalse(values.enabled)
+  }
+
+  @Test fun `interrupted return to FCM completes on restart even with a recent cached token`() {
+    values.airGapped = true
+    every { signalStore.settings.preferredNotificationMethod } returns NotificationDeliveryMethod.FCM
+    every { signalStore.account.fcmEnabled } returns true
+    var token: String? = "recent-token"
+    every { signalStore.account.fcmToken } answers { token }
+    every { signalStore.account.invalidateFcmToken() } answers { token = null }
+    every { signalStore.account.fcmTokenLastSetTime } returns System.currentTimeMillis()
+    val jobs = mockk<JobManager>(relaxed = true)
+    every { AppDependencies.jobManager } returns jobs
+    mockkObject(UnifiedPushHealthAlarmListener.Companion)
+    mockkStatic(PlainTextKeyValueStore::class)
+    try {
+      every { UnifiedPushHealthAlarmListener.schedule(any()) } returns Unit
+      every { PlainTextKeyValueStore.shouldRefreshFcmToken } returns false
+
+      // The process died after enabling FCM but before enqueueing registration or disabling UnifiedPush.
+      ApplicationContext().updatePushNotificationServices()
+
+      assertFalse(values.enabled)
+      verify(exactly = 1) { jobs.startChain(match<Job> { it is FcmRefreshJob }) }
+
+      // Another restart loses the queued chain. Retry until registration succeeds, then stop.
+      ApplicationContext().updatePushNotificationServices()
+      verify(exactly = 1) { jobs.add(match<Job> { it is FcmRefreshJob }) }
+      token = "confirmed-token"
+      ApplicationContext().updatePushNotificationServices()
+      verify(exactly = 1) { jobs.add(match<Job> { it is FcmRefreshJob }) }
+      verify(exactly = 1) { jobs.startChain(match<Job> { it is FcmRefreshJob }) }
+
+      verify(exactly = 0) { UnifiedPushDistributor.unregisterApp() }
+      run(UnifiedPushRefreshJob.configurePreferredDelivery())
+      run(UnifiedPushRefreshJob())
+      verifyNoCredentialedWork()
+      assertEquals(device, values.device)
+    } finally {
+      unmockkObject(UnifiedPushHealthAlarmListener.Companion)
+      unmockkStatic(PlainTextKeyValueStore::class)
+    }
   }
 
   private fun run(job: UnifiedPushRefreshJob) {
