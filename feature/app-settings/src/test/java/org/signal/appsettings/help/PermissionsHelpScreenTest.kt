@@ -102,20 +102,30 @@ class PermissionsHelpScreenTest {
       PermissionsHelpScreen(onNavigateBack = {})
     }
 
+    val scroller = composeTestRule.onNodeWithTag(PermissionsHelpTestTags.SCROLLER)
     val nearbyRow = PermissionsHelpTestTags.row(PermissionsHelpCatalog.ID_NEARBY_DEVICES)
+    val nearbyDetails = PermissionsHelpTestTags.details(PermissionsHelpCatalog.ID_NEARBY_DEVICES)
     composeTestRule.onNodeWithTag(nearbyRow).performClick()
-    composeTestRule.waitForIdle()
-    composeTestRule.onNodeWithTag(PermissionsHelpTestTags.details(PermissionsHelpCatalog.ID_NEARBY_DEVICES)).assertIsDisplayed()
+    composeTestRule.onNodeWithTag(nearbyDetails).assertIsDisplayed()
 
     val cameraRow = PermissionsHelpTestTags.row(PermissionsHelpCatalog.ID_CAMERA)
-    composeTestRule.onNodeWithTag(PermissionsHelpTestTags.SCROLLER)
-      .performScrollToNode(hasTestTag(cameraRow))
+    val cameraDetails = PermissionsHelpTestTags.details(PermissionsHelpCatalog.ID_CAMERA)
+    scroller.performScrollToNode(hasTestTag(cameraRow))
     assertThat(stateDescriptionOf(cameraRow)).isEqualTo("Collapsed")
 
     composeTestRule.onNodeWithTag(cameraRow).performClick()
-    composeTestRule.waitForIdle()
     assertThat(stateDescriptionOf(cameraRow)).isEqualTo("Expanded")
-    composeTestRule.onNodeWithTag(PermissionsHelpTestTags.details(PermissionsHelpCatalog.ID_CAMERA)).assertIsDisplayed()
+    composeTestRule.onNodeWithTag(cameraDetails).assertIsDisplayed()
+
+    scroller.performScrollToNode(hasTestTag(nearbyRow))
+    assertThat(stateDescriptionOf(nearbyRow)).isEqualTo("Expanded")
+    composeTestRule.onNodeWithTag(nearbyDetails).assertIsDisplayed()
+    composeTestRule.onNodeWithTag(nearbyRow).performClick()
+    composeTestRule.onNodeWithTag(nearbyDetails).assertDoesNotExist()
+
+    scroller.performScrollToNode(hasTestTag(cameraRow))
+    assertThat(stateDescriptionOf(cameraRow)).isEqualTo("Expanded")
+    composeTestRule.onNodeWithTag(cameraDetails).assertIsDisplayed()
   }
 
   @Test

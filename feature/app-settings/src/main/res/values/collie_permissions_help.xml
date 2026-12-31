@@ -74,7 +74,7 @@
     <string name="PermissionsHelp__microphone_title">Microphone</string>
     <string name="PermissionsHelp__microphone_summary">Optional · Calls, voice notes &amp; video audio</string>
     <string name="PermissionsHelp__microphone_why">Captures your voice during audio and video calls, voice notes, and recorded videos.</string>
-    <string name="PermissionsHelp__microphone_when">Only when you record a voice note or video, or start or answer a call.</string>
+    <string name="PermissionsHelp__microphone_when">Collie can ask when you open the video-capable camera, record a voice note or video, or start or answer a call.</string>
 
     <string name="PermissionsHelp__camera_title">Camera</string>
     <string name="PermissionsHelp__camera_summary">Optional · Photos, video calls &amp; QR codes</string>

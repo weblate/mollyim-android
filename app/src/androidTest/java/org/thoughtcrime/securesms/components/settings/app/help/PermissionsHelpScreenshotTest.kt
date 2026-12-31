@@ -91,6 +91,8 @@ class PermissionsHelpScreenshotTest {
           compose.onAllNodesWithTag(sensorsDetails).fetchSemanticsNodes(atLeastOneRootRequired = false).isEmpty()
         }
         assertEquals("Collapsed", stateDescriptionOf(sensorsRow))
+        assertEquals("Expanded", stateDescriptionOf(nearbyRow))
+        compose.onNodeWithTag(nearbyDetails).assertIsDisplayed()
         captureScreenshot(scenario, "permissions-help-nearby-expanded")
 
         val cameraRow = PermissionsHelpTestTags.row(PermissionsHelpCatalog.ID_CAMERA)
@@ -98,6 +100,14 @@ class PermissionsHelpScreenshotTest {
           .performScrollToNode(hasTestTag(cameraRow))
         compose.onNodeWithTag(cameraRow).assertIsDisplayed()
         captureScreenshot(scenario, "permissions-help-everyday-bottom")
+
+        val microphoneRow = PermissionsHelpTestTags.row(PermissionsHelpCatalog.ID_MICROPHONE)
+        val microphoneDetails = PermissionsHelpTestTags.details(PermissionsHelpCatalog.ID_MICROPHONE)
+        compose.onNodeWithTag(PermissionsHelpTestTags.SCROLLER).performScrollToNode(hasTestTag(microphoneRow))
+        compose.onNodeWithTag(microphoneRow).performClick()
+        compose.onNodeWithTag(PermissionsHelpTestTags.SCROLLER).performScrollToNode(hasTestTag(microphoneDetails))
+        compose.onNodeWithTag(microphoneDetails).assertIsDisplayed()
+        captureScreenshot(scenario, "permissions-help-microphone-expanded")
       }
     }
   }
