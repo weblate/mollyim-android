@@ -9,6 +9,7 @@ import org.signal.archive.local.ArchivedFilesWriter
 import org.signal.archive.local.proto.FilesFrame
 import org.signal.core.models.backup.MediaName
 import org.signal.core.util.StreamUtil
+import org.signal.core.util.logging.Log
 import org.thoughtcrime.securesms.backup.settings.SettingsBackup
 import org.thoughtcrime.securesms.backup.v2.BackupRepository
 import org.thoughtcrime.securesms.backup.v2.local.BackupMediaSelection
@@ -35,6 +36,7 @@ import java.util.concurrent.atomic.AtomicReference
 /** One durable, private V2 archive. Upload IDs are only ever reused with these exact ciphertext files. */
 internal class BarkupArchive(private val root: File, private val clock: Clock = Clock.systemUTC()) {
   companion object {
+    private val TAG = Log.tag(BarkupArchive::class)
     private val TIMESTAMP = DateTimeFormatter.ofPattern("uuuu-MM-dd-HH-mm-ss", Locale.US).withZone(ZoneOffset.UTC)
     private val MEMBERS = listOf(SnapshotFileSystem.METADATA_NAME, SnapshotFileSystem.MAIN_NAME, SnapshotFileSystem.FILES_NAME)
   }
@@ -160,6 +162,7 @@ internal class BarkupArchive(private val root: File, private val clock: Clock = 
     val timestamp = timestamp()
     val attempt = File(pending, "remote-$timestamp")
     val claimed = File(attempt, "claimed")
+    var claimedInCurrentAttempt = false
     val members = MEMBERS.associateWith { File(pending, it) }.toMutableMap()
     val settings = File(pending, SnapshotFileSystem.SETTINGS_NAME)
     val unsupported = File(attempt, "settings.unsupported")
@@ -169,6 +172,7 @@ internal class BarkupArchive(private val root: File, private val clock: Clock = 
       if (members.values.all(File::isFile) && client.matchesSnapshot(timestamp, members)) return
       if (!claimed.isFile) {
         client.beginSnapshot(timestamp)
+        claimedInCurrentAttempt = true
         mark(claimed)
       }
 
@@ -242,6 +246,11 @@ internal class BarkupArchive(private val root: File, private val clock: Clock = 
       if (error.status == 404 || error.status == 409 || error.status == 422) {
         val next = TIMESTAMP.format(clock.instant())
         if (next > timestamp) {
+          // Only abort stages claimed in this publish() call; a saved marker can outlive server expiry.
+          if (claimedInCurrentAttempt) {
+            claimedInCurrentAttempt = false
+            abortSnapshotBestEffort(client, timestamp)
+          }
           atomicText(File(pending, "timestamp"), next)
           attempt.deleteRecursively()
         }
@@ -249,6 +258,18 @@ internal class BarkupArchive(private val root: File, private val clock: Clock = 
       throw error
     } finally {
       BarkupProgress.latest.value = null
+    }
+  }
+
+  private fun abortSnapshotBestEffort(client: BarkupClient, timestamp: String) {
+    try {
+      client.abortSnapshot(timestamp)
+    } catch (_: BarkupInactive) {
+      // Leave abandoned stage cleanup to server expiry once enrollment is no longer active.
+    } catch (error: BarkupHttpException) {
+      Log.w(TAG, "Barkup snapshot abort returned HTTP ${error.status}; continuing rollover")
+    } catch (error: IOException) {
+      Log.w(TAG, "Barkup snapshot abort failed (${error.javaClass.simpleName}); continuing rollover")
     }
   }
 

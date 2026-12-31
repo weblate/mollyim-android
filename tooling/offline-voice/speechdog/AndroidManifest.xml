@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:testOnly="true">
+        <provider
+            android:name="dev.notune.transcribe.FixtureMicrophone"
+            android:authorities="im.collie.speechdog.fixture"
+            android:exported="false" />
+    </application>
+</manifest>

@@ -163,12 +163,10 @@ import org.thoughtcrime.securesms.main.MainToolbarCallback
 import org.thoughtcrime.securesms.main.MainToolbarMode
 import org.thoughtcrime.securesms.main.MainToolbarState
 import org.thoughtcrime.securesms.main.MainToolbarViewModel
-import org.thoughtcrime.securesms.main.setup.SetupActions
-import org.thoughtcrime.securesms.main.setup.SetupStatusRepository
+import org.thoughtcrime.securesms.main.setup.SetupMainActivityHooks
 import org.thoughtcrime.securesms.main.Material3OnScrollHelperBinder
 import org.thoughtcrime.securesms.main.rememberDecoratedDetailEntries
 import org.thoughtcrime.securesms.mediasend.MediaSendLauncher
-import org.thoughtcrime.securesms.megaphone.DeclinedReminders
 import org.thoughtcrime.securesms.megaphone.Megaphone
 import org.thoughtcrime.securesms.megaphone.MegaphoneActionController
 import org.thoughtcrime.securesms.megaphone.Megaphones
@@ -335,20 +333,6 @@ class MainActivity :
       }
 
       launch {
-        if (CollieFlags.setupChecklist) {
-          repeatOnLifecycle(Lifecycle.State.STARTED) {
-            SetupStatusRepository.snapshot.collect { snapshot ->
-              toolbarViewModel.setSetupStatus(snapshot.state)
-              val megaphone = mainNavigationViewModel.megaphone.value
-              if (megaphone != Megaphone.NONE && DeclinedReminders.covers(megaphone.event)) {
-                mainNavigationViewModel.onEvent(MainNavigationEvents.RequestNextMegaphone)
-              }
-            }
-          }
-        }
-      }
-
-      launch {
         mainNavigationViewModel.getNotificationProfiles().collectLatest { profiles ->
           withContext(Dispatchers.Main) {
             updateNotificationProfileStatus(profiles)
@@ -402,6 +386,8 @@ class MainActivity :
         }
       }
     }
+
+    SetupMainActivityHooks.bind(this, toolbarViewModel, mainNavigationViewModel)
 
     setContent {
       val mainToolbarState by toolbarViewModel.state.collectAsStateWithLifecycle()
@@ -748,7 +734,6 @@ class MainActivity :
     dynamicTheme.onResume(this)
 
     toolbarViewModel.refresh()
-    if (CollieFlags.setupChecklist) SetupStatusRepository.refresh()
 
     if (SignalStore.misc.shouldShowLinkedDevicesReminder) {
       SignalStore.misc.shouldShowLinkedDevicesReminder = false
@@ -1199,17 +1184,11 @@ class MainActivity :
       openSettings.launch(AppSettingsActivity.home(this@MainActivity))
     }
 
-    override fun onStatusLineClick() {
-      if (CollieFlags.setupChecklist) SetupActions.onStatusLineClick(this@MainActivity, toolbarViewModel.state.value.statusLine)
-    }
+    override fun onStatusLineClick() = SetupMainActivityHooks.onStatusLineClick(this@MainActivity, toolbarViewModel)
 
-    override fun onFinishSetupClick() {
-      if (CollieFlags.setupChecklist) SetupActions.showSetup(this@MainActivity)
-    }
+    override fun onFinishSetupClick() = SetupMainActivityHooks.onFinishSetupClick(this@MainActivity)
 
-    override fun onWhatsNewClick() {
-      if (CollieFlags.setupChecklist) SetupActions.showWhatsNew(this@MainActivity)
-    }
+    override fun onWhatsNewClick() = SetupMainActivityHooks.onWhatsNewClick(this@MainActivity)
 
     override fun onDonateClick() {
       if (CollieFlags.donateScreen) DonateDialogFragment.show(supportFragmentManager)

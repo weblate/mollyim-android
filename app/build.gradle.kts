@@ -118,6 +118,7 @@ android {
   sourceSets {
     getByName("main").java.srcDir(if (firebaseFree) "src/firebaseFree/java" else "src/firebase/java")
     getByName("test") {
+      if (!firebaseFree) kotlin.directories += "src/firebaseTest/kotlin"
       kotlin.directories += "src/testShared"
       java.directories += "src/testShared"
     }

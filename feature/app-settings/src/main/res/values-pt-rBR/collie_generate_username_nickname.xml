@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="UsernameEditScreen__random_characters">Caracteres aleatórios</string>
+    <string name="UsernameEditScreen__words_and_digits">Palavras e dígitos</string>
     <string name="UsernameEditScreen__generated_announcement">Apelido gerado %1$s</string>
 </resources>

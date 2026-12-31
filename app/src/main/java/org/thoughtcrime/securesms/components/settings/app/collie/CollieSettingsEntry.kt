@@ -30,6 +30,13 @@ import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.components.settings.TextFiltersDialog
 import org.thoughtcrime.securesms.components.settings.app.AppSettingsRepository
 import org.thoughtcrime.securesms.components.settings.app.labs.LabsSettingsViewModel
+import org.thoughtcrime.securesms.conversation.transcription.SPEECHDOG_RELEASES_URL
+import org.thoughtcrime.securesms.conversation.transcription.SpeechDogIdentity
+import org.thoughtcrime.securesms.conversation.transcription.SpeechDogPolicy
+import org.thoughtcrime.securesms.conversation.transcription.SpeechDogSetupDialog
+import org.thoughtcrime.securesms.conversation.transcription.openSpeechDogIntent
+import org.thoughtcrime.securesms.conversation.transcription.rememberSpeechDogStatus
+import org.thoughtcrime.securesms.conversation.transcription.speechDogStatusLabel
 import org.thoughtcrime.securesms.conversation.translation.CollieglotIdentity
 import org.thoughtcrime.securesms.conversation.translation.CollieglotSetupDialog
 import org.thoughtcrime.securesms.conversation.translation.binderCall
@@ -41,6 +48,7 @@ import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.glide.isolated.IsolatedThumbnailDecoder
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.pin.RecoveryPinGuard
+import org.thoughtcrime.securesms.util.CommunicationActions
 
 /** Reuses the existing Labs preferences and toggle handling for Collie's selected features. */
 @Composable
@@ -97,6 +105,32 @@ fun CollieSettingsEntry(parentEventEmitter: (AppSettingsNavigationEvent) -> Unit
     )
   }
 
+  val speechDogPolicy = remember { SpeechDogPolicy.configured() }
+  val showOfflineTranscription = CollieFlags.voiceTranscription && speechDogPolicy.isConfigured()
+  var showSpeechDogDialog by rememberSaveable { mutableStateOf(false) }
+  var speechDogRefresh by remember { mutableIntStateOf(0) }
+  val speechDogIdentity = remember(context, speechDogPolicy) { SpeechDogIdentity(context, speechDogPolicy) }
+  val speechDogStatus = if (showOfflineTranscription) rememberSpeechDogStatus(speechDogIdentity, speechDogRefresh) else null
+  val speechDogStatusLabel = if (showOfflineTranscription) speechDogStatusLabel(speechDogStatus) else null
+  if (showOfflineTranscription && showSpeechDogDialog) {
+    SpeechDogSetupDialog(
+      status = speechDogStatus,
+      expectedSignerSha256 = speechDogPolicy.signer,
+      onOpenSpeechDog = {
+        collieglotScope.launch {
+          val intent = withContext(Dispatchers.IO) { speechDogIdentity.launchIntent() }
+          if (!openSpeechDogIntent(context, intent)) {
+            speechDogRefresh++
+          }
+        }
+      },
+      onOpenReleases = {
+        CommunicationActions.openBrowserLink(context, SPEECHDOG_RELEASES_URL)
+      },
+      onDismiss = { showSpeechDogDialog = false }
+    )
+  }
+
   CollieSettingsScreen(
     state = state,
     onEvent = viewModel::onEvent,
@@ -134,6 +168,9 @@ fun CollieSettingsEntry(parentEventEmitter: (AppSettingsNavigationEvent) -> Unit
     textFiltersActiveCount = if (CollieFlags.textFilters) ConversationTextFilters.ruleCount(globalTextFilters) else 0,
     offlineTranslationStatus = collieglotStatus,
     onOfflineTranslationClick = if (showOfflineTranslation) ({ showCollieglotDialog = true }) else null,
+    showOfflineTranscription = showOfflineTranscription,
+    offlineTranscriptionStatus = speechDogStatusLabel,
+    onOfflineTranscriptionClick = { showSpeechDogDialog = true },
     onAppUpdatesClick = { parentEventEmitter.navigateTo(AppSettingsRoute.AppUpdates) },
     showSwipeToArchive = CollieFlags.disableSwipeToArchive,
     swipeToArchive = swipeToArchive,

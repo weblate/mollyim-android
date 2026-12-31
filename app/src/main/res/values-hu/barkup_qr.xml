@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="BarkupQr__instructions">A Collie Packben nyisd meg a Titkosított biztonsági mentések részt. Olvasd be a kódot a számítógépedről, vagy illessz be egy párosítási kódot. Csak olyan számítógéphez csatlakozz, amelyben megbízol.</string>
+    <string name="BarkupQr__instructions">A Collie Packben nyisd meg az „Áttekintés” részt, és keresd meg a Collie Barkupot. Szükség esetén válaszd a „Telefonos mentések bekapcsolása”, majd a „Telefon párosítása” lehetőséget. Olvasd be a kódot a számítógépedről, vagy illessz be egy párosítási kódot. Csak olyan számítógéphez csatlakozz, amelyben megbízol.</string>
     <string name="BarkupQr__scan">QR-kód beolvasása</string>
     <string name="BarkupQr__stop">Kamera bezárása</string>
     <string name="BarkupQr__camera">Engedélyezd a kamera-hozzáférést a kód beolvasásához, vagy illeszd be alul a kódot.</string>

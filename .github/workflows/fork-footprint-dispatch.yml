@@ -1,0 +1,101 @@
+name: Fork footprint dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Optional open pull request number to refresh (leave blank to refresh open PRs, up to 100 per run)
+        required: false
+        type: string
+        default: ""
+      only_missing_or_stale:
+        description: Skip open PRs whose existing Fork footprint comment already matches the live base and head SHAs
+        required: false
+        type: boolean
+        default: false
+permissions:
+  contents: read
+cache-mode: none
+jobs:
+  dispatch:
+    if: ${{ github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      pull-requests: read
+    concurrency:
+      group: fork-footprint-dispatch
+      queue: max
+    outputs:
+      upload_succeeded: ${{ steps.upload.outcome == 'success' && 'true' || 'false' }}
+      reports_matrix: ${{ steps.grade.outputs.reports_matrix }}
+    steps:
+      - name: Check out trusted default branch code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12.14'
+      - name: Generate bounded fork footprint report(s) for open pull requests
+        id: grade
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          INPUT_PR_NUMBER: ${{ inputs.pr_number }}
+          INPUT_ONLY_MISSING_OR_STALE: ${{ inputs.only_missing_or_stale }}
+        run: python3 tooling/ci/dispatch_fork_footprint.py grade --report-dir dispatch-reports
+      - name: Upload generated reports
+        id: upload
+        if: ${{ steps.grade.outputs.has_reports == 'true' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: dispatch-reports
+          path: dispatch-reports
+          if-no-files-found: error
+          retention-days: 1
+      - name: Fail job when any pull request errored
+        if: ${{ steps.grade.outputs.had_errors == 'true' }}
+        run: |
+          echo "Fork footprint dispatch encountered errors. Check the job summary." >&2
+          exit 1
+  dispatch-comment:
+    needs: dispatch
+    if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && (needs.dispatch.result == 'success' || needs.dispatch.result == 'failure') && needs.dispatch.outputs.upload_succeeded == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include: ${{ fromJSON(needs.dispatch.outputs.reports_matrix || '[]') }}
+    concurrency:
+      group: fork-footprint-comment-pr-${{ matrix.pr_number }}
+      queue: max
+    steps:
+      - name: Check out trusted default branch code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Download generated reports from dispatch job
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: dispatch-reports
+          path: dispatch-reports
+      - name: Validate and post bounded report
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ matrix.pr_number }}
+          BASE_SHA: ${{ matrix.base_sha }}
+          HEAD_SHA: ${{ matrix.head_sha }}
+          INPUT_ONLY_MISSING_OR_STALE: ${{ inputs.only_missing_or_stale }}
+        run: python3 tooling/ci/dispatch_fork_footprint.py post --report-dir dispatch-reports

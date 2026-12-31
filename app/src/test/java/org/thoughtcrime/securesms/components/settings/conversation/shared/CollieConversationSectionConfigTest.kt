@@ -12,7 +12,7 @@ import org.junit.Test
 class CollieConversationSectionConfigTest {
 
   @Test
-  fun `section is hidden on stable when starred messages are disabled`() {
+  fun `section is hidden when all rows are disabled`() {
     val config = CollieConversationSectionConfig.resolve(
       starredMessagesEnabled = false,
       canConfigureCollieOverrides = true,
@@ -39,7 +39,7 @@ class CollieConversationSectionConfigTest {
   }
 
   @Test
-  fun `section shows only starred messages on stable when labs toggle is enabled`() {
+  fun `section shows text-only mode alongside starred messages when other overrides are disabled`() {
     val config = CollieConversationSectionConfig.resolve(
       starredMessagesEnabled = true,
       canConfigureCollieOverrides = true,
@@ -56,7 +56,7 @@ class CollieConversationSectionConfigTest {
 
     assertTrue(config.isVisible)
     assertTrue(config.showStarredMessages)
-    assertFalse(config.showTextOnlyMode)
+    assertTrue(config.showTextOnlyMode)
     assertFalse(config.showTextFilters)
     assertFalse(config.showTimerNoticeRetention)
     assertFalse(config.showInlineTranslation)

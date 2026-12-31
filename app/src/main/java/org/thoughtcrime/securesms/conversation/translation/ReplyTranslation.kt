@@ -46,6 +46,8 @@ import kotlinx.coroutines.launch
 import org.signal.core.ui.compose.theme.SignalTheme
 import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.components.ComposeText
+import org.thoughtcrime.securesms.conversation.transcription.VoiceTranscriptionUiSessions
+import org.thoughtcrime.securesms.service.KeyCachingService
 import java.util.Locale
 import org.signal.core.ui.R as CoreUiR
 
@@ -64,25 +66,32 @@ internal class ReplyTranslation(
   private var target: String? = null
   private var choices: ProviderChoices? = null
   private var undo: DraftReplacement? = null
+  var isReplacing = false
+    private set
   private var resumed = false
   private var generation = 0
+  // A keyboard can dictate into any draft. Undo holds the original text until the vault locks.
+  private val clearForLock: () -> Unit = { clear() }
 
   init {
     rows.onFocusReturned = { if (!panel.isVisible) refresh() }
     rows.onReset = {
       clear()
-      panel.post { if (resumed) refresh() }
+      val version = generation
+      panel.post { if (resumed && generation == version) refresh() }
     }
     owner.lifecycle.addObserver(this)
   }
 
   override fun onResume(owner: LifecycleOwner) {
     resumed = true
+    VoiceTranscriptionUiSessions.register(clearForLock)
     refresh()
   }
 
   override fun onPause(owner: LifecycleOwner) {
     resumed = false
+    VoiceTranscriptionUiSessions.remove(clearForLock)
     clear()
   }
 
@@ -97,7 +106,18 @@ internal class ReplyTranslation(
     panel.disposeComposition()
   }
 
-  private fun allowed() = resumed && input.isShown && eligible() && !input.hasMentions() && !input.hasStyling() &&
+  // Editable.replace keeps the prior text in Android's native Undo stack, outside our lock cleanup.
+  private fun replaceDraft(text: String, start: Int, end: Int = start) {
+    isReplacing = true
+    try {
+      input.setText(text)
+      input.setSelection(start, end)
+    } finally {
+      isReplacing = false
+    }
+  }
+
+  private fun allowed() = resumed && !KeyCachingService.isLocked() && input.isShown && eligible() && !input.hasMentions() && !input.hasStyling() &&
     "preview" in settings.flags()
 
   fun refresh() {
@@ -121,10 +141,9 @@ internal class ReplyTranslation(
         SignalTheme {
           Box(Modifier.fillMaxWidth().padding(end = 8.dp), contentAlignment = Alignment.CenterEnd) {
             TextButton(onClick = {
-              if (allowed() && previous.after == input.editableText.toString()) {
+              if (undo === previous && allowed() && previous.after == input.editableText.toString()) {
                 undo = null
-                input.editableText.replace(0, input.length(), previous.before)
-                input.setSelection(previous.start, previous.end)
+                replaceDraft(previous.before, previous.start, previous.end)
               }
             }) {
               Icon(painterResource(R.drawable.symbol_undo_24), null, Modifier.size(18.dp))
@@ -188,8 +207,9 @@ internal class ReplyTranslation(
                   }
                   IconButton(onClick = {
                     if (current()) {
-                      undo = selection.replace(result)
-                      input.editableText.replace(selection.from, selection.to, result)
+                      val replacement = selection.replace(result)
+                      replaceDraft(replacement.after, selection.from + result.length)
+                      undo = replacement
                       refresh()
                     }
                   }) {

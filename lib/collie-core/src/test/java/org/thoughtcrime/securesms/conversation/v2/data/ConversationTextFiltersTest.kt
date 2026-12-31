@@ -61,4 +61,21 @@ class ConversationTextFiltersTest {
       ).activeRuleCount
     )
   }
+
+  @Test
+  fun `parseRules and rule counts deduplicate case-insensitively while preserving first-seen casing`() {
+    assertEquals(
+      listOf("Spoiler"),
+      ConversationTextFilters.parseRules("Spoiler\nspoiler\n  SPOILER  ")
+    )
+    assertEquals(
+      listOf("Spoiler", "Match Result"),
+      ConversationTextFilters.parseRules("Spoiler", "spoiler\nMatch Result\nmatch result")
+    )
+    assertEquals(1, ConversationTextFilters.ruleCount("Spoiler\nspoiler"))
+    assertEquals(
+      1,
+      ConversationTextFilters(globalRules = "Spoiler", chatRules = "spoiler").activeRuleCount
+    )
+  }
 }

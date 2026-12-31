@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="BarkupQr__instructions">Di Collie Pack, buka Cadangan terenkripsi. Pindai kode di komputer Anda atau tempel kode pemasangan. Hubungkan hanya ke komputer yang Anda percaya.</string>
+    <string name="BarkupQr__instructions">Di Collie Pack, buka “Ringkasan” dan cari Collie Barkup. Jika perlu, pilih “Aktifkan cadangan ponsel”, lalu “Pasangkan ponsel”. Pindai kode di komputer Anda atau tempel kode pemasangan. Hubungkan hanya ke komputer yang Anda percaya.</string>
     <string name="BarkupQr__scan">Pindai kode QR</string>
     <string name="BarkupQr__stop">Tutup kamera</string>
     <string name="BarkupQr__camera">Izinkan akses kamera untuk memindai kode, atau tempel kode di bawah.</string>

@@ -419,17 +419,49 @@ class UsernameEditViewModelTest {
       every { CollieFlags.generateUsernameNickname } returns false
       val stableViewModel = createViewModel()
       assertThat(stableViewModel.state.value.canGenerateNickname).isFalse()
-      stableViewModel.onEvent(UsernameEditEvent.GenerateNicknameClicked)
+      stableViewModel.onEvent(UsernameEditEvent.GenerateNicknameClicked.RANDOM_CHARACTERS)
+      stableViewModel.onEvent(UsernameEditEvent.GenerateNicknameClicked.WORDS_AND_DIGITS)
       assertThat(stableViewModel.state.value.nickname).isEqualTo("")
       assertThat(stableViewModel.state.value.generatedNickname).isNull()
 
       every { CollieFlags.generateUsernameNickname } returns true
       val betaViewModel = createViewModel()
       assertThat(betaViewModel.state.value.canGenerateNickname).isTrue()
-      betaViewModel.onEvent(UsernameEditEvent.GenerateNicknameClicked)
+      betaViewModel.onEvent(UsernameEditEvent.GenerateNicknameClicked.RANDOM_CHARACTERS)
       val generated = betaViewModel.state.value.nickname
       assertThat(generated.matches(Regex("[A-Za-z][A-Za-z0-9]{31}"))).isTrue()
       assertThat(betaViewModel.state.value.generatedNickname).isEqualTo(generated)
+    } finally {
+      unmockkObject(CollieFlags)
+    }
+  }
+
+  @Test
+  fun `memorable nickname replaces pending input and reserves a separate discriminator after the usual pause`() = runTest(testDispatcher) {
+    mockkObject(CollieFlags)
+    try {
+      every { CollieFlags.generateUsernameNickname } returns true
+      val viewModel = createViewModel()
+
+      viewModel.onEvent(UsernameEditEvent.GenerateNicknameClicked.RANDOM_CHARACTERS)
+      viewModel.onEvent(UsernameEditEvent.GenerateNicknameClicked.WORDS_AND_DIGITS)
+      val generated = viewModel.state.value.nickname
+      assertThat(generated.matches(Regex("[a-z]+_[a-z]+_[a-z]+[0-9]{4}"))).isTrue()
+      assertThat(viewModel.state.value.generatedNickname).isEqualTo(generated)
+      advanceTimeBy(UsernameEditViewModel.RESERVATION_DEBOUNCE_MILLIS - 1)
+      coVerify(exactly = 0) { UsernameEditRepository.reserveUsername(any(), any()) }
+
+      advanceTimeBy(2)
+      runCurrent()
+      coVerify(exactly = 1) { UsernameEditRepository.reserveUsername(any(), any()) }
+      coVerify { UsernameEditRepository.reserveUsername(generated, null) }
+      assertThat(viewModel.state.value.username).isEqualTo("$generated.42")
+      assertThat(viewModel.state.value.button).isEqualTo(UsernameEditState.Button.SUBMIT)
+      coVerify(exactly = 0) { UsernameEditRepository.confirmUsernameAndCreateNewLink(any()) }
+
+      viewModel.onEvent(UsernameEditEvent.NicknameChanged("spider"))
+      assertThat(viewModel.state.value.generatedNickname).isNull()
+      assertThat(viewModel.state.value.nickname).isEqualTo("spider")
     } finally {
       unmockkObject(CollieFlags)
     }
@@ -442,7 +474,7 @@ class UsernameEditViewModelTest {
       every { CollieFlags.generateUsernameNickname } returns true
       val viewModel = createViewModel()
 
-      viewModel.onEvent(UsernameEditEvent.GenerateNicknameClicked)
+      viewModel.onEvent(UsernameEditEvent.GenerateNicknameClicked.RANDOM_CHARACTERS)
       val firstGenerated = viewModel.state.value.nickname
       assertThat(viewModel.state.value.generatedNickname).isEqualTo(firstGenerated)
 
@@ -450,7 +482,7 @@ class UsernameEditViewModelTest {
       assertThat(viewModel.state.value.nickname).isEqualTo("spider")
       assertThat(viewModel.state.value.generatedNickname).isNull()
 
-      viewModel.onEvent(UsernameEditEvent.GenerateNicknameClicked)
+      viewModel.onEvent(UsernameEditEvent.GenerateNicknameClicked.RANDOM_CHARACTERS)
       assertThat(viewModel.state.value.generatedNickname).isEqualTo(viewModel.state.value.nickname)
     } finally {
       unmockkObject(CollieFlags)

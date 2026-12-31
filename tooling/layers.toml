@@ -229,7 +229,7 @@ edition = "stable"
 [layers.invizible-proxy]
 kind = "feature"
 about = "Shortcut to InviZible in the SOCKS5 proxy settings"
-edition = "beta"
+edition = "stable"
 flag = "inviZibleProxy"
 
 [layers.web-link-preview-images]
@@ -604,7 +604,7 @@ flag = "systemChatColor"
 
 [layers.generate-username-nickname]
 kind = "feature"
-about = "Generate random ASCII nicknames in username setup"
+about = "Generate random characters or memorable words and digits in username setup"
 edition = "beta"
 flag = "generateUsernameNickname"
 
@@ -691,7 +691,7 @@ flag = "expandedMessageReactions"
 [layers.text-only-mode]
 kind = "feature"
 about = "Per-chat, device-local text-only and media-restriction mode"
-edition = "beta"
+edition = "stable"
 flag = "textOnlyMode"
 
 [layers.remote-recovery]

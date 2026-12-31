@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="BarkupQr__instructions">V Collie Pack otevřete Šifrované zálohy. Naskenujte kód v počítači nebo vložte párovací kód. Připojujte se jen k počítači, kterému důvěřujete.</string>
+    <string name="BarkupQr__instructions">V Collie Pack otevřete „Přehled“ a najděte Collie Barkup. V případě potřeby zvolte „Zapnout zálohování telefonu“ a poté „Spárovat telefon“. Naskenujte kód v počítači nebo vložte párovací kód. Připojujte se jen k počítači, kterému důvěřujete.</string>
     <string name="BarkupQr__scan">Naskenujte QR kód</string>
     <string name="BarkupQr__stop">Zavřít fotoaparát</string>
     <string name="BarkupQr__camera">Povolte přístup k fotoaparátu pro naskenování kódu, nebo kód vložte níže.</string>

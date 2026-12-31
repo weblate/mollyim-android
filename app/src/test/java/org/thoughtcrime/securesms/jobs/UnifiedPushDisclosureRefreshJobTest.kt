@@ -205,6 +205,19 @@ class UnifiedPushDisclosureRefreshJobTest {
     verify(exactly = 2) { MollySocketRepository.registerDeviceOnServer(any(), device, values.endpoint!!, false) }
   }
 
+  @Test fun `return to FCM preserves the air-gapped relay for other receivers`() {
+    values.enabled = false
+    values.airGapped = true
+    every { signalStore.settings.preferredNotificationMethod } returns NotificationDeliveryMethod.FCM
+
+    run(UnifiedPushRefreshJob())
+
+    verifyNoCredentialedWork()
+    verify(exactly = 0) { signalStore.settings.preferredNotificationMethod = any() }
+    assertEquals(device, values.device)
+    assertFalse(values.enabled)
+  }
+
   private fun run(job: UnifiedPushRefreshJob) {
     job.setContext(application)
     job.onRun()

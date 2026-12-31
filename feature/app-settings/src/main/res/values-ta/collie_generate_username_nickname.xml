@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="UsernameEditScreen__random_characters">சீரற்ற எழுத்துகள்</string>
+    <string name="UsernameEditScreen__words_and_digits">சொற்களும் இலக்கங்களும்</string>
     <string name="UsernameEditScreen__generated_announcement">உருவாக்கப்பட்ட புனைப்பெயர் %1$s</string>
 </resources>

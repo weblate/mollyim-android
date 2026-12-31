@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="BarkupQr__instructions">Collie Pack دا «شىفىرلىق زاپاسلار» نى ئېچىڭ. كومپيۇتېرىڭىزدىكى كودنى تاراڭ ياكى جۈپلەش تەكلىپىنى چاپلاڭ. پەقەت ئىشىنىدىغان كومپيۇتېرغىلا ئۇلىنىڭ.</string>
+    <string name="BarkupQr__instructions">Collie Pack دا «ئومۇمىي ئەھۋال» نى ئېچىپ Collie Barkup نى تېپىڭ. زۆرۈر بولسا «تېلېفون زاپاسلاشنى قوزغىتىش» نى، ئاندىن «تېلېفون جۈپلەش» نى تاللاڭ. كومپيۇتېرىڭىزدىكى كودنى تاراڭ ياكى جۈپلەش تەكلىپىنى چاپلاڭ. پەقەت ئىشىنىدىغان كومپيۇتېرغىلا ئۇلىنىڭ.</string>
     <string name="BarkupQr__scan">QR كودى تارا</string>
     <string name="BarkupQr__stop">كامېرانى تاقا</string>
     <string name="BarkupQr__camera">كودنى تاراش ئۈچۈن كامېراغا رۇخسەت بېرىڭ ياكى تەكلىپنى تۆۋەنگە چاپلاڭ.</string>

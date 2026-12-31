@@ -106,10 +106,10 @@ object DeviceSettings {
       BIOMETRIC -> enabled?.takeIf {
         !it || BiometricDialogFragment.checkBiometricAvailability(context, BiometricDialogFragment.BIOMETRIC_AUTHENTICATORS_ALLOWED) == BiometricManager.BIOMETRIC_SUCCESS
       }?.toString()
-      BACKUP_AUTH -> enabled?.takeIf { context.getSystemService(KeyguardManager::class.java)?.isDeviceSecure == true }?.toString()
+      BACKUP_AUTH -> enabled?.takeIf { !it || context.getSystemService(KeyguardManager::class.java)?.isDeviceSecure == true }?.toString()
       PROXY -> DeviceProxy.parse(value)?.takeIf { it.type != ProxyType.ORBOT || AppDependencies.networkManager.isOrbotAvailable }?.encode()
       DELIVERY -> value.takeIf(DeviceDelivery::supported)
-      RETENTION -> value.toIntOrNull()?.takeIf { CollieFlags.customMessageRetention && it > 0 }?.toString()
+      RETENTION -> value.toIntOrNull()?.takeIf { CollieFlags.customMessageRetention && KeepMessagesDuration.isValidCustomDays(it) }?.toString()
       UPDATES -> enabled?.takeIf { updateProfile != null }?.toString()
       // The legacy preference cannot select another package's update feed.
       BETA -> enabled?.takeIf { updateProfile != null && (!it || updateProfile == CollieUpdateProfile.TRAILBLAZER_BETA) }?.toString()

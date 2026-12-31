@@ -9,6 +9,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import fork_footprint as fp
+import local_reverse_replay
 import rebase_grade as grade
 import backtest_rebase_grade as backtest
 
@@ -269,6 +270,44 @@ class GitFixture(unittest.TestCase):
                          {"shared_regions_changed": ["A.kt"], "shared_regions_more": [], "shared_regions_unknown": []})
         self.assertEqual(self.git("rev-parse", "HEAD"), changed)
         self.assertEqual(self.git("status", "--porcelain"), "")
+
+    def test_reverse_replay_scopes_markers_and_keeps_modify_delete_separate(self):
+        self.write("A.kt", "latest\ntwo\nthree\n")
+        self.write("new.kt", "latest\n")
+        self.write("B.kt", "latest\n")
+        latest = self.commit("upstream update")
+        self.write("A.kt", "fork\ntwo\nthree\n")
+        self.write("new.kt", "fork\n")
+        self.write("B.kt", "unselected\n")
+        base = self.commit("fork edits")
+        self.write("A.kt", "latest\ntwo\nthree\n")
+        head = self.commit("restore one upstream line")
+        result = local_reverse_replay.measure_window(
+            self.repo, latest, self.base, base, head, ["A.kt", "new.kt"]
+        )
+        self.assertEqual(list(local_reverse_replay.report_lines(result["target_paths"])), [
+            "A.kt: regions 1->0, body lines 2->0, largest block 2->0 lines",
+            "new.kt: unmeasured conflict -> unmeasured conflict",
+        ])
+        self.assertEqual(self.git("rev-parse", "HEAD"), head)
+        self.assertEqual(self.git("status", "--porcelain"), "")
+
+    def test_reverse_replay_follows_selected_file_to_its_prior_name(self):
+        context = "".join(f"unchanged line {i}\n" for i in range(10))
+        self.write("old name.kt", "prior\n" + context)
+        prior = self.commit("prior name")
+        self.git("mv", "old name.kt", "new.kt")
+        self.write("new.kt", "latest\n" + context)
+        latest = self.commit("rename and edit upstream")
+        self.write("new.kt", "local\n" + context)
+        base = self.commit("fork edit")
+        self.write("new.kt", "first\nsecond\n" + context)
+        head = self.commit("expand fork edit")
+        args = ["--base", base, "--head", head, "--latest", latest, "--prior", prior]
+        for selection in ([], ["--paths", "new.kt"], ["--paths", "old name.kt"]):
+            with self.subTest(selection=selection), redirect_stdout(io.StringIO()) as output:
+                local_reverse_replay.main(args + selection)
+                self.assertIn("old name.kt: regions 1->1, body lines 2->3", output.getvalue())
 
     def test_magnitude_counts_new_and_changed_regions_and_unknowns(self):
         from collections import Counter

@@ -5,6 +5,8 @@
 
 package org.thoughtcrime.securesms.conversation.v2.data
 
+import java.util.Locale
+
 /**
  * Literal, case-insensitive rules applied to the message body or caption displayed in a conversation.
  */
@@ -30,7 +32,7 @@ data class ConversationTextFilters(private val globalRules: String = "", private
         .flatMap { it.lineSequence() }
         .map(String::trim)
         .filter(String::isNotEmpty)
-        .distinct()
+        .distinctBy { it.lowercase(Locale.ROOT) }
         .toList()
     }
 

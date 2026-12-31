@@ -32,6 +32,10 @@
     <string name="InlineTranslation__status_no_packs">No packs</string>
     <string name="InlineTranslation__status_ready">Ready</string>
     <string name="InlineTranslation__status_unavailable">Unavailable</string>
+    <string name="InlineTranslation__expected_signer_label">Expected signing certificate (SHA-256)</string>
+    <string name="InlineTranslation__copy_fingerprint">Copy fingerprint</string>
+    <string name="InlineTranslation__copied">Copied</string>
+    <string name="InlineTranslation__get_collieglot_releases">Download Collieglot from GitHub Releases</string>
     <string name="InlineTranslation__close">Close</string>
     <!-- %1$s is a pair of languages, such as "German → French" -->
     <string name="InlineTranslation__via_english_pair">%1$s via English</string>

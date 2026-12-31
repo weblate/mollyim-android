@@ -90,6 +90,7 @@
     <string name="preferences_storage__retention_days">Number of days</string>
     <string name="preferences_storage__linked_device_retention_warning">If chat limits apply to linked devices, these deletions can also apply there.</string>
     <string name="preferences_storage__invalid_retention_days">Enter a positive whole number of days.</string>
+    <string name="preferences_storage__retention_days_too_large">Enter at most %1$s days.</string>
     <string name="UsernameEditScreen__generate_nickname">Generate nickname</string>
     <string name="preferences_appearance__custom_color">Custom</string>
     <string name="preferences_appearance__choose_custom_color">Choose a custom color</string>
