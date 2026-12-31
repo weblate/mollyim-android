@@ -539,6 +539,7 @@ class ConversationFragment :
       _binding.scrollToBottom.removeOnLayoutChangeListener(listener)
       _binding.scrollToMention.removeOnLayoutChangeListener(listener)
       _binding.conversationItemRecyclerFrame.removeOnLayoutChangeListener(listener)
+      _binding.conversationBannerFrame.removeOnLayoutChangeListener(listener)
       _binding.conversationItemRecycler.removeOnLayoutChangeListener(listener)
     }
     scrubberInsetLayoutListener = null
@@ -1143,6 +1144,7 @@ class ConversationFragment :
   }
 
   private fun onKeyboardSheetAction(action: KeyboardSheetAction) {
+    conversationHistoryScrubber?.keyboardVisible = mediaKeyboardController.isShowing || mediaKeyboardController.isSystemKeyboardVisible
     when (action) {
       is KeyboardSheetAction.SystemKeyboardVisibilityChanged -> {
         // The toggle follows what is on screen: the system keyboard can cover one of ours, not just
@@ -2653,6 +2655,7 @@ class ConversationFragment :
       ?.takeIf { it.height > 0 && frameBottom > 0 }
       ?.let { (frameBottom - it.top) + 8.dp }
       ?: 0
+    scrubber.topInsetPx = binding.conversationBannerFrame.bottom - binding.conversationItemRecyclerFrame.top + 8.dp
     scrubber.bottomInsetPx = maxOf(baseInset, scrollButtonInset)
   }
 
@@ -3088,6 +3091,7 @@ class ConversationFragment :
     binding.conversationItemRecycler.adapter = ConcatAdapter(typingIndicatorAdapter, adapter)
     if (CollieFlags.conversationHistoryScrubber) {
       val scrubber = ConversationHistoryScrubber(requireContext()).apply {
+        keyboardVisible = mediaKeyboardController.isShowing || mediaKeyboardController.isSystemKeyboardVisible
         onCommitTimestamp = { timestamp ->
           viewModel.moveToDate(timestamp)
             .observeOn(AndroidSchedulers.mainThread())
@@ -3110,6 +3114,7 @@ class ConversationFragment :
       binding.scrollToBottom.addOnLayoutChangeListener(layoutListener)
       binding.scrollToMention.addOnLayoutChangeListener(layoutListener)
       binding.conversationItemRecyclerFrame.addOnLayoutChangeListener(layoutListener)
+      binding.conversationBannerFrame.addOnLayoutChangeListener(layoutListener)
       binding.conversationItemRecycler.addOnLayoutChangeListener(layoutListener)
       updateHistoryScrubberBottomInset()
       viewModel.observeHistoryTimestampRange()

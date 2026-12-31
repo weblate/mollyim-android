@@ -13,6 +13,8 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import android.widget.TextView
 import androidx.core.view.children
 import androidx.core.view.descendants
@@ -118,6 +120,49 @@ class ConversationHistoryScrubberInstrumentedTest {
         }
       }
 
+      instrumentation.runOnMainSync {
+        val scrubber = views.scrubber
+        scrubber.alpha = 1f
+        val insets = requireNotNull(ViewCompat.getRootWindowInsets(scrubber)).getInsets(WindowInsetsCompat.Type.systemGestures())
+        val at = IntArray(2)
+        scrubber.getLocationInWindow(at)
+        var cancels = 0
+        val onCancel = scrubber.onCancelScrub
+        scrubber.onCancelScrub = {
+          cancels++
+          onCancel?.invoke()
+        }
+        for (rtl in listOf(true, false)) {
+          scrubber.layoutDirection = if (rtl) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR
+          val x = scrubber.thumbCenterX() + at[0]
+          assertTrue(x >= insets.left && x < scrubber.rootView.width - insets.right)
+          val time = SystemClock.uptimeMillis()
+          val y = scrubber.thumbCenterY()
+          val before = cancels
+          fun route(action: Int, x: Float, y: Float) {
+            val event = MotionEvent.obtain(time, SystemClock.uptimeMillis(), action, x, y, 0)
+            try {
+              views.frame.dispatchTouchEvent(event)
+            } finally {
+              event.recycle()
+            }
+          }
+          val backInset = if (rtl) insets.left else insets.right
+          if (backInset > 0) {
+            val edge = if (rtl) 1f else scrubber.width - 1f
+            route(MotionEvent.ACTION_DOWN, edge, y)
+            route(MotionEvent.ACTION_CANCEL, edge, y)
+            assertEquals(before, cancels)
+          }
+          route(MotionEvent.ACTION_DOWN, scrubber.thumbCenterX(), y)
+          route(MotionEvent.ACTION_MOVE, scrubber.thumbCenterX(), scrubber.height / 2f)
+          route(MotionEvent.ACTION_CANCEL, scrubber.thumbCenterX(), scrubber.height / 2f)
+          assertEquals(before + 1, cancels)
+          assertEquals(null, committedTimestamp)
+        }
+        scrubber.onCancelScrub = onCancel
+      }
+
       val downTime = startDragToOldest(views)
       insert(-1)
       await("older message to refresh the live range during the drag") {
@@ -127,6 +172,9 @@ class ConversationHistoryScrubberInstrumentedTest {
         views.scrubber.lastDrawnLabel?.takeIf { it.isNotBlank() }
       }
       assertFalse("Date pill must be localized, not raw ISO-8601: $firstLabel", ISO_DATE_REGEX.matches(firstLabel))
+      if (proof) {
+        captureProof(views.activity, "00-history-scrubber-oldest.png")
+      }
       capturePause(capture, "dragging")
 
       finishDrag(views, downTime)
@@ -150,6 +198,7 @@ class ConversationHistoryScrubberInstrumentedTest {
       await("older message to refresh the range after the drag") {
         Unit.takeIf { views.scrubber.timestampRange == (firstDay - 2 * day)..newest }
       }
+      instrumentation.runOnMainSync { views.scrubber.layoutDirection = View.LAYOUT_DIRECTION_RTL }
       val secondDownTime = startDragToOldest(views)
       val localizedY = dragToFraction(views, secondDownTime, 0.90f)
       val localizedLabel = await("localized date pill above scroll-to-bottom FAB") {
@@ -176,6 +225,13 @@ class ConversationHistoryScrubberInstrumentedTest {
       finishDrag(views, secondDownTime)
       assertEquals(firstDay - 2 * day, committedTimestamp ?: error("No timestamp selected"))
       assertTrue(localizedY > 0f)
+
+      instrumentation.runOnMainSync {
+        assertTrue(views.activity.findViewById<View>(R.id.emoji_toggle).performClick())
+      }
+      await("media keyboard to suppress history scrubbing") {
+        Unit.takeIf { views.scrubber.keyboardVisible && !views.scrubber.isEnabled && views.scrubber.alpha == 0f }
+      }
     } finally {
       instrumentation.runOnMainSync { activity?.finish() }
       preferences.isScreenSecurityEnabled = previousScreenSecurity
@@ -203,8 +259,8 @@ class ConversationHistoryScrubberInstrumentedTest {
     instrumentation.runOnMainSync {
       val scrubber = views.scrubber
       val thumbHeight = 42f * scrubber.resources.displayMetrics.density
-      val usableSpan = maxOf(0f, scrubber.trackBottom() - thumbHeight)
-      targetY = thumbHeight / 2f + fraction.coerceIn(0f, 1f) * usableSpan
+      val usableSpan = maxOf(0f, scrubber.trackBottom() - scrubber.trackTop() - thumbHeight)
+      targetY = scrubber.trackTop() + thumbHeight / 2f + fraction.coerceIn(0f, 1f) * usableSpan
       dispatch(scrubber, downTime, MotionEvent.ACTION_MOVE, targetY)
     }
     return targetY
@@ -285,7 +341,7 @@ class ConversationHistoryScrubberInstrumentedTest {
   }
 
   private fun dispatch(view: ConversationHistoryScrubber, downTime: Long, action: Int, y: Float) {
-    val event = MotionEvent.obtain(downTime, SystemClock.uptimeMillis(), action, view.width - 4f, y, 0)
+    val event = MotionEvent.obtain(downTime, SystemClock.uptimeMillis(), action, view.thumbCenterX(), y, 0)
     try {
       assertTrue("The scrubber must handle the gesture", view.dispatchTouchEvent(event))
     } finally {

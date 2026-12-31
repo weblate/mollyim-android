@@ -3,13 +3,20 @@ package org.thoughtcrime.securesms.conversation.v2
 import android.app.Application
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.graphics.Insets
+import android.graphics.Rect
+import android.os.Bundle
 import android.os.SystemClock
 import android.view.ContextThemeWrapper
 import android.view.MotionEvent
+import android.view.View
+import android.view.WindowInsets
+import android.view.accessibility.AccessibilityNodeInfo
 import androidx.recyclerview.widget.RecyclerView
 import androidx.test.core.app.ApplicationProvider
 import io.mockk.every
 import io.mockk.mockk
+import io.mockk.verify
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -229,9 +236,177 @@ class ConversationHistoryScrubberTest {
     val nextDownTime = downTime + 100
     val newBottomY = scrubber.trackBottom() - 21f * scrubber.resources.displayMetrics.density
     assertTrue(dispatchTouch(scrubber, nextDownTime, MotionEvent.ACTION_DOWN, scrubber.width - 4f, scrubber.thumbCenterY()))
-    assertTrue(dispatchTouch(scrubber, nextDownTime, MotionEvent.ACTION_MOVE, scrubber.width - 4f, newBottomY))
+    assertTrue(dispatchTouch(scrubber, nextDownTime, MotionEvent.ACTION_MOVE, scrubber.width - 4f, newBottomY / 2f))
     assertTrue(dispatchTouch(scrubber, nextDownTime, MotionEvent.ACTION_UP, scrubber.width - 4f, newBottomY))
     assertEquals(20_000L, committed)
+  }
+
+  @Test
+  fun backEdgesStayFreeAndTheThumbMirrorsWithLayout() {
+    val scrubber = createScrubber(360, 600, 1_000L..9_000L)
+    val insets = WindowInsets.Builder().setInsets(WindowInsets.Type.systemGestures(), Insets.of(20, 0, 30, 0)).build()
+    scrubber.dispatchApplyWindowInsets(insets)
+    val time = SystemClock.uptimeMillis()
+    val y = scrubber.thumbCenterY()
+    for (rtl in listOf(false, true)) {
+      scrubber.layoutDirection = if (rtl) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR
+      draw(scrubber)
+      val thumb = scrubber.thumbBounds
+      assertTrue(thumb.left >= 20f && thumb.right <= 330f)
+      assertEquals(rtl, thumb.centerX() < 180f)
+      assertFalse(dispatchTouch(scrubber, time, MotionEvent.ACTION_DOWN, 19f, y))
+      assertFalse(dispatchTouch(scrubber, time, MotionEvent.ACTION_DOWN, 330f, y))
+      assertTrue(dispatchTouch(scrubber, time, MotionEvent.ACTION_DOWN, thumb.centerX(), y))
+      draw(scrubber)
+      assertTrue(if (rtl) scrubber.bubbleBounds.left > thumb.right else scrubber.bubbleBounds.right < thumb.left)
+      assertTrue(dispatchTouch(scrubber, time, MotionEvent.ACTION_CANCEL, thumb.centerX(), y))
+    }
+  }
+
+  @Test
+  fun losingHistoryDuringDragCancelsWithoutSeeking() {
+    val scrubber = createScrubber(360, 600, 1_000L..9_000L)
+    val time = SystemClock.uptimeMillis()
+    var cancels = 0
+    scrubber.onCancelScrub = { cancels++ }
+    scrubber.onCommitTimestamp = { error("Stale seek") }
+    assertTrue(dispatchTouch(scrubber, time, MotionEvent.ACTION_DOWN, 356f, scrubber.thumbCenterY()))
+    scrubber.attachTo(mockk<RecyclerView>(relaxed = true), null)
+    assertFalse(scrubber.isEnabled)
+    assertEquals(1, cancels)
+    assertFalse(dispatchTouch(scrubber, time, MotionEvent.ACTION_UP, 356f, 20f))
+  }
+
+  @Test
+  fun historyThatFitsTheViewportDoesNotInterceptMessages() {
+    val scrubber = createScrubber(360, 600, 1_000L..9_000L, scrollRange = 100, scrollExtent = 100)
+    assertFalse(dispatchTouch(scrubber, 0, MotionEvent.ACTION_DOWN, 356f, scrubber.thumbCenterY()))
+    assertEquals(View.IMPORTANT_FOR_ACCESSIBILITY_NO, scrubber.importantForAccessibility)
+  }
+
+  @Test
+  fun accessibilityCanSeekWithoutDragging() {
+    val scrubber = createScrubber(360, 600, 1_000L..9_000L)
+    val commits = mutableListOf<Long>()
+    scrubber.onCommitTimestamp = { commits.add(it) }
+    val node = scrubber.createAccessibilityNodeInfo()
+    val bounds = Rect().also { node.getBoundsInScreen(it) }
+    val targetSize = 48f * scrubber.resources.displayMetrics.density
+    assertEquals(targetSize, bounds.width().toFloat(), 1f)
+    assertEquals(targetSize, bounds.height().toFloat(), 1f)
+    assertTrue(node.actionList.contains(AccessibilityNodeInfo.AccessibilityAction.ACTION_SET_PROGRESS))
+    assertFalse(node.isClickable)
+    assertFalse(scrubber.performAccessibilityAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD, null))
+    assertFalse(scrubber.performAccessibilityAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SET_PROGRESS.id, Bundle()))
+    val args = Bundle().apply { putFloat(AccessibilityNodeInfo.ACTION_ARGUMENT_PROGRESS_VALUE, 50f) }
+    assertTrue(scrubber.performAccessibilityAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SET_PROGRESS.id, args))
+    assertEquals(listOf(5_000L), commits)
+  }
+
+  @Test
+  fun accessibilityStepsFollowTheListWhenMostMessagesAreRecent() {
+    // At the halfway point in the list, the visible date is already 95% through the history.
+    val dates = listOf(0L) + (901L..1_000L)
+    val range = dates.first()..dates.last()
+    val scrubber = createScrubber(360, 600, range)
+    var offset = 5_000
+    val list = mockk<RecyclerView>(relaxed = true) {
+      every { computeVerticalScrollRange() } returns 10_600
+      every { computeVerticalScrollExtent() } returns 600
+      every { computeVerticalScrollOffset() } answers { offset }
+      every { canScrollVertically(1) } answers { offset < 10_000 }
+      every { canScrollVertically(-1) } answers { offset > 0 }
+      every { scrollBy(0, any()) } answers { offset += secondArg<Int>() }
+    }
+    scrubber.attachTo(list, range)
+    scrubber.onCommitTimestamp = { time -> offset = dates.indexOfLast { it <= time } * 100 }
+
+    assertTrue(scrubber.performAccessibilityAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD, null))
+    scrubber.updateFromScroll()
+    assertTrue("Forward must move toward newer messages", offset > 5_000)
+    val afterForward = offset
+    assertTrue(scrubber.performAccessibilityAction(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD, null))
+    scrubber.updateFromScroll()
+    assertTrue("Backward must move toward older messages", offset < afterForward)
+
+    val forward = AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_FORWARD
+    val backward = AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_BACKWARD
+    for ((edge, unavailable, available) in listOf(Triple(0, backward, forward), Triple(10_000, forward, backward))) {
+      offset = edge
+      scrubber.updateFromScroll()
+      val actions = scrubber.createAccessibilityNodeInfo().actionList
+      assertTrue(available in actions)
+      assertFalse(unavailable in actions)
+      assertFalse(scrubber.performAccessibilityAction(unavailable.id, null))
+      assertEquals(edge, offset)
+    }
+  }
+
+  @Test
+  fun keyboardOrResizeDuringDragDiscardsTheOldRelease() {
+    val scrubber = createScrubber(360, 600, 1_000L..9_000L)
+    val time = SystemClock.uptimeMillis()
+    var cancellations = 0
+    scrubber.onCancelScrub = { cancellations++ }
+    scrubber.onCommitTimestamp = { error("Gesture no longer has a valid track") }
+    for (keyboard in listOf(true, false)) {
+      scrubber.alpha = 1f
+      assertTrue(dispatchTouch(scrubber, time, MotionEvent.ACTION_DOWN, 356f, scrubber.thumbCenterY()))
+      assertTrue(dispatchTouch(scrubber, time, MotionEvent.ACTION_MOVE, 356f, 260f))
+      if (keyboard) {
+        scrubber.keyboardVisible = true
+        scrubber.updateFromScroll()
+        assertFalse(scrubber.isEnabled)
+        assertFalse(scrubber.performAccessibilityAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD, null))
+        assertEquals(0f, scrubber.alpha, 0f)
+        scrubber.keyboardVisible = false
+      } else {
+        scrubber.layout(0, 0, 360, 400)
+      }
+      assertFalse(dispatchTouch(scrubber, time, MotionEvent.ACTION_UP, 356f, 260f))
+      assertTrue(scrubber.isEnabled)
+    }
+    assertEquals(2, cancellations)
+  }
+
+  @Test
+  fun tapAndCancelledDragNeverSeekAndTheNextDragSeeksOnce() {
+    val scrubber = createScrubber(360, 600, 1_000L..9_000L)
+    val commits = mutableListOf<Long>()
+    scrubber.onCommitTimestamp = { commits.add(it) }
+    val time = SystemClock.uptimeMillis()
+    val start = scrubber.thumbCenterY() - 10f
+    assertTrue(dispatchTouch(scrubber, time, MotionEvent.ACTION_DOWN, 350f, start))
+    assertTrue(dispatchTouch(scrubber, time, MotionEvent.ACTION_UP, 350f, start))
+    assertTrue(dispatchTouch(scrubber, time, MotionEvent.ACTION_DOWN, 350f, start))
+    assertTrue(dispatchTouch(scrubber, time, MotionEvent.ACTION_MOVE, 350f, 200f))
+    assertTrue(dispatchTouch(scrubber, time, MotionEvent.ACTION_CANCEL, 350f, 200f))
+    assertTrue(commits.isEmpty())
+
+    assertTrue(dispatchTouch(scrubber, time, MotionEvent.ACTION_DOWN, 350f, scrubber.thumbCenterY()))
+    assertTrue(dispatchTouch(scrubber, time, MotionEvent.ACTION_MOVE, 350f, 180f))
+    assertTrue(commits.isEmpty())
+    assertTrue(dispatchTouch(scrubber, time, MotionEvent.ACTION_UP, 350f, 0f))
+    assertEquals(listOf(1_000L), commits)
+  }
+
+  @Test
+  fun draggingStopsFlingAndKeepsTheOldestDateBelowBanners() {
+    val scrubber = createScrubber(360, 600, 1_000L..9_000L)
+    val list = mockk<RecyclerView>(relaxed = true) {
+      every { computeVerticalScrollRange() } returns 1000
+      every { computeVerticalScrollExtent() } returns 100
+    }
+    scrubber.attachTo(list, 1_000L..9_000L)
+    scrubber.topInsetPx = 140
+    assertFalse(dispatchTouch(scrubber, 0, MotionEvent.ACTION_DOWN, 350f, 139f))
+    assertTrue(dispatchTouch(scrubber, 0, MotionEvent.ACTION_DOWN, 350f, scrubber.thumbCenterY()))
+    verify(exactly = 1) { list.stopScroll() }
+    draw(scrubber)
+    assertTrue(scrubber.thumbBounds.top >= 140f)
+    assertTrue(scrubber.bubbleBounds.top >= 140f)
+    scrubber.topInsetPx = 200
+    assertFalse(dispatchTouch(scrubber, 0, MotionEvent.ACTION_UP, 350f, 400f))
   }
 
   private fun createScrubber(
