@@ -746,8 +746,10 @@ public class ApplicationContext extends Application implements AppForegroundObse
           updateUnifiedPushStatus(false);
         }
       }
-    } else if (!fcmEnabled) {
+    } else if (!fcmEnabled || unifiedPushEnabled) {
       Log.i(TAG, "FCM preferred. Updating to use FCM.");
+      // Job submission is asynchronous. Keep startup retrying until the server confirms the token.
+      SignalStore.account().invalidateFcmToken();
       updateFcmStatus(true);
       updateUnifiedPushStatus(false);
     } else {
