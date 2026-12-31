@@ -58,7 +58,7 @@
 
     <string name="PermissionsHelp__contacts_title">Contacts</string>
     <string name="PermissionsHelp__contacts_summary">Optional · Finding people &amp; contact names</string>
-    <string name="PermissionsHelp__contacts_why">Finds people from your address book, shows saved contact names, lets you share contact cards, and supports limiting group additions to saved contacts.</string>
+    <string name="PermissionsHelp__contacts_why">Finds people from your address book, shows saved contact names, lets you share contact cards, and supports limiting group additions to saved contacts. Collie can also add message and call shortcuts to your Android contacts.</string>
     <string name="PermissionsHelp__contacts_when">Offered during registration, when browsing contacts, or when sharing a contact card. Collie works with usernames and phone numbers without it.</string>
 
     <string name="PermissionsHelp__media_title">Photos &amp; videos</string>

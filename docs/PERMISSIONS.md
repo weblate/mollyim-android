@@ -123,7 +123,7 @@ optionally during registration).
 ### 2.5 Third-party launcher badge permissions (`me.leolin:ShortcutBadger:1.1.22`)
 
 `DefaultMessageNotifier` calls `ShortcutBadger.applyCount` / `removeCount` to
-update unread-count badges on older vendor launchers. All **15** vendor badge
+update unread-count badges on older vendor launchers. All **16** vendor badge
 permissions below are merged transitively from `me.leolin:ShortcutBadger:1.1.22`
 (modern Android launchers use Notification Badges instead and ignore unused OEM
 permissions):
