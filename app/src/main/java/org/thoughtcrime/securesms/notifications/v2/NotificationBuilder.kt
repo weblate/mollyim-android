@@ -188,6 +188,9 @@ sealed class NotificationBuilder(protected val context: Context) {
   }
 
   companion object {
+    /** Actions may target only messages in the rendered window. */
+    internal const val MAX_DISPLAYED_MESSAGES = 25
+
     fun create(context: Context): NotificationBuilder {
       return NotificationBuilderCompat(context)
     }
@@ -199,9 +202,6 @@ sealed class NotificationBuilder(protected val context: Context) {
   private class NotificationBuilderCompat(context: Context) : NotificationBuilder(context) {
     companion object {
       private const val BIG_PICTURE_DIMEN = 500
-
-      /** Cap on messages rendered into a single notification. */
-      private const val MAX_DISPLAYED_MESSAGES = 25
     }
 
     val builder: NotificationCompat.Builder = NotificationCompat.Builder(context, NotificationChannels.getInstance().messagesChannel)
@@ -215,9 +215,9 @@ sealed class NotificationBuilder(protected val context: Context) {
         extender.addAction(markAsReadAction)
       }
 
-      if (conversation.mostRecentNotification.canReply(context)) {
+      if (org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceActions.canAddReplyAction(conversation.mostRecentNotification.canReply(context))) {
         val quickReply: PendingIntent? = conversation.getQuickReplyIntent(context)
-        val remoteReply: PendingIntent? = conversation.getRemoteReplyIntent(context, replyMethod)
+        val remoteReply: PendingIntent? = org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceActions.remoteReplyPendingIntent(context, conversation, replyMethod)
 
         val actionName: String = context.getString(R.string.MessageNotifier_reply)
         val label: String = context.getString(replyMethod.toLongDescription())
@@ -255,7 +255,7 @@ sealed class NotificationBuilder(protected val context: Context) {
     }
 
     private fun buildMarkAsReadAction(conversation: NotificationConversation): NotificationCompat.Action? {
-      val markAsRead: PendingIntent = conversation.getMarkAsReadIntent(context) ?: return null
+      val markAsRead: PendingIntent = org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceActions.markAsReadPendingIntent(context, conversation) ?: return null
 
       return NotificationCompat.Action.Builder(CoreUiR.drawable.symbol_check_24, context.getString(R.string.MessageNotifier_mark_read), markAsRead)
         .setSemanticAction(NotificationCompat.Action.SEMANTIC_ACTION_MARK_AS_READ)
@@ -264,7 +264,7 @@ sealed class NotificationBuilder(protected val context: Context) {
     }
 
     override fun addMarkAsReadActionActual(state: NotificationState) {
-      val markAsRead: PendingIntent? = state.getMarkAsReadIntent(context)
+      val markAsRead: PendingIntent? = org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceActions.summaryMarkAsReadPendingIntent(context, state)
 
       if (markAsRead != null) {
         val markAllAsReadAction = NotificationCompat.Action(CoreUiR.drawable.symbol_check_24, context.getString(R.string.MessageNotifier_mark_all_as_read), markAsRead)
@@ -501,7 +501,7 @@ sealed class NotificationBuilder(protected val context: Context) {
     }
 
     override fun build(): Notification {
-      return builder.build()
+      return org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBatch.finalizeNotification(builder)
     }
 
     override fun addPersonActual(recipient: Recipient) {

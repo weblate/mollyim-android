@@ -79,7 +79,11 @@ public class RemoteReplyReceiver extends ExportedBroadcastReceiver {
         try {
           long threadId;
 
-          Recipient               recipient     = Recipient.resolved(recipientId);
+          org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceActions.Reply access = null;
+          if (org.thoughtcrime.securesms.flags.CollieFlags.INSTANCE.getAndroidAuto()) {
+            access = org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceActions.prepareReply(context, intent, recipientId, groupStoryId);
+            if (access == null) return;
+          }
           String                  body          = responseText.toString();
           ParentStoryId           parentStoryId = groupStoryId != Long.MIN_VALUE ? ParentStoryId.deserialize(groupStoryId) : null;
           MessageUtil.SplitResult splitMessage  = MessageUtil.getSplitMessage(context, body);
@@ -89,6 +93,9 @@ public class RemoteReplyReceiver extends ExportedBroadcastReceiver {
             slideDeck = new SlideDeck();
             slideDeck.addSlide(splitMessage.getTextSlide().get());
           }
+
+          Recipient recipient = Recipient.resolved(recipientId);
+          if (access != null && !access.authorizeSend(context, recipient)) return;
 
           switch (replyMethod) {
             case SecureMessage:
@@ -109,10 +116,11 @@ public class RemoteReplyReceiver extends ExportedBroadcastReceiver {
                          .addStickyThread(new ConversationId(threadId, groupStoryId != Long.MIN_VALUE ? groupStoryId : null),
                                                   intent.getLongExtra(EARLIEST_TIMESTAMP, System.currentTimeMillis()));
 
-          List<MarkedMessageInfo> messageIds = SignalDatabase.threads().setRead(threadId);
+          List<MarkedMessageInfo> messageIds = access == null ? SignalDatabase.threads().setRead(threadId)
+                                                              : access.markReadAfterSend(context, threadId);
 
           AppDependencies.getMessageNotifier().updateNotification(context);
-          MarkReadReceiver.process(messageIds);
+          MarkReadReceiver.process(messageIds, access == null);
 
           Log.i(TAG, "Enqueued a reply for thread " + threadId + ".");
         } finally {

@@ -20,6 +20,7 @@ import org.signal.core.util.logging.Log
 import org.signal.storage.keyvalue.PlainTextKeyValueStore
 import org.thoughtcrime.securesms.crypto.MasterSecretUtil
 import org.thoughtcrime.securesms.flags.CollieFlags
+import org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBridge
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.service.KeyCachingService
 import org.unifiedpush.android.connector.data.PushMessage
@@ -549,6 +550,7 @@ object RemoteRecoveryHandler {
   }
 
   internal fun clearApplicationUserData(context: Context): Boolean {
+    ConnectedDeviceNotificationBridge.onEraseAuthorized(context)
     val activityManager = ContextCompat.getSystemService(context, ActivityManager::class.java)
     return activityManager != null && activityManager.clearApplicationUserData()
   }
