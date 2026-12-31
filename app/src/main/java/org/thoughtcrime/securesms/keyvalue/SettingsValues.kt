@@ -77,6 +77,7 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
     const val MESSAGE_IN_CHAT_SOUNDS_ENABLED = "settings.message.in.chats.sounds.enabled"
     const val MESSAGE_REPEAT_ALERTS = "settings.message.repeat.alerts"
     const val MESSAGE_NOTIFICATION_PRIVACY = "settings.message.notification.privacy"
+    internal const val DEFAULT_MESSAGE_NOTIFICATION_PRIVACY = "none"
     const val REDACT_NOTIFICATION_MENTIONS = "collie.notifications.redact_mentions_in_message_only"
     const val MESSAGE_NOTIFICATION_REACTION = "settings.message.notification.reaction"
     const val MESSAGE_NOTIFICATION_MUTED_CALLS = "settings.message.notifications.muted.call"
@@ -147,9 +148,6 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
   }
 
   public override fun onFirstEverAppLaunch() {
-    if (!store.containsKey(MESSAGE_NOTIFICATION_PRIVACY)) {
-      messageNotificationsPrivacy = NotificationPrivacyPreference("all")
-    }
     if (!store.containsKey(LINK_PREVIEWS)) {
       isLinkPreviewsEnabled = true
     }
@@ -229,7 +227,7 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
     get() {
       val preset = KeepMessagesDuration.fromId(getInteger(KEEP_MESSAGES_DURATION, 0))
       val customDays = getInteger(KEEP_MESSAGES_CUSTOM_DAYS, 0)
-      return if (preset == KeepMessagesDuration.FOREVER && customDays > 0) KeepMessagesDuration.Custom(customDays) else preset
+      return if (preset == KeepMessagesDuration.FOREVER && KeepMessagesDuration.isValidCustomDays(customDays)) KeepMessagesDuration.Custom(customDays) else preset
     }
     set(value) {
       // Older versions only understand preset IDs. On restore, let them keep messages indefinitely.
@@ -518,7 +516,7 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
 
   var messageNotificationsPrivacy: NotificationPrivacyPreference
     get() {
-      val raw = getString(MESSAGE_NOTIFICATION_PRIVACY, "none")
+      val raw = getString(MESSAGE_NOTIFICATION_PRIVACY, DEFAULT_MESSAGE_NOTIFICATION_PRIVACY)
       val effective = if (raw == "message" && !CollieFlags.notificationMessageOnly) "none" else raw
       return NotificationPrivacyPreference(effective)
     }

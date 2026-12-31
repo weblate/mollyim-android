@@ -69,6 +69,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.thoughtcrime.securesms.R
 import org.thoughtcrime.securesms.conversation.v2.data.ConversationTextFilters
+import java.util.Locale
 import org.signal.core.ui.R as CoreUiR
 
 @VisibleForTesting
@@ -139,7 +140,8 @@ internal fun TextFiltersSheetContent(
       duplicateNotice = false
       return
     }
-    val additions = parsedDraft.filterNot { it in activeRules }
+    val activeKeys = activeRules.mapTo(HashSet()) { it.lowercase(Locale.ROOT) }
+    val additions = parsedDraft.filterNot { it.lowercase(Locale.ROOT) in activeKeys }
     if (additions.isEmpty()) {
       duplicateNotice = true
       return

@@ -46,6 +46,7 @@ import org.signal.core.ui.compose.SignalIcons
 import org.signal.core.ui.compose.SignalPreviewWrapper
 import org.signal.core.ui.compose.requestFocusWhenReady
 import org.signal.core.ui.R as CoreUiR
+import java.text.NumberFormat
 
 @VisibleForTesting
 object KeepMessagesSettingsTestTags {
@@ -126,8 +127,14 @@ fun KeepMessagesSettingsScreen(
 @Composable
 private fun CustomDurationDialog(currentDays: Int?, onDismiss: () -> Unit, onApply: (Int) -> Unit) {
   var input by rememberSaveable { mutableStateOf(currentDays?.toString().orEmpty()) }
-  val days = input.toIntOrNull()?.takeIf { it > 0 }
+  val parsedLong = input.toLongOrNull()
+  val days = parsedLong?.takeIf { it in 1L..KeepMessagesDuration.MAX_CUSTOM_DAYS.toLong() }?.toInt()
+  val tooLarge = input.isNotEmpty() && days == null && (
+    (parsedLong != null && parsedLong > KeepMessagesDuration.MAX_CUSTOM_DAYS) ||
+      (parsedLong == null && input.all { it.isDigit() })
+    )
   val invalidInput = input.isNotEmpty() && days == null
+  val formattedMaxDays = remember { NumberFormat.getInstance().format(KeepMessagesDuration.MAX_CUSTOM_DAYS) }
   val focusRequester = remember { FocusRequester() }
 
   AlertDialog(
@@ -146,7 +153,10 @@ private fun CustomDurationDialog(currentDays: Int?, onDismiss: () -> Unit, onApp
         singleLine = true,
         isError = invalidInput,
         supportingText = {
-          if (invalidInput) Text(stringResource(R.string.preferences_storage__invalid_retention_days))
+          when {
+            tooLarge -> Text(stringResource(R.string.preferences_storage__retention_days_too_large, formattedMaxDays))
+            invalidInput -> Text(stringResource(R.string.preferences_storage__invalid_retention_days))
+          }
         },
         modifier = Modifier.focusRequester(focusRequester)
       )

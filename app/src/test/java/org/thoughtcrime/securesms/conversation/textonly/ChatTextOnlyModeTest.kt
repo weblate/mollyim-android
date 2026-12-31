@@ -42,7 +42,7 @@ class ChatTextOnlyModeTest {
   }
 
   @Test
-  fun `disabled globally when TrailBlazer Beta flag is off`() {
+  fun `disabled globally when the feature flag is off`() {
     every { CollieFlags.textOnlyMode } returns false
 
     assertFalse(ChatTextOnlyMode.isAvailable())

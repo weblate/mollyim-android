@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="UsernameEditScreen__random_characters">Tilfeldige tegn</string>
+    <string name="UsernameEditScreen__words_and_digits">Ord og sifre</string>
     <string name="UsernameEditScreen__generated_announcement">Generert kallenavn %1$s</string>
 </resources>

@@ -54,7 +54,7 @@ class ManageStorageSettingsRepository(
       val keepMessagesDuration = SignalStore.settings.keepMessagesDuration
 
       val trimBeforeDate = if (keepMessagesDuration != KeepMessagesDuration.FOREVER) {
-        System.currentTimeMillis() - keepMessagesDuration.duration
+        keepMessagesDuration.trimBeforeDate(System.currentTimeMillis())
       } else {
         ThreadTable.NO_TRIM_BEFORE_DATE_SET
       }

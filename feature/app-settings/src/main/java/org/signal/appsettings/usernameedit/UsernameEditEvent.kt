@@ -19,7 +19,10 @@ sealed interface UsernameEditEvent {
   }
 
   /** The user asked for a randomly generated nickname. */
-  data object GenerateNicknameClicked : UsernameEditEvent
+  enum class GenerateNicknameClicked : UsernameEditEvent {
+    RANDOM_CHARACTERS,
+    WORDS_AND_DIGITS
+  }
 
   /** The user edited the digits after the dot. */
   data class DiscriminatorChanged(val discriminator: String) : UsernameEditEvent {

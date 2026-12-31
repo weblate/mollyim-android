@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="UsernameEditScreen__random_characters">תווים אקראיים</string>
+    <string name="UsernameEditScreen__words_and_digits">מילים וספרות</string>
     <string name="UsernameEditScreen__generated_announcement">כינוי שנוצר: %1$s</string>
 </resources>

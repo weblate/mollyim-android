@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="BarkupQr__instructions">I Collie Pack, oscail Cúltacaí criptithe. Scan an cód ar do ríomhaire nó greamaigh cód péireála. Ná ceangail ach le ríomhaire a bhfuil muinín agat as.</string>
+    <string name="BarkupQr__instructions">In Collie Pack, oscail “Forbhreathnú” agus aimsigh Collie Barkup. Roghnaigh “Cumasaigh cúltacaí gutháin” más gá, ansin “Péireáil guthán”. Scan an cód ar do ríomhaire nó greamaigh cód péireála. Ná ceangail ach le ríomhaire a bhfuil muinín agat as.</string>
     <string name="BarkupQr__scan">Scan cód QR</string>
     <string name="BarkupQr__stop">Dún an ceamara</string>
     <string name="BarkupQr__camera">Ceadaigh rochtain ar an gceamara chun cód a scanadh, nó greamaigh an cód thíos.</string>

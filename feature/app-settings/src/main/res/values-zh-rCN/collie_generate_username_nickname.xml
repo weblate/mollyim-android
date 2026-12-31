@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="UsernameEditScreen__random_characters">随机字符</string>
+    <string name="UsernameEditScreen__words_and_digits">单词和数字</string>
     <string name="UsernameEditScreen__generated_announcement">已生成昵称 %1$s</string>
 </resources>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="BarkupQr__instructions">Collie Pack ਵਿੱਚ, ਇਨਕ੍ਰਿਪਟਡ ਬੈਕਅੱਪ ਖੋਲ੍ਹੋ। ਆਪਣੇ ਕੰਪਿਊਟਰ \'ਤੇ ਕੋਡ ਸਕੈਨ ਕਰੋ ਜਾਂ ਪੇਅਰਿੰਗ ਕੋਡ ਪੇਸਟ ਕਰੋ। ਸਿਰਫ਼ ਭਰੋਸੇਯੋਗ ਕੰਪਿਊਟਰ ਨਾਲ ਹੀ ਕਨੈਕਟ ਕਰੋ।</string>
+    <string name="BarkupQr__instructions">Collie Pack ਵਿੱਚ “ਸਾਰ” ਖੋਲ੍ਹੋ ਅਤੇ Collie Barkup ਲੱਭੋ। ਲੋੜ ਪੈਣ ਉੱਤੇ “ਫ਼ੋਨ ਬੈਕਅੱਪ ਚਾਲੂ ਕਰੋ” ਚੁਣੋ, ਫਿਰ “ਫ਼ੋਨ ਪੇਅਰ ਕਰੋ” ਚੁਣੋ। ਆਪਣੇ ਕੰਪਿਊਟਰ \'ਤੇ ਕੋਡ ਸਕੈਨ ਕਰੋ ਜਾਂ ਪੇਅਰਿੰਗ ਕੋਡ ਪੇਸਟ ਕਰੋ। ਸਿਰਫ਼ ਭਰੋਸੇਯੋਗ ਕੰਪਿਊਟਰ ਨਾਲ ਹੀ ਕਨੈਕਟ ਕਰੋ।</string>
     <string name="BarkupQr__scan">QR ਕੋਡ ਸਕੈਨ ਕਰੋ</string>
     <string name="BarkupQr__stop">ਕੈਮਰਾ ਬੰਦ ਕਰੋ</string>
     <string name="BarkupQr__camera">ਕੋਡ ਸਕੈਨ ਕਰਨ ਲਈ ਕੈਮਰੇ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ, ਜਾਂ ਹੇਠਾਂ ਪੇਅਰਿੰਗ ਕੋਡ ਪੇਸਟ ਕਰੋ।</string>

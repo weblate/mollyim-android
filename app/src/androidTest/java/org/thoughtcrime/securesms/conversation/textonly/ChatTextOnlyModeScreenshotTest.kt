@@ -34,7 +34,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
-import org.junit.Assume.assumeTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -45,7 +44,6 @@ import org.thoughtcrime.securesms.components.settings.conversation.ConversationS
 import org.thoughtcrime.securesms.components.settings.conversation.shared.ChatTextOnlyModeRowTestTags
 import org.thoughtcrime.securesms.conversation.ConversationIntents
 import org.thoughtcrime.securesms.database.SignalDatabase
-import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.profiles.ProfileName
 import org.thoughtcrime.securesms.recipients.Recipient
@@ -66,7 +64,7 @@ class ChatTextOnlyModeScreenshotTest {
   val animations = DisableAnimationsRule()
 
   @get:Rule(order = 1)
-  val harness = SignalActivityRule(othersCount = 1, createGroup = false, networkEnabled = false)
+  val harness = SignalActivityRule(othersCount = 2, createGroup = false, networkEnabled = false)
 
   @get:Rule(order = 2)
   val compose = createEmptyComposeRule()
@@ -76,8 +74,6 @@ class ChatTextOnlyModeScreenshotTest {
 
   @Test
   fun toggleTextOnlyModeInSettingsAndRestrictConversationComposer() {
-    assumeTrue("Requires TrailBlazer Beta textOnlyMode flag", CollieFlags.textOnlyMode)
-
     val contact = Recipient.resolved(harness.others.first())
     val previousScreenSecurity = SignalStore.settings.isScreenSecurityEnabled
     val previousAutoLock = ScreenLockController.autoLock
@@ -88,7 +84,6 @@ class ChatTextOnlyModeScreenshotTest {
       SignalStore.settings.isScreenSecurityEnabled = false
       ScreenLockController.enableAutoLock(false)
       ScreenLockController.lockScreenAtStart = false
-      ChatTextOnlyMode.setEnabled(contact.id.toLong(), false)
       SignalDatabase.recipients.setProfileName(contact.id, ProfileName.fromParts("Jordan", ""))
 
       val sectionTitle = context.getString(R.string.ConversationSettings__collie_section_title)
@@ -109,6 +104,7 @@ class ChatTextOnlyModeScreenshotTest {
         compose.onNodeWithTag(ChatTextOnlyModeRowTestTags.ROW).performClick()
         compose.waitForIdle()
         assertTrue(ChatTextOnlyMode.isEnabled(contact.id))
+        assertFalse(ChatTextOnlyMode.isEnabled(harness.others.last()))
         capture(scenario, "02-settings-text-only-on.png")
       }
 

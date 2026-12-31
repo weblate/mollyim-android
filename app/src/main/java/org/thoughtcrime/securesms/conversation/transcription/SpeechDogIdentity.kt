@@ -137,6 +137,9 @@ internal open class SpeechDogIdentity(
     if (info.packageName != PACKAGE || app.packageName != PACKAGE || !app.enabled || (app.flags and ApplicationInfo.FLAG_INSTALLED) == 0) {
       return SpeechDogInstallStatus.NotInstalled
     }
+    if (!app.splitSourceDirs.isNullOrEmpty() || !info.splitNames.isNullOrEmpty()) {
+      return SpeechDogInstallStatus.NotInstalled
+    }
     if (runCatching { packageManager.getPackagesForUid(app.uid) }.getOrNull()?.singleOrNull() != PACKAGE) {
       return SpeechDogInstallStatus.NotInstalled
     }
@@ -147,13 +150,16 @@ internal open class SpeechDogIdentity(
       ?: return SpeechDogInstallStatus.NotInstalled
     val certSha256 = sha256(currentSigner.toByteArray())
 
-    val revoked = policy.isRevoked(certSha256) || policy.revokedSigners.any { hasSigningCertificate(PACKAGE, it) }
+    val revoked = policy.isRevoked(certSha256) || policy.revokedSigners.any {
+      hasSigningCertificate(PACKAGE, it) ?: return SpeechDogInstallStatus.NotInstalled
+    }
     if (revoked) {
       approvalStore.clear(PACKAGE)
       return SpeechDogInstallStatus.WrongKey(PACKAGE, certSha256, info.firstInstallTime, revoked = true)
     }
 
     val officialMatch = hasSigningCertificate(PACKAGE, policy.signer)
+      ?: return SpeechDogInstallStatus.NotInstalled
     if (officialMatch) {
       // Never retain an unofficial approval once an official Collie copy is present.
       approvalStore.clear(PACKAGE)
@@ -179,11 +185,13 @@ internal open class SpeechDogIdentity(
 
   fun launchIntent(): Intent? = runCatching { packageManager.getLaunchIntentForPackage(PACKAGE) }.getOrNull()
 
-  private fun hasSigningCertificate(packageName: String, sha256Hex: String): Boolean {
-    val digest = hexToBytes(sha256Hex) ?: return false
-    return runCatching {
+  private fun hasSigningCertificate(packageName: String, sha256Hex: String): Boolean? {
+    val digest = hexToBytes(sha256Hex) ?: return null
+    return try {
       packageManager.hasSigningCertificate(packageName, digest, PackageManager.CERT_INPUT_SHA256)
-    }.getOrDefault(false)
+    } catch (_: RuntimeException) {
+      null
+    }
   }
 
   private fun resolveTranscribeService(uid: Int): ComponentName? {

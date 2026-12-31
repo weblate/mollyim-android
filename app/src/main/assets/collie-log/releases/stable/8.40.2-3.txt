@@ -1,0 +1,55 @@
+version: 8.40.2-3
+date: 2026-12-27
+tag: v8.40.2-3
+
+topic: setup
+pr: 673
+New installs hide names and messages in notifications until you choose what to show.
+
+topic: push
+pr: 680
+Fix missed notifications when switching from UnifiedPush back to Google push notifications.
+
+topic: privacy
+pr: 681
+Open InviZible from SOCKS5 settings when the F-Droid version is installed.
+
+topic: privacy
+pr: 679
+Choose text-only mode per chat on this device. Collie asks before opening media.
+
+topic: security
+pr: 639
+Pause the inactivity lock during active calls.
+
+topic: security
+pr: 637
+Prompt for unlock again if Android drops the passphrase key.
+
+topic: settings
+pr: 676
+Keep Notifications scrolling smoothly while loading ringtone names.
+
+topic: settings
+pr: 665
+Fix opening Calls after returning from Notifications.
+
+topic: look
+pr: 678
+Keep the scroll position steady when switching color presets.
+
+topic: look
+pr: 677
+Reuse custom colors when reopening Appearance settings.
+
+topic: look
+pr: 649
+Make phone number discoverability settings easier to read in dark mode.
+
+topic: fixes
+pr: 666
+Keep the configured SOCKS port when Orbot sends status updates.
+
+topic: fixes
+pr: 659
+Recognize newer Orbot installations.

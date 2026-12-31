@@ -90,6 +90,39 @@ class TextFiltersSheetTest {
   }
 
   @Test
+  fun `adding differently cased duplicate triggers duplicate notice and preserves first-seen casing`() {
+    var saved = ""
+    composeTestRule.setContent {
+      SignalTheme {
+        TextFiltersSheetContent(
+          initialRules = "Spoiler\nspoiler",
+          onSave = { saved = it },
+          onDismiss = {}
+        )
+      }
+    }
+
+    composeTestRule.onNodeWithTag(TextFiltersSheetTestTags.chip("Spoiler")).assertIsDisplayed()
+    composeTestRule.onNodeWithTag(TextFiltersSheetTestTags.chip("spoiler")).assertDoesNotExist()
+
+    composeTestRule.onNodeWithTag(TextFiltersSheetTestTags.INPUT).performTextInput("spoiler")
+    composeTestRule.onNodeWithTag(TextFiltersSheetTestTags.ADD_BUTTON).performClick()
+    composeTestRule.onNodeWithTag(TextFiltersSheetTestTags.DUPLICATE_NOTICE).assertIsDisplayed()
+
+    composeTestRule.onNodeWithTag(TextFiltersSheetTestTags.INPUT).performTextReplacement("SPOILER")
+    composeTestRule.onNodeWithTag(TextFiltersSheetTestTags.ADD_BUTTON).performClick()
+    composeTestRule.onNodeWithTag(TextFiltersSheetTestTags.DUPLICATE_NOTICE).assertIsDisplayed()
+
+    composeTestRule.onNodeWithTag(TextFiltersSheetTestTags.INPUT).performTextReplacement("Match")
+    composeTestRule.onNodeWithTag(TextFiltersSheetTestTags.ADD_BUTTON).performClick()
+    composeTestRule.onNodeWithTag(TextFiltersSheetTestTags.DUPLICATE_NOTICE).assertDoesNotExist()
+    composeTestRule.onNodeWithTag(TextFiltersSheetTestTags.chip("Match")).assertIsDisplayed()
+
+    composeTestRule.onNodeWithTag(TextFiltersSheetTestTags.SAVE_BUTTON).performClick()
+    assertEquals("Spoiler\nMatch", saved)
+  }
+
+  @Test
   fun `chips expose TalkBack remove description and 48dp touch targets and remove on click`() {
     var saved = ""
     composeTestRule.setContent {

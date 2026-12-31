@@ -17,6 +17,7 @@ import org.signal.core.util.AccessibilityUtil;
 import org.signal.core.util.ServiceUtil;
 import org.thoughtcrime.securesms.flags.CollieFlags;
 import org.thoughtcrime.securesms.keyvalue.SignalStore;
+import org.thoughtcrime.securesms.util.ChatSwipeGesture;
 
 import java.util.Objects;
 
@@ -31,6 +32,7 @@ public class ConversationItemSwipeCallback extends ItemTouchHelper.SimpleCallbac
   private float   latestDownX;
   private float   latestDownY;
 
+  private final ChatSwipeGesture              swipeGesture = new ChatSwipeGesture();
   private final SwipeAvailabilityProvider     swipeAvailabilityProvider;
   private final ConversationItemTouchListener itemTouchListener;
   private final OnSwipeListener               onSwipeListener;
@@ -48,6 +50,9 @@ public class ConversationItemSwipeCallback extends ItemTouchHelper.SimpleCallbac
 
   public void attachToRecyclerView(@NonNull RecyclerView recyclerView) {
     recyclerView.addOnItemTouchListener(itemTouchListener);
+    if (CollieFlags.INSTANCE.getConfigurableReplySwipe()) {
+      recyclerView.addOnItemTouchListener(swipeGesture);
+    }
     new ItemTouchHelper(this).attachToRecyclerView(recyclerView);
   }
 
@@ -69,7 +74,7 @@ public class ConversationItemSwipeCallback extends ItemTouchHelper.SimpleCallbac
   {
     if (cannotSwipeViewHolder(viewHolder)) return 0;
     boolean towardStart = CollieFlags.INSTANCE.getConfigurableReplySwipe() && SignalStore.settings().getSwipeToReplyTowardStart();
-    return towardStart ? ItemTouchHelper.START : ItemTouchHelper.END;
+    return swipeGesture.replyDirections(towardStart);
   }
 
   @Override

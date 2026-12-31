@@ -153,11 +153,11 @@ class SpeechDogIdentityTest {
   }
 
   @Test
-  fun `official signer verifies via hasSigningCertificate and allows split APKs`() {
+  fun `official signer verifies monolithic APK via hasSigningCertificate`() {
     val ctx = mockContext(
       versionCode = 10L,
-      splitSourceDirs = arrayOf("/data/app/split_config.arm64_v8a.apk"),
-      splitNames = arrayOf("config.arm64_v8a")
+      splitSourceDirs = emptyArray(),
+      splitNames = emptyArray()
     )
     val status = identity(ctx, SpeechDogPolicy(officialHex, minimumVersion = 10L)).status()
     assertEquals(
@@ -168,6 +168,21 @@ class SpeechDogIdentityTest {
       ),
       status
     )
+  }
+
+  @Test
+  fun `split APKs are rejected as NotInstalled`() {
+    val splitDirOnly = mockContext(splitSourceDirs = arrayOf("/data/app/split_config.arm64_v8a.apk"))
+    assertEquals(SpeechDogInstallStatus.NotInstalled, identity(splitDirOnly).status())
+
+    val splitNameOnly = mockContext(splitNames = arrayOf("config.arm64_v8a"))
+    assertEquals(SpeechDogInstallStatus.NotInstalled, identity(splitNameOnly).status())
+
+    val bothSplits = mockContext(
+      splitSourceDirs = arrayOf("/data/app/split_config.arm64_v8a.apk"),
+      splitNames = arrayOf("config.arm64_v8a")
+    )
+    assertEquals(SpeechDogInstallStatus.NotInstalled, identity(bothSplits).status())
   }
 
   @Test
@@ -318,6 +333,52 @@ class SpeechDogIdentityTest {
     val throwingComponentCtx = mockContext()
     every { throwingComponentCtx.packageManager.getComponentEnabledSetting(any()) } throws IllegalArgumentException("missing component")
     assertEquals(SpeechDogInstallStatus.NotInstalled, identity(throwingComponentCtx).status())
+  }
+
+  @Test
+  fun `hasSigningCertificate runtime exceptions fail closed as NotInstalled`() {
+    val officialDigest = SpeechDogIdentity.hexToBytes(officialHex)!!
+    val revokedDigest = SpeechDogIdentity.hexToBytes(revokedHex)!!
+    val policy = SpeechDogPolicy(officialHex, revokedSigners = setOf(revokedHex))
+
+    val throwingOfficialCtx = mockContext(signerBytes = officialBytes, hasOfficialCert = true)
+    every {
+      throwingOfficialCtx.packageManager.hasSigningCertificate(
+        SpeechDogIdentity.PACKAGE,
+        match<ByteArray> { it.contentEquals(officialDigest) },
+        PackageManager.CERT_INPUT_SHA256
+      )
+    } throws RuntimeException("binder died")
+    assertEquals(SpeechDogInstallStatus.NotInstalled, identity(throwingOfficialCtx, policy).status())
+
+    assertTrue(approvalStore.approve(SpeechDogIdentity.PACKAGE, unofficialHex, 111_000L))
+    val throwingOfficialWithApprovalCtx = mockContext(
+      firstInstallTime = 111_000L,
+      signerBytes = unofficialBytes,
+      hasOfficialCert = false
+    )
+    every {
+      throwingOfficialWithApprovalCtx.packageManager.hasSigningCertificate(
+        SpeechDogIdentity.PACKAGE,
+        match<ByteArray> { it.contentEquals(officialDigest) },
+        PackageManager.CERT_INPUT_SHA256
+      )
+    } throws RuntimeException("binder died")
+    assertEquals(SpeechDogInstallStatus.NotInstalled, identity(throwingOfficialWithApprovalCtx, policy).status())
+
+    val throwingRevokedCtx = mockContext(
+      firstInstallTime = 111_000L,
+      signerBytes = unofficialBytes,
+      hasOfficialCert = false
+    )
+    every {
+      throwingRevokedCtx.packageManager.hasSigningCertificate(
+        SpeechDogIdentity.PACKAGE,
+        match<ByteArray> { it.contentEquals(revokedDigest) },
+        PackageManager.CERT_INPUT_SHA256
+      )
+    } throws RuntimeException("binder died")
+    assertEquals(SpeechDogInstallStatus.NotInstalled, identity(throwingRevokedCtx, policy).status())
   }
 
   @Test

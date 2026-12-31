@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="BarkupQr__instructions">ב־Collie Pack, יש לפתוח את גיבויים מוצפנים. אפשר לסרוק את הקוד במחשב שלך או להדביק קוד צימוד. יש להתחבר רק למחשב מהימן.</string>
+    <string name="BarkupQr__instructions">ב־Collie Pack, פתחו את ״סקירה״ וחפשו את Collie Barkup. במידת הצורך בחרו ״הפעלת גיבויים לטלפון״, ואז ״צימוד טלפון״. אפשר לסרוק את הקוד במחשב שלך או להדביק קוד צימוד. יש להתחבר רק למחשב מהימן.</string>
     <string name="BarkupQr__scan">סריקת קוד QR</string>
     <string name="BarkupQr__stop">סגירת מצלמה</string>
     <string name="BarkupQr__camera">יש לאפשר גישה למצלמה כדי לסרוק קוד, או להדביק את הקוד למטה.</string>

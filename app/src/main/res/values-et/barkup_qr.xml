@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="BarkupQr__instructions">Ava Collie Packis jaotis Krüptitud varukoopiad. Skanni arvutis olev kood või kleebi sidumiskood. Ühenda ainult usaldusväärse arvutiga.</string>
+    <string name="BarkupQr__instructions">Ava Collie Packis „Ülevaade“ ja leia Collie Barkup. Vajaduse korral vali „Luba telefoni varukoopiad“ ja seejärel „Seo telefon“. Skanni arvutis olev kood või kleebi sidumiskood. Ühenda ainult usaldusväärse arvutiga.</string>
     <string name="BarkupQr__scan">Skanni QR-kood</string>
     <string name="BarkupQr__stop">Sulge kaamera</string>
     <string name="BarkupQr__camera">Luba kaamerale juurdepääs, et koodi skannida, või kleebi kood allpool.</string>

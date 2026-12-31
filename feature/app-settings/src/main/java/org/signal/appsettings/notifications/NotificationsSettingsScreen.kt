@@ -8,8 +8,12 @@ package org.signal.appsettings.notifications
 import androidx.annotation.VisibleForTesting
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -69,7 +73,13 @@ object NotificationsSettingsTestTags {
 fun NotificationsSettingsScreen(
   state: NotificationsSettingsState,
   onEvent: (NotificationsSettingsEvent) -> Unit,
-  modifier: Modifier = Modifier
+  modifier: Modifier = Modifier,
+  listState: LazyListState = rememberLazyListState(),
+  contentPadding: PaddingValues = PaddingValues(),
+  privacyContent: (LazyListScope.() -> Unit)? = null,
+  reactionRowContent: (@Composable () -> Unit)? = null,
+  beforeResetContent: (LazyListScope.() -> Unit)? = null,
+  afterResetContent: (LazyListScope.() -> Unit)? = null
 ) {
   LifecycleResumeEffect(Unit) {
     onEvent(NotificationsSettingsEvent.ScreenResumed)
@@ -95,6 +105,8 @@ fun NotificationsSettingsScreen(
   ) { paddingValues ->
     AppSettingsLazyColumn(
       scaffoldPadding = paddingValues,
+      contentPadding = contentPadding,
+      state = listState,
       modifier = Modifier.testTag(NotificationsSettingsTestTags.SCROLLER)
     ) {
       if (!messages.canEnableNotifications) {
@@ -117,7 +129,7 @@ fun NotificationsSettingsScreen(
         )
       }
 
-      item {
+      privacyContent?.invoke(this) ?: item {
         Rows.RadioListRow(
           text = stringResource(R.string.preferences_notifications__show),
           labels = stringArrayResource(R.array.pref_notification_privacy_entries),
@@ -140,7 +152,7 @@ fun NotificationsSettingsScreen(
       }
 
       item {
-        Rows.ToggleRow(
+        reactionRowContent?.invoke() ?: Rows.ToggleRow(
           text = stringResource(R.string.preferences_notifications__reaction),
           label = stringResource(R.string.preferences_notifications__notify_reaction),
           enabled = messages.canEnableNotifications,
@@ -362,6 +374,8 @@ fun NotificationsSettingsScreen(
         Dividers.Default()
       }
 
+      beforeResetContent?.invoke(this)
+
       item {
         Rows.TextRow(
           text = stringResource(R.string.NotificationsSettingsFragment__reset),
@@ -370,6 +384,8 @@ fun NotificationsSettingsScreen(
           modifier = Modifier.testTag(NotificationsSettingsTestTags.ROW_RESET)
         )
       }
+
+      afterResetContent?.invoke(this)
     }
   }
 
