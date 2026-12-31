@@ -263,10 +263,16 @@ class AccountStorageBrokerTest {
     }
     assertTrue(entered.await(10, SECONDS))
 
-    // Fence admission, then start drain while the already-admitted operation is in flight.
+    // Fence admission, then restore admission so drain proves handle revocation and waits for in-flight work.
     admitted = false
     assertThrows(IllegalStateException::class.java) { broker.withSecret(handle) {} }
+    admitted = true
     val drainFuture = pool.submit { broker.drain(handle) }
+    val deadline = System.nanoTime() + SECONDS.toNanos(5)
+    while (runCatching { broker.withSecret(handle) {} }.isSuccess) {
+      check(System.nanoTime() < deadline)
+      Thread.yield()
+    }
     assertFalse(drainFuture.isDone)
 
     releaseOp.countDown()

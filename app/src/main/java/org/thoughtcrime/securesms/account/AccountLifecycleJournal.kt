@@ -405,8 +405,13 @@ internal class AccountLifecycleJournal private constructor(
     if (v1 == null || v2 == null) {
       return snapshot.copy(inspected = inspected.overall, sourceExternal = emptyMap())
     }
+    val effectiveV1 = if (snapshot.revisions[Source.V1]?.status == RecoveryStatus.PENDING && v1 != RecoveryStatus.PENDING) {
+      RecoveryStatus.RECOVERY_REQUIRED
+    } else {
+      v1
+    }
     val nextSourceExternal = buildMap {
-      for ((source, observed) in listOf(Source.V1 to v1, Source.V2 to v2)) {
+      for ((source, observed) in listOf(Source.V1 to effectiveV1, Source.V2 to v2)) {
         if (observed == RecoveryStatus.CLEAR) continue
         val revStatus = snapshot.revisions[source]?.status
         // If the published revision already tracks this exact status, do not duplicate it as an
@@ -416,8 +421,13 @@ internal class AccountLifecycleJournal private constructor(
         }
       }
     }
-    val combinedSources = combineStatus(v1, v2)
-    val external = if (inspected.overall == combinedSources) RecoveryStatus.CLEAR else inspected.overall
+    val combinedSources = combineStatus(effectiveV1, v2)
+    val explained = snapshot.revisions.values.fold(combinedSources) { acc, rev -> combineStatus(acc, rev.status) }
+    val external = if (inspected.overall == combinedSources || inspected.overall == explained) {
+      RecoveryStatus.CLEAR
+    } else {
+      inspected.overall
+    }
     return snapshot.copy(inspected = external, sourceExternal = nextSourceExternal)
   }
 

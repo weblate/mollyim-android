@@ -599,6 +599,77 @@ class AdoptedJournalRecoveryTest {
     }
   }
 
+  @Test
+  fun v1InterruptedRemovalAfterLocalClearReconcilesWithoutBlockingRetryRelease() =
+    withAdoptedJournal(context, v1Sealer = TestV1Sealer, v2Sealer = TestV2Sealer) { journal ->
+      assertTrue(RemoteRecoveryStore.pairControllerKey(context, ownerKey, "desktop", sealer = TestV1Sealer) is RemoteRecoveryStore.MutationResult.Updated)
+      assertEquals(RecoveryStatus.PAIRED, journal.installationState().recoveryState)
+
+      // Simulate V1 removal stopping after publishing its removal fence and clearing local V1
+      // state, before publishing CLEAR.
+      assertTrue(
+        journal.transact(context, Operation.RESOLVE_FENCED) { tx ->
+          tx.publishRecovery(InstallationRecovery.removalFence(Source.V1))
+        },
+      )
+      context.getSharedPreferences(RemoteRecoveryStore.PREFS_NAME, Context.MODE_PRIVATE).edit().clear().commit()
+      RemoteRecoveryStore.resetStateForTest()
+
+      // Intervening reconcile sees both live sources CLEAR while the published fence keeps overall
+      // status RECOVERY_REQUIRED; it must not duplicate that fence into snapshot.inspected.
+      assertEquals(RecoveryStatus.RECOVERY_REQUIRED, journal.reconcileRecovery())
+      assertEquals(RecoveryStatus.RECOVERY_REQUIRED, journal.installationState().recoveryState)
+      assertThrows(IllegalStateException::class.java) { journal.admit(0L) }
+
+      // Completing fenced removal immediately clears admission without requiring another reconcile.
+      assertTrue(RemoteRecoveryStore.resolveFencedRecovery(context, sealer = TestV1Sealer) is RemoteRecoveryStore.MutationResult.Updated)
+      assertEquals(RecoveryStatus.CLEAR, journal.installationState().recoveryState)
+      assertNotNull(journal.admit(0L))
+    }
+
+  @Test
+  fun v2RemovalFenceClearDoesNotMaskUnresolvedV1PendingMismatch() =
+    withAdoptedJournal(context, v1Sealer = TestV1Sealer, v2Sealer = TestV2Sealer) { journal ->
+      // Establish a published V1 PENDING revision and then lose local V1 state.
+      assertTrue(RemoteRecoveryStore.pairControllerKey(context, ownerKey, "desktop", sealer = TestV1Sealer) is RemoteRecoveryStore.MutationResult.Updated)
+      val enabled = RemoteRecoveryStore.setEraseEnabled(context, true, sealer = TestV1Sealer)
+      assertTrue(enabled is RemoteRecoveryStore.MutationResult.Updated)
+      val v1State = (enabled as RemoteRecoveryStore.MutationResult.Updated).state
+      val v1Decision = RemoteRecoveryStore.evaluateAndCommitCommand(
+        context = context,
+        payloadBytes = v1Command(v1State, RemoteRecoveryProtocol.Action.ERASE, commandId = UUID.randomUUID().toString()),
+        now = phone.time,
+        passphraseReady = true,
+        sealer = TestV1Sealer,
+      )
+      assertTrue(v1Decision is RemoteRecoveryStore.CommandDecision.ExecuteErase)
+      assertEquals(RecoveryStatus.PENDING, journal.transact(context, Operation.INSPECT) { it.currentRevision(Source.V1)?.status })
+      context.getSharedPreferences(RemoteRecoveryStore.PREFS_NAME, Context.MODE_PRIVATE).edit().clear().commit()
+      RemoteRecoveryStore.resetStateForTest()
+
+      // Simultaneously publish a V2 removal fence while local V2 state is clear.
+      assertTrue(
+        journal.transact(context, Operation.RESOLVE_FENCED) { tx ->
+          tx.publishRecovery(InstallationRecovery.removalFence(Source.V2))
+        },
+      )
+
+      // Reconcile must record the V1 pending mismatch independently of the V2 removal fence.
+      assertEquals(RecoveryStatus.RECOVERY_REQUIRED, journal.reconcileRecovery())
+      assertEquals(RecoveryStatus.RECOVERY_REQUIRED, journal.installationState().recoveryState)
+
+      // Clearing V2's removal fence must NOT downgrade the journal to PENDING while V1 still needs repair.
+      assertTrue(RemoteErase.remove(context))
+      assertEquals(RecoveryStatus.CLEAR, journal.transact(context, Operation.INSPECT) { it.currentRevision(Source.V2)?.status })
+      assertEquals(RecoveryStatus.RECOVERY_REQUIRED, journal.installationState().recoveryState)
+      assertThrows(IllegalStateException::class.java) { journal.admit(0L) }
+
+      // Resolving V1 fenced recovery clears both the V1 revision and its recorded repair status.
+      assertTrue(RemoteRecoveryStore.resolveFencedRecovery(context, sealer = TestV1Sealer) is RemoteRecoveryStore.MutationResult.Updated)
+      assertEquals(RecoveryStatus.CLEAR, journal.installationState().recoveryState)
+      assertNotNull(journal.admit(0L))
+    }
+
   private companion object {
     const val ACCOUNT = "aaaaaaaa-bbbb-1ccc-8ddd-eeeeeeeeeeee"
   }
