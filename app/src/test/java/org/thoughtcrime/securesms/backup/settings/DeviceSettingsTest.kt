@@ -4,6 +4,7 @@
 package org.thoughtcrime.securesms.backup.settings
 
 import android.app.Application
+import android.app.KeyguardManager
 import androidx.test.core.app.ApplicationProvider
 import io.mockk.every
 import io.mockk.mockk
@@ -19,8 +20,10 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.signal.core.models.recipients.RecipientId
+import org.signal.core.models.storage.KeepMessagesDuration
 import org.signal.storage.keyvalue.KeyValueDataSet
 import org.signal.storage.keyvalue.KeyValueStore
 import org.signal.storage.keyvalue.MockKeyValuePersistentStorage
@@ -53,6 +56,7 @@ class DeviceSettingsTest {
     SignalStore.testInject(SignalStore(context, KeyValueStore(MockKeyValuePersistentStorage.withDataSet(KeyValueDataSet()), DirectExecutor())))
     mockkObject(CollieFlags)
     every { CollieFlags.eventRetention } returns false
+    every { CollieFlags.textOnlyMode } returns false
     every { CollieFlags.callSafety } returns false
     every { CollieFlags.inlineTranslation } returns false
   }
@@ -209,10 +213,29 @@ class DeviceSettingsTest {
     )
     assertNull(DeviceSettings.validate(context, modes, "ADB,ADB"))
     assertNull(DeviceSettings.validate(context, modes, "UNKNOWN"))
+    assertNull(DeviceSettings.validate(context, days, "0"))
     assertNull(DeviceSettings.validate(context, days, "-1"))
+    assertNull(DeviceSettings.validate(context, days, (KeepMessagesDuration.MAX_CUSTOM_DAYS + 1).toString()))
+    assertNull(DeviceSettings.validate(context, days, "106751992"))
+    assertNull(DeviceSettings.validate(context, days, Int.MAX_VALUE.toString()))
+    assertNull(DeviceSettings.validate(context, days, "9999999999"))
     assertEquals("7", DeviceSettings.validate(context, days, "007"))
+    assertEquals(KeepMessagesDuration.MAX_CUSTOM_DAYS.toString(), DeviceSettings.validate(context, days, KeepMessagesDuration.MAX_CUSTOM_DAYS.toString()))
     assertTrue(DeviceSettings.warning(context, days, null, "7")!!.contains("7 days"))
     assertTrue(DeviceSettings.warning(context, DeviceCallSettings.DISABLED, "true", "false")!!.contains("Re-enables"))
     assertTrue(DeviceSettings.warning(context, DeviceCallSettings.GROUP, "BLOCK", "ALLOW")!!.contains("Confirm"))
+  }
+
+  @Test
+  fun backupAuthAllowsDisablingWithoutScreenLockAndRequiresLockToEnable() {
+    val key = "collie_backup_key_authentication"
+    val keyguard = shadowOf(context.getSystemService(KeyguardManager::class.java))
+
+    keyguard.setIsDeviceSecure(false)
+    assertEquals("false", DeviceSettings.validate(context, key, "false"))
+    assertNull(DeviceSettings.validate(context, key, "true"))
+
+    keyguard.setIsDeviceSecure(true)
+    assertEquals("true", DeviceSettings.validate(context, key, "true"))
   }
 }

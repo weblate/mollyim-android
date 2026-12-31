@@ -31,7 +31,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
+import org.signal.core.ui.compose.SynchronizedScaffold as Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -198,6 +198,7 @@ object Scaffolds {
 
     Scaffold(
       snackbarHost = snackbarHost,
+      scrollBehavior = scrollBehavior,
       topBar = {
         if (isCollapsing) {
           CollapsingTopAppBar(

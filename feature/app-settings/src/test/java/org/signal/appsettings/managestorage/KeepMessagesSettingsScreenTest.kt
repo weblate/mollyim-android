@@ -156,6 +156,30 @@ class KeepMessagesSettingsScreenTest {
   }
 
   @Test
+  fun `custom duration rejects values above MAX_CUSTOM_DAYS and accepts MAX_CUSTOM_DAYS`() {
+    setContent(KeepMessagesSettingsState(allowCustomDuration = true))
+
+    composeTestRule.onNodeWithText("Custom duration").performClick()
+    val days = composeTestRule.onNodeWithText("Number of days")
+    val apply = composeTestRule.onNodeWithText("OK")
+
+    for (tooLarge in listOf("100000001", "106751992", "2147483647", "9999999999")) {
+      days.performTextReplacement(tooLarge)
+      apply.assertIsNotEnabled()
+      composeTestRule.onNodeWithText("Enter at most 100,000,000 days.").assertIsDisplayed()
+      days.performImeAction()
+      assertThat(events).isEmpty()
+    }
+
+    days.performTextReplacement(KeepMessagesDuration.MAX_CUSTOM_DAYS.toString())
+    apply.performClick()
+
+    assertThat(events).containsExactly(
+      KeepMessagesSettingsEvent.DurationSelected(KeepMessagesDuration.Custom(KeepMessagesDuration.MAX_CUSTOM_DAYS))
+    )
+  }
+
+  @Test
   @GraphicsMode(GraphicsMode.Mode.NATIVE)
   fun `confirmation dialog uses error color for the delete action`() {
     val errorColor = Color(0xFFFF0000)

@@ -110,11 +110,14 @@ class LocalBackupRestoreViewModel(
   }
 
   private var selectedSource: Uri? = null
+  private var computerBackupToRetry: Uri? = null
+  private var registeredComputerKey: AccountEntropyPool? = null
   private var scanJob: Job? = null
 
   private fun releaseSource() {
     scanJob?.cancel()
     selectedSource?.let { (repository.storageController as? ComputerBackupSource)?.releaseComputerBackup(it) }
+    computerBackupToRetry = null
     selectedSource = null
   }
 
@@ -146,7 +149,7 @@ class LocalBackupRestoreViewModel(
     val credentialRoute = when (backup.type) {
       LocalBackupInfo.BackupType.V1 -> RegistrationRoute.EnterLocalBackupV1Passphrase
       LocalBackupInfo.BackupType.V2 -> RegistrationRoute.EnterAepForLocalBackup(
-        isPreRegistration = isPreRegistration,
+        isPreRegistration = isPreRegistration && registeredComputerKey == null,
         backupUri = backup.uri.toString()
       )
     }
@@ -156,6 +159,17 @@ class LocalBackupRestoreViewModel(
   private fun applyPassphraseSubmitted(state: LocalBackupRestoreState, credential: String, stateEmitter: (LocalBackupRestoreState) -> Unit) {
     val backup = state.backupInfo ?: return
     val aep = if (backup.type == LocalBackupInfo.BackupType.V2) AccountEntropyPool(credential) else null
+    if (aep != null && isPreRegistration) {
+      // Registration authenticated this key, not every backup offered by a replacement source.
+      val registered = registeredComputerKey
+      if (registered != null && registered.value != aep.value) {
+        stateEmitter(state.copy(restorePhase = LocalBackupRestoreState.RestorePhase.IncorrectCredential))
+        return
+      }
+      if (state.selectedFolderUri?.scheme == "barkup" && knownAep == null) {
+        registeredComputerKey = aep
+      }
+    }
     val updatedState = when (backup.type) {
       LocalBackupInfo.BackupType.V1 -> state.copy(v1Passphrase = credential)
       LocalBackupInfo.BackupType.V2 -> state.copy(aep = aep)
@@ -218,16 +232,23 @@ class LocalBackupRestoreViewModel(
     scanJob?.cancel()
     scanJob = viewModelScope.launch {
       try {
-        val backups = repository.scanLocalBackupFolder(uri)
-        val mostRecent = backups.firstOrNull()
-        if (mostRecent != null) {
+        // V1 completes by starting phone registration, which this computer retry already finished.
+        val backups = repository.scanLocalBackupFolder(uri).filter {
+          registeredComputerKey == null || it.type == LocalBackupInfo.BackupType.V2
+        }
+        // Retry the chosen snapshot even if a newer one arrived. If it disappeared, ask for a source again.
+        val retryUri = computerBackupToRetry
+        val selected = if (retryUri == null) backups.firstOrNull() else backups.find { it.uri == retryUri }
+        if (selected != null) {
           _state.value = LocalBackupRestoreState(
             restorePhase = LocalBackupRestoreState.RestorePhase.BackupFound,
-            backupInfo = mostRecent,
+            backupInfo = selected,
             allBackups = backups,
             selectedFolderUri = uri,
             storageCapable = _state.value.storageCapable
           )
+        } else if (retryUri != null) {
+          _state.value = LocalBackupRestoreState(storageCapable = _state.value.storageCapable)
         } else {
           _state.value = LocalBackupRestoreState(
             restorePhase = LocalBackupRestoreState.RestorePhase.NoBackupFound,
@@ -283,8 +304,12 @@ class LocalBackupRestoreViewModel(
           }
           is LocalBackupRestoreProgress.Error -> {
             Log.w(TAG, "Restore failed", progress.cause)
+            if (backup.type == LocalBackupInfo.BackupType.V2 && rootUri?.scheme == "barkup") {
+              computerBackupToRetry = backup.uri
+            }
             LocalBackupRestoreState(
               restorePhase = LocalBackupRestoreState.RestorePhase.Error,
+              selectedFolderUri = rootUri,
               errorMessage = progress.cause.message,
               aep = currentState.aep,
               v1Passphrase = currentState.v1Passphrase,

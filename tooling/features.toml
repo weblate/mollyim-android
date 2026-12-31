@@ -386,3 +386,810 @@ paths = [
   "AGENTS.md",
   "README.md",
 ]
+
+
+
+[features.account-storage]
+about = "Per-account storage ownership, the groundwork for multiple accounts; the flag gates creating a second account"
+paths = ["app/src/*/java/org/thoughtcrime/securesms/account/**"]
+
+[features.app]
+about = "Older catch-all name; new commits should name the specific feature"
+paths = []
+
+[features.attachment-backfill]
+about = "Attachment key backfill"
+paths = [
+  "app/src/*/java/org/thoughtcrime/securesms/jobs/ArchiveAttachmentBackfillJob.kt",
+  "app/src/*/java/org/thoughtcrime/securesms/jobs/AttachmentBackfill*.kt",
+  "app/src/*/java/org/thoughtcrime/securesms/jobs/MultiDeviceAttachmentBackfill*.kt",
+  "app/src/androidTest/java/org/thoughtcrime/securesms/messages/SyncMessageProcessorTest_attachmentBackfill.kt",
+]
+shared_paths = ["app/src/main/java/org/thoughtcrime/securesms/database/AttachmentTable.kt"]
+
+[features.attachment-privacy]
+about = "Attachment identity and key privacy"
+paths = []
+shared_paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/attachments/Attachment.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/attachments/DatabaseAttachment.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/database/AttachmentTable.kt",
+]
+
+[features.attachment-upload]
+about = "Attachment upload integrity"
+paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/attachments/AttachmentUploadUtil.kt",
+  "app/src/*/java/org/thoughtcrime/securesms/jobs/AttachmentUpload*.kt",
+  "lib/libsignal-service/src/main/java/org/whispersystems/signalservice/api/messages/AttachmentUploader.kt",
+  "lib/libsignal-service/src/main/java/org/whispersystems/signalservice/internal/push/AttachmentUploadForm.kt",
+  "lib/network/src/*/java/org/signal/network/api/AttachmentUploadResult*.kt",
+]
+
+[features.backup-folder-change]
+about = "Change the on-device backup folder while backups stay on"
+depends_on = ["backup"]
+paths = ["app/src/main/res/values*/collie_backup_folder_change.xml"]
+shared_paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/components/settings/app/backups/local/LocalBackupsSettingsScreen.kt",
+  "app/src/test/java/org/thoughtcrime/securesms/components/settings/app/backups/local/BackupFolderChangeTest.kt",
+]
+
+[features.backup-media-selection]
+about = "Selective media categories when creating local backups"
+depends_on = ["backup"]
+paths = [
+  "app/src/main/res/values*/collie_backup_media_selection.xml",
+  "app/src/main/java/org/thoughtcrime/securesms/jobs/LocalArchiveJob.kt",
+]
+shared_paths = ["app/src/main/java/org/thoughtcrime/securesms/components/settings/app/backups/local/LocalBackupsSettingsScreen.kt"]
+
+[features.backup-progress]
+about = "Backup progress reporting"
+depends_on = ["backup"]
+paths = ["app/src/main/java/org/thoughtcrime/securesms/service/BackupProgressService.kt"]
+shared_paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/backup/ArchiveUploadProgress.kt",
+  "app/src/test/java/org/thoughtcrime/securesms/backup/ArchiveUploadProgressTest.kt",
+]
+
+[features.backup-round-sync]
+about = "Post-backup sync trigger for Round Sync"
+depends_on = ["backup"]
+paths = ["app/src/main/java/org/thoughtcrime/securesms/preferences/RoundSyncBackupSettings.kt"]
+shared_paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/backup/RoundSyncBackupTrigger.kt",
+  "app/src/test/java/org/thoughtcrime/securesms/backup/RoundSyncBackupTriggerTest.kt",
+]
+
+[features.backup-security]
+about = "Backup key handling and restore safety"
+depends_on = ["backup"]
+paths = [
+  "app/src/androidTest/java/org/thoughtcrime/securesms/components/settings/app/collie/BackupKeyPromptOwnershipTest.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/attachments/LocalBackupKey.kt",
+  "core/util-jvm/src/main/java/org/signal/core/models/backup/BackupKey.kt",
+  "core/util-jvm/src/main/java/org/signal/core/models/backup/MediaRootBackupKey.kt",
+  "core/util-jvm/src/main/java/org/signal/core/models/backup/MessageBackupKey.kt",
+]
+shared_paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/components/settings/app/collie/BackupKeyAuthentication.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/components/settings/app/collie/BackupKeyPhoneAuthentication.kt",
+  "app/src/test/java/org/thoughtcrime/securesms/components/settings/app/collie/BackupKeyAuthenticationTest.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/backup/v2/ui/verify/*.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/components/settings/app/backups/remote/BackupKeyDisplayEntry.kt",
+]
+
+[features.barkup-remote-backup]
+about = "Barkup self-hosted remote backup integration"
+depends_on = ["backup"]
+paths = [
+  "app/src/androidTest/assets/barkup-loopback-test.p12",
+  "app/src/androidTest/assets/colliesocket-backup-offer-v1/**",
+  "app/src/androidTest/java/org/thoughtcrime/securesms/registration/v2/BarkupFreshRestoreDeviceTest.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/jobs/BarkupSchedule.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/jobs/CollieRemoteArchiveJob.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/keyvalue/CollieBarkupValues.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/registration/v2/BarkupRegistration.kt",
+  "app/src/main/res/values*/collie_barkup_schedule.xml",
+  "app/src/test/java/org/thoughtcrime/securesms/jobs/BarkupScheduleTest.kt",
+  "app/src/test/java/org/thoughtcrime/securesms/jobs/CollieRemoteArchivePolicyTest.kt",
+  "app/src/test/resources/colliesocket-backup-offer-v1/**",
+]
+shared_paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/backup/v2/barkup/**",
+  "app/src/test/java/org/thoughtcrime/securesms/backup/v2/barkup/**",
+  "app/src/androidTest/java/org/thoughtcrime/securesms/backup/v2/barkup/**",
+  "app/src/main/java/org/thoughtcrime/securesms/components/settings/app/backups/local/BarkupSettingsRow.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/components/settings/app/backups/local/LocalBackupsSettingsScreen.kt",
+]
+
+[features.call-safety]
+about = "Call safety behavior"
+depends_on = ["collie-settings"]
+paths = [
+  "app/src/*/java/org/thoughtcrime/securesms/calls/permissions/**",
+  "app/src/*/java/org/thoughtcrime/securesms/calls/runtime/**",
+  "app/src/main/java/org/thoughtcrime/securesms/components/settings/app/collie/CallPermission*.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/components/settings/app/collie/CallsSettings*.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/jobs/CallingAssetsDownloadJob.kt",
+  "app/src/*/java/org/thoughtcrime/securesms/keyvalue/CallPermissionValues*.kt",
+  "app/src/test/java/org/thoughtcrime/securesms/service/webrtc/CallingAssetsOnDemandTest.kt",
+  "app/src/test/java/org/thoughtcrime/securesms/service/webrtc/links/CallLinkOnDemandTest.kt",
+  "feature/app-settings/src/*/java/org/signal/appsettings/collie/Call*.kt",
+]
+shared_paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/backup/settings/DeviceCallSettings.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/components/settings/conversation/shared/CollieConversationSection.kt",
+]
+
+[features.chat-colors]
+about = "Chat bubble colors, including Automatic colors derived from chat wallpapers"
+paths = [
+  "app/src/*/java/org/thoughtcrime/securesms/conversation/colors/AutoChatColor*",
+  "app/src/*/java/org/thoughtcrime/securesms/conversation/colors/ChatColors*.kt",
+  "app/src/*/java/org/thoughtcrime/securesms/conversation/colors/CollieChatColors*.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/conversation/colors/ui/ChatColor*",
+  "app/src/main/java/org/thoughtcrime/securesms/conversation/colors/ui/custom/**",
+  "app/src/main/java/org/thoughtcrime/securesms/conversation/v2/items/ChatColorsDrawable.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/database/ChatColorsTable.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/keyvalue/ChatColorsValues.kt",
+  "core/ui/src/main/java/org/signal/core/ui/compose/LocalChatColorProvider.kt",
+  "feature/media-send/src/main/java/org/signal/mediasend/screens/shared/RecipientChatColor.kt",
+]
+shared_paths = ["app/src/main/java/org/thoughtcrime/securesms/conversation/colors/ui/ChatColorsOptionsLiveData.kt"]
+
+[features.collie-criteria-engine]
+about = "Shared device-local rule engine and rule builder for chat tabs and story rules"
+paths = [
+  "app/src/*/java/org/thoughtcrime/securesms/collie/criteria/**",
+  "app/src/main/res/values*/collie_criteria.xml",
+  "app/src/test/resources/collie/criteria-*.json",
+]
+shared_paths = ["app/src/main/java/org/thoughtcrime/securesms/components/settings/app/chats/folders/CollieFolderRulesSection.kt"]
+
+[features.composer-text-size]
+about = "Apply the chat text size preference to the message composer"
+paths = ["app/src/androidTest/java/org/thoughtcrime/securesms/components/ComposerTextSize*.kt"]
+
+[features.confirm-phone-number-exposure]
+about = "Delayed confirmation dialogs before exposing phone number in privacy settings"
+paths = []
+shared_paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/components/settings/app/privacy/pnp/PhoneNumberPrivacySettingsViewModel.kt",
+  "app/src/test/java/org/thoughtcrime/securesms/components/settings/app/privacy/pnp/PhoneNumberPrivacySettingsViewModelTest.kt",
+]
+
+[features.conversation-history-scrubber]
+about = "Fast scrubbing through long conversation histories"
+paths = ["app/src/*/java/org/thoughtcrime/securesms/conversation/v2/ConversationHistoryScrubber*.kt"]
+
+[features.conversation-list-accessibility]
+about = "Accessibility actions for conversation list rows"
+paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/conversationlist/ConversationListAccessibilityHelper.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/conversationlist/ThreadAccessibilityAction.kt",
+  "app/src/androidTest/java/org/thoughtcrime/securesms/conversationlist/ConversationListAdapterAccessibilityActionsInstrumentedTest.kt",
+]
+
+[features.conversation-list-archive-gesture]
+about = "Optional swipe to archive in the conversation list"
+paths = [
+  "app/src/androidTest/java/org/thoughtcrime/securesms/chatlist/ChatListArchiveGestureDeviceTest.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/chatlist/ChatListSwipeToArchive.kt",
+]
+shared_paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/chatlist/ChatListRepository.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/chatlist/ChatListScreen.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/chatlist/ChatListViewModel.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/components/settings/app/collie/CollieSettingsEntry.kt",
+]
+
+[features.custom-appearance-color]
+about = "Custom hex seed theme color selection in Appearance"
+depends_on = ["user-theming"]
+paths = ["app/src/androidTest/java/org/thoughtcrime/securesms/components/settings/app/appearance/AppearancePaletteRuntimeTest.kt"]
+shared_paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/components/settings/app/appearance/AppearanceSettingsViewModel.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/util/ThemePalettes.kt",
+]
+
+[features.custom-message-retention]
+about = "Custom day-count message retention duration"
+paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/components/settings/app/storage/KeepMessagesSettingsViewModel.kt",
+  "app/src/test/java/org/thoughtcrime/securesms/components/settings/app/storage/KeepMessagesSettingsViewModelTest.kt",
+]
+shared_paths = ["app/src/main/java/org/thoughtcrime/securesms/backup/settings/DeviceSettings.kt"]
+
+[features.database]
+about = "Database schema and migrations not owned by a narrower feature"
+paths = [
+  "app/src/*/java/org/thoughtcrime/securesms/database/helpers/CollieDatabaseMigrations*.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/database/helpers/SignalDatabaseMigrations.kt",
+]
+
+[features.deleted-message-cleanup]
+about = "Prompt local database cleanup after message deletion"
+paths = [
+  "app/src/androidTest/java/org/thoughtcrime/securesms/database/DeletedMessageCleanup*.kt",
+  "app/src/*/java/org/thoughtcrime/securesms/database/CollieDeleteSanitizer*.kt",
+]
+shared_paths = ["app/src/main/java/org/thoughtcrime/securesms/components/settings/app/collie/CollieSettingsEntry.kt"]
+
+[features.donate-screen]
+about = "In-app Donate to Collie screen opened from Settings, the main menus, setup and the donation reminder"
+depends_on = ["donations"]
+paths = [
+  "app/src/*/java/org/thoughtcrime/securesms/donate/**",
+  "app/src/main/res/drawable-nodpi/collie_donate_icon.png",
+  "app/src/main/res/drawable/collie_donate_bone.xml",
+  "app/src/main/res/drawable/collie_donate_github_24.xml",
+  "app/src/main/res/drawable/collie_donate_monero_24.xml",
+  "app/src/main/res/values*/collie_donate.xml",
+]
+shared_paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/MainActivity.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/components/settings/app/AppSettingsEntry.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/main/MainToolbar.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/main/setup/SetupActions.kt",
+]
+
+[features.donations]
+about = "Support Collie and donation entry points"
+paths = ["app/src/main/res/drawable/collie_donate_liberapay_24.xml"]
+shared_paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/donate/DonateOptions.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/donate/DonateScreen.kt",
+  "app/src/main/res/values/collie_donate.xml",
+]
+
+[features.event-retention]
+about = "Device-local expiry of disappearing-message notices and group history events"
+paths = [
+  "app/src/*/java/org/thoughtcrime/securesms/components/settings/conversation/shared/TimerNoticeRetentionRow*.kt",
+  "app/src/*/java/org/thoughtcrime/securesms/database/LocalEventRetention*.kt",
+  "app/src/main/res/values*/collie_event_retention.xml",
+  "app/src/test/java/org/thoughtcrime/securesms/components/settings/app/storage/ManageStorageSettingsViewModelTest.kt",
+  "feature/app-settings/src/main/res/values*/collie_event_retention.xml",
+]
+shared_paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/backup/settings/DeviceChatSettings.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/components/settings/conversation/shared/CollieConversationSection.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/database/MessageTable.kt",
+]
+
+[features.expanded-message-reactions]
+about = "Expanded multi-row message reactions without +1 collapsing and message-sender highlight"
+paths = [
+  "app/src/*/java/org/thoughtcrime/securesms/reactions/ExpandedReaction*.kt",
+  "app/src/main/res/drawable/collie_reaction_pill_background_message_sender.xml",
+]
+
+[features.external-avatar-picker]
+about = "Selecting avatar images through the system file picker"
+paths = ["app/src/main/res/values*/collie_avatar_picker_strings.xml"]
+shared_paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/avatar/picker/AvatarPickerEntry.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/avatar/picker/AvatarPickerScreen.kt",
+]
+
+[features.external-chat-gallery]
+about = "Selecting chat media through the system document picker"
+paths = ["app/src/main/res/values*/collie_gallery_strings.xml"]
+shared_paths = ["app/src/main/java/org/thoughtcrime/securesms/conversation/v2/ConversationActivityResultContracts.kt"]
+
+[features.generate-username-nickname]
+about = "Generate random ASCII nicknames in username setup"
+paths = ["feature/app-settings/src/main/res/values*/collie_generate_username_nickname.xml"]
+shared_paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/profiles/manage/username/UsernameEditViewModel.kt",
+  "app/src/test/java/org/thoughtcrime/securesms/profiles/manage/username/UsernameEditViewModelTest.kt",
+  "feature/app-settings/src/main/java/org/signal/appsettings/usernameedit/UsernameEditScreen.kt",
+]
+
+[features.geo-links]
+about = "Geo URI links in message bodies"
+paths = []
+shared_paths = ["app/src/main/java/org/thoughtcrime/securesms/contactshare/SharedContactDetailsFragment.kt"]
+
+[features.group-hubs]
+about = "Device-local hubs and explicitly shared group directories"
+paths = [
+  "app/src/*/java/org/thoughtcrime/securesms/grouphub/**",
+  "app/src/main/res/values*/collie_group_hubs.xml",
+]
+shared_paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/backup/settings/PortableGroups.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/components/settings/conversation/shared/CollieConversationSection.kt",
+]
+
+[features.group-profile-sharing]
+about = "Profile sharing in groups"
+paths = ["app/src/main/java/org/thoughtcrime/securesms/migrations/ProfileSharingUpdateMigrationJob.java"]
+
+[features.howl-debug-logs]
+about = "Opt-in encrypted debug log upload to a Collie Howl drop box"
+depends_on = ["logging"]
+paths = [
+  "app/src/*/java/org/thoughtcrime/securesms/logsubmit/howl/**",
+  "app/src/main/res/layout/howl_upload_dialog.xml",
+  "app/src/main/res/values*/collie_howl_debug_log.xml",
+  "app/src/test/java/org/thoughtcrime/securesms/logsubmit/HowlDebugLogIntegrationTest.kt",
+  "app/src/test/resources/collie-howl-debug-log-v1/**",
+]
+
+[features.image-preview-isolation]
+about = "Process-isolated decoding for V2 conversation image thumbnails"
+paths = [
+  "app/src/*/java/org/thoughtcrime/securesms/glide/isolated/**",
+  "app/src/main/aidl/org/thoughtcrime/securesms/glide/isolated/IIsolatedThumbnailDecoder.aidl",
+  "app/src/test/java/com/bumptech/glide/load/engine/InputStreamFactoryBitmapDecoderTest.kt",
+]
+shared_paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/components/settings/app/collie/CollieSettingsEntry.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/database/AttachmentTable.kt",
+]
+
+[features.invizible-proxy]
+about = "Shortcut to InviZible in the SOCKS5 proxy settings"
+depends_on = ["network-settings"]
+paths = [
+  "app/src/*/java/org/thoughtcrime/securesms/preferences/InviZiblePreference*.kt",
+  "app/src/main/res/values*/collie_invizible.xml",
+]
+
+[features.linked-device-data-deletion]
+about = "Account-bound unlink and local data deletion from linked-device settings"
+paths = [
+  "app/src/androidTest/java/org/thoughtcrime/securesms/components/settings/app/account/DeleteAppDataConfirmationDialogTest.kt",
+  "app/src/test/java/org/thoughtcrime/securesms/components/settings/app/account/LinkedDeviceDeletionReadinessTest.kt",
+]
+shared_paths = ["app/src/main/java/org/thoughtcrime/securesms/components/settings/app/account/LinkedDeviceAccountSettingsViewModel.kt"]
+
+[features.local-disappearing-messages]
+about = "Per-chat device-local shorter disappearing message timers"
+paths = [
+  "app/src/androidTest/java/org/thoughtcrime/securesms/components/settings/app/privacy/expire/LocalDisappearingMessagesScreenshotTest.kt",
+  "app/src/*/java/org/thoughtcrime/securesms/conversation/LocalDisappearingMessages*.kt",
+  "app/src/main/res/values*/collie_local_disappearing_messages.xml",
+  "feature/app-settings/src/main/res/values*/collie_local_disappearing_messages.xml",
+]
+shared_paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/components/settings/app/privacy/expire/ExpireTimerSettingsViewModel.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/components/settings/conversation/group/GroupSettingsViewModel.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/components/settings/conversation/individual/IndividualSettingsViewModel.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/database/MessageTable.kt",
+]
+
+[features.logging]
+about = "App logging and debug log controls"
+paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/logging/**",
+  "app/src/main/java/org/thoughtcrime/securesms/logsubmit/CollieDebugLogSupport.kt",
+  "app/src/androidTest/java/org/thoughtcrime/securesms/logsubmit/SubmitDebugLogDeviceTest.kt",
+  "app/src/main/res/values*/collie_debug_log.xml",
+]
+
+[features.mask-settings-phone-number]
+about = "Mask user phone number on Settings home until revealed"
+paths = []
+shared_paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/components/settings/app/AppSettingsViewModel.kt",
+  "app/src/test/java/org/thoughtcrime/securesms/components/settings/app/AppSettingsViewModelTest.kt",
+]
+
+[features.media-share-drafts]
+about = "Preserving conversation text drafts across external media shares"
+paths = []
+shared_paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/conversation/drafts/DraftRepository.kt",
+  "app/src/test/java/org/thoughtcrime/securesms/conversation/drafts/DraftRepositoryTest.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/sharing/v2/ShareActivity.kt",
+]
+
+[features.message-rendering]
+about = "Conversation message body rendering and truncation"
+paths = []
+shared_paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/conversation/v2/items/V2ConversationItemUtils.kt",
+  "app/src/test/java/org/thoughtcrime/securesms/conversation/v2/items/V2ConversationItemUtilsTest.kt",
+]
+
+[features.message-source-provenance]
+about = "Persist authenticated message source devices in local history"
+paths = [
+  "app/src/androidTest/java/org/thoughtcrime/securesms/messagedetails/MessageSourceProvenanceScreenshotTest.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/database/model/MessageSourceKind.kt",
+  "app/src/main/res/values*/collie_message_source_provenance.xml",
+  "app/src/test/java/org/thoughtcrime/securesms/database/MessageTableTest_sourceProvenance.kt",
+  "app/src/test/java/org/thoughtcrime/securesms/messages/MessageSourceProvenanceAcquisitionTest.kt",
+]
+shared_paths = ["app/src/test/java/org/thoughtcrime/securesms/backup/LegacyMessageSourceProvenanceTest.kt"]
+
+[features.model-delivery]
+about = "Verified resumable model artifact delivery"
+paths = ["app/src/*/java/org/thoughtcrime/securesms/modelpacks/**"]
+
+[features.name-collisions]
+about = "Name collision warnings"
+paths = [
+  "app/src/*/java/org/thoughtcrime/securesms/database/NameCollisionTables*.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/database/helpers/migration/*NameCollisionTables.kt",
+]
+
+[features.network-settings]
+about = "Proxy and network settings"
+paths = [
+  "app/src/*/java/org/thoughtcrime/securesms/components/settings/app/privacy/NetworkSettingsController*.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/net/ContentProxy*.java",
+  "app/src/main/java/org/thoughtcrime/securesms/net/Proxy*.java",
+  "app/src/main/java/org/thoughtcrime/securesms/net/SocksProxy.java",
+  "app/src/main/java/org/thoughtcrime/securesms/registration/ui/RegistrationNetworkSettingsActivity.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/util/SignalProxyUtil.kt",
+  "app/src/main/res/xml/preferences_network.xml",
+  "app/src/test/java/org/thoughtcrime/securesms/net/ContentProxySelectorTest.kt",
+  "app/src/test/java/org/thoughtcrime/securesms/net/DnsProxyAwareTest.kt",
+  "app/src/test/java/org/thoughtcrime/securesms/net/MollyProxyFailClosedTest.kt",
+  "app/src/test/java/org/thoughtcrime/securesms/net/NetworkManagerProxyPolicyTest.kt",
+  "core/network/src/*/java/org/signal/network/config/*Proxy*.kt",
+]
+shared_paths = ["app/src/main/java/org/thoughtcrime/securesms/backup/settings/DeviceNetworkSettings.kt"]
+
+[features.notification-message-only]
+about = "Message-only notification preview option with optional mention redaction"
+paths = [
+  "app/src/androidTest/java/org/thoughtcrime/securesms/components/settings/app/notifications/NotificationMessageOnlyDeviceTest.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/components/settings/app/notifications/NotificationMessageOnlySettings.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/notifications/v2/NotificationMessageOnlyPrivacy.kt",
+  "app/src/main/res/values*/collie_notification_message_only.xml",
+  "app/src/test/java/org/thoughtcrime/securesms/notifications/v2/NotificationItemPrivacyTest.kt",
+]
+shared_paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/main/setup/NotificationPrivacySetupBottomSheet.kt",
+  "app/src/androidTest/java/org/thoughtcrime/securesms/main/setup/NotificationPrivacySetupDeviceTest.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/keyvalue/SettingsValues.kt",
+]
+
+[features.passphrase]
+about = "Passphrase lock and timeout behavior"
+paths = [
+  "app/src/androidTest/java/org/thoughtcrime/securesms/PassphrasePromptActivityTest.kt",
+  "app/src/androidTest/java/org/thoughtcrime/securesms/crypto/Passphrase*.java",
+  "app/src/main/java/org/thoughtcrime/securesms/ChangePassphraseDialogFragment.java",
+  "app/src/main/java/org/thoughtcrime/securesms/Passphrase*.java",
+  "app/src/main/java/org/thoughtcrime/securesms/crypto/*Passphrase*.java",
+  "app/src/main/java/org/thoughtcrime/securesms/preferences/widgets/PassphraseLockTriggerPreference.java",
+  "app/src/main/res/values*/collie_passphrase.xml",
+]
+shared_paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/keyvalue/MollyValues.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/service/KeyCachingService.java",
+]
+
+[features.poll-text-limits]
+about = "Grapheme-based validation of incoming poll text"
+paths = []
+shared_paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/messages/DataMessageProcessor.kt",
+  "app/src/test/java/org/thoughtcrime/securesms/messages/DataMessageProcessorTest_pollCreate.kt",
+]
+
+[features.poll-voting]
+about = "Poll voting and poll message validation"
+paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/conversation/clicklisteners/PollVotes*.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/database/helpers/migration/V296_RemovePollVoteConstraint.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/jobs/PollVoteJob.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/polls/**",
+  "app/src/test/java/org/thoughtcrime/securesms/messages/DataMessageProcessorTest_pollVote.kt",
+]
+
+[features.reaction-notification-channel]
+about = "Android notification channel for message reactions"
+paths = [
+  "app/src/androidTest/java/org/thoughtcrime/securesms/notifications/v2/ReactionNotificationChannelDeviceTest.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/notifications/v2/ReactionChannelLookup.kt",
+  "app/src/test/java/org/thoughtcrime/securesms/notifications/v2/ReactionNotificationChannelTest.kt",
+]
+shared_paths = ["app/src/main/res/values*/collie_reaction_notifications_strings.xml"]
+
+[features.reaction-notification-rules]
+about = "Configurable reaction notification channels, emoji classes, and per-chat or per-profile overrides"
+depends_on = ["reaction-notification-channel"]
+paths = [
+  "app/src/*/java/org/thoughtcrime/securesms/components/settings/app/notifications/reactions/**",
+  "app/src/main/java/org/thoughtcrime/securesms/keyvalue/CollieReactionNotificationValues.kt",
+  "app/src/*/java/org/thoughtcrime/securesms/notifications/reactions/**",
+]
+shared_paths = ["app/src/main/res/values*/collie_reaction_notifications_strings.xml"]
+
+[features.reaction-overlay-accessibility]
+about = "Accessible reaction overlay labels and activation"
+paths = []
+shared_paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/conversation/ReactionMenu.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/conversation/v2/ChatReactionOverlay.kt",
+]
+
+[features.registration]
+about = "Registration, re-registration and linking"
+paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/registration/data/**",
+  "app/src/main/java/org/thoughtcrime/securesms/registration/olddevice/**",
+  "app/src/main/java/org/thoughtcrime/securesms/registration/v2/App*.kt",
+  "app/src/test/java/org/thoughtcrime/securesms/registration/v2/AppRegistrationStorageControllerTest.kt",
+]
+
+[features.release-notes]
+about = "In-app release notes"
+depends_on = ["project-log"]
+paths = [
+  "app/src/androidTest/java/org/thoughtcrime/securesms/main/setup/StableReleaseNotesScreenshotTest.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/components/settings/conversation/individual/ReleaseNotesSettingsScreen.kt",
+  "app/src/*/java/org/thoughtcrime/securesms/database/helpers/migration/V298_DoNotBackupReleaseNotes*.kt",
+]
+shared_paths = ["app/src/*/java/org/thoughtcrime/securesms/main/setup/CollieReleaseNotes*.kt"]
+
+[features.remote-recovery]
+about = "Owner-authorized remote lock and erase over encrypted UnifiedPush"
+depends_on = ["unifiedpush", "encrypted-push", "collie-settings"]
+paths = [
+  "app/src/*/java/im/molly/unifiedpush/recovery/**",
+  "app/src/androidTest/java/org/thoughtcrime/securesms/components/settings/app/collie/RemoteRecoverySettingsScreenshotTest.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/components/settings/app/collie/RemoteRecoverySettingsEntry.kt",
+  "app/src/test/resources/colliesocket-remote-control-v1/**",
+  "app/src/test/resources/colliesocket-remote-control-v2/**",
+  "feature/app-settings/src/main/java/org/signal/appsettings/collie/RemoteRecoverySettingsScreen.kt",
+  "feature/app-settings/src/main/res/values*/collie_remote_recovery.xml",
+]
+shared_paths = [
+  "app/src/main/java/im/molly/unifiedpush/control/ControlReset.kt",
+  "app/src/main/java/im/molly/unifiedpush/receiver/UnifiedPushReceiver.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/components/settings/app/collie/CollieSettingsEntry.kt",
+]
+
+[features.save-profile-photos]
+about = "Save expanded profile and group photos to device storage"
+paths = [
+  "app/src/androidTest/java/org/thoughtcrime/securesms/profiles/AvatarPhotoSaveScreenshotTest.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/profiles/AvatarPhotoSaver.kt",
+  "app/src/main/res/values*/collie_save_profile_photos.xml",
+  "feature/app-settings/src/main/res/values*/collie_save_profile_photos.xml",
+]
+shared_paths = ["app/src/main/java/org/thoughtcrime/securesms/profiles/manage/editprofile/AvatarPreviewOverlay.kt"]
+
+[features.search-filter-chips]
+about = "Inline search filter chips, date presets, per-field clear, and date-range validation"
+paths = [
+  "app/src/androidTest/java/org/thoughtcrime/securesms/search/SearchFilterChipsDeviceTest.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/search/CollieSearchFilterDates.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/search/SearchFilter*.kt",
+  "app/src/main/res/values*/collie_search_filters.xml",
+  "app/src/test/java/org/thoughtcrime/securesms/search/CollieSearchFiltersTest.kt",
+  "app/src/test/java/org/thoughtcrime/securesms/search/MainToolbarViewModelSearchFilterTest.kt",
+]
+shared_paths = ["app/src/main/java/org/thoughtcrime/securesms/main/MainToolbar.kt"]
+
+[features.security]
+about = "App security behavior not owned by a narrower feature"
+paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/components/AssistantScreenSecurity*.kt",
+  "app/src/test/java/org/thoughtcrime/securesms/dependencies/MollyScreenSecurityTest.kt",
+]
+
+[features.selected-message-translation]
+about = "Translation through a verified external provider"
+paths = [
+  "app/src/*/java/org/thoughtcrime/securesms/conversation/translation/**",
+  "app/src/main/aidl/org/collie/translation/**",
+  "app/src/main/res/layout/collie_inline_translation_*.xml",
+  "app/src/main/res/values*/collie_inline_translation.xml",
+  "feature/app-settings/src/main/res/values*/collie_translation.xml",
+]
+shared_paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/components/settings/app/collie/CollieSettingsEntry.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/components/settings/conversation/shared/CollieConversationSection.kt",
+]
+
+[features.settings]
+about = "Settings screens and routes not owned by a narrower feature"
+paths = []
+shared_paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/components/settings/app/AppSettingsEntry.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/components/settings/app/AppSettingsViewModel.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/keyvalue/SettingsValues.kt",
+]
+
+[features.settings-backup]
+about = "Encrypted Collie settings in V2 backups and standalone exports"
+depends_on = ["backup"]
+paths = [
+  "app/src/main/res/values*/collie_settings_backup.xml",
+  "app/src/main/res/values*/collie_settings_import_warnings.xml",
+]
+shared_paths = [
+  "app/src/*/java/org/thoughtcrime/securesms/backup/settings/**",
+  "app/src/main/java/org/thoughtcrime/securesms/components/settings/app/backups/local/SettingsBackup*.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/components/settings/app/backups/local/SettingsPreviewScreen.kt",
+  "app/src/androidTest/java/org/thoughtcrime/securesms/components/settings/app/backups/local/SettingsBackupScreenshotTest.kt",
+]
+
+[features.share-selected-storage-media]
+about = "Sharing multiple selected attachments from storage media selection"
+paths = ["app/src/main/res/values*/collie_storage_share_strings.xml"]
+shared_paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/mediaoverview/v2/MediaOverviewViewModel.kt",
+  "app/src/test/java/org/thoughtcrime/securesms/mediaoverview/v2/MediaOverviewViewModelTest.kt",
+]
+
+[features.shared-links]
+about = "Shared links in media overview with or without stored previews"
+paths = ["app/src/test/java/org/thoughtcrime/securesms/database/MediaTableTest_linkPreviewMedia.kt"]
+shared_paths = ["app/src/main/java/org/thoughtcrime/securesms/database/MediaTable.kt"]
+
+[features.smart-chat-tabs]
+about = "Rule-based chat folder tabs and the optional Other catch-all tab"
+depends_on = ["collie-criteria-engine"]
+paths = [
+  "app/src/*/java/org/thoughtcrime/securesms/components/settings/app/chats/folders/CollieCatchAllTabEditorSheet*.kt",
+  "app/src/*/java/org/thoughtcrime/securesms/components/settings/app/chats/folders/CollieChatFolderRules*.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/components/settings/app/chats/folders/CollieFolderRulesSection.kt",
+  "app/src/test/java/org/thoughtcrime/securesms/components/settings/app/chats/folders/CollieCreateFolderAdvancedRulesTest.kt",
+  "app/src/androidTest/java/org/thoughtcrime/securesms/components/settings/app/chats/folders/CollieSmartChatTabsDeviceTest.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/conversationlist/CollieChatFolderTabs.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/database/CollieChatFolderSql.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/keyvalue/CollieChatFolderValues.kt",
+  "app/src/main/res/values*/collie_smart_chat_tabs.xml",
+  "app/src/test/java/org/thoughtcrime/securesms/database/CollieSmartChatTabsTest.kt",
+  "app/src/test/java/org/thoughtcrime/securesms/storage/CollieChatFolderStorageSyncTest.kt",
+]
+shared_paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/backup/settings/PortableFolders.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/database/ChatFolderQuery.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/database/ThreadTable.kt",
+]
+
+[features.stickers]
+about = "Stickers"
+paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/stickers/Sticker*.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/stickers/Sticker*.java",
+  "app/src/main/java/org/thoughtcrime/securesms/stickers/preview/**",
+]
+
+[features.still-image-sticker-import]
+about = "Create and import still-image sticker packs"
+depends_on = ["stickers"]
+paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/stickers/StillStickerPackImport.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/stickers/manage/StickerPackImportDialog.kt",
+  "app/src/main/res/values*/collie_sticker_import_strings.xml",
+]
+shared_paths = ["app/src/main/java/org/thoughtcrime/securesms/stickers/manage/StickerManagementScreen.kt"]
+
+[features.swipe-to-reply]
+about = "Configurable swipe-to-reply direction for conversation messages"
+paths = []
+shared_paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/components/settings/app/collie/CollieSettingsEntry.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/conversation/ConversationItemSwipeCallback.java",
+  "app/src/main/java/org/thoughtcrime/securesms/conversation/v2/ConversationFragment.kt",
+]
+
+[features.system-bars]
+about = "System bar colors and insets"
+paths = [
+  "app/src/androidTest/java/org/thoughtcrime/securesms/SystemBarClearanceTest.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/util/SystemWindowInsetsSetter.kt",
+  "core/ui/src/main/java/org/signal/core/ui/compose/WindowInsetsExtensions.kt",
+]
+
+[features.system-chat-color]
+about = "Dynamic System chat bubble color option"
+depends_on = ["chat-colors"]
+paths = ["app/src/androidTest/java/org/thoughtcrime/securesms/conversation/colors/SystemChatColorDeviceTest.kt"]
+shared_paths = ["app/src/main/java/org/thoughtcrime/securesms/conversation/colors/ui/ChatColorsOptionsLiveData.kt"]
+
+[features.text-filters]
+about = "Device-local text filters and reversible conversation display"
+paths = [
+  "app/src/androidTest/java/org/thoughtcrime/securesms/conversation/v2/ConversationTextFiltersDeviceTest.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/components/settings/TextFiltersDialog.kt",
+  "app/src/*/java/org/thoughtcrime/securesms/components/settings/conversation/shared/ChatTextFiltersRow*.kt",
+  "app/src/main/res/layout/collie_conversation_item_filtered_message.xml",
+  "app/src/main/res/values*/collie_text_filters.xml",
+  "app/src/test/java/org/thoughtcrime/securesms/components/settings/TextFiltersSheetTest.kt",
+  "app/src/test/java/org/thoughtcrime/securesms/conversation/v2/FilteredMessageTextFilterPillTest.kt",
+  "feature/app-settings/src/main/res/values*/collie_text_filters.xml",
+  "lib/collie-core/src/*/java/org/thoughtcrime/securesms/conversation/v2/data/ConversationTextFilters*.kt",
+]
+shared_paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/components/settings/app/collie/CollieSettingsEntry.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/components/settings/conversation/shared/CollieConversationSection.kt",
+]
+
+[features.text-only-mode]
+about = "Per-chat, device-local text-only and media-restriction mode"
+paths = [
+  "app/src/*/java/org/thoughtcrime/securesms/conversation/textonly/**",
+  "app/src/main/java/org/thoughtcrime/securesms/components/settings/conversation/shared/ChatTextOnlyModeRow.kt",
+  "app/src/main/res/values*/collie_text_only_mode.xml",
+]
+shared_paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/backup/settings/DeviceChatSettings.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/components/settings/conversation/shared/CollieConversationSection.kt",
+]
+
+[features.theme-propagation]
+about = "Theme propagation across screens"
+paths = [
+  "app/src/androidTest/java/org/thoughtcrime/securesms/components/settings/app/appearance/AppearanceThemePropagationTest.kt",
+  "app/src/*/java/org/thoughtcrime/securesms/util/DynamicTheme*.java",
+  "app/src/test/java/org/thoughtcrime/securesms/util/DynamicThemeTest.kt",
+]
+
+[features.usb-lock]
+about = "User-selected USB connection triggers for the app passphrase lock"
+depends_on = ["passphrase", "collie-settings"]
+paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/components/settings/app/collie/UsbLockSettingsEntry.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/service/UsbLockReceiver.kt",
+  "app/src/test/java/org/thoughtcrime/securesms/service/UsbLockReceiverHostModeTest.kt",
+  "feature/app-settings/src/main/java/org/signal/appsettings/collie/UsbLockSettingsScreen.kt",
+  "feature/app-settings/src/test/java/org/signal/appsettings/collie/UsbLock*.kt",
+]
+shared_paths = ["app/src/main/java/org/thoughtcrime/securesms/components/settings/app/collie/CollieSettingsEntry.kt"]
+
+[features.user-theming]
+about = "Built-in color palettes: selection, persistence, generation and theme application"
+paths = ["app/src/main/java/org/thoughtcrime/securesms/util/ThemePalettes.kt"]
+shared_paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/components/settings/app/appearance/AppearanceSettingsViewModel.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/keyvalue/SettingsValues.kt",
+]
+
+[features.voice-note-recording]
+about = "Bluetooth input selection for voice note recording"
+paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/audio/BluetoothVoiceNoteUtil.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/audio/VoiceNoteAudioInput.java",
+  "app/src/main/res/values*/collie_voice_note_recording.xml",
+]
+shared_paths = ["app/src/main/java/org/thoughtcrime/securesms/components/settings/app/collie/CollieSettingsEntry.kt"]
+
+[features.voice-note-recording-focus]
+about = "Optional audio focus behavior while recording voice notes"
+paths = ["app/src/main/java/org/thoughtcrime/securesms/keyvalue/VoiceNoteRecordingValues.kt"]
+shared_paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/audio/AudioRecorder.java",
+  "app/src/main/java/org/thoughtcrime/securesms/components/settings/app/collie/CollieSettingsEntry.kt",
+]
+
+[features.voice-note-recording-pause]
+about = "Pause and resume voice note recordings"
+paths = [
+  "app/src/androidTest/java/org/thoughtcrime/securesms/conversation/v2/VoiceNoteRecordingPauseInstrumentationTest.kt",
+  "app/src/test/java/org/thoughtcrime/securesms/components/InputPanelRecordingPauseTest.kt",
+]
+shared_paths = ["app/src/main/java/org/thoughtcrime/securesms/conversation/v2/VoiceMessageRecordingDelegate.kt"]
+
+[features.voice-transcription]
+about = "Offline voice-note transcription through an isolated companion"
+paths = [
+  "app/src/*/java/org/thoughtcrime/securesms/conversation/transcription/**",
+  "app/src/main/aidl/im/collie/speechdog/**",
+  "app/src/main/res/values*/collie_voice_transcription.xml",
+]
+shared_paths = [
+  "app/src/main/java/org/thoughtcrime/securesms/components/voice/VoiceNoteMediaController.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/components/voice/VoiceNotePlayerCallback.kt",
+  "app/src/main/java/org/thoughtcrime/securesms/conversation/v2/ConversationFragment.kt",
+]
+
+[features.webview]
+about = "In-app WebView behavior"
+paths = [
+  "app/src/androidTest/java/org/thoughtcrime/securesms/security/WebViewRuntimeAcceptanceTest.kt",
+  "core/util/src/main/java/org/signal/core/util/WebViewProxyGate.java",
+]

@@ -10,6 +10,7 @@ import android.graphics.Bitmap
 import android.os.Environment
 import android.provider.MediaStore
 import android.view.Window
+import android.view.WindowInsets
 import android.view.WindowManager
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -810,7 +811,6 @@ class AppSettingsNavigationDeviceTest {
     every { UsernameEditRepository.isNetworkConnected() } returns true
     coEvery { UsernameEditRepository.reserveUsername(any(), any()) } answers {
       val nickname = firstArg<String>()
-      assertTrue(nickname.matches(Regex("[A-Za-z][A-Za-z0-9]{31}")))
       val username = "$nickname.42"
       reserved.set(username)
       Result.success(UsernameState.Reserved(Username(username)))
@@ -821,16 +821,68 @@ class AppSettingsNavigationDeviceTest {
         awaitNode(UsernameEditTestTags.SCROLLER)
 
         withScreenSecurityTemporarilyDisabled(scenario) {
-          compose.onNodeWithTag(UsernameEditTestTags.SCROLLER).performScrollToNode(hasText("Generate nickname"))
-          captureScreenshot(scenario, "username-before-generate")
-          compose.onNodeWithText("Generate nickname").performClick()
-          compose.waitUntil(10_000) {
-            val username = reserved.get()
-            username != null && compose.onAllNodesWithText(username).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
+          val scroller = compose.onNodeWithTag(UsernameEditTestTags.SCROLLER)
+
+          fun setKeyboardVisible(visible: Boolean) {
+            val ime = WindowInsets.Type.ime()
+            scenario.onActivity {
+              val controller = checkNotNull(it.window.insetsController)
+              if (visible) controller.show(ime) else controller.hide(ime)
+            }
+            compose.waitUntil(10_000) {
+              var matches = false
+              scenario.onActivity {
+                val insets = it.window.decorView.rootWindowInsets
+                matches = insets != null && insets.isVisible(ime) == visible && (insets.getInsets(ime).bottom > 0) == visible
+              }
+              matches
+            }
+            compose.waitForIdle()
           }
-          compose.onNodeWithTag(UsernameEditTestTags.BUTTON_SUBMIT).assertIsEnabled()
-          coVerify(exactly = 0) { UsernameEditRepository.confirmUsernameAndCreateNewLink(any()) }
-          captureScreenshot(scenario, "username-generated")
+
+          fun assertEditorVisible() {
+            for (tag in listOf(
+              UsernameEditTestTags.USERNAME,
+              UsernameEditTestTags.GENERATE_NICKNAME_BUTTON,
+              UsernameEditTestTags.GENERATE_MEMORABLE_NICKNAME_BUTTON,
+              UsernameEditTestTags.NICKNAME_INPUT,
+              UsernameEditTestTags.BUTTON_SUBMIT
+            )) {
+              val node = compose.onNodeWithTag(tag).assertIsDisplayed().fetchSemanticsNode()
+              assertEquals("$tag must be fully visible", node.size.height.toFloat(), node.boundsInRoot.height, 1f)
+            }
+            compose.onNodeWithText(reserved.get()).assertIsDisplayed()
+            compose.onNodeWithTag(UsernameEditTestTags.BUTTON_SUBMIT).assertIsEnabled()
+          }
+
+          setKeyboardVisible(true)
+          scroller.performScrollToNode(hasTestTag(UsernameEditTestTags.GENERATE_NICKNAME_BUTTON))
+          captureScreenshot(scenario, "username-before-generate")
+
+          fun generateAndCheck(tag: String, nicknamePattern: Regex, screenshot: String) {
+            reserved.set(null)
+            scroller.performScrollToNode(hasTestTag(tag))
+            compose.onNodeWithTag(tag).performClick()
+            compose.waitUntil(10_000) {
+              val username = reserved.get()
+              username != null && compose.onAllNodesWithText(username).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
+            }
+            assertTrue(reserved.get().substringBefore('.').matches(nicknamePattern))
+            compose.onNodeWithTag(UsernameEditTestTags.BUTTON_SUBMIT).assertIsEnabled()
+            coVerify(exactly = 0) { UsernameEditRepository.confirmUsernameAndCreateNewLink(any()) }
+            captureScreenshot(scenario, screenshot)
+          }
+
+          generateAndCheck(UsernameEditTestTags.GENERATE_NICKNAME_BUTTON, Regex("[A-Za-z][A-Za-z0-9]{31}"), "username-generated")
+          generateAndCheck(UsernameEditTestTags.GENERATE_MEMORABLE_NICKNAME_BUTTON, Regex("[a-z]+_[a-z]+_[a-z]+[0-9]{4}"), "username-generated-memorable")
+
+          assertEditorVisible()
+          val preview = compose.onNodeWithTag(UsernameEditTestTags.USERNAME)
+          val editingTop = preview.fetchSemanticsNode().positionInRoot.y
+          setKeyboardVisible(false)
+          captureScreenshot(scenario, "username-generated-memorable-closed")
+          assertEditorVisible()
+          assertTrue("Closing the keyboard should restore space for the emblem", preview.fetchSemanticsNode().positionInRoot.y > editingTop)
         }
       }
     } finally {

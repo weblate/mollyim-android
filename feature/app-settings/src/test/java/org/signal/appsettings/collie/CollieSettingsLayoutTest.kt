@@ -33,4 +33,14 @@ class CollieSettingsLayoutTest : SignalLayoutStressTest() {
       swipeToReplyTowardStart = false
     )
   }
+
+  @Test
+  fun `offline transcription companion row`() = assertPassesLayoutChecks {
+    CollieSettingsScreen(
+      state = LabsSettingsState(),
+      onEvent = {},
+      showOfflineTranscription = true,
+      offlineTranscriptionStatus = "Update required"
+    )
+  }
 }

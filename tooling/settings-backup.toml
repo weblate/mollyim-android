@@ -421,6 +421,14 @@ device_export = false
 match_keys = ["collie.barkup.*"]
 reason = "Device-bound Barkup enrollment credentials, device ID, schedule, sync status, and whether a computer may ask this phone to connect; must be re-paired per device"
 
+[settings."fcm-token-deletion-pending"]
+layer = "unifiedpush"
+storage = "no_backup_files"
+owner = "installation"
+v2_backup = false
+device_export = false
+reason = "An empty retry marker for the local Firebase Messaging token cache, valid only on this installation"
+
 [settings."unifiedpush.state"]
 layer = "unifiedpush"
 storage = "signal_store"

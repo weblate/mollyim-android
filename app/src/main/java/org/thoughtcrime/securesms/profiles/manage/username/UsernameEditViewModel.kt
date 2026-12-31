@@ -104,8 +104,11 @@ class UsernameEditViewModel(
     when (event) {
       UsernameEditEvent.NavigateBackClicked -> close()
       is UsernameEditEvent.NicknameChanged -> onNicknameChanged(event.nickname)
-      UsernameEditEvent.GenerateNicknameClicked -> if (CollieFlags.generateUsernameNickname) {
-        val generated = generateNickname()
+      is UsernameEditEvent.GenerateNicknameClicked -> if (CollieFlags.generateUsernameNickname) {
+        val generated = when (event) {
+          UsernameEditEvent.GenerateNicknameClicked.RANDOM_CHARACTERS -> generateNickname()
+          UsernameEditEvent.GenerateNicknameClicked.WORDS_AND_DIGITS -> generateMemorableNickname()
+        }
         onNicknameChanged(generated, generatedNickname = generated)
       }
       is UsernameEditEvent.DiscriminatorChanged -> onDiscriminatorChanged(event.discriminator.take(UsernameUtil.MAX_DISCRIMINATOR_LENGTH))

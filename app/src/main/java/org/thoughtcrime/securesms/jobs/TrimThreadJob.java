@@ -75,7 +75,7 @@ public class TrimThreadJob extends BaseJob {
     int trimLength = SignalStore.settings().isTrimByLengthEnabled() ? SignalStore.settings().getThreadTrimLength()
                                                                     : ThreadTable.NO_TRIM_MESSAGE_COUNT_SET;
 
-    long trimBeforeDate = keepMessagesDuration != KeepMessagesDuration.FOREVER ? System.currentTimeMillis() - keepMessagesDuration.getDuration()
+    long trimBeforeDate = keepMessagesDuration != KeepMessagesDuration.FOREVER ? keepMessagesDuration.trimBeforeDate(System.currentTimeMillis())
                                                                                : ThreadTable.NO_TRIM_BEFORE_DATE_SET;
 
     SignalDatabase.threads().trimThread(threadId, SignalStore.settings().getSyncThreadTrimDeletes(), trimLength, trimBeforeDate, false);

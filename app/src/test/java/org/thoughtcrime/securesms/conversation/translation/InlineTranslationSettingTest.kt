@@ -6,6 +6,10 @@
 package org.thoughtcrime.securesms.conversation.translation
 
 import android.app.Application
+import android.content.ActivityNotFoundException
+import android.content.ClipboardManager
+import android.content.Context
+import android.content.Intent
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertHeightIsEqualTo
@@ -19,6 +23,9 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
+import io.mockk.every
+import io.mockk.mockk
+import io.mockk.slot
 import org.collie.translation.ipc.v1.CapabilitySnapshot
 import org.collie.translation.ipc.v1.RouteCapability
 import org.collie.translation.ipc.v1.TranslationContract
@@ -290,8 +297,227 @@ class InlineTranslationSettingTest {
 
     composeTestRule.onNodeWithText(context.getString(R.string.InlineTranslation__setup_title)).assertIsDisplayed()
     composeTestRule.onNodeWithText(context.getString(R.string.InlineTranslation__auth_needed_title)).assertIsDisplayed()
+    composeTestRule.onNodeWithTag(CollieglotSetupDialogTestTags.SIGNER_FINGERPRINT).assertDoesNotExist()
+    composeTestRule.onNodeWithTag(CollieglotSetupDialogTestTags.RELEASES_LINK).assertDoesNotExist()
     composeTestRule.onNodeWithText(context.getString(R.string.InlineTranslation__authorize_action)).performClick()
     assertTrue(launched)
+  }
+
+  @Test
+  fun formatCollieglotSignerFingerprintGroupsUppercaseHexAndHandlesBlankOrNull() {
+    val sampleSigner = "1bbe9d70013539dfa950f6042169b28c832cad61cd0dc547573cbdfe92c4ce25"
+    val expectedFormatted = "1BBE 9D70 0135 39DF A950 F604 2169 B28C 832C AD61 CD0D C547 573C BDFE 92C4 CE25"
+
+    assertEquals(expectedFormatted, formatCollieglotSignerFingerprint(sampleSigner))
+    assertEquals("1BBE 9D70 0135 39DF", formatCollieglotSignerFingerprint("1b:be:9d:70 01:35:39:df"))
+    assertEquals("", formatCollieglotSignerFingerprint(null))
+    assertEquals("", formatCollieglotSignerFingerprint("   "))
+    assertEquals(
+      sampleSigner,
+      canonicalCollieglotSignerFingerprint("1B:BE 9D:70\n013539dfa950f6042169b28c832cad61cd0dc547573cbdfe92c4ce25")
+    )
+    assertEquals("", canonicalCollieglotSignerFingerprint(null))
+  }
+
+  @Test
+  fun copyCollieglotFingerprintWritesCanonicalLowercaseHexAndRejectsBlankOrNull() {
+    val sampleSigner = "1B:BE 9D70013539dfa950f6042169b28c832cad61cd0dc547573cbdfe92c4ce25"
+    val expectedCanonical = "1bbe9d70013539dfa950f6042169b28c832cad61cd0dc547573cbdfe92c4ce25"
+
+    assertFalse(copyCollieglotFingerprint(context, null))
+    assertFalse(copyCollieglotFingerprint(context, "   "))
+
+    assertTrue(copyCollieglotFingerprint(context, sampleSigner))
+    val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+    assertEquals(expectedCanonical, clipboard.primaryClip?.getItemAt(0)?.text?.toString())
+  }
+
+  @Test
+  fun openCollieglotReleasesHandlesNonActivityContextAndLaunchErrors() {
+    val nonActivityContext = mockk<Context>(relaxed = true)
+    val startedIntent = slot<Intent>()
+    every { nonActivityContext.startActivity(capture(startedIntent)) } returns Unit
+
+    assertTrue(openCollieglotReleases(nonActivityContext))
+    assertEquals(Intent.ACTION_VIEW, startedIntent.captured.action)
+    assertEquals(COLLIEGLOT_RELEASES_URL, startedIntent.captured.dataString)
+    assertTrue(startedIntent.captured.flags and Intent.FLAG_ACTIVITY_NEW_TASK != 0)
+
+    every { nonActivityContext.startActivity(any()) } throws ActivityNotFoundException("no browser")
+    assertFalse(openCollieglotReleases(nonActivityContext))
+
+    every { nonActivityContext.startActivity(any()) } throws SecurityException("denied")
+    assertFalse(openCollieglotReleases(nonActivityContext))
+  }
+
+  @Test
+  fun setupDialogNotInstalledShowsFormattedFingerprintCopiesCanonicalHexAndOpensReleases() {
+    val sampleSigner = "1bbe9d70013539dfa950f6042169b28c832cad61cd0dc547573cbdfe92c4ce25"
+    val expectedFormatted = "1BBE 9D70 0135 39DF A950 F604 2169 B28C 832C AD61 CD0D C547 573C BDFE 92C4 CE25"
+    var copiedValue: String? = null
+    var releasesOpened = false
+    var dismissed = false
+
+    composeTestRule.setContent {
+      SignalTheme {
+        CollieglotSetupDialog(
+          choices = ProviderChoices(status = CollieglotStatus.NOT_INSTALLED),
+          onLaunchOnboarding = {},
+          onRetry = {},
+          onDismiss = { dismissed = true },
+          expectedSignerSha256 = sampleSigner,
+          onOpenReleases = { releasesOpened = true },
+          onCopyFingerprint = {
+            copiedValue = it
+            true
+          }
+        )
+      }
+    }
+
+    composeTestRule.onNodeWithText(context.getString(R.string.InlineTranslation__not_installed_title)).assertIsDisplayed()
+    composeTestRule.onNodeWithTag(CollieglotSetupDialogTestTags.SIGNER_FINGERPRINT).performScrollTo().assertIsDisplayed()
+    composeTestRule.onNodeWithText(expectedFormatted).assertIsDisplayed()
+
+    val copyButton = composeTestRule.onNodeWithTag(CollieglotSetupDialogTestTags.COPY_FINGERPRINT_BUTTON).performScrollTo()
+    val copyHeight = copyButton.getUnclippedBoundsInRoot().let { it.bottom - it.top }
+    assertTrue("Copy fingerprint touch target must be at least 48dp", copyHeight >= 48.dp)
+    copyButton.performClick()
+    assertEquals(sampleSigner, copiedValue)
+    composeTestRule.onNodeWithText(context.getString(R.string.InlineTranslation__copied)).assertIsDisplayed()
+
+    val releasesLink = composeTestRule.onNodeWithTag(CollieglotSetupDialogTestTags.RELEASES_LINK).performScrollTo()
+    val linkHeight = releasesLink.getUnclippedBoundsInRoot().let { it.bottom - it.top }
+    assertTrue("Releases link touch target must be at least 48dp", linkHeight >= 48.dp)
+    releasesLink.performClick()
+    assertTrue(releasesOpened)
+
+    composeTestRule.onNodeWithTag(CollieglotSetupDialogTestTags.CLOSE_BUTTON).performClick()
+    assertTrue(dismissed)
+  }
+
+  @Test
+  fun setupDialogIncompatibleVersionShowsFingerprintAndReleasesLink() {
+    val sampleSigner = "1bbe9d70013539dfa950f6042169b28c832cad61cd0dc547573cbdfe92c4ce25"
+    val expectedFormatted = "1BBE 9D70 0135 39DF A950 F604 2169 B28C 832C AD61 CD0D C547 573C BDFE 92C4 CE25"
+    var releasesOpened = false
+
+    composeTestRule.setContent {
+      SignalTheme {
+        CollieglotSetupDialog(
+          choices = ProviderChoices(status = CollieglotStatus.INCOMPATIBLE_VERSION),
+          onLaunchOnboarding = {},
+          onRetry = {},
+          onDismiss = {},
+          expectedSignerSha256 = sampleSigner,
+          onOpenReleases = { releasesOpened = true }
+        )
+      }
+    }
+
+    composeTestRule.onNodeWithText(context.getString(R.string.InlineTranslation__incompatible_title)).assertIsDisplayed()
+    composeTestRule.onNodeWithText(expectedFormatted).performScrollTo().assertIsDisplayed()
+    composeTestRule.onNodeWithTag(CollieglotSetupDialogTestTags.RELEASES_LINK).performScrollTo().performClick()
+    assertTrue(releasesOpened)
+  }
+
+  @Test
+  fun setupDialogHidesFingerprintCardWhenPinIsNullOrBlankWhileKeepingReleasesLink() {
+    composeTestRule.setContent {
+      SignalTheme {
+        CollieglotSetupDialog(
+          choices = ProviderChoices(status = CollieglotStatus.NOT_INSTALLED),
+          onLaunchOnboarding = {},
+          onRetry = {},
+          onDismiss = {},
+          expectedSignerSha256 = null,
+          onOpenReleases = {}
+        )
+      }
+    }
+
+    composeTestRule.onNodeWithTag(CollieglotSetupDialogTestTags.STATUS_CARD).assertIsDisplayed()
+    composeTestRule.onNodeWithTag(CollieglotSetupDialogTestTags.SIGNER_FINGERPRINT).assertDoesNotExist()
+    composeTestRule.onNodeWithTag(CollieglotSetupDialogTestTags.COPY_FINGERPRINT_BUTTON).assertDoesNotExist()
+    composeTestRule.onNodeWithTag(CollieglotSetupDialogTestTags.RELEASES_LINK).performScrollTo().assertIsDisplayed()
+  }
+
+  @Test
+  fun setupDialogReadyKeepsManageActionAndHidesSetupFingerprintAndReleasesLink() {
+    val sampleSigner = "1bbe9d70013539dfa950f6042169b28c832cad61cd0dc547573cbdfe92c4ce25"
+    var launched = false
+
+    composeTestRule.setContent {
+      SignalTheme {
+        CollieglotSetupDialog(
+          choices = readyChoices,
+          onLaunchOnboarding = { launched = true },
+          onRetry = {},
+          onDismiss = {},
+          expectedSignerSha256 = sampleSigner,
+          onOpenReleases = {}
+        )
+      }
+    }
+
+    composeTestRule.onNodeWithText(context.getString(R.string.InlineTranslation__setup_ready_title)).assertIsDisplayed()
+    composeTestRule.onNodeWithTag(CollieglotSetupDialogTestTags.SIGNER_FINGERPRINT).assertDoesNotExist()
+    composeTestRule.onNodeWithTag(CollieglotSetupDialogTestTags.RELEASES_LINK).assertDoesNotExist()
+    composeTestRule.onNodeWithText(context.getString(R.string.InlineTranslation__manage_collieglot)).performClick()
+    assertTrue(launched)
+  }
+
+  @Test
+  fun setupDialogNoPacksHidesFingerprintAndReleasesLinkAndOpensCollieglot() {
+    val sampleSigner = "1bbe9d70013539dfa950f6042169b28c832cad61cd0dc547573cbdfe92c4ce25"
+    var launched = false
+
+    composeTestRule.setContent {
+      SignalTheme {
+        CollieglotSetupDialog(
+          choices = ProviderChoices(
+            status = CollieglotStatus.NO_LANGUAGE_PACKS,
+            setupAvailable = true
+          ),
+          onLaunchOnboarding = { launched = true },
+          onRetry = {},
+          onDismiss = {},
+          expectedSignerSha256 = sampleSigner,
+          onOpenReleases = {}
+        )
+      }
+    }
+
+    composeTestRule.onNodeWithText(context.getString(R.string.InlineTranslation__no_packs_title)).assertIsDisplayed()
+    composeTestRule.onNodeWithTag(CollieglotSetupDialogTestTags.SIGNER_FINGERPRINT).assertDoesNotExist()
+    composeTestRule.onNodeWithTag(CollieglotSetupDialogTestTags.RELEASES_LINK).assertDoesNotExist()
+    composeTestRule.onNodeWithText(context.getString(R.string.InlineTranslation__open_collieglot)).performClick()
+    assertTrue(launched)
+  }
+
+  @Test
+  fun setupDialogUnavailableHidesFingerprintAndReleasesLink() {
+    val sampleSigner = "1bbe9d70013539dfa950f6042169b28c832cad61cd0dc547573cbdfe92c4ce25"
+    var retried = false
+
+    composeTestRule.setContent {
+      SignalTheme {
+        CollieglotSetupDialog(
+          choices = ProviderChoices(status = CollieglotStatus.UNAVAILABLE),
+          onLaunchOnboarding = {},
+          onRetry = { retried = true },
+          onDismiss = {},
+          expectedSignerSha256 = sampleSigner,
+          onOpenReleases = {}
+        )
+      }
+    }
+
+    composeTestRule.onNodeWithText(context.getString(R.string.InlineTranslation__unavailable_title)).assertIsDisplayed()
+    composeTestRule.onNodeWithTag(CollieglotSetupDialogTestTags.SIGNER_FINGERPRINT).assertDoesNotExist()
+    composeTestRule.onNodeWithTag(CollieglotSetupDialogTestTags.RELEASES_LINK).assertDoesNotExist()
+    composeTestRule.onNodeWithText(context.getString(R.string.InlineTranslation__retry)).performClick()
+    assertTrue(retried)
   }
 
   @Test

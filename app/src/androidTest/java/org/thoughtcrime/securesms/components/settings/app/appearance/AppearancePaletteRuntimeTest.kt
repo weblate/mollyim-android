@@ -5,12 +5,22 @@
 package org.thoughtcrime.securesms.components.settings.app.appearance
 
 import android.app.Activity
+import android.app.Application
 import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.Color
+import android.graphics.Rect
+import android.os.Bundle
 import android.util.TypedValue
+import android.view.View
+import android.view.ViewGroup
+import android.view.ViewTreeObserver
+import androidx.compose.ui.node.RootForTest
+import androidx.compose.ui.semantics.SemanticsNode
+import androidx.compose.ui.semantics.getOrNull
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertTextEquals
@@ -121,6 +131,165 @@ class AppearancePaletteRuntimeTest {
       ScreenLockController.lockScreenAtStart = previousLockAtStart
       AppCompatDelegate.setDefaultNightMode(previousNightMode)
     }
+  }
+
+  @Test
+  fun switchingPresetsAtTheBottomPreservesScrollPosition() {
+    setInitial(SettingsValues.Theme.LIGHT, "blue_tonal_spot", pureBlack = false)
+    ActivityScenario.launch(MainActivity::class.java).use { main ->
+      var settings = openAppearance(main, directRoute = true)
+      val lastRow = compose.onNodeWithTag(AppearanceSettingsTestTags.ROW_NAVIGATION_BAR_SIZE)
+      scrollTo(AppearanceSettingsTestTags.ROW_NAVIGATION_BAR_SIZE)
+      lastRow.performScrollTo()
+      // Compare window coordinates because the Compose root can move by the status bar inset.
+      val bounds = lastRow.assertIsDisplayed().fetchSemanticsNode().boundsInWindow
+      val position = scrollPosition()
+
+      // The first swatches can scroll out of view when the picker wraps on smaller screens.
+      for (id in listOf("plum_expressive", "slate_neutral", "plum_expressive")) {
+        // Scrolling to a swatch here would hide a lost offset on the previous recreation.
+        val option = compose.onNodeWithTag(AppearanceSettingsTestTags.paletteOption(id))
+        option.assertIsDisplayed().performClick()
+        settings = awaitResumed<AppSettingsNavigationActivity>(Configuration.UI_MODE_NIGHT_NO, previous = settings) { paletteMarker(it) == id }
+        awaitComposeNode(AppearanceSettingsTestTags.ROW_COLOR)
+        option.assertIsSelected()
+        assertEquals(position, scrollPosition(), 0f)
+        assertEquals(bounds, lastRow.assertIsDisplayed().fetchSemanticsNode().boundsInWindow)
+      }
+    }
+  }
+
+  private fun scrollPosition(): Float {
+    val range = compose.onNodeWithTag(AppearanceSettingsTestTags.SCROLLER).fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange]
+    return compose.runOnIdle { range.value() }
+  }
+
+  @Test
+  fun switchingPresetsDoesNotJitterOnFirstDraw() {
+    setInitial(SettingsValues.Theme.DARK, "blue_tonal_spot", pureBlack = true)
+    ActivityScenario.launch(MainActivity::class.java).use { main ->
+      var settings = openAppearance(main, directRoute = false)
+      compose.waitForIdle()
+
+      lateinit var baselineAppearance: Rect
+      lateinit var baselineLanguage: Rect
+      instrumentation.runOnMainSync {
+        val rects = findTextBoundsInScreen(settings.window.decorView, setOf("Appearance", "Language"))
+        baselineAppearance = checkNotNull(rects["Appearance"]) { "Missing Appearance in baseline: $rects" }
+        baselineLanguage = checkNotNull(rects["Language"]) { "Missing Language in baseline: $rects" }
+      }
+
+      val targetPalettes = listOf("slate_neutral", "blue_tonal_spot", "teal_vibrant")
+      val observedPalettes = mutableSetOf<String>()
+      val observations = mutableListOf<String>()
+      val jitters = mutableListOf<String>()
+      val activeListeners = mutableMapOf<Activity, ViewTreeObserver.OnPreDrawListener>()
+      val app = context.applicationContext as Application
+      val callbacks = object : Application.ActivityLifecycleCallbacks {
+        override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {
+          if (activity !is AppSettingsNavigationActivity) return
+          val decor = activity.window.decorView
+          var callbacksSeen = 0
+          var completeSamples = 0
+          val listener = object : ViewTreeObserver.OnPreDrawListener {
+            override fun onPreDraw(): Boolean {
+              callbacksSeen++
+              val rects = findTextBoundsInScreen(decor, setOf("Appearance", "Language"))
+              val lang = rects["Language"]
+              val appBar = rects["Appearance"]
+              val palette = paletteMarker(activity)
+              if (lang != null && appBar != null) {
+                completeSamples++
+                if (palette != null) observedPalettes += palette
+                observations += "palette=$palette sample=$completeSamples callback=$callbacksSeen appBar=$appBar lang=$lang"
+                if (lang.top != baselineLanguage.top) {
+                  jitters += "palette=$palette sample=$completeSamples language.top=${lang.top} expected=${baselineLanguage.top} (dy=${lang.top - baselineLanguage.top}) appBar=$appBar"
+                }
+                if (appBar.top != baselineAppearance.top) {
+                  jitters += "palette=$palette sample=$completeSamples appearance.top=${appBar.top} expected=${baselineAppearance.top} (dy=${appBar.top - baselineAppearance.top})"
+                }
+              }
+              if (completeSamples >= 5 || callbacksSeen >= 60) {
+                decor.viewTreeObserver.removeOnPreDrawListener(this)
+                activeListeners.remove(activity)
+              }
+              return true
+            }
+          }
+          activeListeners[activity] = listener
+          decor.viewTreeObserver.addOnPreDrawListener(listener)
+        }
+        override fun onActivityStarted(activity: Activity) = Unit
+        override fun onActivityResumed(activity: Activity) = Unit
+        override fun onActivityPaused(activity: Activity) = Unit
+        override fun onActivityStopped(activity: Activity) = Unit
+        override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) = Unit
+        override fun onActivityDestroyed(activity: Activity) {
+          activeListeners.remove(activity)?.let { listener ->
+            val vto = activity.window.decorView.viewTreeObserver
+            if (vto.isAlive) vto.removeOnPreDrawListener(listener)
+          }
+        }
+      }
+      app.registerActivityLifecycleCallbacks(callbacks)
+      try {
+        for (id in targetPalettes) {
+          compose.onNodeWithTag(AppearanceSettingsTestTags.paletteOption(id)).assertIsDisplayed().performClick()
+          settings = awaitResumed<AppSettingsNavigationActivity>(Configuration.UI_MODE_NIGHT_YES, previous = settings) { paletteMarker(it) == id }
+          awaitComposeNode(AppearanceSettingsTestTags.ROW_COLOR)
+          compose.waitForIdle()
+        }
+      } finally {
+        app.unregisterActivityLifecycleCallbacks(callbacks)
+        instrumentation.runOnMainSync {
+          activeListeners.forEach { (activity, listener) ->
+            val vto = activity.window.decorView.viewTreeObserver
+            if (vto.isAlive) vto.removeOnPreDrawListener(listener)
+          }
+          activeListeners.clear()
+        }
+      }
+
+      assertTrue(
+        "Expected complete pre-draw samples for $targetPalettes, observed $observedPalettes:\n${observations.joinToString("\n")}",
+        observedPalettes.containsAll(targetPalettes)
+      )
+      assertTrue(
+        "Detected layout jitter across preset switches:\n${jitters.joinToString("\n")}\n\nAll frames:\n${observations.joinToString("\n")}",
+        jitters.isEmpty()
+      )
+    }
+  }
+
+  private fun findAndroidComposeView(view: View): View? {
+    if (view.javaClass.name.contains("AndroidComposeView")) return view
+    if (view is ViewGroup) {
+      for (i in 0 until view.childCount) {
+        findAndroidComposeView(view.getChildAt(i))?.let { return it }
+      }
+    }
+    return null
+  }
+
+  private fun findTextBoundsInScreen(decor: View, targets: Set<String>): Map<String, Rect> {
+    val rootForTest = findAndroidComposeView(decor) as? RootForTest ?: return emptyMap()
+    val result = mutableMapOf<String, Rect>()
+    fun walk(node: SemanticsNode) {
+      val tag = node.config.getOrNull(SemanticsProperties.TestTag)
+      val texts = node.config.getOrNull(SemanticsProperties.Text)?.map { it.text }.orEmpty()
+      val key = when {
+        tag == AppearanceSettingsTestTags.ROW_LANGUAGE -> "Language"
+        "Appearance" in texts -> "Appearance"
+        else -> null
+      }
+      if (key != null && key in targets && key !in result) {
+        val b = node.boundsInWindow
+        result[key] = Rect(b.left.toInt(), b.top.toInt(), b.right.toInt(), b.bottom.toInt())
+      }
+      node.children.forEach(::walk)
+    }
+    walk(rootForTest.semanticsOwner.unmergedRootSemanticsNode)
+    return result
   }
 
   @Test

@@ -46,16 +46,24 @@ object CustomThemeColor {
     val contrast: Float
   )
 
-  private val themeColorCache = object : LinkedHashMap<ThemeColorCacheKey, Int>(THEME_COLOR_CACHE_SIZE, 0.75f, true) {
-    override fun removeEldestEntry(eldest: MutableMap.MutableEntry<ThemeColorCacheKey, Int>?): Boolean {
+  private data class SchemeCacheKey(@ColorInt val seed: Int, val dark: Boolean, val contrast: Float)
+
+  private class ColorCache<K, V> : LinkedHashMap<K, V>(THEME_COLOR_CACHE_SIZE, 0.75f, true) {
+    override fun removeEldestEntry(eldest: MutableMap.MutableEntry<K, V>?): Boolean {
       return size > THEME_COLOR_CACHE_SIZE
     }
   }
+
+  private val themeColorCache = ColorCache<ThemeColorCacheKey, Int>()
+  private val schemeCache = ColorCache<SchemeCacheKey, ColorScheme>()
 
   @VisibleForTesting
   fun clearThemeColorCache() {
     synchronized(themeColorCache) {
       themeColorCache.clear()
+    }
+    synchronized(schemeCache) {
+      schemeCache.clear()
     }
   }
 
@@ -163,6 +171,23 @@ object CustomThemeColor {
   }
 
   internal fun scheme(context: Context, @ColorInt seed: Int, dark: Boolean): ColorScheme? {
+    if (!DynamicColors.isDynamicColorAvailable()) return null
+
+    return cachedScheme(seed, dark, readSystemContrast(context)) { generateScheme(context, seed, dark) }
+  }
+
+  internal fun cachedScheme(@ColorInt seed: Int, dark: Boolean, contrast: Float, generate: () -> ColorScheme?): ColorScheme? {
+    // Cache only successful Material schemes. Preview fallback and Pure Black are applied by the caller.
+    val key = SchemeCacheKey(seed, dark, contrast)
+    synchronized(schemeCache) { schemeCache[key] }?.let { return it }
+
+    val generated = generate() ?: return null
+    return synchronized(schemeCache) {
+      schemeCache.getOrPut(key) { generated }
+    }
+  }
+
+  private fun generateScheme(context: Context, @ColorInt seed: Int, dark: Boolean): ColorScheme? {
     val base = ContextThemeWrapper(context, if (dark) MaterialR.style.Theme_Material3_Dark else MaterialR.style.Theme_Material3_Light)
     val themed = DynamicColors.wrapContextIfAvailable(
       base,

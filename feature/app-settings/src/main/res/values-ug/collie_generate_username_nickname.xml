@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="UsernameEditScreen__random_characters">تاسادىپىي ھەرپ ۋە رەقەملەر</string>
+    <string name="UsernameEditScreen__words_and_digits">سۆز ۋە رەقەملەر</string>
     <string name="UsernameEditScreen__generated_announcement">ھاسىل قىلىنغان لەقەم %1$s</string>
 </resources>

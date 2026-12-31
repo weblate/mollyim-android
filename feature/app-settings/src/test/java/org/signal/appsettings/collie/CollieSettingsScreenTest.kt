@@ -114,6 +114,7 @@ class CollieSettingsScreenTest {
     composeTestRule.onNodeWithTag(CollieSettingsTestTags.ROW_SWIPE_TO_ARCHIVE).assertDoesNotExist()
     composeTestRule.onNodeWithTag(CollieSettingsTestTags.ROW_TEXT_FILTERS).assertDoesNotExist()
     composeTestRule.onNodeWithTag(CollieSettingsTestTags.ROW_OFFLINE_TRANSLATION).assertDoesNotExist()
+    composeTestRule.onNodeWithTag(CollieSettingsTestTags.ROW_OFFLINE_TRANSCRIPTION).assertDoesNotExist()
     composeTestRule.onNodeWithTag(CollieSettingsTestTags.ROW_CALLS).assertDoesNotExist()
     composeTestRule.onNodeWithTag(CollieSettingsTestTags.ROW_USB_LOCK).assertDoesNotExist()
     composeTestRule.onNodeWithTag(CollieSettingsTestTags.ROW_VOICE_NOTE_AUDIO_FOCUS).assertDoesNotExist()
@@ -125,6 +126,7 @@ class CollieSettingsScreenTest {
     var showSwipeToReply by mutableStateOf(false)
     var showSwipeToArchive by mutableStateOf(false)
     var onTextFiltersClick by mutableStateOf<(() -> Unit)?>(null)
+    var showOfflineTranscription by mutableStateOf(false)
     var showVoiceNoteAudioFocus by mutableStateOf(false)
 
     composeTestRule.setContent {
@@ -134,6 +136,7 @@ class CollieSettingsScreenTest {
         showSwipeToReplyDirection = showSwipeToReply,
         showSwipeToArchive = showSwipeToArchive,
         onTextFiltersClick = onTextFiltersClick,
+        showOfflineTranscription = showOfflineTranscription,
         showVoiceNoteAudioFocus = showVoiceNoteAudioFocus
       )
     }
@@ -160,6 +163,13 @@ class CollieSettingsScreenTest {
 
     composeTestRule.runOnIdle {
       onTextFiltersClick = null
+      showOfflineTranscription = true
+    }
+    scrollTo(CollieSettingsTestTags.SECTION_CHATS)
+    composeTestRule.onNodeWithTag(CollieSettingsTestTags.SECTION_CHATS).assertIsDisplayed()
+
+    composeTestRule.runOnIdle {
+      showOfflineTranscription = false
       showVoiceNoteAudioFocus = true
     }
     scrollTo(CollieSettingsTestTags.SECTION_CHATS)
@@ -1046,6 +1056,37 @@ class CollieSettingsScreenTest {
     composeTestRule.onNodeWithText("Needs access").assertIsDisplayed()
     composeTestRule.onNodeWithTag(CollieSettingsTestTags.ROW_OFFLINE_TRANSLATION).performClick()
     assertThat(clicked).isTrue()
+  }
+
+  @Test
+  fun `Offline transcription row appears in Chats section with live status and handles clicks`() {
+    var showOfflineTranscription by mutableStateOf(false)
+    var status by mutableStateOf<String?>("Not installed")
+    var clicks = 0
+    composeTestRule.setContent {
+      CollieSettingsScreen(
+        state = LabsSettingsState(),
+        onEvent = { events += it },
+        showOfflineTranscription = showOfflineTranscription,
+        offlineTranscriptionStatus = status,
+        onOfflineTranscriptionClick = { clicks++ }
+      )
+    }
+
+    composeTestRule.onNodeWithTag(CollieSettingsTestTags.ROW_OFFLINE_TRANSCRIPTION).assertDoesNotExist()
+    composeTestRule.onNodeWithTag(CollieSettingsTestTags.SECTION_CHATS).assertDoesNotExist()
+
+    composeTestRule.runOnIdle { showOfflineTranscription = true }
+    scrollTo(CollieSettingsTestTags.ROW_OFFLINE_TRANSCRIPTION)
+    composeTestRule.onNodeWithTag(CollieSettingsTestTags.SECTION_CHATS).assertIsDisplayed()
+    composeTestRule.onNodeWithText("Offline transcription").assertIsDisplayed()
+    composeTestRule.onNodeWithText("Transcribe voice notes on this device with SpeechDog.").assertIsDisplayed()
+    composeTestRule.onNodeWithText("Not installed").assertIsDisplayed()
+    composeTestRule.onNodeWithTag(CollieSettingsTestTags.ROW_OFFLINE_TRANSCRIPTION).performClick()
+    assertThat(clicks).isEqualTo(1)
+
+    composeTestRule.runOnIdle { status = "Ready" }
+    composeTestRule.onNodeWithText("Ready").assertIsDisplayed()
   }
 
   private fun switchIn(rowTag: String) = composeTestRule.onNode(isToggleable() and hasAnyAncestor(hasTestTag(rowTag)))

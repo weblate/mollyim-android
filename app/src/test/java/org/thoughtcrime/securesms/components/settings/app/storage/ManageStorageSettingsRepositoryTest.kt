@@ -106,4 +106,15 @@ class ManageStorageSettingsRepositoryTest {
     verify { threads.trimAllThreads(1000, capture(trimBeforeDate)) }
     assertThat(trimBeforeDate.captured).isBetween(before - KeepMessagesDuration.THIRTY_DAYS.duration, after - KeepMessagesDuration.THIRTY_DAYS.duration)
   }
+
+  @Test
+  fun `trimAllThreads clamps large custom duration trimBeforeDate to non-negative`() {
+    every { signalStore.settings.keepMessagesDuration } returns KeepMessagesDuration.Custom(KeepMessagesDuration.MAX_CUSTOM_DAYS)
+    val trimBeforeDate = slot<Long>()
+
+    repository.trimAllThreads(1000)
+
+    verify { threads.trimAllThreads(1000, capture(trimBeforeDate)) }
+    assertThat(trimBeforeDate.captured).isEqualTo(ThreadTable.NO_TRIM_BEFORE_DATE_SET)
+  }
 }

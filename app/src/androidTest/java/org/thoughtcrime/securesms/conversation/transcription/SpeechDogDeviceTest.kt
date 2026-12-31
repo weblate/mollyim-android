@@ -8,6 +8,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.ServiceConnection
+import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.os.IBinder
@@ -20,7 +21,10 @@ import im.collie.speechdog.ipc.v1.ITranscriptionService
 import org.junit.After
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.BeforeClass
@@ -68,6 +72,115 @@ class SpeechDogDeviceTest {
     val certBytes = requireNotNull(info.signingInfo).apkContentsSigners.single().toByteArray()
     val signer = MessageDigest.getInstance("SHA-256").digest(certBytes).joinToString("") { "%02x".format(it.toInt() and 0xff) }
     return SpeechDogPolicy(signer, info.longVersionCode)
+  }
+
+  private class Probe : SpeechDogBinding.Listener {
+    val ready = CountDownLatch(1)
+    val delivered = CountDownLatch(1)
+    val disconnected = CountDownLatch(1)
+
+    override fun onReady(info: SpeechDogServiceInfo) { if (info.modelReady) ready.countDown() }
+    override fun onResultAvailable(sessionId: Long) { delivered.countDown() }
+    override fun onError(sessionId: Long, code: Int) = Unit
+    override fun onDisconnected() { disconnected.countDown() }
+  }
+
+  /** Run with the test-only broker built without a debug caller pin. */
+  @Test fun rejectedCallerCannotTransferAudio() {
+    assumeTrue(InstrumentationRegistry.getArguments().getString("offlineVoiceFixture") == "denied")
+    val context = harness.context
+    val verified = requireNotNull(SpeechDogIdentity(context, SpeechDogPolicy.configured()).service())
+    val connected = CountDownLatch(1)
+    val remote = AtomicReference<ITranscriptionService>()
+    val connection = object : ServiceConnection {
+      override fun onServiceConnected(name: ComponentName, binder: IBinder) {
+        remote.set(ITranscriptionService.Stub.asInterface(binder))
+        connected.countDown()
+      }
+      override fun onServiceDisconnected(name: ComponentName) = Unit
+    }
+    val intent = Intent(SpeechDogIdentity.ACTION_TRANSCRIBE).setComponent(verified.component)
+    assertTrue(context.bindService(intent, connection, Context.BIND_AUTO_CREATE))
+    try {
+      assertTrue(connected.await(30, TimeUnit.SECONDS))
+      val broker = requireNotNull(remote.get())
+      assertThrows(SecurityException::class.java) { broker.getServiceInfo() }
+      val received = AtomicBoolean()
+      val callback = object : ITranscriptionCallback.Stub() {
+        override fun onResult(id: Long, text: String?) { received.set(true) }
+        override fun onError(id: Long, error: Int) { received.set(true) }
+        override fun onSegment(id: Long, sequence: Long, startMs: Long, endMs: Long, text: String?) { received.set(true) }
+      }
+      // Both reader descriptors share one pipe. The rejected call must leave every byte untouched.
+      val canary = byteArrayOf(1, 2, 3, 4)
+      val (reader, writer) = ParcelFileDescriptor.createPipe()
+      ParcelFileDescriptor.AutoCloseInputStream(reader).use { input ->
+        ParcelFileDescriptor.AutoCloseOutputStream(writer).use { it.write(canary) }
+        assertThrows(SecurityException::class.java) { broker.transcribe(1, reader, "audio/aac", Bundle(), callback) }
+        assertArrayEquals(canary, input.readBytes())
+      }
+      assertFalse(received.get())
+    } finally {
+      context.unbindService(connection)
+    }
+  }
+
+  @Test fun cancellationAndBrokerDeathRevokeStreamsBeforeFreshRecognition() {
+    assumeTrue(InstrumentationRegistry.getArguments().getString("offlineVoiceFixture") == "true")
+    val context = harness.context
+    val identity = SpeechDogIdentity(context, SpeechDogPolicy.configured())
+    val service = requireNotNull(identity.service())
+    val app = context.packageManager.getApplicationInfo(service.component.packageName, 0)
+    check(app.flags and ApplicationInfo.FLAG_TEST_ONLY != 0 && !service.unofficialAllowed)
+    val executor = Executors.newSingleThreadExecutor()
+    fun exercise(stopProvider: Boolean): Probe {
+      val listener = Probe()
+      val started = CountDownLatch(1)
+      val released = CountDownLatch(1)
+      val source = object : InputStream() {
+        override fun read(): Int {
+          started.countDown()
+          check(released.await(60, TimeUnit.SECONDS))
+          return -1
+        }
+        override fun read(bytes: ByteArray, offset: Int, length: Int): Int = read()
+        override fun close() { released.countDown() }
+      }
+      SpeechDogBinding(context, identity, executor, listener).use { binding ->
+        assertTrue(binding.bind() && listener.ready.await(30, TimeUnit.SECONDS))
+        val id = binding.transcribe(source)
+        assertTrue(id > 0 && started.await(30, TimeUnit.SECONDS))
+        if (stopProvider) {
+          val command = "am force-stop ${service.component.packageName}"
+          val output = InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand(command)
+          ParcelFileDescriptor.AutoCloseInputStream(output).use { assertEquals("", it.bufferedReader().readText().trim()) }
+          assertTrue("Provider death missed", listener.disconnected.await(30, TimeUnit.SECONDS))
+          assertFalse(binding.isUsable())
+        } else {
+          assertTrue("Remote cancellation failed", binding.cancel())
+        }
+        assertTrue("Audio source still open", released.await(30, TimeUnit.SECONDS))
+        assertNull(binding.takeResult(id))
+      }
+      return listener
+    }
+    try {
+      val cancelled = exercise(stopProvider = false)
+      val disconnected = exercise(stopProvider = true)
+      val listener = Probe()
+      SpeechDogBinding(context, identity, executor, listener).use { binding ->
+        assertTrue("Broker did not restart", binding.bind() && listener.ready.await(30, TimeUnit.SECONDS))
+        val file = File(requireNotNull(context.getExternalFilesDir(null)), "speech.aac")
+        val id = binding.transcribe(file.inputStream())
+        assertTrue(id > 0 && listener.delivered.await(120, TimeUnit.SECONDS))
+        assertTrue(binding.takeResult(id)?.contains("country", ignoreCase = true) == true)
+        assertNull(binding.takeResult(id))
+        assertEquals("Cancelled request delivered a result", 1L, cancelled.delivered.count)
+        assertEquals("Dead broker delivered a stale result", 1L, disconnected.delivered.count)
+      }
+    } finally {
+      executor.shutdownNow()
+    }
   }
 
   @Test fun brokerRejectsCancellationWithoutTeardownEvidence() {

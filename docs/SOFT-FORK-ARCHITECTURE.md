@@ -139,6 +139,18 @@ The command exits nonzero if it found no samples or any replay failed. Record fo
 out complete upgrade windows when tuning thresholds. Missing or failed replay
 is not a passing result.
 
+For a local reverse replay on a trusted checkout, run
+`python3 tooling/ci/local_reverse_replay.py --base BASE --head HEAD --latest INTEGRATED --prior OLDER`.
+Use upstream commits from the same lineage. Git replays the change from
+`INTEGRATED` back to `OLDER` on both trees. The report covers changed paths
+by default, or exact paths supplied with `--paths`. When Git detects an
+upstream rename, the report also checks the prior name. Read the marked region
+count alongside total body lines and the largest block. Several conflicts
+can join into a larger one. Both sides count, excluding markers. Conflicts
+without readable markers are shown separately and suppress the total.
+Compare one window at a time. Identical upstream files can recur across
+windows, so summing the results can count the same change twice.
+
 ### Historical baseline recovery
 
 Recorded integration parents remain authoritative. When a lineage has no
