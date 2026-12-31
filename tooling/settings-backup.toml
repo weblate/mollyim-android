@@ -728,3 +728,12 @@ owner = "account"
 v2_backup = false
 device_export = false
 reason = "Per-account explicit disclosure consent on this installation; new accounts and restored devices must re-consent before exposing message details to connected devices"
+
+[settings."account-storage"]
+layer = "account-storage"
+storage = "no_backup_files"
+owner = "installation"
+v2_backup = false
+device_export = false
+match_keys = ["account-storage", "catalog.db", "catalog.lock"]
+reason = "Installation-local multi-account catalog, lifecycle journal, sealed per-account database keys, and recovery snapshots bound to this device install"
