@@ -88,7 +88,12 @@ object RemoteEraseProtocol {
 
   sealed interface Decision {
     /** [usableUntil] is when the phone must stop acting on this push. */
-    data class Accepted(val command: RemoteRecoveryProtocol.Command, val usableUntil: Long) : Decision
+    data class Accepted(
+      val command: RemoteRecoveryProtocol.Command,
+      val usableUntil: Long,
+      val controllerPublicKey: String = "",
+      val commandFrame: String = "",
+    ) : Decision
     data class Rejected(val reason: String) : Decision
   }
 
@@ -156,7 +161,12 @@ object RemoteEraseProtocol {
       }
     }
     val untilCancelled = command.deliveryMode == RemoteRecoveryProtocol.DeliveryMode.UNTIL_RECONNECT
-    return Decision.Accepted(command, usableUntil = if (untilCancelled) sentAt + FRESH_SECONDS else command.expiresAt)
+    return Decision.Accepted(
+      command = command,
+      usableUntil = if (untilCancelled) sentAt + FRESH_SECONDS else command.expiresAt,
+      controllerPublicKey = root.text("controller_public_key").orEmpty(),
+      commandFrame = root.text("command").orEmpty(),
+    )
   }
 
   fun parseConfirmation(plaintext: ByteArray): Confirmation? {

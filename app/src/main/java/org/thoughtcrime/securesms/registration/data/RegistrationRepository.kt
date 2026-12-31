@@ -30,6 +30,7 @@ import org.signal.libsignal.protocol.util.KeyHelper
 import org.signal.libsignal.zkgroup.profiles.ProfileKey
 import org.signal.network.NetworkResult
 import org.signal.network.crypto.UnidentifiedAccess
+import org.signal.registration.AccountChangeBlocked
 import org.signal.storage.keyvalue.PhoneNumberPrivacyValues
 import org.signal.storage.protos.LocalRegistrationMetadata
 import org.thoughtcrime.securesms.AppCapabilities
@@ -163,8 +164,23 @@ object RegistrationRepository {
    * Takes a server response from a successful registration and persists the relevant data.
    */
   @JvmStatic
-  suspend fun registerAccountLocally(context: Context, data: LocalRegistrationMetadata) = withContext(Dispatchers.IO) {
-    UnifiedPushAccountTransition.withTransition(completesAccountRegistration = true) {
+  suspend fun registerAccountLocally(
+    context: Context,
+    data: LocalRegistrationMetadata,
+    onAdmitted: () -> Unit = {},
+  ): Result<Unit> = withContext(Dispatchers.IO) {
+    try {
+      UnifiedPushAccountTransition.withRegistration(data.aci) { commitAci ->
+        onAdmitted()
+        applyLocalRegistration(context, data, commitAci)
+      }
+      Result.success(Unit)
+    } catch (e: AccountChangeBlocked) {
+      Result.failure(e)
+    }
+  }
+
+  private suspend fun applyLocalRegistration(context: Context, data: LocalRegistrationMetadata, commitAci: () -> Unit) {
     Log.v(TAG, "registerAccountLocally()")
     val linkedDeviceInfo = data.linkedDeviceInfo
     if (linkedDeviceInfo != null) {
@@ -184,7 +200,7 @@ object RegistrationRepository {
     val hasPin: Boolean = data.hasPin
     val isAciChanged: Boolean = SignalStore.account.aci != aci
 
-    SignalStore.account.setAci(aci)
+    commitAci()
     SignalStore.account.setPni(pni)
 
     AppDependencies.resetProtocolStores()
@@ -259,7 +275,6 @@ object RegistrationRepository {
 
       jobManager.add(RotateCertificateJob())
       RotateSignedPreKeyListener.schedule(context)
-    }
     }
   }
 

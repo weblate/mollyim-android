@@ -43,6 +43,9 @@ enum class RemoteRecoveryStatus {
 
   /** Only the earlier `remote-control/v1` setup is active. */
   OLD_PAIRING,
+  REPAIR_REQUIRED,
+  UNAVAILABLE,
+  PENDING,
   NOTHING_ALLOWED,
   NO_ADDRESS,
   NEEDS_APPROVAL,
@@ -52,6 +55,7 @@ enum class RemoteRecoveryStatus {
 data class RemoteRecoverySettingsState(
   val isLoading: Boolean = true,
   val status: RemoteRecoveryStatus = RemoteRecoveryStatus.NOT_PAIRED,
+  val earlierPairing: Boolean = false,
   val lockAllowed: Boolean = false,
   val eraseAllowed: Boolean = false,
   val passphraseLockReady: Boolean = false,
@@ -60,7 +64,14 @@ data class RemoteRecoverySettingsState(
   val errorMessage: String? = null,
 ) {
   val isPaired: Boolean
-    get() = status != RemoteRecoveryStatus.NOT_PAIRED && status != RemoteRecoveryStatus.OLD_PAIRING
+    get() = when (status) {
+      RemoteRecoveryStatus.NOTHING_ALLOWED, RemoteRecoveryStatus.NO_ADDRESS,
+      RemoteRecoveryStatus.NEEDS_APPROVAL, RemoteRecoveryStatus.READY -> true
+      else -> false
+    }
+
+  val canRemove: Boolean
+    get() = !isLoading && status != RemoteRecoveryStatus.NOT_PAIRED && status != RemoteRecoveryStatus.UNAVAILABLE
 }
 
 sealed interface RemoteRecoverySettingsEvent {
@@ -123,10 +134,16 @@ fun RemoteRecoverySettingsScreen(
     )
   }
 
-  if (showRemoveDialog) {
+  if (showRemoveDialog && state.canRemove) {
     Dialogs.SimpleAlertDialog(
       title = stringResource(R.string.RemoteRecoverySettings__remove_confirm_title),
-      body = stringResource(R.string.RemoteRecoverySettings__remove_confirm_body),
+      body = stringResource(
+        if (state.earlierPairing || !state.isPaired) {
+          R.string.RemoteRecoverySettings__remove_all_confirm_body
+        } else {
+          R.string.RemoteRecoverySettings__remove_confirm_body
+        },
+      ),
       confirm = stringResource(R.string.RemoteRecoverySettings__remove_confirm_action),
       dismiss = stringResource(android.R.string.cancel),
       onConfirm = {
@@ -160,7 +177,13 @@ fun RemoteRecoverySettingsScreen(
       item { Note(stringResource(R.string.RemoteRecoverySettings__description)) }
       if (state.isLoading) return@AppSettingsLazyColumn
 
-      if (!state.isPaired) {
+      if (state.status == RemoteRecoveryStatus.UNAVAILABLE) {
+        item { Note(stringResource(R.string.RemoteRecoverySettings__unavailable)) }
+      } else if (state.status == RemoteRecoveryStatus.PENDING) {
+        item { Note(stringResource(R.string.RemoteRecoverySettings__pending)) }
+      } else if (state.status == RemoteRecoveryStatus.REPAIR_REQUIRED) {
+        item { Note(stringResource(R.string.RemoteRecoverySettings__repair_required)) }
+      } else if (!state.isPaired) {
         if (state.status == RemoteRecoveryStatus.OLD_PAIRING) {
           item { Note(stringResource(R.string.RemoteRecoverySettings__old_pairing)) }
         }
@@ -183,9 +206,18 @@ fun RemoteRecoverySettingsScreen(
         item {
           Rows.TextRow(
             text = stringResource(R.string.RemoteRecoverySettings__status_title),
-            label = stringResource(state.status.description()),
+            label = stringResource(
+              if (state.earlierPairing && state.status == RemoteRecoveryStatus.READY) {
+                R.string.RemoteRecoverySettings__new_pairing_ready
+              } else {
+                state.status.description()
+              },
+            ),
             modifier = Modifier.testTag(RemoteRecoverySettingsTestTags.ROW_STATUS),
           )
+        }
+        if (state.earlierPairing) {
+          item { Note(stringResource(R.string.RemoteRecoverySettings__earlier_pairing_remains)) }
         }
         if (state.status == RemoteRecoveryStatus.NEEDS_APPROVAL) {
           item { PhoneCode(state) }
@@ -244,7 +276,7 @@ fun RemoteRecoverySettingsScreen(
         }
       }
 
-      if (state.status != RemoteRecoveryStatus.NOT_PAIRED) {
+      if (state.canRemove) {
         item {
           Rows.TextRow(
             text = stringResource(R.string.RemoteRecoverySettings__remove),

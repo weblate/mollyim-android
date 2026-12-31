@@ -1,5 +1,9 @@
 package im.molly.unifiedpush.lifecycle
 
+import im.molly.unifiedpush.recovery.InstallationRecovery
+import org.signal.core.models.ServiceId.ACI
+import org.signal.registration.AccountChangeBlocked
+import org.thoughtcrime.securesms.flags.CollieFlags
 import org.thoughtcrime.securesms.keyvalue.SignalStore
 import org.thoughtcrime.securesms.keyvalue.UnifiedPushValues
 import org.whispersystems.signalservice.api.push.SignalServiceAddress
@@ -91,6 +95,28 @@ object UnifiedPushAccountTransition {
    */
   fun completeInterruptedTransition(interrupted: InterruptedTransition) = runBlocking {
     withTransition(expectedGeneration = interrupted.generation, completesAccountRegistration = true) { }
+  }
+
+  /**
+   * Reject a known recovery conflict before setting the incomplete marker. Check again
+   * after the writer owns the transition and old work has drained, before any key writes.
+   * Enrollment stays closed until this writer releases the transition.
+   */
+  internal suspend fun <T> withRegistration(aci: String, block: suspend (commitAci: () -> Unit) -> T): T {
+    val target = if (CollieFlags.remoteRecovery && AppDependencies.isInitialized) ACI.parseOrThrow(aci) else null
+    if (target != null && SignalStore.account.aci != target) {
+      if (!InstallationRecovery.canChangeAccount(AppDependencies.application, target.toString())) {
+        throw AccountChangeBlocked()
+      }
+    }
+    return withTransition(completesAccountRegistration = true) {
+      val commitAci = if (target != null) {
+        SignalStore.account.prepareAciChange(target)
+      } else {
+        { SignalStore.account.setAci(ACI.parseOrThrow(aci)) }
+      }
+      block(commitAci)
+    }
   }
 
   suspend fun <T> withTransition(

@@ -1,6 +1,5 @@
 package org.thoughtcrime.securesms.components.settings.app.privacy
 
-import im.molly.unifiedpush.recovery.RemoteErase
 import im.molly.unifiedpush.recovery.RemoteRecoveryStore
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
@@ -76,7 +75,6 @@ object PrivacySettingsRepository {
     PlainTextKeyValueStore.passphraseLockEnabled = enabled
     if (!enabled && CollieFlags.remoteRecovery) {
       RemoteRecoveryStore.onPassphraseLockDisabled(AppDependencies.application)
-      RemoteErase.onPassphraseDisabled(AppDependencies.application)
     }
   }
 

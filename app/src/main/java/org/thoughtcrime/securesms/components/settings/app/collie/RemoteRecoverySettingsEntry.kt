@@ -25,11 +25,10 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import im.molly.unifiedpush.components.settings.app.notifications.MollySocketQrScannerActivity
+import im.molly.unifiedpush.recovery.InstallationRecovery
 import im.molly.unifiedpush.recovery.RemoteErase
 import im.molly.unifiedpush.recovery.RemoteErasePairing
-import im.molly.unifiedpush.recovery.RemoteRecoveryHandler
 import im.molly.unifiedpush.recovery.RemoteRecoveryProtocol
-import im.molly.unifiedpush.recovery.RemoteRecoveryStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -58,7 +57,7 @@ fun RemoteRecoverySettingsEntry(parentEventEmitter: (AppSettingsNavigationEvent)
   var uiState by remember { mutableStateOf(RemoteRecoverySettingsState()) }
 
   suspend fun refresh(error: Int? = null) {
-    val loaded = withContext(Dispatchers.IO) { loadState(context) }
+    val loaded = withContext(Dispatchers.IO) { loadRemoteRecoverySettings(context) }
     uiState = loaded.copy(errorMessage = error?.let(context::getString) ?: uiState.errorMessage)
   }
 
@@ -109,13 +108,11 @@ fun RemoteRecoverySettingsEntry(parentEventEmitter: (AppSettingsNavigationEvent)
         is RemoteRecoverySettingsEvent.EraseToggled -> allow(erase = event.enabled)
         RemoteRecoverySettingsEvent.CopyDetailsClicked -> authenticate {
           scope.launch {
-            withContext(Dispatchers.IO) { RemoteErase.pairing()?.signedOffer() }?.let { copyPrivately(context, it) }
+            withContext(Dispatchers.IO) { RemoteErase.reconciledPairingForCopy(context)?.signedOffer() }?.let { copyPrivately(context, it) }
           }
         }
         RemoteRecoverySettingsEvent.RemoveConfirmed -> change {
-          val oldRemoved = RemoteRecoveryStore.removeAfterReplacement(context)
-          val removed = RemoteErase.remove(context)
-          if (oldRemoved && removed) null else AppSettingsR.string.RemoteRecoverySettings__error_save_failed
+          if (InstallationRecovery.removeAfterAuthentication(context)) null else AppSettingsR.string.RemoteRecoverySettings__error_save_failed
         }
         RemoteRecoverySettingsEvent.DismissError -> uiState = uiState.copy(errorMessage = null)
       }
@@ -123,16 +120,28 @@ fun RemoteRecoverySettingsEntry(parentEventEmitter: (AppSettingsNavigationEvent)
   )
 }
 
-private fun loadState(context: Context): RemoteRecoverySettingsState {
-  val pairing = RemoteErase.pairing()
-  val passphraseReady = RemoteRecoveryHandler.isPassphraseLockReady(context)
+internal fun loadRemoteRecoverySettings(
+  context: Context,
+  inspection: InstallationRecovery.Inspection = InstallationRecovery.inspect(context),
+): RemoteRecoverySettingsState {
+  val issue = when {
+    !inspection.canRemove -> RemoteRecoveryStatus.UNAVAILABLE
+    inspection.status == InstallationRecovery.RecoveryStatus.RECOVERY_REQUIRED -> RemoteRecoveryStatus.REPAIR_REQUIRED
+    inspection.status == InstallationRecovery.RecoveryStatus.PENDING -> RemoteRecoveryStatus.PENDING
+    else -> null
+  }
+  if (issue != null) return RemoteRecoverySettingsState(isLoading = false, status = issue)
+  val pairing = inspection.pairing
+  val earlierPairing = inspection.earlierPairing
+  val passphraseReady = RemoteErase.host.isPassphraseReady(context)
   if (pairing == null) {
-    val status = if (RemoteRecoveryStore.isPaired(context)) RemoteRecoveryStatus.OLD_PAIRING else RemoteRecoveryStatus.NOT_PAIRED
+    val status = if (earlierPairing) RemoteRecoveryStatus.OLD_PAIRING else RemoteRecoveryStatus.NOT_PAIRED
     return RemoteRecoverySettingsState(isLoading = false, status = status, passphraseLockReady = passphraseReady)
   }
   return RemoteRecoverySettingsState(
     isLoading = false,
     status = pairing.status(),
+    earlierPairing = earlierPairing,
     lockAllowed = pairing.lockAllowed,
     eraseAllowed = pairing.eraseAllowed,
     passphraseLockReady = passphraseReady,

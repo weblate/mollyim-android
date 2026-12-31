@@ -42,12 +42,13 @@ class RemoteEraseOfferJob private constructor(parameters: Parameters) : BaseJob(
   override fun onShouldRetry(e: Exception): Boolean = e is IOException
 
   public override fun onRun() {
-    val pairing = RemoteErase.offerToSend() ?: return
+    val pairing = RemoteErase.offerToSend(context) ?: return
     if (!SignalStore.account.isRegistered || SignalStore.account.isUnauthorizedReceived) return
     val receiver = ReceiverControlState.parse(SignalStore.unifiedpush.v4ReceiverState)
       ?.takeIf { it.confirmed && it.accountId == pairing.accountId } ?: return
     val offer = pairing.signedOffer() ?: return
     val frame = RemoteEraseProtocol.sealOffer(offer, pairing.accountId, receiver.bridgeDeviceId, receiver.receiverId, receiver.controlKey)
+    if (!RemoteErase.isOfferStillCurrent(context, pairing)) return
     try {
       AppDependencies.signalServiceMessageSender.sendControlMessage(
         pairing.accountId,
