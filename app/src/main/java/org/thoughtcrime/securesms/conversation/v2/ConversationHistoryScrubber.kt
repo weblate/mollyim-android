@@ -353,18 +353,27 @@ class ConversationHistoryScrubber @JvmOverloads constructor(
     info.isScrollable = true
     info.rangeInfo = AccessibilityNodeInfo.RangeInfo.obtain(AccessibilityNodeInfo.RangeInfo.RANGE_TYPE_FLOAT, 0f, 100f, fraction * 100f)
     info.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SET_PROGRESS)
-    if (fraction < 1f) info.addAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)
-    if (fraction > 0f) info.addAction(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD)
+    if (recyclerView?.canScrollVertically(1) == true) info.addAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)
+    if (recyclerView?.canScrollVertically(-1) == true) info.addAction(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD)
   }
 
   override fun performAccessibilityAction(action: Int, arguments: Bundle?): Boolean {
     val progress = when (action) {
-      AccessibilityNodeInfo.ACTION_SCROLL_FORWARD -> fraction + .05f
-      AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD -> fraction - .05f
+      AccessibilityNodeInfo.ACTION_SCROLL_FORWARD, AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD -> {
+        // A page of messages can span minutes or years. Only explicit date seeks use the time range.
+        val list = recyclerView ?: return false
+        val direction = if (action == AccessibilityNodeInfo.ACTION_SCROLL_FORWARD) 1 else -1
+        if (!isEnabled || dragging || !list.canScrollVertically(direction)) return false
+        list.stopScroll()
+        list.scrollBy(0, direction * track.height().toInt())
+        sendAccessibilityEvent(AccessibilityEvent.TYPE_VIEW_SELECTED)
+        return true
+      }
       AccessibilityNodeInfo.AccessibilityAction.ACTION_SET_PROGRESS.id ->
         (arguments?.getFloat(AccessibilityNodeInfo.ACTION_ARGUMENT_PROGRESS_VALUE, Float.NaN) ?: return false) / 100f
       else -> return super.performAccessibilityAction(action, arguments)
     }
+
     val range = timestampRange ?: return false
     if (!isEnabled || dragging || !progress.isFinite()) return false
     val next = progress.coerceIn(0f, 1f)

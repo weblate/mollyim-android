@@ -301,10 +301,45 @@ class ConversationHistoryScrubberTest {
     val args = Bundle().apply { putFloat(AccessibilityNodeInfo.ACTION_ARGUMENT_PROGRESS_VALUE, 50f) }
     assertTrue(scrubber.performAccessibilityAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SET_PROGRESS.id, args))
     assertEquals(listOf(5_000L), commits)
+  }
+
+  @Test
+  fun accessibilityStepsFollowTheListWhenMostMessagesAreRecent() {
+    // At the halfway point in the list, the visible date is already 95% through the history.
+    val dates = listOf(0L) + (901L..1_000L)
+    val range = dates.first()..dates.last()
+    val scrubber = createScrubber(360, 600, range)
+    var offset = 5_000
+    val list = mockk<RecyclerView>(relaxed = true) {
+      every { computeVerticalScrollRange() } returns 10_600
+      every { computeVerticalScrollExtent() } returns 600
+      every { computeVerticalScrollOffset() } answers { offset }
+      every { canScrollVertically(1) } answers { offset < 10_000 }
+      every { canScrollVertically(-1) } answers { offset > 0 }
+      every { scrollBy(0, any()) } answers { offset += secondArg<Int>() }
+    }
+    scrubber.attachTo(list, range)
+    scrubber.onCommitTimestamp = { time -> offset = dates.indexOfLast { it <= time } * 100 }
+
     assertTrue(scrubber.performAccessibilityAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD, null))
-    assertTrue(commits.last() > 5_000L)
+    scrubber.updateFromScroll()
+    assertTrue("Forward must move toward newer messages", offset > 5_000)
+    val afterForward = offset
     assertTrue(scrubber.performAccessibilityAction(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD, null))
-    assertEquals(5_000L, commits.last())
+    scrubber.updateFromScroll()
+    assertTrue("Backward must move toward older messages", offset < afterForward)
+
+    val forward = AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_FORWARD
+    val backward = AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_BACKWARD
+    for ((edge, unavailable, available) in listOf(Triple(0, backward, forward), Triple(10_000, forward, backward))) {
+      offset = edge
+      scrubber.updateFromScroll()
+      val actions = scrubber.createAccessibilityNodeInfo().actionList
+      assertTrue(available in actions)
+      assertFalse(unavailable in actions)
+      assertFalse(scrubber.performAccessibilityAction(unavailable.id, null))
+      assertEquals(edge, offset)
+    }
   }
 
   @Test
