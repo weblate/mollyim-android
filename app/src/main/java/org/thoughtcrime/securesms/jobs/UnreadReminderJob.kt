@@ -81,7 +81,7 @@ class UnreadReminderJob(private val threadId: Long, private val lastReminderTime
 
   override fun run(): Result {
     val stopwatch = Stopwatch("unread-reminder")
-    if (!SignalStore.account.isRegistered) {
+    if (!org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBridge.canPublish() || !SignalStore.account.isRegistered) {
       Log.w(TAG, "Not registered. Skipping.")
       return Result.success()
     }
@@ -103,7 +103,8 @@ class UnreadReminderJob(private val threadId: Long, private val lastReminderTime
       return Result.success()
     }
 
-    val hideAuthors = !SignalStore.settings.messageNotificationsPrivacy.isDisplayContact
+    val connectedReminder = org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBridge.prepareUnreadReminder(context, threadId, recipient) ?: return Result.success()
+    val hideAuthors = !SignalStore.settings.messageNotificationsPrivacy.isDisplayContact || connectedReminder.hideAuthors
 
     // Get the unread counts/authors
     val (messages, unreadAuthorIds) = getUnreadForReminder(ReminderType.MESSAGES, isEligible = true)
@@ -141,7 +142,7 @@ class UnreadReminderJob(private val threadId: Long, private val lastReminderTime
         .setAutoCancel(true)
       org.thoughtcrime.securesms.notifications.v2.NotificationMessageOnlyPrivacy.applyUnreadReminderRecipientMetadata(context, builder, recipient, summary, hideAuthors)
 
-      ContextCompat.getSystemService(context, NotificationManager::class.java)!!.notify(notificationId, builder.build())
+      if (!org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBridge.publishUnreadReminder(notificationId, builder, connectedReminder, ContextCompat.getSystemService(context, NotificationManager::class.java)!!)) return Result.success()
     }
 
     SignalDatabase.threads.setUnreadReminderTime(threadId, System.currentTimeMillis())

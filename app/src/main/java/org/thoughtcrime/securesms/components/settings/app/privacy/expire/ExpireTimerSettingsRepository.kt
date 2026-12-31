@@ -56,6 +56,7 @@ object ExpireTimerSettingsRepository {
     if (!CollieFlags.localDisappearingMessages) return@withContext
     SignalStore.settings.setLocalExpireTimerOverride(recipientId.toLong(), seconds.coerceAtLeast(0))
     Recipient.live(recipientId).refresh()
+    org.thoughtcrime.securesms.notifications.connected.ConnectedDeviceNotificationBridge.onLocalExpireTimerChanged()
   }
 
   /** Whether the user is allowed to edit the shared chat timer for [recipientId]. */

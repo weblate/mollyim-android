@@ -30,6 +30,12 @@ fun EntryProviderScope<NavKey>.registerCollieRoutes(parentEventEmitter: (AppSett
     }
   }
 
+  if (CollieFlags.androidAuto) {
+    detailEntry<AppSettingsRoute.CollieRoute.AndroidAuto> {
+      AndroidAutoSettingsEntry(parentEventEmitter = parentEventEmitter)
+    }
+  }
+
   if (CollieFlags.groupAdmission) {
     detailEntry<AppSettingsRoute.CollieRoute.GroupPrivacy> {
       GroupPrivacySettingsEntry(parentEventEmitter = parentEventEmitter)

@@ -147,6 +147,9 @@ sealed interface AppSettingsRoute : Parcelable, DetailNavKey {
 
     @Serializable
     data object RemoteRecovery : CollieRoute
+
+    @Serializable
+    data object AndroidAuto : CollieRoute
   }
 
   @Serializable

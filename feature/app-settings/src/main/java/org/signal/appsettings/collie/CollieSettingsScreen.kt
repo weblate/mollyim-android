@@ -62,6 +62,7 @@ object CollieSettingsTestTags {
   const val SECTION_PRIVACY = "collie-privacy-section"
   const val ROW_GROUP_PRIVACY = "collie-group-privacy"
   const val ROW_CALLS = "collie-calls"
+  const val ROW_ANDROID_AUTO = "collie-android-auto"
   const val ROW_DELETED_MESSAGE_CLEANUP = "collie-deleted-message-cleanup"
   const val ROW_ISOLATE_MEDIA_DECODING = "collie-isolate-media-decoding"
   const val ROW_USB_LOCK = "collie-usb-lock"
@@ -88,12 +89,14 @@ fun CollieSettingsScreen(
   showAppUpdates: Boolean = false,
   showGroupPrivacy: Boolean = false,
   showCalls: Boolean = false,
+  showAndroidAuto: Boolean = false,
   showHardening: Boolean = false,
   showUsbLock: Boolean = false,
   showRemoteRecovery: Boolean = false,
   onAppUpdatesClick: () -> Unit = {},
   onGroupPrivacyClicked: () -> Unit = {},
   onCallsClicked: () -> Unit = {},
+  onAndroidAutoClicked: () -> Unit = {},
   onRemoteRecoveryClicked: () -> Unit = {},
   recoveryPinGuardEnabled: Boolean = false,
   onRecoveryPinGuardChanged: (Boolean) -> Unit = {},
@@ -135,7 +138,7 @@ fun CollieSettingsScreen(
       onOfflineTranslationClick != null ||
       showOfflineTranscription ||
       showVoiceNoteAudioFocus
-    val showPrivacy = showGroupPrivacy || showCalls
+    val showPrivacy = showGroupPrivacy || showCalls || showAndroidAuto
 
     AppSettingsLazyColumn(
       contentPadding = contentPadding,
@@ -371,6 +374,17 @@ fun CollieSettingsScreen(
               label = stringResource(R.string.CollieCalls__summary),
               onClick = onCallsClicked,
               modifier = Modifier.testTag(CollieSettingsTestTags.ROW_CALLS)
+            )
+          }
+        }
+
+        if (showAndroidAuto) {
+          item {
+            Rows.TextRow(
+              text = stringResource(R.string.AndroidAutoSettings__title),
+              label = stringResource(R.string.AndroidAutoSettings__summary),
+              onClick = onAndroidAutoClicked,
+              modifier = Modifier.testTag(CollieSettingsTestTags.ROW_ANDROID_AUTO)
             )
           }
         }

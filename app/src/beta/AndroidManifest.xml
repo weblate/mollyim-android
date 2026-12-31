@@ -3,5 +3,7 @@
     <queries>
         <package android:name="${collieglotProviderPackage}" />
         <package android:name="im.collie.speechdog" />
+        <package android:name="com.google.android.projection.gearhead" />
+        <provider android:authorities="androidx.car.app.connection" />
     </queries>
 </manifest>
